@@ -31,7 +31,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 | `files.py` | safe reads, canonical atomic writes, strict `decks/` folder loading, legacy detection |
 | `legacy.py` | the only place old formats are accepted (`sparkquill convert`) |
 | `csvio.py`, `catalog.py`, `engine.py` | CSV, generated `index.json`, `QuizSession` (lessons, per-question timers) |
-| `labs.py` | lab validation and the `LabSession` shell simulator; mirrored by `web/assets/js/core/lab.js` |
+| `labs.py` | lab validation and the `LabSession` shell and language-console simulator; mirrored by `web/assets/js/core/lab.js` |
+| `gamify.py` | XP, ranks, badges, streaks and the terminal profile file; mirrored by `web/assets/js/core/gamify.js` |
 | `build.py` | `check_project` + `build`: decks, HTML/CSP/link/JS checks, version agreement, `_site/` |
 | `tui.py`, `cli.py` | terminal quiz and the `sparkquill` command |
 | `web/assets/js/core/` | engine, schema, storage, decks, errors. **No DOM**; tested in Node. |
@@ -50,6 +51,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 **Typed answers match the same everywhere.** `src/sparkquill/matching.py` and `web/assets/js/core/matching.js` are mirrors. Change both, add cases to `MATCH_CASES` in `scripts/make_fixtures.py`, regenerate, and run both suites (`tests/fixtures/matching.json` is checked by pytest and node). Regex patterns are restricted to syntax both engines read the same way (`regex_problem`).
 
 **Labs simulate the same everywhere.** `labs.py` and `lab.js` are mirrors: validation rules, prompts, not-found messages, `COMMON_COMMANDS` and the order `run()` checks things in. Lab rules change in `schema/lab.schema.json` too. Add cases to the lab fixtures and `SIM_SCRIPTS` in `scripts/make_fixtures.py`, regenerate, and run both suites (`tests/fixtures/labs/`). Lab output is canned text: never execute anything a player types, and keep real-looking addresses to documentation ranges (`198.51.100.0/24`, `203.0.113.0/24`).
+
+**XP scores the same everywhere.** `src/sparkquill/gamify.py` and `web/assets/js/core/gamify.js` are mirrors; `tests/fixtures/gamify.json` (from `GAMIFY_EVENTS` in `scripts/make_fixtures.py`) is replayed by both suites. Profiles are untrusted input: always go through `normalise_profile`. Add badges at the end of `BADGES`, never rename an id. Tests must not touch `~/.sparkquill` (conftest sets `SPARKQUILL_HOME`).
 
 **Exceptions toolkit.** Raise a specific `SparkQuillError` subclass with a stable `SQ_*` code, and add a `hint` when the user can act on it. Never raise a bare `Exception`/`ValueError` from SparkQuill code (a JS test enforces this on the web side). Wrap foreign errors with `wrap_error` / `wrapError` to keep the cause. The code list is identical in `errors.py` and `errors.js` (tested): **add codes, never rename or reuse.** Document new codes in `docs/ERRORS.md` (tested).
 

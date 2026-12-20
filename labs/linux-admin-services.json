@@ -1,0 +1,165 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-admin-services",
+  "title": "Linux admin: the site is down",
+  "description": "nginx won't start. Use systemctl, journalctl, df and du to find out why, fix it and bring it back.",
+  "tags": [
+    "linux",
+    "bash",
+    "administration",
+    "systemd"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "web02",
+  "user": "root",
+  "cwd": "/root",
+  "timeLimit": 600,
+  "briefing": "PAGE: web02 returns 502 and nginx is down. You are root.\n\nsystemd runs services on most Linux systems:\n  systemctl status NAME           state, recent log lines, main PID\n  systemctl restart NAME          stop then start\n  systemctl is-active / is-enabled NAME\n  journalctl -u NAME -n 50        a service's log (-f to follow, --since \"1 hour ago\")\n  journalctl --vacuum-size=200M   shrink the systemd journal\n\nDisk space is a classic cause:\n  df -h                           space per filesystem\n  du -sh /var/log/* | sort -h     what is using it, biggest last\n  truncate -s 0 FILE              empty a file a process still has open (rm would not free the space)",
+  "objectives": [
+    {
+      "id": "status",
+      "task": "Check the state of the nginx service.",
+      "hint": "systemctl status nginx",
+      "accept": [
+        "systemctl status nginx",
+        "systemctl status nginx.service",
+        "systemctl status nginx --no-pager"
+      ],
+      "output": "× nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)\n     Active: failed (Result: exit-code) since Sun 2026-12-20 14:01:52 UTC; 3min ago\n    Process: 20114 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=1/FAILURE)\n        CPU: 18ms\n\nDec 20 14:01:52 web02 systemd[1]: Starting nginx.service...\nDec 20 14:01:52 web02 nginx[20114]: nginx: [emerg] write() to \"/var/log/nginx/error.log\" failed (28: No space left on device)\nDec 20 14:01:52 web02 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE\nDec 20 14:01:52 web02 systemd[1]: Failed to start nginx.service."
+    },
+    {
+      "id": "journal",
+      "task": "Read nginx's recent log lines from the journal.",
+      "hint": "journalctl -u nginx -n 20",
+      "accept": [
+        "journalctl\\s+(-[a-z]+\\s+)*-[a-z]*u\\s*nginx(\\.service)?(\\s+(-n\\s*\\d+|--since\\s+(\\\"[^\\\"]*\\\"|'[^']*')|--no-pager|-x|-e|-xe|--lines=\\d+))*"
+      ],
+      "match": "regex",
+      "output": "Dec 20 13:58:40 web02 nginx[1702]: 2026/12/20 13:58:40 [alert] 1703#1703: *552 write() to \"/var/log/nginx/access.log\" failed (28: No space left on device) while logging request\nDec 20 14:01:40 web02 systemd[1]: Stopping nginx.service...\nDec 20 14:01:41 web02 systemd[1]: nginx.service: Deactivated successfully.\nDec 20 14:01:52 web02 nginx[20114]: nginx: [emerg] write() to \"/var/log/nginx/error.log\" failed (28: No space left on device)\nDec 20 14:01:52 web02 systemd[1]: Failed to start nginx.service.",
+      "explanation": "Error 28 is ENOSPC: the disk is full. Someone restarted nginx and it could not come back."
+    },
+    {
+      "id": "df",
+      "task": "Check free space on each filesystem.",
+      "hint": "df -h",
+      "accept": [
+        "df -h",
+        "df -hT",
+        "df -Th",
+        "df -h /"
+      ],
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   40G     0 100% /\ntmpfs           2.0G     0  2.0G   0% /dev/shm\n/dev/sda15      105M  6.1M   99M   6% /boot/efi"
+    },
+    {
+      "id": "du",
+      "task": "Find which folder under /var/log is using the space, biggest last.",
+      "hint": "du -sh /var/log/* | sort -h",
+      "accept": [
+        "du -sh /var/log/* | sort -h",
+        "du -sh /var/log/* | sort -h | tail",
+        "du -sh /var/log/* | sort -h | tail -5",
+        "du -sh /var/log/* | sort -rh",
+        "du -sh /var/log/* | sort -rh | head",
+        "du -h --max-depth=1 /var/log | sort -h",
+        "du -h -d 1 /var/log | sort -h",
+        "du -sh /var/log/* 2>/dev/null | sort -h"
+      ],
+      "match": "code",
+      "output": "4.0K\t/var/log/alternatives.log\n1.1M\t/var/log/apt\n2.3M\t/var/log/syslog\n3.8G\t/var/log/journal\n31G\t/var/log/app",
+      "explanation": "/var/log/app is 31 GB. Look inside with ls -lh /var/log/app."
+    },
+    {
+      "id": "truncate",
+      "task": "Empty /var/log/app/debug.log safely while the app still has it open.",
+      "hint": "truncate -s 0 /var/log/app/debug.log",
+      "accept": [
+        "truncate -s 0 /var/log/app/debug.log",
+        "truncate --size=0 /var/log/app/debug.log",
+        ": > /var/log/app/debug.log",
+        "> /var/log/app/debug.log",
+        "cat /dev/null > /var/log/app/debug.log"
+      ],
+      "match": "code",
+      "explanation": "rm only removes the name. The app keeps the file open and the space stays used until it restarts. Truncating frees it now. Then fix the app's log level and add it to logrotate."
+    },
+    {
+      "id": "vacuum",
+      "task": "Shrink the systemd journal to 200 MB.",
+      "hint": "journalctl --vacuum-size=200M",
+      "accept": [
+        "journalctl --vacuum-size=200M",
+        "journalctl --vacuum-size 200M"
+      ],
+      "output": "Vacuuming done, freed 3.6G of archived journals from /var/log/journal/8f2e61c4d0a94b7e9b1c33a7f5d2e118."
+    },
+    {
+      "id": "restart",
+      "task": "Restart nginx.",
+      "hint": "systemctl restart nginx",
+      "accept": [
+        "systemctl restart nginx",
+        "systemctl start nginx",
+        "systemctl restart nginx.service",
+        "systemctl start nginx.service"
+      ],
+      "explanation": "systemctl prints nothing when a restart works. Silence is success; check with is-active."
+    },
+    {
+      "id": "active",
+      "task": "Confirm nginx is running and will start at boot.",
+      "hint": "systemctl is-active nginx  and  systemctl is-enabled nginx",
+      "accept": [
+        "systemctl is-active nginx",
+        "systemctl is-enabled nginx",
+        "systemctl is-active nginx && systemctl is-enabled nginx"
+      ],
+      "output": "active\nenabled"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ls -lh /var/log/app",
+        "ls -lah /var/log/app",
+        "ls -la /var/log/app"
+      ],
+      "output": "total 31G\n-rw-r--r-- 1 app app  31G Dec 20 13:58 debug.log\n-rw-r--r-- 1 app app 4.2M Dec 20 13:58 app.log"
+    },
+    {
+      "accept": [
+        "df -h",
+        "df -hT"
+      ],
+      "in": "/var/log/app",
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G  5.4G   35G  14% /"
+    },
+    {
+      "accept": [
+        "nginx -t"
+      ],
+      "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+    },
+    {
+      "accept": [
+        "systemctl --failed",
+        "systemctl list-units --failed"
+      ],
+      "output": "  UNIT          LOAD   ACTIVE SUB    DESCRIPTION\n● nginx.service loaded failed failed A high performance web server and a reverse proxy server\n\n1 loaded units listed."
+    },
+    {
+      "accept": [
+        "rm /var/log/app/debug.log"
+      ],
+      "output": "[sim] The file is gone, but the app still holds it open, so df shows no change. Undo is not possible here: try truncate."
+    },
+    {
+      "accept": [
+        "uptime"
+      ],
+      "output": " 14:05:02 up 63 days,  1:44,  1 user,  load average: 0.08, 0.12, 0.10"
+    }
+  ]
+}

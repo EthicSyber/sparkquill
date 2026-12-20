@@ -1,0 +1,228 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "python-repl-basics",
+  "title": "Python REPL: first steps",
+  "description": "Use the Python console like a calculator that knows about lists, dictionaries and strings. No clock.",
+  "tags": [
+    "python",
+    "repl",
+    "basics",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "python",
+  "difficulty": "entry",
+  "briefing": "The Python REPL (Read, Evaluate, Print, Loop) runs one line at a time and prints the value of each expression. Start it with `python3` (macOS, Linux) or `py` (Windows). The prompt is >>>.\n\nThese names already exist in this session:\n  host  = 'web01'\n  ports = [22, 80, 443, 8080]\n  user  = {'name': 'ada', 'role': 'admin'}\n\nThings to know:\n- len(x) gives the length of a list, string or dict.\n- Lists start at index 0; ports[-1] is the last item; ports[1:3] is a slice.\n- d['key'] reads a dict value; d.get('key') returns None instead of an error when the key is missing.\n- f'{name}' puts a value inside a string.\n- [x for x in items if test] builds a new list (a list comprehension).\n\nType a name on its own (host, ports, user) to see its value. Type tasks for the objectives and hint for a nudge.",
+  "objectives": [
+    {
+      "id": "len",
+      "task": "Show how many ports are in the list.",
+      "hint": "len(ports)",
+      "accept": [
+        "len(ports)"
+      ],
+      "match": "code",
+      "output": "4",
+      "explanation": "len() works on any collection: lists, strings, dicts, sets."
+    },
+    {
+      "id": "first",
+      "task": "Get the first port.",
+      "hint": "ports[0]  (indexes start at 0)",
+      "accept": [
+        "ports[0]"
+      ],
+      "match": "code",
+      "output": "22"
+    },
+    {
+      "id": "slice",
+      "task": "Get the last two ports with a slice.",
+      "hint": "ports[-2:]  (from the second-last to the end)",
+      "accept": [
+        "ports[-2:]",
+        "ports[2:]",
+        "ports[2:4]"
+      ],
+      "match": "code",
+      "output": "[443, 8080]",
+      "explanation": "A slice returns a new list. Negative indexes count from the end."
+    },
+    {
+      "id": "role",
+      "task": "Read the user's role from the dictionary.",
+      "hint": "user['role']  or  user.get('role')",
+      "accept": [
+        "user['role']",
+        "user[\"role\"]",
+        "user.get('role')",
+        "user.get(\"role\")"
+      ],
+      "match": "code",
+      "output": "'admin'",
+      "explanation": "user['nope'] raises KeyError; user.get('nope') returns None. Use get() when a key may be missing."
+    },
+    {
+      "id": "fstring",
+      "task": "Build the string 'web01:443' with an f-string from host and ports[2].",
+      "hint": "f'{host}:{ports[2]}'",
+      "accept": [
+        "f'{host}:{ports[2]}'",
+        "f\"{host}:{ports[2]}\""
+      ],
+      "match": "code",
+      "output": "'web01:443'",
+      "explanation": "f-strings (Python 3.6+) are the usual way to build text from values."
+    },
+    {
+      "id": "comp",
+      "task": "Make a list of every port above 100 with a list comprehension.",
+      "hint": "[p for p in ports if p > 100]",
+      "accept": [
+        "\\[\\s*(\\w+)\\s+for\\s+\\1\\s+in\\s+ports\\s+if\\s+\\1\\s*>\\s*100\\s*\\]"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "[443, 8080]",
+      "explanation": "Read it as: give me p, for each p in ports, if p > 100."
+    },
+    {
+      "id": "import",
+      "task": "Import the math module.",
+      "hint": "import math",
+      "accept": [
+        "import math"
+      ],
+      "match": "code",
+      "explanation": "An import prints nothing when it works. The module is now available as math."
+    },
+    {
+      "id": "sqrt",
+      "task": "Use math to get the square root of 144.",
+      "hint": "math.sqrt(144)",
+      "accept": [
+        "math.sqrt(144)"
+      ],
+      "match": "code",
+      "output": "12.0",
+      "explanation": "math.sqrt always returns a float, so you see 12.0, not 12."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "host"
+      ],
+      "match": "code",
+      "output": "'web01'"
+    },
+    {
+      "accept": [
+        "ports"
+      ],
+      "match": "code",
+      "output": "[22, 80, 443, 8080]"
+    },
+    {
+      "accept": [
+        "user"
+      ],
+      "match": "code",
+      "output": "{'name': 'ada', 'role': 'admin'}"
+    },
+    {
+      "accept": [
+        "print(host)"
+      ],
+      "match": "code",
+      "output": "web01"
+    },
+    {
+      "accept": [
+        "print(ports)"
+      ],
+      "match": "code",
+      "output": "[22, 80, 443, 8080]"
+    },
+    {
+      "accept": [
+        "type(ports)"
+      ],
+      "match": "code",
+      "output": "<class 'list'>"
+    },
+    {
+      "accept": [
+        "type(user)"
+      ],
+      "match": "code",
+      "output": "<class 'dict'>"
+    },
+    {
+      "accept": [
+        "user['email']",
+        "user[\"email\"]"
+      ],
+      "match": "code",
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nKeyError: 'email'"
+    },
+    {
+      "accept": [
+        "user.get('email')",
+        "user.get(\"email\")"
+      ],
+      "match": "code",
+      "output": "None"
+    },
+    {
+      "accept": [
+        "ports[10]"
+      ],
+      "match": "code",
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nIndexError: list index out of range"
+    },
+    {
+      "accept": [
+        "user.keys()"
+      ],
+      "match": "code",
+      "output": "dict_keys(['name', 'role'])"
+    },
+    {
+      "accept": [
+        "len(host)"
+      ],
+      "match": "code",
+      "output": "5"
+    },
+    {
+      "accept": [
+        "host.upper()"
+      ],
+      "match": "code",
+      "output": "'WEB01'"
+    },
+    {
+      "accept": [
+        "2 ** 10"
+      ],
+      "match": "code",
+      "output": "1024"
+    },
+    {
+      "accept": [
+        "10 / 3"
+      ],
+      "match": "code",
+      "output": "3.3333333333333335"
+    },
+    {
+      "accept": [
+        "10 // 3"
+      ],
+      "match": "code",
+      "output": "3"
+    }
+  ]
+}

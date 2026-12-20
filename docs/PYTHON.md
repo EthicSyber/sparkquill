@@ -103,7 +103,7 @@ Builds, then serves the site on `http://localhost:8080` (bound to `127.0.0.1` on
 
 ```
 sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed N] [--no-shuffle]
-                     [--no-timer] [--no-lessons]
+                     [--no-timer] [--no-lessons] [--no-xp]
 ```
 
 | Option | Meaning |
@@ -115,6 +115,7 @@ sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed 
 | `--no-shuffle` | Keep the deck's question and choice order |
 | `--no-timer` | Ignore question time limits |
 | `--no-lessons` | Skip lesson briefings |
+| `--no-xp` | Don't add this run to your profile (see `profile`) |
 
 Questions with a `lesson` show a **BRIEFING** first; press Enter for the question. On questions with a `timeLimit` the clock starts after the briefing and the limit is shown as `⏱ 30s`. The terminal cannot interrupt your typing, so an answer that takes longer than the limit is shown as **TIME OUT** and counts as wrong.
 
@@ -157,14 +158,38 @@ $ sparkquill labs
 ### `lab`: play a Terminal Lab
 
 ```
-sparkquill lab LAB [--no-timer]
+sparkquill lab LAB [--no-timer] [--no-xp]
 ```
 
 Shows the briefing and the objectives, then a simulated shell prompt (`analyst@web01:~$`, `PS C:\Users\jdoe>`, …). Type commands as you would in the real shell; every output is text from the lab file and nothing is executed. `help`, `tasks`, `hint`, `history` and `clear` are lab commands, and `exit` (or Ctrl-D) leaves. With a time limit, the time left is shown before each prompt and the lab ends when it runs out. `--no-timer` practises without the clock.
 
+Labs run in system shells (bash, zsh, CMD, PowerShell) or in language consoles: Python (`>>>`), C# (`>`, like `csi` or `dotnet script`) and Rust (`>>`, like `evcxr`). In a console, a name the lab does not know gets the language's own error (`NameError`, `CS0103`, `E0425`).
+
+When the lab ends, the XP it earned is added to your profile (unless `--no-xp`), with any new badges and your rank. Commands that are wrong for the lab (unknown, or options it has no output for) count as wrong commands; a clear with none earns the Clean run bonus.
+
 ```console
 $ sparkquill lab powershell-basics
+$ sparkquill lab python-repl-basics
 ```
+
+### `profile`: XP, rank, streak and badges
+
+```
+sparkquill profile [--json] [--reset]
+```
+
+Shows your rank, XP, progress to the next rank, daily streak, cleared labs and every badge (earned ★ or locked ☆). `play` and `lab` add to it after each run. It is stored in `~/.sparkquill/profile.json`, or `$SPARKQUILL_HOME/profile.json` when that variable is set. `--reset` starts again from zero. The website keeps its own profile in the browser.
+
+How XP is earned:
+
+| Run | XP |
+|---|---|
+| Lab objective | 10 (entry), 15 (intermediate), 20 (advanced), 25 (expert) each |
+| Lab cleared | half the objective XP again, plus 20 for no hints, 15 for no wrong commands, 25 for a timed lab in under half its time |
+| Lab cleared before | 25% of the above |
+| Quiz | 2 per correct answer, plus 10 for 100% on 5 or more questions |
+
+Ranks: Newbie (0), Script runner (100), Operator (300), Specialist (700), Engineer (1500), Architect (3000), Root (6000).
 
 ### `info`: what a deck contains
 
@@ -538,7 +563,8 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | `load_lab(path)` | Read and validate one file; it must be named `<id>.json` |
 | `load_labs_dir(folder)` | `LabFolderReport(labs, errors)`: `(path, lab)` pairs and `(path, error)` pairs. Only `<id>.json` and `README.md` are allowed |
 | `build_lab_catalog(labs)` | The `sparkquill.labs/1` index the website reads, ordered by platform, shell and difficulty |
-| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `COMMON_COMMANDS` | Format constants |
+| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `CODE_SHELLS`, `COMMON_COMMANDS` | Format constants. `CODE_SHELLS` are the language consoles (`python`, `csharp`, `rust`), whose platform is `any` |
+| `is_code_lab(lab)` | True for a language-console lab |
 | `prompt(lab, cwd)`, `not_found(shell, word)` | The prompt and the "command not found" text each shell shows |
 
 **`LabSession.create(lab, *, timed=True)`** starts a run (`timed=False` ignores `timeLimit`).
@@ -551,7 +577,7 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | `prompt`, `cwd`, `done`, `total`, `time_limit` | Current prompt and folder, completed objective ids, objective count, seconds allowed |
 | `is_complete`, `is_over` | All objectives done; done or out of time |
 | `objectives()`, `next_objective()` | `(objective, done)` pairs; the first one not done |
-| `results()` | `{labId, title, done, total, complete, timedOut, hints, commands, startedAt, finishedAt}` |
+| `results()` | `{labId, title, done, total, complete, timed, timedOut, hints, misses, commands, startedAt, finishedAt}`. `misses` counts lines the lab did not recognise |
 | `to_dict()` / `LabSession.restore(lab, saved)` | Save and resume. `restore` raises `LabStateError` if the lab changed |
 
 ```python
@@ -566,6 +592,34 @@ print(session.run("ss -tulpn").output.splitlines()[-1].split()[4])   # 0.0.0.0:4
 print(session.run("nmap").output)           # bash: nmap: command not found
 print(session.run("df").kind)               # partial
 print(f"{len(session.done)}/{session.total}")  # 2/7
+```
+
+### XP, ranks and badges (`sparkquill.gamify`)
+
+Pure functions over a profile dict; the website's `gamify.js` scores exactly the same way (shared fixtures). `today` is the player's local date as `YYYY-MM-DD`.
+
+| Name | Meaning |
+|---|---|
+| `new_profile()`, `normalise_profile(raw)` | An empty profile; a stored one cleaned (anything damaged falls back to empty) |
+| `record_lab(profile, lab, results, seconds, today)` | Add a lab run. Returns `(new_profile, award)` |
+| `record_quiz(profile, correct, total, today)` | Add a finished quiz. Returns `(new_profile, award)` |
+| `lab_xp(lab, results, seconds=None, *, replay=False)`, `quiz_xp(correct, total)`, `beat_the_clock(lab, results, seconds)` | The scoring on its own |
+| `rank(xp)` | `{level, name, floor, next, progress}` |
+| `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
+| `profile_path()`, `load_profile(path=None)`, `save_profile(profile, path=None)` | The terminal's profile file |
+
+An `award` is `{xp, parts, replay, badges, rank, rankUp, streak}`: `parts` lists `{label, xp}`, `badges` the ones just unlocked.
+
+```python
+from sparkquill.gamify import record_quiz, record_lab
+
+profile, award = record_quiz(None, 10, 10, "2026-12-20")
+print(award["xp"], award["badges"])               # 30 ['flawless']
+lab = {"id": "demo", "shell": "python", "platform": "any", "difficulty": "entry"}
+result = {"done": 4, "total": 4, "complete": True, "hints": 0, "misses": 0}
+profile, award = record_lab(profile, lab, result, 50, "2026-12-21")
+print(award["xp"], award["streak"], profile["xp"])   # 95 2 125
+print(award["rank"]["name"], award["rankUp"])        # Script runner True
 ```
 
 ### Library index (`sparkquill.catalog`)
@@ -650,6 +704,9 @@ except SparkQuillError as err:
 | `validate_lab`, `load_lab` | `LabValidationError`, plus the `read_json` errors for `load_lab` |
 | `LabSession.run`, `LabSession.restore` | `LabStateError`, `InvalidArgumentError` (a line that is not a string) |
 | `sparkquill lab` with an unknown id | `DeckLoadError` with `SQ_LAB_NOT_FOUND` |
+| `load_profile` | `StorageError` with `SQ_STORAGE_CORRUPT` (the file is not JSON). `sparkquill play` and `lab` only warn and skip the XP |
+| `save_profile` | `StorageError` |
+| `badge_info` | `InvalidArgumentError` (unknown badge) |
 
 `KeyError` from `Deck.question(id)` and `Question.choice(id)` is the one exception that isn't a `SparkQuillError`: those are plain lookups, like a dict.
 

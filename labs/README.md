@@ -4,6 +4,8 @@ Every Terminal Lab the website publishes lives here, one file per lab, named `<i
 
 Only the SparkQuill lab format is accepted: see [Terminal labs in docs/SCHEMA.md](../docs/SCHEMA.md#terminal-labs). `sparkquill check` and CI refuse anything else, so a broken lab never reaches the site.
 
+Labs run in a system shell (`bash`, `zsh`, `cmd`, `powershell`) or a language console (`python`, `csharp`, `rust`, with `"platform": "any"`). For code answers use `"match": "code"`, or `regex` with a backreference so any variable name works (`\[\s*(\w+)\s+for\s+\1\s+in ...`). Every objective needs an `output`, a `cwd` or an `explanation`.
+
 ```bash
 sparkquill validate labs        # check everything here
 sparkquill lab bash-basics      # try one in your terminal

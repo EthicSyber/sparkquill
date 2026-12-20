@@ -1,0 +1,144 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "csharp-linq-drills",
+  "title": "C#: LINQ drills on login data",
+  "description": "Filter, group, project and search a list of login records with LINQ, against the clock.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "linq",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "intermediate",
+  "timeLimit": 480,
+  "briefing": "LINQ turns collections into queries. Every method takes a lambda: l => l.Ok means \"for each l, is l.Ok true?\".\n\nAlready defined:\n  record Login(string User, string Ip, bool Ok);\n  var logins = new List<Login> {\n    new(\"deploy\", \"203.0.113.77\", false), new(\"deploy\", \"203.0.113.77\", false),\n    new(\"admin\",  \"198.51.100.9\", false), new(\"deploy\", \"203.0.113.77\", false),\n    new(\"deploy\", \"203.0.113.77\", true),  new(\"ada\",    \"10.0.8.15\",    true),\n    new(\"ada\",    \"10.0.8.15\",    true),  new(\"bob\",    \"10.0.8.22\",    true) };\n\nMethods you will need: Count, Where, Select, Distinct, GroupBy, ToDictionary, Any, First, OrderBy.\nAny lambda parameter name works (l, x, login).",
+  "objectives": [
+    {
+      "id": "failed",
+      "task": "Count the failed logins.",
+      "hint": "logins.Count(l => !l.Ok)",
+      "accept": [
+        "logins\\.Count\\(\\s*(\\w+)\\s*=>\\s*!\\s*\\1\\.Ok\\s*\\)",
+        "logins\\.Count\\(\\s*(\\w+)\\s*=>\\s*\\1\\.Ok\\s*==\\s*false\\s*\\)",
+        "logins\\.Where\\(\\s*(\\w+)\\s*=>\\s*!\\s*\\1\\.Ok\\s*\\)\\.Count\\(\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "4"
+    },
+    {
+      "id": "ips",
+      "task": "List the distinct IP addresses of the failed logins.",
+      "hint": "logins.Where(l => !l.Ok).Select(l => l.Ip).Distinct().ToList()",
+      "accept": [
+        "logins\\.Where\\(\\s*(\\w+)\\s*=>\\s*!\\s*\\1\\.Ok\\s*\\)\\.Select\\(\\s*(\\w+)\\s*=>\\s*\\2\\.Ip\\s*\\)\\.Distinct\\(\\)\\.(ToList|ToArray)\\(\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "List<string>(2) { \"203.0.113.77\", \"198.51.100.9\" }"
+    },
+    {
+      "id": "group",
+      "task": "Count logins per user as a dictionary.",
+      "hint": "logins.GroupBy(l => l.User).ToDictionary(g => g.Key, g => g.Count())",
+      "accept": [
+        "logins\\.GroupBy\\(\\s*(\\w+)\\s*=>\\s*\\1\\.User\\s*\\)\\.ToDictionary\\(\\s*(\\w+)\\s*=>\\s*\\2\\.Key\\s*,\\s*(\\w+)\\s*=>\\s*\\3\\.Count\\(\\)\\s*\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "Dictionary<string, int>(4) { { \"deploy\", 4 }, { \"admin\", 1 }, { \"ada\", 2 }, { \"bob\", 1 } }",
+      "explanation": "GroupBy keeps the order in which each key first appears."
+    },
+    {
+      "id": "any",
+      "task": "Check whether anyone logged in as root.",
+      "hint": "logins.Any(l => l.User == \"root\")",
+      "accept": [
+        "logins\\.Any\\(\\s*(\\w+)\\s*=>\\s*\\1\\.User\\s*==\\s*\\\"root\\\"\\s*\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "false"
+    },
+    {
+      "id": "first",
+      "task": "Find the first successful login from 203.0.113.77.",
+      "hint": "logins.First(l => l.Ok && l.Ip == \"203.0.113.77\")",
+      "accept": [
+        "logins\\.(First|FirstOrDefault)\\(\\s*(\\w+)\\s*=>\\s*\\2\\.Ok\\s*&&\\s*\\2\\.Ip\\s*==\\s*\\\"203\\.0\\.113\\.77\\\"\\s*\\)",
+        "logins\\.(First|FirstOrDefault)\\(\\s*(\\w+)\\s*=>\\s*\\2\\.Ip\\s*==\\s*\\\"203\\.0\\.113\\.77\\\"\\s*&&\\s*\\2\\.Ok\\s*\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "Login { User = deploy, Ip = 203.0.113.77, Ok = True }",
+      "explanation": "Records print their properties for free. Four failures then a success from one IP: a password guessed."
+    },
+    {
+      "id": "users",
+      "task": "Join the distinct user names, sorted, into one comma-separated string.",
+      "hint": "string.Join(\",\", logins.Select(l => l.User).Distinct().OrderBy(u => u))",
+      "accept": [
+        "(string|String)\\.Join\\(\\s*\\\",\\s*\\\"\\s*,\\s*logins\\.Select\\(\\s*(\\w+)\\s*=>\\s*\\2\\.User\\s*\\)\\.Distinct\\(\\)\\.OrderBy\\(\\s*(\\w+)\\s*=>\\s*\\3\\s*\\)\\s*\\)",
+        "(string|String)\\.Join\\(\\s*\\\",\\\"\\s*,\\s*logins\\.Select\\(\\s*(\\w+)\\s*=>\\s*\\2\\.User\\s*\\)\\.Distinct\\(\\)\\.OrderBy\\(\\s*(\\w+)\\s*=>\\s*\\3\\s*\\)\\s*\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "\"ada,admin,bob,deploy\""
+    },
+    {
+      "id": "parse",
+      "task": "Safely parse the text \"8080\" into an int variable called port.",
+      "hint": "int.TryParse(\"8080\", out var port)",
+      "accept": [
+        "int.TryParse(\"8080\", out var port)",
+        "int.TryParse(\"8080\", out int port)",
+        "Int32.TryParse(\"8080\", out var port)",
+        "Int32.TryParse(\"8080\", out int port)"
+      ],
+      "match": "code",
+      "output": "true",
+      "explanation": "TryParse returns false instead of throwing on bad input. Type port afterwards to see 8080."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "logins.Count",
+        "logins.Count()"
+      ],
+      "match": "code",
+      "output": "8"
+    },
+    {
+      "accept": [
+        "port"
+      ],
+      "match": "code",
+      "output": "8080"
+    },
+    {
+      "accept": [
+        "int.Parse(\"80a\")"
+      ],
+      "match": "code",
+      "output": "System.FormatException: The input string '80a' was not in a correct format."
+    },
+    {
+      "accept": [
+        "logins[0]"
+      ],
+      "match": "code",
+      "output": "Login { User = deploy, Ip = 203.0.113.77, Ok = False }"
+    },
+    {
+      "accept": [
+        "logins.Length"
+      ],
+      "match": "code",
+      "output": "(1,8): error CS1061: 'List<Login>' does not contain a definition for 'Length'"
+    }
+  ]
+}

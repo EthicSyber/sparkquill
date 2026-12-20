@@ -15,9 +15,12 @@ import { fetchJson } from './decks.js';
 
 export const LAB_SCHEMA = 'sparkquill.lab/1';
 export const LAB_CATALOG_SCHEMA = 'sparkquill.labs/1';
-export const PLATFORMS = Object.freeze(['linux', 'macos', 'windows']);
-export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell']);
-export const PLATFORM_SHELLS = Object.freeze({ linux: ['bash', 'zsh'], macos: ['zsh', 'bash'], windows: ['cmd', 'powershell'] });
+export const PLATFORMS = Object.freeze(['linux', 'macos', 'windows', 'any']);
+export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell', 'python', 'csharp', 'rust']);
+/** Interactive language consoles: Python ">>>", C# ">" (csi / dotnet-script), Rust ">>" (evcxr). */
+export const CODE_SHELLS = Object.freeze(['python', 'csharp', 'rust']);
+/** The shells that make sense on each platform. Code consoles run anywhere, so their platform is "any". */
+export const PLATFORM_SHELLS = Object.freeze({ linux: ['bash', 'zsh'], macos: ['zsh', 'bash'], windows: ['cmd', 'powershell'], any: CODE_SHELLS });
 export const SESSION_VERSION = 1;
 
 export const LAB_LIMITS = Object.freeze({
@@ -52,10 +55,13 @@ export const DEFAULT_USER = 'analyst';
 const BUILTINS = ['help', 'hint', 'tasks', 'history', 'clear', 'cls', 'clear-host', 'exit', 'logout'];
 /** Real commands of each shell (lower case). Mirrors COMMON_COMMANDS in labs.py. */
 export const COMMON_COMMANDS = Object.freeze({
-  bash: Object.freeze(new Set(['awk', 'cat', 'cd', 'chmod', 'chown', 'cp', 'crontab', 'curl', 'cut', 'date', 'df', 'dig', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'grep', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'less', 'ls', 'lsof', 'man', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'ping', 'pkill', 'ps', 'pwd', 'rm', 'sed', 'sort', 'ss', 'stat', 'sudo', 'systemctl', 'tail', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
-  zsh: Object.freeze(new Set(['awk', 'cat', 'cd', 'chmod', 'chown', 'cp', 'crontab', 'csrutil', 'curl', 'cut', 'date', 'defaults', 'df', 'dig', 'dscl', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'grep', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'launchctl', 'less', 'log', 'ls', 'lsof', 'man', 'mdfind', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'osascript', 'ping', 'pkill', 'pmset', 'profiles', 'ps', 'pwd', 'rm', 'scutil', 'sed', 'sort', 'spctl', 'ss', 'stat', 'sudo', 'sw_vers', 'system_profiler', 'systemctl', 'tail', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
-  cmd: Object.freeze(new Set(['arp', 'attrib', 'cd', 'chdir', 'cls', 'copy', 'del', 'dir', 'echo', 'find', 'findstr', 'hostname', 'ipconfig', 'more', 'move', 'net', 'netstat', 'nslookup', 'ping', 'qprocess', 'query', 'quser', 'reg', 'sc', 'schtasks', 'set', 'systeminfo', 'taskkill', 'tasklist', 'tree', 'type', 'ver', 'wevtutil', 'whoami', 'wmic'])),
-  powershell: Object.freeze(new Set(['cat', 'cd', 'clear-host', 'dir', 'echo', 'gci', 'gcm', 'get-acl', 'get-childitem', 'get-ciminstance', 'get-command', 'get-content', 'get-date', 'get-eventlog', 'get-filehash', 'get-help', 'get-item', 'get-localgroupmember', 'get-localuser', 'get-location', 'get-member', 'get-netipaddress', 'get-nettcpconnection', 'get-process', 'get-scheduledtask', 'get-service', 'get-winevent', 'gps', 'gsv', 'ls', 'measure-object', 'ps', 'pwd', 'select-object', 'select-string', 'set-location', 'sort-object', 'stop-process', 'test-netconnection', 'type', 'where-object', 'whoami'])),
+  bash: Object.freeze(new Set(['adduser', 'apt', 'at', 'atq', 'atrm', 'awk', 'cargo', 'cat', 'cd', 'chage', 'chmod', 'chown', 'cp', 'crontab', 'curl', 'cut', 'date', 'deluser', 'df', 'dig', 'dnf', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'gpasswd', 'grep', 'groupadd', 'groups', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'less', 'ls', 'lsof', 'man', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'passwd', 'ping', 'pkill', 'ps', 'pwd', 'python3', 'rm', 'rustc', 'rustup', 'sed', 'sort', 'ss', 'stat', 'sudo', 'systemctl', 'tail', 'tee', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'useradd', 'userdel', 'usermod', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
+  zsh: Object.freeze(new Set(['awk', 'cat', 'cd', 'chmod', 'chown', 'cp', 'crontab', 'csrutil', 'curl', 'cut', 'date', 'defaults', 'df', 'dig', 'dscl', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'grep', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'launchctl', 'less', 'log', 'ls', 'lsof', 'man', 'mdfind', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'open', 'osascript', 'pbcopy', 'pbpaste', 'ping', 'pkill', 'plutil', 'pmset', 'profiles', 'ps', 'pwd', 'rm', 'say', 'scutil', 'sed', 'shortcuts', 'sort', 'spctl', 'ss', 'stat', 'sudo', 'sw_vers', 'system_profiler', 'systemctl', 'tail', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
+  cmd: Object.freeze(new Set(['arp', 'attrib', 'cd', 'chdir', 'cls', 'copy', 'del', 'dir', 'dotnet', 'echo', 'find', 'findstr', 'hostname', 'ipconfig', 'more', 'move', 'net', 'netstat', 'nslookup', 'ping', 'qprocess', 'query', 'quser', 'reg', 'sc', 'schtasks', 'set', 'systeminfo', 'taskkill', 'tasklist', 'tree', 'type', 'ver', 'wevtutil', 'whoami', 'wmic'])),
+  powershell: Object.freeze(new Set(['cat', 'cd', 'clear-host', 'dir', 'disable-scheduledtask', 'dotnet', 'echo', 'enable-scheduledtask', 'export-scheduledtask', 'gci', 'gcm', 'get-acl', 'get-childitem', 'get-ciminstance', 'get-command', 'get-content', 'get-date', 'get-eventlog', 'get-filehash', 'get-help', 'get-item', 'get-localgroupmember', 'get-localuser', 'get-location', 'get-member', 'get-netipaddress', 'get-nettcpconnection', 'get-process', 'get-scheduledtask', 'get-scheduledtaskinfo', 'get-service', 'get-winevent', 'gps', 'gsv', 'ls', 'measure-object', 'new-scheduledtaskaction', 'new-scheduledtasktrigger', 'ps', 'pwd', 'register-scheduledtask', 'schtasks', 'select-object', 'select-string', 'set-location', 'sort-object', 'start-scheduledtask', 'stop-process', 'test-netconnection', 'type', 'unregister-scheduledtask', 'where-object', 'whoami'])),
+  python: Object.freeze(new Set(['abs', 'all', 'any', 'bool', 'chr', 'class', 'def', 'dict', 'dir', 'divmod', 'enumerate', 'filter', 'float', 'for', 'format', 'from', 'help', 'hex', 'if', 'import', 'int', 'isinstance', 'lambda', 'len', 'list', 'map', 'max', 'min', 'open', 'ord', 'print', 'range', 'repr', 'reversed', 'round', 'set', 'sorted', 'str', 'sum', 'tuple', 'type', 'while', 'zip'])),
+  csharp: Object.freeze(new Set(['array', 'bool', 'char', 'class', 'console', 'convert', 'datetime', 'decimal', 'dictionary', 'double', 'enumerable', 'for', 'foreach', 'guid', 'if', 'int', 'list', 'math', 'new', 'record', 'string', 'timespan', 'using', 'var', 'while'])),
+  rust: Object.freeze(new Set(['box', 'enum', 'err', 'fn', 'for', 'format', 'if', 'impl', 'let', 'loop', 'match', 'mut', 'none', 'ok', 'option', 'print', 'println', 'result', 'some', 'string', 'struct', 'use', 'vec', 'while'])),
 });
 
 /* ------------------------------------------------------------- validation */
@@ -255,7 +261,7 @@ export function validateLab(raw, { source = 'lab' } = {}) {
 
 export function homeDir(lab) {
   const user = lab.user || DEFAULT_USER;
-  if (lab.shell === 'cmd' || lab.shell === 'powershell') return `C:\\Users\\${user}`;
+  if (lab.shell === 'cmd' || lab.shell === 'powershell' || lab.platform === 'windows') return `C:\\Users\\${user}`;
   return lab.platform === 'macos' ? `/Users/${user}` : `/home/${user}`;
 }
 
@@ -268,6 +274,7 @@ export function prompt(lab, cwd) {
   const user = lab.user || DEFAULT_USER;
   const host = lab.host || DEFAULT_HOST;
   const home = homeDir(lab);
+  if (CODE_PROMPTS[lab.shell]) return CODE_PROMPTS[lab.shell];
   if (lab.shell === 'cmd') return `${cwd}>`;
   if (lab.shell === 'powershell') return `PS ${cwd}> `;
   const short = cwd === home || cwd.startsWith(`${home}/`) ? `~${cwd.slice(home.length)}` : cwd;
@@ -278,8 +285,21 @@ export function prompt(lab, cwd) {
   return `${user}@${host}:${short}${user === 'root' ? '#' : '$'} `;
 }
 
-/** The shell's own error for an unknown command. */
+/** The prompt of each language console. */
+export const CODE_PROMPTS = Object.freeze({ python: '>>> ', csharp: '> ', rust: '>> ' });
+export const CODE_NO_OUTPUT = '[sim] This lab has no output for that line. Type hint if you are stuck.';
+
+/**
+ * The shell's own error for an unknown command (or, in a language console, an unknown name).
+ * In a console `word` is the name the line starts with, or "" when it starts with something else.
+ */
 export function notFound(shell, word) {
+  if (CODE_SHELLS.includes(shell)) {
+    if (!word) return CODE_NO_OUTPUT;
+    if (shell === 'python') return `Traceback (most recent call last):\n  File "<stdin>", line 1, in <module>\nNameError: name '${word}' is not defined`;
+    if (shell === 'csharp') return `(1,1): error CS0103: The name '${word}' does not exist in the current context`;
+    return `error[E0425]: cannot find value \`${word}\` in this scope`;
+  }
   if (shell === 'zsh') return `zsh: command not found: ${word}`;
   if (shell === 'cmd') return `'${word}' is not recognized as an internal or external command,\noperable program or batch file.`;
   if (shell === 'powershell') {
@@ -294,10 +314,21 @@ export function notFound(shell, word) {
 
 export const NO_OUTPUT = '[sim] This lab has no output for that exact command. Type hint if you are stuck.';
 const FIRST_WORD = /^[^ \t|;&<>]+/;
+/** In a language console the "command" is the name a line starts with: print in print(x). */
+const FIRST_NAME = /^[A-Za-z_][A-Za-z0-9_]*/;
 
-function firstWord(s) {
-  const m = FIRST_WORD.exec(trim(s));
+function wordPattern(shell) {
+  return CODE_SHELLS.includes(shell) ? FIRST_NAME : FIRST_WORD;
+}
+
+function firstWord(s, shell = 'bash') {
+  const m = wordPattern(shell).exec(trim(s));
   return m ? m[0].toLowerCase() : '';
+}
+
+/** True for labs in a language console (Python, C#, Rust) rather than a system shell. */
+export function isCodeLab(lab) {
+  return CODE_SHELLS.includes(lab && lab.shell);
 }
 
 function matches(entry, typed) {
@@ -326,6 +357,7 @@ export class LabSession {
       cwd: startDir(lab),
       done: [],
       hints: 0,
+      misses: 0,
       history: [],
       timed: timed !== false,
       timedOut: false,
@@ -346,6 +378,8 @@ export class LabSession {
     if (!Array.isArray(done) || done.some((d) => !ids.includes(d)) || new Set(done).size !== done.length) fail('the lab has changed');
     if (typeof saved.cwd !== 'string' || !Array.isArray(saved.history)) fail('the saved state is damaged');
     if (!Number.isInteger(saved.hints) || saved.hints < 0) fail('the saved state is damaged');
+    const misses = saved.misses === undefined ? 0 : saved.misses;
+    if (!Number.isInteger(misses) || misses < 0) fail('the saved state is damaged');
     return new LabSession(lab, JSON.parse(JSON.stringify(saved)));
   }
 
@@ -415,10 +449,14 @@ export class LabSession {
         return reply('command', cmd.output || '');
       }
     }
-    const word = firstWord(typed);
+    const shell = this.lab.shell;
+    const code = CODE_SHELLS.includes(shell);
+    const word = firstWord(typed, shell);
     if (BUILTINS.includes(word) && typed.toLowerCase() === word) return this.builtin(word);
-    if (word && (this.knownWords().has(word) || COMMON_COMMANDS[this.lab.shell].has(word))) return reply('partial', NO_OUTPUT);
-    return reply('unknown', notFound(this.lab.shell, word ? FIRST_WORD.exec(typed)[0] : typed));
+    this.state.misses = (this.state.misses || 0) + 1;
+    if (word && (this.knownWords().has(word) || COMMON_COMMANDS[shell].has(word))) return reply('partial', code ? CODE_NO_OUTPUT : NO_OUTPUT);
+    if (code) return reply('unknown', notFound(shell, word ? FIRST_NAME.exec(typed)[0] : ''));
+    return reply('unknown', notFound(shell, word ? FIRST_WORD.exec(typed)[0] : typed));
   }
 
   /** The next objective's hint (counted). */
@@ -444,8 +482,10 @@ export class LabSession {
       done: this.state.done.length,
       total: this.total,
       complete: this.isComplete,
+      timed: this.timeLimit !== null,
       timedOut: this.state.timedOut,
       hints: this.state.hints,
+      misses: this.state.misses || 0,
       commands: this.state.history.length,
       startedAt: this.state.startedAt,
       finishedAt: this.state.finishedAt,
@@ -483,7 +523,7 @@ export class LabSession {
     for (const entry of [...this.lab.objectives, ...(this.lab.commands || [])]) {
       if (entry.match === 'regex') continue;
       for (const a of entry.accept) {
-        const w = firstWord(a);
+        const w = firstWord(a, this.lab.shell);
         if (w) words.add(w);
       }
     }

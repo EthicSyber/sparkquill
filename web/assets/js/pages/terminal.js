@@ -10,7 +10,8 @@ import { h, mount, $, param, richText, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
 import { LabSession, loadLab, loadLabCatalog } from '../core/lab.js';
 import { labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
-import { Keys, recordLabResult } from '../core/storage.js';
+import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
+import { awardPanel, profileCard } from '../ui/profile.js';
 import { MAX_INPUT } from '../core/matching.js';
 import { isSparkQuillError } from '../core/errors.js';
 
@@ -317,8 +318,10 @@ boot(async ({ store }) => {
   function renderResults(reason, seconds) {
     const r = session.results();
     let entry = null;
+    let award = null;
     try {
       entry = recordLabResult(store, r, seconds);
+      if (r.commands) award = awardLab(store, lab, r, seconds);
     } catch (err) {
       toastError(err);
     }
@@ -336,7 +339,8 @@ boot(async ({ store }) => {
         h('p', { class: 'results__eyebrow' }, 'LAB REPORT'),
         h('p', { class: ['results__score', r.complete ? 'is-good' : r.done ? 'is-mid' : 'is-bad'], tabindex: '-1' }, title),
         h('p', { class: 'results__line' }, line),
-        h('p', { class: 'muted' }, `Hints used: ${r.hints} · commands typed: ${r.commands}${entry?.best ? ` · best: ${clock(entry.best)}` : ''}`),
+        h('p', { class: 'muted' }, `Hints used: ${r.hints} · wrong commands: ${r.misses} · commands typed: ${r.commands}${entry?.best ? ` · best: ${clock(entry.best)}` : ''}`),
+        award ? awardPanel(award) : null,
         h(
           'ol',
           { class: 'objectives objectives--report' },
@@ -382,6 +386,6 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
-    mount(stage, labGrid(catalog.labs, results));
+    mount(stage, profileCard(loadProfile(store)), labGrid(catalog.labs, results));
   }
 });

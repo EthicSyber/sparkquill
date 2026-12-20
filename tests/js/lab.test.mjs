@@ -52,6 +52,7 @@ test('the simulated shell answers every line exactly like Python', async () => {
       assert.equal(session.prompt, step.prompt, `${run.lab}: prompt after ${step.input}`);
       assert.deepEqual(session.done, step.done, `${run.lab}: done after ${step.input}`);
       assert.equal(session.state.hints, step.hints, `${run.lab}: hints after ${step.input}`);
+      assert.equal(session.state.misses, step.misses, `${run.lab}: misses after ${step.input}`);
     }
   }
 });
@@ -102,13 +103,13 @@ test('published labs are valid, named by id, listed by platform and finishable',
       if (obj.match === 'regex') continue;
       const reply = session.run(obj.accept[0]);
       assert.deepEqual(reply.completed, [obj.id], `${file}: ${obj.accept[0]}`);
-      assert.ok(reply.output || obj.cwd, `${file}: objective ${obj.id} prints something or moves`);
+      assert.ok(reply.output || obj.cwd || obj.explanation, `${file}: objective ${obj.id} prints, moves or explains`);
     }
     for (const obj of lab.objectives.filter((o) => o.match === 'regex')) {
-      assert.ok(obj.output, `${file}: regex objective ${obj.id} needs its own output`);
+      assert.ok(obj.hint && (obj.output || obj.explanation), `${file}: regex objective ${obj.id} needs a hint and an output or explanation`);
     }
   }
-  assert.deepEqual([...shells].sort(), ['bash', 'cmd', 'powershell', 'zsh']);
+  assert.deepEqual([...shells].sort(), [...SHELLS].sort());
 });
 
 test('the lab catalog is validated', () => {

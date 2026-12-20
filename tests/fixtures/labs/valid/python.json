@@ -1,0 +1,39 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-python",
+  "title": "Python fixture",
+  "platform": "any",
+  "shell": "python",
+  "difficulty": "intermediate",
+  "timeLimit": 120,
+  "briefing": "Use the REPL.",
+  "objectives": [
+    {
+      "id": "len",
+      "task": "Length of name.",
+      "accept": [
+        "len(name)"
+      ],
+      "match": "code",
+      "output": "4"
+    },
+    {
+      "id": "upper",
+      "task": "Upper case.",
+      "accept": [
+        "name.upper()"
+      ],
+      "match": "code",
+      "output": "'ADA!'"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "name"
+      ],
+      "match": "code",
+      "output": "'ada!'"
+    }
+  ]
+}

@@ -219,6 +219,25 @@ LAB_PS = {"schema": "sparkquill.lab/1", "id": "fixture-ps", "title": "PowerShell
                           "caseSensitive": False}]}
 
 
+LAB_PY = {"schema": "sparkquill.lab/1", "id": "fixture-python", "title": "Python fixture", "platform": "any",
+          "shell": "python", "difficulty": "intermediate", "timeLimit": 120, "briefing": "Use the REPL.",
+          "objectives": [{"id": "len", "task": "Length of name.", "accept": ["len(name)"], "match": "code",
+                          "output": "4"},
+                         {"id": "upper", "task": "Upper case.", "accept": ["name.upper()"], "match": "code",
+                          "output": "'ADA!'"}],
+          "commands": [{"accept": ["name"], "match": "code", "output": "'ada!'"}]}
+
+LAB_CS = {"schema": "sparkquill.lab/1", "id": "fixture-csharp", "title": "C# fixture", "platform": "any",
+          "shell": "csharp", "briefing": "Use csi.",
+          "objectives": [{"id": "sum", "task": "Sum the array.", "accept": ["nums.Sum()"], "match": "code",
+                          "output": "10"}]}
+
+LAB_RS = {"schema": "sparkquill.lab/1", "id": "fixture-rust", "title": "Rust fixture", "platform": "any",
+          "shell": "rust", "briefing": "Use evcxr.",
+          "objectives": [{"id": "vec", "task": "Make a vector.", "accept": ["let v = vec![1, 2, 3];"],
+                          "match": "code"}]}
+
+
 def lab0(d):
     return d["objectives"][0]
 
@@ -235,6 +254,8 @@ def invalid_lab_cases():
         "missing-everything": case(lambda d: {"schema": "sparkquill.lab/1"}),
         "bad-platform-shell": case(lambda d: d.update(platform="bsd", shell="fish")),
         "shell-wrong-platform": case(lambda d: d.update(platform="windows", shell="bash")),
+        "code-shell-on-linux": case(lambda d: d.update(platform="linux", shell="python")),
+        "system-shell-on-any": case(lambda d: d.update(platform="any", shell="powershell")),
         "bad-host-user-cwd": case(lambda d: d.update(host="-bad host", user="no spaces", cwd="/" * 201)),
         "bad-time-limit": case(lambda d: d.update(timeLimit=29)),
         "bad-time-limit-type": case(lambda d: d.update(timeLimit="60")),
@@ -253,7 +274,8 @@ def invalid_lab_cases():
 
 
 def valid_lab_cases():
-    return {"minimal": LAB_BASE, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS}
+    return {"minimal": LAB_BASE, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
+            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS}
 
 
 #: Lines typed into each fixture lab. lab-sim.json records Python's replies, prompts and progress.
@@ -265,7 +287,65 @@ SIM_SCRIPTS = {
     "zsh": ["sw_vers", "cd /", "nmap", "ls ~/Library/LaunchAgents", "Clear-Host"],
     "cmd": ["dir", "cd C:\\Windows", "TASKLIST", "cls", "exit"],
     "powershell": ["Get-ChildItem", "gps", "get-service|where-object {$_.status -eq 'running'}", "Exit"],
+    "python": ["name", "len( name )", "print(name)", "spam(1)", "'x' * 3", "_private", "help", "name.upper()"],
+    "csharp": ["Console.WriteLine(1)", "nums.Sum()", "Nums.Sum()", "@x", "tasks"],
+    "rust": ["println!(\"hi\")", "foo", "let v=vec![1,2,3];", "exit"],
 }
+
+#: Profile events replayed by both suites: ("lab", lab name, results, seconds, today) or ("quiz", correct, total, today).
+GAMIFY_LABS = {
+    "py": {"id": "g-py", "shell": "python", "platform": "any", "difficulty": "intermediate", "timeLimit": 120},
+    "cs": {"id": "g-cs", "shell": "csharp", "platform": "any"},
+    "rs": {"id": "g-rs", "shell": "rust", "platform": "any", "difficulty": "expert"},
+    "bash": {"id": "g-bash", "shell": "bash", "platform": "linux", "difficulty": "advanced", "timeLimit": 600},
+    "mac": {"id": "g-mac", "shell": "zsh", "platform": "macos"},
+    "win": {"id": "g-win", "shell": "powershell", "platform": "windows", "difficulty": "entry", "timeLimit": 60},
+}
+
+
+def _res(done, total, *, hints=0, misses=0, timed=True, timed_out=False):
+    return {"done": done, "total": total, "complete": done == total and not timed_out, "hints": hints,
+            "misses": misses, "timed": timed, "timedOut": timed_out}
+
+
+GAMIFY_EVENTS = [
+    ("lab", "py", _res(3, 7, timed_out=True), 120, "2026-12-18"),
+    ("lab", "py", _res(7, 7, hints=1, misses=2), 70, "2026-12-19"),
+    ("lab", "py", _res(7, 7), 30, "2026-12-20"),
+    ("quiz", 10, 10, "2026-12-20"),
+    ("quiz", 3, 4, "2026-12-22"),
+    ("lab", "cs", _res(5, 5, misses=1), 400, "2026-12-23"),
+    ("lab", "rs", _res(6, 6, hints=2), None, "2026-12-24"),
+    ("lab", "bash", _res(7, 7, timed=False), 100, "2026-12-25"),
+    ("lab", "mac", _res(2, 5), 90, "2026-12-26"),
+    ("lab", "mac", _res(5, 5), 90, "2026-12-27"),
+    ("lab", "win", _res(4, 4), 29, "2026-12-28"),
+    ("quiz", 0, 0, "2026-12-29"),
+    ("quiz", 5, 5, "not-a-day"),
+]
+GAMIFY_PROFILES = [
+    None, "junk", {"version": 2, "xp": 50},
+    {"version": 1, "xp": -4, "cleared": ["a", "a", 3, ""], "shells": "bash", "quizzes": 2.5,
+     "streak": {"days": 2, "best": 1, "last": "2026-02-30"}, "badges": ["flawless", "made-up", "first-root"]},
+    {"version": 1, "xp": 6100, "streak": {"days": 9, "best": 9, "last": "2026-W51-1"}},
+]
+
+
+def gamify_fixture() -> dict:
+    from sparkquill.gamify import new_profile, normalise_profile, rank, record_lab, record_quiz
+    profile = new_profile()
+    steps = []
+    for ev in GAMIFY_EVENTS:
+        if ev[0] == "lab":
+            _, name, results, seconds, today = ev
+            profile, award = record_lab(profile, GAMIFY_LABS[name], results, seconds, today)
+        else:
+            _, correct, total, today = ev
+            profile, award = record_quiz(profile, correct, total, today)
+        steps.append({"event": list(ev), "award": award, "profile": profile})
+    return {"labs": GAMIFY_LABS, "steps": steps,
+            "normalise": [{"raw": raw, "profile": normalise_profile(raw)} for raw in GAMIFY_PROFILES],
+            "ranks": [{"xp": xp, "rank": rank(xp)} for xp in (0, 99, 100, 299, 650, 1500, 5999, 6000, 99999)]}
 
 
 def lab_sim() -> list[dict]:
@@ -279,7 +359,7 @@ def lab_sim() -> list[dict]:
         for line in lines:
             reply = session.run(line)
             steps.append({"input": line, "reply": reply.to_dict(), "prompt": session.prompt, "done": session.done,
-                          "hints": session.state["hints"]})
+                          "hints": session.state["hints"], "misses": session.state["misses"]})
         out.append({"lab": f"valid/{name}", "steps": steps})
     return out
 
@@ -323,6 +403,7 @@ def render() -> dict[Path, str]:
     files[ROOT / "labs" / "expected.json"] = dump(lab_expected)
     files[ROOT / "labs" / "sim.json"] = dump({"commonCommands": {k: sorted(v) for k, v in COMMON_COMMANDS.items()},
                                               "runs": lab_sim()})
+    files[ROOT / "gamify.json"] = dump(gamify_fixture())
     return files
 
 

@@ -155,8 +155,8 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 | `schema` | yes | Exactly `"sparkquill.lab/1"` |
 | `id` | yes | Same slug rules as a deck id; must match the file name |
 | `title`, `description`, `tags` | `title` only | Same limits as on a deck |
-| `platform` | yes | `linux`, `macos` or `windows` |
-| `shell` | yes | `bash` or `zsh` on Linux and macOS; `cmd` or `powershell` on Windows |
+| `platform` | yes | `linux`, `macos`, `windows`, or `any` for a language console |
+| `shell` | yes | `bash` or `zsh` on Linux and macOS; `cmd` or `powershell` on Windows; `python`, `csharp` or `rust` (language consoles) with platform `any` |
 | `difficulty` | no | Same values as on a question |
 | `host`, `user` | no | Shown in the prompt. Default `sparkbox` and `analyst`; `root` gets a `#` prompt |
 | `cwd` | no | Starting folder shown in the prompt |
@@ -177,7 +177,7 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 | `cwd` | see rule | Changes the current folder (for `cd`-style commands) |
 | `explanation` | no | Shown when the objective completes |
 
-A command needs `output` or `cwd`. Commands the lab does not know get the shell's real "not found" message, or "(no output in this simulation)" for well-known commands. `help`, `hint`, `tasks`, `history`, `clear` (`cls`, `Clear-Host`) and `exit` are built in. The simulator lives in `src/sparkquill/labs.py` and `web/assets/js/core/lab.js`; `tests/fixtures/labs/` keeps them in step.
+A command needs `output` or `cwd`. In a language console (prompts `>>>`, `>` and `>>`), the "command" is the name a line starts with, so `print(x)` counts as `print`; use `match: "code"` or `regex` for code answers. Lines the lab does not know get the language's error for an unknown name (`NameError`, `CS0103`, `E0425`). Commands the lab does not know get the shell's real "not found" message, or "(no output in this simulation)" for well-known commands. `help`, `hint`, `tasks`, `history`, `clear` (`cls`, `Clear-Host`) and `exit` are built in. The simulator lives in `src/sparkquill/labs.py` and `web/assets/js/core/lab.js`; `tests/fixtures/labs/` keeps them in step.
 
 ## Catalog (`decks/index.json` in the built site)
 

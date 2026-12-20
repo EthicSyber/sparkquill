@@ -1,0 +1,190 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-pipes-and-text",
+  "title": "Linux: pipes, grep and friends",
+  "description": "Answer questions about a busy web server's logs by chaining small tools with pipes and redirects.",
+  "tags": [
+    "linux",
+    "bash",
+    "text",
+    "pipes"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "web01",
+  "cwd": "/var/log/nginx",
+  "timeLimit": 540,
+  "briefing": "The Unix idea: small tools that each do one thing, joined with a pipe (|) so one tool's output is the next tool's input.\n\n  wc -l FILE                    count lines\n  head -n 5 FILE / tail -n 5    first or last lines\n  grep PATTERN FILE             lines that match (-c counts, -i ignores case, -v inverts)\n  awk '{print $1}'              print a column (fields split on spaces)\n  cut -d' ' -f1                 the same with cut\n  sort | uniq -c | sort -rn     count duplicates, biggest first\n  find PATH -type f -size +100M files over 100 MB\n  du -sh *                      size of each item here\n  cmd > file                    save output to a file (>> appends)\n  tail -f FILE                  follow a file as it grows\n\nYou are in /var/log/nginx on web01. access.log uses the standard format: client IP is the first field, the status code is the ninth.",
+  "objectives": [
+    {
+      "id": "count",
+      "task": "Count the lines in access.log.",
+      "hint": "wc -l access.log",
+      "accept": [
+        "wc -l access.log",
+        "cat access.log | wc -l",
+        "wc -l < access.log"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "48213 access.log"
+    },
+    {
+      "id": "head",
+      "task": "Look at the first 3 lines of access.log.",
+      "hint": "head -n 3 access.log",
+      "accept": [
+        "head -n 3 access.log",
+        "head -3 access.log",
+        "head -n3 access.log"
+      ],
+      "output": "203.0.113.77 - - [20/Dec/2026:03:10:58 +0000] \"GET /wp-login.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n10.0.8.15 - - [20/Dec/2026:03:11:02 +0000] \"GET / HTTP/1.1\" 200 5120 \"-\" \"curl/8.5.0\"\n198.51.100.9 - - [20/Dec/2026:03:11:04 +0000] \"GET /.env HTTP/1.1\" 404 162 \"-\" \"python-requests/2.32.3\""
+    },
+    {
+      "id": "404s",
+      "task": "Count how many lines have status 404.",
+      "hint": "grep -c ' 404 ' access.log",
+      "accept": [
+        "grep -c ' 404 ' access.log",
+        "grep -c \" 404 \" access.log",
+        "grep ' 404 ' access.log | wc -l",
+        "grep \" 404 \" access.log | wc -l",
+        "awk '$9 == 404' access.log | wc -l",
+        "awk '$9==404' access.log | wc -l"
+      ],
+      "match": "code",
+      "output": "1290",
+      "explanation": "The spaces around 404 stop it matching 404 inside a byte count or a URL. awk '$9 == 404' checks the status column exactly."
+    },
+    {
+      "id": "topips",
+      "task": "Show the 5 client IPs with the most requests, biggest first.",
+      "hint": "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5",
+      "accept": [
+        "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5",
+        "awk '{ print $1 }' access.log | sort | uniq -c | sort -rn | head -5",
+        "awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -5",
+        "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -n 5",
+        "cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -5",
+        "cut -d ' ' -f1 access.log | sort | uniq -c | sort -rn | head -5",
+        "cut -d' ' -f1 access.log | sort | uniq -c | sort -nr | head -5",
+        "cut -d ' ' -f 1 access.log | sort | uniq -c | sort -rn | head -5"
+      ],
+      "match": "code",
+      "output": "  21877 203.0.113.77\n   9120 10.0.8.15\n   4411 198.51.100.9\n   2034 10.0.8.22\n    988 198.51.100.140",
+      "explanation": "uniq only collapses neighbouring duplicates, so sort first. 203.0.113.77 sent almost half the traffic."
+    },
+    {
+      "id": "save",
+      "task": "Save every line from 203.0.113.77 into a file called suspect.log.",
+      "hint": "grep 203.0.113.77 access.log > suspect.log",
+      "accept": [
+        "grep 203.0.113.77 access.log > suspect.log",
+        "grep '203.0.113.77' access.log > suspect.log",
+        "grep \"203.0.113.77\" access.log > suspect.log",
+        "grep -F 203.0.113.77 access.log > suspect.log",
+        "grep '^203.0.113.77 ' access.log > suspect.log"
+      ],
+      "match": "code",
+      "explanation": "> creates or overwrites the file and prints nothing. Use >> to append. (In grep the dots match any character; -F treats the pattern as plain text.)"
+    },
+    {
+      "id": "big",
+      "task": "Find files under /var bigger than 100 MB.",
+      "hint": "find /var -type f -size +100M",
+      "accept": [
+        "find /var -type f -size +100M",
+        "sudo find /var -type f -size +100M",
+        "find /var -size +100M -type f",
+        "find /var -type f -size +100M 2>/dev/null",
+        "sudo find /var -size +100M -type f"
+      ],
+      "match": "code",
+      "output": "/var/log/nginx/access.log.1\n/var/lib/mysql/ibdata1\n/var/cache/app/thumbs.db"
+    },
+    {
+      "id": "du",
+      "task": "Show the size of each item in this folder in human units.",
+      "hint": "du -sh *",
+      "accept": [
+        "du -sh *",
+        "du -sh ./*",
+        "du -h --max-depth=1",
+        "du -h -d 1",
+        "sudo du -sh *"
+      ],
+      "match": "code",
+      "output": "11M\taccess.log\n412M\taccess.log.1\n3.1M\taccess.log.2.gz\n96K\terror.log\n2.0M\terror.log.1",
+      "explanation": "access.log.1 has not been compressed: check the logrotate config for nginx."
+    },
+    {
+      "id": "follow",
+      "task": "Follow error.log live as new lines arrive.",
+      "hint": "tail -f error.log",
+      "accept": [
+        "tail -f error.log",
+        "tail -F error.log",
+        "tail -n 20 -f error.log",
+        "less +F error.log"
+      ],
+      "match": "code",
+      "output": "2026/12/20 14:02:11 [error] 1880#1880: *88123 open() \"/usr/share/nginx/html/.env\" failed (2: No such file or directory), client: 198.51.100.9\n2026/12/20 14:02:13 [error] 1880#1880: *88131 limiting requests, excess: 20.410 by zone \"login\", client: 203.0.113.77\n[sim] (following... press Ctrl+C to stop on a real system)",
+      "explanation": "-F also keeps following when the file is rotated. Rate limiting on the login zone is already firing for 203.0.113.77."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ls"
+      ],
+      "output": "access.log  access.log.1  access.log.2.gz  error.log  error.log.1"
+    },
+    {
+      "accept": [
+        "ls -l",
+        "ls -la",
+        "ls -lh",
+        "ls -lah",
+        "ls -alh"
+      ],
+      "output": "total 428M\n-rw-r----- 1 www-data adm  11M Dec 20 14:02 access.log\n-rw-r----- 1 www-data adm 412M Dec 19 23:59 access.log.1\n-rw-r----- 1 www-data adm 3.1M Dec 18 23:59 access.log.2.gz\n-rw-r----- 1 www-data adm  96K Dec 20 14:02 error.log\n-rw-r----- 1 www-data adm 2.0M Dec 19 23:59 error.log.1"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/var/log/nginx"
+    },
+    {
+      "accept": [
+        "cat suspect.log | wc -l",
+        "wc -l suspect.log"
+      ],
+      "output": "21877 suspect.log"
+    },
+    {
+      "accept": [
+        "tail -n 3 access.log",
+        "tail -3 access.log"
+      ],
+      "output": "203.0.113.77 - - [20/Dec/2026:14:02:13 +0000] \"POST /login HTTP/1.1\" 429 169 \"-\" \"python-requests/2.32.3\"\n10.0.8.15 - - [20/Dec/2026:14:02:14 +0000] \"GET /health HTTP/1.1\" 200 2 \"-\" \"kube-probe/1.31\"\n203.0.113.77 - - [20/Dec/2026:14:02:14 +0000] \"POST /login HTTP/1.1\" 429 169 \"-\" \"python-requests/2.32.3\""
+    },
+    {
+      "accept": [
+        "zcat access.log.2.gz | head -n 1",
+        "zcat access.log.2.gz | head -1"
+      ],
+      "output": "10.0.8.15 - - [18/Dec/2026:00:00:01 +0000] \"GET /health HTTP/1.1\" 200 2 \"-\" \"kube-probe/1.31\""
+    },
+    {
+      "accept": [
+        "awk '{print $9}' access.log | sort | uniq -c | sort -rn",
+        "awk '{print $9}' access.log | sort | uniq -c | sort -rn | head"
+      ],
+      "match": "code",
+      "output": "  39102 200\n   4980 429\n   1290 404\n   1802 301\n   1039 500"
+    }
+  ]
+}

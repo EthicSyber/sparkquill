@@ -130,3 +130,16 @@ test('lab results keep attempts, completions and the best time', async () => {
   store.set(Keys.labResults, 'junk');
   assert.equal(recordLabResult(store, base, 10).attempts, 1);
 });
+
+test('XP awards are saved in the profile and survive junk', async () => {
+  const { awardLab, awardQuiz, loadProfile } = await import('../../web/assets/js/core/storage.js');
+  const store = createStore({ backend: new FakeStorage() });
+  const lab = { id: 'bash-basics', shell: 'bash', platform: 'linux', difficulty: 'entry' };
+  const award = awardLab(store, lab, { done: 7, total: 7, complete: true, hints: 1, misses: 0 }, 60, '2026-12-20');
+  assert.equal(award.xp, 70 + 35 + 15);
+  assert.equal(awardQuiz(store, 3, 4, '2026-12-21').streak, 2);
+  const profile = loadProfile(store);
+  assert.deepEqual([profile.xp, profile.cleared, profile.quizzes], [126, ['bash-basics'], 1]);
+  store.set(Keys.profile, 'junk');
+  assert.equal(loadProfile(store).xp, 0);
+});

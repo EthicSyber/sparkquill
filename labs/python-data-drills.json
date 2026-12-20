@@ -1,0 +1,184 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "python-data-drills",
+  "title": "Python: log and data drills",
+  "description": "Count, sort, split and filter real-looking data at the Python prompt against the clock.",
+  "tags": [
+    "python",
+    "repl",
+    "data",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "python",
+  "difficulty": "intermediate",
+  "timeLimit": 480,
+  "briefing": "Speed drill: these are the one-liners you reach for when you have a pile of data and a Python prompt.\n\nAlready defined:\n  logins = ['ada', 'bob', 'ada', 'eve', 'ada', 'bob']\n  scores = {'ada': 91, 'bob': 78, 'eve': 85}\n  line   = '2026-12-20 03:14:09 FAIL ssh 203.0.113.77'\n\nTools:\n- collections.Counter counts things; .most_common(n) gives the top n.\n- sorted(iterable, key=..., reverse=True) sorts by anything.\n- str.split() splits on runs of whitespace.\n- set() removes duplicates.\n- {k: v for k, v in d.items() if test} filters a dict.\n\nThe clock starts when you open the terminal.",
+  "objectives": [
+    {
+      "id": "import",
+      "task": "Import Counter from the collections module.",
+      "hint": "from collections import Counter",
+      "accept": [
+        "from collections import Counter"
+      ],
+      "match": "code",
+      "explanation": "Counter is a dict subclass that counts hashable things."
+    },
+    {
+      "id": "top",
+      "task": "Find the name that logged in most often, with its count.",
+      "hint": "Counter(logins).most_common(1)",
+      "accept": [
+        "Counter(logins).most_common(1)"
+      ],
+      "match": "code",
+      "output": "[('ada', 3)]",
+      "explanation": "most_common() returns (item, count) pairs, highest first."
+    },
+    {
+      "id": "unique",
+      "task": "List the unique names, sorted.",
+      "hint": "sorted(set(logins))",
+      "accept": [
+        "sorted(set(logins))"
+      ],
+      "match": "code",
+      "output": "['ada', 'bob', 'eve']"
+    },
+    {
+      "id": "rank",
+      "task": "Sort the names in scores by score, highest first.",
+      "hint": "sorted(scores, key=scores.get, reverse=True)",
+      "accept": [
+        "sorted\\(\\s*scores\\s*,\\s*key\\s*=\\s*scores\\.get\\s*,\\s*reverse\\s*=\\s*True\\s*\\)",
+        "sorted\\(\\s*scores\\s*,\\s*reverse\\s*=\\s*True\\s*,\\s*key\\s*=\\s*scores\\.get\\s*\\)",
+        "sorted\\(\\s*scores\\s*,\\s*key\\s*=\\s*lambda\\s+(\\w+)\\s*:\\s*scores\\[\\s*\\1\\s*\\]\\s*,\\s*reverse\\s*=\\s*True\\s*\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "['ada', 'eve', 'bob']",
+      "explanation": "Sorting a dict sorts its keys. key=scores.get looks up each key's value to sort by."
+    },
+    {
+      "id": "avg",
+      "task": "Work out the average score.",
+      "hint": "sum(scores.values()) / len(scores)",
+      "accept": [
+        "sum(scores.values()) / len(scores)",
+        "sum(scores.values())/len(scores.values())"
+      ],
+      "match": "code",
+      "output": "84.66666666666667"
+    },
+    {
+      "id": "split",
+      "task": "Split the log line into fields.",
+      "hint": "line.split()",
+      "accept": [
+        "line.split()",
+        "line.split(' ')"
+      ],
+      "match": "code",
+      "output": "['2026-12-20', '03:14:09', 'FAIL', 'ssh', '203.0.113.77']"
+    },
+    {
+      "id": "ip",
+      "task": "Pull out just the IP address (the last field).",
+      "hint": "line.split()[-1]",
+      "accept": [
+        "line.split()[-1]",
+        "line.split()[4]",
+        "line.split(' ')[-1]"
+      ],
+      "match": "code",
+      "output": "'203.0.113.77'"
+    },
+    {
+      "id": "filter",
+      "task": "Keep only the people who scored 80 or more, as a dict.",
+      "hint": "{k: v for k, v in scores.items() if v >= 80}",
+      "accept": [
+        "\\{\\s*(\\w+)\\s*:\\s*(\\w+)\\s+for\\s+\\1\\s*,\\s*\\2\\s+in\\s+scores\\.items\\(\\)\\s+if\\s+\\2\\s*>=\\s*80\\s*\\}",
+        "\\{\\s*(\\w+)\\s*:\\s*(\\w+)\\s+for\\s+\\1\\s*,\\s*\\2\\s+in\\s+scores\\.items\\(\\)\\s+if\\s+\\2\\s*>\\s*79\\s*\\}"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "{'ada': 91, 'eve': 85}"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "logins"
+      ],
+      "match": "code",
+      "output": "['ada', 'bob', 'ada', 'eve', 'ada', 'bob']"
+    },
+    {
+      "accept": [
+        "scores"
+      ],
+      "match": "code",
+      "output": "{'ada': 91, 'bob': 78, 'eve': 85}"
+    },
+    {
+      "accept": [
+        "line"
+      ],
+      "match": "code",
+      "output": "'2026-12-20 03:14:09 FAIL ssh 203.0.113.77'"
+    },
+    {
+      "accept": [
+        "Counter(logins)"
+      ],
+      "match": "code",
+      "output": "Counter({'ada': 3, 'bob': 2, 'eve': 1})"
+    },
+    {
+      "accept": [
+        "set(logins)"
+      ],
+      "match": "code",
+      "output": "{'bob', 'eve', 'ada'}"
+    },
+    {
+      "accept": [
+        "logins.count('ada')",
+        "logins.count(\"ada\")"
+      ],
+      "match": "code",
+      "output": "3"
+    },
+    {
+      "accept": [
+        "sorted(scores)"
+      ],
+      "match": "code",
+      "output": "['ada', 'bob', 'eve']"
+    },
+    {
+      "accept": [
+        "scores.values()"
+      ],
+      "match": "code",
+      "output": "dict_values([91, 78, 85])"
+    },
+    {
+      "accept": [
+        "max(scores, key=scores.get)"
+      ],
+      "match": "code",
+      "output": "'ada'"
+    },
+    {
+      "accept": [
+        "scores.items()"
+      ],
+      "match": "code",
+      "output": "dict_items([('ada', 91), ('bob', 78), ('eve', 85)])"
+    }
+  ]
+}

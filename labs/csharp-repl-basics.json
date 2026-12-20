@@ -1,0 +1,181 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "csharp-repl-basics",
+  "title": "C# interactive: first steps",
+  "description": "Try C# one line at a time in the C# interactive console: arrays, strings, LINQ and Console. No clock.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "repl",
+    "basics",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "entry",
+  "briefing": "C# has an interactive console too. `csi` ships with Visual Studio and the .NET SDK tools; `dotnet tool install -g dotnet-script` then `dotnet script` gives the same thing on macOS and Linux. The prompt is >.\n\nLike the Python REPL, an expression with no semicolon prints its value. A statement ends with ; and prints nothing.\n\nAlready defined:\n  var host  = \"web01\";\n  var ports = new[] { 22, 80, 443, 8080 };\n\nThings to know:\n- Arrays have .Length; lists have .Count.\n- $\"{host}:{ports[2]}\" is string interpolation.\n- LINQ (using System.Linq, loaded already) adds .Where, .Select, .Max, .Sum and friends.\n- Lambdas look like p => p > 100.",
+  "objectives": [
+    {
+      "id": "length",
+      "task": "Show how many ports there are.",
+      "hint": "ports.Length",
+      "accept": [
+        "ports.Length"
+      ],
+      "match": "code",
+      "output": "4",
+      "explanation": "Arrays use Length; List<T> uses Count. Mixing them up is the classic C# typo."
+    },
+    {
+      "id": "interp",
+      "task": "Build \"web01:443\" with string interpolation from host and ports[2].",
+      "hint": "$\"{host}:{ports[2]}\"",
+      "accept": [
+        "$\"{host}:{ports[2]}\""
+      ],
+      "match": "code",
+      "output": "\"web01:443\""
+    },
+    {
+      "id": "print",
+      "task": "Print Hello from web01 with Console.WriteLine and interpolation.",
+      "hint": "Console.WriteLine($\"Hello from {host}\");",
+      "accept": [
+        "Console.WriteLine($\"Hello from {host}\");",
+        "Console.WriteLine($\"Hello from {host}\")",
+        "Console.WriteLine(\"Hello from \" + host);",
+        "Console.WriteLine(\"Hello from \" + host)"
+      ],
+      "match": "code",
+      "output": "Hello from web01"
+    },
+    {
+      "id": "max",
+      "task": "Find the highest port with LINQ.",
+      "hint": "ports.Max()",
+      "accept": [
+        "ports.Max()"
+      ],
+      "match": "code",
+      "output": "8080"
+    },
+    {
+      "id": "join",
+      "task": "Join the ports into one string separated by \", \".",
+      "hint": "string.Join(\", \", ports)",
+      "accept": [
+        "string.Join(\", \", ports)",
+        "String.Join(\", \", ports)"
+      ],
+      "match": "code",
+      "output": "\"22, 80, 443, 8080\""
+    },
+    {
+      "id": "upper",
+      "task": "Show host in upper case.",
+      "hint": "host.ToUpper()",
+      "accept": [
+        "host.ToUpper()",
+        "host.ToUpperInvariant()"
+      ],
+      "match": "code",
+      "output": "\"WEB01\""
+    },
+    {
+      "id": "where",
+      "task": "Get the ports above 100 as an array with Where and ToArray.",
+      "hint": "ports.Where(p => p > 100).ToArray()",
+      "accept": [
+        "ports\\.Where\\(\\s*(\\w+)\\s*=>\\s*\\1\\s*>\\s*100\\s*\\)\\.ToArray\\(\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "int[2] { 443, 8080 }",
+      "explanation": "Where is lazy; ToArray() or ToList() runs it and stores the result."
+    },
+    {
+      "id": "round",
+      "task": "Round 2.5 with Math.Round and see what you get.",
+      "hint": "Math.Round(2.5)",
+      "accept": [
+        "Math.Round(2.5)"
+      ],
+      "match": "code",
+      "output": "2",
+      "explanation": "C# rounds half to even by default (banker's rounding): 2.5 → 2, 3.5 → 4. Use MidpointRounding.AwayFromZero for school rounding."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "host"
+      ],
+      "match": "code",
+      "output": "\"web01\""
+    },
+    {
+      "accept": [
+        "ports"
+      ],
+      "match": "code",
+      "output": "int[4] { 22, 80, 443, 8080 }"
+    },
+    {
+      "accept": [
+        "ports.Count"
+      ],
+      "match": "code",
+      "output": "(1,7): error CS0428: Cannot convert method group 'Count' to non-delegate type 'object'. Did you intend to invoke the method?"
+    },
+    {
+      "accept": [
+        "ports.Sum()"
+      ],
+      "match": "code",
+      "output": "8625"
+    },
+    {
+      "accept": [
+        "ports[4]"
+      ],
+      "match": "code",
+      "output": "System.IndexOutOfRangeException: Index was outside the bounds of the array."
+    },
+    {
+      "accept": [
+        "host.Length"
+      ],
+      "match": "code",
+      "output": "5"
+    },
+    {
+      "accept": [
+        "Math.Round(2.5, MidpointRounding.AwayFromZero)"
+      ],
+      "match": "code",
+      "output": "3"
+    },
+    {
+      "accept": [
+        "Math.Round(3.5)"
+      ],
+      "match": "code",
+      "output": "4"
+    },
+    {
+      "accept": [
+        "DateTime.Now.Year"
+      ],
+      "match": "code",
+      "output": "2026"
+    },
+    {
+      "accept": [
+        "ports.GetType()"
+      ],
+      "match": "code",
+      "output": "[System.Int32[]]"
+    }
+  ]
+}

@@ -6,7 +6,8 @@ import { loadDeck } from '../core/decks.js';
 import { QuizSession, deckCategories, deckDifficulties } from '../core/engine.js';
 import { answerIds } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
-import { Keys, recordResult } from '../core/storage.js';
+import { Keys, awardQuiz, recordResult } from '../core/storage.js';
+import { awardPanel } from '../ui/profile.js';
 import { isSparkQuillError } from '../core/errors.js';
 
 const KEYS = '12345678';
@@ -616,8 +617,10 @@ boot(async ({ store }) => {
     setKeys(null);
     stopTimer();
     const r = session.results();
+    let award = null;
     try {
       recordResult(store, { ...r, deckId: deckId });
+      award = awardQuiz(store, r.score, r.total);
     } catch (err) {
       toastError(err);
     }
@@ -655,6 +658,7 @@ boot(async ({ store }) => {
         h('p', { class: ['results__score', r.percent >= 75 ? 'is-good' : r.percent >= 50 ? 'is-mid' : 'is-bad'] }, `${r.percent}%`),
         h('p', { class: 'results__line' }, `${r.score} of ${r.total} correct. ${verdict}`),
         r.timedOut ? h('p', { class: 'results__line results__timeouts' }, `${r.timedOut} ran out of time. Turn timers off in the run settings to practise without the clock.`) : null,
+        award ? awardPanel(award) : null,
         h(
           'div',
           { class: 'actions' },

@@ -7,6 +7,7 @@
  * - Quota errors become StorageError(SQ_STORAGE_QUOTA).
  */
 import { StorageError, ErrorCode } from './errors.js';
+import { localDay, normaliseProfile, recordLab, recordQuiz } from './gamify.js';
 
 export const NAMESPACE = 'sparkquill:v1:';
 
@@ -18,6 +19,7 @@ export const Keys = Object.freeze({
   builderDraft: 'builder-draft',
   lab: (labId) => `lab:${labId}`,
   labResults: 'lab-results',
+  profile: 'profile',
 });
 
 export const HISTORY_LIMIT = 100;
@@ -172,4 +174,23 @@ export function recordLabResult(store, results, seconds) {
   map[results.labId] = entry;
   store.set(Keys.labResults, map);
   return entry;
+}
+
+/** The saved XP profile (cleaned; an empty one if there is none). */
+export function loadProfile(store) {
+  return normaliseProfile(store.get(Keys.profile, null));
+}
+
+/** Add a lab run to the saved profile. Returns the award (XP, parts, new badges, rank, streak). */
+export function awardLab(store, lab, results, seconds, today = localDay()) {
+  const [profile, award] = recordLab(loadProfile(store), lab, results, seconds, today);
+  store.set(Keys.profile, profile);
+  return award;
+}
+
+/** Add a finished quiz to the saved profile. Returns the award. */
+export function awardQuiz(store, correct, total, today = localDay()) {
+  const [profile, award] = recordQuiz(loadProfile(store), correct, total, today);
+  store.set(Keys.profile, profile);
+  return award;
 }

@@ -1,0 +1,18 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-rust",
+  "title": "Rust fixture",
+  "platform": "any",
+  "shell": "rust",
+  "briefing": "Use evcxr.",
+  "objectives": [
+    {
+      "id": "vec",
+      "task": "Make a vector.",
+      "accept": [
+        "let v = vec![1, 2, 3];"
+      ],
+      "match": "code"
+    }
+  ]
+}

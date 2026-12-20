@@ -32,11 +32,11 @@
     },
     {
       "path": "platform",
-      "message": "must be one of linux, macos, windows"
+      "message": "must be one of linux, macos, windows, any"
     },
     {
       "path": "shell",
-      "message": "must be one of bash, zsh, cmd, powershell"
+      "message": "must be one of bash, zsh, cmd, powershell, python, csharp, rust"
     },
     {
       "path": "briefing",
@@ -50,17 +50,29 @@
   "invalid/bad-platform-shell": [
     {
       "path": "platform",
-      "message": "must be one of linux, macos, windows"
+      "message": "must be one of linux, macos, windows, any"
     },
     {
       "path": "shell",
-      "message": "must be one of bash, zsh, cmd, powershell"
+      "message": "must be one of bash, zsh, cmd, powershell, python, csharp, rust"
     }
   ],
   "invalid/shell-wrong-platform": [
     {
       "path": "shell",
       "message": "bash does not run on windows; use cmd or powershell"
+    }
+  ],
+  "invalid/code-shell-on-linux": [
+    {
+      "path": "shell",
+      "message": "python does not run on linux; use bash or zsh"
+    }
+  ],
+  "invalid/system-shell-on-any": [
+    {
+      "path": "shell",
+      "message": "powershell does not run on any; use python or csharp or rust"
     }
   ],
   "invalid/bad-host-user-cwd": [
@@ -389,6 +401,82 @@
         ],
         "match": "code",
         "caseSensitive": false
+      }
+    ]
+  },
+  "valid/python": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-python",
+    "title": "Python fixture",
+    "platform": "any",
+    "shell": "python",
+    "difficulty": "intermediate",
+    "timeLimit": 120,
+    "briefing": "Use the REPL.",
+    "objectives": [
+      {
+        "id": "len",
+        "task": "Length of name.",
+        "accept": [
+          "len(name)"
+        ],
+        "match": "code",
+        "output": "4"
+      },
+      {
+        "id": "upper",
+        "task": "Upper case.",
+        "accept": [
+          "name.upper()"
+        ],
+        "match": "code",
+        "output": "'ADA!'"
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "name"
+        ],
+        "match": "code",
+        "output": "'ada!'"
+      }
+    ]
+  },
+  "valid/csharp": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-csharp",
+    "title": "C# fixture",
+    "platform": "any",
+    "shell": "csharp",
+    "briefing": "Use csi.",
+    "objectives": [
+      {
+        "id": "sum",
+        "task": "Sum the array.",
+        "accept": [
+          "nums.Sum()"
+        ],
+        "match": "code",
+        "output": "10"
+      }
+    ]
+  },
+  "valid/rust": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-rust",
+    "title": "Rust fixture",
+    "platform": "any",
+    "shell": "rust",
+    "briefing": "Use evcxr.",
+    "objectives": [
+      {
+        "id": "vec",
+        "task": "Make a vector.",
+        "accept": [
+          "let v = vec![1, 2, 3];"
+        ],
+        "match": "code"
       }
     ]
   }

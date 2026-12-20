@@ -48,17 +48,22 @@
       "enum": [
         "linux",
         "macos",
-        "windows"
-      ]
+        "windows",
+        "any"
+      ],
+      "description": "any: a language console (python, csharp, rust) that runs on every system"
     },
     "shell": {
       "enum": [
         "bash",
         "zsh",
         "cmd",
-        "powershell"
+        "powershell",
+        "python",
+        "csharp",
+        "rust"
       ],
-      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell"
+      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell; any: python, csharp or rust (language consoles)"
     },
     "difficulty": {
       "enum": [

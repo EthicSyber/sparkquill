@@ -1,0 +1,170 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-admin-users",
+  "title": "Linux admin: users, groups and permissions",
+  "description": "Onboard a new admin and lock down a shared folder: useradd, passwd, groups, chown and chmod.",
+  "tags": [
+    "linux",
+    "bash",
+    "administration",
+    "permissions"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "srv01",
+  "user": "root",
+  "cwd": "/root",
+  "timeLimit": 600,
+  "briefing": "You are root on srv01 (Ubuntu). A new team member, jdoe, starts today and needs an account, admin rights and a private reports folder. A leaver, olduser, must be locked out.\n\n  useradd -m -s /bin/bash NAME    create a user with a home folder and bash\n  passwd NAME                     set their password\n  usermod -aG GROUP NAME          add to a group (-a appends; without it you REPLACE their groups)\n  id NAME                         show uid, gid and groups\n  chage -l NAME                   password ageing\n  chown USER:GROUP PATH           change owner (-R for everything inside)\n  chmod 750 PATH                  rwx for owner, r-x for group, nothing for others\n  usermod -L NAME / passwd -l     lock an account's password\n\nOn Ubuntu, members of the sudo group can run commands as root (on Fedora/RHEL the group is wheel).",
+  "objectives": [
+    {
+      "id": "add",
+      "task": "Create the user jdoe with a home folder and bash as the shell.",
+      "hint": "useradd -m -s /bin/bash jdoe",
+      "accept": [
+        "useradd -m -s /bin/bash jdoe",
+        "useradd -s /bin/bash -m jdoe",
+        "useradd -ms /bin/bash jdoe",
+        "adduser jdoe",
+        "adduser --gecos \"\" jdoe"
+      ],
+      "explanation": "useradd is the low-level tool and prints nothing. adduser (Debian/Ubuntu) asks questions and sets the password too."
+    },
+    {
+      "id": "passwd",
+      "task": "Set a password for jdoe.",
+      "hint": "passwd jdoe",
+      "accept": [
+        "passwd jdoe"
+      ],
+      "output": "New password: \nRetype new password: \npasswd: password updated successfully"
+    },
+    {
+      "id": "sudo",
+      "task": "Give jdoe admin rights by adding them to the sudo group.",
+      "hint": "usermod -aG sudo jdoe",
+      "accept": [
+        "usermod -aG sudo jdoe",
+        "usermod -a -G sudo jdoe",
+        "gpasswd -a jdoe sudo",
+        "adduser jdoe sudo"
+      ],
+      "explanation": "Forget the -a and jdoe is removed from every other group they were in."
+    },
+    {
+      "id": "id",
+      "task": "Check jdoe's uid and groups.",
+      "hint": "id jdoe",
+      "accept": [
+        "id jdoe",
+        "groups jdoe"
+      ],
+      "output": "uid=1001(jdoe) gid=1001(jdoe) groups=1001(jdoe),27(sudo)"
+    },
+    {
+      "id": "age",
+      "task": "Check jdoe's password ageing settings.",
+      "hint": "chage -l jdoe",
+      "accept": [
+        "chage -l jdoe"
+      ],
+      "output": "Last password change\t\t\t\t\t: Dec 20, 2026\nPassword expires\t\t\t\t\t: never\nPassword inactive\t\t\t\t\t: never\nAccount expires\t\t\t\t\t\t: never\nMinimum number of days between password change\t\t: 0\nMaximum number of days between password change\t\t: 99999\nNumber of days of warning before password expires\t: 7",
+      "explanation": "Passwords never expire here. chage -M 90 jdoe would force a change every 90 days if your policy needs it."
+    },
+    {
+      "id": "chown",
+      "task": "Make jdoe the owner (user and group) of /srv/reports and everything in it.",
+      "hint": "chown -R jdoe:jdoe /srv/reports",
+      "accept": [
+        "chown -R jdoe:jdoe /srv/reports",
+        "chown -R jdoe: /srv/reports",
+        "chown jdoe:jdoe -R /srv/reports"
+      ],
+      "explanation": "USER:GROUP sets both. jdoe: (with a trailing colon) means jdoe and jdoe's login group."
+    },
+    {
+      "id": "chmod",
+      "task": "Set /srv/reports to rwx for the owner, read and enter for the group, nothing for others.",
+      "hint": "chmod 750 /srv/reports",
+      "accept": [
+        "chmod 750 /srv/reports",
+        "chmod u=rwx,g=rx,o= /srv/reports",
+        "chmod u=rwx,g=rx,o-rwx /srv/reports",
+        "chmod -R 750 /srv/reports"
+      ],
+      "explanation": "7 = rwx (4+2+1), 5 = r-x (4+1), 0 = ---. Folders need x to be entered."
+    },
+    {
+      "id": "lock",
+      "task": "Lock the account of olduser so its password no longer works.",
+      "hint": "usermod -L olduser",
+      "accept": [
+        "usermod -L olduser",
+        "passwd -l olduser",
+        "usermod --lock olduser"
+      ],
+      "explanation": "Locking keeps the files and the uid. Also expire it (usermod --expiredate 1 olduser) to block SSH keys, which a password lock alone does not stop."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ls -ld /srv/reports",
+        "ls -l /srv"
+      ],
+      "output": "drwxr-x--- 2 jdoe jdoe 4096 Dec 20 14:05 /srv/reports"
+    },
+    {
+      "accept": [
+        "getent passwd jdoe",
+        "grep jdoe /etc/passwd"
+      ],
+      "output": "jdoe:x:1001:1001::/home/jdoe:/bin/bash"
+    },
+    {
+      "accept": [
+        "getent group sudo",
+        "grep sudo /etc/group"
+      ],
+      "output": "sudo:x:27:analyst,jdoe"
+    },
+    {
+      "accept": [
+        "id olduser"
+      ],
+      "output": "uid=1000(olduser) gid=1000(olduser) groups=1000(olduser),27(sudo)"
+    },
+    {
+      "accept": [
+        "passwd -S olduser"
+      ],
+      "output": "olduser L 11/02/2026 0 99999 7 -1"
+    },
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "root"
+    },
+    {
+      "accept": [
+        "ls /home"
+      ],
+      "output": "analyst  jdoe  olduser"
+    },
+    {
+      "accept": [
+        "usermod -G sudo jdoe"
+      ],
+      "output": "[sim] Careful: without -a this REPLACES jdoe's groups. Use usermod -aG."
+    },
+    {
+      "accept": [
+        "chmod 777 /srv/reports"
+      ],
+      "output": "[sim] That gives everyone on the box write access. Try 750."
+    }
+  ]
+}

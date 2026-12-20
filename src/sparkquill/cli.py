@@ -8,6 +8,7 @@
     sparkquill info DECK                  counts by type, difficulty and category
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
+    sparkquill profile [--reset]          your XP, rank, streak and badges
     sparkquill new ID --title T           start a new deck file from the template
     sparkquill convert FILE [options]     convert a CCNA_STUDY / QuizModel file
     sparkquill import-csv FILE [options]  CSV -> deck
@@ -27,6 +28,7 @@ from typing import Sequence
 from . import __version__
 from .errors import BuildError, DeckLoadError, ErrorCode, SparkQuillError
 from .files import load_deck, load_decks_dir, read_json, save_deck
+from .gamify import record_lab, record_quiz
 from .tui import Console
 
 
@@ -268,8 +270,27 @@ def cmd_play(args: argparse.Namespace) -> int:
     session = QuizSession.create(deck, limit=args.limit, difficulty=args.difficulty, category=args.category,
                                  shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
                                  seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons)
-    play(deck, session)
+    percent = play(deck, session)
+    if percent >= 0 and not args.no_xp:
+        r = session.results()
+        _award(lambda profile, today: record_quiz(profile, r.score, r.total, today))
     return 0
+
+
+def _award(record) -> None:
+    """Add a run to the profile file and show what it earned. A broken profile only warns."""
+    from datetime import date
+    from .gamify import load_profile, save_profile
+    from .tui import show_award
+    c = _console()
+    try:
+        profile, award = record(load_profile(), date.today().isoformat())
+        save_profile(profile)
+    except SparkQuillError as err:
+        Console(sys.stderr).line(f"! XP not saved: {err.message} {err.hint or ''}".rstrip(), "amber")
+        return
+    c.line()
+    show_award(award, console=c)
 
 
 def cmd_labs(args: argparse.Namespace) -> int:
@@ -300,7 +321,25 @@ def cmd_lab(args: argparse.Namespace) -> int:
     from .labs import LabSession, load_lab
     from .tui import run_lab
     lab = load_lab(_resolve_lab(args.lab))
-    run_lab(LabSession.create(lab, timed=not args.no_timer))
+    result = run_lab(LabSession.create(lab, timed=not args.no_timer))
+    if result["commands"] and not args.no_xp:
+        _award(lambda profile, today: record_lab(profile, lab, result, result["seconds"], today))
+    return 0
+
+
+def cmd_profile(args: argparse.Namespace) -> int:
+    from .gamify import load_profile, new_profile, profile_path, save_profile
+    from .tui import show_profile
+    if args.reset:
+        save_profile(new_profile())
+        _console().line(f"Profile reset: {profile_path()}", "amber")
+        return 0
+    profile = load_profile()
+    if args.json:
+        print(json.dumps(profile, indent=2))
+        return 0
+    show_profile(profile, console=_console())
+    _console().line(f"Saved in {profile_path()}", "muted")
     return 0
 
 
@@ -430,6 +469,7 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-shuffle", action="store_true", help="keep the deck's question and choice order")
     s.add_argument("--no-timer", action="store_true", help="ignore question time limits")
     s.add_argument("--no-lessons", action="store_true", help="skip lesson briefings")
+    s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")
     s.set_defaults(fn=cmd_play)
 
     s = sub.add_parser("labs", help="list the Terminal Labs")
@@ -439,7 +479,13 @@ def make_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("lab", help="play a Terminal Lab (simulated shell) in this terminal")
     s.add_argument("lab", help="lab file or lab id")
     s.add_argument("--no-timer", action="store_true", help="ignore the lab's time limit")
+    s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")
     s.set_defaults(fn=cmd_lab)
+
+    s = sub.add_parser("profile", help="show your XP, rank, streak and badges")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.add_argument("--reset", action="store_true", help="start again from zero")
+    s.set_defaults(fn=cmd_profile)
 
     s = sub.add_parser("list", help="list the decks you can play")
     s.add_argument("--json", action="store_true", help="machine-readable output")

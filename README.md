@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a deck library, a quiz runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert, command-line and coding decks: **20 decks, 578 questions and 7 terminal labs**.
+It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert, command-line and coding decks: **20 decks, 578 questions and 22 terminal labs**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -51,21 +51,30 @@ Write them in JSON, the web builder (with a box to test answers) or a spreadshee
 
 ## `$_` Terminal Lab
 
-Learn the command line by using it. A lab opens with a short briefing, then gives you a simulated shell and a list of objectives. Type real commands to find what is happening on the system: processes, connections, logins, scheduled tasks, startup items and logs. Every output is written in the lab file, so nothing runs on your machine.
+Learn the command line and new languages by using them. A lab opens with a short briefing, then gives you a simulated shell or language console and a list of objectives. Type real commands or real code. Every output is written in the lab file, so nothing runs on your machine.
 
-| Lab | Shell | Clock |
-|---|---|---|
-| Bash basics · CMD basics · PowerShell basics | bash, CMD, PowerShell | none |
-| Linux incident triage | bash | 10 min |
-| macOS persistence hunt | zsh | 10 min |
-| Windows CMD triage | CMD | 10 min |
-| Windows PowerShell triage | PowerShell | 12 min |
+| Track | Labs |
+|---|---|
+| **Linux** (bash) | Bash basics · Pipes, grep and friends · Users, groups and permissions · The site is down (systemctl, journalctl, df) · Cron jobs and systemd timers · Incident triage |
+| **macOS** (zsh) | Persistence hunt · launchd agents and daemons · Scripting the Mac (osascript, defaults, mdfind) |
+| **Windows** | CMD basics · PowerShell basics · CMD triage · PowerShell triage · Task Scheduler from PowerShell |
+| **Python** (`>>>`) | REPL first steps · Log and data drills · The analyst's standard library (hashlib, base64, ipaddress, re, json) |
+| **C#** (`>`) | Interactive first steps · LINQ drills · Build an app with the dotnet CLI |
+| **Rust** (`>>`) | REPL: vectors, strings and iterators · Build a project with cargo |
+
+Basics labs have no clock; the rest are timed (8 to 12 minutes).
+
+### 🏆 XP, ranks and badges
+
+Every lab and quiz earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser; in the terminal, `sparkquill profile` shows it.
 
 Type `hint` when stuck and `tasks` to see what is left. Play them on the site or in your terminal:
 
 ```bash
 sparkquill labs                         # list the labs
 sparkquill lab linux-incident-triage    # run one (add --no-timer to practise)
+sparkquill lab python-repl-basics       # a language console
+sparkquill profile                      # your XP, rank, streak and badges
 ```
 
 Questions can also carry a **lesson** (a briefing shown before the question) and a **time limit**. Turn on "Timed challenge" and you have to answer before the clock runs out. Labs use their own format, described in [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md#terminal-labs).
@@ -125,7 +134,8 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
 - `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers, lessons, timers and a results breakdown
-- `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions with objectives, hints and a clock
+- `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions and Python, C# and Rust consoles, with objectives, hints and a clock
+- `profile`: your XP, rank, streak and badges
 - `new`, `info`, `schema` and `serve`
 - A typed API (`Deck`, `Question`, `QuizSession`), atomic and canonical file writes, and the **SparkQuill exceptions toolkit** (`SparkQuillError` plus subclasses with stable `SQ_*` codes, shared with the web app)
 
@@ -136,6 +146,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
 - A **Terminal Lab** with command history, hints, pause and resume, best times and a lab report
+- XP, ranks, badges and daily streaks
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, local saving, and JSON export and import (SparkQuill format only)
@@ -177,4 +188,4 @@ SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicS
 
 You're free to use, change and share it, including in commercial work. The one condition is that you keep the copyright notice, `Copyright (c) 2026 EthicSyber`, and the licence text with any copy or substantial part of the code. If SparkQuill helps you pass an exam, a mention or a link back is appreciated.
 
-<p align="center"><sub><code>SPARKQUILL v1.3.0</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>
+<p align="center"><sub><code>SPARKQUILL v1.4.0</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>

@@ -1758,6 +1758,132 @@ input[type="radio"] {
   overflow-wrap: anywhere;
 }
 
+/* ------------------------------------------------------------ XP, ranks, badges */
+.profile {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.profile__eyebrow,
+.award__xp {
+  margin: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  color: var(--magenta);
+  text-shadow: var(--glow-magenta);
+}
+
+.profile__rank {
+  margin: 0.25rem 0;
+  color: var(--cyan);
+}
+
+.profile__xp {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+}
+
+.xp-meter {
+  height: 8px;
+  margin: 0.5rem 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.xp-meter__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--magenta));
+  box-shadow: var(--glow-magenta);
+  transition: width 0.4s ease;
+}
+
+.badges,
+.award__badges,
+.award__parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.5rem;
+}
+
+.badge {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.badge.is-earned {
+  border: 1px solid var(--lime);
+  color: var(--text);
+}
+
+.badge.is-new {
+  box-shadow: 0 0 0.75rem rgb(61 255 154 / 0.35);
+}
+
+.badge__icon {
+  grid-row: span 2;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.badge.is-earned .badge__icon {
+  color: var(--lime);
+}
+
+.badge__name {
+  font-weight: 600;
+}
+
+.badge__how {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.award {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line-hot);
+  background: var(--bg-2);
+}
+
+.award__xp {
+  font-size: 1.5rem;
+}
+
+.award__parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.award__rankup {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.award__badges {
+  display: grid;
+  gap: 0.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

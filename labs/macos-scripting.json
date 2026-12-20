@@ -1,0 +1,192 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "macos-scripting",
+  "title": "macOS: scripting the Mac from zsh",
+  "description": "Automate a Mac from the terminal: osascript, defaults, killall, mdfind, pbcopy, shortcuts and your own script.",
+  "tags": [
+    "macos",
+    "zsh",
+    "scripting",
+    "automation"
+  ],
+  "platform": "macos",
+  "shell": "zsh",
+  "difficulty": "intermediate",
+  "host": "mbp-ana",
+  "user": "analyst",
+  "timeLimit": 600,
+  "briefing": "macOS has scripting hooks beyond the usual Unix tools:\n  osascript -e '...'                   run AppleScript (or -l JavaScript for JXA)\n  defaults read|write DOMAIN KEY       read or change app preferences (plists)\n  killall APP                          restart an app so it reloads its settings\n  mdfind QUERY                         Spotlight search from the shell (-name for file names)\n  pbcopy / pbpaste                     the clipboard: ls | pbcopy, pbpaste | wc -l\n  shortcuts list / shortcuts run NAME  run Shortcuts.app automations\n  open FILE|URL|-a APP                 open things the way Finder would\n\nA script is a text file that starts with a shebang (#!/bin/zsh) and has the execute bit: chmod +x FILE, then run it as ./FILE.\n\nzsh has been the default shell since macOS Catalina (10.15).",
+  "objectives": [
+    {
+      "id": "vers",
+      "task": "Show the macOS version.",
+      "hint": "sw_vers",
+      "accept": [
+        "sw_vers",
+        "sw_vers -productVersion"
+      ],
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t26.2\nBuildVersion:\t\t25C56"
+    },
+    {
+      "id": "notify",
+      "task": "Show a notification titled SparkQuill that says Backup done, using osascript.",
+      "hint": "osascript -e 'display notification \"Backup done\" with title \"SparkQuill\"'",
+      "accept": [
+        "osascript -e 'display notification \"Backup done\" with title \"SparkQuill\"'"
+      ],
+      "match": "code",
+      "output": "[sim] A notification slides in: SparkQuill / Backup done",
+      "explanation": "Handy at the end of a long script. Single quotes outside, double quotes inside for AppleScript strings."
+    },
+    {
+      "id": "volume",
+      "task": "Read the current sound volume settings with AppleScript.",
+      "hint": "osascript -e 'get volume settings'",
+      "accept": [
+        "osascript -e 'get volume settings'",
+        "osascript -e \"get volume settings\""
+      ],
+      "match": "code",
+      "output": "output volume:50, input volume:75, alert volume:100, output muted:false"
+    },
+    {
+      "id": "read",
+      "task": "Check whether Finder shows hidden files (key AppleShowAllFiles in com.apple.finder).",
+      "hint": "defaults read com.apple.finder AppleShowAllFiles",
+      "accept": [
+        "defaults read com.apple.finder AppleShowAllFiles"
+      ],
+      "output": "2026-12-20 14:20:31.118 defaults[4410:88120]\nThe domain/default pair of (com.apple.finder, AppleShowAllFiles) does not exist",
+      "explanation": "Not set means the default: hidden files stay hidden."
+    },
+    {
+      "id": "write",
+      "task": "Turn on hidden files in Finder with defaults write.",
+      "hint": "defaults write com.apple.finder AppleShowAllFiles -bool true",
+      "accept": [
+        "defaults write com.apple.finder AppleShowAllFiles -bool true",
+        "defaults write com.apple.finder AppleShowAllFiles -bool YES",
+        "defaults write com.apple.finder AppleShowAllFiles true",
+        "defaults write com.apple.finder AppleShowAllFiles YES"
+      ],
+      "explanation": "Finder only reads the setting when it starts. (In Finder itself, Cmd+Shift+. toggles it.)"
+    },
+    {
+      "id": "killall",
+      "task": "Restart Finder so it picks up the change.",
+      "hint": "killall Finder",
+      "accept": [
+        "killall Finder"
+      ],
+      "caseSensitive": true,
+      "explanation": "Finder quits and relaunches straight away, now showing hidden files (greyed out)."
+    },
+    {
+      "id": "find",
+      "task": "Find files named like invoice anywhere with Spotlight.",
+      "hint": "mdfind -name invoice",
+      "accept": [
+        "mdfind -name invoice",
+        "mdfind -name 'invoice'",
+        "mdfind -name \"invoice\""
+      ],
+      "match": "code",
+      "output": "/Users/analyst/Documents/Finance/invoice-2026-11.pdf\n/Users/analyst/Downloads/invoice_scan.pdf\n/Users/analyst/Downloads/Invoice-Overdue.pdf.zip",
+      "explanation": "Invoice-Overdue.pdf.zip in Downloads is a common phishing lure. Spotlight finds things far faster than find because it uses its index."
+    },
+    {
+      "id": "chmod",
+      "task": "Make ~/bin/cleanup.sh executable.",
+      "hint": "chmod +x ~/bin/cleanup.sh",
+      "accept": [
+        "chmod +x ~/bin/cleanup.sh",
+        "chmod u+x ~/bin/cleanup.sh",
+        "chmod 755 ~/bin/cleanup.sh",
+        "chmod 700 ~/bin/cleanup.sh"
+      ],
+      "explanation": "+x adds the execute bit. Without it you get: permission denied."
+    },
+    {
+      "id": "run",
+      "task": "Run the script.",
+      "hint": "~/bin/cleanup.sh",
+      "accept": [
+        "~/bin/cleanup.sh",
+        "/Users/analyst/bin/cleanup.sh",
+        "zsh ~/bin/cleanup.sh"
+      ],
+      "output": "Removing files older than 30 days from ~/Downloads...\nremoved 14 files (1.2 GB)\nEmptying ~/Library/Caches/com.example.*... done",
+      "explanation": "Schedule it with a LaunchAgent (see the launchd lab) rather than cron on a Mac."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "cat ~/bin/cleanup.sh"
+      ],
+      "output": "#!/bin/zsh\nset -euo pipefail\necho \"Removing files older than 30 days from ~/Downloads...\"\nfind ~/Downloads -type f -mtime +30 -print -delete | wc -l | xargs -I{} echo \"removed {} files\"\nprint -n \"Emptying ~/Library/Caches/com.example.*... \"\nrm -rf ~/Library/Caches/com.example.*(N)\necho done"
+    },
+    {
+      "accept": [
+        "ls ~/bin",
+        "ls -l ~/bin"
+      ],
+      "output": "-rw-r--r--  1 analyst  staff  322 Dec 20 14:11 cleanup.sh"
+    },
+    {
+      "accept": [
+        "shortcuts list"
+      ],
+      "output": "Resize Images\nLog Water\nMake GIF\nNight Mode"
+    },
+    {
+      "accept": [
+        "shortcuts run \"Resize Images\"",
+        "shortcuts run 'Resize Images'"
+      ],
+      "match": "code",
+      "output": "[sim] Shortcuts ran Resize Images."
+    },
+    {
+      "accept": [
+        "pbpaste"
+      ],
+      "output": "ssh analyst@203.0.113.10"
+    },
+    {
+      "accept": [
+        "pbpaste | wc -l"
+      ],
+      "match": "code",
+      "output": "       1"
+    },
+    {
+      "accept": [
+        "ls ~/Downloads | pbcopy"
+      ],
+      "match": "code",
+      "output": "[sim] Copied the listing to the clipboard."
+    },
+    {
+      "accept": [
+        "open ~/Downloads",
+        "open ."
+      ],
+      "output": "[sim] Finder opens the folder."
+    },
+    {
+      "accept": [
+        "echo $SHELL"
+      ],
+      "output": "/bin/zsh"
+    },
+    {
+      "accept": [
+        "osascript -l JavaScript -e 'Application(\"Finder\").name()'"
+      ],
+      "match": "code",
+      "output": "Finder"
+    }
+  ]
+}

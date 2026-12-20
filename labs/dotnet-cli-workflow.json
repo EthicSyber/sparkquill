@@ -1,0 +1,172 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "dotnet-cli-workflow",
+  "title": "C#: build an app with the dotnet CLI",
+  "description": "Create, run, extend, build and publish a C# console app from PowerShell with the dotnet command.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "powershell",
+    "windows",
+    "code"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "intermediate",
+  "host": "DEV-07",
+  "user": "analyst",
+  "cwd": "C:\\Users\\analyst\\src",
+  "timeLimit": 480,
+  "briefing": "The .NET SDK gives you one command, dotnet, that does everything (it works the same on macOS and Linux).\n\n  dotnet --version                 which SDK is installed\n  dotnet new console -n NAME       make a console app in a new folder\n  dotnet run                       build and run the project in this folder\n  dotnet add package NAME          add a NuGet package\n  dotnet build -c Release          compile with optimisations\n  dotnet test                      run tests (needs a test project)\n  dotnet publish -c Release -r win-x64 --self-contained\n                                   one folder you can copy to a machine without .NET\n\nYou are in C:\\Users\\analyst\\src. Make a tool called LogParser.",
+  "objectives": [
+    {
+      "id": "version",
+      "task": "Check which .NET SDK is installed.",
+      "hint": "dotnet --version",
+      "accept": [
+        "dotnet --version"
+      ],
+      "output": "10.0.101"
+    },
+    {
+      "id": "new",
+      "task": "Create a console app called LogParser.",
+      "hint": "dotnet new console -n LogParser",
+      "accept": [
+        "dotnet new console -n LogParser",
+        "dotnet new console --name LogParser",
+        "dotnet new console -o LogParser"
+      ],
+      "in": "C:\\Users\\analyst\\src",
+      "output": "The template \"Console App\" was created successfully.\n\nProcessing post-creation actions...\nRestoring C:\\Users\\analyst\\src\\LogParser\\LogParser.csproj:\nRestore succeeded."
+    },
+    {
+      "id": "cd",
+      "task": "Move into the LogParser folder.",
+      "hint": "cd LogParser  (or Set-Location LogParser)",
+      "accept": [
+        "cd LogParser",
+        "Set-Location LogParser",
+        "cd .\\LogParser",
+        "Set-Location .\\LogParser",
+        "sl LogParser"
+      ],
+      "cwd": "C:\\Users\\analyst\\src\\LogParser"
+    },
+    {
+      "id": "run",
+      "task": "Build and run the app.",
+      "hint": "dotnet run",
+      "accept": [
+        "dotnet run"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "Hello, World!",
+      "explanation": "Program.cs uses top-level statements: just Console.WriteLine(\"Hello, World!\"); with no Main method."
+    },
+    {
+      "id": "package",
+      "task": "Add the Serilog logging package.",
+      "hint": "dotnet add package Serilog",
+      "accept": [
+        "dotnet add package Serilog",
+        "dotnet package add Serilog"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "  Determining projects to restore...\n  Writing C:\\Users\\analyst\\AppData\\Local\\Temp\\tmp4F2A.tmp\ninfo : Adding PackageReference for package 'Serilog' into project 'C:\\Users\\analyst\\src\\LogParser\\LogParser.csproj'.\ninfo :   GET https://api.nuget.org/v3/registration5-gz-semver2/serilog/index.json\ninfo : Restoring packages for C:\\Users\\analyst\\src\\LogParser\\LogParser.csproj...\ninfo : PackageReference for package 'Serilog' version '4.3.0' added to file 'C:\\Users\\analyst\\src\\LogParser\\LogParser.csproj'.\nlog  : Restored C:\\Users\\analyst\\src\\LogParser\\LogParser.csproj (in 1.2 sec)."
+    },
+    {
+      "id": "build",
+      "task": "Build in Release configuration.",
+      "hint": "dotnet build -c Release",
+      "accept": [
+        "dotnet build -c Release",
+        "dotnet build --configuration Release"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "Restore complete (0.4s)\n  LogParser succeeded (2.1s) → bin\\Release\\net10.0\\LogParser.dll\n\nBuild succeeded in 2.9s"
+    },
+    {
+      "id": "publish",
+      "task": "Publish a self-contained build for 64-bit Windows.",
+      "hint": "dotnet publish -c Release -r win-x64 --self-contained",
+      "accept": [
+        "dotnet publish -c Release -r win-x64 --self-contained",
+        "dotnet publish -c Release -r win-x64 --self-contained true",
+        "dotnet publish -r win-x64 -c Release --self-contained"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "Restore complete (0.8s)\n  LogParser succeeded (4.6s) → bin\\Release\\net10.0\\win-x64\\publish\\\n\nBuild succeeded in 5.7s",
+      "explanation": "Self-contained bundles the .NET runtime, so the target machine needs nothing installed. Use -r osx-arm64 or linux-x64 for other systems."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "dotnet run",
+        "dotnet build -c Release",
+        "dotnet add package Serilog"
+      ],
+      "in": "C:\\Users\\analyst\\src",
+      "output": "Couldn't find a project to run. Ensure a project exists in C:\\Users\\analyst\\src, or pass the path to the project using --project."
+    },
+    {
+      "accept": [
+        "ls",
+        "dir",
+        "Get-ChildItem",
+        "gci"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "    Directory: C:\\Users\\analyst\\src\\LogParser\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd----          20/12/2026    14:02                bin\nd----          20/12/2026    14:02                obj\n-a---          20/12/2026    14:01            251 LogParser.csproj\n-a---          20/12/2026    14:01            105 Program.cs"
+    },
+    {
+      "accept": [
+        "cat Program.cs",
+        "Get-Content Program.cs",
+        "type Program.cs",
+        "gc Program.cs"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "// See https://aka.ms/new-console-template for more information\nConsole.WriteLine(\"Hello, World!\");"
+    },
+    {
+      "accept": [
+        "cat LogParser.csproj",
+        "Get-Content LogParser.csproj",
+        "type LogParser.csproj",
+        "gc LogParser.csproj"
+      ],
+      "in": "C:\\Users\\analyst\\src\\LogParser",
+      "output": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net10.0</TargetFramework>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <Nullable>enable</Nullable>\n  </PropertyGroup>\n\n</Project>"
+    },
+    {
+      "accept": [
+        "dotnet --list-sdks"
+      ],
+      "output": "8.0.416 [C:\\Program Files\\dotnet\\sdk]\n10.0.101 [C:\\Program Files\\dotnet\\sdk]"
+    },
+    {
+      "accept": [
+        "dotnet new list"
+      ],
+      "output": "Template Name            Short Name   Language    Tags\n-----------------------  -----------  ----------  ----------------\nASP.NET Core Web API     webapi       [C#],F#     Web/WebAPI\nClass Library            classlib     [C#],F#,VB  Common/Library\nConsole App              console      [C#],F#,VB  Common/Console\nxUnit Test Project       xunit        [C#],F#,VB  Test/xUnit"
+    },
+    {
+      "accept": [
+        "cd ..",
+        "Set-Location .."
+      ],
+      "cwd": "C:\\Users\\analyst\\src"
+    },
+    {
+      "accept": [
+        "pwd",
+        "Get-Location"
+      ],
+      "in": "C:\\Users\\analyst\\src",
+      "output": "Path\n----\nC:\\Users\\analyst\\src"
+    }
+  ]
+}

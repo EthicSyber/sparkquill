@@ -1,0 +1,231 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "rust-cargo-workflow",
+  "title": "Rust: build a project with cargo",
+  "description": "Create, build, run, test and lint a Rust project with cargo, the way every Rust project works.",
+  "tags": [
+    "rust",
+    "cargo",
+    "linux",
+    "code"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "devbox",
+  "user": "analyst",
+  "cwd": "/home/analyst/projects",
+  "timeLimit": 480,
+  "briefing": "cargo is Rust's build tool and package manager. Install Rust with rustup (https://rustup.rs) and you get rustc, cargo, clippy and rustfmt.\n\nThe everyday loop:\n  cargo new NAME        make a project folder with Cargo.toml and src/main.rs\n  cargo add CRATE       add a dependency from crates.io to Cargo.toml\n  cargo build           compile (debug) into target/debug/\n  cargo run             build and run\n  cargo test            run the tests\n  cargo clippy          lint: catches common mistakes\n  cargo build --release optimised build into target/release/\n\ncargo commands need a Cargo.toml in the current folder (or a parent), so cd into the project first.\nYou are in ~/projects. Build a tool called portscan.",
+  "objectives": [
+    {
+      "id": "new",
+      "task": "Create a new binary project called portscan.",
+      "hint": "cargo new portscan",
+      "accept": [
+        "cargo new portscan",
+        "cargo new portscan --bin",
+        "cargo new --bin portscan"
+      ],
+      "in": "/home/analyst/projects",
+      "output": "    Creating binary (application) `portscan` package\nnote: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html"
+    },
+    {
+      "id": "cd",
+      "task": "Move into the new project folder.",
+      "hint": "cd portscan",
+      "accept": [
+        "cd portscan",
+        "cd portscan/",
+        "cd ~/projects/portscan",
+        "cd /home/analyst/projects/portscan"
+      ],
+      "cwd": "/home/analyst/projects/portscan"
+    },
+    {
+      "id": "add",
+      "task": "Add the clap crate with its derive feature for argument parsing.",
+      "hint": "cargo add clap --features derive",
+      "accept": [
+        "cargo add clap --features derive",
+        "cargo add clap -F derive",
+        "cargo add clap --features=derive"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "    Updating crates.io index\n      Adding clap v4.5.53 to dependencies\n             Features:\n             + color\n             + derive\n             + error-context\n             + help\n             + std\n             + suggestions\n             + usage\n    Updating crates.io index\n     Locking 21 packages to latest compatible versions",
+      "explanation": "cargo add edits Cargo.toml for you. Look at it with cat Cargo.toml."
+    },
+    {
+      "id": "build",
+      "task": "Compile the project.",
+      "hint": "cargo build",
+      "accept": [
+        "cargo build",
+        "cargo b"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "   Compiling proc-macro2 v1.0.103\n   Compiling unicode-ident v1.0.22\n   Compiling clap_lex v0.7.6\n   Compiling strsim v0.11.1\n   Compiling heck v0.5.0\n   Compiling quote v1.0.42\n   Compiling syn v2.0.111\n   Compiling clap_builder v4.5.53\n   Compiling clap_derive v4.5.49\n   Compiling clap v4.5.53\n   Compiling portscan v0.1.0 (/home/analyst/projects/portscan)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.42s"
+    },
+    {
+      "id": "run",
+      "task": "Build and run it.",
+      "hint": "cargo run",
+      "accept": [
+        "cargo run",
+        "cargo r"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s\n     Running `target/debug/portscan`\nHello, world!",
+      "explanation": "The second build is instant: cargo only recompiles what changed."
+    },
+    {
+      "id": "test",
+      "task": "Run the test suite.",
+      "hint": "cargo test",
+      "accept": [
+        "cargo test",
+        "cargo t"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "   Compiling portscan v0.1.0 (/home/analyst/projects/portscan)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s\n     Running unittests src/main.rs (target/debug/deps/portscan-3f9c2a81d0b6e7c4)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "id": "clippy",
+      "task": "Lint the code with clippy.",
+      "hint": "cargo clippy",
+      "accept": [
+        "cargo clippy",
+        "cargo clippy --all-targets",
+        "cargo clippy -- -D warnings"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "    Checking portscan v0.1.0 (/home/analyst/projects/portscan)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s",
+      "explanation": "No warnings. In CI, cargo clippy -- -D warnings turns warnings into errors."
+    },
+    {
+      "id": "release",
+      "task": "Make an optimised release build.",
+      "hint": "cargo build --release",
+      "accept": [
+        "cargo build --release",
+        "cargo build -r",
+        "cargo b -r",
+        "cargo b --release"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "   Compiling clap_builder v4.5.53\n   Compiling clap v4.5.53\n   Compiling portscan v0.1.0 (/home/analyst/projects/portscan)\n    Finished `release` profile [optimized] target(s) in 12.08s",
+      "explanation": "The binary is target/release/portscan. Release builds are slower to compile and much faster to run."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "cargo build",
+        "cargo run",
+        "cargo test",
+        "cargo clippy",
+        "cargo add clap --features derive",
+        "cargo build --release",
+        "cargo b",
+        "cargo r",
+        "cargo t"
+      ],
+      "in": "/home/analyst/projects",
+      "output": "error: could not find `Cargo.toml` in `/home/analyst/projects` or any parent directory"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "in": "/home/analyst/projects",
+      "output": "portscan"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "Cargo.lock  Cargo.toml  src  target"
+    },
+    {
+      "accept": [
+        "ls src"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "main.rs"
+    },
+    {
+      "accept": [
+        "cat Cargo.toml"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "[package]\nname = \"portscan\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\nclap = { version = \"4.5.53\", features = [\"derive\"] }"
+    },
+    {
+      "accept": [
+        "cat src/main.rs"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "fn main() {\n    println!(\"Hello, world!\");\n}"
+    },
+    {
+      "accept": [
+        "cargo --version",
+        "cargo -V"
+      ],
+      "output": "cargo 1.92.0 (344c4567c 2025-10-21)"
+    },
+    {
+      "accept": [
+        "rustc --version",
+        "rustc -V"
+      ],
+      "output": "rustc 1.92.0 (ded5c06cf 2025-12-08)"
+    },
+    {
+      "accept": [
+        "cargo fmt"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "[sim] cargo fmt prints nothing when it works. It rewrites your .rs files in the standard style."
+    },
+    {
+      "accept": [
+        "./target/debug/portscan",
+        "target/debug/portscan"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "Hello, world!"
+    },
+    {
+      "accept": [
+        "./target/release/portscan",
+        "target/release/portscan"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "Hello, world!"
+    },
+    {
+      "accept": [
+        "cd ..",
+        "cd ~/projects"
+      ],
+      "cwd": "/home/analyst/projects"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "in": "/home/analyst/projects",
+      "output": "/home/analyst/projects"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "in": "/home/analyst/projects/portscan",
+      "output": "/home/analyst/projects/portscan"
+    }
+  ]
+}

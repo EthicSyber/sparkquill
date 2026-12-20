@@ -1,9 +1,16 @@
 {
   "commonCommands": {
     "bash": [
+      "adduser",
+      "apt",
+      "at",
+      "atq",
+      "atrm",
       "awk",
+      "cargo",
       "cat",
       "cd",
+      "chage",
       "chmod",
       "chown",
       "cp",
@@ -11,8 +18,10 @@
       "curl",
       "cut",
       "date",
+      "deluser",
       "df",
       "dig",
+      "dnf",
       "du",
       "echo",
       "env",
@@ -20,7 +29,10 @@
       "file",
       "find",
       "free",
+      "gpasswd",
       "grep",
+      "groupadd",
+      "groups",
       "head",
       "history",
       "hostname",
@@ -41,11 +53,15 @@
       "mv",
       "netstat",
       "nslookup",
+      "passwd",
       "ping",
       "pkill",
       "ps",
       "pwd",
+      "python3",
       "rm",
+      "rustc",
+      "rustup",
       "sed",
       "sort",
       "ss",
@@ -53,12 +69,16 @@
       "sudo",
       "systemctl",
       "tail",
+      "tee",
       "top",
       "touch",
       "tree",
       "uname",
       "uniq",
       "uptime",
+      "useradd",
+      "userdel",
+      "usermod",
       "w",
       "wc",
       "wget",
@@ -113,16 +133,22 @@
       "mv",
       "netstat",
       "nslookup",
+      "open",
       "osascript",
+      "pbcopy",
+      "pbpaste",
       "ping",
       "pkill",
+      "plutil",
       "pmset",
       "profiles",
       "ps",
       "pwd",
       "rm",
+      "say",
       "scutil",
       "sed",
+      "shortcuts",
       "sort",
       "spctl",
       "ss",
@@ -154,6 +180,7 @@
       "copy",
       "del",
       "dir",
+      "dotnet",
       "echo",
       "find",
       "findstr",
@@ -187,7 +214,11 @@
       "cd",
       "clear-host",
       "dir",
+      "disable-scheduledtask",
+      "dotnet",
       "echo",
+      "enable-scheduledtask",
+      "export-scheduledtask",
       "gci",
       "gcm",
       "get-acl",
@@ -208,23 +239,128 @@
       "get-nettcpconnection",
       "get-process",
       "get-scheduledtask",
+      "get-scheduledtaskinfo",
       "get-service",
       "get-winevent",
       "gps",
       "gsv",
       "ls",
       "measure-object",
+      "new-scheduledtaskaction",
+      "new-scheduledtasktrigger",
       "ps",
       "pwd",
+      "register-scheduledtask",
+      "schtasks",
       "select-object",
       "select-string",
       "set-location",
       "sort-object",
+      "start-scheduledtask",
       "stop-process",
       "test-netconnection",
       "type",
+      "unregister-scheduledtask",
       "where-object",
       "whoami"
+    ],
+    "python": [
+      "abs",
+      "all",
+      "any",
+      "bool",
+      "chr",
+      "class",
+      "def",
+      "dict",
+      "dir",
+      "divmod",
+      "enumerate",
+      "filter",
+      "float",
+      "for",
+      "format",
+      "from",
+      "help",
+      "hex",
+      "if",
+      "import",
+      "int",
+      "isinstance",
+      "lambda",
+      "len",
+      "list",
+      "map",
+      "max",
+      "min",
+      "open",
+      "ord",
+      "print",
+      "range",
+      "repr",
+      "reversed",
+      "round",
+      "set",
+      "sorted",
+      "str",
+      "sum",
+      "tuple",
+      "type",
+      "while",
+      "zip"
+    ],
+    "csharp": [
+      "array",
+      "bool",
+      "char",
+      "class",
+      "console",
+      "convert",
+      "datetime",
+      "decimal",
+      "dictionary",
+      "double",
+      "enumerable",
+      "for",
+      "foreach",
+      "guid",
+      "if",
+      "int",
+      "list",
+      "math",
+      "new",
+      "record",
+      "string",
+      "timespan",
+      "using",
+      "var",
+      "while"
+    ],
+    "rust": [
+      "box",
+      "enum",
+      "err",
+      "fn",
+      "for",
+      "format",
+      "if",
+      "impl",
+      "let",
+      "loop",
+      "match",
+      "mut",
+      "none",
+      "ok",
+      "option",
+      "print",
+      "println",
+      "result",
+      "some",
+      "string",
+      "struct",
+      "use",
+      "vec",
+      "while"
     ]
   },
   "runs": [
@@ -245,7 +381,8 @@
           },
           "prompt": "analyst@web01:~$ ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 0
         },
         {
           "input": "whoami",
@@ -258,7 +395,8 @@
           },
           "prompt": "analyst@web01:~$ ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 0
         },
         {
           "input": "ps",
@@ -271,7 +409,8 @@
           },
           "prompt": "analyst@web01:~$ ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "ps aux",
@@ -288,7 +427,8 @@
           "done": [
             "procs"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "ps aux",
@@ -303,7 +443,8 @@
           "done": [
             "procs"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "ss -tulpn",
@@ -321,7 +462,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "ss -tlnp",
@@ -337,7 +479,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "SS -TLNP",
@@ -353,7 +496,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "foo --bar",
@@ -369,7 +513,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 2
         },
         {
           "input": "|| x",
@@ -385,7 +530,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 3
         },
         {
           "input": "help",
@@ -401,7 +547,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 3
         },
         {
           "input": "tasks",
@@ -417,7 +564,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 3
         },
         {
           "input": "hint",
@@ -433,7 +581,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 1
+          "hints": 1,
+          "misses": 3
         },
         {
           "input": "HINT",
@@ -449,7 +598,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 3
         },
         {
           "input": "history",
@@ -465,7 +615,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 3
         },
         {
           "input": "clear",
@@ -481,7 +632,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 3
         },
         {
           "input": "cd /tmp",
@@ -497,7 +649,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 3
         },
         {
           "input": "cd",
@@ -513,7 +666,8 @@
             "procs",
             "sockets"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 3
         },
         {
           "input": "cd /var/log",
@@ -532,7 +686,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 3
         },
         {
           "input": "grep -c \"failed password\" auth.log",
@@ -549,7 +704,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "ls",
@@ -566,7 +722,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "cd /tmp",
@@ -583,7 +740,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "ls",
@@ -600,7 +758,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "cd /var/log",
@@ -617,7 +776,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "ls",
@@ -634,7 +794,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "tasks",
@@ -651,7 +812,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 2
+          "hints": 2,
+          "misses": 4
         },
         {
           "input": "hint",
@@ -668,7 +830,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 3
+          "hints": 3,
+          "misses": 4
         },
         {
           "input": "exit",
@@ -685,7 +848,8 @@
             "sockets",
             "logs"
           ],
-          "hints": 3
+          "hints": 3,
+          "misses": 4
         }
       ]
     },
@@ -706,7 +870,8 @@
           },
           "prompt": "analyst@sparkbox ~ % ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 0
         },
         {
           "input": "cd /",
@@ -719,7 +884,8 @@
           },
           "prompt": "analyst@sparkbox / % ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 0
         },
         {
           "input": "nmap",
@@ -732,7 +898,8 @@
           },
           "prompt": "analyst@sparkbox / % ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "ls ~/Library/LaunchAgents",
@@ -749,7 +916,8 @@
           "done": [
             "agents"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "Clear-Host",
@@ -764,7 +932,8 @@
           "done": [
             "agents"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         }
       ]
     },
@@ -785,7 +954,8 @@
           },
           "prompt": "C:\\Users\\jdoe>",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "cd C:\\Windows",
@@ -798,7 +968,8 @@
           },
           "prompt": "C:\\Windows>",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "TASKLIST",
@@ -815,7 +986,8 @@
           "done": [
             "tasks"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "cls",
@@ -830,7 +1002,8 @@
           "done": [
             "tasks"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "exit",
@@ -845,7 +1018,8 @@
           "done": [
             "tasks"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         }
       ]
     },
@@ -866,7 +1040,8 @@
           },
           "prompt": "PS C:\\Logs> ",
           "done": [],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "gps",
@@ -883,7 +1058,8 @@
           "done": [
             "proc"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "get-service|where-object {$_.status -eq 'running'}",
@@ -901,7 +1077,8 @@
             "proc",
             "svc"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
         },
         {
           "input": "Exit",
@@ -917,7 +1094,305 @@
             "proc",
             "svc"
           ],
-          "hints": 0
+          "hints": 0,
+          "misses": 1
+        }
+      ]
+    },
+    {
+      "lab": "valid/python",
+      "steps": [
+        {
+          "prompt": ">>> "
+        },
+        {
+          "input": "name",
+          "reply": {
+            "kind": "command",
+            "output": "'ada!'",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "len( name )",
+          "reply": {
+            "kind": "objective",
+            "output": "4",
+            "completed": [
+              "len"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "print(name)",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "spam(1)",
+          "reply": {
+            "kind": "unknown",
+            "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nNameError: name 'spam' is not defined",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "'x' * 3",
+          "reply": {
+            "kind": "unknown",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "_private",
+          "reply": {
+            "kind": "unknown",
+            "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nNameError: name '_private' is not defined",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "help",
+          "reply": {
+            "kind": "builtin",
+            "output": "SparkQuill Terminal Lab: every output here is simulated. Nothing runs on your machine.\n\n  help      this list\n  tasks     show the objectives\n  hint      a nudge for the next objective\n  history   commands you have typed\n  clear     clear the screen (cls, Clear-Host)\n  exit      leave the lab\n\nEverything else is sent to the simulated shell.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "name.upper()",
+          "reply": {
+            "kind": "objective",
+            "output": "'ADA!'",
+            "completed": [
+              "upper"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": ">>> ",
+          "done": [
+            "len",
+            "upper"
+          ],
+          "hints": 0,
+          "misses": 4
+        }
+      ]
+    },
+    {
+      "lab": "valid/csharp",
+      "steps": [
+        {
+          "prompt": "> "
+        },
+        {
+          "input": "Console.WriteLine(1)",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "nums.Sum()",
+          "reply": {
+            "kind": "objective",
+            "output": "10",
+            "completed": [
+              "sum"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "> ",
+          "done": [
+            "sum"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "Nums.Sum()",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "sum"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "@x",
+          "reply": {
+            "kind": "unknown",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "sum"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "tasks",
+          "reply": {
+            "kind": "builtin",
+            "output": "[x] 1. Sum the array.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "sum"
+          ],
+          "hints": 0,
+          "misses": 3
+        }
+      ]
+    },
+    {
+      "lab": "valid/rust",
+      "steps": [
+        {
+          "prompt": ">> "
+        },
+        {
+          "input": "println!(\"hi\")",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">> ",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "foo",
+          "reply": {
+            "kind": "unknown",
+            "output": "error[E0425]: cannot find value `foo` in this scope",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">> ",
+          "done": [],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "let v=vec![1,2,3];",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "vec"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": ">> ",
+          "done": [
+            "vec"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "exit",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">> ",
+          "done": [
+            "vec"
+          ],
+          "hints": 0,
+          "misses": 2
         }
       ]
     }

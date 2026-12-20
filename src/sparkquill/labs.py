@@ -38,10 +38,13 @@ from .schema import DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, Adder, I
 
 LAB_SCHEMA = "sparkquill.lab/1"
 LAB_CATALOG_SCHEMA = "sparkquill.labs/1"
-PLATFORMS = ("linux", "macos", "windows")
-SHELLS = ("bash", "zsh", "cmd", "powershell")
-#: The shells that make sense on each platform.
-PLATFORM_SHELLS = MappingProxyType({"linux": ("bash", "zsh"), "macos": ("zsh", "bash"), "windows": ("cmd", "powershell")})
+PLATFORMS = ("linux", "macos", "windows", "any")
+SHELLS = ("bash", "zsh", "cmd", "powershell", "python", "csharp", "rust")
+#: Interactive language consoles (REPLs): Python ``>>>``, C# ``>`` (csi / dotnet-script) and Rust ``>>`` (evcxr).
+CODE_SHELLS = ("python", "csharp", "rust")
+#: The shells that make sense on each platform. Code consoles run anywhere, so their platform is ``any``.
+PLATFORM_SHELLS = MappingProxyType({"linux": ("bash", "zsh"), "macos": ("zsh", "bash"), "windows": ("cmd", "powershell"),
+                                    "any": CODE_SHELLS})
 SESSION_VERSION = 1
 
 LAB_LIMITS = MappingProxyType({
@@ -80,30 +83,49 @@ BUILTINS = ("help", "hint", "tasks", "history", "clear", "cls", "clear-host", "e
 #: Lower case; mirrored in lab.js and checked by the parity fixtures.
 COMMON_COMMANDS = MappingProxyType({
     "bash": frozenset("""
-        awk cat cd chmod chown cp crontab curl cut date df dig du echo env export file find free
-        grep head history hostname htop id ifconfig ip journalctl kill last lastlog less ls lsof man
-        mkdir more mv netstat nslookup ping pkill ps pwd rm sed sort ss stat sudo systemctl tail top
-        touch tree uname uniq uptime w wc wget who whoami xargs
+        adduser apt at atq atrm awk cargo cat cd chage chmod chown cp crontab curl cut date
+        deluser df dig dnf du echo env export file find free gpasswd grep groupadd groups head
+        history hostname htop id ifconfig ip journalctl kill last lastlog less ls lsof man mkdir
+        more mv netstat nslookup passwd ping pkill ps pwd python3 rm rustc rustup sed sort ss stat
+        sudo systemctl tail tee top touch tree uname uniq uptime useradd userdel usermod w wc wget
+        who whoami xargs
     """.split()),
     "zsh": frozenset("""
         awk cat cd chmod chown cp crontab csrutil curl cut date defaults df dig dscl du echo env
         export file find free grep head history hostname htop id ifconfig ip journalctl kill last
-        lastlog launchctl less log ls lsof man mdfind mkdir more mv netstat nslookup osascript ping
-        pkill pmset profiles ps pwd rm scutil sed sort spctl ss stat sudo sw_vers system_profiler
-        systemctl tail top touch tree uname uniq uptime w wc wget who whoami xargs
+        lastlog launchctl less log ls lsof man mdfind mkdir more mv netstat nslookup open
+        osascript pbcopy pbpaste ping pkill plutil pmset profiles ps pwd rm say scutil sed
+        shortcuts sort spctl ss stat sudo sw_vers system_profiler systemctl tail top touch tree
+        uname uniq uptime w wc wget who whoami xargs
     """.split()),
     "cmd": frozenset("""
-        arp attrib cd chdir cls copy del dir echo find findstr hostname ipconfig more move net
-        netstat nslookup ping qprocess query quser reg sc schtasks set systeminfo taskkill tasklist
-        tree type ver wevtutil whoami wmic
+        arp attrib cd chdir cls copy del dir dotnet echo find findstr hostname ipconfig more move
+        net netstat nslookup ping qprocess query quser reg sc schtasks set systeminfo taskkill
+        tasklist tree type ver wevtutil whoami wmic
     """.split()),
     "powershell": frozenset("""
-        cat cd clear-host dir echo gci gcm get-acl get-childitem get-ciminstance get-command
-        get-content get-date get-eventlog get-filehash get-help get-item get-localgroupmember
-        get-localuser get-location get-member get-netipaddress get-nettcpconnection get-process
-        get-scheduledtask get-service get-winevent gps gsv ls measure-object ps pwd select-object
-        select-string set-location sort-object stop-process test-netconnection type where-object
-        whoami
+        cat cd clear-host dir disable-scheduledtask dotnet echo enable-scheduledtask
+        export-scheduledtask gci gcm get-acl get-childitem get-ciminstance get-command get-content
+        get-date get-eventlog get-filehash get-help get-item get-localgroupmember get-localuser
+        get-location get-member get-netipaddress get-nettcpconnection get-process
+        get-scheduledtask get-scheduledtaskinfo get-service get-winevent gps gsv ls
+        measure-object new-scheduledtaskaction new-scheduledtasktrigger ps pwd
+        register-scheduledtask schtasks select-object select-string set-location sort-object
+        start-scheduledtask stop-process test-netconnection type unregister-scheduledtask
+        where-object whoami
+    """.split()),
+    "python": frozenset("""
+        abs all any bool dict dir divmod enumerate filter float format help hex import int isinstance
+        len list map max min open ord chr print range repr reversed round set sorted str sum tuple
+        type zip from def for if while lambda class
+    """.split()),
+    "csharp": frozenset("""
+        console math string var int double bool char decimal list dictionary enumerable new using
+        datetime timespan guid convert array foreach for if while class record
+    """.split()),
+    "rust": frozenset("""
+        let mut fn println print format vec string struct enum impl match if for while loop use
+        some none ok err option result box
     """.split()),
 })
 
@@ -333,7 +355,7 @@ def validate_lab(raw: object, *, source: str = "lab") -> dict[str, Any]:
 
 def home_dir(lab: dict[str, Any]) -> str:
     user = lab.get("user", DEFAULT_USER)
-    if lab["shell"] in ("cmd", "powershell"):
+    if lab["shell"] in ("cmd", "powershell") or (lab["platform"] == "windows"):
         return f"C:\\Users\\{user}"
     return f"/Users/{user}" if lab["platform"] == "macos" else f"/home/{user}"
 
@@ -348,6 +370,8 @@ def prompt(lab: dict[str, Any], cwd: str) -> str:
     host = lab.get("host", DEFAULT_HOST)
     home = home_dir(lab)
     shell = lab["shell"]
+    if shell in CODE_PROMPTS:
+        return CODE_PROMPTS[shell]
     if shell == "cmd":
         return f"{cwd}>"
     if shell == "powershell":
@@ -360,8 +384,25 @@ def prompt(lab: dict[str, Any], cwd: str) -> str:
     return f"{user}@{host}:{short}{sigil} "
 
 
+#: The prompt of each language console.
+CODE_PROMPTS = MappingProxyType({"python": ">>> ", "csharp": "> ", "rust": ">> "})
+CODE_NO_OUTPUT = "[sim] This lab has no output for that line. Type hint if you are stuck."
+
+
 def not_found(shell: str, word: str) -> str:
-    """The shell's own error for an unknown command."""
+    """The shell's own error for an unknown command (or, in a language console, an unknown name).
+
+    In a console ``word`` is the name the line starts with, or ``""`` when it starts with something else.
+    """
+    if shell in CODE_SHELLS:
+        if not word:
+            return CODE_NO_OUTPUT
+        if shell == "python":
+            return (f'Traceback (most recent call last):\n  File "<stdin>", line 1, in <module>\n'
+                    f"NameError: name '{word}' is not defined")
+        if shell == "csharp":
+            return f"(1,1): error CS0103: The name '{word}' does not exist in the current context"
+        return f"error[E0425]: cannot find value `{word}` in this scope"
     if shell == "zsh":
         return f"zsh: command not found: {word}"
     if shell == "cmd":
@@ -375,10 +416,16 @@ def not_found(shell: str, word: str) -> str:
 
 NO_OUTPUT = "[sim] This lab has no output for that exact command. Type hint if you are stuck."
 _FIRST_WORD = re.compile(r"^[^ \t|;&<>]+")
+#: In a language console the "command" is the name a line starts with: ``print`` in ``print(x)``.
+_FIRST_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*")
 
 
-def _first_word(text: str) -> str:
-    m = _FIRST_WORD.match(trim(text))
+def _word_pattern(shell: str) -> re.Pattern[str]:
+    return _FIRST_NAME if shell in CODE_SHELLS else _FIRST_WORD
+
+
+def _first_word(text: str, shell: str = "bash") -> str:
+    m = _word_pattern(shell).match(trim(text))
     return m.group(0).lower() if m else ""
 
 
@@ -426,7 +473,7 @@ class LabSession:
         if not isinstance(lab, dict) or lab.get("schema") != LAB_SCHEMA or "objectives" not in lab:
             raise InvalidArgumentError("LabSession.create needs a lab from validate_lab.")
         return cls(lab, {"version": SESSION_VERSION, "labId": lab["id"], "cwd": start_dir(lab), "done": [],
-                         "hints": 0, "history": [], "timed": bool(timed), "timedOut": False,
+                         "hints": 0, "misses": 0, "history": [], "timed": bool(timed), "timedOut": False,
                          "startedAt": _now(), "finishedAt": None})
 
     @classmethod
@@ -446,6 +493,9 @@ class LabSession:
         if not isinstance(saved.get("cwd"), str) or not isinstance(saved.get("history"), list):
             fail("the saved state is damaged")
         if not isinstance(saved.get("hints"), int) or saved["hints"] < 0:
+            fail("the saved state is damaged")
+        misses = saved.get("misses", 0)
+        if not isinstance(misses, int) or isinstance(misses, bool) or misses < 0:
             fail("the saved state is damaged")
         return cls(lab, copy.deepcopy(saved))
 
@@ -518,12 +568,16 @@ class LabSession:
             if self._applies(cmd, typed):
                 self._move(cmd)
                 return Reply("command", cmd.get("output", ""))
-        word = _first_word(typed)
+        shell = self.lab["shell"]
+        word = _first_word(typed, shell)
         if word in BUILTINS and typed.lower() == word:
             return self._builtin(word)
-        if word and (word in self._known_words() or word in COMMON_COMMANDS[self.lab["shell"]]):
-            return Reply("partial", NO_OUTPUT)
-        return Reply("unknown", not_found(self.lab["shell"], _FIRST_WORD.match(typed).group(0) if word else typed))
+        self.state["misses"] = self.state.get("misses", 0) + 1
+        if word and (word in self._known_words() or word in COMMON_COMMANDS[shell]):
+            return Reply("partial", CODE_NO_OUTPUT if shell in CODE_SHELLS else NO_OUTPUT)
+        if shell in CODE_SHELLS:
+            return Reply("unknown", not_found(shell, _FIRST_NAME.match(typed).group(0) if word else ""))
+        return Reply("unknown", not_found(shell, _FIRST_WORD.match(typed).group(0) if word else typed))
 
     def hint(self) -> str:
         """The next objective's hint (counted)."""
@@ -541,8 +595,10 @@ class LabSession:
 
     def results(self) -> dict[str, Any]:
         return {"labId": self.lab["id"], "title": self.lab["title"], "done": len(self.state["done"]),
-                "total": self.total, "complete": self.is_complete, "timedOut": self.state["timedOut"],
-                "hints": self.state["hints"], "commands": len(self.state["history"]),
+                "total": self.total, "complete": self.is_complete, "timed": self.time_limit is not None,
+                "timedOut": self.state["timedOut"],
+                "hints": self.state["hints"], "misses": self.state.get("misses", 0),
+                "commands": len(self.state["history"]),
                 "startedAt": self.state["startedAt"], "finishedAt": self.state["finishedAt"]}
 
     def to_dict(self) -> dict[str, Any]:
@@ -569,7 +625,7 @@ class LabSession:
             if entry.get("match") == "regex":
                 continue
             for a in entry["accept"]:
-                w = _first_word(a)
+                w = _first_word(a, self.lab["shell"])
                 if w:
                     words.add(w)
         return words
@@ -592,6 +648,11 @@ class LabSession:
         if word in ("clear", "cls", "clear-host"):
             return Reply("builtin", clear=True)
         return Reply("exit", "logout" if self.lab["shell"] in ("bash", "zsh") else "")
+
+
+def is_code_lab(lab: dict[str, Any]) -> bool:
+    """True for labs in a language console (Python, C#, Rust) rather than a system shell."""
+    return lab.get("shell") in CODE_SHELLS
 
 
 # --------------------------------------------------------------------------- files and catalog
@@ -676,6 +737,6 @@ def dumps_lab(lab: dict[str, Any]) -> str:
 
 
 __all__ = [
-    "LAB_SCHEMA", "LAB_LIMITS", "PLATFORMS", "SHELLS", "LabSession", "Reply", "check_lab", "validate_lab",
+    "LAB_SCHEMA", "LAB_LIMITS", "PLATFORMS", "SHELLS", "CODE_SHELLS", "is_code_lab", "LabSession", "Reply", "check_lab", "validate_lab",
     "load_lab", "load_labs_dir", "build_lab_catalog", "dumps_lab", "prompt", "not_found",
 ]

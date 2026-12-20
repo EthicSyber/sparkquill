@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-20
+
+Code labs and XP: practise Python, C# and Rust in simulated consoles, run Linux and macOS admin and scheduling labs, and earn XP, ranks and badges.
+
+### Added
+
+- **Language consoles in the Terminal Lab**: labs can run in a Python (`>>>`), C# (`>`, like `csi` or `dotnet script`) or Rust (`>>`, like `evcxr`) console, with `"platform": "any"`. Unknown names get each language's own error (`NameError`, `CS0103`, `E0425`).
+- **15 new labs** (22 in total):
+  - Python: REPL first steps, log and data drills, the analyst's standard library (hashlib, base64, ipaddress, re, json)
+  - C#: interactive first steps, LINQ drills, building an app with the dotnet CLI
+  - Rust: vectors, strings and iterators in evcxr, building a project with cargo
+  - Linux: pipes and text tools, users, groups and permissions, a "site is down" service and disk drill, cron jobs and systemd timers
+  - Windows: Task Scheduler from PowerShell (hunt a malicious task, then create a backup task)
+  - macOS: launchd agents and daemons, scripting the Mac (osascript, defaults, mdfind, pbcopy, shortcuts)
+- **XP, ranks, badges and streaks.** Labs earn XP per objective with bonuses for clearing, no hints, no wrong commands and beating half the clock; quizzes earn XP per correct answer. Seven ranks (Newbie to Root), eleven badges and a daily streak. The site shows an operator profile on the Terminal Lab page and an XP panel after every lab and quiz. `src/sparkquill/gamify.py` and `web/assets/js/core/gamify.js` score identically (shared fixtures).
+- `sparkquill profile [--json] [--reset]`, and `--no-xp` on `play` and `lab`. The terminal profile lives in `~/.sparkquill/profile.json` (or `$SPARKQUILL_HOME`); a damaged file only warns.
+- Lab results include `timed` and `misses` (lines the lab did not recognise), shown as "wrong commands" in the report.
+
+### Changed
+
+- ROADMAP: v1.4 shipped; the next lab milestone is v1.5 and later milestones moved up one.
+
 ## [1.3.0] - 2026-12-20
 
 Terminal Lab: practise the command line in a simulated shell, and learn before you answer.
@@ -138,7 +160,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/EthicSyber/sparkquill/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/EthicSyber/sparkquill/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/EthicSyber/sparkquill/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/EthicSyber/sparkquill/compare/v1.1.0...v1.2.0

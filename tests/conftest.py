@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures"
 
 
+@pytest.fixture(autouse=True)
+def _isolated_profile(tmp_path_factory, monkeypatch):
+    """Never let a test write the real ~/.sparkquill/profile.json."""
+    monkeypatch.setenv("SPARKQUILL_HOME", str(tmp_path_factory.mktemp("sq-home")))
+
+
 def sample_dict(**overrides):
     deck = json.loads((FIXTURES / "valid" / "full.json").read_text(encoding="utf-8"))
     deck.update(overrides)

@@ -1,0 +1,188 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "rust-evcxr-basics",
+  "title": "Rust REPL: vectors, strings and iterators",
+  "description": "Learn Rust's core moves one line at a time in evcxr, the Rust REPL: let, Vec, String, iterators and Option.",
+  "tags": [
+    "rust",
+    "repl",
+    "basics",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "rust",
+  "difficulty": "entry",
+  "briefing": "Rust is compiled, but evcxr gives it a REPL: `cargo install evcxr_repl`, then run `evcxr`. The prompt is >>.\n\nA line ending in ; is a statement and prints nothing. A line without ; is an expression and prints its value.\n\nThings to know:\n- let x = 5; makes an immutable binding. let mut x = 5; can change.\n- vec![1, 2, 3] makes a Vec (a growable list). .len() is its length.\n- String::from(\"text\") makes an owned String; format!() builds one like println!() but returns it.\n- .iter() walks a collection; .map(), .filter() and .sum() work on iterators.\n- v[10] panics when out of range; v.get(10) returns an Option: Some(value) or None.",
+  "objectives": [
+    {
+      "id": "vec",
+      "task": "Create a vector named ports holding 22, 80, 443 and 8080.",
+      "hint": "let ports = vec![22, 80, 443, 8080];",
+      "accept": [
+        "let ports = vec![22, 80, 443, 8080];",
+        "let ports: Vec<i32> = vec![22, 80, 443, 8080];",
+        "let ports: Vec<u16> = vec![22, 80, 443, 8080];"
+      ],
+      "match": "code",
+      "explanation": "Rust works out the element type (i32) from the numbers. The ; makes it a statement, so nothing prints."
+    },
+    {
+      "id": "len",
+      "task": "Show how many ports there are.",
+      "hint": "ports.len()",
+      "accept": [
+        "ports.len()"
+      ],
+      "match": "code",
+      "output": "4"
+    },
+    {
+      "id": "sum",
+      "task": "Add up all the ports with an iterator.",
+      "hint": "ports.iter().sum::<i32>()",
+      "accept": [
+        "ports.iter().sum::<i32>()",
+        "ports.iter().sum::<u32>()",
+        "ports.iter().sum::<u64>()"
+      ],
+      "match": "code",
+      "output": "8625",
+      "explanation": "sum() needs to know the result type, given here with the turbofish ::<i32>."
+    },
+    {
+      "id": "string",
+      "task": "Create an owned String named host with the text web01.",
+      "hint": "let host = String::from(\"web01\");",
+      "accept": [
+        "let host = String::from(\"web01\");",
+        "let host = \"web01\".to_string();",
+        "let host = \"web01\".to_owned();",
+        "let host: String = \"web01\".into();"
+      ],
+      "match": "code",
+      "explanation": "\"web01\" on its own is a &str (borrowed text). String owns its text and can grow."
+    },
+    {
+      "id": "format",
+      "task": "Build \"web01:443\" with format! from host and ports[2].",
+      "hint": "format!(\"{}:{}\", host, ports[2])",
+      "accept": [
+        "format!(\"{}:{}\", host, ports[2])",
+        "format!(\"{host}:{}\", ports[2])"
+      ],
+      "match": "code",
+      "output": "\"web01:443\""
+    },
+    {
+      "id": "filter",
+      "task": "Count the ports above 100 with filter and count.",
+      "hint": "ports.iter().filter(|p| **p > 100).count()",
+      "accept": [
+        "ports\\.iter\\(\\)\\.filter\\(\\|\\s*(\\w+)\\s*\\|\\s*\\*\\*\\1\\s*>\\s*100\\s*\\)\\.count\\(\\)",
+        "ports\\.iter\\(\\)\\.filter\\(\\|\\s*&&?(\\w+)\\s*\\|\\s*\\*?\\1\\s*>\\s*(&)?100\\s*\\)\\.count\\(\\)",
+        "ports\\.iter\\(\\)\\.filter\\(\\|\\s*(\\w+)\\s*\\|\\s*\\1\\s*>\\s*&&100\\s*\\)\\.count\\(\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "2",
+      "explanation": "iter() yields &i32 and filter() passes a reference to that, so p is &&i32: **p, or the pattern |&&p| p > 100."
+    },
+    {
+      "id": "map",
+      "task": "Double every port and collect the result into a new Vec.",
+      "hint": "ports.iter().map(|p| p * 2).collect::<Vec<_>>()",
+      "accept": [
+        "ports\\.iter\\(\\)\\.map\\(\\|\\s*&?(\\w+)\\s*\\|\\s*\\*?\\1\\s*\\*\\s*2\\s*\\)\\.collect::<Vec<_>>\\(\\)",
+        "ports\\.iter\\(\\)\\.map\\(\\|\\s*&?(\\w+)\\s*\\|\\s*\\*?\\1\\s*\\*\\s*2\\s*\\)\\.collect::<Vec<i32>>\\(\\)"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "[44, 160, 886, 16160]"
+    },
+    {
+      "id": "get",
+      "task": "Read index 10 safely, without a panic.",
+      "hint": "ports.get(10)",
+      "accept": [
+        "ports.get(10)"
+      ],
+      "match": "code",
+      "output": "None",
+      "explanation": "get() returns Option<&T>: None here, Some(&22) for ports.get(0). Rust makes you handle the missing case."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ports"
+      ],
+      "match": "code",
+      "output": "[22, 80, 443, 8080]"
+    },
+    {
+      "accept": [
+        "host"
+      ],
+      "match": "code",
+      "output": "\"web01\""
+    },
+    {
+      "accept": [
+        "ports[10]"
+      ],
+      "match": "code",
+      "output": "thread '<unnamed>' panicked at src/lib.rs:1:5:\nindex out of bounds: the len is 4 but the index is 10"
+    },
+    {
+      "accept": [
+        "ports.get(0)"
+      ],
+      "match": "code",
+      "output": "Some(22)"
+    },
+    {
+      "accept": [
+        "ports.iter().sum()"
+      ],
+      "match": "code",
+      "output": "error[E0283]: type annotations needed\n  = note: cannot satisfy `_: Sum<&i32>`\nhelp: consider specifying the generic argument: `sum::<S>()`"
+    },
+    {
+      "accept": [
+        "ports.push(9000);"
+      ],
+      "match": "code",
+      "output": "error[E0596]: cannot borrow `ports` as mutable, as it is not declared as mutable\nhelp: consider changing this to be mutable: `let mut ports`"
+    },
+    {
+      "accept": [
+        "host.len()"
+      ],
+      "match": "code",
+      "output": "5"
+    },
+    {
+      "accept": [
+        "println!(\"{}\", host);",
+        "println!(\"{host}\");"
+      ],
+      "match": "code",
+      "output": "web01"
+    },
+    {
+      "accept": [
+        ":help"
+      ],
+      "match": "code",
+      "output": ":vars             List bound variables and their types\n:type EXPR        Show the type of an expression\n:dep              Add a crate dependency\n:quit             Quit evcxr"
+    },
+    {
+      "accept": [
+        ":vars"
+      ],
+      "match": "code",
+      "output": "ports: Vec<i32>\nhost: String"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-csharp",
+  "title": "C# fixture",
+  "platform": "any",
+  "shell": "csharp",
+  "briefing": "Use csi.",
+  "objectives": [
+    {
+      "id": "sum",
+      "task": "Sum the array.",
+      "accept": [
+        "nums.Sum()"
+      ],
+      "match": "code",
+      "output": "10"
+    }
+  ]
+}

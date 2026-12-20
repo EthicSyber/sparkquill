@@ -6,7 +6,8 @@ import pytest
 
 from sparkquill.cli import run
 from sparkquill.errors import ErrorCode, LabStateError, LabValidationError
-from sparkquill.labs import (COMMON_COMMANDS, LAB_KEYS, LAB_LIMITS, LabSession, build_lab_catalog, check_lab,
+from sparkquill.labs import (COMMON_COMMANDS, LAB_KEYS, LAB_LIMITS, PLATFORMS, SHELLS, LabSession, build_lab_catalog,
+                             check_lab,
                              load_lab, load_labs_dir, prompt, validate_lab)
 from sparkquill.tui import Console, run_lab
 from tests.conftest import ROOT
@@ -43,6 +44,7 @@ def test_simulated_shell_matches_the_recorded_runs():
         for step in recorded["steps"][1:]:
             assert session.run(step["input"]).to_dict() == step["reply"], step["input"]
             assert session.prompt == step["prompt"] and session.done == step["done"]
+            assert session.state["hints"] == step["hints"] and session.state["misses"] == step["misses"]
 
 
 def test_schema_file_lists_every_field():
@@ -85,7 +87,8 @@ def test_published_labs_can_be_finished(path):
     for obj in lab["objectives"]:
         assert obj.get("output") or obj.get("cwd") or obj.get("explanation"), obj["id"]
         if obj.get("match") == "regex":
-            assert obj.get("output") and obj.get("hint"), f"{obj['id']}: regex objectives need their own output and a hint"
+            assert obj.get("hint") and (obj.get("output") or obj.get("explanation")), \
+                f"{obj['id']}: regex objectives need a hint, and an output or an explanation"
             continue
         assert session.run(obj["accept"][0]).completed == [obj["id"]], obj["accept"][0]
 
@@ -93,10 +96,10 @@ def test_published_labs_can_be_finished(path):
 def test_published_labs_cover_every_shell():
     report = load_labs_dir(ROOT / "labs")
     assert not report.errors
-    assert {lab["shell"] for _, lab in report.labs} == {"bash", "zsh", "cmd", "powershell"}
+    assert {lab["shell"] for _, lab in report.labs} == set(SHELLS)
     catalog = build_lab_catalog([lab for _, lab in report.labs])
     assert [entry["platform"] for entry in catalog["labs"]] == sorted(
-        (entry["platform"] for entry in catalog["labs"]), key=["linux", "macos", "windows"].index)
+        (entry["platform"] for entry in catalog["labs"]), key=list(PLATFORMS).index)
 
 
 def test_labs_folder_refuses_strays(tmp_path):
@@ -151,7 +154,7 @@ def test_cli_lists_and_plays_labs(monkeypatch, capsys, tmp_path):
     assert run(["labs"]) == 0
     assert "linux-incident-triage" in capsys.readouterr().out
     assert run(["labs", "--json"]) == 0
-    assert {lab["shell"] for lab in json.loads(capsys.readouterr().out)} == {"bash", "zsh", "cmd", "powershell"}
+    assert {lab["shell"] for lab in json.loads(capsys.readouterr().out)} == set(SHELLS)
     lines = iter(["", "exit"])
     monkeypatch.setattr("builtins.input", lambda _="": next(lines))
     assert run(["lab", "cmd-basics", "--no-timer"]) == 0

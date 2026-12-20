@@ -53,17 +53,25 @@ Where SparkQuill started: learn the command line by doing, with a lesson first a
 - ✅ Labs in the browser (`terminal.html`) and in a real terminal (`sparkquill lab <id>`), with hints, history, `cd` that moves the prompt, an optional countdown and best times saved locally
 - ✅ First labs: Linux incident triage, macOS persistence hunt, Windows CMD triage, PowerShell triage, and shell basics for bash, CMD and PowerShell
 
-## v1.4: Terminal Lab, level two ⬜
+## v1.4: Code labs and XP ✅ (2026-12-20)
+
+- ✅ Language consoles in labs: Python (`>>>`), C# (`>`) and Rust (`>>`), with each language's own errors
+- ✅ 15 new labs: Python (REPL basics, data drills, security standard library), C# (interactive basics, LINQ drills, dotnet CLI), Rust (evcxr basics, cargo workflow), Linux (pipes and text, users and permissions, services and disks, cron and systemd timers), Windows Task Scheduler, macOS launchd and macOS scripting
+- ✅ XP, seven ranks, eleven badges and daily streaks, on the site and in `sparkquill profile`, scored the same way in Python and JavaScript
+- ✅ Wrong-command counting and a Clean run bonus
+
+## v1.5: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
 - ⬜ Tab completion and `man`/`Get-Help` pages for the commands a lab knows
 - ⬜ **Speed-run mode**: a ladder of timed command challenges with a combo multiplier and a local leaderboard
-- ⬜ More labs: log hunting (`grep`, `awk`, `Select-String`), networking (`ip`, `dig`, `Test-NetConnection`), users and permissions, file forensics (`find`, `stat`, `Get-FileHash`), Active Directory recon (`net`, `Get-AD*`)
-- ⬜ Lab streaks and badges on the library page
+- ⬜ More labs: networking (`ip`, `dig`, `Test-NetConnection`), file forensics (`find`, `stat`, `Get-FileHash`), Active Directory recon (`net`, `Get-AD*`), bash and PowerShell scripting, Go and JavaScript consoles
+- ⬜ Multi-line code objectives (a function or a loop, not just one line)
+- ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.5: Hardening and polish ⬜
+## v1.6: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -76,7 +84,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.6: Study modes ⬜
+## v1.7: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -87,7 +95,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.7: Content engine ⬜
+## v1.8: Content engine ⬜
 
 More ways to make questions.
 
@@ -102,7 +110,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.8: Offline and installable ⬜
+## v1.9: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

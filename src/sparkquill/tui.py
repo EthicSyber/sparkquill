@@ -227,8 +227,9 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
 
 # --------------------------------------------------------------------------- Terminal Lab
 
-SHELL_LABEL = {"bash": "bash", "zsh": "zsh", "cmd": "Command Prompt", "powershell": "PowerShell"}
-PLATFORM_LABEL = {"linux": "Linux", "macos": "macOS", "windows": "Windows"}
+SHELL_LABEL = {"bash": "bash", "zsh": "zsh", "cmd": "Command Prompt", "powershell": "PowerShell",
+               "python": "Python", "csharp": "C#", "rust": "Rust"}
+PLATFORM_LABEL = {"linux": "Linux", "macos": "macOS", "windows": "Windows", "any": "Code console"}
 
 
 def _clock(seconds: float) -> str:
@@ -300,9 +301,58 @@ def run_lab(session: Any, *, console: Console | None = None, read: Callable[[str
         c.line(f"CONNECTION DROPPED  time ran out with {r['done']}/{r['total']} objectives", "bold", "red")
     else:
         c.line(f"{r['done']}/{r['total']} objectives done", "amber")
-    c.line(f"  hints used: {r['hints']} · commands typed: {r['commands']}", "muted")
+    c.line(f"  hints used: {r['hints']} · wrong commands: {r['misses']} · commands typed: {r['commands']}", "muted")
     for obj, done in session.objectives():
         if not done:
             answer = obj["accept"][0] if obj.get("match") != "regex" else obj.get("hint", "see the hint")
             c.wrap(f"{obj['task']}  →  {answer}", "  ○ ", "muted")
     return {**r, "seconds": round(seconds, 1)}
+
+
+# --------------------------------------------------------------------------- XP and badges
+
+def _bar(percent: int, width: int = 20) -> str:
+    filled = max(0, min(width, percent * width // 100))
+    return "█" * filled + "░" * (width - filled)
+
+
+def show_award(award: dict[str, Any], *, console: Console | None = None) -> None:
+    """Print what a run earned: XP with its parts, rank progress, new badges and the streak."""
+    from .gamify import badge_info
+    c = console or Console()
+    tag = "  (replay: 25%)" if award.get("replay") else ""
+    c.line(f"+{award['xp']} XP{tag}", "bold", "magenta")
+    for part in award["parts"]:
+        c.line(f"  {part['label']:<24} +{part['xp']}", "muted")
+    r = award["rank"]
+    if award.get("rankUp"):
+        c.line(f"RANK UP  level {r['level']}: {r['name']}", "bold", "amber")
+    nxt = f"{r['next']} XP for the next rank" if r["next"] is not None else "top rank"
+    c.line(f"  {r['name']} {c.paint(_bar(r['progress']), 'cyan')} {r['progress']}%  ({nxt})")
+    for badge in award["badges"]:
+        info = badge_info(badge)
+        c.line(f"★ BADGE UNLOCKED  {info['name']}: {info['description']}", "bold", "lime")
+    if award.get("streak", 0) > 1:
+        c.line(f"  streak: {award['streak']} days in a row", "amber")
+
+
+def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> None:
+    """Print a profile: rank, XP, streak, cleared labs and every badge (earned or locked)."""
+    from .gamify import BADGES, normalise_profile, rank
+    c = console or Console()
+    p = normalise_profile(profile)
+    r = rank(p["xp"])
+    c.line()
+    c.line("⚡ SPARKQUILL OPERATOR PROFILE", "bold", "cyan")
+    c.line(f"Level {r['level']}: {r['name']}  ·  {p['xp']} XP", "bold", "magenta")
+    nxt = f"{r['next'] - p['xp']} XP to the next rank" if r["next"] is not None else "top rank reached"
+    c.line(f"  {c.paint(_bar(r['progress']), 'cyan')} {r['progress']}%  ({nxt})")
+    c.line(f"  labs cleared: {len(p['cleared'])} · quizzes finished: {p['quizzes']} · "
+           f"streak: {p['streak']['days']} (best {p['streak']['best']})", "muted")
+    c.line()
+    c.line("BADGES", "bold", "cyan")
+    for bid, name, how in BADGES:
+        if bid in p["badges"]:
+            c.line(f"  ★ {name:<16} {how}", "lime")
+        else:
+            c.line(f"  ☆ {name:<16} {how}", "muted")
