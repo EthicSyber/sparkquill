@@ -50,7 +50,7 @@ export function showFault(err, { container, title = 'System fault', retry, home 
       'div',
       { class: 'actions' },
       retry ? h('button', { class: 'btn', type: 'button', onclick: retry }, 'Retry') : null,
-      home ? h('a', { class: 'btn btn--ghost', href: './' }, 'Back to library') : null,
+      home ? h('a', { class: 'btn btn--ghost', href: './' }, 'Back to home') : null,
     ),
     h(
       'details',

@@ -59,6 +59,7 @@ Where SparkQuill started: learn the command line by doing, with a lesson first a
 - ✅ 15 new labs: Python (REPL basics, data drills, security standard library), C# (interactive basics, LINQ drills, dotnet CLI), Rust (evcxr basics, cargo workflow), Linux (pipes and text, users and permissions, services and disks, cron and systemd timers), Windows Task Scheduler, macOS launchd and macOS scripting
 - ✅ XP, seven ranks, eleven badges and daily streaks, on the site and in `sparkquill profile`, scored the same way in Python and JavaScript
 - ✅ Wrong-command counting and a Clean run bonus
+- ✅ v1.4.1: one menu on every page (Home, Quizzes, Labs, GitHub), a home page with your progress, and a separate Quizzes page
 
 ## v1.5: Terminal Lab, level two ⬜
 

@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-20
+
+A clearer site: one menu on every page, a real home page, and quizzes on their own page.
+
+### Added
+
+- **Main menu** on every page: Home, Quizzes, Labs and GitHub (the project repository). On phones it folds into a Menu button (Escape closes it); without JavaScript the links simply stay visible.
+- **Home page**: site stats, three ways in (Quizzes, Labs, Build a deck), your operator profile (rank, XP, badges, streak) and the last five quiz and lab runs to pick up again.
+- **Quizzes page** (`quizzes.html`): the deck library with search, tag filters and your own decks.
+- Footer links to About, the deck builder, the changelog and the issue tracker.
+- `tests/test_site_nav.py` checks that every page has the same menu with the right page marked as current.
+
+### Changed
+
+- Builder and About moved out of the main menu: the builder is on the home page, the Quizzes page ("+ New deck") and the footer; About is in the footer. The quiz runner and builder mark Quizzes as the current section.
+- "Back to library" links now go to the home page or the Quizzes page.
+
 ## [1.4.0] - 2026-12-20
 
 Code labs and XP: practise Python, C# and Rust in simulated consoles, run Linux and macOS admin and scheduling labs, and earn XP, ranks and badges.
@@ -160,7 +177,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/EthicSyber/sparkquill/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/EthicSyber/sparkquill/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/EthicSyber/sparkquill/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/EthicSyber/sparkquill/compare/v1.2.0...v1.2.1

@@ -58,6 +58,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 
 **No runtime dependencies.** Python uses the standard library only (`dependencies = []`); test/build tools go in the `dev` extra. The website loads nothing from other origins and needs no npm packages.
 
+**One menu everywhere.** Every page except `404.html` has the same header menu (Home `./`, Quizzes `quizzes.html`, Labs `terminal.html`, GitHub) with `aria-current` on the page's section, the hidden `.nav-toggle` button that `shell.js` turns on for small screens, and the footer links. `tests/test_site_nav.py` checks it, so a new page must be added to its `CURRENT` map.
+
 **Web security.** No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` or `new Function`; build DOM with `h()`. No inline `<script>`/`<style>` and no `style="…"` (use `h(tag, { style: {…} })`). Every page keeps its CSP meta. The only inline code is in the self-contained `404.html`, pinned by sha256 hashes that `sparkquill check` verifies. Treat every deck as untrusted.
 
 **Files.** Writes go through `files.write_text_atomic` / `save_deck` (canonical: `$schema` hint first, 2-space indent, trailing newline). `build` only empties an output folder it created (it leaves a `.sparkquill-build` marker).

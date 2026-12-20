@@ -5,7 +5,7 @@
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
 
-export const VERSION = '1.4.0';
+export const VERSION = '1.4.1';
 
 let warnedStorage = false;
 
@@ -22,6 +22,7 @@ export async function boot(page) {
     },
   });
   for (const el of document.querySelectorAll('[data-version]')) el.textContent = `v${VERSION}`;
+  setUpNavMenu();
   for (const el of document.querySelectorAll('[data-year]')) el.textContent = String(new Date().getFullYear());
   const main = document.querySelector('main');
   try {
@@ -31,4 +32,31 @@ export async function boot(page) {
   } finally {
     document.documentElement.classList.add('is-ready');
   }
+}
+
+/**
+ * The main menu: on narrow screens the nav collapses behind a Menu button.
+ * Without JavaScript the button stays hidden and the links stay visible.
+ */
+export function setUpNavMenu(doc = document) {
+  const header = doc.querySelector('.site-header');
+  const button = doc.querySelector('.nav-toggle');
+  const nav = doc.getElementById('site-nav');
+  if (!header || !button || !nav || header.classList.contains('has-menu')) return;
+  header.classList.add('has-menu');
+  button.hidden = false;
+  const set = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  };
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  doc.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) {
+      set(false);
+      button.focus();
+    }
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) set(false);
+  });
 }

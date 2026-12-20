@@ -22,7 +22,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | | |
 |---|---|
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only. |
-| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a deck library, a quiz runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
+| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
 It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert, command-line and coding decks: **20 decks, 578 questions and 22 terminal labs**.
 
@@ -141,6 +141,8 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 
 **Website**
 
+- One menu on every page: Home, Quizzes, Labs and GitHub (it folds into a Menu button on phones)
+- A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
@@ -188,4 +190,4 @@ SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicS
 
 You're free to use, change and share it, including in commercial work. The one condition is that you keep the copyright notice, `Copyright (c) 2026 EthicSyber`, and the licence text with any copy or substantial part of the code. If SparkQuill helps you pass an exam, a mention or a link back is appreciated.
 
-<p align="center"><sub><code>SPARKQUILL v1.4.0</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>
+<p align="center"><sub><code>SPARKQUILL v1.4.1</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>

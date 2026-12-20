@@ -197,14 +197,21 @@ kbd {
   text-shadow: 0 0 0.6rem rgb(255 176 32 / 0.7);
 }
 
-.site-nav {
+.site-nav__list {
   display: flex;
+  align-items: center;
   gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-family: var(--font-mono);
   font-size: 0.9rem;
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.4rem 0.75rem;
   color: var(--muted);
   text-decoration: none;
@@ -220,6 +227,113 @@ kbd {
   color: var(--cyan);
   border-color: var(--cyan);
   box-shadow: var(--glow-cyan);
+}
+
+.site-nav__external {
+  margin-left: 0.5rem;
+}
+
+.site-nav__external:hover {
+  color: var(--magenta);
+}
+
+.site-nav__icon {
+  flex: none;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line-hot);
+  cursor: pointer;
+}
+
+.nav-toggle:hover,
+.site-header.is-open .nav-toggle {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 1rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle__bars {
+  position: relative;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle__bars::before {
+  top: -5px;
+}
+
+.nav-toggle__bars::after {
+  top: 5px;
+}
+
+@media (max-width: 40rem) {
+  .site-header.has-menu .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header.has-menu .site-nav {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .site-header.has-menu.is-open .site-nav {
+    display: block;
+  }
+
+  .site-header.has-menu .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 0;
+  }
+
+  .site-header.has-menu .site-nav a {
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .site-nav__external {
+    margin-left: 0;
+  }
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  flex-basis: 100%;
+}
+
+.footer-nav a {
+  color: var(--muted);
+}
+
+.footer-nav a:hover {
+  color: var(--cyan);
 }
 
 main {
@@ -1882,6 +1996,108 @@ input[type="radio"] {
 .award__badges {
   display: grid;
   gap: 0.5rem;
+}
+
+/* ------------------------------------------------------------ home page */
+.page-head {
+  margin-bottom: 2rem;
+}
+
+.page-lead {
+  max-width: 48rem;
+  color: var(--muted);
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 3rem;
+}
+
+.mode-card {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-card:hover,
+.mode-card:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.mode-card__icon {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--magenta);
+  text-shadow: var(--glow-magenta);
+}
+
+.mode-card__title {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+}
+
+.mode-card__text {
+  color: var(--muted);
+}
+
+.mode-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--lime);
+}
+
+.recent {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent__item {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.recent__kind {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+}
+
+.recent__kind--lab {
+  color: var(--lime);
+}
+
+.recent__detail {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .recent__item {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -702,7 +702,7 @@ boot(async ({ store }) => {
                 `Retry ${r.missed.length} missed`,
               )
             : null,
-          h('a', { class: 'btn btn--ghost', href: './' }, 'Library'),
+          h('a', { class: 'btn btn--ghost', href: 'quizzes.html' }, 'All quizzes'),
         ),
         bars('By category', r.byCategory),
         bars('By difficulty', r.byDifficulty, DIFFICULTY_LABEL),
