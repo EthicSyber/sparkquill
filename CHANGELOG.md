@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-20
+
+### Fixed
+
+- Python API page: long code lines (mostly the `# comments` at the end of examples) were cut off at the edge of their box. Code now wraps inside the panel, and the page uses more of a wide screen.
+- Python API page: inline code no longer has a green background behind its green text, which made it glow too much. It has a thin outline instead.
+
 ## [1.5.0] - 2026-12-20
 
 Cisco networking labs for CCNA and CCNP, and the Python reference on the website.
@@ -195,7 +202,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/EthicSyber/sparkquill/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EthicSyber/sparkquill/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/EthicSyber/sparkquill/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/EthicSyber/sparkquill/compare/v1.3.0...v1.4.0

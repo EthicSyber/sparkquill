@@ -77,3 +77,9 @@ def test_api_page_needs_its_slots(project):
     api.write_text(api.read_text(encoding="utf-8").replace("<!-- sparkquill:api-body -->", ""), encoding="utf-8")
     problems, _ = check_project(Project(project))
     assert any("web/api.html: needs one <!-- sparkquill:api-body -->" in p for p in problems)
+
+
+def test_api_code_wraps_instead_of_hiding():
+    css = (ROOT / "web" / "assets" / "css" / "sparkquill.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.api-doc pre \{[^}]*white-space: pre-wrap;[^}]*\}", css)
+    assert rule and "overflow-wrap: anywhere" in rule.group(0)

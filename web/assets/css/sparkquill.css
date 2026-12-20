@@ -1530,8 +1530,8 @@ input[type="radio"] {
 .status-warn { color: var(--amber); }
 
 /* Python API */
-.api-page {
-  max-width: 76rem;
+main.api-page {
+  max-width: 96rem;
 }
 
 .api-hero p {
@@ -1554,7 +1554,7 @@ input[type="radio"] {
 
 .api-layout {
   display: grid;
-  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
   gap: 1.2rem;
   align-items: start;
   margin-top: 1.2rem;
@@ -1645,6 +1645,20 @@ input[type="radio"] {
   background: none;
   padding: 0;
   color: var(--text);
+}
+
+/* Inline code on the API page: no green wash behind green text, just a thin outline. */
+.api-hero p code,
+.api-doc :not(pre) > code {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0 0.3em;
+}
+
+/* Long lines wrap instead of hiding past the edge of the panel. */
+.api-doc pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 pre.has-copy {
