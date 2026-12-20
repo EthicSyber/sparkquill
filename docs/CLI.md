@@ -1,5 +1,7 @@
 # The `sparkquill` command
 
+A one-page summary. The full reference, with every option, the library API, errors and examples, is [PYTHON.md](PYTHON.md).
+
 Install it with `pip install sparkquill`, or from the repository with `pip install -e .` (see [QUICKSTART.md](QUICKSTART.md)). The package includes the built-in decks, so `play`, `info` and `list` work anywhere; `check`, `build` and `serve` need the repository. Every command exits with `0` when all is well, `1` when it found problems, and `2` for a usage mistake. Errors print their `SQ_*` code, every issue, and a hint. Set `NO_COLOR=1` to turn colour off.
 
 | Command | What it does |

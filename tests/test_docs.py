@@ -59,3 +59,25 @@ def test_package_ships_the_decks():
     assert '"decks" = "sparkquill/data/decks"' in pyproject
     sdist = re.search(r"\[tool\.hatch\.build\.targets\.sdist\]\ninclude = \[(.*?)\]", pyproject).group(1)
     assert '"decks"' in sdist
+
+
+def test_python_reference_examples_run(monkeypatch, capsys):
+    """Every ```python block in docs/PYTHON.md runs as written from the repository root."""
+    monkeypatch.chdir(ROOT)
+    text = (ROOT / "docs" / "PYTHON.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"```python\n(.*?)```", text, re.S)
+    assert len(blocks) >= 15
+    for i, block in enumerate(blocks):
+        exec(compile(block, f"docs/PYTHON.md block {i + 1}", "exec"), {})
+
+
+def test_python_reference_covers_the_api():
+    """Every public name and every CLI command appears in docs/PYTHON.md."""
+    import sparkquill
+    from sparkquill.cli import make_parser
+    doc = (ROOT / "docs" / "PYTHON.md").read_text(encoding="utf-8")
+    missing = [n for n in sparkquill.__all__ if n != "__version__" and n not in doc]
+    commands = make_parser()._subparsers._group_actions[0].choices
+    headings = "\n".join(line for line in doc.splitlines() if line.startswith("### "))
+    missing += [f"`{c}`" for c in commands if f"`{c}`" not in headings]
+    assert not missing

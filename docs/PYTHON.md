@@ -1,0 +1,657 @@
+# Python reference
+
+Everything the `sparkquill` Python package offers: the command line, the library API, and the errors it raises. The package needs Python 3.10 or newer and uses only the standard library.
+
+- [Install](#install)
+- [Command line](#command-line)
+- [Library API](#library-api)
+- [Errors](#errors)
+- [Recipes](#recipes)
+
+Related: [SCHEMA.md](SCHEMA.md) (the deck format), [ERRORS.md](ERRORS.md) (every error code, shared with the web app), [CLI.md](CLI.md) (a one-page command summary).
+
+---
+
+## Install
+
+```bash
+pip install sparkquill            # from PyPI: the CLI, the library and the built-in decks
+sparkquill --version
+```
+
+To work on the decks or the website, install the repository instead:
+
+```bash
+cd ~/Developer/sparkquill
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e '.[dev]'           # adds pytest, pyflakes and build
+```
+
+| Installed from | `play`, `info`, `list`, `validate`, `convert`, CSV | `check`, `build`, `serve` |
+|---|---|---|
+| PyPI | ✅ (built-in decks included) | needs the repository |
+| The repository | ✅ | ✅ |
+
+---
+
+## Command line
+
+```
+sparkquill [--version] COMMAND [options]
+```
+
+**Exit codes:** `0` all good · `1` problems found (invalid deck, failed build, unknown deck) · `2` usage mistake (bad option). Ctrl+C exits with `130`.
+
+**Errors** print as `✗ SQ_CODE: message`, then every issue and a `> hint` line. Codes are listed in [ERRORS.md](ERRORS.md).
+
+**Colour** is on in a terminal and off when output is piped. Set `NO_COLOR=1` to turn it off everywhere, or `FORCE_COLOR=1` to keep it on in a pipe.
+
+**Deck arguments** (`DECK`) accept a path to a `.json` file or a deck id. Ids are looked up in `./decks/` first, then in the built-in decks.
+
+**Writing files:** commands that write refuse to overwrite an existing file unless you pass `--force`. `-o/--output` picks another path. Files are written atomically (a crash never leaves half a file).
+
+### `validate`: check deck files
+
+```
+sparkquill validate [PATH ...] [--json]
+```
+
+| Option | Meaning |
+|---|---|
+| `PATH` | Deck files or folders. Default: `decks/` |
+| `--json` | Print a JSON list of results instead of text |
+
+A folder is checked strictly: only `<id>.json` decks named after their id, plus `README.md`, are allowed. Exit code `1` if anything fails.
+
+```console
+$ sparkquill validate decks/oscp.json
+✓ decks/oscp.json  36 questions
+$ sparkquill validate decks --json
+[ { "file": "decks/ccna-labs.json", "ok": true, "questions": 30 }, … ]
+```
+
+### `check`: check decks and the website without writing
+
+```
+sparkquill check [--root DIR]
+```
+
+Validates every deck **and** the web app: each page's Content Security Policy, internal links, banned JavaScript (`innerHTML`, `eval`, …), the hashes pinned in `404.html`, and that every version number agrees. Run it before every push. Needs the repository.
+
+```console
+$ sparkquill check
+✓ 16 decks, 534 questions, web app OK
+```
+
+### `build`: write the website
+
+```
+sparkquill build [--root DIR] [--out DIR]
+```
+
+Runs `check`, then writes the site to `_site/` (or `--out`). If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file.
+
+### `serve`: preview the website
+
+```
+sparkquill serve [--root DIR] [--out DIR] [--port 8080] [--quiet]
+```
+
+Builds, then serves the site on `http://localhost:8080` (bound to `127.0.0.1` only) with the real 404 page and caching off. `--quiet` hides request logs. Ctrl+C stops it.
+
+### `play`: quiz in the terminal
+
+```
+sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed N] [--no-shuffle]
+```
+
+| Option | Meaning |
+|---|---|
+| `--limit N` | Ask at most N questions |
+| `--difficulty` | `entry`, `intermediate`, `advanced` or `expert` |
+| `--category NAME` | Only questions in this category (exact name, see `info`) |
+| `--seed N` | Repeatable order: the same seed gives the same run |
+| `--no-shuffle` | Keep the deck's question and choice order |
+
+Answer choice questions with `1`–`8` or `A`–`H`, several for multi-select (`1 3` or `A,C`). Typed-answer questions show a shell prompt (`R1#`, `$`, `>>>`): type the command or line of code and press Enter. `q` quits a choice question; `:q` or Ctrl-D quits a typed one (since `q` could be a real answer).
+
+```console
+$ sparkquill play oscp --difficulty entry --limit 5
+```
+
+### `list`: the decks you can play
+
+```
+sparkquill list [--json]
+```
+
+Lists decks from `./decks/` and the built-in decks, with their question counts.
+
+```console
+$ sparkquill list
+  ccna-labs            30 q  CCNA: Lab Commands
+  ccna-mixed-expert    15 q  CCNA: Expert Mixed Bag
+  …
+```
+
+### `info`: what a deck contains
+
+```
+sparkquill info DECK [--json]
+```
+
+Counts by question type, difficulty and category, plus how many questions have exhibits and explanations. `--json` prints the same as [`Deck.stats()`](#deck-question-choice) with `id` and `title` added.
+
+### `new`: start a deck
+
+```
+sparkquill new ID [--title TITLE] [-o FILE] [--force]
+```
+
+Writes `decks/<id>.json` with one template question to replace. The id is turned into a slug (`"My Deck"` → `my-deck`).
+
+### `convert`: bring in an old file
+
+```
+sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...] [-o FILE] [--force]
+```
+
+Converts a CCNA_STUDY or QuizModel JSON file into a SparkQuill deck and lists every automatic repair it made (duplicate answers removed, answers matched by prefix, exhibits split out of prompts, trailing commas). `--tag` can be repeated. Default output: `decks/<id>.json`.
+
+### `import-csv` and `export-csv`: edit in a spreadsheet
+
+```
+sparkquill import-csv FILE [--title T] [--id ID] [--description D] [--tag T ...] [-o FILE] [--force]
+sparkquill export-csv DECK [-o FILE] [--force]
+```
+
+Columns are listed in [CLI.md](CLI.md#csv-columns). Problems are reported by spreadsheet row (`row 3.answer`). Export needs choice ids `A`, `B`, `C`… in order.
+
+### `schema`: print the JSON Schema
+
+```
+sparkquill schema > deck.schema.json
+```
+
+Prints `schema/deck.schema.json` (the repository's copy, or the one shipped in the package).
+
+---
+
+## Library API
+
+```python
+import sparkquill
+from sparkquill import load_deck, QuizSession, SparkQuillError
+```
+
+The names above are importable from `sparkquill` directly. Everything else lives in a submodule:
+
+| Module | What it is for |
+|---|---|
+| `sparkquill` | The common names: models, loading, validation, the quiz engine, errors |
+| `sparkquill.models` | `Deck`, `Question`, `Choice` (immutable) |
+| `sparkquill.schema` | Validation, normalisation and format constants |
+| `sparkquill.files` | Reading and writing deck files, folder checks |
+| `sparkquill.engine` | `QuizSession`, `Outcome`, `Results` |
+| `sparkquill.matching` | How typed answers are compared |
+| `sparkquill.csvio` | CSV import and export |
+| `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
+| `sparkquill.catalog` | The library index (`decks/index.json`) |
+| `sparkquill.build` | Checking and building the website |
+| `sparkquill.tui` | The terminal quiz and its neon console |
+| `sparkquill.errors` | The exceptions toolkit |
+
+Every example below runs as written from the repository root (the test suite runs them).
+
+### Loading, validating and saving decks
+
+| Function | Returns | Raises |
+|---|---|---|
+| `load_deck(path, *, check_filename=False)` | `Deck` | `DeckLoadError` (missing, bad JSON), `ImportExportError` (over 2 MB, not UTF-8), `LegacyFormatError` (another format), `DeckValidationError` (breaks the schema, or the file name doesn't match the id when `check_filename=True`) |
+| `load_decks_dir(folder)` | `DirReport(decks, errors)` | nothing for bad decks: they are collected in `errors` |
+| `save_deck(deck, path)` | the `Path` written | `StorageError` if the disk write fails |
+| `validate_deck(raw, *, source="deck")` | the normalised deck as a `dict` | `DeckValidationError` with every issue |
+| `check_deck(raw)` | `(dict or None, issues)` | never raises |
+| `Deck.from_dict(raw, *, source="deck")` | `Deck` | `DeckValidationError` |
+
+```python
+from sparkquill import load_deck, load_decks_dir, check_deck
+
+deck = load_deck("decks/oscp.json")
+print(deck.title, len(deck))            # OffSec OSCP+ (PEN-200) 36
+
+report = load_decks_dir("decks")
+print(report.ok, len(report.decks))     # True 16
+for path, err in report.errors:         # (path, SparkQuillError) for each bad file
+    print(path, err)
+
+deck_dict, issues = check_deck({"schema": "sparkquill.deck/1", "id": "x", "title": "X", "questions": []})
+print(deck_dict, issues)                # None [{'path': 'questions', 'message': 'needs at least one question'}]
+```
+
+`validate_deck` and `Deck.from_dict` **normalise** as well as check: text is trimmed, tags are lowercased, empty optional fields are dropped, and fields that equal their default are left out. `save_deck` writes the canonical layout (`"$schema"` hint first, two-space indent, trailing newline), so a deck saved twice is byte-for-byte the same.
+
+```python
+import tempfile
+from pathlib import Path
+from sparkquill import Deck, save_deck, load_deck
+
+deck = Deck.from_dict({
+    "schema": "sparkquill.deck/1",
+    "id": "linux-basics",
+    "title": "Linux Basics",
+    "tags": ["Linux", "CLI"],
+    "questions": [
+        {"id": "q1", "type": "multiple-choice", "prompt": "Which command prints the working directory?",
+         "choices": [{"id": "A", "text": "pwd"}, {"id": "B", "text": "cwd"}, {"id": "C", "text": "dir"}],
+         "answer": "A", "difficulty": "entry"},
+        {"id": "q2", "type": "command", "prompt": "List every file, including hidden ones, in long format.",
+         "shell": "$", "accept": ["ls -la", "ls -al"], "language": "bash",
+         "explanation": "-l is the long format; -a includes dotfiles."},
+    ],
+})
+print(deck.tags)                          # ('linux', 'cli')
+
+with tempfile.TemporaryDirectory() as tmp:
+    path = save_deck(deck, Path(tmp) / "linux-basics.json")
+    assert load_deck(path, check_filename=True) == deck
+```
+
+### `Deck`, `Question`, `Choice`
+
+Frozen dataclasses: they can't be changed after creation, compare by value, and are safe to share. Build them with `Deck.from_dict` (which validates) rather than by hand.
+
+**`Deck`** `(id, title, questions, description="", tags=())`
+
+| Member | Meaning |
+|---|---|
+| `len(deck)`, `for q in deck` | Number of questions; iterate over them |
+| `deck.question(id)` | The `Question` with that id (`KeyError` if none) |
+| `deck.categories` | Sorted category names in use |
+| `deck.difficulties` | Difficulty tiers in use, easiest first |
+| `deck.stats()` | `{"questions", "types", "difficulties", "categories", "with_exhibit", "with_explanation"}` |
+| `deck.to_dict()` | Plain dict in the deck format (no `$schema` hint) |
+| `Deck.from_dict(raw, source=…)` | Validate and build |
+
+**`Question`**
+
+| Field | Meaning |
+|---|---|
+| `id`, `type`, `prompt` | Always set. `type` is `multiple-choice`, `true-false`, `multi-select` or `command` |
+| `choices`, `answer` | Tuples of `Choice` and of choice ids. Empty for `command` questions |
+| `code`, `category`, `difficulty`, `explanation` | `""` when not set |
+| `shell`, `accept`, `match`, `case_sensitive`, `language` | Typed-answer fields. `match` defaults to `"command"`; `case_sensitive` is `None` for "the match mode's default" |
+| `is_command`, `is_multi` | Type checks |
+| `correct_choices` | The `Choice` objects in `answer` |
+| `choice(id)` | One `Choice` (`KeyError` if none) |
+| `is_correct(picked)` | Choice id(s) for choice questions, typed text for `command` questions |
+| `to_dict()` | Plain dict in canonical key order |
+
+**`Choice`** `(id, text)`
+
+```python
+from sparkquill import load_deck
+
+deck = load_deck("decks/oscp.json")
+print(deck.stats()["types"])   # {'multiple-choice': 22, 'multi-select': 4, 'true-false': 4, 'command': 6}
+
+q = deck.question("q31")
+print(q.type, q.match)                       # command regex
+print(q.is_correct("nmap -p- 10.11.1.5"))    # True
+print(q.is_correct("nmap 10.11.1.5"))        # False
+```
+
+### Format constants (`sparkquill.schema`)
+
+| Name | Value |
+|---|---|
+| `DECK_SCHEMA` | `"sparkquill.deck/1"` |
+| `QUESTION_TYPES` | `("multiple-choice", "true-false", "multi-select", "command")` |
+| `DIFFICULTIES` | `("entry", "intermediate", "advanced", "expert")` |
+| `LANGUAGES` | Values allowed in `language` (`cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql`, `text`) |
+| `LIMITS` | Read-only mapping of every length and count limit, e.g. `LIMITS["maxQuestions"]` is 1000 |
+| `slugify(text)` | `"CCNA: Routing"` → `"ccna-routing"` |
+| `check_question(raw, path)` / `validate_question(raw, path)` | Check one question; the second raises `QuestionValidationError` |
+| `js_length(text)` | Length in UTF-16 units, the way the browser counts (used for every limit) |
+
+### Typed answers (`sparkquill.matching`)
+
+The rules that decide whether a typed answer is accepted. The web app uses an exact JavaScript copy. The match modes are explained in [SCHEMA.md](SCHEMA.md#typed-answers-type-command).
+
+| Name | Meaning |
+|---|---|
+| `is_match(typed, accept, mode="command", case_sensitive=None)` | `True` if `typed` matches any answer in `accept`. Blank input and input over `MAX_INPUT` (1000) characters never match. An unknown mode raises `InvalidArgumentError` |
+| `MATCH_MODES` | `("command", "abbrev", "code", "exact", "regex")` |
+| `CASE_SENSITIVE_DEFAULT` | Per mode: `code` and `exact` are case-sensitive, the others are not |
+| `regex_problem(pattern)` | Why a pattern can't be used (invalid, or Python-only syntax), or `None` |
+| `trim`, `squash`, `code_key` | The normalisers behind the modes |
+
+```python
+from sparkquill.matching import is_match, regex_problem
+
+print(is_match("sh ip int br", ["show ip interface brief"], "abbrev"))   # True
+print(is_match("print( 'hi' )", ["print('hi')"], "code"))                # True
+print(is_match("Print('hi')", ["print('hi')"], "code"))                  # False: case matters in code
+print(is_match("Print('hi')", ["print('hi')"], "code", case_sensitive=False))  # True
+print(regex_problem("(?P<port>\\d+)"))   # uses Python-only regex syntax
+```
+
+### Running a quiz (`QuizSession`)
+
+A quiz is a small state machine: `current()` → `answer()` → `next()` → … → `results()`. Using it out of order raises `QuizStateError`.
+
+**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None)`**
+
+Filters are combined. `limit` must be a positive integer and `difficulty` one of the four tiers (`InvalidArgumentError` otherwise). If nothing matches, it raises `QuizStateError` with code `SQ_QUIZ_EMPTY`. True/false choices are never shuffled. Give a `seed` for a repeatable run.
+
+| Member | Meaning |
+|---|---|
+| `current()` | `(number, question, choices in display order)`; `number` starts at 1 and choices are `()` for typed questions |
+| `answer(picked)` | A choice id, a list of ids (multi-select), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, or blank/too-long typed text; nothing is recorded |
+| `next()` | Move on. Returns `False` after the last question |
+| `results()` | A `Results` once complete |
+| `total`, `index`, `score` | Questions in the run, position (0-based), correct so far |
+| `is_answered`, `is_complete` | State checks |
+| `to_dict()` | JSON-safe saved state (deep copy) |
+| `QuizSession.restore(deck, saved)` | Resume from `to_dict()` output. Raises `QuizStateError` if the deck changed or the data is damaged |
+
+**`Outcome`** `(correct, picked, answer, explanation)`: `answer` holds the correct choice ids, or the accepted answers for a typed question.
+
+**`Results`** `(deck_id, deck_title, score, total, by_category, by_difficulty, missed)` and `percent`. `by_category` and `by_difficulty` map names to `{"correct", "total"}`. `missed` is a list of `(question, chosen choices, typed text)`.
+
+```python
+import json
+from sparkquill import load_deck, QuizSession
+
+deck = load_deck("decks/python.json")
+session = QuizSession.create(deck, limit=5, seed=42)
+
+while not session.is_complete:
+    number, question, choices = session.current()
+    if question.is_command:
+        outcome = session.answer(question.accept[0])        # type the first accepted answer
+    else:
+        outcome = session.answer(list(question.answer) if question.is_multi else question.answer[0])
+    assert outcome.correct
+    if number == 2:
+        saved = json.dumps(session.to_dict())               # e.g. store it to resume later
+    session.next()
+
+results = session.results()
+print(f"{results.score}/{results.total} = {results.percent}%")   # 5/5 = 100%
+
+resumed = QuizSession.restore(deck, json.loads(saved))
+print(resumed.index, resumed.is_answered)                         # 1 True
+```
+
+### CSV (`sparkquill.csvio`)
+
+| Function | Meaning |
+|---|---|
+| `deck_from_csv(path, *, title=None, deck_id=None, description="", tags=())` | Read a CSV file into a `Deck`. The title defaults to the file name |
+| `deck_from_csv_text(text, *, title, deck_id, description="", tags=(), source="CSV")` | The same from a string |
+| `deck_to_csv_text(deck)` | A deck as CSV text |
+| `save_csv(deck, path)` | Write it atomically |
+| `COLUMNS` | Every allowed column, in export order |
+
+Wrong columns raise `ImportExportError`. Invalid rows raise `DeckValidationError` whose issue paths name the spreadsheet row (`row 3.answer`).
+
+```python
+from sparkquill.csvio import deck_from_csv_text, deck_to_csv_text
+
+text = """prompt,choice_a,choice_b,choice_c,answer,accept,shell
+Default port for SSH?,21,22,23,B,,
+Show the routing table,,,,,"show ip route
+sh ip ro",R1#
+"""
+deck = deck_from_csv_text(text, title="From a sheet", deck_id="from-a-sheet")
+print([q.type for q in deck])        # ['multiple-choice', 'command']
+print(deck_to_csv_text(deck).splitlines()[0][:40])   # id,type,prompt,code,choice_a,choice_b,ch
+```
+
+### Old formats (`sparkquill.legacy`)
+
+```python
+from sparkquill.legacy import convert
+```
+
+`convert(raw, *, title, deck_id=None, description="", tags=())` takes **parsed** CCNA_STUDY or QuizModel JSON and returns `Conversion(deck, format, fixes)`, where `format` is `"ccna"` or `"quizmodel"` and `fixes` lists every repair in plain words. It raises `LegacyFormatError` for anything else (including a file that is already a SparkQuill deck). Read old files with `read_json(path, lenient=True)`, which tolerates their trailing commas.
+
+```python
+from sparkquill.files import detect_legacy
+from sparkquill.legacy import convert
+
+old = {"Q1": {"type": "multiple choice", "category": "Ports", "text": "Default port for HTTPS?",
+              "choices": {"A": "80", "B": "443"}, "answer_key": "B", "difficulty": "easy"}}
+print(detect_legacy(old))                    # ccna
+result = convert(old, title="Old ports quiz", tags=["ports"])
+print(result.deck.id, result.format)         # old-ports-quiz ccna
+print(result.fixes)                          # [] (nothing needed repairing here)
+```
+
+### File helpers (`sparkquill.files`)
+
+| Name | Meaning |
+|---|---|
+| `read_json(path, *, lenient=False)` | Read JSON with SparkQuill errors (missing, too big, not UTF-8, bad JSON with line and column) |
+| `parse_json(text, *, name="input", lenient=False)` | The same for a string |
+| `detect_legacy(raw)` | `"ccna"`, `"quizmodel"` or `None` |
+| `ensure_deck_format(raw, name)` | Raise `LegacyFormatError` unless `raw` claims to be a `sparkquill.deck/1` deck |
+| `dumps_deck(deck)` | Canonical JSON text for a `Deck` or a deck dict |
+| `write_text_atomic(path, text)` | Write through a temporary file and rename, so readers never see half a file |
+| `MAX_FILE_BYTES` | 2 MB, the largest file SparkQuill reads |
+
+### Website build (`sparkquill.build`)
+
+| Name | Meaning |
+|---|---|
+| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema` |
+| `Project.find(start=".")` | Walk up from `start` to the folder holding `web/` and `decks/`; `BuildError` if there is none |
+| `check_project(project)` | `(problems, decks)`: a list of problem strings, empty when all is well. Writes nothing |
+| `build(project, out=None)` | Check, then write the site. Returns `BuildReport(out, decks, questions, files)`. Raises `BuildError` with `details["problems"]` |
+
+```python
+from sparkquill.build import Project, check_project
+
+problems, decks = check_project(Project.find("."))
+print(problems, len(decks))     # [] 16
+```
+
+### Terminal UI (`sparkquill.tui`)
+
+`play(deck, session, *, console=None, read=input)` runs a quiz in the terminal and returns the percentage scored, or `-1` if the player quit. Pass your own `read` function to drive it from a script, and a `Console(out, colour=…, width=…)` to send output elsewhere. `Console` has `line`, `wrap`, `rule`, `exhibit` and `paint`, using the site's colours (`cyan`, `magenta`, `lime`, `amber`, `red`, `muted`, `bold`).
+
+```python
+import io
+from sparkquill import load_deck, QuizSession
+from sparkquill.tui import Console, play
+
+deck = load_deck("decks/osi-model.json")
+session = QuizSession.create(deck, limit=2, seed=1)
+answers = iter(["1", "2"])
+out = io.StringIO()
+score = play(deck, session, console=Console(out, colour=False, width=72), read=lambda prompt: next(answers))
+print(score in (0, 50, 100), "RUN COMPLETE" in out.getvalue())   # True True
+```
+
+### Library index (`sparkquill.catalog`)
+
+`build_catalog(decks)` returns the `sparkquill.catalog/1` index the website reads: deck ids, titles, descriptions, tags and question counts, ordered by `PREFERRED_ORDER` and then by title.
+
+---
+
+## Errors
+
+Everything SparkQuill raises on purpose is a **`SparkQuillError`** subclass with a stable code, so one `except SparkQuillError` catches them all. The same classes and codes exist in the web app.
+
+```
+SparkQuillError                 SQ_UNKNOWN
+├── InvalidArgumentError        SQ_INVALID_ARGUMENT   (also a ValueError)
+├── DeckLoadError               SQ_DECK_FETCH_FAILED  (SQ_DECK_NOT_FOUND, SQ_DECK_PARSE_FAILED, …)
+├── DeckValidationError         SQ_DECK_INVALID       has .issues
+├── QuestionValidationError     SQ_QUESTION_INVALID   has .issues
+├── QuizStateError              SQ_QUIZ_STATE         (SQ_QUIZ_EMPTY, SQ_QUIZ_ANSWER_INVALID)
+├── StorageError                SQ_STORAGE_UNAVAILABLE
+├── ImportExportError           SQ_IMPORT_FAILED      (SQ_IMPORT_TOO_LARGE, SQ_EXPORT_FAILED)
+├── LegacyFormatError           SQ_LEGACY_FORMAT
+├── RenderError                 SQ_RENDER_FAILED      (web app only in practice)
+└── BuildError                  SQ_BUILD_FAILED       has .details["problems"]
+```
+
+The code in brackets is the class default; a few functions raise the class with a more specific code, shown after it. Branch on `err.code`, not on the message text, which may be reworded.
+
+| Attribute | Meaning |
+|---|---|
+| `code` | An `ErrorCode` member; `str(code)` is the `SQ_*` value |
+| `message` | What went wrong, in one sentence |
+| `hint` | What to do about it (may be `""`) |
+| `user_message` | `message` and `hint` together, safe to show a person. For validation errors it also lists the issues |
+| `issues` | Validation errors only: `[{"path": "questions[4].answer", "message": "…"}]` |
+| `details` | Extra JSON-safe data, such as `{"line": 3, "column": 14}` for bad JSON |
+| `timestamp` | When it was raised (UTC, ISO 8601) |
+| `__cause__` | The original exception, when one was wrapped |
+| `to_dict()` | All of the above as JSON-safe data, for logs and APIs |
+
+`str(err)` gives `[SQ_CODE] message hint`.
+
+```python
+from sparkquill import load_deck, validate_deck, SparkQuillError, DeckValidationError, ErrorCode
+
+try:
+    validate_deck({"schema": "sparkquill.deck/1", "id": "Bad Id", "title": "", "questions": []})
+except DeckValidationError as err:
+    for issue in err.issues:
+        print(f"{issue['path']}: {issue['message']}")
+    # id: must be a lowercase slug such as "ccna-routing"
+    # title: is required
+    # questions: needs at least one question
+
+try:
+    load_deck("decks/does-not-exist.json")
+except SparkQuillError as err:
+    if err.code is ErrorCode.DECK_NOT_FOUND:
+        print("No such deck:", err.message)
+    print(err.to_dict()["name"])     # DeckLoadError
+```
+
+### Which functions raise what
+
+| Call | Can raise |
+|---|---|
+| `load_deck`, `read_json` | `DeckLoadError` (`SQ_DECK_NOT_FOUND`, `SQ_DECK_PARSE_FAILED`), `ImportExportError` (`SQ_IMPORT_TOO_LARGE`, not UTF-8), `StorageError`, `LegacyFormatError`, `DeckValidationError` |
+| `validate_deck`, `Deck.from_dict` | `DeckValidationError` |
+| `validate_question` | `QuestionValidationError` |
+| `save_deck`, `save_csv`, `write_text_atomic` | `StorageError` |
+| `QuizSession.create` | `InvalidArgumentError`, `QuizStateError` (`SQ_QUIZ_EMPTY`) |
+| `QuizSession.answer` | `QuizStateError` (`SQ_QUIZ_STATE`, `SQ_QUIZ_ANSWER_INVALID`) |
+| `QuizSession.next`, `.current`, `.results` | `QuizStateError` |
+| `QuizSession.restore` | `QuizStateError` |
+| `is_match` | `InvalidArgumentError` (unknown mode) |
+| `deck_from_csv`, `deck_from_csv_text` | `ImportExportError`, `DeckValidationError` (paths like `row 3.answer`) |
+| `deck_to_csv_text` | `ImportExportError` (choice ids not `A`, `B`, …) |
+| `convert` | `LegacyFormatError`, `DeckValidationError` |
+| `Project.find`, `build` | `BuildError` |
+
+`KeyError` from `Deck.question(id)` and `Question.choice(id)` is the one exception that isn't a `SparkQuillError`: those are plain lookups, like a dict.
+
+### Helpers
+
+| Helper | Meaning |
+|---|---|
+| `wrap_error(err, cls=SparkQuillError, message=None, **kw)` | Turn any exception into a SparkQuill error, keeping the original as `__cause__`. SparkQuill errors pass through unchanged |
+| `ensure(condition, cls, message, **kw)` | Raise `cls(message)` unless `condition` is true |
+| `attempt(fn, cls=SparkQuillError)` | Run `fn()` and return `(error, value)` instead of raising |
+
+```python
+from sparkquill import attempt, ensure, wrap_error, InvalidArgumentError, ImportExportError
+
+err, value = attempt(lambda: int("forty-two"), InvalidArgumentError)
+print(type(err).__name__, err.code, value)   # InvalidArgumentError SQ_INVALID_ARGUMENT None
+
+try:
+    ensure(value is not None, InvalidArgumentError, "A number is required.", hint="Type digits only.")
+except InvalidArgumentError as e:
+    print(e)                                  # [SQ_INVALID_ARGUMENT] A number is required. Type digits only.
+
+try:
+    open("/no/such/file")
+except OSError as e:
+    wrapped = wrap_error(e, ImportExportError, "Could not open the export.")
+    print(wrapped.code, type(wrapped.__cause__).__name__)   # SQ_IMPORT_FAILED FileNotFoundError
+```
+
+Every code, and what it means in the web app too, is in [ERRORS.md](ERRORS.md).
+
+---
+
+## Recipes
+
+### Check every deck in CI or a pre-commit hook
+
+```python
+import sys
+from sparkquill import load_decks_dir
+
+report = load_decks_dir("decks")
+for path, err in report.errors:
+    print(f"{path}: {err.user_message}", file=sys.stderr)
+print(f"{len(report.decks)} decks OK" if report.ok else "deck errors found")
+# In a real hook: sys.exit(0 if report.ok else 1)
+```
+
+Or from the shell: `sparkquill validate decks || exit 1`.
+
+### Generate questions in code
+
+```python
+from sparkquill import Deck
+
+ports = {"SSH": 22, "DNS": 53, "HTTPS": 443, "RDP": 3389}
+deck = Deck.from_dict({
+    "schema": "sparkquill.deck/1",
+    "id": "port-drill",
+    "title": "Port Drill",
+    "questions": [
+        {"id": f"p{i}", "type": "command", "prompt": f"Which TCP port does {name} use by default?",
+         "accept": [str(port)], "match": "exact", "language": "text", "category": "Ports"}
+        for i, (name, port) in enumerate(ports.items(), start=1)
+    ],
+})
+print(len(deck), deck.question("p3").accept)   # 4 ('443',)
+# save_deck(deck, "decks/port-drill.json") to add it to the library
+```
+
+### Use the built-in decks from an installed package
+
+When SparkQuill is installed from PyPI, the decks ship inside it:
+
+```python
+from importlib import resources
+from pathlib import Path
+from sparkquill import load_deck
+
+shipped = resources.files("sparkquill") / "data" / "decks"
+folder = Path(str(shipped)) if shipped.is_dir() else Path("decks")   # editable installs use the repo's decks/
+deck = load_deck(folder / "ccna-subnetting.json")
+print(deck.title)
+```
+
+### Find your weak spots after a run
+
+```python
+from sparkquill import load_deck, QuizSession
+
+deck = load_deck("decks/web-dev.json")
+session = QuizSession.create(deck, seed=3)
+while not session.is_complete:
+    _, q, choices = session.current()
+    session.answer("guess" if q.is_command else choices[0].id)   # a deliberately careless run
+    session.next()
+
+results = session.results()
+worst = sorted(results.by_category.items(), key=lambda kv: kv[1]["correct"] / kv[1]["total"])[:3]
+for name, v in worst:
+    print(f"{name}: {v['correct']}/{v['total']}")
+retry = QuizSession.create(deck, question_ids=[q.id for q, _, _ in results.missed])
+print("retrying", retry.total, "missed questions")
+```

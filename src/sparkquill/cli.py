@@ -301,7 +301,8 @@ def cmd_schema(args: argparse.Namespace) -> int:
 # --- parser -----------------------------------------------------------------
 
 def make_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="sparkquill", description="Build, check and play SparkQuill quiz decks.")
+    p = argparse.ArgumentParser(prog="sparkquill", description="Build, check and play SparkQuill quiz decks.",
+                                epilog="Full reference: https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md")
     p.add_argument("--version", action="version", version=f"sparkquill {__version__}")
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
@@ -315,58 +316,59 @@ def make_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_check)
 
     s = sub.add_parser("build", help="build the site into _site/")
-    s.add_argument("--root", default=".")
+    s.add_argument("--root", default=".", help="project folder (default: here)")
     s.add_argument("--out", help="output folder (default: _site/)")
     s.set_defaults(fn=cmd_build)
 
     s = sub.add_parser("serve", help="build, then serve the site locally")
-    s.add_argument("--root", default=".")
-    s.add_argument("--out")
-    s.add_argument("--port", type=int, default=8080)
-    s.add_argument("--quiet", action="store_true")
+    s.add_argument("--root", default=".", help="project folder (default: here)")
+    s.add_argument("--out", help="output folder (default: _site/)")
+    s.add_argument("--port", type=int, default=8080, help="port on 127.0.0.1 (default: 8080)")
+    s.add_argument("--quiet", action="store_true", help="don't log requests")
     s.set_defaults(fn=cmd_serve)
 
     s = sub.add_parser("play", help="take a quiz in the terminal")
     s.add_argument("deck", help="deck file or deck id")
-    s.add_argument("--limit", type=int)
-    s.add_argument("--difficulty", choices=["entry", "intermediate", "advanced", "expert"])
-    s.add_argument("--category")
-    s.add_argument("--seed", type=int)
-    s.add_argument("--no-shuffle", action="store_true")
+    s.add_argument("--limit", type=int, help="ask at most this many questions")
+    s.add_argument("--difficulty", choices=["entry", "intermediate", "advanced", "expert"],
+                   help="only questions of this difficulty")
+    s.add_argument("--category", help="only questions in this category (see `sparkquill info`)")
+    s.add_argument("--seed", type=int, help="same seed, same order")
+    s.add_argument("--no-shuffle", action="store_true", help="keep the deck's question and choice order")
     s.set_defaults(fn=cmd_play)
 
     s = sub.add_parser("list", help="list the decks you can play")
-    s.add_argument("--json", action="store_true")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
     s.set_defaults(fn=cmd_list)
 
     s = sub.add_parser("info", help="show what a deck contains")
-    s.add_argument("deck")
-    s.add_argument("--json", action="store_true")
+    s.add_argument("deck", help="deck file or deck id")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
     s.set_defaults(fn=cmd_info)
 
     s = sub.add_parser("new", help="start a new deck from the template")
-    s.add_argument("id")
-    s.add_argument("--title")
-    s.add_argument("-o", "--output")
-    s.add_argument("--force", action="store_true")
+    s.add_argument("id", help="deck id (made into a slug)")
+    s.add_argument("--title", help="deck title (default: from the id)")
+    s.add_argument("-o", "--output", help="default: decks/<id>.json")
+    s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_new)
 
     for name, fn, help_ in (("convert", cmd_convert, "convert a CCNA_STUDY or QuizModel file"),
                             ("import-csv", cmd_import_csv, "turn a CSV into a deck")):
         s = sub.add_parser(name, help=help_)
-        s.add_argument("file")
-        s.add_argument("--title")
-        s.add_argument("--id")
-        s.add_argument("--description")
+        s.add_argument("file", help="the file to read")
+        s.add_argument("--title", help="deck title (default: from the file name)")
+        s.add_argument("--id", help="deck id (default: from the title)")
+        s.add_argument("--description", help="deck description")
         s.add_argument("--tag", action="append", help="repeat for several tags")
         s.add_argument("-o", "--output", help="default: decks/<id>.json")
-        s.add_argument("--force", action="store_true")
+        s.add_argument("--force", action="store_true", help="overwrite an existing file")
         s.set_defaults(fn=fn)
 
     s = sub.add_parser("export-csv", help="write a deck as CSV")
-    s.add_argument("deck")
-    s.add_argument("-o", "--output")
-    s.add_argument("--force", action="store_true")
+    s.add_argument("deck", help="deck file or deck id")
+    s.add_argument("-o", "--output", help="default: <id>.csv")
+    s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_export_csv)
 
     s = sub.add_parser("schema", help="print the deck JSON Schema")

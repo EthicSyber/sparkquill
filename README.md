@@ -93,7 +93,7 @@ sparkquill serve                             # build the site, open http://local
 sparkquill play ccna-subnetting --limit 10   # or quiz yourself in the terminal
 ```
 
-More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/QUICKSTART.md) and the full command list in [docs/CLI.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/CLI.md).
+More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/QUICKSTART.md). Every command, the library API and the errors are in the [Python reference](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md).
 
 ## ✨ Features
 
@@ -126,7 +126,7 @@ decks/            The published quizzes (*.json), strict
 schema/           deck.schema.json, the canonical deck format
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py, import_legacy.py (+ manifest)
-docs/             QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING; assets/ for this README
+docs/             PYTHON (reference), QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING; assets/ for this README
 examples/         quickstart.py
 _site/            Build output (git-ignored); what GitHub Pages publishes
 ```
@@ -139,7 +139,7 @@ Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub A
 
 ## 📚 Docs
 
-[ROADMAP.md](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md) · [CHANGELOG.md](https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md) · [CLAUDE.md](https://github.com/EthicSyber/sparkquill/blob/main/CLAUDE.md) · [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md) · [docs/ERRORS.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/ERRORS.md) · [docs/TESTING.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/TESTING.md)
+[**Python reference**](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md) · [ROADMAP.md](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md) · [CHANGELOG.md](https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md) · [CLAUDE.md](https://github.com/EthicSyber/sparkquill/blob/main/CLAUDE.md) · [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md) · [docs/ERRORS.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/ERRORS.md) · [docs/TESTING.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/TESTING.md)
 
 ## 🛡 Privacy
 

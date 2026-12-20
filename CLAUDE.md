@@ -54,6 +54,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 
 **Files.** Writes go through `files.write_text_atomic` / `save_deck` (canonical: `$schema` hint first, 2-space indent, trailing newline). `build` only empties an output folder it created (it leaves a `.sparkquill-build` marker).
 
+**Python reference.** `docs/PYTHON.md` documents every command, public function and error. When you add or change a command, option, public name or raised error, update it in the same change. Its examples run as tests, and a test fails if something in `sparkquill.__all__` or a CLI command is missing from it.
+
 **Versions** live in `pyproject.toml`, `src/sparkquill/__init__.py`, `package.json`, `web/assets/js/ui/shell.js` and the page footers. Tests and `sparkquill check` fail if they disagree. See `docs/RELEASING.md`.
 
 **Changelog.** Every user-visible change goes under `## [Unreleased]` in `CHANGELOG.md` (Keep a Changelog). Keep `ROADMAP.md` statuses current when an item ships.

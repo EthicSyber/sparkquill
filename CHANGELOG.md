@@ -5,7 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **Python reference** (`docs/PYTHON.md`): every command and option, the whole library API, which errors each function raises, and recipes. A test runs every example in it and fails if a public name or command is left out.
+
+### Changed
+
+- Every `sparkquill` command option now has help text, and `sparkquill --help` links to the reference.
 
 ## [1.2.1] - 2026-12-20
 
