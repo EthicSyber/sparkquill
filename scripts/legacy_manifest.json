@@ -1,0 +1,101 @@
+{
+  "$comment": "Maps the old CCNA_STUDY and QuizModel files to SparkQuill decks. Used by scripts/import_legacy.py.",
+  "decks": [
+    {
+      "source": "CCNA_STUDY/data/json/subnetting.json",
+      "id": "ccna-subnetting",
+      "title": "CCNA: Subnetting & Addressing",
+      "description": "Binary and hex, IPv4/IPv6 addressing, prefix math, VLSM and subnet ranges.",
+      "tags": [
+        "ccna",
+        "networking",
+        "subnetting"
+      ]
+    },
+    {
+      "source": "CCNA_STUDY/data/json/switching.json",
+      "id": "ccna-switching",
+      "title": "CCNA: Switching",
+      "description": "Switch operations, VLANs and trunking, STP and EtherChannel.",
+      "tags": [
+        "ccna",
+        "networking",
+        "switching"
+      ]
+    },
+    {
+      "source": "CCNA_STUDY/data/json/routing.json",
+      "id": "ccna-routing",
+      "title": "CCNA: Routing",
+      "description": "Routing tables, administrative distance, static routes and OSPF.",
+      "tags": [
+        "ccna",
+        "networking",
+        "routing"
+      ]
+    },
+    {
+      "source": "CCNA_STUDY/data/json/security.json",
+      "id": "ccna-security",
+      "title": "CCNA: Security",
+      "description": "Device access control, switch security, AAA and VPN architectures.",
+      "tags": [
+        "ccna",
+        "networking",
+        "security"
+      ]
+    },
+    {
+      "source": "CCNA_STUDY/data/json/labs.json",
+      "id": "ccna-labs",
+      "title": "CCNA: Lab Commands",
+      "description": "IOS command-line practice from the lab sessions.",
+      "tags": [
+        "ccna",
+        "networking",
+        "cli"
+      ]
+    },
+    {
+      "source": "CCNA_STUDY/data/json/mix_bag.json",
+      "id": "ccna-mixed-expert",
+      "title": "CCNA: Expert Mixed Bag",
+      "description": "Expert-level questions across every CCNA topic, with real device output.",
+      "tags": [
+        "ccna",
+        "networking",
+        "expert"
+      ]
+    },
+    {
+      "source": "Quiz/static/json/infotech.json",
+      "id": "osi-model",
+      "title": "IT Fundamentals: OSI Model",
+      "description": "The seven OSI layers and what each one does.",
+      "tags": [
+        "it-fundamentals",
+        "networking"
+      ]
+    },
+    {
+      "source": "Quiz/static/json/http.json",
+      "id": "http-status-codes",
+      "title": "Web: HTTP Status Codes",
+      "description": "1xx to 5xx response codes and what they mean.",
+      "tags": [
+        "web",
+        "http"
+      ]
+    },
+    {
+      "source": "Quiz/static/json/test.json",
+      "id": "computing-trivia",
+      "title": "Computing Trivia",
+      "description": "Quick true-or-false warm-up on computing history and terms.",
+      "tags": [
+        "trivia",
+        "warm-up"
+      ]
+    }
+  ]
+}

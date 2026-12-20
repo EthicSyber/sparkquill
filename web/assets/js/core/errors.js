@@ -1,0 +1,237 @@
+/**
+ * SparkQuill exceptions toolkit.
+ *
+ * Every error SparkQuill raises on purpose is a SparkQuillError (or a subclass).
+ * Each carries a stable machine-readable `code`, an optional `hint` the UI can
+ * show to the user, optional structured `details`, and the original `cause`.
+ *
+ * Rules (see CLAUDE.md):
+ *  - Throw a specific subclass, never a bare Error, from SparkQuill code.
+ *  - Wrap foreign errors (fetch, JSON.parse, localStorage) with `wrapError`
+ *    so the original stays available as `cause`.
+ *  - Error codes are part of the public contract: add new ones, never rename.
+ *
+ * This module has no DOM dependencies so it runs in Node tests too.
+ */
+
+/** Stable error codes. Add new codes at the end of their group; never rename. */
+export const ErrorCode = Object.freeze({
+  UNKNOWN: 'SQ_UNKNOWN',
+  INVALID_ARGUMENT: 'SQ_INVALID_ARGUMENT',
+
+  DECK_NOT_FOUND: 'SQ_DECK_NOT_FOUND',
+  DECK_FETCH_FAILED: 'SQ_DECK_FETCH_FAILED',
+  DECK_TIMEOUT: 'SQ_DECK_TIMEOUT',
+  DECK_PARSE_FAILED: 'SQ_DECK_PARSE_FAILED',
+  DECK_INVALID: 'SQ_DECK_INVALID',
+  CATALOG_INVALID: 'SQ_CATALOG_INVALID',
+
+  QUESTION_INVALID: 'SQ_QUESTION_INVALID',
+
+  QUIZ_STATE: 'SQ_QUIZ_STATE',
+  QUIZ_EMPTY: 'SQ_QUIZ_EMPTY',
+  QUIZ_ANSWER_INVALID: 'SQ_QUIZ_ANSWER_INVALID',
+
+  STORAGE_UNAVAILABLE: 'SQ_STORAGE_UNAVAILABLE',
+  STORAGE_QUOTA: 'SQ_STORAGE_QUOTA',
+  STORAGE_CORRUPT: 'SQ_STORAGE_CORRUPT',
+
+  IMPORT_FAILED: 'SQ_IMPORT_FAILED',
+  IMPORT_TOO_LARGE: 'SQ_IMPORT_TOO_LARGE',
+  EXPORT_FAILED: 'SQ_EXPORT_FAILED',
+
+  LEGACY_FORMAT: 'SQ_LEGACY_FORMAT',
+
+  RENDER_FAILED: 'SQ_RENDER_FAILED',
+
+  // Raised by the Python build (sparkquill build). Listed here so both
+  // toolkits share one list of codes.
+  BUILD_FAILED: 'SQ_BUILD_FAILED',
+});
+
+/** Base class for every SparkQuill error. */
+export class SparkQuillError extends Error {
+  /**
+   * @param {string} message  Developer-facing description.
+   * @param {object} [options]
+   * @param {string} [options.code]     One of ErrorCode.
+   * @param {string} [options.hint]     Short, user-facing advice.
+   * @param {object} [options.details]  Structured, JSON-safe context.
+   * @param {unknown} [options.cause]   The underlying error, if any.
+   */
+  constructor(message, { code = ErrorCode.UNKNOWN, hint = '', details = {}, cause } = {}) {
+    super(message, cause === undefined ? undefined : { cause });
+    this.name = new.target.name;
+    this.code = code;
+    this.hint = hint;
+    this.details = details;
+    this.timestamp = new Date().toISOString();
+  }
+
+  /** Text that is safe and useful to show to a person. */
+  get userMessage() {
+    return this.hint ? `${this.message} ${this.hint}` : this.message;
+  }
+
+  toJSON() {
+    return {
+      name: this.name,
+      code: this.code,
+      message: this.message,
+      hint: this.hint,
+      details: this.details,
+      timestamp: this.timestamp,
+      cause: describeCause(this.cause),
+    };
+  }
+}
+
+/** Bad input to a SparkQuill function (programming error or bad user input). */
+export class InvalidArgumentError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.INVALID_ARGUMENT, ...options });
+  }
+}
+
+/** A deck could not be found, fetched, or parsed. */
+export class DeckLoadError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, {
+      code: ErrorCode.DECK_FETCH_FAILED,
+      hint: 'Check your connection and try again.',
+      ...options,
+    });
+  }
+}
+
+/**
+ * A deck (or catalog) does not match the SparkQuill schema.
+ * `issues` lists every problem found, not only the first.
+ */
+export class DeckValidationError extends SparkQuillError {
+  /** @param {string} message @param {{path:string,message:string}[]} issues */
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.DECK_INVALID,
+      hint: 'Fix the listed problems and load the deck again.',
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
+  }
+
+  get userMessage() {
+    const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
+    const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
+    return `${this.message} ${shown.join('; ')}${more}`.trim();
+  }
+}
+
+/** A single question is malformed (used by the builder for inline feedback). */
+export class QuestionValidationError extends SparkQuillError {
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.QUESTION_INVALID,
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
+  }
+}
+
+/** The quiz engine was used out of order (e.g. answering twice). */
+export class QuizStateError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.QUIZ_STATE, ...options });
+  }
+}
+
+/** Browser storage is missing, full, or holds data we cannot read. */
+export class StorageError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, {
+      code: ErrorCode.STORAGE_UNAVAILABLE,
+      hint: 'Progress will not be saved in this browser session.',
+      ...options,
+    });
+  }
+}
+
+/** Importing or exporting a deck file failed. */
+export class ImportExportError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.IMPORT_FAILED, ...options });
+  }
+}
+
+/** A file is not in the SparkQuill deck format (legacy or unknown). */
+export class LegacyFormatError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.LEGACY_FORMAT, ...options });
+  }
+}
+
+/** The UI failed to draw something. */
+export class RenderError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, {
+      code: ErrorCode.RENDER_FAILED,
+      hint: 'Reload the page. If it keeps happening, please report it.',
+      ...options,
+    });
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Helpers                                                                   */
+/* ------------------------------------------------------------------------ */
+
+/** True for any SparkQuillError, including subclasses. */
+export function isSparkQuillError(err) {
+  return err instanceof SparkQuillError;
+}
+
+/**
+ * Turn anything thrown into a SparkQuillError, keeping the original as `cause`.
+ * SparkQuillErrors pass through unchanged.
+ * @template {typeof SparkQuillError} T
+ * @param {unknown} err
+ * @param {T} [ErrorClass]
+ * @param {string} [message]
+ * @param {object} [options]
+ */
+export function wrapError(err, ErrorClass = SparkQuillError, message, options = {}) {
+  if (err instanceof SparkQuillError) return err;
+  const fallback = err instanceof Error ? err.message : String(err);
+  return new ErrorClass(message || fallback || 'Unexpected error.', { ...options, cause: err });
+}
+
+/**
+ * Throw `new ErrorClass(message, options)` unless `condition` holds.
+ * @param {unknown} condition
+ */
+export function ensure(condition, ErrorClass, message, options) {
+  if (!condition) throw new ErrorClass(message, options);
+}
+
+/**
+ * Run `fn` and return `[error, value]` instead of throwing.
+ * Works with sync and async functions. Errors are normalised with wrapError.
+ */
+export async function attempt(fn, ErrorClass = SparkQuillError, message) {
+  try {
+    return [null, await fn()];
+  } catch (err) {
+    return [wrapError(err, ErrorClass, message), undefined];
+  }
+}
+
+function describeCause(cause, depth = 0) {
+  if (cause === undefined || cause === null) return undefined;
+  if (depth > 3) return '[cause chain truncated]';
+  if (cause instanceof SparkQuillError) return cause.toJSON();
+  if (cause instanceof Error) {
+    return { name: cause.name, message: cause.message, cause: describeCause(cause.cause, depth + 1) };
+  }
+  return String(cause);
+}

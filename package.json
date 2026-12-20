@@ -1,7 +1,7 @@
 {
   "name": "sparkquill",
-  "version": "1.0.0",
-  "description": "SparkQuill: build and take quizzes in the browser. A static site for GitHub Pages.",
+  "version": "1.1.0",
+  "description": "SparkQuill web app tests. The site needs no npm packages; Python (sparkquill) builds it.",
   "author": "EthicSyber",
   "private": true,
   "type": "module",
@@ -10,11 +10,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\"",
-    "validate": "node tools/validate-decks.mjs",
-    "catalog": "node tools/catalog.mjs",
-    "check": "npm run validate && npm test",
-    "serve": "node tools/serve.mjs"
+    "test": "node --test \"tests/js/*.test.mjs\""
   },
   "repository": {
     "type": "git",

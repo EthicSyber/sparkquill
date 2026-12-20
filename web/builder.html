@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="Build SparkQuill quiz decks in the browser.">
+  <title>SparkQuill · Builder</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/sparkquill.css">
+  <script type="module" src="assets/js/pages/builder.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="SparkQuill home">
+      <span class="brand__mark" aria-hidden="true">&#x26A1;</span>
+      <span class="brand__name glitch" data-text="SPARKQUILL">SPARKQUILL</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Library</a>
+      <a href="builder.html" aria-current="page">Builder</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+  <noscript><p class="noscript panel">SparkQuill needs JavaScript to run quizzes. Turn it on for this site and reload.</p></noscript>
+  <main id="main" tabindex="-1">
+    <section class="play-head">
+      <p class="eyebrow">// deck forge</p>
+      <h1 class="page-title">Builder</h1>
+      <p class="muted">Write questions, then save them to this browser or export a JSON file. Import accepts SparkQuill deck files only; convert older files with <code>sparkquill convert</code> first.</p>
+    </section>
+    <div id="builder" class="builder"><p class="loading">Booting builder…</p></div>
+  </main>
+  <footer class="site-footer">
+    <span>SparkQuill <span data-version>v1.1.0</span></span>
+    <span class="muted">Runs entirely in your browser. Nothing is sent anywhere.</span>
+    <span class="muted">MIT &copy; 2026 <a href="https://github.com/EthicSyber" rel="noopener">EthicSyber</a></span>
+  </footer>
+</body>
+</html>

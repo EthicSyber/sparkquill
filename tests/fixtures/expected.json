@@ -1,0 +1,296 @@
+{
+  "invalid/not-an-object": [
+    {
+      "path": "deck",
+      "message": "must be a JSON object"
+    }
+  ],
+  "invalid/wrong-schema": [
+    {
+      "path": "schema",
+      "message": "must be \"sparkquill.deck/1\""
+    }
+  ],
+  "invalid/unknown-deck-field": [
+    {
+      "path": "author",
+      "message": "is not a SparkQuill field"
+    }
+  ],
+  "invalid/unknown-question-field": [
+    {
+      "path": "questions[0].hint",
+      "message": "is not a SparkQuill field"
+    }
+  ],
+  "invalid/unknown-choice-field": [
+    {
+      "path": "questions[0].choices[0].correct",
+      "message": "is not a SparkQuill field"
+    }
+  ],
+  "invalid/bad-deck-id": [
+    {
+      "path": "id",
+      "message": "must be a lowercase slug such as \"ccna-routing\""
+    }
+  ],
+  "invalid/missing-title": [
+    {
+      "path": "title",
+      "message": "is required"
+    }
+  ],
+  "invalid/blank-prompt": [
+    {
+      "path": "questions[0].prompt",
+      "message": "must not be blank"
+    }
+  ],
+  "invalid/empty-questions": [
+    {
+      "path": "questions",
+      "message": "needs at least one question"
+    }
+  ],
+  "invalid/bad-type": [
+    {
+      "path": "questions[0].type",
+      "message": "must be one of multiple-choice, true-false, multi-select"
+    }
+  ],
+  "invalid/answer-not-a-choice": [
+    {
+      "path": "questions[0].answer",
+      "message": "\"Z\" is not one of the choice ids"
+    }
+  ],
+  "invalid/duplicate-question-id": [
+    {
+      "path": "questions[1].id",
+      "message": "duplicate question id \"q1\""
+    }
+  ],
+  "invalid/duplicate-choice-id": [
+    {
+      "path": "questions[0].choices[1].id",
+      "message": "duplicate choice id \"A\""
+    }
+  ],
+  "invalid/duplicate-choice-text": [
+    {
+      "path": "questions[0].choices[1].text",
+      "message": "duplicate choice text"
+    }
+  ],
+  "invalid/true-false-three-choices": [
+    {
+      "path": "questions[0].choices",
+      "message": "true-false questions need exactly 2 choices"
+    }
+  ],
+  "invalid/multi-select-one-answer": [
+    {
+      "path": "questions[0].answer",
+      "message": "multi-select needs at least 2 correct choices"
+    }
+  ],
+  "invalid/multi-select-all-answers": [
+    {
+      "path": "questions[0].answer",
+      "message": "at least one choice must be wrong"
+    }
+  ],
+  "invalid/multi-select-string-answer": [
+    {
+      "path": "questions[0].answer",
+      "message": "multi-select answers must be an array of choice ids"
+    }
+  ],
+  "invalid/single-answer-array": [
+    {
+      "path": "questions[0].answer",
+      "message": "must be one choice id; use type \"multi-select\" for several"
+    }
+  ],
+  "invalid/difficulty-alias": [
+    {
+      "path": "questions[0].difficulty",
+      "message": "must be one of entry, intermediate, advanced, expert"
+    }
+  ],
+  "invalid/too-many-choices": [
+    {
+      "path": "questions[0].choices",
+      "message": "must have 2-8 choices"
+    }
+  ],
+  "invalid/prompt-too-long-utf16": [
+    {
+      "path": "questions[0].prompt",
+      "message": "must be at most 4000 characters"
+    }
+  ],
+  "invalid/tags-not-array": [
+    {
+      "path": "tags",
+      "message": "must be an array of strings"
+    }
+  ],
+  "invalid/wrong-types": [
+    {
+      "path": "title",
+      "message": "must be a string"
+    },
+    {
+      "path": "questions[0].id",
+      "message": "must be 1-40 letters, digits, \"-\" or \"_\""
+    },
+    {
+      "path": "questions[0].prompt",
+      "message": "must be a string"
+    },
+    {
+      "path": "questions[0].choices",
+      "message": "must be an array"
+    },
+    {
+      "path": "questions[0].answer",
+      "message": "is required"
+    }
+  ],
+  "invalid/schema-hint-not-string": [
+    {
+      "path": "$schema",
+      "message": "must be a string"
+    }
+  ],
+  "valid/minimal": {
+    "schema": "sparkquill.deck/1",
+    "id": "fixture",
+    "title": "Fixture deck",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple-choice",
+        "prompt": "Which layer routes packets?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Network"
+          },
+          {
+            "id": "B",
+            "text": "Transport"
+          },
+          {
+            "id": "C",
+            "text": "Session"
+          }
+        ],
+        "answer": "A"
+      }
+    ]
+  },
+  "valid/full": {
+    "schema": "sparkquill.deck/1",
+    "id": "fixture-full",
+    "title": "Everything deck",
+    "description": "Uses every field.",
+    "tags": [
+      "ccna",
+      "networking"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple-choice",
+        "prompt": "Which route wins?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "O"
+          },
+          {
+            "id": "B",
+            "text": "S"
+          }
+        ],
+        "answer": "A",
+        "code": "R1# show ip route\n  O  10.0.0.0/8 [110/2]",
+        "category": "Routing Table",
+        "difficulty": "expert",
+        "explanation": "Longest match."
+      },
+      {
+        "id": "q2",
+        "type": "true-false",
+        "prompt": "Switches flood unknown unicast.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "True"
+          },
+          {
+            "id": "B",
+            "text": "False"
+          }
+        ],
+        "answer": "A",
+        "difficulty": "entry"
+      },
+      {
+        "id": "q3",
+        "type": "multi-select",
+        "prompt": "Pick the routing protocols.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "OSPF"
+          },
+          {
+            "id": "B",
+            "text": "EIGRP"
+          },
+          {
+            "id": "C",
+            "text": "STP"
+          }
+        ],
+        "answer": [
+          "A",
+          "B"
+        ],
+        "category": "Routing",
+        "difficulty": "intermediate"
+      }
+    ]
+  },
+  "valid/unicode-at-limit": {
+    "schema": "sparkquill.deck/1",
+    "id": "fixture-unicode",
+    "title": "Ünïcödé ⚡ deck",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple-choice",
+        "prompt": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Network"
+          },
+          {
+            "id": "B",
+            "text": "Transport"
+          },
+          {
+            "id": "C",
+            "text": "Session"
+          }
+        ],
+        "answer": "A"
+      }
+    ]
+  }
+}

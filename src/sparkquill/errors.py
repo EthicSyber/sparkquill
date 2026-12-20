@@ -1,0 +1,212 @@
+"""The SparkQuill exceptions toolkit (Python side).
+
+Every error SparkQuill raises on purpose is a :class:`SparkQuillError` or a
+subclass. Each carries a stable ``code`` from :class:`ErrorCode`, an optional
+user-facing ``hint``, JSON-safe ``details``, and the original ``__cause__``.
+
+The codes are identical to the web app's ``web/assets/js/core/errors.js``;
+``tests/test_parity.py`` fails if the two lists drift apart. Codes are a
+public contract: add new ones, never rename or reuse old ones.
+"""
+from __future__ import annotations
+
+import enum
+from datetime import datetime, timezone
+from typing import Any, Callable, TypeVar
+
+
+class ErrorCode(str, enum.Enum):
+    """Stable error codes shared with the web app."""
+
+    UNKNOWN = "SQ_UNKNOWN"
+    INVALID_ARGUMENT = "SQ_INVALID_ARGUMENT"
+
+    DECK_NOT_FOUND = "SQ_DECK_NOT_FOUND"
+    DECK_FETCH_FAILED = "SQ_DECK_FETCH_FAILED"
+    DECK_TIMEOUT = "SQ_DECK_TIMEOUT"
+    DECK_PARSE_FAILED = "SQ_DECK_PARSE_FAILED"
+    DECK_INVALID = "SQ_DECK_INVALID"
+    CATALOG_INVALID = "SQ_CATALOG_INVALID"
+
+    QUESTION_INVALID = "SQ_QUESTION_INVALID"
+
+    QUIZ_STATE = "SQ_QUIZ_STATE"
+    QUIZ_EMPTY = "SQ_QUIZ_EMPTY"
+    QUIZ_ANSWER_INVALID = "SQ_QUIZ_ANSWER_INVALID"
+
+    STORAGE_UNAVAILABLE = "SQ_STORAGE_UNAVAILABLE"
+    STORAGE_QUOTA = "SQ_STORAGE_QUOTA"
+    STORAGE_CORRUPT = "SQ_STORAGE_CORRUPT"
+
+    IMPORT_FAILED = "SQ_IMPORT_FAILED"
+    IMPORT_TOO_LARGE = "SQ_IMPORT_TOO_LARGE"
+    EXPORT_FAILED = "SQ_EXPORT_FAILED"
+
+    LEGACY_FORMAT = "SQ_LEGACY_FORMAT"
+
+    RENDER_FAILED = "SQ_RENDER_FAILED"
+
+    # Python-only additions go at the end. They are mirrored in errors.js too,
+    # so the lists stay identical.
+    BUILD_FAILED = "SQ_BUILD_FAILED"
+
+    def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
+        return self.value
+
+
+class SparkQuillError(Exception):
+    """Base class for every SparkQuill error."""
+
+    default_code: ErrorCode = ErrorCode.UNKNOWN
+    default_hint: str = ""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: ErrorCode | None = None,
+        hint: str | None = None,
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.message = message
+        self.code = ErrorCode(code) if code is not None else self.default_code
+        self.hint = self.default_hint if hint is None else hint
+        self.details = dict(details or {})
+        self.timestamp = datetime.now(timezone.utc).isoformat()
+
+    @property
+    def user_message(self) -> str:
+        """Text that is safe and useful to show a person."""
+        return f"{self.message} {self.hint}".strip()
+
+    def to_dict(self) -> dict[str, Any]:
+        cause = self.__cause__
+        return {
+            "name": type(self).__name__,
+            "code": self.code.value,
+            "message": self.message,
+            "hint": self.hint,
+            "details": self.details,
+            "timestamp": self.timestamp,
+            "cause": cause.to_dict() if isinstance(cause, SparkQuillError)
+            else (f"{type(cause).__name__}: {cause}" if cause else None),
+        }
+
+    def __str__(self) -> str:
+        return f"[{self.code.value}] {self.user_message}"
+
+
+class InvalidArgumentError(SparkQuillError, ValueError):
+    """Bad input to a SparkQuill function."""
+
+    default_code = ErrorCode.INVALID_ARGUMENT
+
+
+class DeckLoadError(SparkQuillError):
+    """A deck could not be found, read or parsed."""
+
+    default_code = ErrorCode.DECK_FETCH_FAILED
+    default_hint = "Check the path and try again."
+
+
+class DeckValidationError(SparkQuillError):
+    """A deck or catalog breaks the schema. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.DECK_INVALID
+    default_hint = "Fix the listed problems and load the deck again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
+class QuestionValidationError(SparkQuillError):
+    """A single question breaks the schema."""
+
+    default_code = ErrorCode.QUESTION_INVALID
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+
+class QuizStateError(SparkQuillError):
+    """The quiz engine was used out of order."""
+
+    default_code = ErrorCode.QUIZ_STATE
+
+
+class StorageError(SparkQuillError):
+    """Reading or writing a file on disk failed."""
+
+    default_code = ErrorCode.STORAGE_UNAVAILABLE
+
+
+class ImportExportError(SparkQuillError):
+    """Importing or exporting a file (JSON, CSV) failed."""
+
+    default_code = ErrorCode.IMPORT_FAILED
+
+
+class LegacyFormatError(SparkQuillError):
+    """A file is not in the SparkQuill deck format, or a legacy file can't be converted."""
+
+    default_code = ErrorCode.LEGACY_FORMAT
+
+
+class RenderError(SparkQuillError):
+    """Output (terminal or HTML) could not be produced."""
+
+    default_code = ErrorCode.RENDER_FAILED
+
+
+class BuildError(SparkQuillError):
+    """The website build refused to produce output."""
+
+    default_code = ErrorCode.BUILD_FAILED
+
+
+E = TypeVar("E", bound=SparkQuillError)
+T = TypeVar("T")
+
+
+def wrap_error(err: BaseException, cls: type[E] = SparkQuillError, message: str | None = None, **kwargs: Any) -> SparkQuillError:
+    """Turn anything raised into a SparkQuillError, keeping it as ``__cause__``.
+
+    SparkQuillErrors pass through unchanged.
+    """
+    if isinstance(err, SparkQuillError):
+        return err
+    wrapped = cls(message or str(err) or type(err).__name__, **kwargs)
+    wrapped.__cause__ = err
+    return wrapped
+
+
+def ensure(condition: object, cls: type[E], message: str, **kwargs: Any) -> None:
+    """Raise ``cls(message)`` unless ``condition`` is truthy."""
+    if not condition:
+        raise cls(message, **kwargs)
+
+
+def attempt(fn: Callable[[], T], cls: type[E] = SparkQuillError) -> tuple[SparkQuillError | None, T | None]:
+    """Run ``fn`` and return ``(error, value)`` instead of raising."""
+    try:
+        return None, fn()
+    except Exception as err:  # noqa: BLE001 - normalised, never swallowed silently
+        return wrap_error(err, cls), None
+
+
+__all__ = [
+    "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
+    "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
+    "LegacyFormatError", "RenderError", "BuildError", "wrap_error", "ensure", "attempt",
+]

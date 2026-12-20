@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "osi-model",
+  "title": "IT Fundamentals: OSI Model",
+  "description": "The seven OSI layers and what each one does.",
+  "tags": [
+    "it-fundamentals",
+    "networking"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "true-false",
+      "prompt": "The OSI Model divides tasks into seven layers.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What is layer 7 of the OSI Called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Application"
+        },
+        {
+          "id": "B",
+          "text": "Presentation"
+        },
+        {
+          "id": "C",
+          "text": "Session"
+        },
+        {
+          "id": "D",
+          "text": "Transport"
+        }
+      ],
+      "answer": "A",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What is layer 3 of the OSI called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Presentation"
+        },
+        {
+          "id": "B",
+          "text": "Data Link"
+        },
+        {
+          "id": "C",
+          "text": "Physcial"
+        },
+        {
+          "id": "D",
+          "text": "Network"
+        }
+      ],
+      "answer": "D",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What layer of OSI deals with converting its into signals to transmit over a medium (e.g., cable, wireless, etc.)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Application"
+        },
+        {
+          "id": "B",
+          "text": "Data Link"
+        },
+        {
+          "id": "C",
+          "text": "Network"
+        },
+        {
+          "id": "D",
+          "text": "Physical"
+        }
+      ],
+      "answer": "D",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "What layer of the OSI deals with error detection, correction, and handling frames for transmission?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data Link"
+        },
+        {
+          "id": "B",
+          "text": "Physical"
+        },
+        {
+          "id": "C",
+          "text": "Network"
+        },
+        {
+          "id": "D",
+          "text": "Transport"
+        }
+      ],
+      "answer": "A",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "The __________ of the OSI Model is responsible for logical addressing and routing of data packets and includes the IP protocol.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Application"
+        },
+        {
+          "id": "B",
+          "text": "Data Link"
+        },
+        {
+          "id": "C",
+          "text": "Transport"
+        },
+        {
+          "id": "D",
+          "text": "Network"
+        }
+      ],
+      "answer": "D",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "The __________ of the OSI Model establishes, manages, and terminates connections between applications.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Session"
+        },
+        {
+          "id": "B",
+          "text": "Application"
+        },
+        {
+          "id": "C",
+          "text": "Presentation"
+        },
+        {
+          "id": "D",
+          "text": "Data Link"
+        }
+      ],
+      "answer": "A",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q8",
+      "type": "true-false",
+      "prompt": "The Presentation layer handles data formatting, encryption, and compression for ensure data usability and correct format for the application layer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q9",
+      "type": "true-false",
+      "prompt": "RAM stands for Random Access Memory.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "General",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "What layer of the OSI Model, does it provide an interface for software to access network services, handle transfers (e.g., files, email, web browsing) and deals with protocols like HTTP, FTP, SMTP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data Link"
+        },
+        {
+          "id": "B",
+          "text": "Network"
+        },
+        {
+          "id": "C",
+          "text": "Transport"
+        },
+        {
+          "id": "D",
+          "text": "Application"
+        }
+      ],
+      "answer": "D",
+      "category": "OSI Model",
+      "difficulty": "entry"
+    }
+  ]
+}

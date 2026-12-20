@@ -1,0 +1,97 @@
+# SparkQuill exceptions toolkit
+
+SparkQuill has one set of errors in two languages:
+
+- Python: `src/sparkquill/errors.py` (`from sparkquill.errors import ...`)
+- Web: `web/assets/js/core/errors.js` (no DOM dependencies, so it also runs in Node tests)
+
+The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` fails if they drift apart.
+
+## Classes
+
+| Class | Default code | Raised when |
+|---|---|---|
+| `SparkQuillError` | `SQ_UNKNOWN` | Base class. Use a subclass instead |
+| `InvalidArgumentError` | `SQ_INVALID_ARGUMENT` | A function got bad input (bad limit, unknown difficulty) |
+| `DeckLoadError` | `SQ_DECK_FETCH_FAILED` | A deck or the catalog could not be found, fetched or parsed |
+| `DeckValidationError` | `SQ_DECK_INVALID` | A deck or catalog breaks the schema. Has `issues: {path, message}[]` |
+| `QuestionValidationError` | `SQ_QUESTION_INVALID` | One question breaks the schema. Has `issues` |
+| `QuizStateError` | `SQ_QUIZ_STATE` | The engine was used out of order, or a saved run can't be resumed |
+| `StorageError` | `SQ_STORAGE_UNAVAILABLE` | Browser storage is blocked, full or corrupt |
+| `ImportExportError` | `SQ_IMPORT_FAILED` | An imported file is not JSON or is too large |
+| `LegacyFormatError` | `SQ_LEGACY_FORMAT` | An imported file is in no format SparkQuill recognises |
+| `RenderError` | `SQ_RENDER_FAILED` | A page element is missing or the UI could not draw |
+| `BuildError` (Python only) | `SQ_BUILD_FAILED` | `sparkquill build` found problems and wrote nothing |
+
+Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
+
+## Codes
+
+| Code | Meaning |
+|---|---|
+| `SQ_UNKNOWN` | Unclassified error |
+| `SQ_INVALID_ARGUMENT` | Bad input to a function |
+| `SQ_DECK_NOT_FOUND` | No deck with that id, or a 404 |
+| `SQ_DECK_FETCH_FAILED` | Network failure or a non-OK HTTP status |
+| `SQ_DECK_TIMEOUT` | The request took longer than 10 seconds |
+| `SQ_DECK_PARSE_FAILED` | The server returned invalid JSON |
+| `SQ_DECK_INVALID` | The deck failed schema validation |
+| `SQ_CATALOG_INVALID` | `index.json` is invalid or disagrees with a deck file |
+| `SQ_QUESTION_INVALID` | One question failed validation |
+| `SQ_QUIZ_STATE` | Engine called out of order, or a stale saved run |
+| `SQ_QUIZ_EMPTY` | No questions match the chosen filters |
+| `SQ_QUIZ_ANSWER_INVALID` | No choice, too many choices, or an unknown choice id |
+| `SQ_STORAGE_UNAVAILABLE` | localStorage is blocked; SparkQuill falls back to memory |
+| `SQ_STORAGE_QUOTA` | localStorage is full |
+| `SQ_STORAGE_CORRUPT` | Saved data could not be parsed and was cleared |
+| `SQ_IMPORT_FAILED` | The imported file could not be read |
+| `SQ_IMPORT_TOO_LARGE` | The imported file is over 2 MB |
+| `SQ_EXPORT_FAILED` | Export failed |
+| `SQ_LEGACY_FORMAT` | Not a SparkQuill deck (legacy or unknown format); the hint says how to convert it |
+| `SQ_RENDER_FAILED` | UI rendering failed |
+| `SQ_BUILD_FAILED` | The site build stopped; `details.problems` lists why |
+
+Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.
+
+## Helpers
+
+Python:
+
+```python
+from sparkquill.errors import wrap_error, ensure, attempt, DeckLoadError, InvalidArgumentError
+
+try:
+    data = path.read_text()
+except OSError as err:
+    raise wrap_error(err, DeckLoadError, "Could not read the deck.") from err
+
+ensure(limit > 0, InvalidArgumentError, "Limit must be positive.")
+error, deck = attempt(lambda: load_deck(path))
+```
+
+JavaScript:
+
+```js
+import { wrapError, ensure, attempt, isSparkQuillError, DeckLoadError } from './errors.js';
+
+// Keep the original error as `cause`.
+throw wrapError(err, DeckLoadError, 'Could not load the deck.');
+
+// Guard clauses.
+ensure(limit > 0, InvalidArgumentError, 'Limit must be positive.');
+
+// Go-style results, for sync or async work.
+const [error, deck] = await attempt(() => loadDeck(id, { store }));
+```
+
+## In the CLI
+
+Every command catches `SparkQuillError`, prints the code, message, each issue and the hint, and exits with status 1. Anything else is a bug and shows a normal traceback.
+
+## In the web app
+
+- `boot(page)` in `ui/shell.js` catches anything a page throws and shows a fault panel with a Retry button.
+- `showFault(err, { container, retry })` for unrecoverable problems in one part of a page.
+- `toastError(err)` for recoverable problems.
+- Global `error` and `unhandledrejection` handlers report anything else as a toast, so nothing fails silently.
+- The fault panel's **Technical details** section shows `toJSON()`, which helps with bug reports.

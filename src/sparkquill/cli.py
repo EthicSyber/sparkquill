@@ -1,0 +1,341 @@
+"""The ``sparkquill`` command.
+
+    sparkquill validate [PATH ...]        check deck files or folders (default: decks/)
+    sparkquill check                      validate decks + the web app, write nothing
+    sparkquill build [--out DIR]          build the site into _site/
+    sparkquill serve [--port N]           serve _site/ locally (builds first)
+    sparkquill play DECK [options]        take a quiz in the terminal
+    sparkquill info DECK                  counts by type, difficulty and category
+    sparkquill new ID --title T           start a new deck file from the template
+    sparkquill convert FILE [options]     convert a CCNA_STUDY / QuizModel file
+    sparkquill import-csv FILE [options]  CSV -> deck
+    sparkquill export-csv DECK [-o FILE]  deck -> CSV
+    sparkquill schema                     print the deck JSON Schema
+
+Exit codes: 0 ok, 1 problems found, 2 usage error.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Sequence
+
+from . import __version__
+from .errors import BuildError, DeckLoadError, ErrorCode, SparkQuillError
+from .files import load_deck, load_decks_dir, read_json, save_deck
+from .tui import Console
+
+
+def _console() -> Console:
+    return Console(sys.stdout)
+
+
+def _err(err: SparkQuillError) -> int:
+    c = Console(sys.stderr)
+    c.line(f"✗ {err.code.value}: {err.message}", "red")
+    for issue in getattr(err, "issues", [])[:50]:
+        c.line(f"    {issue['path']}: {issue['message']}", "muted")
+    for problem in err.details.get("problems", []):
+        c.line(f"    {problem}", "muted")
+    if err.hint:
+        c.line(f"  > {err.hint}", "amber")
+    return 1
+
+
+def _resolve_deck(arg: str) -> Path:
+    """A deck path, or a deck id looked up in ./decks/."""
+    p = Path(arg)
+    if p.exists():
+        return p
+    candidate = Path("decks") / f"{arg}.json"
+    if candidate.exists():
+        return candidate
+    raise DeckLoadError(f"No deck file or deck id {arg!r}.", code=ErrorCode.DECK_NOT_FOUND,
+                        hint="Pass a path to a .json file, or a deck id from decks/.")
+
+
+def _out_path(given: str | None, default: Path, force: bool) -> Path:
+    out = Path(given) if given else default
+    if out.exists() and not force:
+        raise SparkQuillError(f"{out} already exists.", code=ErrorCode.EXPORT_FAILED,
+                              hint="Use --force to overwrite it.")
+    return out
+
+
+# --- commands ---------------------------------------------------------------
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    c = _console()
+    targets = [Path(p) for p in args.paths] or [Path("decks")]
+    failed = 0
+    results = []
+    for target in targets:
+        if target.is_dir():
+            report = load_decks_dir(target)
+            for path, deck in report.decks:
+                results.append({"file": str(path), "ok": True, "questions": len(deck)})
+                c.line(f"✓ {path}  {len(deck)} questions", "lime")
+            for path, err in report.errors:
+                failed += 1
+                results.append({"file": str(path), "ok": False, "error": err.to_dict()})
+                c.line(f"✗ {path}", "red")
+                c.line(f"    {err.code.value}: {err.message}", "muted")
+                for issue in getattr(err, "issues", [])[:20]:
+                    c.line(f"    {issue['path']}: {issue['message']}", "muted")
+                if err.hint:
+                    c.line(f"    > {err.hint}", "amber")
+        else:
+            try:
+                deck = load_deck(target)
+                results.append({"file": str(target), "ok": True, "questions": len(deck)})
+                c.line(f"✓ {target}  {len(deck)} questions", "lime")
+            except SparkQuillError as err:
+                failed += 1
+                results.append({"file": str(target), "ok": False, "error": err.to_dict()})
+                _err(err)
+    if args.json:
+        print(json.dumps({"ok": not failed, "results": results}, indent=2))
+    return 1 if failed else 0
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    from .build import Project, check_project
+    project = Project.find(args.root)
+    problems, decks = check_project(project)
+    c = _console()
+    if problems:
+        c.line(f"✗ {len(problems)} problem(s):", "red")
+        for p in problems:
+            c.line(f"    {p}", "muted")
+        return 1
+    c.line(f"✓ {len(decks)} decks, {sum(len(d) for d in decks)} questions, web app OK", "lime")
+    return 0
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    from .build import Project, build
+    report = build(Project.find(args.root), args.out)
+    _console().line(f"✓ built {report.out}  ({report.decks} decks, {report.questions} questions, "
+                    f"{report.files} files)", "lime")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    import functools
+    import http.server
+    from .build import Project, build
+    report = build(Project.find(args.root), args.out)
+    root = report.out
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
+            page = root / "404.html"
+            if code == 404 and page.exists():
+                body = page.read_bytes()
+                self.send_response(404)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            else:
+                super().send_error(code, message, explain)
+
+        def end_headers(self) -> None:
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
+        def log_message(self, fmt: str, *a: object) -> None:  # quieter
+            if not args.quiet:
+                super().log_message(fmt, *a)
+
+    handler = functools.partial(Handler, directory=str(root))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as httpd:
+        _console().line(f"⚡ SparkQuill on http://localhost:{args.port}  (Ctrl+C to stop)", "cyan")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
+    return 0
+
+
+def cmd_play(args: argparse.Namespace) -> int:
+    from .engine import QuizSession
+    from .tui import play
+    deck = load_deck(_resolve_deck(args.deck))
+    session = QuizSession.create(deck, limit=args.limit, difficulty=args.difficulty, category=args.category,
+                                 shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
+                                 seed=args.seed)
+    play(deck, session)
+    return 0
+
+
+def cmd_info(args: argparse.Namespace) -> int:
+    deck = load_deck(_resolve_deck(args.deck))
+    stats = deck.stats()
+    if args.json:
+        print(json.dumps({"id": deck.id, "title": deck.title, **stats}, indent=2))
+        return 0
+    c = _console()
+    c.line(f"{deck.title}  ({deck.id})", "bold", "cyan")
+    if deck.description:
+        c.wrap(deck.description, "", "muted")
+    c.line(f"{stats['questions']} questions · {stats['with_exhibit']} with exhibits · "
+           f"{stats['with_explanation']} with explanations")
+    for label, key in (("Types", "types"), ("Difficulty", "difficulties"), ("Categories", "categories")):
+        c.line(label, "magenta")
+        for name, n in stats[key].items():
+            c.line(f"  {n:>4}  {name}")
+    return 0
+
+
+TEMPLATE_QUESTIONS = [
+    {"id": "q1", "type": "multiple-choice", "prompt": "Replace this with your first question.",
+     "choices": [{"id": "A", "text": "Correct answer"}, {"id": "B", "text": "Wrong answer"},
+                 {"id": "C", "text": "Another wrong answer"}],
+     "answer": "A", "category": "General", "difficulty": "entry",
+     "explanation": "Say why the answer is right."},
+]
+
+
+def cmd_new(args: argparse.Namespace) -> int:
+    from .schema import DECK_SCHEMA, slugify
+    deck_id = slugify(args.id)
+    out = _out_path(args.output, Path("decks") / f"{deck_id}.json", args.force)
+    data = {"schema": DECK_SCHEMA, "id": deck_id, "title": args.title or deck_id.replace("-", " ").title(),
+            "description": "", "tags": [], "questions": TEMPLATE_QUESTIONS}
+    data = {k: v for k, v in data.items() if v not in ("", [])}
+    save_deck(data, out)
+    _console().line(f"✓ wrote {out}. Edit it, then run: sparkquill validate {out}", "lime")
+    return 0
+
+
+def cmd_convert(args: argparse.Namespace) -> int:
+    from .legacy import convert
+    src = Path(args.file)
+    raw = read_json(src, lenient=True)
+    title = args.title or src.stem.replace("_", " ").replace("-", " ").title()
+    result = convert(raw, title=title, deck_id=args.id, description=args.description or "",
+                     tags=args.tag or [])
+    out = _out_path(args.output, Path("decks") / f"{result.deck.id}.json", args.force)
+    save_deck(result.deck, out)
+    c = _console()
+    label = "CCNA_STUDY" if result.format == "ccna" else "QuizModel"
+    c.line(f"✓ {src} ({label}) -> {out}  {len(result.deck)} questions", "lime")
+    for fix in result.fixes:
+        c.line(f"    fix: {fix}", "amber")
+    return 0
+
+
+def cmd_import_csv(args: argparse.Namespace) -> int:
+    from .csvio import deck_from_csv
+    deck = deck_from_csv(args.file, title=args.title, deck_id=args.id, description=args.description or "",
+                         tags=args.tag or [])
+    out = _out_path(args.output, Path("decks") / f"{deck.id}.json", args.force)
+    save_deck(deck, out)
+    _console().line(f"✓ {args.file} -> {out}  {len(deck)} questions", "lime")
+    return 0
+
+
+def cmd_export_csv(args: argparse.Namespace) -> int:
+    from .csvio import save_csv
+    deck = load_deck(_resolve_deck(args.deck))
+    out = _out_path(args.output, Path(f"{deck.id}.csv"), args.force)
+    save_csv(deck, out)
+    _console().line(f"✓ {deck.id} -> {out}", "lime")
+    return 0
+
+
+def cmd_schema(args: argparse.Namespace) -> int:
+    from .build import Project
+    try:
+        path = Project.find(".").schema
+        sys.stdout.write(path.read_text(encoding="utf-8"))
+    except BuildError:
+        from importlib import resources
+        sys.stdout.write(resources.files("sparkquill").joinpath("data/deck.schema.json").read_text(encoding="utf-8"))
+    return 0
+
+
+# --- parser -----------------------------------------------------------------
+
+def make_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="sparkquill", description="Build, check and play SparkQuill quiz decks.")
+    p.add_argument("--version", action="version", version=f"sparkquill {__version__}")
+    sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    s = sub.add_parser("validate", help="check deck files or folders")
+    s.add_argument("paths", nargs="*", help="deck files or folders (default: decks/)")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.set_defaults(fn=cmd_validate)
+
+    s = sub.add_parser("check", help="validate decks and the web app without writing")
+    s.add_argument("--root", default=".", help="project folder (default: here)")
+    s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("build", help="build the site into _site/")
+    s.add_argument("--root", default=".")
+    s.add_argument("--out", help="output folder (default: _site/)")
+    s.set_defaults(fn=cmd_build)
+
+    s = sub.add_parser("serve", help="build, then serve the site locally")
+    s.add_argument("--root", default=".")
+    s.add_argument("--out")
+    s.add_argument("--port", type=int, default=8080)
+    s.add_argument("--quiet", action="store_true")
+    s.set_defaults(fn=cmd_serve)
+
+    s = sub.add_parser("play", help="take a quiz in the terminal")
+    s.add_argument("deck", help="deck file or deck id")
+    s.add_argument("--limit", type=int)
+    s.add_argument("--difficulty", choices=["entry", "intermediate", "advanced", "expert"])
+    s.add_argument("--category")
+    s.add_argument("--seed", type=int)
+    s.add_argument("--no-shuffle", action="store_true")
+    s.set_defaults(fn=cmd_play)
+
+    s = sub.add_parser("info", help="show what a deck contains")
+    s.add_argument("deck")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_info)
+
+    s = sub.add_parser("new", help="start a new deck from the template")
+    s.add_argument("id")
+    s.add_argument("--title")
+    s.add_argument("-o", "--output")
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_new)
+
+    for name, fn, help_ in (("convert", cmd_convert, "convert a CCNA_STUDY or QuizModel file"),
+                            ("import-csv", cmd_import_csv, "turn a CSV into a deck")):
+        s = sub.add_parser(name, help=help_)
+        s.add_argument("file")
+        s.add_argument("--title")
+        s.add_argument("--id")
+        s.add_argument("--description")
+        s.add_argument("--tag", action="append", help="repeat for several tags")
+        s.add_argument("-o", "--output", help="default: decks/<id>.json")
+        s.add_argument("--force", action="store_true")
+        s.set_defaults(fn=fn)
+
+    s = sub.add_parser("export-csv", help="write a deck as CSV")
+    s.add_argument("deck")
+    s.add_argument("-o", "--output")
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_export_csv)
+
+    s = sub.add_parser("schema", help="print the deck JSON Schema")
+    s.set_defaults(fn=cmd_schema)
+    return p
+
+
+def run(argv: Sequence[str] | None = None) -> int:
+    parser = make_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.fn(args) or 0)
+    except SparkQuillError as err:
+        return _err(err)
+    except KeyboardInterrupt:
+        return 130

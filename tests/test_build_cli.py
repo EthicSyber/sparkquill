@@ -1,0 +1,174 @@
+"""The website build, the CLI and the terminal quiz."""
+import hashlib
+import io
+import json
+
+import pytest
+
+from sparkquill import QuizSession, __version__
+from sparkquill.build import Project, build, check_project
+from sparkquill.cli import run
+from sparkquill.errors import BuildError
+from sparkquill.tui import Console, parse_choice, play
+from tests.conftest import FIXTURES, ROOT
+
+
+# --- build --------------------------------------------------------------------
+
+def test_real_repository_builds(tmp_path):
+    report = build(Project(ROOT), tmp_path / "_site")
+    assert (report.decks, report.questions) == (9, 308)
+    out = report.out
+    index = json.loads((out / "decks/index.json").read_text(encoding="utf-8"))
+    assert [d["id"] for d in index["decks"]][:3] == ["ccna-subnetting", "ccna-switching", "ccna-routing"]
+    assert (out / "schema/deck.schema.json").is_file() and (out / ".nojekyll").exists()
+    info = json.loads((out / "build-info.json").read_text(encoding="utf-8"))
+    assert info["version"] == __version__
+    for rel, digest in info["files"].items():
+        assert hashlib.sha256((out / rel).read_bytes()).hexdigest() == digest
+
+
+def test_project_fixture_builds_and_rebuilds(project):
+    p = Project(project)
+    first = build(p)
+    second = build(p)  # _site/ is ours, so it may be replaced
+    assert first.out == second.out == project / "_site"
+
+
+def problems_after(project, mutate):
+    mutate(project)
+    problems, _ = check_project(Project(project))
+    with pytest.raises(BuildError):
+        build(Project(project))
+    return problems
+
+
+def test_refuses_stray_and_invalid_deck_files(project):
+    def mutate(root):
+        (root / "decks/notes.txt").write_text("x", encoding="utf-8")
+        (root / "decks/old.json").write_text((FIXTURES / "uploads/legacy-ccna.json").read_text(), encoding="utf-8")
+        (root / "decks/fixture.json").write_text('{"schema": "sparkquill.deck/1"}', encoding="utf-8")
+    problems = problems_after(project, mutate)
+    assert any("notes.txt" in p for p in problems)
+    assert any("old.json" in p and "sparkquill convert" in p for p in problems)
+    assert any("fixture.json" in p for p in problems)
+
+
+def test_refuses_unsafe_html_and_js(project):
+    def mutate(root):
+        page = root / "web/about.html"
+        page.write_text(page.read_text(encoding="utf-8").replace("</main>", '<script>alert(1)</script><p style="x"></p></main>'),
+                        encoding="utf-8")
+        js = root / "web/assets/js/pages/about.js"
+        js.write_text(js.read_text(encoding="utf-8") + "\ndocument.body.innerHTML = 'x';\n", encoding="utf-8")
+        (root / "web/notes.md").write_text("x", encoding="utf-8")
+    problems = problems_after(project, mutate)
+    assert any("inline <script>" in p for p in problems)
+    assert any("inline style" in p for p in problems)
+    assert any("innerHTML" in p or "injection" in p for p in problems)
+    assert any("notes.md" in p for p in problems)
+
+
+def test_404_hashes_are_checked(project):
+    def mutate(root):
+        page = root / "web/404.html"
+        page.write_text(page.read_text(encoding="utf-8").replace("Signal lost</h1>", "Signal lost</h1>", 1)
+                        .replace("getElementById('home')", "getElementById( 'home')"), encoding="utf-8")
+    problems = problems_after(project, mutate)
+    assert any("404.html" in p and "CSP hash" in p for p in problems)
+
+
+def test_version_drift_is_caught(project):
+    def mutate(root):
+        pkg = root / "package.json"
+        pkg.write_text(pkg.read_text(encoding="utf-8").replace(__version__, "0.0.1"), encoding="utf-8")
+    assert any("package.json" in p for p in problems_after(project, mutate))
+
+
+def test_refuses_to_wipe_unrelated_folders(project, tmp_path):
+    precious = tmp_path / "precious"
+    precious.mkdir()
+    (precious / "keep.txt").write_text("x", encoding="utf-8")
+    with pytest.raises(BuildError):
+        build(Project(project), precious)
+    assert (precious / "keep.txt").exists()
+    with pytest.raises(BuildError):
+        build(Project(project), project)
+
+
+# --- CLI ----------------------------------------------------------------------
+
+def test_cli_validate_and_check(monkeypatch, project, capsys):
+    monkeypatch.chdir(project)
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert run(["validate"]) == 0
+    assert run(["check"]) == 0
+    assert run(["validate", str(FIXTURES / "invalid/bad-type.json"), "--json"]) == 1
+    out = capsys.readouterr().out
+    assert '"ok": false' in out
+
+
+def test_cli_new_convert_csv_info(monkeypatch, project, tmp_path, capsys):
+    monkeypatch.chdir(project)
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert run(["new", "My Deck", "--title", "My deck"]) == 0
+    assert (project / "decks/my-deck.json").is_file()
+    assert run(["new", "my-deck"]) == 1  # exists, no --force
+    assert run(["convert", str(FIXTURES / "uploads/legacy-quizmodel.json"), "--title", "Old quiz"]) == 0
+    assert (project / "decks/old-quiz.json").is_file()
+    assert run(["export-csv", "fixture-full", "-o", str(tmp_path / "f.csv")]) == 0
+    assert run(["import-csv", str(tmp_path / "f.csv"), "--id", "from-csv", "--title", "From CSV"]) == 0
+    assert run(["info", "from-csv", "--json"]) == 0
+    assert '"questions": 3' in capsys.readouterr().out
+    assert run(["check"]) == 0
+    assert run(["build"]) == 0
+    assert run(["info", "nope"]) == 1
+
+
+def test_cli_schema_prints_json(capsys, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    assert run(["schema"]) == 0
+    assert json.loads(capsys.readouterr().out)["title"] == "SparkQuill deck"
+
+
+def test_cli_version(capsys):
+    with pytest.raises(SystemExit):
+        run(["--version"])
+    assert __version__ in capsys.readouterr().out
+
+
+# --- terminal quiz ------------------------------------------------------------
+
+def test_parse_choice():
+    assert parse_choice("2", 4, False) == [1]
+    assert parse_choice("b", 4, False) == [1]
+    assert parse_choice("1 3", 4, True) == [0, 2]
+    assert parse_choice("A,C", 4, True) == [0, 2]
+    for bad, multi in (("", False), ("9", False), ("1 2", False), ("z", True)):
+        with pytest.raises(Exception):
+            parse_choice(bad, 4, multi)
+
+
+def test_terminal_quiz_runs_to_the_end(deck):
+    session = QuizSession.create(deck, shuffle_questions=False, shuffle_choices=False, seed=1)
+    answers = iter(["9", "1", "1", "1 2"])  # one bad input, then A, A(True), A+B
+    out = io.StringIO()
+    score = play(deck, session, console=Console(out, colour=False, width=80), read=lambda _: next(answers))
+    text = out.getvalue()
+    assert score == 100
+    assert "EXHIBIT" in text and "not one of the choices" in text and "RUN COMPLETE" in text
+    assert "\x1b[" not in text
+
+
+def test_wrapped_choices_hang_under_their_text():
+    out = io.StringIO()
+    Console(out, colour=False, width=30).wrap("word " * 12, "  [1] ")
+    lines = out.getvalue().splitlines()
+    assert lines[0].startswith("  [1] word") and all(ln.startswith("      word") for ln in lines[1:])
+
+
+def test_terminal_quiz_can_quit(deck):
+    session = QuizSession.create(deck, seed=1)
+    out = io.StringIO()
+    assert play(deck, session, console=Console(out, colour=True), read=lambda _: "q") == -1
+    assert "\x1b[" in out.getvalue()

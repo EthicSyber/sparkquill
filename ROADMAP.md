@@ -22,19 +22,30 @@ Rebuild QuizModel and CCNA_STUDY as one robust static site.
 - ✅ Unit and site tests, CI, and automatic Pages deploy
 - ✅ MIT licence under EthicSyber
 
-## v1.1: Hardening and polish ⬜
+## v1.1: Python data layer and strict build ✅ (2026-12-20)
+
+- ✅ `sparkquill` Python package (standard library only) with a full CLI
+- ✅ Python exceptions toolkit sharing every `SQ_*` code with the web app
+- ✅ Canonical JSON Schema for decks; Python and JS validators proven identical by shared fixtures
+- ✅ One format only: unknown fields, old formats and stray files are refused everywhere
+- ✅ Strict website build into `_site/` (CSP, links, JS sinks, hashes, versions) with `build-info.json`
+- ✅ Legacy conversion, CSV import/export, terminal quiz
+- ✅ CI on Python 3.10–3.14 and Node 22
+
+## v1.2: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
 - ⬜ Browser end-to-end tests (Playwright) in CI: library, full run, resume, builder, import, 404
 - ⬜ Automated accessibility audit (axe) in CI, zero serious violations
 - ⬜ ESLint and Prettier configs, enforced in CI
+- ⬜ Publish `sparkquill` to PyPI with a release workflow (as cindertrace does)
 - ⬜ Lighthouse budget in CI (performance, accessibility, best practices ≥ 95)
 - ⬜ Content review pass: duplicate questions across decks, consistent category names, typo sweep
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.2: Study modes ⬜
+## v1.3: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -45,17 +56,16 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.3: Content engine ⬜
+## v1.4: Content engine ⬜
 
 More ways to make questions.
 
-- ⬜ **Generated questions**: subnetting, wildcard masks, binary/hex conversions and AD/metric lookups produced on the fly with correct answers computed, so practice never runs out
+- ⬜ **Generated questions** (`sparkquill generate`): subnetting, wildcard masks, binary/hex conversions and AD/metric lookups produced on the fly with correct answers computed, so practice never runs out
 - ⬜ New question types: fill in the blank, ordering (e.g. OSI layers), matching (protocol ↔ port)
-- ⬜ CSV import (an open TODO from QuizModel)
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.4: Offline and installable ⬜
+## v1.5: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="About SparkQuill.">
+  <title>SparkQuill · About</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/sparkquill.css">
+  <script type="module" src="assets/js/pages/about.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="SparkQuill home">
+      <span class="brand__mark" aria-hidden="true">&#x26A1;</span>
+      <span class="brand__name glitch" data-text="SPARKQUILL">SPARKQUILL</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Library</a>
+      <a href="builder.html">Builder</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </header>
+  <noscript><p class="noscript panel">SparkQuill needs JavaScript to run quizzes. Turn it on for this site and reload.</p></noscript>
+  <main id="main" tabindex="-1">
+    <article class="prose panel">
+      <p class="eyebrow">// readme</p>
+      <h1 class="page-title">About SparkQuill</h1>
+      <p>SparkQuill is a quiz builder and study tool that runs entirely in your browser. It replaces two earlier projects, a Flask quiz app and a terminal CCNA trainer, with one static site you can host free on GitHub Pages.</p>
+
+      <h2>Taking a quiz</h2>
+      <ul>
+        <li>Choose a deck in the <a href="./">library</a>, set the number of questions, difficulty and category, then start.</li>
+        <li>Press <kbd>1</kbd>&ndash;<kbd>8</kbd> to pick an answer and <kbd>Enter</kbd> to lock in or move on.</li>
+        <li>Questions marked <em>Select N</em> have more than one correct answer.</li>
+        <li>Runs are saved as you go, so you can pause and resume later in the same browser.</li>
+        <li>At the end you get a breakdown by category and difficulty and can retry only what you missed.</li>
+      </ul>
+
+      <h2>Building decks</h2>
+      <ul>
+        <li>The <a href="builder.html">builder</a> checks every question as you type and marks problems in red.</li>
+        <li>Saved decks live in this browser only. Use <strong>Export JSON</strong> to back them up or share them.</li>
+        <li>Imports accept the SparkQuill deck format only. Files from older quiz tools are refused with a message explaining how to convert them.</li>
+        <li>To publish a deck on the site for everyone, add its JSON file to <code>decks/</code> in the repository and run <code>sparkquill check</code>.</li>
+      </ul>
+
+      <h2>Your data</h2>
+      <p>There is no server, account or tracking. Scores, paused runs and custom decks are stored in your browser's local storage and never leave your device. Clearing site data removes them.</p>
+
+      <h2>System status</h2>
+      <dl id="status" class="status-list"></dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>SparkQuill <span data-version>v1.1.0</span></span>
+    <span class="muted">Runs entirely in your browser. Nothing is sent anywhere.</span>
+    <span class="muted">MIT &copy; 2026 <a href="https://github.com/EthicSyber" rel="noopener">EthicSyber</a></span>
+  </footer>
+</body>
+</html>

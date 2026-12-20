@@ -19,16 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # Never publish a broken site: the same checks as CI must pass first.
-      - run: npm run validate
+      - run: pip install -e '.[dev]'
+      # Never publish a broken site: every check must pass first.
+      - run: python -m pytest
       - run: npm test
+      - run: sparkquill build --out _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: build

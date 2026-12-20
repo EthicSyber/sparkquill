@@ -1,0 +1,26 @@
+"""SparkQuill: build, check and play quiz decks.
+
+The Python side of SparkQuill handles data: strict validation of the one deck
+format, conversion of legacy files, CSV import/export, the deck catalog, the
+website build, and a terminal quiz. Standard library only.
+"""
+from __future__ import annotations
+
+__version__ = "1.1.0"
+
+from .errors import (BuildError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
+                     InvalidArgumentError, LegacyFormatError, QuestionValidationError, QuizStateError,
+                     RenderError, SparkQuillError, StorageError, attempt, ensure, wrap_error)
+from .models import Choice, Deck, Question  # noqa: E402
+from .schema import DECK_SCHEMA, DIFFICULTIES, LIMITS, QUESTION_TYPES, check_deck, validate_deck  # noqa: E402
+from .files import load_deck, load_decks_dir, save_deck  # noqa: E402
+from .engine import QuizSession  # noqa: E402
+
+__all__ = [
+    "__version__", "DECK_SCHEMA", "DIFFICULTIES", "LIMITS", "QUESTION_TYPES",
+    "Choice", "Deck", "Question", "QuizSession",
+    "check_deck", "validate_deck", "load_deck", "load_decks_dir", "save_deck",
+    "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
+    "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError", "LegacyFormatError",
+    "RenderError", "BuildError", "wrap_error", "ensure", "attempt",
+]

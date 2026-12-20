@@ -1,0 +1,77 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fixture-full",
+  "title": "  Everything deck  ",
+  "description": "Uses every field.",
+  "tags": [
+    "CCNA",
+    "ccna",
+    "Networking"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "Which route wins?",
+      "code": "\n\nR1# show ip route\n  O  10.0.0.0/8 [110/2]   \n\n",
+      "choices": [
+        {
+          "id": "A",
+          "text": "O"
+        },
+        {
+          "id": "B",
+          "text": "S"
+        }
+      ],
+      "answer": "A",
+      "category": "Routing Table",
+      "difficulty": "expert",
+      "explanation": "Longest match."
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Switches flood unknown unicast.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "difficulty": "entry"
+    },
+    {
+      "id": "q3",
+      "type": "multi-select",
+      "prompt": "Pick the routing protocols.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "OSPF"
+        },
+        {
+          "id": "B",
+          "text": "EIGRP"
+        },
+        {
+          "id": "C",
+          "text": "STP"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "A"
+      ],
+      "category": "Routing",
+      "difficulty": "intermediate"
+    }
+  ]
+}
