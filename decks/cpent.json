@@ -1,0 +1,883 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "cpent",
+  "title": "EC-Council CPENT (v2)",
+  "description": "Original practice questions mapped to the eight CPENT v2 blueprint domains: scoping, information gathering, web and API, perimeter evasion, exploitation and lateral movement, binary exploitation, IoT, and reporting. Not affiliated with or endorsed by EC-Council.",
+  "tags": [
+    "cybersecurity",
+    "pentest",
+    "ec-council",
+    "cpent"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "A client issues a request for proposal (RFP) for a penetration test. What is the RFP for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Describing what the client needs so testing firms can propose an approach and price"
+        },
+        {
+          "id": "B",
+          "text": "Listing the vulnerabilities found"
+        },
+        {
+          "id": "C",
+          "text": "Recording the final invoice"
+        },
+        {
+          "id": "D",
+          "text": "Granting legal permission to start testing"
+        }
+      ],
+      "answer": "A",
+      "category": "Scoping & Engagement",
+      "difficulty": "entry",
+      "explanation": "The RFP starts procurement. Authorization and rules of engagement come later, once a provider is chosen."
+    },
+    {
+      "id": "q2",
+      "type": "multi-select",
+      "prompt": "Which are recognised penetration testing methodologies or frameworks? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PTES"
+        },
+        {
+          "id": "B",
+          "text": "OSSTMM"
+        },
+        {
+          "id": "C",
+          "text": "NIST SP 800-115"
+        },
+        {
+          "id": "D",
+          "text": "ISO 9001"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "PTES, OSSTMM, NIST SP 800-115 and the OWASP testing guides describe how to plan and run tests. ISO 9001 is a quality management standard."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "During testing, the client's IT manager asks you to 'quickly check' a subsidiary's network that is not in the contract. What should you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Decline until the scope is formally changed and authorized in writing"
+        },
+        {
+          "id": "B",
+          "text": "Test it but leave it out of the report"
+        },
+        {
+          "id": "C",
+          "text": "Run only passive scans against it"
+        },
+        {
+          "id": "D",
+          "text": "Test it, since the IT manager asked"
+        }
+      ],
+      "answer": "A",
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "Unapproved testing is scope creep and may be illegal. Get a written change to the scope and authorization from someone with authority over that network."
+    },
+    {
+      "id": "q4",
+      "type": "true-false",
+      "prompt": "Using AI tools during a pentest can create data handling risks if client data is sent to a third-party service.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "CPENT v2 covers AI's role in testing. Agree in the rules of engagement which tools may process client data and where."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which source helps find employee names and roles for a social engineering assessment without touching the client's systems?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An SNMP walk of the core router"
+        },
+        {
+          "id": "B",
+          "text": "A port scan of the mail server"
+        },
+        {
+          "id": "C",
+          "text": "The client's internal Active Directory"
+        },
+        {
+          "id": "D",
+          "text": "Professional networking sites and the company's public website"
+        }
+      ],
+      "answer": "D",
+      "category": "Information Gathering",
+      "difficulty": "entry",
+      "explanation": "OSINT on people uses public sources. Port scans and SNMP are active, and AD is internal."
+    },
+    {
+      "id": "q6",
+      "type": "multi-select",
+      "prompt": "Which tasks belong to attack surface mapping? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writing the executive summary"
+        },
+        {
+          "id": "B",
+          "text": "Finding all internet-facing hosts and services"
+        },
+        {
+          "id": "C",
+          "text": "Discovering subdomains and forgotten test sites"
+        },
+        {
+          "id": "D",
+          "text": "Identifying exposed cloud storage and APIs"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Information Gathering",
+      "difficulty": "intermediate",
+      "explanation": "Attack surface mapping finds everything an attacker could reach, including shadow IT and old systems."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "An on-site tester follows an employee through a secure door without badging in. What is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shoulder surfing"
+        },
+        {
+          "id": "B",
+          "text": "Vishing"
+        },
+        {
+          "id": "C",
+          "text": "Tailgating (piggybacking)"
+        },
+        {
+          "id": "D",
+          "text": "Pharming"
+        }
+      ],
+      "answer": "C",
+      "category": "Information Gathering",
+      "difficulty": "intermediate",
+      "explanation": "Tailgating exploits courtesy at access points. Mantraps, turnstiles and staff awareness are countermeasures."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "A JWT arrives with the header below. What should you test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the server supports HTTP/2"
+        },
+        {
+          "id": "B",
+          "text": "Whether cookies have the Secure flag"
+        },
+        {
+          "id": "C",
+          "text": "Whether the token is valid Base64"
+        },
+        {
+          "id": "D",
+          "text": "Whether the server accepts tokens with alg set to none and no signature"
+        }
+      ],
+      "answer": "D",
+      "code": "{\"alg\":\"none\",\"typ\":\"JWT\"}",
+      "category": "Web App & API Testing",
+      "difficulty": "intermediate",
+      "explanation": "Some JWT libraries accept unsigned tokens if alg is 'none'. Other tests include weak HMAC secrets and RS256-to-HS256 confusion. The server must enforce the expected algorithm."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "GraphQL introspection is enabled on a production API. Why is this a finding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the API run slower"
+        },
+        {
+          "id": "B",
+          "text": "It disables authentication"
+        },
+        {
+          "id": "C",
+          "text": "It exposes the whole schema, including hidden queries, mutations and fields"
+        },
+        {
+          "id": "D",
+          "text": "It forces the API to use XML"
+        }
+      ],
+      "answer": "C",
+      "category": "Web App & API Testing",
+      "difficulty": "intermediate",
+      "explanation": "Introspection is useful in development but gives attackers a full map in production. Also test query depth and batching limits."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Changing /api/orders/1001 to /api/orders/1002 shows another customer's order. What is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cross-site scripting"
+        },
+        {
+          "id": "B",
+          "text": "Broken object level authorization (BOLA / IDOR)"
+        },
+        {
+          "id": "C",
+          "text": "SQL injection"
+        },
+        {
+          "id": "D",
+          "text": "Server-side request forgery"
+        }
+      ],
+      "answer": "B",
+      "category": "Web App & API Testing",
+      "difficulty": "intermediate",
+      "explanation": "The API checks that you are logged in but not that the object is yours. It is the top risk in the OWASP API Security Top 10."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "A shop lets users apply the same discount code many times by sending requests in parallel. Which flaw category is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Client-side XSS"
+        },
+        {
+          "id": "B",
+          "text": "Weak cryptography"
+        },
+        {
+          "id": "C",
+          "text": "Directory traversal"
+        },
+        {
+          "id": "D",
+          "text": "Business logic flaw (race condition)"
+        }
+      ],
+      "answer": "D",
+      "category": "Web App & API Testing",
+      "difficulty": "advanced",
+      "explanation": "Scanners rarely find business logic flaws. Test workflows by hand: limits, order of steps and concurrency."
+    },
+    {
+      "id": "q12",
+      "type": "true-false",
+      "prompt": "An API with no rate limiting can be abused for credential stuffing and denial of service.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Web App & API Testing",
+      "difficulty": "entry",
+      "explanation": "Rate limits, quotas and lockouts slow automated abuse."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "You want to see which ports a firewall allows through to an internal host, based on TTL. Which Nmap feature works by setting TTL to one hop past the firewall?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Firewalking-style testing (e.g. the firewalk NSE script)"
+        },
+        {
+          "id": "B",
+          "text": "nmap --script vuln"
+        },
+        {
+          "id": "C",
+          "text": "nmap -O"
+        },
+        {
+          "id": "D",
+          "text": "nmap -sn"
+        }
+      ],
+      "answer": "A",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "Firewalking sends packets with a TTL that expires just past the gateway. ICMP time-exceeded replies show which ports the firewall lets through."
+    },
+    {
+      "id": "q14",
+      "type": "multi-select",
+      "prompt": "Which techniques may help scan traffic avoid simple IDS signatures? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fragmenting packets (-f)"
+        },
+        {
+          "id": "B",
+          "text": "Scanning all ports as fast as possible (-T5)"
+        },
+        {
+          "id": "C",
+          "text": "Slower timing (-T1 or -T0)"
+        },
+        {
+          "id": "D",
+          "text": "Using decoys (-D)"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "Fragmentation, slow timing and decoys can avoid naive detection. Fast scans are noisy. Test evasion only where the rules of engagement allow it."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "A firewall allows traffic with source port 53 back into the network. How could an attacker abuse this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Flood the firewall with ARP"
+        },
+        {
+          "id": "B",
+          "text": "Only attack UDP 161"
+        },
+        {
+          "id": "C",
+          "text": "Send scans or connections from source port 53 so they pass as DNS replies"
+        },
+        {
+          "id": "D",
+          "text": "Change the firewall's admin password"
+        }
+      ],
+      "answer": "C",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "advanced",
+      "explanation": "Stateless rules that trust a source port are easy to bypass (for example nmap --source-port 53). Use stateful inspection instead."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "You reached a host in a segmented network and want to reach a second subnet only that host can see. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fuzzing"
+        },
+        {
+          "id": "B",
+          "text": "Footprinting"
+        },
+        {
+          "id": "C",
+          "text": "Pivoting"
+        },
+        {
+          "id": "D",
+          "text": "Spoofing"
+        }
+      ],
+      "answer": "C",
+      "category": "Exploitation & Lateral Movement",
+      "difficulty": "intermediate",
+      "explanation": "Pivoting routes your traffic through a compromised host. Common tools include SSH tunnels, Chisel, Ligolo-ng and proxychains."
+    },
+    {
+      "id": "q17",
+      "type": "multi-select",
+      "prompt": "Which commands help enumerate an Active Directory domain from a joined Windows host? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "nltest /dclist:corp.local"
+        },
+        {
+          "id": "B",
+          "text": "net user /domain"
+        },
+        {
+          "id": "C",
+          "text": "ipconfig /flushdns"
+        },
+        {
+          "id": "D",
+          "text": "net group \"Domain Admins\" /domain"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "category": "Exploitation & Lateral Movement",
+      "difficulty": "intermediate",
+      "explanation": "Built-in net and nltest commands list users, groups and domain controllers without extra tools."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "An attacker has the krbtgt account's hash. What can they forge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Silver tickets only for one service"
+        },
+        {
+          "id": "B",
+          "text": "Golden tickets: TGTs for any user, valid across the domain"
+        },
+        {
+          "id": "C",
+          "text": "Self-signed TLS certificates"
+        },
+        {
+          "id": "D",
+          "text": "New DNS records"
+        }
+      ],
+      "answer": "B",
+      "category": "Exploitation & Lateral Movement",
+      "difficulty": "advanced",
+      "explanation": "With krbtgt, attackers mint TGTs at will. Recovery means resetting krbtgt twice, after removing the attacker."
+    },
+    {
+      "id": "q19",
+      "type": "true-false",
+      "prompt": "A silver ticket is forged with a service account's hash and works only against that service.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Exploitation & Lateral Movement",
+      "difficulty": "intermediate",
+      "explanation": "Silver tickets skip the KDC and target one service, which makes them quieter but narrower than golden tickets."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "In a classic 32-bit stack buffer overflow, which register do you try to overwrite to redirect execution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "EAX"
+        },
+        {
+          "id": "B",
+          "text": "EIP"
+        },
+        {
+          "id": "C",
+          "text": "ESP only"
+        },
+        {
+          "id": "D",
+          "text": "EFLAGS"
+        }
+      ],
+      "answer": "B",
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "intermediate",
+      "explanation": "EIP holds the next instruction address. Overwriting the saved return address puts your value into EIP when the function returns."
+    },
+    {
+      "id": "q21",
+      "type": "multi-select",
+      "prompt": "Which protections make stack buffer overflow exploitation harder? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ASLR"
+        },
+        {
+          "id": "B",
+          "text": "Running the binary on port 80"
+        },
+        {
+          "id": "C",
+          "text": "Stack canaries"
+        },
+        {
+          "id": "D",
+          "text": "DEP / NX"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "intermediate",
+      "explanation": "ASLR randomizes addresses, DEP/NX stops code on the stack from running, and canaries detect overwrites before return."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "Why do exploit writers find 'bad characters' before building shellcode?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bad characters make the payload smaller"
+        },
+        {
+          "id": "B",
+          "text": "They mark the end of the NOP sled"
+        },
+        {
+          "id": "C",
+          "text": "Some bytes, such as 0x00, get changed or cut off by the program and would break the payload"
+        },
+        {
+          "id": "D",
+          "text": "They are needed for ASLR to work"
+        }
+      ],
+      "answer": "C",
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "advanced",
+      "explanation": "Null bytes end strings, and other bytes may be filtered. Encode the shellcode to avoid them (for example msfvenom -b '\\x00\\x0a')."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "What does fuzzing an application do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Encrypts the binary"
+        },
+        {
+          "id": "B",
+          "text": "Sends large amounts of malformed or unexpected input to find crashes and bugs"
+        },
+        {
+          "id": "C",
+          "text": "Decompiles the binary to source code"
+        },
+        {
+          "id": "D",
+          "text": "Scans its open ports"
+        }
+      ],
+      "answer": "B",
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "entry",
+      "explanation": "Crashes found by fuzzing are leads for memory corruption bugs. Tools include AFL++, boofuzz and spike."
+    },
+    {
+      "id": "q24",
+      "type": "multi-select",
+      "prompt": "Which tools are used to disassemble or decompile binaries for analysis? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ghidra"
+        },
+        {
+          "id": "B",
+          "text": "Nikto"
+        },
+        {
+          "id": "C",
+          "text": "radare2"
+        },
+        {
+          "id": "D",
+          "text": "IDA"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "intermediate",
+      "explanation": "Ghidra, IDA and radare2 are reverse engineering tools. Nikto is a web server scanner."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "You have a router firmware image. Which tool extracts its file system for analysis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sqlmap"
+        },
+        {
+          "id": "B",
+          "text": "binwalk"
+        },
+        {
+          "id": "C",
+          "text": "responder"
+        },
+        {
+          "id": "D",
+          "text": "hydra"
+        }
+      ],
+      "answer": "B",
+      "category": "IoT Testing",
+      "difficulty": "intermediate",
+      "explanation": "binwalk finds and extracts embedded file systems such as SquashFS. Look for hard-coded credentials, keys and old binaries."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "Which IoT protocol uses a publish/subscribe model through a broker, often on port 1883 without TLS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "LDAP"
+        },
+        {
+          "id": "B",
+          "text": "MQTT"
+        },
+        {
+          "id": "C",
+          "text": "SNMP"
+        },
+        {
+          "id": "D",
+          "text": "SMB"
+        }
+      ],
+      "answer": "B",
+      "category": "IoT Testing",
+      "difficulty": "intermediate",
+      "explanation": "Brokers that allow anonymous access let anyone subscribe to all topics (#) or publish commands. Use authentication, ACLs and TLS on 8883."
+    },
+    {
+      "id": "q27",
+      "type": "multi-select",
+      "prompt": "Which hardware interfaces on a circuit board can give a tester a console or debug access? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "UART"
+        },
+        {
+          "id": "B",
+          "text": "HDMI"
+        },
+        {
+          "id": "C",
+          "text": "SWD"
+        },
+        {
+          "id": "D",
+          "text": "JTAG"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "IoT Testing",
+      "difficulty": "advanced",
+      "explanation": "UART often gives a boot console or root shell. JTAG and SWD allow debugging and reading memory. Vendors should disable or lock them in production."
+    },
+    {
+      "id": "q28",
+      "type": "true-false",
+      "prompt": "Default credentials that are the same on every device are a common IoT weakness.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "IoT Testing",
+      "difficulty": "entry",
+      "explanation": "Shared defaults let attackers take over devices at scale, as botnets have shown. Unique per-device credentials fix this."
+    },
+    {
+      "id": "q29",
+      "type": "multi-select",
+      "prompt": "What should each technical finding in a pentest report include? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Remediation advice"
+        },
+        {
+          "id": "B",
+          "text": "Description and affected assets"
+        },
+        {
+          "id": "C",
+          "text": "The tester's personal opinions of the staff"
+        },
+        {
+          "id": "D",
+          "text": "Risk rating with likelihood and impact"
+        },
+        {
+          "id": "E",
+          "text": "Evidence and steps to reproduce"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "category": "Reporting & Post-test",
+      "difficulty": "intermediate",
+      "explanation": "Good findings are factual and actionable. Comments about individuals do not belong in a report."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "After the client fixes the reported issues, what is the usual next step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Publishing the report online"
+        },
+        {
+          "id": "B",
+          "text": "A new full test with a wider scope"
+        },
+        {
+          "id": "C",
+          "text": "Deleting all test evidence before the fixes are checked"
+        },
+        {
+          "id": "D",
+          "text": "A retest to confirm each fix works, with an updated report"
+        }
+      ],
+      "answer": "D",
+      "category": "Reporting & Post-test",
+      "difficulty": "intermediate",
+      "explanation": "Retesting confirms remediation. Keep evidence under the agreed retention policy and destroy it securely afterwards."
+    },
+    {
+      "id": "q31",
+      "type": "true-false",
+      "prompt": "A pentest report should be sent over a secure channel because it describes how to break into the client.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Reporting & Post-test",
+      "difficulty": "entry",
+      "explanation": "Reports are sensitive. Encrypt them in transit and at rest and limit who receives them."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "Type the binwalk command that extracts the embedded file systems from firmware.bin.",
+      "shell": "$",
+      "accept": [
+        "binwalk -e firmware.bin",
+        "binwalk --extract firmware.bin",
+        "binwalk -Me firmware.bin"
+      ],
+      "language": "bash",
+      "category": "IoT Testing",
+      "difficulty": "intermediate",
+      "explanation": "-e extracts known file types; -M recurses into extracted files."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "Type the mosquitto_sub command that subscribes to every topic on the broker at 10.0.0.50.",
+      "shell": "$",
+      "accept": [
+        "mosquitto_sub -h 10.0.0.50 -t '#'",
+        "mosquitto_sub -h 10.0.0.50 -t \"#\"",
+        "mosquitto_sub -t '#' -h 10.0.0.50",
+        "mosquitto_sub -t \"#\" -h 10.0.0.50",
+        "mosquitto_sub -h 10.0.0.50 -t '#' -v"
+      ],
+      "match": "exact",
+      "language": "bash",
+      "category": "IoT Testing",
+      "difficulty": "advanced",
+      "explanation": "# is the multi-level wildcard. Quote it so the shell does not treat it as a comment. -v prints topic names too."
+    }
+  ]
+}

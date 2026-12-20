@@ -24,12 +24,22 @@ class Question:
     id: str
     type: str
     prompt: str
-    choices: tuple[Choice, ...]
-    answer: tuple[str, ...]  # always a tuple; one id unless type == "multi-select"
+    choices: tuple[Choice, ...] = ()
+    answer: tuple[str, ...] = ()  # choice ids; one unless type == "multi-select"; empty for "command"
     code: str = ""
     category: str = ""
     difficulty: str = ""
     explanation: str = ""
+    # typed-answer ("command") questions only
+    shell: str = ""
+    accept: tuple[str, ...] = ()
+    match: str = "command"
+    case_sensitive: bool | None = None  # None = the match mode's default
+    language: str = ""
+
+    @property
+    def is_command(self) -> bool:
+        return self.type == "command"
 
     @property
     def is_multi(self) -> bool:
@@ -46,17 +56,28 @@ class Question:
         raise KeyError(choice_id)
 
     def is_correct(self, picked: str | list[str] | tuple[str, ...] | set[str]) -> bool:
+        """Choice ids for choice questions; the typed text for command questions."""
+        if self.is_command:
+            from .matching import is_match
+            return isinstance(picked, str) and is_match(picked, self.accept, self.match, self.case_sensitive)
         chosen = {picked} if isinstance(picked, str) else set(picked)
         return chosen == set(self.answer)
 
     def to_dict(self) -> dict[str, Any]:
-        out: dict[str, Any] = {
-            "id": self.id,
-            "type": self.type,
-            "prompt": self.prompt,
-            "choices": [{"id": c.id, "text": c.text} for c in self.choices],
-            "answer": list(self.answer) if self.is_multi else self.answer[0],
-        }
+        out: dict[str, Any] = {"id": self.id, "type": self.type, "prompt": self.prompt}
+        if self.is_command:
+            if self.shell:
+                out["shell"] = self.shell
+            out["accept"] = list(self.accept)
+            if self.match != "command":
+                out["match"] = self.match
+            if self.case_sensitive is not None:
+                out["caseSensitive"] = self.case_sensitive
+            if self.language:
+                out["language"] = self.language
+        else:
+            out["choices"] = [{"id": c.id, "text": c.text} for c in self.choices]
+            out["answer"] = list(self.answer) if self.is_multi else self.answer[0]
         for key in ("code", "category", "difficulty", "explanation"):
             if getattr(self, key):
                 out[key] = getattr(self, key)
@@ -64,14 +85,16 @@ class Question:
 
     @classmethod
     def _from_valid(cls, q: dict[str, Any]) -> "Question":
+        common = dict(id=q["id"], type=q["type"], prompt=q["prompt"], code=q.get("code", ""),
+                      category=q.get("category", ""), difficulty=q.get("difficulty", ""),
+                      explanation=q.get("explanation", ""))
+        if q["type"] == "command":
+            return cls(**common, shell=q.get("shell", ""), accept=tuple(q["accept"]),
+                       match=q.get("match", "command"), case_sensitive=q.get("caseSensitive"),
+                       language=q.get("language", ""))
         answer = q["answer"]
-        return cls(
-            id=q["id"], type=q["type"], prompt=q["prompt"],
-            choices=tuple(Choice(c["id"], c["text"]) for c in q["choices"]),
-            answer=tuple(answer) if isinstance(answer, list) else (answer,),
-            code=q.get("code", ""), category=q.get("category", ""),
-            difficulty=q.get("difficulty", ""), explanation=q.get("explanation", ""),
-        )
+        return cls(**common, choices=tuple(Choice(c["id"], c["text"]) for c in q["choices"]),
+                   answer=tuple(answer) if isinstance(answer, list) else (answer,))
 
 
 @dataclass(frozen=True)

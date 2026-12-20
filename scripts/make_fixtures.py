@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+from sparkquill.matching import is_match
 from sparkquill.schema import check_deck
 
 ROOT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
@@ -36,6 +37,59 @@ FULL = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/1", 
             {"id": "q3", "type": "multi-select", "prompt": "Pick the routing protocols.",
              "choices": [{"id": "A", "text": "OSPF"}, {"id": "B", "text": "EIGRP"}, {"id": "C", "text": "STP"}],
              "answer": ["A", "B", "A"], "category": "Routing", "difficulty": "intermediate"}]}
+
+
+COMMANDS = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/1", "id": "fixture-commands",
+            "title": "Typed answers", "questions": [
+                {"id": "ios", "type": "command", "prompt": "Show the routing table.", "shell": " R1# ",
+                 "accept": ["show ip route", "show route"], "match": "abbrev", "language": "cisco-ios"},
+                {"id": "py", "type": "command", "prompt": "Print hi.", "shell": ">>>",
+                 "accept": ["print('hi')", 'print("hi")'], "match": "code", "caseSensitive": True,
+                 "language": "python", "explanation": "print() writes to stdout."},
+                {"id": "cs", "type": "command", "prompt": "Write hi to the console.",
+                 "accept": ['Console.WriteLine("hi");'], "match": "code", "caseSensitive": False,
+                 "language": "csharp"},
+                {"id": "re", "type": "command", "prompt": "Any private 10.x address.",
+                 "accept": ["10(\\.\\d{1,3}){3}"], "match": "regex", "language": "text"},
+                {"id": "plain", "type": "command", "prompt": "List files.", "accept": ["ls -la"],
+                 "match": "command", "caseSensitive": False}]}
+
+#: (mode, caseSensitive or None, accepted answers, typed input). expected.json records Python's verdicts.
+MATCH_CASES = [
+    ("command", None, ["show ip route"], "  SHOW   ip  route "),
+    ("command", None, ["show ip route"], "show ip routes"),
+    ("command", True, ["show ip route"], "SHOW ip route"),
+    ("command", None, ["ls -la", "ls -al"], "ls -al"),
+    ("command", None, ["git status"], "   "),
+    ("command", None, ["x"], "x" * 1001),
+    ("abbrev", None, ["show ip interface brief"], "sh ip int br"),
+    ("abbrev", None, ["show ip interface brief"], "s ip int br"),
+    ("abbrev", None, ["show ip interface brief"], "sh ip int"),
+    ("abbrev", None, ["interface gigabitethernet0/1"], "int gigabitethernet0/1"),
+    ("abbrev", None, ["interface gigabitethernet0/1"], "int gi0/1"),
+    ("abbrev", None, ["ip address 10.0.0.1 255.255.255.0"], "ip add 10.0.0.1 255.255.255.0"),
+    ("abbrev", None, ["ip address 10.0.0.1 255.255.255.0"], "ip add 10.0.0.1 255.255.255"),
+    ("abbrev", None, ["no shutdown"], "NO SHUT"),
+    ("abbrev", None, ["copy running-config startup-config"], "copy run start"),
+    ("code", None, ["print('hi')"], "print( 'hi' )"),
+    ("code", None, ["print('hi')"], "print('hi' )"),
+    ("code", None, ["print('hi')"], "print(' hi')"),
+    ("code", None, ["print('hi')"], "Print('hi')"),
+    ("code", False, ["Console.WriteLine(\"hi\");"], "console.writeline( \"hi\" ) ;"),
+    ("code", None, ["for i in range(3):"], "for i in range( 3 ) :"),
+    ("code", None, ["for i in range(3):"], "fori in range(3):"),
+    ("code", None, ["x = 'a b'"], "x='a b'"),
+    ("code", None, ["x = 'it\\'s'"], "x = 'it\\'s'"),
+    ("code", None, ["<a href=\"/x\">Go</a>"], "<a  href=\"/x\" >Go</a>"),
+    ("code", None, ["a\u00a0+ b"], "a+b"),
+    ("exact", None, ["Hello World"], "  Hello World\n"),
+    ("exact", None, ["Hello World"], "Hello  World"),
+    ("exact", False, ["Hello World"], "hello world"),
+    ("regex", None, ["10(\\.\\d{1,3}){3}"], "10.1.2.3"),
+    ("regex", None, ["10(\\.\\d{1,3}){3}"], "10.1.2.3.4"),
+    ("regex", None, ["get-(childitem|ci)"], "Get-ChildItem"),
+    ("regex", True, ["get-(childitem|ci)"], "Get-ChildItem"),
+]
 
 
 def q0(d):
@@ -74,6 +128,18 @@ def invalid_cases():
         "wrong-types": case(lambda d: d.update(title=5, questions=[
             {"id": 1, "type": "multiple-choice", "prompt": ["x"], "choices": "AB", "answer": None}])),
         "schema-hint-not-string": case(lambda d: d.update({"$schema": 1})),
+        "command-with-choices": case(lambda d: q0(d).update(type="command", accept=["x"])),
+        "choice-question-with-accept": case(lambda d: q0(d).update(accept=["x"], shell="$")),
+        "command-without-accept": case(lambda d: d.update(questions=[
+            {"id": "c", "type": "command", "prompt": "Type it."}])),
+        "command-bad-fields": case(lambda d: d.update(questions=[
+            {"id": "c", "type": "command", "prompt": "Type it.", "accept": ["a", " a ", "", 3],
+             "match": "fuzzy", "caseSensitive": "yes", "language": "cobol", "shell": "x" * 41}])),
+        "command-bad-regex": case(lambda d: d.update(questions=[
+            {"id": "c", "type": "command", "prompt": "Type it.", "match": "regex",
+             "accept": ["(unclosed", "(?P<n>x)", "(?<n>x)", "\\Ax\\Z", "(?i)x", "ok+"]}])),
+        "command-too-many-accept": case(lambda d: d.update(questions=[
+            {"id": "c", "type": "command", "prompt": "Type it.", "accept": [f"a{i}" for i in range(21)]}])),
     }
 
 
@@ -81,7 +147,7 @@ def valid_cases():
     unicode_deck = copy.deepcopy(BASE)
     unicode_deck.update(id="fixture-unicode", title="Ünïcödé ⚡ deck")
     q0(unicode_deck)["prompt"] = "😀" * 1999 + "?"  # 3999 UTF-16 units: just inside the limit
-    return {"minimal": BASE, "full": FULL, "unicode-at-limit": unicode_deck}
+    return {"minimal": BASE, "full": FULL, "unicode-at-limit": unicode_deck, "commands": COMMANDS}
 
 
 UPLOADS = {
@@ -115,6 +181,9 @@ def render() -> dict[Path, str]:
         files[ROOT / "uploads" / name] = dump(obj)
     files[ROOT / "uploads" / "broken.json"] = '{"schema": "sparkquill.deck/1",,}\n'
     files[ROOT / "expected.json"] = dump(expected)
+    matching = [{"mode": m, "caseSensitive": cs, "accept": acc, "input": typed, "expected": is_match(typed, acc, m, cs)}
+                for m, cs, acc, typed in MATCH_CASES]
+    files[ROOT / "matching.json"] = dump(matching)
     return files
 
 

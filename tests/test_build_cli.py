@@ -17,7 +17,7 @@ from tests.conftest import FIXTURES, ROOT
 
 def test_real_repository_builds(tmp_path):
     report = build(Project(ROOT), tmp_path / "_site")
-    assert (report.decks, report.questions) == (9, 308)
+    assert (report.decks, report.questions) == (16, 534)
     out = report.out
     index = json.loads((out / "decks/index.json").read_text(encoding="utf-8"))
     assert [d["id"] for d in index["decks"]][:3] == ["ccna-subnetting", "ccna-switching", "ccna-routing"]
@@ -172,3 +172,34 @@ def test_terminal_quiz_can_quit(deck):
     out = io.StringIO()
     assert play(deck, session, console=Console(out, colour=True), read=lambda _: "q") == -1
     assert "\x1b[" in out.getvalue()
+
+
+def test_terminal_quiz_takes_typed_answers():
+    from tests.test_matching import commands_deck
+    deck = commands_deck()
+    session = QuizSession.create(deck, shuffle_questions=False, seed=1)
+    answers = iter(["   ", "sh ip ro", "print( 'hi' )", "console.writeline(\"hi\");", "11.0.0.1", "LS  -LA"])
+    prompts = []
+
+    def read(prompt):
+        prompts.append(prompt)
+        return next(answers)
+
+    out = io.StringIO()
+    score = play(deck, session, console=Console(out, colour=False, width=80), read=read)
+    text = out.getvalue()
+    assert score == 80
+    assert "Type an answer first." in text and "Pattern: 10(" in text and ":q on typed" in text
+    assert prompts[0] == "R1# " and prompts[2] == ">>> "
+
+
+def test_typed_question_quits_with_colon_q():
+    from tests.test_matching import commands_deck
+    deck = commands_deck()
+    for quit_with in (":q", EOFError):
+        def read(_, q=quit_with):
+            if q is EOFError:
+                raise EOFError
+            return q
+        session = QuizSession.create(deck, seed=1)
+        assert play(deck, session, console=Console(io.StringIO(), colour=False), read=read) == -1

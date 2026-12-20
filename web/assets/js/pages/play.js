@@ -5,10 +5,22 @@ import { showFault, toastError } from '../ui/fault.js';
 import { loadDeck } from '../core/decks.js';
 import { QuizSession, deckCategories, deckDifficulties } from '../core/engine.js';
 import { answerIds } from '../core/schema.js';
+import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, recordResult } from '../core/storage.js';
 import { isSparkQuillError } from '../core/errors.js';
 
 const KEYS = '12345678';
+
+const LANGUAGE_LABEL = {
+  'cisco-ios': 'Cisco IOS', bash: 'Bash', powershell: 'PowerShell', python: 'Python', csharp: 'C#',
+  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', text: 'Text',
+};
+const DEFAULT_SHELL = { 'cisco-ios': 'Router#', bash: '$', powershell: 'PS>', python: '>>>', csharp: '>', javascript: '>', sql: 'SQL>' };
+
+/** How the right answer reads for a typed question (regex patterns are labelled as such). */
+function acceptedText(question) {
+  return question.match === 'regex' ? `pattern ${question.accept.join('  |  ')}` : question.accept.join('  |  ');
+}
 
 boot(async ({ store }) => {
   const stage = $('#stage');
@@ -165,6 +177,7 @@ boot(async ({ store }) => {
 
   /* ------------------------------------------------------------- question */
   function renderQuestion() {
+    if (session.current().question.type === 'command') return renderCommand();
     const { number, total, question, response } = session.current();
     const multi = question.type === 'multi-select';
     const inputType = multi ? 'checkbox' : 'radio';
@@ -301,6 +314,156 @@ boot(async ({ store }) => {
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
   }
 
+  /* ------------------------------------------------- typed answer question */
+  function quizFrame(number, total, question, tags, body, hint) {
+    const pct = Math.round(((number - 1) / total) * 100);
+    return h(
+      'section',
+      { class: 'quiz panel', 'aria-labelledby': 'q-prompt' },
+      h(
+        'div',
+        { class: 'hud' },
+        h('span', { class: 'hud__item' }, 'Q ', h('strong', {}, `${number}/${total}`)),
+        h('span', { class: 'hud__item' }, 'Score ', h('strong', { id: 'hud-score' }, String(session.score))),
+        h(
+          'div',
+          { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(number - 1), 'aria-label': 'Progress' },
+          h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
+        ),
+      ),
+      h(
+        'ul',
+        { class: 'tags' },
+        question.category ? h('li', { class: 'tag' }, question.category) : null,
+        question.difficulty ? h('li', { class: `tag tag--${question.difficulty}` }, DIFFICULTY_LABEL[question.difficulty]) : null,
+        tags,
+      ),
+      h('div', { id: 'q-prompt', class: 'prompt', tabindex: '-1' }, richText(question.prompt)),
+      question.code ? exhibit(question.code) : null,
+      body,
+      h('p', { class: 'kbd-hint' }, hint),
+    );
+  }
+
+  function renderCommand() {
+    setKeys(null);
+    const { number, total, question, response } = session.current();
+    const answered = Boolean(response);
+    const shell = question.shell || DEFAULT_SHELL[question.language] || '>';
+
+    const input = h('input', {
+      class: 'terminal__input',
+      type: 'text',
+      name: 'typed',
+      id: 'typed-answer',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      autocorrect: 'off',
+      spellcheck: 'false',
+      maxlength: String(MAX_INPUT),
+      'aria-label': 'Your answer',
+      disabled: answered,
+    });
+    const terminal = h(
+      'div',
+      { class: 'terminal' },
+      h(
+        'div',
+        { class: 'terminal__bar', 'aria-hidden': 'true' },
+        h('span', { class: 'terminal__dots' }),
+        h('span', { class: 'terminal__lang' }, LANGUAGE_LABEL[question.language] || 'Terminal'),
+      ),
+      h('label', { class: 'terminal__line', for: 'typed-answer' }, h('span', { class: 'terminal__shell' }, shell), input),
+    );
+    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, 'Run');
+    const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
+    const form = h(
+      'form',
+      { class: 'question-form', novalidate: true, autocomplete: 'off' },
+      terminal,
+      feedback,
+      h(
+        'div',
+        { class: 'actions' },
+        submitBtn,
+        h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause'),
+      ),
+    );
+
+    input.addEventListener('input', () => {
+      if (!session.isAnswered) submitBtn.disabled = !trim(input.value);
+    });
+
+    function showOutcome(result) {
+      input.value = result.input;
+      input.disabled = true;
+      terminal.classList.add(result.correct ? 'is-correct' : 'is-wrong');
+      mount(
+        feedback,
+        h(
+          'div',
+          { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
+          h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
+          h('span', {}, result.correct ? ' Correct.' : ' Not accepted.'),
+        ),
+        h(
+          'p',
+          { class: 'accepted' },
+          h('span', { class: 'accepted__label' }, question.match === 'regex' ? 'Accepted pattern (regex): ' : question.accept.length > 1 ? 'Accepted answers: ' : 'Accepted answer: '),
+          question.accept.map((a) => h('code', { class: 'accepted__item' }, a)),
+        ),
+        result.explanation ? richText(result.explanation, 'rich explanation') : null,
+      );
+      const last = session.index + 1 >= session.total;
+      submitBtn.textContent = last ? 'View results' : 'Next question';
+      submitBtn.disabled = false;
+      submitBtn.focus();
+      $('#hud-score').textContent = String(session.score);
+    }
+
+    form.addEventListener(
+      'submit',
+      guard((event) => {
+        event.preventDefault();
+        if (!session.isAnswered) {
+          const result = session.answer(input.value);
+          save();
+          showOutcome(result);
+        } else {
+          const more = session.next();
+          save();
+          if (more) renderQuestion();
+          else renderResults();
+        }
+      }),
+    );
+
+    const mode = question.match || 'command';
+    const caseNote = caseSensitiveFor(mode, question.caseSensitive) ? 'Case matters.' : 'Case is ignored.';
+    const modeHint = {
+      command: `Extra spaces are ignored. ${caseNote}`,
+      abbrev: `Abbreviations like "sh ip int br" work. ${caseNote}`,
+      code: `Spaces around symbols are ignored. ${caseNote}`,
+      exact: `Must match exactly, apart from outer spaces. ${caseNote}`,
+      regex: `Several forms are accepted. ${caseNote}`,
+    };
+    mount(
+      stage,
+      quizFrame(
+        number,
+        total,
+        question,
+        h('li', { class: 'tag tag--warn' }, 'Type the answer'),
+        form,
+        [modeHint[mode], ' ', h('kbd', {}, 'Enter'), ' run / next'],
+      ),
+    );
+    if (answered) showOutcome({ correct: response.correct, input: response.input, explanation: question.explanation });
+    else input.focus({ preventScroll: true });
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+    return undefined;
+  }
+
   /* -------------------------------------------------------------- results */
   function renderResults() {
     setKeys(null);
@@ -395,8 +558,15 @@ boot(async ({ store }) => {
                   h('summary', {}, m.question.prompt.split('\n')[0]),
                   richText(m.question.prompt),
                   m.question.code ? exhibit(m.question.code) : null,
-                  h('p', { class: 'review__wrong' }, 'You: ', m.chosen.map((c) => c.text).join(' + ') || '—'),
-                  h('p', { class: 'review__right' }, 'Answer: ', m.correct.map((c) => c.text).join(' + ')),
+                  m.question.type === 'command'
+                    ? [
+                        h('p', { class: 'review__wrong' }, 'You typed: ', h('code', {}, m.input || '—')),
+                        h('p', { class: 'review__right' }, 'Accepted: ', h('code', {}, acceptedText(m.question))),
+                      ]
+                    : [
+                        h('p', { class: 'review__wrong' }, 'You: ', m.chosen.map((c) => c.text).join(' + ') || '—'),
+                        h('p', { class: 'review__right' }, 'Answer: ', m.correct.map((c) => c.text).join(' + ')),
+                      ],
                   m.question.explanation ? richText(m.question.explanation, 'rich explanation') : null,
                 ),
               ),

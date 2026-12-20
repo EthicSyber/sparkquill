@@ -1,21 +1,66 @@
-# ⚡ SparkQuill
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="SparkQuill: strike a spark, prove what you know. A quiz builder and study terminal." width="100%">
+</p>
 
-[![CI](https://github.com/EthicSyber/sparkquill/actions/workflows/ci.yml/badge.svg)](https://github.com/EthicSyber/sparkquill/actions/workflows/ci.yml)
-[![Pages](https://github.com/EthicSyber/sparkquill/actions/workflows/pages.yml/badge.svg)](https://github.com/EthicSyber/sparkquill/actions/workflows/pages.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
+<p align="center">
+  <a href="https://github.com/EthicSyber/sparkquill/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/EthicSyber/sparkquill/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0a0e17&color=3dff9a&logo=githubactions&logoColor=3dff9a"></a>
+  <a href="https://github.com/EthicSyber/sparkquill/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/EthicSyber/sparkquill/pages.yml?branch=main&style=for-the-badge&label=Pages&labelColor=0a0e17&color=00e5ff&logo=github&logoColor=00e5ff"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-ff2e97?style=for-the-badge&labelColor=0a0e17"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-00e5ff?style=for-the-badge&labelColor=0a0e17&logo=python&logoColor=00e5ff">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-3dff9a?style=for-the-badge&labelColor=0a0e17">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ffb020?style=for-the-badge&labelColor=0a0e17"></a>
+</p>
 
-**Strike a spark. Prove what you know.**
+<p align="center"><code>// knowledge terminal online</code></p>
+
+<img src="docs/assets/divider.svg" alt="" width="100%">
+
+## ⚡ What it is
 
 SparkQuill is a quiz builder and study tool in two halves:
 
-- **A Python package** (`sparkquill`) that handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only.
-- **A static website** (HTML, CSS and JavaScript, no frameworks) for GitHub Pages: a deck library, a quiz runner and an in-browser deck builder, with a cyber theme.
+| | |
+|---|---|
+| **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only. |
+| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a deck library, a quiz runner and an in-browser deck builder, in a neon cyber theme. |
 
-It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer, and ships with all 308 of their questions in nine decks.
+It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert and coding decks: **16 decks, 534 questions**.
 
-> A spark of recall, and the quill that writes the questions.
+<p align="center">
+  <img src="docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
+  <img src="docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed an Nmap command at a Bash prompt and got ACCESS GRANTED." width="49%">
+</p>
 
-## One format, enforced everywhere
+## `>_` Type the answer
+
+Some things you should be able to type, not just recognise. A **typed-answer** question gives you a terminal prompt and checks what you enter:
+
+<p align="center">
+  <img src="docs/assets/terminal.svg" alt="sparkquill play: a Python question answered at a >>> prompt with print( s[::-1] ), and SparkQuill replies ACCESS GRANTED." width="85%">
+</p>
+
+| Match mode | Good for | Also correct |
+|---|---|---|
+| `command` | shell commands | `LS   -la` for `ls -la` |
+| `abbrev` | Cisco IOS | `sh ip int br`, `copy run start` |
+| `code` | Python, C#, JS, HTML, CSS | `print( 'hi' )` for `print('hi')` |
+| `exact` | numbers, ids | ` 13100 ` |
+| `regex` | several valid forms | `nmap -p- 10.11.1.5` or `nmap 10.11.1.5 -p-` |
+
+Write them in JSON, the web builder (with a box to test answers) or a spreadsheet. The format is in [docs/SCHEMA.md](docs/SCHEMA.md#typed-answers-type-command).
+
+## 🗂 Decks
+
+| Track | Decks |
+|---|---|
+| **Networking** | CCNA: Subnetting · Switching · Routing · Security · Labs · Mixed expert, OSI model, HTTP status codes |
+| **Cybersecurity** | CompTIA PenTest+ (PT0-003) · CompTIA SecAI+ (CY0-001) · OffSec OSCP+ (PEN-200) · EC-Council CPENT |
+| **Code** | Python Fundamentals · C# Fundamentals · Web Development Fundamentals |
+| **Other** | Computing trivia |
+
+Cert decks are original questions mapped to each exam's public objectives. SparkQuill is not affiliated with or endorsed by CompTIA, OffSec or EC-Council.
+
+## 🔒 One format, enforced everywhere
 
 Every deck is a `sparkquill.deck/1` JSON file in `decks/`, defined by [`schema/deck.schema.json`](schema/deck.schema.json). The Python validator, the web validator and the JSON Schema are kept identical by shared test fixtures. Anything else is refused, with the reason and the fix:
 
@@ -27,7 +72,7 @@ $ sparkquill validate old-quiz.json
 
 The same applies to the web builder's **Import JSON**, the `decks/` folder (stray files stop the build), and CI.
 
-## Quick start
+## 🚀 Quick start
 
 ```bash
 cd ~/Developer/sparkquill
@@ -36,18 +81,19 @@ pip install -e '.[dev]'
 
 sparkquill serve                             # build the site, open http://localhost:8080
 sparkquill play ccna-subnetting --limit 10   # or quiz yourself in the terminal
+sparkquill play oscp                         # typed questions show a shell prompt
 ```
 
 More in [docs/QUICKSTART.md](docs/QUICKSTART.md) and the full command list in [docs/CLI.md](docs/CLI.md).
 
-## Features
+## ✨ Features
 
 **Python (`sparkquill`)**
 
 - `validate`, `check` and `build`: strict checks on decks *and* the web app (Content Security Policy, links, banned JavaScript, matching versions) before anything is written
 - `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
-- `play`: a terminal quiz in the same neon style, with exhibits, multi-select and a results breakdown
+- `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers and a results breakdown
 - `new`, `info`, `schema` and `serve`
 - A typed API (`Deck`, `Question`, `QuizSession`), atomic and canonical file writes, and the **SparkQuill exceptions toolkit** (`SparkQuillError` plus subclasses with stable `SQ_*` codes, shared with the web app)
 
@@ -55,41 +101,45 @@ More in [docs/QUICKSTART.md](docs/QUICKSTART.md) and the full command list in [d
 
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
-- Multiple choice, true/false, and select-all-that-apply questions
+- Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, local saving, and JSON export and import (SparkQuill format only)
 - Keyboard play (`1`–`8`, `Enter`); respects reduced-motion and high-contrast settings
 - A strict CSP, no `innerHTML` anywhere, and fault screens instead of blank pages
 
-## Layout
+## 🧬 Layout
 
 ```
-src/sparkquill/   Python package: errors, schema, models, files, legacy, csvio, catalog, engine, build, tui, cli
+src/sparkquill/   Python package: errors, schema, matching, models, files, legacy, csvio, catalog, engine, build, tui, cli
 web/              Website source: HTML pages, assets/css, assets/js/{core,ui,pages}
 decks/            The published quizzes (*.json), strict
 schema/           deck.schema.json, the canonical deck format
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py, import_legacy.py (+ manifest)
-docs/             QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING
+docs/             QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING; assets/ for this README
 examples/         quickstart.py
 _site/            Build output (git-ignored); what GitHub Pages publishes
 ```
 
-## Deploy
+## 📡 Deploy
 
 Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub Actions**. The workflow runs every test, builds with `sparkquill build`, and publishes `_site/` to `https://ethicsyber.github.io/sparkquill/`.
 
-## Docs
+<img src="docs/assets/divider.svg" alt="" width="100%">
+
+## 📚 Docs
 
 [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [CLAUDE.md](CLAUDE.md) · [docs/SCHEMA.md](docs/SCHEMA.md) · [docs/ERRORS.md](docs/ERRORS.md) · [docs/TESTING.md](docs/TESTING.md)
 
-## Privacy
+## 🛡 Privacy
 
 There is no backend, account, analytics or tracking. The website keeps scores, paused runs and custom decks in your browser's local storage.
 
-## Licence and credit
+## ⚖️ Licence and credit
 
 SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicSyber)** and released under the [MIT licence](LICENSE).
 
 You're free to use, change and share it, including in commercial work. The one condition is that you keep the copyright notice, `Copyright (c) 2026 EthicSyber`, and the licence text with any copy or substantial part of the code. If SparkQuill helps you pass an exam, a mention or a link back is appreciated.
+
+<p align="center"><sub><code>SPARKQUILL v1.2.0</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>

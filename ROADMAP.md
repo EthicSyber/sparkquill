@@ -32,7 +32,16 @@ Rebuild QuizModel and CCNA_STUDY as one robust static site.
 - ✅ Legacy conversion, CSV import/export, terminal quiz
 - ✅ CI on Python 3.10–3.14 and Node 22
 
-## v1.2: Hardening and polish ⬜
+## v1.2: Typed answers and new decks ✅ (2026-12-20)
+
+- ✅ New `command` question type: type a command or a line of code at a terminal prompt
+- ✅ Five match modes (`command`, `abbrev`, `code`, `exact`, `regex`), identical in Python and the browser
+- ✅ Typed answers in the web player, the builder (with a "test an answer" box), the terminal quiz and CSV
+- ✅ Cybersecurity cert decks: PenTest+, SecAI+, OSCP+, CPENT
+- ✅ Coding decks: Python, C#, web development
+- ✅ README styled like the site
+
+## v1.3: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -45,7 +54,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.3: Study modes ⬜
+## v1.4: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -56,16 +65,22 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.4: Content engine ⬜
+## v1.5: Content engine ⬜
 
 More ways to make questions.
 
 - ⬜ **Generated questions** (`sparkquill generate`): subnetting, wildcard masks, binary/hex conversions and AD/metric lookups produced on the fly with correct answers computed, so practice never runs out
-- ⬜ New question types: fill in the blank, ordering (e.g. OSI layers), matching (protocol ↔ port)
+- ⬜ New question types: ordering (e.g. OSI layers), matching (protocol ↔ port). (Typed answers shipped in v1.2.)
+- ⬜ Multi-line typed answers (a short script or a config block)
+- ⬜ A readable example answer for regex questions, shown instead of the pattern
+- ⬜ Turn more recognition questions into typed twins (list in the v1.2 deck notes)
+- ⬜ More cert decks: Security+, CySA+, CEH, eJPT
+- ⬜ Grow each cert deck towards 100+ questions, weighted by exam domain
+- ⬜ Exam-style mock runs per cert (domain weighting, timer) once exam mode lands
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.5: Offline and installable ⬜
+## v1.6: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

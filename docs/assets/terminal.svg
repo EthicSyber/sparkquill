@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">sparkquill play in a terminal</title>
+  <desc id="d">A terminal session: the sparkquill play command asks a typed Python question, the player types print( 'hi' ), and SparkQuill answers ACCESS GRANTED.</desc>
+  <defs>
+    <filter id="glow" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.3"/></pattern>
+    <style>
+      text { font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; }
+      .c { fill: #00e5ff; } .m { fill: #ff2e97; } .l { fill: #3dff9a; } .t { fill: #d6e2f2; } .d { fill: #7f8ea6; } .a { fill: #ffb020; }
+      .caret { animation: blink 1.1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+    </style>
+    <clipPath id="cut"><path d="M0 0H940L960 20V300H20L0 280Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#cut)">
+  <path d="M0 0H940L960 20V300H20L0 280Z" fill="#05060a" stroke="#2a3f5c"/>
+  <rect x="0" y="0" width="960" height="34" fill="#0a0e17"/>
+  <circle cx="22" cy="17" r="6" fill="#ff4d5e"/><circle cx="42" cy="17" r="6" fill="#ffb020"/><circle cx="62" cy="17" r="6" fill="#3dff9a"/>
+  <text x="480" y="22" text-anchor="middle" class="d" style="font-size:12px;letter-spacing:3px">SPARKQUILL // PYTHON</text>
+  <text x="24" y="66"><tspan class="m">$</tspan><tspan class="t"> sparkquill play python --limit 5</tspan></text>
+  <text x="24" y="96" class="c" font-weight="700" filter="url(#glow)">⚡ SPARKQUILL</text>
+  <text x="24" y="120" class="m">// Python Fundamentals · 5 questions · q to quit (:q on typed questions)</text>
+  <text x="24" y="152" class="d">──── Q 3/5 · score 2 ─────────────────────────────────────────────</text>
+  <text x="24" y="178" class="t" font-weight="700">Type one line that prints the string s reversed.</text>
+  <text x="24" y="204" class="d">  type your answer · python · Enter to run</text>
+  <text x="24" y="232"><tspan class="l" filter="url(#glow)">&gt;&gt;&gt;</tspan><tspan class="t"> print( s[::-1] )</tspan><tspan class="c caret"> ▌</tspan></text>
+  <text x="24" y="264" class="l" font-weight="700" filter="url(#glow)">ACCESS GRANTED  correct</text>
+  <rect width="960" height="300" fill="url(#scan)"/>
+  </g>
+  <path d="M0.5 0.5H940L959.5 20V299.5H20L0.5 280Z" fill="none" stroke="#2a3f5c"/>
+</svg>

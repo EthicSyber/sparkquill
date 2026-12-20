@@ -1,0 +1,801 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "web-dev",
+  "title": "Web Development Fundamentals",
+  "description": "HTML, CSS, JavaScript, the DOM, HTTP and REST APIs, and web security basics such as XSS, CSRF, CORS, cookies and CSP. Many questions show code and ask what it does.",
+  "tags": [
+    "programming",
+    "web",
+    "javascript",
+    "html",
+    "css",
+    "coding"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "Which element should wrap the main content of a page, once per page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "<section>"
+        },
+        {
+          "id": "B",
+          "text": "<main>"
+        },
+        {
+          "id": "C",
+          "text": "<body>"
+        },
+        {
+          "id": "D",
+          "text": "<div id=\"main\">"
+        }
+      ],
+      "answer": "B",
+      "category": "HTML",
+      "difficulty": "entry",
+      "explanation": "Semantic elements such as <main>, <nav>, <header> and <footer> help screen readers and search engines."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which attribute gives an image a text alternative for screen readers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "title"
+        },
+        {
+          "id": "B",
+          "text": "alt"
+        },
+        {
+          "id": "C",
+          "text": "aria-hidden"
+        },
+        {
+          "id": "D",
+          "text": "src"
+        }
+      ],
+      "answer": "B",
+      "category": "HTML",
+      "difficulty": "entry",
+      "explanation": "alt describes the image. Use alt=\"\" for purely decorative images so they are skipped."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Why should a form input have a <label for=\"…\"> that matches its id?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is needed for the form to submit"
+        },
+        {
+          "id": "B",
+          "text": "It makes the input required"
+        },
+        {
+          "id": "C",
+          "text": "Screen readers announce the label and clicking the label focuses the input"
+        },
+        {
+          "id": "D",
+          "text": "It validates the value"
+        }
+      ],
+      "answer": "C",
+      "category": "HTML",
+      "difficulty": "intermediate",
+      "explanation": "Labels are an accessibility basic. Placeholder text is not a substitute."
+    },
+    {
+      "id": "q4",
+      "type": "true-false",
+      "prompt": "A <button> inside a <form> submits the form by default if it has no type attribute.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "HTML",
+      "difficulty": "entry",
+      "explanation": "Its default type is 'submit'. Use type=\"button\" for buttons that should only run script."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which selector is the most specific?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "#nav .link"
+        },
+        {
+          "id": "B",
+          "text": ".nav .link"
+        },
+        {
+          "id": "C",
+          "text": "nav a"
+        },
+        {
+          "id": "D",
+          "text": "a"
+        }
+      ],
+      "answer": "A",
+      "category": "CSS",
+      "difficulty": "intermediate",
+      "explanation": "Specificity counts IDs, then classes/attributes/pseudo-classes, then elements. One ID beats any number of classes."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which CSS centres a child both horizontally and vertically inside its parent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ".child { margin: center; }"
+        },
+        {
+          "id": "B",
+          "text": ".parent { float: center; }"
+        },
+        {
+          "id": "C",
+          "text": ".parent { text-align: center; }"
+        },
+        {
+          "id": "D",
+          "text": ".parent { display: flex; justify-content: center; align-items: center; }"
+        }
+      ],
+      "answer": "D",
+      "category": "CSS",
+      "difficulty": "intermediate",
+      "explanation": "Flexbox centres on both axes. Grid with place-items: center also works."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "With box-sizing: border-box, what does width: 200px include?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Content, padding and border"
+        },
+        {
+          "id": "B",
+          "text": "Content and margin"
+        },
+        {
+          "id": "C",
+          "text": "Content, padding, border and margin"
+        },
+        {
+          "id": "D",
+          "text": "Content only"
+        }
+      ],
+      "answer": "A",
+      "category": "CSS",
+      "difficulty": "intermediate",
+      "explanation": "border-box makes layouts predictable. Margin is never part of the width."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "Which media query applies styles only on screens 600px wide or less?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "@viewport (600px) { … }"
+        },
+        {
+          "id": "B",
+          "text": "@media (min-width: 600px) { … }"
+        },
+        {
+          "id": "C",
+          "text": "@media screen > 600px { … }"
+        },
+        {
+          "id": "D",
+          "text": "@media (max-width: 600px) { … }"
+        }
+      ],
+      "answer": "D",
+      "category": "CSS",
+      "difficulty": "intermediate",
+      "explanation": "max-width targets narrow screens. Mobile-first CSS writes base styles for small screens and adds min-width queries."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "How do you use a CSS custom property named --accent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "color: var(--accent);"
+        },
+        {
+          "id": "B",
+          "text": "color: @accent;"
+        },
+        {
+          "id": "C",
+          "text": "color: --accent;"
+        },
+        {
+          "id": "D",
+          "text": "color: $accent;"
+        }
+      ],
+      "answer": "A",
+      "category": "CSS",
+      "difficulty": "intermediate",
+      "explanation": "Custom properties are read with var() and can be changed at run time, for example for themes."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "What is the difference between let and const?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "const can't be reassigned; let can. Both are block-scoped"
+        },
+        {
+          "id": "B",
+          "text": "let is function-scoped like var"
+        },
+        {
+          "id": "C",
+          "text": "const makes objects fully immutable"
+        },
+        {
+          "id": "D",
+          "text": "There is no difference"
+        }
+      ],
+      "answer": "A",
+      "category": "JavaScript",
+      "difficulty": "entry",
+      "explanation": "const stops reassignment of the variable, but a const object's properties can still change."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "What does this log?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "true false"
+        },
+        {
+          "id": "B",
+          "text": "false true"
+        },
+        {
+          "id": "C",
+          "text": "false false"
+        },
+        {
+          "id": "D",
+          "text": "true true"
+        }
+      ],
+      "answer": "B",
+      "code": "console.log(5 === '5', 5 == '5');",
+      "category": "JavaScript",
+      "difficulty": "intermediate",
+      "explanation": "=== compares without type conversion. == converts '5' to 5 first. Prefer ===."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What does this log?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "id": "C",
+          "text": "undefined"
+        },
+        {
+          "id": "D",
+          "text": "[2, 4, 6]"
+        }
+      ],
+      "answer": "D",
+      "code": "console.log([1, 2, 3].map(n => n * 2));",
+      "category": "JavaScript",
+      "difficulty": "intermediate",
+      "explanation": "map returns a new array with the function applied to each element."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "What order are the messages logged in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "C A B"
+        },
+        {
+          "id": "B",
+          "text": "A B C"
+        },
+        {
+          "id": "C",
+          "text": "A C B"
+        },
+        {
+          "id": "D",
+          "text": "B A C"
+        }
+      ],
+      "answer": "C",
+      "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');",
+      "category": "JavaScript",
+      "difficulty": "advanced",
+      "explanation": "setTimeout callbacks go to the task queue and run after the current script finishes, even with a 0 ms delay."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What order are the messages logged in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 3 4 2"
+        },
+        {
+          "id": "B",
+          "text": "1 3 2 4"
+        },
+        {
+          "id": "C",
+          "text": "1 2 3 4"
+        },
+        {
+          "id": "D",
+          "text": "3 1 2 4"
+        }
+      ],
+      "answer": "B",
+      "code": "console.log(1);\nsetTimeout(() => console.log(4), 0);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);",
+      "category": "JavaScript",
+      "difficulty": "advanced",
+      "explanation": "Promise callbacks are microtasks and run before timers (tasks). So: the synchronous 1 and 3, then the microtask 2, then the timer 4."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "What does the ?. operator do in user?.address?.city?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Makes the property optional in TypeScript only"
+        },
+        {
+          "id": "B",
+          "text": "Returns undefined instead of throwing if user or address is null or undefined"
+        },
+        {
+          "id": "C",
+          "text": "Checks if city is truthy"
+        },
+        {
+          "id": "D",
+          "text": "Throws if any part is missing"
+        }
+      ],
+      "answer": "B",
+      "category": "JavaScript",
+      "difficulty": "intermediate",
+      "explanation": "Optional chaining stops at the first null or undefined. Combine with ?? for a default."
+    },
+    {
+      "id": "q16",
+      "type": "true-false",
+      "prompt": "An async function always returns a Promise.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "JavaScript",
+      "difficulty": "intermediate",
+      "explanation": "Even 'return 5' in an async function gives a Promise that resolves to 5."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "Which method finds the first element matching a CSS selector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "document.getElementsByClassName('.item')[1]"
+        },
+        {
+          "id": "B",
+          "text": "document.find('.item')"
+        },
+        {
+          "id": "C",
+          "text": "document.querySelector('.item')"
+        },
+        {
+          "id": "D",
+          "text": "window.select('.item')"
+        }
+      ],
+      "answer": "C",
+      "category": "DOM & Browser",
+      "difficulty": "entry",
+      "explanation": "querySelectorAll returns every match as a static NodeList."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Why use textContent instead of innerHTML to show user input on a page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "textContent saves the input to the server"
+        },
+        {
+          "id": "B",
+          "text": "textContent treats the input as text, so injected HTML or scripts are not parsed"
+        },
+        {
+          "id": "C",
+          "text": "textContent is required for CSS to apply"
+        },
+        {
+          "id": "D",
+          "text": "innerHTML does not work in modern browsers"
+        }
+      ],
+      "answer": "B",
+      "category": "DOM & Browser",
+      "difficulty": "intermediate",
+      "explanation": "innerHTML with untrusted data is a common cause of XSS."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "What does localStorage give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Key/value strings saved in the browser for this origin, kept after the tab closes"
+        },
+        {
+          "id": "B",
+          "text": "A server-side database"
+        },
+        {
+          "id": "C",
+          "text": "A secure place for passwords and tokens"
+        },
+        {
+          "id": "D",
+          "text": "Storage shared across all websites"
+        }
+      ],
+      "answer": "A",
+      "category": "DOM & Browser",
+      "difficulty": "intermediate",
+      "explanation": "localStorage is readable by any script on the origin, so an XSS bug exposes it. Do not store secrets there."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "Which HTTP method is meant to create a new resource on a REST API?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HEAD"
+        },
+        {
+          "id": "B",
+          "text": "OPTIONS"
+        },
+        {
+          "id": "C",
+          "text": "GET"
+        },
+        {
+          "id": "D",
+          "text": "POST"
+        }
+      ],
+      "answer": "D",
+      "category": "HTTP & APIs",
+      "difficulty": "entry",
+      "explanation": "GET reads, POST creates, PUT replaces, PATCH updates part, and DELETE removes."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "A REST API returns 401 for one request and 403 for another. What is the difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They mean the same thing"
+        },
+        {
+          "id": "B",
+          "text": "401: server error; 403: not found"
+        },
+        {
+          "id": "C",
+          "text": "401: rate limited; 403: bad JSON"
+        },
+        {
+          "id": "D",
+          "text": "401: not authenticated (who are you?); 403: authenticated but not allowed"
+        }
+      ],
+      "answer": "D",
+      "category": "HTTP & APIs",
+      "difficulty": "intermediate",
+      "explanation": "401 asks for valid credentials. 403 means the identity is known but lacks permission."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "A page on https://app.example.com calls fetch('https://api.example.com/data'). What must the API send for the browser to let the page read the response?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A Set-Cookie header"
+        },
+        {
+          "id": "B",
+          "text": "An Access-Control-Allow-Origin header that allows https://app.example.com"
+        },
+        {
+          "id": "C",
+          "text": "An X-Frame-Options header"
+        },
+        {
+          "id": "D",
+          "text": "A Content-Security-Policy header"
+        }
+      ],
+      "answer": "B",
+      "category": "HTTP & APIs",
+      "difficulty": "intermediate",
+      "explanation": "Different subdomains are different origins, so CORS applies. CORS relaxes the same-origin policy; it does not protect the API from non-browser clients."
+    },
+    {
+      "id": "q23",
+      "type": "multi-select",
+      "prompt": "Which status codes mean success? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "201 Created"
+        },
+        {
+          "id": "B",
+          "text": "200 OK"
+        },
+        {
+          "id": "C",
+          "text": "302 Found"
+        },
+        {
+          "id": "D",
+          "text": "204 No Content"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "category": "HTTP & APIs",
+      "difficulty": "intermediate",
+      "explanation": "2xx codes are success. 302 is a redirect."
+    },
+    {
+      "id": "q24",
+      "type": "multi-select",
+      "prompt": "Which cookie flags help protect a session cookie? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Expires=never"
+        },
+        {
+          "id": "B",
+          "text": "SameSite=Lax or Strict"
+        },
+        {
+          "id": "C",
+          "text": "HttpOnly"
+        },
+        {
+          "id": "D",
+          "text": "Secure"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Web Security",
+      "difficulty": "intermediate",
+      "explanation": "HttpOnly blocks script access, Secure sends it only over HTTPS, and SameSite limits cross-site sending, which helps against CSRF."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What does a Content-Security-Policy such as script-src 'self' do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Encrypts the page's scripts"
+        },
+        {
+          "id": "B",
+          "text": "Tells the browser to run scripts only from the site's own origin, which blocks most injected inline scripts"
+        },
+        {
+          "id": "C",
+          "text": "Lets any site embed the page"
+        },
+        {
+          "id": "D",
+          "text": "Stops the server from being scanned"
+        }
+      ],
+      "answer": "B",
+      "category": "Web Security",
+      "difficulty": "advanced",
+      "explanation": "CSP is a strong second line of defence against XSS. SparkQuill uses a strict CSP on every page."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "How should a web app store user passwords?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Encrypted with AES so admins can read them"
+        },
+        {
+          "id": "B",
+          "text": "In plain text in a hidden column"
+        },
+        {
+          "id": "C",
+          "text": "With SHA-256 only"
+        },
+        {
+          "id": "D",
+          "text": "With a slow, salted password hash such as Argon2id or bcrypt"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Security",
+      "difficulty": "intermediate",
+      "explanation": "Password hashing must be slow and salted to resist cracking. Fast hashes such as SHA-256 alone are not enough."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "A logged-in user visits an evil site that silently submits a form to your bank's transfer URL. What attack is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clickjacking"
+        },
+        {
+          "id": "B",
+          "text": "SQL injection"
+        },
+        {
+          "id": "C",
+          "text": "Cross-site request forgery (CSRF)"
+        },
+        {
+          "id": "D",
+          "text": "Cross-site scripting (XSS)"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Security",
+      "difficulty": "intermediate",
+      "explanation": "CSRF rides on the victim's cookies. Defences: SameSite cookies and anti-CSRF tokens."
+    },
+    {
+      "id": "q28",
+      "type": "command",
+      "prompt": "Type one JavaScript statement that selects the first element with class item and stores it in const el.",
+      "accept": [
+        "const el = document.querySelector('.item');",
+        "const el = document.querySelector(\".item\");"
+      ],
+      "match": "code",
+      "language": "javascript",
+      "category": "DOM & Browser",
+      "difficulty": "entry",
+      "explanation": "querySelector takes any CSS selector and returns the first match or null."
+    },
+    {
+      "id": "q29",
+      "type": "command",
+      "prompt": "Type the CSS declaration that makes an element a flex container.",
+      "accept": [
+        "display: flex;",
+        "display: flex"
+      ],
+      "match": "code",
+      "language": "css",
+      "category": "CSS",
+      "difficulty": "entry",
+      "explanation": "Then use justify-content and align-items to place children."
+    },
+    {
+      "id": "q30",
+      "type": "command",
+      "prompt": "Type the HTML for an image of logo.png with the alt text 'SparkQuill logo'.",
+      "accept": [
+        "<img src=\"logo.png\" alt=\"SparkQuill logo\">",
+        "<img alt=\"SparkQuill logo\" src=\"logo.png\">",
+        "<img src=\"logo.png\" alt=\"SparkQuill logo\" />",
+        "<img alt=\"SparkQuill logo\" src=\"logo.png\" />"
+      ],
+      "match": "code",
+      "language": "html",
+      "category": "HTML",
+      "difficulty": "entry",
+      "explanation": "<img> is a void element and always needs alt."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Type the curl command that sends a GET request to https://api.example.com/users and shows the response headers too.",
+      "shell": "$",
+      "accept": [
+        "curl -i https://api.example.com/users",
+        "curl https://api.example.com/users -i",
+        "curl --include https://api.example.com/users"
+      ],
+      "language": "bash",
+      "category": "HTTP & APIs",
+      "difficulty": "intermediate",
+      "explanation": "-i includes response headers. -I (HEAD) would fetch headers only."
+    }
+  ]
+}

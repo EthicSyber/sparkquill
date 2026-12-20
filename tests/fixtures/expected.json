@@ -56,7 +56,7 @@
   "invalid/bad-type": [
     {
       "path": "questions[0].type",
-      "message": "must be one of multiple-choice, true-false, multi-select"
+      "message": "must be one of multiple-choice, true-false, multi-select, command"
     }
   ],
   "invalid/answer-not-a-choice": [
@@ -163,6 +163,90 @@
     {
       "path": "$schema",
       "message": "must be a string"
+    }
+  ],
+  "invalid/command-with-choices": [
+    {
+      "path": "questions[0].choices",
+      "message": "is not used by command questions (use accept)"
+    },
+    {
+      "path": "questions[0].answer",
+      "message": "is not used by command questions (use accept)"
+    }
+  ],
+  "invalid/choice-question-with-accept": [
+    {
+      "path": "questions[0].shell",
+      "message": "is only used by command questions"
+    },
+    {
+      "path": "questions[0].accept",
+      "message": "is only used by command questions"
+    }
+  ],
+  "invalid/command-without-accept": [
+    {
+      "path": "questions[0].accept",
+      "message": "must be a non-empty array of accepted answers"
+    }
+  ],
+  "invalid/command-bad-fields": [
+    {
+      "path": "questions[0].shell",
+      "message": "must be at most 40 characters"
+    },
+    {
+      "path": "questions[0].match",
+      "message": "must be one of command, abbrev, code, exact, regex"
+    },
+    {
+      "path": "questions[0].accept[1]",
+      "message": "duplicate accepted answer"
+    },
+    {
+      "path": "questions[0].accept[2]",
+      "message": "is required"
+    },
+    {
+      "path": "questions[0].accept[3]",
+      "message": "must be a string"
+    },
+    {
+      "path": "questions[0].caseSensitive",
+      "message": "must be true or false"
+    },
+    {
+      "path": "questions[0].language",
+      "message": "must be one of cisco-ios, bash, powershell, python, csharp, javascript, html, css, sql, text"
+    }
+  ],
+  "invalid/command-bad-regex": [
+    {
+      "path": "questions[0].accept[0]",
+      "message": "is not a valid regular expression"
+    },
+    {
+      "path": "questions[0].accept[1]",
+      "message": "uses Python-only regex syntax"
+    },
+    {
+      "path": "questions[0].accept[2]",
+      "message": "named groups are not allowed"
+    },
+    {
+      "path": "questions[0].accept[3]",
+      "message": "uses Python-only regex syntax"
+    },
+    {
+      "path": "questions[0].accept[4]",
+      "message": "uses Python-only regex syntax"
+    }
+  ],
+  "invalid/command-too-many-accept": [
+    {
+      "path": "questions[0].accept",
+      "message": "at most 20 accepted answers"
     }
   ],
   "valid/minimal": {
@@ -290,6 +374,67 @@
           }
         ],
         "answer": "A"
+      }
+    ]
+  },
+  "valid/commands": {
+    "schema": "sparkquill.deck/1",
+    "id": "fixture-commands",
+    "title": "Typed answers",
+    "questions": [
+      {
+        "id": "ios",
+        "type": "command",
+        "prompt": "Show the routing table.",
+        "shell": "R1#",
+        "accept": [
+          "show ip route",
+          "show route"
+        ],
+        "match": "abbrev",
+        "language": "cisco-ios"
+      },
+      {
+        "id": "py",
+        "type": "command",
+        "prompt": "Print hi.",
+        "shell": ">>>",
+        "accept": [
+          "print('hi')",
+          "print(\"hi\")"
+        ],
+        "match": "code",
+        "language": "python",
+        "explanation": "print() writes to stdout."
+      },
+      {
+        "id": "cs",
+        "type": "command",
+        "prompt": "Write hi to the console.",
+        "accept": [
+          "Console.WriteLine(\"hi\");"
+        ],
+        "match": "code",
+        "caseSensitive": false,
+        "language": "csharp"
+      },
+      {
+        "id": "re",
+        "type": "command",
+        "prompt": "Any private 10.x address.",
+        "accept": [
+          "10(\\.\\d{1,3}){3}"
+        ],
+        "match": "regex",
+        "language": "text"
+      },
+      {
+        "id": "plain",
+        "type": "command",
+        "prompt": "List files.",
+        "accept": [
+          "ls -la"
+        ]
       }
     ]
   }

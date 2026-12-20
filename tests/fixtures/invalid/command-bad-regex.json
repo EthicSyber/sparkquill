@@ -1,0 +1,21 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "fixture",
+  "title": "Fixture deck",
+  "questions": [
+    {
+      "id": "c",
+      "type": "command",
+      "prompt": "Type it.",
+      "match": "regex",
+      "accept": [
+        "(unclosed",
+        "(?P<n>x)",
+        "(?<n>x)",
+        "\\Ax\\Z",
+        "(?i)x",
+        "ok+"
+      ]
+    }
+  ]
+}

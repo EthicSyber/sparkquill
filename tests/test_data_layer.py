@@ -52,8 +52,21 @@ def test_shipped_decks_are_canonical():
 def test_shipped_decks_total():
     report = load_decks_dir(ROOT / "decks")
     assert report.ok
-    assert len(report.decks) == 9
-    assert sum(len(d) for _, d in report.decks) == 308
+    assert len(report.decks) == 16
+    assert sum(len(d) for _, d in report.decks) == 534
+    # the 308 legacy questions are still all there, in their nine decks
+    manifest = json.loads((ROOT / "scripts/legacy_manifest.json").read_text(encoding="utf-8"))
+    legacy = {m["id"] for m in manifest["decks"]}
+    assert len(legacy) == 9
+    assert sum(len(d) for _, d in report.decks if d.id in legacy) == 308
+
+
+def test_cyber_decks_have_original_question_disclaimer():
+    for deck_id in ("pentest-plus", "secai-plus", "oscp", "cpent"):  # cert decks
+        deck = load_deck(ROOT / "decks" / f"{deck_id}.json", check_filename=True)
+        assert "cybersecurity" in deck.tags
+        assert "Not affiliated with or endorsed by" in deck.description
+        assert all(q.explanation for q in deck.questions), deck_id
 
 
 def test_read_json_errors(tmp_path):
@@ -196,3 +209,26 @@ def test_csv_rejects_unknown_columns_and_reports_rows():
     with pytest.raises(DeckValidationError) as info:
         deck_from_csv_text("prompt,choice_a,choice_b,answer\nOk?,a,b,A\nBad?,a,b,Z\n", title="T", deck_id="t")
     assert info.value.issues[0]["path"] == "row 3.answer"
+
+
+def test_csv_round_trips_typed_answers():
+    from tests.test_matching import commands_deck
+    deck = commands_deck()
+    text = deck_to_csv_text(deck)
+    assert '"show ip route\nshow route"' in text
+    again = deck_from_csv_text(text, title=deck.title, deck_id=deck.id)
+    assert again.questions == deck.questions
+
+
+def test_csv_typed_rows_infer_type_and_report_mistakes():
+    text = 'prompt,accept,case_sensitive\nList files,"ls -la\nls -al",yes\n'
+    q = deck_from_csv_text(text, title="T", deck_id="t").questions[0]
+    assert q.is_command and q.accept == ("ls -la", "ls -al") and q.case_sensitive is True
+    with pytest.raises(DeckValidationError) as info:
+        deck_from_csv_text("prompt,type,accept,case_sensitive,choice_a\nX,command,x,maybe,a\n", title="T", deck_id="t")
+    paths = {i["path"]: i["message"] for i in info.value.issues}
+    assert "must be true or false" in paths["row 2.caseSensitive"]
+    assert "not used by command questions" in paths["row 2.choices"]
+    with pytest.raises(DeckValidationError) as info:
+        deck_from_csv_text("prompt,choice_a,choice_b,answer,shell\nX,a,b,A,$\n", title="T", deck_id="t")
+    assert info.value.issues[0]["path"] == "row 2.shell"

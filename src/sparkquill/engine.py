@@ -41,7 +41,8 @@ class Results:
     total: int
     by_category: dict[str, dict[str, int]]
     by_difficulty: dict[str, dict[str, int]]
-    missed: list[tuple[Question, tuple[Choice, ...]]] = field(default_factory=list)
+    #: (question, chosen choices, typed text) for every miss; typed text is "" for choice questions
+    missed: list[tuple[Question, tuple[Choice, ...], str]] = field(default_factory=list)
 
     @property
     def percent(self) -> int:
@@ -119,7 +120,8 @@ class QuizSession:
         if not isinstance(responses, list) or len(responses) > len(order):
             fail("answers are invalid")
         for i, r in enumerate(responses):
-            if not isinstance(r, dict) or r.get("questionId") != order[i] or not isinstance(r.get("choiceIds"), list):
+            if not isinstance(r, dict) or r.get("questionId") != order[i] or not (
+                    isinstance(r.get("choiceIds"), list) or isinstance(r.get("input"), str)):
                 fail("answers are out of order")
         if not index <= len(responses) <= index + 1:
             fail("answers are out of step")
@@ -156,11 +158,23 @@ class QuizSession:
         return self.index + 1, q, tuple(q.choice(cid) for cid in self.state["choiceOrder"][qid])
 
     def answer(self, picked: str | Iterable[str]) -> Outcome:
+        """Choice id(s) for choice questions; the typed text for command questions."""
         if self.is_complete:
             raise QuizStateError("Cannot answer: the quiz is complete.")
         if self.is_answered:
             raise QuizStateError("This question has already been answered.")
         _, q, shown = self.current()
+        if q.is_command:
+            from .matching import MAX_INPUT, trim
+            if not isinstance(picked, str) or not trim(picked):
+                raise QuizStateError("Type an answer first.", code=ErrorCode.QUIZ_ANSWER_INVALID,
+                                     hint="Type a command or a line of code.")
+            if len(picked) > MAX_INPUT:
+                raise QuizStateError("That answer is too long.", code=ErrorCode.QUIZ_ANSWER_INVALID,
+                                     hint=f"Keep it under {MAX_INPUT} characters.")
+            correct = q.is_correct(picked)
+            self.state["responses"].append({"questionId": q.id, "input": picked, "correct": correct})
+            return Outcome(correct, (picked,), q.accept, q.explanation)
         chosen = [picked] if isinstance(picked, str) else list(dict.fromkeys(picked))
 
         def invalid(why: str) -> QuizStateError:
@@ -201,7 +215,7 @@ class QuizSession:
                 b["total"] += 1
                 b["correct"] += int(r["correct"])
             if not r["correct"]:
-                missed.append((q, tuple(q.choice(c) for c in r["choiceIds"])))
+                missed.append((q, tuple(q.choice(c) for c in r.get("choiceIds", [])), r.get("input", "")))
         return Results(self.deck.id, self.deck.title, self.score, self.total, by_cat, by_diff, missed)
 
     def to_dict(self) -> dict[str, Any]:

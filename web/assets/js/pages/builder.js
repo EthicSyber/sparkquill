@@ -7,19 +7,33 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $, param, download, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
-import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
+import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LANGUAGES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
+import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { loadCustomDecks, saveCustomDeck, loadDeck, parseDeckText, deckToJson } from '../core/decks.js';
 import { Keys } from '../core/storage.js';
 import { isSparkQuillError, DeckValidationError } from '../core/errors.js';
 
 const LETTERS = 'ABCDEFGH';
-const TYPE_LABEL = { 'multiple-choice': 'Multiple choice', 'true-false': 'True / false', 'multi-select': 'Select all that apply' };
+const TYPE_LABEL = { 'multiple-choice': 'Multiple choice', 'true-false': 'True / false', 'multi-select': 'Select all that apply', command: 'Typed answer' };
+const MATCH_LABEL = {
+  command: 'Command (loose spacing)',
+  abbrev: 'Abbreviations (Cisco)',
+  code: 'Code (loose spacing)',
+  exact: 'Exact text',
+  regex: 'Regular expression',
+};
+const LANGUAGE_LABEL = {
+  'cisco-ios': 'Cisco IOS', bash: 'Bash', powershell: 'PowerShell', python: 'Python', csharp: 'C#',
+  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', text: 'Plain text',
+};
+const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '' };
 
 let uidCounter = 0;
 const uid = () => `u${(uidCounter += 1)}`;
 
 function blankQuestion(type = 'multiple-choice') {
-  const q = { uid: uid(), id: '', type, prompt: '', code: '', category: '', difficulty: '', explanation: '', choices: [], answer: '' };
+  const q = { uid: uid(), id: '', type, prompt: '', code: '', category: '', difficulty: '', explanation: '', choices: [], answer: '', ...COMMAND_DEFAULTS };
+  if (type === 'command') return q;
   if (type === 'true-false') {
     q.choices = [
       { id: 'A', text: 'True' },
@@ -55,15 +69,30 @@ function toDraft(deck, { asCopy = false } = {}) {
       category: q.category || '',
       difficulty: q.difficulty || '',
       explanation: q.explanation || '',
-      choices: q.choices.map((c) => ({ ...c })),
-      answer: Array.isArray(q.answer) ? [...q.answer] : q.answer,
+      choices: (q.choices || []).map((c) => ({ ...c })),
+      answer: Array.isArray(q.answer) ? [...q.answer] : q.answer || '',
+      shell: q.shell || '',
+      acceptText: (q.accept || []).join('\n'),
+      match: q.match || 'command',
+      caseMode: q.caseSensitive === true ? 'yes' : q.caseSensitive === false ? 'no' : '',
+      language: q.language || '',
     })),
   };
 }
 
 /** Draft question → schema question (empty optional fields dropped). */
 function toQuestion(q, fallbackId) {
-  const out = { id: q.id || fallbackId, type: q.type, prompt: q.prompt, choices: q.choices.map((c) => ({ id: c.id, text: c.text })), answer: q.answer };
+  const out = { id: q.id || fallbackId, type: q.type, prompt: q.prompt };
+  if (q.type === 'command') {
+    if ((q.shell || '').trim()) out.shell = q.shell;
+    out.accept = (q.acceptText || '').split('\n').filter((line) => line.trim());
+    if (q.match && q.match !== 'command') out.match = q.match;
+    if (q.caseMode) out.caseSensitive = q.caseMode === 'yes';
+    if (q.language) out.language = q.language;
+  } else {
+    out.choices = q.choices.map((c) => ({ id: c.id, text: c.text }));
+    out.answer = q.answer;
+  }
   if (q.code.trim()) out.code = q.code;
   if (q.category.trim()) out.category = q.category;
   if (q.difficulty) out.difficulty = q.difficulty;
@@ -273,6 +302,60 @@ boot(async ({ store }) => {
     );
   }
 
+  /** Fields for a typed-answer question, with a box to try answers against them. */
+  function commandEditor(q) {
+    const select = (key, options, labels, blank) => {
+      const el = h(
+        'select',
+        {},
+        blank ? h('option', { value: '' }, blank) : null,
+        options.map((v) => h('option', { value: v, selected: v === q[key] }, labels[v] || v)),
+      );
+      el.addEventListener('change', () => {
+        q[key] = el.value;
+        persistDraft();
+        tryIt();
+      });
+      return el;
+    };
+    const tryInput = h('input', { type: 'text', class: 'mono', spellcheck: 'false', autocomplete: 'off', placeholder: 'Type an answer to test it', 'aria-label': 'Test an answer' });
+    const tryOut = h('span', { class: 'try__out', 'aria-live': 'polite' });
+    function tryIt() {
+      const accept = (q.acceptText || '').split('\n').filter((l) => l.trim());
+      const bad = q.match === 'regex' ? accept.map(regexProblem).find(Boolean) : null;
+      if (!tryInput.value.trim() || !accept.length) {
+        tryOut.textContent = '';
+        tryOut.className = 'try__out';
+      } else if (bad) {
+        tryOut.textContent = `Pattern ${bad}`;
+        tryOut.className = 'try__out is-bad';
+      } else {
+        const caseSensitive = q.caseMode ? q.caseMode === 'yes' : null;
+        const ok = isMatch(tryInput.value, accept, q.match || 'command', caseSensitive);
+        tryOut.textContent = ok ? '✓ accepted' : '✕ not accepted';
+        tryOut.className = `try__out ${ok ? 'is-ok' : 'is-bad'}`;
+      }
+    }
+    tryInput.addEventListener('input', tryIt);
+    const acceptIn = bindText(q, 'acceptText', { rows: 3, class: 'mono', spellcheck: 'false', placeholder: 'show ip route\nsh ip ro' }, 'textarea');
+    acceptIn.addEventListener('input', tryIt);
+    return h(
+      'fieldset',
+      { class: 'command-editor' },
+      h('legend', {}, 'Typed answer'),
+      h(
+        'div',
+        { class: 'field-grid' },
+        field('Shell prompt', bindText(q, 'shell', { maxlength: LIMITS.maxShell, class: 'mono', spellcheck: 'false', placeholder: 'R1#, $, >>>' }), 'Shown before the input.'),
+        field('Language', select('language', LANGUAGES, LANGUAGE_LABEL, 'Not set')),
+        field('Matching', select('match', MATCH_MODES, MATCH_LABEL)),
+        field('Case', select('caseMode', ['yes', 'no'], { yes: 'Must match', no: 'Ignored' }, 'Mode default')),
+      ),
+      field('Accepted answers', acceptIn, `One per line, up to ${LIMITS.maxAccept}. Any one counts as correct.`),
+      h('div', { class: 'try' }, tryInput, tryOut),
+    );
+  }
+
   function renderQuestionCard(q, index, issues) {
     const prefix = `questions[${index}]`;
     const myIssues = issuesFor(prefix, issues);
@@ -287,7 +370,9 @@ boot(async ({ store }) => {
     typeSel.addEventListener('change', () => {
       const fresh = blankQuestion(typeSel.value);
       q.type = typeSel.value;
-      if (q.type === 'true-false') {
+      if (q.type === 'command') {
+        // keep the choices in the draft in case they switch back
+      } else if (q.type === 'true-false') {
         q.choices = fresh.choices;
         q.answer = 'A';
       } else {
@@ -410,7 +495,10 @@ boot(async ({ store }) => {
       h('div', { class: 'field-grid' }, field('Type', typeSel), field('Difficulty', diffSel), field('Category', bindText(q, 'category', { maxlength: LIMITS.maxCategory }))),
       field('Question', bindText(q, 'prompt', { rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'), 'Wrap `commands` in backticks for inline code.'),
       field('Exhibit (optional)', bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'), 'Device output or a table, shown in a monospace box.'),
-      h(
+      q.type === 'command' ? commandEditor(q) : null,
+      q.type === 'command'
+        ? null
+        : h(
         'fieldset',
         { class: 'choice-editor' },
         h('legend', {}, multi ? 'Choices (tick every correct one)' : 'Choices (pick the correct one)'),

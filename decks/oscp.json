@@ -1,0 +1,899 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "oscp",
+  "title": "OffSec OSCP+ (PEN-200)",
+  "description": "Original practice questions for hands-on pentesting in the PEN-200 style: enumeration, web attacks, Linux and Windows privilege escalation, Active Directory, pivoting, password attacks, exam rules and reporting. Not affiliated with or endorsed by OffSec.",
+  "tags": [
+    "cybersecurity",
+    "pentest",
+    "offsec",
+    "oscp",
+    "active-directory"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "How many target machines can you use Metasploit modules and Meterpreter against during the OSCP+ exam?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Up to three targets"
+        },
+        {
+          "id": "B",
+          "text": "Any target, as long as you also document a manual method"
+        },
+        {
+          "id": "C",
+          "text": "None at all"
+        },
+        {
+          "id": "D",
+          "text": "One target, chosen by you"
+        }
+      ],
+      "answer": "D",
+      "category": "Exam Rules",
+      "difficulty": "intermediate",
+      "explanation": "Metasploit modules and Meterpreter are limited to one target you pick, and running 'check' on another counts as use. msfvenom and multi/handler may be used against all targets. Rules change, so read the current exam guide before your attempt."
+    },
+    {
+      "id": "q2",
+      "type": "multi-select",
+      "prompt": "Which tools are banned during the OSCP+ exam? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mass vulnerability scanners such as Nessus or OpenVAS"
+        },
+        {
+          "id": "B",
+          "text": "sqlmap"
+        },
+        {
+          "id": "C",
+          "text": "AI chatbots and LLMs"
+        },
+        {
+          "id": "D",
+          "text": "Nmap"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "category": "Exam Rules",
+      "difficulty": "intermediate",
+      "explanation": "The exam guide bans automatic exploitation tools such as sqlmap, mass vulnerability scanners, commercial tools like Burp Pro, spoofing, and AI chatbots/LLMs. Nmap, Nikto and Burp Community are allowed."
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "In the OSCP+ exam, the Active Directory set starts with a username and password, simulating an assumed breach.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Exam Rules",
+      "difficulty": "entry",
+      "explanation": "The AD set gives you low-privilege domain credentials to start from. You work from there to the domain controller."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "You start on a new target. Which Nmap command finds every open TCP port, not just the top 1000?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "nmap -F 10.11.1.5"
+        },
+        {
+          "id": "B",
+          "text": "nmap -p- 10.11.1.5"
+        },
+        {
+          "id": "C",
+          "text": "nmap -sn 10.11.1.5"
+        },
+        {
+          "id": "D",
+          "text": "nmap -sU --top-ports 20 10.11.1.5"
+        }
+      ],
+      "answer": "B",
+      "category": "Enumeration",
+      "difficulty": "entry",
+      "explanation": "-p- scans all 65535 TCP ports. -sn is host discovery only, -F scans the top 100, and -sU is UDP. Follow up with -sC -sV on the open ports."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Why is it worth scanning UDP on a target that seems to have nothing useful on TCP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Firewalls never filter UDP"
+        },
+        {
+          "id": "B",
+          "text": "UDP scans are faster than TCP scans"
+        },
+        {
+          "id": "C",
+          "text": "All web servers listen on UDP"
+        },
+        {
+          "id": "D",
+          "text": "Services such as SNMP (161) can leak users, processes and software versions"
+        }
+      ],
+      "answer": "D",
+      "category": "Enumeration",
+      "difficulty": "intermediate",
+      "explanation": "UDP is easy to skip and often holds SNMP, TFTP or DNS. A readable SNMP community string can expose a lot of information."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "You find SNMP open with the community string 'public'. Which tool walks the MIB to read data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "nikto"
+        },
+        {
+          "id": "B",
+          "text": "snmpwalk"
+        },
+        {
+          "id": "C",
+          "text": "enum4linux"
+        },
+        {
+          "id": "D",
+          "text": "wpscan"
+        }
+      ],
+      "answer": "B",
+      "category": "Enumeration",
+      "difficulty": "intermediate",
+      "explanation": "snmpwalk -v2c -c public <ip> dumps readable OIDs, such as running processes, installed software and sometimes usernames."
+    },
+    {
+      "id": "q7",
+      "type": "multi-select",
+      "prompt": "An FTP server allows anonymous login. What should you check? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether you can upload files, especially into a web root"
+        },
+        {
+          "id": "B",
+          "text": "Whether the server supports IPv6"
+        },
+        {
+          "id": "C",
+          "text": "Whether you can download files that contain credentials or config"
+        },
+        {
+          "id": "D",
+          "text": "Whether the banner uses UTC time"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "category": "Enumeration",
+      "difficulty": "intermediate",
+      "explanation": "Anonymous FTP can leak data, and write access into a folder a web server serves can lead to code execution."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "A page loads files with ?page=about.php. Which input tests for local file inclusion on Linux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "?page=' OR 1=1--"
+        },
+        {
+          "id": "B",
+          "text": "?page=127.0.0.1;id"
+        },
+        {
+          "id": "C",
+          "text": "?page=../../../../etc/passwd"
+        },
+        {
+          "id": "D",
+          "text": "?page=<script>alert(1)</script>"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Directory traversal to a known file is the classic LFI test. LFI can lead to code execution through log poisoning, PHP wrappers or uploaded files."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "You confirmed SQL injection in a MySQL app and sqlmap is not allowed. What is the usual manual first step for a UNION-based injection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Switch the database to PostgreSQL"
+        },
+        {
+          "id": "B",
+          "text": "Guess the admin password"
+        },
+        {
+          "id": "C",
+          "text": "Find the number of columns, for example with ORDER BY n or UNION SELECT NULL,…"
+        },
+        {
+          "id": "D",
+          "text": "Run DROP TABLE users to confirm write access"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Attacks",
+      "difficulty": "advanced",
+      "explanation": "A UNION needs the same number of columns as the original query. Then find which columns are shown on the page and use them to read data."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "A file upload blocks .php files but allows .phtml, and the server runs PHP. Why does this matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many PHP setups also run .phtml, so a web shell can still be uploaded and run"
+        },
+        {
+          "id": "B",
+          "text": "It only affects Windows servers"
+        },
+        {
+          "id": "C",
+          "text": "It means uploads are fully safe"
+        },
+        {
+          "id": "D",
+          "text": ".phtml files can only hold images"
+        }
+      ],
+      "answer": "A",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Blocklists of extensions are easy to bypass with alternatives such as .phtml, .php5 or case changes. Allow-lists and storing uploads outside the web root are safer."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "A ping tool on a web page runs the command below with your input. Which input tests for command injection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "%00127.0.0.1"
+        },
+        {
+          "id": "B",
+          "text": "127.0.0.1; id"
+        },
+        {
+          "id": "C",
+          "text": "../../127.0.0.1"
+        },
+        {
+          "id": "D",
+          "text": "127.0.0.1 OR 1=1"
+        }
+      ],
+      "answer": "B",
+      "code": "ping -c 1 <user input>",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Shell separators such as ;, && or | add a second command. If 'id' output appears, you have code execution as the web server user."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What does the output below suggest you try next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Edit /etc/sudoers directly"
+        },
+        {
+          "id": "B",
+          "text": "Run vim as root through sudo and escape to a shell from inside it"
+        },
+        {
+          "id": "C",
+          "text": "Reboot the machine into single-user mode"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: NOPASSWD means sudo is disabled"
+        }
+      ],
+      "answer": "B",
+      "code": "$ sudo -l\nUser www-data may run the following commands on web01:\n    (root) NOPASSWD: /usr/bin/vim",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Many programs, vim included, can spawn a shell. GTFOBins lists escapes for binaries allowed through sudo or set SUID."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "Which command lists SUID binaries on a Linux host?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "chmod u+s /bin/bash"
+        },
+        {
+          "id": "B",
+          "text": "ls -la /root"
+        },
+        {
+          "id": "C",
+          "text": "find / -perm -4000 -type f 2>/dev/null"
+        },
+        {
+          "id": "D",
+          "text": "cat /etc/group"
+        }
+      ],
+      "answer": "C",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "-perm -4000 matches the SUID bit. Look for unusual binaries and check them on GTFOBins."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "A root cron job runs /opt/backup.sh every minute, and the file is writable by your user. What is the escalation path?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Change the cron schedule in your own crontab"
+        },
+        {
+          "id": "B",
+          "text": "Add a command to the script that gives you a root shell, then wait for cron to run it"
+        },
+        {
+          "id": "C",
+          "text": "Delete the script so cron fails"
+        },
+        {
+          "id": "D",
+          "text": "Run the script yourself to become root"
+        }
+      ],
+      "answer": "B",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "advanced",
+      "explanation": "A writable script run by root's cron executes your code as root on the next run. Running it yourself only runs it as you."
+    },
+    {
+      "id": "q15",
+      "type": "true-false",
+      "prompt": "A Linux binary with the cap_setuid capability can be used to change its user ID to 0 and gain root.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "File capabilities grant parts of root's power. Check them with getcap -r / 2>/dev/null; cap_setuid on an interpreter such as Python is a quick escalation."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "whoami /priv shows SeImpersonatePrivilege enabled for a service account. Which tool family is commonly used to escalate to SYSTEM?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mimikatz sekurlsa::logonpasswords"
+        },
+        {
+          "id": "B",
+          "text": "Kerbrute"
+        },
+        {
+          "id": "C",
+          "text": "Potato-style exploits such as PrintSpoofer or GodPotato"
+        },
+        {
+          "id": "D",
+          "text": "BloodHound"
+        }
+      ],
+      "answer": "C",
+      "category": "Windows Privilege Escalation",
+      "difficulty": "advanced",
+      "explanation": "SeImpersonate lets the account impersonate a token. Potato exploits trick a SYSTEM service into authenticating to you, then impersonate that token."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "A service path is C:\\Program Files\\Acme Tools\\svc.exe, it has no quotes, and you can write to C:\\Program Files\\Acme\\. What could you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rename svc.exe to svc.bak"
+        },
+        {
+          "id": "B",
+          "text": "Place Acme.exe there so Windows runs it when the service starts (unquoted service path)"
+        },
+        {
+          "id": "C",
+          "text": "Nothing: spaces in paths are always safe"
+        },
+        {
+          "id": "D",
+          "text": "Change the service description"
+        }
+      ],
+      "answer": "B",
+      "category": "Windows Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Windows tries C:\\Program.exe, then C:\\Program Files\\Acme.exe, and so on. A writable folder on that path lets you run your binary as the service's account."
+    },
+    {
+      "id": "q18",
+      "type": "multi-select",
+      "prompt": "Which places often hold stored credentials on Windows? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Saved credentials shown by cmdkey /list"
+        },
+        {
+          "id": "B",
+          "text": "The Windows calculator settings"
+        },
+        {
+          "id": "C",
+          "text": "Unattend.xml files left from installs"
+        },
+        {
+          "id": "D",
+          "text": "PowerShell history (ConsoleHost_history.txt)"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Windows Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Always check history files, deployment leftovers and saved credentials. They often give admin access directly."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "What is Kerberoasting?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Relaying NTLM to LDAP"
+        },
+        {
+          "id": "B",
+          "text": "Brute-forcing the domain controller's RDP"
+        },
+        {
+          "id": "C",
+          "text": "Forging a TGT with the krbtgt hash"
+        },
+        {
+          "id": "D",
+          "text": "Requesting service tickets for accounts with SPNs and cracking them offline"
+        }
+      ],
+      "answer": "D",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "Any domain user can request a TGS for an SPN. Part of it is encrypted with the service account's password hash, so weak service passwords can be cracked offline."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "AS-REP roasting works against accounts with which setting?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kerberos pre-authentication disabled ('Do not require Kerberos preauthentication')"
+        },
+        {
+          "id": "B",
+          "text": "Smart card required"
+        },
+        {
+          "id": "C",
+          "text": "Password never expires"
+        },
+        {
+          "id": "D",
+          "text": "An SPN set on the account"
+        }
+      ],
+      "answer": "A",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "Without pre-authentication, the KDC returns data encrypted with the user's key to anyone who asks, which can be cracked offline."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "Which tool collects AD relationships so you can graph attack paths to Domain Admins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "BloodHound (with a collector such as SharpHound)"
+        },
+        {
+          "id": "B",
+          "text": "John the Ripper"
+        },
+        {
+          "id": "C",
+          "text": "Wireshark"
+        },
+        {
+          "id": "D",
+          "text": "Gobuster"
+        }
+      ],
+      "answer": "A",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "BloodHound shows group memberships, sessions, ACLs and delegation as a graph and finds shortest paths to high-value targets."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "You control an account with replication rights (DS-Replication-Get-Changes and -All) on the domain. What can you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "DCSync: ask a DC to replicate password hashes, including krbtgt and Administrator"
+        },
+        {
+          "id": "B",
+          "text": "Reset any user's MFA"
+        },
+        {
+          "id": "C",
+          "text": "Nothing without local admin on the DC"
+        },
+        {
+          "id": "D",
+          "text": "Only read the GPO list"
+        }
+      ],
+      "answer": "A",
+      "category": "Active Directory",
+      "difficulty": "advanced",
+      "explanation": "DCSync uses legitimate replication to pull hashes remotely, with tools such as secretsdump.py or Mimikatz lsadump::dcsync."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "You have a user's NTLM hash but not the password. How can you get a shell on a host where they are a local admin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pass the hash with a tool such as impacket-psexec or evil-winrm -H"
+        },
+        {
+          "id": "B",
+          "text": "Log in at the console with the hash"
+        },
+        {
+          "id": "C",
+          "text": "Convert the hash to plaintext with base64"
+        },
+        {
+          "id": "D",
+          "text": "Add the hash to /etc/shadow"
+        }
+      ],
+      "answer": "A",
+      "category": "Active Directory",
+      "difficulty": "advanced",
+      "explanation": "NTLM accepts the hash itself. Impacket tools, NetExec and evil-winrm all accept hashes."
+    },
+    {
+      "id": "q24",
+      "type": "true-false",
+      "prompt": "Password spraying against a domain should take the account lockout policy into account to avoid locking users out.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "Check the policy first (for example with net accounts or NetExec --pass-pol) and stay well below the threshold."
+    },
+    {
+      "id": "q25",
+      "type": "multi-select",
+      "prompt": "You compromised a host that can reach an internal 172.16.5.0/24 network you cannot. Which tools can tunnel your traffic through it? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Chisel"
+        },
+        {
+          "id": "B",
+          "text": "SSH dynamic port forwarding (-D) with proxychains"
+        },
+        {
+          "id": "C",
+          "text": "Hashcat"
+        },
+        {
+          "id": "D",
+          "text": "Ligolo-ng"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "category": "Pivoting & Tunneling",
+      "difficulty": "intermediate",
+      "explanation": "Ligolo-ng gives a TUN interface, Chisel and SSH -D give SOCKS proxies, and SSH -L/-R forward single ports."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "Your target can connect out to you, but you cannot connect in to it. Which SSH option forwards a port from the target back to your machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-X"
+        },
+        {
+          "id": "B",
+          "text": "-R (remote port forwarding), run on the target and connecting to your SSH server"
+        },
+        {
+          "id": "C",
+          "text": "-C"
+        },
+        {
+          "id": "D",
+          "text": "-L on your own machine"
+        }
+      ],
+      "answer": "B",
+      "category": "Pivoting & Tunneling",
+      "difficulty": "advanced",
+      "explanation": "Remote forwarding opens a listener on the SSH server side, letting you reach services behind the target through an outbound connection."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "Which hashcat option sets the hash type?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-w"
+        },
+        {
+          "id": "B",
+          "text": "-o"
+        },
+        {
+          "id": "C",
+          "text": "-m"
+        },
+        {
+          "id": "D",
+          "text": "-a"
+        }
+      ],
+      "answer": "C",
+      "category": "Password Attacks",
+      "difficulty": "entry",
+      "explanation": "-m picks the hash mode (for example 1000 for NTLM, 13100 for Kerberoast TGS). -a is the attack mode, -o the output file and -w the workload profile."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "You found a password-protected KeePass database on a share. What is the usual way to attack it offline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Extract a hash with keepass2john and crack it with john or hashcat"
+        },
+        {
+          "id": "B",
+          "text": "Upload it to an online LLM to guess the password"
+        },
+        {
+          "id": "C",
+          "text": "Rename it to .zip"
+        },
+        {
+          "id": "D",
+          "text": "Open it in a text editor to read the passwords"
+        }
+      ],
+      "answer": "A",
+      "category": "Password Attacks",
+      "difficulty": "intermediate",
+      "explanation": "*2john helpers turn many file formats into crackable hashes. Never upload client data to outside services."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "What does each exploited machine in an OSCP+ report need so the result can be reproduced?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Nmap output and nothing else"
+        },
+        {
+          "id": "B",
+          "text": "A video of the whole exam"
+        },
+        {
+          "id": "C",
+          "text": "Clear steps, the commands used, and screenshots including the proof file contents and IP address"
+        },
+        {
+          "id": "D",
+          "text": "Only the final flag value"
+        }
+      ],
+      "answer": "C",
+      "category": "Reporting",
+      "difficulty": "intermediate",
+      "explanation": "OffSec requires a reproducible walk-through. A screenshot of the proof file alongside the machine's IP (for example from ip addr or ipconfig) in an interactive shell is expected. Check the current reporting requirements."
+    },
+    {
+      "id": "q30",
+      "type": "true-false",
+      "prompt": "You can change and resubmit your OSCP+ exam report after uploading it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Reporting",
+      "difficulty": "entry",
+      "explanation": "Submitted reports are final. Proofread first, and check the MD5 shown by the portal matches your local file."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Type the Nmap command that scans all 65535 TCP ports on 10.11.1.5.",
+      "shell": "$",
+      "accept": [
+        "nmap\\s+(-p-|-p\\s?1-65535)\\s+10\\.11\\.1\\.5",
+        "nmap\\s+10\\.11\\.1\\.5\\s+(-p-|-p\\s?1-65535)"
+      ],
+      "match": "regex",
+      "language": "bash",
+      "category": "Enumeration",
+      "difficulty": "entry",
+      "explanation": "-p- means every port from 1 to 65535."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "Type a find command that lists SUID files on the whole file system and hides permission errors.",
+      "shell": "$",
+      "accept": [
+        "find / -perm -4000 -type f 2>/dev/null",
+        "find / -perm -u=s -type f 2>/dev/null",
+        "find / -type f -perm -4000 2>/dev/null",
+        "find / -type f -perm -u=s 2>/dev/null",
+        "find / -perm -4000 2>/dev/null",
+        "find / -perm -u=s 2>/dev/null"
+      ],
+      "language": "bash",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "-perm -4000 (or -u=s) matches the SUID bit; 2>/dev/null drops 'Permission denied' noise."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "Type the command that shows which commands your user may run with sudo.",
+      "shell": "$",
+      "accept": [
+        "sudo -l"
+      ],
+      "language": "bash",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "entry",
+      "explanation": "Always run sudo -l early. Check any allowed binary on GTFOBins."
+    },
+    {
+      "id": "q34",
+      "type": "command",
+      "prompt": "Type the Windows command that lists your current token privileges.",
+      "shell": "PS C:\\>",
+      "accept": [
+        "whoami /priv"
+      ],
+      "language": "powershell",
+      "category": "Windows Privilege Escalation",
+      "difficulty": "entry",
+      "explanation": "Look for SeImpersonatePrivilege, SeBackupPrivilege, SeDebugPrivilege and similar."
+    },
+    {
+      "id": "q35",
+      "type": "command",
+      "prompt": "Type the SSH command that forwards your local port 8080 to 10.10.20.5 port 80 through the host pivot as user 'user'.",
+      "shell": "$",
+      "accept": [
+        "ssh -L 8080:10.10.20.5:80 user@pivot",
+        "ssh user@pivot -L 8080:10.10.20.5:80",
+        "ssh -N -L 8080:10.10.20.5:80 user@pivot",
+        "ssh user@pivot -N -L 8080:10.10.20.5:80"
+      ],
+      "language": "bash",
+      "category": "Pivoting & Tunneling",
+      "difficulty": "intermediate",
+      "explanation": "-L local:target:port forwards a local port through the SSH host. -N skips running a remote command."
+    },
+    {
+      "id": "q36",
+      "type": "command",
+      "prompt": "Type the hashcat mode number (-m) for Kerberoast TGS-REP (RC4, etype 23) hashes.",
+      "accept": [
+        "13100"
+      ],
+      "match": "exact",
+      "language": "text",
+      "category": "Password Attacks",
+      "difficulty": "intermediate",
+      "explanation": "13100 is Kerberos 5 TGS-REP etype 23. AS-REP roast hashes use 18200, and NTLM uses 1000."
+    }
+  ]
+}

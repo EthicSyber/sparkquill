@@ -1,0 +1,300 @@
+[
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "show ip route"
+    ],
+    "input": "  SHOW   ip  route ",
+    "expected": true
+  },
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "show ip route"
+    ],
+    "input": "show ip routes",
+    "expected": false
+  },
+  {
+    "mode": "command",
+    "caseSensitive": true,
+    "accept": [
+      "show ip route"
+    ],
+    "input": "SHOW ip route",
+    "expected": false
+  },
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "ls -la",
+      "ls -al"
+    ],
+    "input": "ls -al",
+    "expected": true
+  },
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "git status"
+    ],
+    "input": "   ",
+    "expected": false
+  },
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "x"
+    ],
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "show ip interface brief"
+    ],
+    "input": "sh ip int br",
+    "expected": true
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "show ip interface brief"
+    ],
+    "input": "s ip int br",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "show ip interface brief"
+    ],
+    "input": "sh ip int",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface gigabitethernet0/1"
+    ],
+    "input": "int gigabitethernet0/1",
+    "expected": true
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface gigabitethernet0/1"
+    ],
+    "input": "int gi0/1",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "ip address 10.0.0.1 255.255.255.0"
+    ],
+    "input": "ip add 10.0.0.1 255.255.255.0",
+    "expected": true
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "ip address 10.0.0.1 255.255.255.0"
+    ],
+    "input": "ip add 10.0.0.1 255.255.255",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "no shutdown"
+    ],
+    "input": "NO SHUT",
+    "expected": true
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "copy running-config startup-config"
+    ],
+    "input": "copy run start",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "print('hi')"
+    ],
+    "input": "print( 'hi' )",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "print('hi')"
+    ],
+    "input": "print('hi' )",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "print('hi')"
+    ],
+    "input": "print(' hi')",
+    "expected": false
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "print('hi')"
+    ],
+    "input": "Print('hi')",
+    "expected": false
+  },
+  {
+    "mode": "code",
+    "caseSensitive": false,
+    "accept": [
+      "Console.WriteLine(\"hi\");"
+    ],
+    "input": "console.writeline( \"hi\" ) ;",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "for i in range(3):"
+    ],
+    "input": "for i in range( 3 ) :",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "for i in range(3):"
+    ],
+    "input": "fori in range(3):",
+    "expected": false
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "x = 'a b'"
+    ],
+    "input": "x='a b'",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "x = 'it\\'s'"
+    ],
+    "input": "x = 'it\\'s'",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "<a href=\"/x\">Go</a>"
+    ],
+    "input": "<a  href=\"/x\" >Go</a>",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "a + b"
+    ],
+    "input": "a+b",
+    "expected": true
+  },
+  {
+    "mode": "exact",
+    "caseSensitive": null,
+    "accept": [
+      "Hello World"
+    ],
+    "input": "  Hello World\n",
+    "expected": true
+  },
+  {
+    "mode": "exact",
+    "caseSensitive": null,
+    "accept": [
+      "Hello World"
+    ],
+    "input": "Hello  World",
+    "expected": false
+  },
+  {
+    "mode": "exact",
+    "caseSensitive": false,
+    "accept": [
+      "Hello World"
+    ],
+    "input": "hello world",
+    "expected": true
+  },
+  {
+    "mode": "regex",
+    "caseSensitive": null,
+    "accept": [
+      "10(\\.\\d{1,3}){3}"
+    ],
+    "input": "10.1.2.3",
+    "expected": true
+  },
+  {
+    "mode": "regex",
+    "caseSensitive": null,
+    "accept": [
+      "10(\\.\\d{1,3}){3}"
+    ],
+    "input": "10.1.2.3.4",
+    "expected": false
+  },
+  {
+    "mode": "regex",
+    "caseSensitive": null,
+    "accept": [
+      "get-(childitem|ci)"
+    ],
+    "input": "Get-ChildItem",
+    "expected": true
+  },
+  {
+    "mode": "regex",
+    "caseSensitive": true,
+    "accept": [
+      "get-(childitem|ci)"
+    ],
+    "input": "Get-ChildItem",
+    "expected": false
+  }
+]

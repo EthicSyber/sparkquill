@@ -1,0 +1,136 @@
+"""Checking typed answers for ``command`` questions.
+
+Mirrors ``web/assets/js/core/matching.js`` exactly. ``tests/fixtures/matching.json``
+(written by ``scripts/make_fixtures.py``) is checked by both test suites, so a
+typed answer is right or wrong in the same way in the terminal and the browser.
+
+Modes
+-----
+``command``  (default) whitespace runs collapse to one space; case-insensitive.
+``abbrev``   like ``command``, and each word may be shortened IOS-style to a prefix
+             of at least 2 letters ("sh ip int br" = "show ip interface brief").
+             Words containing digits or symbols must be typed in full.
+``code``     whitespace is ignored next to punctuation ("print( 'hi' )" = "print('hi')"),
+             text inside quotes is kept exactly; case-sensitive.
+``exact``    only the ends are trimmed; case-sensitive.
+``regex``    each accepted answer is a pattern that must match the whole input;
+             case-insensitive. Use syntax shared by Python and JavaScript.
+
+``caseSensitive`` on the question overrides the mode's default.
+"""
+from __future__ import annotations
+
+import re
+from typing import Iterable
+
+from .errors import InvalidArgumentError
+
+MATCH_MODES = ("command", "abbrev", "code", "exact", "regex")
+DEFAULT_MODE = "command"
+CASE_SENSITIVE_DEFAULT = {"command": False, "abbrev": False, "code": True, "exact": True, "regex": False}
+MAX_INPUT = 1000
+
+# An explicit whitespace set, identical in JavaScript (\s differs between the two).
+_WS = "[ \\t\\r\\n\\f\\v\\u00a0]"
+_WS_RUN = re.compile(f"{_WS}+")
+_WS_EDGES = re.compile(f"^{_WS}+|{_WS}+$")
+_WORD = re.compile(r"[A-Za-z0-9_]")
+_LETTERS = re.compile(r"^[A-Za-z-]+$")
+
+
+def case_sensitive_for(mode: str, case_sensitive: bool | None) -> bool:
+    return CASE_SENSITIVE_DEFAULT[mode] if case_sensitive is None else bool(case_sensitive)
+
+
+def trim(text: str) -> str:
+    return _WS_EDGES.sub("", text.replace("\r\n", "\n"))
+
+
+def squash(text: str) -> str:
+    """Trim and collapse every whitespace run to a single space."""
+    return _WS_RUN.sub(" ", trim(text))
+
+
+def code_key(text: str) -> str:
+    """Drop whitespace that sits next to punctuation; keep quoted text verbatim."""
+    src = trim(text)
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    while i < n:
+        ch = src[i]
+        if ch in "'\"`":
+            j = i + 1
+            while j < n and src[j] != ch:
+                j += 2 if src[j] == "\\" else 1
+            out.append(src[i:j + 1])
+            i = j + 1
+        elif re.match(_WS, ch):
+            j = i
+            while j < n and re.match(_WS, src[j]):
+                j += 1
+            prev = out[-1][-1] if out and out[-1] else ""
+            nxt = src[j] if j < n else ""
+            if prev and nxt and _WORD.match(prev) and _WORD.match(nxt):
+                out.append(" ")
+            i = j
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def _fold(text: str, case_sensitive: bool) -> str:
+    return text if case_sensitive else text.lower()
+
+
+def _abbrev_match(typed: str, accepted: str, case_sensitive: bool) -> bool:
+    t_words = _fold(squash(typed), case_sensitive).split(" ")
+    a_words = _fold(squash(accepted), case_sensitive).split(" ")
+    if len(t_words) != len(a_words):
+        return False
+    for t, a in zip(t_words, a_words):
+        if _LETTERS.match(a):
+            if not (a.startswith(t) and len(t) >= min(2, len(a))):
+                return False
+        elif t != a:
+            return False
+    return True
+
+
+def is_match(typed: str, accept: Iterable[str], mode: str = DEFAULT_MODE, case_sensitive: bool | None = None) -> bool:
+    """True when ``typed`` matches any accepted answer under ``mode``."""
+    if mode not in MATCH_MODES:
+        raise InvalidArgumentError(f'Unknown match mode "{mode}".', hint=f"Use one of: {', '.join(MATCH_MODES)}.")
+    if not isinstance(typed, str) or not trim(typed) or len(typed) > MAX_INPUT:
+        return False
+    cs = case_sensitive_for(mode, case_sensitive)
+    for answer in accept:
+        if mode == "command":
+            ok = _fold(squash(typed), cs) == _fold(squash(answer), cs)
+        elif mode == "abbrev":
+            ok = _abbrev_match(typed, answer, cs)
+        elif mode == "code":
+            ok = _fold(code_key(typed), cs) == _fold(code_key(answer), cs)
+        elif mode == "exact":
+            ok = _fold(trim(typed), cs) == _fold(trim(answer), cs)
+        elif mode == "regex":
+            ok = re.fullmatch(answer, trim(typed), 0 if cs else re.IGNORECASE) is not None
+        else:
+            raise InvalidArgumentError(f'Unknown match mode "{mode}".')
+        if ok:
+            return True
+    return False
+
+
+def regex_problem(pattern: str) -> str | None:
+    """Why a regex can't be used, or None. Rejects syntax JavaScript reads differently."""
+    if re.search(r"\(\?P|\(\?#|\\[AZz]|\(\?[aiLmsux-]+[:)]", pattern):
+        return "uses Python-only regex syntax"
+    if re.search(r"\(\?<[=!]", pattern) is None and re.search(r"\(\?<[A-Za-z]", pattern):
+        return "named groups are not allowed"
+    try:
+        re.compile(pattern)
+    except re.error:
+        return "is not a valid regular expression"
+    return None

@@ -1,0 +1,700 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "csharp",
+  "title": "C# Fundamentals",
+  "description": "Modern C# and .NET: types, value vs reference semantics, classes and records, collections and LINQ, async/await, resource handling and secure coding. Many questions show code and ask what it prints.",
+  "tags": [
+    "programming",
+    "csharp",
+    "dotnet",
+    "coding"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "Compile error"
+        },
+        {
+          "id": "C",
+          "text": "2.5"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "code": "Console.WriteLine(5 / 2);",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Both operands are int, so / does integer division and drops the fraction. Use 5 / 2.0 or 5.0 / 2 for 2.5."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which string uses interpolation to print 'Hi, Ada'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\"Hi, {name}\""
+        },
+        {
+          "id": "B",
+          "text": "\"Hi, {name}\""
+        },
+        {
+          "id": "C",
+          "text": "'Hi, {name}'"
+        },
+        {
+          "id": "D",
+          "text": "@\"Hi, {name}\""
+        }
+      ],
+      "answer": "A",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "The $ prefix turns on interpolation. @ makes a verbatim string, where backslashes are literal."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What does var mean in 'var count = 10;'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "count is a constant"
+        },
+        {
+          "id": "B",
+          "text": "The compiler infers the type, which is still int and fixed at compile time"
+        },
+        {
+          "id": "C",
+          "text": "count is nullable"
+        },
+        {
+          "id": "D",
+          "text": "count is dynamically typed and can later hold a string"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "intermediate",
+      "explanation": "var is static type inference. dynamic is the keyword that defers type checks to run time."
+    },
+    {
+      "id": "q4",
+      "type": "true-false",
+      "prompt": "C# is case-sensitive, so 'Count' and 'count' are different identifiers.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Convention: PascalCase for types, methods and properties, camelCase for locals and parameters."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "What is the main difference between a struct and a class in C#?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A struct cannot have methods"
+        },
+        {
+          "id": "B",
+          "text": "A struct is a value type that is copied on assignment; a class is a reference type"
+        },
+        {
+          "id": "C",
+          "text": "A class cannot have constructors"
+        },
+        {
+          "id": "D",
+          "text": "There is no difference"
+        }
+      ],
+      "answer": "B",
+      "category": "Types",
+      "difficulty": "intermediate",
+      "explanation": "Assigning a struct copies its data. Assigning a class copies the reference, so both variables see the same object."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "False True"
+        },
+        {
+          "id": "B",
+          "text": "False False"
+        },
+        {
+          "id": "C",
+          "text": "True True"
+        },
+        {
+          "id": "D",
+          "text": "True False"
+        }
+      ],
+      "answer": "A",
+      "code": "class Point {\n    public int X;\n    public override bool Equals(object? o) => o is Point p && p.X == X;\n    public override int GetHashCode() => X;\n}\nvar a = new Point { X = 1 };\nvar b = new Point { X = 1 };\nConsole.WriteLine($\"{a == b} {a.Equals(b)}\");",
+      "category": "Types",
+      "difficulty": "intermediate",
+      "explanation": "Point is a class that overrides Equals but not the == operator. So == still compares references (two different objects, False) while Equals compares X (True). Records overload both, which is one reason to use them for data."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does the ?? operator do in 'string label = input ?? \"none\";'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uses input unless it is null, in which case it uses \"none\""
+        },
+        {
+          "id": "B",
+          "text": "Throws if input is null"
+        },
+        {
+          "id": "C",
+          "text": "Checks whether input is an empty string"
+        },
+        {
+          "id": "D",
+          "text": "Converts input to a nullable string"
+        }
+      ],
+      "answer": "A",
+      "category": "Types",
+      "difficulty": "intermediate",
+      "explanation": "?? is the null-coalescing operator. ?. is the null-conditional operator, which stops a member access when the left side is null."
+    },
+    {
+      "id": "q8",
+      "type": "multi-select",
+      "prompt": "What does a C# record give you compared with a plain class? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A readable ToString"
+        },
+        {
+          "id": "B",
+          "text": "Automatic database storage"
+        },
+        {
+          "id": "C",
+          "text": "Non-destructive copies with the 'with' expression"
+        },
+        {
+          "id": "D",
+          "text": "Value-based equality"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Types",
+      "difficulty": "intermediate",
+      "explanation": "Records are meant for immutable data: equality by value, printing, and 'with' to copy with changes."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "Which access modifier makes a member visible only inside its own class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "protected"
+        },
+        {
+          "id": "B",
+          "text": "private"
+        },
+        {
+          "id": "C",
+          "text": "internal"
+        },
+        {
+          "id": "D",
+          "text": "public"
+        }
+      ],
+      "answer": "B",
+      "category": "Classes & OOP",
+      "difficulty": "entry",
+      "explanation": "internal is visible within the same assembly, and protected adds derived classes."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "What is the difference between an interface and an abstract class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Interfaces can hold instance fields; abstract classes cannot"
+        },
+        {
+          "id": "B",
+          "text": "Abstract classes cannot have methods"
+        },
+        {
+          "id": "C",
+          "text": "A class can implement many interfaces but inherit from only one abstract class"
+        },
+        {
+          "id": "D",
+          "text": "Interfaces must be sealed"
+        }
+      ],
+      "answer": "C",
+      "category": "Classes & OOP",
+      "difficulty": "intermediate",
+      "explanation": "C# has single class inheritance. Interfaces define contracts and can be combined freely."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "A base class method is marked virtual. Which keyword does a derived class use to replace its behaviour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "base"
+        },
+        {
+          "id": "B",
+          "text": "sealed"
+        },
+        {
+          "id": "C",
+          "text": "new"
+        },
+        {
+          "id": "D",
+          "text": "override"
+        }
+      ],
+      "answer": "D",
+      "category": "Classes & OOP",
+      "difficulty": "intermediate",
+      "explanation": "override replaces a virtual member polymorphically. 'new' hides it instead, which only applies when called through the derived type."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What does this property declaration create?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A field that can never change"
+        },
+        {
+          "id": "B",
+          "text": "A static property"
+        },
+        {
+          "id": "C",
+          "text": "A property that anyone can read but only the class can set"
+        },
+        {
+          "id": "D",
+          "text": "A method named Name"
+        }
+      ],
+      "answer": "C",
+      "code": "public string Name { get; private set; }",
+      "category": "Classes & OOP",
+      "difficulty": "entry",
+      "explanation": "Auto-properties generate a hidden backing field. A private setter limits writes to the class."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "Which collection gives fast lookups by key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stack<T>"
+        },
+        {
+          "id": "B",
+          "text": "List<T>"
+        },
+        {
+          "id": "C",
+          "text": "Queue<T>"
+        },
+        {
+          "id": "D",
+          "text": "Dictionary<TKey, TValue>"
+        }
+      ],
+      "answer": "D",
+      "category": "Collections & LINQ",
+      "difficulty": "entry",
+      "explanation": "Dictionary is a hash table with near O(1) lookups. List lookups by value are O(n)."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "16 4"
+        },
+        {
+          "id": "B",
+          "text": "1 4 9 16"
+        },
+        {
+          "id": "C",
+          "text": "4 16"
+        },
+        {
+          "id": "D",
+          "text": "2 4 16"
+        }
+      ],
+      "answer": "C",
+      "code": "var nums = new[] { 1, 2, 3, 4 };\nvar r = nums.Where(n => n % 2 == 0).Select(n => n * n);\nConsole.WriteLine(string.Join(\" \", r));",
+      "category": "Collections & LINQ",
+      "difficulty": "intermediate",
+      "explanation": "Where keeps the even numbers (2 and 4), Select squares them, and string.Join prints them with a space."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "LINQ queries such as Where and Select use deferred execution. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The query runs on a background thread"
+        },
+        {
+          "id": "B",
+          "text": "The query runs when it is enumerated, not when it is defined"
+        },
+        {
+          "id": "C",
+          "text": "The query only works on arrays"
+        },
+        {
+          "id": "D",
+          "text": "The query caches its first result forever"
+        }
+      ],
+      "answer": "B",
+      "category": "Collections & LINQ",
+      "difficulty": "advanced",
+      "explanation": "Until you call foreach, ToList(), Count() and so on, nothing runs. Enumerating twice runs it twice."
+    },
+    {
+      "id": "q16",
+      "type": "true-false",
+      "prompt": "Changing a List<T> while looping over it with foreach throws an InvalidOperationException.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Collections & LINQ",
+      "difficulty": "intermediate",
+      "explanation": "The enumerator detects the change. Loop over a copy, or use a for loop with care, or RemoveAll."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "What does await do in an async method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cancels the task"
+        },
+        {
+          "id": "B",
+          "text": "Starts a new thread and waits on it"
+        },
+        {
+          "id": "C",
+          "text": "Pauses the method until the task finishes without blocking the thread"
+        },
+        {
+          "id": "D",
+          "text": "Blocks the thread until the task finishes"
+        }
+      ],
+      "answer": "C",
+      "category": "Async",
+      "difficulty": "intermediate",
+      "explanation": "await frees the thread while waiting, which keeps UIs responsive and servers scalable."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Why should you avoid calling .Result or .Wait() on a Task in UI or legacy ASP.NET code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can deadlock by blocking the thread the continuation needs to resume on"
+        },
+        {
+          "id": "B",
+          "text": "It is a compile error"
+        },
+        {
+          "id": "C",
+          "text": "It cancels the task"
+        },
+        {
+          "id": "D",
+          "text": "It makes the task run twice"
+        }
+      ],
+      "answer": "A",
+      "category": "Async",
+      "difficulty": "advanced",
+      "explanation": "Blocking on async code is 'sync over async'. Use await all the way up."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "Which return type should most async methods that return no value use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Thread"
+        },
+        {
+          "id": "B",
+          "text": "Task"
+        },
+        {
+          "id": "C",
+          "text": "IEnumerable"
+        },
+        {
+          "id": "D",
+          "text": "void"
+        }
+      ],
+      "answer": "B",
+      "category": "Async",
+      "difficulty": "intermediate",
+      "explanation": "async void can't be awaited and its exceptions crash the process. Use it only for event handlers."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "What does a using declaration do with an IDisposable object?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calls Dispose automatically when the scope ends, even after an exception"
+        },
+        {
+          "id": "B",
+          "text": "Makes the object thread-safe"
+        },
+        {
+          "id": "C",
+          "text": "Prevents garbage collection"
+        },
+        {
+          "id": "D",
+          "text": "Imports a namespace"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors & Resources",
+      "difficulty": "intermediate",
+      "explanation": "using is the C# equivalent of try/finally with Dispose, used for files, streams and connections."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "Which is the better way to rethrow a caught exception and keep its stack trace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "throw;"
+        },
+        {
+          "id": "B",
+          "text": "Console.WriteLine(ex); throw new Exception();"
+        },
+        {
+          "id": "C",
+          "text": "return ex;"
+        },
+        {
+          "id": "D",
+          "text": "throw ex;"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors & Resources",
+      "difficulty": "intermediate",
+      "explanation": "'throw ex;' resets the stack trace to the current line. 'throw;' keeps the original."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "Why is this code dangerous, and what is the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It will not compile"
+        },
+        {
+          "id": "B",
+          "text": "SQL injection; use a parameter, e.g. cmd.Parameters.AddWithValue(\"@name\", name) with WHERE Name = @name"
+        },
+        {
+          "id": "C",
+          "text": "Nothing is wrong"
+        },
+        {
+          "id": "D",
+          "text": "It leaks memory; add GC.Collect()"
+        }
+      ],
+      "answer": "B",
+      "code": "var cmd = new SqlCommand(\"SELECT * FROM Users WHERE Name = '\" + name + \"'\", conn);",
+      "category": "Secure Coding",
+      "difficulty": "advanced",
+      "explanation": "String-built SQL lets input change the query. Parameters, or an ORM such as Entity Framework, keep data separate from code."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "Which class should generate a secure random token in .NET?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "DateTime.Now.Ticks"
+        },
+        {
+          "id": "B",
+          "text": "System.Random"
+        },
+        {
+          "id": "C",
+          "text": "Guid.Empty"
+        },
+        {
+          "id": "D",
+          "text": "System.Security.Cryptography.RandomNumberGenerator"
+        }
+      ],
+      "answer": "D",
+      "category": "Secure Coding",
+      "difficulty": "intermediate",
+      "explanation": "System.Random is predictable. RandomNumberGenerator.GetBytes or GetInt32 uses a cryptographically secure source."
+    },
+    {
+      "id": "q24",
+      "type": "multi-select",
+      "prompt": "Where should a production database connection string with a password be kept? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Environment variables or user secrets in development"
+        },
+        {
+          "id": "B",
+          "text": "In a public appsettings.json in the repository"
+        },
+        {
+          "id": "C",
+          "text": "A secrets manager such as Azure Key Vault"
+        },
+        {
+          "id": "D",
+          "text": "Hard-coded in the source"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "category": "Secure Coding",
+      "difficulty": "intermediate",
+      "explanation": "Secrets in source control leak. Use configuration providers that read from a vault or the environment."
+    },
+    {
+      "id": "q25",
+      "type": "command",
+      "prompt": "Type one statement that prints \"Hi, \" followed by the variable name, using string interpolation.",
+      "accept": [
+        "Console.WriteLine($\"Hi, {name}\");"
+      ],
+      "match": "code",
+      "language": "csharp",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "The $ prefix enables {expression} holes in the string."
+    },
+    {
+      "id": "q26",
+      "type": "command",
+      "prompt": "Type a LINQ expression (no trailing semicolon) that keeps the even numbers from nums.",
+      "accept": [
+        "nums.Where(n => n % 2 == 0)",
+        "nums.Where(x => x % 2 == 0)",
+        "nums.Where(i => i % 2 == 0)"
+      ],
+      "match": "code",
+      "language": "csharp",
+      "category": "Collections & LINQ",
+      "difficulty": "intermediate",
+      "explanation": "Where filters with a predicate. Add .ToList() to run the query immediately."
+    },
+    {
+      "id": "q27",
+      "type": "command",
+      "prompt": "Type the .NET CLI command that creates a new console app in the current folder.",
+      "shell": "$",
+      "accept": [
+        "dotnet new console"
+      ],
+      "language": "bash",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "dotnet new <template> scaffolds a project; 'dotnet run' builds and runs it."
+    }
+  ]
+}

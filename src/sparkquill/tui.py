@@ -84,13 +84,51 @@ def parse_choice(raw: str, count: int, multi: bool) -> list[int]:
     return picks
 
 
+#: Typed answers can be "q", so they quit with ":q" (or Ctrl-D).
+TYPED_QUIT = (":q", ":quit", ":exit")
+DEFAULT_SHELL = {"cisco-ios": "Router#", "bash": "$", "powershell": "PS>", "python": ">>>",
+                 "csharp": ">", "javascript": ">", "sql": "SQL>"}
+
+
+def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str]):
+    """Read a typed answer for a command question; None means the player quit."""
+    label = q.language.replace("cisco-ios", "Cisco IOS") if q.language else "terminal"
+    c.line(f"  type your answer · {label} · Enter to run", "muted")
+    shell = q.shell or DEFAULT_SHELL.get(q.language, ">")
+    while True:
+        try:
+            raw = read(c.paint(f"{shell} ", "lime"))
+        except EOFError:
+            return None
+        if raw.strip().lower() in TYPED_QUIT:
+            return None
+        try:
+            return session.answer(raw)
+        except QuizStateError as err:
+            c.line(err.message, "red")
+
+
+def _show_typed(c: Console, q, outcome) -> None:
+    if outcome.correct:
+        c.line("ACCESS GRANTED  correct", "bold", "lime")
+    else:
+        c.line("ACCESS DENIED", "bold", "red")
+        label = "Pattern" if q.match == "regex" else "Accepted"
+        for a in q.accept:
+            c.wrap(f"{label}: {a}", "  ", "lime")
+    if q.explanation:
+        c.wrap(q.explanation, "  ", "muted")
+
+
 def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
          read: Callable[[str], str] = input) -> int:
     """Run the quiz. Returns the percentage scored (or -1 if the player quit)."""
     c = console or Console()
     c.line()
     c.line("⚡ SPARKQUILL", "bold", "cyan")
-    c.line(f"// {deck.title} · {session.total} questions · q to quit", "magenta")
+    typed = any(q.is_command for q in deck.questions)
+    c.line(f"// {deck.title} · {session.total} questions · q to quit"
+           + (" (:q on typed questions)" if typed else ""), "magenta")
     while not session.is_complete:
         number, q, shown = session.current()
         c.line()
@@ -102,6 +140,14 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
         c.wrap(q.prompt, "", "bold")
         if q.code:
             c.exhibit(q.code)
+        if q.is_command:
+            outcome = _ask_typed(c, session, q, read)
+            if outcome is None:
+                c.line("Run paused. Nothing was saved.", "amber")
+                return -1
+            _show_typed(c, q, outcome)
+            session.next()
+            continue
         for i, ch in enumerate(shown):
             c.wrap(ch.text, f"  [{KEYS[i]}] ")
         while True:

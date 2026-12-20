@@ -14,7 +14,7 @@
  * Question:
  * {
  *   "id": "q1",                          // unique inside the deck
- *   "type": "multiple-choice" | "true-false" | "multi-select",
+ *   "type": "multiple-choice" | "true-false" | "multi-select" | "command",
  *   "prompt": "…",
  *   "code": "Router# show ip route …",   // optional, shown monospace
  *   "choices": [{ "id": "A", "text": "…" }, …],
@@ -33,9 +33,11 @@
  * (as DeckValidationError.issues) and returns a fresh, normalised copy.
  */
 import { DeckValidationError, QuestionValidationError, ErrorCode } from './errors.js';
+import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, regexProblem } from './matching.js';
 
 export const DECK_SCHEMA = 'sparkquill.deck/1';
-export const QUESTION_TYPES = Object.freeze(['multiple-choice', 'true-false', 'multi-select']);
+export const QUESTION_TYPES = Object.freeze(['multiple-choice', 'true-false', 'multi-select', 'command']);
+export const LANGUAGES = Object.freeze(['cisco-ios', 'bash', 'powershell', 'python', 'csharp', 'javascript', 'html', 'css', 'sql', 'text']);
 export const DIFFICULTIES = Object.freeze(['entry', 'intermediate', 'advanced', 'expert']);
 
 export const LIMITS = Object.freeze({
@@ -51,11 +53,15 @@ export const LIMITS = Object.freeze({
   maxCategory: 80,
   maxTags: 12,
   maxTag: 32,
+  maxAccept: 20,
+  maxAcceptText: 500,
+  maxShell: 40,
 });
 
 /** The only fields allowed at each level. Anything else is rejected, not ignored. */
 export const DECK_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'questions']);
-export const QUESTION_KEYS = Object.freeze(['id', 'type', 'prompt', 'code', 'choices', 'answer', 'category', 'difficulty', 'explanation']);
+export const QUESTION_KEYS = Object.freeze(['id', 'type', 'prompt', 'code', 'choices', 'answer', 'shell', 'accept', 'match', 'caseSensitive', 'language', 'category', 'difficulty', 'explanation']);
+export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'caseSensitive', 'language']);
 export const CHOICE_KEYS = Object.freeze(['id', 'text']);
 
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
@@ -106,64 +112,123 @@ export function checkQuestion(raw, path = 'question') {
   }
 
   const choices = [];
-  if (!Array.isArray(raw.choices)) {
-    add(`${path}.choices`, 'must be an array');
-  } else {
-    if (raw.choices.length < LIMITS.minChoices || raw.choices.length > LIMITS.maxChoices) {
-      add(`${path}.choices`, `must have ${LIMITS.minChoices}-${LIMITS.maxChoices} choices`);
-    }
-    const seenIds = new Set();
-    const seenText = new Set();
-    raw.choices.slice(0, LIMITS.maxChoices).forEach((c, i) => {
-      const cp = `${path}.choices[${i}]`;
-      if (!isPlainObject(c)) return add(cp, 'must be an object with id and text');
-      unknownKeys(c, CHOICE_KEYS, cp, add);
-      const cid = typeof c.id === 'string' ? c.id.trim() : '';
-      if (!ITEM_ID.test(cid)) add(`${cp}.id`, 'must be 1-40 letters, digits, "-" or "_"');
-      else if (seenIds.has(cid)) add(`${cp}.id`, `duplicate choice id "${cid}"`);
-      const ctext = text(c.text, `${cp}.text`, LIMITS.maxChoiceText, add, true);
-      if (ctext) {
-        const key = ctext.toLowerCase();
-        if (seenText.has(key)) add(`${cp}.text`, 'duplicate choice text');
-        seenText.add(key);
-      }
-      seenIds.add(cid);
-      choices.push({ id: cid, text: ctext });
-    });
-    if (type === 'true-false' && raw.choices.length !== 2) {
-      add(`${path}.choices`, 'true-false questions need exactly 2 choices');
-    }
-  }
-
   let answer = '';
-  if (type === 'multi-select') {
-    if (!Array.isArray(raw.answer) || raw.answer.some((a) => typeof a !== 'string')) {
-      add(`${path}.answer`, 'multi-select answers must be an array of choice ids');
+  let command = {};
+  if (type === 'command') {
+    for (const key of ['choices', 'answer']) {
+      if (key in raw) add(`${path}.${key}`, 'is not used by command questions (use accept)');
+    }
+    command = checkCommand(raw, path, add);
+  } else {
+    for (const key of COMMAND_KEYS) {
+      if (key in raw) add(`${path}.${key}`, 'is only used by command questions');
+    }
+    if (!Array.isArray(raw.choices)) {
+      add(`${path}.choices`, 'must be an array');
     } else {
-      answer = [...new Set(raw.answer.map((a) => a.trim()))];
-      if (answer.length < 2) add(`${path}.answer`, 'multi-select needs at least 2 correct choices');
-      if (choices.length && answer.length >= choices.length) add(`${path}.answer`, 'at least one choice must be wrong');
-      for (const a of answer) {
-        if (choices.length && !choices.some((c) => c.id === a)) add(`${path}.answer`, `"${a}" is not one of the choice ids`);
+      if (raw.choices.length < LIMITS.minChoices || raw.choices.length > LIMITS.maxChoices) {
+        add(`${path}.choices`, `must have ${LIMITS.minChoices}-${LIMITS.maxChoices} choices`);
+      }
+      const seenIds = new Set();
+      const seenText = new Set();
+      raw.choices.slice(0, LIMITS.maxChoices).forEach((c, i) => {
+        const cp = `${path}.choices[${i}]`;
+        if (!isPlainObject(c)) return add(cp, 'must be an object with id and text');
+        unknownKeys(c, CHOICE_KEYS, cp, add);
+        const cid = typeof c.id === 'string' ? c.id.trim() : '';
+        if (!ITEM_ID.test(cid)) add(`${cp}.id`, 'must be 1-40 letters, digits, "-" or "_"');
+        else if (seenIds.has(cid)) add(`${cp}.id`, `duplicate choice id "${cid}"`);
+        const ctext = text(c.text, `${cp}.text`, LIMITS.maxChoiceText, add, true);
+        if (ctext) {
+          const key = ctext.toLowerCase();
+          if (seenText.has(key)) add(`${cp}.text`, 'duplicate choice text');
+          seenText.add(key);
+        }
+        seenIds.add(cid);
+        choices.push({ id: cid, text: ctext });
+      });
+      if (type === 'true-false' && raw.choices.length !== 2) {
+        add(`${path}.choices`, 'true-false questions need exactly 2 choices');
       }
     }
-  } else {
-    answer = typeof raw.answer === 'string' ? raw.answer.trim() : '';
-    if (Array.isArray(raw.answer)) add(`${path}.answer`, 'must be one choice id; use type "multi-select" for several');
-    else if (!answer) add(`${path}.answer`, 'is required');
-    else if (choices.length && !choices.some((c) => c.id === answer)) {
-      add(`${path}.answer`, `"${answer}" is not one of the choice ids`);
+
+    if (type === 'multi-select') {
+      if (!Array.isArray(raw.answer) || raw.answer.some((a) => typeof a !== 'string')) {
+        add(`${path}.answer`, 'multi-select answers must be an array of choice ids');
+      } else {
+        answer = [...new Set(raw.answer.map((a) => a.trim()))];
+        if (answer.length < 2) add(`${path}.answer`, 'multi-select needs at least 2 correct choices');
+        if (choices.length && answer.length >= choices.length) add(`${path}.answer`, 'at least one choice must be wrong');
+        for (const a of answer) {
+          if (choices.length && !choices.some((c) => c.id === a)) add(`${path}.answer`, `"${a}" is not one of the choice ids`);
+        }
+      }
+    } else {
+      answer = typeof raw.answer === 'string' ? raw.answer.trim() : '';
+      if (Array.isArray(raw.answer)) add(`${path}.answer`, 'must be one choice id; use type "multi-select" for several');
+      else if (!answer) add(`${path}.answer`, 'is required');
+      else if (choices.length && !choices.some((c) => c.id === answer)) {
+        add(`${path}.answer`, `"${answer}" is not one of the choice ids`);
+      }
     }
   }
 
   if (issues.length) return { question: null, issues };
 
-  const question = { id, type, prompt, choices, answer };
+  const question = { id, type, prompt };
+  if (type === 'command') Object.assign(question, command);
+  else Object.assign(question, { choices, answer });
   if (code) question.code = code;
   if (category) question.category = category;
   if (difficulty) question.difficulty = difficulty;
   if (explanation) question.explanation = explanation;
   return { question, issues };
+}
+
+/** Validate the fields of a typed-answer question, returning them normalised in canonical order. */
+function checkCommand(raw, path, add) {
+  const out = {};
+  if (raw.shell !== undefined && raw.shell !== null) {
+    if (typeof raw.shell !== 'string') add(`${path}.shell`, 'must be a string');
+    else if (raw.shell.length > LIMITS.maxShell) add(`${path}.shell`, `must be at most ${LIMITS.maxShell} characters`);
+    else if (raw.shell.trim()) out.shell = raw.shell.trim();
+  }
+  let mode = raw.match === undefined ? DEFAULT_MODE : raw.match;
+  if (!MATCH_MODES.includes(mode)) {
+    add(`${path}.match`, `must be one of ${MATCH_MODES.join(', ')}`);
+    mode = DEFAULT_MODE;
+  }
+  const accept = [];
+  if (!Array.isArray(raw.accept) || raw.accept.length === 0) {
+    add(`${path}.accept`, 'must be a non-empty array of accepted answers');
+  } else {
+    if (raw.accept.length > LIMITS.maxAccept) add(`${path}.accept`, `at most ${LIMITS.maxAccept} accepted answers`);
+    raw.accept.slice(0, LIMITS.maxAccept).forEach((a, i) => {
+      const ap = `${path}.accept[${i}]`;
+      const t = text(a, ap, LIMITS.maxAcceptText, add, true);
+      if (!t) return;
+      if (accept.includes(t)) {
+        add(ap, 'duplicate accepted answer');
+        return;
+      }
+      if (mode === 'regex') {
+        const problem = regexProblem(t);
+        if (problem) add(ap, problem);
+      }
+      accept.push(t);
+    });
+  }
+  out.accept = accept;
+  if (mode !== DEFAULT_MODE) out.match = mode;
+  if (raw.caseSensitive !== undefined && raw.caseSensitive !== null) {
+    if (typeof raw.caseSensitive !== 'boolean') add(`${path}.caseSensitive`, 'must be true or false');
+    else if (raw.caseSensitive !== CASE_SENSITIVE_DEFAULT[mode]) out.caseSensitive = raw.caseSensitive;
+  }
+  if (raw.language !== undefined && raw.language !== null) {
+    if (!LANGUAGES.includes(raw.language)) add(`${path}.language`, `must be one of ${LANGUAGES.join(', ')}`);
+    else out.language = raw.language;
+  }
+  return out;
 }
 
 /** Like checkQuestion but throws QuestionValidationError. */
@@ -310,5 +375,6 @@ function text(value, path, max, add, required, { keepWhitespace = false } = {}) 
 
 /** The correct choice ids of a question, always as an array. */
 export function answerIds(question) {
+  if (question.type === 'command') return [];
   return Array.isArray(question.answer) ? question.answer : [question.answer];
 }

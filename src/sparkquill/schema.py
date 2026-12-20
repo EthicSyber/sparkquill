@@ -17,10 +17,13 @@ from types import MappingProxyType
 from typing import Any, Callable
 
 from .errors import DeckValidationError, ErrorCode, QuestionValidationError
+from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, regex_problem
 
 DECK_SCHEMA = "sparkquill.deck/1"
 CATALOG_SCHEMA = "sparkquill.catalog/1"
-QUESTION_TYPES = ("multiple-choice", "true-false", "multi-select")
+QUESTION_TYPES = ("multiple-choice", "true-false", "multi-select", "command")
+CHOICE_TYPES = ("multiple-choice", "true-false", "multi-select")
+LANGUAGES = ("cisco-ios", "bash", "powershell", "python", "csharp", "javascript", "html", "css", "sql", "text")
 DIFFICULTIES = ("entry", "intermediate", "advanced", "expert")
 
 LIMITS = MappingProxyType({
@@ -36,10 +39,15 @@ LIMITS = MappingProxyType({
     "maxCategory": 80,
     "maxTags": 12,
     "maxTag": 32,
+    "maxAccept": 20,
+    "maxAcceptText": 500,
+    "maxShell": 40,
 })
 
 DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "questions")
-QUESTION_KEYS = ("id", "type", "prompt", "code", "choices", "answer", "category", "difficulty", "explanation")
+QUESTION_KEYS = ("id", "type", "prompt", "code", "choices", "answer", "shell", "accept", "match", "caseSensitive",
+                 "language", "category", "difficulty", "explanation")
+COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language")
 CHOICE_KEYS = ("id", "text")
 
 SLUG = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
@@ -68,8 +76,8 @@ def slugify(text: object) -> str:
 
 
 def answer_ids(question: dict[str, Any]) -> list[str]:
-    """The correct choice ids of a question, always as a list."""
-    answer = question["answer"]
+    """The correct choice ids of a question, always as a list (empty for command questions)."""
+    answer = question.get("answer", [])
     return list(answer) if isinstance(answer, list) else [answer]
 
 
@@ -135,63 +143,78 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
             add(f"{path}.difficulty", f"must be one of {', '.join(DIFFICULTIES)}")
 
     choices: list[dict[str, str]] = []
-    raw_choices = raw.get("choices")
-    if not isinstance(raw_choices, list):
-        add(f"{path}.choices", "must be an array")
-    else:
-        if not LIMITS["minChoices"] <= len(raw_choices) <= LIMITS["maxChoices"]:
-            add(f"{path}.choices", f"must have {LIMITS['minChoices']}-{LIMITS['maxChoices']} choices")
-        seen_ids: set[str] = set()
-        seen_text: set[str] = set()
-        for i, choice in enumerate(raw_choices[: LIMITS["maxChoices"]]):
-            cp = f"{path}.choices[{i}]"
-            if not _is_obj(choice):
-                add(cp, "must be an object with id and text")
-                continue
-            _unknown_keys(choice, CHOICE_KEYS, cp, add)
-            cid = choice["id"].strip() if isinstance(choice.get("id"), str) else ""
-            if not ITEM_ID.match(cid):
-                add(f"{cp}.id", 'must be 1-40 letters, digits, "-" or "_"')
-            elif cid in seen_ids:
-                add(f"{cp}.id", f'duplicate choice id "{cid}"')
-            ctext = _text(choice.get("text"), f"{cp}.text", LIMITS["maxChoiceText"], add, True)
-            if ctext:
-                key = ctext.lower()
-                if key in seen_text:
-                    add(f"{cp}.text", "duplicate choice text")
-                seen_text.add(key)
-            seen_ids.add(cid)
-            choices.append({"id": cid, "text": ctext})
-        if qtype == "true-false" and len(raw_choices) != 2:
-            add(f"{path}.choices", "true-false questions need exactly 2 choices")
-
     answer: Any = ""
-    raw_answer = raw.get("answer")
-    if qtype == "multi-select":
-        if not isinstance(raw_answer, list) or any(not isinstance(a, str) for a in raw_answer):
-            add(f"{path}.answer", "multi-select answers must be an array of choice ids")
-        else:
-            answer = list(dict.fromkeys(a.strip() for a in raw_answer))
-            if len(answer) < 2:
-                add(f"{path}.answer", "multi-select needs at least 2 correct choices")
-            if choices and len(answer) >= len(choices):
-                add(f"{path}.answer", "at least one choice must be wrong")
-            for a in answer:
-                if choices and not any(c["id"] == a for c in choices):
-                    add(f"{path}.answer", f'"{a}" is not one of the choice ids')
+    command: dict[str, Any] = {}
+    if qtype == "command":
+        for key in ("choices", "answer"):
+            if key in raw:
+                add(f"{path}.{key}", "is not used by command questions (use accept)")
+        command = _check_command(raw, path, add)
     else:
-        answer = raw_answer.strip() if isinstance(raw_answer, str) else ""
-        if isinstance(raw_answer, list):
-            add(f"{path}.answer", 'must be one choice id; use type "multi-select" for several')
-        elif not answer:
-            add(f"{path}.answer", "is required")
-        elif choices and not any(c["id"] == answer for c in choices):
-            add(f"{path}.answer", f'"{answer}" is not one of the choice ids')
+        for key in COMMAND_KEYS:
+            if key in raw:
+                add(f"{path}.{key}", "is only used by command questions")
+        raw_choices = raw.get("choices")
+        if not isinstance(raw_choices, list):
+            add(f"{path}.choices", "must be an array")
+        else:
+            if not LIMITS["minChoices"] <= len(raw_choices) <= LIMITS["maxChoices"]:
+                add(f"{path}.choices", f"must have {LIMITS['minChoices']}-{LIMITS['maxChoices']} choices")
+            seen_ids: set[str] = set()
+            seen_text: set[str] = set()
+            for i, choice in enumerate(raw_choices[: LIMITS["maxChoices"]]):
+                cp = f"{path}.choices[{i}]"
+                if not _is_obj(choice):
+                    add(cp, "must be an object with id and text")
+                    continue
+                _unknown_keys(choice, CHOICE_KEYS, cp, add)
+                cid = choice["id"].strip() if isinstance(choice.get("id"), str) else ""
+                if not ITEM_ID.match(cid):
+                    add(f"{cp}.id", 'must be 1-40 letters, digits, "-" or "_"')
+                elif cid in seen_ids:
+                    add(f"{cp}.id", f'duplicate choice id "{cid}"')
+                ctext = _text(choice.get("text"), f"{cp}.text", LIMITS["maxChoiceText"], add, True)
+                if ctext:
+                    key = ctext.lower()
+                    if key in seen_text:
+                        add(f"{cp}.text", "duplicate choice text")
+                    seen_text.add(key)
+                seen_ids.add(cid)
+                choices.append({"id": cid, "text": ctext})
+            if qtype == "true-false" and len(raw_choices) != 2:
+                add(f"{path}.choices", "true-false questions need exactly 2 choices")
+
+        raw_answer = raw.get("answer")
+        if qtype == "multi-select":
+            if not isinstance(raw_answer, list) or any(not isinstance(a, str) for a in raw_answer):
+                add(f"{path}.answer", "multi-select answers must be an array of choice ids")
+            else:
+                answer = list(dict.fromkeys(a.strip() for a in raw_answer))
+                if len(answer) < 2:
+                    add(f"{path}.answer", "multi-select needs at least 2 correct choices")
+                if choices and len(answer) >= len(choices):
+                    add(f"{path}.answer", "at least one choice must be wrong")
+                for a in answer:
+                    if choices and not any(c["id"] == a for c in choices):
+                        add(f"{path}.answer", f'"{a}" is not one of the choice ids')
+        else:
+            answer = raw_answer.strip() if isinstance(raw_answer, str) else ""
+            if isinstance(raw_answer, list):
+                add(f"{path}.answer", 'must be one choice id; use type "multi-select" for several')
+            elif not answer:
+                add(f"{path}.answer", "is required")
+            elif choices and not any(c["id"] == answer for c in choices):
+                add(f"{path}.answer", f'"{answer}" is not one of the choice ids')
 
     if issues:
         return None, issues
 
-    question: dict[str, Any] = {"id": qid, "type": qtype, "prompt": prompt, "choices": choices, "answer": answer}
+    question: dict[str, Any] = {"id": qid, "type": qtype, "prompt": prompt}
+    if qtype == "command":
+        question.update(command)
+    else:
+        question["choices"] = choices
+        question["answer"] = answer
     if code:
         question["code"] = code
     if category:
@@ -201,6 +224,62 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
     if explanation:
         question["explanation"] = explanation
     return question, issues
+
+
+def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:
+    """Validate the fields of a typed-answer question. Returns them normalised, in canonical order."""
+    out: dict[str, Any] = {}
+    shell = raw.get("shell")
+    if shell is not None:
+        if not isinstance(shell, str):
+            add(f"{path}.shell", "must be a string")
+        elif js_length(shell) > LIMITS["maxShell"]:
+            add(f"{path}.shell", f"must be at most {LIMITS['maxShell']} characters")
+        elif shell.strip():
+            out["shell"] = shell.strip()
+
+    mode = raw.get("match", DEFAULT_MODE)
+    if mode not in MATCH_MODES:
+        add(f"{path}.match", f"must be one of {', '.join(MATCH_MODES)}")
+        mode = DEFAULT_MODE
+
+    accept: list[str] = []
+    raw_accept = raw.get("accept")
+    if not isinstance(raw_accept, list) or not raw_accept:
+        add(f"{path}.accept", "must be a non-empty array of accepted answers")
+    else:
+        if len(raw_accept) > LIMITS["maxAccept"]:
+            add(f"{path}.accept", f"at most {LIMITS['maxAccept']} accepted answers")
+        for i, a in enumerate(raw_accept[: LIMITS["maxAccept"]]):
+            ap = f"{path}.accept[{i}]"
+            text = _text(a, ap, LIMITS["maxAcceptText"], add, True)
+            if not text:
+                continue
+            if text in accept:
+                add(ap, "duplicate accepted answer")
+                continue
+            if mode == "regex":
+                problem = regex_problem(text)
+                if problem:
+                    add(ap, problem)
+            accept.append(text)
+    out["accept"] = accept
+
+    if mode != DEFAULT_MODE:
+        out["match"] = mode
+    cs = raw.get("caseSensitive")
+    if cs is not None:
+        if not isinstance(cs, bool):
+            add(f"{path}.caseSensitive", "must be true or false")
+        elif cs != CASE_SENSITIVE_DEFAULT[mode]:
+            out["caseSensitive"] = cs
+    lang = raw.get("language")
+    if lang is not None:
+        if lang not in LANGUAGES:
+            add(f"{path}.language", f"must be one of {', '.join(LANGUAGES)}")
+        else:
+            out["language"] = lang
+    return out
 
 
 def validate_question(raw: object, path: str = "question") -> dict[str, Any]:

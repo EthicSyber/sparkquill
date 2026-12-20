@@ -44,6 +44,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 
 **Validation rules change in three places at once:** `schema/deck.schema.json`, `src/sparkquill/schema.py`, and `web/assets/js/core/schema.js`. Then run `scripts/make_fixtures.py`, review the `expected.json` diff, and run both test suites. Issue paths and messages must be identical in Python and JavaScript.
 
+**Typed answers match the same everywhere.** `src/sparkquill/matching.py` and `web/assets/js/core/matching.js` are mirrors. Change both, add cases to `MATCH_CASES` in `scripts/make_fixtures.py`, regenerate, and run both suites (`tests/fixtures/matching.json` is checked by pytest and node). Regex patterns are restricted to syntax both engines read the same way (`regex_problem`).
+
 **Exceptions toolkit.** Raise a specific `SparkQuillError` subclass with a stable `SQ_*` code, and add a `hint` when the user can act on it. Never raise a bare `Exception`/`ValueError` from SparkQuill code (a JS test enforces this on the web side). Wrap foreign errors with `wrap_error` / `wrapError` to keep the cause. The code list is identical in `errors.py` and `errors.js` (tested): **add codes, never rename or reuse.** Document new codes in `docs/ERRORS.md` (tested).
 
 **No runtime dependencies.** Python uses the standard library only (`dependencies = []`); test/build tools go in the `dev` extra. The website loads nothing from other origins and needs no npm packages.

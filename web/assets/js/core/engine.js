@@ -12,6 +12,7 @@
 import { QuizStateError, InvalidArgumentError, ErrorCode, ensure } from './errors.js';
 import { createRng, newSeed, shuffled } from './random.js';
 import { DIFFICULTIES, answerIds } from './schema.js';
+import { isMatch, trim, MAX_INPUT } from './matching.js';
 
 export const SESSION_VERSION = 1;
 
@@ -76,7 +77,7 @@ export class QuizSession {
     const choiceOrder = {};
     for (const qid of order) {
       const q = deck.questions.find((x) => x.id === qid);
-      const ids = q.choices.map((c) => c.id);
+      const ids = (q.choices || []).map((c) => c.id);
       // True/false keeps its natural order; shuffling it only confuses.
       choiceOrder[qid] = shuffleChoices && q.type !== 'true-false' ? shuffled(ids, rng) : ids;
     }
@@ -112,14 +113,17 @@ export class QuizSession {
       if (!ids.has(qid)) fail('the deck has changed');
       const q = deck.questions.find((x) => x.id === qid);
       const co = saved.choiceOrder?.[qid];
-      if (!Array.isArray(co) || co.length !== q.choices.length || !co.every((c) => q.choices.some((x) => x.id === c))) {
+      const qc = q.choices || [];
+      if (!Array.isArray(co) || co.length !== qc.length || !co.every((c) => qc.some((x) => x.id === c))) {
         fail('the deck has changed');
       }
     }
     if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.order.length) fail('position is invalid');
     if (!Array.isArray(saved.responses) || saved.responses.length > saved.order.length) fail('answers are invalid');
     saved.responses.forEach((r, i) => {
-      if (!r || r.questionId !== saved.order[i] || !Array.isArray(r.choiceIds)) fail('answers are out of order');
+      if (!r || r.questionId !== saved.order[i] || !(Array.isArray(r.choiceIds) || typeof r.input === 'string')) {
+        fail('answers are out of order');
+      }
     });
     if (saved.responses.length < saved.index || saved.responses.length > saved.index + 1) fail('answers are out of step');
     return new QuizSession(deck, structuredCloneSafe(saved));
@@ -152,6 +156,14 @@ export class QuizSession {
     const qid = this.state.order[this.state.index];
     const q = this.byId.get(qid);
     const choices = this.state.choiceOrder[qid].map((cid) => q.choices.find((c) => c.id === cid));
+    if (q.type === 'command') {
+      return {
+        number: this.state.index + 1,
+        total: this.total,
+        question: { ...q },
+        response: this.isAnswered ? this.state.responses[this.state.index] : null,
+      };
+    }
     return {
       number: this.state.index + 1,
       total: this.total,
@@ -169,6 +181,7 @@ export class QuizSession {
     if (this.isComplete) throw new QuizStateError('Cannot answer: the quiz is complete.');
     if (this.isAnswered) throw new QuizStateError('This question has already been answered.');
     const { question } = this.current();
+    if (question.type === 'command') return this.answerTyped(question, selection);
     const picked = [...new Set(Array.isArray(selection) ? selection : [selection])];
     const invalid = (why) =>
       new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Pick a choice first.' });
@@ -183,6 +196,19 @@ export class QuizSession {
     const choiceIds = question.choices.map((c) => c.id).filter((id) => picked.includes(id));
     this.state.responses.push({ questionId: question.id, choiceIds, correct });
     return { correct, choiceIds, answer: expected, explanation: question.explanation };
+  }
+
+  /** Typed answers ("command" questions). */
+  answerTyped(question, input) {
+    if (typeof input !== 'string' || !trim(input)) {
+      throw new QuizStateError('Type an answer first.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Type a command or a line of code.' });
+    }
+    if (input.length > MAX_INPUT) {
+      throw new QuizStateError('That answer is too long.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: `Keep it under ${MAX_INPUT} characters.` });
+    }
+    const correct = isMatch(input, question.accept, question.match, question.caseSensitive);
+    this.state.responses.push({ questionId: question.id, input, correct });
+    return { correct, input, choiceIds: [], answer: [], accept: question.accept, explanation: question.explanation };
   }
 
   /** Move to the next question. Returns false when the quiz just finished. */
@@ -212,8 +238,9 @@ export class QuizSession {
       if (!r.correct) {
         missed.push({
           question: q,
-          chosen: q.choices.filter((c) => r.choiceIds.includes(c.id)),
-          correct: q.choices.filter((c) => answerIds(q).includes(c.id)),
+          chosen: (q.choices || []).filter((c) => (r.choiceIds || []).includes(c.id)),
+          correct: (q.choices || []).filter((c) => answerIds(q).includes(c.id)),
+          input: r.input ?? null,
         });
       }
     }

@@ -7,6 +7,34 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [1.2.0] - 2026-12-20
+
+Typed answers: type a command or a line of code and SparkQuill checks it. Plus seven new decks for cybersecurity certs and coding.
+
+### Added
+
+- **Typed-answer questions** (`"type": "command"`). The player types at a terminal-style prompt (`R1#`, `$`, `PS>`, `>>>`) instead of picking a choice. A question lists its `accept`ed answers and picks a `match` mode:
+  - `command`: extra spaces and case are forgiven
+  - `abbrev`: Cisco-style abbreviations (`sh ip int br`, `copy run start`)
+  - `code`: spaces around symbols are forgiven, strings and case are kept (`print( 'hi' )` matches `print('hi')`)
+  - `exact` and `regex` for everything else
+  Optional `caseSensitive`, `shell` and `language` (Cisco IOS, Bash, PowerShell, Python, C#, JavaScript, HTML, CSS, SQL, text). Documented in `docs/SCHEMA.md`.
+- `sparkquill.matching` and `matching.js`: one set of matching rules in both languages, kept identical by 33 shared cases in `tests/fixtures/matching.json`. Regex patterns that Python and JavaScript would read differently are refused.
+- Web player: a terminal input for typed questions, with the accepted answers and your input shown after you run it, and typed answers in the results review.
+- Builder: a **Typed answer (command line)** question type with shell, language, matching and case settings, accepted answers one per line, and a box to test an answer before you save.
+- Terminal quiz (`sparkquill play`): typed questions show their shell prompt; `:q` or Ctrl-D quits them (since `q` can be an answer).
+- CSV: `shell`, `accept` (one answer per line in the cell), `match`, `case_sensitive` and `language` columns.
+- **Cybersecurity certification decks**: CompTIA PenTest+ (PT0-003, 37 questions), CompTIA SecAI+ (CY0-001, 30), OffSec OSCP+ (PEN-200, 36) and EC-Council CPENT v2 (33). Original questions mapped to each exam's public objectives, each with an explanation. Not affiliated with the exam vendors.
+- **Coding decks**: Python Fundamentals (32), C# Fundamentals (27) and Web Development Fundamentals (31), with code exhibits and secure-coding questions.
+- 22 typed-answer questions across six of the new decks (Nmap, dig, smbclient, find, ssh -L, hashcat modes, binwalk, venv, f-strings, LINQ, `querySelector`, flexbox and more).
+
+### Changed
+
+- The library lists the cybersecurity decks after the CCNA decks, then the coding decks.
+- The README now uses the site's neon look: a banner, matching badges and a terminal preview.
+- `choices` and `answer` are required for every type except `command`. Existing decks are unaffected.
+- CSV import only requires the `prompt` column; each row is still validated as a whole question.
+
 ## [1.1.0] - 2026-12-20
 
 SparkQuill becomes a Python project with a strict website build, laid out like the other EthicSyber projects.
@@ -75,6 +103,7 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/EthicSyber/sparkquill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/EthicSyber/sparkquill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/EthicSyber/sparkquill/releases/tag/v1.0.0

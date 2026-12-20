@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { validateDeck, LIMITS, DECK_KEYS, QUESTION_KEYS, CHOICE_KEYS, QUESTION_TYPES, DIFFICULTIES } from '../../web/assets/js/core/schema.js';
+import { validateDeck, LIMITS, DECK_KEYS, QUESTION_KEYS, CHOICE_KEYS, QUESTION_TYPES, DIFFICULTIES, LANGUAGES } from '../../web/assets/js/core/schema.js';
+import { isMatch, MATCH_MODES } from '../../web/assets/js/core/matching.js';
 import { parseDeckText } from '../../web/assets/js/core/decks.js';
 import { DeckValidationError, ErrorCode } from '../../web/assets/js/core/errors.js';
 
@@ -68,4 +69,18 @@ test('limits, fields and enums match schema/deck.schema.json', async () => {
   assert.equal(q.choices.minItems, LIMITS.minChoices);
   assert.equal(q.choices.maxItems, LIMITS.maxChoices);
   assert.equal(schema.$defs.choice.properties.text.maxLength, LIMITS.maxChoiceText);
+  assert.equal(q.shell.maxLength, LIMITS.maxShell);
+  assert.equal(q.accept.maxItems, LIMITS.maxAccept);
+  assert.equal(q.accept.items.maxLength, LIMITS.maxAcceptText);
+  assert.deepEqual(q.match.enum, [...MATCH_MODES]);
+  assert.deepEqual(q.language.enum, [...LANGUAGES]);
+});
+
+test('typed answers are judged exactly as the Python matcher judges them', async () => {
+  const cases = await read('matching.json');
+  assert.ok(cases.length >= 30);
+  assert.deepEqual(new Set(cases.map((c) => c.mode)), new Set(MATCH_MODES));
+  for (const c of cases) {
+    assert.equal(isMatch(c.input, c.accept, c.mode, c.caseSensitive), c.expected, JSON.stringify(c));
+  }
 });

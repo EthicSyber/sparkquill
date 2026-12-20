@@ -1,0 +1,837 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "python",
+  "title": "Python Fundamentals",
+  "description": "Python 3 from basics to secure coding: operators, slicing, data structures, functions, classes, errors, the standard library and common security mistakes. Many questions show code and ask what it prints.",
+  "tags": [
+    "programming",
+    "python",
+    "coding"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "<class 'str'>"
+        },
+        {
+          "id": "B",
+          "text": "TypeError"
+        },
+        {
+          "id": "C",
+          "text": "<class 'int'>"
+        },
+        {
+          "id": "D",
+          "text": "<class 'float'>"
+        }
+      ],
+      "answer": "D",
+      "code": "print(type(7 / 7))",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "The / operator always returns a float in Python 3, even when the result is whole. Use // for floor division."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-4"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "3.5"
+        }
+      ],
+      "answer": "B",
+      "code": "print(7 // 2)",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "// is floor division: it rounds down toward negative infinity. 7 // 2 is 3. (Note -7 // 2 is -4.)"
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[0, 1, 2, 3, 4, 5]"
+        },
+        {
+          "id": "B",
+          "text": "[2, 4]"
+        },
+        {
+          "id": "C",
+          "text": "[0, 2, 4]"
+        },
+        {
+          "id": "D",
+          "text": "[0, 2, 4, 6]"
+        }
+      ],
+      "answer": "C",
+      "code": "print(list(range(0, 6, 2)))",
+      "category": "Basics",
+      "difficulty": "intermediate",
+      "explanation": "range(0, 6, 2) starts at 0, steps by 2 and stops before 6."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "'nohtyp'"
+        },
+        {
+          "id": "B",
+          "text": "'n'"
+        },
+        {
+          "id": "C",
+          "text": "IndexError"
+        },
+        {
+          "id": "D",
+          "text": "'python'"
+        }
+      ],
+      "answer": "A",
+      "code": "s = 'python'\nprint(repr(s[::-1]))",
+      "category": "Basics",
+      "difficulty": "intermediate",
+      "explanation": "A slice with step -1 walks the string backwards, so s[::-1] reverses it."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which f-string prints 'Total: 3.14' from total = 3.14159?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "f'Total: {total:.2f}'"
+        },
+        {
+          "id": "B",
+          "text": "f'Total: %.2f' % total"
+        },
+        {
+          "id": "C",
+          "text": "f'Total: {total:2}'"
+        },
+        {
+          "id": "D",
+          "text": "'Total: {total:.2f}'"
+        }
+      ],
+      "answer": "A",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": ".2f formats a float with two decimals. Without the f prefix the braces are printed literally."
+    },
+    {
+      "id": "q6",
+      "type": "true-false",
+      "prompt": "In Python, 'is' checks whether two names point to the same object, while '==' checks whether their values are equal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Use == for value comparison. Use 'is' for identity, mainly 'x is None'."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "Which of these is immutable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "list"
+        },
+        {
+          "id": "B",
+          "text": "tuple"
+        },
+        {
+          "id": "C",
+          "text": "dict"
+        },
+        {
+          "id": "D",
+          "text": "set"
+        }
+      ],
+      "answer": "B",
+      "category": "Data Structures",
+      "difficulty": "entry",
+      "explanation": "Tuples cannot be changed after creation, so they can be dictionary keys. Lists, dicts and sets are mutable."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "<generator object>"
+        },
+        {
+          "id": "B",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "id": "C",
+          "text": "[1, 4, 9]"
+        },
+        {
+          "id": "D",
+          "text": "[2, 4, 6]"
+        }
+      ],
+      "answer": "C",
+      "code": "print([n * n for n in [1, 2, 3]])",
+      "category": "Data Structures",
+      "difficulty": "intermediate",
+      "explanation": "A list comprehension builds a new list by applying the expression to each item."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "KeyError"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "'missing'"
+        }
+      ],
+      "answer": "C",
+      "code": "d = {'a': 1, 'b': 2}\nprint(d.get('c', 0))",
+      "category": "Data Structures",
+      "difficulty": "intermediate",
+      "explanation": "dict.get returns the default (here 0) when the key is missing, instead of raising KeyError like d['c'] would."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1, 2, 3)"
+        },
+        {
+          "id": "B",
+          "text": "{1: 1, 2: 2, 3: 3}"
+        },
+        {
+          "id": "C",
+          "text": "[1, 2, 2, 3, 3, 3]"
+        },
+        {
+          "id": "D",
+          "text": "{1, 2, 3}"
+        }
+      ],
+      "answer": "D",
+      "code": "print(set([1, 2, 2, 3, 3, 3]))",
+      "category": "Data Structures",
+      "difficulty": "intermediate",
+      "explanation": "A set keeps only unique values."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TypeError"
+        },
+        {
+          "id": "B",
+          "text": "[1, 2, 3] [1, 2]"
+        },
+        {
+          "id": "C",
+          "text": "[1, 2, 3] [1, 2, 3]"
+        },
+        {
+          "id": "D",
+          "text": "[1, 2] [1, 2, 3]"
+        }
+      ],
+      "answer": "C",
+      "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a, b)",
+      "category": "Data Structures",
+      "difficulty": "advanced",
+      "explanation": "b = a copies the reference, not the list. Both names point to the same list. Use a.copy() or list(a) for a shallow copy."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[1] [2]"
+        },
+        {
+          "id": "B",
+          "text": "[1] [1, 2]"
+        },
+        {
+          "id": "C",
+          "text": "[1, 2] [1, 2]"
+        },
+        {
+          "id": "D",
+          "text": "[] []"
+        }
+      ],
+      "answer": "C",
+      "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1), add(2))",
+      "category": "Functions",
+      "difficulty": "advanced",
+      "explanation": "Default values are evaluated once, when the function is defined, so both calls append to and return the same list. print shows it after both calls have run. Use None as the default and create the list inside."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "Inside a function, what are *args and **kwargs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pointers to the arguments"
+        },
+        {
+          "id": "B",
+          "text": "A list of all arguments and a list of their names"
+        },
+        {
+          "id": "C",
+          "text": "A tuple of extra positional arguments and a dict of extra keyword arguments"
+        },
+        {
+          "id": "D",
+          "text": "Required arguments that must be passed by name"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "*args collects extra positional arguments into a tuple and **kwargs collects extra keyword arguments into a dict."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "['fig', 'kiwi', 'banana']"
+        },
+        {
+          "id": "B",
+          "text": "['banana', 'fig', 'kiwi']"
+        },
+        {
+          "id": "C",
+          "text": "['kiwi', 'fig', 'banana']"
+        },
+        {
+          "id": "D",
+          "text": "['banana', 'kiwi', 'fig']"
+        }
+      ],
+      "answer": "C",
+      "code": "fruit = ['banana', 'kiwi', 'fig']\nprint(sorted(fruit, key=lambda w: w[-1], reverse=True))",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "The key is each word's last letter: 'banana' ends in a, 'fig' in g and 'kiwi' in i. Sorted ascending that is a, g, i, and reverse=True gives i, g, a."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "What is a generator function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A class constructor"
+        },
+        {
+          "id": "B",
+          "text": "A function that writes other functions to disk"
+        },
+        {
+          "id": "C",
+          "text": "A function that always returns a list"
+        },
+        {
+          "id": "D",
+          "text": "A function that uses yield to produce values one at a time, lazily"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Generators keep their state between yields and use little memory, which suits large or endless sequences."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does a decorator do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Changes the function's return type to string"
+        },
+        {
+          "id": "B",
+          "text": "Makes a function run in a separate process"
+        },
+        {
+          "id": "C",
+          "text": "Wraps a function to add behaviour, such as logging or caching, without changing its code"
+        },
+        {
+          "id": "D",
+          "text": "Adds comments to a function"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "advanced",
+      "explanation": "@decorator above def f is the same as f = decorator(f). Examples include functools.lru_cache and @property."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "What is self in a Python method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The instance the method was called on"
+        },
+        {
+          "id": "B",
+          "text": "The parent class"
+        },
+        {
+          "id": "C",
+          "text": "The class itself"
+        },
+        {
+          "id": "D",
+          "text": "A reserved keyword like this in Java"
+        }
+      ],
+      "answer": "A",
+      "category": "Classes & OOP",
+      "difficulty": "entry",
+      "explanation": "self is just the conventional name of the first parameter, which receives the instance."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Which method controls how an object is shown by print()?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "__str__"
+        },
+        {
+          "id": "B",
+          "text": "__call__"
+        },
+        {
+          "id": "C",
+          "text": "__len__"
+        },
+        {
+          "id": "D",
+          "text": "__init__"
+        }
+      ],
+      "answer": "A",
+      "category": "Classes & OOP",
+      "difficulty": "intermediate",
+      "explanation": "print uses __str__, falling back to __repr__. __repr__ should give an unambiguous, developer-facing view."
+    },
+    {
+      "id": "q19",
+      "type": "multi-select",
+      "prompt": "What does @dataclass add to a class automatically? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "__init__ built from the annotated fields"
+        },
+        {
+          "id": "B",
+          "text": "A database table"
+        },
+        {
+          "id": "C",
+          "text": "__eq__"
+        },
+        {
+          "id": "D",
+          "text": "__repr__"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Classes & OOP",
+      "difficulty": "intermediate",
+      "explanation": "dataclasses generate the boilerplate methods. frozen=True also makes instances immutable."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "Which block runs whether or not an exception was raised?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "raise"
+        },
+        {
+          "id": "B",
+          "text": "finally"
+        },
+        {
+          "id": "C",
+          "text": "else"
+        },
+        {
+          "id": "D",
+          "text": "except"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors & Files",
+      "difficulty": "intermediate",
+      "explanation": "finally always runs, which suits cleanup. else runs only if no exception happened in try."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "Why is 'with open(path) as f:' preferred over calling open() and close() yourself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reads the file faster"
+        },
+        {
+          "id": "B",
+          "text": "It locks the file for other programs"
+        },
+        {
+          "id": "C",
+          "text": "It opens the file in binary mode"
+        },
+        {
+          "id": "D",
+          "text": "The file is closed automatically, even if an exception happens"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors & Files",
+      "difficulty": "intermediate",
+      "explanation": "with uses a context manager whose __exit__ always runs, so resources are released reliably."
+    },
+    {
+      "id": "q22",
+      "type": "true-false",
+      "prompt": "A bare 'except:' also catches KeyboardInterrupt and SystemExit.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors & Files",
+      "difficulty": "intermediate",
+      "explanation": "Bare except catches BaseException subclasses too. Catch specific exceptions, or at least Exception."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "Which command creates a virtual environment in a folder named .venv?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "python3 -m venv .venv"
+        },
+        {
+          "id": "B",
+          "text": "virtualenv --global .venv"
+        },
+        {
+          "id": "C",
+          "text": "python3 --venv .venv"
+        },
+        {
+          "id": "D",
+          "text": "pip install venv .venv"
+        }
+      ],
+      "answer": "A",
+      "category": "Standard Library & Tooling",
+      "difficulty": "entry",
+      "explanation": "The venv module ships with Python. Activate it with 'source .venv/bin/activate' (macOS/Linux) or '.venv\\Scripts\\activate' (Windows)."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "Which standard library module would you use to read a JSON file into Python objects?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "pickle"
+        },
+        {
+          "id": "B",
+          "text": "json"
+        },
+        {
+          "id": "C",
+          "text": "csv"
+        },
+        {
+          "id": "D",
+          "text": "marshal"
+        }
+      ],
+      "answer": "B",
+      "category": "Standard Library & Tooling",
+      "difficulty": "intermediate",
+      "explanation": "json.load reads JSON from a file and json.loads from a string."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What does 'if __name__ == \"__main__\":' do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Marks the main class"
+        },
+        {
+          "id": "B",
+          "text": "Makes the module private"
+        },
+        {
+          "id": "C",
+          "text": "Runs the block first, before imports"
+        },
+        {
+          "id": "D",
+          "text": "Runs the block only when the file is executed directly, not when it is imported"
+        }
+      ],
+      "answer": "D",
+      "category": "Standard Library & Tooling",
+      "difficulty": "intermediate",
+      "explanation": "When imported, __name__ is the module name. This guard keeps scripts importable without side effects."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "Why is this code dangerous, and what is the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It leaks memory; call cur.close()"
+        },
+        {
+          "id": "B",
+          "text": "Nothing is wrong with it"
+        },
+        {
+          "id": "C",
+          "text": "It is too slow; add an index"
+        },
+        {
+          "id": "D",
+          "text": "It allows SQL injection; use a parameterized query such as cur.execute('SELECT * FROM users WHERE name = ?', (name,))"
+        }
+      ],
+      "answer": "D",
+      "code": "cur.execute(f\"SELECT * FROM users WHERE name = '{name}'\")",
+      "category": "Secure Coding",
+      "difficulty": "advanced",
+      "explanation": "Building SQL with string formatting lets input change the query. Parameters keep data and code separate."
+    },
+    {
+      "id": "q27",
+      "type": "multi-select",
+      "prompt": "Which calls can run code from untrusted input and should be avoided? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "subprocess.run(cmd, shell=True) with user text in cmd"
+        },
+        {
+          "id": "B",
+          "text": "pickle.loads(untrusted_bytes)"
+        },
+        {
+          "id": "C",
+          "text": "eval(user_input)"
+        },
+        {
+          "id": "D",
+          "text": "json.loads(untrusted_text)"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "category": "Secure Coding",
+      "difficulty": "advanced",
+      "explanation": "eval runs code, pickle can run code while loading, and shell=True lets input add shell commands. json.loads only builds data."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "Which module should generate a password reset token?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "random"
+        },
+        {
+          "id": "B",
+          "text": "time"
+        },
+        {
+          "id": "C",
+          "text": "secrets"
+        },
+        {
+          "id": "D",
+          "text": "hashlib.md5 of the username"
+        }
+      ],
+      "answer": "C",
+      "category": "Secure Coding",
+      "difficulty": "intermediate",
+      "explanation": "secrets uses a cryptographically secure source, for example secrets.token_urlsafe(32). random is predictable."
+    },
+    {
+      "id": "q29",
+      "type": "command",
+      "prompt": "Type one line that prints the string s reversed.",
+      "shell": ">>>",
+      "accept": [
+        "print(s[::-1])",
+        "print(''.join(reversed(s)))",
+        "print(\"\".join(reversed(s)))"
+      ],
+      "match": "code",
+      "language": "python",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "A slice with step -1 walks backwards."
+    },
+    {
+      "id": "q30",
+      "type": "command",
+      "prompt": "Type a list comprehension that builds the squares of 1 to 5 (as a list) and assigns it to squares.",
+      "shell": ">>>",
+      "accept": [
+        "squares = [n * n for n in range(1, 6)]",
+        "squares = [n ** 2 for n in range(1, 6)]",
+        "squares = [x * x for x in range(1, 6)]",
+        "squares = [x ** 2 for x in range(1, 6)]",
+        "squares = [i * i for i in range(1, 6)]",
+        "squares = [i ** 2 for i in range(1, 6)]"
+      ],
+      "match": "code",
+      "language": "python",
+      "category": "Data Structures",
+      "difficulty": "intermediate",
+      "explanation": "range(1, 6) stops before 6. Any variable name works; these are the common ones."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Type the shell command that creates a virtual environment in a folder named .venv.",
+      "shell": "$",
+      "accept": [
+        "python3 -m venv .venv",
+        "python -m venv .venv",
+        "py -m venv .venv"
+      ],
+      "language": "bash",
+      "category": "Standard Library & Tooling",
+      "difficulty": "entry",
+      "explanation": "venv ships with Python."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "Type one line that sets token to a URL-safe random token from the secrets module (32 bytes).",
+      "shell": ">>>",
+      "accept": [
+        "token = secrets.token_urlsafe(32)"
+      ],
+      "match": "code",
+      "language": "python",
+      "category": "Secure Coding",
+      "difficulty": "intermediate",
+      "explanation": "secrets uses a cryptographically secure random source."
+    }
+  ]
+}

@@ -6,7 +6,7 @@ website build, and a terminal quiz. Standard library only.
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 from .errors import (BuildError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
                      InvalidArgumentError, LegacyFormatError, QuestionValidationError, QuizStateError,

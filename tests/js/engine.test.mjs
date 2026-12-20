@@ -122,3 +122,25 @@ test('shuffled is a non-mutating permutation', () => {
   assert.deepEqual(src, [1, 2, 3, 4, 5, 6, 7, 8]);
   assert.deepEqual([...out].sort(), src);
 });
+
+test('command questions take typed answers, survive a restore and show the input in results', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const raw = JSON.parse(await readFile(new URL('../fixtures/valid/commands.json', import.meta.url), 'utf8'));
+  const cmd = validateDeck(raw);
+  const s = QuizSession.create(cmd, { shuffleQuestions: false });
+  const { question } = s.current();
+  assert.equal(question.type, 'command');
+  assert.throws(() => s.answer('   '), (e) => e instanceof QuizStateError && e.code === ErrorCode.QUIZ_ANSWER_INVALID);
+  assert.throws(() => s.answer('x'.repeat(1001)), (e) => e instanceof QuizStateError);
+  const out = s.answer('sh ip ro');
+  assert.equal(out.correct, true);
+  assert.deepEqual(out.accept, question.accept);
+  const again = QuizSession.restore(cmd, JSON.parse(JSON.stringify(s.toJSON())));
+  again.next();
+  assert.equal(again.answer('nope').correct, false);
+  again.next();
+  while (!again.isComplete) { again.answer(again.current().question.accept[0]); again.next(); }
+  const r = again.results();
+  assert.equal(r.missed.length, 2);
+  assert.equal(r.missed[0].input, 'nope');
+});
