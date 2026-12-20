@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ethicsyber.github.io/sparkquill/schema/lab.schema.json",
+  "title": "SparkQuill Terminal Lab",
+  "description": "The one accepted format for SparkQuill Terminal Labs (sparkquill.lab/1): a simulated shell with a briefing, objectives and canned output. Shared by the Python package and the web app; tests keep all three in step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "platform",
+    "shell",
+    "briefing",
+    "objectives"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint; ignored by SparkQuill."
+    },
+    "schema": {
+      "const": "sparkquill.lab/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      }
+    },
+    "platform": {
+      "enum": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "shell": {
+      "enum": [
+        "bash",
+        "zsh",
+        "cmd",
+        "powershell"
+      ],
+      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell"
+    },
+    "difficulty": {
+      "enum": [
+        "entry",
+        "intermediate",
+        "advanced",
+        "expert"
+      ]
+    },
+    "host": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$",
+      "description": "Shown in the prompt (default sparkbox)"
+    },
+    "user": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$",
+      "description": "Shown in the prompt (default analyst); root gets a # prompt"
+    },
+    "cwd": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Starting folder (default: the user's home folder)"
+    },
+    "timeLimit": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 3600,
+      "description": "Optional countdown for the whole lab, in seconds"
+    },
+    "briefing": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "The lesson and scenario shown before the terminal opens"
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/objective"
+      }
+    },
+    "commands": {
+      "type": "array",
+      "maxItems": 120,
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "description": "Extra commands the shell knows, for exploring"
+    }
+  },
+  "$defs": {
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "task",
+        "accept"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,40}$"
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "accept": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "description": "Commands that count, compared like typed-answer questions"
+        },
+        "match": {
+          "enum": [
+            "command",
+            "abbrev",
+            "code",
+            "exact",
+            "regex"
+          ],
+          "description": "How typed lines are compared (default command)"
+        },
+        "caseSensitive": {
+          "type": "boolean",
+          "description": "Overrides the match mode's default"
+        },
+        "in": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Only applies while the prompt is in this folder"
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Text the simulated shell prints. Shown as plain text, never run."
+        },
+        "cwd": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Move the prompt to this folder (for cd)"
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Shown when the objective is completed"
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accept"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "output"
+          ]
+        },
+        {
+          "required": [
+            "cwd"
+          ]
+        }
+      ],
+      "properties": {
+        "accept": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "description": "Commands that count, compared like typed-answer questions"
+        },
+        "match": {
+          "enum": [
+            "command",
+            "abbrev",
+            "code",
+            "exact",
+            "regex"
+          ],
+          "description": "How typed lines are compared (default command)"
+        },
+        "caseSensitive": {
+          "type": "boolean",
+          "description": "Overrides the match mode's default"
+        },
+        "in": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Only applies while the prompt is in this folder"
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Text the simulated shell prints. Shown as plain text, never run."
+        },
+        "cwd": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Move the prompt to this folder (for cd)"
+        }
+      }
+    }
+  },
+  "x-sparkquill": {
+    "version": "sparkquill.lab/1",
+    "rulesBeyondJsonSchema": [
+      "Objective ids are unique within a lab.",
+      "Accepted commands are unique within an objective or command; regex patterns follow the same rules as deck questions.",
+      "The shell must suit the platform.",
+      "A typed line completes the first objective it matches; otherwise the first matching command answers; otherwise a built-in (help, hint, tasks, history, clear, exit); otherwise a known command says there is no output for it, and anything else gets the shell's own not-found error.",
+      "The lab file is named <id>.json.",
+      "Strings are trimmed (outputs keep their leading spaces) and blank required strings are rejected."
+    ]
+  }
+}

@@ -5,13 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-20
+
+Terminal Lab: practise the command line in a simulated shell, and learn before you answer.
+
 ### Added
 
+- **Terminal Lab** (`terminal.html` and `sparkquill lab`). A lab is a simulated bash, zsh, CMD or PowerShell session: read a short briefing, then complete objectives by typing real commands. Outputs are written in the lab file, so nothing runs on your machine. Hints, command history (Up/Down), a lab timer with a one-minute warning, pause and resume, best times, and a report that shows the answer to anything you missed.
+- Seven labs in the new `labs/` folder: three untimed basics labs (Bash, CMD, PowerShell) and four timed triage labs (Linux incident triage, macOS persistence hunt, Windows CMD triage, Windows PowerShell triage).
+- A new lab format, `sparkquill.lab/1` (`schema/lab.schema.json`), validated the same way in Python and JavaScript, with shared fixtures. `sparkquill labs` lists labs; `validate`, `check` and `build` cover them; the site gets `labs/index.json`.
+- **Lessons before questions**: an optional `lesson` on any question, shown as a briefing before it. Turn it off with "Lesson before each question" or `sparkquill play --no-lessons`.
+- **Timed challenges**: an optional `timeLimit` (5–900 seconds) on any question. With "Timed challenge" on (or in `sparkquill play`, unless `--no-timer`), a countdown runs and a late answer counts as wrong and is marked "time ran out". The builder and CSV (`lesson`, `time_limit` columns) support both fields.
+- Four decks (44 questions) with lessons and timers: System recon on Linux, macOS and Windows (finding processes, connections, logins, persistence and logs from the command line), and Shells and their use cases (bash, zsh, CMD, PowerShell).
+- Error codes `SQ_LAB_NOT_FOUND`, `SQ_LAB_INVALID` and `SQ_LAB_STATE` (`LabValidationError`, `LabStateError`).
+- A "Terminal Lab" link on every page and a lab section on the home page.
 - **Python reference** (`docs/PYTHON.md`): every command and option, the whole library API, which errors each function raises, and recipes. A test runs every example in it and fails if a public name or command is left out.
 
 ### Changed
 
+- 20 decks and 578 questions in total.
 - Every `sparkquill` command option now has help text, and `sparkquill --help` links to the reference.
+- ROADMAP: v1.3 Terminal Lab shipped; v1.4 (lab builder, virtual file system, tab completion, speed runs) added; later milestones renumbered.
 
 ## [1.2.1] - 2026-12-20
 
@@ -124,7 +138,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/EthicSyber/sparkquill/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/EthicSyber/sparkquill/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/EthicSyber/sparkquill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/EthicSyber/sparkquill/compare/v1.0.0...v1.1.0

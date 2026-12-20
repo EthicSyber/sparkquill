@@ -36,6 +36,9 @@ class Question:
     match: str = "command"
     case_sensitive: bool | None = None  # None = the match mode's default
     language: str = ""
+    # any question type
+    lesson: str = ""  # briefing shown before the question
+    time_limit: int | None = None  # seconds; None = untimed
 
     @property
     def is_command(self) -> bool:
@@ -64,7 +67,10 @@ class Question:
         return chosen == set(self.answer)
 
     def to_dict(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"id": self.id, "type": self.type, "prompt": self.prompt}
+        out: dict[str, Any] = {"id": self.id, "type": self.type}
+        if self.lesson:
+            out["lesson"] = self.lesson
+        out["prompt"] = self.prompt
         if self.is_command:
             if self.shell:
                 out["shell"] = self.shell
@@ -78,16 +84,21 @@ class Question:
         else:
             out["choices"] = [{"id": c.id, "text": c.text} for c in self.choices]
             out["answer"] = list(self.answer) if self.is_multi else self.answer[0]
-        for key in ("code", "category", "difficulty", "explanation"):
+        for key in ("code", "category", "difficulty"):
             if getattr(self, key):
                 out[key] = getattr(self, key)
+        if self.time_limit:
+            out["timeLimit"] = self.time_limit
+        if self.explanation:
+            out["explanation"] = self.explanation
         return out
 
     @classmethod
     def _from_valid(cls, q: dict[str, Any]) -> "Question":
         common = dict(id=q["id"], type=q["type"], prompt=q["prompt"], code=q.get("code", ""),
                       category=q.get("category", ""), difficulty=q.get("difficulty", ""),
-                      explanation=q.get("explanation", ""))
+                      explanation=q.get("explanation", ""), lesson=q.get("lesson", ""),
+                      time_limit=q.get("timeLimit"))
         if q["type"] == "command":
             return cls(**common, shell=q.get("shell", ""), accept=tuple(q["accept"]),
                        match=q.get("match", "command"), case_sensitive=q.get("caseSensitive"),
@@ -136,6 +147,8 @@ class Deck:
             "categories": dict(Counter(q.category or "General" for q in self.questions).most_common()),
             "with_exhibit": sum(1 for q in self.questions if q.code),
             "with_explanation": sum(1 for q in self.questions if q.explanation),
+            "with_lesson": sum(1 for q in self.questions if q.lesson),
+            "timed": sum(1 for q in self.questions if q.time_limit),
         }
 
     def to_dict(self) -> dict[str, Any]:

@@ -1,0 +1,256 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sysrecon-linux",
+  "title": "System Recon: Linux",
+  "description": "Lesson first, then the clock: find out what is happening on a Linux box from the command line. Load, users, processes, sockets, services, persistence and logs.",
+  "tags": [
+    "linux",
+    "bash",
+    "command-line",
+    "incident-response",
+    "timed"
+  ],
+  "questions": [
+    {
+      "id": "uptime",
+      "type": "command",
+      "lesson": "`uptime` prints the time, how long the system has run, how many users are logged in, and the load average over 1, 5 and 15 minutes. A load higher than the number of CPU cores means work is waiting.",
+      "prompt": "MISSION 01 · The pager says web01 is slow. Type the one-word command that shows how long it has been up and its load averages.",
+      "shell": "$",
+      "accept": [
+        "uptime"
+      ],
+      "language": "bash",
+      "category": "Load and uptime",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "uptime is the cheapest first check. cat /proc/loadavg shows the same load numbers."
+    },
+    {
+      "id": "who",
+      "type": "command",
+      "lesson": "`w` lists logged-in users and what each is running right now. `who` lists just the sessions. `last` reads the login history from /var/log/wtmp, and `lastb` (as root) shows failed logins.",
+      "prompt": "MISSION 02 · Show who is logged in AND what command each user is running.",
+      "shell": "$",
+      "accept": [
+        "w"
+      ],
+      "language": "bash",
+      "category": "Users and logins",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "w = who + what. Look at the FROM column for unexpected addresses."
+    },
+    {
+      "id": "last",
+      "type": "command",
+      "lesson": "`last` shows past logins, newest first. `last -n 10` (or `last -10`) limits it. `last reboot` shows boot times.",
+      "prompt": "MISSION 03 · Show only the 10 most recent logins.",
+      "shell": "$",
+      "accept": [
+        "last -n 10",
+        "last -10",
+        "last -n10"
+      ],
+      "language": "bash",
+      "category": "Users and logins",
+      "difficulty": "entry",
+      "timeLimit": 25,
+      "explanation": "last -n 10 reads /var/log/wtmp. Logins from odd hours or odd IPs are leads."
+    },
+    {
+      "id": "pscpu",
+      "type": "command",
+      "lesson": "`ps aux` lists every process (a: all users, u: user-oriented columns, x: include ones without a terminal). GNU ps can sort: `--sort=-%mem` puts the biggest memory users first. Pipe to `head` to keep the top lines.",
+      "prompt": "MISSION 04 · Same idea, but find the CPU hogs: list all processes sorted by CPU, highest first, and keep the top lines with head.",
+      "shell": "$",
+      "accept": [
+        "ps aux --sort=-%cpu | head",
+        "ps aux --sort -%cpu | head",
+        "ps aux --sort=-pcpu | head",
+        "ps aux --sort=-%cpu | head -n 10",
+        "ps aux --sort=-%cpu | head -10",
+        "ps aux --sort=-%cpu | head -5",
+        "ps -eo pid,user,%cpu,cmd --sort=-%cpu | head"
+      ],
+      "language": "bash",
+      "category": "Processes",
+      "difficulty": "intermediate",
+      "timeLimit": 45,
+      "explanation": "The lesson sorted by -%mem; the question needed -%cpu. top -b -n 1 | head also works for one snapshot."
+    },
+    {
+      "id": "kworker",
+      "type": "multiple-choice",
+      "lesson": "Kernel threads show in ps with square brackets, like [kworker/0:1]. Attackers name malware after them so it blends in, but a real kernel thread has no path on disk.",
+      "prompt": "Which of these process names deserves a closer look on a Linux server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[kworker/0:1-events]"
+        },
+        {
+          "id": "B",
+          "text": "/tmp/.cache/kworkerd"
+        },
+        {
+          "id": "C",
+          "text": "/usr/sbin/sshd -D"
+        },
+        {
+          "id": "D",
+          "text": "[migration/0]"
+        }
+      ],
+      "answer": "B",
+      "category": "Processes",
+      "difficulty": "intermediate",
+      "timeLimit": 20,
+      "explanation": "A binary in a hidden folder under /tmp with a kernel-like name is a classic disguise. Bracketed names are real kernel threads."
+    },
+    {
+      "id": "ss",
+      "type": "command",
+      "lesson": "`ss` shows sockets. Flags combine: -t TCP, -u UDP, -l listening only, -p show the owning process, -n numbers instead of names. `ss -tan` shows every TCP connection with numbers.",
+      "prompt": "MISSION 05 · Show every LISTENING TCP and UDP socket with the process that owns it, using numeric ports.",
+      "shell": "$",
+      "accept": [
+        "(sudo +)?ss +-(?=[a-z]*l)(?=[a-z]*p)[tulpna]{2,6}",
+        "(sudo +)?netstat +-(?=[a-z]*l)(?=[a-z]*p)[tulpna]{2,6}"
+      ],
+      "match": "regex",
+      "language": "bash",
+      "category": "Network",
+      "difficulty": "intermediate",
+      "timeLimit": 40,
+      "explanation": "ss -tulpn is the usual spelling; any order of the flags works. netstat -tulpn is the older tool with the same flags."
+    },
+    {
+      "id": "lsof",
+      "type": "command",
+      "lesson": "`lsof` lists open files, and sockets are files. `lsof -i` shows network files; `lsof -i :443` narrows it to one port; `lsof -i tcp:22` to one protocol and port.",
+      "prompt": "MISSION 06 · Something is on port 4444. Show which process has it open with lsof.",
+      "shell": "$",
+      "accept": [
+        "lsof -i :4444",
+        "sudo lsof -i :4444",
+        "lsof -i tcp:4444",
+        "sudo lsof -i tcp:4444",
+        "lsof -nP -i :4444",
+        "sudo lsof -nP -i :4444"
+      ],
+      "language": "bash",
+      "category": "Network",
+      "difficulty": "intermediate",
+      "timeLimit": 30,
+      "explanation": "lsof -i :4444 prints COMMAND, PID and USER for the socket. Add sudo to see other users' processes."
+    },
+    {
+      "id": "services",
+      "type": "command",
+      "lesson": "systemd manages services. `systemctl status NAME` shows one; `systemctl list-units --type=service` lists them; add `--state=running` to keep only running ones.",
+      "prompt": "MISSION 07 · List only the RUNNING services.",
+      "shell": "$",
+      "accept": [
+        "systemctl list-units --type=service --state=running",
+        "systemctl --type=service --state=running",
+        "systemctl list-units --state=running --type=service",
+        "systemctl list-units -t service --state=running"
+      ],
+      "language": "bash",
+      "category": "Services and persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 45,
+      "explanation": "Compare the list with what the server should run. An unknown service is a persistence suspect."
+    },
+    {
+      "id": "cron",
+      "type": "command",
+      "lesson": "Cron runs jobs on a schedule. `crontab -l` lists your own jobs; `crontab -l -u NAME` lists another user's (as root). System-wide jobs live in /etc/crontab and /etc/cron.d/.",
+      "prompt": "MISSION 08 · List the scheduled jobs of the user www-data (assume you are root).",
+      "shell": "$",
+      "accept": [
+        "crontab -l -u www-data",
+        "crontab -u www-data -l",
+        "sudo crontab -l -u www-data",
+        "sudo crontab -u www-data -l"
+      ],
+      "language": "bash",
+      "category": "Services and persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 30,
+      "explanation": "Web-server users should rarely have cron jobs. A curl ... | sh line is a red flag."
+    },
+    {
+      "id": "journal",
+      "type": "command",
+      "lesson": "`journalctl` reads the systemd journal. `-u NAME` picks one unit, `--since \"1 hour ago\"` limits time, `-f` follows live, and `-p err` shows errors only.",
+      "prompt": "MISSION 09 · Show the journal for the ssh unit only.",
+      "shell": "$",
+      "accept": [
+        "journalctl -u ssh",
+        "journalctl -u sshd",
+        "sudo journalctl -u ssh",
+        "sudo journalctl -u sshd",
+        "journalctl -u ssh.service",
+        "journalctl -u sshd.service"
+      ],
+      "language": "bash",
+      "category": "Logs",
+      "difficulty": "entry",
+      "timeLimit": 25,
+      "explanation": "On Debian and Ubuntu the unit is ssh; on RHEL and Fedora it is sshd."
+    },
+    {
+      "id": "grep",
+      "type": "command",
+      "lesson": "`grep PATTERN FILE` prints matching lines. `-c` counts them, `-i` ignores case, `-v` inverts. Quote patterns that contain spaces.",
+      "prompt": "MISSION 10 · Count the lines in /var/log/auth.log that contain Failed password.",
+      "shell": "$",
+      "accept": [
+        "grep -c \"Failed password\" /var/log/auth.log",
+        "grep -c 'Failed password' /var/log/auth.log",
+        "sudo grep -c \"Failed password\" /var/log/auth.log",
+        "sudo grep -c 'Failed password' /var/log/auth.log",
+        "grep \"Failed password\" /var/log/auth.log | wc -l",
+        "grep 'Failed password' /var/log/auth.log | wc -l"
+      ],
+      "match": "code",
+      "language": "bash",
+      "category": "Logs",
+      "difficulty": "intermediate",
+      "timeLimit": 40,
+      "explanation": "grep -c counts matching lines. On RHEL-family systems the file is /var/log/secure."
+    },
+    {
+      "id": "order",
+      "type": "multiple-choice",
+      "lesson": "Evidence is volatile. Order of volatility: memory and running processes, network connections, then disk. Capture first, contain second, clean third.",
+      "prompt": "You land on a box that may be compromised. What do you do BEFORE killing the suspicious process?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reboot to clear memory"
+        },
+        {
+          "id": "B",
+          "text": "Record the process, its sockets, its binary path and persistence"
+        },
+        {
+          "id": "C",
+          "text": "Delete the binary"
+        },
+        {
+          "id": "D",
+          "text": "Run apt upgrade"
+        }
+      ],
+      "answer": "B",
+      "category": "Method",
+      "difficulty": "intermediate",
+      "timeLimit": 25,
+      "explanation": "Killing or rebooting destroys live evidence (connections, memory). Capture ps, ss, lsof, crontab and hashes first."
+    }
+  ]
+}

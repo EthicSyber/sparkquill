@@ -4,15 +4,17 @@ The build refuses to produce output when anything is wrong, and reports every
 problem at once:
 
 * every file in ``decks/`` must be a valid ``sparkquill.deck/1`` deck named
-  ``<id>.json`` (nothing else is allowed there),
+  ``<id>.json`` (nothing else is allowed there), and every file in ``labs/``
+  a valid ``sparkquill.lab/1`` Terminal Lab named the same way,
 * every HTML page needs a Content Security Policy, a title and a viewport,
   must not use inline scripts or styles (except the hash-pinned 404 page), and
   must only link to files that exist,
 * JavaScript must not use HTML-injection sinks,
 * the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
-Output: the web app, canonical deck files, a generated ``decks/index.json``,
-the deck JSON Schema, and ``build-info.json`` with a SHA-256 for every file.
+Output: the web app, canonical deck and lab files, generated ``decks/index.json``
+and ``labs/index.json``, both JSON Schemas, and ``build-info.json`` with a
+SHA-256 for every file.
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ from . import __version__
 from .catalog import build_catalog
 from .errors import BuildError, SparkQuillError
 from .files import dumps_deck, load_decks_dir, write_text_atomic
+from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 
 MARKER = ".sparkquill-build"
 WEB_SUFFIXES = {".html", ".css", ".js", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2"}
@@ -44,12 +47,16 @@ class Project:
     web: Path = field(init=False)
     decks: Path = field(init=False)
     schema: Path = field(init=False)
+    labs: Path = field(init=False)
+    lab_schema: Path = field(init=False)
 
     def __post_init__(self) -> None:
         self.root = Path(self.root).resolve()
         self.web = self.root / "web"
         self.decks = self.root / "decks"
         self.schema = self.root / "schema" / "deck.schema.json"
+        self.labs = self.root / "labs"
+        self.lab_schema = self.root / "schema" / "lab.schema.json"
 
     @classmethod
     def find(cls, start: str | Path = ".") -> "Project":
@@ -69,10 +76,24 @@ class BuildReport:
     questions: int
     files: int
     problems: list[str] = field(default_factory=list)
+    labs: int = 0
+
+
+def check_labs(project: Project) -> tuple[list[str], list[dict[str, Any]]]:
+    """Return ``(problems, labs)`` for ``labs/`` (an absent folder means no labs)."""
+    problems: list[str] = []
+    report = load_labs_dir(project.labs)
+    for path, err in report.errors:
+        msg = err.user_message if isinstance(err, SparkQuillError) else str(err)
+        problems.append(f"labs/{path.name}: {msg}")
+    labs = [lab for _, lab in report.labs]
+    if labs and not project.lab_schema.is_file():
+        problems.append("schema/lab.schema.json is missing")
+    return problems, labs
 
 
 def check_project(project: Project) -> tuple[list[str], list[Any]]:
-    """Return ``(problems, decks)`` without writing anything."""
+    """Return ``(problems, decks)`` without writing anything. Labs are checked too (see :func:`check_labs`)."""
     problems: list[str] = []
 
     report = load_decks_dir(project.decks)
@@ -85,6 +106,7 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
 
     if not project.schema.is_file():
         problems.append("schema/deck.schema.json is missing")
+    problems.extend(check_labs(project)[0])
 
     if not project.web.is_dir():
         problems.append("web/ is missing")
@@ -131,7 +153,7 @@ def _check_html(path: Path, rel: str, web: Path) -> list[str]:
             problems.append(f"web/{rel}: inline <{tag}> is not pinned by a CSP hash (expected {digest})")
     if rel != "404.html":  # 404 is self-contained; it is served at any depth
         for ref in re.findall(r'(?:href|src)="([^"#?]+)', html):
-            if re.match(r"^(https?:|mailto:|\./$)", ref) or ref.startswith("decks/"):
+            if re.match(r"^(https?:|mailto:|\./$)", ref) or ref.startswith(("decks/", "labs/")):
                 continue
             if not (path.parent / ref).resolve().exists():
                 problems.append(f"web/{rel}: links to missing {ref}")
@@ -174,6 +196,7 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     if problems:
         raise BuildError(f"Build stopped: {len(problems)} problem(s).", details={"problems": problems},
                          hint="Fix them and run sparkquill build again.")
+    labs = check_labs(project)[1]
     out_dir = Path(out) if out else project.root / "_site"
     out_dir = out_dir.resolve()
     if out_dir in (project.root, project.web, project.decks) or project.root.is_relative_to(out_dir):
@@ -185,8 +208,14 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
         write_text_atomic(out_dir / "decks" / f"{deck.id}.json", dumps_deck(deck))
     write_text_atomic(out_dir / "decks" / "index.json",
                       json.dumps(build_catalog(decks), indent=2, ensure_ascii=False) + "\n")
+    for lab in labs:
+        write_text_atomic(out_dir / "labs" / f"{lab['id']}.json", dumps_lab(lab))
+    write_text_atomic(out_dir / "labs" / "index.json",
+                      json.dumps(build_lab_catalog(labs), indent=2, ensure_ascii=False) + "\n")
     (out_dir / "schema").mkdir(exist_ok=True)
     shutil.copy2(project.schema, out_dir / "schema" / "deck.schema.json")
+    if project.lab_schema.is_file():
+        shutil.copy2(project.lab_schema, out_dir / "schema" / "lab.schema.json")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / MARKER).write_text(f"sparkquill {__version__}\n", encoding="utf-8")
 
@@ -199,7 +228,8 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
         "version": __version__,
         "decks": len(decks),
         "questions": sum(len(d) for d in decks),
+        "labs": len(labs),
         "files": files,
     }
     write_text_atomic(out_dir / "build-info.json", json.dumps(info, indent=2) + "\n")
-    return BuildReport(out_dir, len(decks), info["questions"], len(files) + 1)
+    return BuildReport(out_dir, len(decks), info["questions"], len(files) + 1, labs=len(labs))

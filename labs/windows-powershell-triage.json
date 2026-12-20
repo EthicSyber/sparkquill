@@ -1,0 +1,192 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "windows-powershell-triage",
+  "title": "PowerShell: objects, not text",
+  "description": "The same WS-042 alert, worked in PowerShell: sort and filter process objects, map connections to processes, hash the file, read the Run key and the Security log, then contain.",
+  "tags": [
+    "windows",
+    "powershell",
+    "incident-response",
+    "triage"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "advanced",
+  "host": "WS-042",
+  "user": "jdoe",
+  "timeLimit": 720,
+  "briefing": "ALERT 5150, round two: work WS-042 in PowerShell. Every output is simulated.\n\nPowerShell commands are cmdlets named Verb-Noun, and they pass objects down the pipeline, not text:\n- `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5` (aliases: gps, sort, select).\n- `Get-NetTCPConnection -State Established` gives OwningProcess for each connection.\n- `Get-Process -Id 1234 | Select-Object Path` shows where the binary lives.\n- `Get-FileHash PATH` gives a SHA256 to look up in threat intel.\n- `Get-ItemProperty HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run` reads the Run key through the registry drive.\n- `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5` pulls failed logons (event 4625; 4624 is a success).\n- `Stop-Process -Id 1234 -Force` contains it.\nUse Get-Help NAME to read about any cmdlet. Case does not matter in PowerShell.",
+  "objectives": [
+    {
+      "id": "top",
+      "task": "Show the five processes using the most CPU.",
+      "hint": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5",
+      "accept": [
+        "(get-process|gps|ps) *\\| *(sort-object|sort) +(-property +)?cpu +-desc(ending)?( *\\| *(select-object|select) +-first +[0-9]+)?"
+      ],
+      "match": "regex",
+      "output": " NPM(K)    PM(M)      WS(M)     CPU(s)      Id  SI ProcessName\n ------    -----      -----     ------      --  -- -----------\n     38    61.22      70.10   9,912.44    6120   1 svch0st\n    112   201.40     240.12     812.33    8812   1 OUTLOOK\n     71    98.11     118.44     402.90    4880   1 explorer\n     22    31.02      31.00     220.11    1240   0 svchost\n     18    12.80      14.88      61.02    1092   0 svchost",
+      "explanation": "Sorting objects by their CPU property, not by text columns. svch0st leads by a mile."
+    },
+    {
+      "id": "conn",
+      "task": "List established TCP connections with the owning process id.",
+      "hint": "Get-NetTCPConnection -State Established",
+      "accept": [
+        "get-nettcpconnection +-state +established( *\\| *.*)?"
+      ],
+      "match": "regex",
+      "output": "LocalAddress  LocalPort RemoteAddress  RemotePort State       OwningProcess\n------------  --------- -------------  ---------- -----       -------------\n10.0.8.42     50140     52.96.88.162   443        Established 8812\n10.0.8.42     50112     203.0.113.9    443        Established 6120",
+      "explanation": "OwningProcess 6120 talks to 203.0.113.9. In PowerShell the PID is a property you can pipe on."
+    },
+    {
+      "id": "path",
+      "task": "Find where the binary for process 6120 lives.",
+      "hint": "Get-Process -Id 6120 | Select-Object Path   or   (Get-Process -Id 6120).Path",
+      "accept": [
+        "\\((get-process|gps|ps) +-id +6120\\)\\.path",
+        "(get-process|gps|ps) +-id +6120 *\\| *(select-object|select|format-list|fl) +.*path.*"
+      ],
+      "match": "regex",
+      "output": "Path\n----\nC:\\Users\\Public\\svch0st.exe"
+    },
+    {
+      "id": "hash",
+      "task": "Hash the file so it can be checked against threat intel.",
+      "hint": "Get-FileHash C:\\Users\\Public\\svch0st.exe",
+      "accept": [
+        "get-filehash +(-path +)?[\"']?c:\\\\users\\\\public\\\\svch0st\\.exe[\"']?( +-algorithm +(sha256|sha1|md5))?"
+      ],
+      "match": "regex",
+      "output": "Algorithm       Hash                                                                   Path\n---------       ----                                                                   ----\nSHA256          9F2C4E11B07A6D3F5E88A1C2D4B6F70812AE34C59D0B7E61F2A3C4D5E6F70819       C:\\Users\\Public\\svch0st.exe",
+      "explanation": "Record the SHA256 in your notes. A hash identifies the exact file even if it is renamed."
+    },
+    {
+      "id": "run",
+      "task": "Read the current user's Run key.",
+      "hint": "Get-ItemProperty HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "accept": [
+        "(get-itemproperty|gp) +(-path +)?[\"']?hkcu:\\\\software\\\\microsoft\\\\windows\\\\currentversion\\\\run[\"']?"
+      ],
+      "match": "regex",
+      "output": "OneDrive     : \"C:\\Users\\jdoe\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background\nWinUpdate    : C:\\Users\\Public\\svch0st.exe -k netsvcs\nPSPath       : Microsoft.PowerShell.Core\\Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "explanation": "HKCU: is a PowerShell drive for the registry, so registry keys read like folders."
+    },
+    {
+      "id": "logons",
+      "task": "Pull the latest failed logons (event 4625) from the Security log.",
+      "hint": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5",
+      "accept": [
+        "get-winevent +.*4625.*",
+        "get-eventlog +.*security.*4625.*"
+      ],
+      "match": "regex",
+      "output": "   ProviderName: Microsoft-Windows-Security-Auditing\n\nTimeCreated            Id LevelDisplayName Message\n-----------            -- ---------------- -------\n12/18/2026 8:29:51 AM 4625 Information      An account failed to log on. Account Name: Administrator  Source Network Address: 10.0.8.77\n12/18/2026 8:29:49 AM 4625 Information      An account failed to log on. Account Name: Administrator  Source Network Address: 10.0.8.77\n12/18/2026 8:29:46 AM 4625 Information      An account failed to log on. Account Name: admin  Source Network Address: 10.0.8.77",
+      "explanation": "Guessing from 10.0.8.77 inside the network just before svc_backup was created (8:31). That host is the next lead."
+    },
+    {
+      "id": "contain",
+      "task": "Contain it: stop process 6120.",
+      "hint": "Stop-Process -Id 6120 -Force",
+      "accept": [
+        "(stop-process|spps|kill) +(-id +)?6120( +-force)?"
+      ],
+      "match": "regex",
+      "output": "[sim] Process 6120 stopped. (PowerShell prints nothing on success.)",
+      "explanation": "Contained, not cleaned: remove the task, the Run value and the file, disable svc_backup, and investigate 10.0.8.77."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "corp\\jdoe"
+    },
+    {
+      "accept": [
+        "hostname",
+        "$env:computername"
+      ],
+      "output": "WS-042"
+    },
+    {
+      "accept": [
+        "$psversiontable",
+        "$psversiontable.psversion"
+      ],
+      "output": "Major  Minor  Patch  PreReleaseLabel BuildLabel\n-----  -----  -----  --------------- ----------\n7      4      6"
+    },
+    {
+      "accept": [
+        "get-process",
+        "gps",
+        "ps"
+      ],
+      "output": " NPM(K)    PM(M)      WS(M)     CPU(s)      Id  SI ProcessName\n ------    -----      -----     ------      --  -- -----------\n     71    98.11     118.44     402.90    4880   1 explorer\n    112   201.40     240.12     812.33    8812   1 OUTLOOK\n     38    61.22      70.10   9,912.44    6120   1 svch0st\n     18    12.80      14.88      61.02    1092   0 svchost\n     22    31.02      31.00     220.11    1240   0 svchost\n[sim] Shortened. Sort it to find the busy one."
+    },
+    {
+      "accept": [
+        "get-nettcpconnection"
+      ],
+      "output": "[sim] That is every connection. Filter with -State Established or -State Listen."
+    },
+    {
+      "accept": [
+        "get-nettcpconnection -state listen"
+      ],
+      "output": "LocalAddress LocalPort RemoteAddress RemotePort State  OwningProcess\n------------ --------- ------------- ---------- -----  -------------\n0.0.0.0      445       0.0.0.0       0          Listen 4\n0.0.0.0      135       0.0.0.0       0          Listen 1092"
+    },
+    {
+      "accept": [
+        "get-scheduledtask -taskname svchelper",
+        "get-scheduledtask svchelper"
+      ],
+      "output": "TaskPath                          TaskName   State\n--------                          --------   -----\n\\Microsoft\\Windows\\Update\\         SvcHelper  Running"
+    },
+    {
+      "accept": [
+        "(get-scheduledtask -taskname svchelper).actions",
+        "get-scheduledtask -taskname svchelper | select-object -expandproperty actions"
+      ],
+      "output": "Id               :\nArguments        : -k netsvcs\nExecute          : C:\\Users\\Public\\svch0st.exe\nWorkingDirectory :"
+    },
+    {
+      "accept": [
+        "get-localgroupmember administrators",
+        "get-localgroupmember -group administrators"
+      ],
+      "output": "ObjectClass Name                PrincipalSource\n----------- ----                ---------------\nUser        WS-042\\Administrator Local\nGroup       CORP\\Domain Admins   ActiveDirectory\nUser        WS-042\\svc_backup    Local"
+    },
+    {
+      "accept": [
+        "get-localuser"
+      ],
+      "output": "Name               Enabled Description\n----               ------- -----------\nAdministrator      False   Built-in account for administering the computer/domain\njdoe               True\nsvc_backup         True"
+    },
+    {
+      "accept": [
+        "get-ciminstance win32_operatingsystem",
+        "get-ciminstance -classname win32_operatingsystem"
+      ],
+      "output": "SystemDirectory     Organization BuildNumber RegisteredUser SerialNumber            Version\n---------------     ------------ ----------- -------------- ------------            -------\nC:\\WINDOWS\\system32               26100       jdoe           00330-80000-00000-AA123 10.0.26100"
+    },
+    {
+      "accept": [
+        "get-location",
+        "pwd",
+        "gl"
+      ],
+      "output": "Path\n----\nC:\\Users\\jdoe"
+    },
+    {
+      "accept": [
+        "get-help get-winevent",
+        "help get-winevent",
+        "get-help get-winevent -examples"
+      ],
+      "output": "NAME\n    Get-WinEvent\n\nSYNOPSIS\n    Gets events from event logs and event tracing log files on local and remote computers.\n\n    -FilterHashtable <hashtable>  e.g. @{LogName='Security'; Id=4625}"
+    }
+  ]
+}

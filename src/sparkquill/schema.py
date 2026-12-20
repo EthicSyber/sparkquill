@@ -42,11 +42,14 @@ LIMITS = MappingProxyType({
     "maxAccept": 20,
     "maxAcceptText": 500,
     "maxShell": 40,
+    "maxLesson": 4000,
+    "minTimeLimit": 5,
+    "maxTimeLimit": 900,
 })
 
 DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "questions")
-QUESTION_KEYS = ("id", "type", "prompt", "code", "choices", "answer", "shell", "accept", "match", "caseSensitive",
-                 "language", "category", "difficulty", "explanation")
+QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "choices", "answer", "shell", "accept", "match",
+                 "caseSensitive", "language", "category", "difficulty", "timeLimit", "explanation")
 COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language")
 CHOICE_KEYS = ("id", "text")
 
@@ -135,6 +138,8 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
     code = _text(raw.get("code"), f"{path}.code", LIMITS["maxCode"], add, False, keep_whitespace=True)
     explanation = _text(raw.get("explanation"), f"{path}.explanation", LIMITS["maxExplanation"], add, False)
     category = _text(raw.get("category"), f"{path}.category", LIMITS["maxCategory"], add, False)
+    lesson = _text(raw.get("lesson"), f"{path}.lesson", LIMITS["maxLesson"], add, False)
+    time_limit = check_time_limit(raw.get("timeLimit"), f"{path}.timeLimit", add)
 
     difficulty = None
     if raw.get("difficulty") not in (None, ""):
@@ -209,7 +214,10 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
     if issues:
         return None, issues
 
-    question: dict[str, Any] = {"id": qid, "type": qtype, "prompt": prompt}
+    question: dict[str, Any] = {"id": qid, "type": qtype}
+    if lesson:
+        question["lesson"] = lesson
+    question["prompt"] = prompt
     if qtype == "command":
         question.update(command)
     else:
@@ -221,9 +229,24 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
         question["category"] = category
     if difficulty:
         question["difficulty"] = difficulty
+    if time_limit:
+        question["timeLimit"] = time_limit
     if explanation:
         question["explanation"] = explanation
     return question, issues
+
+
+def check_time_limit(value: object, path: str, add: Adder) -> int | None:
+    """A time limit in whole seconds (``minTimeLimit``..``maxTimeLimit``), or None when absent."""
+    if value is None:
+        return None
+    lo, hi = LIMITS["minTimeLimit"], LIMITS["maxTimeLimit"]
+    # 30.0 is a whole number in JSON terms (JavaScript reads it as 30), so accept it the same way.
+    whole = isinstance(value, (int, float)) and not isinstance(value, bool) and float(value).is_integer()
+    if not whole or not lo <= value <= hi:  # type: ignore[operator]
+        add(path, f"must be a whole number of seconds from {lo} to {hi}")
+        return None
+    return int(value)  # type: ignore[arg-type]
 
 
 def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:

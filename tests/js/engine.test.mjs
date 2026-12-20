@@ -144,3 +144,50 @@ test('command questions take typed answers, survive a restore and show the input
   assert.equal(r.missed.length, 2);
   assert.equal(r.missed[0].input, 'nope');
 });
+
+/* ------------------------------------------------------ lessons and timers */
+
+const timedDeck = () =>
+  validateDeck({
+    schema: 'sparkquill.deck/1',
+    id: 'timed',
+    title: 'Timed',
+    questions: [
+      { id: 't1', type: 'command', lesson: 'uptime shows load.', prompt: 'Show load.', accept: ['uptime'], timeLimit: 20 },
+      { id: 't2', type: 'multiple-choice', prompt: 'Pick A.', timeLimit: 10, choices: [{ id: 'A', text: 'a' }, { id: 'B', text: 'b' }], answer: 'A' },
+      { id: 't3', type: 'true-false', prompt: 'Untimed.', choices: [{ id: 'A', text: 'True' }, { id: 'B', text: 'False' }], answer: 'A' },
+    ],
+  });
+
+test('late answers and timeouts count as wrong, like Python', () => {
+  const deck = timedDeck();
+  const s = QuizSession.create(deck, { shuffleQuestions: false, seed: 1 });
+  assert.ok(s.timed && s.lessons);
+  assert.equal(s.timeLimit(deck.questions[0]), 20);
+  const late = s.answer('uptime', { elapsed: 21.5 });
+  assert.ok(late.timedOut && !late.correct);
+  s.next();
+  const out = s.timeout();
+  assert.ok(out.timedOut && !out.correct);
+  assert.deepEqual(out.answer, ['A']);
+  s.next();
+  assert.ok(s.answer('A', { elapsed: 999 }).correct);
+  s.next();
+  const r = s.results();
+  assert.equal(r.score, 1);
+  assert.equal(r.timedOut, 2);
+  assert.deepEqual(r.missed.map((m) => m.timedOut), [true, true]);
+  assert.equal(QuizSession.restore(deck, s.toJSON()).results().timedOut, 2);
+});
+
+test('timers and lessons can be turned off; elapsed is checked', () => {
+  const deck = timedDeck();
+  const off = QuizSession.create(deck, { shuffleQuestions: false, seed: 1, timed: false, lessons: false });
+  assert.ok(!off.timed && !off.lessons);
+  assert.equal(off.timeLimit(deck.questions[0]), null);
+  assert.ok(off.answer('uptime', { elapsed: 500 }).correct);
+  const s = QuizSession.create(deck, { shuffleQuestions: false, seed: 1 });
+  assert.throws(() => s.answer('uptime', { elapsed: -1 }), InvalidArgumentError);
+  s.answer('uptime', { elapsed: 3 });
+  assert.throws(() => s.timeout(), QuizStateError);
+});

@@ -1,0 +1,229 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "powershell-basics",
+  "title": "PowerShell basics: verbs, nouns and the pipeline",
+  "description": "Learn the PowerShell way: Get-Location, Get-ChildItem, Get-Content, Set-Location, Select-String, Get-Help and a first pipeline.",
+  "tags": [
+    "windows",
+    "powershell",
+    "basics"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "entry",
+  "host": "WS-042",
+  "user": "jdoe",
+  "briefing": "PowerShell is the modern Windows shell (and it runs on Linux and macOS too, as pwsh). Every output here is simulated.\n\nUse cases: Windows administration and automation (users, services, the registry, Active Directory, Microsoft 365, Azure), scripting with real objects, and incident response at scale.\n\nCmdlets are named Verb-Noun: Get-ChildItem, Set-Location, Get-Content. Familiar aliases exist (ls, dir, cd, cat, pwd), so bash and cmd habits still work.\nThe pipeline | passes objects, so you filter by property instead of by text:\n  Get-Content app.log | Select-String ERROR\n  Get-ChildItem | Sort-Object Length -Descending\nCase does not matter. Get-Help NAME explains any cmdlet; Get-Command finds cmdlets.",
+  "objectives": [
+    {
+      "id": "where",
+      "task": "Show the folder you are in.",
+      "hint": "Get-Location (alias pwd)",
+      "accept": [
+        "get-location",
+        "pwd",
+        "gl"
+      ],
+      "output": "Path\n----\nC:\\Users\\jdoe"
+    },
+    {
+      "id": "list",
+      "task": "List the items here.",
+      "hint": "Get-ChildItem (aliases ls, dir, gci)",
+      "accept": [
+        "get-childitem",
+        "gci",
+        "ls",
+        "dir"
+      ],
+      "in": "C:\\Users\\jdoe",
+      "output": "    Directory: C:\\Users\\jdoe\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd-r--          12/18/2026  8:03 AM                Desktop\nd-r--          12/18/2026  8:03 AM                Documents\n-a---          12/20/2026  9:02 AM            141 notes.txt"
+    },
+    {
+      "id": "read",
+      "task": "Read notes.txt.",
+      "hint": "Get-Content notes.txt (alias cat)",
+      "accept": [
+        "get-content notes.txt",
+        "gc notes.txt",
+        "cat notes.txt",
+        "type notes.txt",
+        "get-content .\\notes.txt",
+        "cat .\\notes.txt"
+      ],
+      "output": "- app is throwing errors, logs are in C:\\Logs\n- find the ERROR lines and count them\n- find the cmdlet that lists services"
+    },
+    {
+      "id": "move",
+      "task": "Go to C:\\Logs.",
+      "hint": "Set-Location C:\\Logs (alias cd)",
+      "accept": [
+        "set-location c:\\logs",
+        "cd c:\\logs",
+        "sl c:\\logs",
+        "set-location -path c:\\logs",
+        "cd \\logs"
+      ],
+      "cwd": "C:\\Logs"
+    },
+    {
+      "id": "search",
+      "task": "Show the lines of app.log that contain ERROR.",
+      "hint": "Select-String -Path app.log -Pattern ERROR",
+      "accept": [
+        "select-string +(-path +)?[\"']?(\\.\\\\)?app\\.log[\"']? +(-pattern +)?[\"']?error[\"']?",
+        "(get-content|gc|cat) +[\"']?(\\.\\\\)?app\\.log[\"']? *\\| *(select-string|sls) +(-pattern +)?[\"']?error[\"']?",
+        "sls +(-path +)?[\"']?(\\.\\\\)?app\\.log[\"']? +(-pattern +)?[\"']?error[\"']?"
+      ],
+      "match": "regex",
+      "in": "C:\\Logs",
+      "output": "app.log:2:2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\napp.log:4:2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\napp.log:5:2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433",
+      "explanation": "Select-String is PowerShell's grep. It returns match objects with the file, line number and line."
+    },
+    {
+      "id": "count",
+      "task": "Count the ERROR lines with a pipeline.",
+      "hint": "Select-String -Path app.log -Pattern ERROR | Measure-Object",
+      "accept": [
+        ".*(select-string|sls).*error.*\\| *(measure-object|measure)( +-line)?",
+        "\\(.*(select-string|sls).*error.*\\)\\.count"
+      ],
+      "match": "regex",
+      "in": "C:\\Logs",
+      "output": "Count             : 3\nAverage           :\nSum               :\nMaximum           :\nMinimum           :\nProperty          :",
+      "explanation": "Measure-Object counts whatever objects reach it. (... ).Count works too."
+    },
+    {
+      "id": "find",
+      "task": "Find the cmdlets whose noun is Service.",
+      "hint": "Get-Command -Noun Service",
+      "accept": [
+        "get-command +-noun +service",
+        "gcm +-noun +service",
+        "get-command +\\*-service",
+        "gcm +\\*-service",
+        "get-command +\\*service\\*",
+        "gcm +\\*service\\*"
+      ],
+      "match": "regex",
+      "output": "CommandType     Name                Version    Source\n-----------     ----                -------    ------\nCmdlet          Get-Service         7.0.0.0    Microsoft.PowerShell.Management\nCmdlet          New-Service         7.0.0.0    Microsoft.PowerShell.Management\nCmdlet          Restart-Service     7.0.0.0    Microsoft.PowerShell.Management\nCmdlet          Start-Service       7.0.0.0    Microsoft.PowerShell.Management\nCmdlet          Stop-Service        7.0.0.0    Microsoft.PowerShell.Management",
+      "explanation": "Verb-Noun naming means you can guess: Get-Service lists services, Restart-Service restarts one."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "get-childitem",
+        "gci",
+        "ls",
+        "dir"
+      ],
+      "in": "C:\\Logs",
+      "output": "    Directory: C:\\Logs\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n-a---          12/20/2026  8:59 AM          24118 app.log\n-a---          12/19/2026 11:12 PM          10402 app.log.1"
+    },
+    {
+      "accept": [
+        "get-childitem",
+        "gci",
+        "ls",
+        "dir"
+      ],
+      "output": "[sim] Nothing interesting here. Try C:\\Users\\jdoe or C:\\Logs."
+    },
+    {
+      "accept": [
+        "get-content app.log",
+        "gc app.log",
+        "cat app.log",
+        "type app.log"
+      ],
+      "in": "C:\\Logs",
+      "output": "2026-12-20 08:40:00 INFO  Service started\n2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:45:12 INFO  Health check ok\n2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433"
+    },
+    {
+      "accept": [
+        "get-content app.log -tail 2",
+        "gc app.log -tail 2",
+        "cat app.log -tail 2"
+      ],
+      "in": "C:\\Logs",
+      "output": "2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433"
+    },
+    {
+      "accept": [
+        "set-location ~",
+        "cd ~",
+        "cd c:\\users\\jdoe",
+        "set-location c:\\users\\jdoe"
+      ],
+      "cwd": "C:\\Users\\jdoe"
+    },
+    {
+      "accept": [
+        "cd ..",
+        "set-location .."
+      ],
+      "in": "C:\\Logs",
+      "cwd": "C:\\"
+    },
+    {
+      "accept": [
+        "cd \\",
+        "cd c:\\",
+        "set-location c:\\"
+      ],
+      "cwd": "C:\\"
+    },
+    {
+      "accept": [
+        "get-help get-childitem",
+        "help get-childitem",
+        "get-help ls",
+        "help ls",
+        "man ls"
+      ],
+      "output": "NAME\n    Get-ChildItem\n\nSYNOPSIS\n    Gets the items and child items in one or more specified locations.\n\nALIASES\n    gci\n    ls\n    dir"
+    },
+    {
+      "accept": [
+        "get-help select-string",
+        "help select-string",
+        "get-help sls"
+      ],
+      "output": "NAME\n    Select-String\n\nSYNOPSIS\n    Finds text in strings and files.\n\nSYNTAX\n    Select-String [-Pattern] <string[]> [-Path] <string[]> [-CaseSensitive] [-SimpleMatch]"
+    },
+    {
+      "accept": [
+        "get-alias ls",
+        "get-alias -name ls"
+      ],
+      "output": "CommandType     Name\n-----------     ----\nAlias           ls -> Get-ChildItem"
+    },
+    {
+      "accept": [
+        "get-service",
+        "gsv"
+      ],
+      "output": "Status   Name               DisplayName\n------   ----               -----------\nRunning  Dnscache           DNS Client\nRunning  EventLog           Windows Event Log\nStopped  PaymentSvc         Contoso Payment Service\nRunning  Spooler            Print Spooler"
+    },
+    {
+      "accept": [
+        "get-date"
+      ],
+      "output": "Saturday, December 20, 2026 2:10:03 PM"
+    },
+    {
+      "accept": [
+        "$psversiontable.psversion"
+      ],
+      "output": "Major  Minor  Patch\n-----  -----  -----\n7      4      6"
+    },
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "corp\\jdoe"
+    }
+  ]
+}

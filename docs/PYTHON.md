@@ -1,6 +1,6 @@
 # Python reference
 
-Everything the `sparkquill` Python package offers: the command line, the library API, and the errors it raises. The package needs Python 3.10 or newer and uses only the standard library.
+Everything the `sparkquill` Python package offers: the command line, the library API (decks, quizzes and the Terminal Lab), and the errors it raises. The package needs Python 3.10 or newer and uses only the standard library.
 
 - [Install](#install)
 - [Command line](#command-line)
@@ -8,14 +8,14 @@ Everything the `sparkquill` Python package offers: the command line, the library
 - [Errors](#errors)
 - [Recipes](#recipes)
 
-Related: [SCHEMA.md](SCHEMA.md) (the deck format), [ERRORS.md](ERRORS.md) (every error code, shared with the web app), [CLI.md](CLI.md) (a one-page command summary).
+Related: [SCHEMA.md](SCHEMA.md) (the deck and lab formats), [ERRORS.md](ERRORS.md) (every error code, shared with the web app), [CLI.md](CLI.md) (a one-page command summary).
 
 ---
 
 ## Install
 
 ```bash
-pip install sparkquill            # from PyPI: the CLI, the library and the built-in decks
+pip install sparkquill            # from PyPI: the CLI, the library, the built-in decks and labs
 sparkquill --version
 ```
 
@@ -27,9 +27,9 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'           # adds pytest, pyflakes and build
 ```
 
-| Installed from | `play`, `info`, `list`, `validate`, `convert`, CSV | `check`, `build`, `serve` |
+| Installed from | `play`, `info`, `list`, `labs`, `lab`, `validate`, `convert`, CSV | `check`, `build`, `serve` |
 |---|---|---|
-| PyPI | ✅ (built-in decks included) | needs the repository |
+| PyPI | ✅ (built-in decks and labs included) | needs the repository |
 | The repository | ✅ | ✅ |
 
 ---
@@ -46,11 +46,11 @@ sparkquill [--version] COMMAND [options]
 
 **Colour** is on in a terminal and off when output is piped. Set `NO_COLOR=1` to turn it off everywhere, or `FORCE_COLOR=1` to keep it on in a pipe.
 
-**Deck arguments** (`DECK`) accept a path to a `.json` file or a deck id. Ids are looked up in `./decks/` first, then in the built-in decks.
+**Deck arguments** (`DECK`) accept a path to a `.json` file or a deck id. Ids are looked up in `./decks/` first, then in the built-in decks. **Lab arguments** (`LAB`) work the same way with `./labs/` and the built-in labs.
 
 **Writing files:** commands that write refuse to overwrite an existing file unless you pass `--force`. `-o/--output` picks another path. Files are written atomically (a crash never leaves half a file).
 
-### `validate`: check deck files
+### `validate`: check deck and lab files
 
 ```
 sparkquill validate [PATH ...] [--json]
@@ -58,10 +58,10 @@ sparkquill validate [PATH ...] [--json]
 
 | Option | Meaning |
 |---|---|
-| `PATH` | Deck files or folders. Default: `decks/` |
+| `PATH` | Deck or lab files, or folders. Default: `decks/` and, if it exists, `labs/` |
 | `--json` | Print a JSON list of results instead of text |
 
-A folder is checked strictly: only `<id>.json` decks named after their id, plus `README.md`, are allowed. Exit code `1` if anything fails.
+A folder is checked strictly: only `<id>.json` files named after their id, plus `README.md`, are allowed. A folder named `labs` holds Terminal Labs; a single file is checked as a lab when its `schema` is `sparkquill.lab/1`. Exit code `1` if anything fails.
 
 ```console
 $ sparkquill validate decks/oscp.json
@@ -103,6 +103,7 @@ Builds, then serves the site on `http://localhost:8080` (bound to `127.0.0.1` on
 
 ```
 sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed N] [--no-shuffle]
+                     [--no-timer] [--no-lessons]
 ```
 
 | Option | Meaning |
@@ -112,6 +113,10 @@ sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed 
 | `--category NAME` | Only questions in this category (exact name, see `info`) |
 | `--seed N` | Repeatable order: the same seed gives the same run |
 | `--no-shuffle` | Keep the deck's question and choice order |
+| `--no-timer` | Ignore question time limits |
+| `--no-lessons` | Skip lesson briefings |
+
+Questions with a `lesson` show a **BRIEFING** first; press Enter for the question. On questions with a `timeLimit` the clock starts after the briefing and the limit is shown as `⏱ 30s`. The terminal cannot interrupt your typing, so an answer that takes longer than the limit is shown as **TIME OUT** and counts as wrong.
 
 Answer choice questions with `1`–`8` or `A`–`H`, several for multi-select (`1 3` or `A,C`). Typed-answer questions show a shell prompt (`R1#`, `$`, `>>>`): type the command or line of code and press Enter. `q` quits a choice question; `:q` or Ctrl-D quits a typed one (since `q` could be a real answer).
 
@@ -132,6 +137,33 @@ $ sparkquill list
   ccna-labs            30 q  CCNA: Lab Commands
   ccna-mixed-expert    15 q  CCNA: Expert Mixed Bag
   …
+```
+
+### `labs`: the Terminal Labs
+
+```
+sparkquill labs [--json]
+```
+
+Lists labs from `./labs/` and the built-in labs, with platform, shell and number of tasks.
+
+```console
+$ sparkquill labs
+  bash-basics                Linux/bash              7 tasks  Bash basics: find your way around
+  linux-incident-triage      Linux/bash              7 tasks  Linux: who is on web01?
+  …
+```
+
+### `lab`: play a Terminal Lab
+
+```
+sparkquill lab LAB [--no-timer]
+```
+
+Shows the briefing and the objectives, then a simulated shell prompt (`analyst@web01:~$`, `PS C:\Users\jdoe>`, …). Type commands as you would in the real shell; every output is text from the lab file and nothing is executed. `help`, `tasks`, `hint`, `history` and `clear` are lab commands, and `exit` (or Ctrl-D) leaves. With a time limit, the time left is shown before each prompt and the lab ends when it runs out. `--no-timer` practises without the clock.
+
+```console
+$ sparkquill lab powershell-basics
 ```
 
 ### `info`: what a deck contains
@@ -193,6 +225,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.schema` | Validation, normalisation and format constants |
 | `sparkquill.files` | Reading and writing deck files, folder checks |
 | `sparkquill.engine` | `QuizSession`, `Outcome`, `Results` |
+| `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
 | `sparkquill.matching` | How typed answers are compared |
 | `sparkquill.csvio` | CSV import and export |
 | `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
@@ -269,7 +302,7 @@ Frozen dataclasses: they can't be changed after creation, compare by value, and 
 | `deck.question(id)` | The `Question` with that id (`KeyError` if none) |
 | `deck.categories` | Sorted category names in use |
 | `deck.difficulties` | Difficulty tiers in use, easiest first |
-| `deck.stats()` | `{"questions", "types", "difficulties", "categories", "with_exhibit", "with_explanation"}` |
+| `deck.stats()` | `{"questions", "types", "difficulties", "categories", "with_exhibit", "with_explanation", "with_lesson", "timed"}` |
 | `deck.to_dict()` | Plain dict in the deck format (no `$schema` hint) |
 | `Deck.from_dict(raw, source=…)` | Validate and build |
 
@@ -279,7 +312,8 @@ Frozen dataclasses: they can't be changed after creation, compare by value, and 
 |---|---|
 | `id`, `type`, `prompt` | Always set. `type` is `multiple-choice`, `true-false`, `multi-select` or `command` |
 | `choices`, `answer` | Tuples of `Choice` and of choice ids. Empty for `command` questions |
-| `code`, `category`, `difficulty`, `explanation` | `""` when not set |
+| `code`, `category`, `difficulty`, `explanation`, `lesson` | `""` when not set. `lesson` is the briefing shown before the question |
+| `time_limit` | Seconds allowed (5-900), or `None` for an untimed question |
 | `shell`, `accept`, `match`, `case_sensitive`, `language` | Typed-answer fields. `match` defaults to `"command"`; `case_sensitive` is `None` for "the match mode's default" |
 | `is_command`, `is_multi` | Type checks |
 | `correct_choices` | The `Choice` objects in `answer` |
@@ -340,14 +374,17 @@ print(regex_problem("(?P<port>\\d+)"))   # uses Python-only regex syntax
 
 A quiz is a small state machine: `current()` → `answer()` → `next()` → … → `results()`. Using it out of order raises `QuizStateError`.
 
-**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None)`**
+**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None, timed=True, lessons=True)`**
 
-Filters are combined. `limit` must be a positive integer and `difficulty` one of the four tiers (`InvalidArgumentError` otherwise). If nothing matches, it raises `QuizStateError` with code `SQ_QUIZ_EMPTY`. True/false choices are never shuffled. Give a `seed` for a repeatable run.
+`timed=False` ignores every question's `timeLimit` and `lessons=False` tells players to skip briefings. Filters are combined. `limit` must be a positive integer and `difficulty` one of the four tiers (`InvalidArgumentError` otherwise). If nothing matches, it raises `QuizStateError` with code `SQ_QUIZ_EMPTY`. True/false choices are never shuffled. Give a `seed` for a repeatable run.
 
 | Member | Meaning |
 |---|---|
 | `current()` | `(number, question, choices in display order)`; `number` starts at 1 and choices are `()` for typed questions |
-| `answer(picked)` | A choice id, a list of ids (multi-select), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, or blank/too-long typed text; nothing is recorded |
+| `answer(picked, *, elapsed=None)` | A choice id, a list of ids (multi-select), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, or blank/too-long typed text; nothing is recorded. `elapsed` is the seconds taken: on a timed question a late answer is recorded but wrong (`Outcome.timed_out`). A negative `elapsed` raises `InvalidArgumentError` |
+| `timeout()` | The clock ran out before an answer: records the current question as timed out (wrong) and returns its `Outcome` |
+| `time_limit(question)` | Seconds allowed in this run, or `None` (untimed question, or timers off) |
+| `timed`, `lessons` | The run's settings |
 | `next()` | Move on. Returns `False` after the last question |
 | `results()` | A `Results` once complete |
 | `total`, `index`, `score` | Questions in the run, position (0-based), correct so far |
@@ -355,9 +392,23 @@ Filters are combined. `limit` must be a positive integer and `difficulty` one of
 | `to_dict()` | JSON-safe saved state (deep copy) |
 | `QuizSession.restore(deck, saved)` | Resume from `to_dict()` output. Raises `QuizStateError` if the deck changed or the data is damaged |
 
-**`Outcome`** `(correct, picked, answer, explanation)`: `answer` holds the correct choice ids, or the accepted answers for a typed question.
+**`Outcome`** `(correct, picked, answer, explanation, timed_out)`: `answer` holds the correct choice ids, or the accepted answers for a typed question.
 
-**`Results`** `(deck_id, deck_title, score, total, by_category, by_difficulty, missed)` and `percent`. `by_category` and `by_difficulty` map names to `{"correct", "total"}`. `missed` is a list of `(question, chosen choices, typed text)`.
+**`Results`** `(deck_id, deck_title, score, total, by_category, by_difficulty, missed, timed_out)` and `percent`. `by_category` and `by_difficulty` map names to `{"correct", "total"}`. `missed` is a list of `(question, chosen choices, typed text)`; `timed_out` lists the ids of questions whose time ran out (they are in `missed` too).
+
+```python
+from sparkquill import load_deck, QuizSession
+
+deck = load_deck("decks/sysrecon-linux.json")
+session = QuizSession.create(deck, shuffle_questions=False, question_ids=["uptime", "who"])
+_, q, _ = session.current()
+print(q.lesson[:8], session.time_limit(q))          # `uptime` 20
+print(session.answer("uptime", elapsed=31).timed_out)  # True: right command, too slow
+session.next()
+print(session.timeout().correct)                     # False: the clock ran out
+session.next()
+print(session.results().timed_out)                   # ['uptime', 'who']
+```
 
 ```python
 import json
@@ -445,16 +496,17 @@ print(result.fixes)                          # [] (nothing needed repairing here
 
 | Name | Meaning |
 |---|---|
-| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema` |
+| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema` |
 | `Project.find(start=".")` | Walk up from `start` to the folder holding `web/` and `decks/`; `BuildError` if there is none |
-| `check_project(project)` | `(problems, decks)`: a list of problem strings, empty when all is well. Writes nothing |
-| `build(project, out=None)` | Check, then write the site. Returns `BuildReport(out, decks, questions, files)`. Raises `BuildError` with `details["problems"]` |
+| `check_project(project)` | `(problems, decks)`: a list of problem strings (decks, labs and the web app), empty when all is well. Writes nothing |
+| `check_labs(project)` | `(problems, labs)` for `labs/` alone. A missing `labs/` folder means no labs |
+| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`. Returns `BuildReport(out, decks, questions, files, problems, labs)`. Raises `BuildError` with `details["problems"]` |
 
 ```python
 from sparkquill.build import Project, check_project
 
 problems, decks = check_project(Project.find("."))
-print(problems, len(decks))     # [] 16
+print(problems, len(decks))     # [] 20
 ```
 
 ### Terminal UI (`sparkquill.tui`)
@@ -472,6 +524,48 @@ answers = iter(["1", "2"])
 out = io.StringIO()
 score = play(deck, session, console=Console(out, colour=False, width=72), read=lambda prompt: next(answers))
 print(score in (0, 50, 100), "RUN COMPLETE" in out.getvalue())   # True True
+```
+
+`run_lab(session, *, console=None, read=None, clock=time.monotonic)` plays a Terminal Lab (see below) and returns `session.results()` plus `"seconds"`. `read` defaults to `input`; `clock` can be replaced to test time limits.
+
+### Terminal Lab (`sparkquill.labs`)
+
+A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, and canned outputs for the commands it knows. The format is `sparkquill.lab/1`, described in [SCHEMA.md](SCHEMA.md#terminal-labs). Nothing is ever executed.
+
+| Name | Meaning |
+|---|---|
+| `check_lab(raw)` / `validate_lab(raw, source=…)` | Like `check_deck` / `validate_deck`: `(lab or None, issues)`, or the normalised lab dict. `validate_lab` raises `LabValidationError` (`SQ_LAB_INVALID`) with every issue |
+| `load_lab(path)` | Read and validate one file; it must be named `<id>.json` |
+| `load_labs_dir(folder)` | `LabFolderReport(labs, errors)`: `(path, lab)` pairs and `(path, error)` pairs. Only `<id>.json` and `README.md` are allowed |
+| `build_lab_catalog(labs)` | The `sparkquill.labs/1` index the website reads, ordered by platform, shell and difficulty |
+| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `COMMON_COMMANDS` | Format constants |
+| `prompt(lab, cwd)`, `not_found(shell, word)` | The prompt and the "command not found" text each shell shows |
+
+**`LabSession.create(lab, *, timed=True)`** starts a run (`timed=False` ignores `timeLimit`).
+
+| Member | Meaning |
+|---|---|
+| `run(line)` | Type one line. Returns a `Reply(kind, output, completed, clear, finished)`. `kind` is `empty`, `objective`, `command`, `builtin`, `partial` (a known command with options the lab has no output for), `unknown` or `exit`. Raises `LabStateError` once time is up |
+| `hint()` | The next objective's hint (counted in `results()`) |
+| `expire()` | The countdown hit zero |
+| `prompt`, `cwd`, `done`, `total`, `time_limit` | Current prompt and folder, completed objective ids, objective count, seconds allowed |
+| `is_complete`, `is_over` | All objectives done; done or out of time |
+| `objectives()`, `next_objective()` | `(objective, done)` pairs; the first one not done |
+| `results()` | `{labId, title, done, total, complete, timedOut, hints, commands, startedAt, finishedAt}` |
+| `to_dict()` / `LabSession.restore(lab, saved)` | Save and resume. `restore` raises `LabStateError` if the lab changed |
+
+```python
+from sparkquill import load_lab, LabSession
+
+lab = load_lab("labs/linux-incident-triage.json")
+session = LabSession.create(lab, timed=False)
+print(session.prompt)                       # analyst@web01:~$
+reply = session.run("uptime")
+print(reply.kind, reply.completed)          # objective ['load']
+print(session.run("ss -tulpn").output.splitlines()[-1].split()[4])   # 0.0.0.0:4444
+print(session.run("nmap").output)           # bash: nmap: command not found
+print(session.run("df").kind)               # partial
+print(f"{len(session.done)}/{session.total}")  # 2/7
 ```
 
 ### Library index (`sparkquill.catalog`)
@@ -495,7 +589,9 @@ SparkQuillError                 SQ_UNKNOWN
 ├── ImportExportError           SQ_IMPORT_FAILED      (SQ_IMPORT_TOO_LARGE, SQ_EXPORT_FAILED)
 ├── LegacyFormatError           SQ_LEGACY_FORMAT
 ├── RenderError                 SQ_RENDER_FAILED      (web app only in practice)
-└── BuildError                  SQ_BUILD_FAILED       has .details["problems"]
+├── BuildError                  SQ_BUILD_FAILED       has .details["problems"]
+├── LabValidationError          SQ_LAB_INVALID        has .issues
+└── LabStateError               SQ_LAB_STATE          (a lab used after its time ran out, or a bad save)
 ```
 
 The code in brackets is the class default; a few functions raise the class with a more specific code, shown after it. Branch on `err.code`, not on the message text, which may be reworded.
@@ -551,6 +647,9 @@ except SparkQuillError as err:
 | `deck_to_csv_text` | `ImportExportError` (choice ids not `A`, `B`, …) |
 | `convert` | `LegacyFormatError`, `DeckValidationError` |
 | `Project.find`, `build` | `BuildError` |
+| `validate_lab`, `load_lab` | `LabValidationError`, plus the `read_json` errors for `load_lab` |
+| `LabSession.run`, `LabSession.restore` | `LabStateError`, `InvalidArgumentError` (a line that is not a string) |
+| `sparkquill lab` with an unknown id | `DeckLoadError` with `SQ_LAB_NOT_FOUND` |
 
 `KeyError` from `Deck.question(id)` and `Question.choice(id)` is the one exception that isn't a `SparkQuillError`: those are plain lookups, like a dict.
 

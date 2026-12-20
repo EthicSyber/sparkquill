@@ -117,3 +117,16 @@ test('loadDeck finds built-in and custom decks and checks the catalog id', async
   saveCustomDeck(store, sampleDeck());
   assert.equal((await loadDeck('custom:sample', { store, fetchImpl })).source, 'custom');
 });
+
+test('lab results keep attempts, completions and the best time', async () => {
+  const { recordLabResult } = await import('../../web/assets/js/core/storage.js');
+  const store = createStore({ backend: new FakeStorage() });
+  const base = { labId: 'bash-basics', done: 7, total: 7, complete: true };
+  recordLabResult(store, base, 95.4);
+  recordLabResult(store, { ...base, done: 3, complete: false }, 20);
+  const entry = recordLabResult(store, base, 80.2);
+  assert.deepEqual([entry.attempts, entry.completions, entry.best], [3, 2, 80]);
+  assert.equal(recordLabResult(store, base, 120).best, 80);
+  store.set(Keys.labResults, 'junk');
+  assert.equal(recordLabResult(store, base, 10).attempts, 1);
+});

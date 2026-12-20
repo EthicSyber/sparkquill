@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-bash",
+  "title": "  Bash fixture  ",
+  "description": "Every field.",
+  "tags": [
+    "Linux",
+    "linux",
+    "Triage"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "entry",
+  "host": "web01",
+  "user": "analyst",
+  "timeLimit": 120,
+  "briefing": "  Something is listening.\n\nFind it.  ",
+  "objectives": [
+    {
+      "id": "procs",
+      "task": "List every process.",
+      "hint": "ps with BSD options",
+      "accept": [
+        "ps aux",
+        "ps -ef"
+      ],
+      "output": "\n  PID TTY CMD\n    1 ?   init   \n"
+    },
+    {
+      "id": "sockets",
+      "task": "Show listening sockets with processes.",
+      "hint": "ss -tulpn",
+      "accept": [
+        "ss -(?=[a-z]*t)(?=[a-z]*l)(?=[a-z]*p)[tulpn]{3,5}",
+        "netstat -[tulpn]{4,5}"
+      ],
+      "match": "regex",
+      "explanation": "-l listening, -p process."
+    },
+    {
+      "id": "logs",
+      "task": "Go to /var/log.",
+      "accept": [
+        "cd /var/log"
+      ],
+      "cwd": "/var/log"
+    },
+    {
+      "id": "grep",
+      "task": "Count failed logins.",
+      "accept": [
+        "grep -c 'Failed password' auth.log"
+      ],
+      "match": "code",
+      "caseSensitive": false
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ss -tulpn",
+        "ss -tlpn"
+      ],
+      "output": "LISTEN 0 5 0.0.0.0:4444 users:((\"nc\",pid=4242))"
+    },
+    {
+      "accept": [
+        "cd",
+        "cd ~"
+      ],
+      "cwd": "/home/analyst"
+    },
+    {
+      "accept": [
+        "cd /tmp"
+      ],
+      "cwd": "/tmp",
+      "output": ""
+    },
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "analyst"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "in": "/var/log",
+      "output": "auth.log  syslog"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "output": "notes.txt"
+    }
+  ]
+}

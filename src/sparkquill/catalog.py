@@ -10,7 +10,8 @@ from .schema import CATALOG_SCHEMA
 PREFERRED_ORDER = (
     "ccna-subnetting", "ccna-switching", "ccna-routing", "ccna-security", "ccna-labs",
     "ccna-mixed-expert", "pentest-plus", "oscp", "cpent", "secai-plus",
-    "python", "csharp", "web-dev", "osi-model", "http-status-codes", "computing-trivia",
+    "python", "csharp", "web-dev", "shells-use-cases", "sysrecon-linux", "sysrecon-macos", "sysrecon-windows",
+    "osi-model", "http-status-codes", "computing-trivia",
 )
 
 

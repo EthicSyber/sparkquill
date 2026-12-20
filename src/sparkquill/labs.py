@@ -1,0 +1,681 @@
+"""Terminal Lab: simulated shells with a scenario, objectives and realistic output.
+
+A lab is one JSON file in ``labs/`` in the format ``sparkquill.lab/1``
+(canonical definition: ``schema/lab.schema.json``). This module validates labs
+and runs them; ``web/assets/js/core/lab.js`` is its mirror in the browser.
+``tests/fixtures/lab-*.json`` (written by ``scripts/make_fixtures.py``) is
+checked by both test suites, so a lab validates and answers the same way in
+the terminal and the browser.
+
+How a lab answers a line you type (:meth:`LabSession.run`):
+
+1. A blank line just shows a new prompt.
+2. The first objective whose ``accept`` matches is completed (or, if it is
+   already done, its output is shown again).
+3. Otherwise the first entry in ``commands`` that matches is shown.
+   An entry with ``in`` only matches while the prompt is in that folder, so
+   ``ls`` can answer differently in ``~`` and in ``/var/log``.
+4. Otherwise a built-in runs: ``help``, ``hint``, ``tasks``, ``history``,
+   ``clear`` (also ``cls`` and ``Clear-Host``) and ``exit``.
+5. Otherwise, if the first word is a command the lab knows, the lab says it has
+   no output for those options; if not, the shell's own "not found" error.
+
+Matching uses :mod:`sparkquill.matching`, exactly like typed-answer questions.
+Nothing is executed: every output is text from the lab file.
+"""
+from __future__ import annotations
+
+import copy
+import re
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from types import MappingProxyType
+from typing import Any
+
+from .errors import InvalidArgumentError, LabStateError, LabValidationError
+from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, is_match, regex_problem, trim
+from .schema import DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, Adder, Issue, _text, _unknown_keys
+
+LAB_SCHEMA = "sparkquill.lab/1"
+LAB_CATALOG_SCHEMA = "sparkquill.labs/1"
+PLATFORMS = ("linux", "macos", "windows")
+SHELLS = ("bash", "zsh", "cmd", "powershell")
+#: The shells that make sense on each platform.
+PLATFORM_SHELLS = MappingProxyType({"linux": ("bash", "zsh"), "macos": ("zsh", "bash"), "windows": ("cmd", "powershell")})
+SESSION_VERSION = 1
+
+LAB_LIMITS = MappingProxyType({
+    "maxTitle": DECK_LIMITS["maxTitle"],
+    "maxDescription": DECK_LIMITS["maxDescription"],
+    "maxTags": DECK_LIMITS["maxTags"],
+    "maxTag": DECK_LIMITS["maxTag"],
+    "maxBriefing": 4000,
+    "minObjectives": 1,
+    "maxObjectives": 20,
+    "maxCommands": 120,
+    "maxTask": 500,
+    "maxHint": 500,
+    "maxExplanation": 2000,
+    "maxOutput": 8000,
+    "maxCwd": 200,
+    "maxAccept": DECK_LIMITS["maxAccept"],
+    "maxAcceptText": DECK_LIMITS["maxAcceptText"],
+    "minTimeLimit": 30,
+    "maxTimeLimit": 3600,
+    "maxHistory": 200,
+})
+
+LAB_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "platform", "shell", "difficulty", "host",
+            "user", "cwd", "timeLimit", "briefing", "objectives", "commands")
+OBJECTIVE_KEYS = ("id", "task", "hint", "accept", "match", "caseSensitive", "in", "output", "cwd", "explanation")
+COMMAND_KEYS = ("accept", "match", "caseSensitive", "in", "output", "cwd")
+
+HOST = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$")
+USER = re.compile(r"^[A-Za-z0-9._-]{1,32}$")
+DEFAULT_HOST = "sparkbox"
+DEFAULT_USER = "analyst"
+
+BUILTINS = ("help", "hint", "tasks", "history", "clear", "cls", "clear-host", "exit", "logout")
+#: Real commands of each shell. Typing one the lab has no output for says so, instead of "not found".
+#: Lower case; mirrored in lab.js and checked by the parity fixtures.
+COMMON_COMMANDS = MappingProxyType({
+    "bash": frozenset("""
+        awk cat cd chmod chown cp crontab curl cut date df dig du echo env export file find free
+        grep head history hostname htop id ifconfig ip journalctl kill last lastlog less ls lsof man
+        mkdir more mv netstat nslookup ping pkill ps pwd rm sed sort ss stat sudo systemctl tail top
+        touch tree uname uniq uptime w wc wget who whoami xargs
+    """.split()),
+    "zsh": frozenset("""
+        awk cat cd chmod chown cp crontab csrutil curl cut date defaults df dig dscl du echo env
+        export file find free grep head history hostname htop id ifconfig ip journalctl kill last
+        lastlog launchctl less log ls lsof man mdfind mkdir more mv netstat nslookup osascript ping
+        pkill pmset profiles ps pwd rm scutil sed sort spctl ss stat sudo sw_vers system_profiler
+        systemctl tail top touch tree uname uniq uptime w wc wget who whoami xargs
+    """.split()),
+    "cmd": frozenset("""
+        arp attrib cd chdir cls copy del dir echo find findstr hostname ipconfig more move net
+        netstat nslookup ping qprocess query quser reg sc schtasks set systeminfo taskkill tasklist
+        tree type ver wevtutil whoami wmic
+    """.split()),
+    "powershell": frozenset("""
+        cat cd clear-host dir echo gci gcm get-acl get-childitem get-ciminstance get-command
+        get-content get-date get-eventlog get-filehash get-help get-item get-localgroupmember
+        get-localuser get-location get-member get-netipaddress get-nettcpconnection get-process
+        get-scheduledtask get-service get-winevent gps gsv ls measure-object ps pwd select-object
+        select-string set-location sort-object stop-process test-netconnection type where-object
+        whoami
+    """.split()),
+})
+
+
+# --------------------------------------------------------------------------- validation
+
+def _check_lines(raw: dict, path: str, add: Adder) -> dict[str, Any]:
+    """accept / match / caseSensitive, shared by objectives and commands."""
+    out: dict[str, Any] = {}
+    mode = raw.get("match", DEFAULT_MODE)
+    if mode not in MATCH_MODES:
+        add(f"{path}.match", f"must be one of {', '.join(MATCH_MODES)}")
+        mode = DEFAULT_MODE
+    accept: list[str] = []
+    raw_accept = raw.get("accept")
+    if not isinstance(raw_accept, list) or not raw_accept:
+        add(f"{path}.accept", "must be a non-empty array of accepted commands")
+    else:
+        if len(raw_accept) > LAB_LIMITS["maxAccept"]:
+            add(f"{path}.accept", f"at most {LAB_LIMITS['maxAccept']} accepted commands")
+        for i, a in enumerate(raw_accept[: LAB_LIMITS["maxAccept"]]):
+            ap = f"{path}.accept[{i}]"
+            text = _text(a, ap, LAB_LIMITS["maxAcceptText"], add, True)
+            if not text:
+                continue
+            if text in accept:
+                add(ap, "duplicate accepted command")
+                continue
+            if mode == "regex":
+                problem = regex_problem(text)
+                if problem:
+                    add(ap, problem)
+            accept.append(text)
+    out["accept"] = accept
+    if mode != DEFAULT_MODE:
+        out["match"] = mode
+    cs = raw.get("caseSensitive")
+    if cs is not None:
+        if not isinstance(cs, bool):
+            add(f"{path}.caseSensitive", "must be true or false")
+        elif cs != CASE_SENSITIVE_DEFAULT[mode]:
+            out["caseSensitive"] = cs
+    return out
+
+
+def _check_output(raw: dict, path: str, add: Adder) -> dict[str, Any]:
+    """in / output / cwd: where an entry applies, what it prints and where it moves the prompt."""
+    out: dict[str, Any] = {}
+    where = _text(raw.get("in"), f"{path}.in", LAB_LIMITS["maxCwd"], add, False)
+    if where:
+        out["in"] = where
+    output = _text(raw.get("output"), f"{path}.output", LAB_LIMITS["maxOutput"], add, False, keep_whitespace=True)
+    if output:
+        out["output"] = output
+    cwd = _text(raw.get("cwd"), f"{path}.cwd", LAB_LIMITS["maxCwd"], add, False)
+    if cwd:
+        out["cwd"] = cwd
+    return out
+
+
+def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
+    """Validate a lab without raising. Returns ``(lab or None, issues)`` like :func:`sparkquill.check_deck`."""
+    issues: list[Issue] = []
+
+    def add(path: str, message: str) -> None:
+        issues.append({"path": path, "message": message})
+
+    if not isinstance(raw, dict):
+        return None, [{"path": "lab", "message": "must be a JSON object"}]
+
+    if raw.get("schema") != LAB_SCHEMA:
+        add("schema", f'must be "{LAB_SCHEMA}"')
+    _unknown_keys(raw, LAB_KEYS, "deck", add)  # "deck" = report top-level keys without a prefix
+    if "$schema" in raw and not isinstance(raw["$schema"], str):
+        add("$schema", "must be a string")
+
+    lab_id = raw["id"].strip() if isinstance(raw.get("id"), str) else ""
+    if not SLUG.match(lab_id):
+        add("id", 'must be a lowercase slug such as "linux-triage"')
+    title = _text(raw.get("title"), "title", LAB_LIMITS["maxTitle"], add, True)
+    description = _text(raw.get("description"), "description", LAB_LIMITS["maxDescription"], add, False)
+
+    tags: list[str] = []
+    if "tags" in raw:
+        raw_tags = raw["tags"]
+        if not isinstance(raw_tags, list):
+            add("tags", "must be an array of strings")
+        else:
+            if len(raw_tags) > LAB_LIMITS["maxTags"]:
+                add("tags", f"at most {LAB_LIMITS['maxTags']} tags")
+            for i, t in enumerate(raw_tags[: LAB_LIMITS["maxTags"]]):
+                tag = _text(t, f"tags[{i}]", LAB_LIMITS["maxTag"], add, True)
+                if tag and tag.lower() not in tags:
+                    tags.append(tag.lower())
+
+    platform = raw.get("platform")
+    if platform not in PLATFORMS:
+        add("platform", f"must be one of {', '.join(PLATFORMS)}")
+        platform = None
+    shell = raw.get("shell")
+    if shell not in SHELLS:
+        add("shell", f"must be one of {', '.join(SHELLS)}")
+        shell = None
+    elif platform and shell not in PLATFORM_SHELLS[platform]:
+        add("shell", f"{shell} does not run on {platform}; use {' or '.join(PLATFORM_SHELLS[platform])}")
+
+    difficulty = None
+    if raw.get("difficulty") not in (None, ""):
+        difficulty = raw["difficulty"] if raw["difficulty"] in DIFFICULTIES else None
+        if not difficulty:
+            add("difficulty", f"must be one of {', '.join(DIFFICULTIES)}")
+
+    host = ""
+    if raw.get("host") is not None:
+        host = raw["host"].strip() if isinstance(raw["host"], str) else ""
+        if not HOST.match(host):
+            add("host", 'must be a host name of 1-40 letters, digits, "." or "-"')
+    user = ""
+    if raw.get("user") is not None:
+        user = raw["user"].strip() if isinstance(raw["user"], str) else ""
+        if not USER.match(user):
+            add("user", 'must be a user name of 1-32 letters, digits, ".", "_" or "-"')
+    cwd = _text(raw.get("cwd"), "cwd", LAB_LIMITS["maxCwd"], add, False)
+
+    time_limit = None
+    if raw.get("timeLimit") is not None:
+        value = raw["timeLimit"]
+        lo, hi = LAB_LIMITS["minTimeLimit"], LAB_LIMITS["maxTimeLimit"]
+        whole = isinstance(value, (int, float)) and not isinstance(value, bool) and float(value).is_integer()
+        if not whole or not lo <= value <= hi:
+            add("timeLimit", f"must be a whole number of seconds from {lo} to {hi}")
+        else:
+            time_limit = int(value)
+
+    briefing = _text(raw.get("briefing"), "briefing", LAB_LIMITS["maxBriefing"], add, True)
+
+    objectives: list[dict[str, Any]] = []
+    raw_obj = raw.get("objectives")
+    if not isinstance(raw_obj, list):
+        add("objectives", "must be an array")
+    elif not LAB_LIMITS["minObjectives"] <= len(raw_obj) <= LAB_LIMITS["maxObjectives"]:
+        add("objectives", f"must have {LAB_LIMITS['minObjectives']}-{LAB_LIMITS['maxObjectives']} objectives")
+    else:
+        seen: set[str] = set()
+        for i, o in enumerate(raw_obj):
+            p = f"objectives[{i}]"
+            if not isinstance(o, dict):
+                add(p, "must be an object")
+                continue
+            _unknown_keys(o, OBJECTIVE_KEYS, p, add)
+            oid = o["id"].strip() if isinstance(o.get("id"), str) else ""
+            if not ITEM_ID.match(oid):
+                add(f"{p}.id", 'must be 1-40 letters, digits, "-" or "_"')
+            elif oid in seen:
+                add(f"{p}.id", f'duplicate objective id "{oid}"')
+            seen.add(oid)
+            obj: dict[str, Any] = {"id": oid, "task": _text(o.get("task"), f"{p}.task", LAB_LIMITS["maxTask"], add, True)}
+            hint = _text(o.get("hint"), f"{p}.hint", LAB_LIMITS["maxHint"], add, False)
+            if hint:
+                obj["hint"] = hint
+            obj.update(_check_lines(o, p, add))
+            obj.update(_check_output(o, p, add))
+            explanation = _text(o.get("explanation"), f"{p}.explanation", LAB_LIMITS["maxExplanation"], add, False)
+            if explanation:
+                obj["explanation"] = explanation
+            objectives.append(obj)
+
+    commands: list[dict[str, Any]] = []
+    if "commands" in raw:
+        raw_cmds = raw["commands"]
+        if not isinstance(raw_cmds, list):
+            add("commands", "must be an array")
+        elif len(raw_cmds) > LAB_LIMITS["maxCommands"]:
+            add("commands", f"at most {LAB_LIMITS['maxCommands']} commands")
+        else:
+            for i, c in enumerate(raw_cmds):
+                p = f"commands[{i}]"
+                if not isinstance(c, dict):
+                    add(p, "must be an object")
+                    continue
+                _unknown_keys(c, COMMAND_KEYS, p, add)
+                cmd = _check_lines(c, p, add)
+                cmd.update(_check_output(c, p, add))
+                if "output" not in c and "cwd" not in c:
+                    add(p, "needs an output or a cwd")
+                commands.append(cmd)
+
+    if issues:
+        return None, issues
+    lab: dict[str, Any] = {"schema": LAB_SCHEMA, "id": lab_id, "title": title}
+    if description:
+        lab["description"] = description
+    if tags:
+        lab["tags"] = tags
+    lab["platform"] = platform
+    lab["shell"] = shell
+    if difficulty:
+        lab["difficulty"] = difficulty
+    if host:
+        lab["host"] = host
+    if user:
+        lab["user"] = user
+    if cwd:
+        lab["cwd"] = cwd
+    if time_limit:
+        lab["timeLimit"] = time_limit
+    lab["briefing"] = briefing
+    lab["objectives"] = objectives
+    if commands:
+        lab["commands"] = commands
+    return lab, issues
+
+
+def validate_lab(raw: object, *, source: str = "lab") -> dict[str, Any]:
+    """Validate and normalise a lab, raising :class:`LabValidationError` with every issue."""
+    lab, issues = check_lab(raw)
+    if issues:
+        if issues == [{"path": "lab", "message": "must be a JSON object"}]:
+            raise LabValidationError(f"{source} is not a SparkQuill lab.", issues, details={"source": source})
+        raise LabValidationError(f"{source} failed validation with {len(issues)} problem(s).", issues,
+                                 details={"source": source})
+    assert lab is not None
+    return lab
+
+
+# --------------------------------------------------------------------------- the simulated shell
+
+def home_dir(lab: dict[str, Any]) -> str:
+    user = lab.get("user", DEFAULT_USER)
+    if lab["shell"] in ("cmd", "powershell"):
+        return f"C:\\Users\\{user}"
+    return f"/Users/{user}" if lab["platform"] == "macos" else f"/home/{user}"
+
+
+def start_dir(lab: dict[str, Any]) -> str:
+    return lab.get("cwd") or home_dir(lab)
+
+
+def prompt(lab: dict[str, Any], cwd: str) -> str:
+    """The prompt each shell shows, e.g. ``analyst@web01:~$ `` or ``PS C:\\Users\\analyst> ``."""
+    user = lab.get("user", DEFAULT_USER)
+    host = lab.get("host", DEFAULT_HOST)
+    home = home_dir(lab)
+    shell = lab["shell"]
+    if shell == "cmd":
+        return f"{cwd}>"
+    if shell == "powershell":
+        return f"PS {cwd}> "
+    short = "~" + cwd[len(home):] if cwd == home or cwd.startswith(home + "/") else cwd
+    if shell == "zsh":
+        base = "~" if short == "~" else (short.rstrip("/").rsplit("/", 1)[-1] or "/")
+        return f"{user}@{host} {base} % "
+    sigil = "#" if user == "root" else "$"
+    return f"{user}@{host}:{short}{sigil} "
+
+
+def not_found(shell: str, word: str) -> str:
+    """The shell's own error for an unknown command."""
+    if shell == "zsh":
+        return f"zsh: command not found: {word}"
+    if shell == "cmd":
+        return f"'{word}' is not recognized as an internal or external command,\noperable program or batch file."
+    if shell == "powershell":
+        return (f"{word}: The term '{word}' is not recognized as a name of a cmdlet, function, script file, "
+                "or executable program.\nCheck the spelling of the name, or if a path was included, "
+                "verify that the path is correct and try again.")
+    return f"bash: {word}: command not found"
+
+
+NO_OUTPUT = "[sim] This lab has no output for that exact command. Type hint if you are stuck."
+_FIRST_WORD = re.compile(r"^[^ \t|;&<>]+")
+
+
+def _first_word(text: str) -> str:
+    m = _FIRST_WORD.match(trim(text))
+    return m.group(0).lower() if m else ""
+
+
+def _matches(entry: dict[str, Any], typed: str) -> bool:
+    return is_match(typed, entry["accept"], entry.get("match", DEFAULT_MODE), entry.get("caseSensitive"))
+
+
+@dataclass
+class Reply:
+    """What the shell prints for one line.
+
+    ``kind`` is one of ``empty``, ``objective``, ``command``, ``builtin``,
+    ``partial`` (a known command with options the lab has no output for),
+    ``unknown`` (not a command here) or ``exit``.
+    """
+
+    kind: str
+    output: str = ""
+    completed: list[str] = field(default_factory=list)
+    clear: bool = False
+    finished: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"kind": self.kind, "output": self.output, "completed": list(self.completed),
+                "clear": self.clear, "finished": self.finished}
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class LabSession:
+    """One run through a lab. Mirrors ``LabSession`` in ``web/assets/js/core/lab.js``.
+
+    ``to_dict()`` / ``restore()`` save and resume it.
+    """
+
+    def __init__(self, lab: dict[str, Any], state: dict[str, Any]):
+        self.lab = lab
+        self.state = state
+
+    @classmethod
+    def create(cls, lab: dict[str, Any], *, timed: bool = True) -> "LabSession":
+        """Start a lab. ``lab`` must come from :func:`validate_lab`. ``timed=False`` ignores ``timeLimit``."""
+        if not isinstance(lab, dict) or lab.get("schema") != LAB_SCHEMA or "objectives" not in lab:
+            raise InvalidArgumentError("LabSession.create needs a lab from validate_lab.")
+        return cls(lab, {"version": SESSION_VERSION, "labId": lab["id"], "cwd": start_dir(lab), "done": [],
+                         "hints": 0, "history": [], "timed": bool(timed), "timedOut": False,
+                         "startedAt": _now(), "finishedAt": None})
+
+    @classmethod
+    def restore(cls, lab: dict[str, Any], saved: Any) -> "LabSession":
+        def fail(why: str) -> None:
+            raise LabStateError(f"Saved lab cannot be resumed: {why}.", hint="Start the lab again.")
+        if not isinstance(saved, dict):
+            fail("no saved data")
+        if saved.get("version") != SESSION_VERSION:
+            fail("it was saved by a different SparkQuill version")
+        if saved.get("labId") != lab["id"]:
+            fail("it belongs to another lab")
+        ids = [o["id"] for o in lab["objectives"]]
+        done = saved.get("done")
+        if not isinstance(done, list) or any(d not in ids for d in done) or len(set(done)) != len(done):
+            fail("the lab has changed")
+        if not isinstance(saved.get("cwd"), str) or not isinstance(saved.get("history"), list):
+            fail("the saved state is damaged")
+        if not isinstance(saved.get("hints"), int) or saved["hints"] < 0:
+            fail("the saved state is damaged")
+        return cls(lab, copy.deepcopy(saved))
+
+    # -- state ---------------------------------------------------------------
+    @property
+    def cwd(self) -> str:
+        return self.state["cwd"]
+
+    @property
+    def prompt(self) -> str:
+        return prompt(self.lab, self.cwd)
+
+    @property
+    def done(self) -> list[str]:
+        return list(self.state["done"])
+
+    @property
+    def total(self) -> int:
+        return len(self.lab["objectives"])
+
+    @property
+    def is_complete(self) -> bool:
+        return len(self.state["done"]) == self.total
+
+    @property
+    def is_over(self) -> bool:
+        """Complete, or the clock ran out."""
+        return self.is_complete or self.state["timedOut"]
+
+    @property
+    def time_limit(self) -> int | None:
+        return self.lab.get("timeLimit") if self.state.get("timed", True) else None
+
+    def objectives(self) -> list[tuple[dict[str, Any], bool]]:
+        """Every objective with whether it is done."""
+        return [(o, o["id"] in self.state["done"]) for o in self.lab["objectives"]]
+
+    def next_objective(self) -> dict[str, Any] | None:
+        return next((o for o, ok in self.objectives() if not ok), None)
+
+    # -- actions -------------------------------------------------------------
+    def run(self, line: str) -> Reply:
+        """Type one line at the prompt and get the shell's reply."""
+        if self.state["timedOut"]:
+            raise LabStateError("Time is up for this lab.", hint="Start the lab again to retry.")
+        if not isinstance(line, str):
+            raise InvalidArgumentError("A lab line must be a string.")
+        if len(line) > MAX_INPUT:
+            return Reply("unknown", f"[sim] That line is too long (over {MAX_INPUT} characters).")
+        typed = trim(line)
+        if not typed:
+            return Reply("empty")
+        history = self.state["history"]
+        history.append(typed)
+        del history[: max(0, len(history) - LAB_LIMITS["maxHistory"])]
+
+        for obj in self.lab["objectives"]:
+            if self._applies(obj, typed):
+                fresh = obj["id"] not in self.state["done"]
+                if fresh:
+                    self.state["done"].append(obj["id"])
+                self._move(obj)
+                output = obj.get("output") or self._command_output(typed)
+                finished = fresh and self.is_complete
+                if finished:
+                    self.state["finishedAt"] = _now()
+                return Reply("objective" if fresh else "command", output, [obj["id"]] if fresh else [],
+                             finished=finished)
+        for cmd in self.lab.get("commands", []):
+            if self._applies(cmd, typed):
+                self._move(cmd)
+                return Reply("command", cmd.get("output", ""))
+        word = _first_word(typed)
+        if word in BUILTINS and typed.lower() == word:
+            return self._builtin(word)
+        if word and (word in self._known_words() or word in COMMON_COMMANDS[self.lab["shell"]]):
+            return Reply("partial", NO_OUTPUT)
+        return Reply("unknown", not_found(self.lab["shell"], _FIRST_WORD.match(typed).group(0) if word else typed))
+
+    def hint(self) -> str:
+        """The next objective's hint (counted)."""
+        nxt = self.next_objective()
+        if nxt is None:
+            return "Every objective is done."
+        self.state["hints"] += 1
+        return f"Hint: {nxt.get('hint') or nxt['task']}"
+
+    def expire(self) -> None:
+        """The countdown hit zero. Further input raises LabStateError."""
+        if not self.is_over:
+            self.state["timedOut"] = True
+            self.state["finishedAt"] = _now()
+
+    def results(self) -> dict[str, Any]:
+        return {"labId": self.lab["id"], "title": self.lab["title"], "done": len(self.state["done"]),
+                "total": self.total, "complete": self.is_complete, "timedOut": self.state["timedOut"],
+                "hints": self.state["hints"], "commands": len(self.state["history"]),
+                "startedAt": self.state["startedAt"], "finishedAt": self.state["finishedAt"]}
+
+    def to_dict(self) -> dict[str, Any]:
+        return copy.deepcopy(self.state)
+
+    # -- helpers -------------------------------------------------------------
+    def _move(self, entry: dict[str, Any]) -> None:
+        if entry.get("cwd"):
+            self.state["cwd"] = entry["cwd"]
+
+    def _applies(self, entry: dict[str, Any], typed: str) -> bool:
+        return entry.get("in", self.state["cwd"]) == self.state["cwd"] and _matches(entry, typed)
+
+    def _command_output(self, typed: str) -> str:
+        for cmd in self.lab.get("commands", []):
+            if self._applies(cmd, typed):
+                self._move(cmd)
+                return cmd.get("output", "")
+        return ""
+
+    def _known_words(self) -> set[str]:
+        words = set()
+        for entry in (*self.lab["objectives"], *self.lab.get("commands", [])):
+            if entry.get("match") == "regex":
+                continue
+            for a in entry["accept"]:
+                w = _first_word(a)
+                if w:
+                    words.add(w)
+        return words
+
+    def _builtin(self, word: str) -> Reply:
+        if word == "help":
+            lines = ["SparkQuill Terminal Lab: every output here is simulated. Nothing runs on your machine.",
+                     "", "  help      this list", "  tasks     show the objectives", "  hint      a nudge for the next objective",
+                     "  history   commands you have typed", "  clear     clear the screen (cls, Clear-Host)",
+                     "  exit      leave the lab", "", "Everything else is sent to the simulated shell."]
+            return Reply("builtin", "\n".join(lines))
+        if word == "tasks":
+            lines = [f"[{'x' if ok else ' '}] {i + 1}. {o['task']}" for i, (o, ok) in enumerate(self.objectives())]
+            return Reply("builtin", "\n".join(lines))
+        if word == "hint":
+            return Reply("builtin", self.hint())
+        if word == "history":
+            hist = self.state["history"]
+            return Reply("builtin", "\n".join(f"{i + 1:>4}  {h}" for i, h in enumerate(hist)))
+        if word in ("clear", "cls", "clear-host"):
+            return Reply("builtin", clear=True)
+        return Reply("exit", "logout" if self.lab["shell"] in ("bash", "zsh") else "")
+
+
+# --------------------------------------------------------------------------- files and catalog
+
+@dataclass(frozen=True)
+class LabFolderReport:
+    labs: list[tuple[Any, dict[str, Any]]]
+    errors: list[tuple[Any, Exception]]
+
+
+def load_lab(path: Any) -> dict[str, Any]:
+    """Read and validate one lab file (named ``<id>.json``)."""
+    from pathlib import Path
+    from .files import read_json
+    p = Path(path)
+    lab = validate_lab(read_json(p), source=p.name)
+    if p.name != f"{lab['id']}.json":
+        raise LabValidationError(f"{p.name} holds lab {lab['id']!r}.",
+                                 [{"path": "id", "message": f'file must be named "{lab["id"]}.json"'}],
+                                 details={"source": p.name})
+    return lab
+
+
+def load_labs_dir(folder: Any) -> LabFolderReport:
+    """Load every lab in ``folder``. Anything but ``<id>.json`` labs (and README.md) is an error."""
+    from pathlib import Path
+    from .errors import SparkQuillError, wrap_error
+    labs: list[tuple[Any, dict[str, Any]]] = []
+    errors: list[tuple[Any, Exception]] = []
+    folder = Path(folder)
+    if not folder.is_dir():
+        return LabFolderReport(labs, errors)
+    seen: dict[str, Any] = {}
+    for p in sorted(folder.iterdir()):
+        if p.name == "README.md":
+            continue
+        if p.is_dir() or p.suffix != ".json" or p.name.startswith("."):
+            errors.append((p, LabValidationError(f"{p.name} is not a lab file.",
+                                                 [{"path": "lab", "message": "labs/ holds only <id>.json lab files"}])))
+            continue
+        try:
+            lab = load_lab(p)
+        except SparkQuillError as err:
+            errors.append((p, err))
+            continue
+        except Exception as err:  # noqa: BLE001 - reported, never swallowed
+            errors.append((p, wrap_error(err, LabValidationError)))
+            continue
+        if lab["id"] in seen:
+            errors.append((p, LabValidationError(f"Duplicate lab id {lab['id']!r}.",
+                                                 [{"path": "id", "message": "is used by another lab"}])))
+            continue
+        seen[lab["id"]] = p
+        labs.append((p, lab))
+    return LabFolderReport(labs, errors)
+
+
+PLATFORM_ORDER = {p: i for i, p in enumerate(PLATFORMS)}
+SHELL_ORDER = {s: i for i, s in enumerate(SHELLS)}
+
+
+def build_lab_catalog(labs: list[dict[str, Any]]) -> dict[str, Any]:
+    """The generated ``labs/index.json`` the web app reads."""
+    tier = {d: i for i, d in enumerate(DIFFICULTIES)}
+
+    def rank(lab: dict[str, Any]) -> tuple[int, int, int, str]:
+        return (PLATFORM_ORDER[lab["platform"]], SHELL_ORDER[lab["shell"]], tier.get(lab.get("difficulty", ""), 9),
+                lab["title"].lower())
+    entries = []
+    for lab in sorted(labs, key=rank):
+        entry = {"id": lab["id"], "file": f"{lab['id']}.json", "title": lab["title"],
+                 "description": lab.get("description", ""), "platform": lab["platform"], "shell": lab["shell"],
+                 "difficulty": lab.get("difficulty", ""), "objectives": len(lab["objectives"]),
+                 "timeLimit": lab.get("timeLimit", 0), "tags": lab.get("tags", [])}
+        entries.append(entry)
+    return {"schema": LAB_CATALOG_SCHEMA, "labs": entries}
+
+
+def dumps_lab(lab: dict[str, Any]) -> str:
+    import json
+    return json.dumps({"$schema": "../schema/lab.schema.json", **lab}, indent=2, ensure_ascii=False) + "\n"
+
+
+__all__ = [
+    "LAB_SCHEMA", "LAB_LIMITS", "PLATFORMS", "SHELLS", "LabSession", "Reply", "check_lab", "validate_lab",
+    "load_lab", "load_labs_dir", "build_lab_catalog", "dumps_lab", "prompt", "not_found",
+]

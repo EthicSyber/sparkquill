@@ -22,9 +22,9 @@ SparkQuill is a quiz builder and study tool in two halves:
 | | |
 |---|---|
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only. |
-| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a deck library, a quiz runner and an in-browser deck builder, in a neon cyber theme. |
+| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a deck library, a quiz runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert and coding decks: **16 decks, 534 questions**.
+It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert, command-line and coding decks: **20 decks, 578 questions and 7 terminal labs**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -49,12 +49,34 @@ Some things you should be able to type, not just recognise. A **typed-answer** q
 
 Write them in JSON, the web builder (with a box to test answers) or a spreadsheet. The format is in [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md#typed-answers-type-command).
 
+## `$_` Terminal Lab
+
+Learn the command line by using it. A lab opens with a short briefing, then gives you a simulated shell and a list of objectives. Type real commands to find what is happening on the system: processes, connections, logins, scheduled tasks, startup items and logs. Every output is written in the lab file, so nothing runs on your machine.
+
+| Lab | Shell | Clock |
+|---|---|---|
+| Bash basics · CMD basics · PowerShell basics | bash, CMD, PowerShell | none |
+| Linux incident triage | bash | 10 min |
+| macOS persistence hunt | zsh | 10 min |
+| Windows CMD triage | CMD | 10 min |
+| Windows PowerShell triage | PowerShell | 12 min |
+
+Type `hint` when stuck and `tasks` to see what is left. Play them on the site or in your terminal:
+
+```bash
+sparkquill labs                         # list the labs
+sparkquill lab linux-incident-triage    # run one (add --no-timer to practise)
+```
+
+Questions can also carry a **lesson** (a briefing shown before the question) and a **time limit**. Turn on "Timed challenge" and you have to answer before the clock runs out. Labs use their own format, described in [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md#terminal-labs).
+
 ## 🗂 Decks
 
 | Track | Decks |
 |---|---|
 | **Networking** | CCNA: Subnetting · Switching · Routing · Security · Labs · Mixed expert, OSI model, HTTP status codes |
 | **Cybersecurity** | CompTIA PenTest+ (PT0-003) · CompTIA SecAI+ (CY0-001) · OffSec OSCP+ (PEN-200) · EC-Council CPENT |
+| **Command line** | System recon: Linux · macOS · Windows, Shells and their use cases |
 | **Code** | Python Fundamentals · C# Fundamentals · Web Development Fundamentals |
 | **Other** | Computing trivia |
 
@@ -102,7 +124,8 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - `validate`, `check` and `build`: strict checks on decks *and* the web app (Content Security Policy, links, banned JavaScript, matching versions) before anything is written
 - `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
-- `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers and a results breakdown
+- `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers, lessons, timers and a results breakdown
+- `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions with objectives, hints and a clock
 - `new`, `info`, `schema` and `serve`
 - A typed API (`Deck`, `Question`, `QuizSession`), atomic and canonical file writes, and the **SparkQuill exceptions toolkit** (`SparkQuillError` plus subclasses with stable `SQ_*` codes, shared with the web app)
 
@@ -111,6 +134,8 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
+- Lessons before questions and **timed challenges** with a visible countdown
+- A **Terminal Lab** with command history, hints, pause and resume, best times and a lab report
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, local saving, and JSON export and import (SparkQuill format only)
@@ -120,10 +145,11 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 ## 🧬 Layout
 
 ```
-src/sparkquill/   Python package: errors, schema, matching, models, files, legacy, csvio, catalog, engine, build, tui, cli
+src/sparkquill/   Python package: errors, schema, matching, models, files, legacy, csvio, catalog, engine, labs, build, tui, cli
 web/              Website source: HTML pages, assets/css, assets/js/{core,ui,pages}
 decks/            The published quizzes (*.json), strict
-schema/           deck.schema.json, the canonical deck format
+labs/             The terminal labs (*.json), strict
+schema/           deck.schema.json and lab.schema.json, the canonical formats
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py, import_legacy.py (+ manifest)
 docs/             PYTHON (reference), QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING; assets/ for this README
@@ -151,4 +177,4 @@ SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicS
 
 You're free to use, change and share it, including in commercial work. The one condition is that you keep the copyright notice, `Copyright (c) 2026 EthicSyber`, and the licence text with any copy or substantial part of the code. If SparkQuill helps you pass an exam, a mention or a link back is appreciated.
 
-<p align="center"><sub><code>SPARKQUILL v1.2.1</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>
+<p align="center"><sub><code>SPARKQUILL v1.3.0</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>

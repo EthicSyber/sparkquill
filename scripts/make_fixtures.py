@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+from sparkquill.labs import COMMON_COMMANDS, LabSession, check_lab
 from sparkquill.matching import is_match
 from sparkquill.schema import check_deck
 
@@ -30,10 +31,12 @@ FULL = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/1", 
             {"id": "q1", "type": "multiple-choice", "prompt": "Which route wins?",
              "code": "\n\nR1# show ip route\n  O  10.0.0.0/8 [110/2]   \n\n",
              "choices": [{"id": "A", "text": "O"}, {"id": "B", "text": "S"}], "answer": "A",
-             "category": "Routing Table", "difficulty": "expert", "explanation": "Longest match."},
+             "category": "Routing Table", "difficulty": "expert", "explanation": "Longest match.",
+             "lesson": "  Routers pick the longest prefix first.\n\nThen `administrative distance`.  ",
+             "timeLimit": 30.0},
             {"id": "q2", "type": "true-false", "prompt": "Switches flood unknown unicast.",
              "choices": [{"id": "A", "text": "True"}, {"id": "B", "text": "False"}], "answer": "A",
-             "difficulty": "entry"},
+             "difficulty": "entry", "timeLimit": 900},
             {"id": "q3", "type": "multi-select", "prompt": "Pick the routing protocols.",
              "choices": [{"id": "A", "text": "OSPF"}, {"id": "B", "text": "EIGRP"}, {"id": "C", "text": "STP"}],
              "answer": ["A", "B", "A"], "category": "Routing", "difficulty": "intermediate"}]}
@@ -52,7 +55,8 @@ COMMANDS = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/
                 {"id": "re", "type": "command", "prompt": "Any private 10.x address.",
                  "accept": ["10(\\.\\d{1,3}){3}"], "match": "regex", "language": "text"},
                 {"id": "plain", "type": "command", "prompt": "List files.", "accept": ["ls -la"],
-                 "match": "command", "caseSensitive": False}]}
+                 "match": "command", "caseSensitive": False, "timeLimit": 5,
+                 "lesson": "ls lists a folder. -l is the long format, -a shows hidden files."}]}
 
 #: (mode, caseSensitive or None, accepted answers, typed input). expected.json records Python's verdicts.
 MATCH_CASES = [
@@ -140,6 +144,12 @@ def invalid_cases():
              "accept": ["(unclosed", "(?P<n>x)", "(?<n>x)", "\\Ax\\Z", "(?i)x", "ok+"]}])),
         "command-too-many-accept": case(lambda d: d.update(questions=[
             {"id": "c", "type": "command", "prompt": "Type it.", "accept": [f"a{i}" for i in range(21)]}])),
+        "bad-time-limits": case(lambda d: d.update(questions=[
+            {**copy.deepcopy(q0(d)), "id": f"t{i}", "timeLimit": v}
+            for i, v in enumerate(["30", 4, 901, 2.5, True, -10, None])])),
+        "bad-lesson": case(lambda d: d.update(questions=[
+            {**copy.deepcopy(q0(d)), "id": "l1", "lesson": ["x"]},
+            {**copy.deepcopy(q0(d)), "id": "l2", "lesson": "x" * 4001}])),
     }
 
 
@@ -158,6 +168,120 @@ UPLOADS = {
                                "correct_answer": "a", "answers": ["a", "b"]}],
     "random-json.json": {"hello": "world"},
 }
+
+
+# --------------------------------------------------------------------------- labs
+
+LAB_BASE = {"schema": "sparkquill.lab/1", "id": "fixture-lab", "title": "Fixture lab", "platform": "linux",
+            "shell": "bash", "briefing": "Find the process.",
+            "objectives": [{"id": "ps", "task": "List processes.", "accept": ["ps aux", "ps -ef"],
+                            "output": "PID CMD\n1 init"}]}
+
+LAB_BASH = {"$schema": "../schema/lab.schema.json", "schema": "sparkquill.lab/1", "id": "fixture-bash",
+            "title": "  Bash fixture  ", "description": "Every field.", "tags": ["Linux", "linux", "Triage"],
+            "platform": "linux", "shell": "bash", "difficulty": "entry", "host": "web01", "user": "analyst",
+            "timeLimit": 120, "briefing": "  Something is listening.\n\nFind it.  ",
+            "objectives": [
+                {"id": "procs", "task": "List every process.", "hint": "ps with BSD options",
+                 "accept": ["ps aux", "ps -ef"], "output": "\n  PID TTY CMD\n    1 ?   init   \n"},
+                {"id": "sockets", "task": "Show listening sockets with processes.", "hint": "ss -tulpn",
+                 "accept": ["ss -(?=[a-z]*t)(?=[a-z]*l)(?=[a-z]*p)[tulpn]{3,5}", "netstat -[tulpn]{4,5}"],
+                 "match": "regex", "explanation": "-l listening, -p process."},
+                {"id": "logs", "task": "Go to /var/log.", "accept": ["cd /var/log"], "cwd": "/var/log"},
+                {"id": "grep", "task": "Count failed logins.", "accept": ["grep -c 'Failed password' auth.log"],
+                 "match": "code", "caseSensitive": False}],
+            "commands": [
+                {"accept": ["ss -tulpn", "ss -tlpn"], "output": "LISTEN 0 5 0.0.0.0:4444 users:((\"nc\",pid=4242))"},
+                {"accept": ["cd", "cd ~"], "cwd": "/home/analyst"},
+                {"accept": ["cd /tmp"], "cwd": "/tmp", "output": ""},
+                {"accept": ["whoami"], "output": "analyst"},
+                {"accept": ["ls"], "in": "/var/log", "output": "auth.log  syslog"},
+                {"accept": ["ls"], "output": "notes.txt"}]}
+
+LAB_ZSH = {"schema": "sparkquill.lab/1", "id": "fixture-zsh", "title": "Zsh fixture", "platform": "macos",
+           "shell": "zsh", "briefing": "Look around.",
+           "objectives": [{"id": "agents", "task": "List LaunchAgents.", "accept": ["ls ~/Library/LaunchAgents"],
+                           "output": "com.example.updater.plist", "cwd": "/Users/analyst/Library/LaunchAgents"}],
+           "commands": [{"accept": ["cd /"], "cwd": "/"}, {"accept": ["sw_vers"], "output": "ProductName: macOS"}]}
+
+LAB_CMD = {"schema": "sparkquill.lab/1", "id": "fixture-cmd", "title": "CMD fixture", "platform": "windows",
+           "shell": "cmd", "host": "WS-042", "user": "jdoe", "briefing": "Triage.",
+           "objectives": [{"id": "tasks", "task": "List processes.", "accept": ["tasklist"], "output": "Image Name  PID"}],
+           "commands": [{"accept": ["cd C:\\Windows"], "cwd": "C:\\Windows"}]}
+
+LAB_PS = {"schema": "sparkquill.lab/1", "id": "fixture-ps", "title": "PowerShell fixture", "platform": "windows",
+          "shell": "powershell", "cwd": "C:\\Logs", "briefing": "Triage.",
+          "objectives": [{"id": "proc", "task": "List processes.", "accept": ["Get-Process", "gps", "ps"],
+                          "output": "Handles  NPM(K)  ProcessName"},
+                         {"id": "svc", "task": "Running services.",
+                          "accept": ["Get-Service | Where-Object Status -eq Running",
+                                     "Get-Service | Where-Object {$_.Status -eq 'Running'}"], "match": "code",
+                          "caseSensitive": False}]}
+
+
+def lab0(d):
+    return d["objectives"][0]
+
+
+def invalid_lab_cases():
+    def case(fn):
+        d = copy.deepcopy(LAB_BASE)
+        result = fn(d)
+        return d if result is None else result
+    return {
+        "not-an-object": case(lambda d: "lab"),
+        "wrong-schema": case(lambda d: d.update(schema="sparkquill.deck/1")),
+        "unknown-fields": case(lambda d: (d.update(author="me"), lab0(d).update(points=5)) and None),
+        "missing-everything": case(lambda d: {"schema": "sparkquill.lab/1"}),
+        "bad-platform-shell": case(lambda d: d.update(platform="bsd", shell="fish")),
+        "shell-wrong-platform": case(lambda d: d.update(platform="windows", shell="bash")),
+        "bad-host-user-cwd": case(lambda d: d.update(host="-bad host", user="no spaces", cwd="/" * 201)),
+        "bad-time-limit": case(lambda d: d.update(timeLimit=29)),
+        "bad-time-limit-type": case(lambda d: d.update(timeLimit="60")),
+        "no-objectives": case(lambda d: d.update(objectives=[])),
+        "objectives-not-array": case(lambda d: d.update(objectives={"a": 1})),
+        "duplicate-objective-id": case(lambda d: d["objectives"].append(copy.deepcopy(lab0(d)))),
+        "objective-bad-fields": case(lambda d: d.update(objectives=[
+            {"id": "bad id", "task": " ", "accept": ["x", "x", 5], "match": "fuzzy", "caseSensitive": 1,
+             "output": 7, "hint": "h" * 501}])),
+        "objective-bad-regex": case(lambda d: lab0(d).update(match="regex", accept=["(open", "(?i)x"])),
+        "command-without-output": case(lambda d: d.update(commands=[{"accept": ["ls"]}, "ls", {"output": "x"}])),
+        "commands-not-array": case(lambda d: d.update(commands="ls")),
+        "bad-in": case(lambda d: d.update(commands=[{"accept": ["ls"], "in": 5, "output": "x"}])),
+        "briefing-blank": case(lambda d: d.update(briefing="   ")),
+    }
+
+
+def valid_lab_cases():
+    return {"minimal": LAB_BASE, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS}
+
+
+#: Lines typed into each fixture lab. lab-sim.json records Python's replies, prompts and progress.
+SIM_SCRIPTS = {
+    "bash": ["", "whoami", "ps", "ps aux", "ps aux", "ss -tulpn", "ss -tlnp", "SS -TLNP", "foo --bar", "|| x",
+             "help", "tasks", "hint", "HINT", "history", "clear", "cd /tmp", "cd", "cd /var/log",
+             "grep -c \"failed password\" auth.log", "ls", "cd /tmp", "ls", "cd /var/log", "ls", "tasks", "hint",
+             "exit"],
+    "zsh": ["sw_vers", "cd /", "nmap", "ls ~/Library/LaunchAgents", "Clear-Host"],
+    "cmd": ["dir", "cd C:\\Windows", "TASKLIST", "cls", "exit"],
+    "powershell": ["Get-ChildItem", "gps", "get-service|where-object {$_.status -eq 'running'}", "Exit"],
+}
+
+
+def lab_sim() -> list[dict]:
+    out = []
+    labs = valid_lab_cases()
+    for name, lines in SIM_SCRIPTS.items():
+        lab, issues = check_lab(labs[name])
+        assert lab and not issues, issues
+        session = LabSession.create(lab)
+        steps = [{"prompt": session.prompt}]
+        for line in lines:
+            reply = session.run(line)
+            steps.append({"input": line, "reply": reply.to_dict(), "prompt": session.prompt, "done": session.done,
+                          "hints": session.state["hints"]})
+        out.append({"lab": f"valid/{name}", "steps": steps})
+    return out
 
 
 def dump(obj) -> str:
@@ -184,6 +308,21 @@ def render() -> dict[Path, str]:
     matching = [{"mode": m, "caseSensitive": cs, "accept": acc, "input": typed, "expected": is_match(typed, acc, m, cs)}
                 for m, cs, acc, typed in MATCH_CASES]
     files[ROOT / "matching.json"] = dump(matching)
+
+    lab_expected: dict[str, object] = {}
+    for name, obj in invalid_lab_cases().items():
+        files[ROOT / "labs" / "invalid" / f"{name}.json"] = dump(obj)
+        lab, issues = check_lab(obj)
+        assert issues, f"lab {name} should be invalid"
+        lab_expected[f"invalid/{name}"] = issues
+    for name, obj in valid_lab_cases().items():
+        files[ROOT / "labs" / "valid" / f"{name}.json"] = dump(obj)
+        lab, issues = check_lab(obj)
+        assert not issues, (name, issues)
+        lab_expected[f"valid/{name}"] = lab
+    files[ROOT / "labs" / "expected.json"] = dump(lab_expected)
+    files[ROOT / "labs" / "sim.json"] = dump({"commonCommands": {k: sorted(v) for k, v in COMMON_COMMANDS.items()},
+                                              "runs": lab_sim()})
     return files
 
 

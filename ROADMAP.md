@@ -41,7 +41,29 @@ Rebuild QuizModel and CCNA_STUDY as one robust static site.
 - ✅ Coding decks: Python, C#, web development
 - ✅ README styled like the site
 
-## v1.3: Hardening and polish ⬜
+## v1.3: Terminal Lab ✅ (2026-12-20)
+
+Where SparkQuill started: learn the command line by doing, with a lesson first and the clock running.
+
+- ✅ **Lesson briefings**: any question can carry a short `lesson` shown before it ("BRIEFING"), so a run teaches a command and then asks you to use it
+- ✅ **Timed challenges**: any question can carry a `timeLimit` (5–900 seconds). The web player counts down and locks the answer at zero; the terminal quiz times your answer. Timers can be turned off per run
+- ✅ **System recon decks**: "what's happening on this box?" for Linux, macOS and Windows (processes, network sockets, users and logons, services, persistence, logs), lesson then timed typed answer
+- ✅ **Terminal Lab**: a simulated terminal with a scenario, objectives and realistic output. Shells: bash, zsh, Windows CMD and PowerShell
+- ✅ New lab format `sparkquill.lab/1` with its own JSON Schema, validated identically in Python and the browser
+- ✅ Labs in the browser (`terminal.html`) and in a real terminal (`sparkquill lab <id>`), with hints, history, `cd` that moves the prompt, an optional countdown and best times saved locally
+- ✅ First labs: Linux incident triage, macOS persistence hunt, Windows CMD triage, PowerShell triage, and shell basics for bash, CMD and PowerShell
+
+## v1.4: Terminal Lab, level two ⬜
+
+- ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
+- ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
+- ⬜ Tab completion and `man`/`Get-Help` pages for the commands a lab knows
+- ⬜ **Speed-run mode**: a ladder of timed command challenges with a combo multiplier and a local leaderboard
+- ⬜ More labs: log hunting (`grep`, `awk`, `Select-String`), networking (`ip`, `dig`, `Test-NetConnection`), users and permissions, file forensics (`find`, `stat`, `Get-FileHash`), Active Directory recon (`net`, `Get-AD*`)
+- ⬜ Lab streaks and badges on the library page
+- 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
+
+## v1.5: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -54,18 +76,18 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.4: Study modes ⬜
+## v1.6: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
-- ⬜ **Exam mode**: timer, no feedback until the end, CCNA-style pacing (configurable minutes and question count)
+- ⬜ **Exam mode**: a whole-run timer (per-question timers shipped in v1.3), no feedback until the end, CCNA-style pacing (configurable minutes and question count)
 - ⬜ **Weak spots**: a run built from the questions you miss most, across all decks
 - ⬜ **Spaced repetition** (Leitner boxes) per question, stored locally
 - ⬜ Flag questions during a run and review flagged ones afterwards
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.5: Content engine ⬜
+## v1.7: Content engine ⬜
 
 More ways to make questions.
 
@@ -80,7 +102,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.6: Offline and installable ⬜
+## v1.8: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

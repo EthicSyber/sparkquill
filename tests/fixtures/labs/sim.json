@@ -1,0 +1,925 @@
+{
+  "commonCommands": {
+    "bash": [
+      "awk",
+      "cat",
+      "cd",
+      "chmod",
+      "chown",
+      "cp",
+      "crontab",
+      "curl",
+      "cut",
+      "date",
+      "df",
+      "dig",
+      "du",
+      "echo",
+      "env",
+      "export",
+      "file",
+      "find",
+      "free",
+      "grep",
+      "head",
+      "history",
+      "hostname",
+      "htop",
+      "id",
+      "ifconfig",
+      "ip",
+      "journalctl",
+      "kill",
+      "last",
+      "lastlog",
+      "less",
+      "ls",
+      "lsof",
+      "man",
+      "mkdir",
+      "more",
+      "mv",
+      "netstat",
+      "nslookup",
+      "ping",
+      "pkill",
+      "ps",
+      "pwd",
+      "rm",
+      "sed",
+      "sort",
+      "ss",
+      "stat",
+      "sudo",
+      "systemctl",
+      "tail",
+      "top",
+      "touch",
+      "tree",
+      "uname",
+      "uniq",
+      "uptime",
+      "w",
+      "wc",
+      "wget",
+      "who",
+      "whoami",
+      "xargs"
+    ],
+    "zsh": [
+      "awk",
+      "cat",
+      "cd",
+      "chmod",
+      "chown",
+      "cp",
+      "crontab",
+      "csrutil",
+      "curl",
+      "cut",
+      "date",
+      "defaults",
+      "df",
+      "dig",
+      "dscl",
+      "du",
+      "echo",
+      "env",
+      "export",
+      "file",
+      "find",
+      "free",
+      "grep",
+      "head",
+      "history",
+      "hostname",
+      "htop",
+      "id",
+      "ifconfig",
+      "ip",
+      "journalctl",
+      "kill",
+      "last",
+      "lastlog",
+      "launchctl",
+      "less",
+      "log",
+      "ls",
+      "lsof",
+      "man",
+      "mdfind",
+      "mkdir",
+      "more",
+      "mv",
+      "netstat",
+      "nslookup",
+      "osascript",
+      "ping",
+      "pkill",
+      "pmset",
+      "profiles",
+      "ps",
+      "pwd",
+      "rm",
+      "scutil",
+      "sed",
+      "sort",
+      "spctl",
+      "ss",
+      "stat",
+      "sudo",
+      "sw_vers",
+      "system_profiler",
+      "systemctl",
+      "tail",
+      "top",
+      "touch",
+      "tree",
+      "uname",
+      "uniq",
+      "uptime",
+      "w",
+      "wc",
+      "wget",
+      "who",
+      "whoami",
+      "xargs"
+    ],
+    "cmd": [
+      "arp",
+      "attrib",
+      "cd",
+      "chdir",
+      "cls",
+      "copy",
+      "del",
+      "dir",
+      "echo",
+      "find",
+      "findstr",
+      "hostname",
+      "ipconfig",
+      "more",
+      "move",
+      "net",
+      "netstat",
+      "nslookup",
+      "ping",
+      "qprocess",
+      "query",
+      "quser",
+      "reg",
+      "sc",
+      "schtasks",
+      "set",
+      "systeminfo",
+      "taskkill",
+      "tasklist",
+      "tree",
+      "type",
+      "ver",
+      "wevtutil",
+      "whoami",
+      "wmic"
+    ],
+    "powershell": [
+      "cat",
+      "cd",
+      "clear-host",
+      "dir",
+      "echo",
+      "gci",
+      "gcm",
+      "get-acl",
+      "get-childitem",
+      "get-ciminstance",
+      "get-command",
+      "get-content",
+      "get-date",
+      "get-eventlog",
+      "get-filehash",
+      "get-help",
+      "get-item",
+      "get-localgroupmember",
+      "get-localuser",
+      "get-location",
+      "get-member",
+      "get-netipaddress",
+      "get-nettcpconnection",
+      "get-process",
+      "get-scheduledtask",
+      "get-service",
+      "get-winevent",
+      "gps",
+      "gsv",
+      "ls",
+      "measure-object",
+      "ps",
+      "pwd",
+      "select-object",
+      "select-string",
+      "set-location",
+      "sort-object",
+      "stop-process",
+      "test-netconnection",
+      "type",
+      "where-object",
+      "whoami"
+    ]
+  },
+  "runs": [
+    {
+      "lab": "valid/bash",
+      "steps": [
+        {
+          "prompt": "analyst@web01:~$ "
+        },
+        {
+          "input": "",
+          "reply": {
+            "kind": "empty",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "whoami",
+          "reply": {
+            "kind": "command",
+            "output": "analyst",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "ps",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "ps aux",
+          "reply": {
+            "kind": "objective",
+            "output": "  PID TTY CMD\n    1 ?   init",
+            "completed": [
+              "procs"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "ps aux",
+          "reply": {
+            "kind": "command",
+            "output": "  PID TTY CMD\n    1 ?   init",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "ss -tulpn",
+          "reply": {
+            "kind": "objective",
+            "output": "LISTEN 0 5 0.0.0.0:4444 users:((\"nc\",pid=4242))",
+            "completed": [
+              "sockets"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "ss -tlnp",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "SS -TLNP",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "foo --bar",
+          "reply": {
+            "kind": "unknown",
+            "output": "bash: foo: command not found",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "|| x",
+          "reply": {
+            "kind": "unknown",
+            "output": "bash: || x: command not found",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "help",
+          "reply": {
+            "kind": "builtin",
+            "output": "SparkQuill Terminal Lab: every output here is simulated. Nothing runs on your machine.\n\n  help      this list\n  tasks     show the objectives\n  hint      a nudge for the next objective\n  history   commands you have typed\n  clear     clear the screen (cls, Clear-Host)\n  exit      leave the lab\n\nEverything else is sent to the simulated shell.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "tasks",
+          "reply": {
+            "kind": "builtin",
+            "output": "[x] 1. List every process.\n[x] 2. Show listening sockets with processes.\n[ ] 3. Go to /var/log.\n[ ] 4. Count failed logins.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "hint",
+          "reply": {
+            "kind": "builtin",
+            "output": "Hint: Go to /var/log.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 1
+        },
+        {
+          "input": "HINT",
+          "reply": {
+            "kind": "builtin",
+            "output": "Hint: Go to /var/log.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "history",
+          "reply": {
+            "kind": "builtin",
+            "output": "   1  whoami\n   2  ps\n   3  ps aux\n   4  ps aux\n   5  ss -tulpn\n   6  ss -tlnp\n   7  SS -TLNP\n   8  foo --bar\n   9  || x\n  10  help\n  11  tasks\n  12  hint\n  13  HINT\n  14  history",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "clear",
+          "reply": {
+            "kind": "builtin",
+            "output": "",
+            "completed": [],
+            "clear": true,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "cd /tmp",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/tmp$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "cd",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:~$ ",
+          "done": [
+            "procs",
+            "sockets"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "cd /var/log",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "logs"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "grep -c \"failed password\" auth.log",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "ls",
+          "reply": {
+            "kind": "command",
+            "output": "auth.log  syslog",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "cd /tmp",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/tmp$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "ls",
+          "reply": {
+            "kind": "command",
+            "output": "notes.txt",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/tmp$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "cd /var/log",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "ls",
+          "reply": {
+            "kind": "command",
+            "output": "auth.log  syslog",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "tasks",
+          "reply": {
+            "kind": "builtin",
+            "output": "[x] 1. List every process.\n[x] 2. Show listening sockets with processes.\n[x] 3. Go to /var/log.\n[ ] 4. Count failed logins.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 2
+        },
+        {
+          "input": "hint",
+          "reply": {
+            "kind": "builtin",
+            "output": "Hint: Count failed logins.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 3
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "exit",
+            "output": "logout",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@web01:/var/log$ ",
+          "done": [
+            "procs",
+            "sockets",
+            "logs"
+          ],
+          "hints": 3
+        }
+      ]
+    },
+    {
+      "lab": "valid/zsh",
+      "steps": [
+        {
+          "prompt": "analyst@sparkbox ~ % "
+        },
+        {
+          "input": "sw_vers",
+          "reply": {
+            "kind": "command",
+            "output": "ProductName: macOS",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox ~ % ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "cd /",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox / % ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "nmap",
+          "reply": {
+            "kind": "unknown",
+            "output": "zsh: command not found: nmap",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox / % ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "ls ~/Library/LaunchAgents",
+          "reply": {
+            "kind": "objective",
+            "output": "com.example.updater.plist",
+            "completed": [
+              "agents"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "analyst@sparkbox LaunchAgents % ",
+          "done": [
+            "agents"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "Clear-Host",
+          "reply": {
+            "kind": "builtin",
+            "output": "",
+            "completed": [],
+            "clear": true,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox LaunchAgents % ",
+          "done": [
+            "agents"
+          ],
+          "hints": 0
+        }
+      ]
+    },
+    {
+      "lab": "valid/cmd",
+      "steps": [
+        {
+          "prompt": "C:\\Users\\jdoe>"
+        },
+        {
+          "input": "dir",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "C:\\Users\\jdoe>",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "cd C:\\Windows",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "C:\\Windows>",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "TASKLIST",
+          "reply": {
+            "kind": "objective",
+            "output": "Image Name  PID",
+            "completed": [
+              "tasks"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "C:\\Windows>",
+          "done": [
+            "tasks"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "cls",
+          "reply": {
+            "kind": "builtin",
+            "output": "",
+            "completed": [],
+            "clear": true,
+            "finished": false
+          },
+          "prompt": "C:\\Windows>",
+          "done": [
+            "tasks"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "exit",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "C:\\Windows>",
+          "done": [
+            "tasks"
+          ],
+          "hints": 0
+        }
+      ]
+    },
+    {
+      "lab": "valid/powershell",
+      "steps": [
+        {
+          "prompt": "PS C:\\Logs> "
+        },
+        {
+          "input": "Get-ChildItem",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "PS C:\\Logs> ",
+          "done": [],
+          "hints": 0
+        },
+        {
+          "input": "gps",
+          "reply": {
+            "kind": "objective",
+            "output": "Handles  NPM(K)  ProcessName",
+            "completed": [
+              "proc"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "PS C:\\Logs> ",
+          "done": [
+            "proc"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "get-service|where-object {$_.status -eq 'running'}",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "svc"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "PS C:\\Logs> ",
+          "done": [
+            "proc",
+            "svc"
+          ],
+          "hints": 0
+        },
+        {
+          "input": "Exit",
+          "reply": {
+            "kind": "exit",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "PS C:\\Logs> ",
+          "done": [
+            "proc",
+            "svc"
+          ],
+          "hints": 0
+        }
+      ]
+    }
+  ]
+}

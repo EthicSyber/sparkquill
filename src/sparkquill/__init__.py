@@ -2,19 +2,22 @@
 
 The Python side of SparkQuill handles data: strict validation of the one deck
 format, conversion of legacy files, CSV import/export, the deck catalog, the
-website build, and a terminal quiz. Standard library only.
+website build, a terminal quiz, and the Terminal Lab (simulated shells).
+Standard library only.
 """
 from __future__ import annotations
 
-__version__ = "1.2.1"
+__version__ = "1.3.0"
 
 from .errors import (BuildError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
-                     InvalidArgumentError, LegacyFormatError, QuestionValidationError, QuizStateError,
-                     RenderError, SparkQuillError, StorageError, attempt, ensure, wrap_error)
+                     InvalidArgumentError, LabStateError, LabValidationError, LegacyFormatError,
+                     QuestionValidationError, QuizStateError, RenderError, SparkQuillError, StorageError, attempt,
+                     ensure, wrap_error)
 from .models import Choice, Deck, Question  # noqa: E402
 from .schema import DECK_SCHEMA, DIFFICULTIES, LIMITS, QUESTION_TYPES, check_deck, validate_deck  # noqa: E402
 from .files import load_deck, load_decks_dir, save_deck  # noqa: E402
 from .engine import QuizSession  # noqa: E402
+from .labs import LAB_SCHEMA, LabSession, check_lab, load_lab, load_labs_dir, validate_lab  # noqa: E402
 
 __all__ = [
     "__version__", "DECK_SCHEMA", "DIFFICULTIES", "LIMITS", "QUESTION_TYPES",
@@ -22,5 +25,6 @@ __all__ = [
     "check_deck", "validate_deck", "load_deck", "load_decks_dir", "save_deck",
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError", "LegacyFormatError",
-    "RenderError", "BuildError", "wrap_error", "ensure", "attempt",
+    "RenderError", "BuildError", "LabValidationError", "LabStateError", "wrap_error", "ensure", "attempt",
+    "LAB_SCHEMA", "LabSession", "check_lab", "validate_lab", "load_lab", "load_labs_dir",
 ]

@@ -17,7 +17,7 @@ from tests.conftest import FIXTURES, ROOT
 
 def test_real_repository_builds(tmp_path):
     report = build(Project(ROOT), tmp_path / "_site")
-    assert (report.decks, report.questions) == (16, 534)
+    assert (report.decks, report.questions, report.labs) == (20, 578, 7)
     out = report.out
     index = json.loads((out / "decks/index.json").read_text(encoding="utf-8"))
     assert [d["id"] for d in index["decks"]][:3] == ["ccna-subnetting", "ccna-switching", "ccna-routing"]
@@ -151,12 +151,13 @@ def test_parse_choice():
 
 def test_terminal_quiz_runs_to_the_end(deck):
     session = QuizSession.create(deck, shuffle_questions=False, shuffle_choices=False, seed=1)
-    answers = iter(["9", "1", "1", "1 2"])  # one bad input, then A, A(True), A+B
+    answers = iter(["", "9", "1", "1", "1 2"])  # Enter after the lesson, one bad input, then A, A(True), A+B
     out = io.StringIO()
     score = play(deck, session, console=Console(out, colour=False, width=80), read=lambda _: next(answers))
     text = out.getvalue()
     assert score == 100
     assert "EXHIBIT" in text and "not one of the choices" in text and "RUN COMPLETE" in text
+    assert "BRIEFING" in text and "longest prefix" in text and "⏱ 30s" in text
     assert "\x1b[" not in text
 
 
@@ -178,7 +179,7 @@ def test_terminal_quiz_takes_typed_answers():
     from tests.test_matching import commands_deck
     deck = commands_deck()
     session = QuizSession.create(deck, shuffle_questions=False, seed=1)
-    answers = iter(["   ", "sh ip ro", "print( 'hi' )", "console.writeline(\"hi\");", "11.0.0.1", "LS  -LA"])
+    answers = iter(["   ", "sh ip ro", "print( 'hi' )", "console.writeline(\"hi\");", "11.0.0.1", "", "LS  -LA"])
     prompts = []
 
     def read(prompt):

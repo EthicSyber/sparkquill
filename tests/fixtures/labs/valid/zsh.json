@@ -1,0 +1,33 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-zsh",
+  "title": "Zsh fixture",
+  "platform": "macos",
+  "shell": "zsh",
+  "briefing": "Look around.",
+  "objectives": [
+    {
+      "id": "agents",
+      "task": "List LaunchAgents.",
+      "accept": [
+        "ls ~/Library/LaunchAgents"
+      ],
+      "output": "com.example.updater.plist",
+      "cwd": "/Users/analyst/Library/LaunchAgents"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "cd /"
+      ],
+      "cwd": "/"
+    },
+    {
+      "accept": [
+        "sw_vers"
+      ],
+      "output": "ProductName: macOS"
+    }
+  ]
+}

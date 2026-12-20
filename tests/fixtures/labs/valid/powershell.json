@@ -1,0 +1,31 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-ps",
+  "title": "PowerShell fixture",
+  "platform": "windows",
+  "shell": "powershell",
+  "cwd": "C:\\Logs",
+  "briefing": "Triage.",
+  "objectives": [
+    {
+      "id": "proc",
+      "task": "List processes.",
+      "accept": [
+        "Get-Process",
+        "gps",
+        "ps"
+      ],
+      "output": "Handles  NPM(K)  ProcessName"
+    },
+    {
+      "id": "svc",
+      "task": "Running services.",
+      "accept": [
+        "Get-Service | Where-Object Status -eq Running",
+        "Get-Service | Where-Object {$_.Status -eq 'Running'}"
+      ],
+      "match": "code",
+      "caseSensitive": false
+    }
+  ]
+}

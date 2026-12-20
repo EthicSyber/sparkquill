@@ -32,7 +32,7 @@ let uidCounter = 0;
 const uid = () => `u${(uidCounter += 1)}`;
 
 function blankQuestion(type = 'multiple-choice') {
-  const q = { uid: uid(), id: '', type, prompt: '', code: '', category: '', difficulty: '', explanation: '', choices: [], answer: '', ...COMMAND_DEFAULTS };
+  const q = { uid: uid(), id: '', type, lesson: '', prompt: '', code: '', category: '', difficulty: '', timeLimit: '', explanation: '', choices: [], answer: '', ...COMMAND_DEFAULTS };
   if (type === 'command') return q;
   if (type === 'true-false') {
     q.choices = [
@@ -69,6 +69,8 @@ function toDraft(deck, { asCopy = false } = {}) {
       category: q.category || '',
       difficulty: q.difficulty || '',
       explanation: q.explanation || '',
+      lesson: q.lesson || '',
+      timeLimit: q.timeLimit ? String(q.timeLimit) : '',
       choices: (q.choices || []).map((c) => ({ ...c })),
       answer: Array.isArray(q.answer) ? [...q.answer] : q.answer || '',
       shell: q.shell || '',
@@ -97,6 +99,10 @@ function toQuestion(q, fallbackId) {
   if (q.category.trim()) out.category = q.category;
   if (q.difficulty) out.difficulty = q.difficulty;
   if (q.explanation.trim()) out.explanation = q.explanation;
+  if ((q.lesson || '').trim()) out.lesson = q.lesson;
+  const limit = String(q.timeLimit ?? '').trim();
+  // Anything that is not a whole number goes through as text, so the validator explains what is wrong.
+  if (limit) out.timeLimit = /^\d+$/.test(limit) ? Number(limit) : limit;
   return out;
 }
 
@@ -492,7 +498,23 @@ boot(async ({ store }) => {
           ),
         ),
       ),
-      h('div', { class: 'field-grid' }, field('Type', typeSel), field('Difficulty', diffSel), field('Category', bindText(q, 'category', { maxlength: LIMITS.maxCategory }))),
+      h(
+        'div',
+        { class: 'field-grid' },
+        field('Type', typeSel),
+        field('Difficulty', diffSel),
+        field('Category', bindText(q, 'category', { maxlength: LIMITS.maxCategory })),
+        field(
+          'Time limit (seconds)',
+          bindText(q, 'timeLimit', { inputmode: 'numeric', placeholder: 'none', maxlength: '3' }),
+          `${LIMITS.minTimeLimit}-${LIMITS.maxTimeLimit}. Blank = untimed.`,
+        ),
+      ),
+      field(
+        'Lesson (optional)',
+        bindText(q, 'lesson', { rows: 3, maxlength: LIMITS.maxLesson }, 'textarea'),
+        'A short briefing shown before the question, e.g. what a command does. Backticks make `code`.',
+      ),
       field('Question', bindText(q, 'prompt', { rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'), 'Wrap `commands` in backticks for inline code.'),
       field('Exhibit (optional)', bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'), 'Device output or a table, shown in a monospace box.'),
       q.type === 'command' ? commandEditor(q) : null,

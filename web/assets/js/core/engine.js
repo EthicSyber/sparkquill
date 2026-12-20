@@ -35,6 +35,8 @@ export class QuizSession {
    * @param {string}  [options.category]    Only this category.
    * @param {string[]} [options.questionIds] Only these questions (e.g. "retry missed").
    * @param {number}  [options.seed]        For reproducible order.
+   * @param {boolean} [options.timed=true]   false ignores every question's timeLimit.
+   * @param {boolean} [options.lessons=true] false skips lesson briefings.
    */
   static create(deck, options = {}) {
     ensure(deck && Array.isArray(deck.questions), InvalidArgumentError, 'QuizSession.create needs a validated deck.');
@@ -46,6 +48,8 @@ export class QuizSession {
       category,
       questionIds,
       seed = newSeed(),
+      timed = true,
+      lessons = true,
     } = options;
 
     if (difficulty !== undefined && difficulty !== '') {
@@ -92,7 +96,15 @@ export class QuizSession {
       responses: [],
       startedAt: new Date().toISOString(),
       finishedAt: null,
-      settings: { shuffleQuestions, shuffleChoices, limit: limit || null, difficulty: difficulty || null, category: category || null },
+      settings: {
+        shuffleQuestions,
+        shuffleChoices,
+        limit: limit || null,
+        difficulty: difficulty || null,
+        category: category || null,
+        timed: timed !== false,
+        lessons: lessons !== false,
+      },
     });
   }
 
@@ -146,6 +158,21 @@ export class QuizSession {
     return this.state.responses.length > this.state.index;
   }
 
+  /** False when the run was started with timers off. */
+  get timed() {
+    return this.state.settings?.timed !== false;
+  }
+
+  /** False when the run was started with lessons off. */
+  get lessons() {
+    return this.state.settings?.lessons !== false;
+  }
+
+  /** Seconds allowed for a question in this run, or null when untimed. */
+  timeLimit(question) {
+    return this.timed && question.timeLimit ? question.timeLimit : null;
+  }
+
   get score() {
     return this.state.responses.filter((r) => r.correct).length;
   }
@@ -175,13 +202,14 @@ export class QuizSession {
   /**
    * Answer the current question.
    * @param {string|string[]} selection  One choice id, or several for multi-select.
-   * @returns {{correct:boolean, choiceIds:string[], answer:string[], explanation?:string}}
+   * @param {{elapsed?: number}} [options]  Seconds taken. On a timed question a late answer is recorded but wrong.
+   * @returns {{correct:boolean, choiceIds:string[], answer:string[], explanation?:string, timedOut:boolean}}
    */
-  answer(selection) {
+  answer(selection, { elapsed } = {}) {
     if (this.isComplete) throw new QuizStateError('Cannot answer: the quiz is complete.');
     if (this.isAnswered) throw new QuizStateError('This question has already been answered.');
     const { question } = this.current();
-    if (question.type === 'command') return this.answerTyped(question, selection);
+    if (question.type === 'command') return this.answerTyped(question, selection, elapsed);
     const picked = [...new Set(Array.isArray(selection) ? selection : [selection])];
     const invalid = (why) =>
       new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Pick a choice first.' });
@@ -190,25 +218,55 @@ export class QuizSession {
     for (const id of picked) {
       if (!question.choices.some((c) => c.id === id)) throw invalid(`"${id}" is not a choice for this question.`);
     }
+    const late = this.isLate(question, elapsed);
     const expected = answerIds(question);
-    const correct = picked.length === expected.length && expected.every((id) => picked.includes(id));
+    const correct = !late && picked.length === expected.length && expected.every((id) => picked.includes(id));
     // Keep the order the choices were shown in, for stable display and storage.
     const choiceIds = question.choices.map((c) => c.id).filter((id) => picked.includes(id));
-    this.state.responses.push({ questionId: question.id, choiceIds, correct });
-    return { correct, choiceIds, answer: expected, explanation: question.explanation };
+    this.state.responses.push(record({ questionId: question.id, choiceIds, correct }, late));
+    return { correct, choiceIds, answer: expected, explanation: question.explanation, timedOut: late };
+  }
+
+  /** The clock ran out before an answer: record the current question as timed out (wrong). */
+  timeout() {
+    if (this.isComplete) throw new QuizStateError('Cannot time out: the quiz is complete.');
+    if (this.isAnswered) throw new QuizStateError('This question has already been answered.');
+    const { question } = this.current();
+    const typed = question.type === 'command';
+    const entry = typed ? { questionId: question.id, input: '' } : { questionId: question.id, choiceIds: [] };
+    this.state.responses.push({ ...entry, correct: false, timedOut: true });
+    return {
+      correct: false,
+      timedOut: true,
+      input: '',
+      choiceIds: [],
+      answer: typed ? [] : answerIds(question),
+      accept: question.accept,
+      explanation: question.explanation,
+    };
+  }
+
+  /** @private */
+  isLate(question, elapsed) {
+    const limit = this.timeLimit(question);
+    if (elapsed !== undefined && elapsed !== null && (typeof elapsed !== 'number' || !Number.isFinite(elapsed) || elapsed < 0)) {
+      throw new InvalidArgumentError('elapsed must be a number of seconds, 0 or more.');
+    }
+    return Boolean(limit && elapsed !== undefined && elapsed !== null && elapsed > limit);
   }
 
   /** Typed answers ("command" questions). */
-  answerTyped(question, input) {
+  answerTyped(question, input, elapsed) {
     if (typeof input !== 'string' || !trim(input)) {
       throw new QuizStateError('Type an answer first.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Type a command or a line of code.' });
     }
     if (input.length > MAX_INPUT) {
       throw new QuizStateError('That answer is too long.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: `Keep it under ${MAX_INPUT} characters.` });
     }
-    const correct = isMatch(input, question.accept, question.match, question.caseSensitive);
-    this.state.responses.push({ questionId: question.id, input, correct });
-    return { correct, input, choiceIds: [], answer: [], accept: question.accept, explanation: question.explanation };
+    const late = this.isLate(question, elapsed);
+    const correct = !late && isMatch(input, question.accept, question.match, question.caseSensitive);
+    this.state.responses.push(record({ questionId: question.id, input, correct }, late));
+    return { correct, input, choiceIds: [], answer: [], accept: question.accept, explanation: question.explanation, timedOut: late };
   }
 
   /** Move to the next question. Returns false when the quiz just finished. */
@@ -231,7 +289,9 @@ export class QuizSession {
     const byCategory = {};
     const byDifficulty = {};
     const missed = [];
+    let timedOut = 0;
     for (const r of this.state.responses) {
+      if (r.timedOut) timedOut += 1;
       const q = this.byId.get(r.questionId);
       tally(byCategory, q.category || 'General', r.correct);
       tally(byDifficulty, q.difficulty || 'unrated', r.correct);
@@ -241,6 +301,7 @@ export class QuizSession {
           chosen: (q.choices || []).filter((c) => (r.choiceIds || []).includes(c.id)),
           correct: (q.choices || []).filter((c) => answerIds(q).includes(c.id)),
           input: r.input ?? null,
+          timedOut: Boolean(r.timedOut),
         });
       }
     }
@@ -253,6 +314,7 @@ export class QuizSession {
       byCategory,
       byDifficulty,
       missed,
+      timedOut,
       startedAt: this.state.startedAt,
       finishedAt: this.state.finishedAt,
       settings: this.state.settings,
@@ -273,6 +335,11 @@ export function deckCategories(deck) {
 export function deckDifficulties(deck) {
   const present = new Set(deck.questions.map((q) => q.difficulty).filter(Boolean));
   return DIFFICULTIES.filter((d) => present.has(d));
+}
+
+function record(entry, late) {
+  if (late) entry.timedOut = true;
+  return entry;
 }
 
 function tally(bucket, key, correct) {

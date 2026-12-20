@@ -1,0 +1,253 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "windows-cmd-triage",
+  "title": "Windows CMD: the svchost that isn't",
+  "description": "A workstation is beaconing out. Use the classic Command Prompt tools (tasklist, netstat, schtasks, reg, net) to find the process and how it survives a reboot.",
+  "tags": [
+    "windows",
+    "cmd",
+    "incident-response",
+    "triage"
+  ],
+  "platform": "windows",
+  "shell": "cmd",
+  "difficulty": "intermediate",
+  "host": "WS-042",
+  "user": "jdoe",
+  "timeLimit": 600,
+  "briefing": "ALERT 5150: WS-042 keeps connecting to 203.0.113.9 on port 443 every minute. You have a Command Prompt. Every output is simulated.\n\nCommand Prompt (cmd.exe) is the old Windows shell. It is still on every box, and its tools are quick for triage:\n- `systeminfo` shows the OS, patches and boot time. `hostname` and `whoami` say where and who you are.\n- `tasklist` lists processes; `tasklist /svc` adds the services inside each one; `tasklist /fi \"pid eq 1234\"` filters.\n- `netstat -ano` shows every connection with the owning PID (a all, n numeric, o owner).\n- `schtasks /query /fo LIST /v` lists scheduled tasks in detail.\n- `reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run` shows programs that start at logon.\n- `net localgroup administrators` shows who is an admin.\n- Pipe to `findstr` to filter, e.g. `netstat -ano | findstr 203.0.113.9`.\n\nReal svchost.exe always lives in C:\\Windows\\System32 and runs services. Check the spelling.",
+  "objectives": [
+    {
+      "id": "sysinfo",
+      "task": "Get the OS version and last boot time.",
+      "hint": "systeminfo",
+      "accept": [
+        "systeminfo",
+        "systeminfo | more",
+        "systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\" /C:\"System Boot Time\""
+      ],
+      "output": "Host Name:                 WS-042\nOS Name:                   Microsoft Windows 11 Pro\nOS Version:                10.0.26100 N/A Build 26100\nSystem Boot Time:          12/18/2026, 8:02:41 AM\nSystem Type:               x64-based PC\nDomain:                    corp.example\nHotfix(s):                 3 Hotfix(s) Installed.\n[sim] Output shortened."
+    },
+    {
+      "id": "netstat",
+      "task": "Find the connection to 203.0.113.9 and the PID that owns it.",
+      "hint": "netstat -ano  (add | findstr 203.0.113.9 to filter)",
+      "accept": [
+        "netstat -ano",
+        "netstat -nao",
+        "netstat -aon",
+        "netstat -ano | findstr 203.0.113.9",
+        "netstat -ano | findstr ESTABLISHED",
+        "netstat -ano | findstr \"203.0.113.9\"",
+        "netstat -nao | findstr 203.0.113.9",
+        "netstat -aon | findstr 203.0.113.9"
+      ],
+      "output": "  Proto  Local Address          Foreign Address        State           PID\n  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1092\n  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4\n  TCP    10.0.8.42:50112        203.0.113.9:443        ESTABLISHED     6120\n  TCP    10.0.8.42:50140        52.96.88.162:443       ESTABLISHED     8812\n  UDP    0.0.0.0:5353           *:*                                    2216",
+      "explanation": "PID 6120 owns the connection to 203.0.113.9:443. Now find out what 6120 is."
+    },
+    {
+      "id": "pid",
+      "task": "Filter tasklist to PID 6120.",
+      "hint": "tasklist /fi \"pid eq 6120\"",
+      "accept": [
+        "tasklist +/fi +[\"']pid +eq +6120[\"']( +/v)?",
+        "tasklist +/v +/fi +[\"']pid +eq +6120[\"']"
+      ],
+      "match": "regex",
+      "output": "Image Name                     PID Session Name        Session#    Mem Usage\n========================= ======== ================ =========== ============\nsvch0st.exe                   6120 Console                    1     18,204 K",
+      "explanation": "svch0st.exe, with a zero instead of an o, running in your console session. The real svchost.exe runs in session 0."
+    },
+    {
+      "id": "svc",
+      "task": "Compare it with the real svchost processes and their services.",
+      "hint": "tasklist /svc",
+      "accept": [
+        "tasklist /svc",
+        "tasklist /svc | findstr svch",
+        "tasklist /svc | more"
+      ],
+      "output": "Image Name                     PID Services\n========================= ======== ============================================\nsvchost.exe                   1092 RpcEptMapper, RpcSs\nsvchost.exe                   1240 BrokerInfrastructure, DcomLaunch, PlugPlay\nsvchost.exe                   2216 Dnscache, NlaSvc\nsvch0st.exe                   6120 N/A\nexplorer.exe                  4880 N/A",
+      "explanation": "Every real svchost.exe hosts services. svch0st.exe hosts none: it only borrows the name."
+    },
+    {
+      "id": "tasks",
+      "task": "Look for a scheduled task that starts it.",
+      "hint": "schtasks /query /fo LIST /v",
+      "accept": [
+        "schtasks /query /fo list /v",
+        "schtasks /query /v /fo list",
+        "schtasks /query /fo list",
+        "schtasks /query /fo list /v | more",
+        "schtasks /query /fo list /v | findstr svch0st",
+        "schtasks /query /fo list /v | findstr /i svch0st"
+      ],
+      "output": "Folder: \\Microsoft\\Windows\\Update\nHostName:                             WS-042\nTaskName:                             \\Microsoft\\Windows\\Update\\SvcHelper\nNext Run Time:                        N/A\nStatus:                               Running\nLogon Mode:                           Interactive only\nAuthor:                               jdoe\nTask To Run:                          C:\\Users\\Public\\svch0st.exe -k netsvcs\nSchedule Type:                        At logon time\n[sim] Output shortened to the interesting task.",
+      "explanation": "A task hidden in a Microsoft-looking folder, authored by jdoe, running C:\\Users\\Public\\svch0st.exe at every logon."
+    },
+    {
+      "id": "runkey",
+      "task": "Check the current user's Run key for a second foothold.",
+      "hint": "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "accept": [
+        "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\"",
+        "reg query HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "reg query \"HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\""
+      ],
+      "output": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\n    OneDrive    REG_SZ    \"C:\\Users\\jdoe\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background\n    WinUpdate   REG_SZ    C:\\Users\\Public\\svch0st.exe -k netsvcs",
+      "explanation": "Two persistence points for one binary: the task and the Run value. Remove both, or it comes back."
+    },
+    {
+      "id": "admins",
+      "task": "Check who is in the local Administrators group.",
+      "hint": "net localgroup administrators",
+      "accept": [
+        "net localgroup administrators",
+        "net localgroup Administrators"
+      ],
+      "output": "Alias name     administrators\nComment        Administrators have complete and unrestricted access to the computer/domain\n\nMembers\n\n-------------------------------------------------------------------------------\nAdministrator\nCORP\\Domain Admins\nsvc_backup\nThe command completed successfully.",
+      "explanation": "svc_backup is a local account in the admin group. Ask IT if they made it; if not, it is a backdoor account."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "corp\\jdoe"
+    },
+    {
+      "accept": [
+        "whoami /priv"
+      ],
+      "output": "PRIVILEGES INFORMATION\n----------------------\n\nPrivilege Name                Description                          State\n============================= ==================================== ========\nSeShutdownPrivilege           Shut down the system                 Disabled\nSeChangeNotifyPrivilege       Bypass traverse checking             Enabled\nSeUndockPrivilege             Remove computer from docking station Disabled\nSeIncreaseWorkingSetPrivilege Increase a process working set       Disabled\nSeTimeZonePrivilege           Change the time zone                 Disabled"
+    },
+    {
+      "accept": [
+        "hostname"
+      ],
+      "output": "WS-042"
+    },
+    {
+      "accept": [
+        "ver"
+      ],
+      "output": "Microsoft Windows [Version 10.0.26100.2605]"
+    },
+    {
+      "accept": [
+        "ipconfig"
+      ],
+      "output": "Windows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . : corp.example\n   IPv4 Address. . . . . . . . . . . : 10.0.8.42\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.0.8.1"
+    },
+    {
+      "accept": [
+        "tasklist"
+      ],
+      "output": "Image Name                     PID Session Name        Session#    Mem Usage\n========================= ======== ================ =========== ============\nSystem Idle Process              0 Services                   0          8 K\nSystem                           4 Services                   0      1,320 K\nsvchost.exe                   1092 Services                   0     14,880 K\nsvchost.exe                   1240 Services                   0     31,004 K\nsvchost.exe                   2216 Services                   0     12,512 K\nexplorer.exe                  4880 Console                    1    118,440 K\nsvch0st.exe                   6120 Console                    1     18,204 K\nOUTLOOK.EXE                   8812 Console                    1    240,116 K"
+    },
+    {
+      "accept": [
+        "net user"
+      ],
+      "output": "User accounts for \\\\WS-042\n\n-------------------------------------------------------------------------------\nAdministrator            DefaultAccount           Guest\njdoe                     svc_backup               WDAGUtilityAccount\nThe command completed successfully."
+    },
+    {
+      "accept": [
+        "net user svc_backup"
+      ],
+      "output": "User name                    svc_backup\nFull Name\nComment\nAccount active               Yes\nPassword last set            12/18/2026 8:31:02 AM\nLast logon                   Never\nLocal Group Memberships      *Administrators       *Users\nThe command completed successfully."
+    },
+    {
+      "accept": [
+        "query user",
+        "quser"
+      ],
+      "output": " USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME\n>jdoe                  console             1  Active      none   12/18/2026 8:03 AM"
+    },
+    {
+      "accept": [
+        "cd"
+      ],
+      "output": "C:\\Users\\jdoe"
+    },
+    {
+      "accept": [
+        "cd \\",
+        "cd C:\\"
+      ],
+      "cwd": "C:\\"
+    },
+    {
+      "accept": [
+        "cd C:\\Users\\Public",
+        "cd \\Users\\Public",
+        "cd /d C:\\Users\\Public"
+      ],
+      "cwd": "C:\\Users\\Public"
+    },
+    {
+      "accept": [
+        "cd %userprofile%",
+        "cd C:\\Users\\jdoe"
+      ],
+      "cwd": "C:\\Users\\jdoe"
+    },
+    {
+      "accept": [
+        "dir"
+      ],
+      "in": "C:\\Users\\Public",
+      "output": " Volume in drive C has no label.\n\n Directory of C:\\Users\\Public\n\n12/18/2026  08:29 AM    <DIR>          Documents\n12/18/2026  08:29 AM    <DIR>          Downloads\n12/18/2026  08:30 AM           412,672 svch0st.exe\n               1 File(s)        412,672 bytes"
+    },
+    {
+      "accept": [
+        "dir C:\\Users\\Public",
+        "dir \\Users\\Public"
+      ],
+      "output": " Directory of C:\\Users\\Public\n\n12/18/2026  08:29 AM    <DIR>          Documents\n12/18/2026  08:29 AM    <DIR>          Downloads\n12/18/2026  08:30 AM           412,672 svch0st.exe"
+    },
+    {
+      "accept": [
+        "dir"
+      ],
+      "output": " Volume in drive C has no label.\n\n Directory of C:\\Users\\jdoe\n\n12/18/2026  08:03 AM    <DIR>          Desktop\n12/18/2026  08:03 AM    <DIR>          Documents\n12/18/2026  08:03 AM    <DIR>          Downloads\n               0 File(s)              0 bytes"
+    },
+    {
+      "accept": [
+        "sc query",
+        "sc query state= all"
+      ],
+      "output": "SERVICE_NAME: Dnscache\nDISPLAY_NAME: DNS Client\n        STATE              : 4  RUNNING\n[sim] ...many more. Try sc query Dnscache for one service."
+    },
+    {
+      "accept": [
+        "schtasks",
+        "schtasks /query"
+      ],
+      "output": "Folder: \\Microsoft\\Windows\\Update\nTaskName                                 Next Run Time          Status\n======================================== ====================== ===============\nSvcHelper                                N/A                    Running\n[sim] Use /fo LIST /v to see what a task runs."
+    },
+    {
+      "accept": [
+        "taskkill /pid 6120 /f",
+        "taskkill /f /pid 6120",
+        "taskkill /im svch0st.exe /f",
+        "taskkill /f /im svch0st.exe"
+      ],
+      "output": "[sim] Hold on. Finish the triage first: once it is killed, you lose the live connection details."
+    },
+    {
+      "accept": [
+        "echo %username%"
+      ],
+      "output": "jdoe"
+    },
+    {
+      "accept": [
+        "echo %computername%"
+      ],
+      "output": "WS-042"
+    }
+  ]
+}

@@ -22,7 +22,9 @@
  *                                        // multi-select: ["B", "C"] (2 or more ids)
  *   "category": "Subnetting",            // optional
  *   "difficulty": "entry" | "intermediate" | "advanced" | "expert", // optional, exact
- *   "explanation": "…"                   // optional
+ *   "explanation": "…",                  // optional
+ *   "lesson": "…",                       // optional briefing shown before the question
+ *   "timeLimit": 30                      // optional, whole seconds (5-900)
  * }
  *
  * The canonical definition is schema/deck.schema.json; the Python package
@@ -56,16 +58,19 @@ export const LIMITS = Object.freeze({
   maxAccept: 20,
   maxAcceptText: 500,
   maxShell: 40,
+  maxLesson: 4000,
+  minTimeLimit: 5,
+  maxTimeLimit: 900,
 });
 
 /** The only fields allowed at each level. Anything else is rejected, not ignored. */
 export const DECK_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'questions']);
-export const QUESTION_KEYS = Object.freeze(['id', 'type', 'prompt', 'code', 'choices', 'answer', 'shell', 'accept', 'match', 'caseSensitive', 'language', 'category', 'difficulty', 'explanation']);
+export const QUESTION_KEYS = Object.freeze(['id', 'type', 'lesson', 'prompt', 'code', 'choices', 'answer', 'shell', 'accept', 'match', 'caseSensitive', 'language', 'category', 'difficulty', 'timeLimit', 'explanation']);
 export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'caseSensitive', 'language']);
 export const CHOICE_KEYS = Object.freeze(['id', 'text']);
 
-const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
-const ITEM_ID = /^[A-Za-z0-9_-]{1,40}$/;
+export const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
+export const ITEM_ID = /^[A-Za-z0-9_-]{1,40}$/;
 
 /** Turn any title into a safe deck id slug. */
 export function slugify(text) {
@@ -104,6 +109,8 @@ export function checkQuestion(raw, path = 'question') {
   const code = text(raw.code, `${path}.code`, LIMITS.maxCode, add, false, { keepWhitespace: true });
   const explanation = text(raw.explanation, `${path}.explanation`, LIMITS.maxExplanation, add, false);
   const category = text(raw.category, `${path}.category`, LIMITS.maxCategory, add, false);
+  const lesson = text(raw.lesson, `${path}.lesson`, LIMITS.maxLesson, add, false);
+  const timeLimit = checkTimeLimit(raw.timeLimit, `${path}.timeLimit`, add);
 
   let difficulty;
   if (raw.difficulty !== undefined && raw.difficulty !== '') {
@@ -175,14 +182,28 @@ export function checkQuestion(raw, path = 'question') {
 
   if (issues.length) return { question: null, issues };
 
-  const question = { id, type, prompt };
+  const question = { id, type };
+  if (lesson) question.lesson = lesson;
+  question.prompt = prompt;
   if (type === 'command') Object.assign(question, command);
   else Object.assign(question, { choices, answer });
   if (code) question.code = code;
   if (category) question.category = category;
   if (difficulty) question.difficulty = difficulty;
+  if (timeLimit) question.timeLimit = timeLimit;
   if (explanation) question.explanation = explanation;
   return { question, issues };
+}
+
+/** A time limit in whole seconds (minTimeLimit..maxTimeLimit), or undefined when absent. */
+export function checkTimeLimit(value, path, add) {
+  if (value === undefined || value === null) return undefined;
+  const { minTimeLimit: lo, maxTimeLimit: hi } = LIMITS;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < lo || value > hi) {
+    add(path, `must be a whole number of seconds from ${lo} to ${hi}`);
+    return undefined;
+  }
+  return value;
 }
 
 /** Validate the fields of a typed-answer question, returning them normalised in canonical order. */
@@ -347,18 +368,18 @@ export function validateCatalog(raw) {
 
 /* ------------------------------------------------------------------------ */
 
-function unknownKeys(obj, allowed, path, add) {
+export function unknownKeys(obj, allowed, path, add) {
   for (const key of Object.keys(obj)) {
     if (!allowed.includes(key)) add(path === 'deck' ? key : `${path}.${key}`, 'is not a SparkQuill field');
   }
 }
 
-function isPlainObject(v) {
+export function isPlainObject(v) {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
 /** Read an optional/required string field, trimmed, with a length cap. */
-function text(value, path, max, add, required, { keepWhitespace = false } = {}) {
+export function text(value, path, max, add, required, { keepWhitespace = false } = {}) {
   if (value === undefined || value === null || value === '') {
     if (required) add(path, 'is required');
     return '';

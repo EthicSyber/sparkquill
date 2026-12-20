@@ -16,6 +16,8 @@ export const Keys = Object.freeze({
   settings: 'settings',
   session: (deckId) => `session:${deckId}`,
   builderDraft: 'builder-draft',
+  lab: (labId) => `lab:${labId}`,
+  labResults: 'lab-results',
 });
 
 export const HISTORY_LIMIT = 100;
@@ -147,4 +149,27 @@ export function summariseHistory(history) {
     s.best = Math.max(s.best, h.percent);
   }
   return out;
+}
+
+/**
+ * Remember a finished Terminal Lab: attempts, completions and the best (lowest)
+ * completion time in whole seconds. Returns the updated entry.
+ */
+export function recordLabResult(store, results, seconds) {
+  const all = store.get(Keys.labResults, {});
+  const map = all && typeof all === 'object' && !Array.isArray(all) ? all : {};
+  const prev = map[results.labId] && typeof map[results.labId] === 'object' ? map[results.labId] : {};
+  const secs = Number.isFinite(seconds) && seconds >= 0 ? Math.round(seconds) : null;
+  const entry = {
+    attempts: (Number.isInteger(prev.attempts) ? prev.attempts : 0) + 1,
+    completions: (Number.isInteger(prev.completions) ? prev.completions : 0) + (results.complete ? 1 : 0),
+    best: Number.isInteger(prev.best) ? prev.best : null,
+    lastDone: results.done,
+    total: results.total,
+    finishedAt: results.finishedAt || new Date().toISOString(),
+  };
+  if (results.complete && secs !== null && (entry.best === null || secs < entry.best)) entry.best = secs;
+  map[results.labId] = entry;
+  store.set(Keys.labResults, map);
+  return entry;
 }

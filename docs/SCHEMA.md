@@ -51,13 +51,17 @@ The canonical definition is [`schema/deck.schema.json`](../schema/deck.schema.js
 |---|---|---|
 | `id` | yes | 1–40 characters of `A-Z a-z 0-9 _ -`; unique within the deck |
 | `type` | yes | `multiple-choice`, `true-false`, `multi-select`, or `command` (typed answer, see below) |
+| `lesson` | no | A short briefing shown before the question (when the player turns lessons on). Up to 4000 characters, same formatting as `prompt` |
 | `prompt` | yes | Up to 4000 characters. Blank lines make paragraphs; `` `backticks` `` make inline code |
 | `code` | no | Exhibit shown in a monospace block (device output, tables). Whitespace is kept. Up to 8000 characters |
 | `choices` | yes, except `command` | 2–8 objects `{ "id", "text" }`. Ids are unique; texts are unique (ignoring case). `true-false` needs exactly 2 |
 | `answer` | yes, except `command` | A choice id. For `multi-select`, an array of 2 or more ids, with at least one choice left wrong |
 | `category` | no | Up to 80 characters. Used for filters and the results breakdown |
 | `difficulty` | no | Exactly `entry`, `intermediate`, `advanced` or `expert` |
+| `timeLimit` | no | Seconds allowed when the player turns on the timed challenge: a whole number from 5 to 900. A late answer counts as wrong and is marked as timed out |
 | `explanation` | no | Shown after answering. Up to 4000 characters |
+
+`lesson` and `timeLimit` work on every question type. Questions without them play exactly as before.
 
 `command` questions also take the fields in the next section.
 
@@ -113,9 +117,71 @@ Validation reports every problem at once, with paths such as `questions[4].answe
 - A single-answer question's `answer` must be a string; use `multi-select` for several answers.
 - In `decks/`, every `.json` file must be a valid deck named after its id. Any other file (except `README.md`) stops the build.
 
+## Terminal labs
+
+A lab is a simulated shell session: a briefing, then objectives the player completes by typing real commands. Every output is canned text written in the lab file, so nothing runs on the player's machine. Labs live in `labs/<id>.json` (only lab files and a `README.md` are allowed there) and use their own format, `sparkquill.lab/1`, defined by [`schema/lab.schema.json`](../schema/lab.schema.json).
+
+```json
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "bash-basics",
+  "title": "Bash basics: find your way around",
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "entry",
+  "timeLimit": 300,
+  "briefing": "A command is a program name, then options, then arguments.",
+  "objectives": [
+    {
+      "id": "pwd",
+      "task": "Print the folder you are in.",
+      "hint": "pwd (print working directory)",
+      "accept": ["pwd"],
+      "output": "/home/analyst"
+    }
+  ],
+  "commands": [
+    { "accept": ["whoami"], "output": "analyst" }
+  ]
+}
+```
+
+**Lab fields**
+
+| Field | Required | Rules |
+|---|---|---|
+| `$schema` | no | Editor hint, ignored |
+| `schema` | yes | Exactly `"sparkquill.lab/1"` |
+| `id` | yes | Same slug rules as a deck id; must match the file name |
+| `title`, `description`, `tags` | `title` only | Same limits as on a deck |
+| `platform` | yes | `linux`, `macos` or `windows` |
+| `shell` | yes | `bash` or `zsh` on Linux and macOS; `cmd` or `powershell` on Windows |
+| `difficulty` | no | Same values as on a question |
+| `host`, `user` | no | Shown in the prompt. Default `sparkbox` and `analyst`; `root` gets a `#` prompt |
+| `cwd` | no | Starting folder shown in the prompt |
+| `timeLimit` | no | Seconds for the whole lab, 30 to 3600. Leave it out for an untimed lab |
+| `briefing` | yes | The lesson shown before the terminal opens. Up to 4000 characters |
+| `objectives` | yes | 1 to 20 tasks, completed in any order |
+| `commands` | no | Up to 120 extra commands that print output but complete nothing (for exploring) |
+
+**Objective and command fields**
+
+| Field | Required | Rules |
+|---|---|---|
+| `id` | objectives | Unique within the lab |
+| `task`, `hint` | `task` on objectives | What to do, and the text `hint` prints |
+| `accept`, `match`, `caseSensitive` | `accept` | Accepted commands, compared exactly like typed-answer questions (`command` match by default) |
+| `in` | no | Only counts when the current folder is this one (after a `cd`) |
+| `output` | see rule | Text printed when the command runs. Whitespace is kept |
+| `cwd` | see rule | Changes the current folder (for `cd`-style commands) |
+| `explanation` | no | Shown when the objective completes |
+
+A command needs `output` or `cwd`. Commands the lab does not know get the shell's real "not found" message, or "(no output in this simulation)" for well-known commands. `help`, `hint`, `tasks`, `history`, `clear` (`cls`, `Clear-Host`) and `exit` are built in. The simulator lives in `src/sparkquill/labs.py` and `web/assets/js/core/lab.js`; `tests/fixtures/labs/` keeps them in step.
+
 ## Catalog (`decks/index.json` in the built site)
 
-Generated by `sparkquill build`. It is never stored in the repository.
+Generated by `sparkquill build`, together with `labs/index.json`. Neither is stored in the repository.
 
 ## Other formats
 

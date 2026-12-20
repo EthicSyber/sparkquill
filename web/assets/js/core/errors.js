@@ -47,6 +47,10 @@ export const ErrorCode = Object.freeze({
   // Raised by the Python build (sparkquill build). Listed here so both
   // toolkits share one list of codes.
   BUILD_FAILED: 'SQ_BUILD_FAILED',
+
+  LAB_NOT_FOUND: 'SQ_LAB_NOT_FOUND',
+  LAB_INVALID: 'SQ_LAB_INVALID',
+  LAB_STATE: 'SQ_LAB_STATE',
 });
 
 /** Base class for every SparkQuill error. */
@@ -179,6 +183,32 @@ export class RenderError extends SparkQuillError {
       hint: 'Reload the page. If it keeps happening, please report it.',
       ...options,
     });
+  }
+}
+
+/** A Terminal Lab file breaks the lab schema. `issues` lists every problem. */
+export class LabValidationError extends SparkQuillError {
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.LAB_INVALID,
+      hint: 'Fix the listed problems and load the lab again.',
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
+  }
+
+  get userMessage() {
+    const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
+    const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
+    return `${this.message} ${shown.join('; ')}${more}`.trim();
+  }
+}
+
+/** A Terminal Lab session was used out of order (e.g. typing after the clock ran out). */
+export class LabStateError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.LAB_STATE, ...options });
   }
 }
 

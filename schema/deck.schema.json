@@ -93,6 +93,11 @@
             "command"
           ]
         },
+        "lesson": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Optional briefing shown before the question (a short lesson). Same text rules as prompt."
+        },
         "prompt": {
           "type": "string",
           "minLength": 1,
@@ -181,6 +186,12 @@
             "advanced",
             "expert"
           ]
+        },
+        "timeLimit": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 900,
+          "description": "Optional time limit in whole seconds. The web player counts down; the terminal quiz times the answer. Runs can turn timers off."
         },
         "explanation": {
           "type": "string",

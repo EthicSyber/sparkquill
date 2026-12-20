@@ -50,6 +50,10 @@ class ErrorCode(str, enum.Enum):
     # so the lists stay identical.
     BUILD_FAILED = "SQ_BUILD_FAILED"
 
+    LAB_NOT_FOUND = "SQ_LAB_NOT_FOUND"
+    LAB_INVALID = "SQ_LAB_INVALID"
+    LAB_STATE = "SQ_LAB_STATE"
+
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
 
@@ -175,6 +179,30 @@ class BuildError(SparkQuillError):
     default_code = ErrorCode.BUILD_FAILED
 
 
+class LabValidationError(SparkQuillError):
+    """A Terminal Lab file breaks the lab schema. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.LAB_INVALID
+    default_hint = "Fix the listed problems and load the lab again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
+class LabStateError(SparkQuillError):
+    """A Terminal Lab session was used out of order (e.g. typing after the clock ran out)."""
+
+    default_code = ErrorCode.LAB_STATE
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -208,5 +236,6 @@ def attempt(fn: Callable[[], T], cls: type[E] = SparkQuillError) -> tuple[SparkQ
 __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
-    "LegacyFormatError", "RenderError", "BuildError", "wrap_error", "ensure", "attempt",
+    "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
+    "wrap_error", "ensure", "attempt",
 ]

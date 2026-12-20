@@ -1,0 +1,118 @@
+/**
+ * Terminal Lab: validation and the simulated shell must agree with Python
+ * (tests/fixtures/labs/, written by scripts/make_fixtures.py), and every
+ * published lab in labs/ must be finishable.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import {
+  validateLab, checkLab, LabSession, COMMON_COMMANDS, LAB_KEYS, OBJECTIVE_KEYS, COMMAND_KEYS, PLATFORMS, SHELLS, LAB_LIMITS,
+  validateLabCatalog, prompt, notFound,
+} from '../../web/assets/js/core/lab.js';
+import { LabValidationError, LabStateError, ErrorCode } from '../../web/assets/js/core/errors.js';
+
+const FIX = new URL('../fixtures/labs/', import.meta.url);
+const LABS = new URL('../../labs/', import.meta.url);
+const read = async (url) => JSON.parse(await readFile(url, 'utf8'));
+const expected = await read(new URL('expected.json', FIX));
+const sim = await read(new URL('sim.json', FIX));
+
+test('every invalid lab fixture gives exactly the Python issues', async () => {
+  const names = (await readdir(new URL('invalid/', FIX))).filter((f) => f.endsWith('.json'));
+  assert.ok(names.length >= 15);
+  for (const file of names) {
+    const key = `invalid/${file.replace(/\.json$/, '')}`;
+    const raw = await read(new URL(`invalid/${file}`, FIX));
+    const { lab, issues } = checkLab(raw);
+    assert.equal(lab, null, key);
+    assert.deepEqual(issues, expected[key], key);
+    assert.throws(() => validateLab(raw), (e) => e instanceof LabValidationError && e.code === ErrorCode.LAB_INVALID, key);
+  }
+});
+
+test('every valid lab fixture normalises to exactly the Python result', async () => {
+  for (const file of await readdir(new URL('valid/', FIX))) {
+    const key = `valid/${file.replace(/\.json$/, '')}`;
+    assert.deepEqual(validateLab(await read(new URL(`valid/${file}`, FIX))), expected[key], key);
+  }
+});
+
+test('the simulated shell answers every line exactly like Python', async () => {
+  for (const [shell, words] of Object.entries(sim.commonCommands)) {
+    assert.deepEqual([...COMMON_COMMANDS[shell]].sort(), words, shell);
+  }
+  assert.ok(sim.runs.length >= 4);
+  for (const run of sim.runs) {
+    const session = LabSession.create(expected[run.lab]);
+    assert.equal(session.prompt, run.steps[0].prompt, run.lab);
+    for (const step of run.steps.slice(1)) {
+      const reply = session.run(step.input);
+      assert.deepEqual(reply, step.reply, `${run.lab}: ${step.input}`);
+      assert.equal(session.prompt, step.prompt, `${run.lab}: prompt after ${step.input}`);
+      assert.deepEqual(session.done, step.done, `${run.lab}: done after ${step.input}`);
+      assert.equal(session.state.hints, step.hints, `${run.lab}: hints after ${step.input}`);
+    }
+  }
+});
+
+test('lab keys and enums match schema/lab.schema.json', async () => {
+  const schema = await read(new URL('../../schema/lab.schema.json', import.meta.url));
+  assert.deepEqual(Object.keys(schema.properties), [...LAB_KEYS]);
+  assert.deepEqual(Object.keys(schema.$defs.objective.properties), [...OBJECTIVE_KEYS]);
+  assert.deepEqual(Object.keys(schema.$defs.command.properties), [...COMMAND_KEYS]);
+  assert.deepEqual(schema.properties.platform.enum, [...PLATFORMS]);
+  assert.deepEqual(schema.properties.shell.enum, [...SHELLS]);
+  assert.equal(schema.properties.timeLimit.minimum, LAB_LIMITS.minTimeLimit);
+  assert.equal(schema.properties.timeLimit.maximum, LAB_LIMITS.maxTimeLimit);
+  assert.equal(schema.properties.objectives.maxItems, LAB_LIMITS.maxObjectives);
+  assert.equal(schema.properties.commands.maxItems, LAB_LIMITS.maxCommands);
+});
+
+test('a session times out, refuses input, and restores', () => {
+  const session = LabSession.create(expected['valid/bash']);
+  assert.equal(session.timeLimit, 120);
+  assert.equal(LabSession.create(expected['valid/bash'], { timed: false }).timeLimit, null);
+  session.run('ps aux');
+  const again = LabSession.restore(expected['valid/bash'], session.toJSON());
+  assert.deepEqual(again.done, ['procs']);
+  session.expire();
+  assert.ok(session.isOver && session.results().timedOut);
+  assert.throws(() => session.run('ls'), LabStateError);
+  assert.throws(() => LabSession.restore(expected['valid/zsh'], again.toJSON()), LabStateError);
+  assert.throws(() => LabSession.restore(expected['valid/bash'], { ...again.toJSON(), done: ['nope'] }), LabStateError);
+});
+
+test('prompts and not-found errors look like each real shell', () => {
+  const lab = { shell: 'bash', platform: 'linux', user: 'root' };
+  assert.equal(prompt(lab, '/root'), 'root@sparkbox:/root# ');
+  assert.equal(notFound('cmd', 'x'), "'x' is not recognized as an internal or external command,\noperable program or batch file.");
+});
+
+test('published labs are valid, named by id, listed by platform and finishable', async () => {
+  const files = (await readdir(LABS)).filter((f) => f.endsWith('.json'));
+  assert.ok(files.length >= 7);
+  const shells = new Set();
+  for (const file of files) {
+    const lab = validateLab(await read(new URL(file, LABS)), { source: file });
+    assert.equal(file, `${lab.id}.json`);
+    shells.add(lab.shell);
+    const session = LabSession.create(lab);
+    for (const obj of lab.objectives) {
+      if (obj.match === 'regex') continue;
+      const reply = session.run(obj.accept[0]);
+      assert.deepEqual(reply.completed, [obj.id], `${file}: ${obj.accept[0]}`);
+      assert.ok(reply.output || obj.cwd, `${file}: objective ${obj.id} prints something or moves`);
+    }
+    for (const obj of lab.objectives.filter((o) => o.match === 'regex')) {
+      assert.ok(obj.output, `${file}: regex objective ${obj.id} needs its own output`);
+    }
+  }
+  assert.deepEqual([...shells].sort(), ['bash', 'cmd', 'powershell', 'zsh']);
+});
+
+test('the lab catalog is validated', () => {
+  assert.throws(() => validateLabCatalog({ schema: 'x', labs: [] }), (e) => e.code === ErrorCode.CATALOG_INVALID);
+  const ok = validateLabCatalog({ schema: 'sparkquill.labs/1', labs: [{ id: 'a', file: 'a.json', title: 'A', platform: 'linux', shell: 'bash' }] });
+  assert.equal(ok.labs[0].objectives, 0);
+});

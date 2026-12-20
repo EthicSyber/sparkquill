@@ -4,6 +4,8 @@ import { h, mount, $ } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
 import { loadCatalog, loadCustomDecks, deleteCustomDeck } from '../core/decks.js';
 import { Keys, summariseHistory } from '../core/storage.js';
+import { loadLabCatalog } from '../core/lab.js';
+import { labGrid } from '../ui/labgrid.js';
 
 boot(async ({ store }) => {
   const grid = $('#deck-grid');
@@ -11,6 +13,8 @@ boot(async ({ store }) => {
   const search = $('#deck-search');
   const tagBar = $('#tag-bar');
   const stats = $('#hero-stats');
+  const labBox = $('#lab-grid');
+  let labCount = 0;
 
   let catalog = { decks: [] };
   let activeTag = '';
@@ -139,6 +143,7 @@ boot(async ({ store }) => {
       [
         [decks, 'decks'],
         [questions, 'questions'],
+        [labCount, 'terminal labs'],
         [runs, 'runs logged'],
       ].map(([n, label]) => h('div', { class: 'stat' }, h('span', { class: 'stat__value' }, String(n)), h('span', { class: 'stat__label' }, label))),
     );
@@ -162,5 +167,16 @@ boot(async ({ store }) => {
       showFault(err, { container: grid, title: 'Deck index offline', retry: loadBuiltin, home: false });
     }
   }
-  await loadBuiltin();
+  async function loadLabs() {
+    mount(labBox, h('p', { class: 'loading' }, 'Scanning lab network…'));
+    try {
+      const { labs } = await loadLabCatalog();
+      labCount = labs.length;
+      mount(labBox, labs.length ? labGrid(labs, store.get(Keys.labResults, {}) || {}, { level: 3 }) : h('p', { class: 'empty' }, 'No labs published yet.'));
+    } catch (err) {
+      showFault(err, { container: labBox, title: 'Lab index offline', retry: loadLabs, home: false });
+    }
+  }
+  await Promise.all([loadBuiltin(), loadLabs()]);
+  renderStats();
 });

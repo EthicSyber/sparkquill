@@ -6,6 +6,8 @@
     sparkquill serve [--port N]           serve _site/ locally (builds first)
     sparkquill play DECK [options]        take a quiz in the terminal
     sparkquill info DECK                  counts by type, difficulty and category
+    sparkquill labs                       list the Terminal Labs
+    sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
     sparkquill new ID --title T           start a new deck file from the template
     sparkquill convert FILE [options]     convert a CCNA_STUDY / QuizModel file
     sparkquill import-csv FILE [options]  CSV -> deck
@@ -62,6 +64,36 @@ def _decks_dirs() -> list[Path]:
     return dirs
 
 
+def bundled_labs_dir() -> Path | None:
+    """The Terminal Labs shipped with the package (or the repository's labs/)."""
+    shipped = Path(__file__).resolve().parent / "data" / "labs"
+    if shipped.is_dir():
+        return shipped
+    repo = Path(__file__).resolve().parents[2] / "labs"
+    return repo if repo.is_dir() else None
+
+
+def _labs_dirs() -> list[Path]:
+    dirs = [Path("labs")] if Path("labs").is_dir() else []
+    bundled = bundled_labs_dir()
+    if bundled and all(bundled.resolve() != d.resolve() for d in dirs):
+        dirs.append(bundled)
+    return dirs
+
+
+def _resolve_lab(arg: str) -> Path:
+    """A lab path, or a lab id looked up in ./labs/ and then the built-in labs."""
+    p = Path(arg)
+    if p.is_file():
+        return p
+    for folder in _labs_dirs():
+        candidate = folder / f"{arg}.json"
+        if candidate.exists():
+            return candidate
+    raise DeckLoadError(f"No lab file or lab id {arg!r}.", code=ErrorCode.LAB_NOT_FOUND,
+                        hint="Pass a path to a lab .json file, or a lab id from `sparkquill labs`.")
+
+
 def _resolve_deck(arg: str) -> Path:
     """A deck path, or a deck id looked up in ./decks/ and then the built-in decks."""
     p = Path(arg)
@@ -106,13 +138,41 @@ def _out_path(given: str | None, default: Path, force: bool) -> Path:
 
 # --- commands ---------------------------------------------------------------
 
+def _is_lab_file(path: Path) -> bool:
+    try:
+        return read_json(path).get("schema") == "sparkquill.lab/1"
+    except (SparkQuillError, AttributeError):
+        return False
+
+
 def cmd_validate(args: argparse.Namespace) -> int:
+    from .labs import load_lab, load_labs_dir
     c = _console()
-    targets = [Path(p) for p in args.paths] or [Path("decks")]
+    targets = [Path(p) for p in args.paths] or [Path("decks"), *([Path("labs")] if Path("labs").is_dir() else [])]
     failed = 0
     results = []
     for target in targets:
-        if target.is_dir():
+        if target.is_dir() and target.name == "labs":
+            lab_report = load_labs_dir(target)
+            for path, lab in lab_report.labs:
+                results.append({"file": str(path), "ok": True, "objectives": len(lab["objectives"])})
+                c.line(f"✓ {path}  lab, {len(lab['objectives'])} objectives", "lime")
+            for path, err in lab_report.errors:
+                failed += 1
+                results.append({"file": str(path), "ok": False, "error": err.to_dict()})
+                c.line(f"✗ {path}", "red")
+                for issue in getattr(err, "issues", [])[:20]:
+                    c.line(f"    {issue['path']}: {issue['message']}", "muted")
+        elif target.is_file() and _is_lab_file(target):
+            try:
+                lab = load_lab(target)
+                results.append({"file": str(target), "ok": True, "objectives": len(lab["objectives"])})
+                c.line(f"✓ {target}  lab, {len(lab['objectives'])} objectives", "lime")
+            except SparkQuillError as err:
+                failed += 1
+                results.append({"file": str(target), "ok": False, "error": err.to_dict()})
+                _err(err)
+        elif target.is_dir():
             report = load_decks_dir(target)
             for path, deck in report.decks:
                 results.append({"file": str(path), "ok": True, "questions": len(deck)})
@@ -141,16 +201,17 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_check(args: argparse.Namespace) -> int:
-    from .build import Project, check_project
+    from .build import Project, check_labs, check_project
     project = Project.find(args.root)
     problems, decks = check_project(project)
+    labs = check_labs(project)[1]
     c = _console()
     if problems:
         c.line(f"✗ {len(problems)} problem(s):", "red")
         for p in problems:
             c.line(f"    {p}", "muted")
         return 1
-    c.line(f"✓ {len(decks)} decks, {sum(len(d) for d in decks)} questions, web app OK", "lime")
+    c.line(f"✓ {len(decks)} decks, {sum(len(d) for d in decks)} questions, {len(labs)} labs, web app OK", "lime")
     return 0
 
 
@@ -158,7 +219,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     from .build import Project, build
     report = build(Project.find(args.root), args.out)
     _console().line(f"✓ built {report.out}  ({report.decks} decks, {report.questions} questions, "
-                    f"{report.files} files)", "lime")
+                    f"{report.labs} labs, {report.files} files)", "lime")
     return 0
 
 
@@ -206,8 +267,40 @@ def cmd_play(args: argparse.Namespace) -> int:
     deck = load_deck(_resolve_deck(args.deck))
     session = QuizSession.create(deck, limit=args.limit, difficulty=args.difficulty, category=args.category,
                                  shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
-                                 seed=args.seed)
+                                 seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons)
     play(deck, session)
+    return 0
+
+
+def cmd_labs(args: argparse.Namespace) -> int:
+    from .labs import load_labs_dir
+    from .tui import PLATFORM_LABEL, SHELL_LABEL
+    seen: dict[str, dict] = {}
+    for folder in _labs_dirs():
+        for _, lab in load_labs_dir(folder).labs:
+            seen.setdefault(lab["id"], lab)
+    if args.json:
+        print(json.dumps([{"id": k, "title": v["title"], "platform": v["platform"], "shell": v["shell"],
+                           "objectives": len(v["objectives"]), "timeLimit": v.get("timeLimit", 0)}
+                          for k, v in seen.items()], indent=2))
+        return 0
+    c = _console()
+    if not seen:
+        c.line("No labs found.", "amber")
+        return 1
+    width = max(len(k) for k in seen)
+    for lab_id, lab in sorted(seen.items(), key=lambda kv: (kv[1]["platform"], kv[1]["shell"], kv[0])):
+        where = f"{PLATFORM_LABEL[lab['platform']]}/{SHELL_LABEL[lab['shell']]}"
+        c.line(f"  {c.paint(lab_id.ljust(width), 'cyan')}  {where:<22} {len(lab['objectives']):>2} tasks  {lab['title']}")
+    c.line(f"Play one with: sparkquill lab {next(iter(sorted(seen)))}", "muted")
+    return 0
+
+
+def cmd_lab(args: argparse.Namespace) -> int:
+    from .labs import LabSession, load_lab
+    from .tui import run_lab
+    lab = load_lab(_resolve_lab(args.lab))
+    run_lab(LabSession.create(lab, timed=not args.no_timer))
     return 0
 
 
@@ -306,8 +399,8 @@ def make_parser() -> argparse.ArgumentParser:
     p.add_argument("--version", action="version", version=f"sparkquill {__version__}")
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
-    s = sub.add_parser("validate", help="check deck files or folders")
-    s.add_argument("paths", nargs="*", help="deck files or folders (default: decks/)")
+    s = sub.add_parser("validate", help="check deck and lab files or folders")
+    s.add_argument("paths", nargs="*", help="deck or lab files, or folders (default: decks/ and labs/)")
     s.add_argument("--json", action="store_true", help="machine-readable output")
     s.set_defaults(fn=cmd_validate)
 
@@ -335,7 +428,18 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--category", help="only questions in this category (see `sparkquill info`)")
     s.add_argument("--seed", type=int, help="same seed, same order")
     s.add_argument("--no-shuffle", action="store_true", help="keep the deck's question and choice order")
+    s.add_argument("--no-timer", action="store_true", help="ignore question time limits")
+    s.add_argument("--no-lessons", action="store_true", help="skip lesson briefings")
     s.set_defaults(fn=cmd_play)
+
+    s = sub.add_parser("labs", help="list the Terminal Labs")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.set_defaults(fn=cmd_labs)
+
+    s = sub.add_parser("lab", help="play a Terminal Lab (simulated shell) in this terminal")
+    s.add_argument("lab", help="lab file or lab id")
+    s.add_argument("--no-timer", action="store_true", help="ignore the lab's time limit")
+    s.set_defaults(fn=cmd_lab)
 
     s = sub.add_parser("list", help="list the decks you can play")
     s.add_argument("--json", action="store_true", help="machine-readable output")

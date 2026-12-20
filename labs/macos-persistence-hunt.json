@@ -1,0 +1,279 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "macos-persistence-hunt",
+  "title": "macOS: the helper that never sleeps",
+  "description": "A MacBook's fans never stop. Find the busy process, what it talks to, and the LaunchAgent that keeps restarting it, using zsh and built-in macOS tools.",
+  "tags": [
+    "macos",
+    "zsh",
+    "incident-response",
+    "persistence"
+  ],
+  "platform": "macos",
+  "shell": "zsh",
+  "difficulty": "intermediate",
+  "host": "mbp-studio",
+  "user": "analyst",
+  "timeLimit": 600,
+  "briefing": "TICKET 3318: \"My Mac is hot and loud even when idle.\" You are on the box in zsh. Every output is simulated.\n\nmacOS is Unix (Darwin), so many Linux habits work, with BSD flavours:\n- `sw_vers` gives the macOS version.\n- `ps aux -r` sorts by CPU (BSD ps); `top -l 1 -o cpu` takes one snapshot.\n- There is no `ss`. Use `lsof -nP -iTCP -sTCP:LISTEN` for listening ports and `lsof -nP -i` for connections.\n- Persistence lives in launchd: LaunchAgents (per user, `~/Library/LaunchAgents`) and LaunchDaemons (`/Library/LaunchDaemons`). `launchctl list` shows what is loaded.\n- `codesign -dv FILE` shows who signed a binary. Real Apple tools are signed by Apple.\n- The unified log: `log show --last 1h --predicate 'process == \"NAME\"'`.\n\nAttackers love names that look like Apple's. Trust the path and the signature, not the label.",
+  "objectives": [
+    {
+      "id": "version",
+      "task": "Find the macOS version.",
+      "hint": "sw_vers",
+      "accept": [
+        "sw_vers",
+        "sw_vers -productVersion"
+      ],
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t15.2\nBuildVersion:\t\t24C101"
+    },
+    {
+      "id": "cpu",
+      "task": "List processes sorted by CPU use.",
+      "hint": "ps aux -r | head  (BSD ps sorts by CPU with -r)",
+      "accept": [
+        "ps aux -r | head",
+        "ps aux -r | head -5",
+        "ps aux -r",
+        "ps -Ao pid,user,%cpu,comm -r | head",
+        "top -l 1 -o cpu | head -20",
+        "top -l 1 -o cpu -n 10",
+        "top -l 1 -n 10 -o cpu",
+        "top -o cpu -l 1 | head -20"
+      ],
+      "output": "USER       PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\nanalyst   4890  96.4  1.9 34871232 311040   ??  R    Thu10AM 2711:52.10 /Users/analyst/Library/Application Support/.helper/updaterd --quiet\n_windowserver 162 6.1 0.8 36421120 132912 ?? Ss   Thu09AM  88:41.02 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon\nanalyst    780   2.0  2.4 36962560 401200   ??  S    Thu09AM  12:03.44 /Applications/Safari.app/Contents/MacOS/Safari\nroot       112   0.4  0.2 34172048  28400   ??  Ss   Thu09AM   1:22.08 /usr/libexec/logd",
+      "explanation": "An 'updaterd' in a hidden folder under Application Support, using a whole core for days. Apple's updater lives in /System, not in your home folder."
+    },
+    {
+      "id": "network",
+      "task": "See which network connections that process has open.",
+      "hint": "lsof -nP -i  (or lsof -nP -p 4890 -i)",
+      "accept": [
+        "lsof -nP -i",
+        "lsof -i -nP",
+        "lsof -i -n -P",
+        "lsof -nP -i -p 4890",
+        "lsof -nP -p 4890 -i",
+        "lsof -p 4890 -i",
+        "lsof -i -P -n",
+        "sudo lsof -nP -i",
+        "lsof -nP -i | grep updaterd",
+        "lsof -i -P -n | grep updaterd",
+        "lsof -nP -i | grep 4890"
+      ],
+      "output": "COMMAND    PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nupdaterd  4890 analyst   11u  IPv4 0x4f2e81c1a2c3b9d1      0t0  TCP 192.168.1.44:52144->203.0.113.50:443 (ESTABLISHED)\nupdaterd  4890 analyst   12u  IPv4 0x4f2e81c1a2c3ba77      0t0  TCP 192.168.1.44:52151->203.0.113.50:8443 (ESTABLISHED)\nSafari     780 analyst   41u  IPv4 0x4f2e81c1a2c3c010      0t0  TCP 192.168.1.44:52010->17.253.144.10:443 (ESTABLISHED)",
+      "explanation": "Two long-lived connections to 203.0.113.50 from updaterd. Note the address for the firewall team."
+    },
+    {
+      "id": "agents",
+      "task": "List your user's LaunchAgents.",
+      "hint": "ls ~/Library/LaunchAgents",
+      "accept": [
+        "ls ~/Library/LaunchAgents",
+        "ls -la ~/Library/LaunchAgents",
+        "ls -l ~/Library/LaunchAgents",
+        "ls -al ~/Library/LaunchAgents",
+        "ls /Users/analyst/Library/LaunchAgents",
+        "ls -la /Users/analyst/Library/LaunchAgents",
+        "ls -l /Users/analyst/Library/LaunchAgents"
+      ],
+      "output": "com.apple.softwareupdate.helper.plist\ncom.google.keystone.agent.plist\ncom.spotify.webhelper.plist"
+    },
+    {
+      "id": "plist",
+      "task": "Read the LaunchAgent that pretends to be Apple's.",
+      "hint": "cat ~/Library/LaunchAgents/com.apple.softwareupdate.helper.plist  (plutil -p FILE prints it more neatly)",
+      "accept": [
+        "cat ~/Library/LaunchAgents/com.apple.softwareupdate.helper.plist",
+        "plutil -p ~/Library/LaunchAgents/com.apple.softwareupdate.helper.plist",
+        "cat /Users/analyst/Library/LaunchAgents/com.apple.softwareupdate.helper.plist",
+        "plutil -p /Users/analyst/Library/LaunchAgents/com.apple.softwareupdate.helper.plist",
+        "defaults read ~/Library/LaunchAgents/com.apple.softwareupdate.helper.plist",
+        "defaults read ~/Library/LaunchAgents/com.apple.softwareupdate.helper"
+      ],
+      "output": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n    <key>Label</key>\n    <string>com.apple.softwareupdate.helper</string>\n    <key>ProgramArguments</key>\n    <array>\n        <string>/Users/analyst/Library/Application Support/.helper/updaterd</string>\n        <string>--quiet</string>\n    </array>\n    <key>RunAtLoad</key>\n    <true/>\n    <key>KeepAlive</key>\n    <true/>\n</dict>\n</plist>",
+      "explanation": "RunAtLoad starts it at every login and KeepAlive restarts it whenever it dies. A real Apple agent would live in /System/Library and never in ~/Library."
+    },
+    {
+      "id": "loaded",
+      "task": "Check whether launchd has it loaded right now.",
+      "hint": "launchctl list | grep helper",
+      "accept": [
+        "launchctl +list *\\| *grep +(-i +)?[\"']?[A-Za-z.]*(helper|softwareupdate)[A-Za-z.]*[\"']?",
+        "launchctl +print +gui/501/com\\.apple\\.softwareupdate\\.helper"
+      ],
+      "match": "regex",
+      "output": "4890\t0\tcom.apple.softwareupdate.helper",
+      "explanation": "PID 4890 and exit status 0: loaded and running. Note that `launchctl list | grep -v com.apple` would have hidden it, which is the point of the fake name."
+    },
+    {
+      "id": "sign",
+      "task": "Check the binary's code signature.",
+      "hint": "codesign -dv \"/Users/analyst/Library/Application Support/.helper/updaterd\"",
+      "accept": [
+        "codesign +(-dv|-d +-v|-dvv|-dvvv|-dv +--verbose=[1-4]|--display +--verbose(=[1-4])?) +[\"']?(~|/Users/analyst)/Library/Application\\\\? Support/\\.helper/updaterd[\"']?"
+      ],
+      "match": "regex",
+      "output": "/Users/analyst/Library/Application Support/.helper/updaterd: code object is not signed at all",
+      "explanation": "Unsigned, in a hidden folder, with an Apple name. Next: unload it (launchctl bootout gui/501/com.apple.softwareupdate.helper), keep a copy for analysis, then remove the plist and binary."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "analyst"
+    },
+    {
+      "accept": [
+        "id"
+      ],
+      "output": "uid=501(analyst) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),80(admin)"
+    },
+    {
+      "accept": [
+        "hostname"
+      ],
+      "output": "mbp-studio.local"
+    },
+    {
+      "accept": [
+        "uname -a"
+      ],
+      "output": "Darwin mbp-studio.local 24.2.0 Darwin Kernel Version 24.2.0: root:xnu-11215.61.5~2/RELEASE_ARM64_T6041 arm64"
+    },
+    {
+      "accept": [
+        "uptime"
+      ],
+      "output": "14:05  up 3 days,  4:51, 2 users, load averages: 2.41 2.33 2.29"
+    },
+    {
+      "accept": [
+        "ps aux"
+      ],
+      "output": "[sim] That list is long. Sort it: ps aux -r | head"
+    },
+    {
+      "accept": [
+        "top"
+      ],
+      "output": "[sim] top is interactive. Try top -l 1 -o cpu | head -20 for one snapshot."
+    },
+    {
+      "accept": [
+        "lsof -nP -iTCP -sTCP:LISTEN",
+        "lsof -iTCP -sTCP:LISTEN -nP",
+        "sudo lsof -nP -iTCP -sTCP:LISTEN",
+        "lsof -iTCP -sTCP:LISTEN",
+        "netstat -an | grep LISTEN",
+        "netstat -anv -p tcp | grep LISTEN"
+      ],
+      "output": "COMMAND     PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nrapportd    521 analyst    8u  IPv4 0x4f2e81c1a2c3a001      0t0  TCP *:49152 (LISTEN)\nControlCe   602 analyst    9u  IPv4 0x4f2e81c1a2c3a1aa      0t0  TCP *:7000 (LISTEN)\nControlCe   602 analyst   10u  IPv4 0x4f2e81c1a2c3a2b3      0t0  TCP *:5000 (LISTEN)"
+    },
+    {
+      "accept": [
+        "launchctl list"
+      ],
+      "output": "PID\tStatus\tLabel\n-\t0\tcom.apple.SafariHistoryServiceAgent\n602\t0\tcom.apple.controlcenter\n4890\t0\tcom.apple.softwareupdate.helper\n-\t0\tcom.google.keystone.agent\n1203\t0\tcom.spotify.webhelper\n[sim] ...and about 400 more com.apple entries. Filter with grep."
+    },
+    {
+      "accept": [
+        "launchctl list | grep -v com.apple"
+      ],
+      "output": "PID\tStatus\tLabel\n-\t0\tcom.google.keystone.agent\n1203\t0\tcom.spotify.webhelper"
+    },
+    {
+      "accept": [
+        "ls /Library/LaunchDaemons",
+        "ls -la /Library/LaunchDaemons"
+      ],
+      "output": "com.docker.vmnetd.plist\ncom.microsoft.autoupdate.helper.plist"
+    },
+    {
+      "accept": [
+        "ls /Library/LaunchAgents",
+        "ls -la /Library/LaunchAgents"
+      ],
+      "output": "com.microsoft.update.agent.plist"
+    },
+    {
+      "accept": [
+        "ls -la ~/Library/Application\\ Support/.helper",
+        "ls -la \"~/Library/Application Support/.helper\"",
+        "ls -la \"/Users/analyst/Library/Application Support/.helper\"",
+        "ls -la /Users/analyst/Library/Application\\ Support/.helper"
+      ],
+      "output": "total 9216\ndrwxr-xr-x   4 analyst  staff      128 Dec 18 10:02 .\ndrwx------  41 analyst  staff     1312 Dec 18 10:02 ..\n-rw-r--r--   1 analyst  staff      604 Dec 18 10:02 cfg\n-rwxr-xr-x   1 analyst  staff  4716544 Dec 18 10:02 updaterd"
+    },
+    {
+      "accept": [
+        "csrutil status"
+      ],
+      "output": "System Integrity Protection status: enabled."
+    },
+    {
+      "accept": [
+        "spctl --status"
+      ],
+      "output": "assessments enabled"
+    },
+    {
+      "accept": [
+        "last",
+        "last -10"
+      ],
+      "output": "analyst   console                   Thu Dec 18 09:41   still logged in\nreboot    ~                         Thu Dec 18 09:40\n\nwtmp begins Mon Nov  3 08:12"
+    },
+    {
+      "accept": [
+        "who",
+        "w"
+      ],
+      "output": "analyst          console      Dec 18 09:41\nanalyst          ttys000      Dec 20 13:58"
+    },
+    {
+      "accept": [
+        "crontab -l"
+      ],
+      "output": "crontab: no crontab for analyst"
+    },
+    {
+      "accept": [
+        "log show --last 1h --predicate 'process == \"updaterd\"'",
+        "log show --predicate 'process == \"updaterd\"' --last 1h",
+        "log show --last 1h --predicate \"process == 'updaterd'\""
+      ],
+      "match": "code",
+      "output": "Timestamp                       Thread     Type        Activity             PID    TTL\n2026-12-20 13:58:02.114+0000    0x2a1f0    Default     0x0                  4890   0    updaterd: (Network) [com.apple.network:connection] nw_connection 203.0.113.50:8443 ready\n2026-12-20 13:58:02.981+0000    0x2a1f0    Default     0x0                  4890   0    updaterd: (Network) [com.apple.network:connection] nw_connection 203.0.113.50:443 ready"
+    },
+    {
+      "accept": [
+        "system_profiler SPSoftwareDataType"
+      ],
+      "output": "Software:\n\n    System Software Overview:\n\n      System Version: macOS 15.2 (24C101)\n      Kernel Version: Darwin 24.2.0\n      Computer Name: mbp-studio\n      User Name: Analyst (analyst)\n      System Integrity Protection: Enabled"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/Users/analyst"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "output": "Desktop\tDocuments\tDownloads\tLibrary\tMovies\tMusic\tPictures\tPublic"
+    },
+    {
+      "accept": [
+        "kill 4890",
+        "kill -9 4890",
+        "sudo kill -9 4890"
+      ],
+      "output": "[sim] KeepAlive would restart it in seconds. Finish the hunt first, then unload the agent with launchctl bootout."
+    }
+  ]
+}

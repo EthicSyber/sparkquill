@@ -77,3 +77,51 @@ def test_save_restore_and_tamper(deck):
                    {**saved, "order": ["q1", "zzz"]}, None):
         with pytest.raises(QuizStateError):
             QuizSession.restore(deck, broken)
+
+
+# --- lessons and timers -------------------------------------------------------
+
+def _timed_deck():
+    from sparkquill import Deck
+    return Deck.from_dict({"schema": "sparkquill.deck/1", "id": "timed", "title": "Timed", "questions": [
+        {"id": "t1", "type": "command", "lesson": "uptime shows load.", "prompt": "Show load.", "accept": ["uptime"],
+         "timeLimit": 20},
+        {"id": "t2", "type": "multiple-choice", "prompt": "Pick A.", "timeLimit": 10,
+         "choices": [{"id": "A", "text": "a"}, {"id": "B", "text": "b"}], "answer": "A"},
+        {"id": "t3", "type": "true-false", "prompt": "Untimed.",
+         "choices": [{"id": "A", "text": "True"}, {"id": "B", "text": "False"}], "answer": "A"}]})
+
+
+def test_late_answers_and_timeouts_count_as_wrong():
+    deck = _timed_deck()
+    s = QuizSession.create(deck, shuffle_questions=False, seed=1)
+    assert s.timed and s.lessons and s.time_limit(deck.question("t1")) == 20
+    late = s.answer("uptime", elapsed=21.5)
+    assert late.timed_out and not late.correct
+    s.next()
+    out = s.timeout()
+    assert out.timed_out and not out.correct and out.answer == ("A",)
+    s.next()
+    assert s.answer("A", elapsed=999).correct  # untimed question: elapsed is ignored
+    s.next()
+    r = s.results()
+    assert r.score == 1 and r.timed_out == ["t1", "t2"] and len(r.missed) == 2
+    restored = QuizSession.restore(deck, s.to_dict())
+    assert restored.results().timed_out == ["t1", "t2"]
+
+
+def test_timers_can_be_turned_off():
+    deck = _timed_deck()
+    s = QuizSession.create(deck, shuffle_questions=False, seed=1, timed=False, lessons=False)
+    assert not s.timed and not s.lessons and s.time_limit(deck.question("t1")) is None
+    assert s.answer("uptime", elapsed=500).correct
+
+
+def test_timeout_and_elapsed_are_checked():
+    deck = _timed_deck()
+    s = QuizSession.create(deck, shuffle_questions=False, seed=1)
+    with pytest.raises(InvalidArgumentError):
+        s.answer("uptime", elapsed=-1)
+    s.answer("uptime", elapsed=3)
+    with pytest.raises(QuizStateError):
+        s.timeout()

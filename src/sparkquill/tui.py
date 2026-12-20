@@ -10,7 +10,8 @@ import os
 import shutil
 import sys
 import textwrap
-from typing import Callable, TextIO
+import time
+from typing import Any, Callable, TextIO
 
 from .engine import QuizSession
 from .errors import ErrorCode, QuizStateError
@@ -90,7 +91,7 @@ DEFAULT_SHELL = {"cisco-ios": "Router#", "bash": "$", "powershell": "PS>", "pyth
                  "csharp": ">", "javascript": ">", "sql": "SQL>"}
 
 
-def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str]):
+def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str], elapsed: Callable[[], float]):
     """Read a typed answer for a command question; None means the player quit."""
     label = q.language.replace("cisco-ios", "Cisco IOS") if q.language else "terminal"
     c.line(f"  type your answer · {label} · Enter to run", "muted")
@@ -103,9 +104,26 @@ def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str]):
         if raw.strip().lower() in TYPED_QUIT:
             return None
         try:
-            return session.answer(raw)
+            return session.answer(raw, elapsed=elapsed())
         except QuizStateError as err:
             c.line(err.message, "red")
+
+
+def _briefing(c: Console, text: str, read: Callable[[str], str], ready: str) -> bool:
+    """Show a lesson. Returns False if the player quit instead of pressing Enter."""
+    c.line(" BRIEFING ", "bold", "magenta")
+    for para in text.split("\n"):
+        for ln in textwrap.wrap(para, c.width - 2, drop_whitespace=False) or [""]:
+            c.line(f"│ {ln.rstrip()}".rstrip(), "magenta")
+    try:
+        raw = read(c.paint(f"{ready} ", "muted"))
+    except EOFError:
+        return False
+    return raw.strip().lower() not in ("q", ":q", "quit", "exit")
+
+
+def _time_out(c: Console, limit: int, took: float) -> None:
+    c.line(f"TIME OUT  answered in {took:.0f}s, the limit is {limit}s", "bold", "amber")
 
 
 def _show_typed(c: Console, q, outcome) -> None:
@@ -121,8 +139,13 @@ def _show_typed(c: Console, q, outcome) -> None:
 
 
 def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
-         read: Callable[[str], str] = input) -> int:
-    """Run the quiz. Returns the percentage scored (or -1 if the player quit)."""
+         read: Callable[[str], str] = input, clock: Callable[[], float] = time.monotonic) -> int:
+    """Run the quiz. Returns the percentage scored (or -1 if the player quit).
+
+    Questions with a ``lesson`` show it first (unless the run has lessons off).
+    On timed questions the clock starts after the lesson; an answer that takes
+    longer than the limit is shown as TIME OUT and counts as wrong.
+    """
     c = console or Console()
     c.line()
     c.line("⚡ SPARKQUILL", "bold", "cyan")
@@ -133,18 +156,31 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
         number, q, shown = session.current()
         c.line()
         c.rule(f"Q {number}/{session.total} · score {session.score}")
+        limit = session.time_limit(q)
+        if q.lesson and session.lessons:
+            ready = "Enter to start the clock" if limit else "Enter for the question"
+            if not _briefing(c, q.lesson, read, ready):
+                c.line("Run paused. Nothing was saved.", "amber")
+                return -1
         meta = " · ".join(x for x in (q.category, q.difficulty.title() if q.difficulty else "",
-                                      f"select {len(q.answer)}" if q.is_multi else "") if x)
+                                      f"select {len(q.answer)}" if q.is_multi else "",
+                                      f"⏱ {limit}s" if limit else "") if x)
         if meta:
             c.line(meta, "muted")
         c.wrap(q.prompt, "", "bold")
         if q.code:
             c.exhibit(q.code)
+        started = clock()
+
+        def elapsed() -> float:
+            return max(0.0, clock() - started)
         if q.is_command:
-            outcome = _ask_typed(c, session, q, read)
+            outcome = _ask_typed(c, session, q, read, elapsed)
             if outcome is None:
                 c.line("Run paused. Nothing was saved.", "amber")
                 return -1
+            if outcome.timed_out and limit:
+                _time_out(c, limit, elapsed())
             _show_typed(c, q, outcome)
             session.next()
             continue
@@ -160,10 +196,12 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
                 return -1
             try:
                 picks = parse_choice(raw, len(shown), q.is_multi)
-                outcome = session.answer([shown[i].id for i in picks])
+                outcome = session.answer([shown[i].id for i in picks], elapsed=elapsed())
                 break
             except QuizStateError as err:
                 c.line(err.message, "red")
+        if outcome.timed_out and limit:
+            _time_out(c, limit, elapsed())
         if outcome.correct:
             c.line("ACCESS GRANTED  correct", "bold", "lime")
         else:
@@ -178,8 +216,93 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
     c.rule("RUN COMPLETE")
     style = "lime" if r.percent >= 75 else "amber" if r.percent >= 50 else "red"
     c.line(f"{r.percent}%  ({r.score}/{r.total})", "bold", style)
+    if r.timed_out:
+        c.line(f"  {len(r.timed_out)} answer(s) ran out of time", "amber")
     if len(r.by_category) > 1:
         for name, v in sorted(r.by_category.items(), key=lambda kv: kv[1]["correct"] / kv[1]["total"]):
             filled = round(v["correct"] / v["total"] * 20)
             c.line(f"  {name[:28]:<28} {c.paint('█' * filled, 'cyan')}{'░' * (20 - filled)} {v['correct']}/{v['total']}")
     return r.percent
+
+
+# --------------------------------------------------------------------------- Terminal Lab
+
+SHELL_LABEL = {"bash": "bash", "zsh": "zsh", "cmd": "Command Prompt", "powershell": "PowerShell"}
+PLATFORM_LABEL = {"linux": "Linux", "macos": "macOS", "windows": "Windows"}
+
+
+def _clock(seconds: float) -> str:
+    seconds = max(0, int(seconds))
+    return f"{seconds // 60:02d}:{seconds % 60:02d}"
+
+
+def run_lab(session: Any, *, console: Console | None = None, read: Callable[[str], str] | None = None,
+            clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """Play a Terminal Lab in the real terminal. Returns ``session.results()`` plus ``seconds``.
+
+    ``session`` is a :class:`sparkquill.labs.LabSession`. With a time limit the
+    clock starts after the briefing and the time left is shown before each prompt.
+    """
+    from .errors import LabStateError
+    c = console or Console()
+    read = read or input
+    lab = session.lab
+    c.line()
+    c.line("⚡ SPARKQUILL TERMINAL LAB", "bold", "cyan")
+    c.line(f"// {lab['title']} · {PLATFORM_LABEL[lab['platform']]} · {SHELL_LABEL[lab['shell']]}"
+           + (f" · {_clock(session.time_limit)} on the clock" if session.time_limit else ""), "magenta")
+    c.line()
+    ready = "Enter to start the clock" if session.time_limit else "Enter to open the terminal"
+    if not _briefing(c, lab["briefing"], read, ready):
+        c.line("Lab closed.", "amber")
+        return {**session.results(), "seconds": 0}
+    c.line("OBJECTIVES", "bold", "cyan")
+    for i, (obj, done) in enumerate(session.objectives()):
+        c.wrap(obj["task"], f"  [{'x' if done else ' '}] {i + 1}. ")
+    c.line("Every output is simulated. help lists the lab commands; exit leaves.", "muted")
+    c.line()
+    started = clock()
+    left = (lambda: session.time_limit - (clock() - started)) if session.time_limit else None
+    while not session.is_over:
+        stamp = c.paint(f"[{_clock(left())}] ", "amber") if left else ""
+        try:
+            line = read(stamp + c.paint(session.prompt, "lime"))
+        except EOFError:
+            c.line()
+            break
+        if left and left() <= 0:
+            session.expire()
+            break
+        try:
+            reply = session.run(line)
+        except LabStateError as err:  # pragma: no cover - guarded by the time check above
+            c.line(err.message, "red")
+            break
+        if reply.clear:
+            c.out.write("\x1b[2J\x1b[H" if c.colour else "\n" * 3)
+        if reply.output:
+            for ln in reply.output.split("\n"):
+                c.line(ln, "muted" if reply.kind in ("partial", "unknown") else "")
+        for oid in reply.completed:
+            obj = next(o for o in lab["objectives"] if o["id"] == oid)
+            c.line(f"✓ OBJECTIVE COMPLETE  {obj['task']}  ({len(session.done)}/{session.total})", "bold", "lime")
+            if obj.get("explanation"):
+                c.wrap(obj["explanation"], "  ", "muted")
+        if reply.kind == "exit":
+            break
+    seconds = clock() - started
+    r = session.results()
+    c.line()
+    c.rule("LAB COMPLETE" if r["complete"] else "TIME UP" if r["timedOut"] else "LAB CLOSED")
+    if r["complete"]:
+        c.line(f"ROOT ACCESS  every objective done in {_clock(seconds)}", "bold", "lime")
+    elif r["timedOut"]:
+        c.line(f"CONNECTION DROPPED  time ran out with {r['done']}/{r['total']} objectives", "bold", "red")
+    else:
+        c.line(f"{r['done']}/{r['total']} objectives done", "amber")
+    c.line(f"  hints used: {r['hints']} · commands typed: {r['commands']}", "muted")
+    for obj, done in session.objectives():
+        if not done:
+            answer = obj["accept"][0] if obj.get("match") != "regex" else obj.get("hint", "see the hint")
+            c.wrap(f"{obj['task']}  →  {answer}", "  ○ ", "muted")
+    return {**r, "seconds": round(seconds, 1)}

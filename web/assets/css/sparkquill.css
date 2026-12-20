@@ -1469,6 +1469,295 @@ input[type="radio"] {
 
 /* ------------------------------------------- motion and accessibility */
 
+/* ------------------------------------------------- lessons and countdowns */
+
+.lesson__eyebrow {
+  margin: 0.25rem 0 0.75rem;
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.3em;
+  color: var(--magenta);
+  text-shadow: var(--glow-magenta);
+}
+
+.lesson__eyebrow:focus {
+  outline: none;
+}
+
+.lesson__body {
+  border-left: 3px solid var(--magenta);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.lesson__body code,
+.rich code {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  color: var(--cyan);
+  background: rgb(0 229 255 / 0.07);
+  padding: 0.05rem 0.3rem;
+}
+
+.lesson__note {
+  color: var(--amber);
+  font-size: 0.92rem;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 1 11rem;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.countdown__value {
+  min-width: 3.2ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__track {
+  flex: 1;
+  height: 6px;
+  min-width: 4rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.countdown__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.countdown.is-low {
+  color: var(--red);
+}
+
+.countdown.is-low .countdown__fill {
+  background: var(--red);
+  box-shadow: 0 0 0.5rem rgb(255 77 94 / 0.5);
+}
+
+.results__timeouts {
+  color: var(--amber);
+}
+
+/* -------------------------------------------------------- Terminal Lab */
+
+.library__lead {
+  margin: -0.25rem 0 1rem;
+  max-width: 48rem;
+}
+
+.lab-group .section-title {
+  font-size: 1rem;
+}
+
+.lab-brief {
+  max-width: 52rem;
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: var(--gap);
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.term {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-hot);
+  background: #020308;
+  box-shadow: inset 0 0 1.5rem rgb(0 229 255 / 0.05);
+}
+
+.term:focus-within {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.term--powershell {
+  background: #04101f;
+}
+
+.term__screen {
+  flex: none;
+  height: min(26rem, 60vh);
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 1rem 0.25rem;
+  font: 0.9rem/1.45 var(--font-mono);
+  font-variant-ligatures: none;
+  cursor: text;
+}
+
+.term__screen > * {
+  margin: 0 0 0.35rem;
+}
+
+.term__out {
+  margin: 0 0 0.5rem;
+  white-space: pre; /* keep table columns lined up; wide output scrolls sideways */
+  overflow-x: auto;
+  font: inherit;
+  color: var(--text);
+}
+
+.term__out.is-error {
+  color: var(--amber);
+}
+
+.term__out.is-note,
+.term__out.is-error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term__out.is-note {
+  color: var(--muted);
+}
+
+.term__echo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term__banner {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.term__banner.is-ok {
+  color: var(--lime);
+  text-shadow: 0 0 0.6rem rgb(61 255 154 / 0.5);
+}
+
+.term__prompt {
+  color: var(--lime);
+  white-space: pre;
+}
+
+.term--cmd .term__prompt,
+.term--powershell .term__prompt {
+  color: var(--text);
+}
+
+.term__line {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 1rem 0.8rem;
+  border-top: 1px solid var(--line);
+  font: 0.9rem/1.45 var(--font-mono);
+}
+
+.term__label {
+  cursor: text;
+}
+
+.term .term__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-variant-ligatures: none;
+  caret-color: var(--cyan);
+  padding: 0;
+}
+
+.term .term__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.lab-side {
+  position: sticky;
+  top: 5rem;
+}
+
+.lab-timer {
+  margin: 0 0 0.5rem;
+  font: 700 1.8rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.lab-timer.is-low {
+  color: var(--red);
+  text-shadow: 0 0 0.6rem rgb(255 77 94 / 0.6);
+}
+
+.lab-progress {
+  margin: 0 0 0.5rem;
+  font: 600 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.objectives {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.objectives--preview {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.objective {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.objective__mark {
+  flex: none;
+  width: 1.1rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.objective.is-done {
+  color: var(--muted);
+}
+
+.objective.is-done .objective__mark {
+  color: var(--lime);
+}
+
+.objectives--report .objective:not(.is-done) .objective__mark {
+  color: var(--red);
+}
+
+.objective__answer {
+  color: var(--muted);
+}
+
+.objective__answer code {
+  color: var(--lime);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

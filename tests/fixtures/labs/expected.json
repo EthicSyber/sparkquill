@@ -1,0 +1,395 @@
+{
+  "invalid/not-an-object": [
+    {
+      "path": "lab",
+      "message": "must be a JSON object"
+    }
+  ],
+  "invalid/wrong-schema": [
+    {
+      "path": "schema",
+      "message": "must be \"sparkquill.lab/1\""
+    }
+  ],
+  "invalid/unknown-fields": [
+    {
+      "path": "author",
+      "message": "is not a SparkQuill field"
+    },
+    {
+      "path": "objectives[0].points",
+      "message": "is not a SparkQuill field"
+    }
+  ],
+  "invalid/missing-everything": [
+    {
+      "path": "id",
+      "message": "must be a lowercase slug such as \"linux-triage\""
+    },
+    {
+      "path": "title",
+      "message": "is required"
+    },
+    {
+      "path": "platform",
+      "message": "must be one of linux, macos, windows"
+    },
+    {
+      "path": "shell",
+      "message": "must be one of bash, zsh, cmd, powershell"
+    },
+    {
+      "path": "briefing",
+      "message": "is required"
+    },
+    {
+      "path": "objectives",
+      "message": "must be an array"
+    }
+  ],
+  "invalid/bad-platform-shell": [
+    {
+      "path": "platform",
+      "message": "must be one of linux, macos, windows"
+    },
+    {
+      "path": "shell",
+      "message": "must be one of bash, zsh, cmd, powershell"
+    }
+  ],
+  "invalid/shell-wrong-platform": [
+    {
+      "path": "shell",
+      "message": "bash does not run on windows; use cmd or powershell"
+    }
+  ],
+  "invalid/bad-host-user-cwd": [
+    {
+      "path": "host",
+      "message": "must be a host name of 1-40 letters, digits, \".\" or \"-\""
+    },
+    {
+      "path": "user",
+      "message": "must be a user name of 1-32 letters, digits, \".\", \"_\" or \"-\""
+    },
+    {
+      "path": "cwd",
+      "message": "must be at most 200 characters"
+    }
+  ],
+  "invalid/bad-time-limit": [
+    {
+      "path": "timeLimit",
+      "message": "must be a whole number of seconds from 30 to 3600"
+    }
+  ],
+  "invalid/bad-time-limit-type": [
+    {
+      "path": "timeLimit",
+      "message": "must be a whole number of seconds from 30 to 3600"
+    }
+  ],
+  "invalid/no-objectives": [
+    {
+      "path": "objectives",
+      "message": "must have 1-20 objectives"
+    }
+  ],
+  "invalid/objectives-not-array": [
+    {
+      "path": "objectives",
+      "message": "must be an array"
+    }
+  ],
+  "invalid/duplicate-objective-id": [
+    {
+      "path": "objectives[1].id",
+      "message": "duplicate objective id \"ps\""
+    }
+  ],
+  "invalid/objective-bad-fields": [
+    {
+      "path": "objectives[0].id",
+      "message": "must be 1-40 letters, digits, \"-\" or \"_\""
+    },
+    {
+      "path": "objectives[0].task",
+      "message": "must not be blank"
+    },
+    {
+      "path": "objectives[0].hint",
+      "message": "must be at most 500 characters"
+    },
+    {
+      "path": "objectives[0].match",
+      "message": "must be one of command, abbrev, code, exact, regex"
+    },
+    {
+      "path": "objectives[0].accept[1]",
+      "message": "duplicate accepted command"
+    },
+    {
+      "path": "objectives[0].accept[2]",
+      "message": "must be a string"
+    },
+    {
+      "path": "objectives[0].caseSensitive",
+      "message": "must be true or false"
+    },
+    {
+      "path": "objectives[0].output",
+      "message": "must be a string"
+    }
+  ],
+  "invalid/objective-bad-regex": [
+    {
+      "path": "objectives[0].accept[0]",
+      "message": "is not a valid regular expression"
+    },
+    {
+      "path": "objectives[0].accept[1]",
+      "message": "uses Python-only regex syntax"
+    }
+  ],
+  "invalid/command-without-output": [
+    {
+      "path": "commands[0]",
+      "message": "needs an output or a cwd"
+    },
+    {
+      "path": "commands[1]",
+      "message": "must be an object"
+    },
+    {
+      "path": "commands[2].accept",
+      "message": "must be a non-empty array of accepted commands"
+    }
+  ],
+  "invalid/commands-not-array": [
+    {
+      "path": "commands",
+      "message": "must be an array"
+    }
+  ],
+  "invalid/bad-in": [
+    {
+      "path": "commands[0].in",
+      "message": "must be a string"
+    }
+  ],
+  "invalid/briefing-blank": [
+    {
+      "path": "briefing",
+      "message": "must not be blank"
+    }
+  ],
+  "valid/minimal": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-lab",
+    "title": "Fixture lab",
+    "platform": "linux",
+    "shell": "bash",
+    "briefing": "Find the process.",
+    "objectives": [
+      {
+        "id": "ps",
+        "task": "List processes.",
+        "accept": [
+          "ps aux",
+          "ps -ef"
+        ],
+        "output": "PID CMD\n1 init"
+      }
+    ]
+  },
+  "valid/bash": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-bash",
+    "title": "Bash fixture",
+    "description": "Every field.",
+    "tags": [
+      "linux",
+      "triage"
+    ],
+    "platform": "linux",
+    "shell": "bash",
+    "difficulty": "entry",
+    "host": "web01",
+    "user": "analyst",
+    "timeLimit": 120,
+    "briefing": "Something is listening.\n\nFind it.",
+    "objectives": [
+      {
+        "id": "procs",
+        "task": "List every process.",
+        "hint": "ps with BSD options",
+        "accept": [
+          "ps aux",
+          "ps -ef"
+        ],
+        "output": "  PID TTY CMD\n    1 ?   init"
+      },
+      {
+        "id": "sockets",
+        "task": "Show listening sockets with processes.",
+        "hint": "ss -tulpn",
+        "accept": [
+          "ss -(?=[a-z]*t)(?=[a-z]*l)(?=[a-z]*p)[tulpn]{3,5}",
+          "netstat -[tulpn]{4,5}"
+        ],
+        "match": "regex",
+        "explanation": "-l listening, -p process."
+      },
+      {
+        "id": "logs",
+        "task": "Go to /var/log.",
+        "accept": [
+          "cd /var/log"
+        ],
+        "cwd": "/var/log"
+      },
+      {
+        "id": "grep",
+        "task": "Count failed logins.",
+        "accept": [
+          "grep -c 'Failed password' auth.log"
+        ],
+        "match": "code",
+        "caseSensitive": false
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "ss -tulpn",
+          "ss -tlpn"
+        ],
+        "output": "LISTEN 0 5 0.0.0.0:4444 users:((\"nc\",pid=4242))"
+      },
+      {
+        "accept": [
+          "cd",
+          "cd ~"
+        ],
+        "cwd": "/home/analyst"
+      },
+      {
+        "accept": [
+          "cd /tmp"
+        ],
+        "cwd": "/tmp"
+      },
+      {
+        "accept": [
+          "whoami"
+        ],
+        "output": "analyst"
+      },
+      {
+        "accept": [
+          "ls"
+        ],
+        "in": "/var/log",
+        "output": "auth.log  syslog"
+      },
+      {
+        "accept": [
+          "ls"
+        ],
+        "output": "notes.txt"
+      }
+    ]
+  },
+  "valid/zsh": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-zsh",
+    "title": "Zsh fixture",
+    "platform": "macos",
+    "shell": "zsh",
+    "briefing": "Look around.",
+    "objectives": [
+      {
+        "id": "agents",
+        "task": "List LaunchAgents.",
+        "accept": [
+          "ls ~/Library/LaunchAgents"
+        ],
+        "output": "com.example.updater.plist",
+        "cwd": "/Users/analyst/Library/LaunchAgents"
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "cd /"
+        ],
+        "cwd": "/"
+      },
+      {
+        "accept": [
+          "sw_vers"
+        ],
+        "output": "ProductName: macOS"
+      }
+    ]
+  },
+  "valid/cmd": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-cmd",
+    "title": "CMD fixture",
+    "platform": "windows",
+    "shell": "cmd",
+    "host": "WS-042",
+    "user": "jdoe",
+    "briefing": "Triage.",
+    "objectives": [
+      {
+        "id": "tasks",
+        "task": "List processes.",
+        "accept": [
+          "tasklist"
+        ],
+        "output": "Image Name  PID"
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "cd C:\\Windows"
+        ],
+        "cwd": "C:\\Windows"
+      }
+    ]
+  },
+  "valid/powershell": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-ps",
+    "title": "PowerShell fixture",
+    "platform": "windows",
+    "shell": "powershell",
+    "cwd": "C:\\Logs",
+    "briefing": "Triage.",
+    "objectives": [
+      {
+        "id": "proc",
+        "task": "List processes.",
+        "accept": [
+          "Get-Process",
+          "gps",
+          "ps"
+        ],
+        "output": "Handles  NPM(K)  ProcessName"
+      },
+      {
+        "id": "svc",
+        "task": "Running services.",
+        "accept": [
+          "Get-Service | Where-Object Status -eq Running",
+          "Get-Service | Where-Object {$_.Status -eq 'Running'}"
+        ],
+        "match": "code",
+        "caseSensitive": false
+      }
+    ]
+  }
+}

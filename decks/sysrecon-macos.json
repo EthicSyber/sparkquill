@@ -1,0 +1,205 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sysrecon-macos",
+  "title": "System Recon: macOS",
+  "description": "Lesson first, then the clock: what is running on a Mac and why. BSD-style ps, lsof instead of ss, launchd persistence, code signatures and the unified log.",
+  "tags": [
+    "macos",
+    "zsh",
+    "darwin",
+    "command-line",
+    "incident-response",
+    "timed"
+  ],
+  "questions": [
+    {
+      "id": "version",
+      "type": "command",
+      "lesson": "`sw_vers` prints the macOS product name, version and build. `uname -a` shows the Darwin kernel underneath.",
+      "prompt": "MISSION 01 · Print the macOS version and build number.",
+      "shell": "%",
+      "accept": [
+        "sw_vers"
+      ],
+      "language": "bash",
+      "category": "System info",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "sw_vers -productVersion prints just the version number."
+    },
+    {
+      "id": "pscpu",
+      "type": "command",
+      "lesson": "macOS ships BSD ps. `ps aux` works, and `-m` sorts by memory. (GNU's --sort option does not exist here.)",
+      "prompt": "MISSION 02 · List all processes sorted by CPU use instead.",
+      "shell": "%",
+      "accept": [
+        "ps aux -r",
+        "ps -r aux",
+        "ps aux -r | head",
+        "ps -Ar",
+        "ps -Ar | head",
+        "ps aux -r | head -n 10",
+        "ps aux -r | head -10"
+      ],
+      "language": "bash",
+      "category": "Processes",
+      "difficulty": "intermediate",
+      "timeLimit": 35,
+      "explanation": "BSD ps: -r sorts by CPU, -m by memory. top -l 1 -o cpu takes one snapshot."
+    },
+    {
+      "id": "listen",
+      "type": "command",
+      "lesson": "There is no `ss` on macOS. Use lsof: `-i` network files, `-n` no DNS, `-P` no port names, `-iTCP -sTCP:LISTEN` only listening TCP sockets.",
+      "prompt": "MISSION 03 · Show listening TCP sockets with numeric hosts and ports.",
+      "shell": "%",
+      "accept": [
+        "lsof -nP -iTCP -sTCP:LISTEN",
+        "lsof -iTCP -sTCP:LISTEN -nP",
+        "sudo lsof -nP -iTCP -sTCP:LISTEN",
+        "sudo lsof -iTCP -sTCP:LISTEN -nP",
+        "lsof -iTCP -sTCP:LISTEN -n -P",
+        "lsof -n -P -iTCP -sTCP:LISTEN"
+      ],
+      "language": "bash",
+      "category": "Network",
+      "difficulty": "advanced",
+      "timeLimit": 60,
+      "explanation": "Add sudo to see processes of every user, not just yours."
+    },
+    {
+      "id": "agents",
+      "type": "command",
+      "lesson": "launchd starts everything on macOS. Per-user LaunchAgents live in ~/Library/LaunchAgents; system-wide ones in /Library/LaunchAgents and /Library/LaunchDaemons. Apple's own are in /System/Library.",
+      "prompt": "MISSION 04 · List the LaunchAgents in your own home folder.",
+      "shell": "%",
+      "accept": [
+        "ls ~/Library/LaunchAgents",
+        "ls -la ~/Library/LaunchAgents",
+        "ls -l ~/Library/LaunchAgents",
+        "ls -al ~/Library/LaunchAgents"
+      ],
+      "language": "bash",
+      "category": "Persistence",
+      "difficulty": "entry",
+      "timeLimit": 30,
+      "explanation": "Anything here starts at your login. Malware loves this folder because it needs no admin rights."
+    },
+    {
+      "id": "launchctl",
+      "type": "command",
+      "lesson": "`launchctl list` prints PID, last exit status and label for every loaded job. It is long, so pipe it to grep.",
+      "prompt": "MISSION 05 · Show only the loaded jobs whose label contains helper.",
+      "shell": "%",
+      "accept": [
+        "launchctl list | grep helper",
+        "launchctl list | grep -i helper",
+        "launchctl list | grep \"helper\"",
+        "launchctl list | grep 'helper'"
+      ],
+      "language": "bash",
+      "category": "Persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 30,
+      "explanation": "A PID in the first column means the job is running now."
+    },
+    {
+      "id": "fakeapple",
+      "type": "multiple-choice",
+      "lesson": "Labels are just text: anyone can call their agent com.apple.anything. The path and the signature are what count. Real Apple binaries live under /System or /usr and are signed by Apple.",
+      "prompt": "A LaunchAgent is labelled com.apple.softwareupdate.helper and runs ~/Library/Application Support/.helper/updaterd. What gives it away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The label starts with com.apple"
+        },
+        {
+          "id": "B",
+          "text": "Apple software lives in /System and is signed by Apple, not in a hidden folder in your home"
+        },
+        {
+          "id": "C",
+          "text": "It uses RunAtLoad"
+        },
+        {
+          "id": "D",
+          "text": "It is a .plist file"
+        }
+      ],
+      "answer": "B",
+      "category": "Persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 30,
+      "explanation": "Trust the path and the signature, not the name. RunAtLoad and .plist files are normal for every agent."
+    },
+    {
+      "id": "codesign",
+      "type": "command",
+      "lesson": "`codesign -dv FILE` displays a binary's signature (who signed it, team ID). `spctl --assess -v FILE` asks Gatekeeper whether it would run it.",
+      "prompt": "MISSION 06 · Display the code signature of /tmp/updaterd.",
+      "shell": "%",
+      "accept": [
+        "codesign -dv /tmp/updaterd",
+        "codesign -d -v /tmp/updaterd",
+        "codesign -dvv /tmp/updaterd",
+        "codesign -dvvv /tmp/updaterd",
+        "codesign --display --verbose /tmp/updaterd",
+        "codesign -dv --verbose=4 /tmp/updaterd"
+      ],
+      "language": "bash",
+      "category": "Binaries",
+      "difficulty": "intermediate",
+      "timeLimit": 30,
+      "explanation": "'code object is not signed at all' on something that claims to be Apple's is a strong signal."
+    },
+    {
+      "id": "log",
+      "type": "command",
+      "lesson": "The unified log replaces most text logs. `log show --last 1h` reads the past hour; `--predicate 'process == \"NAME\"'` filters it; `log stream` follows live.",
+      "prompt": "MISSION 07 · Show the last 30 minutes of the unified log (no filter).",
+      "shell": "%",
+      "accept": [
+        "log show --last 30m",
+        "sudo log show --last 30m",
+        "log show --last 30m --info",
+        "log show --info --last 30m"
+      ],
+      "language": "bash",
+      "category": "Logs",
+      "difficulty": "intermediate",
+      "timeLimit": 30,
+      "explanation": "--last takes m, h or d. Add a predicate to cut the noise."
+    },
+    {
+      "id": "sip",
+      "type": "multiple-choice",
+      "lesson": "System Integrity Protection (SIP) stops even root from changing protected system files. `csrutil status` reports it; it can only be turned off from Recovery. `spctl --status` reports Gatekeeper, which is a different control.",
+      "prompt": "Which command reports whether System Integrity Protection is on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "spctl --status"
+        },
+        {
+          "id": "B",
+          "text": "csrutil status"
+        },
+        {
+          "id": "C",
+          "text": "sw_vers -sip"
+        },
+        {
+          "id": "D",
+          "text": "launchctl sip"
+        }
+      ],
+      "answer": "B",
+      "category": "System info",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "csrutil is SIP; spctl is Gatekeeper. Both should normally be enabled."
+    }
+  ]
+}

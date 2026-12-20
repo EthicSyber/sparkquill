@@ -35,6 +35,64 @@ boot(async ({ store }) => {
 
   let session = null;
   let keyHandler = null;
+  let timer = null;
+  /** Lessons already shown on this page, by question id, so Back/redraws don't repeat them. */
+  const lessonSeen = new Set();
+  const hasLessons = deck.questions.some((q) => q.lesson);
+  const hasTimers = deck.questions.some((q) => q.timeLimit);
+
+  function stopTimer() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  /**
+   * Count down `limit` seconds into `el`. Calls onTimeout once at zero.
+   * Returns a function giving the seconds used so far.
+   */
+  function startTimer(limit, el, onTimeout) {
+    stopTimer();
+    const started = performance.now();
+    const elapsed = () => (performance.now() - started) / 1000;
+    const label = el.querySelector('.countdown__value');
+    const fill = el.querySelector('.countdown__fill');
+    const live = el.querySelector('.countdown__live');
+    let announced = false;
+    const tick = () => {
+      const left = Math.max(0, limit - elapsed());
+      const whole = Math.ceil(left);
+      label.textContent = `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+      fill.style.setProperty('width', `${(left / limit) * 100}%`);
+      el.classList.toggle('is-low', left <= Math.min(10, limit / 3));
+      if (!announced && left <= 10 && limit > 10) {
+        announced = true;
+        live.textContent = '10 seconds left';
+      }
+      if (left <= 0) {
+        stopTimer();
+        onTimeout();
+      }
+    };
+    tick();
+    timer = setInterval(tick, 200);
+    return elapsed;
+  }
+
+  /** The HUD countdown for a timed question. */
+  function countdown(limit) {
+    return h(
+      'div',
+      { class: 'countdown', role: 'timer', 'aria-label': `Time limit ${limit} seconds` },
+      h('span', { class: 'countdown__icon', 'aria-hidden': 'true' }, '⏱'),
+      h('strong', { class: 'countdown__value' }, ''),
+      h('span', { class: 'countdown__track', 'aria-hidden': 'true' }, h('span', { class: 'countdown__fill' })),
+      h('span', { class: 'visually-hidden countdown__live', 'aria-live': 'assertive' }),
+    );
+  }
+
+  function timeOutVerdict(text) {
+    return h('div', { class: 'verdict verdict--fail' }, h('strong', {}, 'TIME OUT'), h('span', {}, ` ${text}`));
+  }
 
   function setKeys(fn) {
     if (keyHandler) document.removeEventListener('keydown', keyHandler);
@@ -66,6 +124,7 @@ boot(async ({ store }) => {
   /* ---------------------------------------------------------------- setup */
   function renderSetup() {
     setKeys(null);
+    stopTimer();
     const saved = store.get(sessionKey);
     let resumable = null;
     if (saved) {
@@ -125,6 +184,12 @@ boot(async ({ store }) => {
         { class: 'toggles' },
         h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleQuestions', checked: true }), h('span', {}, 'Shuffle questions')),
         h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleChoices', checked: true }), h('span', {}, 'Shuffle answers')),
+        hasLessons
+          ? h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'lessons', checked: true }), h('span', {}, 'Lesson before each question'))
+          : null,
+        hasTimers
+          ? h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'timed', checked: true }), h('span', {}, 'Timed challenge (countdown per question)'))
+          : null,
       ),
       h('p', { class: 'form-error', role: 'alert', hidden: true }),
       h(
@@ -154,12 +219,15 @@ boot(async ({ store }) => {
       const limit = data.get('limit') ? Number(data.get('limit')) : undefined;
       const errorBox = form.querySelector('.form-error');
       try {
+        lessonSeen.clear();
         session = QuizSession.create(deck, {
           limit,
           difficulty: data.get('difficulty') || undefined,
           category: data.get('category') || undefined,
           shuffleQuestions: data.get('shuffleQuestions') === 'on',
           shuffleChoices: data.get('shuffleChoices') === 'on',
+          lessons: data.get('lessons') === 'on',
+          timed: data.get('timed') === 'on',
         });
       } catch (err) {
         if (!isSparkQuillError(err)) throw err;
@@ -177,8 +245,14 @@ boot(async ({ store }) => {
 
   /* ------------------------------------------------------------- question */
   function renderQuestion() {
-    if (session.current().question.type === 'command') return renderCommand();
-    const { number, total, question, response } = session.current();
+    stopTimer();
+    const now = session.current();
+    if (now.question.lesson && session.lessons && !now.response && !lessonSeen.has(now.question.id)) return renderLesson();
+    if (now.question.type === 'command') return renderCommand();
+    const { number, total, question, response } = now;
+    const limit = response ? null : session.timeLimit(question);
+    const clock = limit ? countdown(limit) : null;
+    let elapsed = () => 0;
     const multi = question.type === 'multi-select';
     const inputType = multi ? 'checkbox' : 'radio';
     const answered = Boolean(response);
@@ -219,6 +293,8 @@ boot(async ({ store }) => {
     });
 
     function showOutcome(result) {
+      stopTimer();
+      clock?.remove();
       const correctIds = result.answer;
       for (const el of choiceEls) {
         const id = el.dataset.choice;
@@ -228,14 +304,17 @@ boot(async ({ store }) => {
         if (correctIds.includes(id)) el.classList.add(result.choiceIds.includes(id) ? 'is-correct' : 'is-missed');
         else if (result.choiceIds.includes(id)) el.classList.add('is-wrong');
       }
+      const rightText = correctIds.map((id) => question.choices.find((c) => c.id === id)?.text).join(' + ');
       mount(
         feedback,
-        h(
-          'div',
-          { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
-          h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
-          h('span', {}, result.correct ? ' Correct.' : ` Correct answer: ${correctIds.map((id) => question.choices.find((c) => c.id === id)?.text).join(' + ')}`),
-        ),
+        result.timedOut
+          ? timeOutVerdict(`The clock ran out. Correct answer: ${rightText}`)
+          : h(
+              'div',
+              { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
+              h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
+              h('span', {}, result.correct ? ' Correct.' : ` Correct answer: ${rightText}`),
+            ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
       );
       const last = session.index + 1 >= session.total;
@@ -250,7 +329,7 @@ boot(async ({ store }) => {
       guard((event) => {
         event.preventDefault();
         if (!session.isAnswered) {
-          const result = session.answer(multi ? selected() : selected()[0]);
+          const result = session.answer(multi ? selected() : selected()[0], { elapsed: elapsed() });
           save();
           showOutcome(result);
         } else {
@@ -292,6 +371,7 @@ boot(async ({ store }) => {
             { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(number - 1), 'aria-label': 'Progress' },
             h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
           ),
+          clock,
         ),
         h(
           'ul',
@@ -307,15 +387,62 @@ boot(async ({ store }) => {
       ),
     );
     if (answered) {
-      showOutcome({ correct: response.correct, choiceIds: response.choiceIds, answer: answerIds(question), explanation: question.explanation });
+      showOutcome({ correct: response.correct, choiceIds: response.choiceIds, answer: answerIds(question), explanation: question.explanation, timedOut: response.timedOut });
     } else {
       document.getElementById('q-prompt')?.focus({ preventScroll: true });
+      if (clock) {
+        elapsed = startTimer(limit, clock, guard(() => {
+          if (session.isAnswered) return;
+          const result = session.timeout();
+          save();
+          showOutcome(result);
+        }));
+      }
     }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
   }
 
+  /* ---------------------------------------------------------------- lesson */
+  function renderLesson() {
+    setKeys(null);
+    const { number, total, question } = session.current();
+    const limit = session.timeLimit(question);
+    const go = guard(() => {
+      lessonSeen.add(question.id);
+      renderQuestion();
+    });
+    const button = h('button', { class: 'btn btn--primary', type: 'button', onclick: go }, limit ? `Start the clock (${limit}s)` : 'Show the question');
+    mount(
+      stage,
+      h(
+        'section',
+        { class: 'quiz panel lesson', 'aria-labelledby': 'lesson-title' },
+        h(
+          'div',
+          { class: 'hud' },
+          h('span', { class: 'hud__item' }, 'Q ', h('strong', {}, `${number}/${total}`)),
+          h('span', { class: 'hud__item' }, 'Score ', h('strong', {}, String(session.score))),
+        ),
+        h('p', { class: 'lesson__eyebrow', id: 'lesson-title', tabindex: '-1' }, 'BRIEFING'),
+        h(
+          'ul',
+          { class: 'tags' },
+          question.category ? h('li', { class: 'tag' }, question.category) : null,
+          limit ? h('li', { class: 'tag tag--warn' }, `Timed: ${limit}s`) : null,
+        ),
+        richText(question.lesson, 'rich lesson__body'),
+        limit ? h('p', { class: 'lesson__note' }, `Read it, then start. The question comes next and you get ${limit} seconds.`) : null,
+        h('div', { class: 'actions' }, button, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause')),
+        h('p', { class: 'kbd-hint' }, h('kbd', {}, 'Enter'), ' continue'),
+      ),
+    );
+    button.focus({ preventScroll: true });
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+    return undefined;
+  }
+
   /* ------------------------------------------------- typed answer question */
-  function quizFrame(number, total, question, tags, body, hint) {
+  function quizFrame(number, total, question, tags, body, hint, clock = null) {
     const pct = Math.round(((number - 1) / total) * 100);
     return h(
       'section',
@@ -330,6 +457,7 @@ boot(async ({ store }) => {
           { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(number - 1), 'aria-label': 'Progress' },
           h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
         ),
+        clock,
       ),
       h(
         'ul',
@@ -350,6 +478,9 @@ boot(async ({ store }) => {
     const { number, total, question, response } = session.current();
     const answered = Boolean(response);
     const shell = question.shell || DEFAULT_SHELL[question.language] || '>';
+    const limit = answered ? null : session.timeLimit(question);
+    const clock = limit ? countdown(limit) : null;
+    let elapsed = () => 0;
 
     const input = h('input', {
       class: 'terminal__input',
@@ -395,17 +526,22 @@ boot(async ({ store }) => {
     });
 
     function showOutcome(result) {
-      input.value = result.input;
+      stopTimer();
+      clock?.remove();
+      input.value = result.input || input.value;
       input.disabled = true;
       terminal.classList.add(result.correct ? 'is-correct' : 'is-wrong');
+      const late = result.timedOut && result.input;
       mount(
         feedback,
-        h(
-          'div',
-          { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
-          h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
-          h('span', {}, result.correct ? ' Correct.' : ' Not accepted.'),
-        ),
+        result.timedOut
+          ? timeOutVerdict(late ? 'That took longer than the limit, so it does not count.' : 'The clock ran out before you ran a command.')
+          : h(
+              'div',
+              { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
+              h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
+              h('span', {}, result.correct ? ' Correct.' : ' Not accepted.'),
+            ),
         h(
           'p',
           { class: 'accepted' },
@@ -426,7 +562,7 @@ boot(async ({ store }) => {
       guard((event) => {
         event.preventDefault();
         if (!session.isAnswered) {
-          const result = session.answer(input.value);
+          const result = session.answer(input.value, { elapsed: elapsed() });
           save();
           showOutcome(result);
         } else {
@@ -456,10 +592,21 @@ boot(async ({ store }) => {
         h('li', { class: 'tag tag--warn' }, 'Type the answer'),
         form,
         [modeHint[mode], ' ', h('kbd', {}, 'Enter'), ' run / next'],
+        clock,
       ),
     );
-    if (answered) showOutcome({ correct: response.correct, input: response.input, explanation: question.explanation });
-    else input.focus({ preventScroll: true });
+    if (answered) showOutcome({ correct: response.correct, input: response.input, explanation: question.explanation, timedOut: response.timedOut });
+    else {
+      input.focus({ preventScroll: true });
+      if (clock) {
+        elapsed = startTimer(limit, clock, guard(() => {
+          if (session.isAnswered) return;
+          const result = session.timeout();
+          save();
+          showOutcome(result);
+        }));
+      }
+    }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
     return undefined;
   }
@@ -467,6 +614,7 @@ boot(async ({ store }) => {
   /* -------------------------------------------------------------- results */
   function renderResults() {
     setKeys(null);
+    stopTimer();
     const r = session.results();
     try {
       recordResult(store, { ...r, deckId: deckId });
@@ -506,6 +654,7 @@ boot(async ({ store }) => {
         h('p', { class: 'results__eyebrow' }, 'RUN COMPLETE'),
         h('p', { class: ['results__score', r.percent >= 75 ? 'is-good' : r.percent >= 50 ? 'is-mid' : 'is-bad'] }, `${r.percent}%`),
         h('p', { class: 'results__line' }, `${r.score} of ${r.total} correct. ${verdict}`),
+        r.timedOut ? h('p', { class: 'results__line results__timeouts' }, `${r.timedOut} ran out of time. Turn timers off in the run settings to practise without the clock.`) : null,
         h(
           'div',
           { class: 'actions' },
@@ -515,6 +664,7 @@ boot(async ({ store }) => {
               class: 'btn btn--primary',
               type: 'button',
               onclick: guard(() => {
+                lessonSeen.clear();
                 session = QuizSession.create(deck, {
                   ...settings,
                   limit: settings.limit || undefined,
@@ -534,7 +684,13 @@ boot(async ({ store }) => {
                   class: 'btn',
                   type: 'button',
                   onclick: guard(() => {
-                    session = QuizSession.create(deck, { questionIds: r.missed.map((m) => m.question.id), shuffleChoices: settings.shuffleChoices !== false });
+                    lessonSeen.clear();
+                    session = QuizSession.create(deck, {
+                      questionIds: r.missed.map((m) => m.question.id),
+                      shuffleChoices: settings.shuffleChoices !== false,
+                      timed: settings.timed !== false,
+                      lessons: settings.lessons !== false,
+                    });
                     save();
                     renderQuestion();
                   }),
@@ -560,11 +716,11 @@ boot(async ({ store }) => {
                   m.question.code ? exhibit(m.question.code) : null,
                   m.question.type === 'command'
                     ? [
-                        h('p', { class: 'review__wrong' }, 'You typed: ', h('code', {}, m.input || '—')),
+                        h('p', { class: 'review__wrong' }, 'You typed: ', h('code', {}, m.input || '—'), m.timedOut ? ' (time ran out)' : ''),
                         h('p', { class: 'review__right' }, 'Accepted: ', h('code', {}, acceptedText(m.question))),
                       ]
                     : [
-                        h('p', { class: 'review__wrong' }, 'You: ', m.chosen.map((c) => c.text).join(' + ') || '—'),
+                        h('p', { class: 'review__wrong' }, 'You: ', m.chosen.map((c) => c.text).join(' + ') || '—', m.timedOut ? ' (time ran out)' : ''),
                         h('p', { class: 'review__right' }, 'Answer: ', m.correct.map((c) => c.text).join(' + ')),
                       ],
                   m.question.explanation ? richText(m.question.explanation, 'rich explanation') : null,

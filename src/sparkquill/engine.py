@@ -31,6 +31,8 @@ class Outcome:
     picked: tuple[str, ...]
     answer: tuple[str, ...]
     explanation: str
+    #: answered after the question's time limit (or the clock ran out); always counts as wrong
+    timed_out: bool = False
 
 
 @dataclass
@@ -43,6 +45,8 @@ class Results:
     by_difficulty: dict[str, dict[str, int]]
     #: (question, chosen choices, typed text) for every miss; typed text is "" for choice questions
     missed: list[tuple[Question, tuple[Choice, ...], str]] = field(default_factory=list)
+    #: ids of the questions whose time ran out (they are also in ``missed``)
+    timed_out: list[str] = field(default_factory=list)
 
     @property
     def percent(self) -> int:
@@ -57,7 +61,9 @@ class QuizSession:
     @classmethod
     def create(cls, deck: Deck, *, shuffle_questions: bool = True, shuffle_choices: bool = True,
                limit: int | None = None, difficulty: str | None = None, category: str | None = None,
-               question_ids: Iterable[str] | None = None, seed: int | None = None) -> "QuizSession":
+               question_ids: Iterable[str] | None = None, seed: int | None = None,
+               timed: bool = True, lessons: bool = True) -> "QuizSession":
+        """Start a run. ``timed=False`` ignores every ``timeLimit``; ``lessons=False`` skips briefings."""
         if not isinstance(deck, Deck):
             raise InvalidArgumentError("QuizSession.create needs a Deck.")
         if difficulty and difficulty not in DIFFICULTIES:
@@ -91,6 +97,7 @@ class QuizSession:
         return cls(deck, {
             "version": SESSION_VERSION, "deckId": deck.id, "seed": seed, "order": order,
             "choiceOrder": choice_order, "index": 0, "responses": [], "startedAt": _now(), "finishedAt": None,
+            "settings": {"timed": bool(timed), "lessons": bool(lessons)},
         })
 
     @classmethod
@@ -146,6 +153,20 @@ class QuizSession:
         return len(self.state["responses"]) > self.index
 
     @property
+    def timed(self) -> bool:
+        """False when the run was started with timers off."""
+        return (self.state.get("settings") or {}).get("timed", True) is not False
+
+    @property
+    def lessons(self) -> bool:
+        """False when the run was started with lessons off."""
+        return (self.state.get("settings") or {}).get("lessons", True) is not False
+
+    def time_limit(self, question: Question) -> int | None:
+        """Seconds allowed for ``question`` in this run, or None when untimed."""
+        return question.time_limit if self.timed and question.time_limit else None
+
+    @property
     def score(self) -> int:
         return sum(1 for r in self.state["responses"] if r["correct"])
 
@@ -157,8 +178,12 @@ class QuizSession:
         q = self.deck.question(qid)
         return self.index + 1, q, tuple(q.choice(cid) for cid in self.state["choiceOrder"][qid])
 
-    def answer(self, picked: str | Iterable[str]) -> Outcome:
-        """Choice id(s) for choice questions; the typed text for command questions."""
+    def answer(self, picked: str | Iterable[str], *, elapsed: float | None = None) -> Outcome:
+        """Choice id(s) for choice questions; the typed text for command questions.
+
+        ``elapsed`` is how many seconds the player took. On a timed question an
+        answer that took longer than the limit is recorded, but counts as wrong.
+        """
         if self.is_complete:
             raise QuizStateError("Cannot answer: the quiz is complete.")
         if self.is_answered:
@@ -172,9 +197,10 @@ class QuizSession:
             if len(picked) > MAX_INPUT:
                 raise QuizStateError("That answer is too long.", code=ErrorCode.QUIZ_ANSWER_INVALID,
                                      hint=f"Keep it under {MAX_INPUT} characters.")
-            correct = q.is_correct(picked)
-            self.state["responses"].append({"questionId": q.id, "input": picked, "correct": correct})
-            return Outcome(correct, (picked,), q.accept, q.explanation)
+            late = self._late(q, elapsed)
+            correct = q.is_correct(picked) and not late
+            self.state["responses"].append(self._record({"questionId": q.id, "input": picked, "correct": correct}, late))
+            return Outcome(correct, (picked,), q.accept, q.explanation, late)
         chosen = [picked] if isinstance(picked, str) else list(dict.fromkeys(picked))
 
         def invalid(why: str) -> QuizStateError:
@@ -187,9 +213,36 @@ class QuizSession:
             if cid not in {c.id for c in q.choices}:
                 raise invalid(f'"{cid}" is not a choice for this question.')
         ordered = tuple(c.id for c in shown if c.id in chosen)
-        correct = q.is_correct(chosen)
-        self.state["responses"].append({"questionId": q.id, "choiceIds": list(ordered), "correct": correct})
-        return Outcome(correct, ordered, q.answer, q.explanation)
+        late = self._late(q, elapsed)
+        correct = q.is_correct(chosen) and not late
+        self.state["responses"].append(self._record({"questionId": q.id, "choiceIds": list(ordered),
+                                                     "correct": correct}, late))
+        return Outcome(correct, ordered, q.answer, q.explanation, late)
+
+    def timeout(self) -> Outcome:
+        """The clock ran out before an answer: record the current question as timed out (wrong)."""
+        if self.is_complete:
+            raise QuizStateError("Cannot time out: the quiz is complete.")
+        if self.is_answered:
+            raise QuizStateError("This question has already been answered.")
+        _, q, _ = self.current()
+        record: dict[str, Any] = {"questionId": q.id}
+        record.update({"input": ""} if q.is_command else {"choiceIds": []})
+        record.update(correct=False, timedOut=True)
+        self.state["responses"].append(record)
+        return Outcome(False, (), q.accept if q.is_command else q.answer, q.explanation, True)
+
+    def _late(self, q: Question, elapsed: float | None) -> bool:
+        limit = self.time_limit(q)
+        if elapsed is not None and (not isinstance(elapsed, (int, float)) or isinstance(elapsed, bool) or elapsed < 0):
+            raise InvalidArgumentError("elapsed must be a number of seconds, 0 or more.")
+        return bool(limit and elapsed is not None and elapsed > limit)
+
+    @staticmethod
+    def _record(record: dict[str, Any], late: bool) -> dict[str, Any]:
+        if late:
+            record["timedOut"] = True
+        return record
 
     def next(self) -> bool:
         if self.is_complete:
@@ -208,6 +261,7 @@ class QuizSession:
         by_cat: dict[str, dict[str, int]] = {}
         by_diff: dict[str, dict[str, int]] = {}
         missed = []
+        timed_out = []
         for r in self.state["responses"]:
             q = self.deck.question(r["questionId"])
             for bucket, key in ((by_cat, q.category or "General"), (by_diff, q.difficulty or "unrated")):
@@ -216,7 +270,9 @@ class QuizSession:
                 b["correct"] += int(r["correct"])
             if not r["correct"]:
                 missed.append((q, tuple(q.choice(c) for c in r.get("choiceIds", [])), r.get("input", "")))
-        return Results(self.deck.id, self.deck.title, self.score, self.total, by_cat, by_diff, missed)
+            if r.get("timedOut"):
+                timed_out.append(q.id)
+        return Results(self.deck.id, self.deck.title, self.score, self.total, by_cat, by_diff, missed, timed_out)
 
     def to_dict(self) -> dict[str, Any]:
         import copy

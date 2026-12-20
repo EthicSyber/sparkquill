@@ -3,7 +3,8 @@
 Columns (header row required, order free, extra columns rejected)::
 
     id, type, prompt, code, choice_a … choice_h, answer,
-    shell, accept, match, case_sensitive, language, category, difficulty, explanation
+    shell, accept, match, case_sensitive, language, category, difficulty,
+    lesson, time_limit, explanation
 
 * ``answer`` is a letter (``B``) or, for multi-select, letters joined by ``|`` (``A|C``).
 * Typed-answer (``command``) rows leave the choices and ``answer`` blank and put
@@ -11,6 +12,8 @@ Columns (header row required, order free, extra columns rejected)::
   ``case_sensitive`` is ``true``, ``false`` or blank (the match mode's default).
 * ``type`` may be left blank: it becomes ``command`` when ``accept`` is filled,
   ``multi-select`` when ``answer`` has several letters, else ``multiple-choice``.
+* ``lesson`` is an optional briefing shown before the question; ``time_limit``
+  is an optional whole number of seconds.
 * Blank ``id`` cells get ``q1``, ``q2``… The whole deck is validated at the end,
   so a bad row is reported with its row number.
 """
@@ -31,7 +34,7 @@ LETTERS = "ABCDEFGH"
 CHOICE_COLUMNS = [f"choice_{c.lower()}" for c in LETTERS]
 COMMAND_COLUMNS = ["shell", "accept", "match", "case_sensitive", "language"]
 COLUMNS = ["id", "type", "prompt", "code", *CHOICE_COLUMNS, "answer", *COMMAND_COLUMNS,
-           "category", "difficulty", "explanation"]
+           "category", "difficulty", "lesson", "time_limit", "explanation"]
 REQUIRED = {"prompt"}
 _BOOL = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
 
@@ -78,9 +81,7 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
             cs = row.get("case_sensitive", "")
             if cs:
                 q["caseSensitive"] = _BOOL.get(cs.lower(), cs)  # anything else is reported by the validator
-            for key in ("code", "category", "difficulty", "explanation"):
-                if row.get(key, "").strip():
-                    q[key] = row[key]
+            _common(q, row)
             stray = [k for k in (*CHOICE_COLUMNS, "answer") if row.get(k, "")]
             if stray:
                 q["choices"] = []  # makes the validator say choices are not used by command questions
@@ -101,9 +102,7 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
         for key in COMMAND_COLUMNS:
             if row.get(key, ""):
                 q[{"case_sensitive": "caseSensitive"}.get(key, key)] = row[key]  # reported as not allowed
-        for key in ("code", "category", "difficulty", "explanation"):
-            if row.get(key, "").strip():
-                q[key] = row[key]
+        _common(q, row)
         questions.append(q)
         row_of.append(n)
     data: dict[str, Any] = {"schema": DECK_SCHEMA, "id": deck_id, "title": title, "questions": questions}
@@ -122,13 +121,24 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
         raise
 
 
+def _common(q: dict[str, Any], row: dict[str, str]) -> None:
+    """Columns shared by every question type."""
+    for key in ("code", "category", "difficulty", "lesson", "explanation"):
+        if row.get(key, "").strip():
+            q[key] = row[key]
+    limit = row.get("time_limit", "")
+    if limit:
+        q["timeLimit"] = int(limit) if limit.isdigit() else limit  # anything else is reported by the validator
+
+
 def deck_to_csv_text(deck: Deck) -> str:
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
     for q in deck.questions:
         row = {"id": q.id, "type": q.type, "prompt": q.prompt, "code": q.code, "answer": "|".join(q.answer),
-               "category": q.category, "difficulty": q.difficulty, "explanation": q.explanation}
+               "category": q.category, "difficulty": q.difficulty, "lesson": q.lesson,
+               "time_limit": str(q.time_limit or ""), "explanation": q.explanation}
         if q.is_command:
             row.update(shell=q.shell, accept="\n".join(q.accept), match=q.match, language=q.language,
                        case_sensitive="" if q.case_sensitive is None else str(q.case_sensitive).lower())

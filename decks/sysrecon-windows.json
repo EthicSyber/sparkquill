@@ -1,0 +1,224 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sysrecon-windows",
+  "title": "System Recon: Windows (CMD and PowerShell)",
+  "description": "Lesson first, then the clock: who, what and why on a Windows box, in both Command Prompt and PowerShell. Processes, connections, services, scheduled tasks, Run keys and the event log.",
+  "tags": [
+    "windows",
+    "cmd",
+    "powershell",
+    "command-line",
+    "incident-response",
+    "timed"
+  ],
+  "questions": [
+    {
+      "id": "sysinfo",
+      "type": "command",
+      "lesson": "`systeminfo` (CMD) prints the OS version, install date, last boot time and installed hotfixes. `hostname` and `whoami` tell you where and who you are.",
+      "prompt": "MISSION 01 · In CMD, print the OS version, boot time and hotfixes in one command.",
+      "shell": "C:\\>",
+      "accept": [
+        "systeminfo"
+      ],
+      "language": "text",
+      "category": "System info",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "In PowerShell, Get-ComputerInfo gives the same and more, as objects."
+    },
+    {
+      "id": "netstat",
+      "type": "command",
+      "lesson": "`netstat` shows connections. -a all connections and listening ports, -n numeric addresses, -o the owning process ID, -b the program name (needs admin).",
+      "prompt": "MISSION 02 · In CMD, show all connections, numerically, with the PID that owns each.",
+      "shell": "C:\\>",
+      "accept": [
+        "netstat -ano",
+        "netstat -nao",
+        "netstat -aon",
+        "netstat -noa",
+        "netstat -ona",
+        "netstat -oan",
+        "netstat -a -n -o"
+      ],
+      "language": "text",
+      "category": "Network",
+      "difficulty": "entry",
+      "timeLimit": 25,
+      "explanation": "netstat -ano is the classic. Then look the PID up with tasklist."
+    },
+    {
+      "id": "tasklistfi",
+      "type": "command",
+      "lesson": "`tasklist` lists processes. `/svc` shows the services in each one, `/v` adds detail, and `/fi \"FILTER\"` filters, e.g. `/fi \"imagename eq chrome.exe\"`.",
+      "prompt": "MISSION 03 · In CMD, show only the process with PID 6120.",
+      "shell": "C:\\>",
+      "accept": [
+        "tasklist +/fi +[\"']pid +eq +6120[\"']( +/v)?",
+        "tasklist +/v +/fi +[\"']pid +eq +6120[\"']"
+      ],
+      "match": "regex",
+      "language": "text",
+      "category": "Processes",
+      "difficulty": "intermediate",
+      "timeLimit": 40,
+      "explanation": "Filters are \"field operator value\", e.g. pid eq 6120, status eq running."
+    },
+    {
+      "id": "schtasks",
+      "type": "command",
+      "lesson": "`schtasks /query` lists scheduled tasks. `/fo LIST` gives one field per line and `/v` adds detail such as Task To Run and Author.",
+      "prompt": "MISSION 04 · In CMD, list scheduled tasks in LIST format with full detail.",
+      "shell": "C:\\>",
+      "accept": [
+        "schtasks /query /fo list /v",
+        "schtasks /query /v /fo list",
+        "schtasks /query /fo:list /v"
+      ],
+      "language": "text",
+      "category": "Persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 35,
+      "explanation": "Look at Task To Run and Author. Tasks in Microsoft-looking folders authored by a normal user are suspect."
+    },
+    {
+      "id": "reg",
+      "type": "command",
+      "lesson": "`reg query KEY` reads the registry. Programs that start at logon are listed under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (current user) and the same path under HKLM (all users).",
+      "prompt": "MISSION 05 · In CMD, read the Run key for ALL users (HKLM).",
+      "shell": "C:\\>",
+      "accept": [
+        "reg query HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "reg query \"HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\"",
+        "reg query HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "reg query \"HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\""
+      ],
+      "language": "text",
+      "category": "Persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 45,
+      "explanation": "The lesson showed HKCU; HKLM is the machine-wide twin. Check RunOnce too."
+    },
+    {
+      "id": "admins",
+      "type": "command",
+      "lesson": "`net user` lists local accounts and `net user NAME` shows one. `net localgroup GROUP` lists a group's members.",
+      "prompt": "MISSION 06 · In CMD, list the members of the local Administrators group.",
+      "shell": "C:\\>",
+      "accept": [
+        "net localgroup administrators"
+      ],
+      "language": "text",
+      "category": "Users and logins",
+      "difficulty": "entry",
+      "timeLimit": 25,
+      "explanation": "New or unknown admin accounts are a common backdoor."
+    },
+    {
+      "id": "pstop",
+      "type": "command",
+      "lesson": "PowerShell pipes objects. `Get-Process | Sort-Object WS -Descending | Select-Object -First 5` shows the five biggest by memory (WS = working set).",
+      "prompt": "MISSION 07 · In PowerShell, show the five processes using the most CPU.",
+      "shell": "PS>",
+      "accept": [
+        "(get-process|gps|ps) *\\| *(sort-object|sort) +(-property +)?cpu +-desc(ending)?( *\\| *(select-object|select) +-first +5)?",
+        "(get-process|gps|ps) *\\| *(sort-object|sort) +-desc(ending)? +(-property +)?cpu( *\\| *(select-object|select) +-first +5)?"
+      ],
+      "match": "regex",
+      "language": "powershell",
+      "category": "Processes",
+      "difficulty": "intermediate",
+      "timeLimit": 50,
+      "explanation": "Sort by the CPU property instead of WS. Aliases (gps, sort, select) are fine at the prompt; spell them out in scripts."
+    },
+    {
+      "id": "pstcp",
+      "type": "command",
+      "lesson": "`Get-NetTCPConnection` returns connection objects with an OwningProcess property. `-State Listen` keeps listening ports; `-RemotePort 443` filters by port.",
+      "prompt": "MISSION 08 · In PowerShell, show only ESTABLISHED TCP connections.",
+      "shell": "PS>",
+      "accept": [
+        "get-nettcpconnection +-state +established"
+      ],
+      "match": "regex",
+      "language": "powershell",
+      "category": "Network",
+      "difficulty": "intermediate",
+      "timeLimit": 35,
+      "explanation": "Pipe on: ... | Select-Object RemoteAddress, RemotePort, OwningProcess."
+    },
+    {
+      "id": "psservice",
+      "type": "command",
+      "lesson": "`Get-Service` lists services. Filter objects with Where-Object: `Get-Service | Where-Object Status -eq Stopped`.",
+      "prompt": "MISSION 09 · In PowerShell, list only the RUNNING services.",
+      "shell": "PS>",
+      "accept": [
+        "get-service | where-object status -eq running",
+        "get-service | where-object {$_.status -eq 'running'}",
+        "get-service | where-object {$_.status -eq \"running\"}",
+        "get-service | where status -eq running",
+        "get-service | ? status -eq running",
+        "get-service | ? {$_.status -eq 'running'}",
+        "gsv | where-object status -eq running",
+        "gsv | ? status -eq running"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "powershell",
+      "category": "Services and persistence",
+      "difficulty": "intermediate",
+      "timeLimit": 45,
+      "explanation": "Where-Object Status -eq Running is the simple syntax; {$_.Status -eq 'Running'} is the script-block form. ? and where are aliases."
+    },
+    {
+      "id": "winevent",
+      "type": "command",
+      "lesson": "`Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624}` pulls successful logons. Key IDs: 4624 logon, 4625 failed logon, 4720 account created, 7045 service installed (System log).",
+      "prompt": "MISSION 10 · In PowerShell, pull FAILED logons from the Security log (any -MaxEvents is fine).",
+      "shell": "PS>",
+      "accept": [
+        "get-winevent +-filterhashtable +@\\{ *logname *= *['\"]security['\"] *; *id *= *4625 *\\}( +-maxevents +[0-9]+)?",
+        "get-winevent +-filterhashtable +@\\{ *id *= *4625 *; *logname *= *['\"]security['\"] *\\}( +-maxevents +[0-9]+)?",
+        "get-winevent +-maxevents +[0-9]+ +-filterhashtable +@\\{ *logname *= *['\"]security['\"] *; *id *= *4625 *\\}"
+      ],
+      "match": "regex",
+      "language": "powershell",
+      "category": "Logs",
+      "difficulty": "advanced",
+      "timeLimit": 60,
+      "explanation": "4625 is a failed logon. Many in a row from one source address is password guessing."
+    },
+    {
+      "id": "cmdvsps",
+      "type": "multiple-choice",
+      "lesson": "CMD tools print text, so sorting or filtering means string matching (findstr). PowerShell returns objects with named properties, so Sort-Object, Where-Object and Select-Object work on real fields.",
+      "prompt": "You need every connection's owning process AND to sort them by remote port. Which tool fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CMD: netstat -ano, then sort by eye"
+        },
+        {
+          "id": "B",
+          "text": "PowerShell: Get-NetTCPConnection | Sort-Object RemotePort"
+        },
+        {
+          "id": "C",
+          "text": "CMD: ipconfig /all"
+        },
+        {
+          "id": "D",
+          "text": "PowerShell: Get-Content netstat.txt"
+        }
+      ],
+      "answer": "B",
+      "category": "Method",
+      "difficulty": "intermediate",
+      "timeLimit": 25,
+      "explanation": "Objects make sorting and filtering by a property one pipeline. netstat works, but you would be slicing text."
+    }
+  ]
+}

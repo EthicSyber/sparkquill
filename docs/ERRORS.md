@@ -22,6 +22,8 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `LegacyFormatError` | `SQ_LEGACY_FORMAT` | An imported file is in no format SparkQuill recognises |
 | `RenderError` | `SQ_RENDER_FAILED` | A page element is missing or the UI could not draw |
 | `BuildError` (Python only) | `SQ_BUILD_FAILED` | `sparkquill build` found problems and wrote nothing |
+| `LabValidationError` | `SQ_LAB_INVALID` | A Terminal Lab file breaks the lab schema. Has `issues` |
+| `LabStateError` | `SQ_LAB_STATE` | A lab session was used after its time ran out, or a saved lab can't be resumed |
 
 Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
 
@@ -50,6 +52,9 @@ Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JS
 | `SQ_LEGACY_FORMAT` | Not a SparkQuill deck (legacy or unknown format); the hint says how to convert it |
 | `SQ_RENDER_FAILED` | UI rendering failed |
 | `SQ_BUILD_FAILED` | The site build stopped; `details.problems` lists why |
+| `SQ_LAB_NOT_FOUND` | No Terminal Lab with that id (raised as `DeckLoadError`) |
+| `SQ_LAB_INVALID` | A lab file, or the lab index, failed validation |
+| `SQ_LAB_STATE` | A lab was used after its time ran out, or a saved lab is out of date |
 
 Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.
 

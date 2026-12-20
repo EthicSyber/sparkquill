@@ -1,0 +1,28 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-cmd",
+  "title": "CMD fixture",
+  "platform": "windows",
+  "shell": "cmd",
+  "host": "WS-042",
+  "user": "jdoe",
+  "briefing": "Triage.",
+  "objectives": [
+    {
+      "id": "tasks",
+      "task": "List processes.",
+      "accept": [
+        "tasklist"
+      ],
+      "output": "Image Name  PID"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "cd C:\\Windows"
+      ],
+      "cwd": "C:\\Windows"
+    }
+  ]
+}

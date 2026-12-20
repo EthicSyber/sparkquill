@@ -6,11 +6,13 @@ Install it with `pip install sparkquill`, or from the repository with `pip insta
 
 | Command | What it does |
 |---|---|
-| `sparkquill validate [PATH ...] [--json]` | Check deck files or folders. Default: `decks/`. Folders are strict: only `<id>.json` decks and `README.md` are allowed. |
-| `sparkquill check` | Validate every deck **and** the web app (CSP, links, banned JavaScript, versions). Writes nothing. |
+| `sparkquill validate [PATH ...] [--json]` | Check deck files or folders. Default: `decks/` and `labs/`. Folders are strict: only `<id>.json` files and `README.md` are allowed. |
+| `sparkquill check` | Validate every deck, every lab **and** the web app (CSP, links, banned JavaScript, versions). Writes nothing. |
 | `sparkquill build [--out DIR]` | Run `check`, then write the site to `_site/`. Refuses to write if anything is wrong. |
 | `sparkquill serve [--port 8080]` | Build, then serve `_site/` on `http://localhost:8080` with the real 404 page. |
-| `sparkquill play DECK [--limit N] [--difficulty D] [--category C] [--seed N] [--no-shuffle]` | Take a quiz in the terminal. `DECK` is a path, or a deck id from `./decks/` or the built-in decks. Answer with `1`–`8` or `A`–`H`; several for multi-select (`1 3`); `q` quits. Typed-answer questions show a shell prompt: type the command and press Enter; `:q` or Ctrl-D quits. |
+| `sparkquill play DECK [--limit N] [--difficulty D] [--category C] [--seed N] [--no-shuffle]` | Take a quiz in the terminal. `DECK` is a path, or a deck id from `./decks/` or the built-in decks. Answer with `1`–`8` or `A`–`H`; several for multi-select (`1 3`); `q` quits. Typed-answer questions show a shell prompt: type the command and press Enter; `:q` or Ctrl-D quits. Lessons and per-question timers are on by default; `--no-lessons` and `--no-timer` turn them off. |
+| `sparkquill labs [--json]` | The terminal labs you can run: `./labs/` first, then the built-in labs. |
+| `sparkquill lab LAB [--no-timer]` | Run a terminal lab: read the briefing, then type commands at a simulated bash, zsh, CMD or PowerShell prompt. `hint`, `tasks` and `exit` are built in. |
 | `sparkquill list [--json]` | The decks you can play: `./decks/` first, then the built-in decks. |
 | `sparkquill info DECK [--json]` | Counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |
@@ -23,7 +25,7 @@ Commands that write a file refuse to overwrite one unless you pass `--force`, an
 
 ## CSV columns
 
-`id, type, prompt, code, choice_a … choice_h, answer, shell, accept, match, case_sensitive, language, category, difficulty, explanation`
+`id, type, lesson, prompt, code, choice_a … choice_h, answer, shell, accept, match, case_sensitive, language, category, difficulty, time_limit, explanation`
 
 Only `prompt` is required as a column; each row still has to make a valid question. For choice questions fill `choice_a`, `choice_b`… and `answer`.
 For a typed answer (`command`) leave the choices and `answer` blank and put each accepted answer on its own line inside the `accept` cell (spreadsheets do this with Alt+Enter, or Option+Enter on a Mac). `case_sensitive` is `true`, `false` or blank. A blank `type` becomes `command` when `accept` is filled. `answer` is a letter (`B`), or letters joined by `|` for multi-select (`A|C`). A blank `type` becomes `multi-select` when there are several answer letters, otherwise `multiple-choice`. Unknown columns are refused, and problems are reported by spreadsheet row (`row 3.answer`).

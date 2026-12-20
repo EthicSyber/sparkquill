@@ -1,0 +1,361 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "shells-use-cases",
+  "title": "Shells and their use cases: bash, zsh, CMD, PowerShell",
+  "description": "Which shell, when, and why. Short lessons on Linux, Unix and Darwin shells and on Windows Command Prompt and PowerShell, then quick-fire questions.",
+  "tags": [
+    "command-line",
+    "bash",
+    "zsh",
+    "cmd",
+    "powershell",
+    "basics"
+  ],
+  "questions": [
+    {
+      "id": "bash",
+      "type": "multiple-choice",
+      "lesson": "bash (Bourne Again SHell, 1989) is the default login shell on most Linux distributions and the language of most shell scripts (#!/bin/bash). Learn it once and it works on servers, containers and CI runners.",
+      "prompt": "You SSH into a typical Ubuntu server. Which shell are you most likely in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "zsh"
+        },
+        {
+          "id": "B",
+          "text": "bash"
+        },
+        {
+          "id": "C",
+          "text": "PowerShell"
+        },
+        {
+          "id": "D",
+          "text": "fish"
+        }
+      ],
+      "answer": "B",
+      "category": "Linux and Unix",
+      "difficulty": "entry",
+      "timeLimit": 15,
+      "explanation": "bash is the default on Ubuntu, Debian, RHEL and most others."
+    },
+    {
+      "id": "zsh",
+      "type": "multiple-choice",
+      "lesson": "macOS is Darwin, a BSD-based Unix. Apple switched the default shell from bash 3.2 to zsh in 2019. zsh reads almost all bash commands, and adds better completion, globbing and themes (oh-my-zsh). Its prompt usually ends in %.",
+      "prompt": "Since macOS Catalina (2019), what is the default shell in Terminal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "bash"
+        },
+        {
+          "id": "B",
+          "text": "zsh"
+        },
+        {
+          "id": "C",
+          "text": "tcsh"
+        },
+        {
+          "id": "D",
+          "text": "sh"
+        }
+      ],
+      "answer": "B",
+      "category": "macOS (Darwin)",
+      "difficulty": "entry",
+      "timeLimit": 15,
+      "explanation": "zsh became the default in Catalina; scripts written for bash still run with bash."
+    },
+    {
+      "id": "posix",
+      "type": "multiple-choice",
+      "lesson": "POSIX defines a standard shell language. /bin/sh exists on every Unix-like system (on Debian it is dash, on macOS it is bash or zsh in sh mode). bash and zsh add extras such as arrays and [[ ]] that plain sh does not have.",
+      "prompt": "Why do portable scripts often start with #!/bin/sh instead of #!/bin/bash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sh is faster to type"
+        },
+        {
+          "id": "B",
+          "text": "sh is the POSIX shell, available on every Unix-like system"
+        },
+        {
+          "id": "C",
+          "text": "bash cannot run scripts"
+        },
+        {
+          "id": "D",
+          "text": "sh runs on Windows CMD"
+        }
+      ],
+      "answer": "B",
+      "category": "Linux and Unix",
+      "difficulty": "intermediate",
+      "timeLimit": 20,
+      "explanation": "Stick to POSIX features and #!/bin/sh runs anywhere; use bash features only with #!/bin/bash."
+    },
+    {
+      "id": "cmd",
+      "type": "multiple-choice",
+      "lesson": "Command Prompt (cmd.exe) is the DOS-era Windows shell. It runs .bat and .cmd batch files and classic tools (ipconfig, ping, netstat, net, sc, reg). It is text-only and has little in the way of programming features.",
+      "prompt": "Which task is CMD still the natural fit for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Managing Microsoft 365 users"
+        },
+        {
+          "id": "B",
+          "text": "Running an old .bat logon script"
+        },
+        {
+          "id": "C",
+          "text": "Parsing JSON from a REST API"
+        },
+        {
+          "id": "D",
+          "text": "Querying Active Directory objects with filters"
+        }
+      ],
+      "answer": "B",
+      "category": "Windows",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "Batch files are CMD's home turf. The others are PowerShell jobs."
+    },
+    {
+      "id": "ps",
+      "type": "multiple-choice",
+      "lesson": "PowerShell (2006; PowerShell 7 is cross-platform as pwsh) is built on .NET. Cmdlets are Verb-Noun (Get-Process) and output objects, so `Get-Process | Where-Object CPU -gt 100` filters on a real property. It is the standard for Windows, Active Directory, Azure and Microsoft 365 automation.",
+      "prompt": "What makes PowerShell different from bash and CMD?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only runs on Windows"
+        },
+        {
+          "id": "B",
+          "text": "Its pipeline passes .NET objects with properties, not plain text"
+        },
+        {
+          "id": "C",
+          "text": "It has no aliases"
+        },
+        {
+          "id": "D",
+          "text": "Commands are case-sensitive"
+        }
+      ],
+      "answer": "B",
+      "category": "Windows",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "Object pipeline is the big idea. PowerShell 7 runs on Linux and macOS, has aliases (ls, cat) and is case-insensitive."
+    },
+    {
+      "id": "equiv1",
+      "type": "multiple-choice",
+      "prompt": "Which PowerShell cmdlet does the job of bash's grep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Get-Content"
+        },
+        {
+          "id": "B",
+          "text": "Select-String"
+        },
+        {
+          "id": "C",
+          "text": "Where-Object"
+        },
+        {
+          "id": "D",
+          "text": "Find-Item"
+        }
+      ],
+      "answer": "B",
+      "category": "Translating",
+      "difficulty": "entry",
+      "timeLimit": 15,
+      "explanation": "Select-String (alias sls) searches text in strings and files. In CMD it is findstr."
+    },
+    {
+      "id": "equiv2",
+      "type": "multiple-choice",
+      "prompt": "In CMD, which command prints a text file to the screen (like cat)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "print"
+        },
+        {
+          "id": "B",
+          "text": "type"
+        },
+        {
+          "id": "C",
+          "text": "show"
+        },
+        {
+          "id": "D",
+          "text": "echo"
+        }
+      ],
+      "answer": "B",
+      "category": "Translating",
+      "difficulty": "entry",
+      "timeLimit": 15,
+      "explanation": "type FILE. In PowerShell, Get-Content (aliases cat, type, gc)."
+    },
+    {
+      "id": "equiv3",
+      "type": "multiple-choice",
+      "lesson": "Same question, three shells:\n- where am I: pwd · cd · Get-Location\n- list files: ls · dir · Get-ChildItem\n- read a file: cat · type · Get-Content\n- processes: ps aux · tasklist · Get-Process\n- connections: ss -tulpn · netstat -ano · Get-NetTCPConnection",
+      "prompt": "Which pair lists running processes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "bash: ps aux · CMD: tasklist · PowerShell: Get-Process"
+        },
+        {
+          "id": "B",
+          "text": "bash: ls · CMD: dir · PowerShell: Get-ChildItem"
+        },
+        {
+          "id": "C",
+          "text": "bash: top · CMD: taskmgr · PowerShell: Get-Service"
+        },
+        {
+          "id": "D",
+          "text": "bash: jobs · CMD: start · PowerShell: Get-Job"
+        }
+      ],
+      "answer": "A",
+      "category": "Translating",
+      "difficulty": "entry",
+      "timeLimit": 25,
+      "explanation": "ls/dir/Get-ChildItem list files, not processes; Get-Job lists PowerShell background jobs."
+    },
+    {
+      "id": "options",
+      "type": "multiple-choice",
+      "prompt": "How do options usually look in each shell?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "bash -l, CMD /a, PowerShell -Recurse"
+        },
+        {
+          "id": "B",
+          "text": "bash /l, CMD -a, PowerShell --recurse"
+        },
+        {
+          "id": "C",
+          "text": "All three use --"
+        },
+        {
+          "id": "D",
+          "text": "All three use /"
+        }
+      ],
+      "answer": "A",
+      "category": "Translating",
+      "difficulty": "intermediate",
+      "timeLimit": 20,
+      "explanation": "Unix tools use -x and --long; CMD tools use /x; PowerShell uses -ParameterName (shortened if unambiguous)."
+    },
+    {
+      "id": "vars",
+      "type": "multiple-choice",
+      "lesson": "Environment variables: bash and zsh use $NAME, CMD wraps names in %NAME%, PowerShell reads them from the env: drive as $env:NAME.",
+      "prompt": "Which line prints the current user's name in all three shells, in order bash, CMD, PowerShell?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "echo $USER · echo %USERNAME% · $env:USERNAME"
+        },
+        {
+          "id": "B",
+          "text": "echo %USER% · echo $USERNAME · $USER"
+        },
+        {
+          "id": "C",
+          "text": "whoami /user · id · Get-User"
+        },
+        {
+          "id": "D",
+          "text": "print user · echo user · Write-User"
+        }
+      ],
+      "answer": "A",
+      "category": "Translating",
+      "difficulty": "intermediate",
+      "timeLimit": 25,
+      "explanation": "$USER, %USERNAME% and $env:USERNAME. whoami works in all three too."
+    },
+    {
+      "id": "scripts",
+      "type": "multiple-choice",
+      "prompt": "Which file extension belongs to which shell?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ".sh bash · .bat CMD · .ps1 PowerShell"
+        },
+        {
+          "id": "B",
+          "text": ".ps1 bash · .sh CMD · .bat PowerShell"
+        },
+        {
+          "id": "C",
+          "text": ".bash CMD · .cmd bash · .psh PowerShell"
+        },
+        {
+          "id": "D",
+          "text": "They all use .sh"
+        }
+      ],
+      "answer": "A",
+      "category": "Scripting",
+      "difficulty": "entry",
+      "timeLimit": 20,
+      "explanation": "PowerShell may block .ps1 files until the execution policy allows them (Get-ExecutionPolicy)."
+    },
+    {
+      "id": "pick",
+      "type": "multiple-choice",
+      "lesson": "Pick the shell that fits the target: bash/zsh for Linux, macOS and containers; PowerShell for Windows fleets and Microsoft clouds; CMD for legacy batch files and quick one-liners on any Windows box.",
+      "prompt": "You must restart a service on 200 Windows servers and log the result to CSV. Best tool?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CMD with a for loop and sc"
+        },
+        {
+          "id": "B",
+          "text": "PowerShell: Invoke-Command plus Restart-Service, then Export-Csv"
+        },
+        {
+          "id": "C",
+          "text": "bash over SSH"
+        },
+        {
+          "id": "D",
+          "text": "Do it by hand in services.msc"
+        }
+      ],
+      "answer": "B",
+      "category": "Scripting",
+      "difficulty": "intermediate",
+      "timeLimit": 25,
+      "explanation": "PowerShell remoting runs on many machines at once and Export-Csv writes the objects straight to a file."
+    }
+  ]
+}
