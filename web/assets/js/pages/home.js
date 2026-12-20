@@ -1,7 +1,8 @@
-/** Home page (index.html): stats, the three ways in, your progress and recent runs. */
+/** Home page (index.html): stats, the ways in, your progress and recent runs. */
 import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
-import { loadCatalog } from '../core/decks.js';
+import { fetchJson, loadCatalog } from '../core/decks.js';
+import { allEntries } from '../core/academy.js';
 import { loadLabCatalog } from '../core/lab.js';
 import { Keys, loadProfile } from '../core/storage.js';
 import { profileCard } from '../ui/profile.js';
@@ -56,7 +57,12 @@ boot(async ({ store }) => {
   );
 
   // Counts load last: the page is useful without them.
-  const [decks, labs] = await Promise.all([loadCatalog().catch(() => null), loadLabCatalog().catch(() => null)]);
+  const [decks, labs, academy] = await Promise.all([
+    loadCatalog().catch(() => null),
+    loadLabCatalog().catch(() => null),
+    fetchJson('academy/index.json').catch(() => null),
+  ]);
+  const lessons = academy ? allEntries(academy).filter((e) => !e.outline).length : null;
   const questions = decks ? decks.decks.reduce((n, d) => n + (d.count || 0), 0) : null;
   const titles = labs ? Object.fromEntries(labs.labs.map((l) => [l.id, l.title])) : {};
   for (const a of document.querySelectorAll('#recent .recent__title')) {
@@ -65,12 +71,14 @@ boot(async ({ store }) => {
   }
   if (decks) $('#mode-quizzes').textContent = `${decks.decks.length} decks, ${questions} questions →`;
   if (labs) $('#mode-labs').textContent = `${labs.labs.length} labs →`;
+  if (lessons !== null) $('#mode-academy').textContent = `${academy.tracks.length} tracks, ${lessons} lessons →`;
   mount(
     stats,
     [
       [decks ? decks.decks.length : '–', 'decks'],
       [questions ?? '–', 'questions'],
       [labs ? labs.labs.length : '–', 'terminal labs'],
+      [lessons ?? '–', 'lessons'],
       [profile.xp, 'your XP'],
     ].map(([n, label]) => h('div', { class: 'stat' }, h('span', { class: 'stat__value' }, String(n)), h('span', { class: 'stat__label' }, label))),
   );

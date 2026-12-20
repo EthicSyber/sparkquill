@@ -1,0 +1,77 @@
+---
+title: How to learn in the Academy
+group: Using the Academy
+summary: The tracks, the lesson format, the callout boxes, notes, and how lessons connect to quizzes, labs and your Claude tutoring chats.
+---
+## The tracks
+
+| Track | Kind | Best for |
+|---|---|---|
+| [The C# Guide](/tracks/csharp-guide) | full tutorial and reference, a project per module | learning C# thoroughly, topic by topic, and looking things up later |
+| [Pocket Quest](/tracks/pocket-quest) | one project: a console RPG that becomes a web API | learning C# by building, with fun stakes |
+| [Sentinel](/tracks/sentinel) | one project: a security log analyzer | applying C# to a real business problem in cyber |
+| [ASP.NET Core](/tracks/aspnet) | full tutorial, a project per module | building web APIs and apps with .NET |
+| [JavaScript](/tracks/javascript) | full tutorial, runnable examples | the language of the browser, from zero |
+| [HTML & CSS](/tracks/html-css) | full tutorial, live resizable previews | page structure, styling, layout and accessibility |
+
+Each tutorial track starts with a **Module 0: Lab setup** (M0, A0, J0, H0) that checks the tools that track needs. Do the shared [Lab setup](/docs/lab-setup) once first.
+
+A good rhythm for C#: learn a concept in the Guide, build with it in Pocket Quest, then use it in Sentinel a few days later. Seeing the same idea in several contexts is what makes it stick. Start ASP.NET Core once you're through C# Guide Part 4. JavaScript and HTML & CSS can run alongside everything else; do HTML & CSS H1–H14 before JavaScript J14.
+
+## The lesson format
+
+Every written lesson follows the same shape, so you always know where you are:
+
+1. **Why**: what the project needs now.
+2. **Pseudocode**: the plan in words. Try writing the code from this alone before reading on.
+3. **Code / step by step**: numbered steps, naming which file and which spot each change goes in.
+4. **How it works**: the mental model, then traces and tables.
+5. **Challenge**: apply it yourself, somewhere else in the project.
+6. **Self-check**: answer these out loud or in a note, *before* looking anything up.
+7. **Checkpoint**: what you finished and what's next.
+
+## The colored boxes
+
+> [!PYTHON]
+> How this compares to what you already know.
+
+> [!PITFALL]
+> The mistake most people make here.
+
+> [!INTERVIEW]
+> What gets asked about this in job interviews, and the answer that scores.
+
+> [!TIP]
+> A shortcut or habit worth having.
+
+> [!CHALLENGE]
+> Your turn.
+
+> [!CHECK]
+> Questions to test yourself.
+
+## Practice in SparkQuill
+
+Lessons that have a matching quiz deck or Terminal Lab end with a **Practice in SparkQuill** box. Do the lesson, then take the quiz to check what stuck, or open the lab to type the commands for real. Finished lessons, quizzes and labs all earn XP on the same profile.
+
+## Notes
+
+Every lesson and reference page has a **Your notes** box at the bottom. Notes are plain text; wrap code in backticks to show it as `code`. Good things to note:
+
+- the self-check answers, in your own words
+- the bug you hit and how you fixed it
+- anything that surprised you
+
+All notes are also listed on the [Academy home](/academy#notes), where you can search, export and import them.
+
+## With your Claude chats
+
+The Academy mirrors the tutoring project you run with Claude:
+
+- Say **"resume"** in a project chat to continue the main track; Claude reads your roadmap's progress log and handoff.
+- Say **"drill"** in a separate chat for one-concept drills.
+- When you finish a lesson in a chat, press **Mark as done** at the bottom of the lesson, and paste your best explanation into a note.
+
+## When a lesson says "outline"
+
+Outline lessons show what they'll cover but aren't written yet. They get written as you reach them, and you can write them yourself: see [Adding and editing content](/docs/adding-content).

@@ -6,10 +6,16 @@
 Conversion is the *only* place these formats are accepted; deck folders,
 the build and the web app's import all refuse them. Every automatic repair is
 returned in ``fixes`` so nothing changes silently.
+
+.. deprecated:: 1.6.0
+   Every old question is already in ``decks/``. :func:`convert` (and the
+   ``sparkquill convert`` command) still work in 1.x but warn, and are removed
+   in 2.0.
 """
 from __future__ import annotations
 
 import re
+import warnings
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -61,9 +67,14 @@ def split_prompt_and_code(text: object) -> tuple[str, str]:
     return "\n\n".join([paragraphs[0], *trailing]).strip(), "\n\n".join(middle)
 
 
+DEPRECATION = ("sparkquill convert and sparkquill.legacy are deprecated and will be removed in SparkQuill 2.0. "
+               "Convert any old CCNA_STUDY or QuizModel files you still have before then.")
+
+
 def convert(raw: Any, *, title: str, deck_id: str | None = None, description: str = "",
             tags: list[str] | tuple[str, ...] = ()) -> Conversion:
-    """Convert parsed legacy JSON into a validated :class:`Deck`."""
+    """Convert parsed legacy JSON into a validated :class:`Deck`. Deprecated: removed in 2.0."""
+    warnings.warn(DEPRECATION, DeprecationWarning, stacklevel=2)
     fmt = detect_legacy(raw)
     if fmt is None:
         if isinstance(raw, dict) and raw.get("schema") == DECK_SCHEMA:

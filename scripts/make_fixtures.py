@@ -343,23 +343,30 @@ GAMIFY_EVENTS = [
     ("lab", "win", _res(4, 4), 29, "2026-12-28"),
     ("quiz", 0, 0, "2026-12-29"),
     ("quiz", 5, 5, "not-a-day"),
+    ("lesson", "sentinel/s00-the-business-case", "2026-12-30"),
+    ("lesson", "sentinel/s00-the-business-case", "2026-12-30"),
+    *[("lesson", f"javascript/j{n:02d}-lesson", "2026-12-31") for n in range(9)],
 ]
 GAMIFY_PROFILES = [
     None, "junk", {"version": 2, "xp": 50},
     {"version": 1, "xp": -4, "cleared": ["a", "a", 3, ""], "shells": "bash", "quizzes": 2.5,
-     "streak": {"days": 2, "best": 1, "last": "2026-02-30"}, "badges": ["flawless", "made-up", "first-root"]},
+     "streak": {"days": 2, "best": 1, "last": "2026-02-30"}, "badges": ["flawless", "made-up", "first-root"],
+     "lessons": ["docs/getting-started", "Bad/Key", "no-slash", "docs/getting-started", 7]},
     {"version": 1, "xp": 6100, "streak": {"days": 9, "best": 9, "last": "2026-W51-1"}},
 ]
 
 
 def gamify_fixture() -> dict:
-    from sparkquill.gamify import new_profile, normalise_profile, rank, record_lab, record_quiz
+    from sparkquill.gamify import new_profile, normalise_profile, rank, record_lab, record_lesson, record_quiz
     profile = new_profile()
     steps = []
     for ev in GAMIFY_EVENTS:
         if ev[0] == "lab":
             _, name, results, seconds, today = ev
             profile, award = record_lab(profile, GAMIFY_LABS[name], results, seconds, today)
+        elif ev[0] == "lesson":
+            _, key, today = ev
+            profile, award = record_lesson(profile, key, today)
         else:
             _, correct, total, today = ev
             profile, award = record_quiz(profile, correct, total, today)

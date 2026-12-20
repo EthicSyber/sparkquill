@@ -21,15 +21,26 @@ SparkQuill is a quiz builder and study tool in two halves:
 
 | | |
 |---|---|
-| **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only. |
-| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
+| **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
+| **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **20 decks, 578 questions and 32 terminal labs**.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **20 decks, 578 questions and 32 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **six lesson tracks** for C#, ASP.NET Core, JavaScript and HTML & CSS.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed an Nmap command at a Bash prompt and got ACCESS GRANTED." width="49%">
 </p>
+
+## `{}` Academy
+
+Lessons that teach, linked to the quizzes and labs that prove it stuck. Each lesson follows the same shape (why, pseudocode, step-by-step code, how it works, a challenge and a self-check) with hints and solutions you reveal when you're ready.
+
+| School | Tracks |
+|---|---|
+| **C# and .NET** | The C# Guide (M0–M30) · Pocket Quest, a console RPG that becomes a web API · **Sentinel**, a SIEM-lite security log analyzer · ASP.NET Core (A0–A21) |
+| **Web** | JavaScript (J0–J30) · HTML & CSS (H0–H21) |
+
+Plus a 20-page C# reference and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 35 lessons are written so far and 124 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
 
 ## `>_` Type the answer
 
@@ -133,17 +144,19 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 **Python (`sparkquill`)**
 
 - `validate`, `check` and `build`: strict checks on decks *and* the web app (Content Security Policy, links, banned JavaScript, matching versions) before anything is written
-- `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair
+- `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair (deprecated, removed in 2.0)
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
 - `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers, lessons, timers and a results breakdown
 - `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions and Python, C# and Rust consoles, with objectives, hints and a clock
 - `profile`: your XP, rank, streak and badges
+- `academy`: the Academy's tracks and lessons
 - `new`, `info`, `schema` and `serve`
 - A typed API (`Deck`, `Question`, `QuizSession`), atomic and canonical file writes, and the **SparkQuill exceptions toolkit** (`SparkQuillError` plus subclasses with stable `SQ_*` codes, shared with the web app)
 
 **Website**
 
-- One menu on every page: Home, Quizzes, Labs and GitHub (it folds into a Menu button on phones)
+- One menu on every page: Home, Quizzes, Labs, Academy, Python API and GitHub (it folds into a Menu button on phones)
+- The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes, progress and search
 - A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
@@ -160,10 +173,11 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 ## 🧬 Layout
 
 ```
-src/sparkquill/   Python package: errors, schema, matching, models, files, legacy, csvio, catalog, engine, labs, build, tui, cli
+src/sparkquill/   Python package: errors, schema, matching, models, files, legacy, csvio, catalog, engine, labs, academy, mdhtml, highlight, build, tui, cli
 web/              Website source: HTML pages, assets/css, assets/js/{core,ui,pages}
 decks/            The published quizzes (*.json), strict
 labs/             The terminal labs (*.json), strict
+academy/          The Academy: docs/, reference/ and tracks/<track>/ lessons as Markdown, strict
 schema/           deck.schema.json and lab.schema.json, the canonical formats
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py, import_legacy.py (+ manifest)
@@ -184,7 +198,7 @@ Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub A
 
 ## 🛡 Privacy
 
-There is no backend, account, analytics or tracking. The website keeps scores, paused runs and custom decks in your browser's local storage.
+There is no backend, account, analytics or tracking. The website keeps scores, paused runs, custom decks, Academy progress and notes in your browser's local storage.
 
 ## ⚖️ Licence and credit
 

@@ -8,7 +8,7 @@ import pytest
 from sparkquill.cli import run
 from sparkquill.errors import ErrorCode, InvalidArgumentError, StorageError
 from sparkquill.gamify import (BADGES, badge_info, lab_xp, load_profile, new_profile, normalise_profile, profile_path,
-                               rank, record_lab, record_quiz, save_profile)
+                               rank, record_lab, record_lesson, record_quiz, save_profile)
 
 from .conftest import FIXTURES
 
@@ -22,10 +22,22 @@ def test_recorded_run_matches_the_fixture():
         if kind == "lab":
             name, results, seconds, today = args
             profile, award = record_lab(profile, FIX["labs"][name], results, seconds, today)
+        elif kind == "lesson":
+            profile, award = record_lesson(profile, *args)
         else:
             profile, award = record_quiz(profile, *args)
         assert award == step["award"], step["event"]
         assert profile == step["profile"], step["event"]
+
+
+def test_lessons_earn_xp_once_and_badges():
+    p, award = record_lesson(new_profile(), "docs/getting-started", "2026-12-20")
+    assert award["xp"] == 10 and award["badges"] == ["first-lesson"] and p["lessons"] == ["docs/getting-started"]
+    p, again = record_lesson(p, "docs/getting-started", "2026-12-20")
+    assert again["xp"] == 0 and again["replay"] and p["xp"] == 10
+    for bad in ("", "nope", "A/b", "a/b/c", "a/" + "x" * 70, 5):
+        with pytest.raises(InvalidArgumentError):
+            record_lesson(new_profile(), bad, "2026-12-20")
 
 
 def test_normalise_and_ranks_match_the_fixture():

@@ -7,7 +7,8 @@
  * - Quota errors become StorageError(SQ_STORAGE_QUOTA).
  */
 import { StorageError, ErrorCode } from './errors.js';
-import { localDay, normaliseProfile, recordLab, recordQuiz } from './gamify.js';
+import { localDay, normaliseProfile, recordLab, recordLesson, recordQuiz } from './gamify.js';
+import { normaliseAcademy } from './academy.js';
 
 export const NAMESPACE = 'sparkquill:v1:';
 
@@ -20,6 +21,7 @@ export const Keys = Object.freeze({
   lab: (labId) => `lab:${labId}`,
   labResults: 'lab-results',
   profile: 'profile',
+  academy: 'academy',
 });
 
 export const HISTORY_LIMIT = 100;
@@ -193,4 +195,21 @@ export function awardQuiz(store, correct, total, today = localDay()) {
   const [profile, award] = recordQuiz(loadProfile(store), correct, total, today);
   store.set(Keys.profile, profile);
   return award;
+}
+
+/** Add a finished Academy lesson to the saved profile. Returns the award (0 XP if it was done before). */
+export function awardLesson(store, key, today = localDay()) {
+  const [profile, award] = recordLesson(loadProfile(store), key, today);
+  store.set(Keys.profile, profile);
+  return award;
+}
+
+/** Saved Academy done marks and notes (cleaned; an empty state if there are none). */
+export function loadAcademy(store) {
+  return normaliseAcademy(store.get(Keys.academy, null));
+}
+
+/** Save Academy done marks and notes. */
+export function saveAcademy(store, state) {
+  store.set(Keys.academy, normaliseAcademy(state));
 }

@@ -1,0 +1,112 @@
+---
+title: Adding and editing content
+group: Making it yours
+summary: Where lesson files live, file naming, front matter, the Markdown that's supported, links to quizzes and labs, and how to add a track.
+---
+## Where things live
+
+Lessons are Markdown files in the SparkQuill repository:
+
+```text
+academy/
+  README.md                            ← short pointer to this page (not published)
+  docs/
+    01-getting-started.md
+  reference/
+    01-cli-and-projects.md
+  tracks/
+    pocket-quest/
+      _track.md                        ← track overview
+      00-l00-setup.md                  ← lessons, ordered by the number prefix
+      06-l06-1-character-base-class.md
+    sentinel/
+      _track.md
+      00-s00-the-business-case.md
+```
+
+The number prefix sets the order and is dropped from the page address: `06-l06-1-character-base-class.md` becomes `academy/pocket-quest/l06-1-character-base-class.html`. `sparkquill build` turns every file into a page; `sparkquill serve` builds and serves the site so you can check your edits.
+
+> [!PITFALL]
+> The part after the number is the lesson's **slug**, and progress and notes are saved under `<track>/<slug>`. Renaming it detaches them. Change the title in the front matter instead, and leave the slug alone. Renumbering is safe.
+
+Nothing else may sit in these folders. The build refuses stray files, unknown front matter keys and broken links, and lists every problem at once.
+
+## Front matter
+
+Every file starts with a small header block:
+
+```markdown
+---
+title: "L7: Interfaces"
+group: "Arc 2: Abstractions"
+summary: IAttackable, IUsable and default interface methods.
+status: outline
+decks: [csharp]
+labs: [csharp-repl-basics]
+---
+```
+
+| Field | Used for |
+|---|---|
+| `title` | page heading, navigation, search (required) |
+| `group` | the heading it's listed under (the arc, or the reference category) |
+| `summary` | one line under the title and on index pages |
+| `status` | `outline` = planned lesson; delete the line once the lesson is written |
+| `decks` | quiz decks for the **Practice in SparkQuill** box, by deck id (`decks/<id>.json`) |
+| `labs` | Terminal Labs for the same box, by lab id (`labs/<id>.json`) |
+
+A track's `_track.md` has `title`, `summary` and `school` (all required), plus `project`, `order` (its position in its school) and its own `decks` and `labs`. Its body is the track's introduction. Docs and reference pages take `title`, `summary` and `group` only.
+
+## Supported Markdown
+
+- `#` to `####` headings (`##` and `###` appear in "On this page")
+- paragraphs, `**bold**`, `*italic*`, `` `code` ``, `[links](https://…)`
+- `-` and `1.` lists, nested by indenting; `- [ ]` and `- [x]` task boxes
+- tables with `|` (write `\|` for a literal pipe inside a cell)
+- fenced code blocks with a language (`csharp`, `js`, `ts`, `html`, `css`, `bash`, `python`, `rust`, `json`, `powershell`) are highlighted when the site is built, and get a Copy button
+- `>` block quotes and callouts: `> [!TIP]`, `[!NOTE]`, `[!PITFALL]`, `[!PYTHON]`, `[!INTERVIEW]`, `[!RUST]`, `[!CHALLENGE]`, `[!CHECK]`, `[!PROJECT]`, `[!HINT]`
+- `---` for a horizontal rule
+- click-to-reveal blocks for hints and solutions:
+
+```markdown
+:::hint
+A nudge in the right direction.
+:::
+
+:::solution Project solution
+Any Markdown, including code blocks.
+:::
+```
+
+`:::hint`, `:::solution`, `:::answer` and `:::details` each get their own colour; text after the kind becomes the button label.
+
+Raw HTML in a lesson is shown as text, never run. That keeps every page safe under the site's Content Security Policy.
+
+## Links
+
+| Write | Goes to |
+|---|---|
+| `[Grid](/tracks/html-css/h13-grid)` | a lesson |
+| `[HTML & CSS](/tracks/html-css)` | a track's overview |
+| `[Lab setup](/docs/lab-setup)`, `[LINQ](/reference/linq)` | a doc or reference page |
+| `[the C# deck](/decks/csharp)` | a quiz deck, ready to play |
+| `[the LINQ lab](/labs/csharp-linq-drills)` | a Terminal Lab |
+| `[your notes](/academy#notes)` | the Academy home |
+
+A link to a page that doesn't exist stops the build, so links can't rot quietly.
+
+## Runnable examples
+
+```` ```js run ```` makes a JavaScript block with **Run** and **Edit** buttons and console output. ```` ```html run ```` shows a live page preview you can drag narrower to test media queries.
+
+Examples run in a sandboxed frame (`runner.html`) with no network and no access to the site, your notes or your storage. Use data URLs or generated images instead of files, and wait for `load` before reading sizes such as `innerWidth`.
+
+## Adding a track
+
+1. Create `academy/tracks/<id>/` (lower case, digits and hyphens; the folder name becomes the address).
+2. Add `_track.md` with `title`, `summary`, `school`, and usually `project` and `order`.
+3. Add lesson files, then run `sparkquill check`.
+
+## Writing a planned lesson
+
+Open the outline file, delete the `status: outline` line, and replace the bullet list with the full lesson, following the format in [How to learn in the Academy](/docs/how-to-learn-here). Or ask Claude to write it in your SparkQuill project, then review the patch.

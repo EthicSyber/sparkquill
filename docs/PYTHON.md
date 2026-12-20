@@ -76,11 +76,11 @@ $ sparkquill validate decks --json
 sparkquill check [--root DIR]
 ```
 
-Validates every deck **and** the web app: each page's Content Security Policy, internal links, banned JavaScript (`innerHTML`, `eval`, …), the hashes pinned in `404.html`, and that every version number agrees. Run it before every push. Needs the repository.
+Validates every deck, lab and Academy page **and** the web app: each page's Content Security Policy (including every generated lesson page), internal links (including links inside lessons), banned JavaScript (`innerHTML`, `eval`, …), the hashes pinned in `404.html`, and that every version number agrees. Run it before every push. Needs the repository.
 
 ```console
 $ sparkquill check
-✓ 16 decks, 534 questions, web app OK
+✓ 20 decks, 578 questions, 32 labs, 184 Academy pages, web app OK
 ```
 
 ### `build`: write the website
@@ -89,7 +89,7 @@ $ sparkquill check
 sparkquill build [--root DIR] [--out DIR]
 ```
 
-Runs `check`, then writes the site to `_site/` (or `--out`). If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file.
+Runs `check`, then writes the site to `_site/` (or `--out`), including one page per Academy lesson under `academy/`. If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file.
 
 ### `serve`: preview the website
 
@@ -188,8 +188,26 @@ How XP is earned:
 | Lab cleared | half the objective XP again, plus 20 for no hints, 15 for no wrong commands, 25 for a timed lab in under half its time |
 | Lab cleared before | 25% of the above |
 | Quiz | 2 per correct answer, plus 10 for 100% on 5 or more questions |
+| Academy lesson | 10 the first time it is marked done (on the website) |
 
 Ranks: Newbie (0), Script runner (100), Operator (300), Specialist (700), Engineer (1500), Architect (3000), Root (6000).
+
+### `academy`: the Academy tracks
+
+```
+sparkquill academy [TRACK] [--json] [--root DIR]
+```
+
+Lists the Academy's tracks by school, with how many lessons each has written, or, given a track id, that track's lessons in order (outlines marked). Lessons are read on the website; this is a quick look from the terminal. Problems in `academy/` print as warnings and the exit code is `1`. An unknown track raises `LessonValidationError`. Needs the repository.
+
+```console
+$ sparkquill academy
+C# and .NET
+  csharp-guide   9/31 written  The C# Guide: zero to hero
+  sentinel       3/26 written  Sentinel: Security Log Analyzer
+  …
+$ sparkquill academy sentinel
+```
 
 ### `info`: what a deck contains
 
@@ -208,6 +226,8 @@ sparkquill new ID [--title TITLE] [-o FILE] [--force]
 Writes `decks/<id>.json` with one template question to replace. The id is turned into a slug (`"My Deck"` → `my-deck`).
 
 ### `convert`: bring in an old file
+
+> **Deprecated since 1.6.0, removed in 2.0.** Every question from QuizModel and CCNA_STUDY is already in `decks/`. The command still works in 1.x and prints a notice first.
 
 ```
 sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...] [-o FILE] [--force]
@@ -488,6 +508,8 @@ print(deck_to_csv_text(deck).splitlines()[0][:40])   # id,type,prompt,code,choic
 
 ### Old formats (`sparkquill.legacy`)
 
+> **Deprecated since 1.6.0, removed in 2.0.** `convert()` raises a `DeprecationWarning`; the text is in `legacy.DEPRECATION`. Loading and the web import keep refusing old files with a clear message.
+
 ```python
 from sparkquill.legacy import convert
 ```
@@ -522,11 +544,13 @@ print(result.fixes)                          # [] (nothing needed repairing here
 
 | Name | Meaning |
 |---|---|
-| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `python_docs` (`docs/PYTHON.md`) |
+| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `python_docs` (`docs/PYTHON.md`), `academy` |
 | `Project.find(start=".")` | Walk up from `start` to the folder holding `web/` and `decks/`; `BuildError` if there is none |
-| `check_project(project)` | `(problems, decks)`: a list of problem strings (decks, labs and the web app), empty when all is well. Writes nothing |
+| `check_project(project)` | `(problems, decks)`: a list of problem strings (decks, labs, the Academy and the web app), empty when all is well. Writes nothing |
+| `check_academy(project, decks, labs)` | `(problems, AcademyBuild(academy, pages))` for `academy/`: the loaded Academy and every generated page as `{site path: html}` |
+| `RUNNER_CSP` | The one Content Security Policy allowed to contain `'unsafe-inline'`, and only on `runner.html`, the sandboxed page that runs lesson examples |
 | `check_labs(project)` | `(problems, labs)` for `labs/` alone. A missing `labs/` folder means no labs |
-| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`, and fill `api.html` from `docs/PYTHON.md`. Returns `BuildReport(out, decks, questions, files, problems, labs)`. Raises `BuildError` with `details["problems"]` |
+| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`, the Academy pages and `academy/index.json`, fill `api.html` from `docs/PYTHON.md` and the track cards in `academy.html`. Returns `BuildReport(out, decks, questions, files, problems, labs, lessons)`. Raises `BuildError` with `details["problems"]` |
 | `render_api_page(template, markdown)` | Fill the `<!-- sparkquill:api-toc -->` and `<!-- sparkquill:api-body -->` blocks of `web/api.html` with a contents list (`##` and `###` headings) and the rendered Markdown. `check_project` reports an `api.html` without both blocks |
 
 ```python
@@ -542,7 +566,8 @@ The website's [Python API page](https://ethicsyber.github.io/sparkquill/api.html
 
 | Name | Meaning |
 |---|---|
-| `render_markdown(text, *, link_base=DOCS_BASE, skip_title=True)` | `Rendered(html, headings, title)`. With `skip_title` the first `#` heading becomes `title` and is left out of `html`. Raises `InvalidArgumentError` for anything but a `str` |
+| `render_markdown(text, *, link_base=DOCS_BASE, skip_title=True, extended=False, resolve_link=None)` | `Rendered(html, headings, title, problems, plain)`. With `skip_title` the first `#` heading becomes `title` and is left out of `html`. `extended=True` adds the Academy syntax: callouts (`> [!TIP]`), reveal blocks (`:::hint` … `:::`), nested and task lists, highlighted code blocks with a Copy button, and `js run` / `html run` blocks. `resolve_link` maps root links such as `/tracks/x/y` to an href, or returns `None` to report the link in `problems`. Raises `InvalidArgumentError` for anything but a `str` |
+| `CALLOUTS`, `REVEALS` | The callout kinds and reveal kinds `extended` mode accepts, with their titles |
 | `Heading(level, id, text)` | One heading. `id` follows GitHub's anchor rule, with `-1`, `-2` … for repeats |
 | `slugify(text)` | GitHub's anchor for a heading: lower case, punctuation dropped, spaces to hyphens |
 | `DOCS_BASE` | Where relative links point: the repository's `docs/` folder on GitHub |
@@ -554,6 +579,31 @@ doc = render_markdown("# Notes\n\n## `run(line)`: type a line\n\nSee [SCHEMA.md]
 print(doc.title, [h.id for h in doc.headings])   # Notes ['runline-type-a-line']
 print("&lt;b&gt;" in doc.html)                     # True
 print(slugify("Typed answers (`sparkquill.matching`)"))   # typed-answers-sparkquillmatching
+```
+
+### Academy (`sparkquill.academy`)
+
+The Academy is Markdown in `academy/`: `docs/`, `reference/` and `tracks/<track>/` (a `_track.md` plus `NN-<slug>.md` lessons). Each file starts with front matter. Only known keys are accepted, anything else in the folder is an error, and `decks:` / `labs:` must name decks and labs that exist. How to write lessons: `academy/docs/04-adding-content.md`.
+
+| Name | Meaning |
+|---|---|
+| `load_academy(folder, *, deck_ids=None, lab_ids=None)` | `AcademyReport(academy, errors)`. Collects every problem as `(path, LessonValidationError)`; `report.problems` gives them as text |
+| `Academy(tracks, docs, reference)` | `pages()` yields every page; `section(name)` gives one section's pages |
+| `Track` | `id`, `title`, `summary`, `school`, `project`, `order`, `decks`, `labs`, `intro` (Markdown), `lessons`, `written` |
+| `AcademyPage` | `section`, `slug`, `number`, `title`, `summary`, `group`, `outline`, `decks`, `labs`, `body`, plus `key` (`<section>/<slug>`, used for progress and notes) and `path` (where it is published) |
+| `parse_front_matter(text, *, source="page")` | `(meta, body)`. Raises `LessonValidationError` when the front matter is missing or broken |
+| `FRONT_MATTER_KEYS` | The keys allowed for a `track`, a `lesson` and a `page` (docs and reference) |
+| `render_site_pages(academy, template, *, deck_titles, lab_titles)` | `({site path: html}, problems)`: every lesson page and section index. `template` is `web/academy.html`, which supplies the header, footer and CSP |
+| `render_academy_home(academy)` | The track cards `build` puts into `academy.html` |
+| `build_academy_catalog(academy)` | The `sparkquill.academy/1` index (`academy/index.json`) the website reads for progress, notes and search |
+
+```python
+from sparkquill.academy import load_academy
+
+report = load_academy("academy")
+print(report.problems)                               # []
+sentinel = next(t for t in report.academy.tracks if t.id == "sentinel")
+print(sentinel.school, sentinel.lessons[0].key)      # C# and .NET sentinel/s00-the-business-case
 ```
 
 ### Terminal UI (`sparkquill.tui`)
@@ -636,6 +686,7 @@ Pure functions over a profile dict; the website's `gamify.js` scores exactly the
 | `new_profile()`, `normalise_profile(raw)` | An empty profile; a stored one cleaned (anything damaged falls back to empty) |
 | `record_lab(profile, lab, results, seconds, today)` | Add a lab run. Returns `(new_profile, award)` |
 | `record_quiz(profile, correct, total, today)` | Add a finished quiz. Returns `(new_profile, award)` |
+| `record_lesson(profile, key, today)` | Mark an Academy lesson done (`key` is `<section>/<slug>`). 10 XP the first time, a 0 XP replay after. Raises `InvalidArgumentError` for a bad key |
 | `lab_xp(lab, results, seconds=None, *, replay=False)`, `quiz_xp(correct, total)`, `beat_the_clock(lab, results, seconds)` | The scoring on its own |
 | `rank(xp)` | `{level, name, floor, next, progress}` |
 | `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
@@ -678,7 +729,8 @@ SparkQuillError                 SQ_UNKNOWN
 ├── RenderError                 SQ_RENDER_FAILED      (web app only in practice)
 ├── BuildError                  SQ_BUILD_FAILED       has .details["problems"]
 ├── LabValidationError          SQ_LAB_INVALID        has .issues
-└── LabStateError               SQ_LAB_STATE          (a lab used after its time ran out, or a bad save)
+├── LabStateError               SQ_LAB_STATE          (a lab used after its time ran out, or a bad save)
+└── LessonValidationError       SQ_LESSON_INVALID     has .issues (an Academy file breaks the lesson format)
 ```
 
 The code in brackets is the class default; a few functions raise the class with a more specific code, shown after it. Branch on `err.code`, not on the message text, which may be reworded.
@@ -740,6 +792,10 @@ except SparkQuillError as err:
 | `load_profile` | `StorageError` with `SQ_STORAGE_CORRUPT` (the file is not JSON). `sparkquill play` and `lab` only warn and skip the XP |
 | `save_profile` | `StorageError` |
 | `badge_info` | `InvalidArgumentError` (unknown badge) |
+| `record_lesson` | `InvalidArgumentError` (not a lesson key) |
+| `parse_front_matter` | `LessonValidationError` |
+| `load_academy` | Nothing: every problem is collected in the report |
+| `sparkquill academy` with an unknown track | `LessonValidationError` |
 
 `KeyError` from `Deck.question(id)` and `Question.choice(id)` is the one exception that isn't a `SparkQuillError`: those are plain lookups, like a dict.
 

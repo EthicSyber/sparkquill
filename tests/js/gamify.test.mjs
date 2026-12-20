@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { BADGES, badgeInfo, localDay, newProfile, normaliseProfile, rank, recordLab, recordQuiz } from '../../web/assets/js/core/gamify.js';
+import { BADGES, badgeInfo, localDay, newProfile, normaliseProfile, rank, recordLab, recordLesson, recordQuiz } from '../../web/assets/js/core/gamify.js';
 import { InvalidArgumentError } from '../../web/assets/js/core/errors.js';
 
 const fixture = JSON.parse(await readFile(new URL('../fixtures/gamify.json', import.meta.url), 'utf8'));
@@ -16,6 +16,9 @@ test('a run of labs and quizzes earns the same XP, badges and streaks as Python'
     if (kind === 'lab') {
       const [name, results, seconds, today] = args;
       [profile, award] = recordLab(profile, fixture.labs[name], results, seconds, today);
+    } else if (kind === 'lesson') {
+      const [key, today] = args;
+      [profile, award] = recordLesson(profile, key, today);
     } else {
       const [correct, total, today] = args;
       [profile, award] = recordQuiz(profile, correct, total, today);
@@ -38,6 +41,12 @@ test('recording never changes the profile passed in', () => {
   const copy = JSON.parse(JSON.stringify(before));
   recordQuiz(before, 5, 5, '2026-12-20');
   assert.deepEqual(before, copy);
+});
+
+test('lesson keys are checked', () => {
+  for (const bad of ['', 'nope', 'A/b', 'a/b/c', `a/${'x'.repeat(70)}`, 5]) {
+    assert.throws(() => recordLesson(newProfile(), bad, '2026-12-20'), InvalidArgumentError);
+  }
 });
 
 test('badges and the local day', () => {

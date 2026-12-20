@@ -14,10 +14,11 @@ Install it with `pip install sparkquill`, or from the repository with `pip insta
 | `sparkquill labs [--json]` | The terminal labs you can run: `./labs/` first, then the built-in labs. |
 | `sparkquill lab LAB [--no-timer] [--no-xp]` | Run a terminal lab: read the briefing, then type commands at a simulated bash, zsh, CMD or PowerShell prompt, or code at a Python, C# or Rust console. `hint`, `tasks` and `exit` are built in. XP is added to your profile at the end. |
 | `sparkquill profile [--json] [--reset]` | Your XP, rank, streak and badges (`~/.sparkquill/profile.json`, or `$SPARKQUILL_HOME`). |
+| `sparkquill academy [TRACK] [--json] [--root DIR]` | List the Academy's tracks with how many lessons are written, or one track's lessons in order. Read the lessons on the site (`sparkquill serve`, then `academy.html`). |
 | `sparkquill list [--json]` | The decks you can play: `./decks/` first, then the built-in decks. |
 | `sparkquill info DECK [--json]` | Counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |
-| `sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...]` | Convert a CCNA_STUDY or QuizModel file into `decks/<id>.json`, listing every repair. |
+| `sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...]` | Convert a CCNA_STUDY or QuizModel file into `decks/<id>.json`, listing every repair. Deprecated: removed in 2.0. |
 | `sparkquill import-csv FILE [same options]` | Turn a CSV into `decks/<id>.json`. |
 | `sparkquill export-csv DECK [-o FILE]` | Write a deck as CSV for editing in a spreadsheet. |
 | `sparkquill schema` | Print the deck JSON Schema. |

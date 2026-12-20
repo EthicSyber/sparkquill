@@ -4,7 +4,7 @@
 python -m pyflakes src tests scripts examples   # lint
 pytest                                          # Python: data layer, build, CLI, terminal quiz, parity
 npm test                                        # JavaScript: engine, schema, storage, site checks, parity
-sparkquill check                                # decks + web app
+sparkquill check                                # decks, labs, Academy + web app
 python scripts/make_fixtures.py --check         # shared fixtures are current
 ```
 
@@ -22,4 +22,4 @@ When you change a validation rule:
 
 ## By hand
 
-Before a release, open `sparkquill serve` and check: library search and tags, a full run with an exhibit question, pause and resume, results and "retry missed", builder save, export and import (and that importing an old-format file is refused), the 404 page, and a phone-width window.
+Before a release, open `sparkquill serve` and check: library search and tags, a full run with an exhibit question, pause and resume, results and "retry missed", builder save, export and import (and that importing an old-format file is refused), the 404 page, and a phone-width window. In the Academy: a lesson with `js run` and `html run` examples (Run, Edit, Reset, resize the preview), Mark as done and its XP, a note saved and edited, notes export and import (a damaged file is refused), and search on the Academy home.

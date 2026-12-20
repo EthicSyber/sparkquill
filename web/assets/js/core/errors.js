@@ -51,6 +51,7 @@ export const ErrorCode = Object.freeze({
   LAB_NOT_FOUND: 'SQ_LAB_NOT_FOUND',
   LAB_INVALID: 'SQ_LAB_INVALID',
   LAB_STATE: 'SQ_LAB_STATE',
+  LESSON_INVALID: 'SQ_LESSON_INVALID',
 });
 
 /** Base class for every SparkQuill error. */
@@ -209,6 +210,25 @@ export class LabValidationError extends SparkQuillError {
 export class LabStateError extends SparkQuillError {
   constructor(message, options = {}) {
     super(message, { code: ErrorCode.LAB_STATE, ...options });
+  }
+}
+
+/** Saved Academy progress or notes (or an imported notes file) are damaged. */
+export class LessonValidationError extends SparkQuillError {
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.LESSON_INVALID,
+      hint: 'Fix the listed problems and try again.',
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
+  }
+
+  get userMessage() {
+    const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
+    const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
+    return `${this.message} ${shown.join('; ')}${more}`.trim();
   }
 }
 

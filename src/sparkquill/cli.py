@@ -9,6 +9,7 @@
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
     sparkquill profile [--reset]          your XP, rank, streak and badges
+    sparkquill academy [TRACK]            list the Academy tracks, or one track's lessons
     sparkquill new ID --title T           start a new deck file from the template
     sparkquill convert FILE [options]     convert a CCNA_STUDY / QuizModel file
     sparkquill import-csv FILE [options]  CSV -> deck
@@ -213,7 +214,10 @@ def cmd_check(args: argparse.Namespace) -> int:
         for p in problems:
             c.line(f"    {p}", "muted")
         return 1
-    c.line(f"✓ {len(decks)} decks, {sum(len(d) for d in decks)} questions, {len(labs)} labs, web app OK", "lime")
+    from .academy import load_academy
+    lessons = sum(1 for _ in load_academy(project.academy).academy.pages())
+    c.line(f"✓ {len(decks)} decks, {sum(len(d) for d in decks)} questions, {len(labs)} labs, "
+           f"{lessons} Academy pages, web app OK", "lime")
     return 0
 
 
@@ -221,7 +225,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     from .build import Project, build
     report = build(Project.find(args.root), args.out)
     _console().line(f"✓ built {report.out}  ({report.decks} decks, {report.questions} questions, "
-                    f"{report.labs} labs, {report.files} files)", "lime")
+                    f"{report.labs} labs, {report.lessons} Academy pages, {report.files} files)", "lime")
     return 0
 
 
@@ -327,6 +331,59 @@ def cmd_lab(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_academy(args: argparse.Namespace) -> int:
+    from .academy import load_academy
+    from .build import Project
+    from .errors import LessonValidationError
+    project = Project.find(args.root)
+    report = load_academy(project.academy)
+    academy = report.academy
+    c = _console()
+    for problem in report.problems:
+        Console(sys.stderr).line(f"! {problem}", "amber")
+    if args.track:
+        track = next((t for t in academy.tracks if t.id == args.track), None)
+        if track is None:
+            known = ", ".join(t.id for t in academy.tracks) or "none"
+            raise LessonValidationError(f"No Academy track {args.track!r}.",
+                                        [{"path": "track", "message": f"known tracks: {known}"}],
+                                        hint="Run sparkquill academy to list the tracks.")
+        if args.json:
+            print(json.dumps({"id": track.id, "title": track.title, "lessons": [
+                {"key": p.key, "title": p.title, "group": p.group, "outline": p.outline, "url": p.path}
+                for p in track.lessons]}, indent=2))
+            return 0
+        c.line(f"{track.title}  ({track.id})", "bold", "cyan")
+        c.wrap(track.summary, "", "muted")
+        group = None
+        for p in track.lessons:
+            if p.group != group:
+                group = p.group
+                if group:
+                    c.line(group, "magenta")
+            c.line(f"  {p.title}" + (c.paint("  outline", "amber") if p.outline else ""))
+        c.line(f"{track.written} of {len(track.lessons)} lessons written · read them on the site: "
+               f"academy/{track.id}/index.html", "muted")
+        return 1 if report.errors else 0
+    if args.json:
+        print(json.dumps([{"id": t.id, "title": t.title, "school": t.school, "lessons": len(t.lessons),
+                           "written": t.written} for t in academy.tracks], indent=2))
+        return 1 if report.errors else 0
+    if not academy.tracks:
+        c.line("No Academy tracks found.", "amber")
+        return 1
+    width = max(len(t.id) for t in academy.tracks)
+    school = None
+    for t in academy.tracks:
+        if t.school != school:
+            school = t.school
+            c.line(school, "magenta")
+        c.line(f"  {c.paint(t.id.ljust(width), 'cyan')}  {t.written:>2}/{len(t.lessons):<2} written  {t.title}")
+    c.line(f"Docs: {len(academy.docs)} pages · C# reference: {len(academy.reference)} pages", "muted")
+    c.line(f"List one track with: sparkquill academy {academy.tracks[0].id}", "muted")
+    return 1 if report.errors else 0
+
+
 def cmd_profile(args: argparse.Namespace) -> int:
     from .gamify import load_profile, new_profile, profile_path, save_profile
     from .tui import show_profile
@@ -384,12 +441,17 @@ def cmd_new(args: argparse.Namespace) -> int:
 
 
 def cmd_convert(args: argparse.Namespace) -> int:
-    from .legacy import convert
+    import warnings
+
+    from .legacy import DEPRECATION, convert
+    Console(sys.stderr).line(f"! {DEPRECATION}", "amber")
     src = Path(args.file)
     raw = read_json(src, lenient=True)
     title = args.title or src.stem.replace("_", " ").replace("-", " ").title()
-    result = convert(raw, title=title, deck_id=args.id, description=args.description or "",
-                     tags=args.tag or [])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        result = convert(raw, title=title, deck_id=args.id, description=args.description or "",
+                         tags=args.tag or [])
     out = _out_path(args.output, Path("decks") / f"{result.deck.id}.json", args.force)
     save_deck(result.deck, out)
     c = _console()
@@ -487,6 +549,12 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--reset", action="store_true", help="start again from zero")
     s.set_defaults(fn=cmd_profile)
 
+    s = sub.add_parser("academy", help="list the Academy tracks, or one track's lessons")
+    s.add_argument("track", nargs="?", help="a track id, e.g. sentinel")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.add_argument("--root", default=".", help="the repository (default: here)")
+    s.set_defaults(fn=cmd_academy)
+
     s = sub.add_parser("list", help="list the decks you can play")
     s.add_argument("--json", action="store_true", help="machine-readable output")
     s.set_defaults(fn=cmd_list)
@@ -503,7 +571,7 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_new)
 
-    for name, fn, help_ in (("convert", cmd_convert, "convert a CCNA_STUDY or QuizModel file"),
+    for name, fn, help_ in (("convert", cmd_convert, "convert a CCNA_STUDY or QuizModel file (deprecated, removed in 2.0)"),
                             ("import-csv", cmd_import_csv, "turn a CSV into a deck")):
         s = sub.add_parser(name, help=help_)
         s.add_argument("file", help="the file to read")

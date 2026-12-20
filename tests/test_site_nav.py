@@ -1,16 +1,23 @@
-"""Every page shares one main menu: Home, Quizzes, Labs, Python API and GitHub."""
+"""Every page shares one main menu: Home, Quizzes, Labs, Academy, Python API and GitHub."""
 from __future__ import annotations
 
 import re
 
 import pytest
 
+from sparkquill.build import Project, build
+
 from .conftest import ROOT
 
 WEB = ROOT / "web"
 REPO = "https://github.com/EthicSyber/sparkquill"
 CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html",
-           "builder.html": "quizzes.html", "terminal.html": "terminal.html", "api.html": "api.html", "about.html": None}
+           "builder.html": "quizzes.html", "terminal.html": "terminal.html", "academy.html": "academy.html",
+           "api.html": "api.html", "about.html": None}
+#: Pages without the menu: the self-contained 404 page and the sandboxed code runner.
+NO_MENU = {"404.html", "runner.html"}
+MENU = [("Home", "./"), ("Quizzes", "quizzes.html"), ("Labs", "terminal.html"), ("Academy", "academy.html"),
+        ("Python API", "api.html")]
 
 
 def nav_links(html: str) -> list[tuple[str, str, bool]]:
@@ -21,15 +28,30 @@ def nav_links(html: str) -> list[tuple[str, str, bool]]:
 
 
 def test_every_page_is_covered():
-    assert {p.name for p in WEB.glob("*.html")} - {"404.html"} == set(CURRENT)
+    assert {p.name for p in WEB.glob("*.html")} - NO_MENU == set(CURRENT)
 
 
 @pytest.mark.parametrize("page", sorted(CURRENT))
 def test_page_has_the_shared_menu(page):
     html = (WEB / page).read_text(encoding="utf-8")
     links = nav_links(html)
-    assert [(href, label) for href, label, _ in links] == [
-        ("./", "Home"), ("quizzes.html", "Quizzes"), ("terminal.html", "Labs"), ("api.html", "Python API"), (REPO, "GitHub")]
+    assert [(href, label) for href, label, _ in links] == [(href, label) for label, href in MENU] + [(REPO, "GitHub")]
     assert [href for href, _, current in links if current] == ([CURRENT[page]] if CURRENT[page] else [])
     assert 'class="nav-toggle"' in html and 'aria-controls="site-nav"' in html and " hidden>" in html
     assert 'class="footer-nav"' in html and 'href="about.html"' in html
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    return build(Project(ROOT), tmp_path_factory.mktemp("nav") / "_site").out
+
+
+@pytest.mark.parametrize("page", ["academy/sentinel/s02-parsing-log-lines.html", "academy/sentinel/index.html",
+                                  "academy/docs/getting-started.html", "academy/reference/linq.html"])
+def test_academy_pages_have_the_menu_one_level_up(site, page):
+    html = (site / page).read_text(encoding="utf-8")
+    links = nav_links(html)
+    assert [(href, label) for href, label, _ in links] == \
+        [("../../" + href.removeprefix("./"), label) for label, href in MENU] + [(REPO, "GitHub")]
+    assert [href for href, _, current in links if current] == ["../../academy.html"]
+    assert 'href="#main"' in html and 'href="../../about.html"' in html

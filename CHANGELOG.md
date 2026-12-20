@@ -5,6 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-20
+
+The Academy: the CodingAcademy lesson tracks move into SparkQuill, so lessons, quizzes and labs live on one site.
+
+### Added
+
+- **Academy** (`academy.html`, new in the main menu): six lesson tracks in two schools. C# and .NET: The C# Guide, Pocket Quest, Sentinel (a security log analyzer) and ASP.NET Core. Web: JavaScript and HTML & CSS. Plus the 20-page C# reference and five Academy docs: 184 pages in all, with 35 lessons written and 124 outlines. Moved from the CodingAcademy Blazor app with their slugs unchanged.
+- Lesson pages are built as plain HTML: an "On this page" list, callouts (`> [!TIP]`, `[!PITFALL]`, `[!PYTHON]` and more), click-to-reveal hints and solutions, highlighted code with Copy buttons, and previous/next links. They work without JavaScript.
+- **Runnable examples**: `js run` and `html run` blocks get Run and Edit buttons, console output and a resizable live preview. Code runs in `runner.html`, a sandboxed frame with no network and no access to the site or your data.
+- **Practice in SparkQuill**: lessons and tracks list the quiz decks and Terminal Labs that test them (`decks:` and `labs:` in front matter). 54 lessons and every track are linked.
+- **Progress and notes**: Mark as done (10 XP the first time, plus the *Class is in* and *Bookworm* badges), notes on every page, progress bars on track cards and pages, search across every lesson, and notes export and import on the Academy home. All kept in the browser.
+- `sparkquill academy [TRACK]` lists the tracks, or one track's lessons.
+- `sparkquill.academy` (load, check and render the Academy), `sparkquill.highlight` (build-time syntax highlighting), `gamify.record_lesson()`, and `LessonValidationError` with the new code `SQ_LESSON_INVALID`, in Python and the web app.
+
+### Deprecated
+
+- `sparkquill convert` and `sparkquill.legacy` (converting old CCNA_STUDY and QuizModel files). All 308 old questions are already in `decks/`. They still work in 1.x, with a notice, and will be removed in 2.0.
+
+### Changed
+
+- Main menu: Home, Quizzes, Labs, **Academy**, Python API, GitHub. The home page has an Academy card and a lessons count, and About describes the Academy.
+- `sparkquill check` and `build` check every Academy file and every generated page: front matter keys, file names, deck and lab ids, links between lessons, and each page's CSP and links. `runner.html` is the one page allowed inline code, and only with the exact policy in `build.RUNNER_CSP`.
+- `mdhtml.render_markdown()` takes `extended=True` for the Academy syntax and `resolve_link` for links between lessons, and reports problems in `Rendered.problems`. The Python API page renders exactly as before.
+- The XP profile has a `lessons` list. Older profiles load unchanged.
+
 ## [1.5.1] - 2026-12-20
 
 ### Fixed
@@ -202,7 +227,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/EthicSyber/sparkquill/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/EthicSyber/sparkquill/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EthicSyber/sparkquill/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/EthicSyber/sparkquill/compare/v1.4.0...v1.4.1

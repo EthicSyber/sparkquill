@@ -24,7 +24,7 @@ export function profileCard(profile, { level = 2 } = {}) {
       h(`h${level}`, { class: 'profile__rank' }, `Level ${r.level}: ${r.name}`),
       h('p', { class: 'profile__xp' }, `${profile.xp} XP · ${toNext}`),
       meter(r, 'Progress to the next rank'),
-      h('p', { class: 'muted' }, `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · streak: ${profile.streak.days} day${profile.streak.days === 1 ? '' : 's'} (best ${profile.streak.best})`),
+      h('p', { class: 'muted' }, `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${profile.streak.days} day${profile.streak.days === 1 ? '' : 's'} (best ${profile.streak.best})`),
     ),
     h(
       'ul',

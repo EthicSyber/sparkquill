@@ -24,7 +24,9 @@ test('every page has a CSP, a lang, a title and a viewport', async () => {
     assert.match(html, /<html lang="en">/, page);
     assert.match(html, /<title>[^<]+<\/title>/, page);
     assert.match(html, /name="viewport"/, page);
-    assert.doesNotMatch(html, /unsafe-inline|unsafe-eval/, page);
+    // runner.html is the one exception: the sandboxed lesson-code runner (pinned by sparkquill.build.RUNNER_CSP).
+    if (page === 'runner.html') assert.match(html, /default-src 'none';.*connect-src 'none'/, page);
+    else assert.doesNotMatch(html, /unsafe-inline|unsafe-eval/, page);
     assert.doesNotMatch(html, /\sstyle="/, page);
   }
 });
@@ -64,4 +66,15 @@ test('site code throws SparkQuill errors, not bare Errors', async () => {
     const src = await readFile(file, 'utf8');
     assert.doesNotMatch(src, /throw new (Error|TypeError|RangeError)\(/, file);
   }
+});
+
+test('the code runner is a classic script that only talks to its parent and its own frame', async () => {
+  const src = await readFile(path.join(SITE, 'assets/js/runner/runner.js'), 'utf8');
+  assert.match(src, /e\.source === window\.parent && data\.sq === 'run'/);
+  assert.match(src, /e\.source === inner\.contentWindow/);
+  assert.match(src, /setAttribute\('sandbox', 'allow-scripts allow-modals allow-forms'\)/);
+  assert.doesNotMatch(src, /allow-same-origin|^import |^export /m);
+  const lesson = await readFile(path.join(SITE, 'assets/js/pages/lesson.js'), 'utf8');
+  assert.match(lesson, /sandbox: 'allow-scripts allow-modals allow-forms'/);
+  assert.match(lesson, /e\.source !== frame\.contentWindow/);
 });

@@ -234,3 +234,8 @@ def test_csv_typed_rows_infer_type_and_report_mistakes():
     with pytest.raises(DeckValidationError) as info:
         deck_from_csv_text("prompt,choice_a,choice_b,answer,shell\nX,a,b,A,$\n", title="T", deck_id="t")
     assert info.value.issues[0]["path"] == "row 2.shell"
+
+
+def test_convert_is_deprecated():
+    with pytest.warns(DeprecationWarning, match="removed in SparkQuill 2.0"):
+        convert(CCNA, title="CCNA test")

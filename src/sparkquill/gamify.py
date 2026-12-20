@@ -14,6 +14,7 @@ How XP is earned:
   time. Replaying a lab you have already cleared earns 25%.
 * **Quizzes:** 2 XP per correct answer, plus 10 for a perfect score on 5 or
   more questions.
+* **Academy lessons:** 10 XP the first time a lesson is marked done.
 
 Everything here is pure: functions take a profile and return a new one.
 """
@@ -23,6 +24,8 @@ import copy
 import re
 from datetime import date
 from typing import TYPE_CHECKING, Any
+
+from .errors import InvalidArgumentError
 
 if TYPE_CHECKING:  # pragma: no cover
     from pathlib import Path
@@ -49,6 +52,9 @@ REPLAY_PERCENT = 25
 QUIZ_XP_PER_CORRECT = 2
 PERFECT_QUIZ_XP = 10
 PERFECT_QUIZ_MIN = 5
+LESSON_XP = 10
+#: Academy lesson keys: ``<section>/<slug>``.
+LESSON_KEY = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$")
 
 #: Every badge, in display order: (id, name, how to earn it).
 BADGES: tuple[tuple[str, str, str], ...] = (
@@ -63,6 +69,8 @@ BADGES: tuple[tuple[str, str, str], ...] = (
     ("flawless", "Flawless", "Score 100% on a quiz of 10 or more questions"),
     ("on-a-roll", "On a roll", "Study 3 days in a row"),
     ("week-streak", "Week streak", "Study 7 days in a row"),
+    ("first-lesson", "Class is in", "Finish an Academy lesson"),
+    ("bookworm", "Bookworm", "Finish 10 Academy lessons"),
 )
 BADGE_IDS = tuple(b[0] for b in BADGES)
 
@@ -70,7 +78,7 @@ BADGE_IDS = tuple(b[0] for b in BADGES)
 def new_profile() -> dict[str, Any]:
     """An empty profile."""
     return {"version": PROFILE_VERSION, "xp": 0, "cleared": [], "shells": [], "platforms": [], "quizzes": 0,
-            "streak": {"days": 0, "best": 0, "last": None}, "badges": []}
+            "streak": {"days": 0, "best": 0, "last": None}, "badges": [], "lessons": []}
 
 
 def _strings(value: Any, allowed: tuple[str, ...] | None = None) -> list[str]:
@@ -116,6 +124,7 @@ def normalise_profile(raw: Any) -> dict[str, Any]:
     s = raw.get("streak") if isinstance(raw.get("streak"), dict) else {}
     p["streak"] = {"days": _count(s.get("days")), "best": _count(s.get("best")), "last": _day(s.get("last"))}
     p["badges"] = _strings(raw.get("badges"), BADGE_IDS)
+    p["lessons"] = [k for k in _strings(raw.get("lessons")) if LESSON_KEY.match(k)]
     return p
 
 
@@ -218,6 +227,10 @@ def _earned(p: dict[str, Any], event: dict[str, Any]) -> list[str]:
         have.append("on-a-roll")
     if p["streak"]["days"] >= 7:
         have.append("week-streak")
+    if p["lessons"]:
+        have.append("first-lesson")
+    if len(p["lessons"]) >= 10:
+        have.append("bookworm")
     return have
 
 
@@ -263,6 +276,24 @@ def record_quiz(profile: Any, correct: int, total: int, today: str) -> tuple[dic
     return _finish(before, p, award, event)
 
 
+def record_lesson(profile: Any, key: str, today: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Mark an Academy lesson done. Returns ``(new_profile, award)`` like :func:`record_lab`.
+
+    ``key`` is ``<section>/<slug>``. Only the first time earns XP; marking it again is a replay worth 0.
+    """
+    if not isinstance(key, str) or len(key) > 64 or not LESSON_KEY.match(key):
+        raise InvalidArgumentError(f"Not a lesson key: {key!r}.", hint="Lesson keys look like sentinel/s02-parsing-log-lines.")
+    before = normalise_profile(profile)
+    p = copy.deepcopy(before)
+    p["streak"] = _streak(p["streak"], _day(today) or date.today().isoformat())
+    replay = key in p["lessons"]
+    parts = [] if replay else [{"label": "Lesson done", "xp": LESSON_XP}]
+    if not replay:
+        p["lessons"].append(key)
+    award = {"xp": sum(x["xp"] for x in parts), "parts": parts, "replay": replay}
+    return _finish(before, p, award, {})
+
+
 # --------------------------------------------------------------------------- the profile file (terminal only)
 
 def profile_path() -> "Path":
@@ -306,11 +337,10 @@ def badge_info(badge_id: str) -> dict[str, str]:
     for bid, name, how in BADGES:
         if bid == badge_id:
             return {"id": bid, "name": name, "description": how}
-    from .errors import InvalidArgumentError
     raise InvalidArgumentError(f"Unknown badge {badge_id!r}.")
 
 
 __all__ = [
     "PROFILE_VERSION", "RANKS", "BADGES", "new_profile", "normalise_profile", "rank", "lab_xp", "quiz_xp",
-    "beat_the_clock", "record_lab", "record_quiz", "badge_info", "profile_path", "load_profile", "save_profile",
+    "beat_the_clock", "record_lab", "record_quiz", "record_lesson", "badge_info", "profile_path", "load_profile", "save_profile",
 ]

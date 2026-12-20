@@ -54,6 +54,8 @@ class ErrorCode(str, enum.Enum):
     LAB_INVALID = "SQ_LAB_INVALID"
     LAB_STATE = "SQ_LAB_STATE"
 
+    LESSON_INVALID = "SQ_LESSON_INVALID"
+
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
 
@@ -203,6 +205,24 @@ class LabStateError(SparkQuillError):
     default_code = ErrorCode.LAB_STATE
 
 
+class LessonValidationError(SparkQuillError):
+    """An Academy lesson, track or page breaks the lesson format. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.LESSON_INVALID
+    default_hint = "Fix the listed problems and build again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -237,5 +257,5 @@ __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
-    "wrap_error", "ensure", "attempt",
+    "LessonValidationError", "wrap_error", "ensure", "attempt",
 ]

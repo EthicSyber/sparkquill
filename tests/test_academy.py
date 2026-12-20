@@ -1,0 +1,277 @@
+"""The Academy: lesson files, the extended Markdown, highlighting and the generated pages."""
+from __future__ import annotations
+
+import html as htmllib
+import json
+import re
+import shutil
+
+import pytest
+
+from sparkquill.academy import (FRONT_MATTER_KEYS, build_academy_catalog, link_resolver, load_academy,
+                                parse_front_matter, render_site_pages)
+from sparkquill.build import RUNNER_CSP, Project, build, check_project
+from sparkquill.errors import ErrorCode, LessonValidationError
+from sparkquill.highlight import highlight, language_label
+from sparkquill.mdhtml import render_markdown
+
+from .conftest import ROOT
+
+ACADEMY = ROOT / "academy"
+DECKS = [p.stem for p in (ROOT / "decks").glob("*.json")]
+LABS = [p.stem for p in (ROOT / "labs").glob("*.json")]
+
+
+def lesson(title="T", extra="", body="## Why\n\nBecause.\n"):
+    return f"---\ntitle: {title}\n{extra}---\n{body}"
+
+
+@pytest.fixture
+def academy_dir(tmp_path):
+    root = tmp_path / "academy"
+    (root / "docs").mkdir(parents=True)
+    (root / "docs" / "01-start.md").write_text(lesson("Start"), encoding="utf-8")
+    track = root / "tracks" / "demo"
+    track.mkdir(parents=True)
+    (track / "_track.md").write_text("---\ntitle: Demo\nsummary: A demo.\nschool: Tests\norder: 2\n---\nIntro.\n",
+                                     encoding="utf-8")
+    (track / "01-one.md").write_text(lesson("One", "group: Part 1\ndecks: [csharp]\n"), encoding="utf-8")
+    (track / "02-two.md").write_text(lesson("Two", "status: outline\n"), encoding="utf-8")
+    return root
+
+
+# ---------------------------------------------------------------- the real content
+
+def test_the_real_academy_loads_cleanly():
+    report = load_academy(ACADEMY, deck_ids=DECKS, lab_ids=LABS)
+    assert report.problems == []
+    academy = report.academy
+    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css"]
+    assert len(academy.docs) == 5 and len(academy.reference) == 20
+    assert sum(len(t.lessons) for t in academy.tracks) >= 150
+    assert sum(t.written for t in academy.tracks) >= 35
+    keys = [p.key for p in academy.pages()]
+    assert len(keys) == len(set(keys))
+    assert all(len(k) <= 64 for k in keys)  # profiles keep keys up to 64 characters
+
+
+def test_every_real_page_renders_without_problems():
+    report = load_academy(ACADEMY, deck_ids=DECKS, lab_ids=LABS)
+    template = (ROOT / "web" / "academy.html").read_text(encoding="utf-8")
+    pages, problems = render_site_pages(report.academy, template, deck_titles={d: d for d in DECKS},
+                                        lab_titles={lab: lab for lab in LABS})
+    assert problems == []
+    assert "academy/sentinel/s02-parsing-log-lines.html" in pages and "academy/sentinel/index.html" in pages
+    for path, text in pages.items():
+        assert "<script>" not in text, path  # only the page module, never inline code
+        assert text.count("<script ") == 1, path
+
+
+def test_lessons_link_to_real_decks_and_labs():
+    academy = load_academy(ACADEMY).academy
+    linked = [p for p in academy.pages() if p.decks or p.labs]
+    assert len(linked) >= 40
+    assert all(t.decks for t in academy.tracks)
+
+
+def test_highlighting_keeps_every_character():
+    blocks = 0
+    for f in ACADEMY.rglob("*.md"):
+        for m in re.finditer(r"^```(\w*)[^\n]*\n(.*?)^```", f.read_text(encoding="utf-8"), re.S | re.M):
+            code = m.group(2)[:-1]
+            out = highlight(code, m.group(1))
+            assert htmllib.unescape(re.sub(r"</?span[^>]*>", "", out)) == code, f
+            assert re.sub(r'<span class="tok-[a-z]+">|</span>', "", out).count("<") == 0, f
+            blocks += 1
+    assert blocks > 300
+
+
+def test_highlight_spans_and_labels():
+    out = highlight('var s = "hi"; // note\nint n = 42;', "csharp")
+    assert '<span class="tok-keyword">var</span>' in out and '<span class="tok-string">"hi"</span>' in out
+    assert '<span class="tok-comment">// note</span>' in out and '<span class="tok-number">42</span>' in out
+    assert '<span class="tok-keyword">&lt;p</span>' in highlight('<p class="x">a</p>', "html")
+    assert highlight("<b>", "nope") == "&lt;b&gt;"
+    assert language_label("csharp") == "C#" and language_label("js") == "JavaScript"
+
+
+# ---------------------------------------------------------------- front matter and folder rules
+
+def test_front_matter_parsing():
+    meta, body = parse_front_matter('---\ntitle: "A: B"\nsummary: [Authorize], roles.\ndecks: [a, b]\n---\nBody\n')
+    assert meta == {"title": "A: B", "summary": "[Authorize], roles.", "decks": ["a", "b"]} and body == "Body\n"
+    for bad in ("no front matter", "---\ntitle: x\n", "---\ntitle: x\ntitle: y\n---\n", "---\nnot a pair\n---\n",
+                '---\ntitle: "open\n---\n'):
+        with pytest.raises(LessonValidationError) as err:
+            parse_front_matter(bad)
+        assert err.value.code == ErrorCode.LESSON_INVALID and err.value.issues
+
+
+def test_a_good_folder_loads(academy_dir):
+    report = load_academy(academy_dir, deck_ids=["csharp"], lab_ids=[])
+    assert report.problems == []
+    track = report.academy.tracks[0]
+    assert (track.id, track.order, track.written, len(track.lessons)) == ("demo", 2, 1, 2)
+    assert [p.key for p in report.academy.pages()] == ["docs/start", "demo/one", "demo/two"]
+    assert track.lessons[0].path == "academy/demo/one.html" and track.lessons[1].outline
+
+
+@pytest.mark.parametrize("change, expected", [
+    (lambda r: (r / "stray.txt").write_text("x"), "stray.txt does not belong"),
+    (lambda r: (r / "docs" / "notes.md").write_text(lesson()), "docs/notes.md is not a lesson file"),
+    (lambda r: (r / "docs" / "02-start.md").write_text(lesson()), "reuses a slug"),
+    (lambda r: (r / "tracks" / "empty").mkdir(), "has no _track.md"),
+    (lambda r: (r / "tracks" / "docs").mkdir(), "is not a track folder"),
+    (lambda r: (r / "tracks" / "demo" / "03-x.md").write_text(lesson(extra="colour: red\n")), "colour: is not allowed"),
+    (lambda r: (r / "tracks" / "demo" / "03-x.md").write_text(lesson(extra="status: draft\n")), "status: must be one of"),
+    (lambda r: (r / "tracks" / "demo" / "03-x.md").write_text(lesson(extra="labs: [no-such-lab]\n")), "no lab with id"),
+    (lambda r: (r / "tracks" / "demo" / "03-x.md").write_text("---\nsummary: s\n---\n"), "title: is required"),
+    (lambda r: (r / "tracks" / "demo" / "_track.md").write_text("---\ntitle: x\n---\n"), "school: is required"),
+])
+def test_folder_rules_are_strict(academy_dir, change, expected):
+    change(academy_dir)
+    problems = load_academy(academy_dir, deck_ids=["csharp"], lab_ids=[]).problems
+    assert any(expected in p for p in problems), problems
+
+
+def test_allowed_keys_are_documented():
+    doc = (ACADEMY / "docs" / "04-adding-content.md").read_text(encoding="utf-8")
+    for keys in FRONT_MATTER_KEYS.values():
+        for key in keys:
+            assert f"`{key}`" in doc, key
+
+
+# ---------------------------------------------------------------- extended Markdown
+
+def test_callouts_reveals_lists_and_code():
+    md = """> [!TIP]
+> Use **this**.
+
+:::solution Project solution
+```csharp
+var x = 1;
+```
+:::
+
+- one
+  - nested
+- [x] done
+
+```js run
+console.log(1)
+```
+"""
+    doc = render_markdown(md, extended=True, skip_title=False)
+    assert doc.problems == []
+    assert '<aside class="callout callout--tip"><p class="callout__title">Tip</p><p>Use <strong>this</strong>.</p></aside>' in doc.html
+    assert '<details class="reveal reveal--solution"><summary>Project solution</summary>' in doc.html
+    assert '<span class="code__lang">C#</span>' in doc.html and 'data-copy' in doc.html
+    assert "<ul><li>one<ul><li>nested</li></ul></li><li>" in doc.html and "task--done" in doc.html
+    assert 'data-run="js"' in doc.html and "data-run-btn hidden" in doc.html
+    assert "console.log(1)" in doc.plain
+
+
+def test_extended_markdown_reports_mistakes():
+    doc = render_markdown("> [!SHOUT]\n> x\n\n:::spoiler\nx\n:::\n\n```python run\nx\n```\n\n:::hint\nnever closed\n",
+                          extended=True, skip_title=False)
+    joined = " | ".join(doc.problems)
+    assert "[!SHOUT] is not a callout kind" in joined and ":::spoiler is not a reveal kind" in joined
+    assert "only js and html blocks can run" in joined and ":::hint block is never closed" in joined
+
+
+def test_lesson_html_is_escaped():
+    doc = render_markdown('<script>alert(1)</script> [x](javascript:alert(1))\n\n```html run\n<img src=x onerror=alert(1)>\n```\n',
+                          extended=True, skip_title=False)
+    assert "<script" not in doc.html and "<img" not in doc.html and "javascript:" not in doc.html
+    assert any(p.startswith("link to javascript:") and p.endswith("is not allowed") for p in doc.problems)
+
+
+def test_root_links_resolve_or_are_reported():
+    academy = load_academy(ACADEMY).academy
+    resolve = link_resolver(academy, ["csharp"], ["bash-basics"])
+    assert resolve("/tracks/html-css/h13-grid") == "../html-css/h13-grid.html"
+    assert resolve("/tracks/sentinel") == "../sentinel/index.html"
+    assert resolve("/docs/lab-setup#2-git") == "../docs/lab-setup.html#2-git"
+    assert resolve("/reference") == "../reference/index.html"
+    assert resolve("/academy#notes") == "../../academy.html#notes"
+    assert resolve("/decks/csharp") == "../../play.html?deck=csharp"
+    assert resolve("/labs/bash-basics") == "../../terminal.html?lab=bash-basics"
+    for bad in ("/tracks/nope", "/tracks/sentinel/nope", "/notes", "/decks/nope", "/docs/a/b"):
+        assert resolve(bad) is None, bad
+    doc = render_markdown("[gone](/tracks/nope/x)", extended=True, skip_title=False, resolve_link=resolve)
+    assert doc.problems == ["link to /tracks/nope/x does not match any page"] and "<a" not in doc.html
+
+
+def test_docs_mode_is_unchanged_by_extended_features():
+    doc = render_markdown("> [!TIP]\n> x\n\n:::hint\ny\n:::\n")
+    assert "callout" not in doc.html and "<details" not in doc.html and doc.problems == []
+
+
+# ---------------------------------------------------------------- the build
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    return build(Project(ROOT), tmp_path_factory.mktemp("academy") / "_site")
+
+
+def test_build_writes_the_academy(site):
+    out = site.out
+    assert site.lessons >= 180
+    lesson_page = (out / "academy" / "sentinel" / "s02-parsing-log-lines.html").read_text(encoding="utf-8")
+    assert '<h1 class="page-title">S2: Parsing log lines safely</h1>' in lesson_page
+    assert 'data-key="sentinel/s02-parsing-log-lines"' in lesson_page and "Practice in SparkQuill" in lesson_page
+    assert 'href="../../terminal.html?lab=linux-pipes-and-text"' in lesson_page
+    assert 'src="../../assets/js/pages/lesson.js"' in lesson_page
+    home = (out / "academy.html").read_text(encoding="utf-8")
+    assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
+    index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS"]
+    assert index == build_academy_catalog(load_academy(ACADEMY).academy)
+    info = json.loads((out / "build-info.json").read_text(encoding="utf-8"))
+    assert info["lessons"] == site.lessons and "academy/javascript/j03-conversion-and-coercion.html" in info["files"]
+
+
+@pytest.fixture
+def academy_project(project):
+    shutil.copytree(ACADEMY, project / "academy")
+    shutil.copytree(ROOT / "decks", project / "decks", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "labs", project / "labs")
+    return project
+
+
+def test_check_reports_a_broken_lesson_link(academy_project):
+    f = academy_project / "academy" / "tracks" / "sentinel" / "02-s02-parsing-log-lines.md"
+    f.write_text(f.read_text(encoding="utf-8") + "\nSee [this](/tracks/sentinel/s99-nope).\n", encoding="utf-8")
+    problems, _ = check_project(Project(academy_project))
+    assert problems == ["academy/tracks/sentinel/02-s02-parsing-log-lines.md: link to /tracks/sentinel/s99-nope "
+                        "does not match any page"]
+
+
+def test_runner_is_the_only_page_allowed_inline_code(academy_project):
+    web = academy_project / "web"
+    runner = (web / "runner.html").read_text(encoding="utf-8")
+    assert f'content="{RUNNER_CSP}"' in runner
+    (web / "runner.html").write_text(runner.replace("connect-src 'none'", "connect-src *"), encoding="utf-8")
+    other = (web / "about.html").read_text(encoding="utf-8")
+    (web / "about.html").write_text(other.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'"), encoding="utf-8")
+    problems, _ = check_project(Project(academy_project))
+    assert "web/runner.html: the runner page must use exactly RUNNER_CSP (see sparkquill.build)" in problems
+    assert "web/about.html: CSP must not allow unsafe-inline or unsafe-eval" in problems
+
+
+def test_academy_page_needs_its_slot(academy_project):
+    page = academy_project / "web" / "academy.html"
+    page.write_text(page.read_text(encoding="utf-8").replace("<!-- sparkquill:academy-tracks -->", ""), encoding="utf-8")
+    problems, _ = check_project(Project(academy_project))
+    assert any("web/academy.html: needs one <!-- sparkquill:academy-tracks -->" in p for p in problems)
+
+
+def test_cli_lists_tracks(capsys):
+    from sparkquill.cli import run
+    assert run(["academy", "--root", str(ROOT), "--json"]) == 0
+    tracks = json.loads(capsys.readouterr().out)
+    assert tracks[2]["id"] == "sentinel" and tracks[2]["school"] == "C# and .NET"
+    assert run(["academy", "sentinel", "--root", str(ROOT), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["lessons"][0]["key"] == "sentinel/s00-the-business-case"
+    assert run(["academy", "nope", "--root", str(ROOT)]) == 1
+    assert "SQ_LESSON_INVALID" in capsys.readouterr().err

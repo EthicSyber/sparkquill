@@ -1,4 +1,4 @@
-"""Turn the Markdown in ``docs/`` into safe HTML for the website.
+"""Turn the Markdown in ``docs/`` and ``academy/`` into safe HTML for the website.
 
 Only the Markdown the docs use is supported: ATX headings, paragraphs, fenced
 code blocks, pipe tables, ``-``/``*`` and numbered lists, block quotes, ``---``
@@ -6,6 +6,12 @@ rules, and inline code, bold, italics and links. Every piece of text is
 HTML-escaped, raw HTML in the source is shown as text, and only ``https:``,
 ``http:``, ``mailto:`` and ``#anchor`` links are kept. Relative links such as
 ``SCHEMA.md#terminal-labs`` are pointed at the file on GitHub (``link_base``).
+
+With ``extended=True`` (Academy lessons) it also renders callouts
+(``> [!TIP]``), reveal blocks (``:::hint`` … ``:::``), nested and task lists,
+highlighted code blocks with a label and Copy button, and runnable
+``js run`` / ``html run`` blocks. Root links such as ``/tracks/x/y`` go through
+``resolve_link``; links it can't resolve are reported in ``Rendered.problems``.
 
 Heading ids follow GitHub's rule (``### `Deck`, `Question` `` becomes
 ``deck-question``), so anchors written for GitHub work on the site too.
@@ -15,10 +21,12 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import dataclass, field
+from typing import Callable
 
 from .errors import InvalidArgumentError
+from .highlight import highlight, language_label
 
-__all__ = ["Heading", "Rendered", "render_markdown", "slugify"]
+__all__ = ["CALLOUTS", "Heading", "REVEALS", "Rendered", "render_markdown", "slugify"]
 
 DOCS_BASE = "https://github.com/EthicSyber/sparkquill/blob/main/docs/"
 
@@ -32,6 +40,19 @@ _INLINE = re.compile(r"(`+)(.+?)\1|\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\
 _SAFE_SCHEME = re.compile(r"^(?:https?:|mailto:)", re.IGNORECASE)
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 _SLUG_DROP = re.compile(r"[^\w\- ]", re.UNICODE)
+_LIST_ITEM = re.compile(r"^([ \t]*)([-*+]|[0-9]{1,9}[.)])[ \t]+(.*)$")
+_CALLOUT = re.compile(r"^\[!([A-Za-z]+)\][ \t]*(.*)$")
+_REVEAL = re.compile(r"^:::([a-z]+)(?:[ \t]+(.*?))?[ \t]*$")
+
+#: Callout kinds (``> [!KIND]``) and their titles.
+CALLOUTS = {
+    "tip": "Tip", "note": "Note", "pitfall": "Pitfall", "warning": "Pitfall", "python": "Coming from Python",
+    "interview": "Interview", "rust": "Rust side note", "challenge": "Challenge", "check": "Self-check",
+    "project": "Project", "hint": "Helpful hint",
+}
+#: Reveal kinds (``:::kind Optional title``) and their default titles.
+REVEALS = {"hint": "Hint", "solution": "Show solution", "answer": "Show answer", "details": "Details"}
+RUN_LANGS = {"js": "js", "javascript": "js", "html": "html"}
 
 
 @dataclass(frozen=True)
@@ -50,6 +71,8 @@ class Rendered:
     html: str
     headings: list[Heading] = field(default_factory=list)
     title: str = ""
+    problems: list[str] = field(default_factory=list)
+    plain: str = ""
 
 
 def slugify(text: str) -> str:
@@ -63,17 +86,35 @@ def _plain(text: str) -> str:
     return re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text).replace("`", "").replace("**", "")
 
 
-def _href(target: str, link_base: str) -> str | None:
+@dataclass
+class _Ctx:
+    link_base: str
+    extended: bool
+    resolve_link: Callable[[str], str | None] | None
+    problems: list[str]
+    seen: dict[str, int]
+    headings: list[Heading]
+    plain: list[str]
+
+
+def _href(target: str, ctx: _Ctx) -> str | None:
     if target.startswith("#"):
         return target
     if _SAFE_SCHEME.match(target):
         return target
+    if ctx.resolve_link is not None and target.startswith("/") and not target.startswith("//"):
+        resolved = ctx.resolve_link(target)
+        if resolved is None:
+            ctx.problems.append(f"link to {target} does not match any page")
+        return resolved
     if _SCHEME.match(target) or target.startswith(("/", "\\")) or ".." in target:
+        if ctx.extended:
+            ctx.problems.append(f"link to {target} is not allowed")
         return None
-    return link_base + target
+    return ctx.link_base + target
 
 
-def _inline(text: str, link_base: str) -> str:
+def _inline(text: str, ctx: _Ctx) -> str:
     out: list[str] = []
     pos = 0
     for m in _INLINE.finditer(text):
@@ -81,12 +122,12 @@ def _inline(text: str, link_base: str) -> str:
         if m.group(1):
             out.append(f"<code>{html.escape(m.group(2).strip() or m.group(2), quote=False)}</code>")
         elif m.group(3) is not None:
-            out.append(f"<strong>{_inline(m.group(3), link_base)}</strong>")
+            out.append(f"<strong>{_inline(m.group(3), ctx)}</strong>")
         elif m.group(4) is not None:
-            out.append(f"<em>{_inline(m.group(4), link_base)}</em>")
+            out.append(f"<em>{_inline(m.group(4), ctx)}</em>")
         else:
-            href = _href(m.group(6), link_base)
-            label = _inline(m.group(5), link_base)
+            href = _href(m.group(6), ctx)
+            label = _inline(m.group(5), ctx)
             if href is None:
                 out.append(label)
             else:
@@ -123,52 +164,144 @@ def _cells(row: str) -> list[str]:
     return cells
 
 
-def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool = True) -> Rendered:
-    """Render ``text`` to HTML. With ``skip_title`` the first ``#`` heading becomes ``Rendered.title`` instead."""
-    if not isinstance(text, str):
-        raise InvalidArgumentError("render_markdown needs Markdown text (a str).")
-    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+def _code_block(info: str, body: str, ctx: _Ctx) -> str:
+    parts = info.split()
+    lang = parts[0].lower() if parts else ""
+    if not ctx.extended:
+        cls = f' class="lang-{html.escape(lang, quote=True)}"' if lang else ""
+        return f"<pre><code{cls}>{html.escape(body, quote=False)}</code></pre>"
+    ctx.plain.append(body)
+    run = RUN_LANGS.get(lang) if "run" in parts[1:] else None
+    if "run" in parts[1:] and run is None:
+        ctx.problems.append(f"```{info}: only js and html blocks can run")
+    label = html.escape(language_label(lang), quote=False)
+    code = highlight(body, lang)
+    lang_cls = f' class="lang-{html.escape(lang, quote=True)}"' if lang else ""
+    copy = '<button type="button" class="code__btn" data-copy>Copy</button>'
+    if run is None:
+        return (f'<div class="code"><div class="code__bar"><span class="code__lang">{label}</span>'
+                f'<span class="code__actions">{copy}</span></div>'
+                f'<pre tabindex="0"><code{lang_cls}>{code}</code></pre></div>')
+    return (f'<div class="code code--run" data-run="{run}"><div class="code__bar">'
+            f'<span class="code__lang">{label} · runnable</span><span class="code__actions">'
+            '<button type="button" class="code__btn code__btn--run" data-run-btn hidden>&#x25B6; Run</button>'
+            '<button type="button" class="code__btn" data-edit hidden>Edit</button>'
+            f'{copy}</span></div><pre tabindex="0"><code{lang_cls}>{code}</code></pre>'
+            '<div class="run-output" hidden></div></div>')
+
+
+def _list(lines: list[str], i: int, ctx: _Ctx) -> tuple[str, int]:
+    """Render a (possibly nested) list starting at ``lines[i]``."""
+    items: list[tuple[int, bool, str]] = []
+    while i < len(lines):
+        m = _LIST_ITEM.match(lines[i])
+        if m:
+            indent = len(m.group(1).expandtabs(4))
+            items.append((indent, m.group(2)[0].isdigit(), m.group(3)))
+        elif lines[i].strip() and lines[i][:1] in (" ", "\t") and items:
+            last = items[-1]
+            items[-1] = (last[0], last[1], last[2] + " " + lines[i].strip())
+        else:
+            break
+        i += 1
+    pos = 0
+
+    def item_html(text: str) -> str:
+        box = ""
+        if text.startswith("[ ] "):
+            box, text = '<span class="task" aria-label="to do">&#x2610;</span> ', text[4:]
+        elif text[:4].lower() == "[x] ":
+            box, text = '<span class="task task--done" aria-label="done">&#x2611;</span> ', text[4:]
+        ctx.plain.append(text)
+        return box + _inline(text, ctx)
+
+    def build(indent: int) -> str:
+        nonlocal pos
+        tag = "ol" if items[pos][1] else "ul"
+        out = [f"<{tag}>"]
+        while pos < len(items) and items[pos][0] >= indent:
+            depth, _, text = items[pos]
+            if depth > indent:
+                out.append(build(depth))
+                continue
+            out.append("<li>" + item_html(text))
+            pos += 1
+            if pos < len(items) and items[pos][0] > indent:
+                out.append(build(items[pos][0]))
+            out.append("</li>")
+        out.append(f"</{tag}>")
+        return "".join(out)
+
+    return build(items[0][0]), i
+
+
+def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
     out: list[str] = []
-    headings: list[Heading] = []
-    seen: dict[str, int] = {}
-    title = ""
     para: list[str] = []
     i = 0
 
     def flush() -> None:
         if para:
-            out.append(f"<p>{_inline(' '.join(s.strip() for s in para), link_base)}</p>")
+            text = " ".join(s.strip() for s in para)
+            ctx.plain.append(text)
+            out.append(f"<p>{_inline(text, ctx)}</p>")
             para.clear()
 
     while i < len(lines):
         line = lines[i]
-        fence = _FENCE.match(line)
+        fence = _FENCE.match(line) or (ctx.extended and re.match(r"^(```+|~~~+)[ \t]*([A-Za-z0-9_+#-]*(?:[ \t]+[a-z]+)*)[ \t]*$", line))
         if fence:
             flush()
-            marker, lang = fence.group(1), fence.group(2)
+            marker, info = fence.group(1), fence.group(2)
             body: list[str] = []
             i += 1
             while i < len(lines) and not lines[i].startswith(marker):
                 body.append(lines[i])
                 i += 1
+            if i >= len(lines) and ctx.extended:
+                ctx.problems.append(f"code block {marker}{info} is never closed")
             i += 1
-            cls = f' class="lang-{html.escape(lang.lower(), quote=True)}"' if lang else ""
-            out.append(f"<pre><code{cls}>{html.escape(chr(10).join(body), quote=False)}</code></pre>")
+            out.append(_code_block(info, "\n".join(body), ctx))
+            continue
+        reveal = _REVEAL.match(line.strip()) if ctx.extended else None
+        if reveal:
+            flush()
+            kind, custom = reveal.group(1), reveal.group(2)
+            inner: list[str] = []
+            in_fence = False
+            i += 1
+            while i < len(lines):
+                t = lines[i].strip()
+                if t.startswith(("```", "~~~")):
+                    in_fence = not in_fence
+                if not in_fence and t == ":::":
+                    break
+                inner.append(lines[i])
+                i += 1
+            if i >= len(lines):
+                ctx.problems.append(f":::{kind} block is never closed")
+            i += 1
+            if kind not in REVEALS:
+                ctx.problems.append(f":::{kind} is not a reveal kind ({', '.join(sorted(REVEALS))})")
+            summary = _inline(custom, ctx) if custom else html.escape(REVEALS.get(kind, kind), quote=False)
+            out.append(f'<details class="reveal reveal--{html.escape(kind, quote=True)}"><summary>{summary}</summary>'
+                       f'<div class="reveal__body">{_blocks(inner, ctx, None)}</div></details>')
             continue
         heading = _HEADING.match(line)
         if heading:
             flush()
             level, raw = len(heading.group(1)), heading.group(2)
-            if level == 1 and skip_title and not title and not headings:
-                title = _plain(raw)
+            if level == 1 and title_slot is not None and not title_slot and not ctx.headings:
+                title_slot.append(_plain(raw))
                 i += 1
                 continue
             base = slugify(raw) or "section"
-            n = seen.get(base, 0)
-            seen[base] = n + 1
+            n = ctx.seen.get(base, 0)
+            ctx.seen[base] = n + 1
             anchor = base if n == 0 else f"{base}-{n}"
-            headings.append(Heading(level, anchor, _plain(raw)))
-            out.append(f'<h{level} id="{html.escape(anchor, quote=True)}">{_inline(raw, link_base)}</h{level}>')
+            ctx.headings.append(Heading(level, anchor, _plain(raw)))
+            ctx.plain.append(_plain(raw))
+            out.append(f'<h{level} id="{html.escape(anchor, quote=True)}">{_inline(raw, ctx)}</h{level}>')
             i += 1
             continue
         if not line.strip():
@@ -188,11 +321,13 @@ def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool =
                 rows.append(_cells(lines[i]))
                 i += 1
             parts = ["<div class=\"table-wrap\"><table><thead><tr>"]
-            parts += [f"<th>{_inline(c, link_base)}</th>" for c in head]
+            parts += [f"<th>{_inline(c, ctx)}</th>" for c in head]
             parts.append("</tr></thead><tbody>")
             for row in rows:
                 row = (row + [""] * len(head))[: len(head)]
-                parts.append("<tr>" + "".join(f"<td>{_inline(c, link_base)}</td>" for c in row) + "</tr>")
+                if ctx.extended:
+                    ctx.plain.append(" ".join(row))
+                parts.append("<tr>" + "".join(f"<td>{_inline(c, ctx)}</td>" for c in row) + "</tr>")
             parts.append("</tbody></table></div>")
             out.append("".join(parts))
             continue
@@ -200,13 +335,27 @@ def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool =
             flush()
             quote: list[str] = []
             while i < len(lines) and lines[i].startswith(">"):
-                quote.append(lines[i][1:].lstrip())
+                q = lines[i][1:]
+                quote.append(q[1:] if ctx.extended and q.startswith(" ") else (q if ctx.extended else q.lstrip()))
                 i += 1
-            inner = render_markdown("\n".join(quote), link_base=link_base, skip_title=False)
-            out.append(f"<blockquote>{inner.html}</blockquote>")
+            callout = _CALLOUT.match(quote[0].strip()) if ctx.extended and quote else None
+            if callout:
+                kind = callout.group(1).lower()
+                if kind not in CALLOUTS:
+                    ctx.problems.append(f"[!{callout.group(1)}] is not a callout kind ({', '.join(sorted(CALLOUTS))})")
+                rest = [callout.group(2)] + quote[1:]
+                label = html.escape(CALLOUTS.get(kind, callout.group(1)), quote=False)
+                out.append(f'<aside class="callout callout--{html.escape(kind, quote=True)}">'
+                           f'<p class="callout__title">{label}</p>{_blocks(rest, ctx, None)}</aside>')
+            else:
+                out.append(f"<blockquote>{_blocks(quote, ctx, None)}</blockquote>")
             continue
         item = _BULLET.match(line) or _NUMBER.match(line)
         if item and not para:
+            if ctx.extended:
+                rendered, i = _list(lines, i, ctx)
+                out.append(rendered)
+                continue
             tag = "ul" if _BULLET.match(line) else "ol"
             items: list[str] = []
             while i < len(lines):
@@ -218,9 +367,25 @@ def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool =
                 else:
                     break
                 i += 1
-            out.append(f"<{tag}>" + "".join(f"<li>{_inline(t, link_base)}</li>" for t in items) + f"</{tag}>")
+            out.append(f"<{tag}>" + "".join(f"<li>{_inline(t, ctx)}</li>" for t in items) + f"</{tag}>")
             continue
         para.append(line)
         i += 1
     flush()
-    return Rendered("\n".join(out), headings, title)
+    return "\n".join(out)
+
+
+def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool = True, extended: bool = False,
+                    resolve_link: Callable[[str], str | None] | None = None) -> Rendered:
+    """Render ``text`` to HTML. With ``skip_title`` the first ``#`` heading becomes ``Rendered.title`` instead.
+
+    ``extended`` turns on the Academy syntax (see the module docstring). ``resolve_link`` maps root links
+    such as ``/tracks/x/y`` to an href, or returns ``None`` to report the link in ``Rendered.problems``.
+    """
+    if not isinstance(text, str):
+        raise InvalidArgumentError("render_markdown needs Markdown text (a str).")
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    ctx = _Ctx(link_base, extended, resolve_link, [], {}, [], [])
+    title: list[str] = []
+    body = _blocks(lines, ctx, title if skip_title else None)
+    return Rendered(body, ctx.headings, title[0] if title else "", ctx.problems, " ".join(ctx.plain))

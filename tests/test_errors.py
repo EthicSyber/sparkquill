@@ -22,6 +22,7 @@ def test_codes_match_the_web_app_exactly():
     (E.ImportExportError, "SQ_IMPORT_FAILED"), (E.LegacyFormatError, "SQ_LEGACY_FORMAT"),
     (E.RenderError, "SQ_RENDER_FAILED"), (E.BuildError, "SQ_BUILD_FAILED"),
     (E.LabValidationError, "SQ_LAB_INVALID"), (E.LabStateError, "SQ_LAB_STATE"),
+    (E.LessonValidationError, "SQ_LESSON_INVALID"),
 ])
 def test_subclasses_have_their_own_code(cls, code):
     err = cls("boom")

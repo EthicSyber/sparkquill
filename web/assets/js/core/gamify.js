@@ -29,6 +29,9 @@ export const REPLAY_PERCENT = 25;
 export const QUIZ_XP_PER_CORRECT = 2;
 export const PERFECT_QUIZ_XP = 10;
 export const PERFECT_QUIZ_MIN = 5;
+export const LESSON_XP = 10;
+/** Academy lesson keys: `<section>/<slug>`. */
+export const LESSON_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
 
 /** Every badge, in display order: [id, name, how to earn it]. */
 export const BADGES = Object.freeze([
@@ -43,12 +46,14 @@ export const BADGES = Object.freeze([
   ['flawless', 'Flawless', 'Score 100% on a quiz of 10 or more questions'],
   ['on-a-roll', 'On a roll', 'Study 3 days in a row'],
   ['week-streak', 'Week streak', 'Study 7 days in a row'],
+  ['first-lesson', 'Class is in', 'Finish an Academy lesson'],
+  ['bookworm', 'Bookworm', 'Finish 10 Academy lessons'],
 ]);
 export const BADGE_IDS = Object.freeze(BADGES.map((b) => b[0]));
 
 /** An empty profile. */
 export function newProfile() {
-  return { version: PROFILE_VERSION, xp: 0, cleared: [], shells: [], platforms: [], quizzes: 0, streak: { days: 0, best: 0, last: null }, badges: [] };
+  return { version: PROFILE_VERSION, xp: 0, cleared: [], shells: [], platforms: [], quizzes: 0, streak: { days: 0, best: 0, last: null }, badges: [], lessons: [] };
 }
 
 function strings(value, allowed = null) {
@@ -92,6 +97,7 @@ export function normaliseProfile(raw) {
   const s = isPlainObject(raw.streak) ? raw.streak : {};
   p.streak = { days: count(s.days), best: count(s.best), last: day(s.last) };
   p.badges = strings(raw.badges, BADGE_IDS);
+  p.lessons = strings(raw.lessons).filter((k) => LESSON_KEY.test(k));
   return p;
 }
 
@@ -163,6 +169,8 @@ function earned(p, event) {
   if (event.flawless) have.push('flawless');
   if (p.streak.days >= 3) have.push('on-a-roll');
   if (p.streak.days >= 7) have.push('week-streak');
+  if (p.lessons.length) have.push('first-lesson');
+  if (p.lessons.length >= 10) have.push('bookworm');
   return have;
 }
 
@@ -203,6 +211,24 @@ export function recordQuiz(profile, correct, total, today) {
   const award = quizXp(correct, total);
   const event = { flawless: count(total) >= 10 && count(correct) === count(total) };
   return finish(before, p, award, event);
+}
+
+/**
+ * Mark an Academy lesson done. Returns [newProfile, award] like recordLab.
+ * Only the first time earns XP; marking it again is a replay worth 0.
+ */
+export function recordLesson(profile, key, today) {
+  if (typeof key !== 'string' || key.length > 64 || !LESSON_KEY.test(key)) {
+    throw new InvalidArgumentError(`Not a lesson key: ${JSON.stringify(key)}.`, { hint: 'Lesson keys look like sentinel/s02-parsing-log-lines.' });
+  }
+  const before = normaliseProfile(profile);
+  const p = normaliseProfile(before);
+  p.streak = nextStreak(p.streak, day(today) || localDay());
+  const replay = p.lessons.includes(key);
+  const parts = replay ? [] : [{ label: 'Lesson done', xp: LESSON_XP }];
+  if (!replay) p.lessons.push(key);
+  const award = { xp: parts.reduce((n, x) => n + x.xp, 0), parts, replay };
+  return finish(before, p, award, {});
 }
 
 /** { id, name, description } for a badge id. */

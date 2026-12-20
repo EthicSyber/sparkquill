@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="SparkQuill Academy: lesson tracks for C#, ASP.NET Core, JavaScript, HTML and CSS, and a security log analyzer, linked to quizzes and labs.">
+  <title>SparkQuill · Academy</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/sparkquill.css">
+  <script type="module" src="assets/js/pages/academy.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="SparkQuill home">
+      <span class="brand__mark" aria-hidden="true">&#x26A1;</span>
+      <span class="brand__name glitch" data-text="SPARKQUILL">SPARKQUILL</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span>Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a href="./">Home</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="terminal.html">Labs</a></li>
+        <li><a href="academy.html" aria-current="page">Academy</a></li>
+        <li><a href="api.html">Python API</a></li>
+        <li><a class="site-nav__external" href="https://github.com/EthicSyber/sparkquill" rel="noopener"><svg class="site-nav__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <noscript><p class="noscript panel">Lessons work without JavaScript. Turn it on for progress, notes, search and runnable examples.</p></noscript>
+  <main id="main" tabindex="-1" class="academy-home">
+    <section class="page-head">
+      <p class="eyebrow">// academy</p>
+      <h1 class="page-title">Academy</h1>
+      <p class="page-lead">Lesson tracks that teach, with quizzes and labs to prove it stuck. Work through a track, mark lessons done for XP, and keep notes as you go. Everything stays in your browser.</p>
+      <div id="academy-stats" class="stats" aria-label="Academy stats"></div>
+    </section>
+
+    <section class="library" aria-labelledby="find-title">
+      <div class="library__bar">
+        <h2 id="find-title" class="section-title">Find a lesson</h2>
+        <label class="search">
+          <span class="visually-hidden">Search lessons</span>
+          <input id="lesson-search" type="search" placeholder="search lessons_" autocomplete="off" spellcheck="false" disabled>
+        </label>
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </section>
+
+    <div id="academy-tracks">
+<!-- sparkquill:academy-tracks -->
+      <p class="empty">The tracks are filled in when the site is built (<code>sparkquill build</code>).</p>
+<!-- /sparkquill:academy-tracks -->
+    </div>
+
+    <section id="notes" class="library" aria-labelledby="notes-title">
+      <div class="library__bar">
+        <h2 id="notes-title" class="section-title">Your notes</h2>
+        <div class="actions">
+          <button id="notes-export" class="btn btn--ghost btn--small" type="button" disabled>Export</button>
+          <label class="btn btn--ghost btn--small file-btn">Import<input id="notes-import" class="visually-hidden" type="file" accept="application/json,.json" disabled></label>
+        </div>
+      </div>
+      <div id="notes-list" aria-live="polite"><p class="empty">Notes you write on a lesson appear here.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="More">
+      <a href="about.html">About</a>
+      <a href="builder.html">Deck builder</a>
+      <a href="https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+      <a href="https://github.com/EthicSyber/sparkquill/issues" rel="noopener">Report an issue</a>
+    </nav>
+    <span>SparkQuill <span data-version>v1.6.0</span></span>
+    <span class="muted">Runs entirely in your browser. Nothing is sent anywhere.</span>
+    <span class="muted">MIT &copy; 2026 <a href="https://github.com/EthicSyber" rel="noopener">EthicSyber</a></span>
+  </footer>
+</body>
+</html>
