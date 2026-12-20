@@ -1,0 +1,1006 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "ccna-switching",
+  "title": "CCNA: Switching",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "A Cisco Catalyst switch receives an ethernet frame and locates a matching entry for the destination hardware address within its content-addressable memory (CAM) table. What specific switching behavior dictates sending this frame out only the designated egress interface associated with that specific MAC address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Forward"
+        },
+        {
+          "id": "B",
+          "text": "Flood"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast"
+        },
+        {
+          "id": "D",
+          "text": "Filter"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "entry",
+      "explanation": "Forwarding is the process of sending a frame out a single, precise interface when the destination MAC address is already dynamically or statically known in the MAC address table."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "An incoming frame reaches a layer 2 switch interface, but its destination hardware address is completely absent from the current MAC address table. What action will the switch perform to ensure delivery of this unknown unicast frame across the local broadcast domain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Forward"
+        },
+        {
+          "id": "B",
+          "text": "Flood"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast"
+        },
+        {
+          "id": "D",
+          "text": "Filter"
+        }
+      ],
+      "answer": "B",
+      "category": "Network Communication",
+      "difficulty": "entry",
+      "explanation": "Flooding occurs when a switch copies an unknown unicast, multicast, or broadcast frame and sends it out all active ports within the originating VLAN, except the exact port on which the frame originally arrived."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "A network security policy requires stopping unauthorized frames from traversing specific local ports based on explicit port security metrics or destination boundaries. Which fundamental switch behavior describes making a conscious decision *not* to forward a frame out an interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Forwarding execution"
+        },
+        {
+          "id": "B",
+          "text": "Flooding execution"
+        },
+        {
+          "id": "C",
+          "text": "Broadcasting action"
+        },
+        {
+          "id": "D",
+          "text": "Filtering operation"
+        }
+      ],
+      "answer": "D",
+      "category": "Network Communication",
+      "difficulty": "intermediate",
+      "explanation": "Filtering occurs when a switch deliberately drops a frame or chooses not to send it out an interface because the source and destination reside on the same interface segment, or due to port-security policies."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "An engineer audits a legacy topology segment where all connected nodes compete for the same physical layer space, share a single shared collision domain, and communicate strictly using half-duplex rules. Which physical network device acts as a multiport repeater and exhibits this restrictive communication behavior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Layer 2 Managed Switch"
+        },
+        {
+          "id": "B",
+          "text": "Layer 3 Autonomous Router"
+        },
+        {
+          "id": "C",
+          "text": "Legacy Shared Physical Hub"
+        },
+        {
+          "id": "D",
+          "text": "Enterprise End-User Laptop"
+        }
+      ],
+      "answer": "C",
+      "category": "Device Type",
+      "difficulty": "entry",
+      "explanation": "Hubs operate purely at Layer 1 (Physical). They possess zero logic to separate collision spaces, forcing all connected nodes into a single half-duplex collision domain that relies entirely on contention-based access rules."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which network hardware device natively breaks a broad legacy network down into micro-segmented individual collision domains per interface link, handles concurrent bi-directional transmission via full-duplex properties, and executes data processing via store-and-forward mechanisms?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Layer 2 Switch"
+        },
+        {
+          "id": "B",
+          "text": "Layer 3 Router"
+        },
+        {
+          "id": "C",
+          "text": "Physical Layer Hub"
+        },
+        {
+          "id": "D",
+          "text": "Wireless Endpoint Laptop"
+        }
+      ],
+      "answer": "A",
+      "category": "Device Type",
+      "difficulty": "entry",
+      "explanation": "A switch micro-segments the network. Every individual physical port on a switch represents its own independent Layer 2 collision domain, allowing collision-free full-duplex traffic to stream simultaneously."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Before modern full-duplex switching, legacy ethernet architectures required a specific media access control mechanism to monitor line voltages, discover frame overlapping collisions, and coordinate a backoff timer before initiating a retransmission. What is the full designation of this historical contention-based rule system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Carrier Sense Multiple Access (CSMA)"
+        },
+        {
+          "id": "B",
+          "text": "Collision Detection protocol (CD)"
+        },
+        {
+          "id": "C",
+          "text": "Carrier Sense Multiple Access with Collision Detection (CSMA/CD)"
+        },
+        {
+          "id": "D",
+          "text": "Content Addressable Memory System (CAMS/DC)"
+        }
+      ],
+      "answer": "C",
+      "category": "Network Rules",
+      "difficulty": "intermediate",
+      "explanation": "CSMA/CD is the explicit standard rule utilized by half-duplex ethernet nodes to manage shared media access and recover safely from colliding electrical frames on the wire."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "When an ethernet frame hits a switch's entry buffer, the internal logic looks up a specific field within the Layer 2 header frame to determine whether it should execute a forward, filter, or flood action. Which exact field dictates this specific outbound routing decision?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Destination MAC Address field"
+        },
+        {
+          "id": "B",
+          "text": "The Source MAC Address field"
+        },
+        {
+          "id": "C",
+          "text": "The Broadcast MAC Address field"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "intermediate",
+      "explanation": "A switch looks up the incoming frame's Destination MAC address in its CAM table to decide where the traffic is going. It *only* looks at the Source MAC address to build or update its address table."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "An engineer captures a packet trace targeting an individual interface workstation and notes an destination ethernet string formatted precisely as 22-22-22-22-00-22. What categorical type of layer 2 transmission profile does this destination address isolate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unicast Destination Profile"
+        },
+        {
+          "id": "B",
+          "text": "Multicast Group Allocation"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast Domain Identity"
+        }
+      ],
+      "answer": "A",
+      "category": "MAC Address Types",
+      "difficulty": "intermediate",
+      "explanation": "A unicast MAC address targets one singular network interface card endpoint on the network. It does not possess the specific organizational bits that designate a multicast or broad broadcast group."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "While inspecting data fields inside a network sniffer trace, you notice a target layer 2 broadcast destination address appearing as FF-FF-FF-FF-FF-FF. What classification of destination MAC address does this explicit sequence represent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unicast Address format"
+        },
+        {
+          "id": "B",
+          "text": "Multicast Address format"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast Address format"
+        }
+      ],
+      "answer": "C",
+      "category": "MAC Address Types",
+      "difficulty": "entry",
+      "explanation": "The address FF-FF-FF-FF-FF-FF is the universal layer 2 broadcast address. It consists of all 48 binary bits turned on (all 1s), forcing every receiving switch to flood it to all active nodes."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "A network application registers an endpoint stream starting with the hex octet identifier prefix 01-00-5E. What specific classification of destination hardware address is reserved globally by this identifier?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unicast Node Identifier"
+        },
+        {
+          "id": "B",
+          "text": "Multicast Destination Address"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast Link Frame"
+        }
+      ],
+      "answer": "B",
+      "category": "MAC Address Types",
+      "difficulty": "advanced",
+      "explanation": "The prefix 01-00-5E is a globally standardized IEEE hardware prefix used to map Layer 3 IPv4 multicast groups (224.0.0.0 through 239.255.255.255) into matching Layer 2 ethernet frames."
+    },
+    {
+      "id": "q11",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? By default, without advanced configuration parameters like IGMP Snooping active on local VLAN parameters, a Layer 2 switch will always treat a Multicast frame exactly like a broadcast and flood it across all active ports.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "advanced",
+      "explanation": "Because a standard switch cannot naturally distinguish which ports want to receive specific multicast group traffic, it falls back to basic flooding behavior unless IGMP Snooping is explicitly enabled to trim the traffic paths."
+    },
+    {
+      "id": "q12",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? A true broadcast frame (targeting FF-FF-FF-FF-FF-FF) must always be flooded out every single operational interface belonging to that specific VLAN profile on the switch, excluding only the origin ingress port.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "entry",
+      "explanation": "Broadcast frames are explicitly designed to reach every single endpoint inside a localized broadcast domain. A layer 2 switch must flood these frames across all active matching VLAN ports."
+    },
+    {
+      "id": "q13",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? Depending on the exact operational status of the internal CAM table, a classic Unicast data frame can either be forward directly or flooded across the environment.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "intermediate",
+      "explanation": "If the destination MAC address is known, the switch executes a point-to-point Forward. If the address is an 'Unknown Unicast', the switch must flood it to locate the destination node."
+    },
+    {
+      "id": "q14",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? A Cisco Catalyst switch populates and learns entries for its MAC address table by analyzing the source MAC address field inside incoming frames and tracking the specific port on which they arrived.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "intermediate",
+      "explanation": "Switches build their mapping tables reactively. They record the Source MAC address and incoming interface from every single frame that enters the system to map where devices are located."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "What action does a managed switch perform if it processes an incoming unicast ethernet frame containing a target destination address that is currently missing from its internal CAM database memory?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Forward"
+        },
+        {
+          "id": "B",
+          "text": "Flood"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast"
+        },
+        {
+          "id": "D",
+          "text": "Filter"
+        }
+      ],
+      "answer": "B",
+      "category": "Network Communication",
+      "difficulty": "intermediate",
+      "explanation": "An unknown unicast frame triggers an immediate Flood. The switch sends copies out all active ports in that VLAN to find the device, updating its table once the target device replies."
+    },
+    {
+      "id": "q16",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? If a workstation is unplugged and reconnected to a different interface on the same switch, the switch detects the change upon receiving a new frame, instantly purges the old stale interface mapping line, and updates the table with the new port configuration.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "advanced",
+      "explanation": "Switches support dynamic address movement. Seeing an identical source MAC address appear on a new port triggers an immediate mapping update to prevent data from being sent to the old location."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "When a network switch intercepts a standard Layer 2 broadcast frame containing all hex ones, which action does the interface control logic immediately execute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Forward"
+        },
+        {
+          "id": "B",
+          "text": "Flood"
+        },
+        {
+          "id": "C",
+          "text": "Broadcast"
+        },
+        {
+          "id": "D",
+          "text": "Filter"
+        }
+      ],
+      "answer": "B",
+      "category": "Network Communication",
+      "difficulty": "entry",
+      "explanation": "A broadcast frame forces the switch to perform a Flood operation, replicating the frame out all ports in the broadcast domain except the ingress interface."
+    },
+    {
+      "id": "q18",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? By default, cascading network switches will actively exchange and mirror their entire internal MAC address tables with one another using background routing-style protocols.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "False"
+        },
+        {
+          "id": "B",
+          "text": "True"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "intermediate",
+      "explanation": "Switches do not share MAC address table details. Each individual switch must independently build and maintain its own CAM database based on the traffic that passes through its own physical ports."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "What is the standard, default aging timer value applied to dynamic MAC address entries within a classic Cisco IOS Catalyst switch configuration before stale, inactive addresses are purged?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "300 seconds (5 minutes)"
+        },
+        {
+          "id": "B",
+          "text": "30 seconds"
+        },
+        {
+          "id": "C",
+          "text": "3000 seconds"
+        },
+        {
+          "id": "D",
+          "text": "180 seconds (3 minutes)"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "advanced",
+      "explanation": "Cisco switches apply a default aging timer of 300 seconds (5 minutes). If an address does not send any new frames within this window, it is cleaned out to save memory."
+    },
+    {
+      "id": "q20",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? If a corporate laptop moves to a new conference room switchport, the system must wait for the entire 5-minute dynamic aging clock to expire before the switch can legally rewrite its interface table map.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "False"
+        },
+        {
+          "id": "B",
+          "text": "True"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Communication",
+      "difficulty": "advanced",
+      "explanation": "The switch will not wait for the timer to expire. The moment the laptop sends a frame from its new location, the incoming source address allows the switch to immediately update the mapping."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "A newly deployed end-host machine connects to an access switchport and boots up for the first time. It immediately transmits a DHCP Discover frame to request an IP identity. What fundamental action does the Layer 2 switch execute upon receiving this frame?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It drops the frame instantly because the host's MAC address is missing from the CAM table."
+        },
+        {
+          "id": "B",
+          "text": "It inspects the Source MAC address of the frame to dynamically learn it and map it to the incoming port interface."
+        },
+        {
+          "id": "C",
+          "text": "It forwards the frame exclusively to the master VTP server switch to synchronize the database."
+        },
+        {
+          "id": "D",
+          "text": "It rewrites the Layer 3 IP header parameters to convert the broadcast into a routed unicast packet."
+        }
+      ],
+      "answer": "B",
+      "category": "Switch Operations",
+      "difficulty": "advanced",
+      "explanation": "Switches learn dynamically by inspecting the Source MAC address of all inbound frames. If the address is not already present in the CAM table, it is recorded alongside its ingress port and assigned VLAN profile."
+    },
+    {
+      "id": "q22",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? Layer 2 Cisco Catalyst switches actively communicate with one another using background protocols to constantly synchronize, share, and merge their local MAC address tables.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "False"
+        },
+        {
+          "id": "B",
+          "text": "True"
+        }
+      ],
+      "answer": "A",
+      "category": "Switch Operations",
+      "difficulty": "advanced",
+      "explanation": "Switches do not share or sync CAM table data with each other. Each switch operates independently and must build its own local MAC address table based purely on the traffic traversing its own physical ports."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "An engineer disconnects a core server from switchport FastEthernet 0/24 to perform emergency hardware maintenance. What immediate impact does this link status change have on the switch's internal CAM table database?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server's MAC address entry is retained for exactly 300 seconds before being cleared by the aging timer."
+        },
+        {
+          "id": "B",
+          "text": "The switch retains the entry indefinitely until an administrator issues a manual clear command."
+        },
+        {
+          "id": "C",
+          "text": "The MAC address entry mapped to FastEthernet 0/24 is instantly flushed from the table because the interface state went down."
+        },
+        {
+          "id": "D",
+          "text": "The entry is marked as an alternative backup path inside the Spanning Tree database wrapper."
+        }
+      ],
+      "answer": "C",
+      "category": "Switch Operations",
+      "difficulty": "advanced",
+      "explanation": "If a physical switch interface transitions to a down state (e.g., link loss, cable disconnection, or administrative shutdown), the switch engine instantly flushes all MAC address entries tied to that specific port."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "A switch receives a known unicast frame on port Gi0/5. The destination MAC address is explicitly mapped to port Gi0/12 inside the CAM table. What precise forwarding behavior will the switch engine exhibit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It will flood the frame out all active interfaces belonging to that VLAN except port Gi0/5."
+        },
+        {
+          "id": "B",
+          "text": "It will forward the frame directly and exclusively out of interface port Gi0/12."
+        },
+        {
+          "id": "C",
+          "text": "It will drop the frame because the packet must be processed by the layer 3 routing engine first."
+        },
+        {
+          "id": "D",
+          "text": "It will filter and discard the frame to eliminate potential layer 2 network loop conditions."
+        }
+      ],
+      "answer": "B",
+      "category": "Switch Operations",
+      "difficulty": "advanced",
+      "explanation": "For known unicast traffic, the switch looks up the destination MAC address in its table and performs a precise forward action, sending the frame out single target destination port."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "A switch intercepts an 'Unknown Unicast' frame, meaning the destination MAC address is completely missing from its active CAM table database. What default operational action does the switch execute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It discards the frame immediately and sends an ICMP destination unreachable message back to the source."
+        },
+        {
+          "id": "B",
+          "text": "It punts the frame to the central CPU to dynamically calculate a new static path map."
+        },
+        {
+          "id": "C",
+          "text": "It filters the frame and holds it in temporary system memory until the aging timer expires."
+        },
+        {
+          "id": "D",
+          "text": "It floods the frame out all operational ports belonging to that specific VLAN, excluding only the incoming port."
+        }
+      ],
+      "answer": "D",
+      "category": "Switch Operations",
+      "difficulty": "advanced",
+      "explanation": "When handling unknown unicast frames, a switch falls back to flooding behavior. It sends the frame out every active port within the same VLAN boundary except the port where the frame originally arrived."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "An administrator executes the command 'switchport trunk allowed vlan 10,20' on a core trunk link. The following day, the engineer intends to allow VLAN 30 as well and enters 'switchport trunk allowed vlan 30'. What is the final operational configuration status of the trunk link?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "VLANs 10, 20, and 30 are all successfully permitted to traverse the trunk link."
+        },
+        {
+          "id": "B",
+          "text": "Only VLAN 30 is permitted to traverse the trunk link; VLANs 10 and 20 are completely overwritten and removed."
+        },
+        {
+          "id": "C",
+          "text": "The command is rejected because the switchport requires a mandatory manual reload to apply changes."
+        },
+        {
+          "id": "D",
+          "text": "The trunk link is placed into an error-disabled state due to an administrative configuration conflict."
+        }
+      ],
+      "answer": "B",
+      "category": "VLANs & Trunking",
+      "difficulty": "advanced",
+      "explanation": "Omitting the 'add' keyword completely overwrites any pre-existing allowed VLAN parameters on a trunk port. To add VLAN 30 safely without losing 10 and 20, the command must be written as: 'switchport trunk allowed vlan add 30'."
+    },
+    {
+      "id": "q27",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? When utilizing IEEE 802.1Q encapsulation over a switch-to-switch trunk link, frames belonging to the explicitly designated Native VLAN are transmitted across the wire without any 4-byte header tag applied.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "VLANs & Trunking",
+      "difficulty": "advanced",
+      "explanation": "The Native VLAN is a unique property of 802.1Q trunks. Frames assigned to the native VLAN cross the trunk link completely untagged. Both sides of the link must match to prevent traffic leaks."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "Switch-A has its native trunk parameters set to default (VLAN 1). Switch-B's connected trunk port is misconfigured with a native setting of VLAN 20. What critical network anomaly or security hazard is introduced by this configuration mismatch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The link will automatically negotiate a half-duplex state and disable CSMA/CD mechanisms."
+        },
+        {
+          "id": "B",
+          "text": "Traffic from VLAN 1 on Switch-A will leak directly into VLAN 20 on Switch-B without crossing a router, merging the broadcast domains."
+        },
+        {
+          "id": "C",
+          "text": "The switches will instantly erase their local VTP client databases and reload automatically."
+        },
+        {
+          "id": "D",
+          "text": "The Spanning Tree Protocol will shut down entirely across all active ports on both devices."
+        }
+      ],
+      "answer": "B",
+      "category": "VLANs & Trunking",
+      "difficulty": "advanced",
+      "explanation": "A native VLAN mismatch causes traffic to cross broadcast boundaries improperly (VLAN Hopping). Untagged frames leaving Switch-A on VLAN 1 arrive at Switch-B and are mapped directly onto its native VLAN 20, compromising security and segmentation."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "You are hardening an access layer switch infrastructure against rogue MAC spoofing and trunk injection attacks. What is the recommended Cisco industry best-practice for configuring administrative Native VLAN assignments?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leave the native parameters at factory default settings to ensure Spanning Tree consistency."
+        },
+        {
+          "id": "B",
+          "text": "Change the Native VLAN to an unused, isolated non-default VLAN ID (such as VLAN 999) on both ends of the trunk."
+        },
+        {
+          "id": "C",
+          "text": "Map the native configurations straight to your active voice overlay VLAN parameters."
+        },
+        {
+          "id": "D",
+          "text": "Enable VTP pruning to automatically convert the native link into an explicit layer 3 routed interface."
+        }
+      ],
+      "answer": "B",
+      "category": "VLANs & Trunking",
+      "difficulty": "advanced",
+      "explanation": "To mitigate security vulnerabilities like double-tagging and unauthorized VLAN hopping, administrators should change the native trunk parameters away from the default VLAN 1 to a dummy, isolated VLAN ID that has no access ports assigned to it."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "A network administrator wants to connect a Cisco router interface to a switch port to perform multi-VLAN routing (Router-on-a-Stick). The interface must pass traffic for multiple subnets, but the engineer wants to ensure that no dynamic negotiation frames are processed on the link. Which command configuration should be applied?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "switchport mode access"
+        },
+        {
+          "id": "B",
+          "text": "switchport mode dynamic auto"
+        },
+        {
+          "id": "C",
+          "text": "switchport mode trunk followed by switchport nonegotiate"
+        },
+        {
+          "id": "D",
+          "text": "spanning-tree portfast default"
+        }
+      ],
+      "answer": "C",
+      "category": "VLANs & Trunking",
+      "difficulty": "advanced",
+      "explanation": "The 'switchport nonegotiate' command completely disables Dynamic Trunking Protocol (DTP) frame transmissions on the interface. For this command to be accepted by the IOS software, the port must first be explicitly set to a static state like 'switchport mode trunk'."
+    },
+    {
+      "id": "q31",
+      "type": "multiple-choice",
+      "prompt": "A network switch running VTP Version 2 in Client mode has a local configuration revision number of 12. A second switch, configured as a VTP Server with a revision number of 45 but a completely different and empty VLAN database, is accidentally plugged into an active trunk port using a matching domain name. What is the catastrophic result across the local switch environment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The client switch rejects the server database because its own local database was locked down in NVRAM."
+        },
+        {
+          "id": "B",
+          "text": "The client switch will automatically promote itself to a VTP primary server to resolve the database conflict."
+        },
+        {
+          "id": "C",
+          "text": "The client switch instantly overwrites its own functional VLAN database with the empty database of the incoming switch, wiping out production VLAN definitions."
+        },
+        {
+          "id": "D",
+          "text": "The trunk interface transitions into an error-disabled state due to a security synchronization mismatch."
+        }
+      ],
+      "answer": "C",
+      "category": "VLANs & Trunking",
+      "difficulty": "expert",
+      "explanation": "VTP operates entirely on the Configuration Revision Number. Switches always trust and overwrite their database when they receive an advertisement with a higher revision number within the same matching domain. If a switch with an empty or broken database but a higher revision number enters the topology, it will instantly wipe out the active production VLAN database across the network, creating a 'VTP Bomb' outage."
+    },
+    {
+      "id": "q32",
+      "type": "multiple-choice",
+      "prompt": "You are connecting two corporate access switches together. Switchport FastEthernet 0/24 on Switch-1 is configured as 'switchport mode dynamic auto'. Switchport FastEthernet 0/24 on Switch-2 is also configured as 'switchport mode dynamic auto'. Assuming default factory settings remain unchanged, what operational link type will form between these two interfaces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An active, operational Trunk link"
+        },
+        {
+          "id": "B",
+          "text": "A standard non-trunking Access link"
+        },
+        {
+          "id": "C",
+          "text": "An EtherChannel bundle link"
+        },
+        {
+          "id": "D",
+          "text": "An administratively disabled error link"
+        }
+      ],
+      "answer": "B",
+      "category": "VLANs & Trunking",
+      "difficulty": "expert",
+      "explanation": "The 'dynamic auto' DTP mode is purely passive; it waits to receive trunk negotiation requests but will never initiate them. If two 'dynamic auto' interfaces face each other, neither switch will start negotiation, and the link will automatically fall back to a standard non-trunking Access link."
+    },
+    {
+      "id": "q33",
+      "type": "multiple-choice",
+      "prompt": "A senior engineer is auditing an enterprise edge access switch. The global configuration includes the directive 'spanning-tree portfast bpduguard default'. An employee brings an unauthorized, unmanaged network hub from home, connects it to a PortFast-enabled access interface, and loops two ports together on the hub. If the hub begins broadcasting BPDUs, what action will the switch port take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The switch port ignores the incoming BPDUs and leaves the interface in a standard Forwarding state."
+        },
+        {
+          "id": "B",
+          "text": "The switch port strips the PortFast optimization and forces the port into a 50-second Listening/Learning state cycle."
+        },
+        {
+          "id": "C",
+          "text": "The switch port instantly disables the interface, transitioning its operational link status into an err-disabled state."
+        },
+        {
+          "id": "D",
+          "text": "The switch port forwards the frames to the default gateway router to be dropped at the Layer 3 boundary."
+        }
+      ],
+      "answer": "C",
+      "category": "STP Protection",
+      "difficulty": "expert",
+      "explanation": "The global command enables BPDU Guard on all ports that have PortFast active. The moment any edge port receives an unexpected BPDU frame (indicating a network device or loop is attached), BPDU Guard takes defensive action and shuts down the interface by placing it into the err-disabled state."
+    },
+    {
+      "id": "q34",
+      "type": "multiple-choice",
+      "prompt": "An engineer notices a downstream access switchport is fluctuating frequently, which should normally flood Topology Change Notification (TCN) frames across the campus network. However, the distribution tier switches report that the global CAM table aging clock remains stable at 300 seconds. What feature configured on the access ports is responsible for suppressing these TCN frames?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "VTP Pruning"
+        },
+        {
+          "id": "B",
+          "text": "PortFast"
+        },
+        {
+          "id": "C",
+          "text": "BPDU Filter"
+        },
+        {
+          "id": "D",
+          "text": "DTP Nonegotiate"
+        }
+      ],
+      "answer": "B",
+      "category": "STP Protection",
+      "difficulty": "expert",
+      "explanation": "Interfaces configured with PortFast are designated as Spanning Tree 'Edge Ports'. When an edge port flags a link flap event (such as a workstation rebooting), it is suppressed from generating a global TCN. This leaves the core network stable and prevents upstream tables from dropping their aging clocks from 300 seconds down to 15 seconds."
+    },
+    {
+      "id": "q35",
+      "type": "multiple-choice",
+      "prompt": "A network administrator needs to protect the identity of the primary Root Bridge switch in a core distribution block. A downstream access switch should never be allowed to advertise a superior priority and steal the root role. Which interface optimization feature should be deployed on downstream-facing core switchports?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "BPDU Guard"
+        },
+        {
+          "id": "B",
+          "text": "Loop Guard"
+        },
+        {
+          "id": "C",
+          "text": "Root Guard"
+        },
+        {
+          "id": "D",
+          "text": "BPDU Filter"
+        }
+      ],
+      "answer": "C",
+      "category": "STP Protection",
+      "difficulty": "expert",
+      "explanation": "Root Guard explicitly defends the root topology position. If an interface protected by Root Guard receives a superior BPDU from a downstream switch claiming to be the new root, the local port immediately transitions into a 'root-inconsistent' state, blocking the unauthorized traffic until the superior frames stop."
+    },
+    {
+      "id": "q36",
+      "type": "multiple-choice",
+      "prompt": "An engineer attempts to configure an EtherChannel bundle between two core multi-layer switches using three physical interfaces. Switch-A ports are configured using 'channel-group 1 mode desirable'. Switch-B ports are configured using 'channel-group 1 mode active'. What is the outcome of this operational bundle state?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A stable, functional LACP link aggregation group forms successfully."
+        },
+        {
+          "id": "B",
+          "text": "A stable, functional PAgP link aggregation group forms successfully."
+        },
+        {
+          "id": "C",
+          "text": "The EtherChannel bundle fails to form because PAgP and LACP modes are natively incompatible and cannot interoperate."
+        },
+        {
+          "id": "D",
+          "text": "The ports automatically drop into an error-disabled loop isolation state."
+        }
+      ],
+      "answer": "C",
+      "category": "EtherChannel",
+      "difficulty": "expert",
+      "explanation": "The 'desirable' parameter belongs exclusively to Cisco's proprietary PAgP protocol, while the 'active' parameter belongs to the open industry standard LACP protocol. Because these two control protocols use entirely different frame tracking signatures, mixing them across a link means an EtherChannel bundle will completely fail to form."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "Review the snippet output of the diagnostic command below. What specific design topology profile is currently applied to this virtual aggregation group parameter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A Layer 2 trunking bundle currently operating in an in-use state."
+        },
+        {
+          "id": "B",
+          "text": "A Layer 3 routed bundle currently operating in a failed/down state."
+        },
+        {
+          "id": "C",
+          "text": "A Cisco proprietary PAgP bundle currently waiting for dynamic negotiation frames."
+        },
+        {
+          "id": "D",
+          "text": "A localized access stack group mapping active user VLAN identities."
+        }
+      ],
+      "answer": "B",
+      "code": "Switch# show etherchannel summary\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n2      Po2(RD)       LACP        Gi1/0/21(D)  Gi1/0/22(D)",
+      "category": "EtherChannel",
+      "difficulty": "expert",
+      "explanation": "The flags table for the Port-channel interface are interpreted as follows: 'R' indicates a Layer 3 routed interface parameter (not a Layer 2 switchport). The 'D' flag indicates the entire bundle is currently Down/Failed. Furthermore, the member interfaces display a 'D' code, showing they have failed negotiation or are physically down."
+    },
+    {
+      "id": "q38",
+      "type": "multiple-choice",
+      "prompt": "An administrator wants to secure the access layer against MAC address flooding attacks, where an attacker utilizes an automated script to overwhelm the switch's CAM table with thousands of fake source MAC addresses. Which security mechanism targets this vulnerability directly at the port interface level?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dynamic ARP Inspection (DAI)"
+        },
+        {
+          "id": "B",
+          "text": "Port Security"
+        },
+        {
+          "id": "C",
+          "text": "DHCP Snooping"
+        },
+        {
+          "id": "D",
+          "text": "IP Source Guard"
+        }
+      ],
+      "answer": "B",
+      "category": "Switch Security",
+      "difficulty": "expert",
+      "explanation": "Cisco Port Security allows an administrator to define a maximum ceiling of valid MAC addresses permitted on an individual access interface. If an attacker attempts to flood the link with rogue MAC addresses, the port security limit is breached, forcing the port to drop the traffic or shut down before the CAM table fills up."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "An enterprise network experiences a Man-in-the-Middle (MitM) attack where a rogue machine responds to legitimate client host requests by transmitting fake, spoofed ARP replies. Which Layer 2 optimization security feature must be combined with DHCP Snooping to validate ARP headers against an authentic binding database?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Root Guard"
+        },
+        {
+          "id": "B",
+          "text": "BPDU Guard"
+        },
+        {
+          "id": "C",
+          "text": "Dynamic ARP Inspection (DAI)"
+        },
+        {
+          "id": "D",
+          "text": "Port Security"
+        }
+      ],
+      "answer": "C",
+      "category": "Switch Security",
+      "difficulty": "expert",
+      "explanation": "Dynamic ARP Inspection (DAI) intercept and validates all incoming ARP frames on untrusted switchports. It evaluates the source MAC and source IP inside the ARP packet against the trusted database generated by DHCP Snooping. If the mappings do not match, the fake ARP reply is discarded."
+    },
+    {
+      "id": "q40",
+      "type": "multiple-choice",
+      "prompt": "You are configuring DHCP Snooping across an access switch segment to prevent rogue DHCP server injection attacks. After enabling the feature globally, what configuration mandatory execution task must be completed on the uplink interface connecting toward the legitimate enterprise DHCP server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Configure the interface mode as 'switchport nonegotiate'."
+        },
+        {
+          "id": "B",
+          "text": "Configure the interface as an explicitly 'trusted' DHCP Snooping port using the command 'ip dhcp snooping trust'."
+        },
+        {
+          "id": "C",
+          "text": "Enable PortFast Edge status directly on the uplink interface parameter."
+        },
+        {
+          "id": "D",
+          "text": "Lower the interface Spanning Tree path cost metric to 2."
+        }
+      ],
+      "answer": "B",
+      "category": "Switch Security",
+      "difficulty": "expert",
+      "explanation": "DHCP Snooping categorizes switchports into trusted or untrusted zones. Untrusted ports are completely blocked from forwarding inbound DHCP Server responses (like Offers and ACKs). To allow valid server traffic to cross the network core, the upstream trunk link leading to the server must be explicitly flagged with the 'ip dhcp snooping trust' command."
+    }
+  ],
+  "description": "Switch operations, VLANs and trunking, STP and EtherChannel.",
+  "tags": [
+    "ccna",
+    "networking",
+    "switching"
+  ]
+}

@@ -1,0 +1,259 @@
+/**
+ * SparkQuill quiz engine.
+ *
+ * A QuizSession is a small state machine over a validated deck:
+ *
+ *   create() ──► [question shown] ──answer()──► [answered] ──next()──► …
+ *                                                     └──── last one ──► complete
+ *
+ * It holds no DOM references and never mutates the deck, so it can be
+ * tested in Node and saved/restored with toJSON()/restore().
+ */
+import { QuizStateError, InvalidArgumentError, ErrorCode, ensure } from './errors.js';
+import { createRng, newSeed, shuffled } from './random.js';
+import { DIFFICULTIES, answerIds } from './schema.js';
+
+export const SESSION_VERSION = 1;
+
+export class QuizSession {
+  /** Use QuizSession.create or QuizSession.restore. */
+  constructor(deck, state) {
+    this.deck = deck;
+    this.state = state;
+    this.byId = new Map(deck.questions.map((q) => [q.id, q]));
+  }
+
+  /**
+   * Start a new session.
+   * @param {object} deck  A deck returned by validateDeck.
+   * @param {object} [options]
+   * @param {boolean} [options.shuffleQuestions=true]
+   * @param {boolean} [options.shuffleChoices=true]
+   * @param {number}  [options.limit]       Max number of questions.
+   * @param {string}  [options.difficulty]  Only this tier.
+   * @param {string}  [options.category]    Only this category.
+   * @param {string[]} [options.questionIds] Only these questions (e.g. "retry missed").
+   * @param {number}  [options.seed]        For reproducible order.
+   */
+  static create(deck, options = {}) {
+    ensure(deck && Array.isArray(deck.questions), InvalidArgumentError, 'QuizSession.create needs a validated deck.');
+    const {
+      shuffleQuestions = true,
+      shuffleChoices = true,
+      limit,
+      difficulty,
+      category,
+      questionIds,
+      seed = newSeed(),
+    } = options;
+
+    if (difficulty !== undefined && difficulty !== '') {
+      ensure(DIFFICULTIES.includes(difficulty), InvalidArgumentError, `Unknown difficulty "${difficulty}".`);
+    }
+    if (limit !== undefined && limit !== null && limit !== '') {
+      ensure(Number.isInteger(limit) && limit > 0, InvalidArgumentError, 'Question limit must be a positive whole number.');
+    }
+
+    let pool = deck.questions;
+    if (difficulty) pool = pool.filter((q) => q.difficulty === difficulty);
+    if (category) pool = pool.filter((q) => q.category === category);
+    if (Array.isArray(questionIds)) {
+      const wanted = new Set(questionIds);
+      pool = pool.filter((q) => wanted.has(q.id));
+    }
+
+    ensure(pool.length > 0, QuizStateError, 'No questions match those settings.', {
+      code: ErrorCode.QUIZ_EMPTY,
+      hint: 'Try a different difficulty or category.',
+      details: { difficulty, category },
+    });
+
+    const rng = createRng(seed);
+    let order = pool.map((q) => q.id);
+    if (shuffleQuestions) order = shuffled(order, rng);
+    if (limit) order = order.slice(0, limit);
+
+    const choiceOrder = {};
+    for (const qid of order) {
+      const q = deck.questions.find((x) => x.id === qid);
+      const ids = q.choices.map((c) => c.id);
+      // True/false keeps its natural order; shuffling it only confuses.
+      choiceOrder[qid] = shuffleChoices && q.type !== 'true-false' ? shuffled(ids, rng) : ids;
+    }
+
+    return new QuizSession(deck, {
+      version: SESSION_VERSION,
+      deckId: deck.id,
+      seed,
+      order,
+      choiceOrder,
+      index: 0,
+      responses: [],
+      startedAt: new Date().toISOString(),
+      finishedAt: null,
+      settings: { shuffleQuestions, shuffleChoices, limit: limit || null, difficulty: difficulty || null, category: category || null },
+    });
+  }
+
+  /**
+   * Rebuild a session from toJSON() output. Throws QuizStateError if the saved
+   * state no longer matches the deck (e.g. the deck was edited since).
+   */
+  static restore(deck, saved) {
+    const fail = (why) => {
+      throw new QuizStateError(`Saved quiz cannot be resumed: ${why}.`, { hint: 'Start a new quiz instead.' });
+    };
+    if (!saved || typeof saved !== 'object') fail('no saved data');
+    if (saved.version !== SESSION_VERSION) fail('it was saved by a different SparkQuill version');
+    if (saved.deckId !== deck.id) fail('it belongs to another deck');
+    if (!Array.isArray(saved.order) || !saved.order.length) fail('question order is missing');
+    const ids = new Set(deck.questions.map((q) => q.id));
+    for (const qid of saved.order) {
+      if (!ids.has(qid)) fail('the deck has changed');
+      const q = deck.questions.find((x) => x.id === qid);
+      const co = saved.choiceOrder?.[qid];
+      if (!Array.isArray(co) || co.length !== q.choices.length || !co.every((c) => q.choices.some((x) => x.id === c))) {
+        fail('the deck has changed');
+      }
+    }
+    if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.order.length) fail('position is invalid');
+    if (!Array.isArray(saved.responses) || saved.responses.length > saved.order.length) fail('answers are invalid');
+    saved.responses.forEach((r, i) => {
+      if (!r || r.questionId !== saved.order[i] || !Array.isArray(r.choiceIds)) fail('answers are out of order');
+    });
+    if (saved.responses.length < saved.index || saved.responses.length > saved.index + 1) fail('answers are out of step');
+    return new QuizSession(deck, structuredCloneSafe(saved));
+  }
+
+  get total() {
+    return this.state.order.length;
+  }
+
+  get index() {
+    return this.state.index;
+  }
+
+  get isComplete() {
+    return this.state.index >= this.total;
+  }
+
+  /** Has the current question already been answered? */
+  get isAnswered() {
+    return this.state.responses.length > this.state.index;
+  }
+
+  get score() {
+    return this.state.responses.filter((r) => r.correct).length;
+  }
+
+  /** The current question, with choices in display order. */
+  current() {
+    if (this.isComplete) throw new QuizStateError('The quiz is already complete.');
+    const qid = this.state.order[this.state.index];
+    const q = this.byId.get(qid);
+    const choices = this.state.choiceOrder[qid].map((cid) => q.choices.find((c) => c.id === cid));
+    return {
+      number: this.state.index + 1,
+      total: this.total,
+      question: { ...q, choices },
+      response: this.isAnswered ? this.state.responses[this.state.index] : null,
+    };
+  }
+
+  /**
+   * Answer the current question.
+   * @param {string|string[]} selection  One choice id, or several for multi-select.
+   * @returns {{correct:boolean, choiceIds:string[], answer:string[], explanation?:string}}
+   */
+  answer(selection) {
+    if (this.isComplete) throw new QuizStateError('Cannot answer: the quiz is complete.');
+    if (this.isAnswered) throw new QuizStateError('This question has already been answered.');
+    const { question } = this.current();
+    const picked = [...new Set(Array.isArray(selection) ? selection : [selection])];
+    const invalid = (why) =>
+      new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Pick a choice first.' });
+    if (!picked.length) throw invalid('No choice was selected.');
+    if (question.type !== 'multi-select' && picked.length > 1) throw invalid('Only one choice can be selected.');
+    for (const id of picked) {
+      if (!question.choices.some((c) => c.id === id)) throw invalid(`"${id}" is not a choice for this question.`);
+    }
+    const expected = answerIds(question);
+    const correct = picked.length === expected.length && expected.every((id) => picked.includes(id));
+    // Keep the order the choices were shown in, for stable display and storage.
+    const choiceIds = question.choices.map((c) => c.id).filter((id) => picked.includes(id));
+    this.state.responses.push({ questionId: question.id, choiceIds, correct });
+    return { correct, choiceIds, answer: expected, explanation: question.explanation };
+  }
+
+  /** Move to the next question. Returns false when the quiz just finished. */
+  next() {
+    if (this.isComplete) throw new QuizStateError('The quiz is already complete.');
+    if (!this.isAnswered) throw new QuizStateError('Answer the current question before moving on.');
+    this.state.index += 1;
+    if (this.isComplete) {
+      this.state.finishedAt = new Date().toISOString();
+      return false;
+    }
+    return true;
+  }
+
+  /** Summary for the results screen. Only valid once complete. */
+  results() {
+    if (!this.isComplete) throw new QuizStateError('Results are only available once the quiz is complete.');
+    const total = this.total;
+    const score = this.score;
+    const byCategory = {};
+    const byDifficulty = {};
+    const missed = [];
+    for (const r of this.state.responses) {
+      const q = this.byId.get(r.questionId);
+      tally(byCategory, q.category || 'General', r.correct);
+      tally(byDifficulty, q.difficulty || 'unrated', r.correct);
+      if (!r.correct) {
+        missed.push({
+          question: q,
+          chosen: q.choices.filter((c) => r.choiceIds.includes(c.id)),
+          correct: q.choices.filter((c) => answerIds(q).includes(c.id)),
+        });
+      }
+    }
+    return {
+      deckId: this.deck.id,
+      deckTitle: this.deck.title,
+      score,
+      total,
+      percent: total ? Math.round((score / total) * 100) : 0,
+      byCategory,
+      byDifficulty,
+      missed,
+      startedAt: this.state.startedAt,
+      finishedAt: this.state.finishedAt,
+      settings: this.state.settings,
+    };
+  }
+
+  toJSON() {
+    return structuredCloneSafe(this.state);
+  }
+}
+
+/** Categories present in a deck, sorted, for the setup screen. */
+export function deckCategories(deck) {
+  return [...new Set(deck.questions.map((q) => q.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+}
+
+/** Difficulty tiers present in a deck, in tier order. */
+export function deckDifficulties(deck) {
+  const present = new Set(deck.questions.map((q) => q.difficulty).filter(Boolean));
+  return DIFFICULTIES.filter((d) => present.has(d));
+}
+
+function tally(bucket, key, correct) {
+  bucket[key] ??= { correct: 0, total: 0 };
+  bucket[key].total += 1;
+  if (correct) bucket[key].correct += 1;
+}
+
+function structuredCloneSafe(value) {
+  return JSON.parse(JSON.stringify(value));
+}

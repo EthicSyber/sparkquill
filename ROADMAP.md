@@ -1,0 +1,80 @@
+# SparkQuill Roadmap
+
+Where SparkQuill is going, in the order it is planned. Each milestone should ship as a tagged release with its own CHANGELOG entry. Items can move as priorities change.
+
+Status key: ✅ done · 🔨 in progress · ⬜ planned · 💭 idea, needs a decision
+
+---
+
+## v1.0: Foundation ✅ (2026-12-20)
+
+Rebuild QuizModel and CCNA_STUDY as one robust static site.
+
+- ✅ Static site for GitHub Pages, no build step and no backend
+- ✅ SparkQuill exceptions toolkit with stable error codes
+- ✅ Validated deck schema (`sparkquill.deck/1`) with limits
+- ✅ Quiz engine: filters, limits, seeded shuffle, save and resume, results breakdown, retry missed
+- ✅ Multiple choice, true/false and select-all-that-apply questions
+- ✅ Builder with live validation, local save, JSON import/export and legacy import
+- ✅ All 308 legacy questions converted into 9 decks, with data bugs fixed
+- ✅ Cyber theme, keyboard play, reduced-motion and high-contrast support
+- ✅ Strict CSP, no HTML injection sinks, fault screens instead of blank pages
+- ✅ Unit and site tests, CI, and automatic Pages deploy
+- ✅ MIT licence under EthicSyber
+
+## v1.1: Hardening and polish ⬜
+
+Make the foundation provably solid before adding features.
+
+- ⬜ Browser end-to-end tests (Playwright) in CI: library, full run, resume, builder, import, 404
+- ⬜ Automated accessibility audit (axe) in CI, zero serious violations
+- ⬜ ESLint and Prettier configs, enforced in CI
+- ⬜ Lighthouse budget in CI (performance, accessibility, best practices ≥ 95)
+- ⬜ Content review pass: duplicate questions across decks, consistent category names, typo sweep
+- ⬜ Builder: undo and redo, drag to reorder, collapse question cards
+- ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
+
+## v1.2: Study modes ⬜
+
+Turn a quiz runner into a study tool.
+
+- ⬜ **Exam mode**: timer, no feedback until the end, CCNA-style pacing (configurable minutes and question count)
+- ⬜ **Weak spots**: a run built from the questions you miss most, across all decks
+- ⬜ **Spaced repetition** (Leitner boxes) per question, stored locally
+- ⬜ Flag questions during a run and review flagged ones afterwards
+- ⬜ **Stats page**: score trends per deck and category, streaks, time per question
+- ⬜ Export results to CSV
+
+## v1.3: Content engine ⬜
+
+More ways to make questions.
+
+- ⬜ **Generated questions**: subnetting, wildcard masks, binary/hex conversions and AD/metric lookups produced on the fly with correct answers computed, so practice never runs out
+- ⬜ New question types: fill in the blank, ordering (e.g. OSI layers), matching (protocol ↔ port)
+- ⬜ CSV import (an open TODO from QuizModel)
+- ⬜ Images in questions (topology diagrams), with alt text required by the schema
+- ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
+
+## v1.4: Offline and installable ⬜
+
+- ⬜ Progressive Web App: service worker, offline decks, install prompt
+- ⬜ Theme variants: neon (default), amber terminal, high-contrast
+- ⬜ Keyboard shortcut overlay (`?`)
+- ⬜ Backup and restore everything (decks, history, paused runs) as one file
+
+## v2.0: Sharing 💭
+
+Needs decisions before work starts.
+
+- 💭 Share a deck by link (compressed into the URL) with no server
+- 💭 Import decks from a GitHub Gist or raw URL (needs a CSP change and an allow-list)
+- 💭 Multi-deck exams (e.g. "full CCNA mock")
+- 💭 Optional sync between devices. This would be the first backend, so weigh it against keeping SparkQuill static.
+
+---
+
+## Housekeeping
+
+- ✅ MIT licence, Copyright (c) 2026 EthicSyber (same setup as hearthglyph and cindertrace)
+- ⬜ Add a screenshot or GIF to the README once the site is live
+- ⬜ Archive the old QuizModel repository with a link to SparkQuill

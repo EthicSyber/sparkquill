@@ -1,0 +1,423 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "ccna-mixed-expert",
+  "title": "CCNA: Expert Mixed Bag",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "An enterprise network architect assigns you the production block 172.16.0.0/20. You are tasked with determining the exact network boundaries for this block. What is the valid range of subnets and the total host capacity for this specific allocation prefix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.16.0.0 to 172.16.15.255 with 4,094 usable host IP addresses."
+        },
+        {
+          "id": "B",
+          "text": "172.16.0.0 to 172.16.31.255 with 8,190 usable host IP addresses."
+        },
+        {
+          "id": "C",
+          "text": "172.16.0.0 to 172.16.7.255 with 2,046 usable host IP addresses."
+        },
+        {
+          "id": "D",
+          "text": "172.16.0.0 to 172.16.255.255 with 65,534 usable host IP addresses."
+        }
+      ],
+      "answer": "A",
+      "category": "Subnetting / Math",
+      "difficulty": "expert",
+      "explanation": "A /20 prefix length leaves 12 host bits (32 - 20 = 12). In the third octet, 4 bits belong to the network and 4 bits belong to the host. The block size increment in the third octet is calculated as 2^4 = 16. Therefore, the network spans from 172.16.0.0 to 172.16.15.255. The total host capacity is calculated using 2^12 - 2 = 4,096 - 2 = 4,094 usable IP addresses."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "A corporate engineer partitions the Class C block 192.168.50.0/24 into smaller classless subnets using a /27 prefix length. Which of the following IP addresses represents a valid, assignable host IP address within the third structural subnet block of this schema?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.50.31"
+        },
+        {
+          "id": "B",
+          "text": "192.168.50.64"
+        },
+        {
+          "id": "C",
+          "text": "192.168.50.75"
+        },
+        {
+          "id": "D",
+          "text": "192.168.50.95"
+        }
+      ],
+      "answer": "C",
+      "category": "Subnetting / Ranges",
+      "difficulty": "expert",
+      "explanation": "A /27 subnet mask has a block size increment of 32 (256 - 224 = 32). The subnets increment as follows: Subnet 0: .0, Subnet 1: .32, Subnet 2 (the third block): .64. For the .64 network, the range spans from .64 (Network ID) to .95 (Broadcast ID). The usable host IP addresses span from .65 to .94. Therefore, 192.168.50.75 is a valid assignable host address."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "A packet arrives at a core distribution router destined for the host IP 10.55.14.212. The router's active routing table contains the overlapping entries listed below. Based on prefix specificity lookups, which path entry will the routing engine choose to forward this traffic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Static route (10.55.0.0/16) because it carries the most trusted Administrative Distance value of 1."
+        },
+        {
+          "id": "B",
+          "text": "The EIGRP route (10.55.14.0/23) because internal dynamic calculation mechanisms override OSPF metrics."
+        },
+        {
+          "id": "C",
+          "text": "The OSPF route (10.55.14.192/26) because its block range accommodates a wider scope of host destinations."
+        },
+        {
+          "id": "D",
+          "text": "The OSPF route (10.55.14.208/29) because it represents the longest, most specific matching prefix mask containing the target host address."
+        }
+      ],
+      "answer": "D",
+      "code": "Router# show ip route\n...output omitted...\nS    10.55.0.0/16 [1/0] via 192.168.1.1\nD    10.55.14.0/23 [90/3072] via 192.168.1.2\nO    10.55.14.192/26 [110/20] via 192.168.1.3\nO    10.55.14.208/29 [110/12] via 192.168.1.4",
+      "category": "Subnetting / Routing",
+      "difficulty": "expert",
+      "explanation": "The destination address 10.55.14.212 matches all four subnets. The /29 network block at .208 increments by 8, covering the address scope from .208 to .215, meaning it contains the target .212. Under the Longest Match Rule, the router evaluates prefix length specificity first and completely ignores AD or metric values. Since /29 is the longest mask, the router selects it."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "An engineer needs to design a subnetting architecture for a centralized server block. The segment requires exactly 14 usable host IP addresses while minimizing address space waste. Which prefix length should the engineer apply to the interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/27"
+        },
+        {
+          "id": "B",
+          "text": "/28"
+        },
+        {
+          "id": "C",
+          "text": "/29"
+        },
+        {
+          "id": "D",
+          "text": "/30"
+        }
+      ],
+      "answer": "B",
+      "category": "Subnetting / Math",
+      "difficulty": "expert",
+      "explanation": "To determine the required host bits, apply the formula 2^H - 2 >= 14. If H = 3, 2^3 - 2 = 6 hosts (too small). If H = 4, 2^4 - 2 = 14 hosts. This matches the constraint exactly with zero waste. To find the prefix length, subtract the host bits from the total bit width: 32 - 4 = /28."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "A network support specialist evaluates a rogue device configured with the IP credentials 172.31.140.200/22. What is the calculated directed broadcast address for the local subnet block that this host node belongs to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.31.140.255"
+        },
+        {
+          "id": "B",
+          "text": "172.31.143.255"
+        },
+        {
+          "id": "C",
+          "text": "172.31.141.255"
+        },
+        {
+          "id": "D",
+          "text": "172.31.147.255"
+        }
+      ],
+      "answer": "B",
+      "category": "Subnetting / Ranges",
+      "difficulty": "expert",
+      "explanation": "A /22 prefix length leaves 10 host bits (2 bits in the third octet and 8 bits in the fourth octet). The block size increment in the third octet is 2^2 = 4. Subnet blocks start at multiples of 4: .136, .140, .144. The host IP .140.200 falls into the 172.31.140.0 network. The block spans from 172.31.140.0 to 172.31.143.255. The final address, 172.31.143.255, is the directed broadcast address."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "A corporate multi-layer switch processes a packet destined for the external destination IP 192.0.2.163. Review the active routing table snippet below and identify which entry the switch engine will select to forward the traffic.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.0.0.0/0 via the static gateway of last resort 198.51.100.1"
+        },
+        {
+          "id": "B",
+          "text": "192.0.2.128/25 because EIGRP carries a lower Administrative Distance than OSPF."
+        },
+        {
+          "id": "C",
+          "text": "192.0.2.160/27 because it provides a lower path cost metric than the /28 path."
+        },
+        {
+          "id": "D",
+          "text": "192.0.2.160/28 because it represents the longest, most specific matching prefix length containing the target host address."
+        }
+      ],
+      "answer": "D",
+      "code": "Switch# show ip route\n...output omitted...\nGateway of last resort is 198.51.100.1 to network 0.0.0.0\nS*   0.0.0.0/0 [1/0] via 198.51.100.1\nD    192.0.2.128/25 [90/307200] via 10.1.1.1\nO    192.0.2.160/27 [110/45] via 10.2.2.2\nO    192.0.2.160/28 [110/60] via 10.3.3.3",
+      "category": "Subnetting / Routing",
+      "difficulty": "expert",
+      "explanation": "The target host address .163 matches multiple network paths: the /25 block (.128 to .255), the /27 block (.160 to .191), and the /28 block (.160 to .175). Under the Longest Match Rule, the longest prefix length always wins selection during a table lookup event. Since /28 is the longest mask, the switch selects it."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "An ISP engineer allocates a /23 network block to a corporate branch office. What is the total number of valid, assignable host IP addresses available to the branch across this entire un-fragmented subnet space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "254"
+        },
+        {
+          "id": "B",
+          "text": "510"
+        },
+        {
+          "id": "C",
+          "text": "1022"
+        },
+        {
+          "id": "D",
+          "text": "2046"
+        }
+      ],
+      "answer": "B",
+      "category": "Subnetting / Math",
+      "difficulty": "expert",
+      "explanation": "A /23 prefix length leaves exactly 9 host bits remaining (32 - 23 = 9). Applying the usable host calculation formula: 2^9 - 2 = 512 - 2 = 510 valid, assignable host IP addresses across the network segment."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "A junior network administrator assigns the IP address 192.168.10.96 with a subnet mask of 255.255.255.224 to a localized file server interface. Why does this interface configuration fail to pass standard user data traffic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The IP address represents the directed broadcast address for that local subnet partition."
+        },
+        {
+          "id": "B",
+          "text": "The IP address represents the Network ID identifier for that local subnet partition."
+        },
+        {
+          "id": "C",
+          "text": "The subnet mask values assigned trigger an explicit VTP database synchronization conflict."
+        },
+        {
+          "id": "D",
+          "text": "The IP address block falls within the globally reserved multicast address allocation scope."
+        }
+      ],
+      "answer": "B",
+      "category": "Subnetting / Ranges",
+      "difficulty": "expert",
+      "explanation": "A mask of 255.255.255.224 corresponds to a /27 prefix length, which increments in block sizes of 32 (256 - 224 = 32). Subnet boundaries are .0, .32, .64, and .96. Because .96 is an exact multiple of the block size, it functions as the un-assignable Network ID for that subnet block, making it invalid for an individual host interface configuration."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "An engineering tracking terminal processes a data packet targeted toward destination host 10.10.10.190. The routing table contains the five overlapping matches displayed below. Out of which interface will the packet be forwarded?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GigabitEthernet0/0 using the directly connected /24 network route."
+        },
+        {
+          "id": "B",
+          "text": "GigabitEthernet0/1 using the /27 network route because it possesses a lower path cost metric."
+        },
+        {
+          "id": "C",
+          "text": "GigabitEthernet0/2 using the 10.10.10.160/27 network route based on the Longest Match Rule."
+        },
+        {
+          "id": "D",
+          "text": "The packet will be dropped instantly because the address matches multiple conflicting interface mappings."
+        }
+      ],
+      "answer": "C",
+      "code": "C    10.10.10.0/24 is directly connected, GigabitEthernet0/0\nL    10.10.10.1/32 is directly connected, GigabitEthernet0/0\nO    10.10.10.128/26 [110/40] via 10.1.1.2, GigabitEthernet0/1\nO    10.10.10.128/27 [110/20] via 10.1.1.2, GigabitEthernet0/1\nO    10.10.10.160/27 [110/65] via 10.2.2.2, GigabitEthernet0/2",
+      "category": "Subnetting / Routing",
+      "difficulty": "expert",
+      "explanation": "First, map out the boundaries for the .190 host address: The 10.10.10.128/27 block increments by 32, spanning from .128 to .159 (does not match .190). The 10.10.10.128/26 block increments by 64, spanning from .128 to .191 (matches .190). The 10.10.10.160/27 block increments by 32, spanning from .160 to .191 (matches .190). Under the Longest Match Rule, compare the valid matches (/24, /26, /27). The /27 mask is longer and more specific than /26 or /24, meaning GigabitEthernet0/2 wins selection."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "A network designer implements a classless Variable Length Subnet Masking (VLSM) strategy using the parent block 10.0.0.0/8. The architect needs to extract exactly 4,096 discrete subnets from this block space. What is the newly calculated prefix length required to achieve this scaling constraint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/16"
+        },
+        {
+          "id": "B",
+          "text": "/18"
+        },
+        {
+          "id": "C",
+          "text": "/20"
+        },
+        {
+          "id": "D",
+          "text": "/22"
+        }
+      ],
+      "answer": "C",
+      "category": "Subnetting / Math",
+      "difficulty": "expert",
+      "explanation": "To determine the required borrowed bits, apply the formula 2^S = 4,096, where S represents the number of borrowed bits. Since 2^12 = 4,096, the architect must borrow exactly 12 bits from the host portion. Adding these 12 bits to the baseline Class A prefix length yields: 8 + 12 = /20."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "An engineer captures a packet with an invalid destination IP header address configuration. The workstation host has been statically provisioned with the IP credentials 172.16.89.127/25. Why is this host completely unable to communicate with its local default gateway router?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The IP address matches the Network ID parameter for that localized segment boundary."
+        },
+        {
+          "id": "B",
+          "text": "The IP address matches the Directed Broadcast address parameter for that localized segment boundary."
+        },
+        {
+          "id": "C",
+          "text": "The /25 prefix configuration requires a mandatory multi-area OSPF backbone interface map."
+        },
+        {
+          "id": "D",
+          "text": "The IP address block falls within the globally un-assignable multicast loopback scope."
+        }
+      ],
+      "answer": "B",
+      "category": "Subnetting / Ranges",
+      "difficulty": "expert",
+      "explanation": "A /25 prefix length uses a block size increment of 128 within the fourth octet. The network boundary starts exactly at 172.16.89.0 and spans to 172.16.89.127. The final address, .127, functions as the un-assignable Directed Broadcast address for this subnet partition, making it invalid for a static host endpoint node interface assignment."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "A corporate multi-layer switch interface processes an IP packet destined for the external destination host 10.200.5.99. Review the active routing table snippet display provided below and identify which entry the routing lookup engine will select to forward this traffic.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.200.0.0/14 because EIGRP carries a lower Administrative Distance than the OSPF /22 entry."
+        },
+        {
+          "id": "B",
+          "text": "10.200.4.0/22 because its block scope covers a broader range of adjacent host nodes."
+        },
+        {
+          "id": "C",
+          "text": "10.200.5.0/24 because its address range contains the host, and it carries a lower AD than the OSPF /26 entry."
+        },
+        {
+          "id": "D",
+          "text": "10.200.5.64/26 because it represents the longest, most specific matching prefix length containing the target host address."
+        }
+      ],
+      "answer": "D",
+      "code": "Switch# show ip route\n...output omitted...\nGateway of last resort is not set\n\nD    10.200.0.0/14 [90/3072]00] via 192.168.1.1, GigabitEthernet0/1\nO    10.200.4.0/22 [110/30] via 192.168.2.1, GigabitEthernet0/2\nD    10.200.5.0/24 [90/156200] via 192.168.1.1, GigabitEthernet0/1\nO    10.200.5.64/26 [110/12] via 192.168.2.1, GigabitEthernet0/2",
+      "category": "Subnetting / Routing",
+      "difficulty": "expert",
+      "explanation": "The destination address 10.200.5.99 falls cleanly into multiple matching network ranges: the /14 block, the /22 block, the /24 block, and the /26 block (range .64 to .127). Under the Longest Match Rule, the router evaluates prefix length specificity first and completely ignores AD or metric tie-breakers. Since /26 is the longest prefix mask, the switch selects it."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "An administrator needs to partition a new corporate branch user space using the parent address allocation block 192.168.1.0/24. The requirement mandates carving out subnets that yield exactly 30 usable host IP addresses per segment while minimizing any allocation waste. Which prefix length meets this design constraint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/26"
+        },
+        {
+          "id": "B",
+          "text": "/27"
+        },
+        {
+          "id": "C",
+          "text": "/28"
+        },
+        {
+          "id": "D",
+          "text": "/29"
+        }
+      ],
+      "answer": "B",
+      "category": "Subnetting / Math",
+      "difficulty": "expert",
+      "explanation": "To determine host bits, use the formula 2^H - 2 >= 30. If H = 4, 2^4 - 2 = 14 hosts (too small). If H = 5, 2^5 - 2 = 30 hosts. This satisfies the requirement with zero waste. To find the prefix length, subtract the host bits from the total bit width: 32 - 5 = /27."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "A network engineer evaluates a network device configured with the IP credentials 10.15.241.144/21. What is the calculated Network ID string that identifies the subnet boundary this host belongs to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.15.240.0"
+        },
+        {
+          "id": "B",
+          "text": "10.15.241.0"
+        },
+        {
+          "id": "C",
+          "text": "10.15.242.0"
+        },
+        {
+          "id": "D",
+          "text": "10.15.244.0"
+        }
+      ],
+      "answer": "A",
+      "category": "Subnetting / Ranges",
+      "difficulty": "expert",
+      "explanation": "A /21 prefix length leaves 11 host bits (3 bits in the third octet and 8 bits in the fourth octet). The block size increment in the third octet is 2^3 = 8. Subnet blocks start at multiples of 8: .224, .232, .240, .248. The value .241 falls within the 10.15.240.0 network block (spanning .240.0 to .247.255), making 10.15.240.0 the correct Network ID."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "An incoming packet hits a corporate edge router targeted toward destination host 172.16.100.45. The routing table contains the four distinct matching paths displayed below. Which entry will the routing table lookup engine select to forward this traffic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Static route (172.16.0.0/16) because manual assignments override all dynamic protocols."
+        },
+        {
+          "id": "B",
+          "text": "The EIGRP route (172.16.100.0/24) because its administrative distance is more trusted than OSPF."
+        },
+        {
+          "id": "C",
+          "text": "The OSPF route (172.16.100.32/27) because its cumulative cost path metric is lower."
+        },
+        {
+          "id": "D",
+          "text": "The OSPF route (172.16.100.40/29) because it represents the longest, most specific matching prefix mask containing the target host."
+        }
+      ],
+      "answer": "D",
+      "code": "S    172.16.0.0/16 [1/0] via 10.1.1.1\nD    172.16.100.0/24 [90/307200] via 10.2.2.1\nO    172.16.100.32/27 [110/40] via 10.3.3.1\nO    172.16.100.40/29 [110/65] via 10.4.4.1",
+      "category": "Subnetting / Routing",
+      "difficulty": "expert",
+      "explanation": "The host address 172.16.100.45 matches all four subnets. The OSPF /29 block at .40 increments by 8, covering the address scope from .40 to .47, meaning it contains the target .45. Under the Longest Match Rule, the router prioritizes prefix mask length over AD or metrics. Since /29 is the longest mask, it wins selection."
+    }
+  ],
+  "description": "Expert-level questions across every CCNA topic, with real device output.",
+  "tags": [
+    "ccna",
+    "networking",
+    "expert"
+  ]
+}

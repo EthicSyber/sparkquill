@@ -1,0 +1,150 @@
+/**
+ * Safe, namespaced wrapper around localStorage.
+ *
+ * - Works when localStorage is missing or blocked (private mode, sandboxed
+ *   iframes): falls back to an in-memory store and reports it once.
+ * - Corrupt JSON is removed and reported instead of crashing the page.
+ * - Quota errors become StorageError(SQ_STORAGE_QUOTA).
+ */
+import { StorageError, ErrorCode } from './errors.js';
+
+export const NAMESPACE = 'sparkquill:v1:';
+
+export const Keys = Object.freeze({
+  customDecks: 'custom-decks',
+  history: 'history',
+  settings: 'settings',
+  session: (deckId) => `session:${deckId}`,
+  builderDraft: 'builder-draft',
+});
+
+export const HISTORY_LIMIT = 100;
+
+class MemoryBackend {
+  constructor() {
+    this.map = new Map();
+  }
+  getItem(k) {
+    return this.map.has(k) ? this.map.get(k) : null;
+  }
+  setItem(k, v) {
+    this.map.set(k, String(v));
+  }
+  removeItem(k) {
+    this.map.delete(k);
+  }
+}
+
+/**
+ * @param {object} [options]
+ * @param {Storage} [options.backend]  Defaults to globalThis.localStorage.
+ * @param {(err: StorageError) => void} [options.onWarning]  Called for non-fatal problems.
+ */
+export function createStore({ backend, onWarning = () => {} } = {}) {
+  let store = backend;
+  let persistent = true;
+  if (store === undefined) {
+    try {
+      store = globalThis.localStorage;
+      const probe = `${NAMESPACE}__probe__`;
+      store.setItem(probe, '1');
+      store.removeItem(probe);
+    } catch (err) {
+      store = null;
+      onWarning(new StorageError('Browser storage is unavailable.', { cause: err }));
+    }
+  }
+  if (!store) {
+    store = new MemoryBackend();
+    persistent = false;
+  }
+
+  return {
+    get persistent() {
+      return persistent;
+    },
+
+    get(key, fallback = null) {
+      let raw;
+      try {
+        raw = store.getItem(NAMESPACE + key);
+      } catch (err) {
+        onWarning(new StorageError(`Could not read "${key}".`, { cause: err }));
+        return fallback;
+      }
+      if (raw === null || raw === undefined) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (err) {
+        try {
+          store.removeItem(NAMESPACE + key);
+        } catch {
+          /* ignore */
+        }
+        onWarning(
+          new StorageError(`Saved data for "${key}" was corrupt and has been cleared.`, {
+            code: ErrorCode.STORAGE_CORRUPT,
+            hint: '',
+            cause: err,
+          }),
+        );
+        return fallback;
+      }
+    },
+
+    set(key, value) {
+      let raw;
+      try {
+        raw = JSON.stringify(value);
+      } catch (err) {
+        throw new StorageError(`Could not serialise "${key}".`, { code: ErrorCode.STORAGE_CORRUPT, hint: '', cause: err });
+      }
+      try {
+        store.setItem(NAMESPACE + key, raw);
+      } catch (err) {
+        const quota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+        throw new StorageError(quota ? 'Browser storage is full.' : `Could not save "${key}".`, {
+          code: quota ? ErrorCode.STORAGE_QUOTA : ErrorCode.STORAGE_UNAVAILABLE,
+          hint: quota ? 'Delete some custom decks or export them, then try again.' : undefined,
+          cause: err,
+        });
+      }
+    },
+
+    remove(key) {
+      try {
+        store.removeItem(NAMESPACE + key);
+      } catch (err) {
+        onWarning(new StorageError(`Could not remove "${key}".`, { cause: err }));
+      }
+    },
+  };
+}
+
+/** Append a result summary to history (newest first, capped). */
+export function recordResult(store, results) {
+  const history = Array.isArray(store.get(Keys.history, [])) ? store.get(Keys.history, []) : [];
+  const entry = {
+    deckId: results.deckId,
+    deckTitle: results.deckTitle,
+    score: results.score,
+    total: results.total,
+    percent: results.percent,
+    finishedAt: results.finishedAt || new Date().toISOString(),
+  };
+  const next = [entry, ...history].slice(0, HISTORY_LIMIT);
+  store.set(Keys.history, next);
+  return next;
+}
+
+/** Best and latest score per deck id. */
+export function summariseHistory(history) {
+  const out = {};
+  for (const h of Array.isArray(history) ? history : []) {
+    if (!h || typeof h.deckId !== 'string' || typeof h.percent !== 'number') continue;
+    const s = (out[h.deckId] ??= { best: h.percent, last: h.percent, attempts: 0 });
+    s.attempts += 1;
+    s.best = Math.max(s.best, h.percent);
+  }
+  return out;
+}

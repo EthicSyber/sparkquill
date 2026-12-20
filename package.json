@@ -1,0 +1,24 @@
+{
+  "name": "sparkquill",
+  "version": "1.0.0",
+  "description": "SparkQuill: build and take quizzes in the browser. A static site for GitHub Pages.",
+  "author": "EthicSyber",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node tools/validate-decks.mjs",
+    "catalog": "node tools/catalog.mjs",
+    "check": "npm run validate && npm test",
+    "serve": "node tools/serve.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EthicSyber/sparkquill.git"
+  },
+  "homepage": "https://ethicsyber.github.io/sparkquill/"
+}

@@ -1,0 +1,799 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "ccna-labs",
+  "title": "CCNA: Lab Commands",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "An engineer initializes a local console session and lands at the standard 'ASW1>' CLI prompt. Which command directive must be executed to transition the terminal session into a privileged mode where diagnostic configurations can be viewed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "configure terminal"
+        },
+        {
+          "id": "B",
+          "text": "enable"
+        },
+        {
+          "id": "C",
+          "text": "disable"
+        },
+        {
+          "id": "D",
+          "text": "copy running-config startup-config"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'enable' command transitions a terminal session from the restricted User EXEC mode (identified by a '>' prompt) into Privileged EXEC mode (identified by a '#' prompt), which is a mandatory prerequisite for configuration access."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which foundational Cisco IOS show verification command outputs a comprehensive summary revealing the active IOS software release version, the motherboard hardware model number, and the backplane base Ethernet MAC address string?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "show cdp neighbors"
+        },
+        {
+          "id": "B",
+          "text": "show ip interface brief"
+        },
+        {
+          "id": "C",
+          "text": "show version"
+        },
+        {
+          "id": "D",
+          "text": "show running-config"
+        }
+      ],
+      "answer": "C",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'show version' command displays core hardware and software parameters for a Cisco device, including active operating system images, memory allocations, and unique backplane MAC identifiers."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "A junior network specialist needs to verify adjacent topology mappings. The engineer runs 'show cdp neighbors' on an active switch port. What specific column metric inside this scannable display reveals the remote ingress port of the neighbor device where the cable terminates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Local Interface"
+        },
+        {
+          "id": "B",
+          "text": "Platform"
+        },
+        {
+          "id": "C",
+          "text": "Port ID"
+        },
+        {
+          "id": "D",
+          "text": "Device ID"
+        }
+      ],
+      "answer": "C",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'Port ID' column inside a 'show cdp neighbors' display tracks the remote interface designation of the adjacent connected device, while the 'Local Interface' column tracks your local physical attachment port."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "An engineer attempts to change a router's system name by entering the command 'hostname Branch_R1' directly from the 'Router#' prompt, but the command is completely rejected by the IOS software. What operational oversight caused this command failure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The command requires an explicit Level 15 privilege account configuration override."
+        },
+        {
+          "id": "B",
+          "text": "The hostname command can only be executed within Global Configuration Mode via the 'configure terminal' prompt."
+        },
+        {
+          "id": "C",
+          "text": "The command syntax must be written as 'set hostname Branch_R1'."
+        },
+        {
+          "id": "D",
+          "text": "The router must be placed into a VTP Transparent state before changing its name."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Privileged EXEC mode (#) allows diagnostic and show commands but prohibits active system modifications. To apply configuration updates like altering a hostname, the engineer must enter Global Configuration mode using the 'configure terminal' command."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "A network specialist completes multiple hostname modifications and line configuration changes on a core multilayer switch. Which specific command string must be executed from the Privileged EXEC prompt to permanently save these active modifications across a physical power cycle or device reload?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "copy startup-config running-config"
+        },
+        {
+          "id": "B",
+          "text": "copy running-config startup-config"
+        },
+        {
+          "id": "C",
+          "text": "service password-encryption default"
+        },
+        {
+          "id": "D",
+          "text": "ip address dhcp save"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Active configuration parameters sit inside volatile RAM ('running-config'). Running the command 'copy running-config startup-config' clones these operational parameters into non-volatile NVRAM ('startup-config'), ensuring they survive a device reboot or loss of power."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "An engineer is typing a configuration command on a local console connection when an unexpected system syslog notification prints mid-sentence, fragmenting the prompt. Which line command ensures that the switch automatically redraws your active text prompt cleanly on a fresh new line below the notification text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "no ip domain-lookup"
+        },
+        {
+          "id": "B",
+          "text": "logging synchronous"
+        },
+        {
+          "id": "C",
+          "text": "exec-timeout 0 0"
+        },
+        {
+          "id": "D",
+          "text": "transport input ssh"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'logging synchronous' command under a line parameter (such as line con 0) prevents asynchronous system logs from fragmenting your text input by automatically rewriting your active command prompt on a clean line below the syslog output."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "A network technician types a command typo directly from the Privileged EXEC prompt. The CLI freezes instantly and displays the message 'Translating... Domain server (255.255.255.255)'. Which global configuration command parameter completely disables this time-wasting background DNS lookup lookup stall?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "no ip domain-lookup"
+        },
+        {
+          "id": "B",
+          "text": "clear ip route default"
+        },
+        {
+          "id": "C",
+          "text": "logging synchronous disable"
+        },
+        {
+          "id": "D",
+          "text": "exec-timeout 10 0"
+        }
+      ],
+      "answer": "A",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "By default, Cisco IOS attempts to translate un-executable CLI typos into IP addresses via DNS broadcast lookups. Disabling this globally with the command 'no ip domain-lookup' stops the behavior, making the CLI instantly report a command error."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "An engineer executes the command 'exec-timeout 0 0' under the line console configuration prompt while setting up a new lab environment. What is the explicit technical outcome of applying an all-zero variable parameter string to this command syntax?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The switch will log out an active terminal session automatically if it detects zero keyboard input for exactly 10 seconds."
+        },
+        {
+          "id": "B",
+          "text": "The command completely disables the idle timeout tracking clock, preventing the system from automatically logging out an inactive console session."
+        },
+        {
+          "id": "C",
+          "text": "It sets the interface to immediately drop incoming telnet connection requests."
+        },
+        {
+          "id": "D",
+          "text": "It forces the console prompt to require a scrypt Type 9 hashing algorithm password profile."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The syntax structure maps to 'exec-timeout [minutes] [seconds]'. Hardcoding both values to 0 removes the idle tracking parameters entirely, preventing the device from automatically closing an inactive session."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "An engineer wants to quickly isolate and view only the line configuration parameters assigned to the physical out-of-band console port interface within the master running-configuration file. Which advanced pipe filtering parsing suffix should be executed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "show running-config | include domain-lookup"
+        },
+        {
+          "id": "B",
+          "text": "show running-config | section line con 0"
+        },
+        {
+          "id": "C",
+          "text": "show running-config | exclude line vty"
+        },
+        {
+          "id": "D",
+          "text": "show running-config | include password"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Appending '| section [search_term]' isolates and extracts the entire continuous sub-configuration command block tracking that target section name, making it ideal for viewing precise line configurations."
+    },
+    {
+      "id": "q10",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? To reverse or safely remove an active system configuration parameter within a Cisco IOS device CLI environment, an engineer should re-enter the configuration mode string and prefix the targeted command with the keyword 'no'.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The keyword 'no' is the standard universal modifier used throughout Cisco IOS to deactivate features, delete specific lines of configuration code, or reset variables back to their baseline factory defaults."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "An engineer wants to see a complete list of all available commands that begin specifically with the letters 'sh' from the Privileged EXEC prompt. Which exact character string sequence should be inputted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sh ?"
+        },
+        {
+          "id": "B",
+          "text": "sh?"
+        },
+        {
+          "id": "C",
+          "text": "show ?"
+        },
+        {
+          "id": "D",
+          "text": "help sh"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Typing a partial string immediately followed by a question mark without a space performs word completion, prompting Cisco IOS to return every valid command matching those starting letters."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "A technician types the complete command word 'show' and then inputs a space followed immediately by a question mark ('show ?'). What specific dataset does the CLI engine output in response?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It automatically executes word completion for the prefix string."
+        },
+        {
+          "id": "B",
+          "text": "A comprehensive list of all valid parameters, arguments, or sub-commands that can legally be placed after the word 'show'."
+        },
+        {
+          "id": "C",
+          "text": "An error notification stating that the command syntax is incomplete."
+        },
+        {
+          "id": "D",
+          "text": "A real-time debug stream of incoming OSPF hello packets."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Placing a space before the question mark requests command syntax help, which prompts the CLI to display all valid subsequent arguments or options available for that specific command context."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "When executing sequential context-sensitive help lookups during system clock configurations, the router outputs the argument parameter '<1993-2035> Year'. What information does this bracket expression convey to the network specialist?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The command requires an input value that must fall within that explicit numerical range constraint."
+        },
+        {
+          "id": "B",
+          "text": "The router has reached its maximum configuration revision number ceiling."
+        },
+        {
+          "id": "C",
+          "text": "The interface is running a legacy non-K9 software version image."
+        },
+        {
+          "id": "D",
+          "text": "The command requires an implicit wildcard mask subtraction calculation."
+        }
+      ],
+      "answer": "A",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Angle brackets containing a hyphenated number range identify the exact upper and lower numerical value parameters that the Cisco IOS software will accept for that argument slot."
+    },
+    {
+      "id": "q14",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? The context-sensitive help operator ('?') can be utilized in both the unprivileged User EXEC mode (>) and the privileged EXEC configuration modes (#) to inspect active command options.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The question mark help utility is globally available across all Cisco IOS operational modes and sub-interface lines to assist the administrator with syntax validation and command exploration."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "An engineer completes an interactive time alignment using the command 'clock set 12:34:46 28 February 2020'. Which specific verification command should be executed to confirm the active system hardware time updates applied successfully?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "show running-config | section line"
+        },
+        {
+          "id": "B",
+          "text": "show version"
+        },
+        {
+          "id": "C",
+          "text": "show clock"
+        },
+        {
+          "id": "D",
+          "text": "show cdp neighbors"
+        }
+      ],
+      "answer": "C",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'show clock' command displays the local router operating system's current time, date, day of the week, and active time-zone parameters for validation."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "An engineer logs into an access switch, types the partial string 'co' at the Privileged EXEC prompt, and presses the Tab key. The system emits a soft beep and refuses to complete the word. What underlying operational rule caused this behavior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The switch has reached its maximum configuration revision number ceiling."
+        },
+        {
+          "id": "B",
+          "text": "The partial string is ambiguous because it matches multiple valid commands, such as 'configure', 'copy', and 'connect'."
+        },
+        {
+          "id": "C",
+          "text": "Tab autocompletion is explicitly disabled by default on K9 software images."
+        },
+        {
+          "id": "D",
+          "text": "The interface must be placed into a static access VLAN state before using shortcuts."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Cisco IOS tab completion demands string uniqueness. If a partial string matches more than one valid command in the current mode, the engine cannot guess the target word and will remain silent until more characters are added to break the tie."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "Which of the following command abbreviations provides a completely valid, unique shortcut to move a terminal session straight into global configuration mode without needing to use the Tab key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "c t"
+        },
+        {
+          "id": "B",
+          "text": "config t"
+        },
+        {
+          "id": "C",
+          "text": "configure termi"
+        },
+        {
+          "id": "D",
+          "text": "Both B and C are valid unique shortcuts."
+        }
+      ],
+      "answer": "D",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Cisco's command parser natively accepts shortened command forms as long as they provide enough characters to remain unique. Both 'config t' and 'configure termi' break any ties with other commands, making them perfectly valid executables."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "An engineer wants to use tab completion to quickly type the phrase 'running-config' during a backup operation. What minimum string sequence must be entered after the word 'copy' to ensure the Tab key expands the word successfully?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "r"
+        },
+        {
+          "id": "B",
+          "text": "ru"
+        },
+        {
+          "id": "C",
+          "text": "run"
+        },
+        {
+          "id": "D",
+          "text": "runn"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "In Privileged EXEC mode, the letter 'r' is ambiguous because it conflicts with commands like 'reload'. Typing 'ru' is completely unique to 'running-config', allowing the tab autocompletion engine to expand the word instantly."
+    },
+    {
+      "id": "q19",
+      "type": "true-false",
+      "prompt": "Is the following statement true or false? Pressing the Tab key when entering an incorrect or misspelled command string will force the router to automatically fix the typo using its built-in dictionary parameters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "This is false. The tab autocompletion tool only matches valid existing command strings that match the exact prefix characters you have entered. It has no spell-checking capabilities and will ignore incorrect inputs."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "A technician types 'exi' inside the global configuration prompt and presses the Tab key. After the command expands to 'exit', the technician presses Enter. What mode change occurs to the active terminal prompt interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The session drops down completely to an unauthenticated User EXEC prompt (>)."
+        },
+        {
+          "id": "B",
+          "text": "The terminal steps backward out of global configuration mode and returns to Privileged EXEC mode (#)."
+        },
+        {
+          "id": "C",
+          "text": "The interface shifts immediately into an explicit line console sub-prompt."
+        },
+        {
+          "id": "D",
+          "text": "The device restarts its operating system and reloads the startup configuration file."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'exit' command drops the session back exactly one hierarchical layer. Executing it from global configuration mode `(config)#` returns the terminal session straight to Privileged EXEC mode `#`."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "An engineer executes the command 'show mac address-table dynamic' on an access switch. What specific operational database table dataset is returned to the terminal display screen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of all Layer 3 IP routing table paths and their associated next-hop interfaces."
+        },
+        {
+          "id": "B",
+          "text": "The volatile CAM table mapping dynamically learned hardware source MAC addresses straight to their physical switchport interfaces and assigned VLAN IDs."
+        },
+        {
+          "id": "C",
+          "text": "The global OSPFv2 Link-State Database configuration index summaries."
+        },
+        {
+          "id": "D",
+          "text": "A scannable listing of adjacent neighbor platforms discovered via Layer 2 CDP frames."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'show mac address-table dynamic' command inspects the switch's local CAM table, displaying the hardware source MAC addresses learned dynamically from incoming frames alongside their respective ports."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "While evaluating the output of the 'show cdp neighbors' command, a technician notices an adjacent device has a capability code flag of 'R'. What operational capability does this specific code flag designate about that neighbor hardware asset?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The device operates strictly as a Layer 2 bridging switch."
+        },
+        {
+          "id": "B",
+          "text": "The device possesses active IGMP multicast tracking capability parameters."
+        },
+        {
+          "id": "C",
+          "text": "The device operates as a Layer 3 routing engine capable of forwarding IP packets across subnet boundaries."
+        },
+        {
+          "id": "D",
+          "text": "The device line ports are locked into an administrative err-disabled status."
+        }
+      ],
+      "answer": "C",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "In CDP neighborhood tables, capability code descriptors identify the neighbor's primary role tier. Code 'R' designates a Router, 'S' identifies a Switch, and 'I' targets an IGMP multicast node."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "An active IP packet arrives at a core corporate router targeted toward destination host 10.40.12.45. The active routing table contains four matching paths with overlapping subnets. Under the rules of prefix specificity, which network entry is selected by the switching fabric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "O 10.0.0.0/8 [110/20] via 192.168.1.1"
+        },
+        {
+          "id": "B",
+          "text": "D 10.40.0.0/16 [90/307200] via 192.168.1.2"
+        },
+        {
+          "id": "C",
+          "text": "O 10.40.12.0/24 [110/4] via 192.168.1.3"
+        },
+        {
+          "id": "D",
+          "text": "S 10.40.12.32/28 [1/0] via 192.168.1.4"
+        }
+      ],
+      "answer": "D",
+      "category": "Routing Decision",
+      "difficulty": "expert",
+      "explanation": "The target host address 10.40.12.45 falls inside all four matching network address scopes. Under the Longest Match Rule, a router prioritizes prefix mask length over AD or metric values. Since a /28 mask is longer and more specific than a /24, /16, or /8, the static /28 entry wins selection precedence."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "Which foundational verification command must be executed on a Cisco router interface terminal prompt to view the active master Layer 3 routing table database configuration parameters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "show mac address-table"
+        },
+        {
+          "id": "B",
+          "text": "show vlan brief"
+        },
+        {
+          "id": "C",
+          "text": "show ip route"
+        },
+        {
+          "id": "D",
+          "text": "show cdp neighbors detail"
+        }
+      ],
+      "answer": "C",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'show ip route' command displays the active operational routing table of a Layer 3 device, listing all connected networks, static entries, and dynamic protocol selections."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "An engineer executes the command 'show vlan brief' on a Layer 2 Catalyst access switch. What configuration metric dataset does this utility summarize for the network administrator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A scannable listing of all active virtual broadcast domains along with their assigned physical interface ports."
+        },
+        {
+          "id": "B",
+          "text": "The hardware MAC addresses tracked inside the interface port-security database wrapper."
+        },
+        {
+          "id": "C",
+          "text": "The baseline reference bandwidth parameters calculated across active OSPFv2 areas."
+        },
+        {
+          "id": "D",
+          "text": "The unencrypted plain-text strings obfuscated by service password-encryption."
+        }
+      ],
+      "answer": "A",
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "The 'show vlan brief' command outputs a clear summary of the switch's local VLAN database, verifying which broadcast domains are active and listing their physical port mapping parameters."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "An engineer executes the command 'no ip address' on interface FastEthernet 0/0/0, removing its logical Layer 3 identity. Why does the command 'show cdp neighbors' continue to successfully discover adjacent devices across this interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cisco Discovery Protocol automatically switches to using a legacy Classful RIPv2 routing metric."
+        },
+        {
+          "id": "B",
+          "text": "CDP operates entirely at the Data Link Layer (Layer 2) and requires only operational Layer 1 and Layer 2 link protocol states to function, completely independent of Layer 3 IP addresses."
+        },
+        {
+          "id": "C",
+          "text": "The interface automatically defaults to a secure Level 9 scrypt cryptographic hashing state."
+        },
+        {
+          "id": "D",
+          "text": "The router has reached its maximum configuration revision number ceiling."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "expert",
+      "explanation": "CDP is a pure Layer 2 data link discovery protocol. Because it does not encapsulate data inside Layer 3 IP network headers, it bypasses Layer 3 settings completely and can exchange neighbor metrics over any interface with active Layer 1 and Layer 2 signaling."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "An administrator inspects the output of the command 'show interface gigabitEthernet 0/0'. The first line reports 'GigabitEthernet0/0 is up, line protocol is down'. What specific architectural issue does this status combination signal to the network specialist?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A critical Layer 1 hardware failure or missing physical cable connection."
+        },
+        {
+          "id": "B",
+          "text": "A Layer 1 physical layer success, combined with a Layer 2 Data Link protocol failure (such as an encapsulation type mismatch or a keepalive failure)."
+        },
+        {
+          "id": "C",
+          "text": "An explicit OSPFv2 dynamic process ID duplication conflict."
+        },
+        {
+          "id": "D",
+          "text": "The interface has successfully achieved full Layer 3 database synchronization."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "expert",
+      "explanation": "When an interface reads 'is up' (Layer 1 physical success) but the 'line protocol is down' (Layer 2 failure), it indicates a Data Link layer problem. Common causes include framing encapsulation mismatches, PPP link negotiation stalls, or local keepalive tracking drops."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "When reviewing the operational parameters of an Ethernet interface, an engineer examines the 'MTU 1500 bytes' specification metric. Which statement accurately defines the function of this Layer 2 configuration constraint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It limits the maximum number of hops a dynamic routing update packet can traverse."
+        },
+        {
+          "id": "B",
+          "text": "It establishes the absolute ceiling size of the Layer 3 packet payload that can legally be encapsulated within a single Layer 2 data frame payload container."
+        },
+        {
+          "id": "C",
+          "text": "It sets the administrative interface priority multiplier to exactly 255."
+        },
+        {
+          "id": "D",
+          "text": "It forces the port to drop into an error-disabled status if a superior BPDU enters the wire."
+        }
+      ],
+      "answer": "B",
+      "category": "Router Commands",
+      "difficulty": "intermediate",
+      "explanation": "The Maximum Transmission Unit (MTU) specifies the largest packet size, in bytes, that can be passed down to the Layer 2 Data Link layer for framing encapsulation without requiring fragmentation."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "An engineer uses the interactive help utility string 'access-list 100 permit tcp any any eq ?' to trace available parameters. Which of the following Layer 7 application protocol services will be displayed because it runs natively on top of the Layer 4 Transmission Control Protocol (TCP)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TFTP (Trivial File Transfer Protocol)"
+        },
+        {
+          "id": "B",
+          "text": "SSH (Secure Shell)"
+        },
+        {
+          "id": "C",
+          "text": "RIP (Routing Information Protocol)"
+        },
+        {
+          "id": "D",
+          "text": "NTP (Network Time Protocol)"
+        }
+      ],
+      "answer": "B",
+      "category": "Device Access Control",
+      "difficulty": "intermediate",
+      "explanation": "SSH requires a fully reliable connection stream to pass session commands and crypto exchanges, running natively on top of connection-oriented Layer 4 TCP (Port 22). In contrast, TFTP, RIP, and NTP run on connectionless UDP."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "An engineer uses the interactive help query string 'access-list 100 permit udp any any eq ?' to check available protocols. Which of the following application layer services relies natively on connectionless Layer 4 User Datagram Protocol (UDP) payloads?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "BGP (Border Gateway Protocol)"
+        },
+        {
+          "id": "B",
+          "text": "HTTPS (Secure World Wide Web)"
+        },
+        {
+          "id": "C",
+          "text": "TFTP (Trivial File Transfer Protocol)"
+        },
+        {
+          "id": "D",
+          "text": "Telnet Remote Terminal Access"
+        }
+      ],
+      "answer": "C",
+      "category": "Device Access Control",
+      "difficulty": "intermediate",
+      "explanation": "TFTP uses a lean, low-overhead transmission structure that runs natively over Layer 4 UDP (Port 69). BGP, HTTPS, and Telnet require strict data stream verification tracking and error recovery, forcing them to run on top of TCP."
+    }
+  ],
+  "description": "IOS command-line practice from the lab sessions.",
+  "tags": [
+    "ccna",
+    "networking",
+    "cli"
+  ]
+}
