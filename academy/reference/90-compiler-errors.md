@@ -1,6 +1,6 @@
 ---
 title: Common compiler errors and warnings
-group: Tooling
+group: Troubleshooting
 summary: The CS codes you'll actually hit, what each one means in plain words, and the usual fix.
 ---
 Search this page for the code in your build output (e.g. `CS8602`).

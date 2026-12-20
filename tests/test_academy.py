@@ -37,6 +37,11 @@ def academy_dir(tmp_path):
                                      encoding="utf-8")
     (track / "01-one.md").write_text(lesson("One", "group: Part 1\ndecks: [csharp]\n"), encoding="utf-8")
     (track / "02-two.md").write_text(lesson("Two", "status: outline\n"), encoding="utf-8")
+    shelf = root / "demo-reference"
+    shelf.mkdir()
+    (shelf / "_shelf.md").write_text("---\ntitle: Demo reference\nsummary: Look things up.\n---\nSee [one](/demo-reference/terms).\n",
+                                     encoding="utf-8")
+    (shelf / "01-terms.md").write_text(lesson("Terms", "group: Start here\n"), encoding="utf-8")
     return root
 
 
@@ -47,7 +52,8 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css"]
-    assert len(academy.docs) == 5 and len(academy.reference) == 20
+    assert len(academy.docs) == 5 and len(academy.reference) >= 49
+    assert [s.id for s in academy.shelves][0] == "reference" and academy.shelves[0].title == "C# and .NET reference"
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]
@@ -112,7 +118,11 @@ def test_a_good_folder_loads(academy_dir):
     assert report.problems == []
     track = report.academy.tracks[0]
     assert (track.id, track.order, track.written, len(track.lessons)) == ("demo", 2, 1, 2)
-    assert [p.key for p in report.academy.pages()] == ["docs/start", "demo/one", "demo/two"]
+    assert [p.key for p in report.academy.pages()] == ["docs/start", "demo/one", "demo/two", "demo-reference/terms"]
+    shelf = report.academy.shelf("demo-reference")
+    assert (shelf.title, shelf.summary, [p.path for p in shelf.pages]) == (
+        "Demo reference", "Look things up.", ["academy/demo-reference/terms.html"])
+    assert report.academy.section("demo-reference") == shelf.pages and report.academy.reference == []
     assert track.lessons[0].path == "academy/demo/one.html" and track.lessons[1].outline
 
 
@@ -127,6 +137,12 @@ def test_a_good_folder_loads(academy_dir):
     (lambda r: (r / "tracks" / "demo" / "03-x.md").write_text(lesson(extra="labs: [no-such-lab]\n")), "no lab with id"),
     (lambda r: (r / "tracks" / "demo" / "03-x.md").write_text("---\nsummary: s\n---\n"), "title: is required"),
     (lambda r: (r / "tracks" / "demo" / "_track.md").write_text("---\ntitle: x\n---\n"), "school: is required"),
+    (lambda r: (r / "tracks" / "web-reference").mkdir(), "is not a track folder"),
+    (lambda r: (r / "rust-reference").mkdir(), "rust-reference has no _shelf.md"),
+    (lambda r: (r / "demo-reference" / "_shelf.md").write_text("---\ntitle: x\n---\n"), "summary: is required"),
+    (lambda r: (r / "demo-reference" / "_shelf.md").write_text("---\ntitle: x\nsummary: y\nschool: z\n---\n"),
+     "school: is not allowed"),
+    (lambda r: (r / "demo-reference" / "notes.txt").write_text("x"), "demo-reference/notes.txt is not a lesson file"),
 ])
 def test_folder_rules_are_strict(academy_dir, change, expected):
     change(academy_dir)
@@ -193,10 +209,13 @@ def test_root_links_resolve_or_are_reported():
     assert resolve("/tracks/sentinel") == "../sentinel/index.html"
     assert resolve("/docs/lab-setup#2-git") == "../docs/lab-setup.html#2-git"
     assert resolve("/reference") == "../reference/index.html"
+    assert resolve("/reference/linq") == "../reference/linq.html"
+    assert resolve("/reference/glossary") == "../reference/glossary.html"
     assert resolve("/academy#notes") == "../../academy.html#notes"
     assert resolve("/decks/csharp") == "../../play.html?deck=csharp"
     assert resolve("/labs/bash-basics") == "../../terminal.html?lab=bash-basics"
-    for bad in ("/tracks/nope", "/tracks/sentinel/nope", "/notes", "/decks/nope", "/docs/a/b"):
+    for bad in ("/tracks/nope", "/tracks/sentinel/nope", "/notes", "/decks/nope", "/docs/a/b", "/web-reference/x",
+                "/reference/nope"):
         assert resolve(bad) is None, bad
     doc = render_markdown("[gone](/tracks/nope/x)", extended=True, skip_title=False, resolve_link=resolve)
     assert doc.problems == ["link to /tracks/nope/x does not match any page"] and "<a" not in doc.html
@@ -227,6 +246,12 @@ def test_build_writes_the_academy(site):
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
     assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
+    assert "reference" not in index and index["shelves"][0]["id"] == "reference"
+    assert index["shelves"][0]["pages"][0]["key"] == "reference/glossary"
+    shelf_index = (out / "academy" / "reference" / "index.html").read_text(encoding="utf-8")
+    assert "C# and .NET reference" in shelf_index and 'href="glossary.html"' in shelf_index
+    assert '<h3 class="lesson-list__group">How to</h3>' in shelf_index
+    assert 'href="academy/reference/index.html" data-section="reference"' in home
     info = json.loads((out / "build-info.json").read_text(encoding="utf-8"))
     assert info["lessons"] == site.lessons and "academy/javascript/j03-conversion-and-coercion.html" in info["files"]
 
@@ -273,5 +298,10 @@ def test_cli_lists_tracks(capsys):
     assert tracks[2]["id"] == "sentinel" and tracks[2]["school"] == "C# and .NET"
     assert run(["academy", "sentinel", "--root", str(ROOT), "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["lessons"][0]["key"] == "sentinel/s00-the-business-case"
+    assert run(["academy", "reference", "--root", str(ROOT), "--json"]) == 0
+    shelf = json.loads(capsys.readouterr().out)
+    assert shelf["id"] == "reference" and shelf["pages"][0]["key"] == "reference/glossary"
+    assert run(["academy", "--root", str(ROOT)]) == 0
+    assert "C# and .NET reference:" in capsys.readouterr().out
     assert run(["academy", "nope", "--root", str(ROOT)]) == 1
     assert "SQ_LESSON_INVALID" in capsys.readouterr().err

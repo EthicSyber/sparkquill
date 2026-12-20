@@ -12,8 +12,11 @@ academy/
   README.md                            ← short pointer to this page (not published)
   docs/
     01-getting-started.md
-  reference/
-    01-cli-and-projects.md
+  reference/                           ← the C# and .NET reference shelf
+    _shelf.md                          ← shelf title, summary, order and intro
+    01-glossary.md
+  web-reference/                       ← more shelves are named <lang>-reference
+    _shelf.md
   tracks/
     pocket-quest/
       _track.md                        ← track overview
@@ -57,6 +60,8 @@ labs: [csharp-repl-basics]
 
 A track's `_track.md` has `title`, `summary` and `school` (all required), plus `project`, `order` (its position in its school) and its own `decks` and `labs`. Its body is the track's introduction. Docs and reference pages take `title`, `summary` and `group` only.
 
+A reference shelf is a folder named `reference` or `<lang>-reference` (such as `web-reference`) next to `docs/` and `tracks/`. Its `_shelf.md` has `title` and `summary` (required) and `order` (its position among the shelves); its body is the shelf's introduction. Pages in a shelf are keyed `<shelf>/<slug>` and linked as `/<shelf>/<slug>`, for example `/web-reference/flexbox`. Use `group` to sort pages into sections such as Start here, Language and How to.
+
 ## Supported Markdown
 
 - `#` to `####` headings (`##` and `###` appear in "On this page")
@@ -88,7 +93,7 @@ Raw HTML in a lesson is shown as text, never run. That keeps every page safe und
 |---|---|
 | `[Grid](/tracks/html-css/h13-grid)` | a lesson |
 | `[HTML & CSS](/tracks/html-css)` | a track's overview |
-| `[Lab setup](/docs/lab-setup)`, `[LINQ](/reference/linq)` | a doc or reference page |
+| `[Lab setup](/docs/lab-setup)`, `[LINQ](/reference/linq)` | a doc or reference page (any shelf: `/<shelf>/<slug>`) |
 | `[the C# deck](/decks/csharp)` | a quiz deck, ready to play |
 | `[the LINQ lab](/labs/csharp-linq-drills)` | a Terminal Lab |
 | `[your notes](/academy#notes)` | the Academy home |

@@ -88,7 +88,7 @@ test('progress and search over the built index', async () => {
   const index = {
     tracks: [{ id: 't', title: 'Track', lessons: [{ key: 't/a', title: 'LINQ basics', summary: 'Where and Select', outline: false, headings: ['Deferred execution'] }, { key: 't/b', title: 'Outline', outline: true }] }],
     docs: [{ key: 'docs/start', title: 'Getting started', summary: 'Setup' }],
-    reference: [{ key: 'reference/linq', title: 'LINQ', summary: 'Query syntax' }],
+    shelves: [{ id: 'reference', title: 'C# reference', pages: [{ key: 'reference/linq', title: 'LINQ', summary: 'Query syntax' }] }],
   };
   assert.equal(allEntries(index).length, 4);
   assert.deepEqual(progress(index.tracks[0].lessons, markDone(newAcademyState(), 't/a', AT)), { done: 1, total: 1, percent: 100 });

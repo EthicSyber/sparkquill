@@ -1,6 +1,6 @@
 ---
 title: dotnet CLI and project files
-group: Tooling
+group: .NET platform
 summary: The commands you use every day, what's in a .csproj, solutions, references and NuGet packages.
 ---
 ## Everyday commands

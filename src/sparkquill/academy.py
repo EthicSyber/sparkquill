@@ -1,11 +1,13 @@
-"""The Academy: Markdown lesson tracks, a C# reference and docs, built into static pages.
+"""The Academy: Markdown lesson tracks, reference shelves and docs, built into static pages.
 
 Everything lives in ``academy/``::
 
     academy/
       README.md                      how to write lessons (not published)
       docs/NN-<slug>.md              Academy docs (getting started, lab setup, …)
-      reference/NN-<slug>.md         the syntax reference
+      reference/_shelf.md            a reference shelf (the C# reference): title, summary, intro
+      reference/NN-<slug>.md         its pages, in number order
+      <lang>-reference/…             more shelves, laid out the same way (web-reference, …)
       tracks/<track>/_track.md       a track: title, school, project and an intro
       tracks/<track>/NN-<slug>.md    its lessons, in number order
 
@@ -13,7 +15,7 @@ Each file starts with front matter between ``---`` lines. Only the keys in
 :data:`FRONT_MATTER_KEYS` are accepted, and anything else in the folder is an
 error, the same strict rule as ``decks/`` and ``labs/``. Lesson ``decks`` and
 ``labs`` must name decks and labs that exist, and root links in the Markdown
-(``/tracks/<track>/<slug>``, ``/docs/<slug>``, ``/reference/<slug>``,
+(``/tracks/<track>/<slug>``, ``/docs/<slug>``, ``/<shelf>/<slug>``,
 ``/decks/<id>``, ``/labs/<id>``) must point at something real.
 
 :func:`render_site_pages` turns the Academy into HTML files: one per lesson and
@@ -36,18 +38,21 @@ from .errors import LessonValidationError, SparkQuillError, wrap_error
 from .mdhtml import Heading, render_markdown
 
 __all__ = [
-    "ACADEMY_INDEX_SCHEMA", "FRONT_MATTER_KEYS", "Academy", "AcademyPage", "Track",
+    "ACADEMY_INDEX_SCHEMA", "FRONT_MATTER_KEYS", "Academy", "AcademyPage", "Shelf", "Track",
     "build_academy_catalog", "load_academy", "parse_front_matter", "render_academy_home", "render_site_pages",
 ]
 
 ACADEMY_INDEX_SCHEMA = "sparkquill.academy/1"
-SECTIONS = ("docs", "reference")
+SECTIONS = ("docs",)
+SHELF = re.compile(r"^(?:reference|[a-z0-9][a-z0-9-]{0,40}-reference)$")
 FRONT_MATTER_KEYS = {
     "track": ("title", "summary", "project", "school", "order", "decks", "labs"),
+    "shelf": ("title", "summary", "order"),
     "lesson": ("title", "summary", "group", "status", "decks", "labs"),
     "page": ("title", "summary", "group"),
 }
-REQUIRED_KEYS = {"track": ("title", "summary", "school"), "lesson": ("title",), "page": ("title",)}
+REQUIRED_KEYS = {"track": ("title", "summary", "school"), "shelf": ("title", "summary"),
+                 "lesson": ("title",), "page": ("title",)}
 STATUSES = ("outline",)
 MAX_TITLE = 120
 MAX_SUMMARY = 400
@@ -63,7 +68,7 @@ _ITEM_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 class AcademyPage:
     """One lesson, doc or reference page."""
 
-    section: str          # a track id, "docs" or "reference"
+    section: str          # a track id, "docs" or a shelf id such as "reference"
     slug: str
     number: int
     title: str
@@ -107,23 +112,45 @@ class Track:
 
 
 @dataclass
+class Shelf:
+    """A reference shelf: ``<shelf>/_shelf.md`` and its pages in order (``reference`` is the C# shelf)."""
+
+    id: str
+    title: str
+    summary: str
+    order: int = 0
+    intro: str = ""
+    pages: list[AcademyPage] = field(default_factory=list)
+
+
+@dataclass
 class Academy:
     tracks: list[Track] = field(default_factory=list)
     docs: list[AcademyPage] = field(default_factory=list)
-    reference: list[AcademyPage] = field(default_factory=list)
+    shelves: list[Shelf] = field(default_factory=list)
+
+    @property
+    def reference(self) -> list[AcademyPage]:
+        """The C# reference shelf's pages (the shelf with id ``reference``)."""
+        return self.section("reference") or []
+
+    def shelf(self, name: str) -> Shelf | None:
+        return next((s for s in self.shelves if s.id == name), None)
 
     def pages(self) -> Iterable[AcademyPage]:
-        """Every page, docs first, then tracks in order, then the reference."""
+        """Every page, docs first, then tracks in order, then the reference shelves in order."""
         yield from self.docs
         for track in self.tracks:
             yield from track.lessons
-        yield from self.reference
+        for shelf in self.shelves:
+            yield from shelf.pages
 
     def section(self, name: str) -> list[AcademyPage] | None:
         if name == "docs":
             return self.docs
-        if name == "reference":
-            return self.reference
+        shelf = self.shelf(name)
+        if shelf is not None:
+            return shelf.pages
         track = next((t for t in self.tracks if t.id == name), None)
         return track.lessons if track else None
 
@@ -294,25 +321,42 @@ def load_academy(folder: str | Path, *, deck_ids: Iterable[str] | None = None,
     report = AcademyReport(Academy())
     if not folder.is_dir():
         return report
+    shelf_dirs: list[Path] = []
     for p in sorted(folder.iterdir()):
         if p.name == "README.md" or (p.is_dir() and p.name in (*SECTIONS, "tracks")):
             continue
+        if p.is_dir() and SHELF.match(p.name):
+            shelf_dirs.append(p)
+            continue
         report.errors.append((p.name, LessonValidationError(
             f"{p.name} does not belong in academy/.",
-            [{"path": "file", "message": "academy/ holds README.md, docs/, reference/ and tracks/ only"}])))
-    for section in SECTIONS:
-        if (folder / section).is_dir():
-            setattr(report.academy, section,
-                    _load_pages(folder / section, section, "page", report, section, decks, labs))
+            [{"path": "file", "message": "academy/ holds README.md, docs/, tracks/, reference/ and "
+                                         "<lang>-reference/ shelves only"}])))
+    if (folder / "docs").is_dir():
+        report.academy.docs = _load_pages(folder / "docs", "docs", "page", report, "docs", decks, labs)
+    for d in shelf_dirs:
+        if not (d / "_shelf.md").is_file():
+            report.errors.append((d.name, LessonValidationError(
+                f"{d.name} has no _shelf.md.", [{"path": "_shelf.md", "message": "every reference shelf needs one"}])))
+            continue
+        loaded = _read(d / "_shelf.md", f"{d.name}/_shelf.md", "shelf", report, decks, labs)
+        pages = _load_pages(d, d.name, "page", report, d.name, decks, labs, allow=("_shelf.md",))
+        if loaded is None:
+            continue
+        meta, intro = loaded
+        report.academy.shelves.append(Shelf(
+            id=d.name, title=meta["title"].strip(), summary=meta["summary"].strip(),
+            order=int(meta.get("order", "0")), intro=intro, pages=pages))
+    report.academy.shelves.sort(key=lambda s: (s.order, s.id))
     tracks_dir = folder / "tracks"
     if tracks_dir.is_dir():
         for d in sorted(tracks_dir.iterdir()):
             rel = f"tracks/{d.name}"
-            if not d.is_dir() or not SLUG.match(d.name) or d.name in SECTIONS:
+            if not d.is_dir() or not SLUG.match(d.name) or d.name in SECTIONS or SHELF.match(d.name):
                 report.errors.append((rel, LessonValidationError(
                     f"{rel} is not a track folder.",
                     [{"path": "track", "message": "tracks/ holds one folder per track, named like my-track "
-                                                  "(not docs or reference)"}])))
+                                                  "(not docs, reference or *-reference)"}])))
                 continue
             if not (d / "_track.md").is_file():
                 report.errors.append((rel, LessonValidationError(
@@ -337,6 +381,7 @@ def link_resolver(academy: Academy, deck_ids: Iterable[str], lab_ids: Iterable[s
     """Map root links in lesson Markdown to hrefs that work from any page in ``academy/<section>/``."""
     pages = {page.key for page in academy.pages()}
     tracks = {t.id for t in academy.tracks}
+    sections = {*SECTIONS, *(s.id for s in academy.shelves)}
     decks, labs = set(deck_ids), set(lab_ids)
 
     def resolve(target: str) -> str | None:
@@ -347,9 +392,9 @@ def link_resolver(academy: Academy, deck_ids: Iterable[str], lab_ids: Iterable[s
             return f"../{parts[1]}/index.html{frag}"
         if parts[0] == "tracks" and len(parts) == 3 and f"{parts[1]}/{parts[2]}" in pages:
             return f"../{parts[1]}/{parts[2]}.html{frag}"
-        if parts[0] in SECTIONS and len(parts) == 1:
+        if parts[0] in sections and len(parts) == 1:
             return f"../{parts[0]}/index.html{frag}"
-        if parts[0] in SECTIONS and len(parts) == 2 and f"{parts[0]}/{parts[1]}" in pages:
+        if parts[0] in sections and len(parts) == 2 and f"{parts[0]}/{parts[1]}" in pages:
             return f"../{parts[0]}/{parts[1]}.html{frag}"
         if parts == ["academy"]:
             return f"../../academy.html{frag}"
@@ -454,8 +499,9 @@ def _section_title(academy: Academy, section: str) -> tuple[str, str]:
     """(title, index href) for a section, from a page in it."""
     if section == "docs":
         return "Docs", "index.html"
-    if section == "reference":
-        return "C# reference", "index.html"
+    shelf = academy.shelf(section)
+    if shelf is not None:
+        return shelf.title, "index.html"
     track = next(t for t in academy.tracks if t.id == section)
     return track.title, "index.html"
 
@@ -497,13 +543,14 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
         problems.extend(f"academy/{source}: {p}" for p in doc.problems)
         return doc
 
-    sections: list[tuple[str, list[AcademyPage], Track | None]] = [("docs", academy.docs, None)]
+    sections: list[tuple[str, list[AcademyPage], Track | Shelf | None]] = [("docs", academy.docs, None)]
     sections += [(t.id, t.lessons, t) for t in academy.tracks]
-    sections.append(("reference", academy.reference, None))
+    sections += [(s.id, s.pages, s) for s in academy.shelves]
 
-    for section, pages, track in sections:
-        if not pages and track is None:
+    for section, pages, owner in sections:
+        if not pages and owner is None:
             continue
+        track = owner if isinstance(owner, Track) else None
         section_title, _ = _section_title(academy, section)
         for i, page in enumerate(pages):
             doc = render(page.body, page.source)
@@ -549,10 +596,14 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
             head_title, lead, eyebrow = track.title, track.summary, track.school
             extra = f'{project}<div class="course__body track__intro">{intro.html}</div>{_practice(track.decks, track.labs, deck_titles, lab_titles)}'
             count = f"{track.written} of {len(track.lessons)} lessons written"
+        elif isinstance(owner, Shelf):
+            intro = render(owner.intro, f"{owner.id}/_shelf.md")
+            head_title, lead, eyebrow = owner.title, owner.summary, "Reference"
+            extra = f'<div class="course__body track__intro">{intro.html}</div>' if intro.html.strip() else ""
+            count = f"{len(pages)} pages"
         else:
             head_title = section_title
-            lead = ("Setup guides and how the Academy works." if section == "docs"
-                    else "Short C# syntax pages to look things up while you work through a track.")
+            lead = "Setup guides and how the Academy works."
             eyebrow, extra, count = "Academy", "", f"{len(pages)} pages"
         body = f"""    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../academy.html">Academy</a></li><li aria-current="page">{html.escape(head_title, quote=False)}</li></ol></nav>
     <section class="page-head">
@@ -598,9 +649,8 @@ def render_academy_home(academy: Academy) -> str:
     if academy.docs:
         shelf.append(_card("academy/docs/index.html", "docs", "Docs", "Getting started, lab setup, how to learn here, "
                            "and how to add your own lessons.", f"{len(academy.docs)} pages"))
-    if academy.reference:
-        shelf.append(_card("academy/reference/index.html", "reference", "C# reference",
-                           "Short syntax pages to look things up while you work.", f"{len(academy.reference)} pages"))
+    for s in academy.shelves:
+        shelf.append(_card(f"academy/{s.id}/index.html", s.id, s.title, s.summary, f"{len(s.pages)} pages"))
     if shelf:
         out.append('<section class="library" aria-labelledby="shelf-title"><div class="library__bar">'
                    '<h2 id="shelf-title" class="section-title">Docs and reference</h2></div>'
@@ -627,5 +677,6 @@ def build_academy_catalog(academy: Academy) -> dict[str, Any]:
                     "url": f"academy/{t.id}/index.html", "lessons": [entry(p) for p in t.lessons]}
                    for t in academy.tracks],
         "docs": [entry(p) for p in academy.docs],
-        "reference": [entry(p) for p in academy.reference],
+        "shelves": [{"id": s.id, "title": s.title, "summary": s.summary, "url": f"academy/{s.id}/index.html",
+                     "pages": [entry(p) for p in s.pages]} for s in academy.shelves],
     }

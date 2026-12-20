@@ -341,12 +341,29 @@ def cmd_academy(args: argparse.Namespace) -> int:
     c = _console()
     for problem in report.problems:
         Console(sys.stderr).line(f"! {problem}", "amber")
+    if args.track and academy.shelf(args.track) is not None:
+        shelf = academy.shelf(args.track)
+        if args.json:
+            print(json.dumps({"id": shelf.id, "title": shelf.title, "pages": [
+                {"key": p.key, "title": p.title, "group": p.group, "url": p.path} for p in shelf.pages]}, indent=2))
+            return 0
+        c.line(f"{shelf.title}  ({shelf.id})", "bold", "cyan")
+        c.wrap(shelf.summary, "", "muted")
+        group = None
+        for p in shelf.pages:
+            if p.group != group:
+                group = p.group
+                if group:
+                    c.line(group, "magenta")
+            c.line(f"  {p.title}")
+        c.line(f"{len(shelf.pages)} pages · read them on the site: academy/{shelf.id}/index.html", "muted")
+        return 1 if report.errors else 0
     if args.track:
         track = next((t for t in academy.tracks if t.id == args.track), None)
         if track is None:
-            known = ", ".join(t.id for t in academy.tracks) or "none"
+            known = ", ".join([*(t.id for t in academy.tracks), *(s.id for s in academy.shelves)]) or "none"
             raise LessonValidationError(f"No Academy track {args.track!r}.",
-                                        [{"path": "track", "message": f"known tracks: {known}"}],
+                                        [{"path": "track", "message": f"known tracks and shelves: {known}"}],
                                         hint="Run sparkquill academy to list the tracks.")
         if args.json:
             print(json.dumps({"id": track.id, "title": track.title, "lessons": [
@@ -379,7 +396,8 @@ def cmd_academy(args: argparse.Namespace) -> int:
             school = t.school
             c.line(school, "magenta")
         c.line(f"  {c.paint(t.id.ljust(width), 'cyan')}  {t.written:>2}/{len(t.lessons):<2} written  {t.title}")
-    c.line(f"Docs: {len(academy.docs)} pages · C# reference: {len(academy.reference)} pages", "muted")
+    shelves = " · ".join(f"{s.title}: {len(s.pages)} pages ({s.id})" for s in academy.shelves)
+    c.line(f"Docs: {len(academy.docs)} pages" + (f" · {shelves}" if shelves else ""), "muted")
     c.line(f"List one track with: sparkquill academy {academy.tracks[0].id}", "muted")
     return 1 if report.errors else 0
 
@@ -549,8 +567,8 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--reset", action="store_true", help="start again from zero")
     s.set_defaults(fn=cmd_profile)
 
-    s = sub.add_parser("academy", help="list the Academy tracks, or one track's lessons")
-    s.add_argument("track", nargs="?", help="a track id, e.g. sentinel")
+    s = sub.add_parser("academy", help="list the Academy tracks and shelves, or one track or shelf")
+    s.add_argument("track", nargs="?", help="a track or reference shelf id, e.g. sentinel or reference")
     s.add_argument("--json", action="store_true", help="machine-readable output")
     s.add_argument("--root", default=".", help="the repository (default: here)")
     s.set_defaults(fn=cmd_academy)

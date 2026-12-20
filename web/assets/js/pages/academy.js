@@ -21,7 +21,7 @@ boot(async ({ store }) => {
   const sections = [
     ...(Array.isArray(index.tracks) ? index.tracks.map((t) => [t.id, t.lessons]) : []),
     ['docs', index.docs || []],
-    ['reference', index.reference || []],
+    ...(Array.isArray(index.shelves) ? index.shelves.map((s) => [s.id, s.pages]) : []),
   ];
   for (const [id, lessons] of sections) {
     const card = document.querySelector(`.track-card[data-section="${CSS.escape(id)}"]`);

@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-20
+
+The C# and .NET reference, much bigger: terms, syntax and how-to. Stage 1 of the Academy expansion (C# lessons, a web reference and a Python track follow).
+
+### Added
+
+- **C# and .NET reference: 29 new pages** (49 in all), grouped into Start here, Basics, Control flow and patterns, Types and objects, Collections and LINQ, Robustness, .NET platform, How to and Troubleshooting:
+  - Start here: a **glossary** of about 130 terms, a one-page **syntax cheat sheet**, every **keyword** with a one-line meaning, and **C# and .NET versions** (what each version added, up to C# 15 and .NET 11).
+  - Language: methods and parameters, tuples and deconstruction, namespaces and usings, iterators and `yield`, C# 15 **union types and closed hierarchies**, extension members (including C# 14 extension blocks and C# 15 extension indexers), operator overloading and indexers, attributes and reflection, regular expressions.
+  - .NET platform: NuGet and project files, dependency injection, configuration and options, logging, HttpClient, EF Core, unit testing with xUnit, minimal APIs, background services and timers.
+  - How to: read console input, read and write CSV, call a REST API, build a console menu app, build a command-line tool, publish an app, debug a program.
+- **Reference shelves**: besides `academy/reference/`, the Academy accepts `<lang>-reference/` folders (for the web and Python references to come). Each shelf has a `_shelf.md` with a title, summary, order and intro, its own card on the Academy home and its own index page.
+- `sparkquill academy reference` lists a shelf's pages, and `sparkquill academy` lists the shelves after the tracks.
+- `academy.Shelf`, `Academy.shelves` and `Academy.shelf(id)`.
+
+### Changed
+
+- The C# reference pages are renumbered into groups. Slugs are unchanged, so page addresses, progress and notes all carry over.
+- `Academy(tracks, docs, reference)` is now `Academy(tracks, docs, shelves)`. `Academy.reference` still returns the C# shelf's pages.
+- `academy/index.json` lists reference pages under `shelves` (one entry per shelf) instead of `reference`.
+
 ## [1.6.0] - 2026-12-20
 
 The Academy: the CodingAcademy lesson tracks move into SparkQuill, so lessons, quizzes and labs live on one site.
@@ -227,7 +248,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/EthicSyber/sparkquill/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/EthicSyber/sparkquill/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/EthicSyber/sparkquill/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EthicSyber/sparkquill/compare/v1.4.1...v1.5.0

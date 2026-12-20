@@ -78,16 +78,38 @@ CodingAcademy, a separate Blazor app, joins SparkQuill: lessons teach, quizzes a
 - ✅ Mark as done for XP, two new badges, notes with export and import, progress bars and search
 - ✅ Strict checks: front matter, file names, deck and lab ids, links between lessons, and every generated page's CSP
 
-## v1.7: Academy, next ⬜
+## v1.7: C# and .NET reference ✅ (2026-12-20)
+
+Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
+
+- ✅ Reference **shelves**: `academy/reference/` (C#) plus room for `<lang>-reference/` shelves, each with a `_shelf.md`
+- ✅ C# and .NET reference grows from 20 to 49 pages: a glossary of terms, a syntax cheat sheet, every keyword, C# and .NET versions, methods, tuples, namespaces, iterators, C# 15 unions and closed hierarchies, extension members, operators and indexers, attributes and reflection, regex
+- ✅ .NET platform pages: NuGet and project files, dependency injection, configuration and options, logging, HttpClient, EF Core, unit testing, minimal APIs, background services
+- ✅ How-to pages: console input, CSV, calling a REST API, a console menu app, a command-line tool, publishing, debugging
+
+## v1.8: C# lessons ⬜
+
+- ⬜ Write C# Guide and ASP.NET Core outline lessons (the user's top priority: learning C#)
+- ⬜ Link the new lessons to the reference pages and the C# deck
+
+## v1.9: Web reference ⬜
+
+- ⬜ `web-reference/` shelf: JavaScript, HTML and CSS terms, syntax and how-to
+
+## v1.10: Python projects and reference ⬜
+
+- ⬜ A Python track that builds useful projects step by step
+- ⬜ `python-reference/` shelf: language syntax, built-ins, the standard library and the most useful third-party libraries
+
+## v1.11: Academy, next ⬜
 
 - ⬜ Write the 124 outline lessons, track by track (next up: H4 tables, H5 forms, J4 operators, A4 DI and configuration, C# Guide M9, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
 - ⬜ Full-text lesson search (an index built at build time)
-- 💭 A Python track, to match the Python deck and labs
 
-## v1.8: Terminal Lab, level two ⬜
+## v1.12: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
@@ -100,7 +122,7 @@ CodingAcademy, a separate Blazor app, joins SparkQuill: lessons teach, quizzes a
 - ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.9: Hardening and polish ⬜
+## v1.13: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -113,7 +135,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.10: Study modes ⬜
+## v1.14: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -124,7 +146,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.11: Content engine ⬜
+## v1.15: Content engine ⬜
 
 More ways to make questions.
 
@@ -139,7 +161,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.12: Offline and installable ⬜
+## v1.16: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

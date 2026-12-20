@@ -192,13 +192,13 @@ How XP is earned:
 
 Ranks: Newbie (0), Script runner (100), Operator (300), Specialist (700), Engineer (1500), Architect (3000), Root (6000).
 
-### `academy`: the Academy tracks
+### `academy`: the Academy tracks and reference shelves
 
 ```
 sparkquill academy [TRACK] [--json] [--root DIR]
 ```
 
-Lists the Academy's tracks by school, with how many lessons each has written, or, given a track id, that track's lessons in order (outlines marked). Lessons are read on the website; this is a quick look from the terminal. Problems in `academy/` print as warnings and the exit code is `1`. An unknown track raises `LessonValidationError`. Needs the repository.
+Lists the Academy's tracks by school, with how many lessons each has written, then the reference shelves. Given a track id, it lists that track's lessons in order (outlines marked); given a shelf id such as `reference`, that shelf's pages by group. Lessons are read on the website; this is a quick look from the terminal. Problems in `academy/` print as warnings and the exit code is `1`. An unknown track or shelf raises `LessonValidationError`. Needs the repository.
 
 ```console
 $ sparkquill academy
@@ -206,7 +206,9 @@ C# and .NET
   csharp-guide   9/31 written  The C# Guide: zero to hero
   sentinel       3/26 written  Sentinel: Security Log Analyzer
   …
+Docs: 5 pages · C# and .NET reference: 49 pages (reference)
 $ sparkquill academy sentinel
+$ sparkquill academy reference --json
 ```
 
 ### `info`: what a deck contains
@@ -583,16 +585,17 @@ print(slugify("Typed answers (`sparkquill.matching`)"))   # typed-answers-sparkq
 
 ### Academy (`sparkquill.academy`)
 
-The Academy is Markdown in `academy/`: `docs/`, `reference/` and `tracks/<track>/` (a `_track.md` plus `NN-<slug>.md` lessons). Each file starts with front matter. Only known keys are accepted, anything else in the folder is an error, and `decks:` / `labs:` must name decks and labs that exist. How to write lessons: `academy/docs/04-adding-content.md`.
+The Academy is Markdown in `academy/`: `docs/`, `tracks/<track>/` (a `_track.md` plus `NN-<slug>.md` lessons), and reference shelves: `reference/` (C# and .NET) and any `<lang>-reference/` folder, each with a `_shelf.md` plus `NN-<slug>.md` pages. Each file starts with front matter. Only known keys are accepted, anything else in the folder is an error, and `decks:` / `labs:` must name decks and labs that exist. How to write lessons: `academy/docs/04-adding-content.md`.
 
 | Name | Meaning |
 |---|---|
 | `load_academy(folder, *, deck_ids=None, lab_ids=None)` | `AcademyReport(academy, errors)`. Collects every problem as `(path, LessonValidationError)`; `report.problems` gives them as text |
-| `Academy(tracks, docs, reference)` | `pages()` yields every page; `section(name)` gives one section's pages |
+| `Academy(tracks, docs, shelves)` | `pages()` yields every page; `section(name)` gives one track's, shelf's or the docs' pages; `shelf(id)` gives a `Shelf`; `reference` is the C# shelf's pages |
+| `Shelf` | `id`, `title`, `summary`, `order`, `intro` (Markdown), `pages` |
 | `Track` | `id`, `title`, `summary`, `school`, `project`, `order`, `decks`, `labs`, `intro` (Markdown), `lessons`, `written` |
 | `AcademyPage` | `section`, `slug`, `number`, `title`, `summary`, `group`, `outline`, `decks`, `labs`, `body`, plus `key` (`<section>/<slug>`, used for progress and notes) and `path` (where it is published) |
 | `parse_front_matter(text, *, source="page")` | `(meta, body)`. Raises `LessonValidationError` when the front matter is missing or broken |
-| `FRONT_MATTER_KEYS` | The keys allowed for a `track`, a `lesson` and a `page` (docs and reference) |
+| `FRONT_MATTER_KEYS` | The keys allowed for a `track`, a `shelf` (`_shelf.md`), a `lesson` and a `page` (docs and reference pages) |
 | `render_site_pages(academy, template, *, deck_titles, lab_titles)` | `({site path: html}, problems)`: every lesson page and section index. `template` is `web/academy.html`, which supplies the header, footer and CSP |
 | `render_academy_home(academy)` | The track cards `build` puts into `academy.html` |
 | `build_academy_catalog(academy)` | The `sparkquill.academy/1` index (`academy/index.json`) the website reads for progress, notes and search |
@@ -604,6 +607,7 @@ report = load_academy("academy")
 print(report.problems)                               # []
 sentinel = next(t for t in report.academy.tracks if t.id == "sentinel")
 print(sentinel.school, sentinel.lessons[0].key)      # C# and .NET sentinel/s00-the-business-case
+print(report.academy.shelves[0].title)               # C# and .NET reference
 ```
 
 ### Terminal UI (`sparkquill.tui`)

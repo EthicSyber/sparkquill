@@ -219,7 +219,9 @@ export function allEntries(index) {
   for (const t of Array.isArray(index.tracks) ? index.tracks : []) {
     for (const e of Array.isArray(t.lessons) ? t.lessons : []) out.push({ ...e, sectionTitle: t.title });
   }
-  for (const e of Array.isArray(index.reference) ? index.reference : []) out.push({ ...e, sectionTitle: 'C# reference' });
+  for (const s of Array.isArray(index.shelves) ? index.shelves : []) {
+    for (const e of isPlainObject(s) && Array.isArray(s.pages) ? s.pages : []) out.push({ ...e, sectionTitle: String(s.title || 'Reference') });
+  }
   return out;
 }
 

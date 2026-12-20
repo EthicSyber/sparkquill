@@ -40,7 +40,7 @@ Lessons that teach, linked to the quizzes and labs that prove it stuck. Each les
 | **C# and .NET** | The C# Guide (M0–M30) · Pocket Quest, a console RPG that becomes a web API · **Sentinel**, a SIEM-lite security log analyzer · ASP.NET Core (A0–A21) |
 | **Web** | JavaScript (J0–J30) · HTML & CSS (H0–H21) |
 
-Plus a 20-page C# reference and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 35 lessons are written so far and 124 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
+Plus a 49-page C# and .NET reference (a glossary of terms, a syntax cheat sheet, every keyword, the .NET platform from DI to EF Core, and step-by-step how-to pages) and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 35 lessons are written so far and 124 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
 
 ## `>_` Type the answer
 
@@ -177,7 +177,7 @@ src/sparkquill/   Python package: errors, schema, matching, models, files, legac
 web/              Website source: HTML pages, assets/css, assets/js/{core,ui,pages}
 decks/            The published quizzes (*.json), strict
 labs/             The terminal labs (*.json), strict
-academy/          The Academy: docs/, reference/ and tracks/<track>/ lessons as Markdown, strict
+academy/          The Academy: docs/, reference shelves and tracks/<track>/ lessons as Markdown, strict
 schema/           deck.schema.json and lab.schema.json, the canonical formats
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py, import_legacy.py (+ manifest)
