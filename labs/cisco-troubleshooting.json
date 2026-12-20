@@ -1,0 +1,180 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-troubleshooting",
+  "title": "Cisco troubleshooting: the branch is down",
+  "description": "A branch router can't reach HQ. Work up the layers with show commands, find two faults and fix them.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "troubleshooting",
+    "routing"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "advanced",
+  "host": "BR1",
+  "cwd": "#",
+  "timeLimit": 480,
+  "briefing": "Users at the branch say nothing works. BR1 G0/1 links to HQ over 198.51.100.0/30 (HQ is .1, BR1 should be .2).\nWork bottom up: is the interface up? Is the address right? Is there a route?\n\n  show ip interface brief           status and protocol for every interface\n  show interfaces g0/1              errors, duplex, speed, line protocol\n  show running-config interface g0/1\n  show ip route                     is there a default route?\n  ip route 0.0.0.0 0.0.0.0 NEXT-HOP a static default route\n  ping / traceroute\n\nThe clock is running. SparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "brief",
+      "task": "Check every interface's status.",
+      "hint": "show ip interface brief",
+      "accept": [
+        "show ip interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     192.168.50.1    YES NVRAM  up                    up\nGigabitEthernet0/1     198.51.100.6    YES NVRAM  administratively down down",
+      "explanation": "Two problems in one line: G0/1 is shut down, and its address is .6 when it should be .2."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "int",
+      "task": "Go to the uplink G0/1.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1",
+        "interface Gi0/1",
+        "interface G0/1",
+        "interface Gig0/1",
+        "interface GigabitEthernet 0/1",
+        "interface Gi 0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "ip",
+      "task": "Fix the address: 198.51.100.2/30.",
+      "hint": "ip address 198.51.100.2 255.255.255.252",
+      "accept": [
+        "ip address 198.51.100.2 255.255.255.252"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "A new ip address replaces the old one. .6 sat in the next /30 (198.51.100.4), so HQ could never answer."
+    },
+    {
+      "id": "noshut",
+      "task": "Bring G0/1 up.",
+      "hint": "no shutdown",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
+      "explanation": "administratively down always means someone typed shutdown."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "cwd": "#"
+    },
+    {
+      "id": "route",
+      "task": "Check the routing table for a way to HQ.",
+      "hint": "show ip route",
+      "accept": [
+        "show ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Codes: L - local, C - connected, S - static, O - OSPF\n\nGateway of last resort is not set\n\n      192.168.50.0/24 is variably subnetted, 2 subnets, 2 masks\nC        192.168.50.0/24 is directly connected, GigabitEthernet0/0\nL        192.168.50.1/32 is directly connected, GigabitEthernet0/0\n      198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks\nC        198.51.100.0/30 is directly connected, GigabitEthernet0/1\nL        198.51.100.2/32 is directly connected, GigabitEthernet0/1",
+      "explanation": "Gateway of last resort is not set: BR1 has no route to anything that isn't directly connected."
+    },
+    {
+      "id": "default",
+      "task": "Go back into config mode and add a default route via HQ, 198.51.100.1.",
+      "hint": "conf t, then ip route 0.0.0.0 0.0.0.0 198.51.100.1",
+      "accept": [
+        "ip route 0.0.0.0 0.0.0.0 198.51.100.1",
+        "ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/1 198.51.100.1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "0.0.0.0/0 matches everything. Longest prefix match means any more specific route still wins."
+    },
+    {
+      "id": "ping",
+      "task": "From config mode, ping HQ's server 203.0.113.10.",
+      "hint": "do ping 203.0.113.10",
+      "accept": [
+        "do ping 203.0.113.10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "output": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 203.0.113.10, timeout is 2 seconds:\n.!!!!\nSuccess rate is 80 percent (4/5), round-trip min/avg/max = 2/3/4 ms",
+      "explanation": "The first dot is normal: the router was waiting for ARP. The branch is back."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show interfaces g0/1",
+        "show interfaces gi0/1",
+        "show interfaces GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "GigabitEthernet0/1 is administratively down, line protocol is down\n  Internet address is 198.51.100.6/30\n  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec\n  Full-duplex, 1000Mb/s, media type is RJ45\n  0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored"
+    },
+    {
+      "accept": [
+        "show running-config interface g0/1",
+        "show running-config interface gi0/1",
+        "show run int g0/1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Building configuration...\n\nCurrent configuration : 96 bytes\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.6 255.255.255.252\n shutdown\nend"
+    },
+    {
+      "accept": [
+        "show cdp neighbors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nSW-BR1           Gig 0/0           160             S I    WS-C2960X Gig 0/24"
+    },
+    {
+      "accept": [
+        "ping 198.51.100.1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Sending 5, 100-byte ICMP Echos to 198.51.100.1, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms"
+    },
+    {
+      "accept": [
+        "traceroute 203.0.113.10"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Type escape sequence to abort.\nTracing the route to 203.0.113.10\n  1 198.51.100.1 1 msec 1 msec 1 msec\n  2 203.0.113.10 2 msec 2 msec 3 msec"
+    }
+  ]
+}

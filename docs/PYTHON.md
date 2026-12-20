@@ -256,6 +256,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
 | `sparkquill.catalog` | The library index (`decks/index.json`) |
 | `sparkquill.build` | Checking and building the website |
+| `sparkquill.mdhtml` | The small, safe Markdown renderer behind the website's Python API page |
 | `sparkquill.tui` | The terminal quiz and its neon console |
 | `sparkquill.errors` | The exceptions toolkit |
 
@@ -521,17 +522,38 @@ print(result.fixes)                          # [] (nothing needed repairing here
 
 | Name | Meaning |
 |---|---|
-| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema` |
+| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `python_docs` (`docs/PYTHON.md`) |
 | `Project.find(start=".")` | Walk up from `start` to the folder holding `web/` and `decks/`; `BuildError` if there is none |
 | `check_project(project)` | `(problems, decks)`: a list of problem strings (decks, labs and the web app), empty when all is well. Writes nothing |
 | `check_labs(project)` | `(problems, labs)` for `labs/` alone. A missing `labs/` folder means no labs |
-| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`. Returns `BuildReport(out, decks, questions, files, problems, labs)`. Raises `BuildError` with `details["problems"]` |
+| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`, and fill `api.html` from `docs/PYTHON.md`. Returns `BuildReport(out, decks, questions, files, problems, labs)`. Raises `BuildError` with `details["problems"]` |
+| `render_api_page(template, markdown)` | Fill the `<!-- sparkquill:api-toc -->` and `<!-- sparkquill:api-body -->` blocks of `web/api.html` with a contents list (`##` and `###` headings) and the rendered Markdown. `check_project` reports an `api.html` without both blocks |
 
 ```python
 from sparkquill.build import Project, check_project
 
 problems, decks = check_project(Project.find("."))
 print(problems, len(decks))     # [] 20
+```
+
+### Docs pages (`sparkquill.mdhtml`)
+
+The website's [Python API page](https://ethicsyber.github.io/sparkquill/api.html) is this file, rendered at build time. The renderer handles only what the docs use (headings, paragraphs, fenced code, pipe tables, lists, quotes, rules, inline code, bold, italics and links) and escapes everything: raw HTML in the Markdown shows as text, and only `https:`, `http:`, `mailto:` and `#anchor` links survive. Relative links such as `SCHEMA.md#terminal-labs` point at the file on GitHub.
+
+| Name | Meaning |
+|---|---|
+| `render_markdown(text, *, link_base=DOCS_BASE, skip_title=True)` | `Rendered(html, headings, title)`. With `skip_title` the first `#` heading becomes `title` and is left out of `html`. Raises `InvalidArgumentError` for anything but a `str` |
+| `Heading(level, id, text)` | One heading. `id` follows GitHub's anchor rule, with `-1`, `-2` … for repeats |
+| `slugify(text)` | GitHub's anchor for a heading: lower case, punctuation dropped, spaces to hyphens |
+| `DOCS_BASE` | Where relative links point: the repository's `docs/` folder on GitHub |
+
+```python
+from sparkquill.mdhtml import render_markdown, slugify
+
+doc = render_markdown("# Notes\n\n## `run(line)`: type a line\n\nSee [SCHEMA.md](SCHEMA.md). <b>x</b>")
+print(doc.title, [h.id for h in doc.headings])   # Notes ['runline-type-a-line']
+print("&lt;b&gt;" in doc.html)                     # True
+print(slugify("Typed answers (`sparkquill.matching`)"))   # typed-answers-sparkquillmatching
 ```
 
 ### Terminal UI (`sparkquill.tui`)
@@ -563,9 +585,13 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | `load_lab(path)` | Read and validate one file; it must be named `<id>.json` |
 | `load_labs_dir(folder)` | `LabFolderReport(labs, errors)`: `(path, lab)` pairs and `(path, error)` pairs. Only `<id>.json` and `README.md` are allowed |
 | `build_lab_catalog(labs)` | The `sparkquill.labs/1` index the website reads, ordered by platform, shell and difficulty |
-| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `CODE_SHELLS`, `COMMON_COMMANDS` | Format constants. `CODE_SHELLS` are the language consoles (`python`, `csharp`, `rust`), whose platform is `any` |
+| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `CODE_SHELLS`, `COMMON_COMMANDS` | Format constants. `CODE_SHELLS` are the language consoles (`python`, `csharp`, `rust`), whose platform is `any`. The `cisco` platform has one shell, `ios` |
 | `is_code_lab(lab)` | True for a language-console lab |
-| `prompt(lab, cwd)`, `not_found(shell, word)` | The prompt and the "command not found" text each shell shows |
+| `prompt(lab, cwd)`, `not_found(shell, word, *, mode="", pad=0)` | The prompt and the "command not found" text each shell shows. For `ios`, `mode` is the IOS mode and `pad` the prompt width, so the `^` marker of `% Invalid input` lines up |
+| `ios_navigate(mode, typed)` | The Cisco IOS mode changes every `ios` lab gets for free (`enable`, `disable`, `conf t`, `end`, `exit` and the sub-mode commands). Returns the new mode, `"exit"` to leave, or `None` |
+| `IOS_SUBMODES` | `(pattern, mode)` pairs: `interface g0/1` → `(config-if)#`, `router ospf 1` → `(config-router)#`, `line vty 0 4` → `(config-line)#` and so on. The web app uses the same patterns |
+
+**Cisco IOS labs** keep the mode in `cwd` (`>`, `#`, `(config)#`, `(config-if)#` …) and the prompt is the host name plus the mode (`R1(config-if)#`). As on a real router, a global command typed in a sub-mode runs in `(config)#`, `do show …` runs an EXEC command without leaving configuration mode, `hostname NAME` renames the prompt, and words can be shortened when the lab uses the `abbrev` match mode.
 
 **`LabSession.create(lab, *, timed=True)`** starts a run (`timed=False` ignores `timeLimit`).
 
@@ -592,6 +618,13 @@ print(session.run("ss -tulpn").output.splitlines()[-1].split()[4])   # 0.0.0.0:4
 print(session.run("nmap").output)           # bash: nmap: command not found
 print(session.run("df").kind)               # partial
 print(f"{len(session.done)}/{session.total}")  # 2/7
+
+ios = LabSession.create(load_lab("labs/cisco-ios-basics.json"), timed=False)
+for line in ("en", "conf t", "hostname R1", "int g0/0/0"):
+    ios.run(line)
+print(ios.prompt)                           # R1(config-if)#
+print(ios.run("do sh ip int br").kind)      # objective
+print(ios.run("end").kind, ios.prompt)      # command R1#
 ```
 
 ### XP, ranks and badges (`sparkquill.gamify`)

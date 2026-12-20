@@ -38,13 +38,13 @@ from .schema import DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, Adder, I
 
 LAB_SCHEMA = "sparkquill.lab/1"
 LAB_CATALOG_SCHEMA = "sparkquill.labs/1"
-PLATFORMS = ("linux", "macos", "windows", "any")
-SHELLS = ("bash", "zsh", "cmd", "powershell", "python", "csharp", "rust")
+PLATFORMS = ("linux", "macos", "windows", "cisco", "any")
+SHELLS = ("bash", "zsh", "cmd", "powershell", "ios", "python", "csharp", "rust")
 #: Interactive language consoles (REPLs): Python ``>>>``, C# ``>`` (csi / dotnet-script) and Rust ``>>`` (evcxr).
 CODE_SHELLS = ("python", "csharp", "rust")
 #: The shells that make sense on each platform. Code consoles run anywhere, so their platform is ``any``.
 PLATFORM_SHELLS = MappingProxyType({"linux": ("bash", "zsh"), "macos": ("zsh", "bash"), "windows": ("cmd", "powershell"),
-                                    "any": CODE_SHELLS})
+                                    "cisco": ("ios",), "any": CODE_SHELLS})
 SESSION_VERSION = 1
 
 LAB_LIMITS = MappingProxyType({
@@ -113,6 +113,14 @@ COMMON_COMMANDS = MappingProxyType({
         register-scheduledtask schtasks select-object select-string set-location sort-object
         start-scheduledtask stop-process test-netconnection type unregister-scheduledtask
         where-object whoami
+    """.split()),
+    "ios": frozenset("""
+        access-class access-list area auto-cost banner cdp channel-group clear clock configure copy
+        crypto debug default default-information description disable do duplex enable encapsulation
+        end erase exec-timeout exit hostname interface ip ipv6 lldp line logging login network
+        no ntp passive-interface password ping redistribute reload router service show shutdown
+        snmp-server spanning-tree speed standby switchport terminal traceroute transport undebug
+        username vlan write
     """.split()),
     "python": frozenset("""
         abs all any bool dict dir divmod enumerate filter float format help hex import int isinstance
@@ -361,6 +369,8 @@ def home_dir(lab: dict[str, Any]) -> str:
 
 
 def start_dir(lab: dict[str, Any]) -> str:
+    if lab["shell"] == "ios":
+        return lab.get("cwd") or ">"
     return lab.get("cwd") or home_dir(lab)
 
 
@@ -372,6 +382,8 @@ def prompt(lab: dict[str, Any], cwd: str) -> str:
     shell = lab["shell"]
     if shell in CODE_PROMPTS:
         return CODE_PROMPTS[shell]
+    if shell == "ios":
+        return f"{lab.get('host', IOS_HOST)}{cwd}"
     if shell == "cmd":
         return f"{cwd}>"
     if shell == "powershell":
@@ -384,16 +396,79 @@ def prompt(lab: dict[str, Any], cwd: str) -> str:
     return f"{user}@{host}:{short}{sigil} "
 
 
+# --------------------------------------------------------------------------- Cisco IOS modes
+
+#: Default host name in a Cisco IOS prompt (``Router>``).
+IOS_HOST = "Router"
+#: User EXEC and privileged EXEC. Every other mode is a configuration mode: ``(config)#``, ``(config-if)#`` …
+IOS_EXEC_MODES = (">", "#")
+IOS_EXIT = "exit"
+IOS_DO_TIP = "[sim] show is an EXEC command. In configuration mode, put do in front: do show ..."
+_IOS_CONF_T = ["configure terminal", "conf t", "config t", "configure t", "conf term", "config terminal"]
+_INT = r"int(?:e|er|erf|erfa|erfac|erface)?"
+#: Built-in moves into configuration sub-modes, tried in order (case-insensitive, whole line).
+IOS_SUBMODES = (
+    (_INT + r"[ \t]+range[ \t]+[^ \t].*", "(config-if-range)#"),
+    (_INT + r"[ \t]*[A-Za-z-]+[0-9/]+\.[0-9]+", "(config-subif)#"),
+    (_INT + r"[ \t]*[A-Za-z-]+[ \t]*[0-9/.:]+", "(config-if)#"),
+    (r"router[ \t]+(?:ospf|eigrp|bgp|rip)(?:[ \t]+[0-9]+)?", "(config-router)#"),
+    (r"line[ \t]+(?:con|console|vty|aux)(?:[ \t]+[0-9]+)*", "(config-line)#"),
+    (r"vlan[ \t]+[0-9]+(?:[,-][0-9]+)*", "(config-vlan)#"),
+    (r"ip[ \t]+access-list[ \t]+standard[ \t]+[^ \t]+", "(config-std-nacl)#"),
+    (r"ip[ \t]+access-list[ \t]+extended[ \t]+[^ \t]+", "(config-ext-nacl)#"),
+    (r"ip[ \t]+dhcp[ \t]+pool[ \t]+[^ \t]+", "(dhcp-config)#"),
+    (r"route-map[ \t]+[^ \t]+(?:[ \t]+(?:permit|deny))?(?:[ \t]+[0-9]+)?", "(config-route-map)#"),
+)
+_IOS_HOSTNAME = re.compile(r"(?:hostname|hostnam|hostna|hostn|host|hos|ho)[ \t]+([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}[A-Za-z0-9])?)",
+                           re.IGNORECASE | re.ASCII)
+_IOS_SUBMODE_RES = tuple((re.compile(pattern, re.IGNORECASE | re.ASCII), mode) for pattern, mode in IOS_SUBMODES)
+
+
+def ios_navigate(mode: str, typed: str) -> str | None:
+    """Cisco IOS mode changes that every lab gets for free.
+
+    ``enable``, ``disable``, ``configure terminal``, ``end``, ``exit`` and the
+    sub-mode commands in :data:`IOS_SUBMODES` (``interface g0/1``, ``router ospf 1``,
+    ``line vty 0 4``, ``vlan 10`` …). Returns the new mode, :data:`IOS_EXIT` to
+    leave the lab, or ``None`` when the line is not a mode change.
+    """
+    t = trim(typed)
+    config = mode not in IOS_EXEC_MODES
+    if mode == ">" and is_match(t, ["enable"], "abbrev"):
+        return "#"
+    if mode == "#" and is_match(t, ["disable"], "abbrev"):
+        return ">"
+    if mode == "#" and is_match(t, _IOS_CONF_T, "abbrev"):
+        return "(config)#"
+    if config and is_match(t, ["end"], "abbrev"):
+        return "#"
+    if is_match(t, ["exit"], "abbrev") or (not config and is_match(t, ["logout"], "abbrev")):
+        if mode == "(config)#":
+            return "#"
+        return "(config)#" if config else IOS_EXIT
+    if config:
+        for pattern, target in _IOS_SUBMODE_RES:
+            if pattern.fullmatch(t):
+                return target
+    return None
+
+
 #: The prompt of each language console.
 CODE_PROMPTS = MappingProxyType({"python": ">>> ", "csharp": "> ", "rust": ">> "})
 CODE_NO_OUTPUT = "[sim] This lab has no output for that line. Type hint if you are stuck."
 
 
-def not_found(shell: str, word: str) -> str:
+def not_found(shell: str, word: str, *, mode: str = "", pad: int = 0) -> str:
     """The shell's own error for an unknown command (or, in a language console, an unknown name).
 
     In a console ``word`` is the name the line starts with, or ``""`` when it starts with something else.
+    For Cisco IOS, ``mode`` is the prompt suffix (``>``, ``#``, ``(config)#`` …) and ``pad`` the prompt's
+    width, so the ``^`` marker lines up under the typed line.
     """
+    if shell == "ios":
+        if mode in IOS_EXEC_MODES:
+            return "% Unknown command or computer name, or unable to find computer address"
+        return " " * pad + "^\n% Invalid input detected at '^' marker."
     if shell in CODE_SHELLS:
         if not word:
             return CODE_NO_OUTPUT
@@ -494,6 +569,8 @@ class LabSession:
             fail("the saved state is damaged")
         if not isinstance(saved.get("hints"), int) or saved["hints"] < 0:
             fail("the saved state is damaged")
+        if "host" in saved and not (isinstance(saved["host"], str) and HOST.match(saved["host"])):
+            fail("the saved state is damaged")
         misses = saved.get("misses", 0)
         if not isinstance(misses, int) or isinstance(misses, bool) or misses < 0:
             fail("the saved state is damaged")
@@ -506,7 +583,8 @@ class LabSession:
 
     @property
     def prompt(self) -> str:
-        return prompt(self.lab, self.cwd)
+        host = self.state.get("host")
+        return prompt({**self.lab, "host": host} if host else self.lab, self.cwd)
 
     @property
     def done(self) -> list[str]:
@@ -552,29 +630,51 @@ class LabSession:
         history.append(typed)
         del history[: max(0, len(history) - LAB_LIMITS["maxHistory"])]
 
+        attempts = self._attempts(typed)
+        renamed = self._ios_hostname(typed)
         for obj in self.lab["objectives"]:
-            if self._applies(obj, typed):
+            hit = self._hit(obj, attempts)
+            if hit is not None:
                 fresh = obj["id"] not in self.state["done"]
                 if fresh:
                     self.state["done"].append(obj["id"])
-                self._move(obj)
-                output = obj.get("output") or self._command_output(typed)
+                self._arrive(hit, obj)
+                self._rename(renamed)
+                output = obj.get("output") or self._command_output(attempts)
                 finished = fresh and self.is_complete
                 if finished:
                     self.state["finishedAt"] = _now()
                 return Reply("objective" if fresh else "command", output, [obj["id"]] if fresh else [],
                              finished=finished)
         for cmd in self.lab.get("commands", []):
-            if self._applies(cmd, typed):
-                self._move(cmd)
+            hit = self._hit(cmd, attempts)
+            if hit is not None:
+                self._arrive(hit, cmd)
+                self._rename(renamed)
                 return Reply("command", cmd.get("output", ""))
         shell = self.lab["shell"]
+        if shell == "ios":
+            target = ios_navigate(self.state["cwd"], typed)
+            if target == IOS_EXIT:
+                return Reply("exit")
+            if target is not None:
+                self.state["cwd"] = target
+                return Reply("command")
+            if renamed:
+                self._rename(renamed)
+                self.state["cwd"] = "(config)#"
+                return Reply("command")
         word = _first_word(typed, shell)
         if word in BUILTINS and typed.lower() == word:
             return self._builtin(word)
         self.state["misses"] = self.state.get("misses", 0) + 1
-        if word and (word in self._known_words() or word in COMMON_COMMANDS[shell]):
+        if shell == "ios" and self.state["cwd"] not in IOS_EXEC_MODES and len(word) >= 2 and "show".startswith(word):
+            return Reply("unknown", not_found(shell, word, mode=self.state["cwd"], pad=len(self.prompt))
+                         + "\n" + IOS_DO_TIP)
+        if word and self._is_known(word):
             return Reply("partial", CODE_NO_OUTPUT if shell in CODE_SHELLS else NO_OUTPUT)
+        if shell == "ios":
+            return Reply("unknown", not_found(shell, word, mode=self.state["cwd"], pad=len(self.prompt)))
         if shell in CODE_SHELLS:
             return Reply("unknown", not_found(shell, _FIRST_NAME.match(typed).group(0) if word else ""))
         return Reply("unknown", not_found(shell, _FIRST_WORD.match(typed).group(0) if word else typed))
@@ -609,15 +709,62 @@ class LabSession:
         if entry.get("cwd"):
             self.state["cwd"] = entry["cwd"]
 
-    def _applies(self, entry: dict[str, Any], typed: str) -> bool:
-        return entry.get("in", self.state["cwd"]) == self.state["cwd"] and _matches(entry, typed)
+    def _attempts(self, typed: str) -> list[tuple[str, str]]:
+        """``(text, folder)`` pairs to match, in order.
 
-    def _command_output(self, typed: str) -> str:
+        In a Cisco IOS configuration sub-mode a line is also tried as a global
+        ``(config)#`` command (IOS drops back to global configuration for it),
+        and in any configuration mode ``do CMD`` runs CMD as if at ``#``.
+        """
+        cwd = self.state["cwd"]
+        attempts = [(typed, cwd)]
+        if self.lab["shell"] == "ios" and cwd not in IOS_EXEC_MODES:
+            if cwd != "(config)#":
+                attempts.append((typed, "(config)#"))
+            if typed[:3].lower() == "do " and trim(typed[3:]):
+                attempts.append((trim(typed[3:]), "#"))
+        return attempts
+
+    def _ios_hostname(self, typed: str) -> str | None:
+        """The new name when this line is ``hostname NAME`` in IOS configuration mode."""
+        if self.lab["shell"] != "ios" or self.state["cwd"] in IOS_EXEC_MODES:
+            return None
+        m = _IOS_HOSTNAME.fullmatch(typed)
+        return m.group(1) if m else None
+
+    def _rename(self, name: str | None) -> None:
+        if name:
+            self.state["host"] = name
+
+    def _arrive(self, hit: str, entry: dict[str, Any]) -> None:
+        """Apply an entry that matched in folder ``hit``: a ``do`` command stays put; a global one leaves the sub-mode."""
+        if hit != self.state["cwd"]:
+            if hit == "#":
+                return
+            self.state["cwd"] = hit
+        self._move(entry)
+
+    def _hit(self, entry: dict[str, Any], attempts: list[tuple[str, str]]) -> str | None:
+        """The folder (mode) an entry matched in, or ``None``."""
+        for text, where in attempts:
+            if entry.get("in", where) == where and _matches(entry, text):
+                return where
+        return None
+
+    def _command_output(self, attempts: list[tuple[str, str]]) -> str:
         for cmd in self.lab.get("commands", []):
-            if self._applies(cmd, typed):
-                self._move(cmd)
+            hit = self._hit(cmd, attempts)
+            if hit is not None:
+                self._arrive(hit, cmd)
                 return cmd.get("output", "")
         return ""
+
+    def _is_known(self, word: str) -> bool:
+        """A command this shell or lab knows. IOS also knows abbreviations of 2+ letters (``sh`` = ``show``)."""
+        known = self._known_words() | COMMON_COMMANDS[self.lab["shell"]]
+        if word in known:
+            return True
+        return self.lab["shell"] == "ios" and len(word) >= 2 and any(k.startswith(word) for k in known)
 
     def _known_words(self) -> set[str]:
         words = set()
@@ -737,6 +884,7 @@ def dumps_lab(lab: dict[str, Any]) -> str:
 
 
 __all__ = [
-    "LAB_SCHEMA", "LAB_LIMITS", "PLATFORMS", "SHELLS", "CODE_SHELLS", "is_code_lab", "LabSession", "Reply", "check_lab", "validate_lab",
+    "LAB_SCHEMA", "LAB_LIMITS", "PLATFORMS", "SHELLS", "CODE_SHELLS", "is_code_lab", "ios_navigate",
+    "IOS_SUBMODES", "LabSession", "Reply", "check_lab", "validate_lab",
     "load_lab", "load_labs_dir", "build_lab_catalog", "dumps_lab", "prompt", "not_found",
 ]

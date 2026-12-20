@@ -1,0 +1,258 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-vlans-and-trunks",
+  "title": "Cisco switching: VLANs and trunks",
+  "description": "Create VLANs, put access ports in them and build an 802.1Q trunk to the next switch.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "switching",
+    "vlan",
+    "trunk"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "SW1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "SW1 is an access switch. Staff PCs go in VLAN 10, phones and printers in VLAN 20, and G0/1 uplinks to SW2.\n\n  vlan 10 / name STAFF                       create and name a VLAN\n  interface range f0/1 - 12                  configure many ports at once\n  switchport mode access                     an access port carries one VLAN\n  switchport access vlan 10\n  switchport mode trunk                      a trunk carries many VLANs, tagged with 802.1Q\n  switchport trunk native vlan 99            the one untagged VLAN on the trunk\n  switchport trunk allowed vlan 10,20,99     only these VLANs cross the trunk\n  switchport nonegotiate                     turn off DTP\n  show vlan brief / show interfaces trunk\n\nYou start in privileged EXEC. SparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "vlan10",
+      "task": "Create VLAN 10.",
+      "hint": "vlan 10",
+      "accept": [
+        "vlan 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-vlan)#",
+      "explanation": "vlan 10 creates the VLAN (if needed) and enters (config-vlan)#."
+    },
+    {
+      "id": "name10",
+      "task": "Name VLAN 10 STAFF.",
+      "hint": "name STAFF",
+      "accept": [
+        "name STAFF"
+      ],
+      "match": "abbrev",
+      "in": "(config-vlan)#",
+      "explanation": "Names are only labels, but they make show vlan brief readable."
+    },
+    {
+      "id": "vlan20",
+      "task": "Create VLAN 20 and enter its config.",
+      "hint": "vlan 20",
+      "accept": [
+        "vlan 20"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-vlan)#",
+      "explanation": "A global command typed in a sub-mode drops you back to (config)# and runs there, so this works from (config-vlan)#."
+    },
+    {
+      "id": "name20",
+      "task": "Name VLAN 20 DEVICES.",
+      "hint": "name DEVICES",
+      "accept": [
+        "name DEVICES"
+      ],
+      "match": "abbrev",
+      "in": "(config-vlan)#",
+      "explanation": "VLAN 99 (NATIVE) is already set up for the trunk."
+    },
+    {
+      "id": "range",
+      "task": "Configure ports F0/1 to F0/12 together.",
+      "hint": "interface range f0/1 - 12",
+      "accept": [
+        "interface range FastEthernet0/1 - 12",
+        "interface range Fa0/1 - 12",
+        "interface range F0/1 - 12",
+        "interface range FastEthernet0/1-12",
+        "interface range Fa0/1-12",
+        "interface range f0/1 -12",
+        "interface range Fa0/1 -12",
+        "interface range Fa 0/1 - 12"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if-range)#",
+      "explanation": "interface range applies every command to all 12 ports."
+    },
+    {
+      "id": "access",
+      "task": "Make them access ports.",
+      "hint": "switchport mode access",
+      "accept": [
+        "switchport mode access"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "An access port never trunks, even if the other end asks with DTP."
+    },
+    {
+      "id": "accvlan",
+      "task": "Put them in VLAN 10.",
+      "hint": "switchport access vlan 10",
+      "accept": [
+        "switchport access vlan 10"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "Untagged frames on these ports now belong to VLAN 10."
+    },
+    {
+      "id": "uplink",
+      "task": "Configure the uplink G0/1.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1",
+        "interface Gi0/1",
+        "interface G0/1",
+        "interface Gig0/1",
+        "interface GigabitEthernet 0/1",
+        "interface Gi 0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "explanation": "Back to (config)# and into the single uplink port."
+    },
+    {
+      "id": "trunk",
+      "task": "Make G0/1 a trunk.",
+      "hint": "switchport mode trunk",
+      "accept": [
+        "switchport mode trunk"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
+      "explanation": "On some switches you must first set switchport trunk encapsulation dot1q. This one only does 802.1Q."
+    },
+    {
+      "id": "native",
+      "task": "Set the native VLAN on the trunk to 99.",
+      "hint": "switchport trunk native vlan 99",
+      "accept": [
+        "switchport trunk native vlan 99"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Both ends must agree, or CDP logs a native VLAN mismatch. Moving it off VLAN 1 is a security habit."
+    },
+    {
+      "id": "allowed",
+      "task": "Allow only VLANs 10, 20 and 99 on the trunk.",
+      "hint": "switchport trunk allowed vlan 10,20,99",
+      "accept": [
+        "switchport trunk allowed vlan 10,20,99",
+        "switchport trunk allowed vlan 10, 20, 99"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Careful: switchport trunk allowed vlan add 30 adds one. Without add, the list is replaced."
+    },
+    {
+      "id": "nonego",
+      "task": "Turn off DTP negotiation on the trunk.",
+      "hint": "switchport nonegotiate",
+      "accept": [
+        "switchport nonegotiate"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "DTP lets an attacker's PC ask for a trunk. Hard-code the mode and turn it off."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "cwd": "#",
+      "explanation": "Now check your work."
+    },
+    {
+      "id": "showvlan",
+      "task": "List the VLANs and which ports are in them.",
+      "hint": "show vlan brief (sh vl br)",
+      "accept": [
+        "show vlan brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/13, Fa0/14, Fa0/15, Fa0/16\n                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20\n                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24, Gi0/2\n10   STAFF                            active    Fa0/1, Fa0/2, Fa0/3, Fa0/4\n                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8\n                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12\n20   DEVICES                          active    \n99   NATIVE                           active    \n1002 fddi-default                     act/unsup \n1003 token-ring-default               act/unsup",
+      "explanation": "Trunk ports are not listed in show vlan brief. Use show interfaces trunk for those."
+    },
+    {
+      "id": "showtrunk",
+      "task": "Check the trunk.",
+      "hint": "show interfaces trunk (sh int trunk)",
+      "accept": [
+        "show interfaces trunk"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port        Mode             Encapsulation  Status        Native vlan\nGi0/1       on               802.1q         trunking      99\n\nPort        Vlans allowed on trunk\nGi0/1       10,20,99\n\nPort        Vlans allowed and active in management domain\nGi0/1       10,20,99\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi0/1       10,20,99",
+      "explanation": "Mode on means hard-coded trunk. VLAN 20 crosses the trunk even with no local ports in it."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show interfaces status"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port      Name   Status       Vlan       Duplex  Speed Type\nFa0/1            connected    10         a-full  a-100 10/100BaseTX\nGi0/1            connected    trunk      a-full a-1000 10/100/1000BaseTX"
+    },
+    {
+      "accept": [
+        "show interfaces f0/1 switchport",
+        "show interfaces fa0/1 switchport"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Name: Fa0/1\nSwitchport: Enabled\nAdministrative Mode: static access\nOperational Mode: static access\nAccess Mode VLAN: 10 (STAFF)\nNegotiation of Trunking: Off"
+    },
+    {
+      "accept": [
+        "show vtp status"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "VTP Version capable             : 1 to 3\nVTP version running             : 2\nVTP Domain Name                 : \nVTP Operating Mode              : Transparent\nNumber of existing VLANs        : 8"
+    },
+    {
+      "accept": [
+        "show cdp neighbors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nSW2              Gig 0/1           144             S I    WS-C2960X Gig 0/1"
+    }
+  ]
+}

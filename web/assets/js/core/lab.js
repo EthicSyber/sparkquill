@@ -15,12 +15,12 @@ import { fetchJson } from './decks.js';
 
 export const LAB_SCHEMA = 'sparkquill.lab/1';
 export const LAB_CATALOG_SCHEMA = 'sparkquill.labs/1';
-export const PLATFORMS = Object.freeze(['linux', 'macos', 'windows', 'any']);
-export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell', 'python', 'csharp', 'rust']);
+export const PLATFORMS = Object.freeze(['linux', 'macos', 'windows', 'cisco', 'any']);
+export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell', 'ios', 'python', 'csharp', 'rust']);
 /** Interactive language consoles: Python ">>>", C# ">" (csi / dotnet-script), Rust ">>" (evcxr). */
 export const CODE_SHELLS = Object.freeze(['python', 'csharp', 'rust']);
 /** The shells that make sense on each platform. Code consoles run anywhere, so their platform is "any". */
-export const PLATFORM_SHELLS = Object.freeze({ linux: ['bash', 'zsh'], macos: ['zsh', 'bash'], windows: ['cmd', 'powershell'], any: CODE_SHELLS });
+export const PLATFORM_SHELLS = Object.freeze({ linux: ['bash', 'zsh'], macos: ['zsh', 'bash'], windows: ['cmd', 'powershell'], cisco: ['ios'], any: CODE_SHELLS });
 export const SESSION_VERSION = 1;
 
 export const LAB_LIMITS = Object.freeze({
@@ -59,6 +59,7 @@ export const COMMON_COMMANDS = Object.freeze({
   zsh: Object.freeze(new Set(['awk', 'cat', 'cd', 'chmod', 'chown', 'cp', 'crontab', 'csrutil', 'curl', 'cut', 'date', 'defaults', 'df', 'dig', 'dscl', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'grep', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'launchctl', 'less', 'log', 'ls', 'lsof', 'man', 'mdfind', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'open', 'osascript', 'pbcopy', 'pbpaste', 'ping', 'pkill', 'plutil', 'pmset', 'profiles', 'ps', 'pwd', 'rm', 'say', 'scutil', 'sed', 'shortcuts', 'sort', 'spctl', 'ss', 'stat', 'sudo', 'sw_vers', 'system_profiler', 'systemctl', 'tail', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
   cmd: Object.freeze(new Set(['arp', 'attrib', 'cd', 'chdir', 'cls', 'copy', 'del', 'dir', 'dotnet', 'echo', 'find', 'findstr', 'hostname', 'ipconfig', 'more', 'move', 'net', 'netstat', 'nslookup', 'ping', 'qprocess', 'query', 'quser', 'reg', 'sc', 'schtasks', 'set', 'systeminfo', 'taskkill', 'tasklist', 'tree', 'type', 'ver', 'wevtutil', 'whoami', 'wmic'])),
   powershell: Object.freeze(new Set(['cat', 'cd', 'clear-host', 'dir', 'disable-scheduledtask', 'dotnet', 'echo', 'enable-scheduledtask', 'export-scheduledtask', 'gci', 'gcm', 'get-acl', 'get-childitem', 'get-ciminstance', 'get-command', 'get-content', 'get-date', 'get-eventlog', 'get-filehash', 'get-help', 'get-item', 'get-localgroupmember', 'get-localuser', 'get-location', 'get-member', 'get-netipaddress', 'get-nettcpconnection', 'get-process', 'get-scheduledtask', 'get-scheduledtaskinfo', 'get-service', 'get-winevent', 'gps', 'gsv', 'ls', 'measure-object', 'new-scheduledtaskaction', 'new-scheduledtasktrigger', 'ps', 'pwd', 'register-scheduledtask', 'schtasks', 'select-object', 'select-string', 'set-location', 'sort-object', 'start-scheduledtask', 'stop-process', 'test-netconnection', 'type', 'unregister-scheduledtask', 'where-object', 'whoami'])),
+  ios: Object.freeze(new Set(['access-class', 'access-list', 'area', 'auto-cost', 'banner', 'cdp', 'channel-group', 'clear', 'clock', 'configure', 'copy', 'crypto', 'debug', 'default', 'default-information', 'description', 'disable', 'do', 'duplex', 'enable', 'encapsulation', 'end', 'erase', 'exec-timeout', 'exit', 'hostname', 'interface', 'ip', 'ipv6', 'line', 'lldp', 'logging', 'login', 'network', 'no', 'ntp', 'passive-interface', 'password', 'ping', 'redistribute', 'reload', 'router', 'service', 'show', 'shutdown', 'snmp-server', 'spanning-tree', 'speed', 'standby', 'switchport', 'terminal', 'traceroute', 'transport', 'undebug', 'username', 'vlan', 'write'])),
   python: Object.freeze(new Set(['abs', 'all', 'any', 'bool', 'chr', 'class', 'def', 'dict', 'dir', 'divmod', 'enumerate', 'filter', 'float', 'for', 'format', 'from', 'help', 'hex', 'if', 'import', 'int', 'isinstance', 'lambda', 'len', 'list', 'map', 'max', 'min', 'open', 'ord', 'print', 'range', 'repr', 'reversed', 'round', 'set', 'sorted', 'str', 'sum', 'tuple', 'type', 'while', 'zip'])),
   csharp: Object.freeze(new Set(['array', 'bool', 'char', 'class', 'console', 'convert', 'datetime', 'decimal', 'dictionary', 'double', 'enumerable', 'for', 'foreach', 'guid', 'if', 'int', 'list', 'math', 'new', 'record', 'string', 'timespan', 'using', 'var', 'while'])),
   rust: Object.freeze(new Set(['box', 'enum', 'err', 'fn', 'for', 'format', 'if', 'impl', 'let', 'loop', 'match', 'mut', 'none', 'ok', 'option', 'print', 'println', 'result', 'some', 'string', 'struct', 'use', 'vec', 'while'])),
@@ -266,6 +267,7 @@ export function homeDir(lab) {
 }
 
 export function startDir(lab) {
+  if (lab.shell === 'ios') return lab.cwd || '>';
   return lab.cwd || homeDir(lab);
 }
 
@@ -275,6 +277,7 @@ export function prompt(lab, cwd) {
   const host = lab.host || DEFAULT_HOST;
   const home = homeDir(lab);
   if (CODE_PROMPTS[lab.shell]) return CODE_PROMPTS[lab.shell];
+  if (lab.shell === 'ios') return `${lab.host || IOS_HOST}${cwd}`;
   if (lab.shell === 'cmd') return `${cwd}>`;
   if (lab.shell === 'powershell') return `PS ${cwd}> `;
   const short = cwd === home || cwd.startsWith(`${home}/`) ? `~${cwd.slice(home.length)}` : cwd;
@@ -285,6 +288,54 @@ export function prompt(lab, cwd) {
   return `${user}@${host}:${short}${user === 'root' ? '#' : '$'} `;
 }
 
+/* ------------------------------------------------------- Cisco IOS modes */
+
+/** Default host name in a Cisco IOS prompt (Router>). */
+export const IOS_HOST = 'Router';
+/** User EXEC and privileged EXEC. Every other mode is a configuration mode. */
+export const IOS_EXEC_MODES = Object.freeze(['>', '#']);
+export const IOS_EXIT = 'exit';
+export const IOS_DO_TIP = '[sim] show is an EXEC command. In configuration mode, put do in front: do show ...';
+const IOS_CONF_T = ['configure terminal', 'conf t', 'config t', 'configure t', 'conf term', 'config terminal'];
+const INT = 'int(?:e|er|erf|erfa|erfac|erface)?';
+/** Built-in moves into configuration sub-modes, tried in order. Mirrors IOS_SUBMODES in labs.py. */
+export const IOS_SUBMODES = Object.freeze([
+  [`${INT}[ \\t]+range[ \\t]+[^ \\t].*`, '(config-if-range)#'],
+  [`${INT}[ \\t]*[A-Za-z-]+[0-9/]+\\.[0-9]+`, '(config-subif)#'],
+  [`${INT}[ \\t]*[A-Za-z-]+[ \\t]*[0-9/.:]+`, '(config-if)#'],
+  ['router[ \\t]+(?:ospf|eigrp|bgp|rip)(?:[ \\t]+[0-9]+)?', '(config-router)#'],
+  ['line[ \\t]+(?:con|console|vty|aux)(?:[ \\t]+[0-9]+)*', '(config-line)#'],
+  ['vlan[ \\t]+[0-9]+(?:[,-][0-9]+)*', '(config-vlan)#'],
+  ['ip[ \\t]+access-list[ \\t]+standard[ \\t]+[^ \\t]+', '(config-std-nacl)#'],
+  ['ip[ \\t]+access-list[ \\t]+extended[ \\t]+[^ \\t]+', '(config-ext-nacl)#'],
+  ['ip[ \\t]+dhcp[ \\t]+pool[ \\t]+[^ \\t]+', '(dhcp-config)#'],
+  ['route-map[ \\t]+[^ \\t]+(?:[ \\t]+(?:permit|deny))?(?:[ \\t]+[0-9]+)?', '(config-route-map)#'],
+].map(([pattern, mode]) => Object.freeze([pattern, mode])));
+const IOS_SUBMODE_RES = IOS_SUBMODES.map(([pattern, mode]) => [new RegExp(`^(?:${pattern})$`, 'i'), mode]);
+const IOS_HOSTNAME = /^(?:hostname|hostnam|hostna|hostn|host|hos|ho)[ \t]+([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}[A-Za-z0-9])?)$/i;
+
+/**
+ * Cisco IOS mode changes every lab gets for free: enable, disable, configure terminal,
+ * end, exit and the sub-mode commands in IOS_SUBMODES. Returns the new mode, IOS_EXIT
+ * to leave the lab, or null when the line is not a mode change. Mirrors ios_navigate.
+ */
+export function iosNavigate(mode, typed) {
+  const t = trim(typed);
+  const config = !IOS_EXEC_MODES.includes(mode);
+  if (mode === '>' && isMatch(t, ['enable'], 'abbrev')) return '#';
+  if (mode === '#' && isMatch(t, ['disable'], 'abbrev')) return '>';
+  if (mode === '#' && isMatch(t, IOS_CONF_T, 'abbrev')) return '(config)#';
+  if (config && isMatch(t, ['end'], 'abbrev')) return '#';
+  if (isMatch(t, ['exit'], 'abbrev') || (!config && isMatch(t, ['logout'], 'abbrev'))) {
+    if (mode === '(config)#') return '#';
+    return config ? '(config)#' : IOS_EXIT;
+  }
+  if (config) {
+    for (const [re, target] of IOS_SUBMODE_RES) if (re.test(t)) return target;
+  }
+  return null;
+}
+
 /** The prompt of each language console. */
 export const CODE_PROMPTS = Object.freeze({ python: '>>> ', csharp: '> ', rust: '>> ' });
 export const CODE_NO_OUTPUT = '[sim] This lab has no output for that line. Type hint if you are stuck.';
@@ -292,8 +343,13 @@ export const CODE_NO_OUTPUT = '[sim] This lab has no output for that line. Type 
 /**
  * The shell's own error for an unknown command (or, in a language console, an unknown name).
  * In a console `word` is the name the line starts with, or "" when it starts with something else.
+ * For Cisco IOS, `mode` is the prompt suffix and `pad` the prompt's width, so the ^ lines up.
  */
-export function notFound(shell, word) {
+export function notFound(shell, word, { mode = '', pad = 0 } = {}) {
+  if (shell === 'ios') {
+    if (IOS_EXEC_MODES.includes(mode)) return '% Unknown command or computer name, or unable to find computer address';
+    return `${' '.repeat(pad)}^\n% Invalid input detected at '^' marker.`;
+  }
   if (CODE_SHELLS.includes(shell)) {
     if (!word) return CODE_NO_OUTPUT;
     if (shell === 'python') return `Traceback (most recent call last):\n  File "<stdin>", line 1, in <module>\nNameError: name '${word}' is not defined`;
@@ -380,6 +436,7 @@ export class LabSession {
     if (!Number.isInteger(saved.hints) || saved.hints < 0) fail('the saved state is damaged');
     const misses = saved.misses === undefined ? 0 : saved.misses;
     if (!Number.isInteger(misses) || misses < 0) fail('the saved state is damaged');
+    if ('host' in saved && !(typeof saved.host === 'string' && HOST.test(saved.host))) fail('the saved state is damaged');
     return new LabSession(lab, JSON.parse(JSON.stringify(saved)));
   }
 
@@ -388,7 +445,7 @@ export class LabSession {
   }
 
   get prompt() {
-    return prompt(this.lab, this.state.cwd);
+    return prompt(this.state.host ? { ...this.lab, host: this.state.host } : this.lab, this.state.cwd);
   }
 
   get done() {
@@ -432,29 +489,53 @@ export class LabSession {
     history.push(typed);
     history.splice(0, Math.max(0, history.length - LAB_LIMITS.maxHistory));
 
+    const attempts = this.attempts(typed);
+    const renamed = this.iosHostname(typed);
     for (const obj of this.lab.objectives) {
-      if (this.applies(obj, typed)) {
+      const hit = this.hit(obj, attempts);
+      if (hit !== null) {
         const fresh = !this.state.done.includes(obj.id);
         if (fresh) this.state.done.push(obj.id);
-        this.move(obj);
-        const output = obj.output || this.commandOutput(typed);
+        this.arrive(hit, obj);
+        this.rename(renamed);
+        const output = obj.output || this.commandOutput(attempts);
         const finished = fresh && this.isComplete;
         if (finished) this.state.finishedAt = new Date().toISOString();
         return reply(fresh ? 'objective' : 'command', output, { completed: fresh ? [obj.id] : [], finished });
       }
     }
     for (const cmd of this.lab.commands || []) {
-      if (this.applies(cmd, typed)) {
-        this.move(cmd);
+      const hit = this.hit(cmd, attempts);
+      if (hit !== null) {
+        this.arrive(hit, cmd);
+        this.rename(renamed);
         return reply('command', cmd.output || '');
       }
     }
     const shell = this.lab.shell;
+    if (shell === 'ios') {
+      const target = iosNavigate(this.state.cwd, typed);
+      if (target === IOS_EXIT) return reply('exit');
+      if (target !== null) {
+        this.state.cwd = target;
+        return reply('command');
+      }
+      if (renamed) {
+        this.rename(renamed);
+        this.state.cwd = '(config)#';
+        return reply('command');
+      }
+    }
     const code = CODE_SHELLS.includes(shell);
     const word = firstWord(typed, shell);
     if (BUILTINS.includes(word) && typed.toLowerCase() === word) return this.builtin(word);
     this.state.misses = (this.state.misses || 0) + 1;
-    if (word && (this.knownWords().has(word) || COMMON_COMMANDS[shell].has(word))) return reply('partial', code ? CODE_NO_OUTPUT : NO_OUTPUT);
+    const iosConfig = shell === 'ios' && !IOS_EXEC_MODES.includes(this.state.cwd);
+    if (iosConfig && word.length >= 2 && 'show'.startsWith(word)) {
+      return reply('unknown', `${notFound(shell, word, { mode: this.state.cwd, pad: this.prompt.length })}\n${IOS_DO_TIP}`);
+    }
+    if (word && this.isKnown(word)) return reply('partial', code ? CODE_NO_OUTPUT : NO_OUTPUT);
+    if (shell === 'ios') return reply('unknown', notFound(shell, word, { mode: this.state.cwd, pad: this.prompt.length }));
     if (code) return reply('unknown', notFound(shell, word ? FIRST_NAME.exec(typed)[0] : ''));
     return reply('unknown', notFound(shell, word ? FIRST_WORD.exec(typed)[0] : typed));
   }
@@ -501,20 +582,66 @@ export class LabSession {
     if (entry.cwd) this.state.cwd = entry.cwd;
   }
 
-  /** @private An entry with "in" only applies while the prompt is in that folder. */
-  applies(entry, typed) {
-    return (entry.in === undefined || entry.in === this.state.cwd) && matches(entry, typed);
+  /**
+   * @private [text, folder] pairs to match, in order. In an IOS configuration sub-mode a line
+   * is also tried as a global (config)# command, and `do CMD` runs CMD as if at #.
+   */
+  attempts(typed) {
+    const cwd = this.state.cwd;
+    const out = [[typed, cwd]];
+    if (this.lab.shell === 'ios' && !IOS_EXEC_MODES.includes(cwd)) {
+      if (cwd !== '(config)#') out.push([typed, '(config)#']);
+      if (typed.slice(0, 3).toLowerCase() === 'do ' && trim(typed.slice(3))) out.push([trim(typed.slice(3)), '#']);
+    }
+    return out;
+  }
+
+  /** @private The folder (mode) an entry matched in, or null. An entry with "in" only applies there. */
+  hit(entry, attempts) {
+    for (const [text, where] of attempts) {
+      if ((entry.in === undefined || entry.in === where) && matches(entry, text)) return where;
+    }
+    return null;
+  }
+
+  /** @private A do command stays put; a global one leaves the sub-mode. */
+  arrive(hit, entry) {
+    if (hit !== this.state.cwd) {
+      if (hit === '#') return;
+      this.state.cwd = hit;
+    }
+    this.move(entry);
+  }
+
+  /** @private The new name when this line is "hostname NAME" in IOS configuration mode. */
+  iosHostname(typed) {
+    if (this.lab.shell !== 'ios' || IOS_EXEC_MODES.includes(this.state.cwd)) return null;
+    const m = IOS_HOSTNAME.exec(typed);
+    return m ? m[1] : null;
   }
 
   /** @private */
-  commandOutput(typed) {
+  rename(name) {
+    if (name) this.state.host = name;
+  }
+
+  /** @private */
+  commandOutput(attempts) {
     for (const cmd of this.lab.commands || []) {
-      if (this.applies(cmd, typed)) {
-        this.move(cmd);
+      const hit = this.hit(cmd, attempts);
+      if (hit !== null) {
+        this.arrive(hit, cmd);
         return cmd.output || '';
       }
     }
     return '';
+  }
+
+  /** @private A command this shell or lab knows. IOS also knows abbreviations of 2+ letters. */
+  isKnown(word) {
+    const known = new Set([...this.knownWords(), ...COMMON_COMMANDS[this.lab.shell]]);
+    if (known.has(word)) return true;
+    return this.lab.shell === 'ios' && word.length >= 2 && [...known].some((k) => k.startsWith(word));
   }
 
   /** @private */

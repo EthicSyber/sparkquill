@@ -1,0 +1,162 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-spanning-tree",
+  "title": "Cisco switching: spanning tree",
+  "description": "Read the spanning tree, make the core switch root bridge and protect the edge ports.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "switching",
+    "stp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "CORE1",
+  "cwd": "#",
+  "timeLimit": 480,
+  "briefing": "Three switches in a triangle. Spanning tree (STP) blocks one link so frames can't loop forever.\nRight now an old access switch is root bridge, so traffic takes a poor path. Fix that from CORE1.\n\n  show spanning-tree vlan 10                        root bridge, port roles and states\n  spanning-tree mode rapid-pvst                     Rapid PVST+: faster convergence\n  spanning-tree vlan 10 root primary                make this switch root (sets priority 24576 or lower)\n  spanning-tree vlan 10 priority 4096               or set the priority yourself (multiples of 4096)\n  spanning-tree portfast                            edge port: skip listening and learning\n  spanning-tree bpduguard enable                    shut the port if a switch appears on it\n\nLowest bridge ID (priority, then MAC) wins root. SparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "show",
+      "task": "Show the spanning tree on this switch.",
+      "hint": "show spanning-tree (sh span)",
+      "accept": [
+        "show spanning-tree"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "VLAN0010\n  Spanning tree enabled protocol ieee\n  Root ID    Priority    32778\n             Address     0011.2233.4401\n             Cost        19\n             Port        1 (FastEthernet0/1)\n  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)\n             Address     0011.2233.44aa\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- ----\nFa0/1               Root FWD 19        128.1    P2p\nGi0/1               Altn BLK 4         128.25   P2p\nGi0/2               Desg FWD 4         128.26   P2p",
+      "explanation": "Every switch has priority 32768 + VLAN 10, so the lowest MAC (an old switch) won. Gi0/1 is blocked."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "rapid",
+      "task": "Switch to Rapid PVST+.",
+      "hint": "spanning-tree mode rapid-pvst",
+      "accept": [
+        "spanning-tree mode rapid-pvst"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Rapid PVST+ (802.1w per VLAN) converges in about a second instead of 30 to 50."
+    },
+    {
+      "id": "root",
+      "task": "Make CORE1 the root bridge for VLAN 10.",
+      "hint": "spanning-tree vlan 10 root primary",
+      "accept": [
+        "spanning-tree vlan 10 root primary",
+        "spanning-tree vlan 10 priority 4096",
+        "spanning-tree vlan 10 priority 0",
+        "spanning-tree vlan 10 priority 8192"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "root primary sets priority 24576, or 4096 lower than the current root. A fixed priority is more predictable."
+    },
+    {
+      "id": "edge",
+      "task": "Configure access port F0/5, where a PC plugs in.",
+      "hint": "interface f0/5",
+      "accept": [
+        "interface FastEthernet0/5",
+        "interface Fa0/5",
+        "interface F0/5",
+        "interface FastEthernet 0/5",
+        "interface Fa 0/5"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "explanation": "Edge ports connect to end hosts, never to switches."
+    },
+    {
+      "id": "portfast",
+      "task": "Make F0/5 skip the listening and learning states.",
+      "hint": "spanning-tree portfast",
+      "accept": [
+        "spanning-tree portfast",
+        "spanning-tree portfast edge"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%Warning: portfast should only be enabled on ports connected to a single\n host. Connecting hubs, concentrators, switches, bridges, etc... to this\n interface  when portfast is enabled, can cause temporary bridging loops.\n Use with CAUTION",
+      "explanation": "The PC gets a working port straight away, so DHCP doesn't time out at boot."
+    },
+    {
+      "id": "bpduguard",
+      "task": "Shut F0/5 down if anyone plugs a switch into it.",
+      "hint": "spanning-tree bpduguard enable",
+      "accept": [
+        "spanning-tree bpduguard enable"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "A BPDU arriving on the port puts it in err-disabled. spanning-tree portfast bpduguard default does this for every PortFast port."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "cwd": "#"
+    },
+    {
+      "id": "check",
+      "task": "Now show the spanning tree for VLAN 10 only.",
+      "hint": "show spanning-tree vlan 10",
+      "accept": [
+        "show spanning-tree vlan 10"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "VLAN0010\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24586\n             Address     0011.2233.44aa\n             This bridge is the root\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- ----\nFa0/1               Desg FWD 19        128.1    P2p\nFa0/5               Desg FWD 19        128.5    P2p Edge\nGi0/1               Desg FWD 4         128.25   P2p\nGi0/2               Desg FWD 4         128.26   P2p",
+      "explanation": "On the root bridge every port is designated and forwarding. The blocked port has moved to another switch."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show spanning-tree summary"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Switch is in rapid-pvst mode\nRoot bridge for: VLAN0010\nPortfast Default is disabled\nPortfast Edge BPDU Guard Default is disabled"
+    },
+    {
+      "accept": [
+        "show spanning-tree root"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "                                        Root    Hello Max Fwd\nVlan                   Root ID          Cost    Time  Age Dly  Root Port\n---------------- -------------------- --------- ----- --- ---  ------------\nVLAN0010         24586 0011.2233.44aa         0    2   20  15"
+    },
+    {
+      "accept": [
+        "show interfaces status err-disabled"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port      Name   Status       Reason               Err-disabled Vlans"
+    }
+  ]
+}

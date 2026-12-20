@@ -228,8 +228,9 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
 # --------------------------------------------------------------------------- Terminal Lab
 
 SHELL_LABEL = {"bash": "bash", "zsh": "zsh", "cmd": "Command Prompt", "powershell": "PowerShell",
-               "python": "Python", "csharp": "C#", "rust": "Rust"}
-PLATFORM_LABEL = {"linux": "Linux", "macos": "macOS", "windows": "Windows", "any": "Code console"}
+               "ios": "Cisco IOS", "python": "Python", "csharp": "C#", "rust": "Rust"}
+PLATFORM_LABEL = {"linux": "Linux", "macos": "macOS", "windows": "Windows", "cisco": "Cisco networking",
+                  "any": "Code console"}
 
 
 def _clock(seconds: float) -> str:

@@ -1,0 +1,259 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-secure-access",
+  "title": "Cisco security: SSH and an access list",
+  "description": "Replace telnet with SSH, lock the vty lines to the admin subnet and filter traffic with an extended ACL.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "security",
+    "ssh",
+    "acl"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "advanced",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 900,
+  "briefing": "R1 still allows telnet from anywhere. Admins sit in 10.10.10.0/24. Lock it down.\n\n  ip domain-name lab.example                 SSH keys need a domain name\n  crypto key generate rsa modulus 2048\n  ip ssh version 2\n  username admin secret ...                  a local user, stored as a hash\n  line vty 0 4 / transport input ssh / login local\n  ip access-list standard ADMINS / permit 10.10.10.0 0.0.0.255\n  access-class ADMINS in                     (on the vty lines) who may log in\n  ip access-list extended NAME / deny tcp any host 192.168.1.20 eq 23 / permit ip any any\n  ip access-group NAME in                    (on an interface) filter traffic\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "domain",
+      "task": "Set the domain name lab.example.",
+      "hint": "ip domain-name lab.example",
+      "accept": [
+        "ip domain-name lab.example",
+        "ip domain name lab.example"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The RSA key is named after hostname.domain, so both must be set."
+    },
+    {
+      "id": "rsa",
+      "task": "Generate a 2048-bit RSA key.",
+      "hint": "crypto key generate rsa modulus 2048",
+      "accept": [
+        "crypto key generate rsa modulus 2048",
+        "crypto key generate rsa general-keys modulus 2048"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "output": "The name for the keys will be: R1.lab.example\n\n% The key modulus size is 2048 bits\n% Generating 2048 bit RSA keys, keys will be non-exportable...\n[OK] (elapsed time was 2 seconds)\n\n%SSH-5-ENABLED: SSH 1.99 has been enabled",
+      "explanation": "SSH turns on as soon as a key exists. 1.99 means versions 1 and 2."
+    },
+    {
+      "id": "v2",
+      "task": "Allow SSH version 2 only.",
+      "hint": "ip ssh version 2",
+      "accept": [
+        "ip ssh version 2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "SSH version 1 has known weaknesses."
+    },
+    {
+      "id": "user",
+      "task": "Create a local user admin with the secret Sp4rk!Quill.",
+      "hint": "username admin secret Sp4rk!Quill",
+      "accept": [
+        "username admin secret Sp4rk!Quill",
+        "username admin privilege 15 secret Sp4rk!Quill"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "secret stores a hash. password stores plain text (or weak type 7) and should be avoided."
+    },
+    {
+      "id": "acl",
+      "task": "Create a standard ACL named ADMINS.",
+      "hint": "ip access-list standard ADMINS",
+      "accept": [
+        "ip access-list standard ADMINS"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-std-nacl)#",
+      "explanation": "Named ACLs can be edited line by line, unlike old numbered ones."
+    },
+    {
+      "id": "permit",
+      "task": "Permit the admin subnet 10.10.10.0/24.",
+      "hint": "permit 10.10.10.0 0.0.0.255",
+      "accept": [
+        "permit 10.10.10.0 0.0.0.255"
+      ],
+      "match": "abbrev",
+      "in": "(config-std-nacl)#",
+      "explanation": "Every ACL ends in an invisible deny any, so this one line blocks everyone else."
+    },
+    {
+      "id": "vty",
+      "task": "Configure the vty lines 0 to 4.",
+      "hint": "line vty 0 4",
+      "accept": [
+        "line vty 0 4",
+        "line vty 0 15"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-line)#",
+      "explanation": "vty lines are the virtual terminals SSH and telnet sessions land on."
+    },
+    {
+      "id": "ssh",
+      "task": "Allow only SSH on them.",
+      "hint": "transport input ssh",
+      "accept": [
+        "transport input ssh"
+      ],
+      "match": "abbrev",
+      "in": "(config-line)#",
+      "explanation": "Telnet sends passwords in clear text."
+    },
+    {
+      "id": "local",
+      "task": "Log in with the local user database.",
+      "hint": "login local",
+      "accept": [
+        "login local"
+      ],
+      "match": "abbrev",
+      "in": "(config-line)#",
+      "explanation": "login local asks for username and password from the users you created."
+    },
+    {
+      "id": "class",
+      "task": "Apply ADMINS to the vty lines.",
+      "hint": "access-class ADMINS in",
+      "accept": [
+        "access-class ADMINS in"
+      ],
+      "match": "abbrev",
+      "in": "(config-line)#",
+      "explanation": "access-class filters who can reach the lines. ip access-group filters traffic through an interface."
+    },
+    {
+      "id": "ext",
+      "task": "Create an extended ACL named NO-TELNET.",
+      "hint": "ip access-list extended NO-TELNET",
+      "accept": [
+        "ip access-list extended NO-TELNET"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-ext-nacl)#",
+      "explanation": "Extended ACLs match protocol, source, destination and port."
+    },
+    {
+      "id": "deny",
+      "task": "Block telnet (TCP 23) from anywhere to the old server 192.168.1.20.",
+      "hint": "deny tcp any host 192.168.1.20 eq 23",
+      "accept": [
+        "deny tcp any host 192.168.1.20 eq 23",
+        "deny tcp any host 192.168.1.20 eq telnet",
+        "deny tcp any 192.168.1.20 0.0.0.0 eq 23"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "explanation": "host 192.168.1.20 is short for 192.168.1.20 0.0.0.0."
+    },
+    {
+      "id": "permitall",
+      "task": "Permit everything else.",
+      "hint": "permit ip any any",
+      "accept": [
+        "permit ip any any"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "explanation": "Without it the implicit deny any would drop all traffic on the interface."
+    },
+    {
+      "id": "wan",
+      "task": "Configure the WAN interface G0/1.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1",
+        "interface Gi0/1",
+        "interface G0/1",
+        "interface Gig0/1",
+        "interface GigabitEthernet 0/1",
+        "interface Gi 0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "group",
+      "task": "Filter traffic coming in on G0/1 with NO-TELNET.",
+      "hint": "ip access-group NO-TELNET in",
+      "accept": [
+        "ip access-group NO-TELNET in"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Extended ACLs go close to the source, standard ones close to the destination. One ACL per interface, per direction."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "cwd": "#"
+    },
+    {
+      "id": "show",
+      "task": "Show the access lists and their hit counts.",
+      "hint": "show access-lists",
+      "accept": [
+        "show access-lists",
+        "show ip access-lists"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Standard IP access list ADMINS\n    10 permit 10.10.10.0, wildcard bits 0.0.0.255\nExtended IP access list NO-TELNET\n    10 deny tcp any host 192.168.1.20 eq telnet\n    20 permit ip any any (12 matches)",
+      "explanation": "The sequence numbers (10, 20) let you insert or delete one line later."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip ssh"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "SSH Enabled - version 2.0\nAuthentication methods:publickey,keyboard-interactive,password\nAuthentication timeout: 120 secs; Authentication retries: 3"
+    },
+    {
+      "accept": [
+        "show users"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "    Line       User       Host(s)              Idle       Location\n*  0 con 0                idle                 00:00:00"
+    }
+  ]
+}

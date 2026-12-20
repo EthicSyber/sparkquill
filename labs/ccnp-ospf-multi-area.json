@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ccnp-ospf-multi-area",
+  "title": "CCNP routing: multi-area OSPF",
+  "description": "Build an area border router, summarise an area, make it a totally stubby area and read the LSA database.",
+  "tags": [
+    "cisco",
+    "ccnp",
+    "routing",
+    "ospf"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "advanced",
+  "host": "ABR1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "ABR1 joins area 0 (G0/0, 10.0.0.0/30) to area 10 (G0/1, the branch side, which holds 172.16.0.0 to 172.16.3.255).\n\n  ip ospf 1 area 0                           (interface) enable OSPF on just this interface\n  area 10 range 172.16.0.0 255.255.252.0     summarise area 10 into one type 3 LSA\n  area 10 stub no-summary                    totally stubby: area 10 only gets a default route\n  show ip ospf database / show ip ospf border-routers / show ip route ospf\n\nLSA types: 1 router, 2 network, 3 summary (from an ABR), 4 ASBR summary, 5 external, 7 NSSA external.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "g0",
+      "task": "Configure G0/0, the backbone link.",
+      "hint": "interface g0/0",
+      "accept": [
+        "interface GigabitEthernet0/0",
+        "interface Gi0/0",
+        "interface G0/0",
+        "interface Gig0/0",
+        "interface GigabitEthernet 0/0",
+        "interface Gi 0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "area0",
+      "task": "Put G0/0 in area 0 with an interface command.",
+      "hint": "ip ospf 1 area 0",
+      "accept": [
+        "ip ospf 1 area 0"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Interface-level OSPF is clearer than network statements: you see the area on the interface itself."
+    },
+    {
+      "id": "p2p",
+      "task": "Make G0/0 a point-to-point OSPF network.",
+      "hint": "ip ospf network point-to-point",
+      "accept": [
+        "ip ospf network point-to-point"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "No DR or BDR election on a link with only two routers, so adjacency is faster."
+    },
+    {
+      "id": "g1",
+      "task": "Configure G0/1, the branch link.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1",
+        "interface Gi0/1",
+        "interface G0/1",
+        "interface Gig0/1",
+        "interface GigabitEthernet 0/1",
+        "interface Gi 0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "area10",
+      "task": "Put G0/1 in area 10.",
+      "hint": "ip ospf 1 area 10",
+      "accept": [
+        "ip ospf 1 area 10"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.10 on GigabitEthernet0/1 from LOADING to FULL, Loading Done",
+      "explanation": "With interfaces in two areas, ABR1 is now an area border router."
+    },
+    {
+      "id": "rtr",
+      "task": "Enter OSPF process 1 (the interface commands already started it).",
+      "hint": "router ospf 1",
+      "accept": [
+        "router ospf 1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#"
+    },
+    {
+      "id": "rid",
+      "task": "Set the router ID 10.255.0.1.",
+      "hint": "router-id 10.255.0.1",
+      "accept": [
+        "router-id 10.255.0.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Router IDs must be unique across the OSPF domain."
+    },
+    {
+      "id": "range",
+      "task": "Summarise area 10's networks as 172.16.0.0/22.",
+      "hint": "area 10 range 172.16.0.0 255.255.252.0",
+      "accept": [
+        "area 10 range 172.16.0.0 255.255.252.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Only ABRs can summarise inter-area routes. Area 0 now sees one route instead of four, and flaps stay inside area 10."
+    },
+    {
+      "id": "stub",
+      "task": "Make area 10 totally stubby.",
+      "hint": "area 10 stub no-summary",
+      "accept": [
+        "area 10 stub no-summary"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "output": "%OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.10 on GigabitEthernet0/1 from FULL to DOWN, Neighbor Down: Adjacency forced to reset\n%OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.10 on GigabitEthernet0/1 from LOADING to FULL, Loading Done",
+      "explanation": "The stub flag is in the hello, so the adjacency resets. Every router in area 10 must say area 10 stub; only the ABR adds no-summary."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "cwd": "#"
+    },
+    {
+      "id": "db",
+      "task": "Show the OSPF link-state database.",
+      "hint": "show ip ospf database",
+      "accept": [
+        "show ip ospf database"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "            OSPF Router with ID (10.255.0.1) (Process ID 1)\n\n                Router Link States (Area 0)\nLink ID         ADV Router      Age         Seq#       Checksum Link count\n10.255.0.1      10.255.0.1      45          0x80000006 0x00A1B2 2\n10.255.0.2      10.255.0.2      812         0x80000004 0x00C3D4 3\n\n                Summary Net Link States (Area 0)\nLink ID         ADV Router      Age         Seq#       Checksum\n172.16.0.0      10.255.0.1      40          0x80000001 0x0011AA\n\n                Router Link States (Area 10)\nLink ID         ADV Router      Age         Seq#       Checksum Link count\n10.255.0.1      10.255.0.1      38          0x80000003 0x0022BB 1\n10.255.0.10     10.255.0.10     36          0x80000005 0x0033CC 5\n\n                Summary Net Link States (Area 10)\nLink ID         ADV Router      Age         Seq#       Checksum\n0.0.0.0         10.255.0.1      38          0x80000001 0x0044DD",
+      "explanation": "Area 0 gets one type 3 summary (172.16.0.0). Area 10 gets only a type 3 default route: that is totally stubby."
+    },
+    {
+      "id": "abr",
+      "task": "Confirm the router sees itself as an ABR.",
+      "hint": "show ip ospf border-routers",
+      "accept": [
+        "show ip ospf border-routers",
+        "show ip ospf"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "            OSPF Router with ID (10.255.0.1) (Process ID 1)\n\n It is an area border router\n Number of areas in this router is 2. 1 normal 1 stub 0 nssa\n    Area BACKBONE(0)\n    Area 10\n        It is a stub area, no summary LSA in this area",
+      "explanation": "show ip ospf sums up the role, the areas and their types."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip route ospf"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "O     10.0.1.0/30 [110/2] via 10.0.0.2, 00:03:10, GigabitEthernet0/0\nO     172.16.0.0/22 is a summary, 00:01:02, Null0\nO        172.16.1.0/24 [110/2] via 10.0.10.2, 00:01:02, GigabitEthernet0/1"
+    },
+    {
+      "accept": [
+        "show ip ospf neighbor"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n10.255.0.2        0   FULL/  -        00:00:33    10.0.0.2        GigabitEthernet0/0\n10.255.0.10       1   FULL/DR         00:00:38    10.0.10.2       GigabitEthernet0/1"
+    },
+    {
+      "accept": [
+        "show ip ospf interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nGi0/0        1     0               10.0.0.1/30        1     P2P   1/1\nGi0/1        1     10              10.0.10.1/30       1     BDR   1/1"
+    }
+  ]
+}

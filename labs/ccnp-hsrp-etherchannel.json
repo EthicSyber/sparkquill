@@ -1,0 +1,214 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ccnp-hsrp-etherchannel",
+  "title": "CCNP switching: EtherChannel and HSRP",
+  "description": "Bundle two uplinks with LACP, then give a VLAN a gateway that survives a switch failure.",
+  "tags": [
+    "cisco",
+    "ccnp",
+    "switching",
+    "etherchannel",
+    "hsrp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "expert",
+  "host": "DSW1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "DSW1 and DSW2 are distribution (layer 3) switches joined by G1/0/23 and G1/0/24. Users in VLAN 10 need\na gateway, 10.10.10.1, that keeps working if one switch dies. DSW1 should be active.\n\n  interface range g1/0/23 - 24\n  channel-group 1 mode active                LACP (active/passive); mode on = no negotiation\n  interface port-channel 1 / switchport mode trunk\n  show etherchannel summary\n  interface vlan 10                          the SVI: a routed interface for the VLAN\n  standby 10 ip 10.10.10.1                   the shared virtual gateway\n  standby 10 priority 110 / standby 10 preempt\n  show standby brief\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "range",
+      "task": "Configure G1/0/23 and G1/0/24 together.",
+      "hint": "interface range g1/0/23 - 24",
+      "accept": [
+        "interface range GigabitEthernet1/0/23 - 24",
+        "interface range Gi1/0/23 - 24",
+        "interface range G1/0/23 - 24",
+        "interface range Gi1/0/23-24",
+        "interface range G1/0/23-24",
+        "interface range GigabitEthernet1/0/23-24",
+        "interface range Gi1/0/23 -24",
+        "interface range Gi 1/0/23 - 24"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if-range)#"
+    },
+    {
+      "id": "lacp",
+      "task": "Bundle them into channel group 1 with LACP.",
+      "hint": "channel-group 1 mode active",
+      "accept": [
+        "channel-group 1 mode active"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "output": "Creating a port-channel interface Port-channel 1",
+      "explanation": "active starts LACP. active/active and active/passive form a bundle; passive/passive does not."
+    },
+    {
+      "id": "po",
+      "task": "Configure the new Port-channel 1.",
+      "hint": "interface port-channel 1",
+      "accept": [
+        "interface Port-channel1",
+        "interface Po1",
+        "interface Port-channel 1",
+        "interface Po 1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "explanation": "Configure the bundle, not the member ports. Settings flow down to them."
+    },
+    {
+      "id": "trunk",
+      "task": "Make the bundle a trunk.",
+      "hint": "switchport mode trunk",
+      "accept": [
+        "switchport mode trunk"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINEPROTO-5-UPDOWN: Line protocol on Interface Port-channel1, changed state to up",
+      "explanation": "Members must match speed, duplex, VLANs and trunk settings or they're suspended."
+    },
+    {
+      "id": "svi",
+      "task": "Create the VLAN 10 SVI.",
+      "hint": "interface vlan 10",
+      "accept": [
+        "interface vlan 10",
+        "interface vlan10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "explanation": "A switched virtual interface gives the switch an address in VLAN 10."
+    },
+    {
+      "id": "ip",
+      "task": "Give DSW1 its own address 10.10.10.2/24.",
+      "hint": "ip address 10.10.10.2 255.255.255.0",
+      "accept": [
+        "ip address 10.10.10.2 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "DSW2 has .3. Hosts never use these as their gateway."
+    },
+    {
+      "id": "vip",
+      "task": "Create HSRP group 10 with the virtual gateway 10.10.10.1.",
+      "hint": "standby 10 ip 10.10.10.1",
+      "accept": [
+        "standby 10 ip 10.10.10.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%HSRP-5-STATECHANGE: Vlan10 Grp 10 state Speak -> Standby\n%HSRP-5-STATECHANGE: Vlan10 Grp 10 state Standby -> Active",
+      "explanation": "Hosts point at 10.10.10.1. Whichever switch is active answers ARP for it with a virtual MAC (0000.0c07.ac0a)."
+    },
+    {
+      "id": "prio",
+      "task": "Raise DSW1's priority to 110.",
+      "hint": "standby 10 priority 110",
+      "accept": [
+        "standby 10 priority 110"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Default priority is 100. Highest wins; on a tie, the highest interface IP wins."
+    },
+    {
+      "id": "preempt",
+      "task": "Let DSW1 take the active role back after it recovers.",
+      "hint": "standby 10 preempt",
+      "accept": [
+        "standby 10 preempt"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Without preempt, a recovered switch stays standby even with the higher priority."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "cwd": "#"
+    },
+    {
+      "id": "ec",
+      "task": "Check the EtherChannel.",
+      "hint": "show etherchannel summary",
+      "accept": [
+        "show etherchannel summary"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Flags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        S - Layer2      U - in use\n\nNumber of channel-groups in use: 1\nNumber of aggregators:           1\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Gi1/0/23(P) Gi1/0/24(P)",
+      "explanation": "SU = layer 2 and in use. P on each member means bundled. Look for (s) suspended or (I) stand-alone when it breaks."
+    },
+    {
+      "id": "standby",
+      "task": "Check HSRP.",
+      "hint": "show standby brief",
+      "accept": [
+        "show standby brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nVl10        10   110 P Active  local           10.10.10.3      10.10.10.1",
+      "explanation": "DSW1 is active with priority 110 and preempt. DSW2 (10.10.10.3) is standby and takes over within about 10 seconds."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show standby"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Vlan10 - Group 10\n  State is Active\n  Virtual IP address is 10.10.10.1\n  Active virtual MAC address is 0000.0c07.ac0a\n  Hello time 3 sec, hold time 10 sec\n  Preemption enabled\n  Priority 110 (configured 110)"
+    },
+    {
+      "accept": [
+        "show lacp neighbor"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Channel group 1 neighbors\n\nPort      Flags   Priority  Dev ID          Age    key    Key    Number  State\nGi1/0/23  SA      32768     0011.2233.5501   2s    0x0    0x1    0x118   0x3D\nGi1/0/24  SA      32768     0011.2233.5501   2s    0x0    0x1    0x119   0x3D"
+    },
+    {
+      "accept": [
+        "show interfaces port-channel 1",
+        "show interfaces po1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port-channel1 is up, line protocol is up (connected)\n  Members in this channel: Gi1/0/23 Gi1/0/24\n  BW 2000000 Kbit/sec"
+    }
+  ]
+}

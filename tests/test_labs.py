@@ -6,7 +6,7 @@ import pytest
 
 from sparkquill.cli import run
 from sparkquill.errors import ErrorCode, LabStateError, LabValidationError
-from sparkquill.labs import (COMMON_COMMANDS, LAB_KEYS, LAB_LIMITS, PLATFORMS, SHELLS, LabSession, build_lab_catalog,
+from sparkquill.labs import (COMMON_COMMANDS, IOS_EXEC_MODES, IOS_SUBMODES, LAB_KEYS, LAB_LIMITS, PLATFORMS, SHELLS, LabSession, build_lab_catalog,
                              check_lab,
                              load_lab, load_labs_dir, prompt, validate_lab)
 from sparkquill.tui import Console, run_lab
@@ -38,6 +38,7 @@ def test_fixtures_are_current():
 def test_simulated_shell_matches_the_recorded_runs():
     sim = json.loads((FIX / "sim.json").read_text(encoding="utf-8"))
     assert {k: sorted(v) for k, v in COMMON_COMMANDS.items()} == sim["commonCommands"]
+    assert [list(m) for m in IOS_SUBMODES] == sim["iosSubmodes"]
     for recorded in sim["runs"]:
         session = LabSession.create(EXPECTED[recorded["lab"]])
         assert session.prompt == recorded["steps"][0]["prompt"]
@@ -80,11 +81,26 @@ def test_root_gets_a_hash_prompt():
     assert prompt({"shell": "bash", "platform": "linux", "user": "root"}, "/root") == "root@sparkbox:/root# "
 
 
+def walk_to(session, mode):
+    """Type the IOS commands a learner would use to reach an EXEC or global config mode."""
+    steps = {("config", "#"): "end", ("config", ">"): "end", ("#", ">"): "disable", (">", "#"): "enable",
+             (">", "(config)#"): "enable", ("#", "(config)#"): "configure terminal"}
+    for _ in range(3):
+        here = session.state["cwd"]
+        if here == mode or mode not in (">", "#", "(config)#"):
+            return
+        if mode == "(config)#" and here not in IOS_EXEC_MODES:
+            return  # a global command typed in a sub-mode runs in (config)#
+        session.run(steps[("config" if here not in IOS_EXEC_MODES else here, mode)])
+
+
 @pytest.mark.parametrize("path", LABS, ids=lambda p: p.stem)
 def test_published_labs_can_be_finished(path):
     lab = load_lab(path)
     session = LabSession.create(lab)
     for obj in lab["objectives"]:
+        if lab["shell"] == "ios" and "in" in obj:
+            walk_to(session, obj["in"])
         assert obj.get("output") or obj.get("cwd") or obj.get("explanation"), obj["id"]
         if obj.get("match") == "regex":
             assert obj.get("hint") and (obj.get("output") or obj.get("explanation")), \

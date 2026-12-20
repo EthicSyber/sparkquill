@@ -32,11 +32,11 @@
     },
     {
       "path": "platform",
-      "message": "must be one of linux, macos, windows, any"
+      "message": "must be one of linux, macos, windows, cisco, any"
     },
     {
       "path": "shell",
-      "message": "must be one of bash, zsh, cmd, powershell, python, csharp, rust"
+      "message": "must be one of bash, zsh, cmd, powershell, ios, python, csharp, rust"
     },
     {
       "path": "briefing",
@@ -50,11 +50,11 @@
   "invalid/bad-platform-shell": [
     {
       "path": "platform",
-      "message": "must be one of linux, macos, windows, any"
+      "message": "must be one of linux, macos, windows, cisco, any"
     },
     {
       "path": "shell",
-      "message": "must be one of bash, zsh, cmd, powershell, python, csharp, rust"
+      "message": "must be one of bash, zsh, cmd, powershell, ios, python, csharp, rust"
     }
   ],
   "invalid/shell-wrong-platform": [
@@ -73,6 +73,18 @@
     {
       "path": "shell",
       "message": "powershell does not run on any; use python or csharp or rust"
+    }
+  ],
+  "invalid/ios-on-linux": [
+    {
+      "path": "shell",
+      "message": "ios does not run on linux; use bash or zsh"
+    }
+  ],
+  "invalid/bash-on-cisco": [
+    {
+      "path": "shell",
+      "message": "bash does not run on cisco; use ios"
     }
   ],
   "invalid/bad-host-user-cwd": [
@@ -477,6 +489,74 @@
           "let v = vec![1, 2, 3];"
         ],
         "match": "code"
+      }
+    ]
+  },
+  "valid/ios": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-ios",
+    "title": "Cisco IOS fixture",
+    "platform": "cisco",
+    "shell": "ios",
+    "host": "R1",
+    "briefing": "Configure the router.",
+    "objectives": [
+      {
+        "id": "en",
+        "task": "Enter privileged EXEC mode.",
+        "accept": [
+          "enable"
+        ],
+        "match": "abbrev",
+        "cwd": "#"
+      },
+      {
+        "id": "int",
+        "task": "Configure g0/0.",
+        "accept": [
+          "interface g0/0"
+        ],
+        "match": "abbrev",
+        "in": "(config)#",
+        "cwd": "(config-if)#"
+      },
+      {
+        "id": "ip",
+        "task": "Address it.",
+        "accept": [
+          "ip address 192.0.2.1 255.255.255.0"
+        ],
+        "match": "abbrev",
+        "in": "(config-if)#",
+        "explanation": "IOS prints nothing on success."
+      },
+      {
+        "id": "ver",
+        "task": "Show the version from config mode.",
+        "accept": [
+          "show version"
+        ],
+        "match": "abbrev",
+        "in": "#",
+        "output": "Cisco IOS Software, Version 15.9"
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "show ip interface brief"
+        ],
+        "match": "abbrev",
+        "in": "#",
+        "output": "Interface  IP-Address  OK? Method Status Protocol"
+      },
+      {
+        "accept": [
+          "no shutdown"
+        ],
+        "match": "abbrev",
+        "in": "(config-if)#",
+        "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up"
       }
     ]
   }

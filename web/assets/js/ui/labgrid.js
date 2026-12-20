@@ -2,8 +2,8 @@
 import { h, DIFFICULTY_LABEL } from './dom.js';
 import { PLATFORMS } from '../core/lab.js';
 
-export const PLATFORM_LABEL = Object.freeze({ linux: 'Linux', macos: 'macOS', windows: 'Windows', any: 'Code consoles' });
-export const SHELL_LABEL = Object.freeze({ bash: 'bash', zsh: 'zsh', cmd: 'Command Prompt', powershell: 'PowerShell', python: 'Python', csharp: 'C#', rust: 'Rust' });
+export const PLATFORM_LABEL = Object.freeze({ linux: 'Linux', macos: 'macOS', windows: 'Windows', cisco: 'Cisco networking', any: 'Code consoles' });
+export const SHELL_LABEL = Object.freeze({ bash: 'bash', zsh: 'zsh', cmd: 'Command Prompt', powershell: 'PowerShell', ios: 'Cisco IOS', python: 'Python', csharp: 'C#', rust: 'Rust' });
 
 /** Seconds as mm:ss. */
 export function clock(seconds) {

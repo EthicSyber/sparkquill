@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from sparkquill.labs import COMMON_COMMANDS, LabSession, check_lab
+from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
 from sparkquill.matching import is_match
 from sparkquill.schema import check_deck
 
@@ -237,6 +237,21 @@ LAB_RS = {"schema": "sparkquill.lab/1", "id": "fixture-rust", "title": "Rust fix
           "objectives": [{"id": "vec", "task": "Make a vector.", "accept": ["let v = vec![1, 2, 3];"],
                           "match": "code"}]}
 
+LAB_IOS = {"schema": "sparkquill.lab/1", "id": "fixture-ios", "title": "Cisco IOS fixture", "platform": "cisco",
+           "shell": "ios", "host": "R1", "briefing": "Configure the router.",
+           "objectives": [{"id": "en", "task": "Enter privileged EXEC mode.", "accept": ["enable"], "match": "abbrev",
+                           "cwd": "#"},
+                          {"id": "int", "task": "Configure g0/0.", "accept": ["interface g0/0"], "match": "abbrev",
+                           "in": "(config)#", "cwd": "(config-if)#"},
+                          {"id": "ip", "task": "Address it.", "accept": ["ip address 192.0.2.1 255.255.255.0"],
+                           "match": "abbrev", "in": "(config-if)#", "explanation": "IOS prints nothing on success."},
+                          {"id": "ver", "task": "Show the version from config mode.", "accept": ["show version"],
+                           "match": "abbrev", "in": "#", "output": "Cisco IOS Software, Version 15.9"}],
+           "commands": [{"accept": ["show ip interface brief"], "match": "abbrev", "in": "#",
+                         "output": "Interface  IP-Address  OK? Method Status Protocol"},
+                        {"accept": ["no shutdown"], "match": "abbrev", "in": "(config-if)#",
+                         "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up"}]}
+
 
 def lab0(d):
     return d["objectives"][0]
@@ -256,6 +271,8 @@ def invalid_lab_cases():
         "shell-wrong-platform": case(lambda d: d.update(platform="windows", shell="bash")),
         "code-shell-on-linux": case(lambda d: d.update(platform="linux", shell="python")),
         "system-shell-on-any": case(lambda d: d.update(platform="any", shell="powershell")),
+        "ios-on-linux": case(lambda d: d.update(platform="linux", shell="ios")),
+        "bash-on-cisco": case(lambda d: d.update(platform="cisco", shell="bash")),
         "bad-host-user-cwd": case(lambda d: d.update(host="-bad host", user="no spaces", cwd="/" * 201)),
         "bad-time-limit": case(lambda d: d.update(timeLimit=29)),
         "bad-time-limit-type": case(lambda d: d.update(timeLimit="60")),
@@ -275,7 +292,7 @@ def invalid_lab_cases():
 
 def valid_lab_cases():
     return {"minimal": LAB_BASE, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
-            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS}
+            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS}
 
 
 #: Lines typed into each fixture lab. lab-sim.json records Python's replies, prompts and progress.
@@ -290,6 +307,10 @@ SIM_SCRIPTS = {
     "python": ["name", "len( name )", "print(name)", "spam(1)", "'x' * 3", "_private", "help", "name.upper()"],
     "csharp": ["Console.WriteLine(1)", "nums.Sum()", "Nums.Sum()", "@x", "tasks"],
     "rust": ["println!(\"hi\")", "foo", "let v=vec![1,2,3];", "exit"],
+    "ios": ["show ip int brief", "sh ver", "foo", "en", "show ip int br", "disable", "enable", "conf t", "sh run",
+            "do sh ip int br", "hostname Edge-1", "int g0/0", "ip add 192.0.2.1 255.255.255.0", "no shut",
+            "bogus words", "do show version", "router ospf 1", "exit", "line con 0", "end", "configure terminal",
+            "interface range g0/1 - 2", "exit", "vlan 10", "ip dhcp pool LAN", "exit", "route-map OUT permit 10", "end", "disable", "logout"],
 }
 
 #: Profile events replayed by both suites: ("lab", lab name, results, seconds, today) or ("quiz", correct, total, today).
@@ -402,6 +423,7 @@ def render() -> dict[Path, str]:
         lab_expected[f"valid/{name}"] = lab
     files[ROOT / "labs" / "expected.json"] = dump(lab_expected)
     files[ROOT / "labs" / "sim.json"] = dump({"commonCommands": {k: sorted(v) for k, v in COMMON_COMMANDS.items()},
+                                              "iosSubmodes": [list(m) for m in IOS_SUBMODES],
                                               "runs": lab_sim()})
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     return files

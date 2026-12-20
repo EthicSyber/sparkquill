@@ -61,18 +61,27 @@ Where SparkQuill started: learn the command line by doing, with a lesson first a
 - ✅ Wrong-command counting and a Clean run bonus
 - ✅ v1.4.1: one menu on every page (Home, Quizzes, Labs, GitHub), a home page with your progress, and a separate Quizzes page
 
-## v1.5: Terminal Lab, level two ⬜
+## v1.5: Cisco labs and the Python API page ✅ (2026-12-20)
+
+- ✅ **Cisco IOS shell** for labs (`"platform": "cisco", "shell": "ios"`): real modes (`>`, `#`, `(config)#`, `(config-if)#` and nine more), `enable`, `conf t`, `exit`, `end`, `do show …`, `hostname` renaming the prompt, IOS-style errors with the `^` marker, and shortened words (`sh ip int br`)
+- ✅ 10 Cisco labs. CCNA: first steps on a router, VLANs and trunks, spanning tree, router-on-a-stick with DHCP, single-area OSPF, troubleshooting a down branch, SSH and access lists. CCNP: multi-area OSPF, eBGP to two providers, EtherChannel and HSRP
+- ✅ **Python API page** on the site (`api.html`), built from `docs/PYTHON.md` by a small, safe Markdown renderer (`sparkquill.mdhtml`), with a contents filter and copy buttons. Python API joins the main menu
+- ✅ README and About: SparkQuill is built on the QuizModel project and its networking study notes
+
+## v1.6: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
 - ⬜ Tab completion and `man`/`Get-Help` pages for the commands a lab knows
 - ⬜ **Speed-run mode**: a ladder of timed command challenges with a combo multiplier and a local leaderboard
+- ⬜ More Cisco labs: EIGRP, NAT and PAT, IPv6 addressing and OSPFv3, port security and DHCP snooping, route redistribution, BGP path attributes beyond local preference
+- ⬜ IOS labs whose `show running-config` reflects what you typed
 - ⬜ More labs: networking (`ip`, `dig`, `Test-NetConnection`), file forensics (`find`, `stat`, `Get-FileHash`), Active Directory recon (`net`, `Get-AD*`), bash and PowerShell scripting, Go and JavaScript consoles
 - ⬜ Multi-line code objectives (a function or a loop, not just one line)
 - ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.6: Hardening and polish ⬜
+## v1.7: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -85,7 +94,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.7: Study modes ⬜
+## v1.8: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -96,7 +105,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.8: Content engine ⬜
+## v1.9: Content engine ⬜
 
 More ways to make questions.
 
@@ -111,7 +120,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.9: Offline and installable ⬜
+## v1.10: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

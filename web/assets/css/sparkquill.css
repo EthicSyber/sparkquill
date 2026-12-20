@@ -1529,6 +1529,195 @@ input[type="radio"] {
 .status-ok { color: var(--lime); }
 .status-warn { color: var(--amber); }
 
+/* Python API */
+.api-page {
+  max-width: 76rem;
+}
+
+.api-hero p {
+  max-width: 46rem;
+}
+
+.api-install {
+  display: inline-block;
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 1rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--magenta);
+}
+
+.api-install code {
+  background: none;
+  padding: 0;
+}
+
+.api-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  margin-top: 1.2rem;
+}
+
+.api-toc {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+.api-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.api-toc ul ul {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+  margin: 0.2rem 0 0.4rem 0.2rem;
+}
+
+.api-toc li {
+  margin: 0.15rem 0;
+}
+
+.api-toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.api-toc a:hover,
+.api-toc a:focus-visible {
+  color: var(--cyan);
+}
+
+.api-filter {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+  font: 0.75rem/1.2 var(--font-mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.api-filter input {
+  width: 100%;
+}
+
+.api-doc {
+  max-width: none;
+  min-width: 0;
+}
+
+.api-doc h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+}
+
+.api-doc h3 {
+  font-size: 1rem;
+  color: var(--magenta);
+  margin-top: 1.6rem;
+}
+
+.api-doc h2,
+.api-doc h3,
+.api-doc h4 {
+  scroll-margin-top: 1rem;
+}
+
+.api-doc pre {
+  position: relative;
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cyan);
+  border-radius: var(--radius);
+}
+
+.api-doc pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+}
+
+pre.has-copy {
+  position: relative;
+  padding-top: 2.2rem;
+}
+
+.api-install.has-copy {
+  padding-right: 5rem;
+  padding-top: 0.6rem;
+}
+
+.api-install .copy-btn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+
+.api-doc table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 100%;
+}
+
+.api-doc th,
+.api-doc td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.api-doc th {
+  color: var(--cyan);
+  background: var(--bg-2);
+}
+
+.api-doc blockquote {
+  margin: 0.8rem 0;
+  padding: 0.2rem 1rem;
+  border-left: 2px solid var(--amber);
+  color: var(--muted);
+}
+
+.api-doc hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.6rem 0;
+}
+
+@media (max-width: 52rem) {
+  .api-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .api-toc {
+    position: static;
+    max-height: 18rem;
+  }
+}
+
 /* ---------------------------------------------------------- utilities */
 
 .visually-hidden {

@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-20
+
+Cisco networking labs for CCNA and CCNP, and the Python reference on the website.
+
+### Added
+
+- **Cisco IOS labs**: a new lab platform and shell (`"platform": "cisco", "shell": "ios"`). The prompt follows IOS modes (`R1>`, `R1#`, `R1(config)#`, `R1(config-if)#`, sub-interfaces, ranges, router, line, VLAN, ACL, DHCP pool and route-map modes). Every IOS lab understands `enable`, `disable`, `configure terminal`, `end`, `exit` and the sub-mode commands; global commands work from sub-modes, `do` runs EXEC commands from config mode, `hostname` renames the prompt, and unknown input gets IOS's own `% Invalid input detected at '^' marker.`
+- **10 Cisco labs** (32 labs in total). CCNA: Cisco IOS first steps, VLANs and trunks, spanning tree, router-on-a-stick and DHCP, single-area OSPF, troubleshooting a down branch, SSH and access lists. CCNP: multi-area OSPF, eBGP to two providers, EtherChannel and HSRP. All but the first are timed.
+- **Python API page** (`api.html`) with a contents list you can filter and copy buttons on every example. It is `docs/PYTHON.md`, rendered when the site is built, so it never drifts from the docs.
+- `sparkquill.mdhtml`: a small Markdown renderer that escapes everything and keeps only safe links. `build.render_api_page()` fills the page; `check_project` makes sure the page keeps its two slots.
+- `labs.ios_navigate()` and `labs.IOS_SUBMODES`, shared with the web app through the lab fixtures.
+
+### Changed
+
+- Main menu: Home, Quizzes, Labs, **Python API**, GitHub. The home page has a Python API card too.
+- README and About now say SparkQuill is built on the QuizModel project, which included study notes for networking.
+- `labs.not_found()` takes optional `mode` and `pad` for IOS.
+
 ## [1.4.1] - 2026-12-20
 
 A clearer site: one menu on every page, a real home page, and quizzes on their own page.
@@ -177,7 +195,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/EthicSyber/sparkquill/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/EthicSyber/sparkquill/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/EthicSyber/sparkquill/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/EthicSyber/sparkquill/compare/v1.2.1...v1.3.0

@@ -13,13 +13,15 @@ problem at once:
 * the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
 Output: the web app, canonical deck and lab files, generated ``decks/index.json``
-and ``labs/index.json``, both JSON Schemas, and ``build-info.json`` with a
+and ``labs/index.json``, both JSON Schemas, ``api.html`` filled in from
+``docs/PYTHON.md`` (see :func:`render_api_page`), and ``build-info.json`` with a
 SHA-256 for every file.
 """
 from __future__ import annotations
 
 import base64
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -32,11 +34,13 @@ from .catalog import build_catalog
 from .errors import BuildError, SparkQuillError
 from .files import dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
+from .mdhtml import render_markdown
 
 MARKER = ".sparkquill-build"
 WEB_SUFFIXES = {".html", ".css", ".js", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2"}
 BANNED_JS = re.compile(r"\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML|document\.write|\beval\(|new Function\(")
 CSP_META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"')
+API_SLOTS = ("api-toc", "api-body")
 
 
 @dataclass
@@ -49,6 +53,7 @@ class Project:
     schema: Path = field(init=False)
     labs: Path = field(init=False)
     lab_schema: Path = field(init=False)
+    python_docs: Path = field(init=False)
 
     def __post_init__(self) -> None:
         self.root = Path(self.root).resolve()
@@ -57,6 +62,7 @@ class Project:
         self.schema = self.root / "schema" / "deck.schema.json"
         self.labs = self.root / "labs"
         self.lab_schema = self.root / "schema" / "lab.schema.json"
+        self.python_docs = self.root / "docs" / "PYTHON.md"
 
     @classmethod
     def find(cls, start: str | Path = ".") -> "Project":
@@ -128,8 +134,52 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
                 if not (f.parent / spec).resolve().is_file():
                     problems.append(f"web/{rel}: imports missing module {spec}")
 
+    api = project.web / "api.html"
+    if api.is_file():
+        text = api.read_text(encoding="utf-8")
+        for slot in API_SLOTS:
+            if text.count(f"<!-- sparkquill:{slot} -->") != 1 or text.count(f"<!-- /sparkquill:{slot} -->") != 1:
+                problems.append(f"web/api.html: needs one <!-- sparkquill:{slot} --> … <!-- /sparkquill:{slot} --> block")
+
     problems.extend(_check_versions(project))
     return problems, decks
+
+
+def _fill(template: str, slot: str, content: str) -> str:
+    start, end = f"<!-- sparkquill:{slot} -->", f"<!-- /sparkquill:{slot} -->"
+    a, b = template.find(start), template.find(end)
+    if a < 0 or b < a:
+        raise BuildError(f"api.html has no {start} … {end} block.")
+    return template[:a] + start + "\n" + content + "\n" + template[b:]
+
+
+def render_api_page(template: str, markdown: str) -> str:
+    """Fill ``api.html`` with the Python reference: a contents list (h2 and h3) and the rendered document."""
+    doc = render_markdown(markdown)
+    items: list[str] = []
+    open_sub = False
+    for heading in doc.headings:
+        if heading.level > 3:
+            continue
+        link = f'<a href="#{html.escape(heading.id, quote=True)}">{html.escape(heading.text, quote=False)}</a>'
+        if heading.level == 2:
+            if open_sub:
+                items.append("</ul></li>")
+                open_sub = False
+            elif items:
+                items.append("</li>")
+            items.append(f"<li>{link}")
+        else:
+            if not items:
+                items.append("<li>")
+            if not open_sub:
+                items.append("<ul>")
+                open_sub = True
+            items.append(f"<li>{link}</li>")
+    if items:
+        items.append("</ul></li>" if open_sub else "</li>")
+    toc = "<ul>" + "".join(items) + "</ul>"
+    return _fill(_fill(template, "api-toc", toc), "api-body", doc.html)
 
 
 def _check_html(path: Path, rel: str, web: Path) -> list[str]:
@@ -204,6 +254,10 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     _clean(out_dir)
 
     shutil.copytree(project.web, out_dir, dirs_exist_ok=True)
+    api = out_dir / "api.html"
+    if api.is_file() and project.python_docs.is_file():
+        write_text_atomic(api, render_api_page(api.read_text(encoding="utf-8"),
+                                               project.python_docs.read_text(encoding="utf-8")))
     for deck in decks:
         write_text_atomic(out_dir / "decks" / f"{deck.id}.json", dumps_deck(deck))
     write_text_atomic(out_dir / "decks" / "index.json",

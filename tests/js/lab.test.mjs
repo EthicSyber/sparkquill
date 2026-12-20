@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import {
   validateLab, checkLab, LabSession, COMMON_COMMANDS, LAB_KEYS, OBJECTIVE_KEYS, COMMAND_KEYS, PLATFORMS, SHELLS, LAB_LIMITS,
-  validateLabCatalog, prompt, notFound,
+  validateLabCatalog, prompt, notFound, IOS_SUBMODES,
 } from '../../web/assets/js/core/lab.js';
 import { LabValidationError, LabStateError, ErrorCode } from '../../web/assets/js/core/errors.js';
 
@@ -42,6 +42,7 @@ test('the simulated shell answers every line exactly like Python', async () => {
   for (const [shell, words] of Object.entries(sim.commonCommands)) {
     assert.deepEqual([...COMMON_COMMANDS[shell]].sort(), words, shell);
   }
+  assert.deepEqual(IOS_SUBMODES.map((m) => [...m]), sim.iosSubmodes);
   assert.ok(sim.runs.length >= 4);
   for (const run of sim.runs) {
     const session = LabSession.create(expected[run.lab]);
@@ -90,6 +91,18 @@ test('prompts and not-found errors look like each real shell', () => {
   assert.equal(notFound('cmd', 'x'), "'x' is not recognized as an internal or external command,\noperable program or batch file.");
 });
 
+/** Type the IOS commands a learner would use to reach an EXEC or global config mode. */
+function walkTo(session, mode) {
+  const steps = { 'config>#': 'end', 'config>>': 'end', '#>>': 'disable', '>>#': 'enable', '>>(config)#': 'enable', '#>(config)#': 'configure terminal' };
+  for (let i = 0; i < 3; i += 1) {
+    const here = session.state.cwd;
+    if (here === mode || !['>', '#', '(config)#'].includes(mode)) return;
+    const config = !['>', '#'].includes(here);
+    if (mode === '(config)#' && config) return;
+    session.run(steps[`${config ? 'config' : here}>${mode}`]);
+  }
+}
+
 test('published labs are valid, named by id, listed by platform and finishable', async () => {
   const files = (await readdir(LABS)).filter((f) => f.endsWith('.json'));
   assert.ok(files.length >= 7);
@@ -101,6 +114,7 @@ test('published labs are valid, named by id, listed by platform and finishable',
     const session = LabSession.create(lab);
     for (const obj of lab.objectives) {
       if (obj.match === 'regex') continue;
+      if (lab.shell === 'ios' && obj.in !== undefined) walkTo(session, obj.in);
       const reply = session.run(obj.accept[0]);
       assert.deepEqual(reply.completed, [obj.id], `${file}: ${obj.accept[0]}`);
       assert.ok(reply.output || obj.cwd || obj.explanation, `${file}: objective ${obj.id} prints, moves or explains`);

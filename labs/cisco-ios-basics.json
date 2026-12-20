@@ -1,0 +1,220 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-ios-basics",
+  "title": "Cisco IOS: first steps on a router",
+  "description": "Get around the IOS command line: modes, show commands, hostname, console settings and saving.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "ios",
+    "router"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "entry",
+  "host": "Router",
+  "cwd": ">",
+  "briefing": "A new router sits on your bench with a console cable plugged in. Learn the modes before you touch anything.\n\n  Router>              user EXEC: a few show commands\n  Router#              privileged EXEC: enable to get here, disable to leave\n  Router(config)#      global config: configure terminal (conf t)\n  Router(config-if)#   interface config, (config-line)# for console and vty lines\n  exit                 up one level      end   straight back to #\n  do show ...          run a show command without leaving config mode\n\nIOS lets you shorten any word to a unique prefix: sh ip int br is show ip interface brief.\nWords with numbers in them, like g0/0, are typed in full.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "enable",
+      "task": "Move from user EXEC (>) to privileged EXEC (#).",
+      "hint": "enable (or en)",
+      "accept": [
+        "enable"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "> is user EXEC: look, don't touch. # is privileged EXEC, where you can configure and save."
+    },
+    {
+      "id": "version",
+      "task": "Show the IOS version, uptime and how the router last started.",
+      "hint": "show version (sh ver)",
+      "accept": [
+        "show version"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Cisco IOS XE Software, Version 17.03.04a\nCisco IOS Software [Amsterdam], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 17.3.4a, RELEASE SOFTWARE (fc3)\nROM: IOS-XE ROMMON\nRouter uptime is 2 minutes\nSystem returned to ROM by reload\nSystem image file is \"bootflash:isr4300-universalk9.17.03.04a.SPA.bin\"\ncisco ISR4331/K9 (1RU) processor with 1795999K/6147K bytes of memory.\n3 Gigabit Ethernet interfaces\nConfiguration register is 0x2102",
+      "explanation": "Read the version, uptime and configuration register (0x2102 = boot normally and load the startup-config)."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "hostname",
+      "task": "Name the router R1.",
+      "hint": "hostname R1",
+      "accept": [
+        "hostname R1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The prompt changes at once: R1(config)#. Names should say what and where, like BR1-EDGE."
+    },
+    {
+      "id": "lookup",
+      "task": "Stop IOS treating typos as host names to look up.",
+      "hint": "no ip domain-lookup",
+      "accept": [
+        "no ip domain-lookup",
+        "no ip domain lookup"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Without this a mistyped command hangs for a few seconds while IOS tries DNS for it."
+    },
+    {
+      "id": "console",
+      "task": "Go to the console line settings.",
+      "hint": "line console 0 (line con 0)",
+      "accept": [
+        "line console 0",
+        "line con 0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-line)#",
+      "explanation": "line console 0 is the physical console port. line vty 0 4 are the remote (SSH or telnet) lines."
+    },
+    {
+      "id": "logsync",
+      "task": "Stop log messages chopping up what you type.",
+      "hint": "logging synchronous",
+      "accept": [
+        "logging synchronous"
+      ],
+      "match": "abbrev",
+      "in": "(config-line)#",
+      "explanation": "Log messages still appear, but IOS reprints your half-typed line after them."
+    },
+    {
+      "id": "timeout",
+      "task": "Log idle console sessions out after 10 minutes.",
+      "hint": "exec-timeout 10 0",
+      "accept": [
+        "exec-timeout 10 0",
+        "exec-timeout 10"
+      ],
+      "match": "abbrev",
+      "in": "(config-line)#",
+      "explanation": "exec-timeout MINUTES SECONDS. exec-timeout 0 0 never times out: fine in a lab, bad in production."
+    },
+    {
+      "id": "end",
+      "task": "Go straight back to privileged EXEC.",
+      "hint": "end (or Ctrl+Z)",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-line)#",
+      "cwd": "#",
+      "explanation": "end jumps to # from any config mode. exit only goes up one level."
+    },
+    {
+      "id": "brief",
+      "task": "See every interface, its IP address and whether it is up.",
+      "hint": "show ip interface brief (sh ip int br)",
+      "accept": [
+        "show ip interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0/0   unassigned      YES unset  administratively down down\nGigabitEthernet0/0/1   unassigned      YES unset  administratively down down\nGigabitEthernet0/0/2   unassigned      YES unset  administratively down down",
+      "explanation": "Router interfaces start shut down (administratively down). Switch ports start up."
+    },
+    {
+      "id": "cdp",
+      "task": "See which Cisco devices are plugged into this router.",
+      "hint": "show cdp neighbors (sh cdp nei)",
+      "accept": [
+        "show cdp neighbors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge\n                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone\n\nDevice ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nSW1              Gig 0/0/1         151             S I    WS-C2960X Gig 1/0/24\n\nTotal cdp entries displayed : 1",
+      "explanation": "CDP shows directly connected Cisco devices even before any IP address is set. LLDP is the open standard."
+    },
+    {
+      "id": "save",
+      "task": "Save the running-config so it survives a reload.",
+      "hint": "copy running-config startup-config (copy run start)",
+      "accept": [
+        "copy running-config startup-config",
+        "copy run start",
+        "write memory",
+        "wr",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Destination filename [startup-config]? \nBuilding configuration...\n[OK]",
+      "explanation": "running-config lives in RAM. startup-config lives in NVRAM and is loaded at boot."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show running-config",
+        "show run"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Building configuration...\n\nhostname R1\n!\nno ip domain lookup\n!\nline con 0\n exec-timeout 10 0\n logging synchronous\n!\nend"
+    },
+    {
+      "accept": [
+        "show startup-config"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "startup-config is not present"
+    },
+    {
+      "accept": [
+        "show clock"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "*09:14:02.311 PST Sun Dec 20 2026"
+    },
+    {
+      "accept": [
+        "show history"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "  enable\n  show version\n  configure terminal"
+    },
+    {
+      "accept": [
+        "show version"
+      ],
+      "match": "abbrev",
+      "in": ">",
+      "output": "Cisco IOS XE Software, Version 17.03.04a"
+    },
+    {
+      "accept": [
+        "show ip interface brief"
+      ],
+      "match": "abbrev",
+      "in": ">",
+      "output": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0/0   unassigned      YES unset  administratively down down"
+    }
+  ]
+}

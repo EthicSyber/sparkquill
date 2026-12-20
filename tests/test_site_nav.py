@@ -1,4 +1,4 @@
-"""Every page shares one main menu: Home, Quizzes, Labs and GitHub."""
+"""Every page shares one main menu: Home, Quizzes, Labs, Python API and GitHub."""
 from __future__ import annotations
 
 import re
@@ -10,7 +10,7 @@ from .conftest import ROOT
 WEB = ROOT / "web"
 REPO = "https://github.com/EthicSyber/sparkquill"
 CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html",
-           "builder.html": "quizzes.html", "terminal.html": "terminal.html", "about.html": None}
+           "builder.html": "quizzes.html", "terminal.html": "terminal.html", "api.html": "api.html", "about.html": None}
 
 
 def nav_links(html: str) -> list[tuple[str, str, bool]]:
@@ -29,7 +29,7 @@ def test_page_has_the_shared_menu(page):
     html = (WEB / page).read_text(encoding="utf-8")
     links = nav_links(html)
     assert [(href, label) for href, label, _ in links] == [
-        ("./", "Home"), ("quizzes.html", "Quizzes"), ("terminal.html", "Labs"), (REPO, "GitHub")]
+        ("./", "Home"), ("quizzes.html", "Quizzes"), ("terminal.html", "Labs"), ("api.html", "Python API"), (REPO, "GitHub")]
     assert [href for href, _, current in links if current] == ([CURRENT[page]] if CURRENT[page] else [])
     assert 'class="nav-toggle"' in html and 'aria-controls="site-nav"' in html and " hidden>" in html
     assert 'class="footer-nav"' in html and 'href="about.html"' in html

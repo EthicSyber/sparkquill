@@ -49,9 +49,10 @@
         "linux",
         "macos",
         "windows",
+        "cisco",
         "any"
       ],
-      "description": "any: a language console (python, csharp, rust) that runs on every system"
+      "description": "cisco: a Cisco IOS router or switch CLI; any: a language console (python, csharp, rust) that runs on every system"
     },
     "shell": {
       "enum": [
@@ -59,11 +60,12 @@
         "zsh",
         "cmd",
         "powershell",
+        "ios",
         "python",
         "csharp",
         "rust"
       ],
-      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell; any: python, csharp or rust (language consoles)"
+      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell; cisco: ios; any: python, csharp or rust (language consoles)"
     },
     "difficulty": {
       "enum": [
@@ -86,7 +88,7 @@
     "cwd": {
       "type": "string",
       "maxLength": 200,
-      "description": "Starting folder (default: the user's home folder)"
+      "description": "Starting folder (default: the user's home folder). For ios: the starting mode, such as > or #"
     },
     "timeLimit": {
       "type": "integer",
@@ -168,7 +170,7 @@
         "in": {
           "type": "string",
           "maxLength": 200,
-          "description": "Only applies while the prompt is in this folder"
+          "description": "Only applies while the prompt is in this folder (for ios: this mode, such as (config-if)#)"
         },
         "output": {
           "type": "string",
@@ -178,7 +180,7 @@
         "cwd": {
           "type": "string",
           "maxLength": 200,
-          "description": "Move the prompt to this folder (for cd)"
+          "description": "Move the prompt to this folder (for cd), or for ios to this mode"
         },
         "explanation": {
           "type": "string",
@@ -234,7 +236,7 @@
         "in": {
           "type": "string",
           "maxLength": 200,
-          "description": "Only applies while the prompt is in this folder"
+          "description": "Only applies while the prompt is in this folder (for ios: this mode, such as (config-if)#)"
         },
         "output": {
           "type": "string",
@@ -244,7 +246,7 @@
         "cwd": {
           "type": "string",
           "maxLength": 200,
-          "description": "Move the prompt to this folder (for cd)"
+          "description": "Move the prompt to this folder (for cd), or for ios to this mode"
         }
       }
     }

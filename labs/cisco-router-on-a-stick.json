@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-router-on-a-stick",
+  "title": "Cisco routing: router-on-a-stick",
+  "description": "Route between two VLANs on one router link with 802.1Q subinterfaces, then hand out addresses with DHCP.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "routing",
+    "vlan",
+    "dhcp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "SW1 trunks VLANs 10 and 20 to R1 on G0/0. Give each VLAN a gateway on a subinterface.\n\n  VLAN 10  192.168.10.0/24  gateway 192.168.10.1\n  VLAN 20  192.168.20.0/24  gateway 192.168.20.1\n\n  interface g0/0.10                           a subinterface (any number, matching the VLAN is tidy)\n  encapsulation dot1Q 10                      tag frames for VLAN 10\n  ip address 192.168.10.1 255.255.255.0\n  interface g0/0 / no shutdown                bring up the physical port: subinterfaces follow it\n  ip dhcp excluded-address 192.168.10.1 192.168.10.10\n  ip dhcp pool NAME / network ... / default-router ...\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "sub10",
+      "task": "Create subinterface G0/0.10.",
+      "hint": "interface g0/0.10",
+      "accept": [
+        "interface GigabitEthernet0/0.10",
+        "interface Gi0/0.10",
+        "interface G0/0.10",
+        "interface Gig0/0.10",
+        "interface GigabitEthernet 0/0.10",
+        "interface Gi 0/0.10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-subif)#",
+      "explanation": "The prompt shows (config-subif)#."
+    },
+    {
+      "id": "dot1q10",
+      "task": "Tag it for VLAN 10.",
+      "hint": "encapsulation dot1Q 10",
+      "accept": [
+        "encapsulation dot1q 10"
+      ],
+      "match": "abbrev",
+      "in": "(config-subif)#",
+      "explanation": "You must set the encapsulation before IOS will take an IP address on a subinterface."
+    },
+    {
+      "id": "ip10",
+      "task": "Give it 192.168.10.1/24.",
+      "hint": "ip address 192.168.10.1 255.255.255.0",
+      "accept": [
+        "ip address 192.168.10.1 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-subif)#",
+      "explanation": "IOS wants a dotted mask, not /24."
+    },
+    {
+      "id": "sub20",
+      "task": "Create subinterface G0/0.20.",
+      "hint": "interface g0/0.20",
+      "accept": [
+        "interface GigabitEthernet0/0.20",
+        "interface Gi0/0.20",
+        "interface G0/0.20",
+        "interface Gig0/0.20",
+        "interface GigabitEthernet 0/0.20",
+        "interface Gi 0/0.20"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-subif)#"
+    },
+    {
+      "id": "dot1q20",
+      "task": "Tag it for VLAN 20.",
+      "hint": "encapsulation dot1q 20",
+      "accept": [
+        "encapsulation dot1q 20"
+      ],
+      "match": "abbrev",
+      "in": "(config-subif)#",
+      "explanation": "Each subinterface needs its own VLAN."
+    },
+    {
+      "id": "ip20",
+      "task": "Give it 192.168.20.1/24.",
+      "hint": "ip address 192.168.20.1 255.255.255.0",
+      "accept": [
+        "ip address 192.168.20.1 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-subif)#",
+      "explanation": "Two gateways on one cable."
+    },
+    {
+      "id": "phys",
+      "task": "Configure the physical interface G0/0.",
+      "hint": "interface g0/0",
+      "accept": [
+        "interface GigabitEthernet0/0",
+        "interface Gi0/0",
+        "interface G0/0",
+        "interface Gig0/0",
+        "interface GigabitEthernet 0/0",
+        "interface Gi 0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "noshut",
+      "task": "Turn it on.",
+      "hint": "no shutdown (no shut)",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up",
+      "explanation": "Router interfaces start shut down. Subinterfaces come up with their parent."
+    },
+    {
+      "id": "exclude",
+      "task": "Keep 192.168.10.1 to 192.168.10.10 out of DHCP.",
+      "hint": "ip dhcp excluded-address 192.168.10.1 192.168.10.10",
+      "accept": [
+        "ip dhcp excluded-address 192.168.10.1 192.168.10.10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Excluded addresses are for the gateway, printers and servers with fixed addresses."
+    },
+    {
+      "id": "pool",
+      "task": "Create a DHCP pool called STAFF.",
+      "hint": "ip dhcp pool STAFF",
+      "accept": [
+        "ip dhcp pool STAFF"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(dhcp-config)#",
+      "explanation": "The prompt changes to (dhcp-config)#."
+    },
+    {
+      "id": "network",
+      "task": "Hand out addresses from 192.168.10.0/24.",
+      "hint": "network 192.168.10.0 255.255.255.0",
+      "accept": [
+        "network 192.168.10.0 255.255.255.0",
+        "network 192.168.10.0 /24"
+      ],
+      "match": "abbrev",
+      "in": "(dhcp-config)#",
+      "explanation": "The pool's subnet."
+    },
+    {
+      "id": "gw",
+      "task": "Tell clients their gateway is 192.168.10.1.",
+      "hint": "default-router 192.168.10.1",
+      "accept": [
+        "default-router 192.168.10.1"
+      ],
+      "match": "abbrev",
+      "in": "(dhcp-config)#",
+      "explanation": "Add dns-server too in a real network."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(dhcp-config)#",
+      "cwd": "#"
+    },
+    {
+      "id": "verify",
+      "task": "Check the interfaces and their addresses.",
+      "hint": "show ip interface brief",
+      "accept": [
+        "show ip interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     unassigned      YES unset  up                    up\nGigabitEthernet0/0.10  192.168.10.1    YES manual up                    up\nGigabitEthernet0/0.20  192.168.20.1    YES manual up                    up\nGigabitEthernet0/1     unassigned      YES unset  administratively down down",
+      "explanation": "Both gateways are up/up. The switch port facing R1 must be a trunk for this to work."
+    },
+    {
+      "id": "bindings",
+      "task": "See which PCs got an address.",
+      "hint": "show ip dhcp binding",
+      "accept": [
+        "show ip dhcp binding"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Bindings from all pools not associated with VRF:\nIP address      Client-ID/              Lease expiration        Type       State      Interface\n                Hardware address/\n                User name\n192.168.10.11   0100.5056.a1b2.c3       Dec 21 2026 09:20 AM    Automatic  Active     GigabitEthernet0/0.10",
+      "explanation": "The first free address after the excluded range went to the first PC."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Gateway of last resort is not set\n\n      192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks\nC        192.168.10.0/24 is directly connected, GigabitEthernet0/0.10\nL        192.168.10.1/32 is directly connected, GigabitEthernet0/0.10\n      192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks\nC        192.168.20.0/24 is directly connected, GigabitEthernet0/0.20\nL        192.168.20.1/32 is directly connected, GigabitEthernet0/0.20"
+    },
+    {
+      "accept": [
+        "show vlans"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "VLAN ID: 10 (IEEE 802.1Q Encapsulation)\n   Protocols Configured:   Address:\n          IP              192.168.10.1\nVLAN ID: 20 (IEEE 802.1Q Encapsulation)\n   Protocols Configured:   Address:\n          IP              192.168.20.1"
+    },
+    {
+      "accept": [
+        "ping 192.168.20.50"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 192.168.20.50, timeout is 2 seconds:\n.!!!!\nSuccess rate is 80 percent (4/5), round-trip min/avg/max = 1/1/2 ms"
+    }
+  ]
+}

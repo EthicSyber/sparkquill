@@ -1,0 +1,222 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ccnp-ebgp-peering",
+  "title": "CCNP routing: eBGP to two providers",
+  "description": "Peer with an ISP over eBGP, advertise your prefix, read the BGP table and prefer one path with local preference.",
+  "tags": [
+    "cisco",
+    "ccnp",
+    "routing",
+    "bgp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "expert",
+  "host": "EDGE1",
+  "cwd": "#",
+  "timeLimit": 900,
+  "briefing": "EDGE1 is your AS 65010. ISP-A is AS 64500 at 198.51.100.1. ISP-B (AS 64501, 203.0.113.1) is already peered.\nYou own 192.0.2.0/24 and want ISP-A to be the main way out.\n\n  router bgp 65010\n  bgp router-id 192.0.2.1\n  neighbor 198.51.100.1 remote-as 64500       a different AS = eBGP\n  neighbor 198.51.100.1 description ISP-A\n  network 192.0.2.0 mask 255.255.255.0        advertise it (an exact match must be in the routing table)\n  route-map / set local-preference 200        higher local preference wins outbound\n  show ip bgp summary / show ip bgp / clear ip bgp * soft\n\nPrefixes here are documentation ranges. SparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "null",
+      "task": "Add a null route for 192.0.2.0/24 so BGP has an exact match to advertise.",
+      "hint": "ip route 192.0.2.0 255.255.255.0 null0",
+      "accept": [
+        "ip route 192.0.2.0 255.255.255.0 null0",
+        "ip route 192.0.2.0 255.255.255.0 null 0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "BGP's network command only advertises a prefix that is in the routing table with that exact mask."
+    },
+    {
+      "id": "rm",
+      "task": "Start a route map called FROM-ISP-A, entry 10.",
+      "hint": "route-map FROM-ISP-A permit 10",
+      "accept": [
+        "route-map FROM-ISP-A permit 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#",
+      "explanation": "A route map is a list of match and set clauses. No match clause matches everything."
+    },
+    {
+      "id": "lp",
+      "task": "Set local preference 200 on routes from ISP-A.",
+      "hint": "set local-preference 200",
+      "accept": [
+        "set local-preference 200"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Local preference (default 100) is shared with every router in your AS and the highest wins, so traffic leaves through ISP-A."
+    },
+    {
+      "id": "bgp",
+      "task": "Enter the BGP process for AS 65010.",
+      "hint": "router bgp 65010",
+      "accept": [
+        "router bgp 65010"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#",
+      "explanation": "One BGP process per router, named by your AS number."
+    },
+    {
+      "id": "rid",
+      "task": "Set the BGP router ID to 192.0.2.1.",
+      "hint": "bgp router-id 192.0.2.1",
+      "accept": [
+        "bgp router-id 192.0.2.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Same idea as the OSPF router ID."
+    },
+    {
+      "id": "nbr",
+      "task": "Peer with ISP-A: 198.51.100.1 in AS 64500.",
+      "hint": "neighbor 198.51.100.1 remote-as 64500",
+      "accept": [
+        "neighbor 198.51.100.1 remote-as 64500"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "output": "%BGP-5-ADJCHANGE: neighbor 198.51.100.1 Up",
+      "explanation": "A remote AS different from yours makes this eBGP: TTL 1 and a directly connected peer by default."
+    },
+    {
+      "id": "desc",
+      "task": "Describe the neighbour as ISP-A.",
+      "hint": "neighbor 198.51.100.1 description ISP-A",
+      "accept": [
+        "neighbor 198.51.100.1 description ISP-A"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Descriptions show in show ip bgp neighbors and save time at 3 a.m."
+    },
+    {
+      "id": "inrm",
+      "task": "Apply FROM-ISP-A to routes coming in from ISP-A.",
+      "hint": "neighbor 198.51.100.1 route-map FROM-ISP-A in",
+      "accept": [
+        "neighbor 198.51.100.1 route-map FROM-ISP-A in"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "in = routes received from that neighbour. Policy changes need a refresh."
+    },
+    {
+      "id": "net",
+      "task": "Advertise 192.0.2.0/24.",
+      "hint": "network 192.0.2.0 mask 255.255.255.0",
+      "accept": [
+        "network 192.0.2.0 mask 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "BGP uses mask, not a wildcard. Leaving the mask out means the classful mask."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "cwd": "#"
+    },
+    {
+      "id": "soft",
+      "task": "Apply the new inbound policy without dropping the sessions.",
+      "hint": "clear ip bgp * soft",
+      "accept": [
+        "clear ip bgp * soft",
+        "clear ip bgp * soft in",
+        "clear ip bgp 198.51.100.1 soft in",
+        "clear ip bgp 198.51.100.1 soft"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "A soft reset asks the neighbour to resend its routes. A hard clear tears the session down."
+    },
+    {
+      "id": "sum",
+      "task": "Check both peerings.",
+      "hint": "show ip bgp summary (sh ip bgp sum)",
+      "accept": [
+        "show ip bgp summary"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BGP router identifier 192.0.2.1, local AS number 65010\nBGP table version is 9, main routing table version 9\n\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\n198.51.100.1    4        64500      14      11        9    0    0 00:02:31        2\n203.0.113.1     4        64501     220     214        9    0    0 03:12:40        2",
+      "explanation": "A number under State/PfxRcd means Established. A word (Idle, Active, Connect) means the session is not up."
+    },
+    {
+      "id": "table",
+      "task": "Show the BGP table.",
+      "hint": "show ip bgp",
+      "accept": [
+        "show ip bgp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BGP table version is 9, local router ID is 192.0.2.1\nStatus codes: s suppressed, d damped, h history, * valid, > best, i - internal\nOrigin codes: i - IGP, e - EGP, ? - incomplete\n\n     Network          Next Hop            Metric LocPrf Weight Path\n *>  0.0.0.0          198.51.100.1             0    200      0 64500 i\n *                    203.0.113.1              0             0 64501 i\n *>  192.0.2.0        0.0.0.0                  0         32768 i\n *>  198.18.0.0/15    198.51.100.1                  200      0 64500 64496 i\n *                    203.0.113.1                            0 64501 64496 i",
+      "explanation": "*> marks the best path. ISP-A wins with LocPrf 200. Your own prefix has weight 32768 and next hop 0.0.0.0."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip bgp neighbors 198.51.100.1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BGP neighbor is 198.51.100.1,  remote AS 64500, external link\n Description: ISP-A\n  BGP version 4, remote router ID 198.51.100.254\n  BGP state = Established, up for 00:02:31\n  Route map for incoming advertisements is FROM-ISP-A"
+    },
+    {
+      "accept": [
+        "show ip route bgp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "B*    0.0.0.0/0 [20/0] via 198.51.100.1, 00:02:20\nB     198.18.0.0/15 [20/0] via 198.51.100.1, 00:02:20"
+    },
+    {
+      "accept": [
+        "show ip bgp neighbors 198.51.100.1 advertised-routes"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "     Network          Next Hop            Metric LocPrf Weight Path\n *>  192.0.2.0        0.0.0.0                  0         32768 i\n\nTotal number of prefixes 1"
+    },
+    {
+      "accept": [
+        "show route-map"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "route-map FROM-ISP-A, permit, sequence 10\n  Match clauses:\n  Set clauses:\n    local-preference 200"
+    }
+  ]
+}

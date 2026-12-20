@@ -264,6 +264,65 @@
       "where-object",
       "whoami"
     ],
+    "ios": [
+      "access-class",
+      "access-list",
+      "area",
+      "auto-cost",
+      "banner",
+      "cdp",
+      "channel-group",
+      "clear",
+      "clock",
+      "configure",
+      "copy",
+      "crypto",
+      "debug",
+      "default",
+      "default-information",
+      "description",
+      "disable",
+      "do",
+      "duplex",
+      "enable",
+      "encapsulation",
+      "end",
+      "erase",
+      "exec-timeout",
+      "exit",
+      "hostname",
+      "interface",
+      "ip",
+      "ipv6",
+      "line",
+      "lldp",
+      "logging",
+      "login",
+      "network",
+      "no",
+      "ntp",
+      "passive-interface",
+      "password",
+      "ping",
+      "redistribute",
+      "reload",
+      "router",
+      "service",
+      "show",
+      "shutdown",
+      "snmp-server",
+      "spanning-tree",
+      "speed",
+      "standby",
+      "switchport",
+      "terminal",
+      "traceroute",
+      "transport",
+      "undebug",
+      "username",
+      "vlan",
+      "write"
+    ],
     "python": [
       "abs",
       "all",
@@ -363,6 +422,48 @@
       "while"
     ]
   },
+  "iosSubmodes": [
+    [
+      "int(?:e|er|erf|erfa|erfac|erface)?[ \\t]+range[ \\t]+[^ \\t].*",
+      "(config-if-range)#"
+    ],
+    [
+      "int(?:e|er|erf|erfa|erfac|erface)?[ \\t]*[A-Za-z-]+[0-9/]+\\.[0-9]+",
+      "(config-subif)#"
+    ],
+    [
+      "int(?:e|er|erf|erfa|erfac|erface)?[ \\t]*[A-Za-z-]+[ \\t]*[0-9/.:]+",
+      "(config-if)#"
+    ],
+    [
+      "router[ \\t]+(?:ospf|eigrp|bgp|rip)(?:[ \\t]+[0-9]+)?",
+      "(config-router)#"
+    ],
+    [
+      "line[ \\t]+(?:con|console|vty|aux)(?:[ \\t]+[0-9]+)*",
+      "(config-line)#"
+    ],
+    [
+      "vlan[ \\t]+[0-9]+(?:[,-][0-9]+)*",
+      "(config-vlan)#"
+    ],
+    [
+      "ip[ \\t]+access-list[ \\t]+standard[ \\t]+[^ \\t]+",
+      "(config-std-nacl)#"
+    ],
+    [
+      "ip[ \\t]+access-list[ \\t]+extended[ \\t]+[^ \\t]+",
+      "(config-ext-nacl)#"
+    ],
+    [
+      "ip[ \\t]+dhcp[ \\t]+pool[ \\t]+[^ \\t]+",
+      "(dhcp-config)#"
+    ],
+    [
+      "route-map[ \\t]+[^ \\t]+(?:[ \\t]+(?:permit|deny))?(?:[ \\t]+[0-9]+)?",
+      "(config-route-map)#"
+    ]
+  ],
   "runs": [
     {
       "lab": "valid/bash",
@@ -1393,6 +1494,548 @@
           ],
           "hints": 0,
           "misses": 2
+        }
+      ]
+    },
+    {
+      "lab": "valid/ios",
+      "steps": [
+        {
+          "prompt": "R1>"
+        },
+        {
+          "input": "show ip int brief",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1>",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "sh ver",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1>",
+          "done": [],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "foo",
+          "reply": {
+            "kind": "unknown",
+            "output": "% Unknown command or computer name, or unable to find computer address",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1>",
+          "done": [],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "en",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "en"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "show ip int br",
+          "reply": {
+            "kind": "command",
+            "output": "Interface  IP-Address  OK? Method Status Protocol",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "disable",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1>",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "enable",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "conf t",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config)#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "sh run",
+          "reply": {
+            "kind": "unknown",
+            "output": "           ^\n% Invalid input detected at '^' marker.\n[sim] show is an EXEC command. In configuration mode, put do in front: do show ...",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config)#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "do sh ip int br",
+          "reply": {
+            "kind": "command",
+            "output": "Interface  IP-Address  OK? Method Status Protocol",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config)#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "hostname Edge-1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config)#",
+          "done": [
+            "en"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "int g0/0",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "int"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-if)#",
+          "done": [
+            "en",
+            "int"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "ip add 192.0.2.1 255.255.255.0",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "ip"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-if)#",
+          "done": [
+            "en",
+            "int",
+            "ip"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "no shut",
+          "reply": {
+            "kind": "command",
+            "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-if)#",
+          "done": [
+            "en",
+            "int",
+            "ip"
+          ],
+          "hints": 0,
+          "misses": 4
+        },
+        {
+          "input": "bogus words",
+          "reply": {
+            "kind": "unknown",
+            "output": "                  ^\n% Invalid input detected at '^' marker.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-if)#",
+          "done": [
+            "en",
+            "int",
+            "ip"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "do show version",
+          "reply": {
+            "kind": "objective",
+            "output": "Cisco IOS Software, Version 15.9",
+            "completed": [
+              "ver"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "Edge-1(config-if)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "router ospf 1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-router)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "line con 0",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-line)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "end",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "configure terminal",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "interface range g0/1 - 2",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-if-range)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "vlan 10",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-vlan)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "ip dhcp pool LAN",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(dhcp-config)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "route-map OUT permit 10",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-route-map)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "end",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "disable",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1>",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
+          "input": "logout",
+          "reply": {
+            "kind": "exit",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1>",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
         }
       ]
     }

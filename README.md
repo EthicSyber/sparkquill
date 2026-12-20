@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build. Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert, command-line and coding decks: **20 decks, 578 questions and 22 terminal labs**.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **20 decks, 578 questions and 32 terminal labs**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -61,8 +61,10 @@ Learn the command line and new languages by using them. A lab opens with a short
 | **Python** (`>>>`) | REPL first steps · Log and data drills · The analyst's standard library (hashlib, base64, ipaddress, re, json) |
 | **C#** (`>`) | Interactive first steps · LINQ drills · Build an app with the dotnet CLI |
 | **Rust** (`>>`) | REPL: vectors, strings and iterators · Build a project with cargo |
+| **Cisco IOS**, CCNA (`R1#`) | First steps on a router · VLANs and trunks · Spanning tree · Router-on-a-stick and DHCP · Single-area OSPF · Troubleshooting a down branch · SSH and access lists |
+| **Cisco IOS**, CCNP | Multi-area OSPF · eBGP to two providers · EtherChannel and HSRP |
 
-Basics labs have no clock; the rest are timed (8 to 12 minutes).
+Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs have real IOS modes: `enable`, `conf t`, `interface g0/1`, `exit`, `end` and `do show ...` move you around as they would on a router, and every word can be shortened (`sh ip int br`). SparkQuill is not affiliated with Cisco.
 
 ### 🏆 XP, ranks and badges
 

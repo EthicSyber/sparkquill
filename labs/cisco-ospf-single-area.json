@@ -1,0 +1,181 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-ospf-single-area",
+  "title": "Cisco routing: single-area OSPF",
+  "description": "Bring up OSPFv2 in area 0, set a router ID, keep hellos off the LAN and read the neighbour table.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "routing",
+    "ospf"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "R1 connects to R2 over 10.0.12.0/30 on G0/1 and has a user LAN 192.168.1.0/24 on G0/0. Run OSPF in area 0.\n\n  router ospf 1                               start OSPF (the 1 is a local process number)\n  router-id 1.1.1.1                           a fixed, readable router ID\n  network 10.0.12.0 0.0.0.3 area 0            wildcard mask = inverse of the subnet mask\n  passive-interface g0/0                      advertise the LAN but send no hellos there\n  ip ospf 1 area 0                            (interface mode) the other way to enable OSPF\n  show ip ospf neighbor / show ip route ospf / show ip protocols\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "explanation": "Changes you type in (config)# go into the running-config straight away."
+    },
+    {
+      "id": "router",
+      "task": "Start OSPF process 1.",
+      "hint": "router ospf 1",
+      "accept": [
+        "router ospf 1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#",
+      "explanation": "The process number is local. Neighbours don't need to match it, but area, timers and subnet do."
+    },
+    {
+      "id": "rid",
+      "task": "Set the router ID to 1.1.1.1.",
+      "hint": "router-id 1.1.1.1",
+      "accept": [
+        "router-id 1.1.1.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Without it OSPF picks the highest loopback IP, then the highest active interface IP."
+    },
+    {
+      "id": "net12",
+      "task": "Enable OSPF on 10.0.12.0/30 in area 0.",
+      "hint": "network 10.0.12.0 0.0.0.3 area 0",
+      "accept": [
+        "network 10.0.12.0 0.0.0.3 area 0",
+        "network 10.0.12.0 0.0.0.3 area 0.0.0.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Wildcard 0.0.0.3 is the inverse of 255.255.255.252."
+    },
+    {
+      "id": "netlan",
+      "task": "Enable OSPF on the LAN 192.168.1.0/24 in area 0.",
+      "hint": "network 192.168.1.0 0.0.0.255 area 0",
+      "accept": [
+        "network 192.168.1.0 0.0.0.255 area 0",
+        "network 192.168.1.0 0.0.0.255 area 0.0.0.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "output": "%OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from LOADING to FULL, Loading Done",
+      "explanation": "The adjacency with R2 came up while you typed: from LOADING to FULL."
+    },
+    {
+      "id": "passive",
+      "task": "Stop sending hellos on the LAN port G0/0.",
+      "hint": "passive-interface g0/0",
+      "accept": [
+        "passive-interface GigabitEthernet0/0",
+        "passive-interface Gi0/0",
+        "passive-interface G0/0",
+        "passive-interface Gig0/0",
+        "passive-interface GigabitEthernet 0/0",
+        "passive-interface Gi 0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "The LAN is still advertised, but no one there can form an adjacency with R1 or read its hellos."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "cwd": "#"
+    },
+    {
+      "id": "nbr",
+      "task": "Show the OSPF neighbours.",
+      "hint": "show ip ospf neighbor (sh ip os nei)",
+      "accept": [
+        "show ip ospf neighbor"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n2.2.2.2           0   FULL/  -        00:00:36    10.0.12.2       GigabitEthernet0/1",
+      "explanation": "FULL means the databases are in sync. FULL/- means no DR or BDR: the link is point-to-point."
+    },
+    {
+      "id": "routes",
+      "task": "Show only the routes OSPF learned.",
+      "hint": "show ip route ospf",
+      "accept": [
+        "show ip route ospf"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks\nO        10.0.23.0/30 [110/2] via 10.0.12.2, 00:01:12, GigabitEthernet0/1\nO     192.168.2.0/24 [110/2] via 10.0.12.2, 00:01:12, GigabitEthernet0/1\nO     192.168.3.0/24 [110/3] via 10.0.12.2, 00:01:12, GigabitEthernet0/1",
+      "explanation": "[110/2] is [administrative distance / metric]. OSPF's AD is 110; the metric is the total cost."
+    },
+    {
+      "id": "protocols",
+      "task": "Check the OSPF settings, including the passive interface.",
+      "hint": "show ip protocols",
+      "accept": [
+        "show ip protocols"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Routing Protocol is \"ospf 1\"\n  Router ID 1.1.1.1\n  Number of areas in this router is 1. 1 normal 0 stub 0 nssa\n  Routing for Networks:\n    10.0.12.0 0.0.0.3 area 0\n    192.168.1.0 0.0.0.255 area 0\n  Passive Interface(s):\n    GigabitEthernet0/0\n  Distance: (default is 110)",
+      "explanation": "The quickest place to check router ID, networks and passive interfaces in one go."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip ospf interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nGi0/1        1     0               10.0.12.1/30       1     P2P   1/1\nGi0/0        1     0               192.168.1.1/24     1     DR    0/0"
+    },
+    {
+      "accept": [
+        "show ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Codes: L - local, C - connected, S - static, O - OSPF\n\nC        10.0.12.0/30 is directly connected, GigabitEthernet0/1\nO        10.0.23.0/30 [110/2] via 10.0.12.2, 00:01:12, GigabitEthernet0/1\nC     192.168.1.0/24 is directly connected, GigabitEthernet0/0\nO     192.168.2.0/24 [110/2] via 10.0.12.2, 00:01:12, GigabitEthernet0/1"
+    },
+    {
+      "accept": [
+        "show ip ospf"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": " Routing Process \"ospf 1\" with ID 1.1.1.1\n Reference bandwidth unit is 100 mbps\n    Area BACKBONE(0)\n        Number of interfaces in this area is 2"
+    },
+    {
+      "accept": [
+        "auto-cost reference-bandwidth 10000"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "output": "% OSPF: Reference bandwidth is changed.\n        Please ensure reference bandwidth is consistent across all routers."
+    }
+  ]
+}
