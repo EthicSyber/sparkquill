@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="SparkQuill: strike a spark, prove what you know. A quiz builder and study terminal." width="100%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/banner.svg" alt="SparkQuill: strike a spark, prove what you know. A quiz builder and study terminal." width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/EthicSyber/sparkquill/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/EthicSyber/sparkquill/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0a0e17&color=3dff9a&logo=githubactions&logoColor=3dff9a"></a>
   <a href="https://github.com/EthicSyber/sparkquill/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/EthicSyber/sparkquill/pages.yml?branch=main&style=for-the-badge&label=Pages&labelColor=0a0e17&color=00e5ff&logo=github&logoColor=00e5ff"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-ff2e97?style=for-the-badge&labelColor=0a0e17"></a>
+  <a href="https://pypi.org/project/sparkquill/"><img alt="PyPI" src="https://img.shields.io/pypi/v/sparkquill?style=for-the-badge&label=PyPI&labelColor=0a0e17&color=ff2e97&logo=pypi&logoColor=ff2e97"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-00e5ff?style=for-the-badge&labelColor=0a0e17&logo=python&logoColor=00e5ff">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-3dff9a?style=for-the-badge&labelColor=0a0e17">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ffb020?style=for-the-badge&labelColor=0a0e17"></a>
+  <a href="https://github.com/EthicSyber/sparkquill/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ffb020?style=for-the-badge&labelColor=0a0e17"></a>
 </p>
 
 <p align="center"><code>// knowledge terminal online</code></p>
 
-<img src="docs/assets/divider.svg" alt="" width="100%">
+<img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/divider.svg" alt="" width="100%">
 
 ## ⚡ What it is
 
@@ -27,8 +27,8 @@ SparkQuill is a quiz builder and study tool in two halves:
 It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer (all 308 of their questions are here) and adds cybersecurity cert and coding decks: **16 decks, 534 questions**.
 
 <p align="center">
-  <img src="docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
-  <img src="docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed an Nmap command at a Bash prompt and got ACCESS GRANTED." width="49%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed an Nmap command at a Bash prompt and got ACCESS GRANTED." width="49%">
 </p>
 
 ## `>_` Type the answer
@@ -36,7 +36,7 @@ It replaces the Flask **QuizModel** app and the terminal **CCNA_STUDY** trainer 
 Some things you should be able to type, not just recognise. A **typed-answer** question gives you a terminal prompt and checks what you enter:
 
 <p align="center">
-  <img src="docs/assets/terminal.svg" alt="sparkquill play: a Python question answered at a >>> prompt with print( s[::-1] ), and SparkQuill replies ACCESS GRANTED." width="85%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/terminal.svg" alt="sparkquill play: a Python question answered at a >>> prompt with print( s[::-1] ), and SparkQuill replies ACCESS GRANTED." width="85%">
 </p>
 
 | Match mode | Good for | Also correct |
@@ -47,7 +47,7 @@ Some things you should be able to type, not just recognise. A **typed-answer** q
 | `exact` | numbers, ids | ` 13100 ` |
 | `regex` | several valid forms | `nmap -p- 10.11.1.5` or `nmap 10.11.1.5 -p-` |
 
-Write them in JSON, the web builder (with a box to test answers) or a spreadsheet. The format is in [docs/SCHEMA.md](docs/SCHEMA.md#typed-answers-type-command).
+Write them in JSON, the web builder (with a box to test answers) or a spreadsheet. The format is in [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md#typed-answers-type-command).
 
 ## 🗂 Decks
 
@@ -62,7 +62,7 @@ Cert decks are original questions mapped to each exam's public objectives. Spark
 
 ## 🔒 One format, enforced everywhere
 
-Every deck is a `sparkquill.deck/1` JSON file in `decks/`, defined by [`schema/deck.schema.json`](schema/deck.schema.json). The Python validator, the web validator and the JSON Schema are kept identical by shared test fixtures. Anything else is refused, with the reason and the fix:
+Every deck is a `sparkquill.deck/1` JSON file in `decks/`, defined by [`schema/deck.schema.json`](https://github.com/EthicSyber/sparkquill/blob/main/schema/deck.schema.json). The Python validator, the web validator and the JSON Schema are kept identical by shared test fixtures. Anything else is refused, with the reason and the fix:
 
 ```
 $ sparkquill validate old-quiz.json
@@ -74,6 +74,16 @@ The same applies to the web builder's **Import JSON**, the `decks/` folder (stra
 
 ## 🚀 Quick start
 
+Just want to study in the terminal?
+
+```bash
+pip install sparkquill
+sparkquill list                  # every built-in deck
+sparkquill play oscp --limit 10  # typed questions show a shell prompt
+```
+
+Working on the site and decks:
+
 ```bash
 cd ~/Developer/sparkquill
 python3 -m venv .venv && source .venv/bin/activate
@@ -81,10 +91,9 @@ pip install -e '.[dev]'
 
 sparkquill serve                             # build the site, open http://localhost:8080
 sparkquill play ccna-subnetting --limit 10   # or quiz yourself in the terminal
-sparkquill play oscp                         # typed questions show a shell prompt
 ```
 
-More in [docs/QUICKSTART.md](docs/QUICKSTART.md) and the full command list in [docs/CLI.md](docs/CLI.md).
+More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/QUICKSTART.md) and the full command list in [docs/CLI.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/CLI.md).
 
 ## ✨ Features
 
@@ -126,11 +135,11 @@ _site/            Build output (git-ignored); what GitHub Pages publishes
 
 Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub Actions**. The workflow runs every test, builds with `sparkquill build`, and publishes `_site/` to `https://ethicsyber.github.io/sparkquill/`.
 
-<img src="docs/assets/divider.svg" alt="" width="100%">
+<img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/divider.svg" alt="" width="100%">
 
 ## 📚 Docs
 
-[ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [CLAUDE.md](CLAUDE.md) · [docs/SCHEMA.md](docs/SCHEMA.md) · [docs/ERRORS.md](docs/ERRORS.md) · [docs/TESTING.md](docs/TESTING.md)
+[ROADMAP.md](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md) · [CHANGELOG.md](https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md) · [CLAUDE.md](https://github.com/EthicSyber/sparkquill/blob/main/CLAUDE.md) · [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md) · [docs/ERRORS.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/ERRORS.md) · [docs/TESTING.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/TESTING.md)
 
 ## 🛡 Privacy
 
@@ -138,8 +147,8 @@ There is no backend, account, analytics or tracking. The website keeps scores, p
 
 ## ⚖️ Licence and credit
 
-SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicSyber)** and released under the [MIT licence](LICENSE).
+SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicSyber)** and released under the [MIT licence](https://github.com/EthicSyber/sparkquill/blob/main/LICENSE).
 
 You're free to use, change and share it, including in commercial work. The one condition is that you keep the copyright notice, `Copyright (c) 2026 EthicSyber`, and the licence text with any copy or substantial part of the code. If SparkQuill helps you pass an exam, a mention or a link back is appreciated.
 
-<p align="center"><sub><code>SPARKQUILL v1.2.0</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>
+<p align="center"><sub><code>SPARKQUILL v1.2.1</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>

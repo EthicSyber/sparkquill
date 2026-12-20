@@ -44,16 +44,56 @@ def _err(err: SparkQuillError) -> int:
     return 1
 
 
+def bundled_decks_dir() -> Path | None:
+    """The decks shipped with the package (or the repository's decks/ in an editable install)."""
+    shipped = Path(__file__).resolve().parent / "data" / "decks"
+    if shipped.is_dir():
+        return shipped
+    repo = Path(__file__).resolve().parents[2] / "decks"
+    return repo if repo.is_dir() else None
+
+
+def _decks_dirs() -> list[Path]:
+    """Where deck ids are looked up: ./decks/ first, then the built-in decks."""
+    dirs = [Path("decks")] if Path("decks").is_dir() else []
+    bundled = bundled_decks_dir()
+    if bundled and all(bundled.resolve() != d.resolve() for d in dirs):
+        dirs.append(bundled)
+    return dirs
+
+
 def _resolve_deck(arg: str) -> Path:
-    """A deck path, or a deck id looked up in ./decks/."""
+    """A deck path, or a deck id looked up in ./decks/ and then the built-in decks."""
     p = Path(arg)
     if p.exists():
         return p
-    candidate = Path("decks") / f"{arg}.json"
-    if candidate.exists():
-        return candidate
+    for folder in _decks_dirs():
+        candidate = folder / f"{arg}.json"
+        if candidate.exists():
+            return candidate
     raise DeckLoadError(f"No deck file or deck id {arg!r}.", code=ErrorCode.DECK_NOT_FOUND,
-                        hint="Pass a path to a .json file, or a deck id from decks/.")
+                        hint="Pass a path to a .json file, or a deck id from `sparkquill list`.")
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    seen: dict[str, tuple[str, int, str]] = {}
+    for folder in _decks_dirs():
+        report = load_decks_dir(folder)
+        where = "built-in" if folder == bundled_decks_dir() else str(folder)
+        for _, deck in report.decks:
+            seen.setdefault(deck.id, (deck.title, len(deck), where))
+    if args.json:
+        print(json.dumps([{"id": k, "title": t, "questions": n, "source": w} for k, (t, n, w) in seen.items()], indent=2))
+        return 0
+    c = _console()
+    if not seen:
+        c.line("No decks found.", "amber")
+        return 1
+    width = max(len(k) for k in seen)
+    for deck_id, (title, n, where) in sorted(seen.items()):
+        c.line(f"  {c.paint(deck_id.ljust(width), 'cyan')}  {n:>4} q  {title}" + ("" if where == "built-in" else f"  ({where})"))
+    c.line(f"Play one with: sparkquill play {next(iter(sorted(seen)))}", "muted")
+    return 0
 
 
 def _out_path(given: str | None, default: Path, force: bool) -> Path:
@@ -294,6 +334,10 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--seed", type=int)
     s.add_argument("--no-shuffle", action="store_true")
     s.set_defaults(fn=cmd_play)
+
+    s = sub.add_parser("list", help="list the decks you can play")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_list)
 
     s = sub.add_parser("info", help="show what a deck contains")
     s.add_argument("deck")

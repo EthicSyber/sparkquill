@@ -48,7 +48,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Browser end-to-end tests (Playwright) in CI: library, full run, resume, builder, import, 404
 - ⬜ Automated accessibility audit (axe) in CI, zero serious violations
 - ⬜ ESLint and Prettier configs, enforced in CI
-- ⬜ Publish `sparkquill` to PyPI with a release workflow (as cindertrace does)
+- ✅ Publish `sparkquill` to PyPI with a release workflow (trusted publishing, v1.2.1)
 - ⬜ Lighthouse budget in CI (performance, accessibility, best practices ≥ 95)
 - ⬜ Content review pass: duplicate questions across decks, consistent category names, typo sweep
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards

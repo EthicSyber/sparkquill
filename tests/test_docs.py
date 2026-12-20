@@ -25,3 +25,37 @@ def test_every_error_code_is_documented():
 
 def test_licence():
     assert "Copyright (c) 2026 EthicSyber" in (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+
+def test_readme_links_work_on_pypi():
+    """PyPI shows README.md without the repository, so links and images must be absolute."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    relative = re.findall(r'(?:src|href)="(?!https://|#)[^"]+"|\]\((?!https://|#)[^)]+\)', readme)
+    assert relative == []
+
+
+def test_release_notes_and_tag_check(capsys):
+    import subprocess
+    import sys
+    script = ROOT / "scripts" / "release_notes.py"
+    ok = subprocess.run([sys.executable, str(script), "--check-tag", f"v{__version__}"], capture_output=True, text=True)
+    assert ok.returncode == 0
+    bad = subprocess.run([sys.executable, str(script), "--check-tag", "v0.0.1"], capture_output=True, text=True)
+    assert bad.returncode == 1 and "does not match" in bad.stderr
+    notes = subprocess.run([sys.executable, str(script), f"v{__version__}"], capture_output=True, text=True)
+    assert notes.returncode == 0 and notes.stdout.strip()
+    assert "## [" not in notes.stdout
+
+
+def test_release_workflow_uses_trusted_publishing():
+    wf = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert "id-token: write" in wf and "pypa/gh-action-pypi-publish" in wf
+    assert "password" not in wf and "PYPI_API_TOKEN" not in wf
+
+
+def test_package_ships_the_decks():
+    """`python -m build` makes the wheel from the sdist, so both must carry decks/."""
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert '"decks" = "sparkquill/data/decks"' in pyproject
+    sdist = re.search(r"\[tool\.hatch\.build\.targets\.sdist\]\ninclude = \[(.*?)\]", pyproject).group(1)
+    assert '"decks"' in sdist

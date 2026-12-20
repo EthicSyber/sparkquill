@@ -203,3 +203,13 @@ def test_typed_question_quits_with_colon_q():
             return q
         session = QuizSession.create(deck, seed=1)
         assert play(deck, session, console=Console(io.StringIO(), colour=False), read=read) == -1
+
+
+def test_list_and_built_in_decks_work_outside_the_repo(monkeypatch, tmp_path, capsys):
+    monkeypatch.chdir(tmp_path)  # no decks/ here: ids come from the built-in decks
+    assert run(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "oscp" in out and "ccna-routing" in out
+    assert run(["info", "python", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["id"] == "python"
+    assert run(["info", "no-such-deck"]) == 1

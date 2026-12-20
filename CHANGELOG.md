@@ -7,6 +7,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [1.2.1] - 2026-12-20
+
+SparkQuill can be installed from PyPI: `pip install sparkquill`.
+
+### Added
+
+- **Release workflow** (`.github/workflows/release.yml`): pushing a `vX.Y.Z` tag runs every check, builds the package, publishes it to PyPI with trusted publishing (no stored token), and creates a GitHub release with the changelog notes and the wheel and sdist attached. It refuses a tag that doesn't match the package version.
+- The package ships with all the built-in decks, so `sparkquill play oscp` works anywhere after `pip install sparkquill`, not just inside the repository.
+- `sparkquill list` shows the decks you can play (`--json` for scripts).
+- `scripts/release_notes.py` prints a version's changelog section and checks release tags.
+
+### Changed
+
+- README links and images are absolute, so they also work on the PyPI project page, and the badges include PyPI.
+
 ## [1.2.0] - 2026-12-20
 
 Typed answers: type a command or a line of code and SparkQuill checks it. Plus seven new decks for cybersecurity certs and coding.
@@ -103,7 +118,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/EthicSyber/sparkquill/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/EthicSyber/sparkquill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/EthicSyber/sparkquill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/EthicSyber/sparkquill/releases/tag/v1.0.0

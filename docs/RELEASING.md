@@ -1,9 +1,26 @@
 # Releasing
 
-1. Move the `## [Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and add the compare link at the bottom.
+1. Move the `## [Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and add the compare link at the bottom. The GitHub release uses this section as its notes.
 2. Set the version in all four places: `pyproject.toml`, `src/sparkquill/__init__.py`, `package.json`, and `VERSION` in `web/assets/js/ui/shell.js` plus the footers (`<span data-version>`). `sparkquill check` and `pytest` fail if any disagree.
 3. Run the full check: `python -m pyflakes src tests scripts examples && pytest && npm test && sparkquill check`.
 4. Commit, tag and push: `git tag vX.Y.Z && git push origin main --tags`.
-5. The Pages workflow deploys `main`. Confirm the site and its footer version.
+5. The **Release** workflow then tests and builds the package, publishes it to PyPI, and creates the GitHub release with the wheel and sdist. It stops if the tag doesn't match the package version or the changelog has no section for it.
+6. The Pages workflow deploys `main`. Confirm the site and its footer version.
 
 A change to the deck format that old decks would fail is a **major** version and needs a new `schema` value (`sparkquill.deck/2`) plus a converter.
+
+## PyPI setup (once)
+
+Publishing uses [trusted publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts this repository's workflow directly, so no API token is stored anywhere.
+
+1. Sign in at [pypi.org](https://pypi.org) (turn on two-factor authentication if asked).
+2. Go to **Your account → Publishing → Add a new pending publisher** (on GitHub's tab) and enter:
+   - PyPI project name: `sparkquill`
+   - Owner: `EthicSyber`
+   - Repository name: `sparkquill`
+   - Workflow name: `release.yml`
+   - Environment name: `pypi`
+3. On GitHub, open the repository's **Settings → Environments → New environment**, name it `pypi`, and (recommended) add yourself as a required reviewer so every publish waits for your click.
+4. Push a version tag. The first successful run creates the `sparkquill` project on PyPI and turns the pending publisher into a normal one.
+
+A PyPI version can never be uploaded twice. If a release fails after publishing, fix it in a new patch version.

@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sparkquill"
-version = "1.2.0"
+version = "1.2.1"
 description = "Build, check and play quiz decks: strict deck validation, legacy and CSV conversion, a terminal quiz, and the SparkQuill website build."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "EthicSyber" }]
-keywords = ["quiz", "flashcards", "ccna", "study", "static-site"]
+keywords = ["quiz", "flashcards", "ccna", "cybersecurity", "pentest", "oscp", "study", "terminal", "static-site"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
@@ -45,9 +45,10 @@ packages = ["src/sparkquill"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "schema/deck.schema.json" = "sparkquill/data/deck.schema.json"
+"decks" = "sparkquill/data/decks"
 
 [tool.hatch.build.targets.sdist]
-include = ["src/sparkquill", "schema", "tests", "examples", "scripts", "docs", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+include = ["src/sparkquill", "schema", "decks", "tests", "examples", "scripts", "docs", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

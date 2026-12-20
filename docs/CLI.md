@@ -1,6 +1,6 @@
 # The `sparkquill` command
 
-Install it from the repository with `pip install -e .` (see [QUICKSTART.md](QUICKSTART.md)). Every command exits with `0` when all is well, `1` when it found problems, and `2` for a usage mistake. Errors print their `SQ_*` code, every issue, and a hint. Set `NO_COLOR=1` to turn colour off.
+Install it with `pip install sparkquill`, or from the repository with `pip install -e .` (see [QUICKSTART.md](QUICKSTART.md)). The package includes the built-in decks, so `play`, `info` and `list` work anywhere; `check`, `build` and `serve` need the repository. Every command exits with `0` when all is well, `1` when it found problems, and `2` for a usage mistake. Errors print their `SQ_*` code, every issue, and a hint. Set `NO_COLOR=1` to turn colour off.
 
 | Command | What it does |
 |---|---|
@@ -8,7 +8,8 @@ Install it from the repository with `pip install -e .` (see [QUICKSTART.md](QUIC
 | `sparkquill check` | Validate every deck **and** the web app (CSP, links, banned JavaScript, versions). Writes nothing. |
 | `sparkquill build [--out DIR]` | Run `check`, then write the site to `_site/`. Refuses to write if anything is wrong. |
 | `sparkquill serve [--port 8080]` | Build, then serve `_site/` on `http://localhost:8080` with the real 404 page. |
-| `sparkquill play DECK [--limit N] [--difficulty D] [--category C] [--seed N] [--no-shuffle]` | Take a quiz in the terminal. `DECK` is a path or an id from `decks/`. Answer with `1`–`8` or `A`–`H`; several for multi-select (`1 3`); `q` quits. Typed-answer questions show a shell prompt: type the command and press Enter; `:q` or Ctrl-D quits. |
+| `sparkquill play DECK [--limit N] [--difficulty D] [--category C] [--seed N] [--no-shuffle]` | Take a quiz in the terminal. `DECK` is a path, or a deck id from `./decks/` or the built-in decks. Answer with `1`–`8` or `A`–`H`; several for multi-select (`1 3`); `q` quits. Typed-answer questions show a shell prompt: type the command and press Enter; `:q` or Ctrl-D quits. |
+| `sparkquill list [--json]` | The decks you can play: `./decks/` first, then the built-in decks. |
 | `sparkquill info DECK [--json]` | Counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |
 | `sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...]` | Convert a CCNA_STUDY or QuizModel file into `decks/<id>.json`, listing every repair. |

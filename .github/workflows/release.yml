@@ -1,0 +1,81 @@
+name: Release
+
+# Push a version tag (vX.Y.Z) to publish to PyPI and create a GitHub release.
+# Publishing uses PyPI trusted publishing (OIDC): no API token is stored anywhere.
+# One-time PyPI setup is described in docs/RELEASING.md.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: pip install -e '.[dev]' twine
+      - name: Tag matches the package version
+        run: python scripts/release_notes.py --check-tag "$GITHUB_REF_NAME"
+      - run: python -m pyflakes src tests scripts examples
+      - run: python -m pytest
+      - run: npm test
+      - run: sparkquill check
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Release notes from CHANGELOG.md
+        run: python scripts/release_notes.py "$GITHUB_REF_NAME" > dist-notes.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notes
+          path: dist-notes.md
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/sparkquill/
+    permissions:
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    name: GitHub release
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts/
+      - name: Create the release with the wheel and sdist attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" artifacts/dist/*
+          --repo "$GITHUB_REPOSITORY"
+          --title "SparkQuill ${GITHUB_REF_NAME#v}"
+          --notes-file artifacts/notes/dist-notes.md
+          --verify-tag
