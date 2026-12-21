@@ -1,4 +1,4 @@
-"""Every page shares one main menu: Home, Quizzes, Labs, Academy, Python API and GitHub."""
+"""Every page shares one main menu: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI."""
 from __future__ import annotations
 
 import re
@@ -11,6 +11,7 @@ from .conftest import ROOT
 
 WEB = ROOT / "web"
 REPO = "https://github.com/EthicSyber/sparkquill"
+PYPI = "https://pypi.org/project/sparkquill/"
 CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html",
            "builder.html": "quizzes.html", "terminal.html": "terminal.html", "academy.html": "academy.html",
            "api.html": "api.html", "about.html": None}
@@ -35,7 +36,7 @@ def test_every_page_is_covered():
 def test_page_has_the_shared_menu(page):
     html = (WEB / page).read_text(encoding="utf-8")
     links = nav_links(html)
-    assert [(href, label) for href, label, _ in links] == [(href, label) for label, href in MENU] + [(REPO, "GitHub")]
+    assert [(href, label) for href, label, _ in links] == [(href, label) for label, href in MENU] + [(REPO, "GitHub"), (PYPI, "PyPI")]
     assert [href for href, _, current in links if current] == ([CURRENT[page]] if CURRENT[page] else [])
     assert 'class="nav-toggle"' in html and 'aria-controls="site-nav"' in html and " hidden>" in html
     assert 'class="footer-nav"' in html and 'href="about.html"' in html
@@ -52,6 +53,6 @@ def test_academy_pages_have_the_menu_one_level_up(site, page):
     html = (site / page).read_text(encoding="utf-8")
     links = nav_links(html)
     assert [(href, label) for href, label, _ in links] == \
-        [("../../" + href.removeprefix("./"), label) for label, href in MENU] + [(REPO, "GitHub")]
+        [("../../" + href.removeprefix("./"), label) for label, href in MENU] + [(REPO, "GitHub"), (PYPI, "PyPI")]
     assert [href for href, _, current in links if current] == ["../../academy.html"]
     assert 'href="#main"' in html and 'href="../../about.html"' in html

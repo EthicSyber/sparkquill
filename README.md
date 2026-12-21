@@ -39,8 +39,9 @@ Lessons that teach, linked to the quizzes and labs that prove it stuck. Each les
 |---|---|
 | **C# and .NET** | The C# Guide (M0–M30) · Pocket Quest, a console RPG that becomes a web API · **Sentinel**, a SIEM-lite security log analyzer · ASP.NET Core (A0–A21) |
 | **Web** | JavaScript (J0–J30) · HTML & CSS (H0–H21) |
+| **Python** | Python projects (P0–P9): build a password generator, a folder organizer, a security log analyzer, a weather CLI, an expense tracker, a web scraper, a REST API and more |
 
-Plus a 49-page C# and .NET reference (a glossary of terms, a syntax cheat sheet, every keyword, the .NET platform from DI to EF Core, and step-by-step how-to pages) a 31-page JavaScript, HTML and CSS reference with runnable examples, and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 43 lessons are written so far and 116 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
+Plus a 49-page C# and .NET reference (a glossary of terms, a syntax cheat sheet, every keyword, the .NET platform from DI to EF Core, and step-by-step how-to pages), a 31-page JavaScript, HTML and CSS reference with runnable examples, a 32-page Python reference (built-ins, the standard library and the most useful libraries from PyPI), and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 47 lessons are written so far and 122 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
 
 ## `>_` Type the answer
 
@@ -155,7 +156,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 
 **Website**
 
-- One menu on every page: Home, Quizzes, Labs, Academy, Python API and GitHub (it folds into a Menu button on phones)
+- One menu on every page: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI (it folds into a Menu button on phones)
 - The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes, progress and search
 - A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume

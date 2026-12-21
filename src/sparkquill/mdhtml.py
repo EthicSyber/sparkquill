@@ -235,6 +235,13 @@ def _list(lines: list[str], i: int, ctx: _Ctx) -> tuple[str, int]:
     return build(items[0][0]), i
 
 
+def _interrupts(line: str) -> bool:
+    """A bullet, or a numbered item starting at 1, can start a list straight after a paragraph line
+    (as in CommonMark), so a callout like "Build this:" followed by "1. ..." gets a real list."""
+    m = _LIST_ITEM.match(line)
+    return bool(m) and not m.group(1) and m.group(2) in ("-", "*", "+", "1.", "1)") and bool(m.group(3).strip())
+
+
 def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
     out: list[str] = []
     para: list[str] = []
@@ -351,6 +358,8 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
                 out.append(f"<blockquote>{_blocks(quote, ctx, None)}</blockquote>")
             continue
         item = _BULLET.match(line) or _NUMBER.match(line)
+        if item and para and ctx.extended and _interrupts(line):
+            flush()
         if item and not para:
             if ctx.extended:
                 rendered, i = _list(lines, i, ctx)

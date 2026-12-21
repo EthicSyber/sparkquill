@@ -5,6 +5,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-21
+
+A Python reference and a Python projects track. Stage 4 of the Academy expansion, and the last one.
+
+### Added
+
+- **Python reference** (`academy/python-reference/`, a new shelf with its own card on the Academy home), 32 pages:
+  - Start here: a glossary, a syntax cheat sheet, every built-in function, and what each Python version from 3.10 to 3.15 added.
+  - Language: strings and f-strings; lists, tuples and slicing; dicts and sets; comprehensions and generators; functions and arguments; classes and dataclasses; exceptions; type hints; modules, packages and virtual environments (pip and uv).
+  - Standard library: a tour of the batteries by job; pathlib and files; collections and itertools; dates, times and time zones; JSON, CSV and SQLite; regular expressions; os, sys, subprocess and shutil; argparse and logging; asyncio; HTTP with urllib.
+  - Libraries: a map of the most useful packages from PyPI by job, then requests and httpx, pytest, FastAPI and pandas in depth.
+  - How to: build a command-line tool; automate file chores; package and publish a project; schedule a script (cron, launchd, Task Scheduler).
+- **Python projects** track (a new Python school on the Academy home): P0 Set up your workshop, P1 Password generator CLI, P2 Downloads folder organizer (dry run, no overwrites, undo log) and P3 Security log analyzer (brute-force burst detection) are written, each with practice, a full project solution with tests, a quick-reference table and a self-check. P4–P9 are outlined.
+- A **PyPI** link in the main menu, next to GitHub, on every page (it goes to https://pypi.org/project/sparkquill/).
+- Every "Try it" example, and every project solution with its tests, was run on Python 3.13; library examples were run against current releases (requests, httpx, pytest, FastAPI, pandas 3, Pydantic, Rich, Typer).
+
+### Changed
+
+- 47 of 169 track lessons are written (was 43 of 159).
+
+### Fixed
+
+- In lessons, a numbered or bulleted list written straight after a line of text (as in most project briefs: "It prints three sections:" then "1. …") ran together into one paragraph. It now renders as a real list, as in other Markdown tools. Fifteen existing lessons look better for it; the docs renderer is unchanged.
+
 ## [1.9.0] - 2026-12-20
 
 A JavaScript, HTML and CSS reference. Stage 3 of the Academy expansion.
@@ -280,7 +304,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/EthicSyber/sparkquill/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/EthicSyber/sparkquill/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/EthicSyber/sparkquill/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/EthicSyber/sparkquill/compare/v1.6.0...v1.7.0

@@ -51,10 +51,14 @@ def test_the_real_academy_loads_cleanly():
     report = load_academy(ACADEMY, deck_ids=DECKS, lab_ids=LABS)
     assert report.problems == []
     academy = report.academy
-    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css"]
+    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css",
+                                                "python-projects"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
-    assert [s.id for s in academy.shelves][:2] == ["reference", "web-reference"]
+    assert [s.id for s in academy.shelves][:3] == ["reference", "web-reference", "python-reference"]
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
+    assert len(academy.shelf("python-reference").pages) >= 32
+    python = next(t for t in academy.tracks if t.id == "python-projects")
+    assert python.school == "Python" and python.written >= 4 and len(python.lessons) == 10
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]
@@ -160,6 +164,15 @@ def test_allowed_keys_are_documented():
 
 # ---------------------------------------------------------------- extended Markdown
 
+def test_a_list_can_follow_a_paragraph_line_in_lessons():
+    md = "> [!PROJECT]\n> Build it:\n> 1. read\n> 2. print\n\nWe saw 3. items\n2. not a list start\n"
+    doc = render_markdown(md, extended=True, skip_title=False)
+    assert "<p>Build it:</p><ol><li>read</li><li>print</li></ol>" in doc.html.replace("\n", "")
+    assert "<p>We saw 3. items 2. not a list start</p>" in doc.html
+    plain = render_markdown("Docs keep:\n- the old rule\n")
+    assert "<p>Docs keep: - the old rule</p>" in plain.html
+
+
 def test_callouts_reveals_lists_and_code():
     md = """> [!TIP]
 > Use **this**.
@@ -214,10 +227,13 @@ def test_root_links_resolve_or_are_reported():
     assert resolve("/reference/glossary") == "../reference/glossary.html"
     assert resolve("/web-reference/css-grid") == "../web-reference/css-grid.html"
     assert resolve("/web-reference") == "../web-reference/index.html"
+    assert resolve("/python-reference/asyncio") == "../python-reference/asyncio.html"
+    assert resolve("/tracks/python-projects/p03-log-analyzer") == "../python-projects/p03-log-analyzer.html"
     assert resolve("/academy#notes") == "../../academy.html#notes"
     assert resolve("/decks/csharp") == "../../play.html?deck=csharp"
     assert resolve("/labs/bash-basics") == "../../terminal.html?lab=bash-basics"
     for bad in ("/tracks/nope", "/tracks/sentinel/nope", "/notes", "/decks/nope", "/docs/a/b", "/web-reference/x", "/python-reference/x",
+                "/rust-reference/x",
                 "/reference/nope"):
         assert resolve(bad) is None, bad
     doc = render_markdown("[gone](/tracks/nope/x)", extended=True, skip_title=False, resolve_link=resolve)
@@ -247,7 +263,7 @@ def test_build_writes_the_academy(site):
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
-    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS"]
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
     assert "reference" not in index and index["shelves"][0]["id"] == "reference"
     assert index["shelves"][0]["pages"][0]["key"] == "reference/glossary"

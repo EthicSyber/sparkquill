@@ -98,14 +98,14 @@ Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
 - ✅ `web-reference/` shelf, 31 pages: a web glossary, JavaScript, HTML and CSS cheat sheets, 12 JavaScript pages (values and equality, strings, arrays, objects and classes, functions and closures, modules, promises and async, errors and debugging, the DOM, events, fetch and JSON, storage), 3 HTML pages (semantics, forms, an accessibility checklist), 7 CSS pages (selectors and the cascade, box model, flexbox, grid, responsive design, custom properties and theming, animation) and 5 how-tos
 - ✅ 40 runnable examples (Run and Edit right on the page), all checked to run without errors
 
-## v1.10: Python projects and reference ⬜
+## v1.10: Python projects and reference ✅ (2026-12-21)
 
-- ⬜ A Python track that builds useful projects step by step
-- ⬜ `python-reference/` shelf: language syntax, built-ins, the standard library and the most useful third-party libraries
+- ✅ `python-reference/` shelf, 32 pages: a glossary, a syntax cheat sheet, every built-in function, what each version added (3.10–3.15), 9 language pages, 10 standard library pages (a tour of the batteries, pathlib, collections and itertools, datetime, JSON/CSV/SQLite, regex, os/subprocess/shutil, argparse and logging, asyncio, urllib), 5 library pages (a map of the most useful packages, requests and httpx, pytest, FastAPI, pandas) and 4 how-tos (a CLI tool, file chores, packaging and publishing, scheduling)
+- ✅ Python projects track (P0–P9): P0 setup, P1 password generator, P2 folder organizer and P3 security log analyzer written, each with a tested project solution; P4–P9 outlined (weather CLI, expense tracker, web scraper, tasks API, daily report, ship it)
 
 ## v1.11: Academy, next ⬜
 
-- ⬜ Write the 116 outline lessons left, track by track (next up: C# Guide M15 generics to M18 LINQ, A6 error handling to A8 EF Core, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
+- ⬜ Write the 122 outline lessons left, track by track (next up: C# Guide M15 generics to M18 LINQ, A6 error handling to A8 EF Core, Python P4 weather CLI to P6 web scraper, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
