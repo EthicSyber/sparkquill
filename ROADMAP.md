@@ -140,19 +140,21 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ✅ ASP.NET A9–A11: relationships and queries, caching and performance (measured), authentication with Identity and JWTs
 - ✅ HTML H4 tables and H5 forms, JavaScript J4 operators, Pocket Quest L6 part 2 (virtual and override)
 
-## v1.18: Databases and query languages ⬜
+## v1.18: Databases and query languages 🔨
 
-Asked for on 2026-12-21: SQL, NoSQL and KQL.
+Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipping in parts: SQL in 1.18.0, then NoSQL, then KQL.
 
-- ⬜ **SQL reference** shelf: SELECT to window functions, joins, indexes and query plans, transactions, schema design, SQLite and PostgreSQL side by side, and SQL injection with parameterised queries in Python, C#, Rust and C
-- ⬜ **SQL track** of projects (a library catalogue, a log store you query, a reporting dashboard's queries, migrations), with a SQL console lab that runs real queries in the browser
+- ✅ **SQL reference** shelf (1.18.0): 29 pages from SELECT to window functions, joins, transactions, constraints, schema design, indexes and query plans, views and triggers, JSON, SQLite and PostgreSQL in practice, migrations and backups, how-tos and an errors page, with SQL injection and tested parameterised queries in Python, C#, Rust and C. Every example runs on both SQLite and PostgreSQL, and the output shown is real.
+- 🔨 **SQL track** of projects (1.18.0: S0 setup, S1 library catalogue, S2 members and loans, S3 the monthly sales report and S4 hunting in an SSH log written; S5 migrations and a data layer to S9 ship it outlined)
+- ⬜ **SQL console lab** that runs real queries in the browser. Needs SQLite compiled to WebAssembly, the site's first third-party code, so it needs a decision first (vendor sql.js with its licence, or keep labs to scripted output)
 - ⬜ **NoSQL reference** and lessons: document stores (MongoDB), key-value (Redis), wide-column and graph in brief, when to choose which, and NoSQL injection
 - ⬜ **KQL** (Kusto Query Language) reference and a threat-hunting track for Microsoft Sentinel, Defender and Log Analytics: `where`, `summarize`, `join`, time bins, parsing, and hunting queries for sign-in attacks, process trees and persistence
-- ⬜ Quiz decks: SQL, NoSQL and KQL, with typed query answers
+- 🔨 Quiz decks with typed query answers: ✅ SQL (1.18.0, 35 questions), ⬜ NoSQL, ⬜ KQL
+- ✅ SQL and KQL syntax highlighting in lessons (1.18.0)
 
 ## v1.19: Academy, more ⬜
 
-- ⬜ Write the outline lessons left, track by track (next up: C# Guide M24 testing to M30 capstone, A12 authorization to A14 Razor Pages, H6 page structure to H8 the cascade, J5 strings to J9 objects and JSON, Pocket Quest L6 part 3 and L7 interfaces, Sentinel's next lessons)
+- ⬜ Write the outline lessons left, track by track (SQL S5 to S9 after the NoSQL and KQL parts of v1.18; next up elsewhere: C# Guide M24 testing to M30 capstone, A12 authorization to A14 Razor Pages, H6 page structure to H8 the cascade, J5 strings to J9 objects and JSON, Pocket Quest L6 part 3 and L7 interfaces, Sentinel's next lessons)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export

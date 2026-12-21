@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-21
+
+SQL arrives: the first part of "Databases and query languages", with a reference shelf, a new track and a quiz deck. NoSQL and KQL follow in the next releases.
+
+### Added
+
+- **SQL reference**, a new 29-page shelf. Start here: a glossary, a syntax cheat sheet, dialects and versions, thinking in sets, and the shop sample database with its scripts for both engines. Querying: SELECT and WHERE, sorting and keyset paging, NULL, aggregates and GROUP BY, joins, subqueries and recursive CTEs, window functions, set operations, and functions and expressions. Changing data and schema: insert, update, delete and upserts, transactions, tables, types and constraints, schema design, indexes and query plans, views and triggers, and JSON. Databases and safety: SQL injection and parameters, SQLite, PostgreSQL, and migrations and backups. How to: import and export CSV, find slow queries, and query from code. And an errors page that decodes the messages you'll meet.
+- Every SQL example on the shelf runs against the shop database on **both SQLite and PostgreSQL** (unless the page says it's for one of them), and the output under it is the real output. Where the engines disagree (`LIKE` and case, integer casts, dates, double-quoted strings, errors inside transactions), the page shows both results.
+- **SQL injection and parameters** has a complete lookup program in Python (`sqlite3` and psycopg), C# (Microsoft.Data.Sqlite), Rust (rusqlite) and C (the SQLite C API), each one run against the attack input.
+- **SQL from the ground up**, a new track in a new SQL school: S0 setup (SQLite, PostgreSQL, `sqlite3` and `psql` made comfortable), S1 a library catalogue (tables, keys and constraints, SELECT, UPDATE and DELETE), S2 members and loans (joins, LEFT JOIN, GROUP BY and HAVING, dates, CTEs, and a checkout that can't lend a book that's out), S3 the monthly sales report (months, CASE, running totals, rankings and shares with window functions, CSV output), and S4 hunting in an SSH log (a generated log with documentation-only addresses, detection rules, time buckets, `LAG`, a correlated subquery that finds the login after the brute force, an index and a view). S5 to S9 are outlined. Every project ships `.sql` files and a `check.sh` that rebuilds the database and checks the answers.
+- **SQL Fundamentals** deck: 35 questions, including six where you type the query or the shell command.
+- SQL and KQL syntax highlighting in lessons.
+
+### Changed
+
+- 97 of 199 track lessons are written (was 92 of 189).
+- ROADMAP: v1.18 is in progress. The SQL reference, the first SQL lessons and the SQL deck are done; a SQL console lab in the browser needs a decision first, because it would mean shipping SQLite compiled to WebAssembly, the site's first third-party code.
+
 ## [1.17.0] - 2026-12-21
 
 Twelve more lessons: the rest of Part 4 of the C# Guide, three ASP.NET modules, and the next HTML, JavaScript and Pocket Quest lessons.
@@ -451,7 +469,9 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.0...HEAD
+[1.18.0]: https://github.com/EthicSyber/sparkquill/compare/v1.17.0...v1.18.0
+[1.17.0]: https://github.com/EthicSyber/sparkquill/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/EthicSyber/sparkquill/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/EthicSyber/sparkquill/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/EthicSyber/sparkquill/compare/v1.13.0...v1.14.0

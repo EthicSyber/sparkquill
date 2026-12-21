@@ -52,10 +52,10 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css",
-                                                "python-projects", "rust-tools", "c-foundations"]
+                                                "python-projects", "rust-tools", "c-foundations", "sql-foundations"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
-    assert [s.id for s in academy.shelves][:5] == ["reference", "web-reference", "python-reference", "rust-reference",
-                                                 "c-reference"]
+    assert [s.id for s in academy.shelves][:6] == ["reference", "web-reference", "python-reference", "rust-reference",
+                                                 "c-reference", "sql-reference"]
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert len(academy.shelf("python-reference").pages) >= 32
     python = next(t for t in academy.tracks if t.id == "python-projects")
@@ -66,6 +66,9 @@ def test_the_real_academy_loads_cleanly():
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
     assert c.school == "C" and c.written == 10 and len(c.lessons) == 10
+    assert len(academy.shelf("sql-reference").pages) >= 29
+    sql = next(t for t in academy.tracks if t.id == "sql-foundations")
+    assert sql.school == "SQL" and sql.written == 5 and len(sql.lessons) == 10 and sql.decks == ["sql"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]
@@ -117,6 +120,14 @@ def test_highlight_spans_and_labels():
     rs = highlight("fn first<'a>(s: &'a str) -> char { 'x' }", "rust")
     assert '<span class="tok-keyword">fn</span>' in rs and '<span class="tok-string">\'x\'</span>' in rs
     assert language_label("toml") == "TOML" and language_label("cmake") == "CMake"
+    sql = highlight("select name from t where x = 'a' -- note\nAND n > 42 AND d::date IS NOT NULL", "sql")
+    assert '<span class="tok-keyword">select</span>' in sql and '<span class="tok-keyword">AND</span>' in sql
+    assert '<span class="tok-string">\'a\'</span>' in sql and '<span class="tok-comment">-- note</span>' in sql
+    assert '<span class="tok-type">date</span>' in sql and '<span class="tok-number">42</span>' in sql
+    kql = highlight('SigninLogs\n| where ResultType != "0" // failed\n| summarize count() by bin(TimeGenerated, 1h)', "kql")
+    assert '<span class="tok-keyword">summarize</span>' in kql and '<span class="tok-comment">// failed</span>' in kql
+    assert '<span class="tok-string">"0"</span>' in kql and "SigninLogs" in kql and "<span class=\"tok-name\">" not in kql
+    assert language_label("sql") == "SQL" and language_label("kql") == "KQL" and language_label("kusto") == "KQL"
 
 
 # ---------------------------------------------------------------- front matter and folder rules
@@ -276,7 +287,7 @@ def test_build_writes_the_academy(site):
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
-    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C"]
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "SQL"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
     assert "reference" not in index and index["shelves"][0]["id"] == "reference"
     assert index["shelves"][0]["pages"][0]["key"] == "reference/glossary"

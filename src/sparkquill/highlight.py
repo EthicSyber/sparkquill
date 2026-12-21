@@ -2,7 +2,7 @@
 
 A small hand-written lexer, so the site needs no highlighting library and no
 JavaScript to colour code. It knows C#, JavaScript/TypeScript, Python, Rust,
-shell, JSON, CSS and HTML well enough for teaching code: comments, strings,
+C, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
 numbers, keywords, built-in types and capitalised names. Anything else is
 escaped and left plain.
 
@@ -28,6 +28,7 @@ LANG_LABELS = {
     "powershell": "PowerShell", "ps1": "PowerShell",
     "json": "JSON", "css": "CSS", "html": "HTML", "xml": "XML",
     "http": "HTTP", "sql": "SQL", "yaml": "YAML", "markdown": "Markdown", "md": "Markdown",
+    "kql": "KQL", "kusto": "KQL",
     "toml": "TOML", "make": "Makefile", "makefile": "Makefile", "cmake": "CMake",
     "text": "text", "": "text",
 }
@@ -66,6 +67,25 @@ sudo cd echo cat grep sed awk ls cp mv rm mkdir chmod chown curl git dotnet npm 
 _PS_KEYWORDS = set("""function param if else elseif foreach for while do switch return try catch finally throw begin
 process end""".split())
 
+_SQL_KEYWORDS = set("""ADD ALL ALTER ALWAYS AND ANY AS ASC BEGIN BETWEEN BY CASCADE CASE CAST CHECK COALESCE COLLATE COLUMN
+COMMIT CONFLICT CONSTRAINT CREATE CROSS CURRENT_DATE CURRENT_TIMESTAMP DATABASE DEFAULT DEFERRABLE DELETE DESC DISTINCT DO
+DROP ELSE END ESCAPE EXCEPT EXISTS EXPLAIN FALSE FETCH FILTER FIRST FOLLOWING FOR FOREIGN FROM FULL FUNCTION GENERATED
+GRANT GROUP GROUPING HAVING IDENTITY IF ILIKE IN INDEX INNER INSERT INTERSECT INTERVAL INTO IS JOIN KEY LAST LATERAL
+LEFT LIKE LIMIT MATERIALIZED MERGE NATURAL NO NOT NOTHING NULL NULLS OFFSET ON ONLY OR ORDER OUTER OVER PARTITION
+PRECEDING PRIMARY RANGE RECURSIVE REFERENCES RELEASE RENAME REPLACE RESTRICT RETURNING REVOKE RIGHT ROLLBACK ROW ROWS
+SAVEPOINT SELECT SET SOME STRICT TABLE TEMP TEMPORARY THEN TO TRANSACTION TRIGGER TRUE TRUNCATE UNBOUNDED UNION UNIQUE
+UPDATE USING VACUUM VALUES VIEW WHEN WHERE WINDOW WITH WITHOUT ANALYZE PRAGMA""".split())
+_SQL_TYPES = set("""INT INTEGER BIGINT SMALLINT SERIAL BIGSERIAL REAL FLOAT DOUBLE NUMERIC DECIMAL TEXT VARCHAR CHAR BOOLEAN
+BOOL DATE TIME TIMESTAMP TIMESTAMPTZ UUID JSON JSONB BLOB BYTEA""".split())
+
+_KQL_KEYWORDS = set("""let where project extend summarize by order sort asc desc take limit top join kind on union
+count distinct render as and or not in has has_any has_all contains startswith endswith matches regex between
+parse with mv-expand make-series range datatable print evaluate invoke materialize lookup getschema search
+inner leftouter rightouter fullouter leftanti rightanti leftsemi rightsemi innerunique true false""".split())
+_KQL_TYPES = set("""ago now bin datetime timespan tostring toint tolong todouble tolower toupper strcat split
+dcount countif sumif avg min max sum percentile make_set make_list arg_max arg_min iff case isempty isnotempty
+isnull isnotnull extract parse_json format_datetime startofday dayofweek""".split())
+
 _C_LIKE = {
     "csharp": (_CS_KEYWORDS, _CS_TYPES, "//", True),
     "js": (_JS_KEYWORDS, _JS_TYPES, "//", True),
@@ -75,6 +95,8 @@ _C_LIKE = {
     "shell": (_SH_KEYWORDS, set(), "#", False),
     "powershell": (_PS_KEYWORDS, set(), "#", False),
     "json": (set(["true", "false", "null"]), set(), None, False),
+    "sql": (_SQL_KEYWORDS, _SQL_TYPES, "--", True),
+    "kql": (_KQL_KEYWORDS, _KQL_TYPES, "//", False),
 }
 
 _FAMILY = {
@@ -86,6 +108,7 @@ _FAMILY = {
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
     "json": "json", "css": "css", "html": "html", "xml": "html",
+    "sql": "sql", "kql": "kql", "kusto": "kql",
 }
 
 _NUMBER = re.compile(r"0[xX][0-9A-Fa-f_]+|0[bB][01_]+|[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9]+)?[A-Za-z]*")
@@ -170,11 +193,13 @@ def _c_like(code: str, family: str) -> str:
             m = _WORD.match(code, i)
             if m:
                 word = m.group(0)
+                if family == "sql":
+                    word = word.upper()  # SQL keywords are case-insensitive
                 if word in keywords:
                     token = ("keyword", m.end())
                 elif word in types:
                     token = ("type", m.end())
-                elif word[0].isupper() and family not in ("shell", "json"):
+                elif word[0].isupper() and family not in ("shell", "json", "sql", "kql"):
                     token = ("name", m.end())
                 else:
                     i = m.end()

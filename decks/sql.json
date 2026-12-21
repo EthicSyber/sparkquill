@@ -1,0 +1,917 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sql",
+  "title": "SQL Fundamentals",
+  "description": "SQL from first queries to safe, fast databases: SELECT and NULL, joins, GROUP BY, window functions, transactions, indexes and plans, schema design, SQLite and PostgreSQL differences, and SQL injection. Some questions ask you to type the query.",
+  "tags": [
+    "programming",
+    "sql",
+    "databases",
+    "coding",
+    "security"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "In which order does a database logically evaluate these clauses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY"
+        },
+        {
+          "id": "B",
+          "text": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+        },
+        {
+          "id": "C",
+          "text": "FROM, SELECT, WHERE, ORDER BY, GROUP BY, HAVING"
+        },
+        {
+          "id": "D",
+          "text": "WHERE, FROM, GROUP BY, SELECT, HAVING, ORDER BY"
+        }
+      ],
+      "answer": "B",
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "Rows come FROM the tables, WHERE filters them, GROUP BY groups them, HAVING filters the groups, SELECT computes the output columns, and ORDER BY sorts the result. That's why a SELECT alias can be used in ORDER BY but not in WHERE."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "The customers table has 8 rows, and exactly one has a NULL city. What does this return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8 and 8"
+        },
+        {
+          "id": "B",
+          "text": "8 and 7"
+        },
+        {
+          "id": "C",
+          "text": "7 and 7"
+        },
+        {
+          "id": "D",
+          "text": "7 and 8"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT COUNT(*), COUNT(city) FROM customers;",
+      "category": "NULL",
+      "difficulty": "entry",
+      "explanation": "COUNT(*) counts rows; COUNT(column) counts the rows where that column is not NULL."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "A row has city = NULL. Is it returned by WHERE city = NULL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes: NULL equals NULL"
+        },
+        {
+          "id": "B",
+          "text": "No: the comparison is unknown, and WHERE keeps only rows where the condition is true"
+        },
+        {
+          "id": "C",
+          "text": "It's a syntax error in every database"
+        },
+        {
+          "id": "D",
+          "text": "Only in PostgreSQL"
+        }
+      ],
+      "answer": "B",
+      "category": "NULL",
+      "difficulty": "entry",
+      "explanation": "Any comparison with NULL gives unknown (NULL), not true. Write city IS NULL instead."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does this return in both SQLite and PostgreSQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3.5"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "An error"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT 7 / 2;",
+      "category": "Expressions",
+      "difficulty": "entry",
+      "explanation": "An integer divided by an integer is an integer division in both engines. Write 7 / 2.0 or 7.0 / 2 for 3.5, and start percentage calculations with 100.0."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "The subquery returns the values 1, 2 and NULL. What does the outer query return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every customer except ids 1 and 2"
+        },
+        {
+          "id": "B",
+          "text": "No rows at all"
+        },
+        {
+          "id": "C",
+          "text": "Only the customers with a NULL id"
+        },
+        {
+          "id": "D",
+          "text": "An error"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM referrals);",
+      "category": "NULL",
+      "difficulty": "intermediate",
+      "explanation": "x NOT IN (1, 2, NULL) means x <> 1 AND x <> 2 AND x <> NULL, and the last part is unknown, so the condition is never true. Use NOT EXISTS for \"has no match\"."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which customers does this return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every customer, with NULLs for those with no shipped orders"
+        },
+        {
+          "id": "B",
+          "text": "Only customers who have at least one shipped order"
+        },
+        {
+          "id": "C",
+          "text": "Only customers with no orders"
+        },
+        {
+          "id": "D",
+          "text": "Every customer exactly once"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT c.name, o.id\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nWHERE o.status = 'shipped';",
+      "category": "Joins",
+      "difficulty": "intermediate",
+      "explanation": "For a customer with no matching order, o.status is NULL, so the WHERE condition is unknown and the row is dropped: the LEFT JOIN behaves like an inner join. Put the condition in the ON clause to keep every customer."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "Radia has placed no orders. What does this query show for her?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "NULL"
+        },
+        {
+          "id": "D",
+          "text": "She isn't in the result"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT c.name, COUNT(*) AS orders\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nGROUP BY c.id, c.name;",
+      "category": "Joins",
+      "difficulty": "intermediate",
+      "explanation": "The LEFT JOIN keeps Radia as one row with NULLs on the orders side, and COUNT(*) counts that row. COUNT(o.id) would count only non-NULL ids and give 0."
+    },
+    {
+      "id": "q8",
+      "type": "true-false",
+      "prompt": "By default, SQLite's LIKE ignores the case of ASCII letters, while PostgreSQL's LIKE is case-sensitive.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Dialects",
+      "difficulty": "intermediate",
+      "explanation": "In PostgreSQL use ILIKE, or compare LOWER(col) LIKE LOWER(pattern) to get the same answer in every engine."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between UNION and UNION ALL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "UNION ALL removes duplicate rows; UNION keeps them"
+        },
+        {
+          "id": "B",
+          "text": "UNION removes duplicate rows; UNION ALL keeps every row and is usually faster"
+        },
+        {
+          "id": "C",
+          "text": "UNION needs the same column names; UNION ALL doesn't"
+        },
+        {
+          "id": "D",
+          "text": "There's no difference in modern databases"
+        }
+      ],
+      "answer": "B",
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "Removing duplicates means sorting or hashing the whole result. Use UNION ALL unless you need them removed."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Three products have prices 50, 40, 40 and 30. With RANK() OVER (ORDER BY price DESC), what rank does the 30 product get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "B",
+      "category": "Window functions",
+      "difficulty": "intermediate",
+      "explanation": "RANK gives tied rows the same rank and then skips: 1, 2, 2, 4. DENSE_RANK would give 1, 2, 2, 3, and ROW_NUMBER 1, 2, 3, 4."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "Why does this fail, and what's the usual fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Window functions need GROUP BY; add GROUP BY category"
+        },
+        {
+          "id": "B",
+          "text": "Window functions are computed after WHERE; compute the row number in a CTE or subquery and filter outside it"
+        },
+        {
+          "id": "C",
+          "text": "ROW_NUMBER needs ORDER BY at the end of the query"
+        },
+        {
+          "id": "D",
+          "text": "PARTITION BY isn't allowed with ORDER BY"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT name, category\nFROM products\nWHERE ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) = 1;",
+      "category": "Window functions",
+      "difficulty": "intermediate",
+      "explanation": "WHERE runs before window functions exist. WITH ranked AS (SELECT ..., ROW_NUMBER() OVER (...) AS n FROM products) SELECT ... FROM ranked WHERE n = 1 is the standard \"top one per group\" pattern."
+    },
+    {
+      "id": "q12",
+      "type": "multi-select",
+      "prompt": "Which of these are aggregate functions? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "COUNT"
+        },
+        {
+          "id": "B",
+          "text": "SUM"
+        },
+        {
+          "id": "C",
+          "text": "COALESCE"
+        },
+        {
+          "id": "D",
+          "text": "AVG"
+        },
+        {
+          "id": "E",
+          "text": "LAG"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "COUNT, SUM and AVG reduce many rows to one value. COALESCE works on values in one row, and LAG is a window function that reads another row."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "What does LAG(total) OVER (ORDER BY ordered_at) return for the earliest order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "NULL"
+        },
+        {
+          "id": "C",
+          "text": "The same row's total"
+        },
+        {
+          "id": "D",
+          "text": "The last order's total"
+        }
+      ],
+      "answer": "B",
+      "category": "Window functions",
+      "difficulty": "entry",
+      "explanation": "There's no previous row, so LAG returns NULL, unless you give it a default: LAG(total, 1, 0)."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "In PostgreSQL, a statement inside BEGIN ... fails with a constraint error. What happens to the next statements in the same transaction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They run normally; only the failed statement is undone"
+        },
+        {
+          "id": "B",
+          "text": "They're all refused (current transaction is aborted) until you ROLLBACK"
+        },
+        {
+          "id": "C",
+          "text": "PostgreSQL commits the work done before the error automatically"
+        },
+        {
+          "id": "D",
+          "text": "The connection is closed"
+        }
+      ],
+      "answer": "B",
+      "category": "Transactions",
+      "difficulty": "intermediate",
+      "explanation": "PostgreSQL marks the whole transaction failed. SQLite is different: only the failing statement is undone and the transaction stays open, so a program that carries on can commit half its work. Always roll back on error."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "A SQLite program inserts orders for customers that don't exist, and nothing complains, even though orders.customer_id REFERENCES customers(id). What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An index on customer_id"
+        },
+        {
+          "id": "B",
+          "text": "PRAGMA foreign_keys = ON on that connection"
+        },
+        {
+          "id": "C",
+          "text": "A STRICT table"
+        },
+        {
+          "id": "D",
+          "text": "A trigger on orders"
+        }
+      ],
+      "answer": "B",
+      "category": "SQLite",
+      "difficulty": "intermediate",
+      "explanation": "SQLite only enforces foreign keys when each connection turns them on, for backward compatibility. Set it in the one function that opens connections."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "Which index best serves this query?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CREATE INDEX ON page_views (viewed_at, customer_id)"
+        },
+        {
+          "id": "B",
+          "text": "CREATE INDEX ON page_views (customer_id, viewed_at)"
+        },
+        {
+          "id": "C",
+          "text": "Two separate indexes, one per column, are always better"
+        },
+        {
+          "id": "D",
+          "text": "CREATE INDEX ON page_views (path)"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT path FROM page_views\nWHERE customer_id = 3 AND viewed_at >= '2026-03-01'\nORDER BY viewed_at;",
+      "category": "Indexes",
+      "difficulty": "advanced",
+      "explanation": "Put the columns tested with = first and the range column last. The index is then sorted by customer, and by time within each customer, so one search finds exactly the rows needed, already in time order."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "There's an index on customers(email). Why can't this query use it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Indexes don't work with text columns"
+        },
+        {
+          "id": "B",
+          "text": "The column is wrapped in a function, so the index on the bare column doesn't match; an expression index on lower(email) would"
+        },
+        {
+          "id": "C",
+          "text": "Parameters can't use indexes"
+        },
+        {
+          "id": "D",
+          "text": "The query needs LIMIT 1"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT * FROM customers WHERE lower(email) = ?;",
+      "category": "Indexes",
+      "difficulty": "intermediate",
+      "explanation": "The index is sorted by email, not lower(email). Create the index on the expression, or store emails already lower-cased."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Two customers buy the last webcam at the same moment. Which approach stops both orders from succeeding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SELECT the stock, check it in the program, then UPDATE it"
+        },
+        {
+          "id": "B",
+          "text": "UPDATE products SET stock = stock - 1 WHERE id = 8 AND stock >= 1, and treat \"no row changed\" as sold out"
+        },
+        {
+          "id": "C",
+          "text": "Read the stock twice to be sure"
+        },
+        {
+          "id": "D",
+          "text": "Add an index on products(stock)"
+        }
+      ],
+      "answer": "B",
+      "category": "Transactions",
+      "difficulty": "advanced",
+      "explanation": "Doing the check and the change in one statement makes it atomic. A separate read-then-write leaves a gap where another session can read the same stock (a lost update)."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "A program builds this query, and a user types the name x' OR '1'='1. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No rows: nobody has that name"
+        },
+        {
+          "id": "B",
+          "text": "Every customer is returned"
+        },
+        {
+          "id": "C",
+          "text": "The database escapes the quote automatically"
+        },
+        {
+          "id": "D",
+          "text": "A syntax error, always"
+        }
+      ],
+      "answer": "B",
+      "code": "sql = \"SELECT * FROM customers WHERE name = '\" + name + \"'\"",
+      "category": "Security",
+      "difficulty": "entry",
+      "explanation": "The quote in the input ends the string, and OR '1'='1' is always true. That's SQL injection. Send the name as a parameter instead: the SQL is fixed and the value can never change it."
+    },
+    {
+      "id": "q20",
+      "type": "multi-select",
+      "prompt": "Which of these protect against SQL injection? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parameterised queries (placeholders with values passed separately)"
+        },
+        {
+          "id": "B",
+          "text": "Replacing ' with '' in the input by hand"
+        },
+        {
+          "id": "C",
+          "text": "Mapping a user's sort choice onto a fixed list of column names you wrote"
+        },
+        {
+          "id": "D",
+          "text": "A stored procedure that builds dynamic SQL from its arguments"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "category": "Security",
+      "difficulty": "intermediate",
+      "explanation": "Parameters handle values; an allow-list handles identifiers, which can't be parameters. Hand-escaping has been broken many times, and a procedure that concatenates its arguments into SQL is just as injectable."
+    },
+    {
+      "id": "q21",
+      "type": "true-false",
+      "prompt": "A query parameter can stand for a table or column name, as in SELECT * FROM ? ORDER BY ?.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "intermediate",
+      "explanation": "Parameters stand for values only. Choose identifiers from a fixed list in your code, or quote them with the driver's identifier helper after checking them."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "Which placeholder does psycopg (Python, PostgreSQL) use in con.execute(sql, params)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "?"
+        },
+        {
+          "id": "B",
+          "text": "%s"
+        },
+        {
+          "id": "C",
+          "text": "@name"
+        },
+        {
+          "id": "D",
+          "text": "{0}"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "entry",
+      "explanation": "psycopg uses %s or %(name)s. Pass the values as the second argument: writing sql % values yourself is string formatting, and injectable."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "A products table stores tags as text such as 'usb,wireless,sale'. Which rule of normalisation does that break, and what's the usual fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Third normal form; add an index on tags"
+        },
+        {
+          "id": "B",
+          "text": "First normal form (one value per cell); use a tags table and a junction table"
+        },
+        {
+          "id": "C",
+          "text": "Second normal form; make tags the primary key"
+        },
+        {
+          "id": "D",
+          "text": "None: it's the recommended design"
+        }
+      ],
+      "answer": "B",
+      "category": "Design",
+      "difficulty": "intermediate",
+      "explanation": "A comma list can't be indexed, joined or validated, and \"usb\" matches \"usb-c\". A tags table plus product_tags(product_id, tag_id) fixes all of that."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "Orders contain many products, and a product appears in many orders. How is that modelled?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A product_id column on orders"
+        },
+        {
+          "id": "B",
+          "text": "An order_ids column on products"
+        },
+        {
+          "id": "C",
+          "text": "A junction table such as order_items(order_id, product_id, qty, ...)"
+        },
+        {
+          "id": "D",
+          "text": "One table per order"
+        }
+      ],
+      "answer": "C",
+      "category": "Design",
+      "difficulty": "entry",
+      "explanation": "A many-to-many relationship needs a table in the middle with a foreign key to each side. It can also hold facts about the pairing, like the quantity and the price at the time."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What does this return in PostgreSQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "3.99"
+        },
+        {
+          "id": "D",
+          "text": "An error"
+        }
+      ],
+      "answer": "B",
+      "code": "SELECT CAST(3.99 AS integer);",
+      "category": "Dialects",
+      "difficulty": "intermediate",
+      "explanation": "PostgreSQL rounds when converting a fraction to an integer. SQLite truncates and returns 3. Say what you mean with ROUND, FLOOR or CEIL."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "In SQLite, SELECT 0.1 + 0.2 = 0.3 returns 0 (false). Why, and what follows for money?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQLite has a bug in addition; upgrade it"
+        },
+        {
+          "id": "B",
+          "text": "SQLite reads these as binary floating point, which can't store most decimal fractions exactly; store money as integer cents (or numeric in PostgreSQL)"
+        },
+        {
+          "id": "C",
+          "text": "= can't compare decimals; use LIKE"
+        },
+        {
+          "id": "D",
+          "text": "It's a rounding setting; turn it off with a PRAGMA"
+        }
+      ],
+      "answer": "B",
+      "category": "Types",
+      "difficulty": "intermediate",
+      "explanation": "0.1 + 0.2 is 0.30000000000000004 in binary floating point. PostgreSQL reads 0.1 as an exact numeric and returns true."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "An EXPLAIN ANALYZE plan shows a Seq Scan with \"Rows Removed by Filter: 99910\" to return 90 rows. What's the most likely fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run VACUUM FULL"
+        },
+        {
+          "id": "B",
+          "text": "An index on the filtered columns"
+        },
+        {
+          "id": "C",
+          "text": "Add more memory"
+        },
+        {
+          "id": "D",
+          "text": "Use SELECT DISTINCT"
+        }
+      ],
+      "answer": "B",
+      "category": "Indexes",
+      "difficulty": "intermediate",
+      "explanation": "Reading 100,000 rows to keep 90 is the classic sign of a missing (or unusable) index on the WHERE columns."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "In an upsert, what does excluded refer to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The row already in the table"
+        },
+        {
+          "id": "B",
+          "text": "The row the INSERT tried to add"
+        },
+        {
+          "id": "C",
+          "text": "Rows deleted by the statement"
+        },
+        {
+          "id": "D",
+          "text": "A temporary table you must create"
+        }
+      ],
+      "answer": "B",
+      "code": "INSERT INTO restock (product_id, wanted) VALUES (3, 5)\nON CONFLICT (product_id)\nDO UPDATE SET wanted = restock.wanted + excluded.wanted;",
+      "category": "Changing data",
+      "difficulty": "intermediate",
+      "explanation": "excluded holds the proposed row, so SET wanted = restock.wanted + excluded.wanted adds the new amount to the existing one. The syntax is the same in SQLite and PostgreSQL."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "What does a view store?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A copy of the query's result, refreshed nightly"
+        },
+        {
+          "id": "B",
+          "text": "Only the query: each use runs it"
+        },
+        {
+          "id": "C",
+          "text": "An index on the base table"
+        },
+        {
+          "id": "D",
+          "text": "A snapshot taken when it was created"
+        }
+      ],
+      "answer": "B",
+      "category": "Changing data",
+      "difficulty": "entry",
+      "explanation": "A view is a named query. PostgreSQL's materialised views are the kind that store their result, until REFRESH MATERIALIZED VIEW."
+    },
+    {
+      "id": "q30",
+      "type": "command",
+      "prompt": "Write the query that returns the name of every product with a stock of 0. (Table products, columns name and stock.)",
+      "shell": "shop=#",
+      "accept": [
+        "SELECT name FROM products WHERE stock = 0",
+        "SELECT name FROM products WHERE stock = 0;",
+        "SELECT name FROM products WHERE stock <= 0",
+        "SELECT name FROM products WHERE stock <= 0;",
+        "SELECT products.name FROM products WHERE products.stock = 0",
+        "SELECT products.name FROM products WHERE products.stock = 0;"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "sql",
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "SELECT picks the column, FROM the table and WHERE the rows. Keywords can be any case; a closing ; is optional here."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Write the query that counts the orders in each status. (Table orders, column status; return status and the count.)",
+      "shell": "shop=#",
+      "accept": [
+        "SELECT status, COUNT(*) FROM orders GROUP BY status",
+        "SELECT status, COUNT(*) FROM orders GROUP BY status;",
+        "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status",
+        "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status;",
+        "SELECT status, COUNT(*) AS count FROM orders GROUP BY status",
+        "SELECT status, COUNT(*) AS count FROM orders GROUP BY status;",
+        "SELECT status, COUNT(id) FROM orders GROUP BY status",
+        "SELECT status, COUNT(id) FROM orders GROUP BY status;",
+        "SELECT status, COUNT(*) FROM orders GROUP BY 1",
+        "SELECT status, COUNT(*) FROM orders GROUP BY 1;"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "sql",
+      "category": "Aggregates",
+      "difficulty": "entry",
+      "explanation": "GROUP BY makes one row per status, and COUNT(*) counts the rows in each group."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "Write the statement that adds an index named orders_customer_id on the customer_id column of orders.",
+      "shell": "shop=#",
+      "accept": [
+        "CREATE INDEX orders_customer_id ON orders (customer_id)",
+        "CREATE INDEX orders_customer_id ON orders (customer_id);",
+        "CREATE INDEX IF NOT EXISTS orders_customer_id ON orders (customer_id)",
+        "CREATE INDEX IF NOT EXISTS orders_customer_id ON orders (customer_id);"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "sql",
+      "category": "Indexes",
+      "difficulty": "intermediate",
+      "explanation": "Foreign key columns aren't indexed automatically in SQLite or PostgreSQL; joins and deletes from the parent table need this index."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "You ran BEGIN and then a DELETE that removed far too many rows. Type the statement that undoes everything since BEGIN.",
+      "shell": "shop=*#",
+      "accept": [
+        "ROLLBACK",
+        "ROLLBACK;",
+        "ROLLBACK TRANSACTION",
+        "ROLLBACK TRANSACTION;",
+        "ROLLBACK WORK",
+        "ROLLBACK WORK;",
+        "ABORT",
+        "ABORT;"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "sql",
+      "category": "Transactions",
+      "difficulty": "entry",
+      "explanation": "ROLLBACK discards every change in the open transaction. That's why risky changes by hand go inside BEGIN ... COMMIT: look at the result before committing."
+    },
+    {
+      "id": "q34",
+      "type": "command",
+      "prompt": "In the sqlite3 shell, type the command that shows the CREATE statement for the products table.",
+      "shell": "sqlite>",
+      "accept": [
+        ".schema products",
+        ".schema products;"
+      ],
+      "language": "text",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "Dot-commands belong to the sqlite3 shell, not to SQL. .tables lists the tables, and .schema with no name shows them all."
+    },
+    {
+      "id": "q35",
+      "type": "command",
+      "prompt": "In psql, type the command that describes the products table (columns, indexes, constraints).",
+      "shell": "shop=#",
+      "accept": [
+        "\\d products",
+        "\\d+ products"
+      ],
+      "language": "text",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "Backslash commands belong to psql. \\dt lists tables and \\d+ adds sizes and descriptions."
+    }
+  ]
+}
