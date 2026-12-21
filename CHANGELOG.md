@@ -5,6 +5,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-21
+
+Twelve more lessons: the rest of Part 4 of the C# Guide, three ASP.NET modules, and the next HTML, JavaScript and Pocket Quest lessons.
+
+### Added
+
+- **C# Guide M19 iterators**: `foreach` under the hood, `yield return`, lazy pipelines, argument checks that run on time, `finally` in iterators, `Chunk` and `Zip`, and the multiple-enumeration trap. Project: LogStream, which filters a 5-million-line log in 49 MB where `ReadAllLines` runs out of memory.
+- **C# Guide M20 exceptions**: the hierarchy, `when` filters, `throw` versus `throw ex`, custom exceptions, `finally` and `using`, and the Result pattern for expected failures. Project: an order processor with retries and a clean crash for real bugs.
+- **C# Guide M21 files, streams and JSON**: `File`, `Path` and streams, `IDisposable`, CSV done properly (and CSV injection), System.Text.Json with options, attributes and source generation, and crash-safe saves. Project: a journal app.
+- **C# Guide M22 dates, times and time zones**: `DateTime` versus `DateTimeOffset`, `DateOnly` and `TimeOnly`, `TimeSpan` and month-end arithmetic, culture-safe parsing and formatting, IANA time zones, times that don't exist or happen twice, `Stopwatch` and `TimeProvider`. Project: a meeting planner that catches the week when Europe and the USA are out of step.
+- **C# Guide M23 async and await**: what `await` does, `Task` and `ValueTask`, `WhenAll` and `WhenAny`, throttling, cancellation, async streams, `Channel<T>`, and the classic pitfalls. Project: a parallel downloader with a concurrency limit, retries with backoff, progress and clean Ctrl+C, against a fake HTTP server so it works offline.
+- **ASP.NET A9 relationships, queries and performance**: one-to-many and many-to-many, `Include` versus projection, keyset pagination, the N+1 problem shown with a query-count header (26 queries against 1), indexes, reading EF Core's SQL, and optimistic concurrency. Project: a Library API whose loans stay correct when two requests race.
+- **ASP.NET A10 caching and performance**: measuring with a small load tester and percentiles, `HybridCache` (with stampede protection: 50 simultaneous requests, one query), output caching, tag-based invalidation and response compression, with real before-and-after numbers.
+- **ASP.NET A11 authentication**: cookies versus tokens, password hashing, ASP.NET Core Identity with lockout, JWTs (signed, not encrypted), validation settings that matter, and refresh tokens with rotation and reuse detection. Project: a Books API with register, login, refresh and protected writes.
+- **HTML H4 tables** (captions, header scope, merged cells, numbers, scrolling on phones; project: a league table) and **H5 forms and inputs** (GET and POST, labels, every input type, fieldsets, validation, `autocomplete`; project: a registration form that posts to the A3 API).
+- **JavaScript J4 operators and expressions**: integer maths, `&&` and `||` returning values, `??` versus `||`, `?.`, logical assignment, comparison traps and the `Math` object. Project: the change maker from C# M4, in integer cents.
+- **Pocket Quest L6 part 2, virtual and override**: one `Describe()` on `Character`, overridden by heroes and enemies, `base.Describe()`, `ToString()`, polymorphism over a `List<Character>`, the CS0114 hiding trap, and an abstract `RollAttack()`.
+- Every C# example was run on .NET 10 and every project built and run (the ASP.NET ones with EF Core 10 and real `curl` requests); every JavaScript example was run in Node. Quoted output is real.
+
+### Changed
+
+- 92 of 189 track lessons are written (was 80).
+- ROADMAP: v1.17 is done. Its other items (per-track quiz decks, C# code labs, Markdown notes, lesson search) and the remaining outlines move to a new v1.19 "Academy, more"; v1.18 is still Databases and query languages, and later milestones move up by one (Offline and installable is now v1.24).
+
 ## [1.16.0] - 2026-12-21
 
 The C track is complete: C5 to C9 are written.

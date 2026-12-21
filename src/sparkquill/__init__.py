@@ -8,7 +8,7 @@ Standard library only.
 """
 from __future__ import annotations
 
-__version__ = "1.16.0"
+__version__ = "1.17.0"
 
 from .errors import (BuildError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
                      InvalidArgumentError, LabStateError, LabValidationError, LegacyFormatError, LessonValidationError,

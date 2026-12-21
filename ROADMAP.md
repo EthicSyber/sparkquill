@@ -134,13 +134,11 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 
 - ✅ C from the ground up C5–C9: a tiny shell, a TCP port checker, an image filter (fuzzed), an arena allocator (benchmarked), and ship it (one CMake project, hardening, CI on Linux and macOS, fuzzing in CI, release archives); every project tested under ASan, UBSan and Valgrind
 
-## v1.17: Academy, next ⬜
+## v1.17: C# and web lessons, continued ✅ (2026-12-21)
 
-- ⬜ Write the outline lessons left, track by track (next up: C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
-- ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
-- ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
-- ⬜ Notes in Markdown, and notes inside the XP profile export
-- ⬜ Full-text lesson search (an index built at build time)
+- ✅ C# Guide M19–M23: iterators, exceptions, files and JSON, dates and time zones, async (every example run on .NET 10)
+- ✅ ASP.NET A9–A11: relationships and queries, caching and performance (measured), authentication with Identity and JWTs
+- ✅ HTML H4 tables and H5 forms, JavaScript J4 operators, Pocket Quest L6 part 2 (virtual and override)
 
 ## v1.18: Databases and query languages ⬜
 
@@ -152,7 +150,15 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL.
 - ⬜ **KQL** (Kusto Query Language) reference and a threat-hunting track for Microsoft Sentinel, Defender and Log Analytics: `where`, `summarize`, `join`, time bins, parsing, and hunting queries for sign-in attacks, process trees and persistence
 - ⬜ Quiz decks: SQL, NoSQL and KQL, with typed query answers
 
-## v1.19: Terminal Lab, level two ⬜
+## v1.19: Academy, more ⬜
+
+- ⬜ Write the outline lessons left, track by track (next up: C# Guide M24 testing to M30 capstone, A12 authorization to A14 Razor Pages, H6 page structure to H8 the cascade, J5 strings to J9 objects and JSON, Pocket Quest L6 part 3 and L7 interfaces, Sentinel's next lessons)
+- ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
+- ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
+- ⬜ Notes in Markdown, and notes inside the XP profile export
+- ⬜ Full-text lesson search (an index built at build time)
+
+## v1.20: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
@@ -165,7 +171,7 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL.
 - ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.20: Hardening and polish ⬜
+## v1.21: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -178,7 +184,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.21: Study modes ⬜
+## v1.22: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -189,7 +195,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.22: Content engine ⬜
+## v1.23: Content engine ⬜
 
 More ways to make questions.
 
@@ -204,7 +210,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.23: Offline and installable ⬜
+## v1.24: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast
