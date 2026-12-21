@@ -23,10 +23,12 @@ LANG_LABELS = {
     "ts": "TypeScript", "typescript": "TypeScript",
     "py": "Python", "python": "Python",
     "rust": "Rust", "rs": "Rust",
+    "c": "C", "h": "C",
     "bash": "Shell", "sh": "Shell", "shell": "Shell", "zsh": "Shell", "console": "Shell",
     "powershell": "PowerShell", "ps1": "PowerShell",
     "json": "JSON", "css": "CSS", "html": "HTML", "xml": "XML",
     "http": "HTTP", "sql": "SQL", "yaml": "YAML", "markdown": "Markdown", "md": "Markdown",
+    "toml": "TOML", "make": "Makefile", "makefile": "Makefile",
     "text": "text", "": "text",
 }
 
@@ -52,6 +54,12 @@ _RS_KEYWORDS = set("""as async await break const continue crate dyn else enum ex
 mod move mut pub ref return self Self static struct super trait true type unsafe use where while""".split())
 _RS_TYPES = set("i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str String Vec Option Result Some None Ok Err".split())
 
+_C_KEYWORDS = set("""auto break case const continue default do else enum extern for goto if inline register restrict return
+sizeof static struct switch typedef union volatile while _Alignas _Alignof _Atomic _Bool _Generic _Noreturn
+_Static_assert _Thread_local alignas alignof bool constexpr false nullptr static_assert thread_local true typeof""".split())
+_C_TYPES = set("""char short int long float double signed unsigned void size_t ssize_t ptrdiff_t intptr_t uintptr_t int8_t int16_t
+int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE NULL errno""".split())
+
 _SH_KEYWORDS = set("""if then else elif fi for while until do done case esac in function return export local readonly
 sudo cd echo cat grep sed awk ls cp mv rm mkdir chmod chown curl git dotnet npm node npx brew code python3 pip""".split())
 
@@ -62,6 +70,7 @@ _C_LIKE = {
     "csharp": (_CS_KEYWORDS, _CS_TYPES, "//", True),
     "js": (_JS_KEYWORDS, _JS_TYPES, "//", True),
     "rust": (_RS_KEYWORDS, _RS_TYPES, "//", True),
+    "c": (_C_KEYWORDS, _C_TYPES, "//", True),
     "python": (_PY_KEYWORDS, _PY_TYPES, "#", False),
     "shell": (_SH_KEYWORDS, set(), "#", False),
     "powershell": (_PS_KEYWORDS, set(), "#", False),
@@ -73,6 +82,7 @@ _FAMILY = {
     "js": "js", "javascript": "js", "mjs": "js", "ts": "js", "typescript": "js",
     "py": "python", "python": "python",
     "rust": "rust", "rs": "rust",
+    "c": "c", "h": "c",
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
     "json": "json", "css": "css", "html": "html", "xml": "html",
@@ -126,6 +136,9 @@ def _c_like(code: str, family: str) -> str:
         if line_comment and code.startswith(line_comment, i) and (family != "shell" or i == 0 or code[i - 1] in " \t\n;"):
             end = code.find("\n", i)
             token = ("comment", n if end < 0 else end)
+        elif family == "c" and c == "#" and code[:i].rsplit("\n", 1)[-1].strip() == "":
+            m = re.compile(r"#\s*[a-z]+").match(code, i)  # a preprocessor directive such as #include
+            token = ("keyword", m.end()) if m else None
         elif block_comments and code.startswith("/*", i):
             end = code.find("*/", i + 2)
             token = ("comment", n if end < 0 else end + 2)

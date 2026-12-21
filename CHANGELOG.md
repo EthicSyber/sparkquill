@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-21
+
+Rust arrives: a reference shelf, a track of real tools, and a quiz deck. Stage 3 of "continue C#, then Python, then Rust and C".
+
+### Added
+
+- **Rust reference** (`academy/rust-reference/`, a new shelf with its own card on the Academy home), 36 pages:
+  - Start here: a glossary, a syntax cheat sheet, versions, editions and toolchains (with what each release from 1.85 to 1.100 added), and Rust for C# and Python developers.
+  - Language: variables and types; functions and control flow; ownership and borrowing; lifetimes; structs, enums and methods; pattern matching; traits and generics; error handling; closures and iterators; collections; strings; modules and crates; smart pointers; threads; async; macros; unsafe and FFI; testing.
+  - Standard library and tools: a tour of `std`; files, I/O and paths; processes and the environment; Cargo; Clippy, rustfmt and docs.
+  - Crates: a map of the most useful crates by job, then serde, clap, tokio and reqwest, and anyhow and thiserror.
+  - How to: build a command-line tool; publish a crate (with trusted publishing); cross-compile and release binaries. Troubleshooting: the compiler errors you'll meet most, with the real messages.
+- **Rust tools** track (a new Rust school on the Academy home): R0 Set up your workshop, R1 `tally` (a word counter), R2 `todo` (a task list with clap, serde, thiserror and anyhow), R3 `authscan` (an SSH brute-force and suspicious-login detector) and R4 `seek` (your own grep, with CLI tests) are written, each with practice, a full project solution with tests, a quick-reference table and a self-check. R5–R9 are outlined (port checker, website checker, file integrity monitor, notes API, ship it).
+- **Rust Fundamentals** quiz deck (`rust`, 33 questions): ownership, borrowing, Option and Result, matching, traits, iterators, threads, async and Cargo, with typed Cargo commands. Every "what does this print" and "what does the compiler say" answer was checked against the compiler.
+- Syntax highlighting for C (`c`, `h`), and labels for TOML and Makefile code blocks.
+- Every example on the Rust shelf (141 blocks) compiles on Rust 1.100 with the 2024 edition, and every project solution builds, passes its tests and is clean under `cargo clippy -- -D warnings`. Sample output in the lessons is real.
+
+### Changed
+
+- 65 of 179 track lessons are written (was 60 of 169).
+- 21 decks and 611 questions in total.
+
 ## [1.12.0] - 2026-12-21
 
 More Python: the rest of the Python projects track. Stage 2 of "continue C#, then Python, then Rust and C".
@@ -342,7 +364,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/EthicSyber/sparkquill/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/EthicSyber/sparkquill/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/EthicSyber/sparkquill/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/EthicSyber/sparkquill/compare/v1.9.0...v1.10.0

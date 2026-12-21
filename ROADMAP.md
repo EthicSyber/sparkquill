@@ -114,10 +114,11 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 
 - ✅ Python projects P4–P9: weather CLI, expense tracker, web scraper, tasks API, daily report, ship it (every solution runs and its tests pass; the P9 packaging setup was built, linted, type-checked and installed from the wheel)
 
-## v1.13: Rust ⬜
+## v1.13: Rust ✅ (2026-12-21)
 
-- ⬜ A Rust track that builds useful command-line tools step by step
-- ⬜ `rust-reference/` shelf: glossary, syntax, ownership and borrowing, the standard library, Cargo and the most useful crates
+- ✅ Rust tools track: R0 setup, R1 word counter, R2 to-do list, R3 SSH attack detector, R4 grep of your own (each project built, tested and Clippy-clean); R5–R9 outlined
+- ✅ `rust-reference/` shelf, 36 pages: glossary, syntax, versions and editions, 18 language pages, the standard library, Cargo, Clippy, the most useful crates, three how-tos and compiler errors (every example compiled on Rust 1.100)
+- ✅ Rust Fundamentals quiz deck (33 questions)
 
 ## v1.14: C ⬜
 
@@ -126,7 +127,7 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 
 ## v1.15: Academy, next ⬜
 
-- ⬜ Write the 109 outline lessons left, track by track (next up: C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
+- ⬜ Write the 114 outline lessons left, track by track (next up: Rust R5 port checker to R9 ship it, C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export

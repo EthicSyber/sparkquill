@@ -1,0 +1,851 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "rust",
+  "title": "Rust Fundamentals",
+  "description": "Rust from first steps to traits and threads: variables, ownership and borrowing, Option and Result, pattern matching, traits, iterators, collections, concurrency, async and Cargo. Many questions show code and ask what it prints or what the compiler says.",
+  "tags": [
+    "programming",
+    "rust",
+    "coding"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "Compile error: cannot assign twice to immutable variable"
+        },
+        {
+          "id": "D",
+          "text": "Runtime panic"
+        }
+      ],
+      "answer": "C",
+      "code": "fn main() {\n    let x = 5;\n    x = 6;\n    println!(\"{x}\");\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "let bindings are immutable by default. Declare it with let mut x = 5; to change it."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10 5"
+        },
+        {
+          "id": "B",
+          "text": "10 10"
+        },
+        {
+          "id": "C",
+          "text": "5 5"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "A",
+      "code": "fn main() {\n    let x = 5;\n    {\n        let x = x * 2;\n        print!(\"{x} \");\n    }\n    println!(\"{x}\");\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Shadowing: the inner let x creates a new binding that ends with the block. The outer x is untouched, so it is still 5 afterwards."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "300"
+        },
+        {
+          "id": "B",
+          "text": "44"
+        },
+        {
+          "id": "C",
+          "text": "255"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "B",
+      "code": "fn main() {\n    let big: i32 = 300;\n    println!(\"{}\", big as u8);\n}",
+      "category": "Basics",
+      "difficulty": "intermediate",
+      "explanation": "as truncates without checking: 300 is 0x12C, and keeping the low byte gives 0x2C = 44. Use u8::try_from(x) to get an error instead."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "2.5"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "A",
+      "code": "fn main() {\n    println!(\"{}\", 5 / 2);\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Both operands are integers, so / is integer division and truncates toward zero."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 5"
+        },
+        {
+          "id": "B",
+          "text": "5 6"
+        },
+        {
+          "id": "C",
+          "text": "6 6"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "B",
+      "code": "fn main() {\n    let s = \"cafés\";\n    println!(\"{} {}\", s.chars().count(), s.len());\n}",
+      "category": "Strings",
+      "difficulty": "intermediate",
+      "explanation": "chars().count() counts Unicode characters (5); len() counts bytes, and 'é' takes 2 bytes in UTF-8, so the length is 6."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which of these is an expression whose value is returned from the function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "a + b;"
+        },
+        {
+          "id": "B",
+          "text": "a + b"
+        },
+        {
+          "id": "C",
+          "text": "return;"
+        },
+        {
+          "id": "D",
+          "text": "let r = a + b;"
+        }
+      ],
+      "answer": "B",
+      "code": "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "The last expression of a block, without a semicolon, is its value. Adding ; turns it into a statement that evaluates to ()."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "hi hi"
+        },
+        {
+          "id": "B",
+          "text": "hi"
+        },
+        {
+          "id": "C",
+          "text": "Compile error: borrow of moved value: `a`"
+        },
+        {
+          "id": "D",
+          "text": "Runtime panic"
+        }
+      ],
+      "answer": "C",
+      "code": "fn main() {\n    let a = String::from(\"hi\");\n    let b = a;\n    println!(\"{a} {b}\");\n}",
+      "category": "Ownership",
+      "difficulty": "entry",
+      "explanation": "Assigning a String moves it. After let b = a; the name a can't be used. Borrow with &a or call a.clone() if you need two."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 5"
+        },
+        {
+          "id": "B",
+          "text": "Compile error: use of moved value"
+        },
+        {
+          "id": "C",
+          "text": "0 5"
+        },
+        {
+          "id": "D",
+          "text": "Runtime panic"
+        }
+      ],
+      "answer": "A",
+      "code": "fn main() {\n    let x = 5;\n    let y = x;\n    println!(\"{x} {y}\");\n}",
+      "category": "Ownership",
+      "difficulty": "entry",
+      "explanation": "i32 implements Copy, so let y = x; copies the value and x stays usable."
+    },
+    {
+      "id": "q9",
+      "type": "true-false",
+      "prompt": "At any moment, a value can have either one mutable reference (&mut T) or any number of shared references (&T), but not both.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Ownership",
+      "difficulty": "entry",
+      "explanation": "This rule, enforced by the borrow checker at compile time, is what makes data races impossible in safe Rust."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Which parameter type is the most flexible for a function that only reads text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "String"
+        },
+        {
+          "id": "B",
+          "text": "&String"
+        },
+        {
+          "id": "C",
+          "text": "&str"
+        },
+        {
+          "id": "D",
+          "text": "&mut String"
+        }
+      ],
+      "answer": "C",
+      "category": "Ownership",
+      "difficulty": "intermediate",
+      "explanation": "&str accepts string literals, slices, and &String (through deref coercion). &String only accepts references to a String, and taking String would take ownership."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "What does the compiler say about this code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: it compiles"
+        },
+        {
+          "id": "B",
+          "text": "cannot borrow `v` as mutable because it is also borrowed as immutable"
+        },
+        {
+          "id": "C",
+          "text": "use of moved value: `v`"
+        },
+        {
+          "id": "D",
+          "text": "missing lifetime specifier"
+        }
+      ],
+      "answer": "B",
+      "code": "fn main() {\n    let mut v = vec![1, 2, 3];\n    let first = &v[0];\n    v.push(4);\n    println!(\"{first}\");\n}",
+      "category": "Ownership",
+      "difficulty": "intermediate",
+      "explanation": "first is a shared borrow of v that's still used after v.push(4). push may reallocate the vector, which would leave first dangling, so the borrow checker refuses."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "A function returns a reference that could come from either of two reference parameters. What does the compiler need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A Box"
+        },
+        {
+          "id": "B",
+          "text": "An explicit lifetime parameter, such as <'a>"
+        },
+        {
+          "id": "C",
+          "text": "The unsafe keyword"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: lifetimes are always inferred"
+        }
+      ],
+      "answer": "B",
+      "category": "Ownership",
+      "difficulty": "intermediate",
+      "explanation": "With two input references, the elision rules can't tell which one the output borrows from. fn longer<'a>(a: &'a str, b: &'a str) -> &'a str states the relationship."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "What does Option<T> replace in Rust?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exceptions"
+        },
+        {
+          "id": "B",
+          "text": "Null references"
+        },
+        {
+          "id": "C",
+          "text": "Generics"
+        },
+        {
+          "id": "D",
+          "text": "Inheritance"
+        }
+      ],
+      "answer": "B",
+      "category": "Types",
+      "difficulty": "entry",
+      "explanation": "Rust has no null. A value that may be missing has type Option<T>: Some(value) or None, and the compiler makes you handle both."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some(3)"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "A",
+      "code": "fn main() {\n    let n: Option<i32> = Some(2);\n    println!(\"{:?}\", n.map(|x| x + 1));\n}",
+      "category": "Types",
+      "difficulty": "entry",
+      "explanation": "map applies the closure to the value inside Some and leaves None alone."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "What happens if a match on an enum doesn't handle every variant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compiles and does nothing for the missing variant"
+        },
+        {
+          "id": "B",
+          "text": "It panics at run time"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't compile: non-exhaustive patterns"
+        },
+        {
+          "id": "D",
+          "text": "The compiler adds a default arm"
+        }
+      ],
+      "answer": "C",
+      "category": "Types",
+      "difficulty": "entry",
+      "explanation": "match must be exhaustive. When you add a variant to an enum, the compiler points at every match that needs updating."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "small"
+        },
+        {
+          "id": "B",
+          "text": "big"
+        },
+        {
+          "id": "C",
+          "text": "negative"
+        },
+        {
+          "id": "D",
+          "text": "zero"
+        }
+      ],
+      "answer": "C",
+      "code": "fn main() {\n    let n = -4;\n    let s = match n {\n        0 => \"zero\",\n        1..=9 => \"small\",\n        x if x < 0 => \"negative\",\n        _ => \"big\",\n    };\n    println!(\"{s}\");\n}",
+      "category": "Types",
+      "difficulty": "intermediate",
+      "explanation": "Arms are tried top to bottom. -4 isn't 0 and isn't in 1..=9, so the guard arm x if x < 0 matches."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "What does the ? operator do on an Err value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Panics with the error"
+        },
+        {
+          "id": "B",
+          "text": "Returns the error from the current function, converting it with From"
+        },
+        {
+          "id": "C",
+          "text": "Ignores the error and continues"
+        },
+        {
+          "id": "D",
+          "text": "Retries the operation"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors",
+      "difficulty": "entry",
+      "explanation": "? unwraps Ok, or returns early with the Err, converting it with From::from into the function's error type."
+    },
+    {
+      "id": "q18",
+      "type": "true-false",
+      "prompt": "Calling .unwrap() on a None panics.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors",
+      "difficulty": "entry",
+      "explanation": "unwrap (and expect) turn None or Err into a panic. Fine in tests and prototypes; in real code, handle the case or use ?."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "Which crate pairing is the common convention?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "anyhow in libraries, thiserror in applications"
+        },
+        {
+          "id": "B",
+          "text": "thiserror in libraries, anyhow in applications"
+        },
+        {
+          "id": "C",
+          "text": "Both only in tests"
+        },
+        {
+          "id": "D",
+          "text": "Neither: Rust has exceptions"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors",
+      "difficulty": "intermediate",
+      "explanation": "Libraries expose typed error enums (thiserror derives them) so callers can match on them; applications collect any error with context (anyhow)."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "What is a trait closest to in C#?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A class"
+        },
+        {
+          "id": "B",
+          "text": "An interface"
+        },
+        {
+          "id": "C",
+          "text": "A namespace"
+        },
+        {
+          "id": "D",
+          "text": "An attribute"
+        }
+      ],
+      "answer": "B",
+      "category": "Traits",
+      "difficulty": "entry",
+      "explanation": "A trait declares methods a type promises to implement, and can provide default implementations, much like an interface with default methods."
+    },
+    {
+      "id": "q21",
+      "type": "multi-select",
+      "prompt": "Which of these can #[derive] generate for you? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Debug"
+        },
+        {
+          "id": "B",
+          "text": "Clone"
+        },
+        {
+          "id": "C",
+          "text": "Display"
+        },
+        {
+          "id": "D",
+          "text": "PartialEq"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "category": "Traits",
+      "difficulty": "intermediate",
+      "explanation": "Debug, Clone, PartialEq (and Copy, Eq, Hash, PartialOrd, Ord, Default) can be derived. Display can't: how a type should look to users is your decision, so you implement it."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "When is dyn Trait the right choice over generics?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always: it's faster"
+        },
+        {
+          "id": "B",
+          "text": "When one collection must hold values of different types that share a trait"
+        },
+        {
+          "id": "C",
+          "text": "Only in unsafe code"
+        },
+        {
+          "id": "D",
+          "text": "When the trait has no methods"
+        }
+      ],
+      "answer": "B",
+      "category": "Traits",
+      "difficulty": "advanced",
+      "explanation": "Generics are resolved at compile time (monomorphized) and are usually faster. Vec<Box<dyn Trait>> is the way to hold mixed types behind one interface."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[2, 4, 6]"
+        },
+        {
+          "id": "B",
+          "text": "[4, 16]"
+        },
+        {
+          "id": "C",
+          "text": "[2, 4]"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "B",
+      "code": "fn main() {\n    let v: Vec<i32> = (1..=5).filter(|n| n % 2 == 0).map(|n| n * n).collect();\n    println!(\"{v:?}\");\n}",
+      "category": "Iterators",
+      "difficulty": "intermediate",
+      "explanation": "filter keeps 2 and 4, then map squares them. collect builds a Vec."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 1 2 3"
+        },
+        {
+          "id": "B",
+          "text": "1 2 3"
+        },
+        {
+          "id": "C",
+          "text": "0 1 2"
+        },
+        {
+          "id": "D",
+          "text": "1 2 3 4"
+        }
+      ],
+      "answer": "C",
+      "code": "fn main() {\n    for i in 0..3 {\n        print!(\"{i} \");\n    }\n    println!();\n}",
+      "category": "Iterators",
+      "difficulty": "entry",
+      "explanation": "0..3 is a half-open range: it includes 0 and stops before 3. Use 0..=3 to include the end."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "Which HashMap call counts words most idiomatically?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "map.insert(w, map[w] + 1);"
+        },
+        {
+          "id": "B",
+          "text": "*map.entry(w).or_insert(0) += 1;"
+        },
+        {
+          "id": "C",
+          "text": "map.get(w).unwrap() + 1;"
+        },
+        {
+          "id": "D",
+          "text": "map.update(w, 1);"
+        }
+      ],
+      "answer": "B",
+      "category": "Collections",
+      "difficulty": "intermediate",
+      "explanation": "The entry API looks up the key once, inserts 0 the first time, and gives a mutable reference to add to."
+    },
+    {
+      "id": "q26",
+      "type": "true-false",
+      "prompt": "Iterating over a Vec with `for x in v` (without &) moves the vector, so v can't be used after the loop.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Iterators",
+      "difficulty": "intermediate",
+      "explanation": "for x in v calls into_iter(), which consumes v. Use for x in &v to borrow, or &mut v to change items in place."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "Why won't this compile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Threads can't print"
+        },
+        {
+          "id": "B",
+          "text": "Rc<T> is not Send: it can't be moved to another thread"
+        },
+        {
+          "id": "C",
+          "text": "spawn needs unsafe"
+        },
+        {
+          "id": "D",
+          "text": "Closures can't capture variables"
+        }
+      ],
+      "answer": "B",
+      "code": "use std::rc::Rc;\n\nfn main() {\n    let data = Rc::new(5);\n    std::thread::spawn(move || println!(\"{data}\"));\n}",
+      "category": "Concurrency",
+      "difficulty": "advanced",
+      "explanation": "Rc's reference count isn't atomic, so sharing it across threads could corrupt it. The compiler refuses; use Arc<T> instead."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "What does an async fn return when you call it, before you .await it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result"
+        },
+        {
+          "id": "B",
+          "text": "A future that does nothing until it's polled"
+        },
+        {
+          "id": "C",
+          "text": "A thread handle"
+        },
+        {
+          "id": "D",
+          "text": "A Result"
+        }
+      ],
+      "answer": "B",
+      "category": "Async",
+      "difficulty": "intermediate",
+      "explanation": "Futures are lazy in Rust. Nothing runs until a runtime such as tokio polls the future, usually via .await."
+    },
+    {
+      "id": "q29",
+      "type": "command",
+      "prompt": "Type the Cargo command that type-checks the project without producing a binary (the fastest feedback loop).",
+      "shell": "$",
+      "accept": [
+        "cargo check",
+        "cargo c"
+      ],
+      "language": "bash",
+      "category": "Cargo",
+      "difficulty": "entry",
+      "explanation": "cargo check runs the compiler's analysis without code generation, so it's much faster than cargo build."
+    },
+    {
+      "id": "q30",
+      "type": "command",
+      "prompt": "Type the Cargo command that adds the serde crate with its derive feature.",
+      "shell": "$",
+      "accept": [
+        "cargo add serde -F derive",
+        "cargo add serde --features derive",
+        "cargo add serde -F=derive",
+        "cargo add serde --features=derive"
+      ],
+      "language": "bash",
+      "category": "Cargo",
+      "difficulty": "entry",
+      "explanation": "cargo add edits Cargo.toml for you. -F (or --features) switches on optional features."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Type the Cargo command that runs the linter and fails on any warning, including in tests.",
+      "shell": "$",
+      "accept": [
+        "cargo clippy --all-targets -- -D warnings",
+        "cargo clippy --all-targets -- --deny warnings"
+      ],
+      "language": "bash",
+      "category": "Cargo",
+      "difficulty": "intermediate",
+      "explanation": "Arguments after -- go to Clippy itself; -D warnings turns every warning into an error, which is what you want in CI."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "Type the command that builds an optimised binary.",
+      "shell": "$",
+      "accept": [
+        "cargo build --release",
+        "cargo build -r",
+        "cargo b --release",
+        "cargo b -r"
+      ],
+      "language": "bash",
+      "category": "Cargo",
+      "difficulty": "entry",
+      "explanation": "The release profile turns on optimisations. The binary goes to target/release/."
+    },
+    {
+      "id": "q33",
+      "type": "multiple-choice",
+      "prompt": "Which file should a binary project commit so every build uses the same dependency versions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "target/"
+        },
+        {
+          "id": "B",
+          "text": "Cargo.lock"
+        },
+        {
+          "id": "C",
+          "text": "rust-toolchain"
+        },
+        {
+          "id": "D",
+          "text": ".cargo/credentials.toml"
+        }
+      ],
+      "answer": "B",
+      "category": "Cargo",
+      "difficulty": "entry",
+      "explanation": "Cargo.lock records the exact version of every dependency. Never commit target/ (build output) or credentials."
+    }
+  ]
+}
