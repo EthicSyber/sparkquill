@@ -35,13 +35,13 @@ Most real systems use more than one kind of database. A relational database ofte
 | N2 | The shop's sales report | the aggregation pipeline: `$unwind`, `$group`, `$lookup`, months, `$facet`, `$merge` |
 | N3 | A game's leaderboard and sessions | Redis strings, hashes, sorted sets, TTLs, `MULTI`, a rate-limited login |
 | N4 | Hunting in an SSH log | importing JSON lines, detection pipelines, time buckets, password spraying, indexes and `explain` |
-| N5 | A data layer in Python | pymongo and redis-py, a tested data layer, injection-safe queries, caching |
-| N6 | Changing the shape | schema versions, migrations with `updateMany`, validation on an existing collection |
+| N5 | A data layer in Python | pymongo and redis-py, a tested data layer, injection-safe queries, cache-aside |
+| N6 | Changing the shape | schema versions, a migration runner with a lock, update pipelines, validation during a migration |
 | N7 | A million events | indexes with ESR, `explain`, the bucket pattern, time series collections, TTL |
-| N8 | Live updates | change streams, Redis streams with consumer groups, a worker that can't lose jobs |
-| N9 | Ship it | users and roles, TLS, backups and restores, CI with real servers in containers |
+| N8 | Live updates | change streams and resume tokens, Redis streams with consumer groups, idempotent Lua, pub/sub |
+| N9 | Ship it | settings from the environment, TLS, least-privilege users and Redis ACLs, eviction, tested backups, CI |
 
-N0 to N4 are written. N5 to N9 are outlined and coming next.
+All ten modules are written.
 
 ## Related
 

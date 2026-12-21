@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.1] - 2026-12-21
+
+The NoSQL track is complete: N5 to N9 are written, so all ten modules of "NoSQL from the ground up" are now full lessons. 117 of 219 lessons are written.
+
+### Added
+
+- **N5: A data layer in Python** (recipebox). The N1 recipe box as a command-line tool on pymongo and redis-py: one module that owns every query and key, checks every value from outside for its type (so a JSON file can't smuggle in `{"$gt": 0}`), escapes user text before it reaches `$regex`, turns duplicate keys into clear errors, stores dates in UTC, and caches the top-rated list in Redis with cache-aside and invalidation. Seven tests on a fresh database each, and a scripted session.
+- **N6: Changing the shape** (recipe-migrations). Schema versions in each document, a migration runner with a lock and checksums, update pipelines that rename, convert units and move ratings into their own collection, a validator that accepts both shapes while a migration runs, and app code that reads every version. Eight tests, including a migration interrupted half-way and run again.
+- **N7: A million events** (hunt-at-scale). A million SSH events generated identically every time; nine hunt queries timed and explained before and after; compound indexes in ESR order, partial indexes, reading `explain` (keys and documents examined, `SORT` stages), the bucket pattern with `$merge`, time series collections and TTL indexes, and bulk writes. The benchmark checks every answer, so an index that changes a result fails.
+- **N8: Live updates** (alertd). A watcher that follows failed logins with a MongoDB change stream on a one-member replica set and saves its resume token after each change; counting in an idempotent Lua script, so a replay after a crash counts nothing twice; alerts in a Redis stream delivered by a consumer group with `XACK`, `XAUTOCLAIM` for a crashed worker's alerts, and a dead-letter stream; pub/sub for live viewers. Tests crash the watcher and a worker on purpose and check that every alert arrives exactly once.
+- **N9: Ship it** (the recipe box, shipped). Settings only from the environment, refused in production when unsafe, with passwords never printed; TLS-only MongoDB and Redis with a development CA; a custom MongoDB role for the app (find, insert and update on one collection), an owner and a backup user; Redis ACLs with the `default` user switched off; `maxmemory` and eviction policies shown filling up a real Redis; `mongodump` backups that are restored into a scratch database and compared after every run; a health check, MongoDB's slow query log and Redis's `SLOWLOG`; and a GitHub Actions workflow on Python 3.12 and 3.14 that starts the same locked-down servers and runs everything.
+- Every module has practice tasks with tested solutions, the full project with a passing `check.sh` against real MongoDB 8 and Redis 8, a quick-reference table and a self-check. All quoted output is real.
+
 ## [1.19.0] - 2026-12-21
 
 The SQL track is complete: S5 to S9 are written, so all ten modules of "SQL from the ground up" are now full lessons. 112 of 219 lessons are written.
@@ -548,7 +561,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.1...HEAD
+[1.19.1]: https://github.com/EthicSyber/sparkquill/compare/v1.19.0...v1.19.1
 [1.19.0]: https://github.com/EthicSyber/sparkquill/compare/v1.18.4...v1.19.0
 [1.18.4]: https://github.com/EthicSyber/sparkquill/compare/v1.18.3...v1.18.4
 [1.18.3]: https://github.com/EthicSyber/sparkquill/compare/v1.18.2...v1.18.3

@@ -72,7 +72,7 @@ def test_the_real_academy_loads_cleanly():
     assert sql.school == "SQL" and sql.written == 10 and len(sql.lessons) == 10 and sql.decks == ["sql"]
     assert len(academy.shelf("nosql-reference").pages) >= 27
     nosql = next(t for t in academy.tracks if t.id == "nosql-foundations")
-    assert nosql.school == "NoSQL" and nosql.written == 5 and len(nosql.lessons) == 10 and nosql.decks == ["nosql"]
+    assert nosql.school == "NoSQL" and nosql.written == 10 and len(nosql.lessons) == 10 and nosql.decks == ["nosql"]
     assert len(academy.shelf("kql-reference").pages) >= 27
     kql = next(t for t in academy.tracks if t.id == "kql-hunting")
     assert kql.school == "KQL" and kql.written == 5 and len(kql.lessons) == 10 and kql.decks == ["kql"]
