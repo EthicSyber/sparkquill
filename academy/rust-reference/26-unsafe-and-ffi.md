@@ -73,7 +73,7 @@ pub extern "C" fn add_scores(a: u32, b: u32) -> u32 {
 }
 ```
 
-Build a C-compatible library with `crate-type = ["cdylib"]` (shared) or `["staticlib"]` in `[lib]`, and let **cbindgen** write the header.
+Build a C-compatible library with `crate-type = ["cdylib"]` (shared) or `["staticlib"]` in `[lib]`, and let **cbindgen** write the header. [C and Rust](/c-reference/c-and-rust) on the C shelf builds both directions as complete, tested examples.
 
 ## Types across the boundary
 

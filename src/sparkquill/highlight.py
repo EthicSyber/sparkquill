@@ -28,7 +28,7 @@ LANG_LABELS = {
     "powershell": "PowerShell", "ps1": "PowerShell",
     "json": "JSON", "css": "CSS", "html": "HTML", "xml": "XML",
     "http": "HTTP", "sql": "SQL", "yaml": "YAML", "markdown": "Markdown", "md": "Markdown",
-    "toml": "TOML", "make": "Makefile", "makefile": "Makefile",
+    "toml": "TOML", "make": "Makefile", "makefile": "Makefile", "cmake": "CMake",
     "text": "text", "": "text",
 }
 

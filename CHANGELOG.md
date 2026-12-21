@@ -5,6 +5,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-21
+
+C arrives: a reference shelf, a track of real tools, and a quiz deck. Stage 4 of "continue C#, then Python, then Rust and C".
+
+### Added
+
+- **C reference** (`academy/c-reference/`, a new shelf with its own card on the Academy home), 27 pages:
+  - Start here: a glossary, a syntax cheat sheet, standards and compilers (C17 and C23, GCC and Clang), and C for C#, Python and Rust developers.
+  - Language: types and variables; operators and control flow; functions; arrays and strings; pointers; structs, unions and enums; dynamic memory; the preprocessor; headers and multiple files; undefined behaviour; bit manipulation.
+  - Standard library: a tour of the headers; stdio and files; `string.h` in practice; errors and `errno`; POSIX files and processes (descriptors, `stat`, directories, `fork`/`exec`/`wait`, pipes, signals).
+  - Tools and safety: compiler flags, Make and CMake; debugging with AddressSanitizer, UBSan, Valgrind and gdb/lldb (with real reports) and fuzzing; secure C (the bug classes attackers look for, safe replacements, and hardening flags).
+  - How to: write a command-line tool; C and Rust (calling each from the other, with working examples); test C code (a one-header test framework, sanitizers in tests, CI). Troubleshooting: warnings, linker errors and crashes, with the real messages.
+- **C from the ground up** track (a new C school on the Academy home): C0 Set up your workshop, C1 `hexview` (a hex viewer whose output matches `hexdump -C`), C2 `wordfreq` (a word counter on your own hash table), C3 `strbuf` (a growable string library with tests, a Makefile and Valgrind) and C4 `logwatch` (an SSH password-guessing spotter that parses untrusted log lines safely) are written, each with practice, a full project solution with tests, a quick-reference table and a self-check. C5–C9 are outlined (a tiny shell, a TCP port checker, an image filter, an arena allocator, ship it).
+- **C Fundamentals** quiz deck (`c-lang`, 33 questions): types and `printf`, pointers, arrays and strings, memory, structs, macros, bits, undefined behaviour, tools and security, with typed compiler and Valgrind commands. Every "what does this print" answer was checked by compiling and running it.
+- A CMake label for code blocks.
+- Every C example on the shelf and in the track compiles with GCC 14 and `-Wall -Wextra` (123 standalone blocks, plus the multi-file projects), and every project solution builds without warnings under GCC and Clang, passes its tests under AddressSanitizer and UBSan, and is clean under Valgrind. Sample output in the pages is real.
+
+### Changed
+
+- The Rust shelf's "Unsafe and FFI" page links to the new C and Rust page.
+- 70 of 189 track lessons are written (was 65 of 179).
+- 22 decks and 644 questions in total.
+
 ## [1.13.0] - 2026-12-21
 
 Rust arrives: a reference shelf, a track of real tools, and a quiz deck. Stage 3 of "continue C#, then Python, then Rust and C".
@@ -364,7 +387,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/EthicSyber/sparkquill/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/EthicSyber/sparkquill/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/EthicSyber/sparkquill/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/EthicSyber/sparkquill/compare/v1.10.0...v1.11.0

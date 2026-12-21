@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **21 decks, 611 questions and 32 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **six lesson tracks** for C#, ASP.NET Core, JavaScript and HTML & CSS.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **22 decks, 644 questions and 32 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **six lesson tracks** for C#, ASP.NET Core, JavaScript and HTML & CSS.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -41,8 +41,9 @@ Lessons that teach, linked to the quizzes and labs that prove it stuck. Each les
 | **Web** | JavaScript (J0–J30) · HTML & CSS (H0–H21) |
 | **Python** | Python projects (P0–P9): build a password generator, a folder organizer, a security log analyzer, a weather CLI, an expense tracker, a web scraper, a REST API and more |
 | **Rust** | Rust tools (R0–R9): build a word counter, a to-do list, an SSH attack detector, your own grep, a port checker, a website checker and more |
+| **C** | C from the ground up (C0–C9): build a hex viewer, a word counter on your own hash table, a string library, an SSH log analyzer, a tiny shell and more |
 
-Plus a 49-page C# and .NET reference (a glossary of terms, a syntax cheat sheet, every keyword, the .NET platform from DI to EF Core, and step-by-step how-to pages), a 31-page JavaScript, HTML and CSS reference with runnable examples, a 32-page Python reference (built-ins, the standard library and the most useful libraries from PyPI), a 36-page Rust reference (ownership and borrowing, every core language topic, the standard library, Cargo, the most useful crates, and the compiler errors you'll meet most), and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 65 lessons are written so far and 114 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
+Plus a 49-page C# and .NET reference (a glossary of terms, a syntax cheat sheet, every keyword, the .NET platform from DI to EF Core, and step-by-step how-to pages), a 31-page JavaScript, HTML and CSS reference with runnable examples, a 32-page Python reference (built-ins, the standard library and the most useful libraries from PyPI), a 36-page Rust reference (ownership and borrowing, every core language topic, the standard library, Cargo, the most useful crates, and the compiler errors you'll meet most), a 27-page C reference (pointers and memory, the standard library and POSIX, Make and CMake, sanitizers and debuggers, secure C, and C with Rust), and setup docs. JavaScript and HTML examples run right in the page (in a sandboxed frame with no network), and HTML previews can be dragged narrower to test responsive CSS. Mark lessons done for XP, keep notes on every page, and export them as JSON. 70 lessons are written so far and 119 are outlined; see the [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md). Lessons are Markdown in `academy/`, checked by `sparkquill check` like decks and labs.
 
 ## `>_` Type the answer
 
@@ -101,7 +102,7 @@ Questions can also carry a **lesson** (a briefing shown before the question) and
 | **Networking** | CCNA: Subnetting · Switching · Routing · Security · Labs · Mixed expert, OSI model, HTTP status codes |
 | **Cybersecurity** | CompTIA PenTest+ (PT0-003) · CompTIA SecAI+ (CY0-001) · OffSec OSCP+ (PEN-200) · EC-Council CPENT |
 | **Command line** | System recon: Linux · macOS · Windows, Shells and their use cases |
-| **Code** | Python Fundamentals · C# Fundamentals · Rust Fundamentals · Web Development Fundamentals |
+| **Code** | Python Fundamentals · C# Fundamentals · Rust Fundamentals · C Fundamentals · Web Development Fundamentals |
 | **Other** | Computing trivia |
 
 Cert decks are original questions mapped to each exam's public objectives. SparkQuill is not affiliated with or endorsed by CompTIA, OffSec or EC-Council.

@@ -1,0 +1,879 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "c-lang",
+  "title": "C Fundamentals",
+  "description": "C from first programs to secure code: types and printf, control flow, pointers and arrays, strings, malloc and free, structs, the preprocessor, bits, undefined behaviour, build tools, sanitizers and the bugs attackers look for. Many questions show code and ask what it prints.",
+  "tags": [
+    "programming",
+    "c",
+    "coding",
+    "security"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the compiler"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"abc\";\n    printf(\"%zu\\n\", sizeof s);\n    return 0;\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "sizeof counts every byte of the array, including the '\\0' that ends the string literal: 'a', 'b', 'c', '\\0'. strlen would give 3."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2.5"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "2.000000"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double d = 5 / 2;\n    printf(\"%f\\n\", d);\n    return 0;\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "5 / 2 divides two ints, so the result is the int 2 (the fraction is dropped) before it is stored in the double. Write 5.0 / 2 to get 2.500000."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "On a typical x86-64 Linux or macOS system, what does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255"
+        },
+        {
+          "id": "B",
+          "text": "-1"
+        },
+        {
+          "id": "C",
+          "text": "4294967295"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char c = (char)0xff;\n    printf(\"%d\\n\", c);\n    return 0;\n}",
+      "category": "Basics",
+      "difficulty": "intermediate",
+      "explanation": "Plain char is signed on x86, so storing 0xff gives -1, and it is promoted to the int -1 for printf. Use unsigned char for raw bytes; whether char is signed depends on the platform (it is unsigned on Arm Linux)."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "A very large number"
+        }
+      ],
+      "answer": "A",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\n\", -1 < 1u);\n    return 0;\n}",
+      "category": "Basics",
+      "difficulty": "intermediate",
+      "explanation": "Comparing int -1 with an unsigned value converts -1 to unsigned, which becomes the largest unsigned int, so -1 < 1u is false (0). -Wextra warns about signed/unsigned comparisons for this reason."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which format specifier prints a size_t, such as the result of strlen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "%d"
+        },
+        {
+          "id": "B",
+          "text": "%u"
+        },
+        {
+          "id": "C",
+          "text": "%zu"
+        },
+        {
+          "id": "D",
+          "text": "%lu"
+        }
+      ],
+      "answer": "C",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "%zu is the portable specifier for size_t. %lu happens to work on 64-bit Linux and macOS but not on 64-bit Windows, where long is 32 bits."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 1 2"
+        },
+        {
+          "id": "B",
+          "text": "1 2 3"
+        },
+        {
+          "id": "C",
+          "text": "0 1 2 3"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: it doesn't compile"
+        }
+      ],
+      "answer": "A",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 3; i++)\n        printf(\"%d%c\", i, i < 2 ? ' ' : '\\n');\n    return 0;\n}",
+      "category": "Control flow",
+      "difficulty": "entry",
+      "explanation": "The loop runs while i < 3, so i takes 0, 1 and 2. The ternary prints a space between numbers and a newline after the last."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "one"
+        },
+        {
+          "id": "B",
+          "text": "one two"
+        },
+        {
+          "id": "C",
+          "text": "one two default"
+        },
+        {
+          "id": "D",
+          "text": "two"
+        }
+      ],
+      "answer": "C",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 1;\n    switch (n) {\n    case 1: printf(\"one \");\n    case 2: printf(\"two \");\n    default: printf(\"default\");\n    }\n    putchar('\\n');\n    return 0;\n}",
+      "category": "Control flow",
+      "difficulty": "entry",
+      "explanation": "Without break, a switch case falls through into the cases below it. Add break; after each case unless falling through is intended (and say so with a comment or [[fallthrough]] in C23)."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "Garbage"
+        },
+        {
+          "id": "D",
+          "text": "Compile error"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 5;\n    int *p = &x;\n    *p = 10;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "category": "Pointers",
+      "difficulty": "entry",
+      "explanation": "p holds the address of x, so *p = 10 writes to x itself."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't this swap a and b?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "swap needs to return the values"
+        },
+        {
+          "id": "B",
+          "text": "The parameters are copies; swap must take int * and be called as swap(&a, &b)"
+        },
+        {
+          "id": "C",
+          "text": "int can't be swapped without a temporary array"
+        },
+        {
+          "id": "D",
+          "text": "It does swap them"
+        }
+      ],
+      "answer": "B",
+      "code": "void swap(int x, int y) {\n    int t = x;\n    x = y;\n    y = t;\n}\n/* in main: int a = 1, b = 2; swap(a, b); */",
+      "category": "Pointers",
+      "difficulty": "entry",
+      "explanation": "C passes every argument by value. swap changes its own copies, so a and b are untouched. Pass their addresses: void swap(int *x, int *y) { int t = *x; *x = *y; *y = t; }."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "30"
+        },
+        {
+          "id": "C",
+          "text": "40"
+        },
+        {
+          "id": "D",
+          "text": "An address"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = a;\n    printf(\"%d\\n\", *(p + 2));\n    return 0;\n}",
+      "category": "Pointers",
+      "difficulty": "intermediate",
+      "explanation": "p + 2 moves two elements (not two bytes) along the array, to a[2], which is 30. p[2] means exactly *(p + 2)."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "Inside count(), what is sizeof arr on a 64-bit system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40, the size of the 10-int array"
+        },
+        {
+          "id": "B",
+          "text": "8, the size of a pointer"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the caller"
+        }
+      ],
+      "answer": "B",
+      "code": "size_t count(int arr[10]) {\n    return sizeof arr;\n}",
+      "category": "Arrays and strings",
+      "difficulty": "intermediate",
+      "explanation": "An array parameter is really a pointer: int arr[10] in a parameter list means int *arr. sizeof gives the pointer's size (8 on 64-bit). Always pass the length as a separate argument. GCC warns with -Wsizeof-array-argument."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What is wrong with this function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It returns the address of a local array, which no longer exists after the function returns"
+        },
+        {
+          "id": "C",
+          "text": "strcpy can't copy into a local array"
+        },
+        {
+          "id": "D",
+          "text": "It must return const char *"
+        }
+      ],
+      "answer": "B",
+      "code": "char *greeting(void) {\n    char buf[32];\n    strcpy(buf, \"hello\");\n    return buf;\n}",
+      "category": "Pointers",
+      "difficulty": "intermediate",
+      "explanation": "buf lives on the stack and is gone when the function returns, so the caller gets a dangling pointer. GCC warns: function returns address of local variable. Return a malloc'd copy, take a buffer from the caller, or use static storage."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 5"
+        },
+        {
+          "id": "B",
+          "text": "5 64"
+        },
+        {
+          "id": "C",
+          "text": "64 5"
+        },
+        {
+          "id": "D",
+          "text": "5 6"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char name[64] = \"hello\";\n    printf(\"%zu %zu\\n\", strlen(name), sizeof name);\n    return 0;\n}",
+      "category": "Arrays and strings",
+      "difficulty": "entry",
+      "explanation": "strlen counts characters up to the '\\0' (5). sizeof gives the whole array's size in bytes (64), however much of it is used."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't compile"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the strings"
+        }
+      ],
+      "answer": "A",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char a[] = \"cat\", b[] = \"cat\";\n    printf(\"%d\\n\", a == b);\n    return 0;\n}",
+      "category": "Arrays and strings",
+      "difficulty": "entry",
+      "explanation": "a == b compares the two arrays' addresses, which differ. To compare text, use strcmp(a, b) == 0."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "Which call copies at most sizeof dst - 1 characters and always ends dst with '\\0'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "strcpy(dst, src)"
+        },
+        {
+          "id": "B",
+          "text": "strncpy(dst, src, sizeof dst)"
+        },
+        {
+          "id": "C",
+          "text": "snprintf(dst, sizeof dst, \"%s\", src)"
+        },
+        {
+          "id": "D",
+          "text": "memcpy(dst, src, strlen(src))"
+        }
+      ],
+      "answer": "C",
+      "category": "Arrays and strings",
+      "difficulty": "intermediate",
+      "explanation": "snprintf never writes more than the size you give and always terminates (for a size above 0). strncpy does not add '\\0' when src is too long, and strcpy has no limit at all."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What is the bug in this code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "malloc needs a cast"
+        },
+        {
+          "id": "B",
+          "text": "It writes 6 bytes (5 letters plus '\\0') into a 5-byte block"
+        },
+        {
+          "id": "C",
+          "text": "strcpy needs a length"
+        },
+        {
+          "id": "D",
+          "text": "free must be called before strcpy"
+        }
+      ],
+      "answer": "B",
+      "code": "char *p = malloc(strlen(\"hello\"));\nstrcpy(p, \"hello\");",
+      "category": "Memory",
+      "difficulty": "entry",
+      "explanation": "strlen(\"hello\") is 5, but the string needs 6 bytes with its terminator. Allocate strlen(s) + 1. ASan reports this as a heap-buffer-overflow."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "What happens after free(p) if the code then runs printf(\"%s\\n\", p)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It prints the old text, guaranteed"
+        },
+        {
+          "id": "B",
+          "text": "It prints an empty string"
+        },
+        {
+          "id": "C",
+          "text": "Undefined behaviour: p is a dangling pointer (use after free)"
+        },
+        {
+          "id": "D",
+          "text": "A compile error"
+        }
+      ],
+      "answer": "C",
+      "category": "Memory",
+      "difficulty": "entry",
+      "explanation": "free returns the memory to the allocator but doesn't change p. Using it is undefined behaviour: it may appear to work, print garbage or crash. GCC 12+ warns with -Wuse-after-free, and ASan reports heap-use-after-free."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Why is this line risky?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "realloc can't grow arrays"
+        },
+        {
+          "id": "B",
+          "text": "If realloc fails it returns NULL and the only pointer to the old block is lost (a leak)"
+        },
+        {
+          "id": "C",
+          "text": "realloc frees the block twice"
+        },
+        {
+          "id": "D",
+          "text": "It should use calloc"
+        }
+      ],
+      "answer": "B",
+      "code": "items = realloc(items, n * sizeof *items);",
+      "category": "Memory",
+      "difficulty": "intermediate",
+      "explanation": "Assign to a temporary first: int *tmp = realloc(items, n * sizeof *tmp); if (!tmp) { handle the error; items is still valid } items = tmp;"
+    },
+    {
+      "id": "q19",
+      "type": "multi-select",
+      "prompt": "Which tools find a heap buffer overflow in a running program? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "AddressSanitizer (-fsanitize=address)"
+        },
+        {
+          "id": "B",
+          "text": "Valgrind's Memcheck"
+        },
+        {
+          "id": "C",
+          "text": "-O2"
+        },
+        {
+          "id": "D",
+          "text": "clang-format"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "category": "Tools",
+      "difficulty": "intermediate",
+      "explanation": "ASan (a compiler option) and Valgrind (runs the unchanged program) both detect out-of-bounds reads and writes on the heap. -O2 only optimises, and clang-format only formats code."
+    },
+    {
+      "id": "q20",
+      "type": "multi-select",
+      "prompt": "Which of these are undefined behaviour in C? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Signed int overflow, such as INT_MAX + 1"
+        },
+        {
+          "id": "B",
+          "text": "Unsigned overflow, such as UINT_MAX + 1u"
+        },
+        {
+          "id": "C",
+          "text": "Reading an uninitialised local int"
+        },
+        {
+          "id": "D",
+          "text": "Dereferencing a NULL pointer"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Undefined behaviour",
+      "difficulty": "advanced",
+      "explanation": "Unsigned arithmetic is defined to wrap around (UINT_MAX + 1u is 0). Signed overflow, reading an uninitialised automatic variable, and dereferencing NULL are all undefined: the compiler may assume they never happen."
+    },
+    {
+      "id": "q21",
+      "type": "true-false",
+      "prompt": "Unsigned integer overflow wraps around modulo 2^N and is well defined, while signed integer overflow is undefined behaviour.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Undefined behaviour",
+      "difficulty": "intermediate",
+      "explanation": "That's why hash functions use unsigned types for their arithmetic, and why -fsanitize=undefined reports signed overflow but not unsigned wraparound (unless you add -fsanitize=unsigned-integer-overflow in Clang)."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the compiler"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n\nstruct rec {\n    char tag;\n    int value;\n    char flag;\n};\n\nint main(void) {\n    printf(\"%zu\\n\", sizeof(struct rec));\n    return 0;\n}",
+      "category": "Structs",
+      "difficulty": "advanced",
+      "explanation": "On common platforms int needs 4-byte alignment, so the compiler adds 3 padding bytes after the first char and 3 after the last: 1 + 3 + 4 + 1 + 3 = 12. Ordering fields from largest to smallest (int, char, char) makes it 8. Strictly, padding is implementation-defined, but 12 is what GCC and Clang give on x86-64 and Arm64."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "16"
+        },
+        {
+          "id": "B",
+          "text": "20"
+        },
+        {
+          "id": "C",
+          "text": "25"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        }
+      ],
+      "answer": "A",
+      "code": "#include <stdio.h>\n\n#define SQUARE(n) ((n) * (n))\n\nint main(void) {\n    int x = 3;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    return 0;\n}",
+      "category": "Preprocessor",
+      "difficulty": "intermediate",
+      "explanation": "SQUARE(x + 1) expands to ((x + 1) * (x + 1)), which is 4 * 4 = 16 for x = 3. The parentheses around each n and around the whole body are what make this work; without them the expansion would be x + 1 * x + 1 = 7. Always parenthesise macro parameters and the whole body, or use a static inline function."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "With #define DOUBLE(n) n + n, what does printf(\"%d\\n\", 3 * DOUBLE(2)); print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <stdio.h>\n\n#define DOUBLE(n) n + n\n\nint main(void) {\n    printf(\"%d\\n\", 3 * DOUBLE(2));\n    return 0;\n}",
+      "category": "Preprocessor",
+      "difficulty": "intermediate",
+      "explanation": "The macro expands to 3 * 2 + 2, which is 8, because the body isn't parenthesised. Write #define DOUBLE(n) ((n) + (n)), or use a static inline function."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0x0f"
+        },
+        {
+          "id": "B",
+          "text": "f"
+        },
+        {
+          "id": "C",
+          "text": "15 0"
+        },
+        {
+          "id": "D",
+          "text": "e"
+        }
+      ],
+      "answer": "D",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned flags = 0x0f;\n    flags &= ~0x01u;\n    printf(\"%x\\n\", flags);\n    return 0;\n}",
+      "category": "Bits",
+      "difficulty": "intermediate",
+      "explanation": "0x0f & ~0x01 clears the lowest bit: 1111 becomes 1110, which %x prints as e."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "Why is printf(user_input); dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's slower than puts"
+        },
+        {
+          "id": "B",
+          "text": "The input becomes the format string: %x can leak stack memory and %n can write to memory"
+        },
+        {
+          "id": "C",
+          "text": "printf can't print user input"
+        },
+        {
+          "id": "D",
+          "text": "It only works with ASCII"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "intermediate",
+      "explanation": "This is a format string vulnerability (CWE-134). Use printf(\"%s\", user_input) or fputs. -Wformat-security warns when the format isn't a literal."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "Which function should never be used, because it can't limit how much it reads?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "fgets"
+        },
+        {
+          "id": "B",
+          "text": "gets"
+        },
+        {
+          "id": "C",
+          "text": "getline"
+        },
+        {
+          "id": "D",
+          "text": "fread"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "entry",
+      "explanation": "gets has no size parameter, so any long input line overflows the buffer. It was removed from the language in C11. Use fgets or POSIX getline."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "Which is the safe way to compute bytes for count items of size bytes each?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "malloc(count * size)"
+        },
+        {
+          "id": "B",
+          "text": "calloc(count, size), or check count > SIZE_MAX / size first"
+        },
+        {
+          "id": "C",
+          "text": "malloc(count + size)"
+        },
+        {
+          "id": "D",
+          "text": "malloc(sizeof count * size)"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "advanced",
+      "explanation": "count * size can wrap around to a small number when count comes from input, so malloc succeeds with a tiny buffer that later overflows. calloc checks the multiplication; C23 also adds ckd_mul in <stdckdint.h>."
+    },
+    {
+      "id": "q29",
+      "type": "true-false",
+      "prompt": "When an argument is passed to a function, C copies its value; arrays are the exception only because an array argument turns into a pointer to its first element.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Everything is passed by value. For an array, the value passed is a pointer, so the function can change the caller's elements but cannot know the array's length."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "A link step fails with: undefined reference to `helper'. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "helper has a syntax error"
+        },
+        {
+          "id": "B",
+          "text": "helper was declared, but no object file or library being linked defines it"
+        },
+        {
+          "id": "C",
+          "text": "helper.h is missing"
+        },
+        {
+          "id": "D",
+          "text": "helper is called with the wrong arguments"
+        }
+      ],
+      "answer": "B",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "The compiler was happy because it saw a declaration. The linker then found no definition: add the .c file that defines helper to the build, fix the spelling, or link the library that provides it (put -l options after your files)."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Type the GCC command that compiles app.c to a program named app, using the C17 standard and the two standard warning sets (-Wall and -Wextra).",
+      "shell": "$",
+      "accept": [
+        "gcc -std=c17 -Wall -Wextra app.c -o app",
+        "gcc -Wall -Wextra -std=c17 app.c -o app",
+        "gcc -std=c17 -Wall -Wextra -o app app.c",
+        "gcc -Wall -Wextra -std=c17 -o app app.c"
+      ],
+      "language": "bash",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "-std=c17 picks the language version, -Wall -Wextra turn on the warnings that catch real bugs, and -o names the output. cc works the same way on macOS and Linux."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "Type the Valgrind command that runs ./app and reports every leak in detail.",
+      "shell": "$",
+      "accept": [
+        "valgrind --leak-check=full ./app"
+      ],
+      "language": "bash",
+      "category": "Tools",
+      "difficulty": "intermediate",
+      "explanation": "--leak-check=full lists each leaked block with the stack of the malloc that created it. Build with -g first so the stack shows file names and line numbers."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "Type the compiler flag (just the flag) that turns on both AddressSanitizer and UndefinedBehaviorSanitizer.",
+      "shell": "$",
+      "accept": [
+        "-fsanitize=address,undefined",
+        "-fsanitize=undefined,address"
+      ],
+      "match": "exact",
+      "language": "bash",
+      "category": "Tools",
+      "difficulty": "intermediate",
+      "explanation": "Pass it when compiling and linking, with -g for line numbers. Add -fno-sanitize-recover=all in tests so the first error fails the run."
+    }
+  ]
+}

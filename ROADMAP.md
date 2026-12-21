@@ -120,14 +120,15 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ✅ `rust-reference/` shelf, 36 pages: glossary, syntax, versions and editions, 18 language pages, the standard library, Cargo, Clippy, the most useful crates, three how-tos and compiler errors (every example compiled on Rust 1.100)
 - ✅ Rust Fundamentals quiz deck (33 questions)
 
-## v1.14: C ⬜
+## v1.14: C ✅ (2026-12-21)
 
-- ⬜ A C track from first program to pointers, memory and real tools
-- ⬜ `c-reference/` shelf: glossary, syntax, the standard library, memory safety and build tools
+- ✅ C from the ground up track: C0 setup, C1 hex viewer, C2 word counter with its own hash table, C3 string library, C4 SSH log analyzer (each project builds warning-free with GCC and Clang, and its tests pass under ASan, UBSan and Valgrind); C5–C9 outlined
+- ✅ `c-reference/` shelf, 27 pages: glossary, syntax, standards and compilers, 11 language pages, the standard library and POSIX, build tools, debugging and sanitizers, secure C, three how-tos (including C and Rust) and warnings and crashes (every example compiled with GCC 14)
+- ✅ C Fundamentals quiz deck (33 questions)
 
 ## v1.15: Academy, next ⬜
 
-- ⬜ Write the 114 outline lessons left, track by track (next up: Rust R5 port checker to R9 ship it, C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
+- ⬜ Write the 119 outline lessons left, track by track (next up: Rust R5 port checker to R9 ship it, C5 tiny shell to C9 ship it, C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
