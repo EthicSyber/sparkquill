@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-21
+
+The Rust tools track is complete: R5 to R9 are written.
+
+### Added
+
+- **R5 `portprobe`**, a TCP port checker for your own machines: `std::net` and connection timeouts, open, closed and filtered ports, a worker pool of threads fed by a channel (with an atomic-index alternative), scoped threads, and why the compiler rejects a data race. It refuses public addresses unless you say `--i-own-this`.
+- **R6 `uptime`**, a website checker: async Rust with tokio, one shared reqwest client, `JoinSet` with a `Semaphore`, a timeout around each whole request, a TOML site list, p50 and p95, JSON output and a Ctrl+C-aware watch mode. Tests run against tiny local HTTP servers.
+- **R7 `tripwire`**, a file integrity monitor: streaming SHA-256 with sha2, a versioned JSON baseline, `BTreeMap` diffs, globset ignore rules, rayon (with a measured speed-up), and where to keep a baseline an attacker can't edit.
+- **R8 notes API** with axum and SQLite: extractors, shared state, `spawn_blocking`, parameterised SQL, an error enum that becomes JSON responses, API-key middleware with a constant-time comparison, graceful shutdown, and tests that call the router with `oneshot`.
+- **R9 Ship it**: R4's `seek` with doc tests, lints in `Cargo.toml`, a release profile, CI on Linux, macOS and Windows with an MSRV job and `cargo audit`, and a tag-triggered release that builds five platforms, writes checksums and publishes to crates.io with trusted publishing.
+- Every project solution passes its tests and `cargo clippy --all-targets -- -D warnings`; quoted output is real (network examples use local servers).
+
+### Changed
+
+- 75 of 189 track lessons are written (was 70).
+- ROADMAP: v1.15 is "Rust, continued" and v1.16 "C, continued"; later milestones move up by two (Academy, next is now v1.17 and Offline and installable v1.22).
+
 ## [1.14.0] - 2026-12-21
 
 C arrives: a reference shelf, a track of real tools, and a quiz deck. Stage 4 of "continue C#, then Python, then Rust and C".
@@ -387,7 +405,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.14.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/EthicSyber/sparkquill/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/EthicSyber/sparkquill/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/EthicSyber/sparkquill/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/EthicSyber/sparkquill/compare/v1.11.0...v1.12.0

@@ -62,7 +62,7 @@ def test_the_real_academy_loads_cleanly():
     assert python.school == "Python" and python.written == 10 and len(python.lessons) == 10
     assert len(academy.shelf("rust-reference").pages) >= 36
     rust = next(t for t in academy.tracks if t.id == "rust-tools")
-    assert rust.school == "Rust" and rust.written >= 5 and len(rust.lessons) == 10
+    assert rust.school == "Rust" and rust.written == 10 and len(rust.lessons) == 10
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
     assert c.school == "C" and c.written >= 5 and len(c.lessons) == 10

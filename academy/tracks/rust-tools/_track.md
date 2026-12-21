@@ -37,7 +37,7 @@ Every module has:
 | R8 | A notes API | axum, SQLite, shared state, integration tests |
 | R9 | Ship it | docs, CI, cross-compiled binaries, publishing to crates.io |
 
-R0–R4 are written; R5–R9 are outlined and coming next.
+All ten modules are written, from setup to a published, released tool.
 
 ## Related
 

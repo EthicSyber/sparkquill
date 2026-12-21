@@ -126,15 +126,23 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ✅ `c-reference/` shelf, 27 pages: glossary, syntax, standards and compilers, 11 language pages, the standard library and POSIX, build tools, debugging and sanitizers, secure C, three how-tos (including C and Rust) and warnings and crashes (every example compiled with GCC 14)
 - ✅ C Fundamentals quiz deck (33 questions)
 
-## v1.15: Academy, next ⬜
+## v1.15: Rust, continued ✅ (2026-12-21)
 
-- ⬜ Write the 119 outline lessons left, track by track (next up: Rust R5 port checker to R9 ship it, C5 tiny shell to C9 ship it, C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
+- ✅ Rust tools R5–R9: portprobe (threads and channels), uptime (tokio and reqwest), tripwire (SHA-256 and rayon), a notes API (axum and SQLite) and ship it (docs, lints, CI, release binaries, trusted publishing); every project tested and Clippy-clean
+
+## v1.16: C, continued ⬜
+
+- ⬜ C from the ground up C5–C9: a tiny shell, a TCP port checker, an image filter, an arena allocator, ship it
+
+## v1.17: Academy, next ⬜
+
+- ⬜ Write the outline lessons left, track by track (next up: C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
 - ⬜ Full-text lesson search (an index built at build time)
 
-## v1.16: Terminal Lab, level two ⬜
+## v1.18: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
@@ -147,7 +155,7 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.17: Hardening and polish ⬜
+## v1.19: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -160,7 +168,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.18: Study modes ⬜
+## v1.20: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -171,7 +179,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.19: Content engine ⬜
+## v1.21: Content engine ⬜
 
 More ways to make questions.
 
@@ -186,7 +194,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.20: Offline and installable ⬜
+## v1.22: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast
