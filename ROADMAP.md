@@ -130,9 +130,9 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 
 - ✅ Rust tools R5–R9: portprobe (threads and channels), uptime (tokio and reqwest), tripwire (SHA-256 and rayon), a notes API (axum and SQLite) and ship it (docs, lints, CI, release binaries, trusted publishing); every project tested and Clippy-clean
 
-## v1.16: C, continued ⬜
+## v1.16: C, continued ✅ (2026-12-21)
 
-- ⬜ C from the ground up C5–C9: a tiny shell, a TCP port checker, an image filter, an arena allocator, ship it
+- ✅ C from the ground up C5–C9: a tiny shell, a TCP port checker, an image filter (fuzzed), an arena allocator (benchmarked), and ship it (one CMake project, hardening, CI on Linux and macOS, fuzzing in CI, release archives); every project tested under ASan, UBSan and Valgrind
 
 ## v1.17: Academy, next ⬜
 
@@ -142,7 +142,17 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ⬜ Notes in Markdown, and notes inside the XP profile export
 - ⬜ Full-text lesson search (an index built at build time)
 
-## v1.18: Terminal Lab, level two ⬜
+## v1.18: Databases and query languages ⬜
+
+Asked for on 2026-12-21: SQL, NoSQL and KQL.
+
+- ⬜ **SQL reference** shelf: SELECT to window functions, joins, indexes and query plans, transactions, schema design, SQLite and PostgreSQL side by side, and SQL injection with parameterised queries in Python, C#, Rust and C
+- ⬜ **SQL track** of projects (a library catalogue, a log store you query, a reporting dashboard's queries, migrations), with a SQL console lab that runs real queries in the browser
+- ⬜ **NoSQL reference** and lessons: document stores (MongoDB), key-value (Redis), wide-column and graph in brief, when to choose which, and NoSQL injection
+- ⬜ **KQL** (Kusto Query Language) reference and a threat-hunting track for Microsoft Sentinel, Defender and Log Analytics: `where`, `summarize`, `join`, time bins, parsing, and hunting queries for sign-in attacks, process trees and persistence
+- ⬜ Quiz decks: SQL, NoSQL and KQL, with typed query answers
+
+## v1.19: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
@@ -155,7 +165,7 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.19: Hardening and polish ⬜
+## v1.20: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -168,7 +178,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.20: Study modes ⬜
+## v1.21: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -179,7 +189,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.21: Content engine ⬜
+## v1.22: Content engine ⬜
 
 More ways to make questions.
 
@@ -194,7 +204,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.22: Offline and installable ⬜
+## v1.23: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

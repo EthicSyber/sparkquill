@@ -41,7 +41,7 @@ C is the language of operating systems, network devices, embedded firmware, and 
 | C8 | An arena allocator | alignment, memory layout, writing an allocator, benchmarking |
 | C9 | Ship it | CMake, CI on Linux and macOS, hardening flags, fuzzing in CI, releases |
 
-C0–C4 are written; C5–C9 are outlined and coming next.
+All ten modules are written, from setup to a tested, hardened, released toolbox.
 
 ## Related
 

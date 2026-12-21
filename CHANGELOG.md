@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-21
+
+The C track is complete: C5 to C9 are written.
+
+### Added
+
+- **C5 `minish`**, a tiny Unix shell: `fork`, `execvp` and `waitpid`, exit statuses, a tested parser for quotes, `$VARIABLES` and `$?`, the `cd`, `exit` and `export` built-ins, redirection with `dup2`, pipelines of any length (and the hang you get from one unclosed pipe end), Ctrl+C with `sigaction`, and why `system()` with user input is command injection.
+- **C6 `portcheck`**, a TCP port checker for your own machines: `getaddrinfo`, open, closed and filtered ports, non-blocking connects with `poll` and `SO_ERROR`, up to 1,024 connections in flight from one thread, sanitised service banners, `SIGPIPE`, and a private-address guard (`--i-own-this` for anything else). The Rust track's R5 builds the same tool with threads, for comparison.
+- **C7 `bmpfilter`**, an image filter: the BMP format byte by byte, little-endian reads, why `fread` into a struct breaks, overflow-proof bounds checks before any allocation, greyscale, brightness, blur, flip and mirror filters, and a libFuzzer harness that runs 10 million inputs a minute (and finds a deliberately removed check almost at once).
+- **C8 an arena allocator**: what `malloc` costs, alignment with `alignof` and `max_align_t`, blocks that never move, ASan poisoning with redzones so overflows inside the arena are still caught, and an honest benchmark (2.9 times faster than `malloc` once reset keeps its blocks; 1.1 times before).
+- **C9 Ship it**: every C tool in one CMake project with CTest, `compile_commands.json`, clang-tidy and clang-format, hardening flags checked with `checksec`, GitHub Actions on Linux (GCC and Clang) and macOS with sanitizer, Valgrind, lint and fuzz jobs, a man page, install rules, and tag-triggered release archives with checksums.
+- Every project builds warning-free with GCC 14 and Clang, and its tests pass under ASan, UBSan and Valgrind; quoted output is real.
+
+### Changed
+
+- 80 of 189 track lessons are written (was 75).
+- ROADMAP: v1.16 "C, continued" is done, and a new v1.18 "Databases and query languages" plans SQL, NoSQL and KQL references, lessons and decks; later milestones move up by one (Offline and installable is now v1.23).
+
+### Fixed
+
+- Bugs the stricter C9 builds found in earlier C lessons: `logwatch` called `qsort` with a null array when a log had no logins (undefined behaviour), and the C6 address check broke at `-O2` because of a strict-aliasing violation (its tests now also run optimised).
+
 ## [1.15.0] - 2026-12-21
 
 The Rust tools track is complete: R5 to R9 are written.
@@ -405,7 +427,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.16.0...HEAD
+[1.16.0]: https://github.com/EthicSyber/sparkquill/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/EthicSyber/sparkquill/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/EthicSyber/sparkquill/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/EthicSyber/sparkquill/compare/v1.12.0...v1.13.0

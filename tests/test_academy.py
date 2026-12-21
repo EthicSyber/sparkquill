@@ -65,7 +65,7 @@ def test_the_real_academy_loads_cleanly():
     assert rust.school == "Rust" and rust.written == 10 and len(rust.lessons) == 10
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
-    assert c.school == "C" and c.written >= 5 and len(c.lessons) == 10
+    assert c.school == "C" and c.written == 10 and len(c.lessons) == 10
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]

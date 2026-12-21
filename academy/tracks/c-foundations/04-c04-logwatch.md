@@ -500,7 +500,8 @@ int main(int argc, char **argv) {
         fclose(f);
     }
 
-    qsort(hs.items, hs.len, sizeof *hs.items, by_failures);
+    if (hs.len > 1)                                    /* qsort(NULL, 0, ...) is undefined */
+        qsort(hs.items, hs.len, sizeof *hs.items, by_failures);
     size_t flagged = 0;
     printf("%zu lines, %zu hosts\n\n", lines, hs.len);
     printf("%-18s %8s %8s %8s  %s\n", "HOST", "FAILED", "INVALID", "OK", "USERS TRIED");
