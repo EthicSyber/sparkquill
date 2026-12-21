@@ -110,9 +110,9 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ✅ C# Guide, Part 3: M15 generics, M16 collections, M17 delegates, lambdas and events, M18 LINQ (projects compile with no warnings and run with the output shown)
 - ✅ ASP.NET Core: A6 error handling and ProblemDetails, A7 logging, health checks and observability, A8 EF Core basics (projects run and curl-tested)
 
-## v1.12: Python, continued ⬜
+## v1.12: Python, continued ✅ (2026-12-21)
 
-- ⬜ Python projects P4–P9: weather CLI, expense tracker, web scraper, tasks API, daily report, ship it
+- ✅ Python projects P4–P9: weather CLI, expense tracker, web scraper, tasks API, daily report, ship it (every solution runs and its tests pass; the P9 packaging setup was built, linted, type-checked and installed from the wheel)
 
 ## v1.13: Rust ⬜
 
@@ -126,7 +126,7 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 
 ## v1.15: Academy, next ⬜
 
-- ⬜ Write the 115 outline lessons left, track by track (next up: C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
+- ⬜ Write the 109 outline lessons left, track by track (next up: C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export

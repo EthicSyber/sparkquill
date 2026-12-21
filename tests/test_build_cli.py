@@ -214,3 +214,13 @@ def test_list_and_built_in_decks_work_outside_the_repo(monkeypatch, tmp_path, ca
     assert run(["info", "python", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["id"] == "python"
     assert run(["info", "no-such-deck"]) == 1
+
+
+def test_style_attribute_inside_a_code_sample_is_allowed(project):
+    def mutate(root):
+        page = root / "web/about.html"
+        sample = '<pre><code>html = \'<td style="padding:2px">\'</code></pre>'
+        page.write_text(page.read_text(encoding="utf-8").replace("</main>", sample + "</main>"), encoding="utf-8")
+    mutate(project)
+    problems, _ = check_project(Project(project))
+    assert problems == []

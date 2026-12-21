@@ -258,7 +258,8 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
                           (r'name="viewport"', "viewport")):
         if not re.search(needed, html):
             problems.append(f"{where}: missing {label}")
-    if re.search(r'\sstyle="', html):
+    markup = re.sub(r"<(pre|code)\b[^>]*>.*?</\1>", "", html, flags=re.S)  # code samples are text, not markup
+    if re.search(r'<[a-zA-Z][^<>]*\sstyle="', markup):
         problems.append(f"{where}: inline style attribute (blocked by CSP)")
     inline = re.findall(r"<(script|style)>(.*?)</\1>", html, re.S)
     for tag, body in inline:
@@ -267,7 +268,6 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
             problems.append(f"{where}: inline <{tag}> is not pinned by a CSP hash (expected {digest})")
     if rel != "404.html":  # 404 is self-contained; it is served at any depth
         base = posixpath.dirname(rel)
-        markup = re.sub(r"<(pre|code)\b[^>]*>.*?</\1>", "", html, flags=re.S)  # code samples are text, not links
         for ref in re.findall(r'(?:href|src)="([^"#?]+)', markup):
             if re.match(r"^(https?:|mailto:)", ref):
                 continue

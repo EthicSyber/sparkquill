@@ -37,7 +37,7 @@ Every module has:
 | P8 | Daily report automation | pandas, scheduling, email, logging |
 | P9 | Ship it | pytest, ruff, type hints, packaging, publishing |
 
-P0–P3 are written; P4–P9 are outlined and coming next.
+All ten projects are written, each with a full solution and tests.
 
 ## Related
 

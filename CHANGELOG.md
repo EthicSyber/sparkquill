@@ -5,6 +5,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-21
+
+More Python: the rest of the Python projects track. Stage 2 of "continue C#, then Python, then Rust and C".
+
+### Added
+
+- **Python projects P4–P9**, written from their outlines:
+  - P4 Weather CLI: `requests` against the free Open-Meteo forecast and geocoding APIs, a file cache with a time limit, settings from environment variables, and a Rich table.
+  - P5 Expense tracker: SQLite with money stored in cents, CSV import that skips duplicates, auto-categories by whole words, monthly reports and export.
+  - P6 Web scraper: a polite scraper (robots.txt, a delay between requests, retries that honour `Retry-After`) with `httpx` and Beautiful Soup, saving to CSV and JSON.
+  - P7 Tasks API: FastAPI with Pydantic models, SQLite, an API key checked in constant time, partial updates with PATCH, and tests with `TestClient`.
+  - P8 Daily report: pandas summaries sent as a plain text and HTML email with a CSV attachment, SMTP settings from the environment, a dry-run mode, a rotating log and a schedule.
+  - P9 Ship it: package the P2 folder organizer with a `src` layout, ruff, strict mypy, pytest with coverage, a GitHub Actions test matrix and a release workflow that publishes to PyPI with trusted publishing.
+- Every solution was run on Python 3.13 and its tests pass; the sample output in each lesson is real.
+
+### Changed
+
+- 60 of 169 track lessons are written (was 54).
+- The Python reference's packaging page uses `actions/checkout@v7` and `astral-sh/setup-uv@v7`.
+
+### Fixed
+
+- `sparkquill check` no longer flags a `style="…"` that appears inside a code sample as an inline style attribute; it now checks real tags only.
+
 ## [1.11.0] - 2026-12-21
 
 More C#: seven Academy lessons written out from outlines. Stage 1 of "continue C#, then Python, then Rust and C".
@@ -318,7 +342,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/EthicSyber/sparkquill/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/EthicSyber/sparkquill/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/EthicSyber/sparkquill/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/EthicSyber/sparkquill/compare/v1.8.0...v1.9.0

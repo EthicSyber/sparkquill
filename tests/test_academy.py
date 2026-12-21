@@ -58,7 +58,7 @@ def test_the_real_academy_loads_cleanly():
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert len(academy.shelf("python-reference").pages) >= 32
     python = next(t for t in academy.tracks if t.id == "python-projects")
-    assert python.school == "Python" and python.written >= 4 and len(python.lessons) == 10
+    assert python.school == "Python" and python.written == 10 and len(python.lessons) == 10
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]
