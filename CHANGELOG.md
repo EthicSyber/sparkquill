@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.2] - 2026-12-21
+
+The KQL track is complete: K5 to K9 are written, so all ten modules of "KQL threat hunting" are now full lessons. 122 of 219 lessons are written.
+
+### Added
+
+- **K5: SSH on Linux** (k5-ssh-on-linux). What `Syslog` holds, pulling fields out of `sshd` messages with `parse`, `parse-where` and `extract` (and why a capturing group of your own breaks `parse kind=regex`), a brute force on `web-01` that ends in a password login, and the `sudo` that read `/etc/shadow` a minute later, as one timeline. Seven hunts.
+- **K6: Hunts into detections** (k6-detections). Six scheduled rules as YAML files in the Microsoft Sentinel format: query frequency and period, one alert per attack, entity mappings, custom details, alert names built from the results, a threshold backed by a distribution query, and suppression. `backtest.py` replays every rule over the two weeks, window by window, and every attack raises exactly the expected alerts.
+- **K7: A hunting library** (k7-library). Stored functions with parameters and defaults: a trusted address list, an SSH parser, one authentication view over Entra ID, Windows and Linux in the style of ASIM, and brute force, spray, process tree and beacon hunts built on them; `deploy.py` that creates or updates every function, and tests that check each one's output.
+- **K8: Baselines and anomalies** (k8-anomalies). `make-series` and `series_decompose_anomalies()` per source and per account, first-seen detections for countries, logon sources and SSH login methods after a learning period, rarity across devices, and new busy destinations: eight hunts with no names or addresses in them that between them find every attack, and the trap of a baseline that learned an attack.
+- **K9: Ship it** (k9-ship-it). An incident report for the whole two weeks where every claim cites one of eight evidence queries, with a check that every citation has a query and every query is cited; the K6 rules and backtest as a detection repository; `build_arm.py`, which turns the rules into one ARM template of `Microsoft.SecurityInsights/alertRules` for deployment with `az deployment group what-if` and `create`; a GitHub Actions workflow that runs the Kusto emulator as a service container, loads the sample data from the v1.18.3 tag and runs every check; and a review checklist for new rules.
+- Every module has practice tasks with tested solutions, the full project with a passing `check.sh` against the Kusto emulator, a quick-reference table and a self-check. All quoted output is real.
+
 ## [1.19.1] - 2026-12-21
 
 The NoSQL track is complete: N5 to N9 are written, so all ten modules of "NoSQL from the ground up" are now full lessons. 117 of 219 lessons are written.
@@ -561,7 +574,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.2...HEAD
+[1.19.2]: https://github.com/EthicSyber/sparkquill/compare/v1.19.1...v1.19.2
 [1.19.1]: https://github.com/EthicSyber/sparkquill/compare/v1.19.0...v1.19.1
 [1.19.0]: https://github.com/EthicSyber/sparkquill/compare/v1.18.4...v1.19.0
 [1.18.4]: https://github.com/EthicSyber/sparkquill/compare/v1.18.3...v1.18.4

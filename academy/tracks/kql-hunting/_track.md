@@ -35,12 +35,12 @@ KQL is the language of Microsoft's security tools: Microsoft Sentinel, Defender 
 | K3 | A server break-in | `SecurityEvent` IDs, logon types, a timeline with `union`, `coalesce`, persistence |
 | K4 | From phishing to beacon | Defender tables, process trees, decoding PowerShell, beacon timing, scoping the blast radius |
 | K5 | SSH on Linux | `Syslog`, `parse`, `parse-where`, regex, `sudo` after a brute force |
-| K6 | Hunts into detections | analytics rules, lookback and frequency, entities, testing on history |
-| K7 | A hunting library | stored functions, parameters, parsers, a shared `let` toolkit |
-| K8 | Baselines and anomalies | `make-series`, `series_decompose_anomalies`, first-seen detections |
-| K9 | Ship it | an incident report, a detection pack in Git, and a review checklist |
+| K6 | Hunts into detections | scheduled rules as files, lookback and frequency, entities, suppression, a backtest on history |
+| K7 | A hunting library | stored functions, parameters, parsers, a deploy script and tests |
+| K8 | Baselines and anomalies | `make-series`, `series_decompose_anomalies`, first-seen and rare, with no names in the query |
+| K9 | Ship it | an incident report with evidence queries, rules deployed as an ARM template, CI against the emulator, a review checklist |
 
-K0 to K4 are written. K5 to K9 are outlined and coming next.
+All ten modules are written.
 
 ## Related
 

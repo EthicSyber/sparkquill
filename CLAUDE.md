@@ -39,7 +39,7 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 | `web/assets/js/core/` | engine, schema, storage, decks, errors. **No DOM**; tested in Node. |
 | `web/assets/js/ui/`, `pages/` | DOM helpers, fault panels, page `boot`; one module per page |
 | `decks/` | published decks, `<id>.json` only (plus README.md) |
-| `datasets/kql/` | the KQL sample data (one CSV per table), `schema.kql` and `load_kql.py`; generated, so change the generator in the dev tools and regenerate rather than editing rows by hand |
+| `datasets/kql/` | the KQL sample data (one CSV per table), `schema.kql` and `load_kql.py`; generated, so change the generator in the dev tools and regenerate rather than editing rows by hand. K9's example CI workflow downloads this data from the `v1.18.3` tag, so a change to the data needs a new tag there and new expected output in every KQL lesson |
 | `labs/`, `schema/lab.schema.json` | terminal labs, `<id>.json` only (plus README.md), and their canonical format |
 | `web/terminal.html`, `pages/terminal.js` | the Terminal Lab page |
 | `academy/` | Academy content: `docs/`, `tracks/<track>/` (`_track.md` + `NN-<slug>.md`), and reference shelves `reference/` (C# and .NET) and `<lang>-reference/` (`_shelf.md` + `NN-<slug>.md`). Authoring guide: `academy/docs/04-adding-content.md` |
