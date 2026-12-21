@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-21
+
+The SQL track is complete: S5 to S9 are written, so all ten modules of "SQL from the ground up" are now full lessons. 112 of 219 lessons are written.
+
+### Added
+
+- **S5: Migrations and a data layer** (libdesk). Numbered migrations with a small runner (`migrate.py`) that applies each one in its own transaction, records it with a SHA-256 checksum and refuses files edited after they ran; a table rebuild for a change `ALTER TABLE` can't make; a Python data layer with parameters, `BEGIN IMMEDIATE` transactions and its own errors; 13 unit tests on a fresh database each; and a scripted desk session.
+- **S6: PostgreSQL for an app** (library-pg). The library moved to PostgreSQL with identity columns and `timestamptz`; an owner role and three login roles with only the rights each needs, down to single columns; timeouts per role; row-level security so a member sees only their own loans; `jsonb` preferences with a `CHECK` and a GIN index; and a connection pool. `prove.sh` logs in as every role and shows each allowed action working and every other one refused.
+- **S7: A million rows** (shop-at-scale). A million orders and two million order lines generated identically in both engines; ten everyday report queries timed before and after; reading `EXPLAIN QUERY PLAN` and `EXPLAIN ANALYZE`; multi-column, expression, partial and covering indexes; sargable conditions, keyset paging, `NOT EXISTS` and set-based updates; a summary table and a materialized view; fast loading with one transaction, `executemany` and `COPY`. The benchmark hashes every answer, so a fix that changes a result fails.
+- **S8: Search a document library** (notesearch). Full-text search over 24 Markdown notes with SQLite FTS5 (external content table, triggers, `bm25()` with column weights, `snippet()`, a trigram index for substrings) and PostgreSQL (a generated `tsvector` column, GIN, `ts_rank()`, `ts_headline()`, `websearch_to_tsquery()`, `pg_trgm` for substrings and typos), with safe handling of whatever the user types and the cases where the two engines give different answers explained.
+- **S9: Ship it** (library-release). Consistent backups of a live database (`.backup`, `pg_dump -Fc`) that check themselves, restores that never overwrite and are tested (the restored PostgreSQL database must match the original dump for dump and pass S6's role checks), a deploy script that backs up, migrates and smoke-tests as the app's own role, a test that a failing migration leaves nothing behind, a GitHub Actions workflow with a PostgreSQL service container on PostgreSQL 15 and 19 and Python 3.12 and 3.14, `pg_stat_statements` and the slow-query log, and a production checklist.
+- Every module has practice tasks with tested solutions, the full project with a passing `check.sh` (on both engines where both apply), a quick-reference table and a self-check. All quoted output is real.
+
 ## [1.18.4] - 2026-12-21
 
 The SQL console: real SQLite in your browser. This finishes "Databases and query languages".
@@ -535,7 +548,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.0...HEAD
+[1.19.0]: https://github.com/EthicSyber/sparkquill/compare/v1.18.4...v1.19.0
 [1.18.4]: https://github.com/EthicSyber/sparkquill/compare/v1.18.3...v1.18.4
 [1.18.3]: https://github.com/EthicSyber/sparkquill/compare/v1.18.2...v1.18.3
 [1.18.2]: https://github.com/EthicSyber/sparkquill/compare/v1.18.1...v1.18.2

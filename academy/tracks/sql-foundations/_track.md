@@ -41,7 +41,7 @@ Almost every application keeps its data in a relational database, and SQL is how
 | S8 | Search a document library | full-text search with SQLite FTS5 and PostgreSQL |
 | S9 | Ship it | CI with a real database, migrations on deploy, backups, monitoring |
 
-S0 to S4 are written. S5 to S9 are outlined and coming next.
+All ten modules are written.
 
 ## Related
 
