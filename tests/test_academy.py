@@ -53,7 +53,8 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
-    assert [s.id for s in academy.shelves][0] == "reference" and academy.shelves[0].title == "C# and .NET reference"
+    assert [s.id for s in academy.shelves][:2] == ["reference", "web-reference"]
+    assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]
@@ -211,10 +212,12 @@ def test_root_links_resolve_or_are_reported():
     assert resolve("/reference") == "../reference/index.html"
     assert resolve("/reference/linq") == "../reference/linq.html"
     assert resolve("/reference/glossary") == "../reference/glossary.html"
+    assert resolve("/web-reference/css-grid") == "../web-reference/css-grid.html"
+    assert resolve("/web-reference") == "../web-reference/index.html"
     assert resolve("/academy#notes") == "../../academy.html#notes"
     assert resolve("/decks/csharp") == "../../play.html?deck=csharp"
     assert resolve("/labs/bash-basics") == "../../terminal.html?lab=bash-basics"
-    for bad in ("/tracks/nope", "/tracks/sentinel/nope", "/notes", "/decks/nope", "/docs/a/b", "/web-reference/x",
+    for bad in ("/tracks/nope", "/tracks/sentinel/nope", "/notes", "/decks/nope", "/docs/a/b", "/web-reference/x", "/python-reference/x",
                 "/reference/nope"):
         assert resolve(bad) is None, bad
     doc = render_markdown("[gone](/tracks/nope/x)", extended=True, skip_title=False, resolve_link=resolve)

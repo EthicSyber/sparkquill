@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-20
+
+A JavaScript, HTML and CSS reference. Stage 3 of the Academy expansion.
+
+### Added
+
+- **JavaScript, HTML and CSS reference** (`academy/web-reference/`, a new shelf with its own card on the Academy home), 31 pages:
+  - Start here: a web glossary of about 90 terms, and one-page cheat sheets for JavaScript, HTML and CSS.
+  - JavaScript: values, types and equality; strings and `Intl` formatting; arrays; objects and classes; functions, scope and closures; modules; promises and async/await; errors and debugging; the DOM; events; fetch, JSON and APIs; storage.
+  - HTML: semantic HTML and page structure; forms; an accessibility checklist.
+  - CSS: selectors, the cascade and specificity; the box model and sizing; flexbox; grid; responsive design and container queries; custom properties and theming; transitions and animations.
+  - How to: center anything; build a form with validation; fetch data and render a list; add a dark mode toggle; debug in DevTools.
+- 40 runnable examples on these pages: press Run (or Edit, then Run) to try them in the sandbox. Every one was run in Chrome with no errors.
+
 ## [1.8.0] - 2026-12-20
 
 More C#: eight Academy lessons written out from outlines. Stage 2 of the Academy expansion.
@@ -266,7 +280,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/EthicSyber/sparkquill/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/EthicSyber/sparkquill/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/EthicSyber/sparkquill/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/EthicSyber/sparkquill/compare/v1.5.1...v1.6.0

@@ -93,9 +93,10 @@ Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
 - ✅ ASP.NET Core: A4 dependency injection and configuration, A5 middleware and the request pipeline (projects run and curl-tested)
 - ✅ New lessons link to the C# and .NET reference pages
 
-## v1.9: Web reference ⬜
+## v1.9: Web reference ✅ (2026-12-20)
 
-- ⬜ `web-reference/` shelf: JavaScript, HTML and CSS terms, syntax and how-to
+- ✅ `web-reference/` shelf, 31 pages: a web glossary, JavaScript, HTML and CSS cheat sheets, 12 JavaScript pages (values and equality, strings, arrays, objects and classes, functions and closures, modules, promises and async, errors and debugging, the DOM, events, fetch and JSON, storage), 3 HTML pages (semantics, forms, an accessibility checklist), 7 CSS pages (selectors and the cascade, box model, flexbox, grid, responsive design, custom properties and theming, animation) and 5 how-tos
+- ✅ 40 runnable examples (Run and Edit right on the page), all checked to run without errors
 
 ## v1.10: Python projects and reference ⬜
 
