@@ -1,0 +1,902 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "nosql",
+  "title": "NoSQL Fundamentals",
+  "description": "Document databases with MongoDB and key-value stores with Redis: documents and types, queries and arrays, updates, the aggregation pipeline, indexes, transactions, caching, rate limits and NoSQL injection. Some questions ask you to type the query or command.",
+  "tags": [
+    "programming",
+    "nosql",
+    "databases",
+    "mongodb",
+    "redis",
+    "security"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "Which kind of database stores JSON-like records that can nest objects and arrays?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Key-value store"
+        },
+        {
+          "id": "B",
+          "text": "Document database"
+        },
+        {
+          "id": "C",
+          "text": "Wide-column store"
+        },
+        {
+          "id": "D",
+          "text": "Graph database"
+        }
+      ],
+      "answer": "B",
+      "category": "NoSQL basics",
+      "difficulty": "entry",
+      "explanation": "A document database (MongoDB, Couchbase, Firestore) stores documents: records with fields, sub-documents and arrays. A key-value store (Redis) keeps an opaque value under each key."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What's the main idea behind designing documents in MongoDB?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Normalise everything so each fact is stored once"
+        },
+        {
+          "id": "B",
+          "text": "Store together what the application reads and writes together"
+        },
+        {
+          "id": "C",
+          "text": "Put every collection's data into one document"
+        },
+        {
+          "id": "D",
+          "text": "Avoid arrays"
+        }
+      ],
+      "answer": "B",
+      "category": "Schema design",
+      "difficulty": "entry",
+      "explanation": "Design from how the data is used: data read and written together goes in one document, so a common read is one lookup and a common write is one atomic operation."
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "A MongoDB collection with no validator refuses documents whose fields differ from the other documents'.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Schema design",
+      "difficulty": "entry",
+      "explanation": "Without schema validation a collection accepts any document. The shape still matters to your code, which is why validators exist."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Every MongoDB document has a field that uniquely identifies it in its collection. What is it called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "id"
+        },
+        {
+          "id": "B",
+          "text": "_id"
+        },
+        {
+          "id": "C",
+          "text": "$id"
+        },
+        {
+          "id": "D",
+          "text": "key"
+        }
+      ],
+      "answer": "B",
+      "category": "Documents",
+      "difficulty": "entry",
+      "explanation": "_id is required and unique. If you don't supply one, an ObjectId is generated."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Why should prices be stored as Decimal128 (or whole cents) rather than ordinary numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Decimal128 uses less space"
+        },
+        {
+          "id": "B",
+          "text": "Ordinary numbers are binary floating point, so values like 0.1 can't be stored exactly and sums drift"
+        },
+        {
+          "id": "C",
+          "text": "Ordinary numbers can't be sorted"
+        },
+        {
+          "id": "D",
+          "text": "Decimal128 is required by mongosh"
+        }
+      ],
+      "answer": "B",
+      "category": "Documents",
+      "difficulty": "entry",
+      "explanation": "0.1 + 0.2 is 0.30000000000000004 as doubles, but exactly 0.3 as Decimal128."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "One document has city: null and another has no city field. Which documents does this match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the one with city: null"
+        },
+        {
+          "id": "B",
+          "text": "Only the one with no city field"
+        },
+        {
+          "id": "C",
+          "text": "Both"
+        },
+        {
+          "id": "D",
+          "text": "Neither"
+        }
+      ],
+      "answer": "C",
+      "code": "db.customers.find({ city: null })",
+      "category": "Querying",
+      "difficulty": "intermediate",
+      "explanation": "A query for null matches both null values and missing fields. Use $exists: false for missing only, or $type: \"null\" for null only."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does this filter match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Products tagged exactly [\"wireless\"] and nothing else"
+        },
+        {
+          "id": "B",
+          "text": "Products whose tags array contains \"wireless\""
+        },
+        {
+          "id": "C",
+          "text": "Products with a field named wireless"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: tags is an array"
+        }
+      ],
+      "answer": "B",
+      "code": "db.products.find({ tags: \"wireless\" })",
+      "category": "Arrays",
+      "difficulty": "entry",
+      "explanation": "A plain condition on an array field matches if any element matches. Brackets, { tags: [\"wireless\"] }, would match only that exact array."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "Orders have items: [{ product_id, qty }]. Which filter finds orders with at least 2 of product 1 in the same item?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "{ \"items.product_id\": 1, \"items.qty\": { $gte: 2 } }"
+        },
+        {
+          "id": "B",
+          "text": "{ items: { $elemMatch: { product_id: 1, qty: { $gte: 2 } } } }"
+        },
+        {
+          "id": "C",
+          "text": "{ items: { product_id: 1, qty: { $gte: 2 } } }"
+        },
+        {
+          "id": "D",
+          "text": "{ $and: [{ \"items.product_id\": 1 }, { \"items.qty\": 2 }] }"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrays",
+      "difficulty": "intermediate",
+      "explanation": "Without $elemMatch, each condition can be met by a different item. Option C compares the whole sub-document, which never matches an operator."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with this projection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It mixes including and excluding fields, which isn't allowed (except for _id)"
+        },
+        {
+          "id": "C",
+          "text": "Projections can't use 0"
+        },
+        {
+          "id": "D",
+          "text": "tags must be quoted"
+        }
+      ],
+      "answer": "B",
+      "code": "db.products.find({}, { name: 1, tags: 0 })",
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "A projection either lists fields to include or fields to exclude. Excluding _id is the one exception allowed in an inclusion projection."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Two requests run this at the same moment on a product with stock 1. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both succeed and stock becomes -1"
+        },
+        {
+          "id": "B",
+          "text": "One succeeds; the other matches nothing, and stock stays at 0"
+        },
+        {
+          "id": "C",
+          "text": "Both fail"
+        },
+        {
+          "id": "D",
+          "text": "MongoDB throws a lock error"
+        }
+      ],
+      "answer": "B",
+      "code": "db.products.updateOne({ _id: 3, stock: { $gte: 1 } }, { $inc: { stock: -1 } })",
+      "category": "Updates",
+      "difficulty": "intermediate",
+      "explanation": "Each single-document update is atomic: the check in the filter and the $inc happen together. The second request no longer matches stock >= 1."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "Which update adds \"sale\" to a tags array only if it isn't already there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$push: { tags: \"sale\" }"
+        },
+        {
+          "id": "B",
+          "text": "$addToSet: { tags: \"sale\" }"
+        },
+        {
+          "id": "C",
+          "text": "$set: { tags: \"sale\" }"
+        },
+        {
+          "id": "D",
+          "text": "$inc: { tags: \"sale\" }"
+        }
+      ],
+      "answer": "B",
+      "category": "Updates",
+      "difficulty": "entry",
+      "explanation": "$push always appends, so running it twice adds two copies. $set would replace the whole array with a string."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What does upsert: true do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Updates every matching document"
+        },
+        {
+          "id": "B",
+          "text": "Inserts a document when nothing matches the filter, otherwise updates"
+        },
+        {
+          "id": "C",
+          "text": "Replaces the whole document"
+        },
+        {
+          "id": "D",
+          "text": "Returns the updated document"
+        }
+      ],
+      "answer": "B",
+      "category": "Updates",
+      "difficulty": "entry",
+      "explanation": "An upsert is \"update or insert\" in one atomic operation. Use a unique index on the filter field to avoid duplicates from simultaneous upserts."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "What does replaceOne do to fields you leave out of the new document?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Keeps them"
+        },
+        {
+          "id": "B",
+          "text": "Removes them"
+        },
+        {
+          "id": "C",
+          "text": "Sets them to null"
+        },
+        {
+          "id": "D",
+          "text": "Raises an error"
+        }
+      ],
+      "answer": "B",
+      "category": "Updates",
+      "difficulty": "entry",
+      "explanation": "replaceOne swaps the whole document, keeping only _id. Use updateOne with $set to change some fields and keep the rest."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "In an aggregation pipeline, what does $unwind: \"$items\" do to an order with three items?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sums the items"
+        },
+        {
+          "id": "B",
+          "text": "Turns it into three documents, one per item"
+        },
+        {
+          "id": "C",
+          "text": "Removes the items field"
+        },
+        {
+          "id": "D",
+          "text": "Sorts the items"
+        }
+      ],
+      "answer": "B",
+      "category": "Aggregation",
+      "difficulty": "entry",
+      "explanation": "Each output document has the order's other fields and one element of items in place of the array. Then $group can work per item."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "In a $group stage, what does orders: { $sum: 1 } compute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The total of a field called 1"
+        },
+        {
+          "id": "B",
+          "text": "The number of documents in each group"
+        },
+        {
+          "id": "C",
+          "text": "Always 1"
+        },
+        {
+          "id": "D",
+          "text": "The first document"
+        }
+      ],
+      "answer": "B",
+      "category": "Aggregation",
+      "difficulty": "entry",
+      "explanation": "$sum of a constant 1 adds one per document: a count. $sum: \"$field\" totals a field."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "Why put $match first in a pipeline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's required syntax"
+        },
+        {
+          "id": "B",
+          "text": "It can use an index, and every later stage has fewer documents to process"
+        },
+        {
+          "id": "C",
+          "text": "$match only works first"
+        },
+        {
+          "id": "D",
+          "text": "It sorts the documents"
+        }
+      ],
+      "answer": "B",
+      "category": "Aggregation",
+      "difficulty": "intermediate",
+      "explanation": "Only the first $match and $sort stages can use indexes. Filtering early is the biggest performance win in most pipelines."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "What does $lookup always produce in the field named by as?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One sub-document"
+        },
+        {
+          "id": "B",
+          "text": "An array of matching documents (possibly empty)"
+        },
+        {
+          "id": "C",
+          "text": "A count"
+        },
+        {
+          "id": "D",
+          "text": "The joined collection's name"
+        }
+      ],
+      "answer": "B",
+      "category": "Aggregation",
+      "difficulty": "entry",
+      "explanation": "Follow with $unwind when you expect exactly one match, or use $size to count matches."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Inside $map: { input: \"$items\", as: \"i\", in: ... }, how do you refer to the current element's qty?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"$qty\""
+        },
+        {
+          "id": "B",
+          "text": "\"$i.qty\""
+        },
+        {
+          "id": "C",
+          "text": "\"$$i.qty\""
+        },
+        {
+          "id": "D",
+          "text": "\"i.qty\""
+        }
+      ],
+      "answer": "C",
+      "category": "Aggregation",
+      "difficulty": "intermediate",
+      "explanation": "One dollar sign is a field of the current document; two dollar signs is a variable, here the element named i."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "A query filters on user (equality), sorts by at, and has a range on size. In which order should a compound index list the fields?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "size, at, user"
+        },
+        {
+          "id": "B",
+          "text": "user, at, size"
+        },
+        {
+          "id": "C",
+          "text": "at, user, size"
+        },
+        {
+          "id": "D",
+          "text": "user, size, at"
+        }
+      ],
+      "answer": "B",
+      "category": "Indexes",
+      "difficulty": "advanced",
+      "explanation": "The ESR rule: Equality fields first, then the Sort field, then Range fields. That lets the index return documents already sorted."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "explain(\"executionStats\") shows stage COLLSCAN and docsExamined: 100000 for 200 results. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The query used an index"
+        },
+        {
+          "id": "B",
+          "text": "The query read every document: an index is missing"
+        },
+        {
+          "id": "C",
+          "text": "The collection has 200 documents"
+        },
+        {
+          "id": "D",
+          "text": "The query was cached"
+        }
+      ],
+      "answer": "B",
+      "category": "Indexes",
+      "difficulty": "intermediate",
+      "explanation": "COLLSCAN reads the whole collection. With a suitable index you'd see IXSCAN and keysExamined close to nReturned."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "What does a TTL index do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Speeds up date range queries only"
+        },
+        {
+          "id": "B",
+          "text": "Deletes each document a set time after the date in its field"
+        },
+        {
+          "id": "C",
+          "text": "Limits query run time"
+        },
+        {
+          "id": "D",
+          "text": "Caches results"
+        }
+      ],
+      "answer": "B",
+      "category": "Indexes",
+      "difficulty": "entry",
+      "explanation": "createIndex({ created: 1 }, { expireAfterSeconds: 3600 }) removes documents about an hour after created. Sessions and tokens use it."
+    },
+    {
+      "id": "q22",
+      "type": "true-false",
+      "prompt": "A single updateOne that changes several fields and an embedded array is atomic, even without a transaction.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Transactions",
+      "difficulty": "intermediate",
+      "explanation": "Every write to one document is atomic. Multi-document transactions are only needed when several documents must change together."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "What do MongoDB multi-document transactions require?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing special"
+        },
+        {
+          "id": "B",
+          "text": "A replica set or sharded cluster"
+        },
+        {
+          "id": "C",
+          "text": "The WiredTiger cache to be disabled"
+        },
+        {
+          "id": "D",
+          "text": "Schema validation"
+        }
+      ],
+      "answer": "B",
+      "category": "Transactions",
+      "difficulty": "intermediate",
+      "explanation": "A standalone server refuses them. A single-node replica set (mongod --replSet rs0, then rs.initiate()) is enough for development."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "A login API does db.users.findOne({ user: body.user, password: body.password }) with the parsed JSON body. What can an attacker send as password to log in without knowing it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"' OR 1=1 --\""
+        },
+        {
+          "id": "B",
+          "text": "{\"$ne\": null}"
+        },
+        {
+          "id": "C",
+          "text": "\"*\""
+        },
+        {
+          "id": "D",
+          "text": "\"null\""
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "intermediate",
+      "explanation": "The value becomes an operator, so the filter means \"any password that isn't null\". Check that values are strings before querying (and store password hashes, never passwords)."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What's the most important step to stop NoSQL operator injection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Escape quotes in input"
+        },
+        {
+          "id": "B",
+          "text": "Check each input value's type (for example, that it's a string) before it goes into a filter"
+        },
+        {
+          "id": "C",
+          "text": "Use findOne instead of find"
+        },
+        {
+          "id": "D",
+          "text": "Turn off indexes"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "entry",
+      "explanation": "Operators arrive as objects. If a field must be a string, refuse anything else; a schema library for request bodies does this for every field."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "A cloud server runs docker run -p 6379:6379 redis. What's the risk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "Redis is reachable from the internet, with no password"
+        },
+        {
+          "id": "C",
+          "text": "Redis runs slower"
+        },
+        {
+          "id": "D",
+          "text": "Data isn't saved"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "entry",
+      "explanation": "Docker publishes on every interface and can bypass the host firewall. Publish to 127.0.0.1, turn on authentication, and firewall the port."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "Which Redis type fits a game leaderboard best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "List"
+        },
+        {
+          "id": "B",
+          "text": "Hash"
+        },
+        {
+          "id": "C",
+          "text": "Sorted set"
+        },
+        {
+          "id": "D",
+          "text": "String"
+        }
+      ],
+      "answer": "C",
+      "category": "Redis",
+      "difficulty": "entry",
+      "explanation": "A sorted set keeps members ordered by score: top N, a player's rank and score ranges are each one fast command."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "What does TTL return for a key that exists but has no expiry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "-1"
+        },
+        {
+          "id": "C",
+          "text": "-2"
+        },
+        {
+          "id": "D",
+          "text": "(nil)"
+        }
+      ],
+      "answer": "B",
+      "category": "Redis",
+      "difficulty": "entry",
+      "explanation": "-1 means no expiry, -2 means the key doesn't exist."
+    },
+    {
+      "id": "q29",
+      "type": "true-false",
+      "prompt": "SET key value without EX keeps the key's existing expiry.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Redis",
+      "difficulty": "intermediate",
+      "explanation": "A plain SET removes any existing TTL. Use KEEPTTL, or set EX again, to keep a key expiring."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "Why use SCAN instead of KEYS * on a production Redis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SCAN returns more keys"
+        },
+        {
+          "id": "B",
+          "text": "KEYS blocks the whole server while it walks every key; SCAN works in small batches"
+        },
+        {
+          "id": "C",
+          "text": "KEYS is deprecated and removed"
+        },
+        {
+          "id": "D",
+          "text": "SCAN sorts the keys"
+        }
+      ],
+      "answer": "B",
+      "category": "Redis",
+      "difficulty": "entry",
+      "explanation": "Redis runs one command at a time. KEYS on millions of keys stops every other client until it finishes."
+    },
+    {
+      "id": "q31",
+      "type": "multiple-choice",
+      "prompt": "In cache-aside, what should the application do when the underlying data changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing; the TTL will handle it"
+        },
+        {
+          "id": "B",
+          "text": "Write the database, then delete the cached key"
+        },
+        {
+          "id": "C",
+          "text": "Write only the cache"
+        },
+        {
+          "id": "D",
+          "text": "Flush the whole cache"
+        }
+      ],
+      "answer": "B",
+      "category": "Caching",
+      "difficulty": "intermediate",
+      "explanation": "Deleting means the next read fetches the new value. A TTL alone would serve stale data until it expires."
+    },
+    {
+      "id": "q32",
+      "type": "command",
+      "prompt": "In mongosh, type the query that finds every product in the \"audio\" category. (Collection products, field category.)",
+      "shell": "shop>",
+      "accept": [
+        "db.products.find({ category: \"audio\" })",
+        "db.products.find({ category: 'audio' })",
+        "db.products.find({ \"category\": \"audio\" })",
+        "db.products.find({ category: { $eq: \"audio\" } })"
+      ],
+      "match": "code",
+      "language": "javascript",
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "The filter is a document: each field must equal its value. Quotes around the field name are optional."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "In mongosh, type the command that adds 1 to the views field of the post with _id 7. (Collection posts.)",
+      "shell": "blog>",
+      "accept": [
+        "db.posts.updateOne({ _id: 7 }, { $inc: { views: 1 } })",
+        "db.posts.updateOne({ \"_id\": 7 }, { \"$inc\": { \"views\": 1 } })",
+        "db.posts.updateOne({ _id: 7 }, { $inc: { views: +1 } })"
+      ],
+      "match": "code",
+      "language": "javascript",
+      "category": "Updates",
+      "difficulty": "entry",
+      "explanation": "$inc changes a number on the server in one atomic step, so simultaneous requests all count."
+    },
+    {
+      "id": "q34",
+      "type": "command",
+      "prompt": "In redis-cli, store \"user:42\" under the key session:abc so that it expires after 1800 seconds, in one command.",
+      "shell": "127.0.0.1:6379>",
+      "accept": [
+        "SET session:abc user:42 EX 1800",
+        "SET session:abc \"user:42\" EX 1800",
+        "SETEX session:abc 1800 user:42",
+        "SETEX session:abc 1800 \"user:42\"",
+        "SET session:abc user:42 PX 1800000"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "text",
+      "category": "Redis",
+      "difficulty": "entry",
+      "explanation": "SET with EX sets the value and its time to live together, so there's no moment when the key exists without an expiry."
+    },
+    {
+      "id": "q35",
+      "type": "command",
+      "prompt": "In redis-cli, show the top 3 players with their scores from the sorted set board, highest first.",
+      "shell": "127.0.0.1:6379>",
+      "accept": [
+        "ZRANGE board 0 2 REV WITHSCORES",
+        "ZREVRANGE board 0 2 WITHSCORES"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "language": "text",
+      "category": "Redis",
+      "difficulty": "intermediate",
+      "explanation": "Ranks count from 0, so 0 2 is the first three. REV lists from the highest score; ZREVRANGE is the older spelling."
+    }
+  ]
+}

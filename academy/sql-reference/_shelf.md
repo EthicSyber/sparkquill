@@ -5,7 +5,7 @@ order: 6
 ---
 Five ways in:
 
-- **Start here**: the [glossary](/sql-reference/glossary), a one-page [syntax cheat sheet](/sql-reference/syntax-cheat-sheet), [dialects and versions](/sql-reference/dialects-and-versions), [thinking in sets](/sql-reference/thinking-in-sets) for programmers, and [the sample database](/sql-reference/sample-database) every example uses.
+- **Start here**: the [glossary](/sql-reference/glossary), a one-page [syntax cheat sheet](/sql-reference/syntax-cheat-sheet), [dialects and versions](/sql-reference/dialects-and-versions), [thinking in sets](/sql-reference/thinking-in-sets), and [the sample database](/sql-reference/sample-database) every example uses.
 - **Querying** goes from [SELECT and WHERE](/sql-reference/select-and-where) through [joins](/sql-reference/joins) and [grouping](/sql-reference/aggregates-and-group-by) to [window functions](/sql-reference/window-functions).
 - **Changing data and schema** covers inserts and updates, [transactions](/sql-reference/transactions), constraints, design, and [indexes and query plans](/sql-reference/indexes-and-query-plans).
 - **Databases and safety** covers [SQL injection](/sql-reference/sql-injection-and-parameters), SQLite and PostgreSQL in practice, migrations and backups.

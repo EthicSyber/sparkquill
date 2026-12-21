@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.18.2] - 2026-12-21
+
+NoSQL arrives: the second part of "Databases and query languages", with MongoDB for document databases and Redis for key-value stores. KQL follows next.
+
+### Added
+
+- **NoSQL reference**, a new 27-page shelf. Start here: a glossary, a cheat sheet for `mongosh` and `redis-cli`, the kinds of NoSQL (document, key-value, wide-column, graph) and when to choose which, versions, licences and tools, and the shop sample database as MongoDB documents. MongoDB: documents and BSON types, `find` and the query operators, projection, sorting and keyset paging, insert, update, delete and upserts, arrays and embedded documents, the aggregation pipeline, `$lookup` and `$unwind`, indexes and `explain`, schema design (embed or reference), schema validation, and transactions and write concern. Redis: the basics, every core data type, caching patterns, counters and rate limits, and streams and pub/sub. Safety: NoSQL injection (operator and regex injection, with a vulnerable and a fixed Python program) and securing MongoDB and Redis. How to: query MongoDB from Python, import and export, and cache with Redis from Python. And an errors page with the real messages.
+- Every example on the shelf was run on **MongoDB 8 and Redis 8**, and the output under it is the real output. The shop database holds the same customers, products and orders as the SQL shelf, so the totals match.
+- **NoSQL from the ground up**, a new track in a new NoSQL school: N0 setup (MongoDB and Redis in Docker, `mongosh` and `redis-cli` made comfortable), N1 a recipe box (documents, queries, updates, arrays and indexes), N2 the shop's sales report (aggregation pipelines for monthly revenue, top customers and product shares, matching the SQL track's answers), N3 a game's leaderboard and sessions (sorted sets, hashes with expiry, a rate limiter and an atomic match result in Redis), and N4 hunting in an SSH log (a generated log with documentation-only addresses and five detections written as aggregation pipelines). N5 to N9 are outlined. Every project ships its scripts and a `check.sh` that rebuilds the data and checks the answers.
+- **NoSQL Fundamentals** deck: 35 questions, including four where you type the command.
+
+### Changed
+
+- 102 of 209 track lessons are written (was 97 of 199).
+- The SQL shelf's introduction no longer describes "thinking in sets" as a page for programmers.
+
 ## [1.18.1] - 2026-12-21
 
 Every lesson and reference page now stands on its own: nothing assumes you already know Python, C# or another language.
@@ -482,7 +498,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.2...HEAD
+[1.18.2]: https://github.com/EthicSyber/sparkquill/compare/v1.18.1...v1.18.2
 [1.18.1]: https://github.com/EthicSyber/sparkquill/compare/v1.18.0...v1.18.1
 [1.18.0]: https://github.com/EthicSyber/sparkquill/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/EthicSyber/sparkquill/compare/v1.16.0...v1.17.0
