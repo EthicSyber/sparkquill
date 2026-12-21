@@ -54,3 +54,11 @@ test('badges and the local day', () => {
   assert.throws(() => badgeInfo('nope'), InvalidArgumentError);
   assert.equal(localDay(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
 });
+
+test('a bad day counts as today (kept out of the shared fixture, which must not depend on the date)', () => {
+  for (const bad of ['not-a-day', '2026-02-30', '', null]) {
+    const [p] = recordQuiz(newProfile(), 5, 5, bad);
+    assert.equal(p.streak.last, localDay());
+    assert.equal(p.streak.days, 1);
+  }
+});

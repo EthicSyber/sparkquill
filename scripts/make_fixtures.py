@@ -342,7 +342,6 @@ GAMIFY_EVENTS = [
     ("lab", "mac", _res(5, 5), 90, "2026-12-27"),
     ("lab", "win", _res(4, 4), 29, "2026-12-28"),
     ("quiz", 0, 0, "2026-12-29"),
-    ("quiz", 5, 5, "not-a-day"),
     ("lesson", "sentinel/s00-the-business-case", "2026-12-30"),
     ("lesson", "sentinel/s00-the-business-case", "2026-12-30"),
     *[("lesson", f"javascript/j{n:02d}-lesson", "2026-12-31") for n in range(9)],

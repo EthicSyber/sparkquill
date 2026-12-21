@@ -116,3 +116,13 @@ def test_clearing_a_code_lab_in_the_terminal_earns_xp(monkeypatch, capsys):
     answers = iter(["", "exit"])
     assert run(["lab", "python-repl-basics", "--no-xp"]) == 0
     assert load_profile() == profile
+
+
+def test_a_bad_day_counts_as_today():
+    # Kept out of fixtures/gamify.json on purpose: the fixture must not depend on the date it runs.
+    from datetime import date
+
+    from sparkquill.gamify import record_quiz
+    for bad in ("not-a-day", "2026-02-30", "", None):
+        profile, _ = record_quiz(new_profile(), 5, 5, bad)
+        assert profile["streak"]["last"] == date.today().isoformat() and profile["streak"]["days"] == 1

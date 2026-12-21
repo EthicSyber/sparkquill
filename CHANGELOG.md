@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-20
+
+More C#: eight Academy lessons written out from outlines. Stage 2 of the Academy expansion.
+
+### Added
+
+- **C# Guide, Part 2 (object-oriented C#)**: M9 Classes and objects, M10 Properties and encapsulation, M11 Structs, records and enums, M12 Null safety, M13 Inheritance and polymorphism, and M14 Interfaces. Each lesson has explanations, hints, practice exercises with hidden solutions, a project (Grade book 2.0, Bank account, Inventory system, Contacts lookup, Shape studio, Notification center) with step-by-step hints and a full solution, a quick-reference table and self-check questions.
+- **ASP.NET Core**: A4 Dependency injection and configuration (refactoring the Books API behind `IBookRepository` with validated options) and A5 Middleware and the request pipeline (a request inspector with correlation IDs, timing and ProblemDetails errors).
+- Every project solution compiles with no warnings, and the two API projects were run and tested with curl.
+
+### Changed
+
+- 43 of 159 track lessons are written (was 35).
+
+### Fixed
+
+- The shared XP test fixture (`tests/fixtures/gamify.json`) included a quiz with an invalid date, which counts as "today", so `make_fixtures.py --check` and the Python and JavaScript XP tests failed on any day other than the one the fixture was made. That case now has its own date-independent tests.
+
 ## [1.7.0] - 2026-12-20
 
 The C# and .NET reference, much bigger: terms, syntax and how-to. Stage 1 of the Academy expansion (C# lessons, a web reference and a Python track follow).
@@ -248,7 +266,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/EthicSyber/sparkquill/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/EthicSyber/sparkquill/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/EthicSyber/sparkquill/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/EthicSyber/sparkquill/compare/v1.5.0...v1.5.1

@@ -87,10 +87,11 @@ Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
 - ✅ .NET platform pages: NuGet and project files, dependency injection, configuration and options, logging, HttpClient, EF Core, unit testing, minimal APIs, background services
 - ✅ How-to pages: console input, CSV, calling a REST API, a console menu app, a command-line tool, publishing, debugging
 
-## v1.8: C# lessons ⬜
+## v1.8: C# lessons ✅ (2026-12-20)
 
-- ⬜ Write C# Guide and ASP.NET Core outline lessons (the user's top priority: learning C#)
-- ⬜ Link the new lessons to the reference pages and the C# deck
+- ✅ C# Guide Part 2 core, written in full: M9 classes and objects, M10 properties and encapsulation, M11 structs, records and enums, M12 null safety, M13 inheritance and polymorphism, M14 interfaces. Each has practice with solutions, a project with hints and a compiled solution, a quick reference and self-check questions
+- ✅ ASP.NET Core: A4 dependency injection and configuration, A5 middleware and the request pipeline (projects run and curl-tested)
+- ✅ New lessons link to the C# and .NET reference pages
 
 ## v1.9: Web reference ⬜
 
@@ -103,7 +104,7 @@ Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
 
 ## v1.11: Academy, next ⬜
 
-- ⬜ Write the 124 outline lessons, track by track (next up: H4 tables, H5 forms, J4 operators, A4 DI and configuration, C# Guide M9, Pocket Quest L6 part 2)
+- ⬜ Write the 116 outline lessons left, track by track (next up: C# Guide M15 generics to M18 LINQ, A6 error handling to A8 EF Core, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
