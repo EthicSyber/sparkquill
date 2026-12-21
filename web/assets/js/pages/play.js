@@ -14,9 +14,9 @@ const KEYS = '12345678';
 
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS', bash: 'Bash', powershell: 'PowerShell', python: 'Python', csharp: 'C#',
-  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', text: 'Text',
+  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', kql: 'KQL', text: 'Text',
 };
-const DEFAULT_SHELL = { 'cisco-ios': 'Router#', bash: '$', powershell: 'PS>', python: '>>>', csharp: '>', javascript: '>', sql: 'SQL>' };
+const DEFAULT_SHELL = { 'cisco-ios': 'Router#', bash: '$', powershell: 'PS>', python: '>>>', csharp: '>', javascript: '>', sql: 'SQL>', kql: 'KQL>' };
 
 /** How the right answer reads for a typed question (regex patterns are labelled as such). */
 function acceptedText(question) {

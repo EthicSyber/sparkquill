@@ -39,7 +39,7 @@ import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, regexProblem } from 
 
 export const DECK_SCHEMA = 'sparkquill.deck/1';
 export const QUESTION_TYPES = Object.freeze(['multiple-choice', 'true-false', 'multi-select', 'command']);
-export const LANGUAGES = Object.freeze(['cisco-ios', 'bash', 'powershell', 'python', 'csharp', 'javascript', 'html', 'css', 'sql', 'text']);
+export const LANGUAGES = Object.freeze(['cisco-ios', 'bash', 'powershell', 'python', 'csharp', 'javascript', 'html', 'css', 'sql', 'kql', 'text']);
 export const DIFFICULTIES = Object.freeze(['entry', 'intermediate', 'advanced', 'expert']);
 
 export const LIMITS = Object.freeze({

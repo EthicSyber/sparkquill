@@ -1,0 +1,50 @@
+---
+title: "KQL threat hunting"
+summary: Learn the Kusto Query Language by investigating real-looking attacks in Microsoft Sentinel and Defender style data - a password spray, a stolen account, a server break-in and a phishing email that became a beacon - then turn your hunts into detections, with every query's output checked.
+project: 10 investigations → hunting queries, timelines and detection rules you can re-run and test
+school: KQL
+order: 70
+decks: [kql]
+---
+## How this track works
+
+This track teaches KQL **investigation by investigation**. Each module starts with something suspicious in two weeks of logs from a small company, and you follow it with queries until you know what happened. When a module uses a new part of the language, it links to the [KQL reference](/kql-reference/glossary) so you can read the details there and come back.
+
+Every module has:
+
+- **What you'll investigate** and **what you'll learn**
+- the investigation, step by step, with the real output of every query
+- practice tasks with hidden solutions
+- the project: a folder of hunting queries, the output they should give, and a `check.sh` that runs them all and compares
+- a quick-reference table and a self-check
+
+> [!TIP]
+> Read [how a KQL query reads](/kql-reference/how-a-query-reads) first; it's short. It explains the pipe and the habit of building a query one line at a time, which the whole track relies on.
+
+## Why learn KQL
+
+KQL is the language of Microsoft's security tools: Microsoft Sentinel, Defender XDR advanced hunting, Azure Monitor and Azure Data Explorer all speak it. Security operations jobs that use Microsoft tools ask for it, the SC-200 certification tests it, and it's one of the fastest ways to answer "what happened?" across millions of log lines. It's also a pleasant language: read-only, so you can't break anything, and built around the pipe, so a query reads like the steps of an investigation.
+
+## The path
+
+| Module | Investigation | You'll learn |
+|---|---|---|
+| K0 | Set up your hunting lab | the free cluster or the emulator, loading data, `take`, `count`, `where`, `summarize`, `kqlcheck` |
+| K1 | Password spray and brute force | `SigninLogs`, error codes, `dcount`, `make_set`, time windows, thresholds |
+| K2 | The stolen account | `join`, `prev()`, impossible travel, `toscalar`, following an account after compromise |
+| K3 | A server break-in | `SecurityEvent` IDs, logon types, a timeline with `union`, `coalesce`, persistence |
+| K4 | From phishing to beacon | Defender tables, process trees, decoding PowerShell, beacon timing, scoping the blast radius |
+| K5 | SSH on Linux | `Syslog`, `parse`, `parse-where`, regex, `sudo` after a brute force |
+| K6 | Hunts into detections | analytics rules, lookback and frequency, entities, testing on history |
+| K7 | A hunting library | stored functions, parameters, parsers, a shared `let` toolkit |
+| K8 | Baselines and anomalies | `make-series`, `series_decompose_anomalies`, first-seen detections |
+| K9 | Ship it | an incident report, a detection pack in Git, and a review checklist |
+
+K0 to K4 are written. K5 to K9 are outlined and coming next.
+
+## Related
+
+- [KQL reference](/kql-reference/glossary): every operator and hunting pattern, with real output
+- [The sample data](/kql-reference/sample-data) and [where KQL runs](/kql-reference/where-kql-runs)
+- [SQL from the ground up](/tracks/sql-foundations) and [NoSQL from the ground up](/tracks/nosql-foundations): the same kind of SSH hunt in SQL and MongoDB
+- The **KQL** quiz deck, linked on each module

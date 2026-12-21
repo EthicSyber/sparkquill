@@ -23,7 +23,7 @@ DECK_SCHEMA = "sparkquill.deck/1"
 CATALOG_SCHEMA = "sparkquill.catalog/1"
 QUESTION_TYPES = ("multiple-choice", "true-false", "multi-select", "command")
 CHOICE_TYPES = ("multiple-choice", "true-false", "multi-select")
-LANGUAGES = ("cisco-ios", "bash", "powershell", "python", "csharp", "javascript", "html", "css", "sql", "text")
+LANGUAGES = ("cisco-ios", "bash", "powershell", "python", "csharp", "javascript", "html", "css", "sql", "kql", "text")
 DIFFICULTIES = ("entry", "intermediate", "advanced", "expert")
 
 LIMITS = MappingProxyType({

@@ -24,7 +24,7 @@ const MATCH_LABEL = {
 };
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS', bash: 'Bash', powershell: 'PowerShell', python: 'Python', csharp: 'C#',
-  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', text: 'Plain text',
+  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', kql: 'KQL', text: 'Plain text',
 };
 const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '' };
 

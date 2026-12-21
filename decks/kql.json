@@ -1,0 +1,922 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "kql",
+  "title": "KQL Fundamentals",
+  "description": "The Kusto Query Language for security work in Microsoft Sentinel and Defender: the pipe, filtering with has and contains, summarize, time, joins, row order, JSON, hunting patterns for sign-ins, processes and beacons, fast queries and detection rules. Some questions ask you to type the query.",
+  "tags": [
+    "programming",
+    "kql",
+    "databases",
+    "security",
+    "sentinel",
+    "threat-hunting"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "In a KQL query, what does the | (pipe) do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Joins two tables"
+        },
+        {
+          "id": "B",
+          "text": "Passes the table produced by one step to the next step"
+        },
+        {
+          "id": "C",
+          "text": "Starts a comment"
+        },
+        {
+          "id": "D",
+          "text": "Separates two queries"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "A query starts from a table and each | hands the result of one operator to the next, so a query reads top to bottom like a list of steps."
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "KQL queries can change the data they read, so you should test them on a copy first.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Queries are read-only. Only control commands, which start with a dot (such as .create table), change anything, and Sentinel and Defender don't allow those at all."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What happens when you run `signinlogs | count` in a database whose table is named SigninLogs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It counts the rows of SigninLogs"
+        },
+        {
+          "id": "B",
+          "text": "An error: no table of that name, because names are case-sensitive"
+        },
+        {
+          "id": "C",
+          "text": "It returns 0"
+        },
+        {
+          "id": "D",
+          "text": "It creates an empty table called signinlogs"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Table names, column names, operators and functions are all case-sensitive in KQL. The engine says it failed to resolve the table."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does `take 10` return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 10 newest rows"
+        },
+        {
+          "id": "B",
+          "text": "The 10 oldest rows"
+        },
+        {
+          "id": "C",
+          "text": "Any 10 rows, in no particular order"
+        },
+        {
+          "id": "D",
+          "text": "The first 10 rows by the table's primary key"
+        }
+      ],
+      "answer": "C",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "take (or limit) returns rows as soon as it finds them, with no ordering. Use top 10 by TimeGenerated or sort before take when order matters."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "What is the default direction of `sort by Failures`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ascending"
+        },
+        {
+          "id": "B",
+          "text": "Descending"
+        },
+        {
+          "id": "C",
+          "text": "The order the rows were ingested"
+        },
+        {
+          "id": "D",
+          "text": "It's an error without asc or desc"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "KQL sorts descending by default, unlike most languages. Write asc when you want smallest first."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "You want rows whose CommandLine contains the whole word whoami, as fast as possible. Which operator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "contains"
+        },
+        {
+          "id": "B",
+          "text": "has"
+        },
+        {
+          "id": "C",
+          "text": "matches regex"
+        },
+        {
+          "id": "D",
+          "text": "startswith"
+        }
+      ],
+      "answer": "B",
+      "category": "Filtering",
+      "difficulty": "intermediate",
+      "explanation": "has looks for a whole term and can use the term index. contains looks for any substring and must read every value."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does this return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "true, true"
+        },
+        {
+          "id": "B",
+          "text": "false, true"
+        },
+        {
+          "id": "C",
+          "text": "true, false"
+        },
+        {
+          "id": "D",
+          "text": "false, false"
+        }
+      ],
+      "answer": "B",
+      "code": "print A = \"https://example.com\" has \"http\", B = \"https://example.com\" contains \"http\"",
+      "category": "Filtering",
+      "difficulty": "intermediate",
+      "explanation": "Terms are whole runs of letters and digits. In https://example.com the term is https, so has \"http\" is false, while contains finds the substring."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "Which comparison is case-insensitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "=="
+        },
+        {
+          "id": "B",
+          "text": "=~"
+        },
+        {
+          "id": "C",
+          "text": "has_cs"
+        },
+        {
+          "id": "D",
+          "text": "in"
+        }
+      ],
+      "answer": "B",
+      "category": "Filtering",
+      "difficulty": "entry",
+      "explanation": "=~ compares whole values ignoring case. == and in are case-sensitive; in~ is the case-insensitive in."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "LogonType is an int column and some rows have no value (null). Which rows does `where LogonType != 10` keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only rows with a value other than 10"
+        },
+        {
+          "id": "B",
+          "text": "Rows with a value other than 10, and the null rows"
+        },
+        {
+          "id": "C",
+          "text": "Only the null rows"
+        },
+        {
+          "id": "D",
+          "text": "None: comparing with null is an error"
+        }
+      ],
+      "answer": "B",
+      "category": "Filtering",
+      "difficulty": "advanced",
+      "explanation": "In KQL, null != 10 is true, so the null rows stay. Write where isnotnull(LogonType) and LogonType != 10 if you don't want them."
+    },
+    {
+      "id": "q10",
+      "type": "true-false",
+      "prompt": "A string column in KQL can be null.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Filtering",
+      "difficulty": "intermediate",
+      "explanation": "Strings are never null in KQL; a missing value is the empty string. Test strings with isempty() and numbers or datetimes with isnull()."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "After `summarize Failures = count() by IpAddress`, which columns does the table have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every column of the original table plus Failures"
+        },
+        {
+          "id": "B",
+          "text": "IpAddress and Failures"
+        },
+        {
+          "id": "C",
+          "text": "Only Failures"
+        },
+        {
+          "id": "D",
+          "text": "IpAddress, Failures and TimeGenerated"
+        }
+      ],
+      "answer": "B",
+      "category": "Summarize",
+      "difficulty": "entry",
+      "explanation": "summarize returns one row per group with only the group-by columns and the aggregations. Filter on other columns before you summarize."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "One address has 24 failed sign-ins across 24 different accounts in half an hour. What does that pattern most likely show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A brute force against one account"
+        },
+        {
+          "id": "B",
+          "text": "A password spray"
+        },
+        {
+          "id": "C",
+          "text": "A user who forgot their password"
+        },
+        {
+          "id": "D",
+          "text": "A misconfigured service account"
+        }
+      ],
+      "answer": "B",
+      "category": "Hunting",
+      "difficulty": "entry",
+      "explanation": "One try per account, many accounts, from one source is a spray: a common password tried slowly to stay under lockout limits. A brute force is many tries against one account."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "Which aggregation returns, for each group, the whole row with the latest time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "max(TimeGenerated)"
+        },
+        {
+          "id": "B",
+          "text": "arg_max(TimeGenerated, *)"
+        },
+        {
+          "id": "C",
+          "text": "take_any(*)"
+        },
+        {
+          "id": "D",
+          "text": "make_list(TimeGenerated)"
+        }
+      ],
+      "answer": "B",
+      "category": "Summarize",
+      "difficulty": "intermediate",
+      "explanation": "arg_max(TimeGenerated, *) keeps the row where TimeGenerated is largest, with all its columns. max() only returns the time."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What does `make_set(TargetUserName, 10)` return per group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 10 most common names"
+        },
+        {
+          "id": "B",
+          "text": "An array of up to 10 different names"
+        },
+        {
+          "id": "C",
+          "text": "The number of different names, up to 10"
+        },
+        {
+          "id": "D",
+          "text": "A string of 10 names joined by commas"
+        }
+      ],
+      "answer": "B",
+      "category": "Summarize",
+      "difficulty": "intermediate",
+      "explanation": "make_set builds an array of distinct values; the second argument caps its size. make_list keeps repeats."
+    },
+    {
+      "id": "q15",
+      "type": "true-false",
+      "prompt": "dcount() always returns the exact number of distinct values.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Summarize",
+      "difficulty": "advanced",
+      "explanation": "dcount() is a fast estimate (HyperLogLog), typically within about 1%. count_distinct() is exact but slower."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does `bin(TimeGenerated, 1h)` do to 2026-12-09 03:47:12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rounds it to 04:00"
+        },
+        {
+          "id": "B",
+          "text": "Rounds it down to 03:00"
+        },
+        {
+          "id": "C",
+          "text": "Returns the number of hours since midnight"
+        },
+        {
+          "id": "D",
+          "text": "Returns 1h"
+        }
+      ],
+      "answer": "B",
+      "category": "Time",
+      "difficulty": "entry",
+      "explanation": "bin() rounds down to the start of the bucket, so grouping by it counts events per hour."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "Why might `summarize count() by bin(TimeGenerated, 1h)` give fewer rows than there are hours in the range?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "bin() skips the first hour"
+        },
+        {
+          "id": "B",
+          "text": "Hours with no rows at all produce no group"
+        },
+        {
+          "id": "C",
+          "text": "summarize limits results to 24 rows"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't: every hour is always included"
+        }
+      ],
+      "answer": "B",
+      "category": "Time",
+      "difficulty": "intermediate",
+      "explanation": "summarize only returns groups that exist. Use make-series ... default = 0 to get every step, zeros included."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "In what time zone does Kusto store and compare datetime values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cluster's local time zone"
+        },
+        {
+          "id": "B",
+          "text": "The time zone of the user running the query"
+        },
+        {
+          "id": "C",
+          "text": "UTC"
+        },
+        {
+          "id": "D",
+          "text": "It depends on each table"
+        }
+      ],
+      "answer": "C",
+      "category": "Time",
+      "difficulty": "entry",
+      "explanation": "Datetimes are always UTC. Convert for display at the end with datetime_utc_to_local()."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "A query has `let threshold = 50` on its first line, with nothing after it, followed by the query. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works"
+        },
+        {
+          "id": "B",
+          "text": "A syntax error: a let statement must end with a semicolon"
+        },
+        {
+          "id": "C",
+          "text": "threshold is ignored"
+        },
+        {
+          "id": "D",
+          "text": "It runs but returns no rows"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Every let statement ends with ;. The engine reports Expected: ; at the end of the line."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "What does the default join kind (innerunique) do that an inner join doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Keeps every unmatched left row"
+        },
+        {
+          "id": "B",
+          "text": "Removes duplicate keys from the left side before joining"
+        },
+        {
+          "id": "C",
+          "text": "Removes duplicate keys from the right side before joining"
+        },
+        {
+          "id": "D",
+          "text": "Sorts the result by the key"
+        }
+      ],
+      "answer": "B",
+      "category": "Joins",
+      "difficulty": "advanced",
+      "explanation": "innerunique keeps only one left row per key, which can silently drop rows. Write kind=inner when you mean inner."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "Which join kind returns the rows of the left table that have NO match in the right table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "leftouter"
+        },
+        {
+          "id": "B",
+          "text": "leftsemi"
+        },
+        {
+          "id": "C",
+          "text": "leftanti"
+        },
+        {
+          "id": "D",
+          "text": "rightanti"
+        }
+      ],
+      "answer": "C",
+      "category": "Joins",
+      "difficulty": "intermediate",
+      "explanation": "leftanti is the 'never seen before' join: for example, this week's user and country pairs that aren't in last month's list."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "You want to add a Label column from a 20-row list of known IP addresses to a huge sign-in table, keeping every sign-in. What's the best fit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "join kind=inner"
+        },
+        {
+          "id": "B",
+          "text": "lookup"
+        },
+        {
+          "id": "C",
+          "text": "union"
+        },
+        {
+          "id": "D",
+          "text": "search"
+        }
+      ],
+      "answer": "B",
+      "category": "Joins",
+      "difficulty": "intermediate",
+      "explanation": "lookup enriches a big table from a small one, keeps every left row by default, and is optimised for a small right side."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "Why must you sort (or serialize) before calling prev()?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "prev() only works on numbers"
+        },
+        {
+          "id": "B",
+          "text": "prev() needs rows in a defined order to know which one came before"
+        },
+        {
+          "id": "C",
+          "text": "prev() is slow on unsorted data"
+        },
+        {
+          "id": "D",
+          "text": "It's only needed in Sentinel"
+        }
+      ],
+      "answer": "B",
+      "category": "Row order",
+      "difficulty": "intermediate",
+      "explanation": "prev(), next(), row_number() and row_cumsum() need a serialized row set; sort produces one. Otherwise the engine reports that the row set must be serialized."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "Grouping by `DeviceDetail.operatingSystem` gives an error. What's the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use project instead of summarize"
+        },
+        {
+          "id": "B",
+          "text": "Wrap it: by OS = tostring(DeviceDetail.operatingSystem)"
+        },
+        {
+          "id": "C",
+          "text": "Use make_set instead"
+        },
+        {
+          "id": "D",
+          "text": "Add parse_json() around DeviceDetail"
+        }
+      ],
+      "answer": "B",
+      "category": "JSON",
+      "difficulty": "intermediate",
+      "explanation": "Values read from a dynamic column are still dynamic, and grouping by dynamic isn't allowed. Convert with tostring(), toint() and friends."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What does `mv-expand` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Merges several rows into an array"
+        },
+        {
+          "id": "B",
+          "text": "Makes one row per element of an array"
+        },
+        {
+          "id": "C",
+          "text": "Expands abbreviations in a string"
+        },
+        {
+          "id": "D",
+          "text": "Joins two tables on an array"
+        }
+      ],
+      "answer": "B",
+      "category": "JSON",
+      "difficulty": "intermediate",
+      "explanation": "mv-expand copies the row once for each element of an array (or property of an object), so you can group or join on the elements."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "Word (WINWORD.EXE) starts powershell.exe with -nop -w hidden -enc and a long Base64 string. What is this most likely to be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A normal Office update"
+        },
+        {
+          "id": "B",
+          "text": "A malicious document running a hidden PowerShell command"
+        },
+        {
+          "id": "C",
+          "text": "Word's spell checker"
+        },
+        {
+          "id": "D",
+          "text": "A Teams add-in"
+        }
+      ],
+      "answer": "B",
+      "category": "Hunting",
+      "difficulty": "entry",
+      "explanation": "Office has no normal reason to start a shell. Hidden, encoded PowerShell from Word is a classic sign of a malicious macro document."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "A process connects to the same address 500 times, with gaps averaging 300 seconds and a standard deviation of 17 seconds. What does that suggest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A person browsing"
+        },
+        {
+          "id": "B",
+          "text": "A beacon calling home on a timer"
+        },
+        {
+          "id": "C",
+          "text": "A file download"
+        },
+        {
+          "id": "D",
+          "text": "A DNS failure"
+        }
+      ],
+      "answer": "B",
+      "category": "Hunting",
+      "difficulty": "intermediate",
+      "explanation": "Very regular gaps (a coefficient of variation around 0.06) mean a timer: malware checking in with its operator. Browsing gives irregular gaps."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "In the Windows Security log, what does event 4625 record?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A successful logon"
+        },
+        {
+          "id": "B",
+          "text": "A failed logon"
+        },
+        {
+          "id": "C",
+          "text": "A new process"
+        },
+        {
+          "id": "D",
+          "text": "The audit log being cleared"
+        }
+      ],
+      "answer": "B",
+      "category": "Hunting",
+      "difficulty": "entry",
+      "explanation": "4624 is a successful logon, 4625 a failed one, 4688 a new process and 1102 a cleared audit log."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "A successful logon (4624) has LogonType 10 and an IpAddress on the internet. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone logged on at the keyboard"
+        },
+        {
+          "id": "B",
+          "text": "A service started"
+        },
+        {
+          "id": "C",
+          "text": "Remote desktop is reachable from the internet"
+        },
+        {
+          "id": "D",
+          "text": "A network share was opened"
+        }
+      ],
+      "answer": "C",
+      "category": "Hunting",
+      "difficulty": "intermediate",
+      "explanation": "Logon type 10 is remote desktop (RemoteInteractive). From an internet address, it means RDP is exposed, which is a common way in."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the best first line after the table name in a query over a large log table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "| sort by TimeGenerated desc"
+        },
+        {
+          "id": "B",
+          "text": "| where TimeGenerated > ago(1d)"
+        },
+        {
+          "id": "C",
+          "text": "| project-away *"
+        },
+        {
+          "id": "D",
+          "text": "| search \"error\""
+        }
+      ],
+      "answer": "B",
+      "category": "Performance",
+      "difficulty": "entry",
+      "explanation": "A time filter first lets the engine skip whole chunks of data. Sorting a whole table and search are among the most expensive things you can do."
+    },
+    {
+      "id": "q31",
+      "type": "multiple-choice",
+      "prompt": "A detection rule runs every hour. What lookback period avoids both gaps and repeated alerts most simply?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 minutes"
+        },
+        {
+          "id": "B",
+          "text": "1 hour"
+        },
+        {
+          "id": "C",
+          "text": "1 day"
+        },
+        {
+          "id": "D",
+          "text": "14 days"
+        }
+      ],
+      "answer": "B",
+      "category": "Detection",
+      "difficulty": "intermediate",
+      "explanation": "A lookback shorter than the frequency leaves gaps nobody checks; a much longer one alerts on the same events again and again. Match them (adding a few minutes for late data if needed)."
+    },
+    {
+      "id": "q32",
+      "type": "multiple-choice",
+      "prompt": "Why should a web page that looks up sign-ins for a typed account name use `declare query_parameters`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the query faster"
+        },
+        {
+          "id": "B",
+          "text": "The value travels separately from the query text, so input can't change the query's shape"
+        },
+        {
+          "id": "C",
+          "text": "It hides the query from the logs"
+        },
+        {
+          "id": "D",
+          "text": "Sentinel requires it"
+        }
+      ],
+      "answer": "B",
+      "category": "Safety",
+      "difficulty": "intermediate",
+      "explanation": "Pasting input into query text allows KQL injection (for example, input that adds or 1 == 1). Parameters keep data and query apart."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "Type a query that counts the rows in the SecurityEvent table.",
+      "shell": "KQL>",
+      "accept": [
+        "SecurityEvent | count",
+        "SecurityEvent | summarize count()",
+        "SecurityEvent | summarize Count = count()"
+      ],
+      "match": "code",
+      "language": "kql",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "The count operator returns one row with the number of rows that reached it."
+    },
+    {
+      "id": "q34",
+      "type": "command",
+      "prompt": "Type a query on SigninLogs that keeps only failed sign-ins (ResultType is not \"0\") and counts them per UserPrincipalName.",
+      "shell": "KQL>",
+      "accept": [
+        "SigninLogs | where ResultType != \"0\" | summarize count() by UserPrincipalName",
+        "SigninLogs | where ResultType != '0' | summarize count() by UserPrincipalName",
+        "SigninLogs | where ResultType != \"0\" | summarize Failures = count() by UserPrincipalName",
+        "SigninLogs | where ResultType != '0' | summarize Failures = count() by UserPrincipalName"
+      ],
+      "match": "code",
+      "language": "kql",
+      "category": "Summarize",
+      "difficulty": "intermediate",
+      "explanation": "Filter first, then summarize. ResultType is a string, so quote the 0."
+    },
+    {
+      "id": "q35",
+      "type": "command",
+      "prompt": "Type the expression that rounds TimeGenerated down to the start of its hour.",
+      "shell": "KQL>",
+      "accept": [
+        "bin(TimeGenerated, 1h)",
+        "bin(TimeGenerated,1h)",
+        "floor(TimeGenerated, 1h)"
+      ],
+      "match": "code",
+      "language": "kql",
+      "category": "Time",
+      "difficulty": "entry",
+      "explanation": "bin() (or its other name, floor()) rounds a value down to a multiple of the size you give."
+    },
+    {
+      "id": "q36",
+      "type": "command",
+      "prompt": "Type the summarize line that counts the different UserPrincipalName values per IPAddress, naming the result Users.",
+      "shell": "KQL>",
+      "accept": [
+        "summarize Users = dcount(UserPrincipalName) by IPAddress",
+        "| summarize Users = dcount(UserPrincipalName) by IPAddress"
+      ],
+      "match": "code",
+      "language": "kql",
+      "category": "Summarize",
+      "difficulty": "intermediate",
+      "explanation": "dcount() counts distinct values: the key to telling a spray (many users) from a brute force (one user)."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// SparkQuill KQL sample data: run each command on its own (select it, then Run).
+
+.create-merge table SigninLogs (TimeGenerated:datetime, UserPrincipalName:string, AppDisplayName:string, IPAddress:string, Location:string, ResultType:string, ResultDescription:string, ClientAppUsed:string, UserAgent:string, ConditionalAccessStatus:string, AuthenticationRequirement:string, DeviceDetail:dynamic, LocationDetails:dynamic)
+
+.create-merge table SecurityEvent (TimeGenerated:datetime, Computer:string, EventID:int, Activity:string, Account:string, AccountType:string, LogonType:int, IpAddress:string, TargetUserName:string, SubjectUserName:string, NewProcessName:string, CommandLine:string, ParentProcessName:string, MemberName:string, TargetAccount:string, TaskName:string)
+
+.create-merge table DeviceProcessEvents (Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, FolderPath:string, ProcessCommandLine:string, ProcessId:long, SHA256:string, InitiatingProcessFileName:string, InitiatingProcessCommandLine:string, InitiatingProcessId:long)
+
+.create-merge table DeviceNetworkEvents (Timestamp:datetime, DeviceName:string, ActionType:string, LocalIP:string, RemoteIP:string, RemotePort:int, RemoteUrl:string, InitiatingProcessFileName:string)
+
+.create-merge table DeviceRegistryEvents (Timestamp:datetime, DeviceName:string, ActionType:string, RegistryKey:string, RegistryValueName:string, RegistryValueData:string, InitiatingProcessFileName:string)
+
+.create-merge table Syslog (TimeGenerated:datetime, Computer:string, HostIP:string, Facility:string, SeverityLevel:string, ProcessName:string, ProcessID:int, SyslogMessage:string)

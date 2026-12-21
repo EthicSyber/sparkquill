@@ -142,20 +142,21 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 
 ## v1.18: Databases and query languages 🔨
 
-Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipping in parts: SQL in 1.18.0, NoSQL in 1.18.2, then KQL.
+Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipping in parts: SQL in 1.18.0, NoSQL in 1.18.2 and KQL in 1.18.3.
 
 - ✅ **SQL reference** shelf (1.18.0): 29 pages from SELECT to window functions, joins, transactions, constraints, schema design, indexes and query plans, views and triggers, JSON, SQLite and PostgreSQL in practice, migrations and backups, how-tos and an errors page, with SQL injection and tested parameterised queries in Python, C#, Rust and C. Every example runs on both SQLite and PostgreSQL, and the output shown is real.
 - 🔨 **SQL track** of projects (1.18.0: S0 setup, S1 library catalogue, S2 members and loans, S3 the monthly sales report and S4 hunting in an SSH log written; S5 migrations and a data layer to S9 ship it outlined)
 - ⬜ **SQL console lab** that runs real queries in the browser. Needs SQLite compiled to WebAssembly, the site's first third-party code, so it needs a decision first (vendor sql.js with its licence, or keep labs to scripted output)
 - ✅ **NoSQL reference** shelf (1.18.2): 27 pages on MongoDB (documents and BSON types, queries, projection and paging, updates, arrays, the aggregation pipeline, `$lookup`, indexes and `explain`, schema design and validation, transactions) and Redis (data types, caching patterns, counters and rate limits, streams and pub/sub), the kinds of NoSQL and when to choose which, NoSQL injection, securing both servers, Python how-tos and an errors page. Every example runs on MongoDB 8 or Redis 8, and the output shown is real.
 - 🔨 **NoSQL track** of projects (1.18.2: N0 setup, N1 a recipe box, N2 the shop's sales report, N3 a game leaderboard and sessions, N4 hunting in an SSH log written; N5 a data layer in Python to N9 ship it outlined)
-- ⬜ **KQL** (Kusto Query Language) reference and a threat-hunting track for Microsoft Sentinel, Defender and Log Analytics: `where`, `summarize`, `join`, time bins, parsing, and hunting queries for sign-in attacks, process trees and persistence
-- 🔨 Quiz decks with typed query answers: ✅ SQL (1.18.0, 35 questions), ✅ NoSQL (1.18.2, 35 questions), ⬜ KQL
+- ✅ **KQL reference** shelf (1.18.3): 27 pages from the pipe and `where` to `summarize`, time, parsing, JSON, joins, `let` and functions, row order, time series and charts, hunting patterns for sign-in attacks, processes and persistence, and network beacons, detection rules, fast and safe queries, Python and timeline how-tos and an errors page. Every query runs on the Kusto engine (the emulator) against a Sentinel and Defender style dataset in `datasets/kql/`, and the output shown is real.
+- 🔨 **KQL threat hunting** track (1.18.3: K0 setup, K1 password spray and brute force, K2 the stolen account, K3 a server break-in and K4 from phishing to beacon written; K5 SSH on Linux to K9 ship it outlined)
+- 🔨 Quiz decks with typed query answers: ✅ SQL (1.18.0, 35 questions), ✅ NoSQL (1.18.2, 35 questions), ✅ KQL (1.18.3, 36 questions)
 - ✅ SQL and KQL syntax highlighting in lessons (1.18.0)
 
 ## v1.19: Academy, more ⬜
 
-- ⬜ Write the outline lessons left, track by track (SQL S5 to S9 and NoSQL N5 to N9 after the KQL part of v1.18; next up elsewhere: C# Guide M24 testing to M30 capstone, A12 authorization to A14 Razor Pages, H6 page structure to H8 the cascade, J5 strings to J9 objects and JSON, Pocket Quest L6 part 3 and L7 interfaces, Sentinel's next lessons)
+- ⬜ Write the outline lessons left, track by track (SQL S5 to S9, NoSQL N5 to N9 and KQL K5 to K9; next up elsewhere: C# Guide M24 testing to M30 capstone, A12 authorization to A14 Razor Pages, H6 page structure to H8 the cascade, J5 strings to J9 objects and JSON, Pocket Quest L6 part 3 and L7 interfaces, Sentinel's next lessons)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export

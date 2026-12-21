@@ -88,7 +88,7 @@ def parse_choice(raw: str, count: int, multi: bool) -> list[int]:
 #: Typed answers can be "q", so they quit with ":q" (or Ctrl-D).
 TYPED_QUIT = (":q", ":quit", ":exit")
 DEFAULT_SHELL = {"cisco-ios": "Router#", "bash": "$", "powershell": "PS>", "python": ">>>",
-                 "csharp": ">", "javascript": ">", "sql": "SQL>"}
+                 "csharp": ">", "javascript": ">", "sql": "SQL>", "kql": "KQL>"}
 
 
 def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str], elapsed: Callable[[], float]):

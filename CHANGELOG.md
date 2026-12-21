@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.18.3] - 2026-12-21
+
+KQL arrives: the last part of "Databases and query languages", with the Kusto Query Language used by Microsoft Sentinel, Defender XDR, Azure Monitor and Azure Data Explorer, taught through threat hunting.
+
+### Added
+
+- **KQL reference**, a new 27-page shelf. Start here: a glossary, a cheat sheet, how a query reads, where KQL runs (with the free Azure Data Explorer cluster and the Kusto emulator as two free ways to practise), and the sample data. Querying: filtering and the string operators (and why `has` is faster than `contains`), shaping columns, sorting, `take`, `top` and `distinct`, `summarize` and aggregations, dates, times and `bin`, parsing strings (including decoding encoded PowerShell), dynamic values and JSON, joins, `lookup` and `union` (and the `innerunique` trap), `let`, functions and `materialize`, row order with `prev` and `next`, time series and anomalies, and charts. Threat hunting: sign-in attacks, processes and persistence, network activity and beacons, and turning a hunt into a detection rule. Doing it well: fast queries, and safe queries with parameters. How to: query KQL from Python, build an incident timeline, and investigate an IP address. And an errors page with the real messages.
+- **A security dataset for KQL** in `datasets/kql/`: two weeks of logs from a made-up company in six tables shaped like the real Sentinel and Defender ones (`SigninLogs`, `SecurityEvent`, `DeviceProcessEvents`, `DeviceNetworkEvents`, `DeviceRegistryEvents`, `Syslog`), with a few attacks hidden in it. Documentation-only IP addresses and `example` domains throughout. Load it into the free cluster with the web UI, or into the emulator with `load_kql.py`.
+- Every query on the shelf was run on the Kusto engine against that data, and the output under it is the real output.
+- **KQL threat hunting**, a new track in a new KQL school: K0 set up your hunting lab (the free cluster or the emulator, loading the data, first queries, and `kqlcheck`), K1 password spray and brute force, K2 the stolen account (sessions, baselines, impossible travel and a containment list), K3 a server break-in (RDP brute force, the attacker's commands, a new administrator, a scheduled task and a cleared log, as one timeline), and K4 from phishing to beacon (a macro document, decoded PowerShell, the process tree, a Run key and a beacon found from its timing). K5 to K9 are outlined. Every investigation ships its hunts as `.kql` files with the expected output and a `check.sh`.
+- **KQL Fundamentals** deck: 36 questions, including four where you type the query. Typed questions can now use `kql` as their language.
+
+### Changed
+
+- 107 of 219 track lessons are written (was 102 of 209).
+
 ## [1.18.2] - 2026-12-21
 
 NoSQL arrives: the second part of "Databases and query languages", with MongoDB for document databases and Redis for key-value stores. KQL follows next.
@@ -498,7 +514,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.3...HEAD
+[1.18.3]: https://github.com/EthicSyber/sparkquill/compare/v1.18.2...v1.18.3
 [1.18.2]: https://github.com/EthicSyber/sparkquill/compare/v1.18.1...v1.18.2
 [1.18.1]: https://github.com/EthicSyber/sparkquill/compare/v1.18.0...v1.18.1
 [1.18.0]: https://github.com/EthicSyber/sparkquill/compare/v1.17.0...v1.18.0
