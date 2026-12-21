@@ -103,15 +103,36 @@ Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
 - ✅ `python-reference/` shelf, 32 pages: a glossary, a syntax cheat sheet, every built-in function, what each version added (3.10–3.15), 9 language pages, 10 standard library pages (a tour of the batteries, pathlib, collections and itertools, datetime, JSON/CSV/SQLite, regex, os/subprocess/shutil, argparse and logging, asyncio, urllib), 5 library pages (a map of the most useful packages, requests and httpx, pytest, FastAPI, pandas) and 4 how-tos (a CLI tool, file chores, packaging and publishing, scheduling)
 - ✅ Python projects track (P0–P9): P0 setup, P1 password generator, P2 folder organizer and P3 security log analyzer written, each with a tested project solution; P4–P9 outlined (weather CLI, expense tracker, web scraper, tasks API, daily report, ship it)
 
-## v1.11: Academy, next ⬜
+## v1.11: C#, continued ✅ (2026-12-21)
 
-- ⬜ Write the 122 outline lessons left, track by track (next up: C# Guide M15 generics to M18 LINQ, A6 error handling to A8 EF Core, Python P4 weather CLI to P6 web scraper, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
+Your ask: continue C#, then Python, then add Rust and C. First of four stages.
+
+- ✅ C# Guide, Part 3: M15 generics, M16 collections, M17 delegates, lambdas and events, M18 LINQ (projects compile with no warnings and run with the output shown)
+- ✅ ASP.NET Core: A6 error handling and ProblemDetails, A7 logging, health checks and observability, A8 EF Core basics (projects run and curl-tested)
+
+## v1.12: Python, continued ⬜
+
+- ⬜ Python projects P4–P9: weather CLI, expense tracker, web scraper, tasks API, daily report, ship it
+
+## v1.13: Rust ⬜
+
+- ⬜ A Rust track that builds useful command-line tools step by step
+- ⬜ `rust-reference/` shelf: glossary, syntax, ownership and borrowing, the standard library, Cargo and the most useful crates
+
+## v1.14: C ⬜
+
+- ⬜ A C track from first program to pointers, memory and real tools
+- ⬜ `c-reference/` shelf: glossary, syntax, the standard library, memory safety and build tools
+
+## v1.15: Academy, next ⬜
+
+- ⬜ Write the 115 outline lessons left, track by track (next up: C# Guide M19 iterators to M23 async, A9 relationships to A11 authentication, H4 tables, H5 forms, J4 operators, Pocket Quest L6 part 2)
 - ⬜ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz
 - ⬜ C# code labs for the Pocket Quest and Sentinel projects (a console lab per arc)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
 - ⬜ Full-text lesson search (an index built at build time)
 
-## v1.12: Terminal Lab, level two ⬜
+## v1.16: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
@@ -124,7 +145,7 @@ Your ask: more C# and .NET, with terms, syntax and how-to. First of four stages.
 - ⬜ Rank and streak on the library page; export and import your profile
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.13: Hardening and polish ⬜
+## v1.17: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -137,7 +158,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.14: Study modes ⬜
+## v1.18: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -148,7 +169,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.15: Content engine ⬜
+## v1.19: Content engine ⬜
 
 More ways to make questions.
 
@@ -163,7 +184,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.16: Offline and installable ⬜
+## v1.20: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast
