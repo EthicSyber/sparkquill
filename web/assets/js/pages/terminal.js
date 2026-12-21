@@ -386,6 +386,26 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
-    mount(stage, profileCard(loadProfile(store)), labGrid(catalog.labs, results));
+    mount(stage, profileCard(loadProfile(store)), sqlConsoleCard(), labGrid(catalog.labs, results));
+  }
+
+  /** The SQL console is a separate page (real SQLite, not a simulated shell). */
+  function sqlConsoleCard() {
+    const saved = store.get(Keys.sqlConsole, {}) || {};
+    const solved = Array.isArray(saved.solved) ? saved.solved.length : 0;
+    return h(
+      'section',
+      { class: 'library lab-group sql-card' },
+      h('h2', { class: 'section-title' }, 'Databases'),
+      h('div', { class: 'deck-grid' }, h(
+        'article',
+        { class: 'deck-card lab-card panel' },
+        h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'SQL console'), h('span', { class: 'deck-card__count' }, 'real SQLite')),
+        h('p', { class: 'deck-card__desc' }, 'Run real SQL on a sample shop database in your browser. Exercises from SELECT to window functions check your answers against the actual rows.'),
+        h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'SQL'), h('li', { class: 'tag' }, 'no clock')),
+        h('p', { class: 'deck-card__score' }, solved ? `${solved} exercise${solved === 1 ? '' : 's'} solved` : 'Not attempted'),
+        h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'sql.html' }, 'Open console')),
+      )),
+    );
   }
 });

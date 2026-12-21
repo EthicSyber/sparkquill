@@ -23,6 +23,9 @@ staff (manager_id → staff.id)
 
 `order_items.unit_price` is stored separately from `products.price` on purpose: prices change, but an old order must keep the price the customer paid. (Order 7 bought a keyboard for 85.00 during a sale.)
 
+> [!TIP]
+> The [SQL console](/sql-console) has this database loaded already, running in real SQLite in your browser. It's the quickest way to try a query from any page on this shelf.
+
 ## Create it in SQLite
 
 Save the two scripts below as `schema-sqlite.sql` and `data.sql`, then:

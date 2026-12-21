@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.18.4] - 2026-12-21
+
+The SQL console: real SQLite in your browser. This finishes "Databases and query languages".
+
+### Added
+
+- **SQL console** (`sql.html`, on the Labs page): write SQL against the shop sample database and see the real result, with no install. It runs SQLite 3.54.1 compiled to WebAssembly, the database lives in the page, and nothing is sent anywhere. Changes you make (`INSERT`, `CREATE TABLE` and so on) stay until you reset the database. A schema panel lists every table with its columns and row count.
+- **16 SQL exercises** in the console, from `SELECT` and `WHERE` through `NULL`, `GROUP BY` and `HAVING`, joins and `LEFT JOIN`, `NOT EXISTS`, dates, a self join and a window function. Your answer is checked by running it and the model solution on fresh copies of the database and comparing the rows: column names don't matter, row order only matters where the exercise says so. Each has a hint, a solution to reveal and a link to the matching reference page; solved exercises and drafts are saved in your browser.
+- Lessons can link to the console with `/sql-console` (or `/sql-console#<exercise>`); the SQL shelf, the sample database page and S0 now do.
+- `SqlConsoleError` (`SQ_SQL_CONSOLE`) in both error toolkits.
+- `sparkquill check` validates `web/assets/sql/exercises.json` and runs every model solution on the shop database with Python's `sqlite3`, so a broken exercise fails the build.
+
+### Third-party code
+
+- SparkQuill now ships its first third-party code: **sql.js 1.17.0** (MIT, Copyright (c) 2017 sql.js authors), copied unchanged into `web/assets/vendor/sql.js/` with its `LICENSE.txt` and a `VENDOR.txt` recording the source and SHA-256 hashes (checked by the tests). SQLite itself is public domain. Only `sql.html` loads it.
+
+### Security
+
+- `sql.html` has its own pinned Content Security Policy (`sparkquill.build.SQL_CONSOLE_CSP`): the usual policy plus `'wasm-unsafe-eval'`, which lets the page compile WebAssembly but still blocks JavaScript `eval`. Every other page keeps the old policy, and the build fails if any of them allows `wasm-unsafe-eval`.
+- Query results are shown with `textContent` only, and a query that returns more than 100,000 rows is stopped.
+
 ## [1.18.3] - 2026-12-21
 
 KQL arrives: the last part of "Databases and query languages", with the Kusto Query Language used by Microsoft Sentinel, Defender XDR, Azure Monitor and Azure Data Explorer, taught through threat hunting.
@@ -514,7 +535,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.4...HEAD
+[1.18.4]: https://github.com/EthicSyber/sparkquill/compare/v1.18.3...v1.18.4
 [1.18.3]: https://github.com/EthicSyber/sparkquill/compare/v1.18.2...v1.18.3
 [1.18.2]: https://github.com/EthicSyber/sparkquill/compare/v1.18.1...v1.18.2
 [1.18.1]: https://github.com/EthicSyber/sparkquill/compare/v1.18.0...v1.18.1

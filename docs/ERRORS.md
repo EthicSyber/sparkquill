@@ -25,6 +25,7 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `LabValidationError` | `SQ_LAB_INVALID` | A Terminal Lab file breaks the lab schema. Has `issues` |
 | `LabStateError` | `SQ_LAB_STATE` | A lab session was used after its time ran out, or a saved lab can't be resumed |
 | `LessonValidationError` | `SQ_LESSON_INVALID` | An Academy lesson, track or page breaks the lesson format (Python), or an imported notes file is damaged (web). Has `issues` |
+| `SqlConsoleError` | `SQ_SQL_CONSOLE` | The SQL console could not start (SQLite or the sample database didn't load, web), or its exercise file is invalid or a model solution doesn't run (Python). Has `issues`. A learner's own SQL error is not an exception: it is shown as SQLite's message |
 
 Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
 
@@ -57,6 +58,7 @@ Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JS
 | `SQ_LAB_INVALID` | A lab file, or the lab index, failed validation |
 | `SQ_LAB_STATE` | A lab was used after its time ran out, or a saved lab is out of date |
 | `SQ_LESSON_INVALID` | An Academy file failed validation, or an Academy notes import was refused |
+| `SQ_SQL_CONSOLE` | The SQL console's engine, database or exercise file failed to load or validate |
 
 Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.
 

@@ -734,7 +734,8 @@ SparkQuillError                 SQ_UNKNOWN
 ├── BuildError                  SQ_BUILD_FAILED       has .details["problems"]
 ├── LabValidationError          SQ_LAB_INVALID        has .issues
 ├── LabStateError               SQ_LAB_STATE          (a lab used after its time ran out, or a bad save)
-└── LessonValidationError       SQ_LESSON_INVALID     has .issues (an Academy file breaks the lesson format)
+├── LessonValidationError       SQ_LESSON_INVALID     has .issues (an Academy file breaks the lesson format)
+└── SqlConsoleError             SQ_SQL_CONSOLE        has .issues (the SQL console's exercise file is invalid)
 ```
 
 The code in brackets is the class default; a few functions raise the class with a more specific code, shown after it. Branch on `err.code`, not on the message text, which may be reworded.

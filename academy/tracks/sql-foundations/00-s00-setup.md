@@ -28,6 +28,9 @@ The SQL in this track is the same in both, and seeing two engines side by side s
 
 If you can only install one today, install SQLite and add PostgreSQL before S5.
 
+> [!TIP]
+> Want to try SQL before installing anything? The [SQL console](/sql-console) runs real SQLite in your browser with the shop database loaded, and its exercises check your answers. Start with [every product](/sql-console#every-product). You'll still want both databases installed for the projects.
+
 ## Install SQLite
 
 **macOS** ships `sqlite3`. For a newer version (recommended: some features in this track need 3.38+), use Homebrew:

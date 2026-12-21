@@ -12,7 +12,10 @@ problem at once:
   Security Policy, a title and a viewport, must not use inline scripts or
   styles (except the hash-pinned 404 page), and must only link to files that
   exist. ``runner.html``, the sandboxed page that runs lesson examples, is the
-  one page allowed inline code, and only with exactly :data:`RUNNER_CSP`,
+  one page allowed inline code, and only with exactly :data:`RUNNER_CSP`;
+  ``sql.html`` (the SQL console) must use exactly :data:`SQL_CONSOLE_CSP`,
+* the SQL console's exercises must be well formed and every model solution must
+  run on the shop database (see :mod:`sparkquill.sqlconsole`),
 * JavaScript must not use HTML-injection sinks,
 * the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
@@ -42,9 +45,11 @@ from .errors import BuildError, SparkQuillError
 from .files import dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 from .mdhtml import render_markdown
+from .sqlconsole import check_sql_exercises
 
 MARKER = ".sparkquill-build"
-WEB_SUFFIXES = {".html", ".css", ".js", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2"}
+WEB_SUFFIXES = {".html", ".css", ".js", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2",
+                ".json", ".sql", ".wasm"}
 BANNED_JS = re.compile(r"\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML|document\.write|\beval\(|new Function\(")
 CSP_META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"')
 API_SLOTS = ("api-toc", "api-body")
@@ -54,6 +59,11 @@ ACADEMY_SLOT = "academy-tracks"
 RUNNER_CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; "
               "img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; "
               "object-src 'none'; base-uri 'none'; form-action 'none'")
+#: The SQL console runs SQLite compiled to WebAssembly (vendored sql.js). Compiling WebAssembly needs
+#: 'wasm-unsafe-eval', which allows WebAssembly only: JavaScript eval stays blocked. No inline code.
+SQL_CONSOLE_CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; "
+                   "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+                   "base-uri 'self'; form-action 'self'")
 
 
 @dataclass
@@ -201,6 +211,11 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
             problems.append(f"web/academy.html: needs one <!-- sparkquill:{ACADEMY_SLOT} --> … "
                             f"<!-- /sparkquill:{ACADEMY_SLOT} --> block")
 
+    exercises = project.web / "assets" / "sql" / "exercises.json"
+    if exercises.is_file():
+        reference = {page.slug for page in academy.academy.pages() if page.section == "sql-reference"}
+        problems.extend(check_sql_exercises(exercises, exercises.with_name("shop.sql"), reference or None))
+
     problems.extend(_check_versions(project))
     return problems, decks
 
@@ -252,6 +267,9 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
     elif rel == "runner.html":
         if csp.group(1) != RUNNER_CSP:
             problems.append(f"{where}: the runner page must use exactly RUNNER_CSP (see sparkquill.build)")
+    elif rel == "sql.html":
+        if csp.group(1) != SQL_CONSOLE_CSP:
+            problems.append(f"{where}: the SQL console must use exactly SQL_CONSOLE_CSP (see sparkquill.build)")
     elif "unsafe-inline" in csp.group(1) or "unsafe-eval" in csp.group(1):
         problems.append(f"{where}: CSP must not allow unsafe-inline or unsafe-eval")
     for needed, label in ((r'<html lang="[a-z-]+">', "lang"), (r"<title>[^<]+</title>", "title"),

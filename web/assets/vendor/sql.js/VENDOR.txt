@@ -1,0 +1,18 @@
+sql.js 1.17.0 (vendored third-party code)
+=========================================
+
+What:     SQLite 3.54.1 compiled to WebAssembly, with a small JavaScript API.
+Used by:  sql.html (the SQL console) and tests/js/sql.test.mjs.
+Source:   https://github.com/sql-js/sql.js (npm package "sql.js" 1.17.0, dist/ folder)
+Licence:  MIT, see LICENSE.txt in this folder. SQLite itself is public domain
+          (https://sqlite.org/copyright.html).
+
+Files are copied byte for byte from the npm package and must not be edited.
+SHA-256:
+d6a9cc234ef1104c49d5c3756bc5c85e312213e9d072fdcdb4523089a51d0fcd  sql-wasm.js
+6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765  sql-wasm.wasm
+
+To update: download the new release from npm (npm pack sql.js), copy
+dist/sql-wasm.js and dist/sql-wasm.wasm here, replace LICENSE.txt with the
+package's LICENSE, update this file (version, SQLite version, hashes), and run
+npm test: tests/js/sql.test.mjs checks the hashes and runs every exercise.

@@ -52,6 +52,7 @@ export const ErrorCode = Object.freeze({
   LAB_INVALID: 'SQ_LAB_INVALID',
   LAB_STATE: 'SQ_LAB_STATE',
   LESSON_INVALID: 'SQ_LESSON_INVALID',
+  SQL_CONSOLE: 'SQ_SQL_CONSOLE',
 });
 
 /** Base class for every SparkQuill error. */
@@ -219,6 +220,29 @@ export class LessonValidationError extends SparkQuillError {
     super(message, {
       code: ErrorCode.LESSON_INVALID,
       hint: 'Fix the listed problems and try again.',
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
+  }
+
+  get userMessage() {
+    const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
+    const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
+    return `${this.message} ${shown.join('; ')}${more}`.trim();
+  }
+}
+
+/**
+ * The SQL console could not start: the SQLite engine or the sample database did
+ * not load, or the exercise file breaks its format. `issues` lists the problems.
+ * A learner's own SQL error is not a SparkQuillError: it is shown as SQLite's message.
+ */
+export class SqlConsoleError extends SparkQuillError {
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.SQL_CONSOLE,
+      hint: 'Reload the page. If it keeps happening, please report it.',
       ...options,
       details: { issues, ...(options.details || {}) },
     });

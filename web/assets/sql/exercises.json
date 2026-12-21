@@ -1,0 +1,166 @@
+{
+  "format": "sparkquill.sql-exercises/1",
+  "database": "shop.sql",
+  "exercises": [
+    {
+      "id": "every-product",
+      "title": "Every product",
+      "topic": "SELECT",
+      "prompt": "List the name and price of every product.",
+      "hint": "SELECT names the columns you want, FROM names the table.",
+      "solution": "SELECT name, price FROM products;",
+      "ordered": false,
+      "reference": "select-and-where"
+    },
+    {
+      "id": "under-thirty",
+      "title": "Under 30",
+      "topic": "WHERE",
+      "prompt": "List the name and price of every product that costs less than 30.",
+      "hint": "Filter rows with WHERE price < 30.",
+      "solution": "SELECT name, price FROM products WHERE price < 30;",
+      "ordered": false,
+      "reference": "select-and-where"
+    },
+    {
+      "id": "priciest-first",
+      "title": "Most expensive first",
+      "topic": "ORDER BY",
+      "prompt": "List the name and price of every product, most expensive first. The order of the rows counts for this one.",
+      "hint": "ORDER BY price DESC puts the biggest price first.",
+      "solution": "SELECT name, price FROM products ORDER BY price DESC;",
+      "ordered": true,
+      "reference": "sorting-limiting-and-paging"
+    },
+    {
+      "id": "sold-out",
+      "title": "Sold out",
+      "topic": "WHERE",
+      "prompt": "Which products are out of stock? Show just their names.",
+      "hint": "A product is out of stock when stock = 0.",
+      "solution": "SELECT name FROM products WHERE stock = 0;",
+      "ordered": false,
+      "reference": "select-and-where"
+    },
+    {
+      "id": "no-city",
+      "title": "No city on file",
+      "topic": "NULL",
+      "prompt": "Find the customers whose city is unknown. Show their names.",
+      "hint": "Nothing is equal to NULL, not even NULL. Use IS NULL instead of = NULL.",
+      "solution": "SELECT name FROM customers WHERE city IS NULL;",
+      "ordered": false,
+      "reference": "null"
+    },
+    {
+      "id": "orders-by-status",
+      "title": "Orders by status",
+      "topic": "GROUP BY",
+      "prompt": "How many orders are there in each status? Show the status and the count.",
+      "hint": "GROUP BY status makes one group per status, and COUNT(*) counts the rows in each group.",
+      "solution": "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status;",
+      "ordered": false,
+      "reference": "aggregates-and-group-by"
+    },
+    {
+      "id": "category-prices",
+      "title": "Average price per category",
+      "topic": "GROUP BY",
+      "prompt": "For each product category, show the category and its average price rounded to 2 decimal places.",
+      "hint": "ROUND(AVG(price), 2) inside a query grouped by category.",
+      "solution": "SELECT category, ROUND(AVG(price), 2) AS avg_price FROM products GROUP BY category;",
+      "ordered": false,
+      "reference": "aggregates-and-group-by"
+    },
+    {
+      "id": "big-categories",
+      "title": "Categories with three or more",
+      "topic": "HAVING",
+      "prompt": "Which categories have three or more products? Show the category and how many products it has.",
+      "hint": "WHERE filters rows before grouping. HAVING filters the groups after it.",
+      "solution": "SELECT category, COUNT(*) AS products FROM products GROUP BY category HAVING COUNT(*) >= 3;",
+      "ordered": false,
+      "reference": "aggregates-and-group-by"
+    },
+    {
+      "id": "who-ordered",
+      "title": "Who placed each order",
+      "topic": "JOIN",
+      "prompt": "List every order's id with the name of the customer who placed it.",
+      "hint": "JOIN customers ON customers.id = orders.customer_id.",
+      "solution": "SELECT o.id, c.name FROM orders AS o JOIN customers AS c ON c.id = o.customer_id;",
+      "ordered": false,
+      "reference": "joins"
+    },
+    {
+      "id": "orders-per-customer",
+      "title": "Orders per customer, even zero",
+      "topic": "LEFT JOIN",
+      "prompt": "Show every customer's name and how many orders they have placed. Customers who never ordered must appear with 0.",
+      "hint": "A LEFT JOIN keeps customers with no orders. COUNT(o.id) counts only the matched orders, so it gives 0 for them.",
+      "solution": "SELECT c.name, COUNT(o.id) AS orders FROM customers AS c LEFT JOIN orders AS o ON o.customer_id = c.id GROUP BY c.id, c.name;",
+      "ordered": false,
+      "reference": "joins"
+    },
+    {
+      "id": "never-ordered",
+      "title": "Never ordered",
+      "topic": "Subqueries",
+      "prompt": "Which customers have never placed an order? Show their names.",
+      "hint": "WHERE NOT EXISTS (SELECT 1 FROM orders WHERE orders.customer_id = customers.id). A LEFT JOIN that keeps only the rows with no match works too.",
+      "solution": "SELECT name FROM customers AS c WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.customer_id = c.id);",
+      "ordered": false,
+      "reference": "subqueries-and-ctes"
+    },
+    {
+      "id": "order-totals",
+      "title": "Order totals",
+      "topic": "JOIN + GROUP BY",
+      "prompt": "Show each order's id and its total (quantity times unit price, added up over its items), rounded to 2 decimal places. Biggest total first, and the order counts.",
+      "hint": "SUM(qty * unit_price) over order_items grouped by order_id, then ORDER BY the total DESC.",
+      "solution": "SELECT order_id, ROUND(SUM(qty * unit_price), 2) AS total FROM order_items GROUP BY order_id ORDER BY total DESC;",
+      "ordered": true,
+      "reference": "aggregates-and-group-by"
+    },
+    {
+      "id": "best-customers",
+      "title": "Best customers",
+      "topic": "JOIN + GROUP BY",
+      "prompt": "How much has each customer spent on shipped orders? Show the name and the amount rounded to 2 decimal places, biggest spender first. Leave out customers with no shipped orders.",
+      "hint": "Join customers, orders and order_items, keep WHERE o.status = 'shipped', then group by customer.",
+      "solution": "SELECT c.name, ROUND(SUM(oi.qty * oi.unit_price), 2) AS spent FROM customers AS c JOIN orders AS o ON o.customer_id = c.id JOIN order_items AS oi ON oi.order_id = o.id WHERE o.status = 'shipped' GROUP BY c.id, c.name ORDER BY spent DESC;",
+      "ordered": true,
+      "reference": "joins"
+    },
+    {
+      "id": "orders-per-month",
+      "title": "Orders per month",
+      "topic": "Dates",
+      "prompt": "Count the orders placed in each month. Show the month as YYYY-MM and the count, oldest month first.",
+      "hint": "strftime('%Y-%m', ordered_at) turns a timestamp into its month. Group and sort by that.",
+      "solution": "SELECT strftime('%Y-%m', ordered_at) AS month, COUNT(*) AS orders FROM orders GROUP BY month ORDER BY month;",
+      "ordered": true,
+      "reference": "functions-and-expressions"
+    },
+    {
+      "id": "reports-to",
+      "title": "Who reports to whom",
+      "topic": "Self join",
+      "prompt": "List every staff member's name with their manager's name. The person at the top has no manager and must still appear, with NULL as the manager.",
+      "hint": "Join staff to itself: staff AS s LEFT JOIN staff AS m ON m.id = s.manager_id.",
+      "solution": "SELECT s.name, m.name AS manager FROM staff AS s LEFT JOIN staff AS m ON m.id = s.manager_id;",
+      "ordered": false,
+      "reference": "joins"
+    },
+    {
+      "id": "pay-rank",
+      "title": "Rank by pay within a role",
+      "topic": "Window functions",
+      "prompt": "Show each staff member's name, role, salary and their pay rank inside their role (1 = best paid in that role). Use RANK so ties share a rank.",
+      "hint": "RANK() OVER (PARTITION BY role ORDER BY salary DESC).",
+      "solution": "SELECT name, role, salary, RANK() OVER (PARTITION BY role ORDER BY salary DESC) AS pay_rank FROM staff;",
+      "ordered": false,
+      "reference": "window-functions"
+    }
+  ]
+}

@@ -12,3 +12,5 @@ Five ways in:
 - **How to** pages solve one job from start to finish, and [errors](/sql-reference/errors) decodes the messages you'll meet.
 
 Every example runs against the [shop sample database](/sql-reference/sample-database) on **both SQLite and PostgreSQL** unless the page says it's for one of them, and the output under it is real. Output tables are PostgreSQL's (SQLite returns the same rows, but prints numbers such as `89.00` as `89.0`). To learn SQL by building things, follow the [SQL from the ground up](/tracks/sql-foundations) track.
+
+To try queries without installing anything, open the [SQL console](/sql-console): real SQLite running in your browser on the same shop database, with 16 exercises that check your answers.

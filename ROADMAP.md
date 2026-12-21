@@ -140,18 +140,18 @@ Your ask: continue C#, then Python, then add Rust and C. First of four stages.
 - ✅ ASP.NET A9–A11: relationships and queries, caching and performance (measured), authentication with Identity and JWTs
 - ✅ HTML H4 tables and H5 forms, JavaScript J4 operators, Pocket Quest L6 part 2 (virtual and override)
 
-## v1.18: Databases and query languages 🔨
+## v1.18: Databases and query languages ✅
 
-Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipping in parts: SQL in 1.18.0, NoSQL in 1.18.2 and KQL in 1.18.3.
+Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, NoSQL in 1.18.2, KQL in 1.18.3 and the SQL console in 1.18.4. The tracks' outlined lessons continue in v1.19.
 
 - ✅ **SQL reference** shelf (1.18.0): 29 pages from SELECT to window functions, joins, transactions, constraints, schema design, indexes and query plans, views and triggers, JSON, SQLite and PostgreSQL in practice, migrations and backups, how-tos and an errors page, with SQL injection and tested parameterised queries in Python, C#, Rust and C. Every example runs on both SQLite and PostgreSQL, and the output shown is real.
 - 🔨 **SQL track** of projects (1.18.0: S0 setup, S1 library catalogue, S2 members and loans, S3 the monthly sales report and S4 hunting in an SSH log written; S5 migrations and a data layer to S9 ship it outlined)
-- ⬜ **SQL console lab** that runs real queries in the browser. Needs SQLite compiled to WebAssembly, the site's first third-party code, so it needs a decision first (vendor sql.js with its licence, or keep labs to scripted output)
+- ✅ **SQL console** (1.18.4): real SQLite in the browser (sql.js 1.17.0, the site's first vendored third-party code, MIT licence shipped with it) on the shop database, with 16 exercises from SELECT to window functions that check answers against the model solution's rows. Linked from the Labs page, the SQL shelf and S0
 - ✅ **NoSQL reference** shelf (1.18.2): 27 pages on MongoDB (documents and BSON types, queries, projection and paging, updates, arrays, the aggregation pipeline, `$lookup`, indexes and `explain`, schema design and validation, transactions) and Redis (data types, caching patterns, counters and rate limits, streams and pub/sub), the kinds of NoSQL and when to choose which, NoSQL injection, securing both servers, Python how-tos and an errors page. Every example runs on MongoDB 8 or Redis 8, and the output shown is real.
 - 🔨 **NoSQL track** of projects (1.18.2: N0 setup, N1 a recipe box, N2 the shop's sales report, N3 a game leaderboard and sessions, N4 hunting in an SSH log written; N5 a data layer in Python to N9 ship it outlined)
 - ✅ **KQL reference** shelf (1.18.3): 27 pages from the pipe and `where` to `summarize`, time, parsing, JSON, joins, `let` and functions, row order, time series and charts, hunting patterns for sign-in attacks, processes and persistence, and network beacons, detection rules, fast and safe queries, Python and timeline how-tos and an errors page. Every query runs on the Kusto engine (the emulator) against a Sentinel and Defender style dataset in `datasets/kql/`, and the output shown is real.
 - 🔨 **KQL threat hunting** track (1.18.3: K0 setup, K1 password spray and brute force, K2 the stolen account, K3 a server break-in and K4 from phishing to beacon written; K5 SSH on Linux to K9 ship it outlined)
-- 🔨 Quiz decks with typed query answers: ✅ SQL (1.18.0, 35 questions), ✅ NoSQL (1.18.2, 35 questions), ✅ KQL (1.18.3, 36 questions)
+- ✅ Quiz decks with typed query answers: ✅ SQL (1.18.0, 35 questions), ✅ NoSQL (1.18.2, 35 questions), ✅ KQL (1.18.3, 36 questions)
 - ✅ SQL and KQL syntax highlighting in lessons (1.18.0)
 
 ## v1.19: Academy, more ⬜
