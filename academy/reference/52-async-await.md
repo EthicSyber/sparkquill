@@ -85,5 +85,5 @@ await foreach (int n in CountAsync(ct)) { }
 | `await` inside a loop for independent work | serial when it could be parallel | `Task.WhenAll` |
 | ignoring the `CancellationToken` | shutdown hangs | pass `ct` everywhere |
 
-> [!PYTHON]
-> Very close to `asyncio`: `async def` → `async Task`, `await` → `await`, `asyncio.gather` → `Task.WhenAll`, `asyncio.sleep` → `Task.Delay`. Differences: .NET has a thread pool, so continuations may run on another thread, and there's no event loop for you to start.
+> [!NOTE]
+> `Task.WhenAll` waits for several tasks at once and `Task.Delay` waits without blocking a thread. .NET runs continuations on a thread pool, so the code after an `await` may run on a different thread, and there's no event loop for you to start.

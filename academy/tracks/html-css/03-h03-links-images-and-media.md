@@ -75,7 +75,7 @@ Screen reader users often pull up a **list of all links** on a page, out of cont
 |---|---|
 | To read our refund policy, click **here**. | Read our **refund policy**. |
 | **Read more** | **Read more about the Pocket Quest release** |
-| **https://learn.microsoft.com/dotnet/csharp/** | **The C# documentation** |
+| **https://developer.mozilla.org/** | **MDN, the web documentation** |
 
 Links **go somewhere**; buttons **do something**. If clicking it navigates to a URL, it's an `a`. If it submits, opens a menu or toggles something on the page, it's a `button` (H5). An `a` without an `href` isn't a link at all: it can't be focused with the keyboard.
 
@@ -301,7 +301,7 @@ The new tab is gone: a PDF opens in the browser's viewer, and the user can choos
 ```html
 <figure>
   <img src="images/desk.jpg"
-       alt="A laptop showing VS Code next to a mug of tea and a notebook of C# notes"
+       alt="A laptop showing VS Code next to a mug of tea and a notebook of HTML notes"
        width="1200" height="800" loading="lazy">
   <figcaption>My SparkQuill setup: the notebook is for the self-check questions.</figcaption>
 </figure>
@@ -382,7 +382,7 @@ On a Mac you can make a smaller copy for the web with **Preview → Tools → Ad
 </body>
 </html>
 ```
-In `mailto:` links, spaces in the subject are written `%20`, the same URL encoding you'll meet with query strings in JavaScript (J24) and ASP.NET (A3).
+In `mailto:` links, spaces in the subject are written `%20`, the same URL encoding that query strings use (you'll build them in JavaScript in J24).
 :::
 
 > [!CHALLENGE]

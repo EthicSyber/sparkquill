@@ -11,7 +11,7 @@ labs: [csharp-repl-basics, dotnet-cli-workflow, csharp-linq-drills]
 
 Pocket Quest and Sentinel teach C# by building *one* project. This guide teaches C# **topic by topic**, in depth, so it doubles as the reference you come back to. Every module has:
 
-1. **Explanations that start from why**, then the rules, then the edge cases, with C# compared to Python wherever that helps.
+1. **Explanations that start from why**, then the rules, then the edge cases, with no other programming language assumed.
 2. **Helpful hints** in yellow boxes, and **pitfalls** in red: the things the official docs assume you already know.
 3. **Practice exercises** with hints and solutions you click to reveal. Try first, then peek.
 4. **A small project** that uses everything in the module. Each one is a complete program you can run.

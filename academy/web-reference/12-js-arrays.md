@@ -107,5 +107,5 @@ for (const [i, item] of items.entries()) { }        // index and value
 items.forEach((item, i) => { });                     // no break, no await
 ```
 
-> [!PYTHON]
-> `map`/`filter`/`reduce` replace list comprehensions: `[p.name for p in players if p.score > 60]` is `players.filter((p) => p.score > 60).map((p) => p.name)`. `toSorted` is `sorted()`, `sort` is `list.sort()`. Negative indexes need `at(-1)`; `a[-1]` is `undefined`.
+> [!TIP]
+> `filter` then `map` is the usual way to pick items and reshape them: `players.filter((p) => p.score > 60).map((p) => p.name)`. `toSorted` returns a new sorted array, while `sort` changes the one you have. For the last item use `a.at(-1)`; `a[-1]` is `undefined`.

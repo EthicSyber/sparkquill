@@ -62,5 +62,5 @@ Action<object> printAny = o => Console.WriteLine(o);
 Action<string> printStr = printAny;  // ✅ contravariant: Action<in T>
 ```
 
-> [!PYTHON]
-> Like `class Inventory(Generic[T])` with `TypeVar("T", bound=IItem)`, except C# enforces it at compile time and creates real specialized types at runtime, so `Inventory<int>` doesn't box.
+> [!NOTE]
+> Constraints such as `where T : IItem` are checked at compile time, and .NET creates a real specialized type at run time, so `Inventory<int>` stores plain `int`s without boxing.

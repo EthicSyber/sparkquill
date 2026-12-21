@@ -6,7 +6,7 @@ decks: [web-dev]
 ---
 ## What you'll learn
 
-- How a form submits: `action`, `method` (GET vs POST), and the `name` of every field (it's what ASP.NET binds in A3)
+- How a form submits: `action`, `method` (GET vs POST), and the `name` of every field (it's what the server receives)
 - `label` with `for`, and why every field needs one
 - The input types: `text`, `email`, `password`, `number`, `tel`, `url`, `date`, `range`, `color`, `file`, `search`
 - `select` and `option`, `optgroup`, `datalist`, and `textarea`
@@ -250,7 +250,7 @@ Browsers check fields before submitting, with no JavaScript:
 Type `ab12` and press **Book**: the browser stops the submission and explains. `:user-invalid` (and `:user-valid`) match only after the user has interacted with the field, so the form isn't covered in red before they've typed anything. The older `:invalid` matches straight away.
 
 > [!WARNING]
-> Browser validation is for **convenience**, never for security. Anyone can remove the attributes in DevTools or send a request with `curl`. The server must check everything again, which is exactly what A3's validation attributes do. Same rules, two places.
+> Browser validation is for **convenience**, never for security. Anyone can remove the attributes in DevTools or send a request with `curl`. The server that receives the form must check everything again. Same rules, two places.
 
 ## Help text, errors and `aria-describedby`
 
@@ -334,23 +334,17 @@ A card number isn't a quantity: `type="number"` adds a spinner, may drop leading
 ## Project: Event registration form
 
 > [!PROJECT]
-> Create `~/CodingLab/html-css/h05/index.html`: the HTML front end for the A3 Event registration API.
+> Create `~/CodingLab/html-css/h05/index.html`: the registration form for a conference, SparkConf.
 >
-> - The form posts to `http://localhost:5000/events/1/registrations/form` (see below), with fields named exactly as the API's record: `name`, `email` and `tickets`.
-> - The same rules as the API, in HTML: name 2 to 80 characters, a valid email, tickets 1 to 10, all required.
+> - Fields named `name`, `email` and `tickets`: name 2 to 80 characters, a valid email, tickets 1 to 10, all required.
 > - A `fieldset` of ticket types (`ticketType`: standard, student, VIP) and a required "I accept the terms" checkbox.
 > - Labels for everything, help text connected with `aria-describedby`, and the right `autocomplete` values.
+> - The form submits with `method="get"` to `thanks.html`, a second page in the same folder that just says thank you.
 >
-> Then run your A3 project, submit the form, and read the response. Try it once with the browser's validation removed (in DevTools, delete the `required` attribute and change `max`) to see the server's own validation answer.
+> Then open `index.html` in your browser, fill it in and submit. With `get`, the browser puts every field in the address of the next page, so you can see exactly what a server would receive.
 
 :::hint
-A form sends `application/x-www-form-urlencoded`, but A3's endpoint reads a **JSON** body, so it answers `415 Unsupported Media Type`. Move the body of A3's registration endpoint into a `static IResult Register(int id, RegistrationRequest request, EventStore store)` method, and add a second endpoint that binds the same record from the form with `[FromForm]`:
-
-```csharp
-events.MapPost("/{id:int}/registrations/form", (int id, [FromForm] RegistrationRequest request, EventStore store) =>
-    Register(id, request, store))       // the same method the JSON endpoint now calls
-    .DisableAntiforgery();              // for this lab only: A13 explains antiforgery tokens
-```
+`thanks.html` only needs the skeleton from H1 and an `h1`. Try submitting with an empty name, an email without `@` and 11 tickets first: the browser should refuse each one before anything is sent.
 :::
 
 :::solution Project solution
@@ -371,7 +365,7 @@ events.MapPost("/{id:int}/registrations/form", (int id, [FromForm] RegistrationR
 </head>
 <body>
   <h1>Register for SparkConf</h1>
-  <form action="http://localhost:5000/events/1/registrations/form" method="post">
+  <form action="thanks.html" method="get">
     <p>
       <label for="name">Full name</label>
       <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80">
@@ -409,23 +403,34 @@ events.MapPost("/{id:int}/registrations/form", (int id, [FromForm] RegistrationR
 
 (In the preview, the form validates but can't be sent: the sandbox blocks sending forms. Open your own copy in the browser for the real thing.)
 
-With A3 running and the form endpoint added, the browser shows the API's answer, the `201 Created` JSON:
+`thanks.html`:
 
-```json
-{"name":"Ada Lovelace","email":"ada@example.com","tickets":2}
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Thanks for registering</title>
+</head>
+<body>
+  <h1>Thanks! Your tickets are on their way.</h1>
+</body>
+</html>
 ```
 
-`ticketType` and `terms` aren't in A3's `RegistrationRequest`, so the binder ignores them. With the browser checks removed and silly values sent, the server's own validation answers instead:
+Filled in as Ada Lovelace with two student tickets, the browser goes to:
 
-```json
-{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Name":["The field Name must be a string with a minimum length of 2 and a maximum length of 80."],"Email":["The Email field is not a valid e-mail address."],"Tickets":["The field Tickets must be between 1 and 10."]}}
+```text
+thanks.html?name=Ada+Lovelace&email=ada%40example.com&tickets=2&ticketType=student&terms=on
 ```
 
-That's the point of validating in both places: the HTML rules give quick, friendly feedback, and the server's rules are the ones that can't be skipped.
+Each field appears as `name=value`: spaces become `+`, `@` becomes `%40`, only the **checked** radio button is sent, and a ticked checkbox with no `value` sends `on`. That string is all a server ever gets from a form. A real registration form would use `method="post"`, which sends the same `name=value` pairs in the body of the request instead of the address, so they don't end up in browser history and server logs.
+
+Browser validation gives quick, friendly feedback, but anyone can remove the attributes in DevTools and submit anything. Whatever receives the form must check every value again: the HTML rules are for convenience, the server's are the ones that can't be skipped.
 :::
 
 > [!CHALLENGE]
-> Add `ticketType` to A3's `RegistrationRequest` as an `enum` (`Standard`, `Student`, `Vip`), so the server rejects anything else, and make student tickets require a `studentId` field that's only `required` when that radio is chosen. You'll need a few lines of JavaScript for the second part; note what you'd write, and come back to it in J16.
+> Make student tickets ask for a student ID: add a `studentId` field that's only `required` when the student radio button is chosen. HTML alone can't do that; note what you'd want to happen, and come back to it with a few lines of JavaScript in J16.
 
 ## Quick reference
 

@@ -77,8 +77,8 @@ h.LevelUp();
 Console.WriteLine($"{h.Title} {h.Name} L{h.Level} {h.MaxHp} HP");   // Knight Ash L2 70 HP
 ```
 
-> [!PYTHON]
-> A property is Python's `@property` (and `@x.setter`) built into the language. `private set` has no Python equivalent; the closest is the `_balance` naming convention, which nothing enforces.
+> [!NOTE]
+> A property looks like a field from outside but runs code inside. `private set` means anyone can read the value but only the class can change it, and the compiler enforces that.
 
 ## Validation in setters
 

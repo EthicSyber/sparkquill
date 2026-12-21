@@ -3,7 +3,7 @@ title: A tour of the standard library
 group: Standard library and tools
 summary: The std modules you'll use, grouped by job, with the one or two items in each that matter most.
 ---
-Rust's standard library is smaller than Python's or .NET's on purpose: things like HTTP, JSON, regexes, random numbers and dates live in crates (see [popular crates](/rust-reference/popular-crates)). What `std` does have is solid and fast.
+Rust's standard library is deliberately small: things like HTTP, JSON, regexes, random numbers and dates live in crates (see [popular crates](/rust-reference/popular-crates)). What `std` does have is solid and fast.
 
 ## By job
 

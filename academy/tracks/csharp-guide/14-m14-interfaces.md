@@ -178,8 +178,8 @@ var doc = new Document();
 ((ICloud)doc).Save();        // uploaded
 ```
 
-> [!PYTHON]
-> An interface is a `typing.Protocol` (or an `abc.ABC` with only abstract methods), with one big difference: C# checks it at compile time and a class must **declare** that it implements it. Duck typing doesn't count.
+> [!NOTE]
+> A class must **declare** the interfaces it implements. Having methods with the right names isn't enough: the compiler checks the declaration.
 
 ## Practice
 

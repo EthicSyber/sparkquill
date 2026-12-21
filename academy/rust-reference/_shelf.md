@@ -5,7 +5,7 @@ order: 4
 ---
 Five ways in:
 
-- **Start here**: the [glossary](/rust-reference/glossary), a one-page [syntax cheat sheet](/rust-reference/syntax-cheat-sheet), [versions and editions](/rust-reference/versions-and-editions), and [Rust for C# and Python developers](/rust-reference/coming-from-csharp-and-python).
+- **Start here**: the [glossary](/rust-reference/glossary), a one-page [syntax cheat sheet](/rust-reference/syntax-cheat-sheet), and [versions and editions](/rust-reference/versions-and-editions). If you already know C# or Python, an optional [side-by-side comparison](/rust-reference/coming-from-csharp-and-python) maps what carries over.
 - **Language** pages go deep on one topic each. Read [ownership and borrowing](/rust-reference/ownership-and-borrowing) first: everything else builds on it.
 - **Standard library and tools** covers what ships with Rust: `std`, files, processes, Cargo, Clippy and rustfmt.
 - **Crates** covers the best-known libraries from crates.io: serde, clap, tokio, reqwest, anyhow and thiserror.

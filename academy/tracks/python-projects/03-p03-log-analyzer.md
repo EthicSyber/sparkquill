@@ -25,7 +25,7 @@ Brute-force bursts
   192.0.2.44 logged in as ada at Dec 21 09:15:22 after 21 failures
 ```
 
-The same idea powers real tools such as fail2ban and a SIEM's detection rules. The Sentinel track builds a much bigger C# version; this is the Python one in about 150 lines.
+The same idea powers real tools such as fail2ban and a SIEM's detection rules. This one does the core of the job in about 150 lines of Python.
 
 ## What you'll learn
 

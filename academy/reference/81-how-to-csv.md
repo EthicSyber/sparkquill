@@ -103,5 +103,5 @@ var best = scores
 foreach (var b in best) Console.WriteLine($"{b.Player,-12} {b.Total,6} in {b.Games} games");
 ```
 
-> [!PYTHON]
-> The hand-rolled parser is what Python's `csv` module does for you; in C#, CsvHelper is the `csv.DictReader` equivalent.
+> [!TIP]
+> The hand-rolled parser shows what CSV involves. For real files with quoted commas and odd line endings, a library such as CsvHelper handles the edge cases for you.

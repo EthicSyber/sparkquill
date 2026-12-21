@@ -109,8 +109,8 @@ var users = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 Console.WriteLine(users["ADA"]);               // admin
 ```
 
-> [!PYTHON]
-> `Dictionary` is Python's `dict`, `HashSet` is `set`, `List` is `list`, and `Queue`/`Stack` are what you'd do with `collections.deque`. One difference: C# dictionaries don't promise to keep insertion order. Use `SortedDictionary` or `OrderedDictionary<TKey, TValue>` (.NET 9+) when order matters.
+> [!PITFALL]
+> A `Dictionary` doesn't promise to keep insertion order. Use `SortedDictionary` or `OrderedDictionary<TKey, TValue>` (.NET 9+) when order matters.
 
 ## `HashSet<T>`: unique items, fast membership
 

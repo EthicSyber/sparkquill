@@ -63,8 +63,8 @@ dotnet remove package Spectre.Console
 dotnet list package --outdated
 ```
 
-> [!PYTHON]
-> `dotnet add package` is `pip install` plus adding the dependency to `pyproject.toml` in one step. Packages are restored per project; there's no virtualenv to activate.
+> [!NOTE]
+> `dotnet add package` downloads the package *and* records it in the `.csproj` in one step. Packages are restored per project, so there's no separate environment to activate.
 
 > [!PITFALL]
 > "Couldn't find a project to run" means you're not in the folder with the `.csproj` (or there are several). Use `cd`, or `dotnet run --project path/to/App.csproj`.

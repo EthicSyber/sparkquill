@@ -155,8 +155,8 @@ Command-line security tools get run by scripts and schedulers. Returning `1` on 
 > [!PITFALL]
 > `line.Split(' ')` without `RemoveEmptyEntries` turns a double space into an empty string, so every index after it shifts by one and the "user" ends up in the wrong slot. Attackers know parsers are brittle; be strict about what you accept and tolerant about whitespace.
 
-> [!PYTHON]
-> `line.split()` with no argument already drops empty parts; C#'s `Split(' ')` doesn't unless you ask. `parts[2..]` is the same as Python's `parts[2:]`.
+> [!PITFALL]
+> `Split(' ')` keeps empty parts when there are two spaces in a row; pass `StringSplitOptions.RemoveEmptyEntries` to drop them. `parts[2..]` takes everything from index 2 on.
 
 > [!INTERVIEW]
 > "How do you handle untrusted input?" Validate at the boundary, parse into strong types, reject or quarantine what doesn't fit, never let one bad record stop the pipeline, and count rejections so you notice if they suddenly spike. A spike can itself be an attack.

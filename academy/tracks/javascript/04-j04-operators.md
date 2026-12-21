@@ -16,7 +16,7 @@ decks: [web-dev]
 
 ## Arithmetic
 
-JavaScript has one number type for everything (a 64-bit floating-point number, like C#'s `double`), so there's no separate integer division:
+JavaScript has one number type for everything (a 64-bit floating-point number), so there's no separate integer division:
 
 ```js run
 console.log(7 + 2, 7 - 2, 7 * 2, 7 / 2);   // 9 5 14 3.5: / never truncates
@@ -26,7 +26,7 @@ console.log(0.1 + 0.2);                     // 0.30000000000000004
 console.log(1 / 0, -1 / 0, 0 / 0);          // Infinity -Infinity NaN
 ```
 
-- `/` always gives the exact quotient: `7 / 2` is `3.5`, not `3` as in C#.
+- `/` always gives the exact quotient: `7 / 2` is `3.5`, never `3`.
 - `%` is the **remainder**, and takes the sign of the left operand.
 - `**` is "to the power of". Write `(-2) ** 2` with brackets: `-2 ** 2` is a syntax error, because it's unclear whether you mean `-(2 ** 2)`.
 - Dividing by zero doesn't throw: it gives `Infinity`, or `NaN` for `0 / 0`.
@@ -49,12 +49,12 @@ console.log(2 ** 53 + 1 === 2 ** 53);                  // true: past MAX_SAFE_IN
 console.log(Number.MAX_SAFE_INTEGER, 2n ** 64n);       // 9007199254740991 18446744073709551616n
 ```
 
-`Math.trunc` cuts towards zero, like C#'s integer division. `Math.floor` rounds down, towards minus infinity. They only differ for negative numbers, but that's exactly where bugs hide. When you need a remainder that's never negative (days of the week, positions on a circular board), use the `mod` helper above.
+`Math.trunc` cuts towards zero, dropping the fraction. `Math.floor` rounds down, towards minus infinity. They only differ for negative numbers, but that's exactly where bugs hide. When you need a remainder that's never negative (days of the week, positions on a circular board), use the `mod` helper above.
 
 Integers are exact only up to `Number.MAX_SAFE_INTEGER` (about 9 × 10¹⁵). For bigger whole numbers, such as 64-bit ids from a database, use `BigInt`: write `n` after the number, as in `2n ** 64n`.
 
-> [!PYTHON]
-> Python's `//` is floor division and `%` follows the sign of the right operand, so `-7 // 2` is `-4` and `-7 % 3` is `2`. JavaScript has no `//` (it starts a comment!), and its `%` gives `-1`. Port maths code carefully.
+> [!PITFALL]
+> `%` is a **remainder**, not a mathematical modulo: its result takes the sign of the left side, so `-7 % 3` is `-1`, not `2`. And `//` isn't an operator at all in JavaScript: it starts a comment. Use `Math.floor(a / b)` to divide and round down.
 
 ## Assignment, increment and decrement
 
@@ -76,7 +76,7 @@ Every arithmetic operator has an assignment form: `+=`, `-=`, `*=`, `/=`, `%=`, 
 
 ## `&&` and `||` return values
 
-In C#, `&&` and `||` take `bool`s and give a `bool`. In JavaScript they work on **any** values, using truthiness (J3), and return one of the operands:
+You might expect `&&` and `||` to give `true` or `false`. In JavaScript they work on **any** values, using truthiness (J3), and return one of the operands:
 
 - `a && b`: if `a` is falsy, the result is `a`; otherwise it's `b`.
 - `a || b`: if `a` is truthy, the result is `a`; otherwise it's `b`.
@@ -222,7 +222,7 @@ const rolls = Array.from({ length: 1000 }, dice);
 console.log(Math.min(...rolls), Math.max(...rolls));                // 1 6
 ```
 
-- `Math.round` rounds halves **up** (towards +∞), so `Math.round(-2.5)` is `-2`, unlike C#'s banker's rounding.
+- `Math.round` rounds halves **up** (towards +∞), so `Math.round(2.5)` is `3` but `Math.round(-2.5)` is `-2`.
 - `Math.max()` and `Math.min()` take separate arguments; spread an array into them with `...`. Called with nothing they return `-Infinity` and `Infinity`, and any `NaN` argument makes the result `NaN`.
 - `Math.random()` gives a number from 0 (inclusive) to 1 (exclusive). Multiply, `floor` and add to get a whole number in a range. It's **not** secure: for tokens, passwords or anything an attacker could guess, use `crypto.getRandomValues` or `crypto.randomUUID()`.
 
@@ -262,7 +262,7 @@ console.log(1 < 2 < 3, 3 > 2 > 1);
 ```
 
 :::answer
-`2.5 2 -2 512`: `/` doesn't truncate, the remainder takes the left side's sign, and `**` groups from the right. Then an empty string (`??` keeps `""`), `x`, `0` and `z`. Finally `true false`: `1 < 2 < 3` is `true < 3`, which is `1 < 3`; but `3 > 2 > 1` is `true > 1`, which is `1 > 1`, which is `false`. Chained comparisons don't work in JavaScript (they do in Python).
+`2.5 2 -2 512`: `/` doesn't truncate, the remainder takes the left side's sign, and `**` groups from the right. Then an empty string (`??` keeps `""`), `x`, `0` and `z`. Finally `true false`: `1 < 2 < 3` is `true < 3`, which is `1 < 3`; but `3 > 2 > 1` is `true > 1`, which is `1 > 1`, which is `false`. Chained comparisons don't work in JavaScript: write `1 < x && x < 3`.
 :::
 
 **2.** Write `formatDuration(totalSeconds)` that turns seconds into `m:ss`, or `h:mm:ss` from an hour up.
@@ -318,7 +318,7 @@ The third line is empty: the display name is `""`, and `??` keeps it because it 
 ## Project: Change maker
 
 > [!PROJECT]
-> The JavaScript twin of C# Guide M4's cashier tool. Build a page with "Amount due" and "Amount paid" inputs and a **Make change** button. Show the change, then the fewest bills and coins that make it up, using $20, $10, $5, $1, 25¢, 10¢, 5¢ and 1¢, skipping any with a count of zero. Reject invalid input and payments that are too small, with a friendly message.
+> Build a page with "Amount due" and "Amount paid" inputs and a **Make change** button. Show the change, then the fewest bills and coins that make it up, using $20, $10, $5, $1, 25¢, 10¢, 5¢ and 1¢, skipping any with a count of zero. Reject invalid input and payments that are too small, with a friendly message.
 >
 > Work in **integer cents** throughout: convert once at the start, and format as dollars only for display.
 
@@ -425,7 +425,7 @@ abc from 5: Enter both amounts as numbers, like 12.37
   1 × 1¢
 ```
 
-Compare it with the C# version: C# has `decimal` and integer division built in, while JavaScript makes you choose cents and `Math.trunc` yourself. Once you do, the algorithm is identical.
+The two decisions that make it correct are working in whole cents (so floating-point fractions never creep in) and using `Math.trunc` for the division. After that, the algorithm is just "take as many of the biggest coin as fit, then move to the next".
 :::
 
 > [!CHALLENGE]

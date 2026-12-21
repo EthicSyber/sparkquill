@@ -109,7 +109,7 @@ var url = $"search?q={q}&page=2";
 var builder = new UriBuilder("https://api.example.com/search") { Query = $"q={q}&page=2" };
 ```
 
-> [!PYTHON]
-> `HttpClient` covers what `requests`/`httpx` do: `GetFromJsonAsync` is `httpx.get(url).json()`, and `EnsureSuccessStatusCode()` is `raise_for_status()`.
+> [!PITFALL]
+> `GetFromJsonAsync` throws on an error status, but `GetAsync` doesn't: a `404` still returns a response. Call `EnsureSuccessStatusCode()` or check `IsSuccessStatusCode` before you read the body.
 
 A worked example lives in [How to call a REST API](/reference/how-to-call-an-api).

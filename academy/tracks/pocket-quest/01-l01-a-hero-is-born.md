@@ -109,12 +109,12 @@ Console.WriteLine(hero.Status());        // Ari: 30/30 HP, 15g  (capped at MaxHp
 
 If the constructor always sets the value, `{ get; }` is tighter than `init`, because `init` would also let a caller override it in an object initializer.
 
-> [!PYTHON]
-> A property is like Python's `@property`, but you rarely write the getter body: `{ get; private set; }` gives you a hidden field plus the access rules in one line. And the rules are *enforced*. In Python, `hero.hp = 999` always works; in C# it's a compile error.
+> [!NOTE]
+> You rarely write a property's getter body: `{ get; private set; }` gives you a hidden field plus the access rules in one line. And the rules are *enforced*: `hero.Hp = 999` outside the class is a compile error.
 
 ### Constructors
 
-The constructor's job is to leave the object in a **valid state**. After `new Hero("Ari", 30)`, `Hp` is already 30, so no code can ever see a half-built hero. It's Python's `__init__`, except `self.` is implicit: `Hp = maxHp` means `this.Hp = maxHp`.
+The constructor's job is to leave the object in a **valid state**. After `new Hero("Ari", 30)`, `Hp` is already 30, so no code can ever see a half-built hero. Inside it, `this.` is implicit: `Hp = maxHp` means `this.Hp = maxHp`.
 
 ### `var` is still static typing
 

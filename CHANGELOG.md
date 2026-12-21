@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-21
+
+Every lesson and reference page now stands on its own: nothing assumes you already know Python, C# or another language.
+
+### Changed
+
+- The "compared with Python" boxes (84 of them across the C# reference, the C# Guide, Pocket Quest, Sentinel, ASP.NET, JavaScript, the web reference and the SQL reference) are gone. Each one became a plain note, tip or pitfall that keeps the useful fact, or was removed when it only made sense to someone who knew Python.
+- Lessons no longer explain ideas as "like C#'s…" or "as in Python", and tables no longer have a Python column (C# types, the Pocket Quest project files, access modifiers). The SQL "thinking in sets" page shows the loop as plain pseudocode instead of C#.
+- Track introductions for Python, Rust, C and SQL no longer start with "Coming from C#?" tips. The Rust and C comparison pages are kept for readers who want them, retitled as optional, and no longer listed as a first step.
+- JavaScript and Python projects no longer describe themselves as the twin of a C# Guide module, and the Python Expense Tracker no longer asks you to compare it with the C# one.
+- The HTML forms project (H5) stands alone: the form now submits to a thanks page you write yourself, instead of needing the ASP.NET track's API.
+- The authoring guide has a new "Write for someone new" section, the `[!PYTHON]` and `[!RUST]` callouts are no longer documented, and a test fails if one comes back.
+
 ## [1.18.0] - 2026-12-21
 
 SQL arrives: the first part of "Databases and query languages", with a reference shelf, a new track and a quiz deck. NoSQL and KQL follow in the next releases.
@@ -469,7 +482,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.18.1...HEAD
+[1.18.1]: https://github.com/EthicSyber/sparkquill/compare/v1.18.0...v1.18.1
 [1.18.0]: https://github.com/EthicSyber/sparkquill/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/EthicSyber/sparkquill/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/EthicSyber/sparkquill/compare/v1.15.0...v1.16.0

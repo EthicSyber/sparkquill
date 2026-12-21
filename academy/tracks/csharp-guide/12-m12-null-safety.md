@@ -157,8 +157,8 @@ Warnings are easy to ignore. In the `.csproj`:
 
 Now a possible null dereference stops the build. On an old codebase, turn it on file by file with `#nullable enable` at the top.
 
-> [!PYTHON]
-> Like adding type hints with `Optional[str]` (`str | None`) and running a strict type checker, except the C# compiler checks every build and the hints are on by default.
+> [!NOTE]
+> Nullable reference types are on by default in new projects, so the compiler checks every build for places where a `null` could slip through.
 
 ## Practice
 

@@ -64,8 +64,8 @@ typeof(Hero)                 // the Type object
 nameof(hp)                   // "hp": the name as a string, refactor-safe
 ```
 
-> [!PYTHON]
-> `&&` / `||` / `!` are `and` / `or` / `not`. `a ?? b` is like `a if a is not None else b`, which is **not** the same as `a or b`, because `0` and `""` are valid values in C#. `^1` is Python's `-1` index.
+> [!PITFALL]
+> `a ?? b` only falls back when `a` is `null`. `0`, `""` and `false` are real values, so `0 ?? 5` is `0`. `^1` means "one from the end", so `items[^1]` is the last item.
 
 > [!PITFALL]
 > `x = x++` leaves `x` unchanged. Never use `++` inside a bigger expression; put it on its own line.

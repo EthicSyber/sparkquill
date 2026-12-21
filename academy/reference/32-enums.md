@@ -53,5 +53,5 @@ char symbol = kind switch
 };
 ```
 
-> [!PYTHON]
-> Like `enum.Enum` / `enum.IntFlag`, but a C# enum is just a named `int`. It can't carry data or methods per member. For variants with data, use records or C# 15 unions.
+> [!PITFALL]
+> A C# enum is a named `int`. Its members can't carry their own data or methods, and any `int` can be cast to the enum, even one with no name. For variants with data, use records or C# 15 unions.

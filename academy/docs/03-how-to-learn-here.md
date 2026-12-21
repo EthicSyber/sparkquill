@@ -32,8 +32,8 @@ Every written lesson follows the same shape, so you always know where you are:
 
 ## The colored boxes
 
-> [!PYTHON]
-> How this compares to what you already know.
+> [!NOTE]
+> Background worth knowing: how something works under the hood.
 
 > [!PITFALL]
 > The mistake most people make here.

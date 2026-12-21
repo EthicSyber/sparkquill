@@ -56,8 +56,8 @@ Caught: The input string 'ten' was not in a correct format.
 
 For `"ten"`, `int.Parse` threw a `FormatException`. `ParseAge` didn't catch it, so it stopped; `AgeNextYear` didn't either, so "AgeNextYear finishes" never printed. The `catch` at the top handled it. If nothing catches an exception, the program ends with "Unhandled exception" and the **stack trace**: the list of methods it passed through, which is the first thing to read when debugging.
 
-> [!PYTHON]
-> Same model as Python's `raise` and `try`/`except`/`finally`. `catch (FormatException ex)` is `except ValueError as ex`, `throw;` is a bare `raise`, and an inner exception is `raise ... from ex`. C# has no `else` clause on `try`.
+> [!TIP]
+> `throw;` on its own rethrows and keeps the original stack trace, while `throw ex;` loses it. Pass the original as an inner exception (`new InvalidOperationException("Could not save", ex)`) when you wrap one.
 
 ## try, catch, finally
 

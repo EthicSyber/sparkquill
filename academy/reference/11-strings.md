@@ -69,8 +69,8 @@ string result = sb.ToString();
 
 Concatenating with `+=` in a big loop creates a new string every time. `StringBuilder` grows one buffer instead.
 
-> [!PYTHON]
-> `$"..."` is an f-string, `@"..."` is like `r"..."`, and raw `"""` strings are like triple-quoted strings without escapes. `string.Join(sep, items)` is `sep.join(items)`, with the arguments reversed.
+> [!TIP]
+> `$"..."` fills in `{values}`, `@"..."` turns off backslash escapes (handy for Windows paths), and raw `"""` strings need no escapes at all. To glue a list together, `string.Join(", ", items)` puts the separator first.
 
 > [!PITFALL]
 > `ToUpper()` and `ToLower()` use the current culture. In Turkish, `"i".ToUpper()` is `"İ"`. Use `ToUpperInvariant()` for anything that isn't display text.

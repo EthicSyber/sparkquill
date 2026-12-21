@@ -68,8 +68,8 @@ if (input is not ("1" or "2" or "3")) Console.WriteLine("Type 1, 2 or 3.");
 
 `when` adds an extra condition to an arm: `Weapon w when w.Bonus > hero.Attack => ...`.
 
-> [!PYTHON]
-> This is Python's `match`, but as an expression that returns a value, with `and`/`or`/`not` combinators and relational patterns (`< 10`), which Python needs a guard for.
+> [!NOTE]
+> A `switch` *expression* returns a value, and patterns combine with `and`, `or` and `not`, plus relational patterns such as `< 10`, so most `if/else if` ladders collapse into one readable table.
 
 > [!PITFALL]
 > Order matters: `_` or a broad pattern placed first makes the later arms unreachable (error CS8510). Put specific arms before general ones.

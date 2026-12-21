@@ -20,7 +20,7 @@ Every module has:
 - stretch goals, a quick-reference table and a self-check
 
 > [!TIP]
-> Coming from C#? The "Python" boxes in the C# Guide compare the two languages from the other side. In this track, look for **note** boxes that point out where Python differs from C#: no braces, no declarations, duck typing, and "batteries included".
+> No other programming language is assumed: P0 starts from installing Python. When a module meets a new idea, such as indentation for blocks or duck typing, it explains it there and links to the reference page.
 
 ## The path
 

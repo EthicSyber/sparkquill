@@ -68,8 +68,8 @@ scheme       host        port   path        query string    fragment (browser on
 
 Headers carry metadata: `Content-Type` (what format the body is), `Accept` (what format the client wants), `Authorization` (credentials), `Cache-Control` and many more. APIs mostly exchange **JSON**, and ASP.NET Core converts your C# objects to and from JSON automatically.
 
-> [!PYTHON]
-> If you've used Flask or FastAPI, minimal APIs will feel familiar: `app.MapGet("/quotes", ...)` is `@app.get("/quotes")`. The differences: everything is typed, the compiler checks your handlers, and ASP.NET Core is one of the fastest web frameworks available.
+> [!NOTE]
+> `app.MapGet("/quotes", ...)` says "when a GET request for `/quotes` arrives, run this". Everything is typed, so the compiler checks your handlers, and ASP.NET Core is one of the fastest web frameworks available.
 
 ## What ASP.NET Core is
 

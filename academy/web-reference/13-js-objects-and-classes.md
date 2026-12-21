@@ -119,5 +119,5 @@ class Timer {
 const { start } = new Timer();   // ⚠ detached: start() now has this === undefined
 ```
 
-> [!PYTHON]
-> Objects are like dicts you can also call methods on, and classes look familiar. Differences: `this` isn't passed explicitly and can get lost when you pass a method around; `#private` fields are really private (unlike `_name`); and there's no operator overloading.
+> [!PITFALL]
+> `this` is set by how a method is *called*, so it gets lost when you pass a method around as a callback (`button.onclick = player.heal`). Wrap it in an arrow function or use `bind`. Fields that start with `#` are truly private: code outside the class can't read them at all.

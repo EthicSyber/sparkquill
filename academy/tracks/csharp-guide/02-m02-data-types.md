@@ -24,8 +24,8 @@ count = 4;                // fine: still an int
 // count = "four";        ❌ CS0029: cannot convert string to int
 ```
 
-> [!PYTHON]
-> In Python, *values* have types but variables don't: `x = 3` then `x = "three"` is fine. In C#, the **variable** has a type for its whole life.
+> [!NOTE]
+> In C#, the **variable** has a type for its whole life. Once `hp` is an `int`, it can never hold `"three"`; the compiler stops you before the program runs.
 
 ## Integer types
 
@@ -222,8 +222,8 @@ checked
 
 By default, integer arithmetic wraps around silently, for speed. Wrap risky calculations in `checked { }`, or turn checking on for the whole project with `<CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>` in the `.csproj`.
 
-> [!PYTHON]
-> Python integers never overflow; they just grow. C# integers have a fixed size. A total of milliseconds since 1970 overflows an `int` after about 25 days, which is a real bug that has happened in production.
+> [!PITFALL]
+> C# integers have a fixed size, so they can overflow. A count of milliseconds since 1970 overflows an `int` after about 25 days, which is a real bug that has happened in production.
 
 ## Value types and reference types (preview)
 

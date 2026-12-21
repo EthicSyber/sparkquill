@@ -57,7 +57,7 @@ def category_for(path: Path) -> str:
 Keeping the rules as **data** (a dict) instead of a long `if/elif` chain means adding a category is one line, and you could later load it from a JSON file. Sets make `ext in extensions` fast. `suffix.lower()` treats `.JPG` like `.jpg`.
 
 > [!NOTE]
-> In C# you'd write `Dictionary<string, HashSet<string>>`. In Python the literal syntax `{"Images": {".jpg"}}` builds the same thing, and the type hint is optional documentation.
+> The literal `{"Images": {".jpg"}}` builds a dict whose values are sets in one go. The type hint `dict[str, set[str]]` is optional documentation: Python doesn't check it when the program runs, but your editor and tools like mypy do.
 
 ## Step 2: plan before you move
 

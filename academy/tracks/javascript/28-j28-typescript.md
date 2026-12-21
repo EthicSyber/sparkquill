@@ -1,7 +1,7 @@
 ---
 title: "J28: TypeScript essentials"
 group: "Part 5: Real-world JavaScript"
-summary: Why TypeScript, type annotations, interfaces and types, unions, generics, narrowing, and strict mode, with C# comparisons.
+summary: Why TypeScript, type annotations, interfaces and types, unions, generics, narrowing, and strict mode.
 status: outline
 ---
 ## What this module will cover
@@ -9,7 +9,7 @@ status: outline
 - Types that disappear at runtime
 - Annotations, inference, `interface` vs `type`
 - Unions, literal types and narrowing
-- Generics (compared with C#)
+- Generics: functions and types that work for any type
 - `strict` settings
 - Typing DOM code
 

@@ -93,5 +93,5 @@ A badly written pattern like `(a+)+$` can take exponential time on hostile input
 > [!TIP]
 > Before reaching for regex, check whether `string.Split`, `StartsWith`, `int.TryParse` or a parser library does the job more clearly.
 
-> [!PYTHON]
-> Same ideas as `re`, with two differences: named groups are `(?<name>...)` (Python's `(?P<name>...)` doesn't work), and you get `Match.Groups["name"].Value` instead of `m.group("name")`.
+> [!NOTE]
+> Named groups are written `(?<name>...)` and read back with `match.Groups["name"].Value`.

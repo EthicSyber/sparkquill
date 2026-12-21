@@ -92,5 +92,5 @@ var names = from i in loot
 
 It compiles to the same method calls. Method syntax is more common in modern code.
 
-> [!PYTHON]
-> `Where` + `Select` is a list comprehension `[i.name for i in loot if i.value > 20]`, but lazy like a generator expression. `SelectMany` is a nested comprehension; `GroupBy` is like `itertools.groupby` without needing to sort first.
+> [!NOTE]
+> LINQ is lazy: `loot.Where(i => i.Value > 20).Select(i => i.Name)` does nothing until you loop over it or call `ToList()`. `SelectMany` flattens nested lists; `GroupBy` groups without sorting first.

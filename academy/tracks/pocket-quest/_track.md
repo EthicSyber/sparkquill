@@ -16,7 +16,7 @@ Every lesson has the same parts:
 1. **Why**: what the game needs right now.
 2. **Pseudocode**: the plan in plain words.
 3. **Code**: worked through step by step, with a `// meaning:` note on every new keyword.
-4. **How it works**: the mental model, the Python comparison, and the pitfalls.
+4. **How it works**: the mental model, the trace tables, and the pitfalls.
 5. **Challenge**: one or two extensions you write yourself.
 6. **Self-check** and **Checkpoint**: questions to answer in your own words, and a line to note what you finished.
 

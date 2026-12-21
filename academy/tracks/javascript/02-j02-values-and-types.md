@@ -79,8 +79,8 @@ var old = 5;
 
 `let` and `const` declarations are known from the start of their block, but touching them before the declaration line throws. That zone is called the **temporal dead zone**. It turns `var`'s silent `undefined` bugs into loud errors.
 
-> [!PYTHON]
-> Python has no declarations at all: assignment creates the variable. JavaScript requires `let`/`const` (or a `ReferenceError` in strict mode). And JavaScript's `{ }` blocks create scope, while a Python `if` block doesn't.
+> [!NOTE]
+> Always declare a variable with `let` or `const` before using it. In strict mode, assigning to a name that was never declared is a `ReferenceError`. A variable declared inside `{ }` (an `if` block, a loop) only exists inside those braces: that's its **scope**.
 
 ## The types
 
@@ -109,7 +109,7 @@ console.log(null === null);                         // the right way to detect n
 
 ## Numbers: one type for everything
 
-C# has `int`, `long`, `double` and `decimal`. JavaScript has **one** `number` type: a 64-bit floating-point value, the same as C#'s `double`. That has consequences:
+Many languages have separate types for whole numbers and fractions. JavaScript has **one** `number` type for both: a 64-bit floating-point value (the IEEE 754 "double" format). That has consequences:
 
 ```js run
 console.log(7 / 2);                    // 3.5: no integer division
@@ -171,7 +171,7 @@ console.log(single.length, double.toUpperCase(), template);
 console.log(true && false, true || false, !true);
 ```
 
-Strings are immutable, like in C# and Python. J5 covers them in depth.
+Strings are immutable: every string method returns a new string and leaves the original alone. J5 covers them in depth.
 
 ## undefined vs null
 
@@ -212,10 +212,10 @@ console.log(list1.length, copy.length);   // 4 5
 console.log([1, 2] === [1, 2]);   // false: two different arrays, compared by identity
 ```
 
-This is the same model as C# classes (Module M11 of the C# Guide) and Python lists: primitives behave like values, and objects and arrays are references.
+So primitives behave like **values** (each variable has its own copy), and objects and arrays are **references** (two variables can point at the same object).
 
-> [!PYTHON]
-> Same as Python: `b = a` on a list shares it, and `[...a]` is like `a.copy()` or `a[:]`. The difference is that JavaScript strings and numbers are true primitives, not objects.
+> [!TIP]
+> `b = a` on an array makes `b` a second name for the **same** array. To get an independent copy, write `b = [...a]` (a shallow copy: objects inside it are still shared) or `structuredClone(a)` (a deep copy).
 
 ## Practice
 
@@ -278,7 +278,7 @@ for (const v of [null, [], NaN, 42, "x", {}, undefined, 5n]) {
 ## Project: Type explorer and precision lab
 
 > [!PROJECT]
-> The JavaScript twin of C# Guide M2. Print three sections:
+> Print three sections:
 > 1. **Types table:** for each sample value (`42`, `3.14`, `"text"`, `true`, `undefined`, `null`, `10n`, `Symbol("s")`, `{}`, `[]`, a function), show the value, `typeof`, and a "better check" column (e.g. `Array.isArray` for arrays, `=== null` for null).
 > 2. **Precision lab:** add `0.1` ten times as a number, add `10` cents ten times as integers, and show which one is exactly 1 dollar.
 > 3. **Limits lab:** show `Number.MAX_SAFE_INTEGER`, what happens when you add 1 and 2 to it as numbers, and the same with BigInt.

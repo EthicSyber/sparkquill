@@ -12,7 +12,7 @@ decks: [web-dev]
 - `console.log` and its siblings
 - Statements, semicolons, comments and naming
 - Strict mode, and the three error types you'll meet first
-- How JavaScript differs from C# and Python at a glance
+- JavaScript's main features at a glance
 
 ## Where JavaScript runs
 
@@ -28,8 +28,8 @@ JavaScript code is run by a **JavaScript engine**:
 
 The **language** is the same everywhere; it's standardized as *ECMAScript* (that's what "ES2015" or "ES2025" refer to). What differs is the **environment** around it: browsers give you `document` and `window`; Node.js gives you files, processes and networking instead.
 
-> [!PYTHON]
-> Like Python, JavaScript is **dynamically typed**: variables don't have types, values do. Unlike Python, its engines compile hot code to machine code on the fly (JIT), which makes modern JavaScript very fast.
+> [!NOTE]
+> JavaScript is **dynamically typed**: variables don't have types, values do, and the same variable can hold a number now and text later. Its engines compile frequently run code to machine code on the fly (just-in-time, or JIT, compilation), which makes modern JavaScript very fast.
 
 ## Setting up
 
@@ -191,18 +191,18 @@ In DevTools, each error shows the file and line, and you can click straight to i
 > [!HINT]
 > "Cannot read properties of undefined (reading 'x')" is the most common JavaScript error of all. It means you wrote `something.x` while `something` was `undefined`. Look at what's **before** the dot.
 
-## JavaScript, C# and Python at a glance
+## JavaScript at a glance
 
-| | JavaScript | C# | Python |
-|---|---|---|---|
-| typing | dynamic | static | dynamic |
-| checked before running? | only syntax | the whole program | only syntax |
-| variables | `let`, `const` | `int x`, `var x` | `x = 1` |
-| blocks | `{ }` | `{ }` | indentation |
-| equality | `===` (always use this) | `==` | `==` |
-| "nothing" | `undefined` **and** `null` | `null` | `None` |
-| text | `"…"`, `'…'`, `` `…${x}` `` | `"…"`, `$"…{x}"` | `"…"`, `f"…{x}"` |
-| concurrency | single thread + event loop, `async`/`await` | threads + `async`/`await` | threads/asyncio |
+| Feature | In JavaScript | Covered in |
+|---|---|---|
+| typing | dynamic: values have types, variables don't | J2 |
+| checked before running? | only the syntax; other mistakes show up when that line runs | this module |
+| variables | `let` (can change) and `const` (can't be reassigned) | J2 |
+| blocks | `{ }` around the statements of an `if`, a loop or a function | J6 |
+| equality | `===` (always use this one) | J3 |
+| "nothing" | two values: `undefined` **and** `null` | J2 |
+| text | `"…"`, `'…'`, and template literals `` `…${x}` `` | J5 |
+| doing several things at once | one thread with an event loop, plus `async`/`await` | J11 |
 
 ## Practice
 
@@ -268,7 +268,7 @@ console.log("done");
 ## Project: Business card printer
 
 > [!PROJECT]
-> The same project as C# Guide M1, so you can compare the two languages. Store a name, a job title, an email and a city in variables, and print a framed business card to the console. Every line must be the same width, and values that are too long should be cut with `…`.
+> Store a name, a job title, an email and a city in variables, and print a framed business card to the console. Every line must be the same width, and values that are too long should be cut with `…`.
 
 ```text
 +------------------------------+
@@ -313,7 +313,7 @@ console.log(line(email));
 console.log(line(city));
 console.log(border);
 ```
-Compare with the C# version: `padEnd` replaces `{x,-28}`, `"-".repeat(n)` replaces `new string('-', n)`, and `slice` replaces a range. There's no `Console.ReadLine` in the browser; reading user input comes with forms and events in J15–J16.
+`padEnd` pads a value to a fixed width, `"-".repeat(n)` builds the border, and `slice` cuts values that are too long. The browser has no "read a line from the keyboard" function; reading what the user types comes with forms and events in J15–J16.
 :::
 
 > [!CHALLENGE]

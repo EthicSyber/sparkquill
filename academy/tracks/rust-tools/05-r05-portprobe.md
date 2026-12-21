@@ -93,7 +93,7 @@ let addr: SocketAddr = "127.0.0.1:9".parse()?;
 println!("{:?}", probe(addr, Duration::from_millis(300)));
 ```
 
-`_stream` is dropped at the end of the match arm, which closes the connection; Rust's `Drop` does the clean-up you'd write by hand in C. Deriving `PartialOrd` and `Ord` lets results be sorted later.
+`_stream` is dropped at the end of the match arm, which closes the connection; Rust's `Drop` does that clean-up for you, so there's no close call to forget. Deriving `PartialOrd` and `Ord` lets results be sorted later.
 
 > [!NOTE]
 > A full handshake is what `nmap -sT` (a "connect scan") does. Tools like nmap's default SYN scan send raw packets instead and need root; a connect scan needs no privileges, which makes it the right tool for checking your own services.

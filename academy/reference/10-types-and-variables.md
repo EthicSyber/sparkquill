@@ -5,17 +5,17 @@ summary: Built-in types, literals, var, const vs readonly, conversions and casts
 ---
 ## Built-in types
 
-| C# | .NET type | Size | Example literal | Python |
+| C# | .NET type | Size | Example literal | Use it for |
 |---|---|---|---|---|
-| `bool` | `Boolean` | 1 byte | `true`, `false` | `bool` |
-| `int` | `Int32` | 32-bit | `42`, `1_000_000`, `0xFF` | `int` (unbounded) |
-| `long` | `Int64` | 64-bit | `42L` | `int` |
-| `double` | `Double` | 64-bit float | `0.25`, `1e-3` | `float` |
-| `float` | `Single` | 32-bit float | `0.25f` | — |
-| `decimal` | `Decimal` | 128-bit base-10 | `19.99m` | `decimal.Decimal` |
-| `char` | `Char` | 16-bit UTF-16 | `'a'`, `'\n'` | 1-character `str` |
-| `string` | `String` | reference | `"text"` | `str` |
-| `object` | `Object` | reference | — | `object` |
+| `bool` | `Boolean` | 1 byte | `true`, `false` | yes/no flags |
+| `int` | `Int32` | 32-bit | `42`, `1_000_000`, `0xFF` | everyday whole numbers |
+| `long` | `Int64` | 64-bit | `42L` | big counts, file sizes, timestamps |
+| `double` | `Double` | 64-bit float | `0.25`, `1e-3` | measurements and science |
+| `float` | `Single` | 32-bit float | `0.25f` | graphics, game engines |
+| `decimal` | `Decimal` | 128-bit base-10 | `19.99m` | money |
+| `char` | `Char` | 16-bit UTF-16 | `'a'`, `'\n'` | one UTF-16 character |
+| `string` | `String` | reference | `"text"` | text |
+| `object` | `Object` | reference | — | anything (rarely what you want) |
 
 `int` overflows silently by default: `int.MaxValue + 1` wraps to `int.MinValue`. Wrap code in `checked { }` to throw instead.
 
@@ -29,8 +29,8 @@ int gold;                  // declared, not assigned...
 // Console.WriteLine(gold);   ❌ CS0165: use of unassigned local variable
 ```
 
-> [!PYTHON]
-> A Python variable can hold anything at any time. A C# variable has **one type forever**: `var x = 5; x = "hi";` is a compile error.
+> [!NOTE]
+> A C# variable has **one type for its whole life**: `var x = 5; x = "hi";` is a compile error. `var` doesn't mean "any type"; it means "the compiler works out the type from the value".
 
 ## const vs readonly
 

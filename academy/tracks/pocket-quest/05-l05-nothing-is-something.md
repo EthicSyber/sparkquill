@@ -104,8 +104,8 @@ With `<Nullable>enable</Nullable>` on (it is, by default):
 
 These are compile-time **warnings**, not runtime checks. Ignore them and you get a `NullReferenceException` at runtime. Turn them into errors in the `.csproj` with `<WarningsAsErrors>nullable</WarningsAsErrors>`.
 
-> [!PYTHON]
-> `Weapon?` is `Optional[Weapon]`, except the C# compiler always checks it, without needing mypy.
+> [!NOTE]
+> `Weapon?` says "this may be null", and the compiler checks every use on every build.
 
 ### Flow analysis
 

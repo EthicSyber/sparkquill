@@ -28,7 +28,6 @@ FastAPI generates interactive documentation at `/docs` from your code, data live
 - Dependencies: a database connection per request, settings, an API key
 - Errors as clear JSON with the right status code
 - Testing with `TestClient` and dependency overrides
-- How it maps onto what you built in ASP.NET Core
 
 ## REST in one table
 
@@ -72,7 +71,7 @@ class Task(TaskIn):
 Separate **input** and **output** models are a habit worth keeping: clients can't set `id` or `created`, and you can add internal columns without leaking them. For `PATCH`, `patch.model_dump(exclude_unset=True)` gives only the fields the client actually sent, so "not sent" and "set to null" are different.
 
 > [!NOTE]
-> These are the same idea as the DTO records with validation in the ASP.NET Core track. `Field(ge=1, le=5)` is `[Range(1, 5)]`, and FastAPI's automatic `422` is `ValidationProblem`.
+> The model is the contract for the request body. `Field(ge=1, le=5)` means "a number from 1 to 5", and when a request breaks the rules FastAPI answers `422 Unprocessable Content` with a JSON list of what was wrong, before your function runs.
 
 ## Step 2: a database connection per request
 
@@ -125,7 +124,7 @@ def require_key(settings: SettingsDep, x_api_key: Annotated[str | None, Header()
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "missing or wrong X-API-Key header")
 ```
 
-`secrets.compare_digest` takes the same time whether the first or the last character is wrong, so attackers can't guess the key one character at a time from response timings. A single shared key is fine for a personal API; multi-user apps need real authentication (OAuth2 and JWTs, as in the ASP.NET Core track's A11).
+`secrets.compare_digest` takes the same time whether the first or the last character is wrong, so attackers can't guess the key one character at a time from response timings. A single shared key is fine for a personal API; multi-user apps need real authentication, such as OAuth2 with JWTs (FastAPI's security docs walk through it).
 
 ## Step 5: tests with overrides
 

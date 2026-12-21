@@ -96,5 +96,5 @@ try { JSON.parse("{ name: 'Ada' }"); } catch (e) { console.log(e.name); }   // k
 |---|---|
 | objects, arrays, strings, numbers, `true`/`false`, `null` | `undefined`, functions, `Date` (becomes a string), `Map`/`Set`, `NaN`/`Infinity` (become `null`), comments, trailing commas |
 
-> [!PYTHON]
-> `fetch` + `res.json()` is `requests.get(url).json()` (or `httpx`), and `JSON.stringify`/`JSON.parse` are `json.dumps`/`json.loads`. Unlike `raise_for_status()`, you check `res.ok` yourself.
+> [!PITFALL]
+> `fetch` only rejects when the network fails. A `404` or `500` response still resolves, so check `res.ok` before you call `res.json()`.

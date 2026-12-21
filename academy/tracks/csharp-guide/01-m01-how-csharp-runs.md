@@ -26,8 +26,8 @@ When you run `dotnet run`, four things happen:
  Program.cs ──(compiler)──▶ App.dll (IL) ──(runtime + JIT)──▶ machine code ──▶ runs
 ```
 
-> [!PYTHON]
-> Python also compiles to bytecode (`.pyc`), but it checks types only while running. C#'s compiler checks the **whole program** before anything runs. A typo in a function you never call is still an error. That feels strict at first, and then it saves you hours.
+> [!NOTE]
+> C#'s compiler checks the **whole program** before anything runs. A typo in a method you never call is still an error. That feels strict at first, and then it saves you hours.
 
 > [!TIP]
 > "The program compiled" means the types line up. It doesn't mean the logic is right. Run it, and test it.
@@ -91,7 +91,7 @@ Console.WriteLine("one");        // a statement ends with a semicolon
 ```
 
 - Every statement ends with `;`.
-- Whitespace and indentation don't matter to the compiler (unlike Python), but they matter a lot to people. Run `dotnet format` to keep it tidy.
+- Whitespace and indentation don't matter to the compiler, but they matter a lot to people. Run `dotnet format` to keep it tidy.
 - C# is **case-sensitive**: `console.writeline` doesn't exist.
 
 ## Output

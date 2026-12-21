@@ -63,7 +63,7 @@ public abstract class Character
 ### Step 2: `Hero.cs`, the class declaration line
 
 ```csharp
-public class Hero : Character   // meaning: `: Character` = Hero inherits from Character. Python: class Hero(Character):
+public class Hero : Character   // meaning: `: Character` = Hero inherits from Character.
 ```
 
 ### Step 3: `Hero.cs`, delete the duplicates
@@ -74,7 +74,7 @@ Remove `MaxHp`, `Hp`, `IsAlive` and the whole `TakeDamage` method. `Character` p
 
 ```csharp
 // meaning: `: base(maxHp)` calls Character's constructor FIRST, passing maxHp up.
-// Python: super().__init__(max_hp), except C# forces it to run before the body.
+// The parent constructor always runs before this body.
 public Hero(string name, int maxHp) : base(maxHp)
 {
     Name = name;   // MaxHp = ... and Hp = ... are gone: Character already did them
@@ -127,25 +127,25 @@ Anything you add later that inherits from `Character`, such as a `Boss` or an `N
 2. `Character(45)`: the guard passes, `MaxHp = 45`, `Hp = 45`.
 3. Back in `Hero`'s body: `Name = "Ari"`.
 
-The parent is always fully built first. In Python you can call `super().__init__()` anywhere in the method, or forget it entirely. C# allows neither.
+The parent is always fully built first. You can't run the parent constructor halfway through the body, and you can't skip it.
 
 ### Access modifiers so far
 
-| Modifier | Who can use it | Python |
-|---|---|---|
-| `public` | everyone | a normal name |
-| `protected` | the class and its subclasses | `_hp` (a convention, not enforced) |
-| `private` | only the class itself | `__hp` (name-mangled, easy to get around) |
+| Modifier | Who can use it |
+|---|---|
+| `public` | everyone |
+| `protected` | the class and its subclasses |
+| `private` | only the class itself |
 
 C# **enforces** these: `hero.Hp = 999` in `Program.cs` is a compile error.
 
-### abstract vs Python's ABC
+### abstract classes
 
-`abstract class Character` is like `class Character(ABC)`. Python only blocks direct creation when the class has an `@abstractmethod`; C# blocks `new Character(...)` even when nothing inside is abstract. It says what you mean: a generic "character" doesn't exist in the game, only heroes and enemies do.
+`abstract class Character` means "only subclasses can be created": C# blocks `new Character(...)` even when nothing inside is abstract. It says what you mean: a generic "character" doesn't exist in the game, only heroes and enemies do.
 
 ### One parent only
 
-A C# class inherits from exactly **one** class. `class Hero(Character, Shopper)` from Python isn't possible. C#'s answer for "this can also do X" is interfaces (L7).
+A C# class inherits from exactly **one** class, so a hero can't also inherit from a `Shopper` class. C#'s answer for "this can also do X" is interfaces (L7).
 
 > [!PITFALL]
 > - **Forgetting `: base(maxHp)`:** `Character` has no parameterless constructor, so this fails with CS7036.

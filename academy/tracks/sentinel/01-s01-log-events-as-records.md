@@ -119,8 +119,8 @@ A `DateTime` can be "local", "UTC" or "unspecified", and the value doesn't tell 
 
 Every type inherits `ToString()` from `object`. Records generate a good one for you; for a class you override it yourself, as `ScanSummary` does. (`override` is covered properly in [L6 Part 2](/tracks/pocket-quest/l06-2-virtual-and-override).)
 
-> [!PYTHON]
-> `AuthEvent` is like `@dataclass(frozen=True)`. `override ToString()` is like defining `__str__`. `DateTimeOffset` is like a timezone-aware `datetime`, and `IPAddress` is like `ipaddress.ip_address(...)`.
+> [!NOTE]
+> `AuthEvent` is a record, so two events with the same values are equal. `override ToString()` controls how it prints. `DateTimeOffset` is a moment with its UTC offset, and `IPAddress` parses and validates both IPv4 and IPv6.
 
 > [!INTERVIEW]
 > "Why model log events as immutable records?" They're facts that already happened, so nothing should change them. Immutable data is safe to share between threads, makes de-duplication trivial with value equality, and gives you a tamper-evident mental model for an audit trail.

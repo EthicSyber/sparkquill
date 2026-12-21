@@ -202,8 +202,8 @@ string result = sb.ToString();   // "Numbers: 1, 2, 3, 4, 5\n"
 > [!HINT]
 > For a handful of pieces, `+` or interpolation is fine and clearer. Reach for `StringBuilder` when you build a string inside a loop, or from hundreds of pieces.
 
-> [!PYTHON]
-> Strings are immutable in both languages. Slicing is `s[2..5]` instead of `s[2:5]`; `s.Split(',')` and `string.Join(", ", parts)` replace `s.split(',')` and `", ".join(parts)`. There's no `in` operator: use `Contains`. `StringBuilder` plays the role of building a list and calling `"".join(...)`.
+> [!TIP]
+> Strings are immutable: every "change" makes a new string. `s[2..5]` slices, `s.Split(',')` and `string.Join(", ", parts)` split and join, and `s.Contains("x")` searches. When you build a string in a loop, use `StringBuilder` instead of `+=`.
 
 ## Practice
 

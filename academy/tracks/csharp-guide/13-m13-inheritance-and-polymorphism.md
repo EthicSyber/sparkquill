@@ -190,8 +190,8 @@ Rules of thumb:
 - Keep hierarchies shallow: two levels is common, four is a warning sign.
 - If the set of kinds is fixed and known, a C# 15 [union or closed hierarchy](/reference/unions-and-closed-hierarchies) may fit better.
 
-> [!PYTHON]
-> Like Python classes with `super()`, except members aren't overridable unless marked `virtual`, and only single inheritance is allowed. `abstract` is `abc.ABC` with `@abstractmethod`, enforced at compile time.
+> [!NOTE]
+> Members can't be overridden unless they're marked `virtual`, a class has only one base class, and `abstract` members *must* be overridden, checked at compile time.
 
 ## Practice
 

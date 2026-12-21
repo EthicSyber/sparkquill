@@ -39,8 +39,8 @@ app.MapGet("/books/{id:int}", (int id, IBookRepository repo) =>              // 
 
 Change the registration to `SqlBookRepository` in A8 and no endpoint changes.
 
-> [!PYTHON]
-> FastAPI's `Depends(get_repo)` is the same idea. ASP.NET Core matches by **type** instead of by a function, and manages lifetimes for you.
+> [!NOTE]
+> ASP.NET Core matches what a class asks for by **type**, builds it for you, and manages how long each object lives.
 
 ## Lifetimes
 

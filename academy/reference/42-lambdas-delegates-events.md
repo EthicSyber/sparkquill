@@ -81,8 +81,8 @@ Rule tooMany = e => e.IsFailure;
 
 Most modern code uses `Func`/`Action` instead; named delegates help when the name documents intent.
 
-> [!PYTHON]
-> Lambdas are like Python `lambda`, but they can hold full statement bodies. Functions are first-class in both languages; `Func<int, bool>` is the type hint `Callable[[int], bool]`. Events are a built-in observer pattern.
+> [!NOTE]
+> A lambda can have a full statement body in `{ }`, not just one expression. `Func<int, bool>` is the type of "a function that takes an `int` and returns a `bool`". Events are a built-in way to notify any number of listeners.
 
 > [!PITFALL]
 > A long-lived object's event holds a reference to every subscriber, so a short-lived subscriber that never unsubscribes can't be garbage collected (a memory leak). Unsubscribe in `Dispose`.

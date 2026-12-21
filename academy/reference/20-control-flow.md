@@ -60,8 +60,8 @@ Every case must end with `break`, `continue`, `return`, `throw` or `goto`. There
 
 To leave a loop from inside a switch, set a flag and `continue`, or move the loop into a method and `return`.
 
-> [!PYTHON]
-> `foreach (var x in items)` is `for x in items:`. `for (int i = 0; i < n; i++)` is `for i in range(n):`. Python has no `do/while`. There's no `for/else`; use a flag or LINQ's `Any`.
+> [!TIP]
+> Reach for `foreach` when you want each item, and `for` only when you need the index. `do/while` runs its body at least once. To ask "did any item match?", LINQ's `Any` reads better than a loop with a flag.
 
 > [!PITFALL]
 > Modifying a `List<T>` inside `foreach` over it throws `InvalidOperationException`. Loop over a copy (`foreach (var x in list.ToList())`), loop backwards by index, or use `list.RemoveAll(predicate)`.

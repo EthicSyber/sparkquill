@@ -84,7 +84,7 @@ def reset(_: Annotated[str, Depends(require_key)]):
 Dependencies are how you share database sessions, current users and settings across endpoints. A dependency with `yield` gets cleanup after the response.
 
 > [!TIP]
-> Coming from ASP.NET Core? `Depends` is FastAPI's dependency injection, Pydantic models are your DTOs with validation attributes, and `/docs` is Swagger UI out of the box.
+> Three things you get for free: `Depends` hands each endpoint the objects it needs (dependency injection), Pydantic models validate request bodies before your code runs, and `/docs` serves interactive Swagger UI for every endpoint.
 
 ## async or not?
 

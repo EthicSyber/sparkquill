@@ -5,7 +5,7 @@ order: 5
 ---
 Five ways in:
 
-- **Start here**: the [glossary](/c-reference/glossary), a one-page [syntax cheat sheet](/c-reference/syntax-cheat-sheet), [standards and compilers](/c-reference/standards-and-compilers), and [C for C#, Python and Rust developers](/c-reference/coming-from-other-languages).
+- **Start here**: the [glossary](/c-reference/glossary), a one-page [syntax cheat sheet](/c-reference/syntax-cheat-sheet), and [standards and compilers](/c-reference/standards-and-compilers). If you already know C#, Python or Rust, an optional [side-by-side comparison](/c-reference/coming-from-other-languages) maps what carries over.
 - **Language** pages go deep on one topic each. [Pointers](/c-reference/pointers) and [dynamic memory](/c-reference/dynamic-memory) are the heart of C.
 - **Standard library** covers `stdio.h`, `string.h`, `stdlib.h`, errors, time and maths, and the POSIX calls most tools need.
 - **Tools and safety** covers compiler flags, Make and CMake, debuggers, sanitizers, and [secure C](/c-reference/secure-c): the bugs attackers look for.

@@ -39,8 +39,8 @@ Console.WriteLine(Max(2.5, -1.0));        // 2.5
 
 `T` is a placeholder. At each call the compiler works out (*infers*) what `T` is from the arguments, and checks everything as if you'd written that exact type. You've used generics since M8: `List<int>` is the generic class `List<T>` with `T = int`.
 
-> [!PYTHON]
-> Python is dynamically typed, so every function is "generic" by default; type hints add `def first[T](xs: list[T]) -> T` (3.12+) for the checker only. In C# the type parameter is real: the compiler checks it and the runtime creates specialised code for value types.
+> [!NOTE]
+> The type parameter is real: the compiler checks it, and the runtime creates specialised code for value types, so a `List<int>` stores plain `int`s.
 
 ## Generic methods
 

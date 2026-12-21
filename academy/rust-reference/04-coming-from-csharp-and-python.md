@@ -1,9 +1,9 @@
 ---
-title: Rust for C# and Python developers
+title: "Optional: Rust next to C# and Python"
 group: Start here
-summary: The same ideas side by side in C#, Python and Rust, and the handful of Rust ideas that have no twin in either.
+summary: An optional side-by-side map for readers who already know C# or Python, plus the Rust ideas that have no twin in either.
 ---
-If you know C# or Python, most of Rust will feel familiar. The table maps what you know; the section after it covers what is new.
+This page is optional. Nothing else on this shelf or in the [Rust tools](/tracks/rust-tools) track assumes you know another language. If you already know C# or Python, the table maps those ideas to Rust, and the section after it covers what is new for everyone.
 
 ## Side by side
 

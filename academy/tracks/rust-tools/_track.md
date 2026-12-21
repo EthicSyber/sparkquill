@@ -20,7 +20,7 @@ Every module has:
 - stretch goals, a quick-reference table and a self-check
 
 > [!TIP]
-> Coming from C# or Python? Read [Rust for C# and Python developers](/rust-reference/coming-from-csharp-and-python) first. The one idea to get early is [ownership](/rust-reference/ownership-and-borrowing); this track practises it in every module.
+> No other programming language is assumed: R0 starts from installing Rust. The one idea to get early is [ownership](/rust-reference/ownership-and-borrowing); this track practises it in every module.
 
 ## The path
 

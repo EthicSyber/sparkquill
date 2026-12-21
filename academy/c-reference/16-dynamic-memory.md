@@ -81,7 +81,7 @@ char *dup_upper(const char *s) {
 
 ## A growable array
 
-The pattern behind every dynamic array (C#'s `List<T>`, Rust's `Vec<T>`): a pointer, a length and a capacity, doubling the capacity when it fills up.
+The pattern behind every growable array: a pointer, a length and a capacity, doubling the capacity when it fills up.
 
 ```c
 #include <stdio.h>

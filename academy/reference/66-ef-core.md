@@ -113,5 +113,5 @@ var list = await db.Players.AsNoTracking().ToListAsync(ct);
 | Returning entities straight from an API | project to a DTO record: no cycles, no over-posting |
 | Forgetting `await` on `SaveChangesAsync` | the change may never save; turn on warnings as errors |
 
-> [!PYTHON]
-> EF Core plays the role of SQLAlchemy's ORM (or the Django ORM); `DbContext` is the session, and migrations are Alembic.
+> [!NOTE]
+> EF Core is an ORM (object-relational mapper): it turns your classes into tables and your LINQ into SQL. A `DbContext` tracks the objects you load and saves their changes; migrations keep the database schema in step with your classes.

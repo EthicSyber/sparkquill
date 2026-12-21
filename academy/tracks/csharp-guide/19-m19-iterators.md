@@ -37,8 +37,8 @@ Grace
 
 Anything with a `GetEnumerator` works in `foreach`: arrays, lists, dictionaries, strings (as characters), `File.ReadLines`, and LINQ queries. The `using` matters: some enumerators hold a file or a database connection open, and `Dispose` releases it even if the loop ends early.
 
-> [!PYTHON]
-> `IEnumerable<T>` is Python's iterable and `IEnumerator<T>` its iterator. `MoveNext` plus `Current` is `next()`, with `false` instead of `StopIteration`. `yield return` works just like `yield` in a generator function.
+> [!NOTE]
+> `IEnumerable<T>` is anything you can loop over, and `IEnumerator<T>` is the cursor doing the looping. `MoveNext` returns `false` when there are no more items. `yield return` lets a method produce items one at a time.
 
 ## yield return: sequences the easy way
 

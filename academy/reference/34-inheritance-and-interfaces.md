@@ -88,8 +88,8 @@ if (c is Hero h) h.Describe();       // safe downcast
 var h2 = (Hero)c;                    // cast: throws InvalidCastException if wrong
 ```
 
-> [!PYTHON]
-> `class Hero : Character` is `class Hero(Character)`. `abstract` matches `ABC` / `@abstractmethod`; an interface is closest to `typing.Protocol`, except C# requires the class to say it implements it. There's no multiple class inheritance, so mixins become interfaces.
+> [!NOTE]
+> A class inherits from at most one base class but can implement many interfaces, and it has to say so (`class Hero : Character, IHealable`). Shared abilities that cut across classes become interfaces.
 
 > [!PITFALL]
 > Forgetting `override` on a method that matches a `virtual` one gives warning **CS0114**: your method *hides* the base one, so calls through a `Character` variable still run the base version.

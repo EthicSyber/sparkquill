@@ -43,7 +43,7 @@ Delete `Status()` and add:
 
 ```csharp
 // meaning: override = this replaces Character.Describe for heroes.
-// meaning: base.Describe() = call the PARENT's version: "30/30 HP". Python: super().describe()
+// meaning: base.Describe() = call the PARENT's version: "30/30 HP".
 public override string Describe() => $"{Name}: {base.Describe()}, {EquippedWeapon?.Name ?? "bare fists"}";
 ```
 
@@ -118,8 +118,8 @@ Choose `virtual` when there's a sensible default, as with `Describe()`. Choose `
 
 Every class inherits from `object`, and `object.ToString()` is `virtual`. Its default prints the type's name, `PocketQuest.Hero`, which is useless. Overriding it means `$"{hero}"`, `Console.WriteLine(hero)` and the debugger's watch window all show something meaningful. Records (L4) write a `ToString()` override for you; classes don't.
 
-> [!PYTHON]
-> In Python **every** method can be overridden, and there's no keyword: a subclass just defines a method with the same name. C# makes both sides opt in: the parent says `virtual` ("this may change") and the child says `override` ("I'm changing it on purpose"). `ToString()` is C#'s `__str__`, and `base.Describe()` is `super().describe()`.
+> [!NOTE]
+> C# makes both sides opt in: the parent says `virtual` ("this may change") and the child says `override` ("I'm changing it on purpose"). `ToString()` is the method every object has for turning itself into text, and `base.Describe()` calls the parent's version.
 
 > [!PITFALL]
 > **Forgetting `override`.** Write `public string Describe()` in `Hero`, without `override`, and it still compiles, with a warning:

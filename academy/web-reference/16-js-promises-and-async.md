@@ -117,5 +117,5 @@ await fetch(url, { signal: controller.signal });                       // throws
 | forgetting `await`: `const data = res.json();` | `const data = await res.json();` |
 | `return await` missing inside `try` | `return await work();` so the `catch` sees errors |
 
-> [!PYTHON]
-> The same model as `asyncio`: `async def` / `await`, `asyncio.gather` is `Promise.all`, `asyncio.wait_for` is a timeout. The difference: the browser already runs an event loop, so there's no `asyncio.run()`.
+> [!NOTE]
+> The browser already runs an event loop, so any `async` function can `await` without you starting anything. `Promise.all` waits for several promises at once, and `fetch(url, { signal: AbortSignal.timeout(5000) })` gives up after five seconds.

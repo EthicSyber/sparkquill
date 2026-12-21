@@ -3,17 +3,17 @@ title: Thinking in sets
 group: Start here
 summary: For programmers: why SQL describes the result instead of the steps, and the habits from loops and objects that make SQL slow or wrong.
 ---
-In C#, Python or Rust you write **how**: loop over the orders, check each one, add to a total. In SQL you write **what**: "the total of the orders that match". The database decides how, using indexes and statistics you don't see. That's why a short query can replace a page of code, and why code that loops over rows one at a time is usually the slowest way to use a database.
+In most programming languages you write **how**: loop over the orders, check each one, add to a total. In SQL you write **what**: "the total of the orders that match". The database decides how, using indexes and statistics you don't see. That's why a short query can replace a page of code, and why code that loops over rows one at a time is usually the slowest way to use a database.
 
 ## One statement, the whole set
 
-The C# way to find each customer's spending:
+The loop way to find each customer's spending, in plain pseudocode:
 
-```csharp
-var totals = new Dictionary<int, decimal>();
-foreach (var order in orders)
-    foreach (var item in order.Items)
-        totals[order.CustomerId] = totals.GetValueOrDefault(order.CustomerId) + item.Qty * item.UnitPrice;
+```text
+totals = an empty table of customer → amount
+for each order:
+    for each item in that order:
+        add item.qty × item.unit_price to totals[order.customer_id]
 ```
 
 The SQL way says what the answer is:
@@ -74,5 +74,5 @@ FROM order_totals;
 (1 row)
 ```
 
-> [!PYTHON]
-> If you know pandas, a `DataFrame` is a table, `df[df.price > 50]` is `WHERE`, `groupby().agg()` is `GROUP BY`, and `merge` is `JOIN`. SQL does the same work where the data lives.
+> [!NOTE]
+> Each clause is one step on the whole set: `WHERE` keeps some rows, `GROUP BY` folds rows into groups, `JOIN` matches rows across tables. The database does that work where the data lives, instead of your program fetching every row and looping over it.

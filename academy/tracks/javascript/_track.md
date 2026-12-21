@@ -10,7 +10,7 @@ decks: [web-dev]
 
 JavaScript is the language of the browser, and with Node.js it runs on servers and in tools too. This track teaches it from zero. **HTML** (page structure) and **CSS** (styling) have their own [HTML & CSS track](/tracks/html-css); do H1–H14 there before J14, the DOM.
 
-Every module follows the same shape as the C# Guide: explanations, hints and pitfalls, practice with hidden solutions, a small project, a quick-reference table and a self-check.
+Every module follows the same shape: explanations, hints and pitfalls, practice with hidden solutions, a small project, a quick-reference table and a self-check.
 
 ## Runnable examples
 
@@ -22,7 +22,7 @@ console.log(`Hello, ${name}! Edit this line and press Run.`);
 ```
 
 > [!TIP]
-> Coming from Python and C#, you already know variables, loops and functions. The modules point out where JavaScript **differs**, because that's where the bugs live: loose equality, `this`, type coercion, and everything being asynchronous.
+> No programming experience is needed. The modules spend extra time on the places where JavaScript surprises people, because that's where the bugs live: loose equality, `this`, type coercion, and code that runs asynchronously.
 
 ## The path
 

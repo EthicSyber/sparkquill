@@ -80,7 +80,7 @@ switch (command)
 }
 ```
 
-Each section must end with `break`, `return`, `continue` or `throw`. Unlike C or JavaScript, C# never falls through from one non-empty case into the next.
+Each section must end with `break`, `return`, `continue` or `throw`. C# never falls through from one non-empty case into the next.
 
 Case labels can use patterns:
 
@@ -253,8 +253,8 @@ Console.WriteLine($"Thanks, {age}.");
 >
 > The project solutions from here on include this check.
 
-> [!PYTHON]
-> `foreach (var x in items)` is `for x in items:`, and `for (int i = 0; i < n; i++)` is `for i in range(n):`. Python has no `do/while` and no switch fall-through rules. Python's `for/else` doesn't exist in C#; use a flag. C# needs braces where Python uses indentation.
+> [!TIP]
+> Use `foreach` when you want each item and `for` when you need the index. A `do/while` runs its body at least once. A `switch` section can't fall through into the next one, so each ends with `break` or `return`. Braces mark the blocks; indentation is only for people.
 
 ## Practice
 

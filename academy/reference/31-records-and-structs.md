@@ -62,8 +62,8 @@ list[0] = list[0] with { X = 5 }; // replace the element instead
 - Fixed data where two equal copies are interchangeable (stats, an event, a request)? → **record**
 - Small (≤ ~16 bytes), short-lived, created a lot (coordinates, keys)? → **readonly record struct**
 
-> [!PYTHON]
-> `record` ≈ `@dataclass(frozen=True)`, and `with` ≈ `dataclasses.replace(...)`. Python has nothing like a struct, because every Python object is a reference.
+> [!NOTE]
+> A `record` is a data class with value equality built in, and `with` copies it with some properties changed. A `struct` is copied whenever you assign it, while a class variable holds a reference to one shared object.
 
 > [!INTERVIEW]
 > "Is a record a value type?" No, a `record` is a class with value-based equality. Only `record struct` is a value type. Mixing up *value type* (about copying) and *value equality* (about comparing) is the most common answer that loses points.

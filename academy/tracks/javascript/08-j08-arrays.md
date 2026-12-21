@@ -16,6 +16,6 @@ decks: [web-dev]
 
 ## Project
 
-**Grade book**: C# M8's capstone in JavaScript using array methods; compare the line count.
+**Grade book**: store students' marks and report averages, top scores and grades, using array methods instead of loops.
 
 The full module will include runnable examples, helpful hints, practice exercises with hidden solutions, the project with a solution, a quick-reference table and self-check questions.

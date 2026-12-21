@@ -69,8 +69,8 @@ static bool TryParseLevel(string text, out int level)
 if (TryParseLevel("12", out int lvl)) Console.WriteLine(lvl);
 ```
 
-> [!PYTHON]
-> Python has no `ref`/`out`; you'd return a tuple. C# can do that too (see [tuples](/reference/tuples-and-deconstruction)), and modern code often prefers it to `out` except in `TryX` methods.
+> [!TIP]
+> When a method has two results, returning a [tuple](/reference/tuples-and-deconstruction) is often clearer than `out` parameters. `out` stays the norm for `TryX` methods such as `int.TryParse`.
 
 ## Overloading
 

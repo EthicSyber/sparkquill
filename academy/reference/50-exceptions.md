@@ -82,8 +82,8 @@ Create one only when callers need to catch *that specific case* or need its extr
 - **Try pattern (`bool TryX(out T)`):** failure is normal and expected (parsing user input).
 - **Result value (a record or union holding success or error):** expected failures with several reasons the caller should handle (validation errors).
 
-> [!PYTHON]
-> `try/except/finally` maps directly; `throw;` is a bare `raise`. Python's culture is "ask forgiveness" (EAFP); C# leans toward checking first and the Try pattern for expected failures, because exceptions are comparatively expensive.
+> [!TIP]
+> `throw;` on its own rethrows the current exception and keeps its stack trace. For failures you expect, such as bad user input, check first or use a `TryX` method; save exceptions for the truly unexpected, because they're comparatively expensive.
 
 > [!PITFALL]
 > An empty `catch { }` hides bugs and attacks. Catch only what you can handle, and log the rest.

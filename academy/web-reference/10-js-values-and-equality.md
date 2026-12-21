@@ -96,5 +96,5 @@ user.address?.city;   // undefined, no error
 user.phone ?? 'none'; // 'none'
 ```
 
-> [!PYTHON]
-> `null`/`undefined` both play the role of `None`. There's one number type (floats), so `7 / 2` is `3.5`; use `Math.trunc` for `//`. And `==` converts types, unlike Python's `==`.
+> [!NOTE]
+> `null` and `undefined` both mean "no value here". JavaScript has one number type, a double-precision float, so `7 / 2` is `3.5`; use `Math.trunc(7 / 2)` when you want a whole number. `==` converts types before it compares, which is why `===` is the safe default.

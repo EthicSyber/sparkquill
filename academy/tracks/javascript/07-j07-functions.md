@@ -16,6 +16,6 @@ decks: [web-dev]
 
 ## Project
 
-**Calculator with memory**: C# M7's REPL as a function-driven module with an operations table of functions.
+**Calculator with memory**: a read-and-calculate loop built from small functions, with an operations table that maps each operator to a function.
 
 The full module will include runnable examples, helpful hints, practice exercises with hidden solutions, the project with a solution, a quick-reference table and self-check questions.

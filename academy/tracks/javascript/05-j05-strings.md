@@ -16,6 +16,6 @@ decks: [web-dev]
 
 ## Project
 
-**Password strength checker**: C# M5's project, plus a live strength meter in an HTML preview.
+**Password strength checker**: score a password on length and variety, with a live strength meter in an HTML preview.
 
 The full module will include runnable examples, helpful hints, practice exercises with hidden solutions, the project with a solution, a quick-reference table and self-check questions.

@@ -42,8 +42,8 @@ app.MapGet("/", () => "hello");
 app.Run();
 ```
 
-> [!PYTHON]
-> Exactly like a Starlette/FastAPI `@app.middleware("http")` function, or a Django middleware's `__call__`: do work, `await call_next(request)`, do more work.
+> [!NOTE]
+> Every middleware has the same shape: do some work, `await next(context)` to pass the request along, then do more work as the response comes back.
 
 ## Order matters
 

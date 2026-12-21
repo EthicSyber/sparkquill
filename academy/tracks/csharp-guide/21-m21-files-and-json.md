@@ -126,8 +126,8 @@ class AuditLog : IDisposable
 
 Three habits make `Dispose` robust: make it safe to call twice, make other methods throw `ObjectDisposedException` afterwards (`ObjectDisposedException.ThrowIf` is the one-liner), and dispose what you own. Types whose clean-up is asynchronous (flushing to a network, closing a database connection) implement `IAsyncDisposable`, and you write `await using var x = ...;` (M23 covers `await`).
 
-> [!PYTHON]
-> `using var x = ...;` is Python's `with`, and `IDisposable` is a context manager's `__exit__`. C# has no `__enter__`: setup happens in the constructor.
+> [!NOTE]
+> `using var x = ...;` calls `Dispose` when the variable goes out of scope, even if an exception is thrown. Any type that implements `IDisposable` works with `using`.
 
 ## CSV, properly
 

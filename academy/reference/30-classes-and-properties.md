@@ -85,8 +85,8 @@ int r = Dice.Roll(6);
 
 Static members belong to the type; there's one copy, shared by every instance.
 
-> [!PYTHON]
-> Fields and properties replace `self.x`. `this.` is implicit. The constructor is `__init__`. Static members are class attributes or `@staticmethod`s. Access modifiers are enforced, not conventions.
+> [!NOTE]
+> Inside a class, `this.` is optional: `Health` and `this.Health` are the same member. Access modifiers such as `private` are enforced by the compiler, not just a naming habit.
 
 > [!PITFALL]
 > A public field (`public int Hp;`) works, but it can't become read-only, validated or computed later without breaking callers. Expose properties, and keep fields private.

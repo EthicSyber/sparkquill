@@ -101,5 +101,5 @@ dotnet tool uninstall --global EthicSyber.LogScan
 
 Or publish a single native file people can run without .NET installed: see [publishing](/reference/how-to-publish-an-app).
 
-> [!PYTHON]
-> Hand-parsed `args` is `sys.argv[1:]`; System.CommandLine is `argparse` (or Click/Typer); a dotnet tool is a package with a console-script entry point.
+> [!TIP]
+> Hand-parsing `args` is fine for one or two options. System.CommandLine adds `--help`, validation and tab completion, and packing the app as a dotnet tool lets anyone install it with one command.

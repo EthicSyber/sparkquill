@@ -52,7 +52,7 @@ bool everyFifth = i % 5 == 0;             // do something every 5th time
 ```
 
 > [!PITFALL]
-> In C#, the remainder has the **sign of the left side**: `-7 % 3` is `-1`, not `2` as in Python. To wrap negative numbers into a range, use `((n % m) + m) % m`.
+> In C#, the remainder has the **sign of the left side**: `-7 % 3` is `-1`, not `2`. To wrap negative numbers into a range, use `((n % m) + m) % m`.
 
 ## Precedence
 
@@ -191,8 +191,8 @@ int.IsPow2(64)            // True (.NET 7+)
 double.Lerp(0, 100, 0.25) // 25 (.NET 7+): linear interpolation
 ```
 
-> [!PYTHON]
-> `//` (floor division) doesn't exist; `/` on two ints already truncates (toward zero, unlike Python's floor). `**` doesn't exist; use `Math.Pow`. `and`/`or`/`not` are `&&`/`||`/`!`. There's no chained comparison: `0 < x < 10` must be written `0 < x && x < 10`, or with a pattern, `x is > 0 and < 10`.
+> [!PITFALL]
+> `/` on two `int`s throws away the remainder, truncating toward zero: `7 / 2` is `3` and `-7 / 2` is `-3`. There's no power operator; use `Math.Pow`. And `0 < x < 10` doesn't compile: write `0 < x && x < 10`, or the pattern `x is > 0 and < 10`.
 
 ## Practice
 

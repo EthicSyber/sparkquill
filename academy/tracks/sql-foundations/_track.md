@@ -20,7 +20,7 @@ Every module has:
 - a quick-reference table and a self-check
 
 > [!TIP]
-> Coming from a programming language? Read [thinking in sets](/sql-reference/thinking-in-sets) first. SQL describes the result you want, not the loop that builds it, and that's the idea everything else rests on.
+> Read [thinking in sets](/sql-reference/thinking-in-sets) first; it's short. SQL describes the result you want, not the loop that builds it, and that's the idea everything else rests on.
 
 ## Why learn SQL
 

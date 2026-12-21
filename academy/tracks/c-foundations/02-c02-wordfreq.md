@@ -22,7 +22,7 @@ $ curl -s https://raw.githubusercontent.com/python/cpython/main/LICENSE | wordfr
      54  and
 ```
 
-Python has `collections.Counter` and C# has `Dictionary<string, int>`. C has neither, so you'll build the data structure underneath them: a **hash table**. It's the most useful structure in programming, and building one is the best way to get comfortable with pointers and memory.
+Counting words needs a table from each word to its count. Many languages have one built in; C doesn't, so you'll build it yourself: a **hash table**. It's the most useful structure in programming, and building one is the best way to get comfortable with pointers and memory.
 
 ## What you'll learn
 
@@ -155,7 +155,7 @@ static int grow(struct table *t) {
 }
 ```
 
-Entries themselves don't move, only the links between them. Doubling keeps the average cost of an insert constant, the same trick C#'s `Dictionary` and Python's `dict` use.
+Entries themselves don't move, only the links between them. Doubling keeps the average cost of an insert constant, the same trick the built-in dictionaries of most languages use.
 
 ## Step 6: sorting with qsort
 

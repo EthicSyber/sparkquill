@@ -68,8 +68,8 @@ await JsonSerializer.SerializeAsync(stream, save, options);
 
 Reuse one `JsonSerializerOptions` instance; creating a new one per call is slow. Useful attributes: `[JsonPropertyName("hit_points")]`, `[JsonIgnore]`, and `[JsonConverter(typeof(JsonStringEnumConverter))]` to store enums as names.
 
-> [!PYTHON]
-> `File.ReadAllText` is `open(p).read()`, `using` is `with open(...) as f:`, `File.ReadLines` is iterating over a file object, and `JsonSerializer` is `json.dumps`/`json.loads`, but typed: you get a `SaveGame` back, not a `dict`.
+> [!NOTE]
+> `using` closes the file even if an exception is thrown. `File.ReadLines` reads one line at a time, so it handles huge files. `JsonSerializer` is typed: you get a `SaveGame` back, not a loose bag of values.
 
 > [!PITFALL]
 > `File.ReadAllLines` on a multi-gigabyte log loads it all into memory. Use `File.ReadLines` (lazy) for anything that might be large.

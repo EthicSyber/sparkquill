@@ -118,5 +118,5 @@ const names = (node) => [node.name, ...node.children.flatMap(names)];
 console.log(names(tree));                    // ['root', 'a', 'a1', 'b']
 ```
 
-> [!PYTHON]
-> Closures work like Python's, but there's no `nonlocal` needed: an inner function can reassign an outer `let`. Default parameter values are evaluated on every call, so `(list = [])` is safe in JavaScript (unlike Python's mutable default trap).
+> [!NOTE]
+> An inner function can read *and reassign* the `let` variables of the function around it. Default parameter values are evaluated on every call, so `(list = [])` gives each call its own fresh array.

@@ -8,7 +8,7 @@ decks: [web-dev]
 ---
 ## How this track works
 
-**HTML** says what things *are*: this is a heading, this is a list, this is a form field. **CSS** says how they *look*: colors, spacing, layout, and how the page adapts from a phone to a wide screen. Together they're the base of every web front end, including the Blazor and Razor pages you'll build in the ASP.NET track.
+**HTML** says what things *are*: this is a heading, this is a list, this is a form field. **CSS** says how they *look*: colors, spacing, layout, and how the page adapts from a phone to a wide screen. Together they're the base of every web front end, however the page is produced.
 
 Every module follows the same shape as the other tracks: explanations, hints and pitfalls, practice with hidden solutions, a small project, a quick-reference table and a self-check.
 

@@ -33,7 +33,7 @@ curl -s "localhost:3000/notes?search=rust"
 | `PATCH /notes/{id}` | change the title and/or body | yes |
 | `DELETE /notes/{id}` | `204 No Content`, or `404` | yes |
 
-Errors are JSON with the right status: `{"error":"missing or wrong API key"}` with `401`, `{"error":"title must not be empty"}` with `422`. The ASP.NET Core track builds the same kind of API in C# in [A8](/tracks/aspnet/a08-ef-core-basics), so you can compare the two.
+Errors are JSON with the right status: `{"error":"missing or wrong API key"}` with `401`, `{"error":"title must not be empty"}` with `422`. (The ASP.NET Core track builds the same kind of API in C# in [A8](/tracks/aspnet/a08-ef-core-basics), if you ever want to see it in another language.)
 
 ## What you'll learn
 

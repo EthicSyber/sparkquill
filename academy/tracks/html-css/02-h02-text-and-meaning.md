@@ -108,7 +108,7 @@ Try reading these aloud with the stress where `em` is; the meaning changes:
   <p>I never said <em>she</em> stole the money.</p>
   <p>I never said she stole <em>the money</em>.</p>
   <p><strong>Warning:</strong> deleting a hero can't be undone.</p>
-  <p>The term <i>idempotent</i> comes up again in ASP.NET A2.</p>
+  <p>The word <i>idempotent</i> means an action gives the same result however many times you repeat it.</p>
   <p>We sailed on the <i lang="es">Niña</i>.</p>
 </body>
 </html>
@@ -141,7 +141,7 @@ More inline elements you'll use:
 ```
 
 > [!HINT]
-> `time` shows people a friendly date while giving machines (search engines, calendars, your JavaScript) an exact one: `datetime="2026-12-24"`, `datetime="2026-12-24T18:30"`, or a duration like `datetime="PT2H"`. It's the same ISO 8601 format as `DateTime` and `DateOnly` in C#.
+> `time` shows people a friendly date while giving machines (search engines, calendars, your JavaScript) an exact one: `datetime="2026-12-24"`, `datetime="2026-12-24T18:30"`, or a duration like `datetime="PT2H"`. That's the ISO 8601 format, which almost every programming language and database can read and write.
 
 ## Lists
 
@@ -244,15 +244,15 @@ Some characters have a special meaning in HTML, so you write them as **character
 <html lang="en">
 <head><meta charset="utf-8"></head>
 <body>
-  <p>In C#, generics look like List&lt;int&gt;, and logic uses &amp;&amp;.</p>
-  <p>Without escaping: List<int> disappears, because the browser thinks it's a tag.</p>
+  <p>In code, a comparison looks like a &lt; b &amp;&amp; b &gt; c.</p>
+  <p>Without escaping: a <b> disappears, because the browser thinks it's a tag.</p>
   <p>Typed directly: café, naïve, €20, © 2026, 🎉</p>
 </body>
 </html>
 ```
 
 > [!PITFALL]
-> Unescaped `<` in **user input** is how cross-site scripting (XSS) starts: if someone's "name" is `<script>…</script>` and you insert it as HTML, it runs. Razor and Blazor escape output for you automatically; in JavaScript you'll use `textContent` instead of `innerHTML` for the same reason (J14). ASP.NET A13 covers this in depth.
+> Unescaped `<` in **user input** is how cross-site scripting (XSS) starts: if someone's "name" is `<script>…</script>` and you insert it as HTML, it runs. Server-side web frameworks escape output for you; in JavaScript you'll use `textContent` instead of `innerHTML` for the same reason (J14).
 
 ## Practice
 
@@ -310,7 +310,7 @@ The bullets and numbers in the text are gone: `ul` and `ol` draw them, and a scr
 Strictly, only `<` and `&` must be escaped in text, but escaping `>` keeps it symmetrical and easy to read.
 :::
 
-**3.** Write a `dl` with three C# terms and their definitions, and give one definition a `time` for when you learned it.
+**3.** Write a `dl` with three web terms (for example HTML, CSS and URL) and their definitions, and give one definition a `time` for when you learned it.
 
 :::solution
 ```html run
@@ -345,7 +345,7 @@ Strictly, only `<` and `&` must be escaped in text, but escaping `>` keeps it sy
 > Validate it, then check the outline: in the console, run the heading loop from the first example of this module.
 
 :::hint
-Durations in `datetime` use ISO 8601: `PT15M` (15 minutes), `PT1H30M` (1 hour 30 minutes). In C# that's what `XmlConvert.ToString(TimeSpan)` produces.
+Durations in `datetime` use ISO 8601: `PT15M` (15 minutes), `PT1H30M` (1 hour 30 minutes).
 :::
 
 :::solution Project solution

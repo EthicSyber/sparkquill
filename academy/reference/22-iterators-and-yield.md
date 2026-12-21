@@ -95,5 +95,5 @@ await foreach (string body in PollAsync(new("https://example.com")).WithCancella
 - `yield return` inside `try { } finally { }` is allowed; the `finally` runs when the loop ends or the caller stops early (`break`, `First()`).
 - An iterator's return type must be `IEnumerable<T>`, `IEnumerator<T>`, `IAsyncEnumerable<T>` or `IAsyncEnumerator<T>`.
 
-> [!PYTHON]
-> This is Python's generator (`yield`). `yield break` is a bare `return` in a generator, and `IAsyncEnumerable` is an async generator with `async for` spelled `await foreach`.
+> [!NOTE]
+> `yield return` hands back one item and pauses; `yield break` ends the sequence. `IAsyncEnumerable<T>` is the async version, read with `await foreach`.

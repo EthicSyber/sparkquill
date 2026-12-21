@@ -80,5 +80,5 @@ string Rps(string a, string b) => (a, b) switch
 | it's a private helper's return value | it's part of a public API |
 | names are obvious from context | you want methods, validation or `ToString` |
 
-> [!PYTHON]
-> C# tuples feel like Python tuples with optional names, like a `NamedTuple` that needs no class. Unlike Python they have a fixed type per position: `(string, int)` can't hold `(int, int)`.
+> [!NOTE]
+> A tuple is a quick group of values with optional names, and no class to write. Each position has a fixed type: a `(string, int)` can't hold `(int, int)`.

@@ -134,5 +134,5 @@ dotnet test --collect:"XPlat Code Coverage"           # coverage (coverlet.colle
 > [!NOTE]
 > MSTest and NUnit work the same way (`[TestMethod]`/`[Test]`, `[DataRow]`/`[TestCase]`). Pick whichever your team uses; this reference sticks to xUnit.
 
-> [!PYTHON]
-> `[Fact]` is a plain pytest test function, `[Theory]` + `[InlineData]` is `@pytest.mark.parametrize`, and `Assert.Throws` is `pytest.raises`.
+> [!TIP]
+> Use `[Fact]` for one case and `[Theory]` with `[InlineData]` to run the same test over many inputs. `Assert.Throws<T>` checks that code fails the way you expect.

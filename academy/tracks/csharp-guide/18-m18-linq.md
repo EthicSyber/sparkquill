@@ -43,8 +43,8 @@ Console.WriteLine(string.Join(", ", names));   // Keyboard, Webcam
 
 The same with loops needs a temporary list, a sort with a comparison and a second loop. LINQ works on anything enumerable: arrays, lists, dictionaries, sets, `File.ReadLines`, and (in A8) database tables.
 
-> [!PYTHON]
-> `Where` is a comprehension's `if`, `Select` is its expression, `OrderBy` is `sorted(key=…)`, `GroupBy` is `itertools.groupby` without the need to sort first, and the whole chain is lazy, like a generator expression.
+> [!NOTE]
+> `Where` filters, `Select` reshapes, `OrderBy` sorts by a key, and `GroupBy` groups without sorting first. The whole chain is lazy: nothing runs until you loop over it or call `ToList()`.
 
 ## Filter, project, order, page
 

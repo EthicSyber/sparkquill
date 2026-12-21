@@ -73,8 +73,8 @@ public static bool TryFind(string id, [NotNullWhen(true)] out Hero? hero) { ... 
 
 Also useful: `[MaybeNullWhen(false)]`, `[NotNull]`, `[MemberNotNull(nameof(_x))]`.
 
-> [!PYTHON]
-> `T?` is `Optional[T]`, checked by the compiler on every build. `??` is not `or`: `0 ?? 5` is `0`, while Python's `0 or 5` is `5`.
+> [!NOTE]
+> `T?` tells the compiler "this may be null", and it warns you on every build where you use it without checking. `??` only replaces `null`: `0 ?? 5` is `0`.
 
 > [!PITFALL]
 > Nullable reference warnings are compile-time only. Ignore them and you still get `NullReferenceException` at runtime. Add `<WarningsAsErrors>nullable</WarningsAsErrors>` to make them impossible to ignore.

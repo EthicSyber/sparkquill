@@ -42,12 +42,12 @@ Use **VS Code** with the **C# Dev Kit** extension, or **JetBrains Rider**. Open 
 
 ## What each file is for
 
-| File | What it is | Python equivalent |
-|---|---|---|
-| `PocketQuest.csproj` | Project file: target framework, settings, package references | `pyproject.toml` |
-| `Program.cs` | Entry point: the code that runs first | `main.py` / `if __name__ == "__main__":` |
-| `bin/` | Compiled output (`PocketQuest.dll`) | no equivalent: Python isn't compiled ahead of time |
-| `obj/` | Build scratch files; never edit them | `__pycache__/` |
+| File | What it is |
+|---|---|
+| `PocketQuest.csproj` | Project file: target framework, settings, package references |
+| `Program.cs` | Entry point: the code that runs first |
+| `bin/` | Compiled output (`PocketQuest.dll`) |
+| `obj/` | Build scratch files; never edit them |
 
 The project file is short:
 
@@ -76,8 +76,8 @@ Console.WriteLine("Hello, World!");
 
 There's no `class Program` and no `static void Main`. The compiler writes those for you. This is called *top-level statements*, and only one file in a project may use it.
 
-> [!PYTHON]
-> This feels like a Python script: code at the top of a file just runs. The difference is that C# compiles the whole project first, so a type error *anywhere* stops the program from running at all.
+> [!NOTE]
+> Code at the top of `Program.cs` just runs, top to bottom. Before it does, C# compiles the whole project, so a type error *anywhere* stops the program from running at all.
 
 ## .NET vs C#
 

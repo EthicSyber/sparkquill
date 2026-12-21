@@ -255,8 +255,8 @@ static decimal WithTax(decimal price, decimal rate) =>
     Math.Round(price * (1 + rate), 2, MidpointRounding.AwayFromZero);
 ```
 
-> [!PYTHON]
-> `def f(x, y=2)` maps to `static int F(int x, int y = 2)`. Named arguments are like keyword arguments; `params int[]` is like `*args`. There's no `**kwargs`. Overloading doesn't exist in Python. Returning `(a, b)` works in both, but C# tuples have a fixed shape and optional names.
+> [!NOTE]
+> Optional parameters (`int y = 2`), named arguments (`F(y: 5, x: 1)`) and `params int[]` for "any number of values" all make calls easier to read. Overloading lets two methods share a name when their parameters differ.
 
 ## Practice
 

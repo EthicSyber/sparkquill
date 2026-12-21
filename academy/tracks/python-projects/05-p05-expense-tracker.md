@@ -27,8 +27,6 @@ December 2026
   total            1,094.99
 ```
 
-It's the same Expense Tracker the C# Guide builds, in Python, so you can compare the two languages side by side.
-
 ## What you'll learn
 
 - Designing a small SQLite schema and creating it from Python
@@ -90,7 +88,7 @@ def money(cents: int) -> str:
 ```
 
 > [!NOTE]
-> C# has `decimal` built in as a primitive; Python's `Decimal` lives in the `decimal` module and is slower than `float`, which is why storing cents as `int` is the common choice for both.
+> Python's `Decimal` (from the `decimal` module) does exact decimal maths, but it's slower than `float` and SQLite has no decimal type to store it in. Storing whole cents as `int` is exact, fast and simple, which is why it's the common choice.
 
 ## Step 3: rows as dataclasses
 
@@ -522,7 +520,7 @@ def test_injection_is_just_data(capsys):
 :::
 
 > [!CHALLENGE]
-> Add monthly budgets: a `budgets` table (`category`, `monthly_cents`), `spend budget food 300`, and a report column that turns red (with `rich`) when a category is over budget. Then compare your code with the C# Guide's Expense Tracker: where does each language make it easier?
+> Add monthly budgets: a `budgets` table (`category`, `monthly_cents`), `spend budget food 300`, and a report column that turns red (with `rich`) when a category is over budget.
 
 ## Quick reference
 

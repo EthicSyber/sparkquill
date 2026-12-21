@@ -112,8 +112,8 @@ An enum gives names to a fixed set of choices, so you write `EnemyKind.Dragon` i
 
 An enum can't carry data. A goblin's stats live in the switch, not in the enum. For choices that carry data, C# 15 has union types (L8).
 
-> [!PYTHON]
-> Like `class EnemyKind(Enum)`. One difference: C# lets you cast any int to an enum, so `(EnemyKind)42` is legal and simply holds 42. Don't trust enum values that came from outside your code without checking them.
+> [!PITFALL]
+> C# lets you cast any int to an enum, so `(EnemyKind)42` is legal and simply holds 42. Don't trust enum values that came from outside your code without checking them.
 
 ### Switch expressions
 
@@ -121,7 +121,7 @@ An enum can't carry data. A goblin's stats live in the switch, not in the enum. 
 value switch { pattern => result, pattern => result, _ => fallback }
 ```
 
-It's an **expression**: it produces a value you can assign or return, like Python's `match`, but shorter. Arms are tested top to bottom, and the first match wins. That's why `< 0.80` means "between 0.50 and 0.80": anything below 0.50 already matched the first arm.
+It's an **expression**: it produces a value you can assign or return, so a whole `if/else if` ladder becomes one short table. Arms are tested top to bottom, and the first match wins. That's why `< 0.80` means "between 0.50 and 0.80": anything below 0.50 already matched the first arm.
 
 > [!PITFALL]
 > If the arms don't cover every possible value, the compiler only **warns** (CS8509). At runtime, an unmatched value throws `SwitchExpressionException`. Always handle `_`, either with a fallback value or with a `throw`.
@@ -130,12 +130,12 @@ It's an **expression**: it produces a value you can assign or return, like Pytho
 
 `Spawn` doesn't need an existing enemy; it *creates* one. So it's `static`: you call it on the type, `Enemy.Spawn(...)`. A **static factory method** combined with a **private constructor** is a common pattern. It forces every caller through the one place that knows the right stats.
 
-> [!PYTHON]
-> `static` methods are like `@staticmethod`. A static factory is like a `@classmethod` constructor, such as `Enemy.spawn(...)`.
+> [!NOTE]
+> A `static` method belongs to the class, not to one object. A static factory such as `Enemy.Spawn(...)` is a named way to build an object when a plain constructor wouldn't say enough.
 
 ### Random
 
-`Random.Shared` is a shared generator you can use from anywhere. `Next(min, max)` returns an int where **min is inclusive and max is exclusive**, the same as Python's `range`. So `Next(5, 10)` gives 5 to 9.
+`Random.Shared` is a shared generator you can use from anywhere. `Next(min, max)` returns an int where **min is inclusive and max is exclusive**. So `Next(5, 10)` gives 5 to 9.
 
 ### double and char
 

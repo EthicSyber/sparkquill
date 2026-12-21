@@ -15,6 +15,6 @@ status: outline
 
 ## Project
 
-**Bank account**: C# M10's account in JavaScript with private fields, plus a savings subclass.
+**Bank account**: a class with private fields that protect the balance, plus a savings account subclass.
 
 The full module will include runnable examples, helpful hints, practice exercises with hidden solutions, the project with a solution, a quick-reference table and self-check questions.

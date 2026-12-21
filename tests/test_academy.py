@@ -348,3 +348,19 @@ def test_cli_lists_tracks(capsys):
     assert "C# and .NET reference:" in capsys.readouterr().out
     assert run(["academy", "nope", "--root", str(ROOT)]) == 1
     assert "SQ_LESSON_INVALID" in capsys.readouterr().err
+
+
+def test_lessons_assume_no_other_language():
+    """Lessons and reference pages stand on their own: no comparison boxes or "coming from X" framing."""
+    banned = re.compile(r"\[!(PYTHON|RUST)\]|coming from (c#|python|rust|javascript|c\b|a programming)|"
+                        r"if you know (c#|python|rust)|twin of [cm]\d", re.IGNORECASE)
+    hits = []
+    for path in sorted(ACADEMY.rglob("*.md")):
+        rel = path.relative_to(ACADEMY).as_posix()
+        if rel.endswith("04-adding-content.md") or rel.endswith("-coming-from-csharp-and-python.md") \
+                or rel.endswith("04-coming-from-other-languages.md"):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if banned.search(line):
+                hits.append(f"{rel}:{number}: {line.strip()[:80]}")
+    assert hits == []

@@ -112,8 +112,8 @@ x[..]       // a full copy
 
 A range on an array creates a **new array** (a copy). Strings support the same syntax.
 
-> [!PYTHON]
-> `x[^1]` is Python's `x[-1]`, and `x[1..3]` is `x[1:3]`. There's no step (`x[::2]`) and no negative index without `^`. Unlike a Python list, an array can't grow: `append` doesn't exist.
+> [!NOTE]
+> `x[^1]` is the last item and `x[1..3]` takes items 1 and 2. An array has a fixed length: to add items as you go, use a `List<T>` (module M16).
 
 ## Two-dimensional arrays
 

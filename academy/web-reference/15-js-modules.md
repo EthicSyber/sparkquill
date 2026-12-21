@@ -86,5 +86,5 @@ js/
 
 Keep logic in modules that don't touch `document`, so you can test them with `node --test`.
 
-> [!PYTHON]
-> `import { total } from './cart.js'` is `from cart import total`; `import * as cart` is `import cart`. JavaScript has no `__all__`: only what you `export` is visible.
+> [!NOTE]
+> `import { total } from './cart.js'` takes one named export; `import * as cart from './cart.js'` gathers every export onto one object, used as `cart.total`. Only what a module `export`s is visible outside it; everything else stays private to the file.

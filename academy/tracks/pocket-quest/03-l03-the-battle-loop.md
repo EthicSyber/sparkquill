@@ -109,8 +109,8 @@ Console.WriteLine($"Enemies defeated: {kills}");
 - `out int choice` declares the variable right there in the call.
 - It accepts `null` safely and just returns `false`.
 
-> [!PYTHON]
-> Python's version is `try: n = int(s) except ValueError: ...`. C# prefers the **Try pattern**, `bool TryX(..., out result)`, because failing on bad user input is *expected*, and exceptions are slow and noisy for expected cases. You already wrote one: `TrySpendGold`.
+> [!TIP]
+> C# prefers the **Try pattern**, `bool TryX(..., out result)`, because bad user input is *expected*, and exceptions are slow and noisy for expected cases. You already wrote one: `TrySpendGold`.
 
 ### The `break` trap
 

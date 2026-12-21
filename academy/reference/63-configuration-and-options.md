@@ -98,5 +98,5 @@ Needs `Microsoft.Extensions.Configuration.Json`, `.EnvironmentVariables`, `.Comm
 > [!PITFALL]
 > Never commit secrets to `appsettings.json`. Use user secrets in development, and environment variables or a vault (Azure Key Vault, AWS Secrets Manager) in production.
 
-> [!PYTHON]
-> Like `pydantic-settings`: a typed class filled from files and environment variables, with validation at start-up.
+> [!NOTE]
+> The options pattern gives you one typed class filled from `appsettings.json`, environment variables and the command line, and `ValidateOnStart` stops the app at start-up if a setting is wrong.

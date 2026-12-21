@@ -189,8 +189,8 @@ More in [tuples and deconstruction](/reference/tuples-and-deconstruction).
 | several on/off options | `[Flags] enum` |
 | a throwaway pair from a method | tuple |
 
-> [!PYTHON]
-> `record` is a frozen `@dataclass` (or `NamedTuple`), with `with` instead of `dataclasses.replace`. `enum` matches `enum.Enum`, and `[Flags]` is `enum.IntFlag`.
+> [!NOTE]
+> A `record` is a data class with value equality, and `with` makes a changed copy. An `enum` is a set of named numbers, and `[Flags]` lets one value hold several of them at once.
 
 ## Practice
 

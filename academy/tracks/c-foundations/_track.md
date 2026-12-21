@@ -20,7 +20,7 @@ Every module has:
 - stretch goals, a quick-reference table and a self-check
 
 > [!TIP]
-> Coming from C#, Python or Rust? Read [C for C#, Python and Rust developers](/c-reference/coming-from-other-languages) first. The two ideas to get early are [pointers](/c-reference/pointers) and [who frees what](/c-reference/dynamic-memory); every module practises both.
+> No other programming language is assumed: C0 starts from installing a compiler. The two ideas to get early are [pointers](/c-reference/pointers) and [who frees what](/c-reference/dynamic-memory); every module practises both.
 
 ## Why learn C
 

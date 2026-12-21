@@ -18,7 +18,7 @@ decks: [web-dev]
 
 When you open a page, the browser:
 
-1. **Requests** the URL over HTTP (you saw this from the server side in ASP.NET A1) and receives an HTML file, which is just text.
+1. **Requests** the URL over HTTP from a web server, and receives an HTML file, which is just text.
 2. **Parses** the HTML into a tree of objects, the **DOM** (Document Object Model).
 3. Finds `<link rel="stylesheet">` and `<style>`, fetches the CSS, and parses it into the **CSSOM**.
 4. Combines the two and works out which styles apply to which element (the **cascade**, H8).
@@ -103,7 +103,7 @@ Every page you write starts like this. Press Run, then read what each line does:
 | `<body>` | everything the user sees |
 
 > [!NOTE]
-> You've seen this skeleton already: Blazor's `App.razor` and Razor's `_Layout.cshtml` are this same document with C# mixed in. Open any Academy page and choose **View Source** (⌥⌘U); it's this same skeleton, written by SparkQuill's build when the site was published.
+> Every web page starts from this skeleton, however it was made. Open any Academy page and choose **View Source** (⌥⌘U): it's the same skeleton, written by SparkQuill's build when the site was published. Web frameworks that generate pages on a server produce exactly this too.
 
 ## Void elements and boolean attributes
 
@@ -178,8 +178,8 @@ HTML parsers **never** stop with an error. They follow precise repair rules inst
 
 The parser closed the `<p>` before the `<div>` (a paragraph can't contain a block like `div`), turned the stray `</p>` into a new, empty paragraph, closed each `<li>` for you, and untangled the overlapping tags. The page looks fine, but now your CSS selects a different tree than the one you wrote. **That's why you validate.**
 
-> [!PYTHON]
-> Python raises an `IndentationError` and the C# compiler reports CS1002; HTML has no such moment. The validator is your compiler: make it part of your routine, not an afterthought.
+> [!TIP]
+> A browser never refuses a page because of a mistake: it guesses what you meant and carries on, so errors go unnoticed. The validator is how you find them. Make it part of your routine, not an afterthought.
 
 ## Standards mode and quirks mode
 
@@ -303,8 +303,8 @@ Start from the template in H0, or type `!` and press Tab in VS Code. Don't style
 </head>
 <body>
   <h1>Ada Lovelace</h1>
-  <p>I'm a developer who started with Python and is now learning <strong>C#, .NET and the web</strong>.</p>
-  <p>Right now I'm working through the SparkQuill Academy: the C# Guide, ASP.NET Core, JavaScript, and this HTML and CSS track.</p>
+  <p>I'm learning to build for the web, starting with <strong>HTML and CSS</strong>.</p>
+  <p>Right now I'm working through the SparkQuill Academy's HTML and CSS track, one page at a time.</p>
   <p>I want to build complete applications, from the API to the page in the browser, and to <em>understand</em> every layer instead of copying it.</p>
 </body>
 </html>

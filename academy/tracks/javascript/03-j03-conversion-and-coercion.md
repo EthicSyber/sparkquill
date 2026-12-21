@@ -14,9 +14,9 @@ decks: [web-dev]
 - Rounding, `toFixed`, and handling money
 - A safe way to turn user input into a number
 
-## Why this matters more than in C#
+## Why this matters
 
-In C#, `"5" * 2` doesn't compile. In JavaScript it's `10`, and `"5" + 2` is `"52"`. JavaScript converts types automatically (**coercion**) to "help" you, and most JavaScript bugs that come from that help happen at the boundaries: form inputs, URL parameters, JSON and `localStorage`, which all give you **strings**.
+In JavaScript, `"5" * 2` is `10`, and `"5" + 2` is `"52"`. JavaScript converts types automatically (**coercion**) to "help" you, and most JavaScript bugs that come from that help happen at the boundaries: form inputs, URL parameters, JSON and `localStorage`, which all give you **strings**.
 
 > [!HINT]
 > The rule that prevents most of these bugs: **convert explicitly, as soon as data enters your program**, and compare with `===`. Then coercion almost never gets a chance to surprise you.
@@ -104,8 +104,8 @@ for (const [label, value] of surprises) {
 }
 ```
 
-> [!PYTHON]
-> Python also has truthiness, but an empty list `[]` and empty dict `{}` are falsy in Python and **truthy** in JavaScript. To check for an empty array, write `arr.length === 0`. And C# has no truthiness at all.
+> [!PITFALL]
+> An empty array `[]` and an empty object `{}` are **truthy**: `if ([])` runs. To check for an empty array, write `arr.length === 0`; for an empty object, `Object.keys(obj).length === 0`.
 
 > [!PITFALL]
 > `if (count)` is `false` when `count` is `0`, which is often a perfectly valid value. When 0 or `""` are meaningful, test what you mean: `if (count !== undefined)` or `if (count != null)`.
@@ -190,7 +190,7 @@ for (const input of ["42", " 3.5 ", "", "12px", "1e3", "abc", "Infinity", "0"]) 
 }
 ```
 
-Returning `null` for "not a number" makes the caller deal with it explicitly, like C#'s `TryParse`.
+Returning `null` for "not a number" makes the caller deal with it explicitly, instead of a `NaN` quietly spreading through later calculations.
 
 ## Practice
 
@@ -255,7 +255,7 @@ for (const v of [null, undefined, "", "  ", [], {}, 0, false, "x", [1], { a: 1 }
 ## Project: Unit converter (in the browser)
 
 > [!PROJECT]
-> The JavaScript twin of C# Guide M3, with a real page this time. Build a small form with a number input, a conversion picker (km → miles, °C → °F, kg → lb, USD → EUR at a fixed 0.92) and a Convert button. Validate the input with the `toNumber` rules from this module: show a friendly error for empty or invalid input, never `NaN`. Format distances and weights to 2 decimals, temperatures to 1, and money in cents, shown as currency.
+> Build a small form with a number input, a conversion picker (km → miles, °C → °F, kg → lb, USD → EUR at a fixed 0.92) and a Convert button. Validate the input with the `toNumber` rules from this module: show a friendly error for empty or invalid input, never `NaN`. Format distances and weights to 2 decimals, temperatures to 1, and money in cents, shown as currency.
 >
 > You haven't learned the DOM yet (J14). The solution keeps the page code tiny and commented, so you can focus on the conversion logic.
 

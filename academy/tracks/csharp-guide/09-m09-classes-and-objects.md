@@ -199,8 +199,8 @@ temp = null;          // nothing points at that Student now; the GC will clean i
 
 Things like files and network connections need closing *now*, not "eventually". That's what `using` and `IDisposable` are for (Module 21).
 
-> [!PYTHON]
-> Same model as Python: variables are references, `None` is `null`, and memory is collected for you. Differences: fields are declared up front with types (no adding `self.whatever` on the fly), and the constructor is named after the class instead of `__init__`.
+> [!NOTE]
+> Variables of a class type hold *references*, `null` means "no object", and the garbage collector frees memory for you. Fields are declared up front with their types, and the constructor is named after the class.
 
 ## Organizing code: one class per file
 

@@ -60,8 +60,8 @@ Func<double, double> half = static x => x / 2;            // static: can't captu
 var parse = (string s) => int.Parse(s);                   // natural type: inferred as Func<string, int>
 ```
 
-> [!PYTHON]
-> C# lambdas are like Python's `lambda`, but they can have full block bodies with several statements, so you rarely need a named inner function just because the logic has two lines.
+> [!TIP]
+> A lambda can have a full block body with several statements, so you rarely need a separate named method just because the logic has two lines.
 
 ## Passing behaviour: the strategy pattern
 

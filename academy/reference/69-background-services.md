@@ -93,5 +93,5 @@ Register `EmailQueue` as a singleton; endpoints call `EnqueueAsync` and return s
 - The host waits up to `HostOptions.ShutdownTimeout` (30 seconds by default) for `ExecuteAsync` to finish.
 - An exception escaping `ExecuteAsync` stops the whole host by default (`BackgroundServiceExceptionBehavior.StopHost`). Catch and log inside the loop for work that should keep going.
 
-> [!PYTHON]
-> A `BackgroundService` is like an `asyncio` task started at app start-up, and `Channel<T>` is `asyncio.Queue`.
+> [!NOTE]
+> A `BackgroundService` is a long-running task the host starts with the app and stops cleanly at shutdown. `Channel<T>` is a thread-safe queue that one part of the app writes to and another reads from.

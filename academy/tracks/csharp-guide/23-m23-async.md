@@ -47,8 +47,8 @@ tea for Ada, tea for Lin: 500 ms together
 
 The two halves differ in one thing: whether we `await` each task as soon as it starts, or start both first and then await them together. That one idea, **start first, await later**, is how you get concurrency from async code.
 
-> [!PYTHON]
-> It's the same model as Python's `asyncio`: `async def` and `await`, `asyncio.gather` is `Task.WhenAll`, and `asyncio.sleep` is `Task.Delay`. One difference: a C# `Task` starts running as soon as you call the method, while a Python coroutine does nothing until it's awaited or scheduled.
+> [!PITFALL]
+> A `Task` starts running as soon as you call the method, not when you `await` it. Calling two async methods and then awaiting both with `Task.WhenAll` runs them at the same time.
 
 ## What await does
 

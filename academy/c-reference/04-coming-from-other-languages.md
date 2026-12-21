@@ -1,8 +1,10 @@
 ---
-title: C for C#, Python and Rust developers
+title: "Optional: C next to C#, Python and Rust"
 group: Start here
-summary: What carries over from C#, Python and Rust, what C leaves entirely up to you, and the habits that keep C code safe.
+summary: An optional side-by-side map for readers who already know C#, Python or Rust, plus what C leaves up to you and the habits that keep C code safe.
 ---
+This page is optional. Nothing else on this shelf or in the [C track](/tracks/c-foundations) assumes you know another language. If you already know C#, Python or Rust, the table maps those ideas to C; the sections after it matter to everyone.
+
 C is small: a handful of types, functions, pointers and structs. What makes it hard is what it **doesn't** do for you.
 
 ## Side by side

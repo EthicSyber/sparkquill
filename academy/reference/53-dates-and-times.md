@@ -64,8 +64,8 @@ var real = new SessionChecker(TimeProvider.System);
 
 Code that calls `DateTime.Now` directly can't be tested for "what happens after 15 minutes" without waiting 15 minutes.
 
-> [!PYTHON]
-> `DateTimeOffset` is a timezone-aware `datetime`; `DateTime` with `Kind = Unspecified` is a naive one. `TimeSpan` is `timedelta`.
+> [!TIP]
+> Prefer `DateTimeOffset` for moments in time: it carries its UTC offset. A `DateTime` with `Kind = Unspecified` has no idea which time zone it's in. `TimeSpan` is a length of time.
 
 > [!PITFALL]
 > `DateTime.Now` is local time and changes with daylight saving. Subtracting two `Now` values across a DST change gives a gap that's an hour off. Use `DateTimeOffset.UtcNow`, or `Stopwatch` for measuring elapsed time.

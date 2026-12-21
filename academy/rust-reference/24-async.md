@@ -7,7 +7,7 @@ summary: What async and await do, why you need a runtime, tokio basics, running 
 
 An `async fn` returns a **future**: a value that represents work that hasn't finished. `.await` pauses the current task until the future is ready, letting the thread run other tasks meanwhile. That makes async great for programs that spend their time **waiting** on the network.
 
-Unlike C# and JavaScript, Rust has no built-in runtime. Futures do nothing until a runtime polls them. **tokio** is the one most crates use.
+Rust has no built-in async runtime. Futures do nothing until a runtime polls them. **tokio** is the one most crates use.
 
 ```toml
 [dependencies]

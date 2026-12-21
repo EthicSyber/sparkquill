@@ -39,8 +39,8 @@ ORDER BY "b"."Title"
 
 The LINQ you learned in M18 is the query language. The difference: on a `DbSet`, the lambdas are translated to SQL and run **in the database**, not in your process.
 
-> [!PYTHON]
-> EF Core plays the role of SQLAlchemy's ORM (or Django's ORM): classes for tables, a session-like `DbContext` that tracks changes, and migrations like Alembic's.
+> [!NOTE]
+> EF Core is an ORM (object-relational mapper): classes stand for tables, a `DbContext` tracks the changes you make to loaded objects, and migrations keep the database schema in step with your classes.
 
 ## Setting up
 

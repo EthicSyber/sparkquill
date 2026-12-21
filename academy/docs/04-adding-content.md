@@ -34,6 +34,10 @@ The number prefix sets the order and is dropped from the page address: `06-l06-1
 
 Nothing else may sit in these folders. The build refuses stray files, unknown front matter keys and broken links, and lists every problem at once.
 
+## Write for someone new
+
+Every track and reference page starts from zero: don't assume the reader knows another programming language. Explain an idea on its own terms instead of "this is like X in Python", and don't make a project depend on another track. A link to a related track is fine when it's clearly optional. A shelf may have one comparison page for readers who do know other languages, as long as its title says it's optional and nothing points beginners to it first.
+
 ## Front matter
 
 Every file starts with a small header block:
@@ -68,8 +72,8 @@ A reference shelf is a folder named `reference` or `<lang>-reference` (such as `
 - paragraphs, `**bold**`, `*italic*`, `` `code` ``, `[links](https://…)`
 - `-` and `1.` lists, nested by indenting; `- [ ]` and `- [x]` task boxes
 - tables with `|` (write `\|` for a literal pipe inside a cell)
-- fenced code blocks with a language (`csharp`, `js`, `ts`, `html`, `css`, `bash`, `python`, `rust`, `json`, `powershell`) are highlighted when the site is built, and get a Copy button
-- `>` block quotes and callouts: `> [!TIP]`, `[!NOTE]`, `[!PITFALL]`, `[!PYTHON]`, `[!INTERVIEW]`, `[!RUST]`, `[!CHALLENGE]`, `[!CHECK]`, `[!PROJECT]`, `[!HINT]`
+- fenced code blocks with a language (`csharp`, `js`, `ts`, `html`, `css`, `bash`, `python`, `rust`, `c`, `sql`, `kql`, `json`, `powershell`) are highlighted when the site is built, and get a Copy button
+- `>` block quotes and callouts: `> [!TIP]`, `[!NOTE]`, `[!PITFALL]`, `[!INTERVIEW]`, `[!CHALLENGE]`, `[!CHECK]`, `[!PROJECT]`, `[!HINT]`
 - `---` for a horizontal rule
 - click-to-reveal blocks for hints and solutions:
 

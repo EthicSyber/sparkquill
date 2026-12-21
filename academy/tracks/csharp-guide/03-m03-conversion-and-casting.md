@@ -246,8 +246,8 @@ string? maybe = thing as string; // null if it isn't a string (reference types o
 string sure = (string)thing;     // throws InvalidCastException if it isn't
 ```
 
-> [!PYTHON]
-> Python converts with `int("42")`, `float(x)`, `str(n)`, and it raises `ValueError` on bad input. C# has the same idea in `int.Parse`, plus the exception-free `TryParse`, which Python lacks. Python never truncates silently: `int(3.99)` is also `3`, but there's no wrapping, because Python ints have no fixed size.
+> [!TIP]
+> `int.Parse` throws `FormatException` on bad input, while `int.TryParse` returns `false` instead, so use `TryParse` for anything a user typed. A cast such as `(int)3.99` truncates to `3` without any warning.
 
 ## Practice
 

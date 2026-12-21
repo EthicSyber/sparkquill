@@ -170,11 +170,11 @@ The choice comes down to one question: does this thing **change over time and ha
 - `Hero` has state that changes (HP, gold) and an identity: two heroes both named "Ari" with 30 HP are still two different heroes. → **class**
 - `EnemyStats` is a fixed description. Two stat blocks with the same numbers really are interchangeable. → **record**
 
-> [!PYTHON]
-> Python only has references: every assignment shares the object. A C# `struct` has no Python equivalent; it's copied like an `int`. A `record` is close to `@dataclass(frozen=True)`, and `with` is like `dataclasses.replace(stats, attack=4)`.
+> [!NOTE]
+> A class variable holds a reference, so assigning it shares one object. A `struct` is copied like an `int`. A `record` gives you value equality, and `with` makes a changed copy: `stats with { Attack = 4 }`.
 
-> [!RUST]
-> C# has no ownership or borrowing. Reference types live on the heap and the **garbage collector** frees them once nothing references them. Value types are copied, like a Rust type that's `Copy`.
+> [!NOTE]
+> You never free memory yourself. Objects of reference types live on the heap, and the **garbage collector** frees each one once nothing references it.
 
 ### `with`
 

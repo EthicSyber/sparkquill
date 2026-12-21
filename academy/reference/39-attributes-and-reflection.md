@@ -106,5 +106,5 @@ public partial class Patterns
 public partial class AppJson : JsonSerializerContext;   // JsonSerializer.Serialize(row, AppJson.Default.Row)
 ```
 
-> [!PYTHON]
-> Attributes look like decorators but don't wrap or run anything: they're labels. Reflection is C#'s `getattr`, `type(x)` and `inspect`.
+> [!NOTE]
+> Attributes don't wrap or run anything: they're labels that other code (a serializer, a test runner, your own reflection) can read. Reflection is how code inspects types, properties and attributes at run time.

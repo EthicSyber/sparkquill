@@ -89,5 +89,5 @@ int third = numbers[2];          // 12
 - Name the class after what it extends (`StringExtensions`) and keep one theme per class.
 - Don't extend `object` or very common types with niche helpers: they show up in everyone's autocomplete.
 
-> [!PYTHON]
-> Python lets you monkey-patch a class at run time. Extensions are the compile-time, opt-in version: nothing changes unless the namespace is imported, and the original type is untouched.
+> [!NOTE]
+> Extensions are opt-in and checked at compile time: nothing changes unless the namespace is imported, and the original type is untouched.

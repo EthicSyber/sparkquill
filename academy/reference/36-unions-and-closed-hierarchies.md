@@ -119,11 +119,8 @@ string Show(JobStatus s) => s switch
 
 System.Text.Json in .NET 11 can serialise and deserialise unions. As with polymorphic classes, the JSON needs a type discriminator to come back as the right case; check the "System.Text.Json union support" docs for the attributes your version needs.
 
-> [!PYTHON]
-> A union is `Cat | Dog | Bird` in a type hint, except C# enforces it: `match` with a missing case won't silently fall through.
-
-> [!RUST]
-> Close to a Rust `enum` with data, and `switch` exhaustiveness works like `match`. The difference: each case is its own named type that you can also use on its own.
+> [!NOTE]
+> The compiler knows every case of a union, so a `switch` that misses one gets a warning instead of silently falling through.
 
 > [!NOTE]
 > Older code gets the same effect with the OneOf NuGet package or a private-constructor base class. Prefer the language feature for new code on .NET 11.

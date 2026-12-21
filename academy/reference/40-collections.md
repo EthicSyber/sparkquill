@@ -80,8 +80,8 @@ var s = new Stack<int>();       s.Push(1);    int top = s.Pop();         // 1
 if (q.TryPeek(out int next)) { }
 ```
 
-> [!PYTHON]
-> `List<T>` = `list`, `Dictionary` = `dict`, `HashSet` = `set`, `Queue` = `collections.deque` used FIFO, `Stack` = a list with `append`/`pop`. The differences: one element type per collection, and a missing key **throws** unless you use `TryGetValue` (like `dict.get`).
+> [!PITFALL]
+> Each collection holds one element type, and reading a missing key from a `Dictionary` **throws** `KeyNotFoundException`. Use `TryGetValue` (or `GetValueOrDefault`) when the key might not be there.
 
 > [!PITFALL]
 > Dictionary keys and HashSet items rely on `Equals` and `GetHashCode`. Records and strings work out of the box. A plain class key compares by **reference**, so two "equal" objects are different keys. Never change a key's data after adding it.
