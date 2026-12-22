@@ -946,6 +946,162 @@
       "answer": "B",
       "category": "S12: LINQ reports",
       "explanation": "Enumerable.Range(0, 24) with a lookup gives empty hours as empty bars instead of hiding them."
+    },
+    {
+      "id": "s13-q1",
+      "type": "multiple-choice",
+      "prompt": "What can code outside RuleEngine do with its `event EventHandler<Alert>? AlertRaised`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Raise it directly, as if the engine had found an alert"
+        },
+        {
+          "id": "B",
+          "text": "Only subscribe with += and unsubscribe with -="
+        },
+        {
+          "id": "C",
+          "text": "Replace every other subscriber by assigning with ="
+        },
+        {
+          "id": "D",
+          "text": "Read the alerts that were raised before it subscribed"
+        }
+      ],
+      "answer": "B",
+      "category": "S13: Alert events",
+      "explanation": "The event keyword protects the list: outsiders can add and remove their own handlers, nothing more."
+    },
+    {
+      "id": "s13-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the de-duplicator key repeats on (title, subject) instead of on the whole alert text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Alert text is too long to use as a dictionary key"
+        },
+        {
+          "id": "B",
+          "text": "Details like 'in 8s' differ while the story is the same"
+        },
+        {
+          "id": "C",
+          "text": "Titles are the only part of an alert that is ever printed"
+        },
+        {
+          "id": "D",
+          "text": "Records can't be stored in dictionaries as keys"
+        }
+      ],
+      "answer": "B",
+      "category": "S13: Alert events",
+      "explanation": "Same rule, same user or address, within the cooldown: one story, so one alert plus a count."
+    },
+    {
+      "id": "s13-q3",
+      "type": "multiple-choice",
+      "prompt": "A `for` loop adds three lambdas that print the loop variable i. What do they print when run afterwards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, 1 and 2, one value for each pass of the loop"
+        },
+        {
+          "id": "B",
+          "text": "The final value, 3, because all three share one variable"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, since lambdas can't use variables from loops"
+        },
+        {
+          "id": "D",
+          "text": "A compile error about capturing a loop variable"
+        }
+      ],
+      "answer": "B",
+      "category": "S13: Alert events",
+      "explanation": "A for loop has one variable for all passes; foreach gives each pass its own."
+    },
+    {
+      "id": "s14-q1",
+      "type": "multiple-choice",
+      "prompt": "What runs when you call a method that contains yield return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The whole method runs, and the results are kept in a list"
+        },
+        {
+          "id": "B",
+          "text": "None of its code until something enumerates the result"
+        },
+        {
+          "id": "C",
+          "text": "Only the first loop, which fills a buffer of 100 items"
+        },
+        {
+          "id": "D",
+          "text": "The method runs on another thread in the background"
+        }
+      ],
+      "answer": "B",
+      "category": "S14: Streaming big logs",
+      "explanation": "Iterators are lazy: each request for an item runs the method to its next yield return."
+    },
+    {
+      "id": "s14-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't the --stream scan produce the 'top 10 attackers' report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "LINQ can't group a sequence that came from a file"
+        },
+        {
+          "id": "B",
+          "text": "Ranking all addresses needs every event, and the stream keeps none"
+        },
+        {
+          "id": "C",
+          "text": "The top 10 report only works with fewer than 60,000 lines"
+        },
+        {
+          "id": "D",
+          "text": "Streaming mode turns off the GeoLookup it depends on"
+        }
+      ],
+      "answer": "B",
+      "category": "S14: Streaming big logs",
+      "explanation": "You can't know who ends on top until the end; running totals like a 24-hour chart do stream."
+    },
+    {
+      "id": "s14-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does DropDuplicates in the pipeline only remember the last 10 minutes of events?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HashSet can't hold more than 10 minutes of events"
+        },
+        {
+          "id": "B",
+          "text": "Remembering every event would hold the whole log in memory again"
+        },
+        {
+          "id": "C",
+          "text": "Duplicates older than 10 minutes are not really duplicates"
+        },
+        {
+          "id": "D",
+          "text": "Queue<T> automatically forgets items after 10 minutes"
+        }
+      ],
+      "answer": "B",
+      "category": "S14: Streaming big logs",
+      "explanation": "Re-sent lines arrive close together; a bounded memory is the trade-off that makes streaming possible."
     }
   ]
 }

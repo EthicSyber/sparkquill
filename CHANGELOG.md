@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.17] - 2026-12-22
+
+Sentinel reports alerts as they happen and scans a month of logs in one pass.
+
+### Added
+
+- **S13: Alert events**: `RuleEngine.AlertRaised` as a C# event, listeners as lambdas and closures (sinks, a HIGH counter, the alert list), an `AlertDeduplicator` that holds back and counts repeats of the same alert about the same subject within 15 minutes (six credential-stuffing alerts become one, "x5"), and the `for`-loop closure trap with real output. The challenge makes publishing survive a failing listener and adds a pager that unsubscribes itself.
+- **S14: Streaming big logs**: a 1.8-million-line month log, a lazy pipeline of `yield return` stages written as extension members (parse, recent-only duplicate removal, enrichment, counting, a 5-minute reorder buffer with late events counted), `--stream` and `--measure` (same 91 alerts, 172 MB instead of 607 MB), and a `Covers` bug that only logs longer than a day reveal. The challenge adds a `Tap` stage for a streaming hourly chart and a log with late lines.
+- 6 quiz questions for S13 and S14 in the Sentinel lesson quiz.
+
 ## [1.19.16] - 2026-12-22
 
 Sentinel takes on a realistic day of logs.
@@ -754,7 +764,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.16...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.17...HEAD
+[1.19.17]: https://github.com/EthicSyber/sparkquill/compare/v1.19.16...v1.19.17
 [1.19.16]: https://github.com/EthicSyber/sparkquill/compare/v1.19.15...v1.19.16
 [1.19.15]: https://github.com/EthicSyber/sparkquill/compare/v1.19.14...v1.19.15
 [1.19.14]: https://github.com/EthicSyber/sparkquill/compare/v1.19.13...v1.19.14
