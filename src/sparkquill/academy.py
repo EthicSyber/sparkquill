@@ -29,21 +29,24 @@ but slugs must never change: progress and notes are keyed by ``<section>/<slug>`
 from __future__ import annotations
 
 import html
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import quote
 
-from .errors import LessonValidationError, SparkQuillError, wrap_error
+from .errors import LessonValidationError, SearchIndexError, SparkQuillError, wrap_error
 from .mdhtml import Heading, render_markdown
 
 __all__ = [
-    "ACADEMY_INDEX_SCHEMA", "FRONT_MATTER_KEYS", "Academy", "AcademyPage", "Shelf", "Track",
-    "build_academy_catalog", "load_academy", "parse_front_matter", "render_academy_home", "render_site_pages",
+    "ACADEMY_INDEX_SCHEMA", "ACADEMY_SEARCH_SCHEMA", "MAX_SEARCH_BYTES", "FRONT_MATTER_KEYS",
+    "Academy", "AcademyPage", "Shelf", "Track", "build_academy_catalog", "build_academy_search", "load_academy", "parse_front_matter", "render_academy_home", "render_site_pages",
 ]
 
 ACADEMY_INDEX_SCHEMA = "sparkquill.academy/1"
+ACADEMY_SEARCH_SCHEMA = "sparkquill.academy-search/1"
+MAX_SEARCH_BYTES = 8 * 1024 * 1024  # the browser fetches it whole on the first search
 SECTIONS = ("docs",)
 SHELF = re.compile(r"^(?:reference|[a-z0-9][a-z0-9-]{0,40}-reference)$")
 FRONT_MATTER_KEYS = {
@@ -710,3 +713,23 @@ def build_academy_catalog(academy: Academy) -> dict[str, Any]:
         "shelves": [{"id": s.id, "title": s.title, "summary": s.summary, "url": f"academy/{s.id}/index.html",
                      "pages": [entry(p) for p in s.pages]} for s in academy.shelves],
     }
+
+
+def build_academy_search(academy: Academy) -> dict[str, Any]:
+    """The generated ``academy/search.json``: the text of every page, one entry per ``##`` section.
+
+    ``pages`` is a list of ``[key, sections]``, and each section is ``[anchor, heading, prose, code]``:
+    ``prose`` is the section's text without Markdown marks, and ``code`` the distinct names in its code
+    blocks (code is long and repetitive, so only its names are searchable). Titles and links come from
+    ``academy/index.json``, joined on ``key``.
+    """
+    pages = []
+    for page in academy.pages():
+        doc = render_markdown(page.body, extended=True, skip_title=False)
+        pages.append([page.key, [[s.anchor, s.title, s.text, s.code] for s in doc.sections]])
+    index = {"schema": ACADEMY_SEARCH_SCHEMA, "pages": pages}
+    size = len(json.dumps(index, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if size > MAX_SEARCH_BYTES:
+        raise SearchIndexError(f"The full-text index would be {size // 1024} KB; the limit is {MAX_SEARCH_BYTES // 1024} KB.",
+                               details={"bytes": size, "limit": MAX_SEARCH_BYTES})
+    return index

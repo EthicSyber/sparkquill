@@ -73,6 +73,20 @@ class Rendered:
     title: str = ""
     problems: list[str] = field(default_factory=list)
     plain: str = ""
+    sections: list["Section"] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Section:
+    """One ``##`` section for search: its prose, and the distinct names in its code blocks.
+
+    ``anchor`` and ``title`` are empty for the text before the first ``##`` heading.
+    """
+
+    anchor: str
+    title: str
+    text: str
+    code: str = ""
 
 
 def slugify(text: str) -> str:
@@ -95,6 +109,8 @@ class _Ctx:
     seen: dict[str, int]
     headings: list[Heading]
     plain: list[str]
+    marks: list[tuple[int, Heading]] = field(default_factory=list)
+    code_at: set[int] = field(default_factory=set)
 
 
 def _href(target: str, ctx: _Ctx) -> str | None:
@@ -170,6 +186,7 @@ def _code_block(info: str, body: str, ctx: _Ctx) -> str:
     if not ctx.extended:
         cls = f' class="lang-{html.escape(lang, quote=True)}"' if lang else ""
         return f"<pre><code{cls}>{html.escape(body, quote=False)}</code></pre>"
+    ctx.code_at.add(len(ctx.plain))
     ctx.plain.append(body)
     run = RUN_LANGS.get(lang) if "run" in parts[1:] else None
     if "run" in parts[1:] and run is None:
@@ -307,6 +324,8 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
             ctx.seen[base] = n + 1
             anchor = base if n == 0 else f"{base}-{n}"
             ctx.headings.append(Heading(level, anchor, _plain(raw)))
+            if level == 2:
+                ctx.marks.append((len(ctx.plain) + 1, ctx.headings[-1]))
             ctx.plain.append(_plain(raw))
             out.append(f'<h{level} id="{html.escape(anchor, quote=True)}">{_inline(raw, ctx)}</h{level}>')
             i += 1
@@ -397,4 +416,39 @@ def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool =
     ctx = _Ctx(link_base, extended, resolve_link, [], {}, [], [])
     title: list[str] = []
     body = _blocks(lines, ctx, title if skip_title else None)
-    return Rendered(body, ctx.headings, title[0] if title else "", ctx.problems, " ".join(ctx.plain))
+    return Rendered(body, ctx.headings, title[0] if title else "", ctx.problems, " ".join(ctx.plain), _sections(ctx))
+
+
+_INLINE_CODE = re.compile(r"(`+)(.+?)\1")
+_INLINE_MARKS = re.compile(r"!?\[([^\]]*)\]\([^)]*\)|\*\*|(?<![\w*])\*(?=[^\s*])|(?<=[^\s*])\*(?![\w*])")
+_SPACES = re.compile(r"\s+")
+_CODE_WORD = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*(?:[.:-][A-Za-z_$][A-Za-z0-9_$]*)*")
+
+
+def search_text(text: str) -> str:
+    """``text`` without Markdown marks: links reduced to their words, emphasis and backticks dropped
+    (inline code is kept as written) and whitespace collapsed."""
+    out: list[str] = []
+    pos = 0
+    for m in _INLINE_CODE.finditer(text):
+        out.append(_INLINE_MARKS.sub(lambda k: k.group(1) or "", text[pos:m.start()]))
+        out.append(m.group(2))
+        pos = m.end()
+    out.append(_INLINE_MARKS.sub(lambda k: k.group(1) or "", text[pos:]))
+    return _SPACES.sub(" ", "".join(out)).strip()
+
+
+def _sections(ctx: _Ctx) -> list[Section]:
+    starts = [(0, Heading(2, "", ""))] + ctx.marks
+    out: list[Section] = []
+    for n, (start, heading) in enumerate(starts):
+        end = starts[n + 1][0] - 1 if n + 1 < len(starts) else len(ctx.plain)
+        span = range(start, end)
+        text = search_text(" ".join(ctx.plain[i] for i in span if i not in ctx.code_at))
+        words: dict[str, None] = {}
+        for i in span:
+            if i in ctx.code_at:
+                words.update((w, None) for w in _CODE_WORD.findall(ctx.plain[i]) if len(w) > 2)
+        if text or words or heading.id:
+            out.append(Section(heading.id, heading.text, text, " ".join(words)))
+    return out

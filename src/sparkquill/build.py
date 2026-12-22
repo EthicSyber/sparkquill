@@ -22,7 +22,7 @@ problem at once:
 Output: the web app, canonical deck and lab files, generated ``decks/index.json``
 and ``labs/index.json``, both JSON Schemas, ``api.html`` filled in from
 ``docs/PYTHON.md`` (see :func:`render_api_page`), the Academy (one page per
-lesson, ``academy/index.json`` and the track cards in ``academy.html``), and
+lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
 ``build-info.json`` with a SHA-256 for every file.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .academy import Academy, build_academy_catalog, load_academy, render_academy_home, render_site_pages
+from .academy import Academy, build_academy_catalog, build_academy_search, load_academy, render_academy_home, render_site_pages
 from .catalog import build_catalog
 from .errors import BuildError, SparkQuillError
 from .files import dumps_deck, load_decks_dir, write_text_atomic
@@ -359,6 +359,8 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     if lessons:
         write_text_atomic(out_dir / "academy" / "index.json",
                           json.dumps(build_academy_catalog(academy.academy), indent=2, ensure_ascii=False) + "\n")
+        write_text_atomic(out_dir / "academy" / "search.json",
+                          json.dumps(build_academy_search(academy.academy), ensure_ascii=False, separators=(",", ":")) + "\n")
     for deck in decks:
         write_text_atomic(out_dir / "decks" / f"{deck.id}.json", dumps_deck(deck))
     write_text_atomic(out_dir / "decks" / "index.json",

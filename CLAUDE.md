@@ -44,8 +44,9 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 | `web/terminal.html`, `pages/terminal.js` | the Terminal Lab page |
 | `academy/` | Academy content: `docs/`, `tracks/<track>/` (`_track.md` + `NN-<slug>.md`), and reference shelves `reference/` (C# and .NET) and `<lang>-reference/` (`_shelf.md` + `NN-<slug>.md`). Authoring guide: `academy/docs/04-adding-content.md` |
 | `academy.py`, `highlight.py` | load and check `academy/`, render lesson pages and `academy/index.json`; build-time code highlighting |
-| `web/academy.html`, `pages/academy.js` | Academy home (track cards filled in at build, search, notes export/import) and the template whose header, footer and CSP every lesson page copies |
+| `web/academy.html`, `pages/academy.js` | Academy home (track cards filled in at build, full-text search, notes export/import) and the template whose header, footer and CSP every lesson page copies |
 | `pages/lesson.js`, `core/academy.js` | lesson and section pages (Run/Edit/Copy, Mark as done, notes); pure progress and notes logic, tested in Node |
+| `core/search.js`, `academy.build_academy_search` | full-text search: the build writes `academy/search.json` (one entry per `##` section: prose without Markdown marks, plus the distinct names in its code blocks, from `mdhtml` `Rendered.sections`); the Academy home fetches it on the first search and ranks pages in the browser. Kept under `MAX_SEARCH_BYTES` (`SearchIndexError` otherwise) |
 | `web/runner.html`, `assets/js/runner/runner.js` | the sandboxed runner for `js run` / `html run` examples (classic script, not a module) |
 | `web/sql.html`, `assets/js/pages/sql.js`, `assets/js/core/sqlcheck.js` | the SQL console and its answer checker (no DOM in `sqlcheck.js`, so Node tests run it on the real engine) |
 | `web/assets/sql/` | `shop.sql` (the SQLite shop database, identical to `sql-reference/sample-database`) and `exercises.json` (`sparkquill.sql-exercises/1`, checked by `sparkquill.sqlconsole`) |

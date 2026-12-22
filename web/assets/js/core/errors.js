@@ -53,6 +53,7 @@ export const ErrorCode = Object.freeze({
   LAB_STATE: 'SQ_LAB_STATE',
   LESSON_INVALID: 'SQ_LESSON_INVALID',
   SQL_CONSOLE: 'SQ_SQL_CONSOLE',
+  SEARCH_INDEX: 'SQ_SEARCH_INDEX',
 });
 
 /** Base class for every SparkQuill error. */
@@ -308,4 +309,14 @@ function describeCause(cause, depth = 0) {
     return { name: cause.name, message: cause.message, cause: describeCause(cause.cause, depth + 1) };
   }
   return String(cause);
+}
+
+/**
+ * The Academy's full-text index (academy/search.json) did not load or is not
+ * the expected format. Search falls back to titles and summaries.
+ */
+export class SearchIndexError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.SEARCH_INDEX, hint: 'Titles and summaries can still be searched. Reload the page to try the full text again.', ...options });
+  }
 }

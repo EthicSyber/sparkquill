@@ -160,7 +160,7 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, No
 - ✅ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz (1.19.3: 12 decks, 420 questions; every written lesson has a "Quiz on this lesson" link that opens only its questions)
 - ✅ C# code labs for the Pocket Quest and Sentinel projects, a console lab per written arc (1.19.4: Pocket Quest "objects first" and "abstractions", Sentinel "events and parsing"; every output is real C# console output)
 - ⬜ Notes in Markdown, and notes inside the XP profile export
-- ⬜ Full-text lesson search (an index built at build time)
+- ✅ Full-text lesson search (1.19.5: an index of every lesson, reference page and doc, built at build time; results link to the matching section and quote it)
 
 ## v1.20: Terminal Lab, level two ⬜
 

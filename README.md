@@ -166,7 +166,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 **Website**
 
 - One menu on every page: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI (it folds into a Menu button on phones)
-- The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes, progress and search
+- The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes, progress, and full-text search over every lesson and reference page
 - A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling

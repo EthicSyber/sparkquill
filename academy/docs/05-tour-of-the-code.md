@@ -15,7 +15,7 @@ The Academy is part of SparkQuill: a static website in plain HTML, CSS and JavaS
 | `src/sparkquill/highlight.py` | colours code blocks when the site is built | a hand-written tokenizer: strings, comments, numbers, keywords | – |
 | `web/assets/js/core/academy.js` | done marks and notes: cleaning, merging and checking imports | pure functions, `Object.entries`, validation of untrusted JSON | [J9](/tracks/javascript/j09-objects-and-json), [J17](/tracks/javascript/j17-storage) |
 | `web/assets/js/pages/lesson.js` | Mark as done, notes, Copy, Run and Edit buttons | the DOM, events and event delegation, `localStorage` | [J14](/tracks/javascript/j14-the-dom), [J15](/tracks/javascript/j15-events), [J17](/tracks/javascript/j17-storage) |
-| `web/assets/js/pages/academy.js` | the Academy home: tracks, progress bars, search, notes export and import | `fetch` and JSON, array methods, `Blob` downloads | [J8](/tracks/javascript/j08-arrays), [J24](/tracks/javascript/j24-fetch-and-apis) |
+| `web/assets/js/pages/academy.js` | the Academy home: tracks, progress bars, full-text search (with `core/search.js`), notes export and import | `fetch` and JSON, array methods, `Blob` downloads | [J8](/tracks/javascript/j08-arrays), [J24](/tracks/javascript/j24-fetch-and-apis) |
 | `web/runner.html`, `web/assets/js/runner/*.js` | runs lesson code in a sandboxed frame and sends console output back | iframe `sandbox`, `postMessage`, Content Security Policy | [J22](/tracks/javascript/j22-errors-and-debugging) |
 | `web/assets/css/sparkquill.css` | the cyber theme, lesson layout and callouts | custom properties, grid, responsive layout | [H13](/tracks/html-css/h13-grid), [H14](/tracks/html-css/h14-responsive-design), [H15](/tracks/html-css/h15-custom-properties-and-theming) |
 

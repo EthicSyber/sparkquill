@@ -56,6 +56,7 @@ class ErrorCode(str, enum.Enum):
 
     LESSON_INVALID = "SQ_LESSON_INVALID"
     SQL_CONSOLE = "SQ_SQL_CONSOLE"
+    SEARCH_INDEX = "SQ_SEARCH_INDEX"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -242,6 +243,13 @@ class SqlConsoleError(SparkQuillError):
         return f"{self.message} {shown}{more}".strip()
 
 
+class SearchIndexError(SparkQuillError):
+    """The Academy's full-text index (``academy/search.json``) could not be built, or is too large to ship."""
+
+    default_code = ErrorCode.SEARCH_INDEX
+    default_hint = "Split the largest pages, or index less of them, and build again."
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -276,5 +284,5 @@ __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
-    "LessonValidationError", "SqlConsoleError", "wrap_error", "ensure", "attempt",
+    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "wrap_error", "ensure", "attempt",
 ]

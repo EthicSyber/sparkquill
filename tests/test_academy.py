@@ -8,7 +8,7 @@ import shutil
 
 import pytest
 
-from sparkquill.academy import (FRONT_MATTER_KEYS, build_academy_catalog, link_resolver, load_academy,
+from sparkquill.academy import (FRONT_MATTER_KEYS, build_academy_catalog, build_academy_search, link_resolver, load_academy,
                                 parse_front_matter, render_site_pages)
 from sparkquill.build import RUNNER_CSP, Project, build, check_project
 from sparkquill.errors import ErrorCode, LessonValidationError
@@ -296,6 +296,9 @@ def test_build_writes_the_academy(site):
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
     assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "SQL", "NoSQL", "KQL"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
+    search = json.loads((out / "academy" / "search.json").read_text(encoding="utf-8"))
+    assert search == build_academy_search(load_academy(ACADEMY).academy)
+    assert 'id="search-status"' in home
     assert "reference" not in index and index["shelves"][0]["id"] == "reference"
     assert index["shelves"][0]["pages"][0]["key"] == "reference/glossary"
     shelf_index = (out / "academy" / "reference" / "index.html").read_text(encoding="utf-8")

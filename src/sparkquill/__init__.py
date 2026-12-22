@@ -8,11 +8,12 @@ Standard library only.
 """
 from __future__ import annotations
 
-__version__ = "1.19.4"
+__version__ = "1.19.5"
 
 from .errors import (BuildError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
                      InvalidArgumentError, LabStateError, LabValidationError, LegacyFormatError, LessonValidationError,
-                     QuestionValidationError, QuizStateError, RenderError, SparkQuillError, SqlConsoleError, StorageError,
+                     QuestionValidationError, QuizStateError, RenderError, SearchIndexError, SparkQuillError, SqlConsoleError,
+                     StorageError,
                      attempt, ensure, wrap_error)
 from .models import Choice, Deck, Question  # noqa: E402
 from .schema import DECK_SCHEMA, DIFFICULTIES, LIMITS, QUESTION_TYPES, check_deck, validate_deck  # noqa: E402
@@ -29,5 +30,5 @@ __all__ = [
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError", "LegacyFormatError",
     "RenderError", "BuildError", "LabValidationError", "LabStateError", "wrap_error", "ensure", "attempt",
     "LAB_SCHEMA", "LabSession", "check_lab", "validate_lab", "load_lab", "load_labs_dir",
-    "LessonValidationError", "load_academy", "SqlConsoleError",
+    "LessonValidationError", "load_academy", "SqlConsoleError", "SearchIndexError",
 ]

@@ -47,13 +47,15 @@
 
     <section class="library" aria-labelledby="find-title">
       <div class="library__bar">
-        <h2 id="find-title" class="section-title">Find a lesson</h2>
+        <h2 id="find-title" class="section-title">Search the Academy</h2>
         <label class="search">
-          <span class="visually-hidden">Search lessons</span>
-          <input id="lesson-search" type="search" placeholder="search lessons_" autocomplete="off" spellcheck="false" disabled>
+          <span class="visually-hidden">Search every lesson and reference page</span>
+          <input id="lesson-search" type="search" placeholder="search every page_" autocomplete="off" spellcheck="false" disabled>
         </label>
       </div>
-      <div id="search-results" aria-live="polite"></div>
+      <p class="muted search-help">Searches the full text of every lesson, reference page and doc, and the names in their code. Every word must match; put "quotes" round a phrase.</p>
+      <p id="search-status" class="muted search-status" aria-live="polite"></p>
+      <div id="search-results"></div>
     </section>
 
     <div id="academy-tracks">
@@ -80,7 +82,7 @@
       <a href="https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
       <a href="https://github.com/EthicSyber/sparkquill/issues" rel="noopener">Report an issue</a>
     </nav>
-    <span>SparkQuill <span data-version>v1.19.4</span></span>
+    <span>SparkQuill <span data-version>v1.19.5</span></span>
     <span class="muted">Runs entirely in your browser. Nothing is sent anywhere.</span>
     <span class="muted">MIT &copy; 2026 <a href="https://github.com/EthicSyber" rel="noopener">EthicSyber</a></span>
   </footer>

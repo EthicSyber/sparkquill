@@ -1,5 +1,5 @@
 /**
- * Academy home (academy.html): track cards with progress, search, and every note
+ * Academy home (academy.html): track cards with progress, full-text search, and every note
  * with export and import. The track cards are written by `sparkquill build`; this
  * module reads academy/index.json and adds the rest.
  */
@@ -7,9 +7,10 @@ import { boot } from '../ui/shell.js';
 import { h, mount, $, download, richText } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
 import { fetchJson, MAX_IMPORT_BYTES } from '../core/decks.js';
-import { ImportExportError, wrapError } from '../core/errors.js';
+import { ImportExportError, SearchIndexError, wrapError } from '../core/errors.js';
 import { loadAcademy, loadProfile, saveAcademy } from '../core/storage.js';
 import { allEntries, checkImport, exportAcademy, mergeAcademy, progress, searchAcademy } from '../core/academy.js';
+import { fullTextSearch, prepareSearch } from '../core/search.js';
 
 boot(async ({ store }) => {
   let state = loadAcademy(store);
@@ -50,39 +51,81 @@ boot(async ({ store }) => {
     );
   };
 
-  // Search.
+  // Search: titles and summaries at once, then the full text (academy/search.json)
+  // once it has loaded. It is only fetched when someone starts searching.
   const search = $('#lesson-search');
   const results = $('#search-results');
+  const status = $('#search-status');
+  let docs = null;
+  let loading = null;
+  const loadFullText = () => {
+    loading ??= fetchJson('academy/search.json')
+      .then((raw) => {
+        docs = prepareSearch(index, raw);
+        if (!docs.length) throw new SearchIndexError('The full-text search index is empty or damaged.');
+        renderSearch();
+      })
+      .catch((err) => {
+        status.textContent = 'Full-text search could not load, so only titles and summaries are searched.';
+        toastError(wrapError(err, SearchIndexError, 'Could not load the full-text search index.'));
+      });
+    return loading;
+  };
+  const where = (e, heading) => (heading ? `${e.sectionTitle} · ${heading}` : e.sectionTitle);
+  const item = (e, { url = e.url, heading = '', body = null } = {}) =>
+    h(
+      'li',
+      { class: ['search-results__item', state.done[e.key] && 'is-done'] },
+      h('a', { href: url }, e.title),
+      e.outline ? h('span', { class: 'tag tag--outline' }, 'outline') : null,
+      state.done[e.key] ? h('span', { class: 'lesson-list__done' }, '✓ done') : null,
+      h('span', { class: 'search-results__where muted' }, where(e, heading)),
+      body,
+    );
   const renderSearch = () => {
     const q = search.value.trim();
+    const url = new URL(window.location.href);
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    window.history.replaceState(null, '', url);
     if (!q) {
+      status.textContent = '';
       mount(results);
       return;
     }
-    const found = searchAcademy(index, q);
-    mount(
-      results,
-      found.length
-        ? h(
-            'ol',
-            { class: 'search-results' },
-            found.map((e) =>
-              h(
-                'li',
-                { class: ['search-results__item', state.done[e.key] && 'is-done'] },
-                h('a', { href: e.url }, e.title),
-                e.outline ? h('span', { class: 'tag tag--outline' }, 'outline') : null,
-                state.done[e.key] ? h('span', { class: 'lesson-list__done' }, '✓ done') : null,
-                h('span', { class: 'search-results__where muted' }, e.sectionTitle),
-                e.summary ? h('span', { class: 'search-results__summary' }, e.summary) : null,
-              ),
-            ),
-          )
-        : h('p', { class: 'empty' }, `No lessons match "${q}".`),
-    );
+    let list;
+    if (docs) {
+      const found = fullTextSearch(docs, q);
+      status.textContent = found.length ? `${found.length === 30 ? 'Top 30' : found.length} page${found.length === 1 ? '' : 's'} match.` : '';
+      list = found.map((r) =>
+        item(r.entry, {
+          url: r.url,
+          heading: r.heading,
+          body: r.snippet.length
+            ? h('span', { class: 'search-results__summary' }, r.snippet.map((s) => (s.hit ? h('mark', {}, s.text) : s.text)))
+            : r.code.length
+              ? h('span', { class: 'search-results__summary' }, 'In code: ', r.code.map((name, i) => [i ? ', ' : '', h('code', {}, name)]))
+              : r.entry.summary ? h('span', { class: 'search-results__summary' }, r.entry.summary) : null,
+        }),
+      );
+    } else {
+      status.textContent = 'Searching titles and summaries; the full text is loading…';
+      list = searchAcademy(index, q).map((e) => item(e, { body: e.summary ? h('span', { class: 'search-results__summary' }, e.summary) : null }));
+    }
+    mount(results, list.length ? h('ol', { class: 'search-results' }, list) : h('p', { class: 'empty' }, `Nothing matches "${q}".`));
   };
   search.disabled = false;
-  search.addEventListener('input', renderSearch);
+  search.addEventListener('focus', loadFullText, { once: true });
+  search.addEventListener('input', () => {
+    loadFullText();
+    renderSearch();
+  });
+  const preset = new URLSearchParams(window.location.search).get('q');
+  if (preset) {
+    search.value = preset.slice(0, 200);
+    loadFullText();
+    renderSearch();
+  }
 
   // Notes.
   const renderNotes = () => {

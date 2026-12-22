@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.5] - 2026-12-22
+
+The Academy can now be searched by everything it says, not only by titles.
+
+### Added
+
+- **Full-text search** on the Academy home: every lesson, reference page and doc, including the names used in their code (`TryParse`, `NotNullWhen`, `summarize`, `EXPLAIN`). Every word must match, and "quoted phrases" match as a whole. Each result links straight to the best-matching section and quotes it with the matches highlighted; a match that is only in code says so. Results show at once from titles and summaries, and switch to the full text as soon as it loads.
+- `academy.html?q=...` opens the Academy with a search filled in, and the address follows what you type, so a search can be bookmarked or shared.
+- `sparkquill build` writes `academy/search.json` (schema `sparkquill.academy-search/1`): one entry per `##` section, with the prose stripped of Markdown marks and the distinct names in its code blocks. It is fetched only when someone searches (about 2.4 MB, much less compressed).
+- `SearchIndexError` (`SQ_SEARCH_INDEX`) in both error toolkits: the build refuses an index over 8 MB, and the web app falls back to titles and summaries if the index doesn't load.
+- `render_markdown` returns `sections` (`mdhtml.Section`) and `mdhtml.search_text` strips inline Markdown marks.
+
 ## [1.19.4] - 2026-12-22
 
 The Pocket Quest and Sentinel projects get C# console labs: one for each arc written so far.
@@ -606,7 +618,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.5...HEAD
+[1.19.5]: https://github.com/EthicSyber/sparkquill/compare/v1.19.4...v1.19.5
 [1.19.4]: https://github.com/EthicSyber/sparkquill/compare/v1.19.3...v1.19.4
 [1.19.3]: https://github.com/EthicSyber/sparkquill/compare/v1.19.2...v1.19.3
 [1.19.2]: https://github.com/EthicSyber/sparkquill/compare/v1.19.1...v1.19.2

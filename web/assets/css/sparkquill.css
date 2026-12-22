@@ -2555,6 +2555,27 @@ pre.has-copy {
   font-size: 0.88rem;
 }
 
+.search-results__summary mark {
+  padding: 0 0.15em;
+  color: var(--bg);
+  background: var(--cyan);
+}
+
+.search-results__summary code {
+  font: 0.82rem/1.4 var(--font-mono);
+  color: var(--cyan);
+}
+
+.search-help,
+.search-status {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+}
+
+.search-status:empty {
+  display: none;
+}
+
 .file-btn {
   position: relative;
   cursor: pointer;
