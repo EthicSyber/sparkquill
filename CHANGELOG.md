@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.25] - 2026-12-22
+
+Pages that update themselves, and work that happens after the response.
+
+### Added
+
+- **A17: Real-time with SignalR**: a chat room with a strongly typed hub, rooms as groups, a live member list, the last 20 messages for whoever joins, and a plain JavaScript client that shows messages as text and rejoins after reconnecting; the hub validates everything, limits message size and rate, and reports reasons with `HubException`; tests with the .NET client playing several people at once; and two servers run with and without a Redis backplane, showing that it shares messages but not each server's state. Practices add a typing indicator and private messages.
+- **A18: Background work**: an email queue where the endpoint answers `202 Accepted` and a `BackgroundService` sends from a bounded `Channel<T>`, one scope per email; retries after 2, 4 and 8 seconds for transient failures and none for permanent ones; a `PeriodicTimer` scheduler; `503` with `Retry-After` when the queue is full; and stopping and starting without losing an email, each shown in a real run and tested on a fake clock. Two real bugs found while building it are in the lesson: the read loop didn't notice shutdown while emails were waiting, and recovery raced with the first requests and sent an email twice. Practices add a cleanup job and several workers that claim each email in one `UPDATE`.
+- 8 quiz questions for A17 and A18 in the ASP.NET lesson quiz.
+
+### Changed
+
+- Longer wrong answers for some A15 and A16 quiz questions, so the right answer isn't the longest.
+
 ## [1.19.24] - 2026-12-22
 
 Two more ways to build pages with ASP.NET Core.
@@ -841,7 +855,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.24...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.25...HEAD
+[1.19.25]: https://github.com/EthicSyber/sparkquill/compare/v1.19.24...v1.19.25
 [1.19.24]: https://github.com/EthicSyber/sparkquill/compare/v1.19.23...v1.19.24
 [1.19.23]: https://github.com/EthicSyber/sparkquill/compare/v1.19.22...v1.19.23
 [1.19.22]: https://github.com/EthicSyber/sparkquill/compare/v1.19.21...v1.19.22

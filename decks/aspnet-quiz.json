@@ -1345,19 +1345,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "A forged form could set any entity property, such as Id or AddedAt"
+          "text": "A forged form could set any entity property"
         },
         {
           "id": "B",
-          "text": "Entities can't have validation attributes"
+          "text": "Entities aren't allowed to carry validation attributes"
         },
         {
           "id": "C",
-          "text": "Views can only use records"
+          "text": "Razor views can only be given record types"
         },
         {
           "id": "D",
-          "text": "EF Core forbids binding entities"
+          "text": "EF Core refuses to save an entity bound from a form"
         }
       ],
       "answer": "A",
@@ -1397,19 +1397,19 @@
       "choices": [
         {
           "id": "A",
-          "text": "The API runs before the status code pages"
+          "text": "API routes run before the status code pages do"
         },
         {
           "id": "B",
-          "text": "JSON is the default for every 404"
+          "text": "JSON is the default body for every 404 response"
         },
         {
           "id": "C",
-          "text": "Browsers ask for HTML"
+          "text": "Browsers ask for HTML and API clients ask for JSON"
         },
         {
           "id": "D",
-          "text": "[ApiController] gives the 404 a problem details body, and only empty responses are re-executed"
+          "text": "[ApiController] gives the 404 a body, so it isn't re-executed"
         }
       ],
       "answer": "D",
@@ -1501,24 +1501,232 @@
       "choices": [
         {
           "id": "A",
-          "text": "Blazor retries failed renders"
+          "text": "Blazor retries every render that took too long"
         },
         {
           "id": "B",
-          "text": "Debug builds render twice"
+          "text": "Debug builds render each component twice to find bugs"
         },
         {
           "id": "C",
-          "text": "Two circuits are opened"
+          "text": "The browser opens two circuits and uses the first"
         },
         {
           "id": "D",
-          "text": "Prerendering renders static HTML first, then the component is created again when the circuit starts"
+          "text": "It is prerendered first, then made interactive"
         }
       ],
       "answer": "D",
       "category": "A16: Blazor",
       "explanation": "The first render is prerendered HTML; the second is the interactive component. RendererInfo.IsInteractive tells them apart."
+    },
+    {
+      "id": "a17-q1",
+      "type": "multiple-choice",
+      "prompt": "A hub keeps each room's history in a private field. Why is the history always empty?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fields in hubs are reset by the backplane"
+        },
+        {
+          "id": "B",
+          "text": "Hub methods can't write fields"
+        },
+        {
+          "id": "C",
+          "text": "A new hub object is created for every call"
+        },
+        {
+          "id": "D",
+          "text": "SignalR serializes the hub after each call"
+        }
+      ],
+      "answer": "C",
+      "category": "A17: Real-time with SignalR",
+      "explanation": "Hubs live for one call. State that lasts goes in a singleton service (with locking) or a database."
+    },
+    {
+      "id": "a17-q2",
+      "type": "multiple-choice",
+      "prompt": "A hub method throws InvalidOperationException(\"db password wrong\"). What does the client see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The full exception text, including the password message"
+        },
+        {
+          "id": "B",
+          "text": "A generic error; only HubException messages reach clients"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all: the call waits until it times out"
+        },
+        {
+          "id": "D",
+          "text": "The stack trace, but only while running in Development"
+        }
+      ],
+      "answer": "B",
+      "category": "A17: Real-time with SignalR",
+      "explanation": "Other exceptions are logged on the server and reported to the client only as an unexpected error. Throw HubException for reasons the user should see."
+    },
+    {
+      "id": "a17-q3",
+      "type": "multiple-choice",
+      "prompt": "After withAutomaticReconnect reconnects, why must the client join its room again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A reconnect is a new connection in no groups"
+        },
+        {
+          "id": "B",
+          "text": "Groups expire 30 seconds after they are last used"
+        },
+        {
+          "id": "C",
+          "text": "The browser clears the cookies that held the room"
+        },
+        {
+          "id": "D",
+          "text": "The room was deleted while the connection was down"
+        }
+      ],
+      "answer": "A",
+      "category": "A17: Real-time with SignalR",
+      "explanation": "Groups hold connection ids. The old connection left its groups when it closed."
+    },
+    {
+      "id": "a17-q4",
+      "type": "multiple-choice",
+      "prompt": "Two servers share a Redis backplane. What does the backplane share?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each server's singleton services, kept in step"
+        },
+        {
+          "id": "B",
+          "text": "The database, through a Redis cache in front of it"
+        },
+        {
+          "id": "C",
+          "text": "Session cookies, so any server can serve any user"
+        },
+        {
+          "id": "D",
+          "text": "Messages sent to groups, users and all clients"
+        }
+      ],
+      "answer": "D",
+      "category": "A17: Real-time with SignalR",
+      "explanation": "Messages reach every server's connections, but state kept in each server's memory is still separate."
+    },
+    {
+      "id": "a18-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the email worker create a scope per email instead of taking MailDb in its constructor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hosted service constructors can't take any services"
+        },
+        {
+          "id": "B",
+          "text": "A new scope makes each email send faster"
+        },
+        {
+          "id": "C",
+          "text": "One DbContext would live forever inside the singleton"
+        },
+        {
+          "id": "D",
+          "text": "Logging only works inside a service scope"
+        }
+      ],
+      "answer": "C",
+      "category": "A18: Background work",
+      "explanation": "Hosted services are singletons. A scope per unit of work gives each email a fresh context; Development's scope validation refuses the captive version."
+    },
+    {
+      "id": "a18-q2",
+      "type": "multiple-choice",
+      "prompt": "With 20 emails queued, stopping the app took 8 seconds. What was missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A check of the stopping token inside the loop"
+        },
+        {
+          "id": "B",
+          "text": "A longer ShutdownTimeout in HostOptions"
+        },
+        {
+          "id": "C",
+          "text": "SingleReader = true on the channel options"
+        },
+        {
+          "id": "D",
+          "text": "An unbounded channel instead of a bounded one"
+        }
+      ],
+      "answer": "A",
+      "category": "A18: Background work",
+      "explanation": "ReadAllAsync only checks the token while waiting. With items ready it keeps handing them out, so the loop must check the token itself."
+    },
+    {
+      "id": "a18-q3",
+      "type": "multiple-choice",
+      "prompt": "The bounded queue is full. What does POST /emails do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Waits inside the request until there is room"
+        },
+        {
+          "id": "B",
+          "text": "Answers 503 with Retry-After, and keeps nothing"
+        },
+        {
+          "id": "C",
+          "text": "Drops the oldest queued email to make room"
+        },
+        {
+          "id": "D",
+          "text": "Sends this email straight away, skipping the queue"
+        }
+      ],
+      "answer": "B",
+      "category": "A18: Background work",
+      "explanation": "Refusing quickly is backpressure: the client knows to try again later, and the server's memory can't be used up."
+    },
+    {
+      "id": "a18-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does recovery run in StartAsync rather than at the top of ExecuteAsync?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ExecuteAsync isn't allowed to open a database connection"
+        },
+        {
+          "id": "B",
+          "text": "StartAsync runs on a dedicated, higher-priority thread"
+        },
+        {
+          "id": "C",
+          "text": "StartAsync is called again after every failed send"
+        },
+        {
+          "id": "D",
+          "text": "StartAsync finishes before the app takes any requests"
+        }
+      ],
+      "answer": "D",
+      "category": "A18: Background work",
+      "explanation": "Recovering in ExecuteAsync raced with the first requests and reset a live email to Queued, which was then sent twice."
     }
   ]
 }
