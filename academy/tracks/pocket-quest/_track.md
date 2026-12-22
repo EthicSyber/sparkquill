@@ -6,7 +6,7 @@ school: C# and .NET
 order: 2
 decks: [csharp]
 quiz: pocket-quest-quiz
-labs: [pocket-quest-objects-first, pocket-quest-abstractions, csharp-repl-basics, csharp-linq-drills]
+labs: [pocket-quest-objects-first, pocket-quest-abstractions, pocket-quest-collections, csharp-repl-basics, csharp-linq-drills]
 ---
 ## How this track works
 

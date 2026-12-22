@@ -1,0 +1,321 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "pocket-quest-collections",
+  "title": "Pocket Quest: collections and LINQ (Arc 3)",
+  "description": "Work with the generic Inventory from L9 to L14 in the C# console: HashSet, Dictionary with tuple keys, LINQ queries, deferred execution, lambdas and events.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "repl",
+    "pocket-quest",
+    "collections",
+    "linq",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "intermediate",
+  "briefing": "The project's classes are loaded already, as the lessons leave them, but without the extension members, which a script console can't load. An expression with no semicolon prints its value; a statement ends with ; and prints nothing. Errors show the compiler's message or the exception, without the stack trace.\n\nTo try this on your own machine: `dotnet tool install -g dotnet-script`, then `dotnet script` and `#load \"Hero.cs\"` (one #load per file). The prompt is >.\n\nLoaded (end of L14): IItem, IUsable, Weapon, Potion, Antidote, Bandage, Inventory<T>, Kill, Hero, Enemy.\n\nAlready defined:\n  var bag = new Inventory<IUsable>(3);          // empty\n  List<IItem> loot = [new Weapon(\"Rusty Dagger\", 2), new Potion(10), new Weapon(\"Bone Sword\", 4), new Antidote(), new Potion(25)];\n  List<Kill> kills = [new(EnemyKind.Slime, false, 7), new(EnemyKind.Goblin, true, 90), new(EnemyKind.Slime, false, 9)];\n  var slime = Enemy.Spawn(EnemyKind.Slime);     // 10 HP\n\nEach step builds on the one before.",
+  "objectives": [
+    {
+      "id": "add",
+      "task": "Put a Potion(10) in the bag with TryAdd.",
+      "hint": "bag.TryAdd(new Potion(10))",
+      "accept": [
+        "bag.TryAdd(new Potion(10))"
+      ],
+      "match": "code",
+      "output": "true",
+      "explanation": "It returns false when the bag is full."
+    },
+    {
+      "id": "wrong",
+      "task": "Try to put a Weapon(\"Bone Sword\", 4) in the bag.",
+      "hint": "bag.TryAdd(new Weapon(\"Bone Sword\", 4))",
+      "accept": [
+        "bag.TryAdd(new Weapon(\"Bone Sword\", 4))"
+      ],
+      "match": "code",
+      "output": "(1,12): error CS1503: Argument 1: cannot convert from 'Weapon' to 'IUsable'",
+      "explanation": "T is IUsable here, and a weapon is not usable. The mistake is caught before anything runs."
+    },
+    {
+      "id": "constraint",
+      "task": "Try to make an Inventory<string> with room for 3.",
+      "hint": "new Inventory<string>(3)",
+      "accept": [
+        "new Inventory<string>(3)"
+      ],
+      "match": "code",
+      "output": "(1,15): error CS0311: The type 'string' cannot be used as type parameter 'T' in the generic type or method 'Inventory<T>'. There is no implicit reference conversion from 'string' to 'IItem'.",
+      "explanation": "where T : IItem: a string has no Name, Value or MenuLabel."
+    },
+    {
+      "id": "set",
+      "task": "Start a set of visited places: HashSet<(int X, int Y)> visited = [(0, 0)];",
+      "hint": "HashSet<(int X, int Y)> visited = [(0, 0)];",
+      "accept": [
+        "HashSet<(int X, int Y)> visited = [(0, 0)];"
+      ],
+      "match": "code",
+      "explanation": "A collection expression. The type on the left decides what the brackets make."
+    },
+    {
+      "id": "again",
+      "task": "Add (0, 0) to visited again.",
+      "hint": "visited.Add((0, 0))",
+      "accept": [
+        "visited.Add((0, 0))"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "A set keeps each value once. Tuples are equal when their values are."
+    },
+    {
+      "id": "rooms",
+      "task": "Make a map: Dictionary<(int X, int Y), string> rooms = new() { [(0, 0)] = \"cave\", [(1, 0)] = \"camp\" };",
+      "hint": "Dictionary<(int X, int Y), string> rooms = new() { [(0, 0)] = \"cave\", [(1, 0)] = \"camp\" };",
+      "accept": [
+        "Dictionary<(int X, int Y), string> rooms = new() { [(0, 0)] = \"cave\", [(1, 0)] = \"camp\" };"
+      ],
+      "match": "code",
+      "explanation": "The key is a position, and the value is what is there."
+    },
+    {
+      "id": "lookup",
+      "task": "Look up the room at (1, 0).",
+      "hint": "rooms[(1, 0)]",
+      "accept": [
+        "rooms[(1, 0)]"
+      ],
+      "match": "code",
+      "output": "\"camp\""
+    },
+    {
+      "id": "missing",
+      "task": "Ask whether there is a room at (5, 5), without an exception.",
+      "hint": "rooms.ContainsKey((5, 5))",
+      "accept": [
+        "rooms.ContainsKey((5, 5))"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "rooms[(5, 5)] would throw a KeyNotFoundException."
+    },
+    {
+      "id": "where",
+      "task": "How many things in loot are worth at least 10? Use Count with a condition.",
+      "hint": "loot.Count(item => item.Value >= 10)",
+      "accept": [
+        "loot.Count(item => item.Value >= 10)",
+        "loot.Count(i => i.Value >= 10)",
+        "loot.Count(x => x.Value >= 10)",
+        "loot.Where(item => item.Value >= 10).Count()"
+      ],
+      "match": "code",
+      "output": "4"
+    },
+    {
+      "id": "sum",
+      "task": "Add up the value of everything in loot.",
+      "hint": "loot.Sum(item => item.Value)",
+      "accept": [
+        "loot.Sum(item => item.Value)",
+        "loot.Sum(i => i.Value)",
+        "loot.Sum(x => x.Value)"
+      ],
+      "match": "code",
+      "output": "133"
+    },
+    {
+      "id": "maxby",
+      "task": "Which weapon in loot has the biggest Bonus? Use OfType<Weapon>() and MaxBy, then show its Name.",
+      "hint": "loot.OfType<Weapon>().MaxBy(weapon => weapon.Bonus).Name",
+      "accept": [
+        "loot.OfType<Weapon>().MaxBy(weapon => weapon.Bonus).Name",
+        "loot.OfType<Weapon>().MaxBy(w => w.Bonus).Name",
+        "loot.OfType<Weapon>().MaxBy(weapon => weapon.Bonus)?.Name",
+        "loot.OfType<Weapon>().MaxBy(w => w.Bonus)?.Name"
+      ],
+      "match": "code",
+      "output": "\"Bone Sword\"",
+      "explanation": "OfType keeps the weapons and gives them to you as Weapon, so Bonus is there."
+    },
+    {
+      "id": "first",
+      "task": "Ask loot for the First item that is a Bandage.",
+      "hint": "loot.First(item => item is Bandage)",
+      "accept": [
+        "loot.First(item => item is Bandage)",
+        "loot.First(i => i is Bandage)",
+        "loot.First(x => x is Bandage)"
+      ],
+      "match": "code",
+      "output": "System.InvalidOperationException: Sequence contains no matching element",
+      "explanation": "First throws when there is none. FirstOrDefault gives null."
+    },
+    {
+      "id": "group",
+      "task": "Count the kills by kind: kills.CountBy(kill => kill.Kind).Select(pair => $\"{pair.Key}: {pair.Value}\").ToList()",
+      "hint": "kills.CountBy(kill => kill.Kind).Select(pair => $\"{pair.Key}: {pair.Value}\").ToList()",
+      "accept": [
+        "kills.CountBy(kill => kill.Kind).Select(pair => $\"{pair.Key}: {pair.Value}\").ToList()"
+      ],
+      "match": "code",
+      "output": "List<string>(2) { \"Slime: 2\", \"Goblin: 1\" }"
+    },
+    {
+      "id": "query",
+      "task": "Write a query, without running it: var potions = loot.OfType<Potion>();",
+      "hint": "var potions = loot.OfType<Potion>();",
+      "accept": [
+        "var potions = loot.OfType<Potion>();"
+      ],
+      "match": "code",
+      "explanation": "Nothing has been looked at yet. A query runs when something asks for its results."
+    },
+    {
+      "id": "change",
+      "task": "Now add another Potion(10) to loot.",
+      "hint": "loot.Add(new Potion(10));",
+      "accept": [
+        "loot.Add(new Potion(10));",
+        "loot.Add(new Potion(10))"
+      ],
+      "match": "code",
+      "explanation": "The query was written before this."
+    },
+    {
+      "id": "deferred",
+      "task": "Count potions.",
+      "hint": "potions.Count()",
+      "accept": [
+        "potions.Count()"
+      ],
+      "match": "code",
+      "output": "3",
+      "explanation": "The query ran just now, so it sees the new potion."
+    },
+    {
+      "id": "closure",
+      "task": "Start a counter: int total = 0;",
+      "hint": "int total = 0;",
+      "accept": [
+        "int total = 0;"
+      ],
+      "match": "code",
+      "explanation": "A lambda is about to use this variable."
+    },
+    {
+      "id": "subscribe",
+      "task": "Listen to the slime: slime.Damaged += amount => total += amount;",
+      "hint": "slime.Damaged += amount => total += amount;",
+      "accept": [
+        "slime.Damaged += amount => total += amount;"
+      ],
+      "match": "code",
+      "explanation": "The lambda uses the variable total itself, not a copy."
+    },
+    {
+      "id": "hit",
+      "task": "Hit the slime for 4.",
+      "hint": "slime.TakeDamage(4);",
+      "accept": [
+        "slime.TakeDamage(4);",
+        "slime.TakeDamage(4)"
+      ],
+      "match": "code",
+      "explanation": "TakeDamage raises Damaged, and the listener runs."
+    },
+    {
+      "id": "total",
+      "task": "Show total.",
+      "hint": "total",
+      "accept": [
+        "total"
+      ],
+      "match": "code",
+      "output": "4"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "bag.Capacity"
+      ],
+      "match": "code",
+      "output": "3"
+    },
+    {
+      "accept": [
+        "kills.Count"
+      ],
+      "match": "code",
+      "output": "3"
+    },
+    {
+      "accept": [
+        "kills[1]"
+      ],
+      "match": "code",
+      "output": "[Kill { Kind = Goblin, IsElite = True, Gold = 90 }]"
+    },
+    {
+      "accept": [
+        "slime.Kind"
+      ],
+      "match": "code",
+      "output": "Slime"
+    },
+    {
+      "accept": [
+        "slime.MaxHp"
+      ],
+      "match": "code",
+      "output": "10"
+    },
+    {
+      "accept": [
+        "kills.Sum(kill => kill.Gold)"
+      ],
+      "match": "code",
+      "output": "106"
+    },
+    {
+      "accept": [
+        "kills.MaxBy(kill => kill.Gold)"
+      ],
+      "match": "code",
+      "output": "[Kill { Kind = Goblin, IsElite = True, Gold = 90 }]"
+    },
+    {
+      "accept": [
+        "loot[0]"
+      ],
+      "match": "code",
+      "output": "[Weapon { Name = Rusty Dagger, Bonus = 2, Value = 30, MenuLabel = Rusty Dagger (+2 attack) }]"
+    },
+    {
+      "accept": [
+        "loot[0].Value"
+      ],
+      "match": "code",
+      "output": "30"
+    },
+    {
+      "accept": [
+        "kills.Any(kill => kill.IsElite)"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "accept": [
+        "loot.Any(item => item is Bandage)"
+      ],
+      "match": "code",
+      "output": "false"
+    }
+  ]
+}

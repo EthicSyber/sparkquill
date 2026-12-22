@@ -1102,6 +1102,318 @@
       "answer": "C",
       "category": "L11: The world has stuff",
       "explanation": "Use TryGetValue or GetValueOrDefault when a missing key is a normal thing to happen."
+    },
+    {
+      "id": "l12-q1",
+      "type": "multiple-choice",
+      "prompt": "var potions = loot.OfType<Potion>(); When does this look through loot?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Straight away, on this line"
+        },
+        {
+          "id": "B",
+          "text": "When something asks for the results"
+        },
+        {
+          "id": "C",
+          "text": "When loot next changes"
+        },
+        {
+          "id": "D",
+          "text": "Once, when the program ends"
+        }
+      ],
+      "answer": "B",
+      "category": "L12: LINQ loot queries",
+      "explanation": "Queries are deferred. A foreach, Count, First or ToList makes one run."
+    },
+    {
+      "id": "l12-q2",
+      "type": "multiple-choice",
+      "prompt": "Which gives you the kill with the most gold, not the amount?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "kills.Max(kill => kill.Gold)"
+        },
+        {
+          "id": "B",
+          "text": "kills.OrderBy(kill => kill.Gold).First()"
+        },
+        {
+          "id": "C",
+          "text": "kills.Sum(kill => kill.Gold)"
+        },
+        {
+          "id": "D",
+          "text": "kills.MaxBy(kill => kill.Gold)"
+        }
+      ],
+      "answer": "D",
+      "category": "L12: LINQ loot queries",
+      "explanation": "Max gives the largest value. MaxBy gives the item it belongs to."
+    },
+    {
+      "id": "l12-q3",
+      "type": "multiple-choice",
+      "prompt": "There may be no antidote in the bag. Which call gives null instead of throwing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "FirstOrDefault"
+        },
+        {
+          "id": "B",
+          "text": "First"
+        },
+        {
+          "id": "C",
+          "text": "Single"
+        },
+        {
+          "id": "D",
+          "text": "Last"
+        }
+      ],
+      "answer": "A",
+      "category": "L12: LINQ loot queries",
+      "explanation": "First and Single both throw when nothing matches."
+    },
+    {
+      "id": "l12-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you check that a sequence has something in it, without going through it all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sequence.Count() > 0"
+        },
+        {
+          "id": "B",
+          "text": "sequence.ToList().Count > 0"
+        },
+        {
+          "id": "C",
+          "text": "sequence.Any()"
+        },
+        {
+          "id": "D",
+          "text": "sequence.Sum() > 0"
+        }
+      ],
+      "answer": "C",
+      "category": "L12: LINQ loot queries",
+      "explanation": "Any stops at the first item."
+    },
+    {
+      "id": "l13-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Func<string, int> describe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A method that takes a string and returns an int"
+        },
+        {
+          "id": "B",
+          "text": "A method that takes a string and an int"
+        },
+        {
+          "id": "C",
+          "text": "A method that takes an int and returns a string"
+        },
+        {
+          "id": "D",
+          "text": "A list of strings, each with a number"
+        }
+      ],
+      "answer": "A",
+      "category": "L13: Lambdas, delegates, events",
+      "explanation": "The last type in a Func is what it returns."
+    },
+    {
+      "id": "l13-q2",
+      "type": "multiple-choice",
+      "prompt": "int bonus = 1; Func<int, int> attack = roll => roll + bonus; bonus = 10; What is attack(5)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't compile"
+        }
+      ],
+      "answer": "B",
+      "category": "L13: Lambdas, delegates, events",
+      "explanation": "A closure uses the variable itself, so it sees the value at the time it runs."
+    },
+    {
+      "id": "l13-q3",
+      "type": "multiple-choice",
+      "prompt": "Each fight adds a listener with += and never removes it. What does the player see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because later listeners replace earlier ones"
+        },
+        {
+          "id": "B",
+          "text": "An exception on the second fight"
+        },
+        {
+          "id": "C",
+          "text": "The same message several times for one hit"
+        },
+        {
+          "id": "D",
+          "text": "Messages in the wrong order"
+        }
+      ],
+      "answer": "C",
+      "category": "L13: Lambdas, delegates, events",
+      "explanation": "Every += adds one more call. Remove it with -= when the fight ends."
+    },
+    {
+      "id": "l13-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the event keyword stop other classes from doing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Adding listeners"
+        },
+        {
+          "id": "B",
+          "text": "Reading the amount of damage"
+        },
+        {
+          "id": "C",
+          "text": "Listening more than once"
+        },
+        {
+          "id": "D",
+          "text": "Raising it, or replacing everyone's listeners with ="
+        }
+      ],
+      "answer": "D",
+      "category": "L13: Lambdas, delegates, events",
+      "explanation": "From outside, only += and -= are allowed."
+    },
+    {
+      "id": "l14-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens when you call a method that contains yield return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs to the end and returns a list"
+        },
+        {
+          "id": "B",
+          "text": "It runs to the first yield return"
+        },
+        {
+          "id": "C",
+          "text": "Nothing in it runs until you ask for a value"
+        },
+        {
+          "id": "D",
+          "text": "It starts running on another thread"
+        }
+      ],
+      "answer": "C",
+      "category": "L14: Iterators",
+      "explanation": "You get an object that's ready to start. A foreach makes it run, one piece at a time."
+    },
+    {
+      "id": "l14-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these never finishes on an endless sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Depths.Rooms(random).ToList()"
+        },
+        {
+          "id": "B",
+          "text": "Depths.Rooms(random).Take(5).ToList()"
+        },
+        {
+          "id": "C",
+          "text": "Depths.Rooms(random).First()"
+        },
+        {
+          "id": "D",
+          "text": "Depths.Rooms(random).Any()"
+        }
+      ],
+      "answer": "A",
+      "category": "L14: Iterators",
+      "explanation": "ToList needs every item. The others stop as soon as they have what they need."
+    },
+    {
+      "id": "l14-q3",
+      "type": "multiple-choice",
+      "prompt": "An iterator checks its argument on the first line. When does a bad argument throw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the method is called"
+        },
+        {
+          "id": "B",
+          "text": "When someone starts looping over the result"
+        },
+        {
+          "id": "C",
+          "text": "When the program is compiled"
+        },
+        {
+          "id": "D",
+          "text": "Never: iterators can't throw"
+        }
+      ],
+      "answer": "B",
+      "category": "L14: Iterators",
+      "explanation": "None of the code runs before that. Put the check in an ordinary method that calls the iterator."
+    },
+    {
+      "id": "l14-q4",
+      "type": "multiple-choice",
+      "prompt": "rooms is Depths.Rooms(Random.Shared). Why are rooms.First() and rooms.First() different rooms?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First picks a room at random"
+        },
+        {
+          "id": "B",
+          "text": "The second call gives the second room"
+        },
+        {
+          "id": "C",
+          "text": "Rooms are deleted after they're used"
+        },
+        {
+          "id": "D",
+          "text": "Each use starts the iterator again from the top"
+        }
+      ],
+      "answer": "D",
+      "category": "L14: Iterators",
+      "explanation": "An iterator's result isn't a stored list. Use ToList to keep the same rooms."
     }
   ]
 }

@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.37] - 2026-12-22
+
+Arc 3 of Pocket Quest: questions, events and an endless dungeon.
+
+### Added
+
+- **Pocket Quest L12: LINQ loot queries**: loops into one-line queries, grouping, `First` against `FirstOrDefault` and `Single`, query syntax, and deferred execution shown step by step. The game gets an inventory sorted by value and a report of every victory.
+- **Pocket Quest L13: Lambdas, delegates, events**: `Func` and `Action`, closures, `Damaged` and `Died` events, achievements that the rest of the game doesn't know about, and commands that know when they're allowed. A forgotten `-=` shows one hit twice and keeps an object in memory, both demonstrated.
+- **Pocket Quest L14: Iterators**: `yield return`, what `foreach` does underneath, late argument checks, and stairs behind the throne that lead down for ever. The solution finds the nearest rooms with a breadth-first search.
+- **A C# console lab, "Pocket Quest: collections and LINQ (Arc 3)"**: 20 steps, with every output captured from a real console.
+- 12 quiz questions for L12 to L14 in the Pocket Quest lesson quiz.
+
 ## [1.19.36] - 2026-12-22
 
 Pocket Quest becomes a dungeon.
