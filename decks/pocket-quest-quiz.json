@@ -1414,6 +1414,318 @@
       "answer": "D",
       "category": "L14: Iterators",
       "explanation": "An iterator's result isn't a stored list. Use ToList to keep the same rooms."
+    },
+    {
+      "id": "l15-q1",
+      "type": "multiple-choice",
+      "prompt": "A catch (Exception) stands above a catch (IOException). What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The more exact one runs"
+        },
+        {
+          "id": "B",
+          "text": "Both run, from top to bottom"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't compile"
+        },
+        {
+          "id": "D",
+          "text": "The second one runs if the first one throws"
+        }
+      ],
+      "answer": "C",
+      "category": "L15: Errors",
+      "explanation": "Catches are tried from the top, so the second could never run. The compiler reports CS0160."
+    },
+    {
+      "id": "l15-q2",
+      "type": "multiple-choice",
+      "prompt": "You catch an exception, log it, and want to send it on with its stack trace intact. What do you write?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "throw;"
+        },
+        {
+          "id": "B",
+          "text": "throw ex;"
+        },
+        {
+          "id": "C",
+          "text": "throw new Exception(ex.Message);"
+        },
+        {
+          "id": "D",
+          "text": "return ex;"
+        }
+      ],
+      "answer": "A",
+      "category": "L15: Errors",
+      "explanation": "throw ex starts a new stack trace at this line, and the original place is lost."
+    },
+    {
+      "id": "l15-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is best returned as a result rather than thrown?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The map file has an unknown symbol in it"
+        },
+        {
+          "id": "B",
+          "text": "The player walks into solid rock"
+        },
+        {
+          "id": "C",
+          "text": "A method is given null where that's not allowed"
+        },
+        {
+          "id": "D",
+          "text": "The disk can't be read"
+        }
+      ],
+      "answer": "B",
+      "category": "L15: Errors",
+      "explanation": "Walking into rock is an ordinary outcome that every caller has to deal with."
+    },
+    {
+      "id": "l15-q4",
+      "type": "multiple-choice",
+      "prompt": "What does when (ex is IOException or UnauthorizedAccessException) do after a catch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Turns the exception into one of those types"
+        },
+        {
+          "id": "B",
+          "text": "Waits until one of them is thrown"
+        },
+        {
+          "id": "C",
+          "text": "Runs the catch twice if both fit"
+        },
+        {
+          "id": "D",
+          "text": "Only catches the exception if the condition is true"
+        }
+      ],
+      "answer": "D",
+      "category": "L15: Errors",
+      "explanation": "It's an exception filter. If it's false, the search for a catch goes on."
+    },
+    {
+      "id": "l16-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does SaveFile write save.json.new first, and then move it over save.json?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the file smaller"
+        },
+        {
+          "id": "B",
+          "text": "JSON files can't be overwritten"
+        },
+        {
+          "id": "C",
+          "text": "So a complete save exists even if the program dies halfway"
+        },
+        {
+          "id": "D",
+          "text": "So the player can choose between two saves"
+        }
+      ],
+      "answer": "C",
+      "category": "L16: Save game",
+      "explanation": "Creating a file over the old one empties it first. The swap at the end is a single step."
+    },
+    {
+      "id": "l16-q2",
+      "type": "multiple-choice",
+      "prompt": "When does using FileStream stream = File.OpenRead(path); close the file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the block it's in ends, even after an exception"
+        },
+        {
+          "id": "B",
+          "text": "When the garbage collector next runs"
+        },
+        {
+          "id": "C",
+          "text": "When the last byte has been read"
+        },
+        {
+          "id": "D",
+          "text": "Only when the program ends"
+        }
+      ],
+      "answer": "A",
+      "category": "L16: Save game",
+      "explanation": "using becomes try and finally, with Dispose in the finally."
+    },
+    {
+      "id": "l16-q3",
+      "type": "multiple-choice",
+      "prompt": "A List<IItem> has to be read back from JSON. What does [JsonDerivedType] add?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A check that no item is null"
+        },
+        {
+          "id": "B",
+          "text": "A type name for each item, from a list of allowed ones"
+        },
+        {
+          "id": "C",
+          "text": "A faster way to read long lists"
+        },
+        {
+          "id": "D",
+          "text": "A copy of each class's code in the file"
+        }
+      ],
+      "answer": "B",
+      "category": "L16: Save game",
+      "explanation": "IItem is an interface, so the file has to say which kind of item each one is."
+    },
+    {
+      "id": "l16-q4",
+      "type": "multiple-choice",
+      "prompt": "The save file's version is higher than the game's. What should the game do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Load it and skip what it doesn't know"
+        },
+        {
+          "id": "B",
+          "text": "Change the number and load it"
+        },
+        {
+          "id": "C",
+          "text": "Delete the file"
+        },
+        {
+          "id": "D",
+          "text": "Refuse it, and say why"
+        }
+      ],
+      "answer": "D",
+      "category": "L16: Save game",
+      "explanation": "It can't know what the new fields mean, and saving again would throw them away."
+    },
+    {
+      "id": "l17-q1",
+      "type": "multiple-choice",
+      "prompt": "Two tasks have started. One takes 2 seconds and the other 3. How long does await Task.WhenAll(a, b) take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 2 seconds"
+        },
+        {
+          "id": "B",
+          "text": "About 5 seconds"
+        },
+        {
+          "id": "C",
+          "text": "About 3 seconds"
+        },
+        {
+          "id": "D",
+          "text": "No time at all, because it doesn't wait"
+        }
+      ],
+      "answer": "C",
+      "category": "L17: Async",
+      "explanation": "They wait at the same time, so it's as long as the slowest."
+    },
+    {
+      "id": "l17-q2",
+      "type": "multiple-choice",
+      "prompt": "What does await do when the task isn't finished?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leaves the method, and carries on from there later"
+        },
+        {
+          "id": "B",
+          "text": "Stops the thread until it's finished"
+        },
+        {
+          "id": "C",
+          "text": "Starts a new thread for the task"
+        },
+        {
+          "id": "D",
+          "text": "Cancels the task and returns null"
+        }
+      ],
+      "answer": "A",
+      "category": "L17: Async",
+      "explanation": "No thread stands still. The rest of the method runs when the task is done."
+    },
+    {
+      "id": "l17-q3",
+      "type": "multiple-choice",
+      "prompt": "An async void method throws, and the caller has a try and catch around the call. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The catch handles it as usual"
+        },
+        {
+          "id": "B",
+          "text": "The exception is stored until someone reads .Result"
+        },
+        {
+          "id": "C",
+          "text": "The compiler refuses the method"
+        },
+        {
+          "id": "D",
+          "text": "The catch never sees it, and the program ends"
+        }
+      ],
+      "answer": "D",
+      "category": "L17: Async",
+      "explanation": "There's no task to carry the exception back. Use async Task."
+    },
+    {
+      "id": "l17-q4",
+      "type": "multiple-choice",
+      "prompt": "You call Cancel, but the running code never looks at its token. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's stopped at the next line"
+        },
+        {
+          "id": "B",
+          "text": "It simply keeps running"
+        },
+        {
+          "id": "C",
+          "text": "It throws straight away"
+        },
+        {
+          "id": "D",
+          "text": "Its thread is ended by .NET"
+        }
+      ],
+      "answer": "B",
+      "category": "L17: Async",
+      "explanation": "Cancelling is a request. The code has to check the token, or pass it to a method that does."
     }
   ]
 }

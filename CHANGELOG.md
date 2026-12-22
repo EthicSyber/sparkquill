@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.38] - 2026-12-22
+
+Pocket Quest starts its robustness arc: maps in files, saved games and an autosaver. These lessons use .NET 11.
+
+### Added
+
+- **Pocket Quest L15, Errors**: the map moves to a text file, and a mistake in it is explained with its line and column. Catch order, filters, `finally`, `throw` against `throw ex`, your own exception type, and a `MoveResult` union for outcomes that aren't errors.
+- **Pocket Quest L16, Save game**: the game saves to JSON and continues where you left off. `using` and `IDisposable`, writing safely with a second file and a move, a version number in the format, and a clear message for damaged, foreign and newer saves.
+- **Pocket Quest L17, Async**: an autosaver that runs beside the game. `Task`, `async` and `await`, `PeriodicTimer`, cancellation, snapshots instead of shared objects, and what's wrong with `async void` and `.Result`.
+- 12 quiz questions for the three lessons (1,481 in all).
+
 ## [1.19.37] - 2026-12-22
 
 Arc 3 of Pocket Quest: questions, events and an endless dungeon.
