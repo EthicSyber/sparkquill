@@ -1986,6 +1986,318 @@
       "answer": "B",
       "category": "J24: fetch and web APIs",
       "explanation": "It escapes characters that have a meaning in URLs, so the text arrives as it was typed."
+    },
+    {
+      "id": "j25-q1",
+      "type": "multiple-choice",
+      "prompt": "Why count words from a text in a Map rather than in a plain object?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A Map sorts its keys alphabetically"
+        },
+        {
+          "id": "B",
+          "text": "Objects can't hold numbers as values"
+        },
+        {
+          "id": "C",
+          "text": "An object inherits names like constructor"
+        },
+        {
+          "id": "D",
+          "text": "A Map can be saved directly as JSON"
+        }
+      ],
+      "answer": "C",
+      "category": "J25: Map, Set, iterators and generators",
+      "explanation": "Looking up \"constructor\" in a fresh object finds an inherited function. A new Map is really empty."
+    },
+    {
+      "id": "j25-q2",
+      "type": "multiple-choice",
+      "prompt": "You need to check 20,000 names against a list many times. What's fastest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put the list in a Set and call has"
+        },
+        {
+          "id": "B",
+          "text": "Sort the array and call includes"
+        },
+        {
+          "id": "C",
+          "text": "Join the array and search the text"
+        },
+        {
+          "id": "D",
+          "text": "Call find with an arrow function"
+        }
+      ],
+      "answer": "A",
+      "category": "J25: Map, Set, iterators and generators",
+      "explanation": "A Set goes straight to the answer. includes and find read through the array on every call."
+    },
+    {
+      "id": "j25-q3",
+      "type": "multiple-choice",
+      "prompt": "When does the code before a generator's first yield run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the generator function is called"
+        },
+        {
+          "id": "B",
+          "text": "As soon as the script has loaded"
+        },
+        {
+          "id": "C",
+          "text": "Once the last value has been used"
+        },
+        {
+          "id": "D",
+          "text": "When the first value is asked for"
+        }
+      ],
+      "answer": "D",
+      "category": "J25: Map, Set, iterators and generators",
+      "explanation": "Calling a generator function only makes the generator. Its code runs up to the next yield each time a value is requested."
+    },
+    {
+      "id": "j25-q4",
+      "type": "multiple-choice",
+      "prompt": "const g = countdown(3); logs [...g], then [...g] again. What does the second one give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[3, 2, 1] again"
+        },
+        {
+          "id": "B",
+          "text": "[], because a generator runs only once"
+        },
+        {
+          "id": "C",
+          "text": "A TypeError, because g is closed"
+        },
+        {
+          "id": "D",
+          "text": "[undefined]"
+        }
+      ],
+      "answer": "B",
+      "category": "J25: Map, Set, iterators and generators",
+      "explanation": "A used-up generator stays used up. Call countdown(3) again for a fresh one."
+    },
+    {
+      "id": "j26-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is /\\d{4}/.test(\"abc12345\") true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\\d also matches letters"
+        },
+        {
+          "id": "B",
+          "text": "{4} means four or fewer"
+        },
+        {
+          "id": "C",
+          "text": "The pattern may match anywhere in the text"
+        },
+        {
+          "id": "D",
+          "text": "test ignores what it can't match"
+        }
+      ],
+      "answer": "C",
+      "category": "J26: Regular expressions",
+      "explanation": "Without ^ and $, a match anywhere is enough. Use /^\\d{4}$/ to check the whole value."
+    },
+    {
+      "id": "j26-q2",
+      "type": "multiple-choice",
+      "prompt": "The same pattern with the g flag gives true, then false, for the same text. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "test continues from where the last match ended"
+        },
+        {
+          "id": "B",
+          "text": "The g flag turns off every second call"
+        },
+        {
+          "id": "C",
+          "text": "The text was changed by the first call"
+        },
+        {
+          "id": "D",
+          "text": "Patterns with g can be used only once"
+        }
+      ],
+      "answer": "A",
+      "category": "J26: Regular expressions",
+      "explanation": "The position is kept in lastIndex. Leave g off patterns you use with test."
+    },
+    {
+      "id": "j26-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you safely search for text that a person typed, such as c++?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "new RegExp(text)"
+        },
+        {
+          "id": "B",
+          "text": "new RegExp(text, \"u\")"
+        },
+        {
+          "id": "C",
+          "text": "new RegExp(`^${text}$`)"
+        },
+        {
+          "id": "D",
+          "text": "new RegExp(RegExp.escape(text))"
+        }
+      ],
+      "answer": "D",
+      "category": "J26: Regular expressions",
+      "explanation": "+ has a meaning in a pattern, so escape the text first, or use includes or replaceAll, which treat it as plain text."
+    },
+    {
+      "id": "j26-q4",
+      "type": "multiple-choice",
+      "prompt": "What is risky about /^(a+)+$/ on text from strangers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It matches the empty string"
+        },
+        {
+          "id": "B",
+          "text": "A near miss can take exponentially long"
+        },
+        {
+          "id": "C",
+          "text": "It changes the text it is given"
+        },
+        {
+          "id": "D",
+          "text": "It only works in Chrome"
+        }
+      ],
+      "answer": "B",
+      "category": "J26: Regular expressions",
+      "explanation": "The two quantifiers can share out the text in a huge number of ways, and a failed match tries them all."
+    },
+    {
+      "id": "j27-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these should be in Git?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "node_modules"
+        },
+        {
+          "id": "B",
+          "text": "dist"
+        },
+        {
+          "id": "C",
+          "text": "package-lock.json"
+        },
+        {
+          "id": "D",
+          "text": ".env.local"
+        }
+      ],
+      "answer": "C",
+      "category": "J27: npm, Vite and tooling",
+      "explanation": "The lock file gives everyone the same versions. The others are downloaded, built, or private to one computer."
+    },
+    {
+      "id": "j27-q2",
+      "type": "multiple-choice",
+      "prompt": "package.json says \"^8.4.5\". Which version could that install?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8.9.0"
+        },
+        {
+          "id": "B",
+          "text": "9.0.0"
+        },
+        {
+          "id": "C",
+          "text": "8.4.4"
+        },
+        {
+          "id": "D",
+          "text": "7.12.1"
+        }
+      ],
+      "answer": "A",
+      "category": "J27: npm, Vite and tooling",
+      "explanation": "^ allows newer minor and patch versions, but not a new major version or anything older."
+    },
+    {
+      "id": "j27-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens to the value of a VITE_API_KEY variable when you build?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays on the server that ran the build"
+        },
+        {
+          "id": "B",
+          "text": "It is encrypted into the page"
+        },
+        {
+          "id": "C",
+          "text": "It is removed from production builds"
+        },
+        {
+          "id": "D",
+          "text": "It is copied into the JavaScript visitors download"
+        }
+      ],
+      "answer": "D",
+      "category": "J27: npm, Vite and tooling",
+      "explanation": "Anything with the VITE_ prefix is public. Keep secrets on a server."
+    },
+    {
+      "id": "j27-q4",
+      "type": "multiple-choice",
+      "prompt": "What is ESLint's job, compared with Prettier's?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Making the built files smaller"
+        },
+        {
+          "id": "B",
+          "text": "Finding likely mistakes, while Prettier handles layout"
+        },
+        {
+          "id": "C",
+          "text": "Running the tests, while Prettier fixes them"
+        },
+        {
+          "id": "D",
+          "text": "Installing packages, while Prettier updates them"
+        }
+      ],
+      "answer": "B",
+      "category": "J27: npm, Vite and tooling",
+      "explanation": "ESLint reports things like misspelt names. Prettier only changes how the code is laid out."
     }
   ]
 }

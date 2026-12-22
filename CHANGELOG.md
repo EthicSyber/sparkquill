@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.34] - 2026-12-22
+
+Better collections, patterns for text, and the tools of a real project.
+
+### Added
+
+- **J25: Map, Set, iterators and generators**: `Map` against objects (a word counter that trips over "constructor"), `Map.groupBy`, `Set` with its comparison methods (20,000 lookups were over 20 times faster than with an array), the iteration protocol by hand, generators, lazy sequences with iterator helpers (three results after checking 21 of a million numbers), and `WeakMap`. The project is a word frequency analyzer that shows ten more words at a time.
+- **J26: Regular expressions**: classes, quantifiers, greedy and lazy matching, named groups, `matchAll`, `replace` with a function, flags and the `g` surprise, `RegExp.escape`, patterns that freeze a page (measured), and when not to use one. The project parses a web server's log and reports every line it can't read, including 30 February, which JavaScript's `Date` quietly turns into 2 March.
+- **J27: npm, Vite and tooling**: `package.json`, version ranges and the lock file, choosing packages with care, Vite 8's dev server and build with real output, ESLint 10 and Prettier, and why `VITE_` settings are never secret. The project moves the todo app to Vite: 8 requests in development became 3 in the build, and it behaves the same.
+- 12 quiz questions for J25 to J27 in the JavaScript lesson quiz.
+
 ## [1.19.33] - 2026-12-22
 
 Code that fails, code that waits, and code that talks to a server.
