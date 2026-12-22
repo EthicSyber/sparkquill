@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.31] - 2026-12-22
+
+JavaScript in the browser: the DOM, events, forms and storage.
+
+### Added
+
+- **J14: The DOM**: the tree of nodes, finding elements with `querySelector` and `closest`, creating and inserting with `createElement`, `append` and `replaceChildren`, `textContent` against `innerHTML` (a pasted `<img onerror>` ran its code through `innerHTML` and stayed plain text through `textContent`), classes, `dataset` and attributes, and rendering a list from data. The project is a live product list for a garden shop with search, sorting with `toSorted`, prices in pounds with `Intl.NumberFormat`, and a count read out to screen readers.
+- **J15: Events**: `addEventListener` and `once`, the event object, capturing and bubbling (with the order printed), event delegation, `preventDefault`, keyboard events and shortcuts that ignore typing, and debouncing. The project is the number guessing game 2.0: seven guesses, a history, Escape to clear, an N shortcut for a new game, and focus moved to the New game button at the end, played through with the keyboard in Chrome.
+- **J16: Forms and validation**: `FormData` (unticked boxes aren't sent, and `Object.fromEntries` keeps only the last value of a repeated name), the validation attributes and the `validity` object, `setCustomValidity`, accessible errors with `aria-describedby`, `aria-invalid` and focus, and why the server must check everything again (removing `min` in DevTools made a bad value valid). The project is a sign-up form with an error summary that links to each field, errors that clear as they're fixed, and a strength meter that values length over symbols.
+- **J17: Browser storage**: storage that may be blocked or full (the Academy's own runner blocks it, which the first example shows), `localStorage` and `sessionStorage`, saving state as JSON and loading it safely, version numbers for stored data, the `storage` event between tabs, cookies, and why tokens and secrets never go in storage. The project is a garden notes widget with a remembered theme switch for H15's `data-theme`, a draft that survives a reload of its tab, and tabs that keep each other up to date, tested with reloads, two tabs, damaged data and a full store.
+- 12 quiz questions for J14 to J17 in the JavaScript lesson quiz.
+
 ## [1.19.30] - 2026-12-22
 
 Real pages: accessibility, components, organisation, and the capstone. The HTML & CSS track is now complete.
@@ -912,7 +924,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.30...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.31...HEAD
+[1.19.31]: https://github.com/EthicSyber/sparkquill/compare/v1.19.30...v1.19.31
 [1.19.30]: https://github.com/EthicSyber/sparkquill/compare/v1.19.29...v1.19.30
 [1.19.29]: https://github.com/EthicSyber/sparkquill/compare/v1.19.28...v1.19.29
 [1.19.28]: https://github.com/EthicSyber/sparkquill/compare/v1.19.27...v1.19.28

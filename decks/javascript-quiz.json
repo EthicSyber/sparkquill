@@ -1050,6 +1050,318 @@
       "answer": "D",
       "category": "J13: Accessibility for JavaScript",
       "explanation": "Put the message in a status region (`role=\"status\"`), which screen readers announce when its content changes."
+    },
+    {
+      "id": "j14-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is el.innerHTML = userText dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is much slower than any other way of adding text"
+        },
+        {
+          "id": "B",
+          "text": "The text is parsed as HTML, so tags and scripts in it can run"
+        },
+        {
+          "id": "C",
+          "text": "It deletes the element's event listeners and its class names"
+        },
+        {
+          "id": "D",
+          "text": "It only works when the text contains no spaces at all"
+        }
+      ],
+      "answer": "B",
+      "category": "J14: The DOM",
+      "explanation": "innerHTML parses its input as HTML, so someone else's text can add elements and run code (XSS). Use textContent for text."
+    },
+    {
+      "id": "j14-q2",
+      "type": "multiple-choice",
+      "prompt": "What does document.querySelector(\".item\") return when nothing matches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An empty list"
+        },
+        {
+          "id": "B",
+          "text": "null"
+        },
+        {
+          "id": "C",
+          "text": "undefined"
+        },
+        {
+          "id": "D",
+          "text": "It throws an error"
+        }
+      ],
+      "answer": "B",
+      "category": "J14: The DOM",
+      "explanation": "querySelector returns the first match or null; querySelectorAll returns a NodeList, which may be empty."
+    },
+    {
+      "id": "j14-q3",
+      "type": "multiple-choice",
+      "prompt": "A script declares const top = 5 at the top level of a classic script. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works, and window.top is replaced by 5"
+        },
+        {
+          "id": "B",
+          "text": "It is quietly ignored, and top stays as the window"
+        },
+        {
+          "id": "C",
+          "text": "An error, because top already exists as a property of window"
+        },
+        {
+          "id": "D",
+          "text": "top becomes 5 only inside functions"
+        }
+      ],
+      "answer": "C",
+      "category": "J14: The DOM",
+      "explanation": "window.top is a built-in, so the name is taken. Pick another name, or use a module, where top-level names stay local."
+    },
+    {
+      "id": "j15-q1",
+      "type": "multiple-choice",
+      "prompt": "Why add one listener to a list instead of one to each button inside it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Buttons can't have their own click listeners"
+        },
+        {
+          "id": "B",
+          "text": "Events bubble, so one listener also handles buttons added later"
+        },
+        {
+          "id": "C",
+          "text": "A listener on the list runs before any of the buttons'"
+        },
+        {
+          "id": "D",
+          "text": "It stops the click event from reaching the document"
+        }
+      ],
+      "answer": "B",
+      "category": "J15: Events",
+      "explanation": "This is event delegation: clicks bubble up to the list, and event.target.closest() finds which button was used."
+    },
+    {
+      "id": "j15-q2",
+      "type": "multiple-choice",
+      "prompt": "What does event.preventDefault() do in a form's submit listener?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stops the browser sending the form and loading a new page"
+        },
+        {
+          "id": "B",
+          "text": "Stops other listeners on the form from running"
+        },
+        {
+          "id": "C",
+          "text": "Clears every field in the form"
+        },
+        {
+          "id": "D",
+          "text": "Checks the form's fields against their validation rules"
+        }
+      ],
+      "answer": "A",
+      "category": "J15: Events",
+      "explanation": "It cancels the browser's own action for that event, so your code can handle the data instead."
+    },
+    {
+      "id": "j15-q3",
+      "type": "multiple-choice",
+      "prompt": "A search runs on every keystroke and floods the server. What's the usual fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run it on the change event instead, which fires once per letter"
+        },
+        {
+          "id": "B",
+          "text": "Debounce: run it once typing has paused for a moment"
+        },
+        {
+          "id": "C",
+          "text": "Use the capture phase so the event reaches the field first"
+        },
+        {
+          "id": "D",
+          "text": "Call stopPropagation inside the input listener"
+        }
+      ],
+      "answer": "B",
+      "category": "J15: Events",
+      "explanation": "A debounced function waits until the events stop for a short time, then runs once."
+    },
+    {
+      "id": "j16-q1",
+      "type": "multiple-choice",
+      "prompt": "What does new FormData(form).get(\"news\") give for an unticked checkbox named news?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"off\""
+        },
+        {
+          "id": "B",
+          "text": "false"
+        },
+        {
+          "id": "C",
+          "text": "null"
+        },
+        {
+          "id": "D",
+          "text": "\"\""
+        }
+      ],
+      "answer": "C",
+      "category": "J16: Forms and validation",
+      "explanation": "Unticked checkboxes aren't sent at all, so get returns null. A ticked box with no value gives \"on\"."
+    },
+    {
+      "id": "j16-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you mark a field invalid with your own message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "input.validity.valid = false"
+        },
+        {
+          "id": "B",
+          "text": "input.setCustomValidity(\"Message\")"
+        },
+        {
+          "id": "C",
+          "text": "input.checkValidity(\"Message\")"
+        },
+        {
+          "id": "D",
+          "text": "input.setAttribute(\"invalid\", \"Message\")"
+        }
+      ],
+      "answer": "B",
+      "category": "J16: Forms and validation",
+      "explanation": "setCustomValidity sets a custom error; an empty string clears it again. validity is read-only."
+    },
+    {
+      "id": "j16-q3",
+      "type": "multiple-choice",
+      "prompt": "The form checks min and max on an amount. What must the server do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because the browser has already checked it"
+        },
+        {
+          "id": "B",
+          "text": "Check the amount again, as anyone can skip the form"
+        },
+        {
+          "id": "C",
+          "text": "Trust it, as long as the request came from the same site"
+        },
+        {
+          "id": "D",
+          "text": "Ask the browser to confirm that validation passed"
+        }
+      ],
+      "answer": "B",
+      "category": "J16: Forms and validation",
+      "explanation": "Client-side checks can be removed in DevTools or skipped with a direct request, so the server validates everything itself."
+    },
+    {
+      "id": "j17-q1",
+      "type": "multiple-choice",
+      "prompt": "What does localStorage.getItem(\"cart\") return after localStorage.setItem(\"cart\", { items: 2 })?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same object, { items: 2 }"
+        },
+        {
+          "id": "B",
+          "text": "\"[object Object]\""
+        },
+        {
+          "id": "C",
+          "text": "null"
+        },
+        {
+          "id": "D",
+          "text": "{\"items\":2}"
+        }
+      ],
+      "answer": "B",
+      "category": "J17: Browser storage",
+      "explanation": "Storage only holds strings, so the object was turned into \"[object Object]\". Save JSON.stringify(value) instead."
+    },
+    {
+      "id": "j17-q2",
+      "type": "multiple-choice",
+      "prompt": "How long does sessionStorage keep its data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Until the browser is restarted"
+        },
+        {
+          "id": "B",
+          "text": "Until the tab is closed, and only for that tab"
+        },
+        {
+          "id": "C",
+          "text": "For exactly 24 hours"
+        },
+        {
+          "id": "D",
+          "text": "Until the page reloads"
+        }
+      ],
+      "answer": "B",
+      "category": "J17: Browser storage",
+      "explanation": "sessionStorage survives reloads but belongs to one tab, and is deleted when the tab closes."
+    },
+    {
+      "id": "j17-q3",
+      "type": "multiple-choice",
+      "prompt": "Where should a sign-in session be kept?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In localStorage, so it survives restarts"
+        },
+        {
+          "id": "B",
+          "text": "In sessionStorage, so it ends with the tab"
+        },
+        {
+          "id": "C",
+          "text": "In an HttpOnly cookie set by the server"
+        },
+        {
+          "id": "D",
+          "text": "In a hidden form field on each page"
+        }
+      ],
+      "answer": "C",
+      "category": "J17: Browser storage",
+      "explanation": "Any script on the page can read storage, so XSS could steal a token. An HttpOnly cookie can't be read by JavaScript."
     }
   ]
 }
