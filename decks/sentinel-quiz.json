@@ -1102,6 +1102,162 @@
       "answer": "B",
       "category": "S14: Streaming big logs",
       "explanation": "Re-sent lines arrive close together; a bounded memory is the trade-off that makes streaming possible."
+    },
+    {
+      "id": "s15-q1",
+      "type": "multiple-choice",
+      "prompt": "sshd writes 'Connection closed by authenticating user deploy ... [preauth]'. What should the sshd parser return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Malformed, because it isn't a login event at all"
+        },
+        {
+          "id": "B",
+          "text": "Ignored: a normal line that simply isn't a login"
+        },
+        {
+          "id": "C",
+          "text": "A failed login event for the user named deploy"
+        },
+        {
+          "id": "D",
+          "text": "A LogFormatException that stops the whole scan"
+        }
+      ],
+      "answer": "B",
+      "category": "S15: Errors and results",
+      "explanation": "Ignored keeps 'malformed' meaning broken; a normal non-login line is not an error."
+    },
+    {
+      "id": "s15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does Sentinel throw LogFormatException when 17 of the first 20 lines are malformed, instead of returning results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exceptions are faster than returning a result for each line"
+        },
+        {
+          "id": "B",
+          "text": "Carrying on would produce a scan that looks complete and isn't"
+        },
+        {
+          "id": "C",
+          "text": "Results can't be returned from inside a yield return method"
+        },
+        {
+          "id": "D",
+          "text": "Malformed lines always have to be reported as exceptions"
+        }
+      ],
+      "answer": "B",
+      "category": "S15: Errors and results",
+      "explanation": "Bad lines are normal input (results); a file that makes no sense means the operation can't keep its promise."
+    },
+    {
+      "id": "s15-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `catch (Exception ex) when (IsReadProblem(ex))` do with a NullReferenceException from a bug?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Catches it and reports that the log file couldn't be read"
+        },
+        {
+          "id": "B",
+          "text": "Lets it through uncaught, so the bug crashes with a stack trace"
+        },
+        {
+          "id": "C",
+          "text": "Converts it into a LogFormatException before reporting it"
+        },
+        {
+          "id": "D",
+          "text": "Retries the scan once before giving up with an error"
+        }
+      ],
+      "answer": "B",
+      "category": "S15: Errors and results",
+      "explanation": "An exception filter only catches what it approves; bugs should fail loudly, not look like bad input."
+    },
+    {
+      "id": "s16-q1",
+      "type": "multiple-choice",
+      "prompt": "Why read sentinel.json with UnmappedMemberHandling = Disallow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes reading the settings file noticeably faster"
+        },
+        {
+          "id": "B",
+          "text": "A misspelt setting becomes an error instead of being silently ignored"
+        },
+        {
+          "id": "C",
+          "text": "It allows // comments and trailing commas in the file"
+        },
+        {
+          "id": "D",
+          "text": "It stops the file from containing negative numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "S16: Rule config and export",
+      "explanation": "By default unknown properties are ignored, so a typo would silently keep the old value."
+    },
+    {
+      "id": "s16-q2",
+      "type": "multiple-choice",
+      "prompt": "A user name in a CSV export is =HYPERLINK(...). What does Sentinel's CSV sink do with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Removes the = sign so the cell no longer looks like a formula"
+        },
+        {
+          "id": "B",
+          "text": "Puts a ' in front so the spreadsheet shows it as plain text"
+        },
+        {
+          "id": "C",
+          "text": "Wraps it in quotes, which stops spreadsheets running formulas"
+        },
+        {
+          "id": "D",
+          "text": "Drops the whole alert from the CSV file and logs a warning"
+        }
+      ],
+      "answer": "B",
+      "category": "S16: Rule config and export",
+      "explanation": "Quoting protects the file structure, not the reader; the ' guard keeps the value exact and inert."
+    },
+    {
+      "id": "s16-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does every setting in SentinelConfig have a default value in the code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "System.Text.Json refuses records whose properties have no default"
+        },
+        {
+          "id": "B",
+          "text": "A missing file, section or setting then simply means 'use the default'"
+        },
+        {
+          "id": "C",
+          "text": "Defaults are required before the settings can be validated at all"
+        },
+        {
+          "id": "D",
+          "text": "JSON files can't hold numbers, so every number must come from code"
+        }
+      ],
+      "answer": "B",
+      "category": "S16: Rule config and export",
+      "explanation": "The file only states what differs, and the defaults live in one place: the code."
     }
   ]
 }

@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.18] - 2026-12-22
+
+Sentinel tells broken input from normal input, and takes its settings from a file.
+
+### Added
+
+- **S15: Errors and results**: a closed `ParseResult` family (`Parsed`, `Ignored`, `Malformed` with a reason) returned by every parser, so sshd's `Connection closed` line and the VPN header stop counting as malformed; malformed lines counted by reason and written to a quarantine file; `LogFormatException` when most of the first 20 lines are malformed; exception filters that catch read problems and let bugs crash; and `ForLog` escaping against log injection (a line that clears the analyst's terminal), also applied to user agents in alerts. The challenge adds a check on every 1,000 lines and a reversible `FromLog`.
+- **S16: Rule config and export**: a commented `sentinel.json` read into records with strict options (misspelt settings and impossible values refused, all problems reported at once), rule windows as constructor parameters, disabled rules checked by name, JSON and CSV export sinks, and CSV injection shown with a `HYPERLINK` user name and defused. The challenge adds `--config FILE` and source-generated JSON, which turns out to overwrite defaults for `init` properties.
+- 6 quiz questions for S15 and S16 in the Sentinel lesson quiz.
+
 ## [1.19.17] - 2026-12-22
 
 Sentinel reports alerts as they happen and scans a month of logs in one pass.
@@ -764,7 +774,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.17...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.18...HEAD
+[1.19.18]: https://github.com/EthicSyber/sparkquill/compare/v1.19.17...v1.19.18
 [1.19.17]: https://github.com/EthicSyber/sparkquill/compare/v1.19.16...v1.19.17
 [1.19.16]: https://github.com/EthicSyber/sparkquill/compare/v1.19.15...v1.19.16
 [1.19.15]: https://github.com/EthicSyber/sparkquill/compare/v1.19.14...v1.19.15
