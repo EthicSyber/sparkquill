@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.15] - 2026-12-22
+
+Sentinel's rules can't be dodged by pacing, and its reports stop leaking.
+
+### Added
+
+- **S9: Sliding windows with generics**: a paced attack that the fixed-window rules miss, `ITimestamped`, a generic `SlidingWindow<T>` with a constraint and a generic `CountDistinct` method, `KeyedWindows<TKey, T>`, the three counting rules rebuilt on them (every earlier log still gives the same alerts), explicit interface implementation on `Alert`, and the busiest 15 minutes of alerts. The challenge reuses the window for web requests.
+- **S10: Extension members for security helpers**: C# 14 extension blocks on `IPAddress` (`IsPrivate`, `Normalized`, and a static `IPAddress.TryParseNormalized` that every parser now uses, fixing the VPN parser's mapped addresses), user names that look like passwords hidden in everything Sentinel prints, and when an extension is hiding a missing type. The challenge adds masked networks for shareable reports and short durations.
+- 6 quiz questions for S9 and S10 in the Sentinel lesson quiz.
+
 ## [1.19.14] - 2026-12-22
 
 Sentinel reads more than one log format.
@@ -734,7 +744,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.14...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.15...HEAD
+[1.19.15]: https://github.com/EthicSyber/sparkquill/compare/v1.19.14...v1.19.15
 [1.19.14]: https://github.com/EthicSyber/sparkquill/compare/v1.19.13...v1.19.14
 [1.19.13]: https://github.com/EthicSyber/sparkquill/compare/v1.19.12...v1.19.13
 [1.19.12]: https://github.com/EthicSyber/sparkquill/compare/v1.19.11...v1.19.12

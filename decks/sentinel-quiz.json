@@ -634,6 +634,162 @@
       "answer": "B",
       "category": "S7: Parsers and sinks as interfaces",
       "explanation": "Write missing information down as an explicit assumption instead of hiding it."
+    },
+    {
+      "id": "s09-q1",
+      "type": "multiple-choice",
+      "prompt": "An attacker spaces failures so no fixed 10-minute window starting at the first failure ever holds five. What catches it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A longer fixed window that starts at midnight every day"
+        },
+        {
+          "id": "B",
+          "text": "A sliding window that looks back 10 minutes from each new failure"
+        },
+        {
+          "id": "C",
+          "text": "Counting only the failures that arrive within one second of each other"
+        },
+        {
+          "id": "D",
+          "text": "Lowering the threshold to a single failure for every user"
+        }
+      ],
+      "answer": "B",
+      "category": "S9: Sliding windows with generics",
+      "explanation": "A sliding window checks 'N in the last T minutes' at every event, so pacing can't dodge a reset."
+    },
+    {
+      "id": "s09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the constraint `where T : ITimestamped` allow inside SlidingWindow<T>?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It lets T be any type at all, including string and int"
+        },
+        {
+          "id": "B",
+          "text": "Reading item.Timestamp, because every T is promised to have one"
+        },
+        {
+          "id": "C",
+          "text": "Storing items in a database table instead of a queue"
+        },
+        {
+          "id": "D",
+          "text": "Skipping the time-order check whenever items are added"
+        }
+      ],
+      "answer": "B",
+      "category": "S9: Sliding windows with generics",
+      "explanation": "Without the constraint the compiler knows nothing about T; with it, Timestamp is available and misuse is a build error."
+    },
+    {
+      "id": "s09-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does BruteForceRule clear a user's window after raising an alert?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clearing frees all of the memory used by every other rule"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise every later failure in the window raises another alert"
+        },
+        {
+          "id": "C",
+          "text": "The sliding window throws an exception once it is full"
+        },
+        {
+          "id": "D",
+          "text": "Alerts can't be raised twice for one user in the same scan"
+        }
+      ],
+      "answer": "B",
+      "category": "S9: Sliding windows with generics",
+      "explanation": "Without Clear, each new failure still has threshold-1 others in the window, so one attack floods analysts with alerts."
+    },
+    {
+      "id": "s10-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `extension(IPAddress)` (with no receiver name) let you add?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Private fields that are stored inside every IPAddress object"
+        },
+        {
+          "id": "B",
+          "text": "Static members, called like IPAddress.TryParseNormalized(...)"
+        },
+        {
+          "id": "C",
+          "text": "A brand new constructor that replaces the built-in IPAddress one"
+        },
+        {
+          "id": "D",
+          "text": "Overrides of the virtual methods that IPAddress already has"
+        }
+      ],
+      "answer": "B",
+      "category": "S10: Extension members for security helpers",
+      "explanation": "A receiver name adds instance members; no receiver name adds static members to the type."
+    },
+    {
+      "id": "s10-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does Sentinel apply .Redacted when printing a user name, not when parsing the log line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parsing code isn't allowed to call any extension members"
+        },
+        {
+          "id": "B",
+          "text": "Rules should see what the log said; only displayed output is hidden"
+        },
+        {
+          "id": "C",
+          "text": "Redacted names would make every single log line malformed"
+        },
+        {
+          "id": "D",
+          "text": "Printing is the only place that strings can be changed"
+        }
+      ],
+      "answer": "B",
+      "category": "S10: Extension members for security helpers",
+      "explanation": "Rules keep working on the real value and investigators can still check the raw log; only reports hide it."
+    },
+    {
+      "id": "s10-q3",
+      "type": "multiple-choice",
+      "prompt": "\"/etc/passwd\".Redacted compiles and runs. What is that a sign of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The extension should be made public so other projects can use it"
+        },
+        {
+          "id": "B",
+          "text": "A missing type, such as a UserName, standing in as a plain string"
+        },
+        {
+          "id": "C",
+          "text": "A bug in the C# compiler's handling of extension blocks"
+        },
+        {
+          "id": "D",
+          "text": "That string is the wrong type for any security code at all"
+        }
+      ],
+      "answer": "B",
+      "category": "S10: Extension members for security helpers",
+      "explanation": "An extension that only makes sense for some values of a type usually means a new type is missing."
     }
   ]
 }
