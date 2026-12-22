@@ -1726,6 +1726,162 @@
       "answer": "B",
       "category": "S22: Cases and audit trail",
       "explanation": "The program's check only covers this program; the database guards every connection, not the file itself."
+    },
+    {
+      "id": "s23-q1",
+      "type": "multiple-choice",
+      "prompt": "In the Development environment, S22 answered a broken JSON body with the developer exception page. What did that page send back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only a 400 status code with an empty body"
+        },
+        {
+          "id": "B",
+          "text": "The stack trace and every request header, API key included"
+        },
+        {
+          "id": "C",
+          "text": "A redirect to the HTTPS version of the same address"
+        },
+        {
+          "id": "D",
+          "text": "The rows of the database table it was updating"
+        }
+      ],
+      "answer": "B",
+      "category": "S23: Securing Sentinel itself",
+      "explanation": "The developer page shows request headers; X-Api-Key is one of them."
+    },
+    {
+      "id": "s23-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does Sentinel log a short SHA-256 fingerprint of an unknown API key instead of the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Log files can't store characters outside hexadecimal"
+        },
+        {
+          "id": "B",
+          "text": "A typo of a real key is almost the real key, so the log mustn't hold it"
+        },
+        {
+          "id": "C",
+          "text": "The fingerprint is needed to decrypt the request body"
+        },
+        {
+          "id": "D",
+          "text": "SHA-256 makes the comparison run in constant time"
+        }
+      ],
+      "answer": "B",
+      "category": "S23: Securing Sentinel itself",
+      "explanation": "The fingerprint lets you count repeats and match a suspected key without keeping usable key material."
+    },
+    {
+      "id": "s23-q3",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't Sentinel redirect plain HTTP requests to HTTPS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kestrel can't redirect requests that carry a JSON body"
+        },
+        {
+          "id": "B",
+          "text": "The key was already sent in clear text in the first request"
+        },
+        {
+          "id": "C",
+          "text": "Redirects would break the per-key rate limiter"
+        },
+        {
+          "id": "D",
+          "text": "HTTPS redirection works only for browsers on port 443"
+        }
+      ],
+      "answer": "B",
+      "category": "S23: Securing Sentinel itself",
+      "explanation": "For an API the safe answer is not to listen on HTTP at all."
+    },
+    {
+      "id": "s24-q1",
+      "type": "multiple-choice",
+      "prompt": "The first Native AOT build of the scanner crashed on its JSON export. What fixed it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Publishing as self-contained instead of Native AOT"
+        },
+        {
+          "id": "B",
+          "text": "A source-generated JsonSerializerContext for the export"
+        },
+        {
+          "id": "C",
+          "text": "Turning off trimming with PublishTrimmed set to false"
+        },
+        {
+          "id": "D",
+          "text": "Catching InvalidOperationException in JsonAlertSink"
+        }
+      ],
+      "answer": "B",
+      "category": "S24: Ship it",
+      "explanation": "Reflection-based serialization is disabled in AOT; generated code replaces it."
+    },
+    {
+      "id": "s24-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the API keys given to the container as files in /run/secrets rather than environment variables?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Environment variables can't hold values longer than 32 characters"
+        },
+        {
+          "id": "B",
+          "text": "docker inspect shows environment variables, and child processes inherit them"
+        },
+        {
+          "id": "C",
+          "text": "ASP.NET Core can't read configuration from environment variables"
+        },
+        {
+          "id": "D",
+          "text": "Files in /run/secrets are encrypted by the .NET runtime"
+        }
+      ],
+      "answer": "B",
+      "category": "S24: Ship it",
+      "explanation": "Secrets as files stay out of image metadata and process environments."
+    },
+    {
+      "id": "s24-q3",
+      "type": "multiple-choice",
+      "prompt": "What should a liveness check test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The database and every service the app depends on"
+        },
+        {
+          "id": "B",
+          "text": "Only whether the process itself can answer"
+        },
+        {
+          "id": "C",
+          "text": "Whether the watched log was written in the last two minutes"
+        },
+        {
+          "id": "D",
+          "text": "That every API key is at least 32 characters long"
+        }
+      ],
+      "answer": "B",
+      "category": "S24: Ship it",
+      "explanation": "A liveness check that depends on the database would restart every instance during a database outage."
     }
   ]
 }

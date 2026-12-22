@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.22] - 2026-12-22
+
+Sentinel defends itself, and leaves the developer's machine.
+
+### Added
+
+- **S23: Securing Sentinel itself**: starts from a real leak (in Development, a broken JSON body returned the developer exception page with the API key in it) and closes it: problem details for every error in every environment, with crashes logged but never described to clients; security events with fixed event ids for unknown keys (as a fingerprint, never the key) and refused requests; a request log without headers or bodies; a 64 KB body limit with 1 MB for `/ingest`; HTTPS only, with the development certificate checked by curl; security headers on every response; a STRIDE threat model with what's still open; and tests for each promise, including that no key ever reaches the log. The challenge makes keys expire, tested on a fake clock.
+- **S24: Ship it**: the scanner as a 4.6 MB Native AOT program, after the AOT analyzers find reflection-based JSON that crashed the first native build; a comparison of framework-dependent, self-contained and native publishing; the service in a chiseled, non-root image run read-only with no capabilities, secrets as files (`AddKeyPerFile`), a real certificate and the database in a volume; live and ready health checks; and a runbook for the IT team (install, health, backup and restore, upgrade, key rotation, every warning), with each procedure run while writing it. The challenge tests the log health check and serves health on its own port.
+- 6 quiz questions for S23 and S24 in the Sentinel lesson quiz.
+
 ## [1.19.21] - 2026-12-22
 
 Sentinel's service gets an API, and a record of everything the team does.
@@ -808,7 +818,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.21...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.22...HEAD
+[1.19.22]: https://github.com/EthicSyber/sparkquill/compare/v1.19.21...v1.19.22
 [1.19.21]: https://github.com/EthicSyber/sparkquill/compare/v1.19.20...v1.19.21
 [1.19.20]: https://github.com/EthicSyber/sparkquill/compare/v1.19.19...v1.19.20
 [1.19.19]: https://github.com/EthicSyber/sparkquill/compare/v1.19.18...v1.19.19
