@@ -1362,6 +1362,318 @@
       "answer": "C",
       "category": "J17: Browser storage",
       "explanation": "Any script on the page can read storage, so XSS could steal a token. An HttpOnly cookie can't be read by JavaScript."
+    },
+    {
+      "id": "j18-q1",
+      "type": "multiple-choice",
+      "prompt": "In a state-then-render app, what should happen after the state changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Edit only the elements that look out of date"
+        },
+        {
+          "id": "B",
+          "text": "Read the page to work out the new state"
+        },
+        {
+          "id": "C",
+          "text": "Call render() to rebuild the page from the state"
+        },
+        {
+          "id": "D",
+          "text": "Reload the page so the browser redraws it"
+        }
+      ],
+      "answer": "C",
+      "category": "J18: Building a small app",
+      "explanation": "The page is always drawn from the state, so it can't disagree with it."
+    },
+    {
+      "id": "j18-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the count of done items worked out in render instead of kept in the state?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stored, every change would have to update it, and one day one wouldn't"
+        },
+        {
+          "id": "B",
+          "text": "Numbers can't be saved in localStorage"
+        },
+        {
+          "id": "C",
+          "text": "render runs faster when the state holds fewer properties"
+        },
+        {
+          "id": "D",
+          "text": "The state may only hold arrays"
+        }
+      ],
+      "answer": "A",
+      "category": "J18: Building a small app",
+      "explanation": "Values that can be derived from the state should be derived, so they can never be out of step."
+    },
+    {
+      "id": "j18-q3",
+      "type": "multiple-choice",
+      "prompt": "After a list is rebuilt, a keyboard user's next Tab goes to the top of the page. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new buttons have tabindex=\"-1\" set on them"
+        },
+        {
+          "id": "B",
+          "text": "The element that had focus was removed, so focus fell back"
+        },
+        {
+          "id": "C",
+          "text": "replaceChildren always moves focus to the body"
+        },
+        {
+          "id": "D",
+          "text": "Browsers block focus inside lists"
+        }
+      ],
+      "answer": "B",
+      "category": "J18: Building a small app",
+      "explanation": "Re-rendering replaces the focused element. Note where focus should go and move it there after rendering."
+    },
+    {
+      "id": "j19-q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print? let n = 1; const show = () => n; n = 2; console.log(show());",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "undefined"
+        },
+        {
+          "id": "D",
+          "text": "A ReferenceError"
+        }
+      ],
+      "answer": "B",
+      "category": "J19: Scope, closures and hoisting",
+      "explanation": "A closure keeps the variable itself, not a copy of its value, so it sees the change."
+    },
+    {
+      "id": "j19-q2",
+      "type": "multiple-choice",
+      "prompt": "A for loop with var i pushes () => i three times. What do the functions return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, 1 and 2"
+        },
+        {
+          "id": "B",
+          "text": "3, 3 and 3"
+        },
+        {
+          "id": "C",
+          "text": "undefined each time"
+        },
+        {
+          "id": "D",
+          "text": "0, 0 and 0"
+        }
+      ],
+      "answer": "B",
+      "category": "J19: Scope, closures and hoisting",
+      "explanation": "var gives the whole loop one shared i, which is 3 when they run. let makes a new variable for each pass."
+    },
+    {
+      "id": "j19-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens when code reads a let variable before its declaration line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets undefined"
+        },
+        {
+          "id": "B",
+          "text": "It gets null"
+        },
+        {
+          "id": "C",
+          "text": "A ReferenceError: it's in the temporal dead zone"
+        },
+        {
+          "id": "D",
+          "text": "It gets the value from the line below"
+        }
+      ],
+      "answer": "C",
+      "category": "J19: Scope, closures and hoisting",
+      "explanation": "let and const exist from the start of the scope but can't be used until their line runs."
+    },
+    {
+      "id": "j20-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does setTimeout(timer.tick, 1000) lose this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "setTimeout runs every callback in a separate module"
+        },
+        {
+          "id": "B",
+          "text": "The method is passed without its object, so it's called with none"
+        },
+        {
+          "id": "C",
+          "text": "Classes can't be used with timers"
+        },
+        {
+          "id": "D",
+          "text": "this is always the window inside setTimeout"
+        }
+      ],
+      "answer": "B",
+      "category": "J20: this, prototypes and classes",
+      "explanation": "Pass () => timer.tick() or timer.tick.bind(timer) to keep the object."
+    },
+    {
+      "id": "j20-q2",
+      "type": "multiple-choice",
+      "prompt": "What's true of a class field named #balance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only code inside the class body can use it"
+        },
+        {
+          "id": "B",
+          "text": "It is stored on the prototype and shared"
+        },
+        {
+          "id": "C",
+          "text": "It can be read but not changed from outside"
+        },
+        {
+          "id": "D",
+          "text": "It's an ordinary property by convention only"
+        }
+      ],
+      "answer": "A",
+      "category": "J20: this, prototypes and classes",
+      "explanation": "#private fields aren't properties at all; using one outside the class is a SyntaxError."
+    },
+    {
+      "id": "j20-q3",
+      "type": "multiple-choice",
+      "prompt": "In a subclass constructor, what must come before any use of this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A call to super(...)"
+        },
+        {
+          "id": "B",
+          "text": "A call to Object.create(this)"
+        },
+        {
+          "id": "C",
+          "text": "A return statement"
+        },
+        {
+          "id": "D",
+          "text": "The static block"
+        }
+      ],
+      "answer": "A",
+      "category": "J20: this, prototypes and classes",
+      "explanation": "super(...) runs the parent's constructor; using this before it throws a ReferenceError."
+    },
+    {
+      "id": "j21-q1",
+      "type": "multiple-choice",
+      "prompt": "In the browser, which import works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "import { f } from \"logic\""
+        },
+        {
+          "id": "B",
+          "text": "import { f } from \"logic.js\""
+        },
+        {
+          "id": "C",
+          "text": "import { f } from \"./logic.js\""
+        },
+        {
+          "id": "D",
+          "text": "import { f } from \"./logic\""
+        }
+      ],
+      "answer": "C",
+      "category": "J21: Modules",
+      "explanation": "Browser import paths must be exact: a ./ (or / or full URL) and the file extension."
+    },
+    {
+      "id": "j21-q2",
+      "type": "multiple-choice",
+      "prompt": "A module page opened from file:// shows nothing and a CORS error. What's the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Change type=\"module\" to type=\"text/javascript\""
+        },
+        {
+          "id": "B",
+          "text": "Serve the page over http://, for example with Live Server"
+        },
+        {
+          "id": "C",
+          "text": "Move the script tag to the end of the body"
+        },
+        {
+          "id": "D",
+          "text": "Add the defer attribute to the script tag"
+        }
+      ],
+      "answer": "B",
+      "category": "J21: Modules",
+      "explanation": "Modules are loaded under CORS rules that file:// pages can't meet."
+    },
+    {
+      "id": "j21-q3",
+      "type": "multiple-choice",
+      "prompt": "Three modules import logic.js. How often does its code run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once for each module that imports it"
+        },
+        {
+          "id": "B",
+          "text": "Once, and every importer shares the result"
+        },
+        {
+          "id": "C",
+          "text": "Every time one of its functions is called"
+        },
+        {
+          "id": "D",
+          "text": "Never, until import() is called"
+        }
+      ],
+      "answer": "B",
+      "category": "J21: Modules",
+      "explanation": "A module is loaded and run once; later imports get the same module."
     }
   ]
 }

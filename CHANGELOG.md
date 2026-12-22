@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.32] - 2026-12-22
+
+A complete app, then deeper JavaScript: closures, classes and modules.
+
+### Added
+
+- **J18: Building a small app**: one state object and a `render()` that draws the page from it, pure functions for the logic (tested with `console.assert`), values worked out instead of stored, event delegation with `data-action`, saving with J17's approach, and putting focus back after a redraw (the focused button no longer exists afterwards). The project, the capstone of Part 3, is a garden jobs todo app with editing, filters, counts and Clear done, played through with the keyboard: focus stays on a ticked box, returns to Edit after saving or Escape, and moves to the next job after a delete. Ticking one box among 300 jobs took about 15 ms.
+- **J19: Scope, closures and hoisting**: function, block, script and module scope, shadowing, closures (with J15's `debounce` explained), hoisting and the temporal dead zone, the `var` loop bug with `setTimeout`, and private state with the module pattern. The project writes `once`, `memoize`, `debounce` with `cancel`, and a `rateLimit` tested with a pretend clock.
+- **J20: this, prototypes and classes**: how `this` is decided (including the lost-`this` bug, in a classic script and in a class), `call`, `apply` and `bind`, arrows and `this`, prototypes and `Object.hasOwn`, classes with `#private` fields, getters, setters, `static` members and factories, `extends` and `super`, and when to use a class at all. The project is a bank account that counts in pence (so £0.10 plus £0.20 is exactly £0.30), with a custom `InsufficientFundsError` and a savings subclass with interest and a monthly withdrawal limit.
+- **J21: Modules**: named and default exports, the rules for modules in the browser (own scope, strict, deferred, top-level `await`, loaded once, exact paths, and the CORS error from `file://`), `import()` for code loaded on demand, ES modules and CommonJS in Node, and organising modules by job. The project splits the todo app into `logic`, `storage`, `view` and `main` modules, tests `logic.js` with `node --test`, and loads a JSON download module only on first use.
+- 12 quiz questions for J18 to J21 in the JavaScript lesson quiz.
+
 ## [1.19.31] - 2026-12-22
 
 JavaScript in the browser: the DOM, events, forms and storage.
@@ -924,7 +936,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.31...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.32...HEAD
+[1.19.32]: https://github.com/EthicSyber/sparkquill/compare/v1.19.31...v1.19.32
 [1.19.31]: https://github.com/EthicSyber/sparkquill/compare/v1.19.30...v1.19.31
 [1.19.30]: https://github.com/EthicSyber/sparkquill/compare/v1.19.29...v1.19.30
 [1.19.29]: https://github.com/EthicSyber/sparkquill/compare/v1.19.28...v1.19.29
