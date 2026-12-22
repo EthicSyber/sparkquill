@@ -999,6 +999,318 @@
       "answer": "C",
       "category": "A11: Authentication",
       "explanation": "Algorithm confusion attacks, where a forged token's header names a different algorithm, such as `none` (no signature at all) or a public-key algorithm the attacker can abuse, hoping the server accepts whatever the token says. Pinning the expected algorithm means anything else is rejected."
+    },
+    {
+      "id": "a12-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a fallback authorization policy apply to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every endpoint with no authorization rules of its own"
+        },
+        {
+          "id": "B",
+          "text": "Only endpoints marked [Authorize]"
+        },
+        {
+          "id": "C",
+          "text": "Requests that fail authentication"
+        },
+        {
+          "id": "D",
+          "text": "Static files only"
+        }
+      ],
+      "answer": "A",
+      "category": "A12: Authorization",
+      "explanation": "The fallback policy covers endpoints that set no rules. Requiring a logged-in user there makes the app closed by default; public endpoints opt out with AllowAnonymous."
+    },
+    {
+      "id": "a12-q2",
+      "type": "multiple-choice",
+      "prompt": "Bob asks for a note that exists but isn't his and isn't shared with him. What should the API answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "403 Forbidden"
+        },
+        {
+          "id": "B",
+          "text": "404 Not Found"
+        },
+        {
+          "id": "C",
+          "text": "401 Unauthorized"
+        },
+        {
+          "id": "D",
+          "text": "200 with an empty body"
+        }
+      ],
+      "answer": "B",
+      "category": "A12: Authorization",
+      "explanation": "404, the same as for an id that doesn't exist, so Bob can't find out which notes exist."
+    },
+    {
+      "id": "a12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't \"only the owner may edit\" be a policy on the endpoint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Policies can't read claims"
+        },
+        {
+          "id": "B",
+          "text": "The note isn't loaded when endpoint policies run"
+        },
+        {
+          "id": "C",
+          "text": "Policies only support roles"
+        },
+        {
+          "id": "D",
+          "text": "Edits never need authorization"
+        }
+      ],
+      "answer": "B",
+      "category": "A12: Authorization",
+      "explanation": "Endpoint policies are checked before the handler loads the note. Resource-based rules call IAuthorizationService.AuthorizeAsync(user, note, operation) after loading it."
+    },
+    {
+      "id": "a12-q4",
+      "type": "multiple-choice",
+      "prompt": "An admin removes Carol's admin role. Why can Carol still use admin endpoints for a while?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Roles are cached for a day"
+        },
+        {
+          "id": "B",
+          "text": "Her JWT still carries the role until it expires"
+        },
+        {
+          "id": "C",
+          "text": "Identity ignores role changes"
+        },
+        {
+          "id": "D",
+          "text": "Policies are compiled at start-up"
+        }
+      ],
+      "answer": "B",
+      "category": "A12: Authorization",
+      "explanation": "Claims in a token are a snapshot from login. Short access tokens, or checking something like the security stamp, limit how long a removed role keeps working."
+    },
+    {
+      "id": "a13-q1",
+      "type": "multiple-choice",
+      "prompt": "Which EF Core call is unsafe with values from a request?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A LINQ Where with Contains"
+        },
+        {
+          "id": "B",
+          "text": "FromSql with an interpolated string"
+        },
+        {
+          "id": "C",
+          "text": "FromSqlRaw with an interpolated string"
+        },
+        {
+          "id": "D",
+          "text": "ExecuteUpdate with SetProperty"
+        }
+      ],
+      "answer": "C",
+      "category": "A13: Web security essentials",
+      "explanation": "FromSqlRaw pastes the values into the SQL text (EF's EF1002 warning says so). LINQ and FromSql send them as parameters."
+    },
+    {
+      "id": "a13-q2",
+      "type": "multiple-choice",
+      "prompt": "What stops a form on another site from deleting entries as the logged-in admin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HTTPS"
+        },
+        {
+          "id": "B",
+          "text": "An antiforgery token in every form, plus SameSite cookies"
+        },
+        {
+          "id": "C",
+          "text": "A Content Security Policy"
+        },
+        {
+          "id": "D",
+          "text": "Rate limiting"
+        }
+      ],
+      "answer": "B",
+      "category": "A13: Web security essentials",
+      "explanation": "The other site can make the browser send the form, but can't read your page to copy the token. SameSite=Strict or Lax also keeps the cookie off cross-site posts."
+    },
+    {
+      "id": "a13-q3",
+      "type": "multiple-choice",
+      "prompt": "What does SetIsOriginAllowed(_ => true).AllowCredentials() do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lets any website read responses with the user's cookies"
+        },
+        {
+          "id": "B",
+          "text": "Blocks all cross-site requests"
+        },
+        {
+          "id": "C",
+          "text": "Allows only same-origin requests"
+        },
+        {
+          "id": "D",
+          "text": "Turns on HTTPS for CORS"
+        }
+      ],
+      "answer": "A",
+      "category": "A13: Web security essentials",
+      "explanation": "It trusts every origin with credentials, switching off the same-origin policy's protection. Name the origins that need access instead."
+    },
+    {
+      "id": "a13-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't Path.Combine(folder, name) enough to keep downloads inside folder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's slow on large folders"
+        },
+        {
+          "id": "B",
+          "text": "\"..\" climbs out, and an absolute name replaces the folder"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't work on macOS"
+        },
+        {
+          "id": "D",
+          "text": "It changes letter case"
+        }
+      ],
+      "answer": "B",
+      "category": "A13: Web security essentials",
+      "explanation": "Resolve the result with Path.GetFullPath and check it still starts with the folder's full path."
+    },
+    {
+      "id": "a14-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the URL of Pages/Sign.cshtml come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The class name SignModel"
+        },
+        {
+          "id": "B",
+          "text": "Its path under Pages: /Sign"
+        },
+        {
+          "id": "C",
+          "text": "A MapGet call in Program.cs"
+        },
+        {
+          "id": "D",
+          "text": "The <title> element"
+        }
+      ],
+      "answer": "B",
+      "category": "A14: Razor Pages",
+      "explanation": "A Razor Page's path under Pages/ is its URL; @page can add route parameters such as {id:int}."
+    },
+    {
+      "id": "a14-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the sign page redirect after saving instead of returning Page()?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Redirects are faster"
+        },
+        {
+          "id": "B",
+          "text": "So refreshing doesn't post the form again"
+        },
+        {
+          "id": "C",
+          "text": "Page() can't show messages"
+        },
+        {
+          "id": "D",
+          "text": "TempData needs a redirect to be written"
+        }
+      ],
+      "answer": "B",
+      "category": "A14: Razor Pages",
+      "explanation": "Post/Redirect/Get: after the redirect the last request is a GET, so refresh and back don't resubmit."
+    },
+    {
+      "id": "a14-q3",
+      "type": "multiple-choice",
+      "prompt": "An empty text field is posted to a [BindProperty] string. What value does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An empty string"
+        },
+        {
+          "id": "B",
+          "text": "null"
+        },
+        {
+          "id": "C",
+          "text": "A single space"
+        },
+        {
+          "id": "D",
+          "text": "The property's default text"
+        }
+      ],
+      "answer": "B",
+      "category": "A14: Razor Pages",
+      "explanation": "Model binding turns empty strings into null by default, so declare form strings as string? and check ModelState.IsValid before using them."
+    },
+    {
+      "id": "a14-q4",
+      "type": "multiple-choice",
+      "prompt": "Which keeps the \"thanks\" message across the redirect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ViewData"
+        },
+        {
+          "id": "B",
+          "text": "TempData"
+        },
+        {
+          "id": "C",
+          "text": "A static field"
+        },
+        {
+          "id": "D",
+          "text": "A query-string header"
+        }
+      ],
+      "answer": "B",
+      "category": "A14: Razor Pages",
+      "explanation": "TempData keeps a value (in a cookie by default) until the next request reads it, once."
     }
   ]
 }

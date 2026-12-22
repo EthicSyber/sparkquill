@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.8] - 2026-12-22
+
+Three more ASP.NET Core modules: who may do what, how sites get broken into, and pages built on the server.
+
+### Added
+
+- **A12 Authorization**: a multi-user notes API. Closed by default with a fallback policy, roles and per-user claims from Identity in the token, named policies, resource-based rules in one authorization handler ("owner, shared with me, or admin"), 404 against 403, why claims are a snapshot, and tests of the rules both as a table and through HTTP. Practices add an auditor role and revoke tokens at once with Identity's security stamp.
+- **A13 Web security essentials**: a security review of a feedback board with ten real bugs, each exploited with `curl` and fixed: SQL injection, stored XSS, CSRF, CORS with credentials, path traversal, an open redirect, the developer error page in production, a password in settings, unlimited login guessing, and plain HTTP without security headers. Mapped to the OWASP Top 10:2025, with a written review and a test per finding.
+- **A14 Razor Pages**: a guestbook. Razor syntax and encoding, page models and handlers (named handlers, route parameters), forms with tag helpers and validation on the server and in the browser, partials, layouts and sections, Post/Redirect/Get with `TempData`, a friendly 404 page, and tests that read the HTML.
+- 12 quiz questions for A12 to A14 in the ASP.NET lesson quiz.
+
 ## [1.19.7] - 2026-12-22
 
 The C# Guide is complete: its last seven modules take one Expense Tracker from a tested library to an app that ships in containers.
@@ -652,7 +663,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.7...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.8...HEAD
+[1.19.8]: https://github.com/EthicSyber/sparkquill/compare/v1.19.7...v1.19.8
 [1.19.7]: https://github.com/EthicSyber/sparkquill/compare/v1.19.6...v1.19.7
 [1.19.6]: https://github.com/EthicSyber/sparkquill/compare/v1.19.5...v1.19.6
 [1.19.5]: https://github.com/EthicSyber/sparkquill/compare/v1.19.4...v1.19.5
