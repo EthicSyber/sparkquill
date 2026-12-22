@@ -400,6 +400,162 @@
       "answer": "B",
       "category": "S4: Keys, identity and value equality",
       "explanation": "Culture-aware casing is for text shown to people; identifiers and keys need invariant or ordinal rules."
+    },
+    {
+      "id": "s05-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is method ?? \"unknown\" in the parser a security problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the parser slower on large logs"
+        },
+        {
+          "id": "B",
+          "text": "An attacker can send method=unknown, which then looks the same as a missing value"
+        },
+        {
+          "id": "C",
+          "text": "The ?? operator can't be used with strings"
+        },
+        {
+          "id": "D",
+          "text": "It stops the compiler from warning about null"
+        }
+      ],
+      "answer": "B",
+      "category": "S5: Missing data",
+      "explanation": "Keep null for \"the log didn't say\" and turn it into words only when printing, so it never collides with real data."
+    },
+    {
+      "id": "s05-q2",
+      "type": "multiple-choice",
+      "prompt": "riskScore is an int? that is null. What do riskScore < 80 and riskScore >= 80 return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "true and false"
+        },
+        {
+          "id": "B",
+          "text": "false and true"
+        },
+        {
+          "id": "C",
+          "text": "false and false"
+        },
+        {
+          "id": "D",
+          "text": "Both throw InvalidOperationException"
+        }
+      ],
+      "answer": "C",
+      "category": "S5: Missing data",
+      "explanation": "Comparisons with a null side are false, so decide what unknown means before comparing."
+    },
+    {
+      "id": "s05-q3",
+      "type": "multiple-choice",
+      "prompt": "What does evt with { Country = evt.Country ?? geo.CountryFor(evt.SourceIp) } do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always replaces the country with the lookup's answer"
+        },
+        {
+          "id": "B",
+          "text": "Keeps the log's country, and asks the lookup only when it's missing"
+        },
+        {
+          "id": "C",
+          "text": "Throws when the lookup finds nothing for the address"
+        },
+        {
+          "id": "D",
+          "text": "Changes the original event's country in place"
+        }
+      ],
+      "answer": "B",
+      "category": "S5: Missing data",
+      "explanation": "?? uses the left side unless it's null; with makes a new event, leaving the original unchanged."
+    },
+    {
+      "id": "s06-q1",
+      "type": "multiple-choice",
+      "prompt": "Which DetectionRule member must every rule provide?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Describe(), because it's virtual"
+        },
+        {
+          "id": "B",
+          "text": "Raise(), because it's protected"
+        },
+        {
+          "id": "C",
+          "text": "Evaluate(), because it's abstract"
+        },
+        {
+          "id": "D",
+          "text": "None: a subclass can skip all of them"
+        }
+      ],
+      "answer": "C",
+      "category": "S6: The DetectionRule base class",
+      "explanation": "abstract members have no body, so every non-abstract subclass must override them (CS0534 otherwise)."
+    },
+    {
+      "id": "s06-q2",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't RuleEngine change when a new rule is added?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only knows DetectionRule, and each object runs its own Evaluate"
+        },
+        {
+          "id": "B",
+          "text": "It reads the rule's source code when it runs"
+        },
+        {
+          "id": "C",
+          "text": "New rules are always added inside the RuleEngine class"
+        },
+        {
+          "id": "D",
+          "text": "C# copies every rule into the engine at compile time"
+        }
+      ],
+      "answer": "A",
+      "category": "S6: The DetectionRule base class",
+      "explanation": "Polymorphism: the object's class decides which Evaluate runs, so the engine never names a specific rule."
+    },
+    {
+      "id": "s06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the streak logic a FailureStreaks component instead of part of DetectionRule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Base classes aren't allowed to have dictionaries"
+        },
+        {
+          "id": "B",
+          "text": "Only some rules need streaks, and a base class holds what all share"
+        },
+        {
+          "id": "C",
+          "text": "Components run faster than inherited methods do"
+        },
+        {
+          "id": "D",
+          "text": "sealed classes can't inherit fields from a base"
+        }
+      ],
+      "answer": "B",
+      "category": "S6: The DetectionRule base class",
+      "explanation": "Putting streaks in the base class would push them onto rules like credential stuffing that don't need them."
     }
   ]
 }
