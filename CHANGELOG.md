@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.36] - 2026-12-22
+
+Pocket Quest becomes a dungeon.
+
+### Added
+
+- **Pocket Quest L9: Generic inventory**: `Inventory<T>` with a constraint, generic methods and type inference, and what `List<object>` costs (a fish in the bag that only fails when it's used, and 3.2 MB instead of 0.4 MB for 100,000 numbers). The hero now has a bag and a weapon pack made from the same class.
+- **Pocket Quest L10: Extension members**: C# 14 extension blocks with methods and properties, the older `this` form, why a type's own members win, calling one on `null`, and when an extension is the wrong tool. Fights get health bars.
+- **Pocket Quest L11: The world has stuff**: `List`, `Dictionary` with tuple keys, `HashSet` and collection expressions, and why removing inside `foreach` throws. The endless fights become a dungeon with a map that fills in as you explore, a camp, treasure and a Skeleton King.
+- 12 quiz questions for L9 to L11 in the Pocket Quest lesson quiz.
+
 ## [1.19.35] - 2026-12-22
 
 The JavaScript track is complete.

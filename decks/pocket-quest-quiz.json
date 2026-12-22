@@ -790,6 +790,318 @@
       "answer": "C",
       "category": "L7: Interfaces",
       "explanation": "MenuLabel has a default body (=> Name), so implementers that don't write their own get it."
+    },
+    {
+      "id": "l09-q1",
+      "type": "multiple-choice",
+      "prompt": "In Inventory<T>, when is T filled in with a real type?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "While the game is running, by the first item added"
+        },
+        {
+          "id": "B",
+          "text": "Where the class is used, as in Inventory<Weapon>"
+        },
+        {
+          "id": "C",
+          "text": "Inside the class, by the constructor"
+        },
+        {
+          "id": "D",
+          "text": "Never: T always means object"
+        }
+      ],
+      "answer": "B",
+      "category": "L9: Generic inventory",
+      "explanation": "Each use names its type, and the compiler checks everything that goes in and out against it."
+    },
+    {
+      "id": "l09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does TotalValue need where T : IItem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that T can be null"
+        },
+        {
+          "id": "B",
+          "text": "So that the class runs faster"
+        },
+        {
+          "id": "C",
+          "text": "So that item.Value is known to exist"
+        },
+        {
+          "id": "D",
+          "text": "So that only one inventory can be made"
+        }
+      ],
+      "answer": "C",
+      "category": "L9: Generic inventory",
+      "explanation": "Without a constraint, the code inside may only do what works for every type, and most types have no Value."
+    },
+    {
+      "id": "l09-q3",
+      "type": "multiple-choice",
+      "prompt": "Pick(\"Bag\", hero.Bag) doesn't say what T is. Why does it compile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler infers T from the argument"
+        },
+        {
+          "id": "B",
+          "text": "T falls back to object"
+        },
+        {
+          "id": "C",
+          "text": "Pick isn't really generic"
+        },
+        {
+          "id": "D",
+          "text": "The answer is worked out at run time"
+        }
+      ],
+      "answer": "A",
+      "category": "L9: Generic inventory",
+      "explanation": "hero.Bag is an Inventory<IUsable>, so T must be IUsable. That's type inference."
+    },
+    {
+      "id": "l09-q4",
+      "type": "multiple-choice",
+      "prompt": "What is boxing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Putting items into an inventory"
+        },
+        {
+          "id": "B",
+          "text": "Limiting how many items a list can hold"
+        },
+        {
+          "id": "C",
+          "text": "Casting a class to one of its interfaces"
+        },
+        {
+          "id": "D",
+          "text": "Wrapping a value such as an int in an object on the heap"
+        }
+      ],
+      "answer": "D",
+      "category": "L9: Generic inventory",
+      "explanation": "A List<object> boxes every int put in it. A List<int> stores the numbers directly."
+    },
+    {
+      "id": "l10-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"turn\".Counted(3) become when it's compiled?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new method added to string"
+        },
+        {
+          "id": "B",
+          "text": "A call to the static method TextExtensions.Counted(\"turn\", 3)"
+        },
+        {
+          "id": "C",
+          "text": "A subclass of string with one more method"
+        },
+        {
+          "id": "D",
+          "text": "A lookup by name while the game runs"
+        }
+      ],
+      "answer": "B",
+      "category": "L10: Extension members",
+      "explanation": "Extensions are static methods. The type itself never changes."
+    },
+    {
+      "id": "l10-q2",
+      "type": "multiple-choice",
+      "prompt": "Your extension has the same name and parameters as a method string already has. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The extension replaces it"
+        },
+        {
+          "id": "B",
+          "text": "The code doesn't compile"
+        },
+        {
+          "id": "C",
+          "text": "Both of them run, one after the other"
+        },
+        {
+          "id": "D",
+          "text": "string's own method is always used"
+        }
+      ],
+      "answer": "D",
+      "category": "L10: Extension members",
+      "explanation": "A type's own members win, and there's no warning."
+    },
+    {
+      "id": "l10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can weapon.NameOrFists be used when weapon is null?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The null is just passed to the extension as a value"
+        },
+        {
+          "id": "B",
+          "text": "Records can never really be null"
+        },
+        {
+          "id": "C",
+          "text": "The compiler skips the call"
+        },
+        {
+          "id": "D",
+          "text": "Properties ignore null automatically"
+        }
+      ],
+      "answer": "A",
+      "category": "L10: Extension members",
+      "explanation": "An extension member is a static call, so nothing is looked up on the null itself. Name such members clearly."
+    },
+    {
+      "id": "l10-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these should be a real member, not an extension?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A health bar drawn with # signs"
+        },
+        {
+          "id": "B",
+          "text": "A shorter way to ask Random for a 30% chance"
+        },
+        {
+          "id": "C",
+          "text": "Heal, which changes Hp and has rules about it"
+        },
+        {
+          "id": "D",
+          "text": "Turning a list of words into a sentence"
+        }
+      ],
+      "answer": "C",
+      "category": "L10: Extension members",
+      "explanation": "An extension can't reach protected setters. Making them public just so an extension works would break the rules they protect."
+    },
+    {
+      "id": "l11-q1",
+      "type": "multiple-choice",
+      "prompt": "Which collection answers \"which room is at (2, 1)?\" best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "List<Room>"
+        },
+        {
+          "id": "B",
+          "text": "Dictionary<(int X, int Y), Room>"
+        },
+        {
+          "id": "C",
+          "text": "HashSet<Room>"
+        },
+        {
+          "id": "D",
+          "text": "Queue<Room>"
+        }
+      ],
+      "answer": "B",
+      "category": "L11: The world has stuff",
+      "explanation": "A dictionary finds a value by its key, without searching."
+    },
+    {
+      "id": "l11-q2",
+      "type": "multiple-choice",
+      "prompt": "What does visited.Add((1, 0)) do if (1, 0) is already in the HashSet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Throws an exception"
+        },
+        {
+          "id": "B",
+          "text": "Adds it a second time"
+        },
+        {
+          "id": "C",
+          "text": "Moves it to the end"
+        },
+        {
+          "id": "D",
+          "text": "Returns false and changes nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "L11: The world has stuff",
+      "explanation": "A set holds each value once, so you can add without checking first."
+    },
+    {
+      "id": "l11-q3",
+      "type": "multiple-choice",
+      "prompt": "A foreach over room.Items removes an item from room.Items. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The next step of the loop throws"
+        },
+        {
+          "id": "B",
+          "text": "The loop skips one item, silently"
+        },
+        {
+          "id": "C",
+          "text": "Nothing unusual"
+        },
+        {
+          "id": "D",
+          "text": "The item comes back afterwards"
+        }
+      ],
+      "answer": "A",
+      "category": "L11: The world has stuff",
+      "explanation": "\"Collection was modified; enumeration operation may not execute.\" Loop over a copy, such as [.. room.Items]."
+    },
+    {
+      "id": "l11-q4",
+      "type": "multiple-choice",
+      "prompt": "prices has no \"Map\". What does prices[\"Map\"] do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Returns 0"
+        },
+        {
+          "id": "B",
+          "text": "Returns null"
+        },
+        {
+          "id": "C",
+          "text": "Throws KeyNotFoundException"
+        },
+        {
+          "id": "D",
+          "text": "Adds \"Map\" with the value 0"
+        }
+      ],
+      "answer": "C",
+      "category": "L11: The world has stuff",
+      "explanation": "Use TryGetValue or GetValueOrDefault when a missing key is a normal thing to happen."
     }
   ]
 }
