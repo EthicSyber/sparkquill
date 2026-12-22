@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.39] - 2026-12-22
+
+Pocket Quest grows up: tests, a solution with three projects, and the generic host. Arc 4 is finished.
+
+### Added
+
+- **Pocket Quest L18, Tests**: the characters are handed their dice, and `LoadedDice` make luck testable. 21 xUnit tests for combat, the dungeon and saved games, one of which finds a real bug from an earlier lesson: enemies never paid their `MaxGold`.
+- **Pocket Quest L19, Real project structure**: `PocketQuest.Core`, a console app and tests in one solution, `internal` and `InternalsVisibleTo`, an `Adventure` class that owns the last rules from `Program.cs`, and coloured health bars from a NuGet package.
+- **Pocket Quest L20, Dependency injection and configuration**: the generic host, the three lifetimes with one scope for each adventure, settings from `appsettings.json` that are checked before the game starts, and the autosaver as a hosted service.
+- **A C# console lab, "Pocket Quest: errors, saves and async (Arc 4)"**: 19 steps, with every output captured from a real console.
+- 12 quiz questions for the three lessons (1,493 in all).
+
 ## [1.19.38] - 2026-12-22
 
 Pocket Quest starts its robustness arc: maps in files, saved games and an autosaver. These lessons use .NET 11.

@@ -1,0 +1,302 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "pocket-quest-robustness",
+  "title": "Pocket Quest: errors, saves and async (Arc 4)",
+  "description": "Work with the robust parts of the game from L15 to L18 in the C# console: exceptions and filters, saving items as JSON, loaded dice, seeds, tasks and cancelling.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "repl",
+    "pocket-quest",
+    "exceptions",
+    "json",
+    "async",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "intermediate",
+  "briefing": "The project's classes are loaded already, as the lessons leave them, but without the extension members and the MoveResult union, which this console can't load. An expression with no semicolon prints its value; a statement ends with ; and prints nothing. Errors show the compiler's message or the exception, without the stack trace.\n\nTo try this on your own machine: `dotnet tool install -g dotnet-script`, then `dotnet script` and `#load \"Hero.cs\"` (one #load per file). The prompt is >.\n\nLoaded (end of L18): IItem with its JSON names, Weapon, Potion, Antidote, Bandage, HeroState (a shorter one), MapException, Hero, Enemy, LoadedDice.\n\nAlready defined:\n  var hero = new Hero(\"Ari\", 40);\n  List<IItem> bag = [new Potion(10), new Weapon(\"Iron Axe\", 5)];\n  var options = new JsonSerializerOptions { IgnoreReadOnlyProperties = true, RespectRequiredConstructorParameters = true };\n\nEach step builds on the one before.",
+  "objectives": [
+    {
+      "id": "parse",
+      "task": "Turn the text \"lots\" into a number with int.Parse.",
+      "hint": "int.Parse(\"lots\")",
+      "accept": [
+        "int.Parse(\"lots\")"
+      ],
+      "match": "code",
+      "output": "System.FormatException: The input string 'lots' was not in a correct format.",
+      "explanation": "Parse throws when the text is not a number."
+    },
+    {
+      "id": "tryparse",
+      "task": "Ask the polite way: int.TryParse(\"lots\", out int gold)",
+      "hint": "int.TryParse(\"lots\", out int gold)",
+      "accept": [
+        "int.TryParse(\"lots\", out int gold)"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "Bad input from a player is ordinary, so an answer is better than an exception."
+    },
+    {
+      "id": "heal",
+      "task": "Heal the hero by -5.",
+      "hint": "hero.Heal(-5)",
+      "accept": [
+        "hero.Heal(-5)"
+      ],
+      "match": "code",
+      "output": "System.ArgumentOutOfRangeException: amount ('-5') must be a non-negative value. (Parameter 'amount')\nActual value was -5.",
+      "explanation": "A wrong argument is a bug in the calling code, so it throws."
+    },
+    {
+      "id": "throw",
+      "task": "Throw a MapException: \"no room is called 'x'.\", line 2, column 2.",
+      "hint": "throw new MapException(\"no room is called 'x'.\", 2, 2);",
+      "accept": [
+        "throw new MapException(\"no room is called 'x'.\", 2, 2);",
+        "throw new MapException(\"no room is called 'x'.\", 2, 2)"
+      ],
+      "match": "code",
+      "output": "MapException: Line 2, column 2: no room is called 'x'.",
+      "explanation": "Your own exception type carries the place as well as the message."
+    },
+    {
+      "id": "explain",
+      "task": "Write a method that explains what went wrong. Copy the hint: the first catch has a filter.",
+      "hint": "string Explain(Action risky) { try { risky(); return \"fine\"; } catch (MapException ex) when (ex.Line > 1) { return $\"line {ex.Line}\"; } catch (IOException) { return \"disk trouble\"; } }",
+      "accept": [
+        "string Explain(Action risky) { try { risky(); return \"fine\"; } catch (MapException ex) when (ex.Line > 1) { return $\"line {ex.Line}\"; } catch (IOException) { return \"disk trouble\"; } }"
+      ],
+      "match": "code",
+      "explanation": "The catches are tried from left to right, and a filter can say no."
+    },
+    {
+      "id": "filter",
+      "task": "Explain an action that throws a MapException on line 3: Explain(() => throw new MapException(\"bad\", 3, 1))",
+      "hint": "Explain(() => throw new MapException(\"bad\", 3, 1))",
+      "accept": [
+        "Explain(() => throw new MapException(\"bad\", 3, 1))"
+      ],
+      "match": "code",
+      "output": "\"line 3\""
+    },
+    {
+      "id": "subtype",
+      "task": "Now one that throws a new FileNotFoundException().",
+      "hint": "Explain(() => throw new FileNotFoundException())",
+      "accept": [
+        "Explain(() => throw new FileNotFoundException())"
+      ],
+      "match": "code",
+      "output": "\"disk trouble\"",
+      "explanation": "A FileNotFoundException is an IOException, so that catch fits."
+    },
+    {
+      "id": "escape",
+      "task": "And a MapException on line 1: new MapException(\"bad\", 1, 1)",
+      "hint": "Explain(() => throw new MapException(\"bad\", 1, 1))",
+      "accept": [
+        "Explain(() => throw new MapException(\"bad\", 1, 1))"
+      ],
+      "match": "code",
+      "output": "MapException: Line 1, column 1: bad",
+      "explanation": "The filter said no and no other catch fits, so it came all the way out."
+    },
+    {
+      "id": "serialize",
+      "task": "Turn the bag into JSON: string json = JsonSerializer.Serialize(bag, options);",
+      "hint": "string json = JsonSerializer.Serialize(bag, options);",
+      "accept": [
+        "string json = JsonSerializer.Serialize(bag, options);"
+      ],
+      "match": "code",
+      "explanation": "Objects become text."
+    },
+    {
+      "id": "json",
+      "task": "Show json.",
+      "hint": "json",
+      "accept": [
+        "json"
+      ],
+      "match": "code",
+      "output": "\"[{\\\"$type\\\":\\\"potion\\\",\\\"Amount\\\":10},{\\\"$type\\\":\\\"weapon\\\",\\\"Name\\\":\\\"Iron Axe\\\",\\\"Bonus\\\":5}]\"",
+      "explanation": "$type says what each item is. It comes from [JsonDerivedType] on IItem."
+    },
+    {
+      "id": "deserialize",
+      "task": "Read it back, and show the second item: JsonSerializer.Deserialize<List<IItem>>(json, options)[1]",
+      "hint": "JsonSerializer.Deserialize<List<IItem>>(json, options)[1]",
+      "accept": [
+        "JsonSerializer.Deserialize<List<IItem>>(json, options)[1]"
+      ],
+      "match": "code",
+      "output": "[Weapon { Name = Iron Axe, Bonus = 5, Value = 75, MenuLabel = Iron Axe (+5 attack) }]",
+      "explanation": "A real Weapon again, with its name and bonus."
+    },
+    {
+      "id": "cake",
+      "task": "Someone edits the file. Do the same with json.Replace(\"potion\", \"cake\").",
+      "hint": "JsonSerializer.Deserialize<List<IItem>>(json.Replace(\"potion\", \"cake\"), options)[1]",
+      "accept": [
+        "JsonSerializer.Deserialize<List<IItem>>(json.Replace(\"potion\", \"cake\"), options)[1]"
+      ],
+      "match": "code",
+      "output": "System.Text.Json.JsonException: Read unrecognized type discriminator id 'cake'. Path: $[0] | LineNumber: 0 | BytePositionInLine: 26.",
+      "explanation": "Only the names on the list are allowed."
+    },
+    {
+      "id": "missing",
+      "task": "Load a hero from a file with only a name: JsonSerializer.Deserialize<HeroState>(\"{\\\"Name\\\":\\\"Ari\\\"}\", options)",
+      "hint": "JsonSerializer.Deserialize<HeroState>(\"{\\\"Name\\\":\\\"Ari\\\"}\", options)",
+      "accept": [
+        "JsonSerializer.Deserialize<HeroState>(\"{\\\"Name\\\":\\\"Ari\\\"}\", options)"
+      ],
+      "match": "code",
+      "output": "System.Text.Json.JsonException: JSON deserialization for type 'HeroState' was missing required properties including: 'MaxHp', 'Hp', 'Gold', 'EquippedWeapon', 'Bag'.",
+      "explanation": "RespectRequiredConstructorParameters refuses a file with missing parts. Effects is not in the list, because it has a default."
+    },
+    {
+      "id": "crit",
+      "task": "Make a hero who always rolls the lowest number, and attack: new Hero(\"Bo\", 40, new LoadedDice(0)).RollAttack()",
+      "hint": "new Hero(\"Bo\", 40, new LoadedDice(0)).RollAttack()",
+      "accept": [
+        "new Hero(\"Bo\", 40, new LoadedDice(0)).RollAttack()"
+      ],
+      "match": "code",
+      "output": "12",
+      "explanation": "0 is below the 10% chance, so it is always a critical hit."
+    },
+    {
+      "id": "gold",
+      "task": "Spawn a slime with LoadedDice(0.999), and show its GoldReward.",
+      "hint": "Enemy.Spawn(EnemyKind.Slime, dice: new LoadedDice(0.999)).GoldReward",
+      "accept": [
+        "Enemy.Spawn(EnemyKind.Slime, dice: new LoadedDice(0.999)).GoldReward"
+      ],
+      "match": "code",
+      "output": "10",
+      "explanation": "The highest roll gives MaxGold, since the test in L18 found the missing + 1."
+    },
+    {
+      "id": "seed",
+      "task": "Do two Randoms with seed 42 agree? new Random(42).Next(100) == new Random(42).Next(100)",
+      "hint": "new Random(42).Next(100) == new Random(42).Next(100)",
+      "accept": [
+        "new Random(42).Next(100) == new Random(42).Next(100)"
+      ],
+      "match": "code",
+      "output": "true",
+      "explanation": "The same seed gives the same numbers."
+    },
+    {
+      "id": "async",
+      "task": "Write an async method: async Task<int> ScoutAsync(int ms) { await Task.Delay(ms); return ms; }",
+      "hint": "async Task<int> ScoutAsync(int ms) { await Task.Delay(ms); return ms; }",
+      "accept": [
+        "async Task<int> ScoutAsync(int ms) { await Task.Delay(ms); return ms; }"
+      ],
+      "match": "code",
+      "explanation": "It returns a Task<int>, and await unwraps the int."
+    },
+    {
+      "id": "whenall",
+      "task": "Scout for 20 and 30 ms together, and add up the answers: (await Task.WhenAll(ScoutAsync(20), ScoutAsync(30))).Sum()",
+      "hint": "(await Task.WhenAll(ScoutAsync(20), ScoutAsync(30))).Sum()",
+      "accept": [
+        "(await Task.WhenAll(ScoutAsync(20), ScoutAsync(30))).Sum()"
+      ],
+      "match": "code",
+      "output": "50",
+      "explanation": "The sum is 50, but the wait was about 30 ms."
+    },
+    {
+      "id": "cancel",
+      "task": "Wait with a token that is already cancelled: await Task.Delay(1000, new CancellationToken(true))",
+      "hint": "await Task.Delay(1000, new CancellationToken(true))",
+      "accept": [
+        "await Task.Delay(1000, new CancellationToken(true))",
+        "await Task.Delay(1000, new CancellationToken(canceled: true))"
+      ],
+      "match": "code",
+      "output": "System.Threading.Tasks.TaskCanceledException: A task was canceled.",
+      "explanation": "TaskCanceledException is an OperationCanceledException, which is what the autosaver catches."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "bag.Count"
+      ],
+      "match": "code",
+      "output": "2"
+    },
+    {
+      "accept": [
+        "bag[0]"
+      ],
+      "match": "code",
+      "output": "[Potion { Amount = 10, Name = Potion, Value = 10, MenuLabel = Potion (+10 HP) }]"
+    },
+    {
+      "accept": [
+        "bag[1].Value"
+      ],
+      "match": "code",
+      "output": "75"
+    },
+    {
+      "accept": [
+        "hero.Hp"
+      ],
+      "match": "code",
+      "output": "40"
+    },
+    {
+      "accept": [
+        "hero.MaxHp"
+      ],
+      "match": "code",
+      "output": "40"
+    },
+    {
+      "accept": [
+        "int.Parse(\"12\")"
+      ],
+      "match": "code",
+      "output": "12"
+    },
+    {
+      "accept": [
+        "JsonSerializer.Serialize(new Potion(10), options)"
+      ],
+      "match": "code",
+      "output": "\"{\\\"Amount\\\":10}\""
+    },
+    {
+      "accept": [
+        "new Random(7).Next(6)"
+      ],
+      "match": "code",
+      "output": "2"
+    },
+    {
+      "accept": [
+        "hero.TakeDamage(-1)"
+      ],
+      "match": "code",
+      "output": "System.ArgumentOutOfRangeException: amount ('-1') must be a non-negative value. (Parameter 'amount')\nActual value was -1."
+    },
+    {
+      "accept": [
+        "Enemy.StatsFor(EnemyKind.Slime)"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 10, Attack = 2, CritChance = 0.05, Symbol = s, MinGold = 5, MaxGold = 10 }]"
+    }
+  ]
+}

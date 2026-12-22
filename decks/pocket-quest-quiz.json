@@ -1726,6 +1726,318 @@
       "answer": "B",
       "category": "L17: Async",
       "explanation": "Cancelling is a request. The code has to check the token, or pass it to a method that does."
+    },
+    {
+      "id": "l18-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the three parts of a test, Arrange, Act and Assert, do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Set up, do one thing, check the result"
+        },
+        {
+          "id": "B",
+          "text": "Compile, run, clean up"
+        },
+        {
+          "id": "C",
+          "text": "Write the code, write the test, run it"
+        },
+        {
+          "id": "D",
+          "text": "Start the game, play it, save it"
+        }
+      ],
+      "answer": "A",
+      "category": "L18: Tests",
+      "explanation": "Set up the objects, do the one thing you're testing, and compare the result with what it should be."
+    },
+    {
+      "id": "l18-q2",
+      "type": "multiple-choice",
+      "prompt": "A [Theory] has four [InlineData] lines. How often does it run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once, with all the values in one array"
+        },
+        {
+          "id": "B",
+          "text": "Until one of the values fails"
+        },
+        {
+          "id": "C",
+          "text": "Four times, each a test of its own"
+        },
+        {
+          "id": "D",
+          "text": "Once, with the first line as the default"
+        }
+      ],
+      "answer": "C",
+      "category": "L18: Tests",
+      "explanation": "Each line gives the arguments for one run, and each run passes or fails by itself."
+    },
+    {
+      "id": "l18-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you test what happens on a critical hit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Attack until one comes up"
+        },
+        {
+          "id": "B",
+          "text": "Hand the hero dice that always roll 0"
+        },
+        {
+          "id": "C",
+          "text": "Raise CritChance to 1 for a moment"
+        },
+        {
+          "id": "D",
+          "text": "Skip it, because luck can't be tested"
+        }
+      ],
+      "answer": "B",
+      "category": "L18: Tests",
+      "explanation": "The dice come in through the constructor, so a test can use its own."
+    },
+    {
+      "id": "l18-q4",
+      "type": "multiple-choice",
+      "prompt": "You find a bug. What's the best thing to write first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A comment above the bad line"
+        },
+        {
+          "id": "B",
+          "text": "A try and catch around it"
+        },
+        {
+          "id": "C",
+          "text": "A note in the change log"
+        },
+        {
+          "id": "D",
+          "text": "A test that fails because of it"
+        }
+      ],
+      "answer": "D",
+      "category": "L18: Tests",
+      "explanation": "Once it fails, fix the bug. The test makes sure it can't come back unnoticed."
+    },
+    {
+      "id": "l19-q1",
+      "type": "multiple-choice",
+      "prompt": "PocketQuest.Cli refers to PocketQuest.Core. Someone uses Menus from the console app in Hero. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doesn't compile, because Core can't see the console app"
+        },
+        {
+          "id": "B",
+          "text": "It works, since they're in one solution"
+        },
+        {
+          "id": "C",
+          "text": "It works in debug builds only"
+        },
+        {
+          "id": "D",
+          "text": "Menus is copied into Core"
+        }
+      ],
+      "answer": "A",
+      "category": "L19: Real project structure",
+      "explanation": "A reference goes one way. That's how the split is enforced."
+    },
+    {
+      "id": "l19-q2",
+      "type": "multiple-choice",
+      "prompt": "A method is internal. Who can call it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only its own class"
+        },
+        {
+          "id": "B",
+          "text": "Its class and the classes that inherit from it"
+        },
+        {
+          "id": "C",
+          "text": "Any code in the same project"
+        },
+        {
+          "id": "D",
+          "text": "Every project in the solution"
+        }
+      ],
+      "answer": "C",
+      "category": "L19: Real project structure",
+      "explanation": "Strictly speaking, the same assembly. InternalsVisibleTo can let one other project in."
+    },
+    {
+      "id": "l19-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does Spectre.Console belong in the console app and not in Core?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Class libraries can't use packages"
+        },
+        {
+          "id": "B",
+          "text": "Whatever uses Core would get it too, even a web server"
+        },
+        {
+          "id": "C",
+          "text": "Core would run more slowly"
+        },
+        {
+          "id": "D",
+          "text": "The tests couldn't be started any more"
+        }
+      ],
+      "answer": "B",
+      "category": "L19: Real project structure",
+      "explanation": "The rules don't need coloured bars, and neither do most of the programs that will use them."
+    },
+    {
+      "id": "l19-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the point of Directory.Build.props?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It lists the projects in a solution"
+        },
+        {
+          "id": "B",
+          "text": "It stores the results of the last build"
+        },
+        {
+          "id": "C",
+          "text": "It holds passwords for NuGet"
+        },
+        {
+          "id": "D",
+          "text": "It gives every project below it the same settings"
+        }
+      ],
+      "answer": "D",
+      "category": "L19: Real project structure",
+      "explanation": "The target framework, nullable and similar settings are then written once."
+    },
+    {
+      "id": "l20-q1",
+      "type": "multiple-choice",
+      "prompt": "Dungeon is registered as scoped. When do you get a new one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In each new scope"
+        },
+        {
+          "id": "B",
+          "text": "Every time you ask for it"
+        },
+        {
+          "id": "C",
+          "text": "Once, when the program starts"
+        },
+        {
+          "id": "D",
+          "text": "When the old one is garbage collected"
+        }
+      ],
+      "answer": "A",
+      "category": "L20: Dependency injection & configuration",
+      "explanation": "In the game, a scope is one adventure. On a web server, it's one request."
+    },
+    {
+      "id": "l20-q2",
+      "type": "multiple-choice",
+      "prompt": "A singleton asks for a scoped service in its constructor. What's the problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The container makes it twice"
+        },
+        {
+          "id": "B",
+          "text": "It slows down the start"
+        },
+        {
+          "id": "C",
+          "text": "The singleton becomes scoped too"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the first one for as long as the program runs"
+        }
+      ],
+      "answer": "D",
+      "category": "L20: Dependency injection & configuration",
+      "explanation": "That's a captive dependency. Scope validation reports it."
+    },
+    {
+      "id": "l20-q3",
+      "type": "multiple-choice",
+      "prompt": "appsettings.json says MaxHp is 40, an environment variable says 60, and the command line says 80. What does the game use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40"
+        },
+        {
+          "id": "B",
+          "text": "80"
+        },
+        {
+          "id": "C",
+          "text": "60"
+        },
+        {
+          "id": "D",
+          "text": "The highest value, whatever the order"
+        }
+      ],
+      "answer": "B",
+      "category": "L20: Dependency injection & configuration",
+      "explanation": "Later sources win, and the command line comes last."
+    },
+    {
+      "id": "l20-q4",
+      "type": "multiple-choice",
+      "prompt": "What does ValidateOnStart add to checking the options?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It fixes wrong values by using the defaults"
+        },
+        {
+          "id": "B",
+          "text": "It lets you leave out appsettings.json"
+        },
+        {
+          "id": "C",
+          "text": "It checks before anything runs, not at first use"
+        },
+        {
+          "id": "D",
+          "text": "It checks them again every minute"
+        }
+      ],
+      "answer": "C",
+      "category": "L20: Dependency injection & configuration",
+      "explanation": "A wrong setting stops the program at the door, with a message about that setting."
     }
   ]
 }
