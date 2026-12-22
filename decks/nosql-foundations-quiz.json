@@ -1,0 +1,1161 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "nosql-foundations-quiz",
+  "title": "NoSQL from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the NoSQL from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "nosql",
+    "mongodb",
+    "redis",
+    "databases"
+  ],
+  "questions": [
+    {
+      "id": "n00-q1",
+      "type": "multiple-choice",
+      "prompt": "Why publish the containers' ports to `127.0.0.1` rather than to every interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Docker can only publish ports to 127.0.0.1 on macOS and Linux"
+        },
+        {
+          "id": "B",
+          "text": "Binding to one interface makes the databases start much faster"
+        },
+        {
+          "id": "C",
+          "text": "Other interfaces don't carry the MongoDB and Redis protocols"
+        },
+        {
+          "id": "D",
+          "text": "The servers have no password, so anyone could connect"
+        }
+      ],
+      "answer": "D",
+      "category": "N0: Set up your workshop",
+      "explanation": "These servers accept connections without a password. Published to every interface, anyone who can reach your machine on the network (or the internet, on a cloud server) could read, change or delete the data."
+    },
+    {
+      "id": "n00-q2",
+      "type": "multiple-choice",
+      "prompt": "What did `db.greetings.insertOne(...)` create, apart from the document?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing else: you must run createCollection before inserting anything"
+        },
+        {
+          "id": "B",
+          "text": "The test database and the greetings collection, made by the first write"
+        },
+        {
+          "id": "C",
+          "text": "A fixed schema for greetings, based on the first document's fields"
+        },
+        {
+          "id": "D",
+          "text": "An index on every field of the document, built in the background"
+        }
+      ],
+      "answer": "B",
+      "category": "N0: Set up your workshop",
+      "explanation": "The `test` database and the `greetings` collection, both created automatically by the first write. MongoDB has no `CREATE TABLE` step."
+    },
+    {
+      "id": "n00-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a mongosh script need `printjson` when the prompt doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A script prints nothing unless asked; the prompt prints each value"
+        },
+        {
+          "id": "B",
+          "text": "printjson makes the script run faster than plain print would"
+        },
+        {
+          "id": "C",
+          "text": "Scripts can't write to the console without a JSON helper"
+        },
+        {
+          "id": "D",
+          "text": "The prompt uses printjson too, it just hides the call from you"
+        }
+      ],
+      "answer": "A",
+      "category": "N0: Set up your workshop",
+      "explanation": "The interactive prompt prints the value of each expression you type. A script runs from top to bottom without printing anything unless you ask it to."
+    },
+    {
+      "id": "n01-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are the ingredients inside each recipe rather than in their own collection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoDB can't join two collections, so everything must be embedded"
+        },
+        {
+          "id": "B",
+          "text": "A separate collection can't store arrays of quantities and units"
+        },
+        {
+          "id": "C",
+          "text": "Embedding always saves disk space, whatever the shape of the data"
+        },
+        {
+          "id": "D",
+          "text": "They belong to one recipe and are shown with it, so one read gets all"
+        }
+      ],
+      "answer": "D",
+      "category": "N1: A recipe box",
+      "explanation": "They belong to one recipe, there are only a few, and the app always shows them with the recipe. Embedding them means one read loads the whole recipe card, and one write saves it atomically."
+    },
+    {
+      "id": "n01-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `{ tags: \"quick\" }` and `{ tags: [\"quick\"] }`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They are the same query, written in two equivalent ways"
+        },
+        {
+          "id": "B",
+          "text": "The first matches arrays containing \"quick\"; the second only exactly [\"quick\"]"
+        },
+        {
+          "id": "C",
+          "text": "The first matches only a string field; the second matches only arrays"
+        },
+        {
+          "id": "D",
+          "text": "The second matches any array containing \"quick\"; the first matches nothing"
+        }
+      ],
+      "answer": "B",
+      "category": "N1: A recipe box",
+      "explanation": "The first matches any recipe whose `tags` array contains `\"quick\"`. The second only matches a `tags` array that is exactly `[\"quick\"]`, with nothing else in it."
+    },
+    {
+      "id": "n01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the validator allow both `\"int\"` and `\"double\"` for `minutes`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoDB can't store integers, so every number is converted anyway"
+        },
+        {
+          "id": "B",
+          "text": "The double type is required for sorting recipes by cooking time"
+        },
+        {
+          "id": "C",
+          "text": "mongosh sends doubles, while most drivers send whole numbers as ints"
+        },
+        {
+          "id": "D",
+          "text": "The validator ignores numeric types, so listing both changes nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "N1: A recipe box",
+      "explanation": "Numbers typed in mongosh are doubles, while drivers in most languages send whole numbers as integers. Allowing both means either kind of client can write valid recipes."
+    },
+    {
+      "id": "n01-q4",
+      "type": "multiple-choice",
+      "prompt": "When do you need `$elemMatch`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whenever a query reads any field inside an array of documents"
+        },
+        {
+          "id": "B",
+          "text": "When several conditions must hold for the same array element"
+        },
+        {
+          "id": "C",
+          "text": "Only when sorting the results by a field inside an array"
+        },
+        {
+          "id": "D",
+          "text": "When the array holds more than a hundred elements"
+        }
+      ],
+      "answer": "B",
+      "category": "N1: A recipe box",
+      "explanation": "When two or more conditions must hold for the same array element. Separate conditions on `\"ingredients.item\"` and `\"ingredients.qty\"` can each be satisfied by a different ingredient."
+    },
+    {
+      "id": "n02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the report use each item's `unit_price` rather than looking up the product's current price?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Product prices can't be read from inside an aggregation pipeline"
+        },
+        {
+          "id": "B",
+          "text": "unit_price is indexed and the product's price field isn't"
+        },
+        {
+          "id": "C",
+          "text": "It shows what customers actually paid, even after prices changed"
+        },
+        {
+          "id": "D",
+          "text": "The products collection is archived once an order has shipped"
+        }
+      ],
+      "answer": "C",
+      "category": "N2: The shop's sales report",
+      "explanation": "Prices change. The report must show what customers actually paid, which is the price stored in the order at the time, like the keyboard sold at 85.00 during a sale."
+    },
+    {
+      "id": "n02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `$unwind` do to an order with three items?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It removes the items array and keeps the rest of the order"
+        },
+        {
+          "id": "B",
+          "text": "It sorts the three items by price, highest first"
+        },
+        {
+          "id": "C",
+          "text": "It becomes three documents, one per item"
+        },
+        {
+          "id": "D",
+          "text": "It counts the items and stores the number in a new field"
+        }
+      ],
+      "answer": "C",
+      "category": "N2: The shop's sales report",
+      "explanation": "It turns it into three documents, each with the order's other fields and one of the items in place of the array."
+    },
+    {
+      "id": "n02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why group and limit before `$lookup` in the top-customers pipeline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$lookup must always be the last stage of a pipeline"
+        },
+        {
+          "id": "B",
+          "text": "So the lookup runs for the three customers shown, not every order"
+        },
+        {
+          "id": "C",
+          "text": "$lookup can't run before a $group stage in the same pipeline"
+        },
+        {
+          "id": "D",
+          "text": "Grouping first changes which customers come out on top"
+        }
+      ],
+      "answer": "B",
+      "category": "N2: The shop's sales report",
+      "explanation": "So the lookup only runs for the three customers that will be shown, instead of once for every order. The answer is the same; the work is much less."
+    },
+    {
+      "id": "n02-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does running the `$merge` pipeline twice not create duplicate months?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$merge deletes and recreates the output collection on every run"
+        },
+        {
+          "id": "B",
+          "text": "MongoDB refuses two documents with the same month field"
+        },
+        {
+          "id": "C",
+          "text": "The second run is skipped because the input hasn't changed"
+        },
+        {
+          "id": "D",
+          "text": "Each output _id is a month, and \"replace\" overwrites that document"
+        }
+      ],
+      "answer": "D",
+      "category": "N2: The shop's sales report",
+      "explanation": "Each output document's `_id` is the month, and `whenMatched: \"replace\"` replaces the existing document with that `_id` instead of inserting another."
+    },
+    {
+      "id": "n03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is the leaderboard a sorted set rather than a hash of player to score?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps members ordered by score, so top N and rank are one command"
+        },
+        {
+          "id": "B",
+          "text": "Hashes can't store numbers, only strings, so scores would need parsing"
+        },
+        {
+          "id": "C",
+          "text": "Sorted sets use less memory than any other Redis type"
+        },
+        {
+          "id": "D",
+          "text": "Hash keys expire after a day unless they are refreshed"
+        }
+      ],
+      "answer": "A",
+      "category": "N3: A game's leaderboard and sessions",
+      "explanation": "A sorted set keeps members ordered by score at all times, so the top N, a player's rank and a score range are each one fast command. A hash would need every score read and sorted by the application on every request."
+    },
+    {
+      "id": "n03-q2",
+      "type": "multiple-choice",
+      "prompt": "What would go wrong if the lockout used `EXPIRE login:fail:linus 900` without `NX`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The key would never expire at all, so the lockout would be permanent"
+        },
+        {
+          "id": "B",
+          "text": "The counter would go back to zero on every failed attempt"
+        },
+        {
+          "id": "C",
+          "text": "Each failure resets the timer, so the lockout never ends"
+        },
+        {
+          "id": "D",
+          "text": "Nothing changes, because NX only matters for string values"
+        }
+      ],
+      "answer": "C",
+      "category": "N3: A game's leaderboard and sessions",
+      "explanation": "Every failed attempt would reset the 15 minutes. An attacker who keeps guessing slowly would keep the counter alive forever, and the real player would stay locked out as long as the guessing continued."
+    },
+    {
+      "id": "n03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why `LTRIM` after `LPUSH`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To sort the list by the time of each match"
+        },
+        {
+          "id": "B",
+          "text": "To keep only the newest five entries"
+        },
+        {
+          "id": "C",
+          "text": "To remove duplicate matches from the list"
+        },
+        {
+          "id": "D",
+          "text": "To make LPUSH and the read one atomic step"
+        }
+      ],
+      "answer": "B",
+      "category": "N3: A game's leaderboard and sessions",
+      "explanation": "To keep only the newest five entries. Without it the list grows with every match, forever."
+    },
+    {
+      "id": "n03-q4",
+      "type": "multiple-choice",
+      "prompt": "When is HyperLogLog the wrong choice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When you need the exact number, or who was counted"
+        },
+        {
+          "id": "B",
+          "text": "When counting more than a million distinct items"
+        },
+        {
+          "id": "C",
+          "text": "When the items counted are strings rather than numbers"
+        },
+        {
+          "id": "D",
+          "text": "When the count must survive a server restart"
+        }
+      ],
+      "answer": "A",
+      "category": "N3: A game's leaderboard and sessions",
+      "explanation": "When you need the exact number, or need to know who was counted. It only gives an approximate count of distinct items, and can't list them."
+    },
+    {
+      "id": "n04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why did the password spray never show up as a burst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One guess every 20 to 45 minutes never fills a short window"
+        },
+        {
+          "id": "B",
+          "text": "It came from hundreds of different addresses at once"
+        },
+        {
+          "id": "C",
+          "text": "Its log lines were written in a different format"
+        },
+        {
+          "id": "D",
+          "text": "It only tried usernames that don't exist on the server"
+        }
+      ],
+      "answer": "A",
+      "category": "N4: Hunting in an SSH log",
+      "explanation": "It made one guess every 20 to 45 minutes, so no 5-minute window ever had more than one failure from it. Only grouping over the whole period, by distinct usernames, reveals it."
+    },
+    {
+      "id": "n04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why use `$median` rather than `$avg` for the gap between attempts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$avg can't be used on the difference between two dates"
+        },
+        {
+          "id": "B",
+          "text": "One long pause drags the average; the median stays typical"
+        },
+        {
+          "id": "C",
+          "text": "$median is much faster for the server to compute"
+        },
+        {
+          "id": "D",
+          "text": "The average of the gaps would always come out as zero"
+        }
+      ],
+      "answer": "B",
+      "category": "N4: Hunting in an SSH log",
+      "explanation": "One long pause (an attacker's script restarting, say) would drag an average up a lot, while the median, the middle gap, still reflects the typical speed."
+    },
+    {
+      "id": "n04-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes the login at 01:07 on 3 March more serious than 240 failed guesses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It came from a country the server had never seen before"
+        },
+        {
+          "id": "B",
+          "text": "It succeeded, by password, after many failures"
+        },
+        {
+          "id": "C",
+          "text": "It was the first login of the day for that account"
+        },
+        {
+          "id": "D",
+          "text": "It used the root account, which never logs in at night"
+        }
+      ],
+      "answer": "B",
+      "category": "N4: Hunting in an SSH log",
+      "explanation": "It succeeded. Failures mean someone tried; a success right after 38 failures means they probably got in, with a password, to a real account that normally logs in with a key."
+    },
+    {
+      "id": "n04-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the `{ ip: 1, ts: 1 }` index change about the Step 7 pipeline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It removes duplicate events before the pipeline runs"
+        },
+        {
+          "id": "B",
+          "text": "Each lookup jumps straight to one address's events"
+        },
+        {
+          "id": "C",
+          "text": "It changes which results the pipeline returns"
+        },
+        {
+          "id": "D",
+          "text": "It sorts the final report by address and time"
+        }
+      ],
+      "answer": "B",
+      "category": "N4: Hunting in an SSH log",
+      "explanation": "Each lookup can jump straight to one address's events in time order instead of scanning every event, so the work grows with the number of matches rather than the size of the collection."
+    },
+    {
+      "id": "n05-q1",
+      "type": "multiple-choice",
+      "prompt": "Why make one `MongoClient` for the whole program instead of one per query?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoClient can only be created once per process, or it raises"
+        },
+        {
+          "id": "B",
+          "text": "Each client locks the database while it's open"
+        },
+        {
+          "id": "C",
+          "text": "A client is a pool; one per query wastes connections"
+        },
+        {
+          "id": "D",
+          "text": "One per query is safer and only slightly slower, so either is fine"
+        }
+      ],
+      "answer": "C",
+      "category": "N5: A data layer in Python",
+      "explanation": "A client is a pool of connections plus background monitoring. Creating one per query opens new connections every time (slow, and a busy program can run the server out of connections) and throws the pool away. One shared client reuses connections, and it's safe to share between threads."
+    },
+    {
+      "id": "n05-q2",
+      "type": "multiple-choice",
+      "prompt": "A login handler does `users.find_one({\"name\": body[\"name\"], \"password\": body[\"password\"]})` with the JSON from a form. What can an attacker send, and what are the two things wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A very long password crashes the server; limit its length to 64"
+        },
+        {
+          "id": "B",
+          "text": "{\"$ne\": null} logs in as admin; check types, and store hashed passwords"
+        },
+        {
+          "id": "C",
+          "text": "SQL typed in the name field runs on the server; escape the quotes"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because find_one only ever accepts plain strings"
+        }
+      ],
+      "answer": "B",
+      "category": "N5: A data layer in Python",
+      "explanation": "`{\"name\": \"admin\", \"password\": {\"$ne\": null}}`: \"the user called admin whose password is not null\" matches, and the attacker is logged in as admin without knowing the password. First fix: check that both values are strings before they go near a filter. Second: passwords must never be stored or compared as plain text. Store a slow, salted hash (for example with `argon2-cffi` or `bcrypt`), fetch the user by the checked name alone, and verify the password against the hash in code."
+    },
+    {
+      "id": "n05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `_int` refuse `True` explicitly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True can't be stored in MongoDB, so it must be refused early"
+        },
+        {
+          "id": "B",
+          "text": "JSON never sends booleans, so True means the input was forged"
+        },
+        {
+          "id": "C",
+          "text": "Refusing it explicitly makes the function run faster"
+        },
+        {
+          "id": "D",
+          "text": "In Python bool is a subclass of int, so True would pass as 1"
+        }
+      ],
+      "answer": "D",
+      "category": "N5: A data layer in Python",
+      "explanation": "In Python `bool` is a subclass of `int`, so `isinstance(True, int)` is `True` and `True == 1`. Without the extra check, JSON `true` would pass as the number 1."
+    },
+    {
+      "id": "n05-q4",
+      "type": "multiple-choice",
+      "prompt": "The top-rated list is cached for five minutes. A rating is added through a different program that doesn't know about the cache. What do users see, and for how long?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new ranking straight away, because Redis notices the change"
+        },
+        {
+          "id": "B",
+          "text": "The old ranking forever, until someone restarts Redis"
+        },
+        {
+          "id": "C",
+          "text": "The old ranking, until the key's five-minute TTL runs out"
+        },
+        {
+          "id": "D",
+          "text": "An error until the cache key is deleted by hand"
+        }
+      ],
+      "answer": "C",
+      "category": "N5: A data layer in Python",
+      "explanation": "The old ranking, until the cached key expires: at most five minutes after it was stored. That's why every cached value gets a TTL. Invalidation on write makes the cache right immediately for writes that go through the data layer, and the TTL limits the damage from writes that don't."
+    },
+    {
+      "id": "n05-q5",
+      "type": "multiple-choice",
+      "prompt": "Why do the tests run against real MongoDB and Redis instead of mocks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mocks can't catch a wrong filter or real behaviour"
+        },
+        {
+          "id": "B",
+          "text": "Mocks can't be used in Python tests for database drivers"
+        },
+        {
+          "id": "C",
+          "text": "pymongo refuses to run unless a real server answers"
+        },
+        {
+          "id": "D",
+          "text": "Mocks make each test slower than a real server would"
+        }
+      ],
+      "answer": "A",
+      "category": "N5: A data layer in Python",
+      "explanation": "The data layer's job is to send the right queries and handle the real replies: filters, sorting, unique indexes, validators, TTLs. A mock only returns what the test author expected, so it can't catch a wrong filter or a misunderstanding of how the server behaves. With a fresh database per test, real servers are fast and safe to use."
+    },
+    {
+      "id": "n06-q1",
+      "type": "multiple-choice",
+      "prompt": "MongoDB doesn't enforce a schema by default. Why do schema changes still need migrations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoDB refuses to read documents that have unknown fields"
+        },
+        {
+          "id": "B",
+          "text": "Queries assume a shape, so old documents get missed"
+        },
+        {
+          "id": "C",
+          "text": "Migrations make queries faster by compacting the collection"
+        },
+        {
+          "id": "D",
+          "text": "Indexes must be rebuilt by a migration after every change"
+        }
+      ],
+      "answer": "B",
+      "category": "N6: Changing the shape",
+      "explanation": "Because the code and the queries do assume a shape. After a field is renamed, old documents still have the old name, and every query that uses it silently misses them, as the dal did in Step 1. A migration changes the old documents so that there's one shape again (or a known set of versions)."
+    },
+    {
+      "id": "n06-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does each migration relax the validator to `oneOf: [OLD, NEW]` before changing documents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To switch validation off permanently once the change is done"
+        },
+        {
+          "id": "B",
+          "text": "So the migration and the running old code can both write meanwhile"
+        },
+        {
+          "id": "C",
+          "text": "Because validators can't be changed while documents exist"
+        },
+        {
+          "id": "D",
+          "text": "So the migration can run inside a single transaction"
+        }
+      ],
+      "answer": "B",
+      "category": "N6: Changing the shape",
+      "explanation": "With only the old schema, every update that produces the new shape is refused; with only the new one, old documents can't even be updated by the running program. Accepting both during the change lets the migration and the still-running old code work, and the migration tightens it to the new schema once every document fits."
+    },
+    {
+      "id": "n06-q3",
+      "type": "multiple-choice",
+      "prompt": "SQL migrations run in a transaction. What do these MongoDB migrations do instead, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They are idempotent: a rerun only touches what's still old"
+        },
+        {
+          "id": "B",
+          "text": "They take a backup and restore it if anything fails"
+        },
+        {
+          "id": "C",
+          "text": "They lock the whole database while documents change"
+        },
+        {
+          "id": "D",
+          "text": "They run inside one multi-document transaction each"
+        }
+      ],
+      "answer": "A",
+      "category": "N6: Changing the shape",
+      "explanation": "They're idempotent: each one only changes documents still at the old version, and ignores work that a crashed run already did (like the duplicate ratings), so running it again finishes the job. MongoDB's transactions need a replica set, can't include validator changes or index builds, and can't sensibly hold millions of document changes."
+    },
+    {
+      "id": "n06-q4",
+      "type": "multiple-choice",
+      "prompt": "During migration 0003, a visitor rates the dal between the moment its ratings were copied and the moment the array is removed. What stops that rating from being lost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoDB locks the document between the two separate steps"
+        },
+        {
+          "id": "B",
+          "text": "The new rating is queued in Redis until the migration ends"
+        },
+        {
+          "id": "C",
+          "text": "The swap only matches an unchanged array, else retries"
+        },
+        {
+          "id": "D",
+          "text": "Nothing stops it; losing one rating is accepted as a cost"
+        }
+      ],
+      "answer": "C",
+      "category": "N6: Changing the shape",
+      "explanation": "The update that swaps the array for the summary only matches if `ratings` is still exactly the array that was copied. The new rating changed the array, so the update matches nothing; the code reads the recipe again, copies the ratings (the earlier ones are duplicates and are skipped), and tries the swap again."
+    },
+    {
+      "id": "n06-q5",
+      "type": "multiple-choice",
+      "prompt": "Why does `rate()` look for the `rating` field instead of checking `schema_version: 4`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "schema_version can't be read inside an update filter"
+        },
+        {
+          "id": "B",
+          "text": "Checking for a field is faster than comparing a number"
+        },
+        {
+          "id": "C",
+          "text": "Version 4 documents don't have a schema_version field"
+        },
+        {
+          "id": "D",
+          "text": "It needs the shape, not a particular version"
+        }
+      ],
+      "answer": "D",
+      "category": "N6: Changing the shape",
+      "explanation": "Because what it needs is the shape (a summary to `$inc`), not a particular version number. A later migration that changes something unrelated will move documents to version 5 with the same `rating` field, and a version check would then wrongly send ratings down the old `$push` path, which the validator refuses."
+    },
+    {
+      "id": "n07-q1",
+      "type": "multiple-choice",
+      "prompt": "`explain` shows `totalDocsExamined: 1000000` and `nReturned: 61`. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It read every document to find 61: a collection scan"
+        },
+        {
+          "id": "B",
+          "text": "It returned the first 61 documents and then stopped early"
+        },
+        {
+          "id": "C",
+          "text": "The index holds a million entries and 61 are duplicates"
+        },
+        {
+          "id": "D",
+          "text": "The query was covered and never touched the documents"
+        }
+      ],
+      "answer": "A",
+      "category": "N7: A million events",
+      "explanation": "The server read every document to find 61 matches: a collection scan, because there's no index it can use for this filter (or the filter is written so that it can't use one). A good plan examines about as many as it returns."
+    },
+    {
+      "id": "n07-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `{ user: 1, result: 1, ts: -1 }` better than `{ ts: -1, user: 1, result: 1 }` for \"all of deploy's failures this week, newest first\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equality fields first keep deploy's failures together and sorted"
+        },
+        {
+          "id": "B",
+          "text": "An index must start with an equality field or it's ignored"
+        },
+        {
+          "id": "C",
+          "text": "Putting ts first would return the wrong set of results"
+        },
+        {
+          "id": "D",
+          "text": "The second index can't be read in descending order"
+        }
+      ],
+      "answer": "A",
+      "category": "N7: A million events",
+      "explanation": "With the equality fields first, all of deploy's failures are next to each other in the index, already sorted by time, so the server reads exactly the ones it returns. With `ts` first, the week's entries for every user are mixed together, and the server has to walk through all of them to pick out deploy's."
+    },
+    {
+      "id": "n07-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes a query \"covered\", and why does it matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a limit, so the server stops early"
+        },
+        {
+          "id": "B",
+          "text": "Its result is cached by the server after one run"
+        },
+        {
+          "id": "C",
+          "text": "Every field it filters and returns is in the index"
+        },
+        {
+          "id": "D",
+          "text": "It reads from only one collection, with no lookup"
+        }
+      ],
+      "answer": "C",
+      "category": "N7: A million events",
+      "explanation": "Every field the query filters on and returns is in the index, so the server answers from the index alone and never reads the documents (`docsExamined: 0`). Index entries are small and sorted, and documents are bigger and scattered on disk, so skipping them saves most of the work."
+    },
+    {
+      "id": "n07-q4",
+      "type": "multiple-choice",
+      "prompt": "When is a bucket collection worth its cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, for any collection over a million documents"
+        },
+        {
+          "id": "B",
+          "text": "When a frequent summary can't be made cheap by an index"
+        },
+        {
+          "id": "C",
+          "text": "When events are updated often after they're written"
+        },
+        {
+          "id": "D",
+          "text": "When queries need to find exact single events"
+        }
+      ],
+      "answer": "B",
+      "category": "N7: A million events",
+      "explanation": "When a frequent question needs a summary over many events, such as counts or sets over days, that no index can make cheap because the work is reading the events themselves. The cost is an extra write for every event and a second copy of the facts to keep right, so it pays off for questions asked often over data that's written once."
+    },
+    {
+      "id": "n07-q5",
+      "type": "multiple-choice",
+      "prompt": "Why might adding an index make a query slower?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every index is rebuilt from scratch each time a query uses it"
+        },
+        {
+          "id": "B",
+          "text": "MongoDB only ever uses the most recently created index on a field"
+        },
+        {
+          "id": "C",
+          "text": "Adding an index permanently empties the server's query plan cache"
+        },
+        {
+          "id": "D",
+          "text": "Fetching half the collection via an index is slower than one sweep"
+        }
+      ],
+      "answer": "D",
+      "category": "N7: A million events",
+      "explanation": "If the index matches a large part of the collection (like an index on `result`, where \"failure\" is half of everything), using it means fetching each matching document separately through the index, which is slower than reading the collection in one sweep. Every index also slows down every write. Measure before and after."
+    },
+    {
+      "id": "n08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do change streams need a replica set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A standalone server can't send events over the network"
+        },
+        {
+          "id": "B",
+          "text": "They read the oplog, which standalones don't keep"
+        },
+        {
+          "id": "C",
+          "text": "Change streams need three servers to vote on each event"
+        },
+        {
+          "id": "D",
+          "text": "mongosh needs a replica set to run any watch command"
+        }
+      ],
+      "answer": "B",
+      "category": "N8: Live updates",
+      "explanation": "They're built on the oplog, the log of changes that replica set members copy from the primary. A standalone server doesn't keep one, so there's nothing for a change stream to read."
+    },
+    {
+      "id": "n08-q2",
+      "type": "multiple-choice",
+      "prompt": "The watcher saves its resume token after processing each change. What would go wrong if it saved it before?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing; the order of the two steps makes no difference to a restart"
+        },
+        {
+          "id": "B",
+          "text": "The same change would be processed again and again, forever"
+        },
+        {
+          "id": "C",
+          "text": "The token would expire on the server before it could be used"
+        },
+        {
+          "id": "D",
+          "text": "A crash between save and process would skip that change for good"
+        }
+      ],
+      "answer": "D",
+      "category": "N8: Live updates",
+      "explanation": "A crash between saving and processing would skip that change for good: on restart, the stream resumes after it. Saving afterwards means a crash can only cause a replay, which the idempotent script makes harmless."
+    },
+    {
+      "id": "n08-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `XACK` do, and what happens to an entry a consumer reads but never acknowledges?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It deletes the stream; unacknowledged entries are simply lost"
+        },
+        {
+          "id": "B",
+          "text": "It marks the entry done; unacked entries stay pending and can be claimed"
+        },
+        {
+          "id": "C",
+          "text": "It sends the entry to every consumer; unacked ones are resent at once"
+        },
+        {
+          "id": "D",
+          "text": "It pauses the group; unacknowledged entries block everything behind"
+        }
+      ],
+      "answer": "B",
+      "category": "N8: Live updates",
+      "explanation": "`XACK` removes an entry from the group's pending list: \"this one is done\". An entry that's read but never acknowledged stays pending under that consumer. Nobody else gets it from `XREADGROUP ... >`, but after it has been idle long enough, another consumer can take it over with `XCLAIM` or `XAUTOCLAIM`."
+    },
+    {
+      "id": "n08-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't alertd promise \"exactly once\" delivery on its own?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Redis streams drop messages under heavy load"
+        },
+        {
+          "id": "B",
+          "text": "A crash can fall between delivering and recording it"
+        },
+        {
+          "id": "C",
+          "text": "Webhook requests can't carry an alert's ID"
+        },
+        {
+          "id": "D",
+          "text": "Consumer groups deliver every message to every consumer"
+        }
+      ],
+      "answer": "B",
+      "category": "N8: Live updates",
+      "explanation": "Delivering a message and recording that it was delivered are two separate actions, and a crash can always fall between them. Then a retry delivers it again. alertd narrows the gap with its delivered marker, and includes the alert's ID so that the receiver can ignore a repeat. Together, that makes delivery effectively once."
+    },
+    {
+      "id": "n08-q5",
+      "type": "multiple-choice",
+      "prompt": "When is pub/sub the right tool, and when is a stream?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pub/sub for live, disposable updates; a stream for work that must be done"
+        },
+        {
+          "id": "B",
+          "text": "Pub/sub for stored work that must be done; streams for live dashboards"
+        },
+        {
+          "id": "C",
+          "text": "They're the same thing; streams are just the newer name for pub/sub"
+        },
+        {
+          "id": "D",
+          "text": "Pub/sub when there's one consumer; a stream when there are several"
+        }
+      ],
+      "answer": "A",
+      "category": "N8: Live updates",
+      "explanation": "Pub/sub for live, disposable updates to whoever is connected now, like a dashboard, where a missed message doesn't matter. A stream with a consumer group for work that must be done: entries are stored, each is handed to one worker, acknowledged when done, and retried or dead-lettered when not."
+    },
+    {
+      "id": "n09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the app refuse to start in production without TLS, instead of warning and carrying on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TLS can't be turned on later, once the app has started serving"
+        },
+        {
+          "id": "B",
+          "text": "Logging a warning slows the app down on every single request"
+        },
+        {
+          "id": "C",
+          "text": "A refused start forces a fix; a warning gets ignored for months"
+        },
+        {
+          "id": "D",
+          "text": "The database server rejects any client that has logged warnings"
+        }
+      ],
+      "answer": "C",
+      "category": "N9: Ship it",
+      "explanation": "A warning in a log nobody reads changes nothing, and the app would run for months sending passwords and data in clear. Refusing to start turns a silent risk into a failed deploy that someone has to fix before any data moves, and listing every problem at once means one fix, not five attempts."
+    },
+    {
+      "id": "n09-q2",
+      "type": "multiple-choice",
+      "prompt": "The app's MongoDB role allows `find`, `insert` and `update` on one collection. What's the benefit, if the app's code never deletes anything anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes every query the app sends run faster"
+        },
+        {
+          "id": "B",
+          "text": "The driver requires a custom role to connect"
+        },
+        {
+          "id": "C",
+          "text": "It stops the app from crashing on bad input"
+        },
+        {
+          "id": "D",
+          "text": "It limits what leaked or misused credentials can do"
+        }
+      ],
+      "answer": "D",
+      "category": "N9: Ship it",
+      "explanation": "The role limits what the app's credentials can do, not what its code means to do. If there's a bug, an injection, or the password leaks, the damage stops at reading, adding and changing recipes: nobody can delete them, drop the database, read other databases, or create users with it."
+    },
+    {
+      "id": "n09-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `user default off` protect against?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Commands that contain the word default being run by mistake"
+        },
+        {
+          "id": "B",
+          "text": "Keys that were created without a TTL filling up the memory"
+        },
+        {
+          "id": "C",
+          "text": "Clients connecting with an old version of the Redis protocol"
+        },
+        {
+          "id": "D",
+          "text": "Every connection starting as a passwordless all-powerful user"
+        }
+      ],
+      "answer": "D",
+      "category": "N9: Ship it",
+      "explanation": "The `default` user is who every connection is before it signs in. Out of the box it has no password and every permission, so anything that can reach the port can read, change or `FLUSHALL` everything. Switching it off means every connection must sign in as a named user, whose ACL then applies."
+    },
+    {
+      "id": "n09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is `allkeys-lru` right for the recipe box's Redis, but wrong for N8's alert queue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "allkeys-lru only works with sorted sets and strings, not with streams"
+        },
+        {
+          "id": "B",
+          "text": "The alert queue is far too small to ever need any eviction policy"
+        },
+        {
+          "id": "C",
+          "text": "allkeys-lru is much slower for streams than it is for plain strings"
+        },
+        {
+          "id": "D",
+          "text": "The recipe cache can be rebuilt; the alert stream exists nowhere else"
+        }
+      ],
+      "answer": "D",
+      "category": "N9: Ship it",
+      "explanation": "Everything in the recipe box's Redis is a cache that can be rebuilt from MongoDB, so evicting the least recently used entries under pressure costs a little speed and nothing else. N8's stream holds work that exists nowhere else: evicting it would silently lose alerts. Work belongs in a Redis with `noeviction` (writes fail loudly instead) and persistence on."
+    },
+    {
+      "id": "n09-q5",
+      "type": "multiple-choice",
+      "prompt": "Why restore every backup, every time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Restoring compacts the database and frees space"
+        },
+        {
+          "id": "B",
+          "text": "mongodump refuses to run without a restore test"
+        },
+        {
+          "id": "C",
+          "text": "A backup can be broken in ways only a restore reveals"
+        },
+        {
+          "id": "D",
+          "text": "Restoring keeps the backup files small"
+        }
+      ],
+      "answer": "C",
+      "category": "N9: Ship it",
+      "explanation": "A backup can fail in ways that only show when you restore it: an empty or cut-off file, a missing collection, wrong permissions, a tool version that can't read it. A restore test turns \"we have backups\" from a hope into a fact, every night, while the last good backup is still there."
+    }
+  ]
+}

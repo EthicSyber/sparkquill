@@ -26,6 +26,8 @@ function acceptedText(question) {
 boot(async ({ store }) => {
   const stage = $('#stage');
   const deckId = param('deck');
+  /** play.html?deck=…&category=… (a lesson's "Quiz on this lesson" link) preselects that category. */
+  const presetCategory = param('category') || '';
   const sessionKey = Keys.session(deckId || '');
 
   mount(stage, h('p', { class: 'loading' }, 'Loading deck…'));
@@ -176,7 +178,7 @@ boot(async ({ store }) => {
               'label',
               { class: 'field' },
               h('span', { class: 'field__label' }, 'Category'),
-              h('select', { name: 'category' }, h('option', { value: '' }, 'Any'), categories.map((c) => h('option', { value: c }, c))),
+              h('select', { name: 'category' }, h('option', { value: '' }, 'Any'), categories.map((c) => h('option', { value: c, selected: c === presetCategory }, c))),
             )
           : null,
       ),

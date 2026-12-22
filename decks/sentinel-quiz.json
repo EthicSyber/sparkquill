@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sentinel-quiz",
+  "title": "Sentinel: lesson quiz",
+  "description": "One short quiz per written lesson of the Sentinel track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp",
+    "security"
+  ],
+  "questions": [
+    {
+      "id": "s00-q1",
+      "type": "multiple-choice",
+      "prompt": "Five failed logins for one account from one address, then a success. How should a log analyser treat it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As noise, because the last attempt ended in success"
+        },
+        {
+          "id": "B",
+          "text": "As a user who mistyped a password a few times"
+        },
+        {
+          "id": "C",
+          "text": "As credential stuffing across many accounts"
+        },
+        {
+          "id": "D",
+          "text": "As top priority: a brute force that may have worked"
+        }
+      ],
+      "answer": "D",
+      "category": "S0: The business case and setup",
+      "explanation": "As the highest-priority finding: a brute force that may have worked. The success is what turns guessing into a likely compromised account."
+    },
+    {
+      "id": "s00-q2",
+      "type": "multiple-choice",
+      "prompt": "One address tries five different accounts in three seconds. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Credential stuffing"
+        },
+        {
+          "id": "B",
+          "text": "A brute force on one account"
+        },
+        {
+          "id": "C",
+          "text": "A user with a typo"
+        },
+        {
+          "id": "D",
+          "text": "A server restart"
+        }
+      ],
+      "answer": "A",
+      "category": "S0: The business case and setup",
+      "explanation": "Credential stuffing (or spraying): one source testing many accounts quickly, usually with leaked or common passwords."
+    },
+    {
+      "id": "s00-q3",
+      "type": "multiple-choice",
+      "prompt": "A user fails once and then succeeds. Should a good tool alert?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes: every failed login is a possible attack"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if the success came within one minute"
+        },
+        {
+          "id": "C",
+          "text": "No: it's a typo, and alerting on it adds noise"
+        },
+        {
+          "id": "D",
+          "text": "Only when the account belongs to an admin"
+        }
+      ],
+      "answer": "C",
+      "category": "S0: The business case and setup",
+      "explanation": "No. That's a typo. Alerting on it would bury the real attacks in noise."
+    },
+    {
+      "id": "s01-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `AuthEvent` a record and `ScanSummary` a class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Records are faster to create than classes"
+        },
+        {
+          "id": "B",
+          "text": "An event is fixed data; a summary changes"
+        },
+        {
+          "id": "C",
+          "text": "Classes can't hold IPAddress properties"
+        },
+        {
+          "id": "D",
+          "text": "Summaries must be serialised as classes"
+        }
+      ],
+      "answer": "B",
+      "category": "S1: Log events as records",
+      "explanation": "An event is fixed data: two events with the same values are the same fact, which also makes de-duplication easy. A scan summary has changing state and an identity, so it's a class."
+    },
+    {
+      "id": "s01-q2",
+      "type": "multiple-choice",
+      "prompt": "What problem does `DateTimeOffset` solve that `DateTime` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stores milliseconds, which DateTime drops"
+        },
+        {
+          "id": "B",
+          "text": "It takes less memory than a DateTime does"
+        },
+        {
+          "id": "C",
+          "text": "It carries its UTC offset, so zones compare right"
+        },
+        {
+          "id": "D",
+          "text": "It can never be null, unlike a DateTime"
+        }
+      ],
+      "answer": "C",
+      "category": "S1: Log events as records",
+      "explanation": "A `DateTimeOffset` always carries its offset from UTC, so times from servers in different time zones compare correctly. A `DateTime` may be local, UTC or unspecified without saying which."
+    },
+    {
+      "id": "s01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why store the source as an `IPAddress` and not a `string`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Strings can't hold the dots in an address"
+        },
+        {
+          "id": "B",
+          "text": "It validates and normalises the address"
+        },
+        {
+          "id": "C",
+          "text": "IPAddress uses less memory than a string"
+        },
+        {
+          "id": "D",
+          "text": "It hides the full address in the logs"
+        }
+      ],
+      "answer": "B",
+      "category": "S1: Log events as records",
+      "explanation": "The same address can be written in different ways (\"203.0.113.45\" and \"203.000.113.045\"). `IPAddress` validates and normalises it, and handles IPv6. Parse at the edge, use strong types inside."
+    },
+    {
+      "id": "s02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the `TryParse` method start with `evt = null;`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To free the memory of the previous event"
+        },
+        {
+          "id": "B",
+          "text": "To make the parsing run a little faster"
+        },
+        {
+          "id": "C",
+          "text": "Because null is the default return value"
+        },
+        {
+          "id": "D",
+          "text": "An out parameter must be set on every path"
+        }
+      ],
+      "answer": "D",
+      "category": "S2: Parsing log lines safely",
+      "explanation": "An `out` parameter must be assigned on every path before the method returns. Setting it first means every `return false` is valid; without it, each one is error CS0177."
+    },
+    {
+      "id": "s02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `[NotNullWhen(true)]` on the out parameter change for the caller?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It throws an exception if the value is null"
+        },
+        {
+          "id": "B",
+          "text": "After true, the compiler knows it isn't null"
+        },
+        {
+          "id": "C",
+          "text": "It makes the out parameter optional to pass"
+        },
+        {
+          "id": "D",
+          "text": "It turns all nullable warnings into errors"
+        }
+      ],
+      "answer": "B",
+      "category": "S2: Parsing log lines safely",
+      "explanation": "It tells the null checker that when the method returns true, the out value isn't null, so the caller can use it without a warning."
+    },
+    {
+      "id": "s02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is crashing on one bad log line a security problem, not just a bug?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A crash deletes the log file being read"
+        },
+        {
+          "id": "B",
+          "text": "A crash prints passwords to the console"
+        },
+        {
+          "id": "C",
+          "text": "It isn't; it's just an ordinary bug"
+        },
+        {
+          "id": "D",
+          "text": "One planted bad line could stop the analysis"
+        }
+      ],
+      "answer": "D",
+      "category": "S2: Parsing log lines safely",
+      "explanation": "An attacker who can write one malformed line could stop the analysis and hide everything after it. A security tool must skip, count and report bad lines, and keep going."
+    }
+  ]
+}

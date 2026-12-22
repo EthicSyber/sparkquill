@@ -5,6 +5,7 @@ project: 10 useful tools → your own Rust toolbox
 school: Rust
 order: 30
 decks: [rust]
+quiz: rust-tools-quiz
 labs: [rust-evcxr-basics, rust-cargo-workflow]
 ---
 ## How this track works

@@ -5,6 +5,7 @@ project: 10 tools → your own C toolbox and a reusable library
 school: C
 order: 40
 decks: [c-lang]
+quiz: c-foundations-quiz
 labs: [bash-basics, linux-pipes-and-text]
 ---
 ## How this track works

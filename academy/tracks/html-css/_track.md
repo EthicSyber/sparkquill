@@ -5,6 +5,7 @@ project: 21 small projects → the Expense Tracker interface, ready for JavaScri
 school: "Web: JavaScript, HTML and CSS"
 order: 11
 decks: [web-dev]
+quiz: html-css-quiz
 ---
 ## How this track works
 

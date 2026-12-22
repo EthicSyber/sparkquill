@@ -1,0 +1,1316 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "kql-hunting-quiz",
+  "title": "KQL threat hunting: lesson quiz",
+  "description": "One short quiz per written lesson of the KQL threat hunting track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "kql",
+    "security",
+    "threat-hunting"
+  ],
+  "questions": [
+    {
+      "id": "k00-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `take 5` not give you \"the five newest rows\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "take returns the five oldest rows in the table"
+        },
+        {
+          "id": "B",
+          "text": "take skips any rows that contain empty values"
+        },
+        {
+          "id": "C",
+          "text": "take returns rows in load order, oldest first"
+        },
+        {
+          "id": "D",
+          "text": "take returns any five rows, in no particular order"
+        }
+      ],
+      "answer": "D",
+      "category": "K0: Set up your hunting lab",
+      "explanation": "`take` returns any five rows, in no particular order. Use `top 5 by TimeGenerated` or `sort` then `take`."
+    },
+    {
+      "id": "k00-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `ResultType == \"0\"` mean in `SigninLogs`, and why is the `0` in quotes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A success; ResultType is a string column"
+        },
+        {
+          "id": "B",
+          "text": "A failure; the quotes mark an error code"
+        },
+        {
+          "id": "C",
+          "text": "No result yet; the quotes mean it's missing"
+        },
+        {
+          "id": "D",
+          "text": "An MFA sign-in; the quotes are just optional"
+        }
+      ],
+      "answer": "A",
+      "category": "K0: Set up your hunting lab",
+      "explanation": "A successful sign-in. `ResultType` is a string column, so the value is the string `\"0\"`."
+    },
+    {
+      "id": "k00-q3",
+      "type": "multiple-choice",
+      "prompt": "Which time column do the `Device...` tables use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TimeGenerated"
+        },
+        {
+          "id": "B",
+          "text": "EventTime"
+        },
+        {
+          "id": "C",
+          "text": "CreatedDateTime"
+        },
+        {
+          "id": "D",
+          "text": "Timestamp"
+        }
+      ],
+      "answer": "D",
+      "category": "K0: Set up your hunting lab",
+      "explanation": "`Timestamp`. The Sentinel tables (`SigninLogs`, `SecurityEvent`, `Syslog`) use `TimeGenerated`."
+    },
+    {
+      "id": "k00-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `check.sh` compare, and what does it mean when it prints a diff?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each hunt's output against expected.txt; a diff means a query or the data changed"
+        },
+        {
+          "id": "B",
+          "text": "The query files against a backup copy; a diff means someone edited a hunt"
+        },
+        {
+          "id": "C",
+          "text": "The cluster's version against the emulator's; a diff means an upgrade happened"
+        },
+        {
+          "id": "D",
+          "text": "Each table's row count; a diff means that data was lost during loading"
+        }
+      ],
+      "answer": "A",
+      "category": "K0: Set up your hunting lab",
+      "explanation": "The output of every query in `hunts/` against `expected.txt`. A diff means a query now gives a different answer: either the query changed or the data did."
+    },
+    {
+      "id": "k01-q1",
+      "type": "multiple-choice",
+      "prompt": "A source has 40 failures. What one extra number tells you whether it's a spray or a brute force?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many distinct countries it came from"
+        },
+        {
+          "id": "B",
+          "text": "How long the whole burst of attempts lasted"
+        },
+        {
+          "id": "C",
+          "text": "Which application the sign-ins were aimed at"
+        },
+        {
+          "id": "D",
+          "text": "How many distinct users it failed against"
+        }
+      ],
+      "answer": "D",
+      "category": "K1: Password spray and brute force",
+      "explanation": "The number of distinct users (`dcount(UserPrincipalName)`): many users means a spray, one user means a brute force."
+    },
+    {
+      "id": "k01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do sprays try accounts slowly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because sign-in servers reject requests that come fast"
+        },
+        {
+          "id": "B",
+          "text": "To save bandwidth on the attacker's connection"
+        },
+        {
+          "id": "C",
+          "text": "Because each guess needs its own new IP address"
+        },
+        {
+          "id": "D",
+          "text": "To stay under each account's lockout limit"
+        }
+      ],
+      "answer": "D",
+      "category": "K1: Password spray and brute force",
+      "explanation": "To stay under the lockout limit: one or two tries per account per lockout period never locks anyone out."
+    },
+    {
+      "id": "k01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the attacker's use of Exchange ActiveSync matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's encrypted end to end, so the logs can't show what was sent"
+        },
+        {
+          "id": "B",
+          "text": "It's legacy auth with no MFA prompt, so a password may be enough"
+        },
+        {
+          "id": "C",
+          "text": "It only works from phones the company manages, so it's trusted"
+        },
+        {
+          "id": "D",
+          "text": "It bypasses the sign-in logs, so nothing is recorded for it"
+        }
+      ],
+      "answer": "B",
+      "category": "K1: Password spray and brute force",
+      "explanation": "It's a legacy protocol that doesn't show MFA prompts, so a guessed password may be enough to get in. Blocking legacy authentication closes it."
+    },
+    {
+      "id": "k01-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are 6, 12 and 13 December missing from the failures-per-day result, and how could you include them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "summarize only returns groups with rows; make-series default = 0 adds them"
+        },
+        {
+          "id": "B",
+          "text": "They're outside the query's time range; widen the range to include them"
+        },
+        {
+          "id": "C",
+          "text": "The data for those days is corrupt; reload those days from the source"
+        },
+        {
+          "id": "D",
+          "text": "summarize drops days with fewer than ten rows; lower that threshold"
+        }
+      ],
+      "answer": "A",
+      "category": "K1: Password spray and brute force",
+      "explanation": "`summarize` only returns groups that have rows, and those days had no real failures. `make-series ... default = 0` would include them as zeros."
+    },
+    {
+      "id": "k01-q5",
+      "type": "multiple-choice",
+      "prompt": "What should happen next to kai's account in a real incident?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing more, since the spray has stopped and the attacker has gone"
+        },
+        {
+          "id": "B",
+          "text": "Delete kai's account and create a new one with a different name"
+        },
+        {
+          "id": "C",
+          "text": "Reset, revoke sessions, check MFA, review, block legacy auth"
+        },
+        {
+          "id": "D",
+          "text": "Block the attacker's IP address and leave the account as it is"
+        }
+      ],
+      "answer": "C",
+      "category": "K1: Password spray and brute force",
+      "explanation": "Reset the password, revoke all sessions and refresh tokens, check and reset MFA methods, look at what the attacker did with the account (K2), and block legacy authentication."
+    },
+    {
+      "id": "k02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why didn't kai notice the attacker?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "kai was on holiday for the whole week of the attack"
+        },
+        {
+          "id": "B",
+          "text": "The attacker changed kai's password straight after signing in"
+        },
+        {
+          "id": "C",
+          "text": "The owner isn't locked out, and the attacker used another client"
+        },
+        {
+          "id": "D",
+          "text": "Entra ID hides other devices' sign-ins from the account owner"
+        }
+      ],
+      "answer": "C",
+      "category": "K2: The stolen account",
+      "explanation": "A stolen password doesn't lock the owner out. kai kept signing in normally, and the attacker used a different client (ActiveSync) that kai never sees."
+    },
+    {
+      "id": "k02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `join kind=leftanti` keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rows of the right table with no match in the left"
+        },
+        {
+          "id": "B",
+          "text": "Only rows that have a match in both tables"
+        },
+        {
+          "id": "C",
+          "text": "Rows of the left table with no match in the right"
+        },
+        {
+          "id": "D",
+          "text": "Every row from both tables, matched or not"
+        }
+      ],
+      "answer": "C",
+      "category": "K2: The stolen account",
+      "explanation": "The rows of the left table that have no matching row in the right table."
+    },
+    {
+      "id": "k02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why did the new-country hunt miss mira?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Brazil is on the company's list of trusted countries"
+        },
+        {
+          "id": "B",
+          "text": "The baseline week already contained mira's Brazilian sign-in"
+        },
+        {
+          "id": "C",
+          "text": "mira's sign-ins are stored in a different table"
+        },
+        {
+          "id": "D",
+          "text": "The hunt only looks at failed sign-ins, not successes"
+        }
+      ],
+      "answer": "B",
+      "category": "K2: The stolen account",
+      "explanation": "The baseline week included mira's Brazilian sign-in, so Brazil became a \"known\" country for mira."
+    },
+    {
+      "id": "k02-q4",
+      "type": "multiple-choice",
+      "prompt": "Why must the impossible-travel query check `UserPrincipalName == PrevUser`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "prev() only works on string columns, so it needs a string to compare"
+        },
+        {
+          "id": "B",
+          "text": "Without the check the query runs too slowly on two weeks of data"
+        },
+        {
+          "id": "C",
+          "text": "It skips sign-ins that have no location recorded for them"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise a user's first sign-in is compared with another user's last"
+        }
+      ],
+      "answer": "D",
+      "category": "K2: The stolen account",
+      "explanation": "Because all users are sorted into one list; without the check, the first sign-in of each user is compared with the last sign-in of the previous user."
+    },
+    {
+      "id": "k02-q5",
+      "type": "multiple-choice",
+      "prompt": "Why can a stolen session token look like the same browser as the real user?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's copied from the real session, so the browser details can match"
+        },
+        {
+          "id": "B",
+          "text": "Tokens always report the same browser for every single user"
+        },
+        {
+          "id": "C",
+          "text": "The attacker must be using the same physical computer"
+        },
+        {
+          "id": "D",
+          "text": "Entra ID doesn't record the browser for token sign-ins"
+        }
+      ],
+      "answer": "A",
+      "category": "K2: The stolen account",
+      "explanation": "The token is copied from the real browser's session, so whatever the service records about that session (browser, device) can match the user's own, and no password or MFA prompt is involved."
+    },
+    {
+      "id": "k03-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a logon type 10 from an internet address tell you about the server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone logged on at the server's own keyboard"
+        },
+        {
+          "id": "B",
+          "text": "A scheduled task ran under a service account"
+        },
+        {
+          "id": "C",
+          "text": "Remote desktop is reachable from the internet"
+        },
+        {
+          "id": "D",
+          "text": "The server's firewall blocks every inbound port"
+        }
+      ],
+      "answer": "C",
+      "category": "K3: A server break-in",
+      "explanation": "Remote desktop is reachable from the internet."
+    },
+    {
+      "id": "k03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the success-after-failures join use both `Computer` and `IpAddress`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "IpAddress alone isn't unique for each logon event"
+        },
+        {
+          "id": "B",
+          "text": "Every join in KQL needs a Computer column"
+        },
+        {
+          "id": "C",
+          "text": "Joining on two columns uses less memory than one"
+        },
+        {
+          "id": "D",
+          "text": "An address could fail on one server, succeed on another"
+        }
+      ],
+      "answer": "D",
+      "category": "K3: A server break-in",
+      "explanation": "An address could fail on one server and succeed on another; joining on both makes sure the success is on the server that was attacked."
+    },
+    {
+      "id": "k03-q3",
+      "type": "multiple-choice",
+      "prompt": "The attacker cleared the Security log. Why could you still see everything?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "wevtutil only clears the System log, not Security"
+        },
+        {
+          "id": "B",
+          "text": "The events had already been copied to the workspace"
+        },
+        {
+          "id": "C",
+          "text": "Windows keeps a hidden backup copy of the log"
+        },
+        {
+          "id": "D",
+          "text": "The log was cleared after the logs were exported"
+        }
+      ],
+      "answer": "B",
+      "category": "K3: A server break-in",
+      "explanation": "Sentinel copies events as they happen, so the events were already in the workspace. Clearing the server's local log doesn't touch them."
+    },
+    {
+      "id": "k03-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the new account's password in the logs, and what does that mean for admins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Process events record full command lines, so never type passwords there"
+        },
+        {
+          "id": "B",
+          "text": "Windows logs every password set; admins should turn that logging off"
+        },
+        {
+          "id": "C",
+          "text": "The attacker posted it on purpose; it means nothing for admins"
+        },
+        {
+          "id": "D",
+          "text": "Event 4720 stores the password; admins should rotate theirs daily"
+        }
+      ],
+      "answer": "A",
+      "category": "K3: A server break-in",
+      "explanation": "Process-creation events (4688) record the full command line, including anything typed into it. Admins should never put passwords on a command line."
+    },
+    {
+      "id": "k03-q5",
+      "type": "multiple-choice",
+      "prompt": "Which of these would have stopped the RDP break-in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clearing the Security log every night so attackers find less"
+        },
+        {
+          "id": "B",
+          "text": "A weekly antivirus scan of the server's disks and memory"
+        },
+        {
+          "id": "C",
+          "text": "Renaming the Administrator account to something less obvious"
+        },
+        {
+          "id": "D",
+          "text": "RDP off the internet, MFA for admins and long unique passwords"
+        }
+      ],
+      "answer": "D",
+      "category": "K3: A server break-in",
+      "explanation": "Any of: don't expose RDP to the internet (VPN, Bastion), require MFA for admin logons, use long unique passwords, lock out after repeated failures, don't allow remote logon for accounts that don't need it."
+    },
+    {
+      "id": "k04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is Word starting PowerShell such a strong signal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PowerShell is always malware, wherever it runs"
+        },
+        {
+          "id": "B",
+          "text": "Word has no normal reason to start a shell"
+        },
+        {
+          "id": "C",
+          "text": "Word can't open any file without PowerShell"
+        },
+        {
+          "id": "D",
+          "text": "It means the document was converted to PDF"
+        }
+      ],
+      "answer": "B",
+      "category": "K4: From phishing to beacon",
+      "explanation": "Word has no normal reason to start a shell. When it does, it's almost always a macro or exploit in a document."
+    },
+    {
+      "id": "k04-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `-enc` hide, and why are the decoded bytes separated by zeros?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An encryption key; the zero bytes are padding between key blocks"
+        },
+        {
+          "id": "B",
+          "text": "A password; the zeros are added to hide each character"
+        },
+        {
+          "id": "C",
+          "text": "The command, as Base64 of UTF-16, where letters take two bytes, one zero"
+        },
+        {
+          "id": "D",
+          "text": "A URL; PowerShell adds a zero between characters for safety"
+        }
+      ],
+      "answer": "C",
+      "category": "K4: From phishing to beacon",
+      "explanation": "The PowerShell command, encoded as Base64. PowerShell encodes the text as UTF-16, which stores ordinary letters as two bytes, one of them zero."
+    },
+    {
+      "id": "k04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the beacon hunt check `SameFlow` before measuring a gap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise a flow's first gap is measured against another flow's last"
+        },
+        {
+          "id": "B",
+          "text": "To ignore connections that failed or were blocked by the firewall"
+        },
+        {
+          "id": "C",
+          "text": "Because prev() can't compare timestamps from different rows"
+        },
+        {
+          "id": "D",
+          "text": "To count only the encrypted connections and skip plain ones"
+        }
+      ],
+      "answer": "A",
+      "category": "K4: From phishing to beacon",
+      "explanation": "Because all flows are sorted into one list; without the check, the first connection of a flow would be measured against the last connection of a different one."
+    },
+    {
+      "id": "k04-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a jitter of 0.06 mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6% of the connections failed to connect"
+        },
+        {
+          "id": "B",
+          "text": "There are 0.06 connections every second"
+        },
+        {
+          "id": "C",
+          "text": "The beacon is 6% likely to be malicious"
+        },
+        {
+          "id": "D",
+          "text": "The gaps vary by only 6% of their average"
+        }
+      ],
+      "answer": "D",
+      "category": "K4: From phishing to beacon",
+      "explanation": "The gaps between connections vary by only 6% of their average: almost perfectly regular, like a timer."
+    },
+    {
+      "id": "k04-q5",
+      "type": "multiple-choice",
+      "prompt": "Why did you look at all Run-key changes before filtering out Teams?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Teams entries can't be filtered by name, only by their key path"
+        },
+        {
+          "id": "B",
+          "text": "To learn what's normal, so a fake entry named after Teams isn't hidden"
+        },
+        {
+          "id": "C",
+          "text": "Filtering by name is slower than reading every change first"
+        },
+        {
+          "id": "D",
+          "text": "Because Teams is often abused and should be looked at first"
+        }
+      ],
+      "answer": "B",
+      "category": "K4: From phishing to beacon",
+      "explanation": "To learn what's normal first. Filtering out a program without checking can hide an attacker who named their entry after it; looking first tells you which entries are legitimate and why."
+    },
+    {
+      "id": "k05-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `Failed password for root` and `Invalid user admin`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first is a locked account; the second is a disabled one"
+        },
+        {
+          "id": "B",
+          "text": "They mean the same thing on different Linux versions"
+        },
+        {
+          "id": "C",
+          "text": "A real account's wrong password, versus a made-up name"
+        },
+        {
+          "id": "D",
+          "text": "The first came from the console; the second came over the network"
+        }
+      ],
+      "answer": "C",
+      "category": "K5: SSH on Linux",
+      "explanation": "The first is a wrong password for an account that exists; the second is an attempt on an account that doesn't. Lots of the second kind means someone is guessing names, which real users never need to."
+    },
+    {
+      "id": "k05-q2",
+      "type": "multiple-choice",
+      "prompt": "When do you choose `parse-where` over `parse`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When only some rows have that shape and you want only those"
+        },
+        {
+          "id": "B",
+          "text": "When the text has no delimiters at all between fields"
+        },
+        {
+          "id": "C",
+          "text": "When parsing numbers rather than strings from the text"
+        },
+        {
+          "id": "D",
+          "text": "When the table is too big for parse to handle quickly"
+        }
+      ],
+      "answer": "A",
+      "category": "K5: SSH on Linux",
+      "explanation": "When only some rows have the shape you describe, and you want only those. `parse` keeps every row and leaves empty columns where the shape doesn't match."
+    },
+    {
+      "id": "k05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why did the `parse kind=regex` query with `( ... | ... )` return empty columns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Your own capturing group shifts which column gets what"
+        },
+        {
+          "id": "B",
+          "text": "KQL's regex engine doesn't support alternation with |"
+        },
+        {
+          "id": "C",
+          "text": "The data had no lines that matched either word"
+        },
+        {
+          "id": "D",
+          "text": "parse needs kind=simple for any brackets in a pattern"
+        }
+      ],
+      "answer": "A",
+      "category": "K5: SSH on Linux",
+      "explanation": "`parse kind=regex` turns every column into a capturing group, so a capturing group of your own shifts which group goes to which column. Use `(?: ... )` for your own groups."
+    },
+    {
+      "id": "k05-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does Step 6 show two different hunts for the same login?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them is wrong and should be removed from the project"
+        },
+        {
+          "id": "B",
+          "text": "They're the same hunt, written two different ways"
+        },
+        {
+          "id": "C",
+          "text": "One is for Entra ID sign-ins and the other is for Windows"
+        },
+        {
+          "id": "D",
+          "text": "They catch different things, so each covers the other"
+        }
+      ],
+      "answer": "D",
+      "category": "K5: SSH on Linux",
+      "explanation": "They catch different things. Success after failures needs a brute force first; the first-seen method check catches an account behaving unlike itself even after one lucky guess, or with a stolen password."
+    },
+    {
+      "id": "k05-q5",
+      "type": "multiple-choice",
+      "prompt": "Why does it matter that these logs left the server before the attacker became root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Root can change local logs; copies already sent elsewhere stay true"
+        },
+        {
+          "id": "B",
+          "text": "Logs sent to the workspace are encrypted, so they can't be read"
+        },
+        {
+          "id": "C",
+          "text": "The workspace stores logs longer than the server would"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter; the server's local logs are always enough"
+        }
+      ],
+      "answer": "A",
+      "category": "K5: SSH on Linux",
+      "explanation": "Root can change or delete the server's own log files. Logs already sent to the workspace are out of the attacker's reach, so they still tell the truth."
+    },
+    {
+      "id": "k06-q1",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't a rule's query have a time filter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Scheduled rules aren't allowed to use any time functions"
+        },
+        {
+          "id": "B",
+          "text": "The time filter is added to the alert, not to the query"
+        },
+        {
+          "id": "C",
+          "text": "Without a filter, the rule only reads the last minute"
+        },
+        {
+          "id": "D",
+          "text": "Sentinel limits each table to the lookback before running it"
+        }
+      ],
+      "answer": "D",
+      "category": "K6: Hunts into detections",
+      "explanation": "Sentinel limits every table to the rule's lookback before running the query, so the same query works as a two-week hunt and as an hourly rule."
+    },
+    {
+      "id": "k06-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens if the lookback is shorter than the frequency, and what if it's much longer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shorter: the rule runs faster. Longer: Sentinel rejects the rule"
+        },
+        {
+          "id": "B",
+          "text": "Neither makes any difference to which alerts the rule raises"
+        },
+        {
+          "id": "C",
+          "text": "Shorter: events missed. Longer: repeat alerts"
+        },
+        {
+          "id": "D",
+          "text": "Shorter: alerts are delayed. Longer: alerts are lost entirely"
+        }
+      ],
+      "answer": "C",
+      "category": "K6: Hunts into detections",
+      "explanation": "Shorter: events that arrive between the end of one lookback and the start of the next are never checked. Much longer: every run sees the same events again, and the rule alerts repeatedly unless it's suppressed."
+    },
+    {
+      "id": "k06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does every rule summarize by the attacker?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One row per attacker turns one attack into one alert"
+        },
+        {
+          "id": "B",
+          "text": "Sentinel requires a summarize in every scheduled rule"
+        },
+        {
+          "id": "C",
+          "text": "It hides the attacker's details from the analysts"
+        },
+        {
+          "id": "D",
+          "text": "It makes the query run once for each user account"
+        }
+      ],
+      "answer": "A",
+      "category": "K6: Hunts into detections",
+      "explanation": "An alert is work for a person. One row per attacker turns one attack into one alert, with the counts as details, instead of hundreds of alerts for the same thing."
+    },
+    {
+      "id": "k06-q4",
+      "type": "multiple-choice",
+      "prompt": "How did you choose 10 accounts as the spray threshold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By counting accounts per address per hour: normal 1, the spray 24"
+        },
+        {
+          "id": "B",
+          "text": "It's Sentinel's default threshold for every password spray rule"
+        },
+        {
+          "id": "C",
+          "text": "It's what Microsoft's documentation recommends for all tenants"
+        },
+        {
+          "id": "D",
+          "text": "By guessing first and adjusting it after a week of alerts"
+        }
+      ],
+      "answer": "A",
+      "category": "K6: Hunts into detections",
+      "explanation": "By counting, over the whole history, how many accounts fail per address per hour. Normal is one; the spray was 24. 10 sits well inside the gap, and the reason is written in the rule."
+    },
+    {
+      "id": "k06-q5",
+      "type": "multiple-choice",
+      "prompt": "What does suppression do, and what's its downside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It pauses the rule after firing, so a second attack meanwhile is missed"
+        },
+        {
+          "id": "B",
+          "text": "It deletes old alerts after a day, so their history is lost for good"
+        },
+        {
+          "id": "C",
+          "text": "It hides alerts from junior analysts, so some never see them"
+        },
+        {
+          "id": "D",
+          "text": "It lowers the threshold, so there are more false positives"
+        }
+      ],
+      "answer": "A",
+      "category": "K6: Hunts into detections",
+      "explanation": "It stops the rule running for a while after it fires, so a long-lasting attack doesn't alert every hour. The downside: it stops the whole rule, so a second, different attack in that time isn't alerted either."
+    },
+    {
+      "id": "k07-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a `let` function and a stored function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "let exists only while one query runs; a stored function is saved for all"
+        },
+        {
+          "id": "B",
+          "text": "They're identical; stored is just another name for a let function"
+        },
+        {
+          "id": "C",
+          "text": "let runs on the server; a stored function runs on your computer"
+        },
+        {
+          "id": "D",
+          "text": "Stored functions can't take parameters, but let functions can"
+        }
+      ],
+      "answer": "A",
+      "category": "K7: A hunting library",
+      "explanation": "A `let` function exists only while one query runs. A stored function is saved in the database, so every query, rule and person can call it by name."
+    },
+    {
+      "id": "k07-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do the function files have numbers in their names?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Functions must exist before the ones that call them"
+        },
+        {
+          "id": "B",
+          "text": "KQL requires every function file name to start with a number"
+        },
+        {
+          "id": "C",
+          "text": "Numbered files make the functions run faster on the cluster"
+        },
+        {
+          "id": "D",
+          "text": "The numbers match the Windows event IDs each function reads"
+        }
+      ],
+      "answer": "A",
+      "category": "K7: A hunting library",
+      "explanation": "A function can only be created after the functions it calls exist, and `deploy.py` creates them in name order."
+    },
+    {
+      "id": "k07-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a parser function like `AuthEvents()` give you that three separate hunts don't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One set of columns, so each hunt is written once"
+        },
+        {
+          "id": "B",
+          "text": "It makes the stored data smaller by removing columns"
+        },
+        {
+          "id": "C",
+          "text": "It removes the need for any time filter in the hunts"
+        },
+        {
+          "id": "D",
+          "text": "It stores a copy of the three tables in one new table"
+        }
+      ],
+      "answer": "A",
+      "category": "K7: A hunting library",
+      "explanation": "One set of column names for every source, so each hunt is written once and covers all of them, and a new source only needs a new branch in the parser."
+    },
+    {
+      "id": "k07-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `AuthEvents` filter by time inside each source, not after the `union`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "union can't be followed by a where operator at all"
+        },
+        {
+          "id": "B",
+          "text": "So each table is filtered as it's read, skipping old data"
+        },
+        {
+          "id": "C",
+          "text": "To sort the combined results by time automatically"
+        },
+        {
+          "id": "D",
+          "text": "To remove duplicate events that appear in two tables"
+        }
+      ],
+      "answer": "B",
+      "category": "K7: A hunting library",
+      "explanation": "So each table is filtered as it's read. On real data that lets the engine skip whole blocks of old data, instead of reading all of it and filtering afterwards."
+    },
+    {
+      "id": "k07-q5",
+      "type": "multiple-choice",
+      "prompt": "Why does `BruteForce` use `materialize()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs the same events twice, and materialize computes them once"
+        },
+        {
+          "id": "B",
+          "text": "It saves the result as a new table that stays in the database"
+        },
+        {
+          "id": "C",
+          "text": "It makes the function visible to every user of the cluster"
+        },
+        {
+          "id": "D",
+          "text": "It turns the events into a time series for anomaly checks"
+        }
+      ],
+      "answer": "A",
+      "category": "K7: A hunting library",
+      "explanation": "It needs the same filtered events twice: once for the failures and once for the successes. `materialize()` computes them once and reuses the result."
+    },
+    {
+      "id": "k08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `make-series` need `default = 0`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "make-series can't count rows at all without a default"
+        },
+        {
+          "id": "B",
+          "text": "Empty hours would be missing, and they show what usual is"
+        },
+        {
+          "id": "C",
+          "text": "It rounds every count in the series to a whole number"
+        },
+        {
+          "id": "D",
+          "text": "It sets the threshold that marks an hour as an anomaly"
+        }
+      ],
+      "answer": "B",
+      "category": "K8: Baselines and anomalies",
+      "explanation": "Hours with no events would otherwise be missing from the series, and the quiet hours are exactly what tells the function what \"usual\" is."
+    },
+    {
+      "id": "k08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why combine an anomaly score with a minimum count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The anomaly score alone is always wrong for login data"
+        },
+        {
+          "id": "B",
+          "text": "A minimum count makes the whole query run faster"
+        },
+        {
+          "id": "C",
+          "text": "The score says how unusual; the count says whether it matters"
+        },
+        {
+          "id": "D",
+          "text": "series_decompose_anomalies requires a count column"
+        }
+      ],
+      "answer": "C",
+      "category": "K8: Baselines and anomalies",
+      "explanation": "The score says how unusual an hour is compared with its usual level; the count says whether it's big enough to matter. Two failures at 03:00 can be very unusual and still not worth anyone's time."
+    },
+    {
+      "id": "k08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why didn't the per-account failure hunt find the spray?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each sprayed account failed once, which is normal"
+        },
+        {
+          "id": "B",
+          "text": "The spray came from too many different addresses"
+        },
+        {
+          "id": "C",
+          "text": "The spray happened during the learning period"
+        },
+        {
+          "id": "D",
+          "text": "Spray failures use a different result code"
+        }
+      ],
+      "answer": "A",
+      "category": "K8: Baselines and anomalies",
+      "explanation": "Each sprayed account failed once, which is normal for any account. The spray is only unusual from the attacker's side: many accounts from one address."
+    },
+    {
+      "id": "k08-q4",
+      "type": "multiple-choice",
+      "prompt": "How did the first-seen hunt find mira when K2's hunt couldn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It used a list of countries known to be risky"
+        },
+        {
+          "id": "B",
+          "text": "It read a different table from the one K2 used"
+        },
+        {
+          "id": "C",
+          "text": "It used a lower threshold than K2's hunt did"
+        },
+        {
+          "id": "D",
+          "text": "It compares each account with its own history"
+        }
+      ],
+      "answer": "D",
+      "category": "K8: Baselines and anomalies",
+      "explanation": "It compares each account with its own history from its first sign-in, after a 3-day learning period. K2 used a fixed first week as the baseline, and mira's Brazilian sign-in was inside it, so it was learned as normal."
+    },
+    {
+      "id": "k08-q5",
+      "type": "multiple-choice",
+      "prompt": "Why is \"new on this device\" weaker on its own than \"new on this device and rare everywhere\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Programs that are rare are always malware"
+        },
+        {
+          "id": "B",
+          "text": "New programs aren't logged by Defender at all"
+        },
+        {
+          "id": "C",
+          "text": "Both are equally noisy, so neither helps much"
+        },
+        {
+          "id": "D",
+          "text": "New programs appear all the time; attack tools are rare"
+        }
+      ],
+      "answer": "D",
+      "category": "K8: Baselines and anomalies",
+      "explanation": "Devices start using ordinary programs all the time, so \"new\" alone is noisy. An attacker's tools are usually rare across the estate as well, and requiring both removes the ordinary programs."
+    },
+    {
+      "id": "k09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the summary come first but get written last?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The report template requires that order, so it's written in that order"
+        },
+        {
+          "id": "B",
+          "text": "It's the shortest part, so it's quickest to write at the end"
+        },
+        {
+          "id": "C",
+          "text": "Most readers stop after it, but it's clear only once the rest exists"
+        },
+        {
+          "id": "D",
+          "text": "Managers write the summary, and analysts write everything else"
+        }
+      ],
+      "answer": "C",
+      "category": "K9: Ship it",
+      "explanation": "Most readers stop after the summary, so it goes first. You only know what matters most once the rest is written down, so you write it last."
+    },
+    {
+      "id": "k09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a citation like [E04] give a reader that a sentence alone doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name of the analyst who wrote that part of it"
+        },
+        {
+          "id": "B",
+          "text": "The exact query behind the claim, which anyone can re-run"
+        },
+        {
+          "id": "C",
+          "text": "A link to the attacker's address in threat intelligence"
+        },
+        {
+          "id": "D",
+          "text": "The page number in the printed copy of the report"
+        }
+      ],
+      "answer": "B",
+      "category": "K9: Ship it",
+      "explanation": "A way to check the claim: the exact query that shows it, which anyone can re-run."
+    },
+    {
+      "id": "k09-q3",
+      "type": "multiple-choice",
+      "prompt": "Why save `report/expected.txt`, when the report is already written?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the data changes, the check shows which results moved"
+        },
+        {
+          "id": "B",
+          "text": "It makes the Markdown report render faster on GitHub"
+        },
+        {
+          "id": "C",
+          "text": "GitHub requires an expected file next to each report"
+        },
+        {
+          "id": "D",
+          "text": "It stores the report's spelling for the spell checker"
+        }
+      ],
+      "answer": "A",
+      "category": "K9: Ship it",
+      "explanation": "If the data changes later, the evidence check fails and shows which results moved, so you know which part of the report to re-read. Without it, the report and the data could drift apart silently."
+    },
+    {
+      "id": "k09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the rule's `id` become the ARM resource name?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Deploying again updates the same rule instead of adding a copy"
+        },
+        {
+          "id": "B",
+          "text": "ARM templates can't use display names as resource names"
+        },
+        {
+          "id": "C",
+          "text": "It hides the rule from other users of the workspace"
+        },
+        {
+          "id": "D",
+          "text": "It makes the rule run more often than its schedule"
+        }
+      ],
+      "answer": "A",
+      "category": "K9: Ship it",
+      "explanation": "Deploying again then updates the same rule instead of adding a copy. Change the id and you get a second rule alongside the first."
+    },
+    {
+      "id": "k09-q5",
+      "type": "multiple-choice",
+      "prompt": "Why does CI fetch the sample data from a tag rather than from `main`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A tag never changes, so CI fails only for your own changes"
+        },
+        {
+          "id": "B",
+          "text": "The main branch is private and can't be downloaded"
+        },
+        {
+          "id": "C",
+          "text": "Files from a tag download faster than from a branch"
+        },
+        {
+          "id": "D",
+          "text": "The main branch has no datasets folder in it"
+        }
+      ],
+      "answer": "A",
+      "category": "K9: Ship it",
+      "explanation": "A tag never changes, so CI fails only because of your own changes, not because the data changed somewhere else."
+    },
+    {
+      "id": "k09-q6",
+      "type": "multiple-choice",
+      "prompt": "Which of these does the review checklist catch that the backtest can't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rule with no owner, or a description no analyst can act on"
+        },
+        {
+          "id": "B",
+          "text": "A rule that misses the one attack in the sample data"
+        },
+        {
+          "id": "C",
+          "text": "A rule that raises a second, unexpected alert in the backtest"
+        },
+        {
+          "id": "D",
+          "text": "A rule whose query has a syntax error in one of its lines"
+        }
+      ],
+      "answer": "A",
+      "category": "K9: Ship it",
+      "explanation": "Any two of: a description an analyst can't act on, missing entity mappings, an unclear display name, a query that's too expensive, a threshold without numbers behind it, and a rule with no owner."
+    }
+  ]
+}

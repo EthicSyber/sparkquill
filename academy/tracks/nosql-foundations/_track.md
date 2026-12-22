@@ -5,6 +5,7 @@ project: 10 projects → document stores, caches and detections you can rebuild 
 school: NoSQL
 order: 60
 decks: [nosql]
+quiz: nosql-foundations-quiz
 labs: [bash-basics, linux-pipes-and-text]
 ---
 ## How this track works

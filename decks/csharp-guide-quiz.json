@@ -1,0 +1,2043 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "csharp-guide-quiz",
+  "title": "The C# Guide: lesson quiz",
+  "description": "One short quiz per written lesson of the The C# Guide track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp",
+    "dotnet"
+  ],
+  "questions": [
+    {
+      "id": "m00-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `dotnet watch run` give you while you work through a module?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs the program on a fixed schedule"
+        },
+        {
+          "id": "B",
+          "text": "It reruns the program whenever you save"
+        },
+        {
+          "id": "C",
+          "text": "It records every key you press for replay"
+        },
+        {
+          "id": "D",
+          "text": "It publishes the program to NuGet on save"
+        }
+      ],
+      "answer": "B",
+      "category": "M0: Lab setup",
+      "explanation": "It reruns the program automatically every time you save, so you see each change at once. If it gets confused, press Ctrl+C and start it again."
+    },
+    {
+      "id": "m00-q2",
+      "type": "multiple-choice",
+      "prompt": "Your program does something unexpected. What's usually faster than adding Console.WriteLine everywhere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rewriting the method from scratch to be sure"
+        },
+        {
+          "id": "B",
+          "text": "A breakpoint just before it, then look at values"
+        },
+        {
+          "id": "C",
+          "text": "Running the program twice and comparing output"
+        },
+        {
+          "id": "D",
+          "text": "Deleting the bin and obj folders, then rebuilding"
+        }
+      ],
+      "answer": "B",
+      "category": "M0: Lab setup",
+      "explanation": "A breakpoint just before the problem, then F5: the program stops there and you can see every variable's actual value at once, and step with F10 and F11."
+    },
+    {
+      "id": "m01-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the C# compiler produce, and who turns that into machine code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Machine code in an .exe; the OS runs it as is"
+        },
+        {
+          "id": "B",
+          "text": "IL in a .dll; the runtime's JIT compiles it"
+        },
+        {
+          "id": "C",
+          "text": "JavaScript in a .js file; a browser engine runs it"
+        },
+        {
+          "id": "D",
+          "text": "C source in a .c file; the system compiler builds it"
+        }
+      ],
+      "answer": "B",
+      "category": "M1: How C# runs, and your first program",
+      "explanation": "IL (Intermediate Language) inside a `.dll`. The runtime's JIT compiler turns IL into machine code as each method is first called."
+    },
+    {
+      "id": "m01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `Console.ReadLine()` return `string?` and not `string`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every string in C# is nullable, so all return string?"
+        },
+        {
+          "id": "B",
+          "text": "ReadLine returns null whenever the line is empty"
+        },
+        {
+          "id": "C",
+          "text": "The ? marks methods that may take a long time"
+        },
+        {
+          "id": "D",
+          "text": "At end of input there's no line to return"
+        }
+      ],
+      "answer": "D",
+      "category": "M1: How C# runs, and your first program",
+      "explanation": "Because when input has ended (end of file, Ctrl+D), there's no line to return, so it returns `null`. The `?` warns you to handle that."
+    },
+    {
+      "id": "m01-q3",
+      "type": "multiple-choice",
+      "prompt": "You get 15 errors after one edit. Where do you start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the first one"
+        },
+        {
+          "id": "B",
+          "text": "With the last one"
+        },
+        {
+          "id": "C",
+          "text": "With the shortest one"
+        },
+        {
+          "id": "D",
+          "text": "With the one in Program.cs"
+        }
+      ],
+      "answer": "A",
+      "category": "M1: How C# runs, and your first program",
+      "explanation": "With the first one. Later errors are often caused by the first."
+    },
+    {
+      "id": "m02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `0.1 + 0.2 == 0.3` false for `double` but true for `decimal`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "decimal rounds every result to one decimal place"
+        },
+        {
+          "id": "B",
+          "text": "double is binary; decimal stores base-10 digits"
+        },
+        {
+          "id": "C",
+          "text": "double can't add fractions without a cast first"
+        },
+        {
+          "id": "D",
+          "text": "The == operator isn't defined for double values"
+        }
+      ],
+      "answer": "B",
+      "category": "M2: Data types and variables",
+      "explanation": "`double` is binary floating point; 0.1 has no exact binary representation, so small errors add up. `decimal` stores base-10 digits, so 0.1, 0.2 and 0.3 are exact."
+    },
+    {
+      "id": "m02-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the default value of an `int` field, a `bool` field, and a `string` field? And of an unassigned local `int`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, false and null; the local has no default"
+        },
+        {
+          "id": "B",
+          "text": "0, false and \"\" for all of them, locals too"
+        },
+        {
+          "id": "C",
+          "text": "null for all three, and 0 for the local"
+        },
+        {
+          "id": "D",
+          "text": "Random leftover values until assigned"
+        }
+      ],
+      "answer": "A",
+      "category": "M2: Data types and variables",
+      "explanation": "`0`, `false`, `null`. A local variable has no default; reading it before assigning is compile error CS0165."
+    },
+    {
+      "id": "m02-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `int.MaxValue + 1` evaluate to at runtime (in a variable), and how do you make it throw instead?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "int.MaxValue; it saturates at the top"
+        },
+        {
+          "id": "B",
+          "text": "0; the value wraps to zero"
+        },
+        {
+          "id": "C",
+          "text": "An exception, in every build"
+        },
+        {
+          "id": "D",
+          "text": "int.MinValue; use checked to throw"
+        }
+      ],
+      "answer": "D",
+      "category": "M2: Data types and variables",
+      "explanation": "`int.MinValue` (−2,147,483,648): it wraps. Use `checked(...)` or a `checked { }` block, or enable overflow checking in the project."
+    },
+    {
+      "id": "m03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `double → int` need a cast, but `int → double` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A double takes more memory, so it needs a cast"
+        },
+        {
+          "id": "B",
+          "text": "double to int can lose data, int to double can't"
+        },
+        {
+          "id": "C",
+          "text": "Converting int to double isn't allowed at all"
+        },
+        {
+          "id": "D",
+          "text": "Casts are needed only when strings are involved"
+        }
+      ],
+      "answer": "B",
+      "category": "M3: Type conversion and casting",
+      "explanation": "`int → double` can't lose anything, so it's implicit. `double → int` loses the fraction (and can be out of range), so C# makes you say you accept that, with a cast."
+    },
+    {
+      "id": "m03-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `(int)2.7`, `Convert.ToInt32(2.7)` and `(int)Math.Round(2.7)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3, 3 and 3"
+        },
+        {
+          "id": "B",
+          "text": "2, 3 and 3"
+        },
+        {
+          "id": "C",
+          "text": "2, 2 and 3"
+        },
+        {
+          "id": "D",
+          "text": "2, 3 and 2"
+        }
+      ],
+      "answer": "B",
+      "category": "M3: Type conversion and casting",
+      "explanation": "`2` (truncates), `3` (rounds), `3` (rounds, then casts). `Convert.ToInt32` and `Math.Round` both use banker's rounding on exact .5 ties."
+    },
+    {
+      "id": "m03-q3",
+      "type": "multiple-choice",
+      "prompt": "When would you use `Parse` instead of `TryParse`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When reading text the user typed in"
+        },
+        {
+          "id": "B",
+          "text": "Always, because TryParse is deprecated"
+        },
+        {
+          "id": "C",
+          "text": "When bad input would be a bug, not an event"
+        },
+        {
+          "id": "D",
+          "text": "When the number is bigger than an int"
+        }
+      ],
+      "answer": "C",
+      "category": "M3: Type conversion and casting",
+      "explanation": "When bad input would be a bug rather than a normal event, for example a value your own program wrote, so an exception is the right response. For anything a user typed, use `TryParse`."
+    },
+    {
+      "id": "m03-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can `(long)someObject` throw even when the object holds the number 42?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "42 is too big for a long value"
+        },
+        {
+          "id": "B",
+          "text": "object variables can't hold numbers"
+        },
+        {
+          "id": "C",
+          "text": "Casting to long always throws here"
+        },
+        {
+          "id": "D",
+          "text": "A boxed int must unbox as int"
+        }
+      ],
+      "answer": "D",
+      "category": "M3: Type conversion and casting",
+      "explanation": "If it holds a boxed `int`, unboxing must use the exact type `int`. Write `(long)(int)someObject`."
+    },
+    {
+      "id": "m04-q1",
+      "type": "multiple-choice",
+      "prompt": "What are `17 / 5`, `17 % 5`, `-17 % 5` and `17 / 5.0`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3.4, 2, 2 and 3"
+        },
+        {
+          "id": "B",
+          "text": "3, 2, 3 and 3.4"
+        },
+        {
+          "id": "C",
+          "text": "3, 3, -2 and 3.4"
+        },
+        {
+          "id": "D",
+          "text": "3, 2, -2 and 3.4"
+        }
+      ],
+      "answer": "D",
+      "category": "M4: Operators, expressions and Math",
+      "explanation": "`3`, `2`, `-2` (the sign follows the left side), `3.4`."
+    },
+    {
+      "id": "m04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `if (list != null && list.Count > 0)` safe, but `if (list.Count > 0 && list != null)` isn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second version reads Count twice"
+        },
+        {
+          "id": "B",
+          "text": "&& stops at the first false, before .Count"
+        },
+        {
+          "id": "C",
+          "text": "Neither is safe; the order doesn't matter"
+        },
+        {
+          "id": "D",
+          "text": "!= is evaluated after Count in both"
+        }
+      ],
+      "answer": "B",
+      "category": "M4: Operators, expressions and Math",
+      "explanation": "`&&` evaluates left to right and stops at the first `false`. In the first version a null list stops the check before `.Count` runs; in the second, `.Count` runs first and throws `NullReferenceException`."
+    },
+    {
+      "id": "m04-q3",
+      "type": "multiple-choice",
+      "prompt": "After `int a = 3; int b = a++ + ++a;`, what are `a` and `b`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "a is 4 and b is 7"
+        },
+        {
+          "id": "B",
+          "text": "a is 5 and b is 6"
+        },
+        {
+          "id": "C",
+          "text": "a is 5 and b is 8"
+        },
+        {
+          "id": "D",
+          "text": "a is 3 and b is 8"
+        }
+      ],
+      "answer": "C",
+      "category": "M4: Operators, expressions and Math",
+      "explanation": "`a` is 5, `b` is 8 (3 + 5): `a++` gives 3 and makes `a` 4, then `++a` makes it 5 and gives 5. This is exactly why you shouldn't write code like it."
+    },
+    {
+      "id": "m05-q1",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't `s.Replace(\"a\", \"b\");` change `s`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Replace only works with char arguments"
+        },
+        {
+          "id": "B",
+          "text": "s must be passed with ref to be changed"
+        },
+        {
+          "id": "C",
+          "text": "Strings are immutable; Replace returns a new one"
+        },
+        {
+          "id": "D",
+          "text": "Replace is case-sensitive, so it missed"
+        }
+      ],
+      "answer": "C",
+      "category": "M5: Strings and text",
+      "explanation": "Strings are immutable. `Replace` returns a new string; you must assign it: `s = s.Replace(\"a\", \"b\");`."
+    },
+    {
+      "id": "m05-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `\"a,,b\".Split(',')` return, and how do you drop the empty item?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[\"a\", \"b\"]; there's nothing to drop"
+        },
+        {
+          "id": "B",
+          "text": "[\"a\", \"\", \"b\"]; use RemoveEmptyEntries"
+        },
+        {
+          "id": "C",
+          "text": "[\"a,,b\"]; call Trim on the result"
+        },
+        {
+          "id": "D",
+          "text": "[\"a\", \",\", \"b\"]; call Distinct"
+        }
+      ],
+      "answer": "B",
+      "category": "M5: Strings and text",
+      "explanation": "`[\"a\", \"\", \"b\"]`. Pass `StringSplitOptions.RemoveEmptyEntries`."
+    },
+    {
+      "id": "m05-q3",
+      "type": "multiple-choice",
+      "prompt": "When is `StringBuilder` worth it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For any string over ten characters"
+        },
+        {
+          "id": "B",
+          "text": "Only when printing to the console"
+        },
+        {
+          "id": "C",
+          "text": "When building a string in a loop"
+        },
+        {
+          "id": "D",
+          "text": "Never; += is always faster"
+        }
+      ],
+      "answer": "C",
+      "category": "M5: Strings and text",
+      "explanation": "When you build a string in a loop or from many pieces. Each `+=` on a string copies the whole thing into a new string, so it gets slow as the text grows."
+    },
+    {
+      "id": "m06-q1",
+      "type": "multiple-choice",
+      "prompt": "When would you pick `do/while` over `while`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the loop counts upwards from 0"
+        },
+        {
+          "id": "B",
+          "text": "When the body must run at least once"
+        },
+        {
+          "id": "C",
+          "text": "When there's no condition to check"
+        },
+        {
+          "id": "D",
+          "text": "When the loop body is left empty"
+        }
+      ],
+      "answer": "B",
+      "category": "M6: Decisions and loops",
+      "explanation": "When the body must run at least once before the condition makes sense, e.g. showing a menu or asking for input and then checking it."
+    },
+    {
+      "id": "m06-q2",
+      "type": "multiple-choice",
+      "prompt": "Inside a `switch` inside a `for` loop, what do `break` and `continue` each do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both break and continue exit the for loop"
+        },
+        {
+          "id": "B",
+          "text": "break leaves the switch; continue, the iteration"
+        },
+        {
+          "id": "C",
+          "text": "break exits the for loop; continue, the switch"
+        },
+        {
+          "id": "D",
+          "text": "Both do nothing when used inside a switch"
+        }
+      ],
+      "answer": "B",
+      "category": "M6: Decisions and loops",
+      "explanation": "`break` exits the switch only. `continue` jumps to the next iteration of the `for` loop."
+    },
+    {
+      "id": "m06-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a switch statement and a switch expression?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same thing with different syntax"
+        },
+        {
+          "id": "B",
+          "text": "An expression can't match patterns, only values"
+        },
+        {
+          "id": "C",
+          "text": "A statement must return a value from every case"
+        },
+        {
+          "id": "D",
+          "text": "A statement runs code; an expression gives a value"
+        }
+      ],
+      "answer": "D",
+      "category": "M6: Decisions and loops",
+      "explanation": "A statement runs blocks of code (and needs `break` etc.); an expression produces a single value from `pattern => value` arms and throws if nothing matches."
+    },
+    {
+      "id": "m07-q1",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't `static void AddOne(int n) { n++; }` change the caller's variable, and how would you make it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "n++ only works on fields, never on parameters"
+        },
+        {
+          "id": "B",
+          "text": "It gets a copy; use ref, or return the value"
+        },
+        {
+          "id": "C",
+          "text": "void methods can't change numbers; make it static"
+        },
+        {
+          "id": "D",
+          "text": "The compiler removes methods that return nothing"
+        }
+      ],
+      "answer": "B",
+      "category": "M7: Methods",
+      "explanation": "Arguments are passed by value, so the method changes its own copy. Use `ref int n` and call it with `AddOne(ref x)`, or better, return the new value: `x = AddOne(x)`."
+    },
+    {
+      "id": "m07-q2",
+      "type": "multiple-choice",
+      "prompt": "`ref` vs `out`: which one requires the variable to be initialized before the call, and which requires the method to assign it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "out: set before the call; ref: set by the method"
+        },
+        {
+          "id": "B",
+          "text": "ref: set before the call; out: set by the method"
+        },
+        {
+          "id": "C",
+          "text": "Both must be set before and inside the method"
+        },
+        {
+          "id": "D",
+          "text": "Neither has to be set at any point at all"
+        }
+      ],
+      "answer": "B",
+      "category": "M7: Methods",
+      "explanation": "`ref` requires initialization before the call. `out` requires the method to assign it before returning."
+    },
+    {
+      "id": "m07-q3",
+      "type": "multiple-choice",
+      "prompt": "What does every recursive method need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A loop inside it, to repeat the work"
+        },
+        {
+          "id": "B",
+          "text": "A static field to count the depth"
+        },
+        {
+          "id": "C",
+          "text": "A base case, and steps that move towards it"
+        },
+        {
+          "id": "D",
+          "text": "An out parameter for the result"
+        }
+      ],
+      "answer": "C",
+      "category": "M7: Methods",
+      "explanation": "A base case that stops the recursion, and each recursive call must move closer to it."
+    },
+    {
+      "id": "m08-q1",
+      "type": "multiple-choice",
+      "prompt": "After `int[] b = a; b[0] = 5;`, what is `a[0]`? Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The old value, since b is a copy"
+        },
+        {
+          "id": "B",
+          "text": "5, since both refer to one array"
+        },
+        {
+          "id": "C",
+          "text": "0, since the array was reset"
+        },
+        {
+          "id": "D",
+          "text": "An error: arrays are read-only"
+        }
+      ],
+      "answer": "B",
+      "category": "M8: Arrays, indices and ranges",
+      "explanation": "`5`. Arrays are reference types, so `b` and `a` refer to the same array. Copy with `[.. a]` or `Clone()` to get an independent one."
+    },
+    {
+      "id": "m08-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `x[1..^1]` give for `[1, 2, 3, 4, 5]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[2, 3, 4]"
+        },
+        {
+          "id": "B",
+          "text": "[1, 2, 3, 4]"
+        },
+        {
+          "id": "C",
+          "text": "[2, 3, 4, 5]"
+        },
+        {
+          "id": "D",
+          "text": "[1, 5]"
+        }
+      ],
+      "answer": "A",
+      "category": "M8: Arrays, indices and ranges",
+      "explanation": "`[2, 3, 4]`: from index 1 up to (but not including) the last element."
+    },
+    {
+      "id": "m08-q3",
+      "type": "multiple-choice",
+      "prompt": "When would you choose a jagged array over a 2D array?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the data is all numeric"
+        },
+        {
+          "id": "B",
+          "text": "When the array is very small"
+        },
+        {
+          "id": "C",
+          "text": "When rows have different lengths"
+        },
+        {
+          "id": "D",
+          "text": "Always; 2D arrays are obsolete"
+        }
+      ],
+      "answer": "C",
+      "category": "M8: Arrays, indices and ranges",
+      "explanation": "When rows have different lengths (like Pascal's triangle or a list of lines of varying length), or when you want to pass or replace whole rows independently."
+    },
+    {
+      "id": "m09-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a class and an object?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An object is the blueprint; a class, an instance"
+        },
+        {
+          "id": "B",
+          "text": "A class is the blueprint; an object, an instance"
+        },
+        {
+          "id": "C",
+          "text": "They're the same thing with two different names"
+        },
+        {
+          "id": "D",
+          "text": "A class lives on disk; an object in a database"
+        }
+      ],
+      "answer": "B",
+      "category": "M9: Classes and objects",
+      "explanation": "A class is the blueprint (what data and behaviour there is). An object is one instance built from it with `new`, with its own copy of the instance fields."
+    },
+    {
+      "id": "m09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why might a constructor throw an exception?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because constructors can't return false"
+        },
+        {
+          "id": "B",
+          "text": "To stop the garbage collector early"
+        },
+        {
+          "id": "C",
+          "text": "To refuse to build an invalid object"
+        },
+        {
+          "id": "D",
+          "text": "Constructors never throw exceptions"
+        }
+      ],
+      "answer": "C",
+      "category": "M9: Classes and objects",
+      "explanation": "To refuse to build an invalid object. If `new Student(\"\", 150)` throws, no code anywhere can hold a student without a name or with an impossible score."
+    },
+    {
+      "id": "m09-q3",
+      "type": "multiple-choice",
+      "prompt": "Can a `static` method read `Score`? Why or why not?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always, since it's in the same class"
+        },
+        {
+          "id": "B",
+          "text": "Only if Score is declared as public"
+        },
+        {
+          "id": "C",
+          "text": "Not directly: a static method has no this"
+        },
+        {
+          "id": "D",
+          "text": "Only from inside a loop over students"
+        }
+      ],
+      "answer": "C",
+      "category": "M9: Classes and objects",
+      "explanation": "Not directly. `Score` belongs to each object, and a static method isn't called on an object, so there's no `this`. It can read `someStudent.Score` if it's given a student."
+    },
+    {
+      "id": "m09-q4",
+      "type": "multiple-choice",
+      "prompt": "After `var b = a; b.Score = 0;`, did `a.Score` change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, if a is a class: one shared object"
+        },
+        {
+          "id": "B",
+          "text": "No: b is always an independent copy"
+        },
+        {
+          "id": "C",
+          "text": "No: var always creates a new object"
+        },
+        {
+          "id": "D",
+          "text": "Only if Score is declared static"
+        }
+      ],
+      "answer": "A",
+      "category": "M9: Classes and objects",
+      "explanation": "Yes, if `a` is a class: both variables reference the same object."
+    },
+    {
+      "id": "m10-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `public decimal Balance { get; private set; }` better than `public decimal Balance;`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Properties are faster to read than fields"
+        },
+        {
+          "id": "B",
+          "text": "Fields can't hold decimal values safely"
+        },
+        {
+          "id": "C",
+          "text": "It makes the balance fixed for the class too"
+        },
+        {
+          "id": "D",
+          "text": "Outside code can read it but not assign it"
+        }
+      ],
+      "answer": "D",
+      "category": "M10: Properties and encapsulation",
+      "explanation": "Outside code can read the balance but can't assign it. The only ways to change it are the class's own methods, which enforce the rules (no negative deposits, no overdrafts)."
+    },
+    {
+      "id": "m10-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `init` and `private set`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same; init is just the newer keyword for it"
+        },
+        {
+          "id": "B",
+          "text": "init lets anyone change it at any time after creation"
+        },
+        {
+          "id": "C",
+          "text": "private set can only be used on properties of records"
+        },
+        {
+          "id": "D",
+          "text": "init: callers set it once. private set: the class, anytime"
+        }
+      ],
+      "answer": "D",
+      "category": "M10: Properties and encapsulation",
+      "explanation": "`init` lets callers set the value once, in an object initializer, and then it's fixed for everyone. `private set` lets the class itself change it at any time, and nobody else."
+    },
+    {
+      "id": "m10-q3",
+      "type": "multiple-choice",
+      "prompt": "A `readonly List<int> _items` field: can you call `_items.Add(5)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No: readonly makes the list itself immutable"
+        },
+        {
+          "id": "B",
+          "text": "Yes: readonly fixes the reference, not the list"
+        },
+        {
+          "id": "C",
+          "text": "Only inside the class's constructor"
+        },
+        {
+          "id": "D",
+          "text": "Only while the list is still empty"
+        }
+      ],
+      "answer": "B",
+      "category": "M10: Properties and encapsulation",
+      "explanation": "Yes. `readonly` stops the field being pointed at a different list; the list object itself is still mutable."
+    },
+    {
+      "id": "m11-q1",
+      "type": "multiple-choice",
+      "prompt": "Two `class` objects with identical fields: is `a == b`? What about two records?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True for both, since the fields are the same"
+        },
+        {
+          "id": "B",
+          "text": "False for both, since they are two objects"
+        },
+        {
+          "id": "C",
+          "text": "Classes: false unless same object. Records: true"
+        },
+        {
+          "id": "D",
+          "text": "Classes: true. Records: false unless same"
+        }
+      ],
+      "answer": "C",
+      "category": "M11: Structs, records and enums",
+      "explanation": "For classes, `==` is false unless they're the same object. For records, `==` compares values, so it's true."
+    },
+    {
+      "id": "m11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why should structs usually be `readonly`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Structs get copied, and changing a copy does nothing"
+        },
+        {
+          "id": "B",
+          "text": "readonly structs are stored on the heap instead"
+        },
+        {
+          "id": "C",
+          "text": "The compiler requires every struct to be readonly"
+        },
+        {
+          "id": "D",
+          "text": "Mutable structs aren't allowed to have methods"
+        }
+      ],
+      "answer": "A",
+      "category": "M11: Structs, records and enums",
+      "explanation": "Because structs are copied all the time (assignments, method calls, `list[i]`). Changing a copy silently does nothing to the original, which causes confusing bugs. If they can't change, copies are harmless."
+    },
+    {
+      "id": "m11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do `[Flags]` values use 1, 2, 4, 8 rather than 1, 2, 3, 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each value is its own bit, so they combine with |"
+        },
+        {
+          "id": "B",
+          "text": "Powers of two make the enum faster to compare"
+        },
+        {
+          "id": "C",
+          "text": "Flags enums must start at 1 and double"
+        },
+        {
+          "id": "D",
+          "text": "HasFlag only works with even numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "M11: Structs, records and enums",
+      "explanation": "Each value must be a separate bit so they can be combined with `|` and tested with `HasFlag` without overlapping. `3` would mean \"1 and 2 together\"."
+    },
+    {
+      "id": "m12-q1",
+      "type": "multiple-choice",
+      "prompt": "With nullable reference types on, can a `string` variable ever hold null at run time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No: the runtime blocks null in non-nullable types"
+        },
+        {
+          "id": "B",
+          "text": "Yes: it's checked at compile time, not run time"
+        },
+        {
+          "id": "C",
+          "text": "Only in Debug builds, never in Release builds"
+        },
+        {
+          "id": "D",
+          "text": "Only for static fields, not for local variables"
+        }
+      ],
+      "answer": "B",
+      "category": "M12: Null safety",
+      "explanation": "Yes, if something ignores the warnings (a `!`, old code, reflection or JSON deserialisation). The feature is compile-time checking, not a run-time guarantee, which is why public methods still use guard clauses."
+    },
+    {
+      "id": "m12-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `x ?? y` and `x ??= y`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same operator, spelled two ways"
+        },
+        {
+          "id": "B",
+          "text": "??= throws an exception if x is null"
+        },
+        {
+          "id": "C",
+          "text": "?? gives a value; ??= also assigns it to x"
+        },
+        {
+          "id": "D",
+          "text": "?? assigns to x, and ??= only compares"
+        }
+      ],
+      "answer": "C",
+      "category": "M12: Null safety",
+      "explanation": "`x ?? y` is an expression that gives `y` when `x` is null and leaves `x` alone. `x ??= y` assigns `y` to `x` when `x` is null."
+    },
+    {
+      "id": "m12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is returning an empty list better than returning null?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Callers can loop over it without a null check"
+        },
+        {
+          "id": "B",
+          "text": "An empty list uses less memory than a null"
+        },
+        {
+          "id": "C",
+          "text": "Methods aren't allowed to return null lists"
+        },
+        {
+          "id": "D",
+          "text": "An empty list is faster to create than null"
+        }
+      ],
+      "answer": "A",
+      "category": "M12: Null safety",
+      "explanation": "Callers can always `foreach`, `Count` or LINQ over it without a null check, and \"nothing found\" doesn't crash anything."
+    },
+    {
+      "id": "m13-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `virtual` and `abstract`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same keyword for different eras"
+        },
+        {
+          "id": "B",
+          "text": "abstract has a body; virtual doesn't have one"
+        },
+        {
+          "id": "C",
+          "text": "virtual: may override. abstract: must override"
+        },
+        {
+          "id": "D",
+          "text": "virtual members can never be overridden"
+        }
+      ],
+      "answer": "C",
+      "category": "M13: Inheritance and polymorphism",
+      "explanation": "A `virtual` member has a default body that subclasses may override. An `abstract` member has no body, and every concrete subclass must override it; only abstract classes can have abstract members."
+    },
+    {
+      "id": "m13-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `foreach (Animal a in zoo) a.Speak()` print different sounds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "foreach picks one of the methods at random"
+        },
+        {
+          "id": "B",
+          "text": "Animal has several Speak methods to choose from"
+        },
+        {
+          "id": "C",
+          "text": "The compiler copies each method into the loop"
+        },
+        {
+          "id": "D",
+          "text": "Speak is virtual, so the object's type decides"
+        }
+      ],
+      "answer": "D",
+      "category": "M13: Inheritance and polymorphism",
+      "explanation": "`Speak` is virtual, so the call is decided at run time by the actual object's type, not the variable's type. That's polymorphism."
+    },
+    {
+      "id": "m13-q3",
+      "type": "multiple-choice",
+      "prompt": "When should you prefer composition to inheritance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, because inheritance is deprecated"
+        },
+        {
+          "id": "B",
+          "text": "Whenever the base class is abstract"
+        },
+        {
+          "id": "C",
+          "text": "When it's HAS-A, or just code reuse"
+        },
+        {
+          "id": "D",
+          "text": "Never, because composition is slower"
+        }
+      ],
+      "answer": "C",
+      "category": "M13: Inheritance and polymorphism",
+      "explanation": "When the relationship is HAS-A or you just want to reuse some code. Inheritance exposes every public member of the base and ties the classes together tightly; a private field holding a helper object doesn't."
+    },
+    {
+      "id": "m14-q1",
+      "type": "multiple-choice",
+      "prompt": "Can a class inherit from two classes? Implement two interfaces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two classes and one interface"
+        },
+        {
+          "id": "B",
+          "text": "Any number of classes and interfaces"
+        },
+        {
+          "id": "C",
+          "text": "No classes at all, only interfaces"
+        },
+        {
+          "id": "D",
+          "text": "One class, any number of interfaces"
+        }
+      ],
+      "answer": "D",
+      "category": "M14: Interfaces",
+      "explanation": "One base class only, but any number of interfaces."
+    },
+    {
+      "id": "m14-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `NotificationService` take `IEnumerable<INotifier>` instead of three concrete notifier parameters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Interfaces run faster than concrete classes"
+        },
+        {
+          "id": "B",
+          "text": "Constructors can only take three parameters"
+        },
+        {
+          "id": "C",
+          "text": "So it works with any notifiers, even fakes"
+        },
+        {
+          "id": "D",
+          "text": "IEnumerable sorts the notifiers by priority"
+        }
+      ],
+      "answer": "C",
+      "category": "M14: Interfaces",
+      "explanation": "So it works with any number and any kind of notifier, including ones written later and fakes in tests, without changing its code."
+    },
+    {
+      "id": "m14-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `IComparable<T>` give you for free?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equality checks with the == operator"
+        },
+        {
+          "id": "B",
+          "text": "A natural order for Sort, Min and Max"
+        },
+        {
+          "id": "C",
+          "text": "A hash code for dictionary keys"
+        },
+        {
+          "id": "D",
+          "text": "Automatic serialisation to JSON"
+        }
+      ],
+      "answer": "B",
+      "category": "M14: Interfaces",
+      "explanation": "A natural order: `List<T>.Sort()`, `Array.Sort`, `Min()`, `Max()` and `OrderBy(x => x)` all use `CompareTo` without you passing a comparison."
+    },
+    {
+      "id": "m15-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the compiler do with `Max(3, 7)` when `Max` is `static T Max<T>(T a, T b)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Boxes both numbers as object, then compares"
+        },
+        {
+          "id": "B",
+          "text": "Creates a new class at run time for the call"
+        },
+        {
+          "id": "C",
+          "text": "Refuses to compile unless you write Max<int>"
+        },
+        {
+          "id": "D",
+          "text": "Infers T = int, with no boxing at run time"
+        }
+      ],
+      "answer": "D",
+      "category": "M15: Generics",
+      "explanation": "It infers `T = int` from the arguments and type-checks the call as `Max<int>(int, int)`. At run time, value-type instantiations get their own specialised code, so there's no boxing."
+    },
+    {
+      "id": "m15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can you assign an `IEnumerable<string>` to an `IEnumerable<object>`, but not a `List<string>` to a `List<object>`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lists are always slower than enumerables to convert"
+        },
+        {
+          "id": "B",
+          "text": "string doesn't derive from object in .NET"
+        },
+        {
+          "id": "C",
+          "text": "IEnumerable only hands items out; List accepts them"
+        },
+        {
+          "id": "D",
+          "text": "IEnumerable copies each item into a new object"
+        }
+      ],
+      "answer": "C",
+      "category": "M15: Generics",
+      "explanation": "`IEnumerable<out T>` is covariant: it only hands items out, so treating strings as objects is safe. `List<T>` also accepts items (`Add`), so allowing it would let you add a non-string to a list of strings. Classes can't be variant at all; only interfaces and delegates can."
+    },
+    {
+      "id": "m15-q3",
+      "type": "multiple-choice",
+      "prompt": "When do you need the `new()` constraint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the code calls new T()"
+        },
+        {
+          "id": "B",
+          "text": "When T is a value type"
+        },
+        {
+          "id": "C",
+          "text": "When T must be nullable"
+        },
+        {
+          "id": "D",
+          "text": "Whenever T is a class"
+        }
+      ],
+      "answer": "A",
+      "category": "M15: Generics",
+      "explanation": "When the generic code creates instances with `new T()`. Without it, the compiler can't know that `T` has a public parameterless constructor."
+    },
+    {
+      "id": "m16-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `TryGetValue` better than `ContainsKey` followed by the indexer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sorts the dictionary's keys before looking"
+        },
+        {
+          "id": "B",
+          "text": "One lookup instead of two, and it can't throw"
+        },
+        {
+          "id": "C",
+          "text": "It adds the key with a default if it's missing"
+        },
+        {
+          "id": "D",
+          "text": "ContainsKey doesn't exist on Dictionary<K, V>"
+        }
+      ],
+      "answer": "B",
+      "category": "M16: Collections",
+      "explanation": "It does one hash lookup instead of two, and it can't throw `KeyNotFoundException` if the key disappears in between (for example, when another part of the code removes it)."
+    },
+    {
+      "id": "m16-q2",
+      "type": "multiple-choice",
+      "prompt": "You need to process support tickets so that the most urgent always comes next. Which collection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A List, sorted once"
+        },
+        {
+          "id": "B",
+          "text": "A Stack of tickets"
+        },
+        {
+          "id": "C",
+          "text": "A HashSet of tickets"
+        },
+        {
+          "id": "D",
+          "text": "PriorityQueue, by urgency"
+        }
+      ],
+      "answer": "D",
+      "category": "M16: Collections",
+      "explanation": "`PriorityQueue<Ticket, int>`, with the urgency as the priority (lower value first, or pass a reversed comparer)."
+    },
+    {
+      "id": "m16-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the cost of `list.Insert(0, x)` on a list of a million items, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "O(1): lists grow at both ends"
+        },
+        {
+          "id": "B",
+          "text": "O(log n): lists are trees"
+        },
+        {
+          "id": "C",
+          "text": "O(n²): it copies twice"
+        },
+        {
+          "id": "D",
+          "text": "O(n): every item shifts one place"
+        }
+      ],
+      "answer": "D",
+      "category": "M16: Collections",
+      "explanation": "O(n): every existing item must shift one place to make room at the front. If you add to the front often, use a `Queue`, a `LinkedList`, or add to the end and reverse your thinking."
+    },
+    {
+      "id": "m17-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `Func<int, bool>` and `Predicate<int>`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Same shape, but they're different types"
+        },
+        {
+          "id": "B",
+          "text": "Predicate can return any type it likes"
+        },
+        {
+          "id": "C",
+          "text": "Func can't take an int as its input"
+        },
+        {
+          "id": "D",
+          "text": "They're aliases of exactly the same type"
+        }
+      ],
+      "answer": "A",
+      "category": "M17: Delegates, lambdas and events",
+      "explanation": "They have the same shape (take an `int`, return `bool`) but are different types, so you can't assign one to the other directly. Most modern APIs, including LINQ, use `Func`; some older `List<T>` methods (`FindAll`, `RemoveAll`) use `Predicate`."
+    },
+    {
+      "id": "m17-q2",
+      "type": "multiple-choice",
+      "prompt": "Why did the `for` loop lambdas print `333`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lambdas can't read loop variables at all"
+        },
+        {
+          "id": "B",
+          "text": "All three captured the same variable i"
+        },
+        {
+          "id": "C",
+          "text": "The loop ran three times too many"
+        },
+        {
+          "id": "D",
+          "text": "Console.Write repeats the last value"
+        }
+      ],
+      "answer": "B",
+      "category": "M17: Delegates, lambdas and events",
+      "explanation": "All three lambdas captured the same loop variable `i`, not its value at the time. They ran after the loop ended, when `i` was 3. Copying `i` into a new variable inside the loop gives each lambda its own."
+    },
+    {
+      "id": "m17-q3",
+      "type": "multiple-choice",
+      "prompt": "What problem does `event` solve compared with a public delegate field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Events run faster than delegates do"
+        },
+        {
+          "id": "B",
+          "text": "Events can return values to the owner"
+        },
+        {
+          "id": "C",
+          "text": "Outsiders can only subscribe and unsubscribe"
+        },
+        {
+          "id": "D",
+          "text": "Delegates can't have more than one handler"
+        }
+      ],
+      "answer": "C",
+      "category": "M17: Delegates, lambdas and events",
+      "explanation": "With a public delegate, any code could replace all handlers (`=`), clear them, or invoke the delegate itself. `event` limits outsiders to subscribing and unsubscribing, so only the owner raises it and subscribers can't interfere with each other."
+    },
+    {
+      "id": "m18-q1",
+      "type": "multiple-choice",
+      "prompt": "When does a LINQ query like `list.Where(x => x > 3)` actually run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it's enumerated, each time it's enumerated"
+        },
+        {
+          "id": "B",
+          "text": "Immediately, on the line where it's written"
+        },
+        {
+          "id": "C",
+          "text": "Once, when the program first starts up"
+        },
+        {
+          "id": "D",
+          "text": "Only when the source list changes later"
+        }
+      ],
+      "answer": "A",
+      "category": "M18: LINQ",
+      "explanation": "When it's enumerated: a `foreach`, or a method that needs the results (`ToList`, `Count`, `Sum`, `First`…). Creating it only builds the pipeline, and each enumeration runs it again."
+    },
+    {
+      "id": "m18-q2",
+      "type": "multiple-choice",
+      "prompt": "You're looking up a customer by a unique id. `First` or `Single`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First, because it's always faster and safer to use"
+        },
+        {
+          "id": "B",
+          "text": "Either one; they behave identically for unique ids"
+        },
+        {
+          "id": "C",
+          "text": "Single, which throws if two records share the id"
+        },
+        {
+          "id": "D",
+          "text": "Neither; Last is the one for unique lookups"
+        }
+      ],
+      "answer": "C",
+      "category": "M18: LINQ",
+      "explanation": "`Single` (or `SingleOrDefault`): it enforces that the id really is unique, throwing if two records share it, which surfaces a data bug instead of silently picking one."
+    },
+    {
+      "id": "m18-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `Max(p => p.Price)` and `MaxBy(p => p.Price)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same; MaxBy is just newer"
+        },
+        {
+          "id": "B",
+          "text": "Max gives the product; MaxBy the price"
+        },
+        {
+          "id": "C",
+          "text": "Max gives a price; MaxBy gives the product"
+        },
+        {
+          "id": "D",
+          "text": "MaxBy sorts the whole list first"
+        }
+      ],
+      "answer": "C",
+      "category": "M18: LINQ",
+      "explanation": "`Max` returns the largest price (a `decimal`). `MaxBy` returns the product with the largest price."
+    },
+    {
+      "id": "m19-q1",
+      "type": "multiple-choice",
+      "prompt": "A method returns `IEnumerable<int>` and contains `yield return`. When does its first line run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the method is called"
+        },
+        {
+          "id": "B",
+          "text": "On the first MoveNext"
+        },
+        {
+          "id": "C",
+          "text": "When the program starts"
+        },
+        {
+          "id": "D",
+          "text": "When it's garbage collected"
+        }
+      ],
+      "answer": "B",
+      "category": "M19: Iterators and IEnumerable",
+      "explanation": "On the first `MoveNext()`, that is, when someone starts enumerating (a `foreach`, `ToList()`, `First()` ...). Calling the method only creates the iterator object."
+    },
+    {
+      "id": "m19-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do .NET's own LINQ operators put the `yield` code in a separate inner method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So argument checks run right away"
+        },
+        {
+          "id": "B",
+          "text": "To make the code run faster"
+        },
+        {
+          "id": "C",
+          "text": "Because yield can't be public"
+        },
+        {
+          "id": "D",
+          "text": "So the method can recurse"
+        }
+      ],
+      "answer": "A",
+      "category": "M19: Iterators and IEnumerable",
+      "explanation": "So that argument checks run immediately when the operator is called. If the checks were in the iterator body, a bad argument would only throw on the first `MoveNext`, which could be much later and far away from the bug."
+    },
+    {
+      "id": "m19-q3",
+      "type": "multiple-choice",
+      "prompt": "A loop over `ReadNumbered(path)` breaks after the second line. Is the file closed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No: the file stays open until the program ends"
+        },
+        {
+          "id": "B",
+          "text": "Only if the file is small enough to buffer"
+        },
+        {
+          "id": "C",
+          "text": "Yes: leaving foreach disposes the enumerator"
+        },
+        {
+          "id": "D",
+          "text": "No: break skips all of the cleanup code"
+        }
+      ],
+      "answer": "C",
+      "category": "M19: Iterators and IEnumerable",
+      "explanation": "Yes. Leaving a `foreach` disposes the enumerator, which runs the iterator's `finally` blocks and `using` disposals. The file stays open only if the enumerator is never disposed (for example, calling `GetEnumerator()` by hand without `using`)."
+    },
+    {
+      "id": "m19-q4",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `var errors = ParseLog(path).Where(IsError); Console.WriteLine(errors.Count()); foreach (var e in errors) ...`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Count() can't be called on a Where query"
+        },
+        {
+          "id": "B",
+          "text": "foreach can't follow Count on one query"
+        },
+        {
+          "id": "C",
+          "text": "It's enumerated twice, reading the file twice"
+        },
+        {
+          "id": "D",
+          "text": "Nothing is wrong; the result is cached"
+        }
+      ],
+      "answer": "C",
+      "category": "M19: Iterators and IEnumerable",
+      "explanation": "The query is enumerated twice, so the whole file is read and parsed twice. Either do both jobs in one pass, or call `ToList()` once if the results are small enough to keep."
+    },
+    {
+      "id": "m20-q1",
+      "type": "multiple-choice",
+      "prompt": "In what order must `catch (IOException)` and `catch (FileNotFoundException)` appear, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "IOException first, as it's general"
+        },
+        {
+          "id": "B",
+          "text": "Either order works the same"
+        },
+        {
+          "id": "C",
+          "text": "FileNotFoundException first"
+        },
+        {
+          "id": "D",
+          "text": "They can't share one try block"
+        }
+      ],
+      "answer": "C",
+      "category": "M20: Exceptions and error handling",
+      "explanation": "`FileNotFoundException` first. Catch blocks are checked in order and `FileNotFoundException` is a kind of `IOException`, so a general `IOException` block first would always win; the compiler reports the specific one as unreachable (CS0160)."
+    },
+    {
+      "id": "m20-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `throw;` and `throw ex;` inside a `catch`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "throw; keeps the stack trace; throw ex; resets it"
+        },
+        {
+          "id": "B",
+          "text": "They're identical; throw ex; is just more explicit"
+        },
+        {
+          "id": "C",
+          "text": "throw ex; keeps the trace; throw; loses it"
+        },
+        {
+          "id": "D",
+          "text": "throw; swallows the exception; throw ex; doesn't"
+        }
+      ],
+      "answer": "A",
+      "category": "M20: Exceptions and error handling",
+      "explanation": "`throw;` rethrows the current exception with its original stack trace. `throw ex;` throws the same object but resets the stack trace to the current line, hiding where the error really started."
+    },
+    {
+      "id": "m20-q3",
+      "type": "multiple-choice",
+      "prompt": "`int.Parse` on user input in a loop that runs a million times, with a `catch (FormatException)` for bad values. What would you change, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Catch Exception instead of FormatException"
+        },
+        {
+          "id": "B",
+          "text": "Wrap the parse in a second try block"
+        },
+        {
+          "id": "C",
+          "text": "Use TryParse, since bad input is expected"
+        },
+        {
+          "id": "D",
+          "text": "Nothing; exceptions cost nothing extra"
+        }
+      ],
+      "answer": "C",
+      "category": "M20: Exceptions and error handling",
+      "explanation": "Use `int.TryParse`. Bad input is expected here, not exceptional, and throwing and catching costs far more than a failed `TryParse` (about 100 times more in this module's measurement). The code is also clearer."
+    },
+    {
+      "id": "m20-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the project let an unknown product crash the program but report an out-of-stock order as a normal failure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unknown products happen more often than stock-outs"
+        },
+        {
+          "id": "B",
+          "text": "Out of stock is normal; an unknown product is a bug"
+        },
+        {
+          "id": "C",
+          "text": "Crashing is faster than reporting a failure"
+        },
+        {
+          "id": "D",
+          "text": "Out of stock can't be expressed as an exception"
+        }
+      ],
+      "answer": "B",
+      "category": "M20: Exceptions and error handling",
+      "explanation": "Running out of stock is a normal business outcome that the processor knows how to handle: undo, report, move on. An unknown product means the input itself is wrong (a bug upstream), and continuing could hide that bug or corrupt data. Failing loudly, with a log, gets it fixed."
+    },
+    {
+      "id": "m21-q1",
+      "type": "multiple-choice",
+      "prompt": "When should you use `File.ReadLines` instead of `File.ReadAllLines`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the file is small enough to fit in memory"
+        },
+        {
+          "id": "B",
+          "text": "Always, because ReadAllLines is deprecated"
+        },
+        {
+          "id": "C",
+          "text": "When the file may be large, or you need only part"
+        },
+        {
+          "id": "D",
+          "text": "When the file has no line breaks at all"
+        }
+      ],
+      "answer": "C",
+      "category": "M21: Files, streams and JSON",
+      "explanation": "When the file may be large, or when you only need part of it. `ReadLines` streams lines lazily, so memory stays constant and you can stop early; `ReadAllLines` reads the whole file into an array first."
+    },
+    {
+      "id": "m21-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `JsonSerializer.Serialize(user)` need a `[JsonIgnore]` on `PasswordHash`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "JSON can't represent hash values as strings"
+        },
+        {
+          "id": "B",
+          "text": "It writes every public property, hash included"
+        },
+        {
+          "id": "C",
+          "text": "The hash is too long to fit in a JSON string"
+        },
+        {
+          "id": "D",
+          "text": "It makes the serializer run noticeably faster"
+        }
+      ],
+      "answer": "B",
+      "category": "M21: Files, streams and JSON",
+      "explanation": "The serializer writes every public property by default. Without `[JsonIgnore]`, the password hash would end up in API responses, logs or exported files. Better still, don't put secrets on types you serialise at all: use a separate DTO with only the fields that should leave the program."
+    },
+    {
+      "id": "m21-q3",
+      "type": "multiple-choice",
+      "prompt": "What can go wrong when an app exports user-entered text to CSV, and how do you prevent it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file becomes too large to open"
+        },
+        {
+          "id": "B",
+          "text": "Text starting with = or @ becomes a formula"
+        },
+        {
+          "id": "C",
+          "text": "Commas inside text are silently deleted"
+        },
+        {
+          "id": "D",
+          "text": "Excel refuses to open the file at all"
+        }
+      ],
+      "answer": "B",
+      "category": "M21: Files, streams and JSON",
+      "explanation": "CSV injection: a value starting with `=`, `+`, `-` or `@` is treated as a formula when the file is opened in a spreadsheet, so an attacker's text can create links or, in older setups, run commands. Quote every field and prefix such values with `'` so the spreadsheet shows them as text."
+    },
+    {
+      "id": "m21-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the crash-safe save write the temporary file in the same folder as the real one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Renames are atomic only on one file system"
+        },
+        {
+          "id": "B",
+          "text": "Temporary folders are always read-only"
+        },
+        {
+          "id": "C",
+          "text": "Writing next to it saves disk space"
+        },
+        {
+          "id": "D",
+          "text": "Other folders need administrator rights"
+        }
+      ],
+      "answer": "A",
+      "category": "M21: Files, streams and JSON",
+      "explanation": "Replacing or renaming a file is atomic only within one file system. A temporary file on a different drive or partition would have to be copied, and a crash during the copy could leave a half-written file again."
+    },
+    {
+      "id": "m22-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `DateTimeOffset` a better choice than `DateTime` for when an order was placed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps the UTC offset, so the moment is exact"
+        },
+        {
+          "id": "B",
+          "text": "It takes less memory than a DateTime value"
+        },
+        {
+          "id": "C",
+          "text": "DateTime can't store seconds or milliseconds"
+        },
+        {
+          "id": "D",
+          "text": "It stores the time zone's full name as well"
+        }
+      ],
+      "answer": "A",
+      "category": "M22: Dates, times and time zones",
+      "explanation": "A `DateTimeOffset` records the moment unambiguously, with its offset from UTC, so it compares and converts correctly anywhere. A `DateTime` only has a `Kind`, which is easily lost (in a database, in JSON, after arithmetic), and `==` ignores it, so the same value can mean different moments on different machines."
+    },
+    {
+      "id": "m22-q2",
+      "type": "multiple-choice",
+      "prompt": "A user in London books something for 01:30 on 25 October 2026. What's special about that time, and what must your code decide?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It happens twice; the code must pick an offset"
+        },
+        {
+          "id": "B",
+          "text": "It doesn't exist; the clocks skip over it"
+        },
+        {
+          "id": "C",
+          "text": "London changes its time zone on that day"
+        },
+        {
+          "id": "D",
+          "text": "Nothing special; it's an ordinary time"
+        }
+      ],
+      "answer": "A",
+      "category": "M22: Dates, times and time zones",
+      "explanation": "The clocks go back from 02:00 to 01:00 that night, so 01:30 happens twice: once at +01:00 (summer time) and once at +00:00. `TimeZoneInfo.IsAmbiguousTime` returns `true`, and the code has to pick one of the two offsets, or ask the user."
+    },
+    {
+      "id": "m22-q3",
+      "type": "multiple-choice",
+      "prompt": "Why should code that writes a date to a file pass `CultureInfo.InvariantCulture`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "InvariantCulture makes the dates shorter"
+        },
+        {
+          "id": "B",
+          "text": "Files can't store dates in local formats"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the user's culture changes the format"
+        },
+        {
+          "id": "D",
+          "text": "It converts the date to UTC for storage"
+        }
+      ],
+      "answer": "C",
+      "category": "M22: Dates, times and time zones",
+      "explanation": "Without it, the date is formatted with the current user's culture, so the same program writes `7/4/2026` on one machine and `04.07.2026` on another, and reading the file back on a third machine can fail or, worse, silently swap the day and month."
+    },
+    {
+      "id": "m22-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `TimeProvider` give you that `DateTimeOffset.UtcNow` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A clock that's more accurate than UtcNow"
+        },
+        {
+          "id": "B",
+          "text": "A clock in every time zone at once"
+        },
+        {
+          "id": "C",
+          "text": "Automatic handling of daylight saving"
+        },
+        {
+          "id": "D",
+          "text": "A clock that tests can replace and control"
+        }
+      ],
+      "answer": "D",
+      "category": "M22: Dates, times and time zones",
+      "explanation": "A clock you can replace. Code that takes a `TimeProvider` uses the real clock in production, while tests pass a fake that can be set to any moment (New Year's Eve, a DST change) and moved forward instantly, so time-dependent behaviour can be tested quickly and repeatably."
+    },
+    {
+      "id": "m23-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `await A(); await B();` and starting both and then `await Task.WhenAll(a, b)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're identical in timing and behaviour"
+        },
+        {
+          "id": "B",
+          "text": "WhenAll runs them one after the other"
+        },
+        {
+          "id": "C",
+          "text": "The first is sequential; WhenAll overlaps them"
+        },
+        {
+          "id": "D",
+          "text": "The first overlaps them; WhenAll is sequential"
+        }
+      ],
+      "answer": "C",
+      "category": "M23: Async and await",
+      "explanation": "The first runs them one after the other: B doesn't start until A has finished, so the total time is A + B. The second starts both straight away and waits for both, so they overlap and the total is roughly the longer of the two."
+    },
+    {
+      "id": "m23-q2",
+      "type": "multiple-choice",
+      "prompt": "Why should a library method never call `.Result` on a task?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ".Result returns a cached wrong value"
+        },
+        {
+          "id": "B",
+          "text": "It cancels the task when it's read"
+        },
+        {
+          "id": "C",
+          "text": "It blocks a thread and can deadlock"
+        },
+        {
+          "id": "D",
+          "text": "It's slower to type than await"
+        }
+      ],
+      "answer": "C",
+      "category": "M23: Async and await",
+      "explanation": "It blocks a thread while waiting, wasting the benefit of async, and in apps with a single UI thread (or old ASP.NET) it can deadlock: the blocked thread is the one the task needs to finish. Library code doesn't know which kind of app is calling it, so it should be async all the way and let the caller `await`."
+    },
+    {
+      "id": "m23-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is `async void` dangerous, and when is it allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs on a different thread every single time"
+        },
+        {
+          "id": "B",
+          "text": "It can't be awaited; use it only for event handlers"
+        },
+        {
+          "id": "C",
+          "text": "It isn't allowed to contain any await expressions"
+        },
+        {
+          "id": "D",
+          "text": "It's fine everywhere; it's just a style choice"
+        }
+      ],
+      "answer": "B",
+      "category": "M23: Async and await",
+      "explanation": "Nobody can await an `async void` method, so the caller can't know when it has finished, and an exception it throws can't be caught by the caller and crashes the process. It's allowed only for event handlers, whose signature requires `void`."
+    },
+    {
+      "id": "m23-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a bounded channel give you that an unbounded one doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Back-pressure: writers wait when it's full"
+        },
+        {
+          "id": "B",
+          "text": "Faster reads for every consumer"
+        },
+        {
+          "id": "C",
+          "text": "Items always delivered in order"
+        },
+        {
+          "id": "D",
+          "text": "Automatic retries for failed items"
+        }
+      ],
+      "answer": "A",
+      "category": "M23: Async and await",
+      "explanation": "Back-pressure. When the channel is full, `WriteAsync` waits until a consumer takes an item, so a fast producer can't fill memory with work the consumers haven't reached yet."
+    }
+  ]
+}

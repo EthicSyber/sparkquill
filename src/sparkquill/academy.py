@@ -33,6 +33,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import quote
 
 from .errors import LessonValidationError, SparkQuillError, wrap_error
 from .mdhtml import Heading, render_markdown
@@ -46,7 +47,7 @@ ACADEMY_INDEX_SCHEMA = "sparkquill.academy/1"
 SECTIONS = ("docs",)
 SHELF = re.compile(r"^(?:reference|[a-z0-9][a-z0-9-]{0,40}-reference)$")
 FRONT_MATTER_KEYS = {
-    "track": ("title", "summary", "project", "school", "order", "decks", "labs"),
+    "track": ("title", "summary", "project", "school", "order", "decks", "labs", "quiz"),
     "shelf": ("title", "summary", "order"),
     "lesson": ("title", "summary", "group", "status", "decks", "labs"),
     "page": ("title", "summary", "group"),
@@ -105,6 +106,7 @@ class Track:
     labs: list[str] = field(default_factory=list)
     intro: str = ""
     lessons: list[AcademyPage] = field(default_factory=list)
+    quiz: str = ""
 
     @property
     def written(self) -> int:
@@ -241,6 +243,12 @@ def _check_meta(meta: dict[str, Any], kind: str, issues: list[dict[str, str]],
                 issues.append({"path": f"{key}[{i}]", "message": f"no {key[:-1]} with id {item!r}"})
         if len(set(value)) != len(value):
             issues.append({"path": key, "message": "lists the same id twice"})
+    if "quiz" in meta:
+        quiz = meta["quiz"]
+        if not isinstance(quiz, str) or not _ITEM_ID.match(quiz):
+            issues.append({"path": "quiz", "message": "must be one deck id"})
+        elif deck_ids is not None and quiz not in deck_ids:
+            issues.append({"path": "quiz", "message": f"no deck with id {quiz!r}"})
 
 
 # ---------------------------------------------------------------- loading
@@ -370,7 +378,8 @@ def load_academy(folder: str | Path, *, deck_ids: Iterable[str] | None = None,
             report.academy.tracks.append(Track(
                 id=d.name, title=meta["title"].strip(), summary=meta["summary"].strip(), school=meta["school"].strip(),
                 project=meta.get("project", "").strip(), order=int(meta.get("order", "0")),
-                decks=list(meta.get("decks", [])), labs=list(meta.get("labs", [])), intro=intro, lessons=lessons))
+                decks=list(meta.get("decks", [])), labs=list(meta.get("labs", [])), intro=intro, lessons=lessons,
+                quiz=meta.get("quiz", "")))
     report.academy.tracks.sort(key=lambda t: (t.order, t.id))
     return report
 
@@ -486,10 +495,19 @@ def _toc(headings: list[Heading]) -> str:
             f'<summary class="toc__title">On this page</summary><ol class="toc">{lis}</ol></details></nav>')
 
 
-def _practice(decks: list[str], labs: list[str], deck_titles: dict[str, str], lab_titles: dict[str, str]) -> str:
-    if not decks and not labs:
+def _practice(decks: list[str], labs: list[str], deck_titles: dict[str, str], lab_titles: dict[str, str],
+              quiz: tuple[str, str, str] | None = None) -> str:
+    """The "Practice in SparkQuill" links. ``quiz`` is ``(deck id, category or "", label)``: the track's
+    lesson quiz, filtered to one lesson's questions when a category is given."""
+    if not decks and not labs and not quiz:
         return ""
-    links = [f'<li><a class="practice__link" href="../../play.html?deck={_e(d)}"><span class="practice__kind">Quiz</span>'
+    links = []
+    if quiz:
+        deck, category, label = quiz
+        href = f"../../play.html?deck={quote(deck)}" + (f"&category={quote(category)}" if category else "")
+        links.append(f'<li><a class="practice__link practice__link--quiz" href="{_e(href)}"><span class="practice__kind">Quiz</span>'
+                     f'{html.escape(label, quote=False)}</a></li>')
+    links += [f'<li><a class="practice__link" href="../../play.html?deck={_e(d)}"><span class="practice__kind">Quiz</span>'
              f'{html.escape(deck_titles.get(d, d), quote=False)}</a></li>' for d in decks]
     links += [f'<li><a class="practice__link" href="../../terminal.html?lab={_e(lab)}"><span class="practice__kind">Lab</span>'
               f'{html.escape(lab_titles.get(lab, lab), quote=False)}</a></li>' for lab in labs]
@@ -530,12 +548,16 @@ def _lesson_list(pages: list[AcademyPage]) -> str:
 
 
 def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str, str],
-                      lab_titles: dict[str, str]) -> tuple[dict[str, str], list[str]]:
+                      lab_titles: dict[str, str],
+                      deck_categories: dict[str, set[str]] | None = None) -> tuple[dict[str, str], list[str]]:
     """Return ``({site path: html}, problems)`` for every Academy page and index.
 
     ``template`` is ``web/academy.html`` (for the shared header, footer and CSP).
     ``problems`` lists broken links and bad Markdown, as ``academy/<file>: …``.
+    ``deck_categories`` maps deck ids to their question categories; a lesson in a track with a ``quiz``
+    deck links to that quiz filtered to the category named exactly like the lesson's title.
     """
+    categories = deck_categories or {}
     files: dict[str, str] = {}
     problems: list[str] = []
     resolve = link_resolver(academy, deck_titles, lab_titles)
@@ -544,6 +566,11 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
         doc = render_markdown(md, extended=True, skip_title=False, resolve_link=resolve)
         problems.extend(f"academy/{source}: {p}" for p in doc.problems)
         return doc
+
+    def lesson_quiz(track: Track | None, page: AcademyPage) -> tuple[str, str, str] | None:
+        if track is None or not track.quiz or page.title not in categories.get(track.quiz, set()):
+            return None
+        return track.quiz, page.title, "Quiz on this lesson"
 
     sections: list[tuple[str, list[AcademyPage], Track | Shelf | None]] = [("docs", academy.docs, None)]
     sections += [(t.id, t.lessons, t) for t in academy.tracks]
@@ -581,7 +608,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
         <div class="course__body">
 {doc.html}
         </div>
-        {_practice(page.decks, page.labs, deck_titles, lab_titles)}
+        {_practice(page.decks, page.labs, deck_titles, lab_titles, lesson_quiz(track, page))}
         <section class="course__progress" aria-label="Your progress" data-progress hidden></section>
         <section class="notes" aria-labelledby="notes-title" data-notes hidden><h2 id="notes-title" class="notes__title">Your notes</h2></section>
         {pager}
@@ -596,7 +623,8 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
             project = (f'<p class="track__project"><span class="tag">project</span> {html.escape(track.project, quote=False)}</p>'
                        if track.project else "")
             head_title, lead, eyebrow = track.title, track.summary, track.school
-            extra = f'{project}<div class="course__body track__intro">{intro.html}</div>{_practice(track.decks, track.labs, deck_titles, lab_titles)}'
+            whole = (track.quiz, "", f"{deck_titles.get(track.quiz, track.quiz)}: every lesson") if track.quiz else None
+            extra = f'{project}<div class="course__body track__intro">{intro.html}</div>{_practice(track.decks, track.labs, deck_titles, lab_titles, whole)}'
             count = f"{track.written} of {len(track.lessons)} lessons written"
         elif isinstance(owner, Shelf):
             intro = render(owner.intro, f"{owner.id}/_shelf.md")

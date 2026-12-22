@@ -5,6 +5,7 @@ project: 30 small projects → a browser front end for your Expense Tracker API
 school: "Web: JavaScript, HTML and CSS"
 order: 10
 decks: [web-dev]
+quiz: javascript-quiz
 ---
 ## How this track works
 

@@ -1,0 +1,1004 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "aspnet-quiz",
+  "title": "ASP.NET Core: lesson quiz",
+  "description": "One short quiz per written lesson of the ASP.NET Core track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp",
+    "aspnet",
+    "web"
+  ],
+  "questions": [
+    {
+      "id": "a00-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `dotnet watch` do while you work on a web app?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Runs the app and reloads it when you save"
+        },
+        {
+          "id": "B",
+          "text": "Watches the network for incoming attacks"
+        },
+        {
+          "id": "C",
+          "text": "Runs the test project once every minute"
+        },
+        {
+          "id": "D",
+          "text": "Publishes the app to a server on save"
+        }
+      ],
+      "answer": "A",
+      "category": "A0: Lab setup",
+      "explanation": "It runs the app and hot-reloads it when you save a file, so a refresh shows your change without restarting by hand."
+    },
+    {
+      "id": "a00-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `-i` add to `curl -i http://localhost:5123/`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The status line and headers, as well as the body"
+        },
+        {
+          "id": "B",
+          "text": "Interactive mode, which asks before each request"
+        },
+        {
+          "id": "C",
+          "text": "An option to ignore HTTPS certificate errors"
+        },
+        {
+          "id": "D",
+          "text": "Only the IP address that answered the request"
+        }
+      ],
+      "answer": "A",
+      "category": "A0: Lab setup",
+      "explanation": "It shows the status line and the response headers as well as the body, which you need to see status codes such as `404 Not Found`."
+    },
+    {
+      "id": "a01-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a 4xx and a 5xx status code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4xx: the server is down; 5xx: the client went offline"
+        },
+        {
+          "id": "B",
+          "text": "4xx: success with a warning; 5xx: a permanent redirect"
+        },
+        {
+          "id": "C",
+          "text": "4xx: the client sent something wrong; 5xx: the server failed"
+        },
+        {
+          "id": "D",
+          "text": "They mean the same; the server picks one at random"
+        }
+      ],
+      "answer": "C",
+      "category": "A1: How the web works, and your first ASP.NET Core app",
+      "explanation": "4xx means the client sent something wrong (bad input, not found, not allowed). 5xx means the server failed while handling a valid request."
+    },
+    {
+      "id": "a01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `POST` not idempotent, and why does that matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "POST requests can't carry a body, so they can't be retried"
+        },
+        {
+          "id": "B",
+          "text": "Browsers cache POST responses, so retries are ignored"
+        },
+        {
+          "id": "C",
+          "text": "A POST usually creates something, so a retry can create two"
+        },
+        {
+          "id": "D",
+          "text": "POST requests are always encrypted, so they can't repeat"
+        }
+      ],
+      "answer": "C",
+      "category": "A1: How the web works, and your first ASP.NET Core app",
+      "explanation": "Each `POST` usually creates something new, so sending it twice creates two things (two orders, two payments). It matters because networks and clients retry requests; idempotent methods are safe to retry, and `POST` needs extra care such as idempotency keys."
+    },
+    {
+      "id": "a01-q3",
+      "type": "multiple-choice",
+      "prompt": "In `Program.cs`, what goes before `builder.Build()` and what goes after it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Before: endpoints and middleware. After: services and config"
+        },
+        {
+          "id": "B",
+          "text": "Everything goes before Build(), and nothing goes after it"
+        },
+        {
+          "id": "C",
+          "text": "Before: services and config. After: middleware, endpoints, app.Run()"
+        },
+        {
+          "id": "D",
+          "text": "Before: app.Run(). After: services, then middleware"
+        }
+      ],
+      "answer": "C",
+      "category": "A1: How the web works, and your first ASP.NET Core app",
+      "explanation": "Before: service registration and configuration (`builder.Services...`). After: middleware and endpoints on `app`, then `app.Run()` last."
+    },
+    {
+      "id": "a02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why accept `CreateBookRequest` instead of `Book` in `POST /books`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Book can't be deserialised from JSON by minimal APIs"
+        },
+        {
+          "id": "B",
+          "text": "A request type binds faster than an entity type"
+        },
+        {
+          "id": "C",
+          "text": "POST endpoints aren't allowed to take entity types"
+        },
+        {
+          "id": "D",
+          "text": "So clients can't set the Id or server-only fields"
+        }
+      ],
+      "answer": "D",
+      "category": "A2: CRUD with minimal APIs",
+      "explanation": "So the client can only set the fields it's allowed to set. Accepting `Book` would let it choose the `Id` or set server-controlled fields (over-posting)."
+    },
+    {
+      "id": "a02-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between PUT and PATCH?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PUT replaces the whole resource; PATCH changes only what's sent"
+        },
+        {
+          "id": "B",
+          "text": "PATCH replaces the whole resource; PUT changes only fields"
+        },
+        {
+          "id": "C",
+          "text": "PUT creates a new resource; PATCH deletes an old one"
+        },
+        {
+          "id": "D",
+          "text": "They're identical; PATCH is just the newer spelling"
+        }
+      ],
+      "answer": "A",
+      "category": "A2: CRUD with minimal APIs",
+      "explanation": "PUT replaces the whole resource with what's sent; PATCH changes only the fields included in the request."
+    },
+    {
+      "id": "a02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why `ConcurrentDictionary` and `Interlocked.Increment` in a singleton store?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A normal Dictionary can't store more than a thousand books"
+        },
+        {
+          "id": "B",
+          "text": "They make reads faster when only one thread is used"
+        },
+        {
+          "id": "C",
+          "text": "Requests run at once, and ++ isn't thread-safe"
+        },
+        {
+          "id": "D",
+          "text": "Interlocked is required before the store can return JSON"
+        }
+      ],
+      "answer": "C",
+      "category": "A2: CRUD with minimal APIs",
+      "explanation": "The singleton is shared by all requests, which run concurrently on different threads. Plain collections and `++` aren't safe under concurrent writes; these types make each operation atomic."
+    },
+    {
+      "id": "a03-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a binding error and a validation error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Binding errors return 500; validation errors return 400"
+        },
+        {
+          "id": "B",
+          "text": "They're the same error, reported under two names"
+        },
+        {
+          "id": "C",
+          "text": "Binding: no C# values at all. Validation: a rule broken"
+        },
+        {
+          "id": "D",
+          "text": "Binding happens after validation, on the finished object"
+        }
+      ],
+      "answer": "C",
+      "category": "A3: Binding and validation",
+      "explanation": "A binding error means the request couldn't be turned into C# values at all (malformed JSON, `?page=abc` for an `int`). A validation error means it could, but the values break a rule (`pageSize=500`, an empty name). Both give `400`."
+    },
+    {
+      "id": "a03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't `[Range]` express \"year not in the future\", and what do you use instead?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Range doesn't work with int properties, only decimals"
+        },
+        {
+          "id": "B",
+          "text": "Attribute arguments must be constants"
+        },
+        {
+          "id": "C",
+          "text": "Range can only check the length of strings"
+        },
+        {
+          "id": "D",
+          "text": "Range can only be used on DateTime properties"
+        }
+      ],
+      "answer": "B",
+      "category": "A3: Binding and validation",
+      "explanation": "Attribute arguments must be compile-time constants, and the current year changes. Use `IValidatableObject` (or a check in the endpoint) comparing with `DateTime.UtcNow.Year`."
+    },
+    {
+      "id": "a03-q3",
+      "type": "multiple-choice",
+      "prompt": "Where should \"is the event full?\" be checked, and what status fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In a validation attribute on the request type; 500"
+        },
+        {
+          "id": "B",
+          "text": "In the client only, since the server trusts it; 200"
+        },
+        {
+          "id": "C",
+          "text": "In a middleware that runs first; 404 for every case"
+        },
+        {
+          "id": "D",
+          "text": "In the endpoint or a service; 400 or 409"
+        }
+      ],
+      "answer": "D",
+      "category": "A3: Binding and validation",
+      "explanation": "In the endpoint or a service, because it needs the current data. If the request asks for more seats than are left, return a `400` validation problem on `Tickets` (or a `409` if the event is completely full; either is defensible, as long as the API is consistent)."
+    },
+    {
+      "id": "a04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why should the endpoints take `IBookRepository` rather than `InMemoryBookRepository`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Interfaces run faster than classes in minimal APIs"
+        },
+        {
+          "id": "B",
+          "text": "So storage can be swapped by changing one registration"
+        },
+        {
+          "id": "C",
+          "text": "Concrete classes can't be injected into endpoints"
+        },
+        {
+          "id": "D",
+          "text": "To hide the repository from the OpenAPI document"
+        }
+      ],
+      "answer": "B",
+      "category": "A4: Dependency injection and configuration",
+      "explanation": "So the storage can be swapped (a database in A8, a fake in tests) by changing one registration line, without touching any endpoint."
+    },
+    {
+      "id": "a04-q2",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with a singleton that takes a `DbContext` in its constructor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Singletons aren't allowed to have constructor parameters"
+        },
+        {
+          "id": "B",
+          "text": "It captures one scoped DbContext for the whole app's life"
+        },
+        {
+          "id": "C",
+          "text": "DbContext must be static, so injecting it fails"
+        },
+        {
+          "id": "D",
+          "text": "Nothing; it's the recommended pattern for performance"
+        }
+      ],
+      "answer": "B",
+      "category": "A4: Dependency injection and configuration",
+      "explanation": "`DbContext` is scoped. The singleton would capture one context for the life of the app and share it between all requests and threads: a captive dependency. ASP.NET Core detects it in Development and refuses to start."
+    },
+    {
+      "id": "a04-q3",
+      "type": "multiple-choice",
+      "prompt": "`appsettings.json` says `MaxPageSize: 50` and the environment has `Books__MaxPageSize=20`. Which wins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20: environment variables load later and override JSON"
+        },
+        {
+          "id": "B",
+          "text": "50: the JSON file always wins over the environment"
+        },
+        {
+          "id": "C",
+          "text": "Neither: the app refuses to start with two values"
+        },
+        {
+          "id": "D",
+          "text": "20: the smaller value is always chosen for safety"
+        }
+      ],
+      "answer": "A",
+      "category": "A4: Dependency injection and configuration",
+      "explanation": "20. Environment variables are loaded after the JSON files, and later sources override earlier ones."
+    },
+    {
+      "id": "a05-q1",
+      "type": "multiple-choice",
+      "prompt": "Your API returns 401 for a valid token. What's the first thing to check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The spelling of the token's issuer in appsettings.json"
+        },
+        {
+          "id": "B",
+          "text": "Whether HTTPS redirection has been turned off"
+        },
+        {
+          "id": "C",
+          "text": "The size limit on the request body"
+        },
+        {
+          "id": "D",
+          "text": "That UseAuthentication runs before UseAuthorization"
+        }
+      ],
+      "answer": "D",
+      "category": "A5: Middleware and the request pipeline",
+      "explanation": "The middleware order: `UseAuthentication()` must come before `UseAuthorization()`, and both after routing and before the endpoints."
+    },
+    {
+      "id": "a05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't you set a response header after `await next(context)` in some requests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Headers can only ever be set by the endpoint itself"
+        },
+        {
+          "id": "B",
+          "text": "The body may have started, so headers are gone"
+        },
+        {
+          "id": "C",
+          "text": "Calling next() deletes any headers set before it"
+        },
+        {
+          "id": "D",
+          "text": "The response object is read-only inside middleware"
+        }
+      ],
+      "answer": "B",
+      "category": "A5: Middleware and the request pipeline",
+      "explanation": "If the endpoint already started writing the body, the headers have been sent. Use `Response.OnStarting` to set headers just before they go out, or set them before calling `next`."
+    },
+    {
+      "id": "a05-q3",
+      "type": "multiple-choice",
+      "prompt": "When is an endpoint filter a better choice than middleware?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it must run for every request to the app"
+        },
+        {
+          "id": "B",
+          "text": "When serving static files from wwwroot"
+        },
+        {
+          "id": "C",
+          "text": "Never; endpoint filters are deprecated"
+        },
+        {
+          "id": "D",
+          "text": "When only some endpoints need it, with their arguments"
+        }
+      ],
+      "answer": "D",
+      "category": "A5: Middleware and the request pipeline",
+      "explanation": "When the logic applies only to certain endpoints and needs their bound arguments (for example, extra validation of a request body), rather than to every request."
+    },
+    {
+      "id": "a06-q1",
+      "type": "multiple-choice",
+      "prompt": "Why must `UseExceptionHandler` come before other middleware?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It must run before the app is built, or it's ignored"
+        },
+        {
+          "id": "B",
+          "text": "Other middleware switches it off if it comes later"
+        },
+        {
+          "id": "C",
+          "text": "It only catches exceptions from middleware added after it"
+        },
+        {
+          "id": "D",
+          "text": "It needs the database to be connected first"
+        }
+      ],
+      "answer": "C",
+      "category": "A6: Error handling and ProblemDetails",
+      "explanation": "Middleware only catches exceptions thrown by the parts of the pipeline it wraps, which are the ones registered after it. Put it first and it covers everything."
+    },
+    {
+      "id": "a06-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `IExceptionHandler.TryHandleAsync` returning `false` mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exception is ignored and the request succeeds"
+        },
+        {
+          "id": "B",
+          "text": "The app shuts down to avoid a corrupt state"
+        },
+        {
+          "id": "C",
+          "text": "The client gets the full stack trace instead"
+        },
+        {
+          "id": "D",
+          "text": "\"Not mine\": the next handler tries, else a generic 500"
+        }
+      ],
+      "answer": "D",
+      "category": "A6: Error handling and ProblemDetails",
+      "explanation": "\"Not mine\": the next registered handler gets a try, and if none handles it, the default handling produces a generic 500 ProblemDetails."
+    },
+    {
+      "id": "a06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why shouldn't an API return `exception.Message` for unexpected errors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's too long to fit in a ProblemDetails JSON field"
+        },
+        {
+          "id": "B",
+          "text": "Exception messages are always in English only"
+        },
+        {
+          "id": "C",
+          "text": "Clients can't parse messages that contain quotes"
+        },
+        {
+          "id": "D",
+          "text": "It can leak SQL, file paths or secrets"
+        }
+      ],
+      "answer": "D",
+      "category": "A6: Error handling and ProblemDetails",
+      "explanation": "Unexpected exceptions can carry internal details (SQL, file paths, secrets, other users' data). Return a generic message with a trace id, and log the full exception on the server where only you can read it."
+    },
+    {
+      "id": "a07-q1",
+      "type": "multiple-choice",
+      "prompt": "Why use a message template instead of string interpolation in log calls?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "String interpolation isn't allowed inside logging calls"
+        },
+        {
+          "id": "B",
+          "text": "Message templates encrypt the values in the log"
+        },
+        {
+          "id": "C",
+          "text": "Values stay separate fields, formatted only if needed"
+        },
+        {
+          "id": "D",
+          "text": "Interpolated messages go to a different log file"
+        }
+      ],
+      "answer": "C",
+      "category": "A7: Logging, health checks and observability",
+      "explanation": "The template keeps each value as a separate, searchable field, and the message is only formatted if that level is enabled. Interpolation always builds the string and flattens the fields into text."
+    },
+    {
+      "id": "a07-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between liveness and readiness?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Liveness checks the database; readiness checks the CPU"
+        },
+        {
+          "id": "B",
+          "text": "Liveness: restart it? Readiness: can it serve now, with dependencies"
+        },
+        {
+          "id": "C",
+          "text": "They're the same check, exposed on two URLs"
+        },
+        {
+          "id": "D",
+          "text": "Readiness restarts the app; liveness removes it from rotation"
+        }
+      ],
+      "answer": "B",
+      "category": "A7: Logging, health checks and observability",
+      "explanation": "Liveness asks \"is the process alive, or should it be restarted?\" and should check almost nothing. Readiness asks \"can it serve requests right now?\" and checks dependencies; failing it takes the instance out of rotation without restarting it."
+    },
+    {
+      "id": "a07-q3",
+      "type": "multiple-choice",
+      "prompt": "Which metric instrument fits \"request duration\", and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A Histogram"
+        },
+        {
+          "id": "B",
+          "text": "A Counter"
+        },
+        {
+          "id": "C",
+          "text": "A Gauge"
+        },
+        {
+          "id": "D",
+          "text": "A Meter"
+        }
+      ],
+      "answer": "A",
+      "category": "A7: Logging, health checks and observability",
+      "explanation": "A `Histogram`, because you care about the distribution (median, 95th and 99th percentile), not just a total. ASP.NET Core already records `http.server.request.duration` as one."
+    },
+    {
+      "id": "a08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a `DbContext` registered as scoped?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Scoped services are faster than singletons"
+        },
+        {
+          "id": "B",
+          "text": "Singletons aren't allowed to use a database"
+        },
+        {
+          "id": "C",
+          "text": "It's a per-operation unit of work, not thread-safe"
+        },
+        {
+          "id": "D",
+          "text": "EF Core requires every service to be scoped"
+        }
+      ],
+      "answer": "C",
+      "category": "A8: EF Core basics",
+      "explanation": "It's a unit of work: it tracks the entities one operation loaded and saves them together. One per request keeps tracking small and avoids sharing a non-thread-safe object between concurrent requests."
+    },
+    {
+      "id": "a08-q2",
+      "type": "multiple-choice",
+      "prompt": "When should you use `AsNoTracking()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For every query, always, to save memory"
+        },
+        {
+          "id": "B",
+          "text": "For read-only queries, to skip change tracking"
+        },
+        {
+          "id": "C",
+          "text": "Only for queries that will call SaveChanges"
+        },
+        {
+          "id": "D",
+          "text": "For queries that delete data in bulk"
+        }
+      ],
+      "answer": "B",
+      "category": "A8: EF Core basics",
+      "explanation": "For read-only queries, such as GET endpoints returning data. It skips the change-tracking bookkeeping, which saves memory and time. Don't use it when you'll modify the entities and call `SaveChanges`."
+    },
+    {
+      "id": "a08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why commit the `Migrations` folder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They contain the database's data, so they act as a backup"
+        },
+        {
+          "id": "B",
+          "text": "GitHub requires them in any project that uses EF Core"
+        },
+        {
+          "id": "C",
+          "text": "They're the schema's history everyone needs, plus the snapshot"
+        },
+        {
+          "id": "D",
+          "text": "Committing them makes every query run faster"
+        }
+      ],
+      "answer": "C",
+      "category": "A8: EF Core basics",
+      "explanation": "Migrations are the versioned history of your database schema. Everyone, every environment and the deployment pipeline needs the same migrations to build the same schema, and the snapshot is what the next `migrations add` compares against."
+    },
+    {
+      "id": "a09-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the N+1 problem, and how do you spot it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A query with N+1 columns: it shows as a very wide table"
+        },
+        {
+          "id": "B",
+          "text": "Running out of connections: it shows as timeouts in the log"
+        },
+        {
+          "id": "C",
+          "text": "A missing index: it shows as one slow full table scan"
+        },
+        {
+          "id": "D",
+          "text": "One query for a list, then one per item: many similar SELECTs"
+        }
+      ],
+      "answer": "D",
+      "category": "A9: Relationships, queries and performance",
+      "explanation": "Loading a list with one query, then running one more query for each item in it (often hidden in a loop or a lazy-loaded navigation property). It shows up in the logs as many near-identical `SELECT`s for one request. Fix it with a projection or `Include` that gets everything in one query."
+    },
+    {
+      "id": "a09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `Skip(20000).Take(20)` get slow, and what's the alternative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take(20) is the slow part; use Take(100) instead"
+        },
+        {
+          "id": "B",
+          "text": "Skip loads all the rows into memory in C# first"
+        },
+        {
+          "id": "C",
+          "text": "The database must walk past every skipped row"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't get slow; databases cache every page"
+        }
+      ],
+      "answer": "C",
+      "category": "A9: Relationships, queries and performance",
+      "explanation": "The database has to walk past the 20,000 skipped rows before returning 20, so each later page costs more. Keyset pagination (`Where(x => x.Id > lastSeenId).OrderBy(x => x.Id).Take(20)`) jumps straight to the right place using an index, so every page costs the same."
+    },
+    {
+      "id": "a09-q3",
+      "type": "multiple-choice",
+      "prompt": "When would you use `Include`, and when `Select`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Include for read-only views; Select for saving changes"
+        },
+        {
+          "id": "B",
+          "text": "They are two spellings of exactly the same thing"
+        },
+        {
+          "id": "C",
+          "text": "Include for tracked entities you'll save; Select for reading"
+        },
+        {
+          "id": "D",
+          "text": "Select only works when the query uses one table"
+        }
+      ],
+      "answer": "C",
+      "category": "A9: Relationships, queries and performance",
+      "explanation": "`Include` when you need whole, tracked entities because you're going to change and save them. `Select` (projection) for reading: one query, only the columns the response needs, no tracking, and no risk of exposing fields you didn't mean to."
+    },
+    {
+      "id": "a09-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a concurrency token do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It locks the row for the whole length of the request"
+        },
+        {
+          "id": "B",
+          "text": "It makes a conflicting update throw, not overwrite"
+        },
+        {
+          "id": "C",
+          "text": "It encrypts the row so others can't read it meanwhile"
+        },
+        {
+          "id": "D",
+          "text": "It counts how many users have edited the row so far"
+        }
+      ],
+      "answer": "B",
+      "category": "A9: Relationships, queries and performance",
+      "explanation": "EF adds the token's original value to the `WHERE` clause of every `UPDATE` and `DELETE`. If another request changed the row (and the token) in the meantime, no row matches, and `SaveChanges` throws `DbUpdateConcurrencyException` instead of silently overwriting the other change."
+    },
+    {
+      "id": "a10-q1",
+      "type": "multiple-choice",
+      "prompt": "Why report p95 latency, not just the average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An average hides the slow tail"
+        },
+        {
+          "id": "B",
+          "text": "p95 is always lower than the average latency"
+        },
+        {
+          "id": "C",
+          "text": "Averages can't be computed for latency values"
+        },
+        {
+          "id": "D",
+          "text": "p95 counts only the requests that failed"
+        }
+      ],
+      "answer": "A",
+      "category": "A10: Caching and performance",
+      "explanation": "An average hides the slow tail: 19 requests at 5 ms and one at 1 second average 55 ms, which describes nobody. p95 says \"1 in 20 requests is at least this slow\", which is what your unluckiest users actually experience, and it's where problems like cache misses, GC pauses and thread-pool starvation show up."
+    },
+    {
+      "id": "a10-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a cache stampede, and how does `HybridCache` prevent it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cache grows too large; HybridCache deletes it daily"
+        },
+        {
+          "id": "B",
+          "text": "Entries never expire; HybridCache adds an expiry time"
+        },
+        {
+          "id": "C",
+          "text": "Many misses run the query at once; HybridCache lets one run it"
+        },
+        {
+          "id": "D",
+          "text": "Two caches disagree; HybridCache merges their entries"
+        }
+      ],
+      "answer": "C",
+      "category": "A10: Caching and performance",
+      "explanation": "When a popular entry expires or is removed, many requests miss at the same moment and all run the expensive query together, which can overload the database exactly when it's busiest. `HybridCache` lets only one caller per key run the factory; the others wait for that result."
+    },
+    {
+      "id": "a10-q3",
+      "type": "multiple-choice",
+      "prompt": "When is output caching the wrong tool?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the response depends on who's asking"
+        },
+        {
+          "id": "B",
+          "text": "For public pages that look the same for everyone"
+        },
+        {
+          "id": "C",
+          "text": "For static images served from the wwwroot folder"
+        },
+        {
+          "id": "D",
+          "text": "For any JSON response that's larger than 1 KB"
+        }
+      ],
+      "answer": "A",
+      "category": "A10: Caching and performance",
+      "explanation": "When the response depends on who is asking (user-specific data, anything behind authentication), when it sets cookies, or when it must always be up to date and you can't invalidate it reliably. Cache the shared data with `HybridCache` instead and build the response per request."
+    },
+    {
+      "id": "a10-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is response compression off for HTTPS by default?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HTTPS can't carry compressed data in its records"
+        },
+        {
+          "id": "B",
+          "text": "Compression breaks the server's TLS certificate"
+        },
+        {
+          "id": "C",
+          "text": "Compressed sizes can leak secrets (BREACH)"
+        },
+        {
+          "id": "D",
+          "text": "It makes HTTPS much slower than plain HTTP"
+        }
+      ],
+      "answer": "C",
+      "category": "A10: Caching and performance",
+      "explanation": "Compressing secrets together with attacker-influenced text can leak the secrets through the size of the compressed response (the BREACH and CRIME attacks). It's safe for responses with no secrets, and often better done by a reverse proxy or CDN."
+    },
+    {
+      "id": "a11-q1",
+      "type": "multiple-choice",
+      "prompt": "Why should a login failure say \"invalid email or password\" rather than \"no such user\" or \"wrong password\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A short message is faster to send to the client"
+        },
+        {
+          "id": "B",
+          "text": "Different messages reveal which emails have accounts"
+        },
+        {
+          "id": "C",
+          "text": "Browsers hide error messages that are too long"
+        },
+        {
+          "id": "D",
+          "text": "It's required by the HTTP specification"
+        }
+      ],
+      "answer": "B",
+      "category": "A11: Authentication",
+      "explanation": "Different messages let an attacker discover which emails have accounts (account enumeration), and then focus password guessing or phishing on them. One message for every failure, with the real reason in the server's log, gives the attacker nothing."
+    },
+    {
+      "id": "a11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is SHA-256 the wrong way to store passwords but fine for refresh tokens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SHA-256 is broken for every use, tokens included"
+        },
+        {
+          "id": "B",
+          "text": "Refresh tokens are never stored on the server at all"
+        },
+        {
+          "id": "C",
+          "text": "Passwords are longer than tokens, so need a longer hash"
+        },
+        {
+          "id": "D",
+          "text": "Fast hashes crack guessable passwords, not random tokens"
+        }
+      ],
+      "answer": "D",
+      "category": "A11: Authentication",
+      "explanation": "Passwords are short and guessable, and SHA-256 is fast, so a stolen database could be cracked by trying billions of guesses a second; passwords need a slow, salted hash like PBKDF2. A refresh token is 256 random bits: there's nothing to guess, so a fast hash is enough to keep the stored value useless to a thief."
+    },
+    {
+      "id": "a11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why keep access tokens short-lived?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Long-lived tokens don't fit in an HTTP header"
+        },
+        {
+          "id": "B",
+          "text": "A JWT can't be revoked once issued"
+        },
+        {
+          "id": "C",
+          "text": "Browsers delete tokens older than an hour"
+        },
+        {
+          "id": "D",
+          "text": "Short-lived tokens are faster to sign"
+        }
+      ],
+      "answer": "B",
+      "category": "A11: Authentication",
+      "explanation": "A JWT is checked by signature and expiry alone, so it can't be revoked. If one leaks, it works until it expires. A short lifetime limits the damage, while the revocable refresh token keeps the user logged in."
+    },
+    {
+      "id": "a11-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `ValidAlgorithms = [SecurityAlgorithms.HmacSha256]` protect against?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Brute-force guessing of user passwords"
+        },
+        {
+          "id": "B",
+          "text": "Cross-site request forgery on forms"
+        },
+        {
+          "id": "C",
+          "text": "Algorithm confusion, such as alg none"
+        },
+        {
+          "id": "D",
+          "text": "Replaying tokens that have expired"
+        }
+      ],
+      "answer": "C",
+      "category": "A11: Authentication",
+      "explanation": "Algorithm confusion attacks, where a forged token's header names a different algorithm, such as `none` (no signature at all) or a public-key algorithm the attacker can abuse, hoping the server accepts whatever the token says. Pinning the expected algorithm means anything else is rejected."
+    }
+  ]
+}

@@ -5,6 +5,7 @@ project: Security log analyzer (SIEM-lite) → Alerts API
 school: C# and .NET
 order: 3
 decks: [csharp, sysrecon-linux, sysrecon-windows]
+quiz: sentinel-quiz
 labs: [linux-incident-triage, windows-powershell-triage, python-security-toolkit]
 ---
 ## The business case

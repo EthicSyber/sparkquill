@@ -1,0 +1,977 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sql-foundations-quiz",
+  "title": "SQL from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the SQL from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "sql",
+    "databases"
+  ],
+  "questions": [
+    {
+      "id": "s00-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does a SQLite database live, and where does a PostgreSQL one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both live inside a server process that clients such as psql connect to over the network"
+        },
+        {
+          "id": "B",
+          "text": "Both are single files in your home folder, opened by whichever program asks first"
+        },
+        {
+          "id": "C",
+          "text": "SQLite lives inside the sqlite3 shell's memory; PostgreSQL lives in one shop.db file"
+        },
+        {
+          "id": "D",
+          "text": "SQLite: in one file the program opens directly. PostgreSQL: inside a server that clients connect to"
+        }
+      ],
+      "answer": "D",
+      "category": "S0: Set up your workshop",
+      "explanation": "A SQLite database is a single file (`shop.db`) that your program or the `sqlite3` shell opens directly. A PostgreSQL database lives inside a server process; clients such as `psql` connect to it over a socket or the network."
+    },
+    {
+      "id": "s00-q2",
+      "type": "multiple-choice",
+      "prompt": "Why put `PRAGMA foreign_keys = ON;` in `~/.sqliterc`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQLite only enforces foreign keys on connections that turn them on"
+        },
+        {
+          "id": "B",
+          "text": "It builds an index for every foreign key, so joins in the shell run faster"
+        },
+        {
+          "id": "C",
+          "text": "SQLite refuses to create tables with REFERENCES until it is switched on in the rc file"
+        },
+        {
+          "id": "D",
+          "text": "It turns on PostgreSQL compatibility mode so the same SQL runs on both"
+        }
+      ],
+      "answer": "A",
+      "category": "S0: Set up your workshop",
+      "explanation": "SQLite doesn't enforce foreign keys unless each connection turns them on. The rc file does it for every interactive session, so your experiments behave like a correctly configured program."
+    },
+    {
+      "id": "s00-q3",
+      "type": "multiple-choice",
+      "prompt": "The prompt shows `...>` and nothing happens. What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The database file is locked by another program that is still writing to it"
+        },
+        {
+          "id": "B",
+          "text": "The query is still running on a large table and will print when it's done"
+        },
+        {
+          "id": "C",
+          "text": "The statement isn't finished: often a missing ; or an unclosed quote"
+        },
+        {
+          "id": "D",
+          "text": "The shell has lost its connection to the server and must be restarted"
+        }
+      ],
+      "answer": "C",
+      "category": "S0: Set up your workshop",
+      "explanation": "The statement isn't finished: usually a missing `;`, or an unclosed quote or parenthesis. Type the rest (often just `;`) and press Enter."
+    },
+    {
+      "id": "s01-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `books` have an `author_id` instead of an `author_name` column?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because text columns can't be indexed, so lookups by author name would be slow"
+        },
+        {
+          "id": "B",
+          "text": "So each author is stored once, and every book points at a real author"
+        },
+        {
+          "id": "C",
+          "text": "Because SQLite limits each table to a small number of text columns"
+        },
+        {
+          "id": "D",
+          "text": "So that each book can spell its author's name differently if it needs to"
+        }
+      ],
+      "answer": "B",
+      "category": "S1: A library catalogue",
+      "explanation": "So each author's details are stored once. With a name on every book, a spelling fix would mean changing many rows, and a typo would quietly create a \"different\" author. The foreign key also guarantees every book points at a real author."
+    },
+    {
+      "id": "s01-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `WHERE born = NULL` return, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every row whose born value is missing, because NULL equals NULL"
+        },
+        {
+          "id": "B",
+          "text": "Every row in the table, because NULL matches any value"
+        },
+        {
+          "id": "C",
+          "text": "No rows: comparing with NULL is unknown, never true"
+        },
+        {
+          "id": "D",
+          "text": "An error, because the = operator can't be used with NULL at all"
+        }
+      ],
+      "answer": "C",
+      "category": "S1: A library catalogue",
+      "explanation": "No rows. Comparing anything with NULL gives \"unknown\", not true, so no row passes. Use `born IS NULL`."
+    },
+    {
+      "id": "s01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why run a `SELECT` with the same `WHERE` before an `UPDATE` or `DELETE`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because UPDATE and DELETE refuse to run unless a SELECT ran first"
+        },
+        {
+          "id": "B",
+          "text": "To see exactly which rows the change will touch"
+        },
+        {
+          "id": "C",
+          "text": "To load the rows into the cache so the following change runs faster"
+        },
+        {
+          "id": "D",
+          "text": "To lock those rows so nobody else can read them during the change"
+        }
+      ],
+      "answer": "B",
+      "category": "S1: A library catalogue",
+      "explanation": "To see exactly which rows will change. A wrong or missing `WHERE` changes far more rows than intended, and without a transaction or a backup there's no undo."
+    },
+    {
+      "id": "s02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the \"loans per member\" report need `LEFT JOIN` and `COUNT(l.id)` rather than `JOIN` and `COUNT(*)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "JOIN is much slower than LEFT JOIN on large tables, and COUNT(*) reads every column"
+        },
+        {
+          "id": "B",
+          "text": "COUNT(*) can't be combined with GROUP BY, so it needs a column name"
+        },
+        {
+          "id": "C",
+          "text": "LEFT JOIN removes the duplicate loans that a plain JOIN would keep twice"
+        },
+        {
+          "id": "D",
+          "text": "JOIN drops members with no loans, and COUNT(*) counts a NULL row as 1"
+        }
+      ],
+      "answer": "D",
+      "category": "S2: Members and loans",
+      "explanation": "`JOIN` drops members with no loans, so Mina disappears. With `LEFT JOIN` she's kept with NULLs on the loan side; `COUNT(l.id)` counts only non-NULL values, giving 0, while `COUNT(*)` would count her one row as 1."
+    },
+    {
+      "id": "s02-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `WHERE` and `HAVING`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They do the same thing; HAVING is an older spelling kept for compatibility"
+        },
+        {
+          "id": "B",
+          "text": "WHERE filters rows before grouping; HAVING filters the groups after"
+        },
+        {
+          "id": "C",
+          "text": "HAVING filters rows before grouping; WHERE filters the groups after"
+        },
+        {
+          "id": "D",
+          "text": "WHERE works on joins between tables, HAVING only on a single table"
+        }
+      ],
+      "answer": "B",
+      "category": "S2: Members and loans",
+      "explanation": "`WHERE` filters rows before grouping; `HAVING` filters the groups afterwards, so it can use aggregates like `COUNT(*)`."
+    },
+    {
+      "id": "s02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is \"check availability, then insert\" as two separate statements risky?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two separate statements always take twice as long as one combined statement"
+        },
+        {
+          "id": "B",
+          "text": "The INSERT can't see the rows that the earlier SELECT read in the same connection"
+        },
+        {
+          "id": "C",
+          "text": "SQLite doesn't allow an INSERT straight after a SELECT on one connection"
+        },
+        {
+          "id": "D",
+          "text": "Another checkout can run in between, so both lend the same copy"
+        }
+      ],
+      "answer": "D",
+      "category": "S2: Members and loans",
+      "explanation": "Another checkout can happen between them, so both see a free copy and both insert a loan. Putting the check in the `INSERT ... SELECT ... WHERE` makes it one atomic statement."
+    },
+    {
+      "id": "s03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't you write `WHERE ROW_NUMBER() OVER (...) = 1`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ROW_NUMBER() is only allowed inside an ORDER BY clause, not in conditions"
+        },
+        {
+          "id": "B",
+          "text": "WHERE can't compare a number with the result of any function call"
+        },
+        {
+          "id": "C",
+          "text": "Window functions run after WHERE, so the value doesn't exist yet"
+        },
+        {
+          "id": "D",
+          "text": "It does work, but only in PostgreSQL; SQLite reports a syntax error"
+        }
+      ],
+      "answer": "C",
+      "category": "S3: The monthly sales report",
+      "explanation": "Window functions are computed after `WHERE` (and after `GROUP BY` and `HAVING`), so the value doesn't exist yet when `WHERE` runs. Compute it in a CTE or subquery, then filter outside."
+    },
+    {
+      "id": "s03-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `SUM(revenue) OVER (ORDER BY month)` add up for the March row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only March, because each row of the window sums just itself"
+        },
+        {
+          "id": "B",
+          "text": "Every month in the table, whatever the current row happens to be"
+        },
+        {
+          "id": "C",
+          "text": "February and March: the current row and the one just before it"
+        },
+        {
+          "id": "D",
+          "text": "January, February and March: a running total up to March"
+        }
+      ],
+      "answer": "D",
+      "category": "S3: The monthly sales report",
+      "explanation": "January, February and March: with an `ORDER BY` in the window, each row's frame runs from the first row up to the current one."
+    },
+    {
+      "id": "s03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why `100.0  a / b` instead of `a / b  100`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQL always evaluates multiplication before division, whatever the order"
+        },
+        {
+          "id": "B",
+          "text": "Integer a / b rounds any share under 100% down to 0"
+        },
+        {
+          "id": "C",
+          "text": "Starting with 100.0 lets the database use an index on the column"
+        },
+        {
+          "id": "D",
+          "text": "Writing a / b * 100 is a syntax error in SQLite but not in PostgreSQL"
+        }
+      ],
+      "answer": "B",
+      "category": "S3: The monthly sales report",
+      "explanation": "If `a` and `b` are integers, `a / b` is integer division and rounds down to 0 for any share under 100%. Starting with `100.0` makes the whole calculation decimal."
+    },
+    {
+      "id": "s04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the 10-minute window rule catch the password spray, and which rule does?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The spray came from many addresses; a count per username over the whole log catches it"
+        },
+        {
+          "id": "B",
+          "text": "The window rule only reads successful logins; a plain count of failures catches it"
+        },
+        {
+          "id": "C",
+          "text": "The spray is too slow for any window; COUNT(DISTINCT username) per address catches it"
+        },
+        {
+          "id": "D",
+          "text": "The spray only ran at night; a rule that looks at the hour of day catches it"
+        }
+      ],
+      "answer": "C",
+      "category": "S4: Hunting in an SSH log",
+      "explanation": "The spray makes one attempt every 20 to 45 minutes, so no window ever holds 20 failures. The per-address total with `COUNT(DISTINCT username)` catches it: 86 failures over 16 usernames."
+    },
+    {
+      "id": "s04-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `LAG(ts) OVER (PARTITION BY src_ip ORDER BY ts)` return for an address's first event?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, because the first gap is measured from midnight"
+        },
+        {
+          "id": "B",
+          "text": "NULL, because there's no earlier row for that address"
+        },
+        {
+          "id": "C",
+          "text": "The address's own last timestamp, wrapping round the partition"
+        },
+        {
+          "id": "D",
+          "text": "The previous row of the whole table, even if it's another address"
+        }
+      ],
+      "answer": "B",
+      "category": "S4: Hunting in an SSH log",
+      "explanation": "NULL: there's no earlier row in that address's partition. `COUNT(gap)` ignores it, and `MIN` and `AVG` skip NULLs too."
+    },
+    {
+      "id": "s04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a success after failures more important than the failures themselves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A success means the attacker probably got in, not just tried"
+        },
+        {
+          "id": "B",
+          "text": "Successes are rarer than failures, so they are easier to count and sort"
+        },
+        {
+          "id": "C",
+          "text": "Failed logins are usually written to the log twice, so they overcount"
+        },
+        {
+          "id": "D",
+          "text": "Successful logins can't be faked, but failed ones easily can be"
+        }
+      ],
+      "answer": "A",
+      "category": "S4: Hunting in an SSH log",
+      "explanation": "Failures mean someone tried; a success means they got in. Internet-facing SSH sees constant failed guesses, but a success from an address that was guessing is a likely compromised account, and needs action now."
+    },
+    {
+      "id": "s05-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the runner insert the `schema_migrations` row inside the migration's transaction instead of after it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the change and its record commit or roll back together"
+        },
+        {
+          "id": "B",
+          "text": "Because SQLite won't insert rows outside of an explicit transaction"
+        },
+        {
+          "id": "C",
+          "text": "So the runner can skip computing the file's checksum on later runs"
+        },
+        {
+          "id": "D",
+          "text": "Because inserting after the migration would make the migration slower"
+        }
+      ],
+      "answer": "A",
+      "category": "S5: Migrations and a data layer",
+      "explanation": "So the change and its record commit or roll back together. If the row were written afterwards and the program crashed in between, the database would have the change but no record, and the next run would try to apply it again."
+    },
+    {
+      "id": "s05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must foreign keys be off during a table rebuild, and how do you know nothing broke?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Foreign keys make rebuilds slow; a SELECT count(*) on each table proves nothing broke"
+        },
+        {
+          "id": "B",
+          "text": "The rebuild deletes all foreign keys, which then have to be recreated by hand"
+        },
+        {
+          "id": "C",
+          "text": "SQLite refuses to rename tables with foreign keys on; VACUUM proves nothing broke"
+        },
+        {
+          "id": "D",
+          "text": "Rows pointing at the dropped table would be affected; foreign_key_check proves nothing broke"
+        }
+      ],
+      "answer": "D",
+      "category": "S5: Migrations and a data layer",
+      "explanation": "With enforcement on, dropping the old table would affect the rows that reference it (fail, or cascade-delete them). Turned off, the references briefly point at a missing table and become valid again after the rename. `PRAGMA foreign_key_check` before committing returns a row for every broken reference, so an empty result proves the rebuild kept them all."
+    },
+    {
+      "id": "s05-q3",
+      "type": "multiple-choice",
+      "prompt": "What could go wrong if `lend` started with a plain `BEGIN` instead of `BEGIN IMMEDIATE`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two desks could both see one free copy and both lend it"
+        },
+        {
+          "id": "B",
+          "text": "Nothing; plain BEGIN and BEGIN IMMEDIATE behave identically in SQLite"
+        },
+        {
+          "id": "C",
+          "text": "The loan would never be committed, because BEGIN starts a read-only transaction"
+        },
+        {
+          "id": "D",
+          "text": "The database file could be corrupted if both desks write at the same moment"
+        }
+      ],
+      "answer": "A",
+      "category": "S5: Migrations and a data layer",
+      "explanation": "Two desks could both read \"one copy free\" before either writes, then both insert a loan, lending one copy twice (or one of them fails with \"database is locked\" when it tries to write). `BEGIN IMMEDIATE` takes the write lock first, so the second desk waits and then sees the first desk's loan."
+    },
+    {
+      "id": "s05-q4",
+      "type": "multiple-choice",
+      "prompt": "You find a mistake in `0004_renewals.sql`, which has already run on the library's server. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Edit 0004 in place and run the migration runner again on the server"
+        },
+        {
+          "id": "B",
+          "text": "Leave 0004 alone and write the next migration to correct it"
+        },
+        {
+          "id": "C",
+          "text": "Delete 0004's row from schema_migrations so the runner applies it again"
+        },
+        {
+          "id": "D",
+          "text": "Edit 0004 and update its stored checksum by hand to match the new file"
+        }
+      ],
+      "answer": "B",
+      "category": "S5: Migrations and a data layer",
+      "explanation": "Leave `0004` alone and write `0007` (or the next free number) that corrects it. The server already has `0004`'s change; editing the file wouldn't change the server, would make the checksum fail, and would make a fresh database different from the real one."
+    },
+    {
+      "id": "s06-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `library_owner` have `NOLOGIN`, and how do the migrations still create tables as it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "NOLOGIN makes the role read-only, so migrations create the tables as postgres instead"
+        },
+        {
+          "id": "B",
+          "text": "So nothing can log in with owner powers; migrations use SET ROLE library_owner"
+        },
+        {
+          "id": "C",
+          "text": "NOLOGIN hides the role from psql; migrations still log in with its password"
+        },
+        {
+          "id": "D",
+          "text": "Owner roles can't have passwords, so migrations connect as the app role"
+        }
+      ],
+      "answer": "B",
+      "category": "S6: PostgreSQL for an app",
+      "explanation": "Because only the owner can alter or drop the tables, and nothing should be able to connect with that power by accident. Migrations run as an administrator who is a member of `library_owner` (`GRANT library_owner TO CURRENT_USER`) and switch to it with `SET ROLE library_owner`, so the tables they create belong to the owner."
+    },
+    {
+      "id": "s06-q2",
+      "type": "multiple-choice",
+      "prompt": "The portal runs `SELECT count(*) FROM loans` without setting `app.member_id`. Why does it get 0 rather than an error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL only counts rows that this session inserted itself"
+        },
+        {
+          "id": "B",
+          "text": "The missing setting is NULL, and member_id = NULL is never true"
+        },
+        {
+          "id": "C",
+          "text": "The loans table stays empty until the first member logs in"
+        },
+        {
+          "id": "D",
+          "text": "count(*) skips row-level security and returns a cached result"
+        }
+      ],
+      "answer": "B",
+      "category": "S6: PostgreSQL for an app",
+      "explanation": "`current_setting('app.member_id', true)` returns NULL when the setting is missing, and `member_id = NULL` is never true, so the policy allows no rows. Failing closed (seeing nothing) is the safe default."
+    },
+    {
+      "id": "s06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must a pooled website use `set_config(..., true)` or `SET LOCAL` for the member id?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Session-level settings are slower than transaction-local ones on every query"
+        },
+        {
+          "id": "B",
+          "text": "set_config without true is refused when row-level security is enabled"
+        },
+        {
+          "id": "C",
+          "text": "The pooled connection would carry the last member's id to the next request"
+        },
+        {
+          "id": "D",
+          "text": "The pool already resets every setting except the transaction-local ones"
+        }
+      ],
+      "answer": "C",
+      "category": "S6: PostgreSQL for an app",
+      "explanation": "The connection is handed to the next request after this one. A session-level setting would still be there, so the next visitor would see the previous member's rows. A transaction-local setting ends at `COMMIT` or `ROLLBACK`."
+    },
+    {
+      "id": "s06-q4",
+      "type": "multiple-choice",
+      "prompt": "`library_report` has `default_transaction_read_only = on`. What actually stops it from updating `books`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The read-only setting can never be changed by the role itself"
+        },
+        {
+          "id": "B",
+          "text": "Row-level security blocks every update made by reporting roles"
+        },
+        {
+          "id": "C",
+          "text": "It has no UPDATE privilege; the read-only default can be switched off"
+        },
+        {
+          "id": "D",
+          "text": "The books table itself is marked read-only for everyone"
+        }
+      ],
+      "answer": "C",
+      "category": "S6: PostgreSQL for an app",
+      "explanation": "It has no `UPDATE` privilege on `books`. The read-only default can be switched off with `SET`, after which the update fails with \"permission denied\". The setting is a helpful default; the grants are the security boundary."
+    },
+    {
+      "id": "s07-q1",
+      "type": "multiple-choice",
+      "prompt": "A table has an index on `(customer_id, ordered_at)`. Which of these can use it: `WHERE customer_id = 5`, `WHERE ordered_at > '2025-01-01'`, `WHERE customer_id = 5 AND ordered_at > '2025-01-01'`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first and the third"
+        },
+        {
+          "id": "B",
+          "text": "Only the third, which uses both columns"
+        },
+        {
+          "id": "C",
+          "text": "All three, since both columns are in the index"
+        },
+        {
+          "id": "D",
+          "text": "The first and the second, but not both together"
+        }
+      ],
+      "answer": "A",
+      "category": "S7: A million rows",
+      "explanation": "The first and the third. The index is sorted by `customer_id` first, so it can find one customer, or one customer's range of times. It can't find a range of times across all customers, because those are scattered through the index; that needs an index that starts with `ordered_at`."
+    },
+    {
+      "id": "s07-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `WHERE date(ordered_at) = '2025-06-01'` slow even with an index on `ordered_at`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Columns holding dates can never use a B-tree index at all"
+        },
+        {
+          "id": "B",
+          "text": "The index on ordered_at is only used for ORDER BY, never in WHERE"
+        },
+        {
+          "id": "C",
+          "text": "date() is computed for every row, so the sorted index can't help"
+        },
+        {
+          "id": "D",
+          "text": "Calling date() makes the query lock the whole table while it runs"
+        }
+      ],
+      "answer": "C",
+      "category": "S7: A million rows",
+      "explanation": "The index is sorted by `ordered_at`, but the condition compares `date(ordered_at)`, so the database has to compute it for every row. Rewrite it as the range `ordered_at >= '2025-06-01' AND ordered_at < '2025-06-02'`, or index the expression itself."
+    },
+    {
+      "id": "s07-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `Rows Removed by Filter: 333327` in a plan tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That step read 333,327 rows only to throw them away"
+        },
+        {
+          "id": "B",
+          "text": "The query deleted 333,327 rows from the table as it ran"
+        },
+        {
+          "id": "C",
+          "text": "The filter step returned 333,327 rows to the next step"
+        },
+        {
+          "id": "D",
+          "text": "The plan cache removed 333,327 old plans to make room"
+        }
+      ],
+      "answer": "A",
+      "category": "S7: A million rows",
+      "explanation": "That this step read 333,327 rows it then threw away. A large number there, next to a small number of rows returned, usually means a missing or unusable index."
+    },
+    {
+      "id": "s07-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is inserting 20,000 rows with one commit per row so slow, and what are the two fixes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each commit waits for the disk: use one transaction and bulk inserts"
+        },
+        {
+          "id": "B",
+          "text": "Each insert rebuilds every index: drop the indexes and never recreate them"
+        },
+        {
+          "id": "C",
+          "text": "Inserts lock the table: open twenty connections and insert in parallel"
+        },
+        {
+          "id": "D",
+          "text": "Each row is checked twice: turn off every constraint while loading"
+        }
+      ],
+      "answer": "A",
+      "category": "S7: A million rows",
+      "explanation": "Each commit waits for the data to be safely on disk, and 20,000 waits add up. Wrap the inserts in one transaction (one commit), and send them in bulk: `executemany`, or `COPY` in PostgreSQL, which also removes the per-row round trips to the server."
+    },
+    {
+      "id": "s08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't an ordinary index help `WHERE body LIKE '%backup%'`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "LIKE is never allowed to use an index, whatever the pattern looks like"
+        },
+        {
+          "id": "B",
+          "text": "A B-tree finds values by their start; a leading % means scanning every row"
+        },
+        {
+          "id": "C",
+          "text": "The index only stores the first word of each body, not the rest"
+        },
+        {
+          "id": "D",
+          "text": "The word backup is too short for the database to index on its own"
+        }
+      ],
+      "answer": "B",
+      "category": "S8: Search a document library",
+      "explanation": "An ordinary (B-tree) index is sorted by the column's value from its first character, so it can find values that start with something. A pattern that starts with `%` can match in the middle of any value, so the database has to check every row. Full-text and trigram indexes are organised by the words or the three-character pieces inside the text instead."
+    },
+    {
+      "id": "s08-q2",
+      "type": "multiple-choice",
+      "prompt": "A search for \"restoring\" finds a note that only says \"restored\". What made that happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stemming: both words reduce to the same stem"
+        },
+        {
+          "id": "B",
+          "text": "A trigram index matched restoring to restored by similarity"
+        },
+        {
+          "id": "C",
+          "text": "The query was automatically turned into a prefix search"
+        },
+        {
+          "id": "D",
+          "text": "A trigger copied the word restoring into the note's body"
+        }
+      ],
+      "answer": "A",
+      "category": "S8: Search a document library",
+      "explanation": "Stemming. Both the note's text and the search are reduced to stems (\"restor\"), so different forms of the same word match. In SQLite it's the `porter` tokenizer; in PostgreSQL the `english` configuration."
+    },
+    {
+      "id": "s08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does FTS5's `'delete'` command need the old title and body, and not just the row id?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Row ids in an FTS5 table aren't unique, so the id alone isn't enough"
+        },
+        {
+          "id": "B",
+          "text": "FTS5 keeps its own copy of the text and compares the two before deleting"
+        },
+        {
+          "id": "C",
+          "text": "The delete command also rewrites the external content table's row"
+        },
+        {
+          "id": "D",
+          "text": "The index is organised by word, so it needs the old words to find the row"
+        }
+      ],
+      "answer": "D",
+      "category": "S8: Search a document library",
+      "explanation": "The index is organised by word, not by row: for each word it lists the rows that contain it. To take a row out, FTS5 has to know which words it was listed under, and with an external content table the old text is no longer stored anywhere else. Give it the wrong text and the index quietly goes out of step."
+    },
+    {
+      "id": "s08-q4",
+      "type": "multiple-choice",
+      "prompt": "Why not pass the search box text straight into `MATCH` or `to_tsquery()`, even as a parameter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's parsed as a search language, so ordinary text can break or misuse it"
+        },
+        {
+          "id": "B",
+          "text": "Parameters can't be used with MATCH or to_tsquery in either engine"
+        },
+        {
+          "id": "C",
+          "text": "It still allows SQL injection even when passed as a parameter"
+        },
+        {
+          "id": "D",
+          "text": "Search box text is usually too long to fit in an index entry"
+        }
+      ],
+      "answer": "A",
+      "category": "S8: Search a document library",
+      "explanation": "The parameter keeps it out of your SQL, but the text is still parsed by the search engine's own query language. Ordinary input like `rm -rf` or `what's new?` is a syntax error there, and operators and column filters let a user run searches you didn't design. Check or rebuild the query yourself, or in PostgreSQL use `websearch_to_tsquery()`, which accepts any text."
+    },
+    {
+      "id": "s08-q5",
+      "type": "multiple-choice",
+      "prompt": "A user types \"certficate\" and gets nothing. Which kind of index can help, and how?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A full-text index, whose stemming fixes the spelling"
+        },
+        {
+          "id": "B",
+          "text": "A trigram index, scoring shared three-letter pieces"
+        },
+        {
+          "id": "C",
+          "text": "A B-tree index on the body column, used with LIKE"
+        },
+        {
+          "id": "D",
+          "text": "A unique index built over each separate word"
+        }
+      ],
+      "answer": "B",
+      "category": "S8: Search a document library",
+      "explanation": "A trigram index. \"certficate\" and \"certificates\" share most of their three-character pieces, so `word_similarity()` scores the match highly (0.57 here) even though the words differ. Full-text search can't help: a misspelled word stems to a different lexeme."
+    },
+    {
+      "id": "s09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why not back up a busy SQLite database with `cp`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "cp doesn't copy hidden journal files, so the copy won't open"
+        },
+        {
+          "id": "B",
+          "text": "cp is too slow for any database larger than a few megabytes"
+        },
+        {
+          "id": "C",
+          "text": "An open SQLite file is locked, so cp fails on every system"
+        },
+        {
+          "id": "D",
+          "text": "cp can catch half a write; .backup copies one consistent snapshot"
+        }
+      ],
+      "answer": "D",
+      "category": "S9: Ship it",
+      "explanation": "`cp` reads the file while other connections may be writing it, so the copy can contain half of a change: some pages from before, some from after. It may even open without errors and still be wrong. `.backup` (or `VACUUM INTO`) copies one consistent snapshot through SQLite itself."
+    },
+    {
+      "id": "s09-q2",
+      "type": "multiple-choice",
+      "prompt": "You restore last night's `pg_dump` onto a brand-new server and get `role \"library_app\" does not exist`. Why, and what should the backup routine have included?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "pg_dump was run as the wrong user; run it again as root"
+        },
+        {
+          "id": "B",
+          "text": "The dump file is corrupt and a new one has to be taken"
+        },
+        {
+          "id": "C",
+          "text": "The new server runs a newer PostgreSQL; install the old version"
+        },
+        {
+          "id": "D",
+          "text": "Roles belong to the server; keep roles.sql or dump the roles too"
+        }
+      ],
+      "answer": "D",
+      "category": "S9: Ship it",
+      "explanation": "Roles belong to the server, not to a database, so `pg_dump` records grants and owners but doesn't create the roles. Recreate them first: keep `roles.sql` in the repository, and/or back up `pg_dumpall --roles-only` alongside the dumps."
+    },
+    {
+      "id": "s09-q3",
+      "type": "multiple-choice",
+      "prompt": "A migration adds a table, inserts rows, and then fails on its third statement. What state is the database in afterwards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new table exists but is empty, because only data is rolled back"
+        },
+        {
+          "id": "B",
+          "text": "The table and rows exist, but the migration isn't recorded"
+        },
+        {
+          "id": "C",
+          "text": "The table exists and the migration is recorded as failed"
+        },
+        {
+          "id": "D",
+          "text": "Exactly as before: the whole migration rolled back"
+        }
+      ],
+      "answer": "D",
+      "category": "S9: Ship it",
+      "explanation": "Exactly the state it was in before. The runner applies each migration in one transaction, and both SQLite and PostgreSQL roll back schema changes as well as data, so the table and its rows are gone and the migration isn't recorded. Fix the file and deploy again."
+    },
+    {
+      "id": "s09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the CI workflow test on PostgreSQL 15 and 19?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GitHub Actions only offers those two PostgreSQL versions"
+        },
+        {
+          "id": "B",
+          "text": "They are the oldest and newest versions the project supports"
+        },
+        {
+          "id": "C",
+          "text": "Versions 16 to 18 are no longer maintained by the project"
+        },
+        {
+          "id": "D",
+          "text": "Two versions let the workflow's jobs run in parallel"
+        }
+      ],
+      "answer": "B",
+      "category": "S9: Ship it",
+      "explanation": "They're the oldest and newest versions the project says it supports. Testing only the newest would let a feature that doesn't exist in 15 slip through; testing only the oldest would miss changes in behaviour in newer versions. Test the versions you actually run, and the range you promise."
+    },
+    {
+      "id": "s09-q5",
+      "type": "multiple-choice",
+      "prompt": "In `pg_stat_statements`, a statement has a mean time of 0.03 ms. Can it still be the thing to fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No: anything under a millisecond is fast enough to ignore"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if it runs very often: sort by total time"
+        },
+        {
+          "id": "C",
+          "text": "No: pg_stat_statements only records slow statements anyway"
+        },
+        {
+          "id": "D",
+          "text": "Only if it's an UPDATE, because reads are always cheap"
+        }
+      ],
+      "answer": "B",
+      "category": "S9: Ship it",
+      "explanation": "Yes, if it runs very often. 0.03 ms × 1,000,000 calls is 30 seconds of server time, plus a network round trip for every call. That's usually a loop in the application doing one row at a time, and the fix is one set-based statement. Sort by total time, not mean time."
+    }
+  ]
+}

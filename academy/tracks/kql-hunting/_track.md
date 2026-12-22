@@ -5,6 +5,7 @@ project: 10 investigations → hunting queries, timelines and detection rules yo
 school: KQL
 order: 70
 decks: [kql]
+quiz: kql-hunting-quiz
 ---
 ## How this track works
 

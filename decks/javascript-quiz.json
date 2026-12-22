@@ -1,0 +1,665 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "javascript-quiz",
+  "title": "JavaScript: lesson quiz",
+  "description": "One short quiz per written lesson of the JavaScript track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "javascript",
+    "web"
+  ],
+  "questions": [
+    {
+      "id": "j00-q1",
+      "type": "multiple-choice",
+      "prompt": "Code that uses `document` runs fine in the browser but fails with a ReferenceError in Node.js. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Node.js runs an older version of the JavaScript language"
+        },
+        {
+          "id": "B",
+          "text": "document comes from the browser, not from the language"
+        },
+        {
+          "id": "C",
+          "text": "The file must be renamed to app.mjs before Node runs it"
+        },
+        {
+          "id": "D",
+          "text": "Node.js needs \"use strict\" removed to allow globals"
+        }
+      ],
+      "answer": "B",
+      "category": "J0: Lab setup",
+      "explanation": "`document` comes from the browser, not from the JavaScript language. Node.js provides other things (files, processes) but no page, so `document` doesn't exist there."
+    },
+    {
+      "id": "j00-q2",
+      "type": "multiple-choice",
+      "prompt": "In the DevTools Console, what is `$0`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first script tag that the page loaded"
+        },
+        {
+          "id": "B",
+          "text": "The element last selected in the Elements panel"
+        },
+        {
+          "id": "C",
+          "text": "The result of the previous Console expression"
+        },
+        {
+          "id": "D",
+          "text": "The window object of the current tab"
+        }
+      ],
+      "answer": "B",
+      "category": "J0: Lab setup",
+      "explanation": "The element you last selected in the Elements panel, so you can try expressions on it, such as `$0.textContent = \"Changed!\"`."
+    },
+    {
+      "id": "j01-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between JavaScript the language and the browser or Node.js?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same thing, sold under two different names"
+        },
+        {
+          "id": "B",
+          "text": "The browser defines the syntax; Node.js defines the built-ins"
+        },
+        {
+          "id": "C",
+          "text": "The language gives syntax and built-ins; the environment adds the rest"
+        },
+        {
+          "id": "D",
+          "text": "The language only runs in browsers; Node.js translates it first"
+        }
+      ],
+      "answer": "C",
+      "category": "J1: How JavaScript runs, and your first programs",
+      "explanation": "The language (ECMAScript) defines syntax, types and built-ins like `Math` and `Array`. The environment adds the rest: browsers provide `document`, `window` and `fetch`; Node.js provides files, processes and networking."
+    },
+    {
+      "id": "j01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `return` followed by a line break and then `{ name: \"Ada\" }` return `undefined`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A semicolon is inserted automatically right after return"
+        },
+        {
+          "id": "B",
+          "text": "Object literals can't be returned straight from functions"
+        },
+        {
+          "id": "C",
+          "text": "The object's keys need quotes around them, like \"name\""
+        },
+        {
+          "id": "D",
+          "text": "return only works with numbers and strings, not objects"
+        }
+      ],
+      "answer": "A",
+      "category": "J1: How JavaScript runs, and your first programs",
+      "explanation": "Automatic Semicolon Insertion puts a semicolon right after `return`, so it returns nothing (`undefined`), and the object below it is never reached."
+    },
+    {
+      "id": "j01-q3",
+      "type": "multiple-choice",
+      "prompt": "Your script's `getElementById` returns `null`. What's the likely cause and the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The element's id is matched without regard to case"
+        },
+        {
+          "id": "B",
+          "text": "getElementById only works when run inside Node.js"
+        },
+        {
+          "id": "C",
+          "text": "The script ran before the element existed; add defer"
+        },
+        {
+          "id": "D",
+          "text": "The browser blocks scripts that read the page's HTML"
+        }
+      ],
+      "answer": "C",
+      "category": "J1: How JavaScript runs, and your first programs",
+      "explanation": "The script ran before the element was parsed. Add `defer` to the script tag (or `type=\"module\"`), or move the script to the end of `<body>`."
+    },
+    {
+      "id": "j02-q1",
+      "type": "multiple-choice",
+      "prompt": "When should you use `let` instead of `const`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only when the variable itself is reassigned"
+        },
+        {
+          "id": "B",
+          "text": "Whenever the value is an object or an array"
+        },
+        {
+          "id": "C",
+          "text": "Always, because const is slower to read"
+        },
+        {
+          "id": "D",
+          "text": "Whenever the variable is declared in a function"
+        }
+      ],
+      "answer": "A",
+      "category": "J2: Values, types and variables",
+      "explanation": "Only when the variable is reassigned (`x = ...`, `x += ...`, `x++`). Changing an object's contents doesn't count as reassignment, so `const` is still fine for an object you modify."
+    },
+    {
+      "id": "j02-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `typeof null` `\"object\"`, and how should you test for null?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "null really is an object; test it with typeof value"
+        },
+        {
+          "id": "B",
+          "text": "It's a recent feature; test with value == undefined"
+        },
+        {
+          "id": "C",
+          "text": "null is an empty array; test it with value.length"
+        },
+        {
+          "id": "D",
+          "text": "An old bug kept for compatibility; test with value === null"
+        }
+      ],
+      "answer": "D",
+      "category": "J2: Values, types and variables",
+      "explanation": "It's a historical bug kept for compatibility. Test with `value === null`."
+    },
+    {
+      "id": "j02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can `9007199254740993` be printed as `9007199254740992`, and what are two fixes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The console rounds odd numbers when printing; use toFixed(0)"
+        },
+        {
+          "id": "B",
+          "text": "JavaScript integers are 32-bit; split the number with Math.round"
+        },
+        {
+          "id": "C",
+          "text": "It's a display bug in DevTools; read it back with parseInt"
+        },
+        {
+          "id": "D",
+          "text": "Numbers are floats, exact only to 2^53 - 1; use BigInt or strings"
+        }
+      ],
+      "answer": "D",
+      "category": "J2: Values, types and variables",
+      "explanation": "All numbers are 64-bit floats, which represent integers exactly only up to 2⁵³ − 1. Fix: use `BigInt` (`9007199254740993n`), or keep large IDs as strings."
+    },
+    {
+      "id": "j02-q4",
+      "type": "multiple-choice",
+      "prompt": "After `const a = [1]; const b = a; b.push(2);`, what's `a`? Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[1], because b = a made a separate copy"
+        },
+        {
+          "id": "B",
+          "text": "[2], because push replaced the old contents"
+        },
+        {
+          "id": "C",
+          "text": "An error, because a is declared with const"
+        },
+        {
+          "id": "D",
+          "text": "[1, 2], because a and b are the same array"
+        }
+      ],
+      "answer": "D",
+      "category": "J2: Values, types and variables",
+      "explanation": "`[1, 2]`. Arrays are objects, and assigning copies the reference, so `a` and `b` are the same array."
+    },
+    {
+      "id": "j03-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the eight falsy values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "false, 0, -0, 0n, \"\", null, undefined, NaN"
+        },
+        {
+          "id": "B",
+          "text": "false, 0, \"\", null, undefined, [], {}, \"0\""
+        },
+        {
+          "id": "C",
+          "text": "false, null, undefined, \"false\", \"0\", 0, [], NaN"
+        },
+        {
+          "id": "D",
+          "text": "0, \"\", NaN, null, {}, [], undefined, false"
+        }
+      ],
+      "answer": "A",
+      "category": "J3: Type conversion and coercion",
+      "explanation": "`false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, `NaN`. Everything else is truthy, including `\"0\"`, `\"false\"`, `[]` and `{}`."
+    },
+    {
+      "id": "j03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `\"10\" + 5` `\"105\"` but `\"10\" - 5` `5`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "- has a known bug with strings that was never fixed"
+        },
+        {
+          "id": "B",
+          "text": "+ always converts to strings, and - always to booleans"
+        },
+        {
+          "id": "C",
+          "text": "The left operand's type decides the type of the result"
+        },
+        {
+          "id": "D",
+          "text": "+ joins strings if either side is one; - converts both to numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "J3: Type conversion and coercion",
+      "explanation": "`+` concatenates when either operand is a string. The other arithmetic operators only work on numbers, so they convert both sides to numbers first."
+    },
+    {
+      "id": "j03-q3",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `const n = Number(input.value); if (n) ...` for a quantity field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Number() can't convert text read from an input element"
+        },
+        {
+          "id": "B",
+          "text": "Nothing is wrong; this is the recommended pattern"
+        },
+        {
+          "id": "C",
+          "text": "It only misbehaves in old browsers, not modern ones"
+        },
+        {
+          "id": "D",
+          "text": "Empty becomes 0, bad text NaN, and a real 0 fails the if"
+        }
+      ],
+      "answer": "D",
+      "category": "J3: Type conversion and coercion",
+      "explanation": "An empty field becomes `0` instead of \"no value\", invalid text becomes `NaN`, and a valid `0` is falsy so it fails the `if`. Check for an empty string first, use `Number.isFinite(n)`, and compare explicitly."
+    },
+    {
+      "id": "j03-q4",
+      "type": "multiple-choice",
+      "prompt": "When is `==` acceptable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whenever both sides are numbers"
+        },
+        {
+          "id": "B",
+          "text": "Always; === is just a stricter style"
+        },
+        {
+          "id": "C",
+          "text": "Practically only as x == null"
+        },
+        {
+          "id": "D",
+          "text": "Never, in any situation at all"
+        }
+      ],
+      "answer": "C",
+      "category": "J3: Type conversion and coercion",
+      "explanation": "Practically only as `x == null`, a deliberate shorthand for `x === null || x === undefined`. Everywhere else, use `===`."
+    },
+    {
+      "id": "j04-q1",
+      "type": "multiple-choice",
+      "prompt": "What do `0 || 10` and `0 ?? 10` return, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 and 10"
+        },
+        {
+          "id": "B",
+          "text": "10 and 0"
+        },
+        {
+          "id": "C",
+          "text": "10 and 10"
+        },
+        {
+          "id": "D",
+          "text": "0 and 0"
+        }
+      ],
+      "answer": "B",
+      "category": "J4: Operators and expressions",
+      "explanation": "`10` and `0`. `||` replaces any falsy value, and `0` is falsy. `??` replaces only `null` and `undefined`, so `0` stays."
+    },
+    {
+      "id": "j04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `[10, 9, 1].sort()` give `[1, 10, 9]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sort puts arrays in reverse order by default"
+        },
+        {
+          "id": "B",
+          "text": "Arrays of numbers can't be sorted in place"
+        },
+        {
+          "id": "C",
+          "text": "Without a comparer, sort compares them as strings"
+        },
+        {
+          "id": "D",
+          "text": "sort removes duplicates, then shuffles the rest"
+        }
+      ],
+      "answer": "C",
+      "category": "J4: Operators and expressions",
+      "explanation": "Without a comparer, `sort` converts elements to strings and compares them character by character, and `\"10\"` comes before `\"9\"` because `\"1\"` comes before `\"9\"`. Pass `(a, b) => a - b` to sort numbers."
+    },
+    {
+      "id": "j04-q3",
+      "type": "multiple-choice",
+      "prompt": "When is `?.` the wrong tool?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When reading elements of an array"
+        },
+        {
+          "id": "B",
+          "text": "When the value should always be there"
+        },
+        {
+          "id": "C",
+          "text": "When the object is very large"
+        },
+        {
+          "id": "D",
+          "text": "When it's used inside a function"
+        }
+      ],
+      "answer": "B",
+      "category": "J4: Operators and expressions",
+      "explanation": "When the value should always be there. `?.` turns a missing value into `undefined` silently, which hides the real bug and moves the failure somewhere harder to trace. Use it only for values that are genuinely optional."
+    },
+    {
+      "id": "j04-q4",
+      "type": "multiple-choice",
+      "prompt": "Why should money be handled in integer cents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dollar amounts can't be stored in a number variable"
+        },
+        {
+          "id": "B",
+          "text": "Binary floats can't hold 0.1 exactly; whole cents are exact"
+        },
+        {
+          "id": "C",
+          "text": "Integers print faster than decimals in the console"
+        },
+        {
+          "id": "D",
+          "text": "Intl currency formatting only accepts integers"
+        }
+      ],
+      "answer": "B",
+      "category": "J4: Operators and expressions",
+      "explanation": "Numbers are binary floating point, so decimal fractions like 0.1 can't be stored exactly and errors creep in (`0.1 + 0.2` is `0.30000000000000004`). Whole numbers up to 2⁵³ are exact, so working in cents keeps sums and comparisons correct; convert to dollars only to display."
+    },
+    {
+      "id": "j10-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does it matter to JavaScript whether your HTML is valid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Invalid HTML stops every script on the page from running"
+        },
+        {
+          "id": "B",
+          "text": "Scripts see the repaired DOM, which may differ from your file"
+        },
+        {
+          "id": "C",
+          "text": "Valid HTML makes JavaScript run noticeably faster"
+        },
+        {
+          "id": "D",
+          "text": "JavaScript checks the HTML before it runs any code"
+        }
+      ],
+      "answer": "B",
+      "category": "J10: HTML essentials for JavaScript",
+      "explanation": "JavaScript works on the DOM the browser built, which may differ from your file when the browser repairs invalid HTML. A selector that looks right in your source can then find nothing."
+    },
+    {
+      "id": "j10-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does `element.dataset.amount` get its value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From a global variable named amount"
+        },
+        {
+          "id": "B",
+          "text": "From the element's text, as a number"
+        },
+        {
+          "id": "C",
+          "text": "From the element's CSS, as a number"
+        },
+        {
+          "id": "D",
+          "text": "From the data-amount attribute, as a string"
+        }
+      ],
+      "answer": "D",
+      "category": "J10: HTML essentials for JavaScript",
+      "explanation": "From the element's `data-amount` attribute. `dataset` values are always strings, so convert them with `Number()` (J3)."
+    },
+    {
+      "id": "j11-q1",
+      "type": "multiple-choice",
+      "prompt": "What selector syntax does `document.querySelector()` use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "XPath expressions, like in XML tools"
+        },
+        {
+          "id": "B",
+          "text": "Regular expressions over the HTML text"
+        },
+        {
+          "id": "C",
+          "text": "Element ids only, with a # in front"
+        },
+        {
+          "id": "D",
+          "text": "The same syntax as CSS selectors"
+        }
+      ],
+      "answer": "D",
+      "category": "J11: CSS fundamentals for JavaScript",
+      "explanation": "Exactly the CSS selector syntax: `document.querySelector(\".card > h2\")` finds what the CSS rule `.card > h2` would style."
+    },
+    {
+      "id": "j11-q2",
+      "type": "multiple-choice",
+      "prompt": "To change how an element looks from JavaScript, what's the recommended approach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Toggle a class and keep the styles in CSS"
+        },
+        {
+          "id": "B",
+          "text": "Set each style property from JavaScript"
+        },
+        {
+          "id": "C",
+          "text": "Rewrite the text of the page's style sheet"
+        },
+        {
+          "id": "D",
+          "text": "Replace the element with a new styled one"
+        }
+      ],
+      "answer": "A",
+      "category": "J11: CSS fundamentals for JavaScript",
+      "explanation": "Keep the look in CSS and let JavaScript switch a class, for example `element.classList.toggle(\"is-open\")`. Custom properties are the bridge when JavaScript must pass a value."
+    },
+    {
+      "id": "j12-q1",
+      "type": "multiple-choice",
+      "prompt": "You're computing positions in JavaScript to place cards in rows and columns. What's usually better?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Recalculate positions on a timer"
+        },
+        {
+          "id": "B",
+          "text": "Let CSS flexbox or grid do the layout"
+        },
+        {
+          "id": "C",
+          "text": "Position every card absolutely"
+        },
+        {
+          "id": "D",
+          "text": "Lay the cards out in a table"
+        }
+      ],
+      "answer": "B",
+      "category": "J12: Layout for JavaScript",
+      "explanation": "Let CSS do layout: flexbox or grid can almost always do it, and it adapts to screen size without any script."
+    },
+    {
+      "id": "j12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is calling `getBoundingClientRect()` in a loop that also changes styles slow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each call downloads the page's style sheets again"
+        },
+        {
+          "id": "B",
+          "text": "It only measures the first matching element"
+        },
+        {
+          "id": "C",
+          "text": "It blocks every network request until it returns"
+        },
+        {
+          "id": "D",
+          "text": "Each read after a style change forces layout again"
+        }
+      ],
+      "answer": "D",
+      "category": "J12: Layout for JavaScript",
+      "explanation": "Reading a size forces the browser to calculate layout. Alternating style changes and reads makes it recalculate layout again and again, instead of once."
+    },
+    {
+      "id": "j13-q1",
+      "type": "multiple-choice",
+      "prompt": "Why use a `button` instead of a `div` with a click handler?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A div can't have click handlers in modern browsers"
+        },
+        {
+          "id": "B",
+          "text": "A button works with the keyboard and is announced"
+        },
+        {
+          "id": "C",
+          "text": "Buttons load faster than divs on slow networks"
+        },
+        {
+          "id": "D",
+          "text": "Divs can't contain text, only other elements"
+        }
+      ],
+      "answer": "B",
+      "category": "J13: Accessibility for JavaScript",
+      "explanation": "A `button` is focusable, works with Enter and Space, and is announced as a button. A `div` gets none of that, so keyboard and screen reader users can't use it. That's the first rule of ARIA: use the native element."
+    },
+    {
+      "id": "j13-q2",
+      "type": "multiple-choice",
+      "prompt": "A \"Saved\" message appears after a click, but screen reader users never hear it. What fixes that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make the message bold and red"
+        },
+        {
+          "id": "B",
+          "text": "Give the message an alt attribute"
+        },
+        {
+          "id": "C",
+          "text": "Add a title attribute to the button"
+        },
+        {
+          "id": "D",
+          "text": "Put it in a region with role=\"status\""
+        }
+      ],
+      "answer": "D",
+      "category": "J13: Accessibility for JavaScript",
+      "explanation": "Put the message in a status region (`role=\"status\"`), which screen readers announce when its content changes."
+    }
+  ]
+}

@@ -1,0 +1,768 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "python-projects-quiz",
+  "title": "Python projects: lesson quiz",
+  "description": "One short quiz per written lesson of the Python projects track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "python"
+  ],
+  "questions": [
+    {
+      "id": "p00-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does each project get its own virtual environment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python can only install one package into each environment at a time"
+        },
+        {
+          "id": "B",
+          "text": "Virtual environments make the Python interpreter start much faster"
+        },
+        {
+          "id": "C",
+          "text": "Own package versions per project, recreatable from pyproject.toml and uv.lock"
+        },
+        {
+          "id": "D",
+          "text": "Scripts refuse to run unless they're inside a virtual environment"
+        }
+      ],
+      "answer": "C",
+      "category": "P0: Set up your workshop",
+      "explanation": "So each project can have its own package versions without conflicts, and so you can recreate the exact environment anywhere from `pyproject.toml` and `uv.lock`."
+    },
+    {
+      "id": "p00-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `if __name__ == \"__main__\":` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Runs that code only when the file is run directly, not imported"
+        },
+        {
+          "id": "B",
+          "text": "Marks the file as the package's entry point for installers"
+        },
+        {
+          "id": "C",
+          "text": "Stops the file from ever being imported by other modules"
+        },
+        {
+          "id": "D",
+          "text": "Runs the code below it twice: once on import, once on exit"
+        }
+      ],
+      "answer": "A",
+      "category": "P0: Set up your workshop",
+      "explanation": "It runs the code below it only when the file is executed directly (`python main.py`), not when it is imported as a module."
+    },
+    {
+      "id": "p01-q1",
+      "type": "multiple-choice",
+      "prompt": "Why use `secrets.choice` and not `random.choice`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "random can be predicted from its outputs; secrets can't"
+        },
+        {
+          "id": "B",
+          "text": "random.choice can't pick characters from a string"
+        },
+        {
+          "id": "C",
+          "text": "secrets is much faster at picking many characters"
+        },
+        {
+          "id": "D",
+          "text": "random only works with numbers, not characters"
+        }
+      ],
+      "answer": "A",
+      "category": "P1: Password generator CLI",
+      "explanation": "`random` is a fast but predictable generator meant for simulations; its future outputs can be reconstructed from past ones. `secrets` uses the operating system's cryptographically secure source, so outputs can't be predicted."
+    },
+    {
+      "id": "p01-q2",
+      "type": "multiple-choice",
+      "prompt": "Which is stronger: 12 characters from all 94 printable symbols, or 6 random words from a 7,776-word list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About the same"
+        },
+        {
+          "id": "B",
+          "text": "The 12 characters"
+        },
+        {
+          "id": "C",
+          "text": "The 6 words"
+        },
+        {
+          "id": "D",
+          "text": "Can't be compared"
+        }
+      ],
+      "answer": "A",
+      "category": "P1: Password generator CLI",
+      "explanation": "12 × log2(94) ≈ 78.7 bits; 6 × log2(7776) ≈ 77.5 bits. They're almost the same, and the passphrase is much easier to type and remember."
+    },
+    {
+      "id": "p01-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the `` in `def generate(length=16, , symbols=True)` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It collects any extra positional arguments into a tuple"
+        },
+        {
+          "id": "B",
+          "text": "It makes symbols a required argument with no default"
+        },
+        {
+          "id": "C",
+          "text": "It multiplies the length by the symbols flag"
+        },
+        {
+          "id": "D",
+          "text": "Everything after it is keyword-only, so symbols= must be named"
+        }
+      ],
+      "answer": "D",
+      "category": "P1: Password generator CLI",
+      "explanation": "Everything after it is keyword-only, so callers must write `symbols=False` by name. It prevents unreadable calls like `generate(16, False)`."
+    },
+    {
+      "id": "p02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why split the program into `plan` and `apply`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python can't move files and decide where in the same function"
+        },
+        {
+          "id": "B",
+          "text": "plan decides without touching files, so dry runs and tests are safe"
+        },
+        {
+          "id": "C",
+          "text": "apply runs in a separate process to keep the folder locked"
+        },
+        {
+          "id": "D",
+          "text": "Splitting it makes the program run about twice as fast"
+        }
+      ],
+      "answer": "B",
+      "category": "P2: Downloads folder organizer",
+      "explanation": "`plan` decides without touching anything, so the dry run is just \"plan and print\", and tests can check decisions without moving files. `apply` is small and only does what the plan says."
+    },
+    {
+      "id": "p02-q2",
+      "type": "multiple-choice",
+      "prompt": "What would go wrong without the `taken` set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every file would be moved twice, into two different folders"
+        },
+        {
+          "id": "B",
+          "text": "The undo log would be written but would always be empty"
+        },
+        {
+          "id": "C",
+          "text": "Two files could be planned to the same place"
+        },
+        {
+          "id": "D",
+          "text": "A new folder would be created for every single file moved"
+        }
+      ],
+      "answer": "C",
+      "category": "P2: Downloads folder organizer",
+      "explanation": "Two files in one run could be planned to the same target, because neither target exists on disk yet during planning. For example, if `Documents/notes.txt` exists, `notes.txt` is renamed to `Documents/notes (1).txt`; a second file that is already called `notes (1).txt` would be planned to the same place, and its move would overwrite the first."
+    },
+    {
+      "id": "p02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why are the paths in the log relative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Absolute paths can't be written into a JSON log file"
+        },
+        {
+          "id": "B",
+          "text": "Relative paths are shorter, so the log file is smaller"
+        },
+        {
+          "id": "C",
+          "text": "Windows doesn't support absolute paths in log files"
+        },
+        {
+          "id": "D",
+          "text": "So undo still works after the folder moves"
+        }
+      ],
+      "answer": "D",
+      "category": "P2: Downloads folder organizer",
+      "explanation": "So the undo still works after the whole folder is renamed or moved, and so the log doesn't leak your full home-folder path."
+    },
+    {
+      "id": "p03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `read_events` a generator rather than a function returning a list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A generator is the only way to read a text file line by line"
+        },
+        {
+          "id": "B",
+          "text": "It yields events one at a time, using little memory"
+        },
+        {
+          "id": "C",
+          "text": "A list can't hold dictionaries parsed from log lines"
+        },
+        {
+          "id": "D",
+          "text": "It sorts the events by time as it reads them"
+        }
+      ],
+      "answer": "B",
+      "category": "P3: Security log analyzer",
+      "explanation": "It yields one event at a time, so memory use stays tiny no matter how large the log is, and analysis starts immediately instead of after the whole file is read."
+    },
+    {
+      "id": "p03-q2",
+      "type": "multiple-choice",
+      "prompt": "In the sliding window, why compare against `q[0]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "q[0] is the newest failure, compared with the current time"
+        },
+        {
+          "id": "B",
+          "text": "q[0] is the oldest failure still in the window"
+        },
+        {
+          "id": "C",
+          "text": "q[0] is always the attacker's very first attempt in the log"
+        },
+        {
+          "id": "D",
+          "text": "A deque only allows reading its first item, nothing else"
+        }
+      ],
+      "answer": "B",
+      "category": "P3: Security log analyzer",
+      "explanation": "`q[0]` is the oldest failure still in the window. While it's more than 60 seconds older than the newest event, it can't be part of a burst ending now, so it's removed. What's left are exactly the failures within the last 60 seconds."
+    },
+    {
+      "id": "p03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why add the year before calling `strptime` on a syslog date?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "strptime only parses dates written with the year first"
+        },
+        {
+          "id": "B",
+          "text": "Adding the year makes the dates sort alphabetically"
+        },
+        {
+          "id": "C",
+          "text": "Syslog dates have no year, so strptime would assume 1900"
+        },
+        {
+          "id": "D",
+          "text": "The year is needed to work out the time zone"
+        }
+      ],
+      "answer": "C",
+      "category": "P3: Security log analyzer",
+      "explanation": "Syslog dates omit the year, so `strptime` would assume 1900 (making comparisons and 29 February wrong), and Python 3.13+ warns about parsing a day without a year."
+    },
+    {
+      "id": "p04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `get_json` take a `session` argument instead of calling `requests.get`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "requests.get can't decode JSON responses on its own"
+        },
+        {
+          "id": "B",
+          "text": "A Session is required for any HTTPS request"
+        },
+        {
+          "id": "C",
+          "text": "Passing it in makes the function shorter to write"
+        },
+        {
+          "id": "D",
+          "text": "So tests can pass in a fake session"
+        }
+      ],
+      "answer": "D",
+      "category": "P4: Weather CLI",
+      "explanation": "So the caller decides how requests are made. In real use it's a `requests.Session` (which also reuses connections); in tests it's a fake that returns canned answers, so tests are fast, repeatable and work offline."
+    },
+    {
+      "id": "p04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does every cache error count as a miss?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cache errors are always harmless, so they're never logged"
+        },
+        {
+          "id": "B",
+          "text": "It's an optimisation: a broken cache should slow it, not break it"
+        },
+        {
+          "id": "C",
+          "text": "The weather API refuses requests that come from a cache"
+        },
+        {
+          "id": "D",
+          "text": "Python can't catch errors raised while reading files"
+        }
+      ],
+      "answer": "B",
+      "category": "P4: Weather CLI",
+      "explanation": "The cache is an optimisation. A missing, corrupt or unwritable cache file should make the tool slower, never broken, so the code falls back to asking the API."
+    },
+    {
+      "id": "p04-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `from None` do in `raise WeatherError(...) from None`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It raises the error without any message at all"
+        },
+        {
+          "id": "B",
+          "text": "It prevents the error from being raised in the first place"
+        },
+        {
+          "id": "C",
+          "text": "It hides the original exception's traceback"
+        },
+        {
+          "id": "D",
+          "text": "It turns the error into a warning that is printed once"
+        }
+      ],
+      "answer": "C",
+      "category": "P4: Weather CLI",
+      "explanation": "It hides the original exception's traceback (\"During handling of the above exception…\"), because this error is meant for the user as a single message, and the library details aren't useful to them."
+    },
+    {
+      "id": "p05-q1",
+      "type": "multiple-choice",
+      "prompt": "Why store amounts as integer cents instead of floats?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integers take much less disk space than floats in SQLite"
+        },
+        {
+          "id": "B",
+          "text": "Floats can't be summed with SUM() in an SQL query"
+        },
+        {
+          "id": "C",
+          "text": "Floats can't store most decimal fractions exactly"
+        },
+        {
+          "id": "D",
+          "text": "Cents are required by the CSV format used for imports"
+        }
+      ],
+      "answer": "C",
+      "category": "P5: Expense tracker",
+      "explanation": "Floats can't represent most decimal fractions exactly (0.1 + 0.2 isn't 0.3), and the tiny errors add up in totals. Integers are exact, and dividing by 100 only happens for display."
+    },
+    {
+      "id": "p05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `--category \"x' OR '1'='1\"` find nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQLite ignores quotes inside category names when matching"
+        },
+        {
+          "id": "B",
+          "text": "It's a ? parameter, compared as literal text, never run as SQL"
+        },
+        {
+          "id": "C",
+          "text": "The category column is numeric, so text never matches"
+        },
+        {
+          "id": "D",
+          "text": "The program strips every quote from input before searching"
+        }
+      ],
+      "answer": "B",
+      "category": "P5: Expense tracker",
+      "explanation": "The value is passed as a `?` parameter, so SQLite compares the category with that literal text. It is never interpreted as SQL, so the injection attempt is harmless."
+    },
+    {
+      "id": "p05-q3",
+      "type": "multiple-choice",
+      "prompt": "How does importing the same file twice avoid duplicates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A UNIQUE constraint plus INSERT OR IGNORE skips existing rows"
+        },
+        {
+          "id": "B",
+          "text": "The importer deletes the whole table before each import"
+        },
+        {
+          "id": "C",
+          "text": "Each file is hashed, and a file seen before is refused"
+        },
+        {
+          "id": "D",
+          "text": "A nightly job finds and removes any duplicate rows"
+        }
+      ],
+      "answer": "A",
+      "category": "P5: Expense tracker",
+      "explanation": "The table has a `UNIQUE (spent_on, category, amount_cents, note)` constraint and the insert uses `INSERT OR IGNORE`, so a row that already exists is skipped; `rowcount` is 0 for those, which is how the importer counts them."
+    },
+    {
+      "id": "p06-q1",
+      "type": "multiple-choice",
+      "prompt": "Why read the title from the link's `title` attribute instead of its text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The visible text is in another language than the title"
+        },
+        {
+          "id": "B",
+          "text": "The title attribute loads before the text does"
+        },
+        {
+          "id": "C",
+          "text": "The link's text is an image, so it has no words"
+        },
+        {
+          "id": "D",
+          "text": "The text is cut short with \"...\"; the title attribute is full"
+        }
+      ],
+      "answer": "D",
+      "category": "P6: Polite web scraper",
+      "explanation": "The visible text is shortened with \"...\" for long titles; the `title` attribute holds the full title."
+    },
+    {
+      "id": "p06-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a polite scraper do when it gets a `429 Too Many Requests`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Retries immediately, as often as needed, until a request works"
+        },
+        {
+          "id": "B",
+          "text": "Switches to a new IP address and carries on at the same speed"
+        },
+        {
+          "id": "C",
+          "text": "Waits (Retry-After or back-off), retries a few times, then gives up"
+        },
+        {
+          "id": "D",
+          "text": "Ignores the status and continues at full speed with the next page"
+        }
+      ],
+      "answer": "C",
+      "category": "P6: Polite web scraper",
+      "explanation": "It stops and waits (for the number of seconds in `Retry-After` if given, otherwise an increasing back-off), then retries a limited number of times, and gives up rather than retrying forever."
+    },
+    {
+      "id": "p06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why test against saved HTML instead of the live site?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fast, repeatable, offline, and no load on someone else's server"
+        },
+        {
+          "id": "B",
+          "text": "The live site blocks every request that comes from a test"
+        },
+        {
+          "id": "C",
+          "text": "Saved HTML is always more correct than the live page"
+        },
+        {
+          "id": "D",
+          "text": "BeautifulSoup can't parse pages fetched over the network"
+        }
+      ],
+      "answer": "A",
+      "category": "P6: Polite web scraper",
+      "explanation": "Tests become fast, repeatable and offline, they don't put load on someone else's server, and they don't break when the site changes its content (only when its structure changes, which is what you want to know about)."
+    },
+    {
+      "id": "p07-q1",
+      "type": "multiple-choice",
+      "prompt": "Why have separate `TaskIn`, `TaskPatch` and `Task` models?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pydantic allows at most three fields in each model"
+        },
+        {
+          "id": "B",
+          "text": "Creating, changing and returning differ"
+        },
+        {
+          "id": "C",
+          "text": "Each HTTP method needs its own table in the database"
+        },
+        {
+          "id": "D",
+          "text": "Three models make each JSON response much smaller"
+        }
+      ],
+      "answer": "B",
+      "category": "P7: Tasks REST API",
+      "explanation": "They describe different things: what a client may send to create a task, what it may change (everything optional), and what the API returns (including server-set fields like `id` and `created`). One model for all three would let clients set fields they shouldn't, or force them to send fields they don't want to change."
+    },
+    {
+      "id": "p07-q2",
+      "type": "multiple-choice",
+      "prompt": "The `UPDATE` statement is built with an f-string. Why is that safe here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "f-strings are always safe to use with SQLite queries"
+        },
+        {
+          "id": "B",
+          "text": "FastAPI escapes everything the client sends automatically"
+        },
+        {
+          "id": "C",
+          "text": "The UPDATE runs inside a read-only transaction anyway"
+        },
+        {
+          "id": "D",
+          "text": "Only column names from the model are interpolated; values use ?"
+        }
+      ],
+      "answer": "D",
+      "category": "P7: Tasks REST API",
+      "explanation": "Only the column names are interpolated, and they come from the Pydantic model's field names, never from the client's raw input (unknown keys are ignored by the model). The values still go through `?` placeholders."
+    },
+    {
+      "id": "p07-q3",
+      "type": "multiple-choice",
+      "prompt": "Why use `secrets.compare_digest` for the API key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "== can leak timing; compare_digest can't"
+        },
+        {
+          "id": "B",
+          "text": "compare_digest is faster than == for long strings"
+        },
+        {
+          "id": "C",
+          "text": "== can't compare strings that contain symbols"
+        },
+        {
+          "id": "D",
+          "text": "It encrypts the key before comparing the two"
+        }
+      ],
+      "answer": "A",
+      "category": "P7: Tasks REST API",
+      "explanation": "A normal `==` can stop at the first differing character, so response times leak how much of a guess was right. `compare_digest` takes constant time, closing that timing side channel."
+    },
+    {
+      "id": "p08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the script exit with code 1 when something fails, even though it logs the error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exiting with 1 deletes the log so the next run starts clean"
+        },
+        {
+          "id": "B",
+          "text": "The scheduler only sees the exit code, so it can alert or retry"
+        },
+        {
+          "id": "C",
+          "text": "Python requires exit code 1 after any logged error"
+        },
+        {
+          "id": "D",
+          "text": "Exit code 1 makes cron restart the script automatically"
+        }
+      ],
+      "answer": "B",
+      "category": "P8: Daily report automation",
+      "explanation": "The scheduler (cron, launchd, Task Scheduler, CI) only sees the exit code. A non-zero code marks the run as failed, so it can alert you or retry; exit code 0 would hide the failure."
+    },
+    {
+      "id": "p08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why escape product names before putting them into the HTML?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Email clients can't show accented characters without it"
+        },
+        {
+          "id": "B",
+          "text": "Escaped HTML is smaller, so the email sends faster"
+        },
+        {
+          "id": "C",
+          "text": "It stops spam filters from reading the product names"
+        },
+        {
+          "id": "D",
+          "text": "Characters like < and & could break the layout or inject markup"
+        }
+      ],
+      "answer": "D",
+      "category": "P8: Daily report automation",
+      "explanation": "Data can contain characters that mean something in HTML (`<`, `&`), by accident or on purpose. Escaping shows them as text instead of letting them break the layout or inject markup."
+    },
+    {
+      "id": "p08-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `--dry-run` give you besides safety?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Faster sending, because the SMTP handshake is skipped"
+        },
+        {
+          "id": "B",
+          "text": "Encryption of the report before it's attached"
+        },
+        {
+          "id": "C",
+          "text": "A copy of the email saved in the sent folder"
+        },
+        {
+          "id": "D",
+          "text": "A look at exactly what would be sent"
+        }
+      ],
+      "answer": "D",
+      "category": "P8: Daily report automation",
+      "explanation": "A way to see exactly what would be sent (open the `.eml` in a mail app), to test everything except the network, and to run the report on a machine without SMTP credentials."
+    },
+    {
+      "id": "p09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the src layout make tests more trustworthy?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The src folder makes the code run faster once installed"
+        },
+        {
+          "id": "B",
+          "text": "Tests use the installed package, as users do"
+        },
+        {
+          "id": "C",
+          "text": "Tests can't run at all in a flat project layout"
+        },
+        {
+          "id": "D",
+          "text": "PyPI refuses packages that don't use a src folder"
+        }
+      ],
+      "answer": "B",
+      "category": "P9: Ship it",
+      "explanation": "With `src/`, the package can only be imported after it's installed (uv installs it in editable mode), so tests exercise the package as users get it. In a flat layout, tests can accidentally import files from the working folder that wouldn't be in the published package."
+    },
+    {
+      "id": "p09-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the advantage of trusted publishing over an API token stored as a GitHub secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uploads are faster because no token is sent"
+        },
+        {
+          "id": "B",
+          "text": "Trusted publishing tokens never expire"
+        },
+        {
+          "id": "C",
+          "text": "It hides the package from search on PyPI"
+        },
+        {
+          "id": "D",
+          "text": "There's no long-lived secret to leak"
+        }
+      ],
+      "answer": "D",
+      "category": "P9: Ship it",
+      "explanation": "There's no long-lived secret to leak or rotate. Each release gets a short-lived token tied to one workflow in one repository, so a stolen token is useless minutes later, and forks or other workflows can't publish."
+    },
+    {
+      "id": "p09-q3",
+      "type": "multiple-choice",
+      "prompt": "Why run CI on Windows and macOS as well as Linux for a file tool?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python behaves the same everywhere, so it's only for show"
+        },
+        {
+          "id": "B",
+          "text": "GitHub requires three operating systems in every workflow"
+        },
+        {
+          "id": "C",
+          "text": "Linux runners are slower, so three spread the load"
+        },
+        {
+          "id": "D",
+          "text": "Separators, case, reserved names and encodings differ"
+        }
+      ],
+      "answer": "D",
+      "category": "P9: Ship it",
+      "explanation": "File systems differ: path separators, case sensitivity, reserved names, how moving a file that's open behaves, and default text encodings. A tool that passes only on Linux may corrupt or lose files elsewhere."
+    }
+  ]
+}

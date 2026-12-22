@@ -1,0 +1,562 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "html-css-quiz",
+  "title": "HTML & CSS: lesson quiz",
+  "description": "One short quiz per written lesson of the HTML & CSS track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "html",
+    "css",
+    "web"
+  ],
+  "questions": [
+    {
+      "id": "h00-q1",
+      "type": "multiple-choice",
+      "prompt": "You change a color in the DevTools Styles pane, then reload. What happens, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's saved into styles.css automatically when you reload"
+        },
+        {
+          "id": "B",
+          "text": "The browser asks whether you want to keep the change"
+        },
+        {
+          "id": "C",
+          "text": "It stays until you close the browser, then disappears"
+        },
+        {
+          "id": "D",
+          "text": "It's gone: DevTools changed the page in memory, not your file"
+        }
+      ],
+      "answer": "D",
+      "category": "H0: Lab setup",
+      "explanation": "The change disappears. DevTools edits the page in memory, not your file. Copy the value into `styles.css` once you like it."
+    },
+    {
+      "id": "h00-q2",
+      "type": "multiple-choice",
+      "prompt": "Why validate HTML when the page already looks fine in the browser?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Browsers silently repair broken HTML, each in their own way"
+        },
+        {
+          "id": "B",
+          "text": "The validator makes the finished page load faster"
+        },
+        {
+          "id": "C",
+          "text": "Search engines refuse to index pages that are invalid"
+        },
+        {
+          "id": "D",
+          "text": "Browsers show a blank page for invalid HTML in production"
+        }
+      ],
+      "answer": "A",
+      "category": "H0: Lab setup",
+      "explanation": "Browsers silently repair broken HTML, and different repairs can break your CSS, your JavaScript or a screen reader. Each browser may also repair it differently. The validator shows what's actually wrong in what you wrote."
+    },
+    {
+      "id": "h01-q1",
+      "type": "multiple-choice",
+      "prompt": "Put the rendering steps in order: layout, parse HTML into the DOM, paint, match CSS rules to elements, fetch and parse CSS.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parse HTML, parse CSS, match rules, layout, paint"
+        },
+        {
+          "id": "B",
+          "text": "Fetch CSS, paint, parse HTML, layout, match rules"
+        },
+        {
+          "id": "C",
+          "text": "Layout, parse HTML, match rules, fetch CSS, paint"
+        },
+        {
+          "id": "D",
+          "text": "Parse HTML, paint, fetch CSS, match rules, layout"
+        }
+      ],
+      "answer": "A",
+      "category": "H1: How a web page works, and your first page",
+      "explanation": "Parse HTML into the DOM → fetch and parse CSS into the CSSOM → match CSS rules to elements (the cascade) → layout → paint."
+    },
+    {
+      "id": "h01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `<input disabled=\"false\">` show a disabled input?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"false\" is a non-empty string, which counts as true"
+        },
+        {
+          "id": "B",
+          "text": "Browsers ignore the value of every attribute"
+        },
+        {
+          "id": "C",
+          "text": "It's a boolean attribute: being present turns it on"
+        },
+        {
+          "id": "D",
+          "text": "The input becomes read-only rather than disabled"
+        }
+      ],
+      "answer": "C",
+      "category": "H1: How a web page works, and your first page",
+      "explanation": "`disabled` is a boolean attribute: its presence turns it on, whatever the value says. Remove the attribute to enable the input."
+    },
+    {
+      "id": "h01-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the viewport `meta` tag fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sets the page's zoom level to 200% on phones"
+        },
+        {
+          "id": "B",
+          "text": "It hides the scroll bars on small screens"
+        },
+        {
+          "id": "C",
+          "text": "It makes images load faster on mobile networks"
+        },
+        {
+          "id": "D",
+          "text": "Phones lay out at about 980px wide, then shrink it"
+        }
+      ],
+      "answer": "D",
+      "category": "H1: How a web page works, and your first page",
+      "explanation": "Without it, phone browsers lay the page out as if the screen were about 980 pixels wide and then shrink it, so text is tiny and media queries for small screens never match. `width=device-width` makes the layout width match the device."
+    },
+    {
+      "id": "h01-q4",
+      "type": "multiple-choice",
+      "prompt": "The page looks right, but your CSS selector `p div` doesn't match anything. What's a likely cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CSS can't select div elements that are inside text"
+        },
+        {
+          "id": "B",
+          "text": "Descendant selectors need a comma between the two parts"
+        },
+        {
+          "id": "C",
+          "text": "A div inside a p: the parser closed the p, so they're siblings"
+        },
+        {
+          "id": "D",
+          "text": "p elements can't be styled until the page has loaded"
+        }
+      ],
+      "answer": "C",
+      "category": "H1: How a web page works, and your first page",
+      "explanation": "The HTML put a `div` inside a `p`. The parser closed the paragraph before the `div`, so in the real DOM the `div` is a sibling of the `p`, not inside it. Check the Elements panel and validate the file."
+    },
+    {
+      "id": "h02-q1",
+      "type": "multiple-choice",
+      "prompt": "When do you use `strong` and when `b`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same; b is just the shorter tag"
+        },
+        {
+          "id": "B",
+          "text": "strong marks importance; b only draws attention"
+        },
+        {
+          "id": "C",
+          "text": "b is for headings and strong for paragraphs"
+        },
+        {
+          "id": "D",
+          "text": "strong is shown in bold and b in italics"
+        }
+      ],
+      "answer": "B",
+      "category": "H2: Text and meaning",
+      "explanation": "`strong` marks content as important, serious or urgent. `b` only draws attention, with no extra importance, such as keywords or product names. If in doubt, ask whether the sentence would carry a warning or a stress when read aloud: that's `strong` (or `em` for stress)."
+    },
+    {
+      "id": "h02-q2",
+      "type": "multiple-choice",
+      "prompt": "You need a smaller heading under an `h2`. The design wants it tiny, so someone used `h5`. What's wrong, and what's the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, as long as the heading looks right on screen"
+        },
+        {
+          "id": "B",
+          "text": "Skipped levels break the outline; use h3 styled small"
+        },
+        {
+          "id": "C",
+          "text": "h5 after h2 makes the browser refuse to render the page"
+        },
+        {
+          "id": "D",
+          "text": "Use a bold paragraph instead, since it isn't a heading"
+        }
+      ],
+      "answer": "B",
+      "category": "H2: Text and meaning",
+      "explanation": "Skipping from `h2` to `h5` breaks the outline: screen readers and tools see missing levels. Use `h3` and make it small with CSS. Choose heading levels by structure, never by default size."
+    },
+    {
+      "id": "h02-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you add vertical space between two paragraphs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With several br elements in a row"
+        },
+        {
+          "id": "B",
+          "text": "With empty p elements between them"
+        },
+        {
+          "id": "C",
+          "text": "With a line of non-breaking spaces"
+        },
+        {
+          "id": "D",
+          "text": "With CSS margin, never empty paragraphs"
+        }
+      ],
+      "answer": "D",
+      "category": "H2: Text and meaning",
+      "explanation": "With CSS margin (H9), never with empty paragraphs or `br` elements."
+    },
+    {
+      "id": "h02-q4",
+      "type": "multiple-choice",
+      "prompt": "Why must `<` be escaped in text, and why does that matter for user input?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's only a font issue; user input isn't affected"
+        },
+        {
+          "id": "B",
+          "text": "An unescaped < starts a tag, which allows XSS"
+        },
+        {
+          "id": "C",
+          "text": "Most fonts can't display < without an entity"
+        },
+        {
+          "id": "D",
+          "text": "Browsers crash when they find a < in text"
+        }
+      ],
+      "answer": "B",
+      "category": "H2: Text and meaning",
+      "explanation": "An unescaped `<` starts a tag, so the browser treats the following text as markup. If user input is inserted as HTML without escaping, an attacker can inject elements and scripts: cross-site scripting (XSS)."
+    },
+    {
+      "id": "h03-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `alt=\"\"` and no `alt` at all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same: both tell screen readers to skip it"
+        },
+        {
+          "id": "B",
+          "text": "alt=\"\" hides the image visually, while no alt shows it"
+        },
+        {
+          "id": "C",
+          "text": "No alt makes it decorative; alt=\"\" is invalid HTML"
+        },
+        {
+          "id": "D",
+          "text": "alt=\"\" means decorative; no alt reads the file name"
+        }
+      ],
+      "answer": "D",
+      "category": "H3: Links, images and media",
+      "explanation": "`alt=\"\"` tells assistive technology the image is decorative, so it's skipped. With no `alt`, screen readers often announce the file name instead, and the HTML is invalid."
+    },
+    {
+      "id": "h03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why give an image `width` and `height` when CSS will resize it anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They give the ratio early, so nothing jumps"
+        },
+        {
+          "id": "B",
+          "text": "CSS ignores any image that doesn't have both attributes"
+        },
+        {
+          "id": "C",
+          "text": "They make the downloaded image file much smaller"
+        },
+        {
+          "id": "D",
+          "text": "They stop CSS from being able to resize the image"
+        }
+      ],
+      "answer": "A",
+      "category": "H3: Links, images and media",
+      "explanation": "The attributes give the browser the aspect ratio before the image downloads, so it reserves the right space and the page doesn't jump (layout shift). CSS like `width: 100%; height: auto` then scales it within that ratio."
+    },
+    {
+      "id": "h03-q3",
+      "type": "multiple-choice",
+      "prompt": "A \"Delete\" control is written `<a href=\"#\" onclick=\"deleteHero()\">Delete</a>`. What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It does something rather than goes somewhere: use a button"
+        },
+        {
+          "id": "B",
+          "text": "The link text should be in capital letters for actions"
+        },
+        {
+          "id": "C",
+          "text": "The onclick handler should be inside the href instead"
+        },
+        {
+          "id": "D",
+          "text": "Links aren't allowed to contain the word Delete"
+        }
+      ],
+      "answer": "A",
+      "category": "H3: Links, images and media",
+      "explanation": "It doesn't go anywhere; it does something, so it should be a `<button type=\"button\">`. A link with `href=\"#\"` also scrolls to the top and adds a history entry, and screen readers announce it as a link, which misleads users."
+    },
+    {
+      "id": "h03-q4",
+      "type": "multiple-choice",
+      "prompt": "In `<picture>`, which element gets the `alt`, and what happens in a browser that supports none of the `source` types?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each source gets alt; the browser then shows nothing"
+        },
+        {
+          "id": "B",
+          "text": "The picture gets alt; the browser shows the first source"
+        },
+        {
+          "id": "C",
+          "text": "The img gets alt; unsupported sources fall back to its src"
+        },
+        {
+          "id": "D",
+          "text": "No element gets alt; the browser downloads every source"
+        }
+      ],
+      "answer": "C",
+      "category": "H3: Links, images and media",
+      "explanation": "The `img` gets `alt`, `width` and `height`; it's the element that's actually displayed. If no `source` type is supported, the browser falls back to the `img`'s own `src`."
+    },
+    {
+      "id": "h04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `scope=\"row\"` tell a screen reader?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That it labels the cells to its right in the same row"
+        },
+        {
+          "id": "B",
+          "text": "That the row can be scrolled sideways on phones"
+        },
+        {
+          "id": "C",
+          "text": "That the row is a summary of the rows above"
+        },
+        {
+          "id": "D",
+          "text": "That the cell spans the full width of the row"
+        }
+      ],
+      "answer": "A",
+      "category": "H4: Tables",
+      "explanation": "That the header cell labels the cells to its right in the same row. When the user moves to one of those cells, the screen reader can announce the row header along with the column header and the value."
+    },
+    {
+      "id": "h04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why put units in the header (\"Price (€)\") rather than in every cell (\"€19.50\")?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Currency symbols aren't allowed inside td elements"
+        },
+        {
+          "id": "B",
+          "text": "Plain numbers line up, and the unit is said once"
+        },
+        {
+          "id": "C",
+          "text": "Units in every cell make the table load more slowly"
+        },
+        {
+          "id": "D",
+          "text": "Screen readers can't read currency symbols at all"
+        }
+      ],
+      "answer": "B",
+      "category": "H4: Tables",
+      "explanation": "The cells hold plain numbers, so they line up, are easier to compare and are less cluttered, and the unit is said once. Screen readers announce the header with each cell anyway."
+    },
+    {
+      "id": "h04-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does `caption` go, and why is it better than a heading above the table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After the table, where it's shown as a footnote"
+        },
+        {
+          "id": "B",
+          "text": "Anywhere on the page; it's just a styled heading"
+        },
+        {
+          "id": "C",
+          "text": "First child of table; it names the table"
+        },
+        {
+          "id": "D",
+          "text": "Inside thead, where it labels every column"
+        }
+      ],
+      "answer": "C",
+      "category": "H4: Tables",
+      "explanation": "It must be the first child of `table`. It's tied to the table, so assistive technology announces it as the table's name when the user reaches the table, and it moves with the table. A separate heading isn't connected to it."
+    },
+    {
+      "id": "h05-q1",
+      "type": "multiple-choice",
+      "prompt": "A field is filled in but its value never reaches the server. What's the first thing to check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That it has an id that matches its label"
+        },
+        {
+          "id": "B",
+          "text": "That it's wrapped in its own div element"
+        },
+        {
+          "id": "C",
+          "text": "That it has a name; only named fields are sent"
+        },
+        {
+          "id": "D",
+          "text": "That it has placeholder text to send"
+        }
+      ],
+      "answer": "C",
+      "category": "H5: Forms and inputs",
+      "explanation": "That it has a `name` attribute. Only named fields are sent; `id` is for labels and CSS, not for submission. (For checkboxes, also remember that an unticked box sends nothing.)"
+    },
+    {
+      "id": "h05-q2",
+      "type": "multiple-choice",
+      "prompt": "When should a form use GET, and when POST?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GET for small forms; POST for forms with many fields"
+        },
+        {
+          "id": "B",
+          "text": "GET to read or search; POST to change or for secrets"
+        },
+        {
+          "id": "C",
+          "text": "POST is always safer, so it's right for every form"
+        },
+        {
+          "id": "D",
+          "text": "GET for logins; POST for searches and filters"
+        }
+      ],
+      "answer": "B",
+      "category": "H5: Forms and inputs",
+      "explanation": "GET for retrieving things, such as searches and filters, where the URL can be bookmarked and shared and repeating it is harmless. POST for anything that changes data or sends private information, so values stay out of URLs, history and logs."
+    },
+    {
+      "id": "h05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't the browser's built-in validation enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doesn't check email addresses at all"
+        },
+        {
+          "id": "B",
+          "text": "It runs on the user's side, so it can be skipped"
+        },
+        {
+          "id": "C",
+          "text": "It only works in Chrome and Edge"
+        },
+        {
+          "id": "D",
+          "text": "It makes the form noticeably slower"
+        }
+      ],
+      "answer": "B",
+      "category": "H5: Forms and inputs",
+      "explanation": "It runs on the user's machine, so anyone can switch it off, edit the HTML, or skip the browser and send a request directly. It's there to help honest users; the server must validate every value again."
+    },
+    {
+      "id": "h05-q4",
+      "type": "multiple-choice",
+      "prompt": "What two jobs does `<label for=\"…\">` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A style for the field, and validation of it"
+        },
+        {
+          "id": "B",
+          "text": "Submitting the form, and resetting it"
+        },
+        {
+          "id": "C",
+          "text": "A translation of the field, and hiding it"
+        },
+        {
+          "id": "D",
+          "text": "An accessible name, and a bigger clickable target"
+        }
+      ],
+      "answer": "D",
+      "category": "H5: Forms and inputs",
+      "explanation": "It gives the field an accessible name that screen readers announce, and it makes the label clickable, focusing the field or toggling the checkbox, which is a bigger and easier target."
+    }
+  ]
+}

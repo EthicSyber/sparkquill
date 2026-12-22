@@ -145,7 +145,8 @@ def check_academy(project: Project, decks: list[Any], labs: list[dict[str, Any]]
     try:
         pages, render_problems = render_site_pages(
             report.academy, template.read_text(encoding="utf-8"),
-            deck_titles={d.id: d.title for d in decks}, lab_titles={lab["id"]: lab["title"] for lab in labs})
+            deck_titles={d.id: d.title for d in decks}, lab_titles={lab["id"]: lab["title"] for lab in labs},
+            deck_categories={d.id: {q.category for q in d.questions if q.category} for d in decks})
     except SparkQuillError as err:
         return problems + [err.user_message], result
     problems.extend(render_problems)

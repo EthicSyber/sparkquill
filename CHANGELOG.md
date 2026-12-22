@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.3] - 2026-12-22
+
+Every Academy track now has a lesson quiz, and every written lesson links to its own questions.
+
+### Added
+
+- **Lesson quizzes**: twelve new decks, one per track (`sql-foundations-quiz`, `csharp-guide-quiz` and so on), with 420 multiple-choice questions in all: at least two for each of the 122 written lessons. Most are built from the lesson's own self-check, with the self-check's answer as the explanation; lessons without a self-check got new questions. Each question's category is its lesson's title.
+- **Quiz on this lesson**: a link in every written lesson's "Practice in SparkQuill" box that opens the track's quiz with only that lesson's questions selected. Each track's index page links to the whole quiz.
+- `quiz` in a track's `_track.md` names its lesson quiz deck; `sparkquill check` refuses a deck id that doesn't exist.
+- The play page reads `?category=` and preselects that category.
+- Tests: every written lesson has at least two questions, every question belongs to a written lesson, and the right answer isn't usually the longest choice.
+
+### Changed
+
+- 37 decks and 1,170 questions in all (from 25 and 750).
+
 ## [1.19.2] - 2026-12-21
 
 The KQL track is complete: K5 to K9 are written, so all ten modules of "KQL threat hunting" are now full lessons. 122 of 219 lessons are written.
@@ -574,7 +590,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.3...HEAD
+[1.19.3]: https://github.com/EthicSyber/sparkquill/compare/v1.19.2...v1.19.3
 [1.19.2]: https://github.com/EthicSyber/sparkquill/compare/v1.19.1...v1.19.2
 [1.19.1]: https://github.com/EthicSyber/sparkquill/compare/v1.19.0...v1.19.1
 [1.19.0]: https://github.com/EthicSyber/sparkquill/compare/v1.18.4...v1.19.0

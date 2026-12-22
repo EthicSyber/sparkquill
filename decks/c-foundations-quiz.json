@@ -1,0 +1,924 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "c-foundations-quiz",
+  "title": "C from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the C from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "c"
+  ],
+  "questions": [
+    {
+      "id": "c00-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the three steps between `hello.c` and the program `hello`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parsing, testing and packaging"
+        },
+        {
+          "id": "B",
+          "text": "Preprocessing, compiling and linking"
+        },
+        {
+          "id": "C",
+          "text": "Downloading, compiling and installing"
+        },
+        {
+          "id": "D",
+          "text": "Linking, compiling and running"
+        }
+      ],
+      "answer": "B",
+      "category": "C0: Set up your workshop",
+      "explanation": "Preprocessing (expanding `#include` and macros), compiling (C to machine code in an object file), and linking (joining object files and libraries such as the C library into one program)."
+    },
+    {
+      "id": "c00-q2",
+      "type": "multiple-choice",
+      "prompt": "A program with an out-of-bounds read printed the right answer. Is it correct?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No: out-of-bounds reads are undefined and can break later"
+        },
+        {
+          "id": "B",
+          "text": "Yes: the output is right, so the program is correct"
+        },
+        {
+          "id": "C",
+          "text": "Yes, as long as it isn't built with the sanitizers"
+        },
+        {
+          "id": "D",
+          "text": "No: C programs can only read arrays from the start"
+        }
+      ],
+      "answer": "A",
+      "category": "C0: Set up your workshop",
+      "explanation": "No. Reading past an array is undefined behaviour: it may give the right answer today and crash or leak data tomorrow, or with another compiler or optimisation level. That is why every build while developing uses the sanitizers."
+    },
+    {
+      "id": "c00-q3",
+      "type": "multiple-choice",
+      "prompt": "Why pass `-std=c17` when your compiler might default to something newer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because newer standards generate slower machine code"
+        },
+        {
+          "id": "B",
+          "text": "GCC refuses to compile files that don't name a standard"
+        },
+        {
+          "id": "C",
+          "text": "So the code means the same on every compiler and version"
+        },
+        {
+          "id": "D",
+          "text": "C17 is the only standard whose printf handles %zu"
+        }
+      ],
+      "answer": "C",
+      "category": "C0: Set up your workshop",
+      "explanation": "So the code means the same thing on every compiler and version. GCC 15 and later default to C23, older ones to C17, and Apple clang to its own default; naming the standard makes builds repeatable."
+    },
+    {
+      "id": "c01-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is the buffer `unsigned char buf[16]` and not `char buf[16]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "unsigned char is faster to read from a file with fread"
+        },
+        {
+          "id": "B",
+          "text": "fread can't write raw bytes into an array of plain char"
+        },
+        {
+          "id": "C",
+          "text": "Arrays of plain char are limited to fifteen usable bytes"
+        },
+        {
+          "id": "D",
+          "text": "Plain char is usually signed, so bytes 0x80 to 0xff go negative"
+        }
+      ],
+      "answer": "D",
+      "category": "C1: hexview, a hex viewer",
+      "explanation": "Plain `char` is signed on x86 and most Linux and macOS systems, so bytes from `0x80` to `0xff` become negative numbers. They print as `ffffff80` with `%x` and fail range checks like `b >= 0x20`. `unsigned char` always holds 0 to 255."
+    },
+    {
+      "id": "c01-q2",
+      "type": "multiple-choice",
+      "prompt": "`fread` returned 9 when you asked for 16. What does that mean, and what must the code do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file is corrupt: stop and report a read error"
+        },
+        {
+          "id": "B",
+          "text": "Only 9 bytes came: handle those 9, then check ferror"
+        },
+        {
+          "id": "C",
+          "text": "The other 7 bytes arrive later: call fread again and wait"
+        },
+        {
+          "id": "D",
+          "text": "The buffer is too big: shrink it to 9 bytes for the rest"
+        }
+      ],
+      "answer": "B",
+      "category": "C1: hexview, a hex viewer",
+      "explanation": "Only 9 bytes were read: either the input ended (the usual case for the last block) or an error happened. Process exactly 9 bytes, then check `ferror(f)` to see whether it was an error rather than the end."
+    },
+    {
+      "id": "c01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `parse_count` check `*end != '\\0'`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make sure that the number isn't negative"
+        },
+        {
+          "id": "B",
+          "text": "Because strtoll doesn't stop at letters on its own"
+        },
+        {
+          "id": "C",
+          "text": "To reject arguments with trailing junk, such as 12abc"
+        },
+        {
+          "id": "D",
+          "text": "To find where the input file ends on disk"
+        }
+      ],
+      "answer": "C",
+      "category": "C1: hexview, a hex viewer",
+      "explanation": "`strtoll` stops at the first character that isn't part of a number and reports where through `end`. If that isn't the end of the string, the argument had trailing junk (like `12abc`), and accepting it silently would hide a typo."
+    },
+    {
+      "id": "c02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `table_add` copy each word instead of storing the pointer it was given?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copying a word is faster than storing a pointer to it"
+        },
+        {
+          "id": "B",
+          "text": "Pointers can't be stored as keys in a C hash table"
+        },
+        {
+          "id": "C",
+          "text": "The table only accepts words shorter than a pointer"
+        },
+        {
+          "id": "D",
+          "text": "The caller reuses its buffer for the next word"
+        }
+      ],
+      "answer": "D",
+      "category": "C2: wordfreq, a word counter",
+      "explanation": "The caller's buffer is reused for the next word (and may be on the stack). Storing its address would make every entry point at the same memory, which changes with each word and becomes invalid when the caller returns. The table owns its own copies and frees them in `table_free`."
+    },
+    {
+      "id": "c02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the load factor control, and what happens if a table never grows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Words read per second; the program stops reading at the limit"
+        },
+        {
+          "id": "B",
+          "text": "How full memory is; the program crashes at 100 percent"
+        },
+        {
+          "id": "C",
+          "text": "Entries per bucket; without growing, lists get long and lookups slow"
+        },
+        {
+          "id": "D",
+          "text": "The size of each word; longer words are silently dropped"
+        }
+      ],
+      "answer": "C",
+      "category": "C2: wordfreq, a word counter",
+      "explanation": "Load factor is entries per bucket. Without growing, each bucket's list keeps getting longer, so lookups go from about one comparison to many: with 64 buckets and 100,000 different words, each list holds about 1,500 entries. Doubling at 75% keeps lists short and lookups fast."
+    },
+    {
+      "id": "c02-q3",
+      "type": "multiple-choice",
+      "prompt": "`wordfreq` exits normally but Valgrind says \"definitely lost: 7 bytes in 1 blocks\". Where would you look?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the stack Valgrind prints: likely a word copy never freed"
+        },
+        {
+          "id": "B",
+          "text": "In main's return statement, which skips the final free"
+        },
+        {
+          "id": "C",
+          "text": "In printf, which leaks a few bytes on every call"
+        },
+        {
+          "id": "D",
+          "text": "Nowhere: Valgrind always reports a few lost bytes"
+        }
+      ],
+      "answer": "A",
+      "category": "C2: wordfreq, a word counter",
+      "explanation": "At the stack Valgrind prints for that block: it shows the `malloc` call that made it. 7 bytes suggests a 6-letter word plus its terminator, so the likely bug is a word copy that wasn't freed, for example in `table_free` or on the failure path in `table_add`."
+    },
+    {
+      "id": "c03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `sb->data = realloc(sb->data, cap);` a bug?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If realloc fails, the only pointer to the old block is overwritten"
+        },
+        {
+          "id": "B",
+          "text": "realloc can't be used on a pointer stored in a struct member"
+        },
+        {
+          "id": "C",
+          "text": "realloc always moves the data, so the old pointer is invalid"
+        },
+        {
+          "id": "D",
+          "text": "cap must be a power of two, or realloc returns NULL"
+        }
+      ],
+      "answer": "A",
+      "category": "C3: strbuf, a string library",
+      "explanation": "If `realloc` fails it returns `NULL` and leaves the original block allocated. The assignment overwrites the only pointer to that block, so it leaks, and the string's contents are lost. Assign to a temporary, check it, then update the struct."
+    },
+    {
+      "id": "c03-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `vsnprintf(NULL, 0, fmt, ap)` return, and why is it useful?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zero, because nothing is written to a NULL buffer"
+        },
+        {
+          "id": "B",
+          "text": "The length the output needs, so you can reserve room first"
+        },
+        {
+          "id": "C",
+          "text": "-1, because a NULL buffer is always an error"
+        },
+        {
+          "id": "D",
+          "text": "The number of format specifiers in the format string"
+        }
+      ],
+      "answer": "B",
+      "category": "C3: strbuf, a string library",
+      "explanation": "The number of characters the formatted output would need (not counting the `'\\0'`), without writing anything. It lets you reserve exactly enough room before formatting, so the second call never truncates."
+    },
+    {
+      "id": "c03-q3",
+      "type": "multiple-choice",
+      "prompt": "A test passes normally but fails under `make test`. Is the sanitizer wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Almost certainly not: it found a real bug the normal build hid"
+        },
+        {
+          "id": "B",
+          "text": "Yes: sanitizers often report errors that aren't real bugs"
+        },
+        {
+          "id": "C",
+          "text": "Yes, unless the same test also fails without the sanitizer"
+        },
+        {
+          "id": "D",
+          "text": "It depends only on the optimisation level of the build"
+        }
+      ],
+      "answer": "A",
+      "category": "C3: strbuf, a string library",
+      "explanation": "Almost certainly not. ASan and UBSan report real memory errors and undefined behaviour that happened not to change the result in the normal build. Read the report's first frame in your code and fix the bug; it would surface later with another compiler, input or optimisation level."
+    },
+    {
+      "id": "c04-q1",
+      "type": "multiple-choice",
+      "prompt": "What could go wrong with `sscanf(rest, \"%s from %s\", user, ip)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sscanf can't read two strings with a single format"
+        },
+        {
+          "id": "B",
+          "text": "The %s conversion skips the word from in the line"
+        },
+        {
+          "id": "C",
+          "text": "It stores the IP address before the user name"
+        },
+        {
+          "id": "D",
+          "text": "No width, so a long name overflows the buffer"
+        }
+      ],
+      "answer": "D",
+      "category": "C4: logwatch, an SSH attack spotter",
+      "explanation": "No widths means no limit: an attacker who tries a 500-character user name makes `sscanf` write 500 bytes into a 33-byte array, a stack buffer overflow from a log line. Always give `%s` a width one less than the array size."
+    },
+    {
+      "id": "c04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `logwatch` validate the IP even though sshd wrote it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Other programs or crafted names can fake lines"
+        },
+        {
+          "id": "B",
+          "text": "sshd sometimes writes addresses in hexadecimal form"
+        },
+        {
+          "id": "C",
+          "text": "inet_pton makes the report sort addresses correctly"
+        },
+        {
+          "id": "D",
+          "text": "Validation is only needed to print IPv6 addresses"
+        }
+      ],
+      "answer": "A",
+      "category": "C4: logwatch, an SSH attack spotter",
+      "explanation": "The parser only sees text. Other programs, or an attacker who can write to syslog or chooses a crafted user name containing `from`, can produce lines that look like sshd's. Validating with `inet_pton` means only real addresses reach the report or any blocklist built from it."
+    },
+    {
+      "id": "c04-q3",
+      "type": "multiple-choice",
+      "prompt": "After `struct host *h = host_get(&hs, \"1.2.3.4\");` the code calls `host_get` again for another IP and then increments `h->failures`. What's the bug?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second call can realloc, leaving h pointing at freed memory"
+        },
+        {
+          "id": "B",
+          "text": "host_get returns a copy, so the increment is silently lost"
+        },
+        {
+          "id": "C",
+          "text": "failures is unsigned and wraps round after a few increments"
+        },
+        {
+          "id": "D",
+          "text": "Two hosts can't be looked up in the same function call"
+        }
+      ],
+      "answer": "A",
+      "category": "C4: logwatch, an SSH attack spotter",
+      "explanation": "The second `host_get` can `realloc` the array, moving it. `h` still points at the old memory, so the increment writes into freed memory (use after free). Use `h` before the next `host_get`, or keep an index instead of a pointer."
+    },
+    {
+      "id": "c05-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `fork` return, and to whom?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The child's id in the child, and 0 in the parent"
+        },
+        {
+          "id": "B",
+          "text": "1 on success and 0 on failure, to whoever called it"
+        },
+        {
+          "id": "C",
+          "text": "0 in the child, the child's id in the parent"
+        },
+        {
+          "id": "D",
+          "text": "The child's exit status, returned to the parent"
+        }
+      ],
+      "answer": "C",
+      "category": "C5: minish, a tiny shell",
+      "explanation": "`0` in the child, the child's process id (greater than 0) in the parent, and `-1` in the parent if no child could be created."
+    },
+    {
+      "id": "c05-q2",
+      "type": "multiple-choice",
+      "prompt": "A pipeline `producer | consumer` hangs after the producer finishes. What's the most likely cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pipe is full and the producer is still waiting to write"
+        },
+        {
+          "id": "B",
+          "text": "A write end is still open somewhere, so no end-of-file arrives"
+        },
+        {
+          "id": "C",
+          "text": "The consumer is reading from the wrong file descriptor"
+        },
+        {
+          "id": "D",
+          "text": "The shell forgot to call fork before starting the consumer"
+        }
+      ],
+      "answer": "B",
+      "category": "C5: minish, a tiny shell",
+      "explanation": "A write end of the pipe is still open somewhere: in the shell, in the consumer, or in another child that inherited it. The consumer never sees end-of-file until every copy of the write end is closed. Close both ends in every process that doesn't use them."
+    },
+    {
+      "id": "c05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is `cd` a built-in and `ls` not?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ls is too large a program to build into the shell"
+        },
+        {
+          "id": "B",
+          "text": "Only the shell itself can change its own directory"
+        },
+        {
+          "id": "C",
+          "text": "cd needs root privileges, which a child doesn't have"
+        },
+        {
+          "id": "D",
+          "text": "Built-ins are only used for two-letter commands"
+        }
+      ],
+      "answer": "B",
+      "category": "C5: minish, a tiny shell",
+      "explanation": "`cd` must change the shell's own working directory, which only the shell process can do. `ls` only needs to read the directory and print, which any child process can do, so the shell runs it as a separate program."
+    },
+    {
+      "id": "c05-q4",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `snprintf(cmd, sizeof cmd, \"rm %s\", filename); system(cmd);`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "snprintf can't format file names that contain spaces"
+        },
+        {
+          "id": "B",
+          "text": "A file name with ; or $( ) runs extra commands"
+        },
+        {
+          "id": "C",
+          "text": "rm can't be run through system on Linux or macOS"
+        },
+        {
+          "id": "D",
+          "text": "The command is longer than the buffer can hold"
+        }
+      ],
+      "answer": "B",
+      "category": "C5: minish, a tiny shell",
+      "explanation": "`system` passes the string to `/bin/sh`, so a file name containing `;`, `$(...)` or backticks runs extra commands (command injection), and spaces split the name into several arguments. Use `fork` and `execvp` with an `argv` array (or `posix_spawnp`), which passes the name as one literal argument."
+    },
+    {
+      "id": "c06-q1",
+      "type": "multiple-choice",
+      "prompt": "After a non-blocking `connect`, `poll` reports the socket writable. Is the port open?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes: a writable socket always means it's connected"
+        },
+        {
+          "id": "B",
+          "text": "Not necessarily: check SO_ERROR to be sure"
+        },
+        {
+          "id": "C",
+          "text": "No: writable means the remote port is closed"
+        },
+        {
+          "id": "D",
+          "text": "Only if poll returned within one millisecond"
+        }
+      ],
+      "answer": "B",
+      "category": "C6: portcheck, a TCP port checker",
+      "explanation": "Not necessarily. A finished connect makes the socket writable whether it succeeded or was refused. Read `getsockopt(SO_ERROR)`: `0` means open, `ECONNREFUSED` means closed."
+    },
+    {
+      "id": "c06-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a plain blocking `connect` to a firewalled port take about two minutes on Linux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The kernel always waits two minutes before any connect"
+        },
+        {
+          "id": "B",
+          "text": "The firewall replies with a deliberately slow refusal"
+        },
+        {
+          "id": "C",
+          "text": "The SYN is dropped, so the kernel retries with doubling waits"
+        },
+        {
+          "id": "D",
+          "text": "The DNS lookup for the host takes two minutes"
+        }
+      ],
+      "answer": "C",
+      "category": "C6: portcheck, a TCP port checker",
+      "explanation": "The firewall drops the `SYN` without replying, so the kernel keeps retrying (`tcp_syn_retries`, 6 by default) with a doubling wait between attempts before giving up with `ETIMEDOUT`. A port checker sets its own much shorter timeout with non-blocking sockets and `poll`."
+    },
+    {
+      "id": "c06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `portcheck` replace non-printable bytes in banners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Non-printable bytes make the banner too long to log"
+        },
+        {
+          "id": "B",
+          "text": "The service chooses the banner; escapes could fake output"
+        },
+        {
+          "id": "C",
+          "text": "printf can't print bytes above 127 on any terminal"
+        },
+        {
+          "id": "D",
+          "text": "Replacing them compresses the banner for storage"
+        }
+      ],
+      "answer": "B",
+      "category": "C6: portcheck, a TCP port checker",
+      "explanation": "The banner is chosen by whoever runs the service. Printed raw, control characters and terminal escape sequences could hide lines, fake output, or change the terminal's state. Keeping printable ASCII only, with a length limit, makes the output safe to show and to log."
+    },
+    {
+      "id": "c06-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the IPv6 check look inside `::ffff:a.b.c.d` addresses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're IPv4 in IPv6 form, so the IPv4 part decides"
+        },
+        {
+          "id": "B",
+          "text": "They're always private addresses, so they're allowed"
+        },
+        {
+          "id": "C",
+          "text": "They're invalid addresses and must be refused"
+        },
+        {
+          "id": "D",
+          "text": "IPv6 sockets can't connect to them at all"
+        }
+      ],
+      "answer": "A",
+      "category": "C6: portcheck, a TCP port checker",
+      "explanation": "They are IPv4 addresses written in IPv6 form, and a dual-stack socket can reach the IPv4 host through them. Checking the IPv4 part gives the right answer for both kinds: `::ffff:192.168.0.1` is private and allowed, `::ffff:8.8.8.8` is public and refused. The unit tests include one of each."
+    },
+    {
+      "id": "c07-q1",
+      "type": "multiple-choice",
+      "prompt": "Why read integers byte by byte instead of `memcpy` into a `uint32_t`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "memcpy isn't allowed on data read from a file"
+        },
+        {
+          "id": "B",
+          "text": "The format fixes the byte order; shifts work on any CPU"
+        },
+        {
+          "id": "C",
+          "text": "uint32_t can't hold the values BMP files use"
+        },
+        {
+          "id": "D",
+          "text": "Reading one byte at a time is faster than memcpy"
+        }
+      ],
+      "answer": "B",
+      "category": "C7: bmpfilter, an image filter",
+      "explanation": "The file format fixes the byte order (little-endian for BMP), but `memcpy` copies bytes in the order the CPU uses. Building the value with shifts gives the right number on any CPU, and avoids the alignment and aliasing problems of casting a pointer."
+    },
+    {
+      "id": "c07-q2",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `if (offset + length > size) return -1;`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It should use >= instead of > to include the last byte"
+        },
+        {
+          "id": "B",
+          "text": "size is always zero for BMP files read from disk"
+        },
+        {
+          "id": "C",
+          "text": "length can never be larger than size, so it's redundant"
+        },
+        {
+          "id": "D",
+          "text": "A huge offset can wrap offset + length and pass the check"
+        }
+      ],
+      "answer": "D",
+      "category": "C7: bmpfilter, an image filter",
+      "explanation": "If the file supplies a huge `offset`, `offset + length` can wrap around past `SIZE_MAX` to a small number and pass the check. Check `offset <= size` first, then `length <= size - offset`, which can't overflow."
+    },
+    {
+      "id": "c07-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `bmp_decode` allocate the image only after every check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Allocating memory is slower than checking the header"
+        },
+        {
+          "id": "B",
+          "text": "So a tiny file can't force a huge allocation"
+        },
+        {
+          "id": "C",
+          "text": "malloc can't be called before the header is read"
+        },
+        {
+          "id": "D",
+          "text": "The image size is only known at the end of the file"
+        }
+      ],
+      "answer": "B",
+      "category": "C7: bmpfilter, an image filter",
+      "explanation": "Otherwise a tiny file with a huge width and height could make the program allocate gigabytes (a denial of service) before finding out the pixels aren't there. Checking that all the pixel data is really inside the file first caps the allocation at roughly the file's own size."
+    },
+    {
+      "id": "c07-q4",
+      "type": "multiple-choice",
+      "prompt": "The fuzzer ran for a minute without a crash. Does that prove the parser is safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes: one minute is enough for any parser"
+        },
+        {
+          "id": "B",
+          "text": "No: it says nothing about paths it never reached"
+        },
+        {
+          "id": "C",
+          "text": "Yes, if the parser is under a hundred lines"
+        },
+        {
+          "id": "D",
+          "text": "No: fuzzers only find crashes, never bugs"
+        }
+      ],
+      "answer": "B",
+      "category": "C7: bmpfilter, an image filter",
+      "explanation": "No. It's strong evidence for the paths it reached, and none for the paths it didn't: coverage shows which. Fuzzing complements careful bounds checks and unit tests; it doesn't replace them. Projects that take it seriously fuzz continuously (Google's OSS-Fuzz runs thousands of open-source parsers around the clock)."
+    },
+    {
+      "id": "c08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does an arena give up compared with `malloc`, and what does it gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives up speed, and gains the ability to free any single object"
+        },
+        {
+          "id": "B",
+          "text": "It gives up nothing at all; it's better than malloc in every way"
+        },
+        {
+          "id": "C",
+          "text": "It gives up thread safety, and gains smaller pointers for each object"
+        },
+        {
+          "id": "D",
+          "text": "It gives up freeing single objects, and gains fast, leak-free allocation"
+        }
+      ],
+      "answer": "D",
+      "category": "C8: an arena allocator",
+      "explanation": "It gives up freeing individual objects: memory comes back only on reset or free of the whole arena. It gains very fast allocation (an addition and a comparison), no per-object header, objects that never move, and cleanup that can't leak or double-free."
+    },
+    {
+      "id": "c08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't ASan catch an overflow from one arena object into the next without the poisoning calls?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ASan doesn't work with any custom allocator, poisoned or not"
+        },
+        {
+          "id": "B",
+          "text": "Arena objects live in memory ASan never watches"
+        },
+        {
+          "id": "C",
+          "text": "ASan only checks the stack, not heap allocations"
+        },
+        {
+          "id": "D",
+          "text": "ASan only knows the whole block is valid, so writes inside look legal"
+        }
+      ],
+      "answer": "D",
+      "category": "C8: an arena allocator",
+      "explanation": "ASan only knows about the `malloc` call that created the whole block. Both objects are inside that one valid allocation, so writing from one into the other looks like a legal write. Poisoning the unused bytes and leaving redzones between objects gives ASan the finer-grained picture."
+    },
+    {
+      "id": "c08-q3",
+      "type": "multiple-choice",
+      "prompt": "A program keeps a pointer from the arena after calling `arena_reset`, and later reads it. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value stays the same until the arena itself is freed"
+        },
+        {
+          "id": "B",
+          "text": "The program crashes immediately, in every kind of build"
+        },
+        {
+          "id": "C",
+          "text": "The pointer is set to NULL automatically by the reset"
+        },
+        {
+          "id": "D",
+          "text": "It reads reused memory: a dangling pointer"
+        }
+      ],
+      "answer": "D",
+      "category": "C8: an arena allocator",
+      "explanation": "It's a dangling pointer, the arena version of use-after-free: the memory will be handed out again and overwritten by the next allocations. In an ASan build the reset re-poisons the block, so the read is reported as `use-after-poison`; in a normal build it silently reads whatever is there now."
+    },
+    {
+      "id": "c08-q4",
+      "type": "multiple-choice",
+      "prompt": "The benchmark at `-O0` shows the arena only 1.4x faster. Why is that misleading?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-O0 makes malloc slower but leaves the arena alone"
+        },
+        {
+          "id": "B",
+          "text": "At -O0 the arena is unoptimised but glibc's malloc isn't"
+        },
+        {
+          "id": "C",
+          "text": "Benchmarks are only valid when built with -O3"
+        },
+        {
+          "id": "D",
+          "text": "The arena's code can't be optimised by any compiler"
+        }
+      ],
+      "answer": "B",
+      "category": "C8: an arena allocator",
+      "explanation": "At `-O0` your arena code isn't optimised at all, while glibc's `malloc` was compiled with optimisation when the library was built. The comparison is between unoptimised and optimised code, not between the two designs. Benchmark the build you'll ship, normally `-O2`."
+    },
+    {
+      "id": "c09-q1",
+      "type": "multiple-choice",
+      "prompt": "A test suite is green in the debug build and green in the release build. The release build prints \"unused variable\" warnings for the tests. What's going on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The release build skips the test suite entirely"
+        },
+        {
+          "id": "B",
+          "text": "The warnings are harmless and can be ignored"
+        },
+        {
+          "id": "C",
+          "text": "Unused variables are turned into asserts"
+        },
+        {
+          "id": "D",
+          "text": "Release defines NDEBUG, so every assert vanished"
+        }
+      ],
+      "answer": "D",
+      "category": "C9: Ship it",
+      "explanation": "The release build defines `NDEBUG`, so every `assert` vanished: the variables they checked are now unused, and the tests can't fail. Build the tests with `-UNDEBUG` (or a test macro that doesn't depend on `NDEBUG`)."
+    },
+    {
+      "id": "c09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why might a test pass at `-O1` and fail at `-O2`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-O2 has compiler bugs that -O1 doesn't"
+        },
+        {
+          "id": "B",
+          "text": "The test is too slow to finish at -O2"
+        },
+        {
+          "id": "C",
+          "text": "-O2 removes all printf calls from tests"
+        },
+        {
+          "id": "D",
+          "text": "Undefined behaviour that only -O2 exploits"
+        }
+      ],
+      "answer": "D",
+      "category": "C9: Ship it",
+      "explanation": "The code has undefined behaviour that the optimiser exploits only at the higher level, such as a strict-aliasing violation, a signed overflow, or reading an uninitialised variable. The program was always wrong; `-O2` made it visible. Running the tests in both builds (and under UBSan) catches it."
+    },
+    {
+      "id": "c09-q3",
+      "type": "multiple-choice",
+      "prompt": "What does full RELRO protect against?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Overwriting the GOT to redirect library calls"
+        },
+        {
+          "id": "B",
+          "text": "Reading the program's source code from disk"
+        },
+        {
+          "id": "C",
+          "text": "Every kind of stack buffer overflow"
+        },
+        {
+          "id": "D",
+          "text": "Running the program as the root user"
+        }
+      ],
+      "answer": "A",
+      "category": "C9: Ship it",
+      "explanation": "Dynamically linked programs call library functions through a table of addresses (the GOT). If an attacker can write to memory, overwriting an entry redirects the next call to their code. Full RELRO (`-z relro -z now`) resolves every entry at start-up and then makes the table read-only."
+    },
+    {
+      "id": "c09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why run the fuzzers in CI for only a minute each?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fuzzers can't run for more than a minute at a time"
+        },
+        {
+          "id": "B",
+          "text": "Longer runs never find any more bugs than one minute"
+        },
+        {
+          "id": "C",
+          "text": "GitHub forbids jobs that run longer than five minutes"
+        },
+        {
+          "id": "D",
+          "text": "A minute catches regressions; deep runs go elsewhere"
+        }
+      ],
+      "answer": "D",
+      "category": "C9: Ship it",
+      "explanation": "CI time is shared and every push waits for it. A minute per parser catches regressions in the code you just changed, which is what CI is for. Finding deep bugs takes hours or days of fuzzing, which belongs on a separate schedule or a dedicated fuzzing service, with the corpus kept between runs."
+    }
+  ]
+}

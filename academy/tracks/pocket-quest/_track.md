@@ -5,6 +5,7 @@ project: Console RPG → Quest Server API
 school: C# and .NET
 order: 2
 decks: [csharp]
+quiz: pocket-quest-quiz
 labs: [csharp-repl-basics, csharp-linq-drills]
 ---
 ## How this track works

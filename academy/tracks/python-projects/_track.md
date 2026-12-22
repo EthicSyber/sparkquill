@@ -5,6 +5,7 @@ project: 10 useful projects → your own Python toolbox
 school: Python
 order: 20
 decks: [python]
+quiz: python-projects-quiz
 labs: [python-repl-basics, python-data-drills, python-security-toolkit]
 ---
 ## How this track works

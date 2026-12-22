@@ -5,6 +5,7 @@ project: 10 projects → databases, reports and detections you can rebuild and t
 school: SQL
 order: 50
 decks: [sql]
+quiz: sql-foundations-quiz
 labs: [bash-basics, linux-pipes-and-text]
 ---
 ## How this track works

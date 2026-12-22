@@ -1,0 +1,639 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "pocket-quest-quiz",
+  "title": "Pocket Quest: lesson quiz",
+  "description": "One short quiz per written lesson of the Pocket Quest track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp",
+    "games"
+  ],
+  "questions": [
+    {
+      "id": "l00-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `dotnet build` and `dotnet run`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "build runs the program; run publishes it"
+        },
+        {
+          "id": "B",
+          "text": "build compiles; run builds, then runs it"
+        },
+        {
+          "id": "C",
+          "text": "They are the same command"
+        },
+        {
+          "id": "D",
+          "text": "build downloads the SDK; run compiles"
+        }
+      ],
+      "answer": "B",
+      "category": "L0: Setup",
+      "explanation": "`dotnet build` only compiles the project and shows errors and warnings. `dotnet run` builds it and then runs it."
+    },
+    {
+      "id": "l00-q2",
+      "type": "multiple-choice",
+      "prompt": "`Program.cs` has no `class Program` and no `Main` method. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program won't compile without a Main"
+        },
+        {
+          "id": "B",
+          "text": "It compiles, but nothing runs when started"
+        },
+        {
+          "id": "C",
+          "text": "The runtime asks which method to start with"
+        },
+        {
+          "id": "D",
+          "text": "The compiler writes the class and Main for you"
+        }
+      ],
+      "answer": "D",
+      "category": "L0: Setup",
+      "explanation": "That's top-level statements: the compiler writes the class and `Main` for you, and the code at the top of the file runs top to bottom. Only one file in a project may use them."
+    },
+    {
+      "id": "l00-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between C# and .NET?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They are two names for the same thing"
+        },
+        {
+          "id": "B",
+          "text": ".NET is the language; C# is the runtime"
+        },
+        {
+          "id": "C",
+          "text": "C# is the language; .NET is the platform"
+        },
+        {
+          "id": "D",
+          "text": "C# runs on Windows; .NET on macOS"
+        }
+      ],
+      "answer": "C",
+      "category": "L0: Setup",
+      "explanation": "C# is the language you write. .NET is the platform: the runtime that executes your code, the standard libraries such as `Console` and `List<T>`, and the SDK tools."
+    },
+    {
+      "id": "l01-q1",
+      "type": "multiple-choice",
+      "prompt": "Which property declaration lets everyone read a value but only the class's own methods change it, like a hero's `Hp`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "{ get; init; }"
+        },
+        {
+          "id": "B",
+          "text": "{ get; }"
+        },
+        {
+          "id": "C",
+          "text": "{ get; private set; }"
+        },
+        {
+          "id": "D",
+          "text": "{ get; set; }"
+        }
+      ],
+      "answer": "C",
+      "category": "L1: A Hero is born",
+      "explanation": "`{ get; private set; }`: everyone can read it, and only code inside the class can assign it, so `hero.Hp = 999` elsewhere is a compile error."
+    },
+    {
+      "id": "l01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `Heal` throw `InvalidOperationException`, not `ArgumentOutOfRangeException`, for a dead hero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The heal amount is out of range for a dead hero"
+        },
+        {
+          "id": "B",
+          "text": "Dead heroes have no Hp property left to change"
+        },
+        {
+          "id": "C",
+          "text": "Either exception is equally right in this case"
+        },
+        {
+          "id": "D",
+          "text": "The object, not the argument, is in the wrong state"
+        }
+      ],
+      "answer": "D",
+      "category": "L1: A Hero is born",
+      "explanation": "The argument (the heal amount) is fine; it's the object that's in the wrong state for this call. `ArgumentOutOfRangeException` is for a bad argument, such as a negative amount."
+    },
+    {
+      "id": "l01-q3",
+      "type": "multiple-choice",
+      "prompt": "Is `var x = 5; x = \"hi\";` legal C#?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No: var made x an int for good"
+        },
+        {
+          "id": "B",
+          "text": "Yes: var can hold any type"
+        },
+        {
+          "id": "C",
+          "text": "Yes, but only in Debug builds"
+        },
+        {
+          "id": "D",
+          "text": "No: var can't be used with numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "L1: A Hero is born",
+      "explanation": "No. `var` still means static typing: the compiler works out that `x` is an `int`, and it stays an `int`, so assigning a string is a compile error."
+    },
+    {
+      "id": "l02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `Enemy.Spawn` static, with a private constructor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It creates enemies, so all creation goes through it"
+        },
+        {
+          "id": "B",
+          "text": "Static methods run faster than instance methods"
+        },
+        {
+          "id": "C",
+          "text": "Constructors can't take an enum as a parameter"
+        },
+        {
+          "id": "D",
+          "text": "So that every enemy shares one HP value"
+        }
+      ],
+      "answer": "A",
+      "category": "L2: Enemies appear",
+      "explanation": "`Spawn` creates an enemy, so it's called on the type, not on an existing enemy. The private constructor forces every caller through the one place that knows the right stats."
+    },
+    {
+      "id": "l02-q2",
+      "type": "multiple-choice",
+      "prompt": "A switch expression has no `_` arm and a value matches nothing. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A compile error that stops the build"
+        },
+        {
+          "id": "B",
+          "text": "It quietly returns null at run time"
+        },
+        {
+          "id": "C",
+          "text": "A warning, then an exception at run time"
+        },
+        {
+          "id": "D",
+          "text": "It returns the first arm's value"
+        }
+      ],
+      "answer": "C",
+      "category": "L2: Enemies appear",
+      "explanation": "The compiler only warns (CS8509) that the arms don't cover every value. At run time the unmatched value throws `SwitchExpressionException`, so always handle `_`."
+    },
+    {
+      "id": "l02-q3",
+      "type": "multiple-choice",
+      "prompt": "Can `Random.Shared.Next(5, 10)` return 10?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes: both ends are inclusive"
+        },
+        {
+          "id": "B",
+          "text": "No: the maximum is exclusive"
+        },
+        {
+          "id": "C",
+          "text": "Only rarely"
+        },
+        {
+          "id": "D",
+          "text": "It returns 6 to 10"
+        }
+      ],
+      "answer": "B",
+      "category": "L2: Enemies appear",
+      "explanation": "No. The minimum is inclusive and the maximum is exclusive, so it returns 5 to 9."
+    },
+    {
+      "id": "l03-q1",
+      "type": "multiple-choice",
+      "prompt": "Inside a `switch` inside a loop, what does `break` exit, and what does `continue` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "break leaves the loop; continue leaves the switch"
+        },
+        {
+          "id": "B",
+          "text": "Both leave the loop"
+        },
+        {
+          "id": "C",
+          "text": "Both leave only the switch"
+        },
+        {
+          "id": "D",
+          "text": "break leaves the switch; continue, the loop's pass"
+        }
+      ],
+      "answer": "D",
+      "category": "L3: The battle loop",
+      "explanation": "`break` leaves only the switch, so the loop carries on. `continue` applies to the loop and jumps to its next pass."
+    },
+    {
+      "id": "l03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why use `int.TryParse` rather than `int.Parse` for what the player types?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bad input is expected, so it shouldn't throw"
+        },
+        {
+          "id": "B",
+          "text": "TryParse is the only one that accepts negative numbers"
+        },
+        {
+          "id": "C",
+          "text": "Parse can't read from the console"
+        },
+        {
+          "id": "D",
+          "text": "TryParse rounds decimals"
+        }
+      ],
+      "answer": "A",
+      "category": "L3: The battle loop",
+      "explanation": "Bad input is expected from a user. `int.Parse` throws on text like \"abc\"; `TryParse` returns false (and accepts null), so the program handles it without an exception."
+    },
+    {
+      "id": "l03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't `DateTime.Now` be a `const`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "const can't hold dates of any kind"
+        },
+        {
+          "id": "B",
+          "text": "It must be known at compile time"
+        },
+        {
+          "id": "C",
+          "text": "DateTime.Now is too long"
+        },
+        {
+          "id": "D",
+          "text": "const is only for strings"
+        }
+      ],
+      "answer": "B",
+      "category": "L3: The battle loop",
+      "explanation": "A `const` value is copied into every place it's used at compile time, so it must be known then. A value computed at run time needs `readonly`."
+    },
+    {
+      "id": "l04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `var b = a;` do for a class, and for a struct?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both copy the whole value"
+        },
+        {
+          "id": "B",
+          "text": "Class: shares one object. Struct: copies the whole value"
+        },
+        {
+          "id": "C",
+          "text": "Both share one object"
+        },
+        {
+          "id": "D",
+          "text": "Class: copies the value. Struct: shares the object"
+        }
+      ],
+      "answer": "B",
+      "category": "L4: Value vs reference",
+      "explanation": "For a class it copies the reference, so `a` and `b` share one object. For a struct it copies the whole value, so they're independent."
+    },
+    {
+      "id": "l04-q2",
+      "type": "multiple-choice",
+      "prompt": "Two `new Hero(\"Ari\", 30)` objects and two equal `EnemyStats` records: what does `==` return for each?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "False for the heroes, true for the records"
+        },
+        {
+          "id": "B",
+          "text": "True for both"
+        },
+        {
+          "id": "C",
+          "text": "False for both"
+        },
+        {
+          "id": "D",
+          "text": "True for the heroes, false for the records"
+        }
+      ],
+      "answer": "A",
+      "category": "L4: Value vs reference",
+      "explanation": "False for the heroes: a class compares identity, and they're two different objects. True for the records: records compare their values."
+    },
+    {
+      "id": "l04-q3",
+      "type": "multiple-choice",
+      "prompt": "Is a record a value type?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes: records are always copied"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if it has fewer than four properties"
+        },
+        {
+          "id": "C",
+          "text": "No: it's still a reference type"
+        },
+        {
+          "id": "D",
+          "text": "Only when it's immutable"
+        }
+      ],
+      "answer": "C",
+      "category": "L4: Value vs reference",
+      "explanation": "No. A record has value equality, but it's still a reference type: `b = a` shares one object. Only a `record struct` is a value type."
+    },
+    {
+      "id": "l05-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the type of `hero.EquippedWeapon?.Bonus` when `Bonus` is an `int`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "int, because Bonus is an int"
+        },
+        {
+          "id": "B",
+          "text": "int?, with room for null"
+        },
+        {
+          "id": "C",
+          "text": "object"
+        },
+        {
+          "id": "D",
+          "text": "string?"
+        }
+      ],
+      "answer": "B",
+      "category": "L5: Nothing is something",
+      "explanation": "`int?`: the `?.` lifts the result so there's room for null when there's no weapon. `?? 0` supplies a fallback and unwraps it back to `int`."
+    },
+    {
+      "id": "l05-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `if (enemy.Loot is Weapon loot)` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Converts any loot into a Weapon"
+        },
+        {
+          "id": "B",
+          "text": "Assigns a new Weapon to Loot"
+        },
+        {
+          "id": "C",
+          "text": "Compares two weapons for equality"
+        },
+        {
+          "id": "D",
+          "text": "Checks for a Weapon and declares loot"
+        }
+      ],
+      "answer": "D",
+      "category": "L5: Nothing is something",
+      "explanation": "In one step it checks the value isn't null, checks it's a `Weapon`, and declares a variable `loot` of that type for the body of the `if`."
+    },
+    {
+      "id": "l05-q3",
+      "type": "multiple-choice",
+      "prompt": "Is `roll || isElite` different from `isElite || roll`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Different results for elite enemies"
+        },
+        {
+          "id": "B",
+          "text": "Same result, but roll first always rolls the dice"
+        },
+        {
+          "id": "C",
+          "text": "The second version throws an exception"
+        },
+        {
+          "id": "D",
+          "text": "No difference at all, in any way"
+        }
+      ],
+      "answer": "B",
+      "category": "L5: Nothing is something",
+      "explanation": "The result is the same, but `||` skips the right side when the left is already true. With `roll` first, the dice are rolled even for elites, where the roll can't change anything. Put the cheap, side-effect-free check first."
+    },
+    {
+      "id": "l06-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Can you write `new Character(45)` when `Character` is an abstract class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, if it has a public constructor"
+        },
+        {
+          "id": "B",
+          "text": "No: only subclasses can be created"
+        },
+        {
+          "id": "C",
+          "text": "Yes, but only once"
+        },
+        {
+          "id": "D",
+          "text": "Only inside Program.cs"
+        }
+      ],
+      "answer": "B",
+      "category": "L6 Part 1: The Character base class",
+      "explanation": "No. `abstract` means only subclasses can be created, even if nothing inside is abstract. A generic \"character\" doesn't exist in the game; heroes and enemies do."
+    },
+    {
+      "id": "l06-1-q2",
+      "type": "multiple-choice",
+      "prompt": "In `new Hero(\"Ari\", 45)`, which constructor body runs first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hero's, then Character's"
+        },
+        {
+          "id": "B",
+          "text": "Character's: base(45) runs first"
+        },
+        {
+          "id": "C",
+          "text": "They run at the same time"
+        },
+        {
+          "id": "D",
+          "text": "Only Hero's runs"
+        }
+      ],
+      "answer": "B",
+      "category": "L6 Part 1: The Character base class",
+      "explanation": "`Character`'s: `: base(45)` runs before `Hero`'s body, so the parent is always fully built first, then `Hero` sets `Name`."
+    },
+    {
+      "id": "l06-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `Character c = hero;` work when `Hero h = someCharacter;` fails?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Variables can only be assigned to their parent type"
+        },
+        {
+          "id": "B",
+          "text": "Hero is abstract"
+        },
+        {
+          "id": "C",
+          "text": "Every Hero is a Character, not the other way"
+        },
+        {
+          "id": "D",
+          "text": "someCharacter is null"
+        }
+      ],
+      "answer": "C",
+      "category": "L6 Part 1: The Character base class",
+      "explanation": "Every Hero is a Character, so the first is always safe. A Character might be an Enemy, so the compiler won't assume it's a Hero."
+    },
+    {
+      "id": "l06-2-q1",
+      "type": "multiple-choice",
+      "prompt": "In `Character c = hero; c.Describe();`, which version runs, when `Describe` is virtual and overridden?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hero's: the object's type decides at run time"
+        },
+        {
+          "id": "B",
+          "text": "Character's: the variable's type decides"
+        },
+        {
+          "id": "C",
+          "text": "Both, one after the other"
+        },
+        {
+          "id": "D",
+          "text": "Neither, it's a compile error"
+        }
+      ],
+      "answer": "A",
+      "category": "L6 Part 2: virtual and override",
+      "explanation": "`Hero`'s. For a virtual method, the actual object's type decides at run time, not the variable's type. That's polymorphism."
+    },
+    {
+      "id": "l06-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does warning CS0114 mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The method is never called"
+        },
+        {
+          "id": "B",
+          "text": "The parent's method is private"
+        },
+        {
+          "id": "C",
+          "text": "The child's method hides the parent's"
+        },
+        {
+          "id": "D",
+          "text": "The method has too many parameters"
+        }
+      ],
+      "answer": "C",
+      "category": "L6 Part 2: virtual and override",
+      "explanation": "A method in the child has the same name as the parent's but no `override`, so it hides the parent's method instead of replacing it. Which one runs then depends on the variable's type, which is almost never what you want."
+    },
+    {
+      "id": "l06-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `base.Describe()` do in `Enemy.Describe()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Runs the parent's version as well"
+        },
+        {
+          "id": "B",
+          "text": "Calls Describe on a random character"
+        },
+        {
+          "id": "C",
+          "text": "Makes the method abstract"
+        },
+        {
+          "id": "D",
+          "text": "Prevents further overrides"
+        }
+      ],
+      "answer": "A",
+      "category": "L6 Part 2: virtual and override",
+      "explanation": "It runs the parent's version too, so `Enemy` reuses the HP text instead of writing it again."
+    }
+  ]
+}

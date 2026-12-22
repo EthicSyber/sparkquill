@@ -5,6 +5,7 @@ project: 30 small projects → a full Expense Tracker app
 school: C# and .NET
 order: 1
 decks: [csharp]
+quiz: csharp-guide-quiz
 labs: [csharp-repl-basics, dotnet-cli-workflow, csharp-linq-drills]
 ---
 ## How this guide is different

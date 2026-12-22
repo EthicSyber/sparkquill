@@ -1,0 +1,794 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "rust-tools-quiz",
+  "title": "Rust tools: lesson quiz",
+  "description": "One short quiz per written lesson of the Rust tools track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "rust"
+  ],
+  "questions": [
+    {
+      "id": "r00-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between `cargo check` and `cargo build`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "check runs the tests; build compiles the program for release"
+        },
+        {
+          "id": "B",
+          "text": "check downloads dependencies; build compiles them all"
+        },
+        {
+          "id": "C",
+          "text": "They're the same command; check is just an older name"
+        },
+        {
+          "id": "D",
+          "text": "check skips making machine code; build makes a runnable binary"
+        }
+      ],
+      "answer": "D",
+      "category": "R0: Set up your workshop",
+      "explanation": "`check` runs the compiler's analysis (types, borrows) but skips generating machine code, so it's much faster. `build` produces a runnable binary. Use `check` while writing code, `build` or `run` when you want to run it."
+    },
+    {
+      "id": "r00-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `read_line` need `&mut name` and not just `name`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Passing name would move it away; &mut lends it to append to"
+        },
+        {
+          "id": "B",
+          "text": "read_line only accepts references to numbers, not strings"
+        },
+        {
+          "id": "C",
+          "text": "&mut makes reading a line from the terminal faster"
+        },
+        {
+          "id": "D",
+          "text": "Without &mut, the line is printed instead of stored"
+        }
+      ],
+      "answer": "A",
+      "category": "R0: Set up your workshop",
+      "explanation": "Passing `name` would move the `String` into `read_line`, and you'd lose it. `&mut name` lends it with permission to change it, so `read_line` can append the line and you still own the string afterwards."
+    },
+    {
+      "id": "r00-q3",
+      "type": "multiple-choice",
+      "prompt": "Where do Cargo's build files go, and should they be committed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In src/, and they must be committed with every change"
+        },
+        {
+          "id": "B",
+          "text": "In ~/.cargo, and they must be committed for others"
+        },
+        {
+          "id": "C",
+          "text": "In target/, which must be committed so others can run it"
+        },
+        {
+          "id": "D",
+          "text": "In target/, not committed; Cargo.lock is committed for programs"
+        }
+      ],
+      "answer": "D",
+      "category": "R0: Set up your workshop",
+      "explanation": "Into `target/` (`target/debug` or `target/release`). No: they can be rebuilt from source and are large, so `target/` is in `.gitignore`. Do commit `Cargo.lock` for programs."
+    },
+    {
+      "id": "r01-q1",
+      "type": "multiple-choice",
+      "prompt": "`count` takes `words: &mut HashMap<String, usize>`. Why `&mut`, and why not just `HashMap<String, usize>`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HashMap can't be passed by value to any function"
+        },
+        {
+          "id": "B",
+          "text": "By value would move the map in; &mut lends it across files"
+        },
+        {
+          "id": "C",
+          "text": "&mut makes the map read-only for the function"
+        },
+        {
+          "id": "D",
+          "text": "By value copies the map each call, which is slow but fine"
+        }
+      ],
+      "answer": "B",
+      "category": "R1: tally, a word counter",
+      "explanation": "Taking the map by value would move it into `count`, so the caller would lose it after the first file. `&mut` lends it with permission to change it, so the same map collects words from every file and the caller keeps ownership."
+    },
+    {
+      "id": "r01-q2",
+      "type": "multiple-choice",
+      "prompt": "`\"café\".len()` is 5. Why, and how do you count the characters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "len() counts a hidden terminator; use size() instead"
+        },
+        {
+          "id": "B",
+          "text": "len() counts accents separately; use letters() instead"
+        },
+        {
+          "id": "C",
+          "text": "len() counts bytes, and é is two; use chars().count()"
+        },
+        {
+          "id": "D",
+          "text": "The string has a trailing space; call trim() first"
+        }
+      ],
+      "answer": "C",
+      "category": "R1: tally, a word counter",
+      "explanation": "`len()` counts bytes, and `é` is two bytes in UTF-8. `\"café\".chars().count()` is 4."
+    },
+    {
+      "id": "r01-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `#[derive(Default)]` give `Counts`, and where is it used?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A Display implementation for printing the counts nicely"
+        },
+        {
+          "id": "B",
+          "text": "Counts::default() with every field 0, used to start each count"
+        },
+        {
+          "id": "C",
+          "text": "A way to compare two Counts values for equality"
+        },
+        {
+          "id": "D",
+          "text": "Automatic saving of the counts to a file on exit"
+        }
+      ],
+      "answer": "B",
+      "category": "R1: tally, a word counter",
+      "explanation": "A `Counts::default()` with every field set to its own default, which is 0 for numbers. It's the starting value for each file's counts and for the total."
+    },
+    {
+      "id": "r02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a missing task file treated as an empty list, but invalid JSON treated as an error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "serde can't read invalid JSON, so there's no choice but to stop"
+        },
+        {
+          "id": "B",
+          "text": "Missing files are always treated as errors elsewhere in Rust"
+        },
+        {
+          "id": "C",
+          "text": "Missing is normal on first use; bad JSON is damaged data to keep"
+        },
+        {
+          "id": "D",
+          "text": "An empty list can't be saved as JSON, so it must fail"
+        }
+      ],
+      "answer": "C",
+      "category": "R2: todo, a task list",
+      "explanation": "A missing file is normal on first use. Invalid JSON means the user's data is damaged; treating it as empty would let the next save overwrite (and lose) their tasks. Failing loudly keeps the damaged file for them to fix."
+    },
+    {
+      "id": "r02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `#[from] io::Error` give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new io::Error type defined just for this program"
+        },
+        {
+          "id": "B",
+          "text": "A way to ignore io errors when the file is missing"
+        },
+        {
+          "id": "C",
+          "text": "A From impl so ? converts it, and it becomes the source"
+        },
+        {
+          "id": "D",
+          "text": "A macro that retries failed file reads three times"
+        }
+      ],
+      "answer": "C",
+      "category": "R2: todo, a task list",
+      "explanation": "An `impl From<io::Error> for TodoError`, so `?` on any `io::Result` inside a function returning `Result<_, TodoError>` converts the error automatically. thiserror also makes it the error's `source()`, which is how anyhow prints the \"Caused by\" chain."
+    },
+    {
+      "id": "r02-q3",
+      "type": "multiple-choice",
+      "prompt": "`complete` returns `Result<&Task, TodoError>`. What would stop you calling `list.remove(…)` while holding that `&Task`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing; Rust allows changing a list while borrowed"
+        },
+        {
+          "id": "B",
+          "text": "The compiler's dead code warning about unused results"
+        },
+        {
+          "id": "C",
+          "text": "A runtime panic inside Vec::remove when it's called"
+        },
+        {
+          "id": "D",
+          "text": "The borrow checker: the shared borrow blocks remove's &mut"
+        }
+      ],
+      "answer": "D",
+      "category": "R2: todo, a task list",
+      "explanation": "The borrow checker. The `&Task` borrows from `list`, and `remove` needs `&mut list`. You can't have a shared and a mutable borrow at once, so you must finish with the reference (print the title) before changing the list."
+    },
+    {
+      "id": "r03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `LINE` a `static LazyLock<Regex>` instead of a `Regex::new` call inside `parse_line`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the regex is compiled once, not per line"
+        },
+        {
+          "id": "B",
+          "text": "Regex::new can't be called inside a function at all"
+        },
+        {
+          "id": "C",
+          "text": "A static regex matches more accurately than a local one"
+        },
+        {
+          "id": "D",
+          "text": "LazyLock makes the regex case-insensitive by default"
+        }
+      ],
+      "answer": "A",
+      "category": "R3: authscan, a login attack detector",
+      "explanation": "Compiling a regex is far more expensive than matching one. Inside `parse_line` it would be rebuilt for every line of the log. `LazyLock` compiles it once, on first use, and shares it (safely, even across threads) after that."
+    },
+    {
+      "id": "r03-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `Vec<Box<dyn Detector>>` let you do that `Vec<BruteForce>` can't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hold different detector types in one list"
+        },
+        {
+          "id": "B",
+          "text": "Store every detector on the stack instead of the heap"
+        },
+        {
+          "id": "C",
+          "text": "Run all the detectors in parallel automatically"
+        },
+        {
+          "id": "D",
+          "text": "Sort the detectors by name before running them"
+        }
+      ],
+      "answer": "A",
+      "category": "R3: authscan, a login attack detector",
+      "explanation": "Hold different detector types in one list. Each `Box<dyn Detector>` is a pointer to some type that implements the trait, and calls go through the trait at run time. `Vec<BruteForce>` can only hold `BruteForce` values."
+    },
+    {
+      "id": "r03-q3",
+      "type": "multiple-choice",
+      "prompt": "An attacker sends one guess every 90 seconds. With the default `--window 60 --threshold 5`, what does authscan report, and how could you catch them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A brute-force alert every 90 seconds for as long as it continues"
+        },
+        {
+          "id": "B",
+          "text": "An error, because a 60-second window is too short for the data"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all, anywhere in the report, for that address"
+        },
+        {
+          "id": "D",
+          "text": "No alert, though it tops the list; widen the window or add a detector"
+        }
+      ],
+      "answer": "D",
+      "category": "R3: authscan, a login attack detector",
+      "explanation": "No brute-force alert: there's never more than one failure in any 60-second window. They'd still appear at the top of \"Top sources of failed logins\". To alert on them, widen the window (`--window 3600`) or add a total-failures detector like the one in practice task 1."
+    },
+    {
+      "id": "r04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `filter_entry` do that a `filter` after the walk wouldn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sorts the entries by name as it walks"
+        },
+        {
+          "id": "B",
+          "text": "It follows symbolic links to other folders"
+        },
+        {
+          "id": "C",
+          "text": "It reads the files in parallel as it walks"
+        },
+        {
+          "id": "D",
+          "text": "It prunes: walkdir never enters rejected folders"
+        }
+      ],
+      "answer": "D",
+      "category": "R4: seek, your own grep",
+      "explanation": "It prunes: when it returns `false` for a folder, walkdir doesn't descend into it at all. A plain `filter` would still walk every file inside `target/` or `.git/` and only discard them afterwards, which can be thousands of wasted reads."
+    },
+    {
+      "id": "r04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why print with `writeln!` to a `BufWriter` instead of `println!`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "println! can't print to a terminal when output is piped"
+        },
+        {
+          "id": "B",
+          "text": "It batches writes and handles a closed pipe"
+        },
+        {
+          "id": "C",
+          "text": "writeln! adds colour to matches, and println! doesn't"
+        },
+        {
+          "id": "D",
+          "text": "BufWriter keeps output in order, and println! doesn't"
+        }
+      ],
+      "answer": "B",
+      "category": "R4: seek, your own grep",
+      "explanation": "Two reasons. Speed: `println!` locks stdout and may write on every call, while a `BufWriter` batches output into large writes. Robustness: `writeln!` returns a `Result`, so a closed pipe (`seek … | head`) is an error the program can handle, while `println!` panics."
+    },
+    {
+      "id": "r04-q3",
+      "type": "multiple-choice",
+      "prompt": "`seek` exits with 1 when nothing matched. Why not 0, since nothing went wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Scripts test the exit code: 0 found, 1 not found, 2 error"
+        },
+        {
+          "id": "B",
+          "text": "Every Rust program must exit with 1 when it finishes"
+        },
+        {
+          "id": "C",
+          "text": "Exit code 0 is reserved for errors by the shell"
+        },
+        {
+          "id": "D",
+          "text": "It signals that the search took longer than usual"
+        }
+      ],
+      "answer": "A",
+      "category": "R4: seek, your own grep",
+      "explanation": "Scripts use the exit code to ask \"did it find anything?\": `if seek -q TODO src; then echo \"unfinished work\"; fi`. grep, ripgrep and most search tools follow the same 0 = found, 1 = not found, 2 = error convention, so `seek` can drop into existing scripts."
+    },
+    {
+      "id": "r05-q1",
+      "type": "multiple-choice",
+      "prompt": "How does a worker know there are no more jobs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each worker counts the ports it has finished checking"
+        },
+        {
+          "id": "B",
+          "text": "A special port number, 0, is sent last to mean stop"
+        },
+        {
+          "id": "C",
+          "text": "recv() fails once it's empty and all Senders are gone"
+        },
+        {
+          "id": "D",
+          "text": "The main thread kills the workers when it's done"
+        }
+      ],
+      "answer": "C",
+      "category": "R5: portprobe, a TCP port checker",
+      "explanation": "`recv()` returns `Err` once the channel is empty and every `Sender` has been dropped. `scan` sends all ports and then drops `job_tx`, so each worker's next `recv()` after the queue empties fails and the loop breaks."
+    },
+    {
+      "id": "r05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can the workers use `&jobs` here, when `thread::spawn` would need an `Arc`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "jobs is a static variable, so every thread can see it"
+        },
+        {
+          "id": "B",
+          "text": "Scoped threads copy all the data they use automatically"
+        },
+        {
+          "id": "C",
+          "text": "Arc is only needed on Windows, not on macOS or Linux"
+        },
+        {
+          "id": "D",
+          "text": "Scoped threads always finish before scope returns"
+        }
+      ],
+      "answer": "D",
+      "category": "R5: portprobe, a TCP port checker",
+      "explanation": "`thread::scope` guarantees every thread it spawns has finished before `scope` returns, so a borrow of a local variable lives long enough. `thread::spawn` threads may run after the function returns, so they need data they own, such as an `Arc` clone."
+    },
+    {
+      "id": "r05-q3",
+      "type": "multiple-choice",
+      "prompt": "A port reports \"filtered\" on your home network. What are two possible causes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The port is open, but the service is busy with other clients"
+        },
+        {
+          "id": "B",
+          "text": "The port number is outside the valid range of 1 to 65535"
+        },
+        {
+          "id": "C",
+          "text": "The service actively refused the connection with a reset"
+        },
+        {
+          "id": "D",
+          "text": "A firewall dropped it silently, or no reply came before the timeout"
+        }
+      ],
+      "answer": "D",
+      "category": "R5: portprobe, a TCP port checker",
+      "explanation": "A firewall on the host or a router dropped the connection attempt without answering, or the host is down or unreachable so nothing answered before the timeout. A too-short timeout on a slow network can also make an open port look filtered; try `-t 2000`."
+    },
+    {
+      "id": "r06-q1",
+      "type": "multiple-choice",
+      "prompt": "What does calling `check_site(&client, &site, &defaults)` do if you never `.await` it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: futures are lazy, so no request is sent"
+        },
+        {
+          "id": "B",
+          "text": "It sends the request but ignores the reply"
+        },
+        {
+          "id": "C",
+          "text": "It blocks the thread until the request is done"
+        },
+        {
+          "id": "D",
+          "text": "It panics at run time with a warning"
+        }
+      ],
+      "answer": "A",
+      "category": "R6: uptime, a website checker",
+      "explanation": "Nothing. It creates a future and drops it; no request is sent. Rust's futures are lazy, and the compiler warns: \"unused implementer of `Future` that must be used\"."
+    },
+    {
+      "id": "r06-q2",
+      "type": "multiple-choice",
+      "prompt": "With `--limit 3` and ten sites that each take one second, about how long does `check_all` take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About four seconds"
+        },
+        {
+          "id": "B",
+          "text": "About one second"
+        },
+        {
+          "id": "C",
+          "text": "About ten seconds"
+        },
+        {
+          "id": "D",
+          "text": "About three seconds"
+        }
+      ],
+      "answer": "A",
+      "category": "R6: uptime, a website checker",
+      "explanation": "About four seconds: three run at a time, so the ten sites go in four rounds (3, 3, 3, 1). Without the semaphore it would be about one second, at the cost of ten requests at once."
+    },
+    {
+      "id": "r06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why report p95 instead of the average response time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A few slow answers distort an average; p95 shows them"
+        },
+        {
+          "id": "B",
+          "text": "Averages can't be computed for time durations"
+        },
+        {
+          "id": "C",
+          "text": "p95 is always lower than the average, so it looks better"
+        },
+        {
+          "id": "D",
+          "text": "p95 only counts the checks that failed"
+        }
+      ],
+      "answer": "A",
+      "category": "R6: uptime, a website checker",
+      "explanation": "A few very slow answers drag an average up (or a lot of fast ones hide them), so it describes no real request. p95 says \"95% of checks were at least this fast\", which shows the slow experiences that users actually notice, while p50 shows the typical one."
+    },
+    {
+      "id": "r07-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a file integrity monitor use SHA-256 rather than CRC32?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SHA-256 is faster to compute than CRC32 on large files"
+        },
+        {
+          "id": "B",
+          "text": "CRC32 can't hash files larger than four gigabytes"
+        },
+        {
+          "id": "C",
+          "text": "CRC32 can be forged; a matching SHA-256 means the same content"
+        },
+        {
+          "id": "D",
+          "text": "CRC32 isn't available in Rust's standard library"
+        }
+      ],
+      "answer": "C",
+      "category": "R7: tripwire, a file integrity monitor",
+      "explanation": "CRC32 only detects accidental corruption; an attacker can append bytes to a modified file so its CRC matches the original. Nobody can find a second input with a given SHA-256 hash, so a matching hash means unchanged contents."
+    },
+    {
+      "id": "r07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does switching `into_iter()` to `into_par_iter()` change, and what doesn't it change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hashing uses several cores; the result and order stay the same"
+        },
+        {
+          "id": "B",
+          "text": "Hashing is faster, but results come back in a random order"
+        },
+        {
+          "id": "C",
+          "text": "It changes which files are hashed to only the large ones"
+        },
+        {
+          "id": "D",
+          "text": "It needs a Mutex around the map, or results are lost"
+        }
+      ],
+      "answer": "A",
+      "category": "R7: tripwire, a file integrity monitor",
+      "explanation": "It spreads the `map` work across rayon's thread pool, so files are hashed on several cores at once. It doesn't change the result: `collect` returns the items in the original order, and the closure has no shared mutable state, so there's nothing to race on."
+    },
+    {
+      "id": "r07-q3",
+      "type": "multiple-choice",
+      "prompt": "An attacker with root access changed `/etc/passwd` and then ran `tripwire init /etc`. How do you defend against that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run tripwire init more often, so changes are caught"
+        },
+        {
+          "id": "B",
+          "text": "Hash /etc/passwd twice, with two algorithms"
+        },
+        {
+          "id": "C",
+          "text": "Make the baseline file hidden and read-only"
+        },
+        {
+          "id": "D",
+          "text": "Keep the baseline where the attacker can't write it"
+        }
+      ],
+      "answer": "D",
+      "category": "R7: tripwire, a file integrity monitor",
+      "explanation": "Keep the trusted baseline where the attacker can't write it: on another machine, read-only media, or versioned remote storage. Then compare the server's files (or a fresh baseline from it) against that copy, ideally from the other machine."
+    },
+    {
+      "id": "r08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `with_db` use `spawn_blocking` instead of locking the connection and querying directly in the handler?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQLite calls block, stalling every request on that worker"
+        },
+        {
+          "id": "B",
+          "text": "spawn_blocking makes the queries return in order"
+        },
+        {
+          "id": "C",
+          "text": "Locks can't be used inside async functions at all"
+        },
+        {
+          "id": "D",
+          "text": "SQLite can only be called from newly created threads"
+        }
+      ],
+      "answer": "A",
+      "category": "R8: A notes API",
+      "explanation": "SQLite calls block the thread. tokio runs many requests on a few worker threads, so blocking one stalls every request scheduled on it. `spawn_blocking` runs the call on a separate pool of threads meant for blocking work, and the handler just awaits the result."
+    },
+    {
+      "id": "r08-q2",
+      "type": "multiple-choice",
+      "prompt": "What would `format!(\"SELECT ... WHERE title LIKE '%{search}%'\")` allow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because LIKE escapes the text automatically"
+        },
+        {
+          "id": "B",
+          "text": "Only slower queries, since LIKE can't use an index"
+        },
+        {
+          "id": "C",
+          "text": "A crash whenever the search text is empty"
+        },
+        {
+          "id": "D",
+          "text": "SQL injection: input such as ' OR 1=1 -- changes the query"
+        }
+      ],
+      "answer": "D",
+      "category": "R8: A notes API",
+      "explanation": "SQL injection: the search text becomes part of the SQL, so input like `' OR 1=1 --` changes the query (here, returning every note; with other statements, reading or deleting data). Parameters keep values separate from the SQL text, so input can never change the query."
+    },
+    {
+      "id": "r08-q3",
+      "type": "multiple-choice",
+      "prompt": "The middleware compares keys with a fold over XOR instead of `==`. What attack does that prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A brute-force attack that tries every possible key"
+        },
+        {
+          "id": "B",
+          "text": "Cross-site scripting through the key header"
+        },
+        {
+          "id": "C",
+          "text": "Replaying an old request with a valid key"
+        },
+        {
+          "id": "D",
+          "text": "A timing attack that recovers the key byte by byte"
+        }
+      ],
+      "answer": "D",
+      "category": "R8: A notes API",
+      "explanation": "A timing attack. `==` returns as soon as a byte differs, so guesses with more correct leading bytes take slightly longer. An attacker who measures many responses can recover the key one byte at a time. A constant-time comparison takes the same time for any guess of the right length."
+    },
+    {
+      "id": "r09-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `cargo test` run that a plain `#[test]` suite doesn't cover?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Benchmarks: the functions marked with #[bench]"
+        },
+        {
+          "id": "B",
+          "text": "Clippy lints on every file in the crate"
+        },
+        {
+          "id": "C",
+          "text": "Integration tests stored in other repositories"
+        },
+        {
+          "id": "D",
+          "text": "Doc tests: the examples in /// and //! comments"
+        }
+      ],
+      "answer": "D",
+      "category": "R9: Ship it",
+      "explanation": "Doc tests: every code example in `///` and `//!` comments is compiled and run, so the documentation's examples are checked on every test run and can't drift from the code."
+    },
+    {
+      "id": "r09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the release workflow create the GitHub release in a separate job instead of in each build job?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parallel jobs would race to create the release"
+        },
+        {
+          "id": "B",
+          "text": "GitHub only lets a single job upload release files"
+        },
+        {
+          "id": "C",
+          "text": "Build jobs have no network access to reach GitHub"
+        },
+        {
+          "id": "D",
+          "text": "A separate job makes the five builds run faster"
+        }
+      ],
+      "answer": "A",
+      "category": "R9: Ship it",
+      "explanation": "Five build jobs run in parallel; if each tried to create the release, they'd race (one creates it, the others fail or duplicate). One job that runs after all builds succeed creates the release once with every file, and no release appears at all if any platform failed."
+    },
+    {
+      "id": "r09-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes trusted publishing safer than storing a crates.io API token as a repository secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No long-lived token: each run gets a short-lived one"
+        },
+        {
+          "id": "B",
+          "text": "The token is encrypted twice before it's stored"
+        },
+        {
+          "id": "C",
+          "text": "crates.io no longer accepts API tokens at all"
+        },
+        {
+          "id": "D",
+          "text": "It hides the crate's source code from the public"
+        }
+      ],
+      "answer": "A",
+      "category": "R9: Ship it",
+      "explanation": "There's no long-lived token to steal. GitHub issues a short-lived identity token to that specific workflow run, crates.io checks it matches the repository, workflow and environment you configured, and returns a crates.io token that expires within minutes. A leaked secret can't be reused, and there's nothing to rotate."
+    }
+  ]
+}
