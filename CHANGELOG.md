@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.10] - 2026-12-22
+
+The JavaScript track finishes Part 1, Language foundations.
+
+### Added
+
+- **J5 Strings and template literals**: quotes, escapes and template literals, `at()` and `slice`, searching, `trim`, `padStart`, `split` and `join`, `replace` against `replaceAll`, immutability, `localeCompare` with its options, Unicode and emoji (`[...s]`, `Intl.Segmenter`, `normalize`) and a first tagged template that escapes HTML. The project is a live password strength checker that scores length first.
+- **J6 Decisions and loops**: `if`/`else`, truthiness, guard clauses, `switch` and fall-through, `for`, `while` and `do…while`, `for…of` against `for…in`, `break`, `continue` and labels. The project is a number guessing game in the page.
+- **J7 Functions**: declarations, expressions and arrows, hoisting, missing arguments, defaults, rest and spread, returning several values, functions as values (lookup tables, callbacks, functions that return functions), and pure functions against side effects. The project is a calculator with memory, driven by tables of operators and commands.
+- **J8 Arrays and array methods**: adding and removing, mutating methods against copying ones (`toSorted`, `toSpliced`, `with`), searching, `map`, `filter` and `reduce`, sorting numbers and objects with tie-breaks, spread, destructuring and `structuredClone`. The project is a grade book report.
+- **J9 Objects and JSON**: literals, bracket access and computed keys, `Object.hasOwn`, methods, destructuring and options objects, spread updates, references, `Object.entries`/`fromEntries`/`groupBy`, and JSON with its limits and the need to check parsed data. The project is a contact book (the Part 1 capstone) with search, grouping, and JSON export and import that validates what it reads.
+- 15 quiz questions for J5 to J9 in the JavaScript lesson quiz.
+
+Every example's output in these lessons was taken from Chrome, running the code the way the Academy runner does.
+
 ## [1.19.9] - 2026-12-22
 
 HTML & CSS moves from single pages to whole sites, and into CSS.
@@ -674,7 +689,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.9...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.10...HEAD
+[1.19.10]: https://github.com/EthicSyber/sparkquill/compare/v1.19.9...v1.19.10
 [1.19.9]: https://github.com/EthicSyber/sparkquill/compare/v1.19.8...v1.19.9
 [1.19.8]: https://github.com/EthicSyber/sparkquill/compare/v1.19.7...v1.19.8
 [1.19.7]: https://github.com/EthicSyber/sparkquill/compare/v1.19.6...v1.19.7

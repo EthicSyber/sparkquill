@@ -454,6 +454,396 @@
       "explanation": "Numbers are binary floating point, so decimal fractions like 0.1 can't be stored exactly and errors creep in (`0.1 + 0.2` is `0.30000000000000004`). Whole numbers up to 2⁵³ are exact, so working in cents keeps sums and comparisons correct; convert to dollars only to display."
     },
     {
+      "id": "j05-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"banana\".replace(\"a\", \"o\") return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"bonono\""
+        },
+        {
+          "id": "B",
+          "text": "\"bonana\""
+        },
+        {
+          "id": "C",
+          "text": "\"banano\""
+        },
+        {
+          "id": "D",
+          "text": "\"banana\""
+        }
+      ],
+      "answer": "B",
+      "category": "J5: Strings and template literals",
+      "explanation": "With a plain string, replace changes only the first match. Use replaceAll to change every one."
+    },
+    {
+      "id": "j05-q2",
+      "type": "multiple-choice",
+      "prompt": "After let s = \"hi\"; s.toUpperCase(); what is s?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The upper-case version"
+        },
+        {
+          "id": "B",
+          "text": "Still \"hi\""
+        },
+        {
+          "id": "C",
+          "text": "undefined"
+        },
+        {
+          "id": "D",
+          "text": "An empty string"
+        }
+      ],
+      "answer": "B",
+      "category": "J5: Strings and template literals",
+      "explanation": "Strings are immutable: toUpperCase returns a new string, which was thrown away. Write s = s.toUpperCase() to keep it."
+    },
+    {
+      "id": "j05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can \"👍\".length be 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Emoji are stored twice so that older browsers can show them"
+        },
+        {
+          "id": "B",
+          "text": "Strings always count a hidden end-of-text marker in .length"
+        },
+        {
+          "id": "C",
+          "text": ".length counts UTF-16 code units, and most emoji need two"
+        },
+        {
+          "id": "D",
+          "text": "Emoji are converted into two ASCII letters when stored"
+        }
+      ],
+      "answer": "C",
+      "category": "J5: Strings and template literals",
+      "explanation": "Count with [...s].length for code points, or Intl.Segmenter for what people see as characters."
+    },
+    {
+      "id": "j06-q1",
+      "type": "multiple-choice",
+      "prompt": "A switch case has no break or return. What happens when it matches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only that case runs, then the switch ends"
+        },
+        {
+          "id": "B",
+          "text": "A SyntaxError, because every case needs a break"
+        },
+        {
+          "id": "C",
+          "text": "The default case runs instead of the match"
+        },
+        {
+          "id": "D",
+          "text": "It falls through into the next case's code too"
+        }
+      ],
+      "answer": "D",
+      "category": "J6: Decisions and loops",
+      "explanation": "Without break, execution carries on into the following cases' code until a break, a return or the end."
+    },
+    {
+      "id": "j06-q2",
+      "type": "multiple-choice",
+      "prompt": "Which loop gives you each value of an array?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "for (const x in arr)"
+        },
+        {
+          "id": "B",
+          "text": "for (const x of arr)"
+        },
+        {
+          "id": "C",
+          "text": "while (x of arr)"
+        },
+        {
+          "id": "D",
+          "text": "arr.forIn((x) => …)"
+        }
+      ],
+      "answer": "B",
+      "category": "J6: Decisions and loops",
+      "explanation": "for…of gives values. for…in gives keys, as strings, plus any extra properties, so it's a trap on arrays."
+    },
+    {
+      "id": "j06-q3",
+      "type": "multiple-choice",
+      "prompt": "When does a do…while body run where a while body wouldn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the loop body contains a break statement"
+        },
+        {
+          "id": "B",
+          "text": "When the condition is false from the start"
+        },
+        {
+          "id": "C",
+          "text": "When the condition is a string instead of a boolean"
+        },
+        {
+          "id": "D",
+          "text": "Never: the two loops always behave the same"
+        }
+      ],
+      "answer": "B",
+      "category": "J6: Decisions and loops",
+      "explanation": "do…while runs its body once before checking the condition."
+    },
+    {
+      "id": "j07-q1",
+      "type": "multiple-choice",
+      "prompt": "What does button.addEventListener(\"click\", save()) do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calls save on every click, the same as passing save"
+        },
+        {
+          "id": "B",
+          "text": "Calls save once, straight away, and uses its result as the listener"
+        },
+        {
+          "id": "C",
+          "text": "Throws a SyntaxError because listeners can't have brackets"
+        },
+        {
+          "id": "D",
+          "text": "Waits until the page has loaded, then calls save once"
+        }
+      ],
+      "answer": "B",
+      "category": "J7: Functions",
+      "explanation": "save() is a call. To pass the function itself, write save without the brackets."
+    },
+    {
+      "id": "j07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does const make = () => { value: 1 }; return from make()?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "{ value: 1 }"
+        },
+        {
+          "id": "B",
+          "text": "undefined"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "A SyntaxError"
+        }
+      ],
+      "answer": "B",
+      "category": "J7: Functions",
+      "explanation": "The braces are read as a function body. Wrap an object in brackets: () => ({ value: 1 })."
+    },
+    {
+      "id": "j07-q3",
+      "type": "multiple-choice",
+      "prompt": "When is a default parameter used?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the argument is missing or undefined"
+        },
+        {
+          "id": "B",
+          "text": "When the argument is any falsy value"
+        },
+        {
+          "id": "C",
+          "text": "When the argument is null"
+        },
+        {
+          "id": "D",
+          "text": "Only when no arguments at all are passed"
+        }
+      ],
+      "answer": "A",
+      "category": "J7: Functions",
+      "explanation": "Defaults apply only for undefined; null, 0 and \"\" are used as they are."
+    },
+    {
+      "id": "j08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does [10, 9, 1, 100].toSorted() return?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[1, 9, 10, 100]"
+        },
+        {
+          "id": "B",
+          "text": "[1, 10, 100, 9]"
+        },
+        {
+          "id": "C",
+          "text": "[100, 10, 9, 1]"
+        },
+        {
+          "id": "D",
+          "text": "[10, 9, 1, 100]"
+        }
+      ],
+      "answer": "B",
+      "category": "J8: Arrays and array methods",
+      "explanation": "Without a compare function, items are sorted as strings. Pass (a, b) => a - b to sort numbers."
+    },
+    {
+      "id": "j08-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between sort and toSorted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sort changes the array itself; toSorted returns a sorted copy"
+        },
+        {
+          "id": "B",
+          "text": "sort is faster, but toSorted is more accurate with numbers"
+        },
+        {
+          "id": "C",
+          "text": "toSorted only works on arrays of numbers or of strings"
+        },
+        {
+          "id": "D",
+          "text": "There's none: toSorted is just a newer name for sort"
+        }
+      ],
+      "answer": "A",
+      "category": "J8: Arrays and array methods",
+      "explanation": "sort mutates the array (and returns it); toSorted leaves it alone."
+    },
+    {
+      "id": "j08-q3",
+      "type": "multiple-choice",
+      "prompt": "Which method would you use to total a list of prices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "map"
+        },
+        {
+          "id": "B",
+          "text": "filter"
+        },
+        {
+          "id": "C",
+          "text": "reduce"
+        },
+        {
+          "id": "D",
+          "text": "find"
+        }
+      ],
+      "answer": "C",
+      "category": "J8: Arrays and array methods",
+      "explanation": "reduce combines every item into one value: prices.reduce((sum, p) => sum + p, 0)."
+    },
+    {
+      "id": "j09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is { a: 1 } === { a: 1 } false?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Object keys are compared without regard to their case"
+        },
+        {
+          "id": "B",
+          "text": "Numbers inside objects are stored as strings first"
+        },
+        {
+          "id": "C",
+          "text": "=== can't be used with objects and always gives false"
+        },
+        {
+          "id": "D",
+          "text": "=== checks whether both sides are the same object"
+        }
+      ],
+      "answer": "D",
+      "category": "J9: Objects and JSON",
+      "explanation": "On objects, === compares identity, not contents. These are two separate objects."
+    },
+    {
+      "id": "j09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does JSON.stringify do with a Map?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writes its entries as a plain object"
+        },
+        {
+          "id": "B",
+          "text": "Writes it as {}, losing the contents"
+        },
+        {
+          "id": "C",
+          "text": "Throws a TypeError for the Map"
+        },
+        {
+          "id": "D",
+          "text": "Writes it as an array of [key, value] pairs"
+        }
+      ],
+      "answer": "B",
+      "category": "J9: Objects and JSON",
+      "explanation": "JSON has no Map; convert first with Object.fromEntries(map) or [...map]."
+    },
+    {
+      "id": "j09-q3",
+      "type": "multiple-choice",
+      "prompt": "JSON.parse succeeded on data from an upload. What should you still do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: anything JSON.parse accepts is safe"
+        },
+        {
+          "id": "B",
+          "text": "Run it through eval as well, to be sure it's code-free"
+        },
+        {
+          "id": "C",
+          "text": "Check its shape, and copy only the fields you expect"
+        },
+        {
+          "id": "D",
+          "text": "Stringify it again, which removes anything dangerous"
+        }
+      ],
+      "answer": "C",
+      "category": "J9: Objects and JSON",
+      "explanation": "Parsing proves only that the text is valid JSON. The data is untrusted, so validate it before use."
+    },
+    {
       "id": "j10-q1",
       "type": "multiple-choice",
       "prompt": "Why does it matter to JavaScript whether your HTML is valid?",
