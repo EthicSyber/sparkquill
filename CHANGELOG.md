@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.12] - 2026-12-22
+
+Sentinel starts detecting attacks.
+
+### Added
+
+- **S3: The first detection rule**: an `Alert` record with severities, a `BruteForceRule` that keeps a per-user streak in a dictionary, MEDIUM alerts when failures cross the threshold and HIGH "possible account takeover" alerts when a success follows, events sorted by time, and an exit code of 2 when something was found. It covers `const` against `static readonly`, time arithmetic with `TimeSpan`, and why thresholds are a business decision. The challenge makes the threshold configurable and shows what a threshold of 1 and a slow attack do.
+- **S4: Keys, identity and value equality**: an evasion log where an attacker varies the case of the user name and a proxy writes IPv4 addresses the IPv6 way, while a log shipper sends lines twice. Sentinel normalizes IPs, compares user names ignoring case, drops duplicate events with a `HashSet` of records, and reports failures per `LoginKey` record struct. An equality lab compares class, record struct and tuple keys, and shows the Turkish dotless i. The challenge adds the credential-stuffing rule from S0.
+- 6 quiz questions for S3 and S4 in the Sentinel lesson quiz.
+
+Every snippet was built and run on .NET 10, and the outputs in the lessons are copied from those runs.
+
 ## [1.19.11] - 2026-12-22
 
 Pocket Quest finishes inheritance and moves on to interfaces.
@@ -701,7 +713,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.11...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.12...HEAD
+[1.19.12]: https://github.com/EthicSyber/sparkquill/compare/v1.19.11...v1.19.12
 [1.19.11]: https://github.com/EthicSyber/sparkquill/compare/v1.19.10...v1.19.11
 [1.19.10]: https://github.com/EthicSyber/sparkquill/compare/v1.19.9...v1.19.10
 [1.19.9]: https://github.com/EthicSyber/sparkquill/compare/v1.19.8...v1.19.9

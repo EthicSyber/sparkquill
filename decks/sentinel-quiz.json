@@ -244,6 +244,162 @@
       "answer": "D",
       "category": "S2: Parsing log lines safely",
       "explanation": "An attacker who can write one malformed line could stop the analysis and hide everything after it. A security tool must skip, count and report bad lines, and keep going."
+    },
+    {
+      "id": "s03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can FailureThreshold be const but Window = TimeSpan.FromMinutes(10) can't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TimeSpan values are too large to fit in a const field at all"
+        },
+        {
+          "id": "B",
+          "text": "const needs a value the compiler can work out, and FromMinutes is a call"
+        },
+        {
+          "id": "C",
+          "text": "const fields must be private, and Window has to be public"
+        },
+        {
+          "id": "D",
+          "text": "Only int fields are allowed to be static in a C# class"
+        }
+      ],
+      "answer": "B",
+      "category": "S3: The first detection rule",
+      "explanation": "const is fixed at compile time and only allows numbers, bool, char, string and enums. Window is static readonly instead."
+    },
+    {
+      "id": "s03-q2",
+      "type": "multiple-choice",
+      "prompt": "The rule alerts with if (streak.Count == FailureThreshold). What would >= do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Raise a new alert on every failure after the fifth"
+        },
+        {
+          "id": "B",
+          "text": "Never raise an alert at all for any user in the log"
+        },
+        {
+          "id": "C",
+          "text": "Raise the same alert one failure earlier than now"
+        },
+        {
+          "id": "D",
+          "text": "Make no difference to which alerts are raised"
+        }
+      ],
+      "answer": "A",
+      "category": "S3: The first detection rule",
+      "explanation": "Alert on the crossing, not on every event above the line, or a 500-guess attack makes 496 alerts."
+    },
+    {
+      "id": "s03-q3",
+      "type": "multiple-choice",
+      "prompt": "Who should decide the brute-force threshold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The developer, since it's a const in their own code"
+        },
+        {
+          "id": "B",
+          "text": "Whoever owns the risk, after hearing the trade-off"
+        },
+        {
+          "id": "C",
+          "text": "Nobody: Sentinel should learn it from the attacker's speed"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter much: any value works the same way"
+        }
+      ],
+      "answer": "B",
+      "category": "S3: The first detection rule",
+      "explanation": "Lower thresholds flag members' typos; higher ones miss small attacks. That's a business trade-off, so put the number in one obvious place."
+    },
+    {
+      "id": "s04-q1",
+      "type": "multiple-choice",
+      "prompt": "An attacker tries jsmith, JSmith and JSMITH on a case-insensitive portal. Why did S3's rule miss it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The parser rejected every line with upper-case letters"
+        },
+        {
+          "id": "B",
+          "text": "Its dictionary compared names exactly, so each spelling had its own streak"
+        },
+        {
+          "id": "C",
+          "text": "The time window treats upper-case names as newer events"
+        },
+        {
+          "id": "D",
+          "text": "Records ignore the User field when they compare events"
+        }
+      ],
+      "answer": "B",
+      "category": "S4: Keys, identity and value equality",
+      "explanation": "Give the dictionary StringComparer.OrdinalIgnoreCase, so Sentinel agrees with the portal about what \"the same user\" means."
+    },
+    {
+      "id": "s04-q2",
+      "type": "multiple-choice",
+      "prompt": "Three failures for the same user and IP are counted with a plain class as the dictionary key. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One entry with a count of 3, as with any other key type"
+        },
+        {
+          "id": "B",
+          "text": "A compile error, because classes can't be dictionary keys"
+        },
+        {
+          "id": "C",
+          "text": "Three entries of 1, because a class key compares by reference"
+        },
+        {
+          "id": "D",
+          "text": "An exception when the second failure is added"
+        }
+      ],
+      "answer": "C",
+      "category": "S4: Keys, identity and value equality",
+      "explanation": "Use a record struct, record, tuple or another value-equality type as the key."
+    },
+    {
+      "id": "s04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why use ToLowerInvariant() rather than ToLower() for user-name keys?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ToLower() is much slower on long strings than the invariant one"
+        },
+        {
+          "id": "B",
+          "text": "ToLower() follows the machine's language, so \"ADMIN\" can become \"admın\""
+        },
+        {
+          "id": "C",
+          "text": "ToLower() changes the original string in place instead of copying"
+        },
+        {
+          "id": "D",
+          "text": "ToLowerInvariant() also trims spaces from both ends of the name"
+        }
+      ],
+      "answer": "B",
+      "category": "S4: Keys, identity and value equality",
+      "explanation": "Culture-aware casing is for text shown to people; identifiers and keys need invariant or ordinal rules."
     }
   ]
 }
