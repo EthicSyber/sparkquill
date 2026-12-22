@@ -557,6 +557,292 @@
       "answer": "D",
       "category": "H5: Forms and inputs",
       "explanation": "It gives the field an accessible name that screen readers announce, and it makes the label clickable, focusing the field or toggling the checkbox, which is a bigger and easier target."
+    },
+    {
+      "id": "h06-q1",
+      "type": "multiple-choice",
+      "prompt": "Which element marks this page's own, unique content, once per page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "section"
+        },
+        {
+          "id": "B",
+          "text": "main"
+        },
+        {
+          "id": "C",
+          "text": "article"
+        },
+        {
+          "id": "D",
+          "text": "header"
+        }
+      ],
+      "answer": "B",
+      "category": "H6: Page structure and semantics",
+      "explanation": "main is the main landmark. Screen reader users jump straight to it, and the skip link points at it."
+    },
+    {
+      "id": "h06-q2",
+      "type": "multiple-choice",
+      "prompt": "When is a header element NOT the page's banner landmark?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it has an id"
+        },
+        {
+          "id": "B",
+          "text": "When it's inside an article or section"
+        },
+        {
+          "id": "C",
+          "text": "When it holds a nav"
+        },
+        {
+          "id": "D",
+          "text": "When it comes after main"
+        }
+      ],
+      "answer": "B",
+      "category": "H6: Page structure and semantics",
+      "explanation": "Inside article, section, aside, nav or main, a header is just that part's header, so the page keeps one banner."
+    },
+    {
+      "id": "h06-q3",
+      "type": "multiple-choice",
+      "prompt": "Which tag controls the picture in a link preview in chat apps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "link rel=\"icon\""
+        },
+        {
+          "id": "B",
+          "text": "meta property=\"og:image\""
+        },
+        {
+          "id": "C",
+          "text": "meta name=\"description\""
+        },
+        {
+          "id": "D",
+          "text": "meta name=\"theme-color\""
+        }
+      ],
+      "answer": "B",
+      "category": "H6: Page structure and semantics",
+      "explanation": "Open Graph tags build the preview card; og:image needs a full https:// address."
+    },
+    {
+      "id": "h06-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you mark the current page's link in a menu for screen readers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "class=\"current\""
+        },
+        {
+          "id": "B",
+          "text": "aria-current=\"page\""
+        },
+        {
+          "id": "C",
+          "text": "rel=\"current\""
+        },
+        {
+          "id": "D",
+          "text": "tabindex=\"-1\""
+        }
+      ],
+      "answer": "B",
+      "category": "H6: Page structure and semantics",
+      "explanation": "aria-current=\"page\" is announced as \"current page\", and CSS can style the same attribute."
+    },
+    {
+      "id": "h07-q1",
+      "type": "multiple-choice",
+      "prompt": "Which selector matches only the li elements directly inside a ul?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ul li"
+        },
+        {
+          "id": "B",
+          "text": "ul > li"
+        },
+        {
+          "id": "C",
+          "text": "ul + li"
+        },
+        {
+          "id": "D",
+          "text": "ul ~ li"
+        }
+      ],
+      "answer": "B",
+      "category": "H7: CSS basics and selectors",
+      "explanation": "> is the child combinator; a space matches descendants at any depth."
+    },
+    {
+      "id": "h07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does :focus-visible select?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every element that can receive focus"
+        },
+        {
+          "id": "B",
+          "text": "The focused element when the browser shows focus, as with the keyboard"
+        },
+        {
+          "id": "C",
+          "text": "Elements hidden from view"
+        },
+        {
+          "id": "D",
+          "text": "Links the visitor has opened"
+        }
+      ],
+      "answer": "B",
+      "category": "H7: CSS basics and selectors",
+      "explanation": "It lets you show a strong focus ring for keyboard users without one on every mouse click."
+    },
+    {
+      "id": "h07-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does ::before show nothing in a rule without content?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs a content property, even an empty one"
+        },
+        {
+          "id": "B",
+          "text": "It only works on images"
+        },
+        {
+          "id": "C",
+          "text": "It needs JavaScript"
+        },
+        {
+          "id": "D",
+          "text": "It needs an id on the element"
+        }
+      ],
+      "answer": "A",
+      "category": "H7: CSS basics and selectors",
+      "explanation": "::before and ::after boxes are only created when content is set, for example content: \"\"."
+    },
+    {
+      "id": "h08-q1",
+      "type": "multiple-choice",
+      "prompt": "Which selector has the highest specificity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "nav ul li a"
+        },
+        {
+          "id": "B",
+          "text": ".menu .item"
+        },
+        {
+          "id": "C",
+          "text": "#menu a"
+        },
+        {
+          "id": "D",
+          "text": "a:hover"
+        }
+      ],
+      "answer": "C",
+      "category": "H8: The cascade, specificity and inheritance",
+      "explanation": "#menu a is (1,0,1). An ID outweighs any number of classes: .menu .item is (0,2,0)."
+    },
+    {
+      "id": "h08-q2",
+      "type": "multiple-choice",
+      "prompt": "Two rules with equal specificity set color on the same element. Which wins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one"
+        },
+        {
+          "id": "B",
+          "text": "The later one"
+        },
+        {
+          "id": "C",
+          "text": "The shorter selector"
+        },
+        {
+          "id": "D",
+          "text": "Neither: the browser default"
+        }
+      ],
+      "answer": "B",
+      "category": "H8: The cascade, specificity and inheritance",
+      "explanation": "When importance, layers and specificity tie, source order decides: the later declaration wins."
+    },
+    {
+      "id": "h08-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the specificity of :where(#nav) .item?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1,1,0)"
+        },
+        {
+          "id": "B",
+          "text": "(0,1,0)"
+        },
+        {
+          "id": "C",
+          "text": "(0,0,1)"
+        },
+        {
+          "id": "D",
+          "text": "(1,0,0)"
+        }
+      ],
+      "answer": "B",
+      "category": "H8: The cascade, specificity and inheritance",
+      "explanation": ":where() always counts zero, so only .item counts."
+    },
+    {
+      "id": "h08-q4",
+      "type": "multiple-choice",
+      "prompt": "A div has a border and a colour. What does a paragraph inside it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both"
+        },
+        {
+          "id": "B",
+          "text": "Only the border"
+        },
+        {
+          "id": "C",
+          "text": "Only the colour"
+        },
+        {
+          "id": "D",
+          "text": "Neither"
+        }
+      ],
+      "answer": "C",
+      "category": "H8: The cascade, specificity and inheritance",
+      "explanation": "color inherits (a text property); border doesn't (a box property)."
     }
   ]
 }

@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.9] - 2026-12-22
+
+HTML & CSS moves from single pages to whole sites, and into CSS.
+
+### Added
+
+- **H6 Page structure and semantics**: landmarks and what they look like in the accessibility tree (taken from Chrome), `section` against `article` against `div`, navigation with `aria-current`, a skip link, the `head` in depth (description, canonical, Open Graph link previews, favicons, `theme-color`), `details` accordions and `dialog` opened with `commandfor` and `command`. The project is a two-page personal site skeleton.
+- **H7 CSS basics and selectors**: rules and declarations, linking a stylesheet, type, class, ID and attribute selectors, combinators, pseudo-classes (`:focus-visible`, `:nth-child()`, `:not()`), pseudo-elements (`::marker`, `::before`), default styles and the Styles pane. The project styles the H2 recipe.
+- **H8 The cascade, specificity and inheritance**: the cascade's tests in order, specificity as (IDs, classes, types) with worked examples, `!important`, what inherits (with values computed in Chrome), `inherit`, `initial`, `unset` and `revert`, `:is()` and `:where()`, and debugging styles that don't apply. The project is a specificity detective page with twelve conflicting rules, every answer checked in Chrome, and its refactor to classes only.
+- 11 quiz questions for H6 to H8 in the HTML & CSS lesson quiz.
+
 ## [1.19.8] - 2026-12-22
 
 Three more ASP.NET Core modules: who may do what, how sites get broken into, and pages built on the server.
@@ -663,7 +674,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.8...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.9...HEAD
+[1.19.9]: https://github.com/EthicSyber/sparkquill/compare/v1.19.8...v1.19.9
 [1.19.8]: https://github.com/EthicSyber/sparkquill/compare/v1.19.7...v1.19.8
 [1.19.7]: https://github.com/EthicSyber/sparkquill/compare/v1.19.6...v1.19.7
 [1.19.6]: https://github.com/EthicSyber/sparkquill/compare/v1.19.5...v1.19.6
