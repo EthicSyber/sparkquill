@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.27] - 2026-12-22
+
+The rest of CSS foundations, and the start of layout.
+
+### Added
+
+- **H9: The box model**: content, padding, border and margin, each example measured in Chrome; `box-sizing: border-box`; block, inline and inline-block boxes; why fixed heights break text; margin collapsing, including margins escaping their parent and how `display: flow-root` stops it; `overflow` and `text-overflow`; centring with `margin-inline: auto`; outlines that take no space. The project is a profile card that passes a long-name test at 320px and 800px.
+- **H10: Units, colour and typography**: every unit measured, `em` compounding, why `rem` respects the reader's font-size setting, colours in hex, `rgb()`, `hsl()` and `oklch()`, WCAG contrast with real ratios, font stacks and self-hosted web fonts with `font-display: swap`, line height, line length and a type scale, and `text-wrap: balance`. The project is an article set in Atkinson Hyperlegible with every colour pair passing AAA. Checking it showed that `ch` is the width of the font's zero, so `60ch` gave 91 characters a line in that font.
+- **H11: Normal flow, display and positioning**: normal flow, `display`, relative, absolute, fixed and sticky positioning and the containing block, stacking contexts (why `z-index: 9999` loses to `2`), floats and `flow-root`, and three ways of hiding with what screen readers get. The project is a tide pool article with a sticky header, a floated figure, badges pinned to cards and a fixed "Back to top" link; building it found badges drawn over the header and a "Back to top" link that couldn't scroll to a sticky element.
+- 12 quiz questions for H9 to H11 in the HTML & CSS lesson quiz.
+
 ## [1.19.26] - 2026-12-22
 
 The end of the ASP.NET track: testing, deployment, and a capstone that uses all of it.
@@ -867,7 +878,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.26...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.27...HEAD
+[1.19.27]: https://github.com/EthicSyber/sparkquill/compare/v1.19.26...v1.19.27
 [1.19.26]: https://github.com/EthicSyber/sparkquill/compare/v1.19.25...v1.19.26
 [1.19.25]: https://github.com/EthicSyber/sparkquill/compare/v1.19.24...v1.19.25
 [1.19.24]: https://github.com/EthicSyber/sparkquill/compare/v1.19.23...v1.19.24

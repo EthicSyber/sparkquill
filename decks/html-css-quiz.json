@@ -843,6 +843,318 @@
       "answer": "C",
       "category": "H8: The cascade, specificity and inheritance",
       "explanation": "color inherits (a text property); border doesn't (a box property)."
+    },
+    {
+      "id": "h09-q1",
+      "type": "multiple-choice",
+      "prompt": "A box has width: 200px, padding: 20px and a 5px border, with the default box-sizing. How wide is it on screen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200px"
+        },
+        {
+          "id": "B",
+          "text": "225px"
+        },
+        {
+          "id": "C",
+          "text": "250px"
+        },
+        {
+          "id": "D",
+          "text": "240px"
+        }
+      ],
+      "answer": "C",
+      "category": "H9: The box model",
+      "explanation": "content-box adds padding and border to the width: 200 + 40 + 10. With border-box it would be 200px."
+    },
+    {
+      "id": "h09-q2",
+      "type": "multiple-choice",
+      "prompt": "Two stacked paragraphs have margin-bottom: 24px and margin-top: 16px. How big is the gap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "24px"
+        },
+        {
+          "id": "B",
+          "text": "40px"
+        },
+        {
+          "id": "C",
+          "text": "16px"
+        },
+        {
+          "id": "D",
+          "text": "20px"
+        }
+      ],
+      "answer": "A",
+      "category": "H9: The box model",
+      "explanation": "Vertical margins between blocks collapse into one, the size of the larger."
+    },
+    {
+      "id": "h09-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is height: 4rem risky on a box of text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Heights in rem are ignored on block boxes"
+        },
+        {
+          "id": "B",
+          "text": "Longer or larger text overflows the box"
+        },
+        {
+          "id": "C",
+          "text": "It turns the box into an inline element"
+        },
+        {
+          "id": "D",
+          "text": "It disables padding on the box"
+        }
+      ],
+      "answer": "B",
+      "category": "H9: The box model",
+      "explanation": "Text can be longer, translated or zoomed. min-height lets the box grow; a fixed height lets text spill out."
+    },
+    {
+      "id": "h09-q4",
+      "type": "multiple-choice",
+      "prompt": "What does an outline do that a border doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is drawn inside the padding"
+        },
+        {
+          "id": "B",
+          "text": "It can only be one colour"
+        },
+        {
+          "id": "C",
+          "text": "It always has rounded corners"
+        },
+        {
+          "id": "D",
+          "text": "It takes no space, so nothing moves"
+        }
+      ],
+      "answer": "D",
+      "category": "H9: The box model",
+      "explanation": "That's why focus rings are outlines: showing one doesn't shift the page."
+    },
+    {
+      "id": "h10-q1",
+      "type": "multiple-choice",
+      "prompt": "A reader sets their browser's default font size to 20px. Which text gets bigger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text sized in px"
+        },
+        {
+          "id": "B",
+          "text": "Text sized in rem"
+        },
+        {
+          "id": "C",
+          "text": "Neither, only zoom changes text"
+        },
+        {
+          "id": "D",
+          "text": "Both px and rem text"
+        }
+      ],
+      "answer": "B",
+      "category": "H10: Units, color and typography",
+      "explanation": "rem is relative to the root font size, which follows the reader's setting. px ignores it."
+    },
+    {
+      "id": "h10-q2",
+      "type": "multiple-choice",
+      "prompt": "Nested list items each have font-size: 1.2em. What happens three levels deep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each level is 1.2 times its parent: 1.2 × 1.2 × 1.2"
+        },
+        {
+          "id": "B",
+          "text": "Every level is 1.2 times the root size"
+        },
+        {
+          "id": "C",
+          "text": "The browser caps nested em sizes at 1em"
+        },
+        {
+          "id": "D",
+          "text": "The em value is ignored inside lists"
+        }
+      ],
+      "answer": "A",
+      "category": "H10: Units, color and typography",
+      "explanation": "em is relative to the parent's size, so nested em sizes multiply. rem doesn't compound."
+    },
+    {
+      "id": "h10-q3",
+      "type": "multiple-choice",
+      "prompt": "What contrast ratio does WCAG AA require for body text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3:1"
+        },
+        {
+          "id": "B",
+          "text": "7:1"
+        },
+        {
+          "id": "C",
+          "text": "4.5:1"
+        },
+        {
+          "id": "D",
+          "text": "2.5:1"
+        }
+      ],
+      "answer": "C",
+      "category": "H10: Units, color and typography",
+      "explanation": "4.5:1 for body text, 3:1 for large text. AAA asks for 7:1."
+    },
+    {
+      "id": "h10-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can max-width: 65ch give lines of 90 characters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ch counts pixels, not characters"
+        },
+        {
+          "id": "B",
+          "text": "ch ignores the element's font size"
+        },
+        {
+          "id": "C",
+          "text": "Browsers round ch to the nearest rem"
+        },
+        {
+          "id": "D",
+          "text": "ch is the width of the font's 0, often wider than most letters"
+        }
+      ],
+      "answer": "D",
+      "category": "H10: Units, color and typography",
+      "explanation": "In a font with a wide zero, an average character is narrower than 1ch. Measure the result in your own font."
+    },
+    {
+      "id": "h11-q1",
+      "type": "multiple-choice",
+      "prompt": "A badge with position: absolute lands in the page's corner, not its card's. What is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "display: block on the badge"
+        },
+        {
+          "id": "B",
+          "text": "A position other than static on the card"
+        },
+        {
+          "id": "C",
+          "text": "z-index on the badge"
+        },
+        {
+          "id": "D",
+          "text": "overflow: hidden on the card"
+        }
+      ],
+      "answer": "B",
+      "category": "H11: Normal flow, display and positioning",
+      "explanation": "Absolute positioning uses the nearest positioned ancestor. Without one, it uses the initial containing block."
+    },
+    {
+      "id": "h11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can z-index: 9999 end up behind an element with z-index: 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is inside an ancestor's stacking context that sits lower"
+        },
+        {
+          "id": "B",
+          "text": "z-index stops working above 1000"
+        },
+        {
+          "id": "C",
+          "text": "Only the last z-index in the file counts"
+        },
+        {
+          "id": "D",
+          "text": "z-index only works on inline elements"
+        }
+      ],
+      "answer": "A",
+      "category": "H11: Normal flow, display and positioning",
+      "explanation": "z-index only compares elements in the same stacking context; the whole context is drawn at its ancestor's level."
+    },
+    {
+      "id": "h11-q3",
+      "type": "multiple-choice",
+      "prompt": "A sticky header scrolls away after overflow: hidden is added to its wrapper. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sticky needs an explicit height"
+        },
+        {
+          "id": "B",
+          "text": "overflow: hidden switches off positioning"
+        },
+        {
+          "id": "C",
+          "text": "The wrapper becomes its scrolling container"
+        },
+        {
+          "id": "D",
+          "text": "Sticky only works directly inside body"
+        }
+      ],
+      "answer": "C",
+      "category": "H11: Normal flow, display and positioning",
+      "explanation": "Sticky sticks within its nearest scrolling container. overflow: clip clips without creating one."
+    },
+    {
+      "id": "h11-q4",
+      "type": "multiple-choice",
+      "prompt": "Which way of hiding keeps text available to screen readers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "display: none"
+        },
+        {
+          "id": "B",
+          "text": "visibility: hidden"
+        },
+        {
+          "id": "C",
+          "text": "the hidden attribute"
+        },
+        {
+          "id": "D",
+          "text": "A visually hidden class"
+        }
+      ],
+      "answer": "D",
+      "category": "H11: Normal flow, display and positioning",
+      "explanation": "Visually hidden text is clipped to nothing but stays in the accessibility tree, like a label for an icon button."
     }
   ]
 }
