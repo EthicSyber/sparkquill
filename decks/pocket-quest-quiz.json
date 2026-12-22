@@ -2454,6 +2454,110 @@
       "answer": "D",
       "category": "L24: Ship it",
       "explanation": "A container's own files go with it. A volume stays."
+    },
+    {
+      "id": "l08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `public union Item(Weapon, Potion, Key)` declare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A base class that Weapon, Potion and Key inherit from"
+        },
+        {
+          "id": "B",
+          "text": "A record with three properties, one of each type"
+        },
+        {
+          "id": "C",
+          "text": "A type whose value is exactly one of those three"
+        },
+        {
+          "id": "D",
+          "text": "An enum with three names"
+        }
+      ],
+      "answer": "C",
+      "category": "L8: Items as unions (C# 15)",
+      "explanation": "A union value holds one of the listed types. The records themselves don't change."
+    },
+    {
+      "id": "l08-q2",
+      "type": "multiple-choice",
+      "prompt": "A `switch` expression over `Item` has no `_` line, and you add `Bandage` to the union. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bandages quietly use the first line of the switch"
+        },
+        {
+          "id": "B",
+          "text": "The compiler reports that `Bandage` isn't covered"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, until a bandage turns up in the game"
+        },
+        {
+          "id": "D",
+          "text": "Bandage is ignored until you also add an interface"
+        }
+      ],
+      "answer": "B",
+      "category": "L8: Items as unions (C# 15)",
+      "explanation": "That's exhaustiveness checking (CS8509). A `_` line would have hidden it."
+    },
+    {
+      "id": "l08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `Weapon { Bonus: >= 8 }` come before the line for other weapons?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first line that fits wins"
+        },
+        {
+          "id": "B",
+          "text": "Property patterns are only allowed on the first line"
+        },
+        {
+          "id": "C",
+          "text": "It makes the switch run faster"
+        },
+        {
+          "id": "D",
+          "text": "The compiler sorts the lines by their numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "L8: Items as unions (C# 15)",
+      "explanation": "The other way round, the general line would catch every weapon, and the compiler reports the second one as unreachable."
+    },
+    {
+      "id": "l08-q4",
+      "type": "multiple-choice",
+      "prompt": "Which list pattern fits a list that ends with a key, whatever comes before it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`[Key]`"
+        },
+        {
+          "id": "B",
+          "text": "`[Key, ..]`"
+        },
+        {
+          "id": "C",
+          "text": "`[_, Key]`"
+        },
+        {
+          "id": "D",
+          "text": "`[.., Key]`"
+        }
+      ],
+      "answer": "D",
+      "category": "L8: Items as unions (C# 15)",
+      "explanation": "`..` stands for any number of items, even none."
     }
   ]
 }

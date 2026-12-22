@@ -2038,6 +2038,110 @@
       "answer": "A",
       "category": "Extra: Hashing and IOC matching",
       "explanation": "Fewer allocations mean fewer garbage collections; measuring shows where the time really goes."
+    },
+    {
+      "id": "s08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do rules return a `Finding` with facts instead of a finished sentence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sentences take more memory than records"
+        },
+        {
+          "id": "B",
+          "text": "Other code can use the user and address without parsing text"
+        },
+        {
+          "id": "C",
+          "text": "Records can't hold text"
+        },
+        {
+          "id": "D",
+          "text": "The compiler checks the grammar of messages"
+        }
+      ],
+      "answer": "B",
+      "category": "S8: Findings as unions",
+      "explanation": "The next step, the severity and the wording can all be worked out from the facts."
+    },
+    {
+      "id": "s08-q2",
+      "type": "multiple-choice",
+      "prompt": "`return tooSlow ? null : new ImpossibleTravel(...);` in a method that returns `Finding?` crashed Sentinel later. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The record was created twice"
+        },
+        {
+          "id": "B",
+          "text": "Null can't be returned from a method"
+        },
+        {
+          "id": "C",
+          "text": "The rule ran before the engine was ready"
+        },
+        {
+          "id": "D",
+          "text": "The null was wrapped in a finding with nothing in it"
+        }
+      ],
+      "answer": "D",
+      "category": "S8: Findings as unions",
+      "explanation": "The conditional gets the type of the record first, null included, and that is then turned into a `Finding`. Use two returns."
+    },
+    {
+      "id": "s08-q3",
+      "type": "multiple-choice",
+      "prompt": "A kind of finding is added, and the severity `switch` has a `_ => Severity.Low` line. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new kind is LOW and nothing warns you"
+        },
+        {
+          "id": "B",
+          "text": "The build fails until you handle the new kind"
+        },
+        {
+          "id": "C",
+          "text": "The new kind has no severity"
+        },
+        {
+          "id": "D",
+          "text": "Sentinel asks for a severity when it starts"
+        }
+      ],
+      "answer": "A",
+      "category": "S8: Findings as unions",
+      "explanation": "A `_` line makes the switch complete for ever, so the compiler can't point out the missing case."
+    },
+    {
+      "id": "s08-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the impossible travel rule skip logins whose country is unknown?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unknown addresses are always attackers"
+        },
+        {
+          "id": "B",
+          "text": "The rule only works for two countries"
+        },
+        {
+          "id": "C",
+          "text": "Unknown isn't the same as a different country"
+        },
+        {
+          "id": "D",
+          "text": "Private addresses can't log in"
+        }
+      ],
+      "answer": "C",
+      "category": "S8: Findings as unions",
+      "explanation": "Treating unknown as elsewhere would report every login from the office network."
     }
   ]
 }

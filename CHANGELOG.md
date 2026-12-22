@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.41] - 2026-12-22
+
+The last two outlined lessons, both about C# 15 unions. Every lesson in the Academy is now written.
+
+### Added
+
+- **Pocket Quest L8: Items as unions (C# 15)**: `Item` is a weapon, a potion or a key; exhaustive `switch` expressions with no `_` line; type, property, `var` and list patterns; the empty default value; `closed` records, and how to choose between an enum, a union, a closed base and an interface. Enemies drop more than weapons, and locked chests rattle. The challenge adds a fourth kind and follows the compiler to every place that needs it.
+- **Sentinel S8: Findings as unions**: rules return facts instead of sentences, so every alert gets a next step and the severity policy sits in one place. A new impossible travel rule, added by letting the compiler list what's missing, and a pitfall that turned "nothing to report" into an empty finding. The challenge finds web probes with list patterns.
+- Both lessons are side quests on a copy of the project, because L9 and S9 carry on from L7 and S7. They need .NET 11.
+- Eight quiz questions, four for each lesson (1,517 in all).
+
+### Changed
+
+- The check that a lesson without questions shows no quiz link no longer needs an unwritten lesson in the Academy.
+
 ## [1.19.40] - 2026-12-22
 
 Pocket Quest leaves the terminal: a web server with a database, logs and a container, and a native game. Arc 5 is finished.

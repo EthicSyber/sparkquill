@@ -58,8 +58,17 @@ def test_lesson_pages_link_to_their_own_questions():
     assert "Quiz on this lesson" in page
     index = pages["academy/sql-foundations/index.html"]
     assert 'href="../../play.html?deck=sql-foundations-quiz"' in index
-    outline = next(lesson for track in TRACKS for lesson in track.lessons if lesson.outline)
-    assert "Quiz on this lesson" not in pages[outline.path]
+
+
+def test_a_lesson_without_questions_has_no_quiz_link():
+    """A new outline has no questions yet, so its page mustn't offer a quiz."""
+    template = (ROOT / "web" / "academy.html").read_text(encoding="utf-8")
+    title = "S3: The monthly sales report"
+    categories = {d: {q.get("category") for q in deck["questions"]} - {title} for d, deck in DECKS.items()}
+    pages, _ = render_site_pages(ACADEMY, template, deck_titles={d: deck["title"] for d, deck in DECKS.items()},
+                                 lab_titles={lab: lab for lab in LABS}, deck_categories=categories)
+    assert "Quiz on this lesson" not in pages["academy/sql-foundations/s03-sales-report.html"]
+    assert "Quiz on this lesson" in pages["academy/sql-foundations/s04-auth-log-hunt.html"]
 
 
 def test_a_quiz_must_name_a_real_deck(tmp_path):
