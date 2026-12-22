@@ -564,11 +564,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Interfaces always run faster than abstract classes do at runtime"
+          "text": "Rules share real code; parsers and sinks only share what they can do"
         },
         {
           "id": "B",
-          "text": "Rules share real code; parsers and sinks only share what they can do"
+          "text": "Interfaces always run faster than abstract classes do at runtime"
         },
         {
           "id": "C",
@@ -579,7 +579,7 @@
           "text": "Interfaces are required for anything that reads files"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S7: Parsers and sinks as interfaces",
       "explanation": "DetectionRule shares Raise and Describe; parsers and sinks share no code or data, only a contract."
     },
@@ -594,18 +594,18 @@
         },
         {
           "id": "B",
-          "text": "The header isn't an event, so TryParse rejects it and the file is refused"
+          "text": "Default interface methods can't read strings or call other members"
         },
         {
           "id": "C",
-          "text": "Default interface methods can't read strings or call other members"
+          "text": "The header isn't an event, so TryParse rejects it and the file is refused"
         },
         {
           "id": "D",
           "text": "CSV files can't be opened with File.ReadLines, only with a CSV library"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S7: Parsers and sinks as interfaces",
       "explanation": "A parser for a format with a header writes its own CanParse that recognizes the header."
     },
@@ -620,18 +620,18 @@
         },
         {
           "id": "B",
-          "text": "Takes the year as a parameter, assumes UTC, and says so in its Name"
-        },
-        {
-          "id": "C",
           "text": "Uses the current local time of the machine for every single event"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Rejects every sshd line as malformed until the format adds a year"
+        },
+        {
+          "id": "D",
+          "text": "Takes the year as a parameter, assumes UTC, and says so in its Name"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S7: Parsers and sinks as interfaces",
       "explanation": "Write missing information down as an explicit assumption instead of hiding it."
     },
@@ -672,18 +672,18 @@
         },
         {
           "id": "B",
-          "text": "Reading item.Timestamp, because every T is promised to have one"
+          "text": "Storing items in a database table instead of a queue"
         },
         {
           "id": "C",
-          "text": "Storing items in a database table instead of a queue"
+          "text": "Reading item.Timestamp, because every T is promised to have one"
         },
         {
           "id": "D",
           "text": "Skipping the time-order check whenever items are added"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S9: Sliding windows with generics",
       "explanation": "Without the constraint the compiler knows nothing about T; with it, Timestamp is available and misuse is a build error."
     },
@@ -694,11 +694,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Clearing frees all of the memory used by every other rule"
+          "text": "Otherwise every later failure in the window raises another alert"
         },
         {
           "id": "B",
-          "text": "Otherwise every later failure in the window raises another alert"
+          "text": "Clearing frees all of the memory used by every other rule"
         },
         {
           "id": "C",
@@ -709,7 +709,7 @@
           "text": "Alerts can't be raised twice for one user in the same scan"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S9: Sliding windows with generics",
       "explanation": "Without Clear, each new failure still has threshold-1 others in the window, so one attack floods analysts with alerts."
     },
@@ -750,18 +750,18 @@
         },
         {
           "id": "B",
-          "text": "Rules should see what the log said; only displayed output is hidden"
-        },
-        {
-          "id": "C",
           "text": "Redacted names would make every single log line malformed"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Printing is the only place that strings can be changed"
+        },
+        {
+          "id": "D",
+          "text": "Rules should see what the log said; only displayed output is hidden"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S10: Extension members for security helpers",
       "explanation": "Rules keep working on the real value and investigators can still check the raw log; only reports hide it."
     },
@@ -776,18 +776,18 @@
         },
         {
           "id": "B",
-          "text": "A missing type, such as a UserName, standing in as a plain string"
-        },
-        {
-          "id": "C",
           "text": "A bug in the C# compiler's handling of extension blocks"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "That string is the wrong type for any security code at all"
+        },
+        {
+          "id": "D",
+          "text": "A missing type, such as a UserName, standing in as a plain string"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S10: Extension members for security helpers",
       "explanation": "An extension that only makes sense for some values of a type usually means a new type is missing."
     },
@@ -824,11 +824,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Removing keys is only allowed from inside a static method"
+          "text": "Changing a collection while a foreach walks it is a classic bug"
         },
         {
           "id": "B",
-          "text": "Changing a collection while a foreach walks it is a classic bug"
+          "text": "Removing keys is only allowed from inside a static method"
         },
         {
           "id": "C",
@@ -839,7 +839,7 @@
           "text": "Prune has to return the removed keys to every rule that asks"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S11: Collections for detection state",
       "explanation": "List and HashSet throw 'Collection was modified'; collecting first is safe with any collection."
     },
@@ -854,18 +854,18 @@
         },
         {
           "id": "B",
-          "text": "Anything from that address, including an attacker on it, skips every rule"
+          "text": "The monitor's own events disappear from the summary counts too"
         },
         {
           "id": "C",
-          "text": "The monitor's own events disappear from the summary counts too"
+          "text": "Anything from that address, including an attacker on it, skips every rule"
         },
         {
           "id": "D",
           "text": "HashSet can't store private addresses such as 10.20.0.250"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S11: Collections for detection state",
       "explanation": "An allowlist is a deliberate blind spot: keep it narrow (user@address), documented and temporary."
     },
@@ -876,11 +876,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "File.ReadLines always reads each file three times over"
+          "text": "Each enumeration runs the whole query again, re-reading the file"
         },
         {
           "id": "B",
-          "text": "Each enumeration runs the whole query again, re-reading the file"
+          "text": "File.ReadLines always reads each file three times over"
         },
         {
           "id": "C",
@@ -891,7 +891,7 @@
           "text": "The parser retries every malformed line up to three times"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S12: LINQ reports",
       "explanation": "Queries are recipes: each Count re-runs them. Materialize once with ToList when you need the items again."
     },
@@ -906,18 +906,18 @@
         },
         {
           "id": "B",
-          "text": "So rows with equal counts never swap places between runs"
+          "text": "ThenBy makes the whole query run noticeably faster"
         },
         {
           "id": "C",
-          "text": "ThenBy makes the whole query run noticeably faster"
+          "text": "So rows with equal counts never swap places between runs"
         },
         {
           "id": "D",
           "text": "Without it, GroupBy would merge rows that have equal counts"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S12: LINQ reports",
       "explanation": "Reports that reshuffle when nothing changed make people distrust them."
     },
@@ -932,18 +932,18 @@
         },
         {
           "id": "B",
-          "text": "A chart that drops quiet hours misrepresents the trend"
-        },
-        {
-          "id": "C",
           "text": "ToLookup throws when asked for an hour that has no events"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "The CSV export needs exactly 25 lines or it fails to save"
+        },
+        {
+          "id": "D",
+          "text": "A chart that drops quiet hours misrepresents the trend"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S12: LINQ reports",
       "explanation": "Enumerable.Range(0, 24) with a lookup gives empty hours as empty bars instead of hiding them."
     },
@@ -984,18 +984,18 @@
         },
         {
           "id": "B",
-          "text": "Details like 'in 8s' differ while the story is the same"
+          "text": "Titles are the only part of an alert that is ever printed"
         },
         {
           "id": "C",
-          "text": "Titles are the only part of an alert that is ever printed"
+          "text": "Details like 'in 8s' differ while the story is the same"
         },
         {
           "id": "D",
           "text": "Records can't be stored in dictionaries as keys"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S13: Alert events",
       "explanation": "Same rule, same user or address, within the cooldown: one story, so one alert plus a count."
     },
@@ -1006,11 +1006,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "0, 1 and 2, one value for each pass of the loop"
+          "text": "The final value, 3, because all three share one variable"
         },
         {
           "id": "B",
-          "text": "The final value, 3, because all three share one variable"
+          "text": "0, 1 and 2, one value for each pass of the loop"
         },
         {
           "id": "C",
@@ -1021,7 +1021,7 @@
           "text": "A compile error about capturing a loop variable"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S13: Alert events",
       "explanation": "A for loop has one variable for all passes; foreach gives each pass its own."
     },
@@ -1062,18 +1062,18 @@
         },
         {
           "id": "B",
-          "text": "Ranking all addresses needs every event, and the stream keeps none"
-        },
-        {
-          "id": "C",
           "text": "The top 10 report only works with fewer than 60,000 lines"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Streaming mode turns off the GeoLookup it depends on"
+        },
+        {
+          "id": "D",
+          "text": "Ranking all addresses needs every event, and the stream keeps none"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S14: Streaming big logs",
       "explanation": "You can't know who ends on top until the end; running totals like a 24-hour chart do stream."
     },
@@ -1088,18 +1088,18 @@
         },
         {
           "id": "B",
-          "text": "Remembering every event would hold the whole log in memory again"
-        },
-        {
-          "id": "C",
           "text": "Duplicates older than 10 minutes are not really duplicates"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Queue<T> automatically forgets items after 10 minutes"
+        },
+        {
+          "id": "D",
+          "text": "Remembering every event would hold the whole log in memory again"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S14: Streaming big logs",
       "explanation": "Re-sent lines arrive close together; a bounded memory is the trade-off that makes streaming possible."
     },
@@ -1136,11 +1136,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Exceptions are faster than returning a result for each line"
+          "text": "Carrying on would produce a scan that looks complete and isn't"
         },
         {
           "id": "B",
-          "text": "Carrying on would produce a scan that looks complete and isn't"
+          "text": "Exceptions are faster than returning a result for each line"
         },
         {
           "id": "C",
@@ -1151,7 +1151,7 @@
           "text": "Malformed lines always have to be reported as exceptions"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S15: Errors and results",
       "explanation": "Bad lines are normal input (results); a file that makes no sense means the operation can't keep its promise."
     },
@@ -1166,18 +1166,18 @@
         },
         {
           "id": "B",
-          "text": "Lets it through uncaught, so the bug crashes with a stack trace"
+          "text": "Converts it into a LogFormatException before reporting it"
         },
         {
           "id": "C",
-          "text": "Converts it into a LogFormatException before reporting it"
+          "text": "Lets it through uncaught, so the bug crashes with a stack trace"
         },
         {
           "id": "D",
           "text": "Retries the scan once before giving up with an error"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S15: Errors and results",
       "explanation": "An exception filter only catches what it approves; bugs should fail loudly, not look like bad input."
     },
@@ -1188,11 +1188,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "It makes reading the settings file noticeably faster"
+          "text": "A misspelt setting becomes an error instead of being silently ignored"
         },
         {
           "id": "B",
-          "text": "A misspelt setting becomes an error instead of being silently ignored"
+          "text": "It makes reading the settings file noticeably faster"
         },
         {
           "id": "C",
@@ -1203,7 +1203,7 @@
           "text": "It stops the file from containing negative numbers"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S16: Rule config and export",
       "explanation": "By default unknown properties are ignored, so a typo would silently keep the old value."
     },
@@ -1218,18 +1218,18 @@
         },
         {
           "id": "B",
-          "text": "Puts a ' in front so the spreadsheet shows it as plain text"
+          "text": "Wraps it in quotes, which stops spreadsheets running formulas"
         },
         {
           "id": "C",
-          "text": "Wraps it in quotes, which stops spreadsheets running formulas"
+          "text": "Puts a ' in front so the spreadsheet shows it as plain text"
         },
         {
           "id": "D",
           "text": "Drops the whole alert from the CSV file and logs a warning"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S16: Rule config and export",
       "explanation": "Quoting protects the file structure, not the reader; the ' guard keeps the value exact and inert."
     },
@@ -1244,18 +1244,18 @@
         },
         {
           "id": "B",
-          "text": "A missing file, section or setting then simply means 'use the default'"
-        },
-        {
-          "id": "C",
           "text": "Defaults are required before the settings can be validated at all"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "JSON files can't hold numbers, so every number must come from code"
+        },
+        {
+          "id": "D",
+          "text": "A missing file, section or setting then simply means 'use the default'"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S16: Rule config and export",
       "explanation": "The file only states what differs, and the defaults live in one place: the code."
     },
@@ -1374,18 +1374,18 @@
         },
         {
           "id": "B",
-          "text": "They pass a FakeTimeProvider and move it forward with Advance"
+          "text": "They change the computer's clock forward for the length of the test"
         },
         {
           "id": "C",
-          "text": "They change the computer's clock forward for the length of the test"
+          "text": "They pass a FakeTimeProvider and move it forward with Advance"
         },
         {
           "id": "D",
           "text": "They call Thread.Sleep in a background thread while the test continues"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S18: Testing detection rules",
       "explanation": "QuietLogWatch asks its TimeProvider for the time, and the fake one only moves when told."
     },
@@ -1396,22 +1396,22 @@
       "choices": [
         {
           "id": "A",
-          "text": "Nothing more: the expected files are now correct by definition"
+          "text": "Read the difference in the expected files before committing them"
         },
         {
           "id": "B",
-          "text": "Delete the old expected files so that git doesn't show changes"
+          "text": "Nothing more: the expected files are now correct by definition"
         },
         {
           "id": "C",
-          "text": "Run the tests once more with the same setting to confirm the files"
+          "text": "Delete the old expected files so that git doesn't show changes"
         },
         {
           "id": "D",
-          "text": "Read the difference in the expected files before committing them"
+          "text": "Run the tests once more with the same setting to confirm the files"
         }
       ],
-      "answer": "D",
+      "answer": "A",
       "category": "S18: Testing detection rules",
       "explanation": "Accepting turns current output into 'correct', including any bug that is already there."
     },
@@ -1452,18 +1452,18 @@
         },
         {
           "id": "B",
-          "text": "Only the library itself, and projects named in InternalsVisibleTo"
-        },
-        {
-          "id": "C",
           "text": "Any code at all, as long as it adds a using Sentinel line"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Only classes that inherit from DetectionRule in another project"
+        },
+        {
+          "id": "D",
+          "text": "Only the library itself, and projects named in InternalsVisibleTo"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S19: Project structure",
       "explanation": "internal means the same assembly; InternalsVisibleTo opens it to named assemblies such as the tests."
     },
@@ -1478,18 +1478,18 @@
         },
         {
           "id": "B",
-          "text": "A library may run where nobody reads the console, so the caller decides"
-        },
-        {
-          "id": "C",
           "text": "Returning values is the only way to make a method static"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "System.CommandLine refuses to run code that writes to the console"
+        },
+        {
+          "id": "D",
+          "text": "A library may run where nobody reads the console, so the caller decides"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S19: Project structure",
       "explanation": "The same library serves the command line and the service; only the front end knows how to show things."
     },
@@ -1526,11 +1526,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Checks the settings once a day while the service is running"
+          "text": "Checks them when the service starts, instead of when first used"
         },
         {
           "id": "B",
-          "text": "Checks them when the service starts, instead of when first used"
+          "text": "Checks the settings once a day while the service is running"
         },
         {
           "id": "C",
@@ -1541,7 +1541,7 @@
           "text": "Skips checking settings that came from environment variables"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S20: DI and options",
       "explanation": "A bad deploy fails immediately with a clear message, not hours later."
     },
@@ -1578,11 +1578,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "401, because the shipper has not proved who it is"
+          "text": "403, because the key is known but lacks the role"
         },
         {
           "id": "B",
-          "text": "403, because the key is known but lacks the role"
+          "text": "401, because the shipper has not proved who it is"
         },
         {
           "id": "C",
@@ -1593,7 +1593,7 @@
           "text": "429, because shippers have their own rate limit"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S21: The Alerts API",
       "explanation": "401 means unknown caller; 403 means known caller, not allowed."
     },
@@ -1608,18 +1608,18 @@
         },
         {
           "id": "B",
-          "text": "So the time taken doesn't reveal how many characters matched"
+          "text": "FixedTimeEquals also checks the key's expiry date"
         },
         {
           "id": "C",
-          "text": "FixedTimeEquals also checks the key's expiry date"
+          "text": "So the time taken doesn't reveal how many characters matched"
         },
         {
           "id": "D",
           "text": "== is case-insensitive for strings, so keys would leak"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S21: The Alerts API",
       "explanation": "An early exit on the first mismatch leaks timing an attacker can measure."
     },
@@ -1634,18 +1634,18 @@
         },
         {
           "id": "B",
-          "text": "From the authenticated API key's name"
-        },
-        {
-          "id": "C",
           "text": "From the X-Forwarded-For header of the request"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "From the last analyst who listed the alerts"
+        },
+        {
+          "id": "D",
+          "text": "From the authenticated API key's name"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S21: The Alerts API",
       "explanation": "Identity comes only from authentication; a body field could name anyone."
     },
@@ -1686,18 +1686,18 @@
         },
         {
           "id": "B",
-          "text": "A singleton holding a scoped context would keep and share one forever"
+          "text": "The factory caches alerts so that they're saved in batches"
         },
         {
           "id": "C",
-          "text": "The factory caches alerts so that they're saved in batches"
+          "text": "A singleton holding a scoped context would keep and share one forever"
         },
         {
           "id": "D",
           "text": "SentinelDb can't be used from a background thread at all"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S22: Cases and audit trail",
       "explanation": "A context is short-lived and not thread-safe: make a fresh one per unit of work."
     },
@@ -1708,11 +1708,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Bugs in the API's own endpoints that edit entries"
+          "text": "UPDATE or DELETE from anything else, such as a SQL prompt"
         },
         {
           "id": "B",
-          "text": "UPDATE or DELETE from anything else, such as a SQL prompt"
+          "text": "Bugs in the API's own endpoints that edit entries"
         },
         {
           "id": "C",
@@ -1723,7 +1723,7 @@
           "text": "Entries being added by a stolen analyst key"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S22: Cases and audit trail",
       "explanation": "The program's check only covers this program; the database guards every connection, not the file itself."
     },
@@ -1764,18 +1764,18 @@
         },
         {
           "id": "B",
-          "text": "A typo of a real key is almost the real key, so the log mustn't hold it"
-        },
-        {
-          "id": "C",
           "text": "The fingerprint is needed to decrypt the request body"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "SHA-256 makes the comparison run in constant time"
+        },
+        {
+          "id": "D",
+          "text": "A typo of a real key is almost the real key, so the log mustn't hold it"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S23: Securing Sentinel itself",
       "explanation": "The fingerprint lets you count repeats and match a suspected key without keeping usable key material."
     },
@@ -1790,18 +1790,18 @@
         },
         {
           "id": "B",
-          "text": "The key was already sent in clear text in the first request"
-        },
-        {
-          "id": "C",
           "text": "Redirects would break the per-key rate limiter"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "HTTPS redirection works only for browsers on port 443"
+        },
+        {
+          "id": "D",
+          "text": "The key was already sent in clear text in the first request"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "S23: Securing Sentinel itself",
       "explanation": "For an API the safe answer is not to listen on HTTP at all."
     },
@@ -1838,11 +1838,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Environment variables can't hold values longer than 32 characters"
+          "text": "docker inspect shows environment variables, and child processes inherit them"
         },
         {
           "id": "B",
-          "text": "docker inspect shows environment variables, and child processes inherit them"
+          "text": "Environment variables can't hold values longer than 32 characters"
         },
         {
           "id": "C",
@@ -1853,7 +1853,7 @@
           "text": "Files in /run/secrets are encrypted by the .NET runtime"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "S24: Ship it",
       "explanation": "Secrets as files stay out of image metadata and process environments."
     },
@@ -1868,20 +1868,176 @@
         },
         {
           "id": "B",
-          "text": "Only whether the process itself can answer"
+          "text": "Whether the watched log was written in the last two minutes"
         },
         {
           "id": "C",
-          "text": "Whether the watched log was written in the last two minutes"
+          "text": "Only whether the process itself can answer"
         },
         {
           "id": "D",
           "text": "That every API key is at least 32 characters long"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "S24: Ship it",
       "explanation": "A liveness check that depends on the database would restart every instance during a database outage."
+    },
+    {
+      "id": "x-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do threat feeds identify malicious files by SHA-256 rather than by file name?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The hash names the content, which stays the same when the file is renamed"
+        },
+        {
+          "id": "B",
+          "text": "File names can't contain the characters malware uses"
+        },
+        {
+          "id": "C",
+          "text": "SHA-256 also records which program created the file"
+        },
+        {
+          "id": "D",
+          "text": "A hash can be reversed to rebuild the malware for study"
+        }
+      ],
+      "answer": "A",
+      "category": "Extra: Hashing and IOC matching",
+      "explanation": "Same bytes, same hash, whatever the file is called; one changed byte and it no longer matches."
+    },
+    {
+      "id": "x-q2",
+      "type": "multiple-choice",
+      "prompt": "A report is published next to its plain SHA-256. What does that prove about later changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the report hasn't changed since it was written"
+        },
+        {
+          "id": "B",
+          "text": "That only Sentinel could have written the report"
+        },
+        {
+          "id": "C",
+          "text": "Nothing: whoever changes the report can recompute the hash"
+        },
+        {
+          "id": "D",
+          "text": "That the report was encrypted before it was published"
+        }
+      ],
+      "answer": "C",
+      "category": "Extra: Hashing and IOC matching",
+      "explanation": "An HMAC needs a secret key, so only the key holder can make a matching one."
+    },
+    {
+      "id": "x-q3",
+      "type": "multiple-choice",
+      "prompt": "When should a digital signature such as ECDsa be used instead of an HMAC?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the report is larger than one megabyte"
+        },
+        {
+          "id": "B",
+          "text": "When the report is written in JSON instead of text"
+        },
+        {
+          "id": "C",
+          "text": "When verification has to run in constant time"
+        },
+        {
+          "id": "D",
+          "text": "When those who verify mustn't be able to sign"
+        }
+      ],
+      "answer": "D",
+      "category": "Extra: Hashing and IOC matching",
+      "explanation": "With an HMAC, anyone who can verify holds the key and can sign too."
+    },
+    {
+      "id": "x-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is SHA-256 alone the wrong way to store passwords?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SHA-256 output is too short to store safely"
+        },
+        {
+          "id": "B",
+          "text": "It's so fast that common passwords can be guessed by the million each second"
+        },
+        {
+          "id": "C",
+          "text": "It can be reversed with the right key"
+        },
+        {
+          "id": "D",
+          "text": "It gives a different result on each machine"
+        }
+      ],
+      "answer": "B",
+      "category": "Extra: Hashing and IOC matching",
+      "explanation": "Use a slow, salted function: PBKDF2 with many rounds, or Argon2id."
+    },
+    {
+      "id": "x-q5",
+      "type": "multiple-choice",
+      "prompt": "What does a random salt add to a stored password hash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes each guess take 600,000 times longer"
+        },
+        {
+          "id": "B",
+          "text": "It lets the server decrypt the password when needed"
+        },
+        {
+          "id": "C",
+          "text": "Equal passwords get different hashes, so each must be attacked separately"
+        },
+        {
+          "id": "D",
+          "text": "It stops the hash from being copied out of the database"
+        }
+      ],
+      "answer": "C",
+      "category": "Extra: Hashing and IOC matching",
+      "explanation": "The rounds make guessing slow; the salt stops one guess from testing every account at once."
+    },
+    {
+      "id": "x-q6",
+      "type": "multiple-choice",
+      "prompt": "The span-based parser allocated 216 bytes per line instead of 856, yet took about as long. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most of the time goes on parsing timestamps and addresses, which both versions do"
+        },
+        {
+          "id": "B",
+          "text": "Spans are copied each time they are sliced"
+        },
+        {
+          "id": "C",
+          "text": "The garbage collector runs more often when spans are used"
+        },
+        {
+          "id": "D",
+          "text": "Spans only speed up code compiled with Native AOT"
+        }
+      ],
+      "answer": "A",
+      "category": "Extra: Hashing and IOC matching",
+      "explanation": "Fewer allocations mean fewer garbage collections; measuring shows where the time really goes."
     }
   ]
 }

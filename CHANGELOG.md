@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.23] - 2026-12-22
+
+The last Sentinel lesson that today's C# can teach.
+
+### Added
+
+- **Extra: Hashing and IOC matching**: `sentinel hash` (SHA-256 in `sha256sum`'s format); an IOC list of file hashes and addresses, refused whole if any line is wrong; `sentinel ioc` matching files by hash and log logins by address, with what each listed address did; `sentinel sign` and `verify` with HMAC-SHA256 and a key from the environment; a script that measures SHA-256 against PBKDF2 and stores a password properly; and the portal parser rewritten with spans, measured before and after (856 to 216 bytes allocated per line, results identical on every sample log). The challenge adds a hash-chained HIGH alert file with `verify-chain`, the tamper-evident log S22 promised.
+- 6 quiz questions for the extra in the Sentinel lesson quiz.
+
+### Changed
+
+- The Sentinel lesson quiz spreads its right answers across A to D. Most were B, which could be guessed without reading.
+
 ## [1.19.22] - 2026-12-22
 
 Sentinel defends itself, and leaves the developer's machine.
@@ -818,7 +831,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.22...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.23...HEAD
+[1.19.23]: https://github.com/EthicSyber/sparkquill/compare/v1.19.22...v1.19.23
 [1.19.22]: https://github.com/EthicSyber/sparkquill/compare/v1.19.21...v1.19.22
 [1.19.21]: https://github.com/EthicSyber/sparkquill/compare/v1.19.20...v1.19.21
 [1.19.20]: https://github.com/EthicSyber/sparkquill/compare/v1.19.19...v1.19.20
