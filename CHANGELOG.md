@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.33] - 2026-12-22
+
+Code that fails, code that waits, and code that talks to a server.
+
+### Added
+
+- **J22: Errors and debugging**: the built-in error types with real messages, `try`, `catch` and `finally`, guards, custom errors with `cause`, when to throw and when to return a list of problems, why `try` misses errors in timers, reading a real stack trace, and the DevTools debugger (stepping, pausing on exceptions, conditional breakpoints, logpoints). The project is a contact importer that reports every problem in pasted JSON, imports what it can, and never blames the file for a bug in its own code.
+- **J23: Asynchronous JavaScript**: the event loop with tasks and microtasks, a blocked page measured, callbacks, promises, `async` and `await`, the missing-`await` bug, running things together (300 ms one after another, 100 ms together), `Promise.all`, `allSettled`, `race` and `any` on the same three jobs, and stopping work with `AbortController`. The project is a task runner with a limit on jobs at once, retries with growing pauses, a progress bar and Cancel.
+- **J24: fetch and web APIs**: requests, responses and status codes, `response.ok`, a small plants API in Node to practise GET, POST, PUT and DELETE on, one `api()` function for every call, timeouts, late replies that overwrite newer ones, CORS with the real console error, and the loading, error, empty and loaded states. The project is a weather explorer on the free Open-Meteo API, with a Try again button that repeats exactly what failed.
+- 12 quiz questions for J22 to J24 in the JavaScript lesson quiz.
+
 ## [1.19.32] - 2026-12-22
 
 A complete app, then deeper JavaScript: closures, classes and modules.

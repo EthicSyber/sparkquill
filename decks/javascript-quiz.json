@@ -1674,6 +1674,318 @@
       "answer": "B",
       "category": "J21: Modules",
       "explanation": "A module is loaded and run once; later imports get the same module."
+    },
+    {
+      "id": "j22-q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print? function f() { try { return 1; } finally { console.log(2); } } console.log(f());",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, then 2"
+        },
+        {
+          "id": "B",
+          "text": "1 only, because return ends the function"
+        },
+        {
+          "id": "C",
+          "text": "2 only, because finally replaces the return"
+        },
+        {
+          "id": "D",
+          "text": "2, then 1"
+        }
+      ],
+      "answer": "D",
+      "category": "J22: Errors and debugging",
+      "explanation": "finally runs after the return value is worked out but before the function hands it back."
+    },
+    {
+      "id": "j22-q2",
+      "type": "multiple-choice",
+      "prompt": "In a catch block, why rethrow errors that aren't your own custom type?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So a bug still shows up as itself"
+        },
+        {
+          "id": "B",
+          "text": "Because each error may be caught only once"
+        },
+        {
+          "id": "C",
+          "text": "So that finally is guaranteed to run"
+        },
+        {
+          "id": "D",
+          "text": "Because instanceof clears the stack trace"
+        }
+      ],
+      "answer": "A",
+      "category": "J22: Errors and debugging",
+      "explanation": "Handling everything the same way hides your own mistakes behind a misleading message."
+    },
+    {
+      "id": "j22-q3",
+      "type": "multiple-choice",
+      "prompt": "What is error.cause for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Naming the function that threw"
+        },
+        {
+          "id": "B",
+          "text": "Keeping the original error when you throw a clearer one"
+        },
+        {
+          "id": "C",
+          "text": "Listing every line in the stack trace"
+        },
+        {
+          "id": "D",
+          "text": "Telling the browser whether to retry"
+        }
+      ],
+      "answer": "B",
+      "category": "J22: Errors and debugging",
+      "explanation": "Pass { cause: error } as the second argument, so the real reason isn't lost."
+    },
+    {
+      "id": "j22-q4",
+      "type": "multiple-choice",
+      "prompt": "In the debugger, what does Step into (F11) do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Runs on to the next breakpoint"
+        },
+        {
+          "id": "B",
+          "text": "Finishes the current function and stops in its caller"
+        },
+        {
+          "id": "C",
+          "text": "Goes inside the function called on this line"
+        },
+        {
+          "id": "D",
+          "text": "Restarts the page and stops at the first line"
+        }
+      ],
+      "answer": "C",
+      "category": "J22: Errors and debugging",
+      "explanation": "Step over (F10) runs the call without going inside; Step out (Shift+F11) finishes the current function."
+    },
+    {
+      "id": "j23-q1",
+      "type": "multiple-choice",
+      "prompt": "In what order do these run: a setTimeout of 0, a promise's then, and the rest of the current code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The current code, then the timer, then the promise"
+        },
+        {
+          "id": "B",
+          "text": "The timer, then the current code, then the promise"
+        },
+        {
+          "id": "C",
+          "text": "The promise, then the current code, then the timer"
+        },
+        {
+          "id": "D",
+          "text": "The current code, then the promise, then the timer"
+        }
+      ],
+      "answer": "D",
+      "category": "J23: Asynchronous JavaScript",
+      "explanation": "The current code finishes, then all microtasks (promises), then the next task (the timer)."
+    },
+    {
+      "id": "j23-q2",
+      "type": "multiple-choice",
+      "prompt": "getStock is async and returns 0. What does if (getStock()) do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always runs the block, because a promise is truthy"
+        },
+        {
+          "id": "B",
+          "text": "Never runs the block, because 0 is falsy"
+        },
+        {
+          "id": "C",
+          "text": "Waits for the stock, then decides"
+        },
+        {
+          "id": "D",
+          "text": "Throws a TypeError about a missing await"
+        }
+      ],
+      "answer": "A",
+      "category": "J23: Asynchronous JavaScript",
+      "explanation": "Without await, the test sees the promise object itself, not the number inside it."
+    },
+    {
+      "id": "j23-q3",
+      "type": "multiple-choice",
+      "prompt": "You start five uploads and want to know which worked and which failed. What fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Promise.race"
+        },
+        {
+          "id": "B",
+          "text": "Promise.all"
+        },
+        {
+          "id": "C",
+          "text": "Promise.allSettled"
+        },
+        {
+          "id": "D",
+          "text": "Promise.any"
+        }
+      ],
+      "answer": "C",
+      "category": "J23: Asynchronous JavaScript",
+      "explanation": "allSettled waits for all of them and gives each one's status. Promise.all rejects at the first failure."
+    },
+    {
+      "id": "j23-q4",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't list.forEach(async item => { await save(item); }) wait for the saves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "await isn't allowed in arrow functions"
+        },
+        {
+          "id": "B",
+          "text": "forEach ignores the promises its callback returns"
+        },
+        {
+          "id": "C",
+          "text": "save must be started with new Promise"
+        },
+        {
+          "id": "D",
+          "text": "forEach runs its callback in another thread"
+        }
+      ],
+      "answer": "B",
+      "category": "J23: Asynchronous JavaScript",
+      "explanation": "Use for...of with await for one at a time, or await Promise.all(list.map(save)) for all together."
+    },
+    {
+      "id": "j24-q1",
+      "type": "multiple-choice",
+      "prompt": "A server answers fetch with a 404. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The promise rejects with a TypeError"
+        },
+        {
+          "id": "B",
+          "text": "The browser asks again automatically"
+        },
+        {
+          "id": "C",
+          "text": "The promise is fulfilled, and response.ok is false"
+        },
+        {
+          "id": "D",
+          "text": "response.json() returns null"
+        }
+      ],
+      "answer": "C",
+      "category": "J24: fetch and web APIs",
+      "explanation": "fetch rejects only when there's no response at all, so check response.ok yourself."
+    },
+    {
+      "id": "j24-q2",
+      "type": "multiple-choice",
+      "prompt": "The console says a request was blocked by CORS policy. Where does the fix belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the server that answers the request"
+        },
+        {
+          "id": "B",
+          "text": "In the fetch call, with mode: \"no-cors\""
+        },
+        {
+          "id": "C",
+          "text": "In the page's meta tags"
+        },
+        {
+          "id": "D",
+          "text": "In the browser's privacy settings"
+        }
+      ],
+      "answer": "A",
+      "category": "J24: fetch and web APIs",
+      "explanation": "The server must send Access-Control-Allow-Origin for your page's origin."
+    },
+    {
+      "id": "j24-q3",
+      "type": "multiple-choice",
+      "prompt": "Why cancel the previous search request when a new one starts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Browsers allow only one request at a time"
+        },
+        {
+          "id": "B",
+          "text": "An unfinished request keeps the page from redrawing"
+        },
+        {
+          "id": "C",
+          "text": "Servers refuse two requests from one page"
+        },
+        {
+          "id": "D",
+          "text": "A slow old reply could overwrite the newer results"
+        }
+      ],
+      "answer": "D",
+      "category": "J24: fetch and web APIs",
+      "explanation": "Replies can arrive in any order. Aborting the old request means only the latest can be shown."
+    },
+    {
+      "id": "j24-q4",
+      "type": "multiple-choice",
+      "prompt": "What does new URLSearchParams({ search: \"salt & pepper\" }) save you from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sending the search text to the server twice"
+        },
+        {
+          "id": "B",
+          "text": "The & being read as the start of another parameter"
+        },
+        {
+          "id": "C",
+          "text": "Having to check response.ok afterwards"
+        },
+        {
+          "id": "D",
+          "text": "The CORS preflight request before a GET"
+        }
+      ],
+      "answer": "B",
+      "category": "J24: fetch and web APIs",
+      "explanation": "It escapes characters that have a meaning in URLs, so the text arrives as it was typed."
     }
   ]
 }
