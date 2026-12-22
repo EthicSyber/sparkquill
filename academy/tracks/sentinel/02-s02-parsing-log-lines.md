@@ -3,7 +3,7 @@ title: "S2: Parsing log lines safely"
 group: "Arc 1: Events and parsing"
 summary: Turn raw text into AuthEvents with Split, the TryParse family, out parameters and a static TryParse of your own, and never crash on bad input.
 decks: [sysrecon-linux]
-labs: [linux-pipes-and-text, linux-incident-triage]
+labs: [sentinel-events-and-parsing, linux-pipes-and-text, linux-incident-triage]
 ---
 ## Why
 

@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.4] - 2026-12-22
+
+The Pocket Quest and Sentinel projects get C# console labs: one for each arc written so far.
+
+### Added
+
+- **Pocket Quest: objects first (Arc 1)** (`pocket-quest-objects-first`): 20 steps with the hero, enemies, stats and weapons as lesson L5 leaves them. Private setters and guard clauses, the Try pattern, computed properties, records and `with`, value against reference (a struct copy and a class copy), and `?.` and `??` against a null crash.
+- **Pocket Quest: abstractions (Arc 2)** (`pocket-quest-abstractions`): 20 steps with the abstract `Character` base class from L6.1 and L6.2. Why an abstract class can't be created, virtual calls through a `Character` variable, what the variable type hides, type patterns, a `List<Character>` party with LINQ, `protected set`, `base.Describe()`, and a subclass that forgets its abstract member.
+- **Sentinel: events and parsing (Arc 1)** (`sentinel-events-and-parsing`): 20 steps with `AuthEvent`, its `TryParse` and `ScanSummary` from S1 and S2. Record equality and `with`, init-only properties, `IPAddress` validation, `Split` with options and ranges, the Try pattern on good and bad lines, format strings, culture and UTC.
+- Every output in the three labs is real: captured from a `dotnet script` session with the project's classes loaded. The briefings say how to run the same session at home.
+- Lessons L5, L6.2 and S2 and both track pages link to their lab.
+
+### Changed
+
+- 35 terminal labs in all (from 32).
+
 ## [1.19.3] - 2026-12-22
 
 Every Academy track now has a lesson quiz, and every written lesson links to its own questions.
@@ -590,7 +606,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.4...HEAD
+[1.19.4]: https://github.com/EthicSyber/sparkquill/compare/v1.19.3...v1.19.4
 [1.19.3]: https://github.com/EthicSyber/sparkquill/compare/v1.19.2...v1.19.3
 [1.19.2]: https://github.com/EthicSyber/sparkquill/compare/v1.19.1...v1.19.2
 [1.19.1]: https://github.com/EthicSyber/sparkquill/compare/v1.19.0...v1.19.1

@@ -1,0 +1,311 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "sentinel-events-and-parsing",
+  "title": "Sentinel: events and parsing (Arc 1)",
+  "description": "Drive the Sentinel AuthEvent record, TryParse and ScanSummary from lessons S1 and S2 in the C# console: value equality, with, IPAddress, Split and the Try pattern.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "repl",
+    "sentinel",
+    "security",
+    "parsing",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "intermediate",
+  "briefing": "The project's classes are loaded already, exactly as the lessons leave them. An expression with no semicolon prints its value; a statement ends with ; and prints nothing. Errors show the compiler's message or the exception, without the stack trace.\n\nTo try this on your own machine: `dotnet tool install -g dotnet-script`, then `dotnet script` and `#load \"Hero.cs\"` (one #load per file). The prompt is >.\n\nLoaded (end of S2): AuthOutcome, AuthEvent (with IsFailure and the static TryParse), ScanSummary. using System.Net and System.Globalization are in place.\n\nAlready defined:\n  var t     = DateTimeOffset.Parse(\"2026-11-14T08:01:22Z\");\n  var ip    = IPAddress.Parse(\"203.0.113.45\");\n  var first = new AuthEvent(t, AuthOutcome.Failure, \"jsmith\", ip, \"password\");\n  string line = \"2026-11-14T08:12:59Z OK user=tnguyen ip=198.51.100.22 method=mfa\";\n\nLog lines look like: <timestamp> OK|FAIL user=<name> ip=<address> method=<how>.\nEach step builds on the one before.",
+  "objectives": [
+    {
+      "id": "failure",
+      "task": "Ask whether first is a failure.",
+      "hint": "first.IsFailure",
+      "accept": [
+        "first.IsFailure"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "id": "equal",
+      "task": "Build a second event with the same values (parse the IP again) and compare it to first with ==.",
+      "hint": "first == new AuthEvent(t, AuthOutcome.Failure, \"jsmith\", IPAddress.Parse(\"203.0.113.45\"), \"password\")",
+      "accept": [
+        "first == new AuthEvent(t, AuthOutcome.Failure, \"jsmith\", IPAddress.Parse(\"203.0.113.45\"), \"password\")"
+      ],
+      "match": "code",
+      "output": "true",
+      "explanation": "Record equality compares every value, and IPAddress compares the address, not the object."
+    },
+    {
+      "id": "with",
+      "task": "Make later, a copy of first three seconds on: var later = first with { Timestamp = t.AddSeconds(3) };",
+      "hint": "var later = first with { Timestamp = t.AddSeconds(3) };",
+      "accept": [
+        "var later = first with { Timestamp = t.AddSeconds(3) };"
+      ],
+      "match": "code",
+      "explanation": "with copies the record and changes one property."
+    },
+    {
+      "id": "differ",
+      "task": "Compare first and later.",
+      "hint": "first == later",
+      "accept": [
+        "first == later",
+        "later == first"
+      ],
+      "match": "code",
+      "output": "false"
+    },
+    {
+      "id": "gap",
+      "task": "Subtract the two timestamps.",
+      "hint": "later.Timestamp - first.Timestamp",
+      "accept": [
+        "later.Timestamp - first.Timestamp"
+      ],
+      "match": "code",
+      "output": "[00:00:03]",
+      "explanation": "Subtracting two DateTimeOffsets gives a TimeSpan. The offsets are taken into account."
+    },
+    {
+      "id": "immutable",
+      "task": "Try to change the user: first.User = \"root\";",
+      "hint": "first.User = \"root\";",
+      "accept": [
+        "first.User = \"root\";"
+      ],
+      "match": "code",
+      "output": "(1,1): error CS8852: Init-only property or indexer 'AuthEvent.User' can only be assigned in an object initializer, or on 'this' or 'base' in an instance constructor or an 'init' accessor.",
+      "explanation": "Positional record properties are init-only. An event is a fact; it never changes after it is recorded."
+    },
+    {
+      "id": "badip",
+      "task": "Try IPAddress.TryParse on \"203.0.113.300\" with out _.",
+      "hint": "IPAddress.TryParse(\"203.0.113.300\", out _)",
+      "accept": [
+        "IPAddress.TryParse(\"203.0.113.300\", out _)"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "300 is not a valid octet. A string field would have taken it without a word."
+    },
+    {
+      "id": "split",
+      "task": "Split line on spaces, dropping empty entries.",
+      "hint": "line.Split(' ', StringSplitOptions.RemoveEmptyEntries)",
+      "accept": [
+        "line.Split(' ', StringSplitOptions.RemoveEmptyEntries)",
+        "line.Split(\" \", StringSplitOptions.RemoveEmptyEntries)"
+      ],
+      "match": "code",
+      "output": "string[5] { \"2026-11-14T08:12:59Z\", \"OK\", \"user=tnguyen\", \"ip=198.51.100.22\", \"method=mfa\" }"
+    },
+    {
+      "id": "range",
+      "task": "Take everything from index 2 onward with a range.",
+      "hint": "line.Split(' ')[2..]",
+      "accept": [
+        "line.Split(' ')[2..]",
+        "line.Split(' ', StringSplitOptions.RemoveEmptyEntries)[2..]",
+        "line.Split(\" \")[2..]"
+      ],
+      "match": "code",
+      "output": "string[3] { \"user=tnguyen\", \"ip=198.51.100.22\", \"method=mfa\" }"
+    },
+    {
+      "id": "parse",
+      "task": "Parse line with AuthEvent.TryParse into out var evt.",
+      "hint": "AuthEvent.TryParse(line, out var evt)",
+      "accept": [
+        "AuthEvent.TryParse(line, out var evt)",
+        "AuthEvent.TryParse(line, out AuthEvent? evt)",
+        "AuthEvent.TryParse(line, out AuthEvent evt)"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "id": "user",
+      "task": "Show evt.User.",
+      "hint": "evt.User",
+      "accept": [
+        "evt.User"
+      ],
+      "match": "code",
+      "output": "\"tnguyen\""
+    },
+    {
+      "id": "format",
+      "task": "Format it like the scanner does: $\"{evt.Timestamp:HH:mm:ss} {evt.User,-8}|\"",
+      "hint": "$\"{evt.Timestamp:HH:mm:ss} {evt.User,-8}|\"",
+      "accept": [
+        "$\"{evt.Timestamp:HH:mm:ss} {evt.User,-8}|\""
+      ],
+      "match": "code",
+      "output": "\"08:12:59 tnguyen |\"",
+      "explanation": ":HH:mm:ss is a format string; ,-8 pads to 8 characters, left-aligned."
+    },
+    {
+      "id": "garbage",
+      "task": "TryParse the line \"garbage\" with out _.",
+      "hint": "AuthEvent.TryParse(\"garbage\", out _)",
+      "accept": [
+        "AuthEvent.TryParse(\"garbage\", out _)"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "No exception: bad input gives false, and the scanner counts it as malformed."
+    },
+    {
+      "id": "junk",
+      "task": "TryParse a line with no method and a stray word: \"2026-11-14T08:01:22Z FAIL user=x ip=203.0.113.45 junk\", into out var e2.",
+      "hint": "AuthEvent.TryParse(\"2026-11-14T08:01:22Z FAIL user=x ip=203.0.113.45 junk\", out var e2)",
+      "accept": [
+        "AuthEvent.TryParse(\"2026-11-14T08:01:22Z FAIL user=x ip=203.0.113.45 junk\", out var e2)"
+      ],
+      "match": "code",
+      "output": "true",
+      "explanation": "A word without = is skipped, not fatal. Only a missing user, a missing IP or a bad IP fails the line, and a missing method becomes \"unknown\"."
+    },
+    {
+      "id": "summary",
+      "task": "Start a summary: var summary = new ScanSummary();",
+      "hint": "var summary = new ScanSummary();",
+      "accept": [
+        "var summary = new ScanSummary();"
+      ],
+      "match": "code",
+      "explanation": "A class, not a record: its counts change as the scan runs."
+    },
+    {
+      "id": "count1",
+      "task": "Count first.",
+      "hint": "summary.Count(first);",
+      "accept": [
+        "summary.Count(first);",
+        "summary.Count(first)"
+      ],
+      "match": "code",
+      "explanation": "1 event, 1 failure."
+    },
+    {
+      "id": "count2",
+      "task": "Count evt.",
+      "hint": "summary.Count(evt);",
+      "accept": [
+        "summary.Count(evt);",
+        "summary.Count(evt)"
+      ],
+      "match": "code",
+      "explanation": "2 events, still 1 failure: evt is a success."
+    },
+    {
+      "id": "show",
+      "task": "Show summary.",
+      "hint": "summary",
+      "accept": [
+        "summary"
+      ],
+      "match": "code",
+      "output": "[2 events, 1 failures, 0 malformed lines skipped]"
+    },
+    {
+      "id": "culture",
+      "task": "Parse \"14/11/2026 08:00\" with DateTimeOffset.Parse and CultureInfo.InvariantCulture.",
+      "hint": "DateTimeOffset.Parse(\"14/11/2026 08:00\", CultureInfo.InvariantCulture)",
+      "accept": [
+        "DateTimeOffset.Parse(\"14/11/2026 08:00\", CultureInfo.InvariantCulture)"
+      ],
+      "match": "code",
+      "output": "System.FormatException: String '14/11/2026 08:00' was not recognized as a valid DateTime.",
+      "explanation": "The invariant culture reads month/day. Pin the culture and use ISO 8601 timestamps, and a log parses the same on every machine."
+    },
+    {
+      "id": "utc",
+      "task": "Convert \"2026-11-14T08:01:22-05:00\" to UTC.",
+      "hint": "DateTimeOffset.Parse(\"2026-11-14T08:01:22-05:00\").ToUniversalTime()",
+      "accept": [
+        "DateTimeOffset.Parse(\"2026-11-14T08:01:22-05:00\").ToUniversalTime()",
+        "DateTimeOffset.Parse(\"2026-11-14T08:01:22-05:00\", CultureInfo.InvariantCulture).ToUniversalTime()"
+      ],
+      "match": "code",
+      "output": "[11/14/2026 13:01:22 +00:00]"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ip"
+      ],
+      "match": "code",
+      "output": "[203.0.113.45]"
+    },
+    {
+      "accept": [
+        "first.User"
+      ],
+      "match": "code",
+      "output": "\"jsmith\""
+    },
+    {
+      "accept": [
+        "first.SourceIp"
+      ],
+      "match": "code",
+      "output": "[203.0.113.45]"
+    },
+    {
+      "accept": [
+        "first.Method"
+      ],
+      "match": "code",
+      "output": "\"password\""
+    },
+    {
+      "accept": [
+        "first.Outcome"
+      ],
+      "match": "code",
+      "output": "Failure"
+    },
+    {
+      "accept": [
+        "AuthOutcome.Failure"
+      ],
+      "match": "code",
+      "output": "Failure"
+    },
+    {
+      "accept": [
+        "Enum.Parse<AuthOutcome>(\"Success\")"
+      ],
+      "match": "code",
+      "output": "Success"
+    },
+    {
+      "accept": [
+        "IPAddress.Loopback"
+      ],
+      "match": "code",
+      "output": "[127.0.0.1]"
+    },
+    {
+      "accept": [
+        "line"
+      ],
+      "match": "code",
+      "output": "\"2026-11-14T08:12:59Z OK user=tnguyen ip=198.51.100.22 method=mfa\""
+    },
+    {
+      "accept": [
+        "\"ip=a=b\".Split('=', 2)"
+      ],
+      "match": "code",
+      "output": "string[2] { \"ip\", \"a=b\" }"
+    }
+  ]
+}

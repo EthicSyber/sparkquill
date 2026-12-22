@@ -2,6 +2,7 @@
 title: "L6 Part 2: virtual and override"
 group: "Arc 2: Abstractions"
 summary: Polymorphism: one Describe() on Character that each subclass overrides.
+labs: [pocket-quest-abstractions]
 ---
 ## Why
 

@@ -1,0 +1,323 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "pocket-quest-objects-first",
+  "title": "Pocket Quest: objects first (Arc 1)",
+  "description": "Poke at the Pocket Quest Hero, Enemy, EnemyStats and Weapon from lessons L1 to L5 in the C# console: properties, guards, records, with, value vs reference and null.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "repl",
+    "pocket-quest",
+    "classes",
+    "records",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "entry",
+  "briefing": "The project's classes are loaded already, exactly as the lessons leave them. An expression with no semicolon prints its value; a statement ends with ; and prints nothing. Errors show the compiler's message or the exception, without the stack trace.\n\nTo try this on your own machine: `dotnet tool install -g dotnet-script`, then `dotnet script` and `#load \"Hero.cs\"` (one #load per file). The prompt is >.\n\nLoaded (end of L5): Hero, Enemy, EnemyKind, EnemyStats, Weapon, and the Point struct from the L4 lab.\n\nAlready defined:\n  var hero  = new Hero(\"Ari\", 30);\n  var sword = new Weapon(\"Bone Sword\", 4);\n  var p1    = new Point(1, 2);\n\nThings to know:\n- hero.Status() returns the one-line summary.\n- Hp, Gold and EquippedWeapon have a private set: only Hero's own methods change them.\n- Enemy.StatsFor(kind) returns the EnemyStats record for a kind; Enemy.Spawn(kind, elite: true) makes an elite.\n- Each step builds on the one before: the hero keeps its damage, gold and weapon.",
+  "objectives": [
+    {
+      "id": "status",
+      "task": "Show the hero's status line.",
+      "hint": "hero.Status()",
+      "accept": [
+        "hero.Status()"
+      ],
+      "match": "code",
+      "output": "\"Ari: 30/30 HP, bare fists\""
+    },
+    {
+      "id": "hit",
+      "task": "Deal the hero 12 damage with TakeDamage.",
+      "hint": "hero.TakeDamage(12);",
+      "accept": [
+        "hero.TakeDamage(12);",
+        "hero.TakeDamage(12)"
+      ],
+      "match": "code",
+      "explanation": "A void method returns nothing, so the console prints nothing. The change is inside the object."
+    },
+    {
+      "id": "hp",
+      "task": "Show the hero's Hp now.",
+      "hint": "hero.Hp",
+      "accept": [
+        "hero.Hp"
+      ],
+      "match": "code",
+      "output": "18"
+    },
+    {
+      "id": "cheat",
+      "task": "Try to cheat: set hero.Hp to 99 directly.",
+      "hint": "hero.Hp = 99;",
+      "accept": [
+        "hero.Hp = 99;"
+      ],
+      "match": "code",
+      "output": "(1,1): error CS0272: The property or indexer 'Hero.Hp' cannot be used in this context because the set accessor is inaccessible",
+      "explanation": "private set means only code inside Hero can change Hp. Outside code goes through TakeDamage, Heal and Revive, which check their input."
+    },
+    {
+      "id": "heal",
+      "task": "Heal the hero by 50, far more than the damage taken.",
+      "hint": "hero.Heal(50);",
+      "accept": [
+        "hero.Heal(50);",
+        "hero.Heal(50)"
+      ],
+      "match": "code",
+      "explanation": "Heal caps Hp with Math.Min(MaxHp, Hp + amount), so the hero is back at 30, not 68."
+    },
+    {
+      "id": "guard",
+      "task": "Pass a negative amount: TakeDamage(-5).",
+      "hint": "hero.TakeDamage(-5);",
+      "accept": [
+        "hero.TakeDamage(-5);",
+        "hero.TakeDamage(-5)"
+      ],
+      "match": "code",
+      "output": "System.ArgumentOutOfRangeException: amount ('-5') must be a non-negative value. (Parameter 'amount')\nActual value was -5.",
+      "explanation": "The guard clause ThrowIfNegative stops bad input at the door, with the parameter name in the message."
+    },
+    {
+      "id": "broke",
+      "task": "Try to spend 10 gold with TrySpendGold. The hero has none yet.",
+      "hint": "hero.TrySpendGold(10)",
+      "accept": [
+        "hero.TrySpendGold(10)"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "The Try pattern: return false instead of throwing when the normal answer is \"no\"."
+    },
+    {
+      "id": "equip",
+      "task": "Equip the Bone Sword with EquipIfBetter.",
+      "hint": "hero.EquipIfBetter(sword)",
+      "accept": [
+        "hero.EquipIfBetter(sword)"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "id": "attack",
+      "task": "Show the hero's Attack now.",
+      "hint": "hero.Attack",
+      "accept": [
+        "hero.Attack"
+      ],
+      "match": "code",
+      "output": "10",
+      "explanation": "Attack is computed: BaseAttack 6 + (EquippedWeapon?.Bonus ?? 0) = 6 + 4."
+    },
+    {
+      "id": "goblin",
+      "task": "Show the stats record for a Goblin.",
+      "hint": "Enemy.StatsFor(EnemyKind.Goblin)",
+      "accept": [
+        "Enemy.StatsFor(EnemyKind.Goblin)"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 17, Attack = 4, CritChance = 0.1, Symbol = g, MinGold = 50, MaxGold = 100 }]",
+      "explanation": "A positional record prints all its values. A class would print only its type name."
+    },
+    {
+      "id": "with",
+      "task": "Copy the Dragon stats with MaxHp changed to 160, using with.",
+      "hint": "Enemy.StatsFor(EnemyKind.Dragon) with { MaxHp = 160 }",
+      "accept": [
+        "Enemy.StatsFor(EnemyKind.Dragon) with { MaxHp = 160 }"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 160, Attack = 12, CritChance = 0.25, Symbol = D, MinGold = 800, MaxGold = 1000 }]",
+      "explanation": "with makes a new record; the original Dragon stats are untouched."
+    },
+    {
+      "id": "equal",
+      "task": "Compare a new Weapon(\"Bone Sword\", 4) to sword with ==.",
+      "hint": "new Weapon(\"Bone Sword\", 4) == sword",
+      "accept": [
+        "new Weapon(\"Bone Sword\", 4) == sword",
+        "sword == new Weapon(\"Bone Sword\", 4)"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "id": "struct-copy",
+      "task": "Copy p1 into p2 and change the copy: var p2 = p1; p2.X = 99;",
+      "hint": "var p2 = p1; p2.X = 99;",
+      "accept": [
+        "var p2 = p1; p2.X = 99;"
+      ],
+      "match": "code",
+      "explanation": "Point is a struct, so var p2 = p1 copies the whole value, and only the copy changes."
+    },
+    {
+      "id": "struct-check",
+      "task": "Show p1.X.",
+      "hint": "p1.X",
+      "accept": [
+        "p1.X"
+      ],
+      "match": "code",
+      "output": "1",
+      "explanation": "Structs are value types: p1 kept its own X."
+    },
+    {
+      "id": "class-copy",
+      "task": "Now copy the hero: var h2 = hero;",
+      "hint": "var h2 = hero;",
+      "accept": [
+        "var h2 = hero;"
+      ],
+      "match": "code",
+      "explanation": "Hero is a class, so h2 is a second reference to the same object."
+    },
+    {
+      "id": "class-change",
+      "task": "Deal h2 5 damage.",
+      "hint": "h2.TakeDamage(5);",
+      "accept": [
+        "h2.TakeDamage(5);",
+        "h2.TakeDamage(5)"
+      ],
+      "match": "code",
+      "explanation": "One object, two names."
+    },
+    {
+      "id": "class-check",
+      "task": "Show both: (hero.Hp, h2.Hp)",
+      "hint": "(hero.Hp, h2.Hp)",
+      "accept": [
+        "(hero.Hp, h2.Hp)"
+      ],
+      "match": "code",
+      "output": "(25, 25)",
+      "explanation": "30 - 5 for both: the damage to h2 hit hero too, because they are one object."
+    },
+    {
+      "id": "null",
+      "task": "Declare an empty slot: Weapon? none = null;",
+      "hint": "Weapon? none = null;",
+      "accept": [
+        "Weapon? none = null;"
+      ],
+      "match": "code",
+      "explanation": "Weapon? means \"a Weapon or null\"."
+    },
+    {
+      "id": "null-safe",
+      "task": "Read the name safely: none?.Name ?? \"bare fists\"",
+      "hint": "none?.Name ?? \"bare fists\"",
+      "accept": [
+        "none?.Name ?? \"bare fists\""
+      ],
+      "match": "code",
+      "output": "\"bare fists\"",
+      "explanation": "?. gives null instead of crashing; ?? swaps the null for a default."
+    },
+    {
+      "id": "null-crash",
+      "task": "Now read none.Name without the ?.",
+      "hint": "none.Name",
+      "accept": [
+        "none.Name"
+      ],
+      "match": "code",
+      "output": "System.NullReferenceException: Object reference not set to an instance of an object.",
+      "explanation": "This is the crash that nullable annotations and ?. exist to prevent. With nullable warnings on, the compiler flags this line before it runs."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "sword"
+      ],
+      "match": "code",
+      "output": "[Weapon { Name = Bone Sword, Bonus = 4 }]"
+    },
+    {
+      "accept": [
+        "hero.Name"
+      ],
+      "match": "code",
+      "output": "\"Ari\""
+    },
+    {
+      "accept": [
+        "hero.MaxHp"
+      ],
+      "match": "code",
+      "output": "30"
+    },
+    {
+      "accept": [
+        "Enemy.StatsFor(EnemyKind.Slime)"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 10, Attack = 2, CritChance = 0.05, Symbol = s, MinGold = 5, MaxGold = 10 }]"
+    },
+    {
+      "accept": [
+        "Enemy.StatsFor(EnemyKind.Skeleton)"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 25, Attack = 5, CritChance = 0.15, Symbol = k, MinGold = 120, MaxGold = 300 }]"
+    },
+    {
+      "accept": [
+        "Enemy.StatsFor(EnemyKind.Dragon)"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 80, Attack = 12, CritChance = 0.25, Symbol = D, MinGold = 800, MaxGold = 1000 }]"
+    },
+    {
+      "accept": [
+        "EnemyKind.Dragon"
+      ],
+      "match": "code",
+      "output": "Dragon"
+    },
+    {
+      "accept": [
+        "(int)EnemyKind.Dragon"
+      ],
+      "match": "code",
+      "output": "3"
+    },
+    {
+      "accept": [
+        "Enum.GetValues<EnemyKind>()"
+      ],
+      "match": "code",
+      "output": "EnemyKind[4] { Slime, Goblin, Skeleton, Dragon }"
+    },
+    {
+      "accept": [
+        "Enemy.Spawn(EnemyKind.Skeleton, elite: true).Describe()"
+      ],
+      "match": "code",
+      "output": "\"[k] Elite Skeleton (50 HP)\""
+    },
+    {
+      "accept": [
+        "new Enemy(EnemyKind.Slime, Enemy.StatsFor(EnemyKind.Slime), false)"
+      ],
+      "match": "code",
+      "output": "(1,5): error CS0122: 'Enemy.Enemy(EnemyKind, EnemyStats, bool)' is inaccessible due to its protection level"
+    },
+    {
+      "accept": [
+        "p1.Y"
+      ],
+      "match": "code",
+      "output": "2"
+    }
+  ]
+}

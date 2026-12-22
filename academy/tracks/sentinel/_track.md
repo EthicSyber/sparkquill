@@ -6,7 +6,7 @@ school: C# and .NET
 order: 3
 decks: [csharp, sysrecon-linux, sysrecon-windows]
 quiz: sentinel-quiz
-labs: [linux-incident-triage, windows-powershell-triage, python-security-toolkit]
+labs: [sentinel-events-and-parsing, linux-incident-triage, windows-powershell-triage, python-security-toolkit]
 ---
 ## The business case
 

@@ -1,0 +1,297 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "pocket-quest-abstractions",
+  "title": "Pocket Quest: abstractions (Arc 2)",
+  "description": "Work with the abstract Character base class from L6.1 and L6.2 in the C# console: inheritance, virtual and override, casts, pattern matching and a party list.",
+  "tags": [
+    "csharp",
+    "dotnet",
+    "repl",
+    "pocket-quest",
+    "inheritance",
+    "polymorphism",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "csharp",
+  "difficulty": "intermediate",
+  "briefing": "The project's classes are loaded already, exactly as the lessons leave them. An expression with no semicolon prints its value; a statement ends with ; and prints nothing. Errors show the compiler's message or the exception, without the stack trace.\n\nTo try this on your own machine: `dotnet tool install -g dotnet-script`, then `dotnet script` and `#load \"Hero.cs\"` (one #load per file). The prompt is >.\n\nLoaded (end of L6.2): abstract Character (MaxHp, Hp, IsAlive, TakeDamage, abstract RollAttack, virtual Describe, ToString => Describe()), Hero : Character, Enemy : Character, EnemyKind, EnemyStats, Weapon.\n\nAlready defined:\n  var hero   = new Hero(\"Ari\", 30);\n  var goblin = Enemy.Spawn(EnemyKind.Goblin);\n\nThings to know:\n- Character's Hp has a protected set: Character and its subclasses can change it, nobody else.\n- A Character variable can hold a Hero or an Enemy, but only shows Character's members.\n- Each step builds on the one before.",
+  "objectives": [
+    {
+      "id": "tostring",
+      "task": "Show hero on its own.",
+      "hint": "hero",
+      "accept": [
+        "hero"
+      ],
+      "match": "code",
+      "output": "[Ari: 30/30 HP, bare fists]",
+      "explanation": "The console prints ToString(), and Character overrides ToString to call Describe()."
+    },
+    {
+      "id": "describe",
+      "task": "Show the goblin's Describe().",
+      "hint": "goblin.Describe()",
+      "accept": [
+        "goblin.Describe()"
+      ],
+      "match": "code",
+      "output": "\"[g] Goblin (17/17 HP)\""
+    },
+    {
+      "id": "abstract",
+      "task": "Try to create a plain Character: new Character(10)",
+      "hint": "new Character(10)",
+      "accept": [
+        "new Character(10)"
+      ],
+      "match": "code",
+      "output": "(1,1): error CS0144: Cannot create an instance of the abstract type or interface 'Character'",
+      "explanation": "An abstract class is a blueprint for subclasses only. You can never new one up."
+    },
+    {
+      "id": "is",
+      "task": "Ask whether hero is a Character.",
+      "hint": "hero is Character",
+      "accept": [
+        "hero is Character"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "id": "upcast",
+      "task": "Store the goblin in a Character variable: Character c = goblin;",
+      "hint": "Character c = goblin;",
+      "accept": [
+        "Character c = goblin;"
+      ],
+      "match": "code",
+      "explanation": "Every Enemy is a Character, so no cast is needed."
+    },
+    {
+      "id": "virtual",
+      "task": "Call c.Describe().",
+      "hint": "c.Describe()",
+      "accept": [
+        "c.Describe()"
+      ],
+      "match": "code",
+      "output": "\"[g] Goblin (17/17 HP)\"",
+      "explanation": "Describe is virtual: the call runs Enemy's override because the object is an Enemy, whatever the variable type."
+    },
+    {
+      "id": "hidden",
+      "task": "Try c.Kind.",
+      "hint": "c.Kind",
+      "accept": [
+        "c.Kind"
+      ],
+      "match": "code",
+      "output": "(1,3): error CS1061: 'Character' does not contain a definition for 'Kind' and no accessible extension method 'Kind' accepting a first argument of type 'Character' could be found (are you missing a using directive or an assembly reference?)",
+      "explanation": "The variable type decides which members you can see. Character has no Kind."
+    },
+    {
+      "id": "pattern",
+      "task": "Use a type pattern: c is Enemy e && e.Kind == EnemyKind.Goblin",
+      "hint": "c is Enemy e && e.Kind == EnemyKind.Goblin",
+      "accept": [
+        "c\\s+is\\s+Enemy\\s+(\\w+)\\s*&&\\s*\\1\\.Kind\\s*==\\s*EnemyKind\\.Goblin;?"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "true",
+      "explanation": "is Enemy e checks the type and gives you a typed variable in one step. No cast that could throw."
+    },
+    {
+      "id": "party",
+      "task": "Make a party: List<Character> party = [hero, goblin];",
+      "hint": "List<Character> party = [hero, goblin];",
+      "accept": [
+        "List<Character> party = [hero, goblin];",
+        "var party = new List<Character> { hero, goblin };",
+        "List<Character> party = new() { hero, goblin };"
+      ],
+      "match": "code",
+      "explanation": "One list holds both, because both are Characters."
+    },
+    {
+      "id": "sum",
+      "task": "Add up the party's Hp with LINQ Sum.",
+      "hint": "party.Sum(x => x.Hp)",
+      "accept": [
+        "party\\.Sum\\(\\s*(\\w+)\\s*=>\\s*\\1\\.Hp\\s*\\);?"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "47"
+    },
+    {
+      "id": "select",
+      "task": "Describe every member: Select then ToList.",
+      "hint": "party.Select(x => x.Describe()).ToList()",
+      "accept": [
+        "party\\.Select\\(\\s*(\\w+)\\s*=>\\s*\\1\\.Describe\\(\\)\\s*\\)\\.ToList\\(\\);?",
+        "party\\.Select\\(\\s*(\\w+)\\s*=>\\s*\\1\\.ToString\\(\\)\\s*\\)\\.ToList\\(\\);?"
+      ],
+      "match": "regex",
+      "caseSensitive": true,
+      "output": "List<string>(2) { \"Ari: 30/30 HP, bare fists\", \"[g] Goblin (17/17 HP)\" }"
+    },
+    {
+      "id": "protected",
+      "task": "Try goblin.Hp = 5; from outside.",
+      "hint": "goblin.Hp = 5;",
+      "accept": [
+        "goblin.Hp = 5;"
+      ],
+      "match": "code",
+      "output": "(1,1): error CS0272: The property or indexer 'Character.Hp' cannot be used in this context because the set accessor is inaccessible",
+      "explanation": "protected set: only Character and its subclasses may assign Hp."
+    },
+    {
+      "id": "kill",
+      "task": "Deal the goblin 20 damage.",
+      "hint": "goblin.TakeDamage(20);",
+      "accept": [
+        "goblin.TakeDamage(20);",
+        "goblin.TakeDamage(20)"
+      ],
+      "match": "code",
+      "explanation": "TakeDamage lives on Character, so heroes and enemies share it."
+    },
+    {
+      "id": "dead",
+      "task": "Is the goblin alive?",
+      "hint": "goblin.IsAlive",
+      "accept": [
+        "goblin.IsAlive"
+      ],
+      "match": "code",
+      "output": "false"
+    },
+    {
+      "id": "fang",
+      "task": "Equip a Dragon Fang (bonus 10).",
+      "hint": "hero.EquipIfBetter(new Weapon(\"Dragon Fang\", 10))",
+      "accept": [
+        "hero.EquipIfBetter(new Weapon(\"Dragon Fang\", 10))",
+        "hero.EquipIfBetter(new(\"Dragon Fang\", 10))"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "id": "base",
+      "task": "Describe the hero again.",
+      "hint": "hero.Describe()",
+      "accept": [
+        "hero.Describe()"
+      ],
+      "match": "code",
+      "output": "\"Ari: 30/30 HP, Dragon Fang\"",
+      "explanation": "Hero's override builds on base.Describe(), the \"30/30 HP\" part from Character."
+    },
+    {
+      "id": "must-override",
+      "task": "Declare a subclass that forgets RollAttack: class Ghost : Character { public Ghost() : base(5) { } }",
+      "hint": "class Ghost : Character { public Ghost() : base(5) { } }",
+      "accept": [
+        "class Ghost : Character { public Ghost() : base(5) { } }"
+      ],
+      "match": "code",
+      "output": "(1,7): error CS0534: 'Ghost' does not implement inherited abstract member 'Character.RollAttack()'",
+      "explanation": "An abstract member is a promise every concrete subclass must keep."
+    },
+    {
+      "id": "ghost",
+      "task": "Declare it again with an override: class Ghost : Character { public Ghost() : base(5) { } public override int RollAttack() => 1; }",
+      "hint": "class Ghost : Character { public Ghost() : base(5) { } public override int RollAttack() => 1; }",
+      "accept": [
+        "class Ghost : Character { public Ghost() : base(5) { } public override int RollAttack() => 1; }"
+      ],
+      "match": "code",
+      "explanation": "It compiles now. Ghost does not override Describe, so it gets Character's default."
+    },
+    {
+      "id": "default",
+      "task": "Describe a new Ghost.",
+      "hint": "new Ghost().Describe()",
+      "accept": [
+        "new Ghost().Describe()"
+      ],
+      "match": "code",
+      "output": "\"5/5 HP\""
+    },
+    {
+      "id": "ctor-guard",
+      "task": "Try new Hero(\"Bo\", 0).",
+      "hint": "new Hero(\"Bo\", 0)",
+      "accept": [
+        "new Hero(\"Bo\", 0)"
+      ],
+      "match": "code",
+      "output": "System.ArgumentOutOfRangeException: maxHp ('0') must be a non-negative and non-zero value. (Parameter 'maxHp')\nActual value was 0.",
+      "explanation": "The base constructor runs first and guards maxHp for every kind of Character."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "hero.MaxHp"
+      ],
+      "match": "code",
+      "output": "30"
+    },
+    {
+      "accept": [
+        "hero.Name"
+      ],
+      "match": "code",
+      "output": "\"Ari\""
+    },
+    {
+      "accept": [
+        "goblin.Kind"
+      ],
+      "match": "code",
+      "output": "Goblin"
+    },
+    {
+      "accept": [
+        "goblin.Stats"
+      ],
+      "match": "code",
+      "output": "[EnemyStats { MaxHp = 17, Attack = 4, CritChance = 0.1, Symbol = g, MinGold = 50, MaxGold = 100 }]"
+    },
+    {
+      "accept": [
+        "Enemy.Spawn(EnemyKind.Dragon, elite: true)"
+      ],
+      "match": "code",
+      "output": "[[D] Elite Dragon (160/160 HP)]"
+    },
+    {
+      "accept": [
+        "Enemy.Spawn(EnemyKind.Slime)"
+      ],
+      "match": "code",
+      "output": "[[s] Slime (10/10 HP)]"
+    },
+    {
+      "accept": [
+        "goblin is Character"
+      ],
+      "match": "code",
+      "output": "true"
+    },
+    {
+      "accept": [
+        "typeof(Hero).BaseType.Name"
+      ],
+      "match": "code",
+      "output": "\"Character\""
+    }
+  ]
+}
