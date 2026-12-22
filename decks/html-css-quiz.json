@@ -1155,6 +1155,318 @@
       "answer": "D",
       "category": "H11: Normal flow, display and positioning",
       "explanation": "Visually hidden text is clipped to nothing but stays in the accessibility tree, like a label for an icon button."
+    },
+    {
+      "id": "h12-q1",
+      "type": "multiple-choice",
+      "prompt": "Three flex items have flex: 1 but different amounts of text. How wide are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each as wide as its own text"
+        },
+        {
+          "id": "B",
+          "text": "All the same width"
+        },
+        {
+          "id": "C",
+          "text": "Widest first, narrowest last"
+        },
+        {
+          "id": "D",
+          "text": "The first one takes all the space"
+        }
+      ],
+      "answer": "B",
+      "category": "H12: Flexbox",
+      "explanation": "flex: 1 sets flex-basis to 0, so all the space is shared out equally. flex: auto starts from each item's content size instead."
+    },
+    {
+      "id": "h12-q2",
+      "type": "multiple-choice",
+      "prompt": "In a flex row, what does margin-left: auto on the last item do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Centres it vertically"
+        },
+        {
+          "id": "B",
+          "text": "Hides it on small screens"
+        },
+        {
+          "id": "C",
+          "text": "Pushes it to the right-hand end"
+        },
+        {
+          "id": "D",
+          "text": "Makes it wrap onto a new line"
+        }
+      ],
+      "answer": "C",
+      "category": "H12: Flexbox",
+      "explanation": "An auto margin takes up all the free space on that side, so the item moves as far right as it can."
+    },
+    {
+      "id": "h12-q3",
+      "type": "multiple-choice",
+      "prompt": "A flex item with long text overflows its row instead of shrinking. What usually fixes it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "min-width: 0 on the item"
+        },
+        {
+          "id": "B",
+          "text": "flex-shrink: 0 on the item"
+        },
+        {
+          "id": "C",
+          "text": "flex-direction: column on the row"
+        },
+        {
+          "id": "D",
+          "text": "display: inline on the item"
+        }
+      ],
+      "answer": "A",
+      "category": "H12: Flexbox",
+      "explanation": "Flex items won't shrink below their content's minimum size by default (min-width: auto). Setting min-width: 0 lets them."
+    },
+    {
+      "id": "h12-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is order: -1 risky for moving content?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is ignored when flex-wrap is set"
+        },
+        {
+          "id": "B",
+          "text": "It only works with flex-direction: column"
+        },
+        {
+          "id": "C",
+          "text": "It reverses every item in the row"
+        },
+        {
+          "id": "D",
+          "text": "Keyboard and screen-reader order still follow the HTML"
+        }
+      ],
+      "answer": "D",
+      "category": "H12: Flexbox",
+      "explanation": "order changes where things are drawn, not the order people tab through or hear them in."
+    },
+    {
+      "id": "h13-q1",
+      "type": "multiple-choice",
+      "prompt": "A 576px grid has columns 8rem 1fr 2fr and 0.5rem gaps. How wide is the 2fr column?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "384px"
+        },
+        {
+          "id": "B",
+          "text": "288px"
+        },
+        {
+          "id": "C",
+          "text": "192px"
+        },
+        {
+          "id": "D",
+          "text": "320px"
+        }
+      ],
+      "answer": "B",
+      "category": "H13: Grid",
+      "explanation": "fr shares the free space: 576 − 128 − 16 = 432px, split 1:2 gives 144px and 288px."
+    },
+    {
+      "id": "h13-q2",
+      "type": "multiple-choice",
+      "prompt": "With two items, how do repeat(auto-fill, ...) and repeat(auto-fit, ...) differ?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "auto-fill keeps empty columns; auto-fit collapses them so items stretch"
+        },
+        {
+          "id": "B",
+          "text": "auto-fit keeps empty columns; auto-fill collapses them"
+        },
+        {
+          "id": "C",
+          "text": "auto-fill only works with fixed sizes"
+        },
+        {
+          "id": "D",
+          "text": "There's no difference with two items"
+        }
+      ],
+      "answer": "A",
+      "category": "H13: Grid",
+      "explanation": "Both create as many tracks as fit. auto-fit collapses the empty ones to 0, so the items take the space."
+    },
+    {
+      "id": "h13-q3",
+      "type": "multiple-choice",
+      "prompt": "What does grid-column: 1 / -1 do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Moves the item to the last column"
+        },
+        {
+          "id": "B",
+          "text": "Spans one column, counting from the end"
+        },
+        {
+          "id": "C",
+          "text": "Spans from the first line to the last: the full width"
+        },
+        {
+          "id": "D",
+          "text": "Removes the item from the grid"
+        }
+      ],
+      "answer": "C",
+      "category": "H13: Grid",
+      "explanation": "Negative line numbers count from the end, so -1 is the last line of the explicit grid."
+    },
+    {
+      "id": "h13-q4",
+      "type": "multiple-choice",
+      "prompt": "Cards in a row have titles of different lengths, so their buttons don't line up. What fixes it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "align-items: stretch on the grid"
+        },
+        {
+          "id": "B",
+          "text": "A fixed height on every title"
+        },
+        {
+          "id": "C",
+          "text": "grid-auto-flow: dense"
+        },
+        {
+          "id": "D",
+          "text": "grid-template-rows: subgrid on each card"
+        }
+      ],
+      "answer": "D",
+      "category": "H13: Grid",
+      "explanation": "With subgrid, each card's title, text and button use the outer grid's rows, so they line up across the row."
+    },
+    {
+      "id": "h14-q1",
+      "type": "multiple-choice",
+      "prompt": "Without the viewport meta tag, how does a phone lay out a page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At about 980px, shrunk to fit the screen"
+        },
+        {
+          "id": "B",
+          "text": "At the phone's real width"
+        },
+        {
+          "id": "C",
+          "text": "At exactly 320px"
+        },
+        {
+          "id": "D",
+          "text": "In a single column of text"
+        }
+      ],
+      "answer": "A",
+      "category": "H14: Responsive design",
+      "explanation": "Phones assume a desktop page and zoom out, so text is tiny and media queries see about 980px."
+    },
+    {
+      "id": "h14-q2",
+      "type": "multiple-choice",
+      "prompt": "What does mobile first mean in CSS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Phone styles are written in a separate file"
+        },
+        {
+          "id": "B",
+          "text": "Base styles for small screens, min-width queries to add layout"
+        },
+        {
+          "id": "C",
+          "text": "Using max-width queries to undo desktop layouts"
+        },
+        {
+          "id": "D",
+          "text": "Building the phone app before the website"
+        }
+      ],
+      "answer": "B",
+      "category": "H14: Responsive design",
+      "explanation": "Small screens get the simplest CSS, and each media query only adds to it."
+    },
+    {
+      "id": "h14-q3",
+      "type": "multiple-choice",
+      "prompt": "A card should change layout based on the width of the column it is in. Which tool fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A media query on min-width"
+        },
+        {
+          "id": "B",
+          "text": "A media query on orientation"
+        },
+        {
+          "id": "C",
+          "text": "A container query"
+        },
+        {
+          "id": "D",
+          "text": "clamp() on the card's width"
+        }
+      ],
+      "answer": "C",
+      "category": "H14: Responsive design",
+      "explanation": "Container queries ask about an ancestor's size, so the same card adapts wherever it's placed."
+    },
+    {
+      "id": "h14-q4",
+      "type": "multiple-choice",
+      "prompt": "Why include a rem part in clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "vw values are not allowed on their own"
+        },
+        {
+          "id": "B",
+          "text": "rem makes the heading wrap better"
+        },
+        {
+          "id": "C",
+          "text": "It stops the heading changing size at all"
+        },
+        {
+          "id": "D",
+          "text": "vw alone doesn't grow when people zoom in"
+        }
+      ],
+      "answer": "D",
+      "category": "H14: Responsive design",
+      "explanation": "Sizes only in vw ignore zoom and font-size settings; the rem part keeps text growing with them."
     }
   ]
 }

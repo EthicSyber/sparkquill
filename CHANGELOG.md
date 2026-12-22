@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.28] - 2026-12-22
+
+Layout: flexbox, grid, and pages that work at every width.
+
+### Added
+
+- **H12: Flexbox**: the main and cross axes, `justify-content`, `align-items` and `gap`, wrapping, and `flex-grow`, `flex-shrink` and `flex-basis` with measured widths (why `flex: 1` gives equal columns and `flex: auto` doesn't), the `min-width: 0` fix for items that won't shrink, auto margins, and why `order` doesn't change reading order. The project is a navbar and three pricing cards whose buttons line up exactly, checked at 360, 640 and 1000px; building it found that a thicker border on the featured card moved its button by a pixel.
+- **H13: Grid**: tracks, lines and `fr`, `repeat()` and `minmax()`, placing items by line and span, named areas, `auto-fill` against `auto-fit` (measured), the `min()` guard that stops overflow, `subgrid`, and when to choose grid or flexbox. The project is a garden sensor dashboard that goes from one card column to four without a media query, with readings lined up by subgrid and nothing overflowing down to 240px.
+- **H14: Responsive design**: the viewport tag, mobile first, breakpoints taken from the content, `prefers-color-scheme`, `prefers-reduced-motion`, `hover` and `pointer` (checked with Chrome's emulation), container queries, fluid sizes with `clamp()`, images with `object-fit`, scrolling tables and code, and testing. The project makes the H6 personal site work from 320px up, with project cards that lay themselves out by their container's width. A practice makes the H13 dashboard's alert card span two columns only when there's room, after showing that `span 2` alone pushed a phone page to 407px wide.
+- 12 quiz questions for H12 to H14 in the HTML & CSS lesson quiz.
+
 ## [1.19.27] - 2026-12-22
 
 The rest of CSS foundations, and the start of layout.
@@ -878,7 +889,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.27...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.28...HEAD
+[1.19.28]: https://github.com/EthicSyber/sparkquill/compare/v1.19.27...v1.19.28
 [1.19.27]: https://github.com/EthicSyber/sparkquill/compare/v1.19.26...v1.19.27
 [1.19.26]: https://github.com/EthicSyber/sparkquill/compare/v1.19.25...v1.19.26
 [1.19.25]: https://github.com/EthicSyber/sparkquill/compare/v1.19.24...v1.19.25

@@ -17,7 +17,7 @@ from tests.conftest import FIXTURES, ROOT
 
 def test_real_repository_builds(tmp_path):
     report = build(Project(ROOT), tmp_path / "_site")
-    assert (report.decks, report.questions, report.labs) == (37, 1345, 35)
+    assert (report.decks, report.questions, report.labs) == (37, 1357, 35)
     out = report.out
     index = json.loads((out / "decks/index.json").read_text(encoding="utf-8"))
     assert [d["id"] for d in index["decks"]][:3] == ["ccna-subnetting", "ccna-switching", "ccna-routing"]
