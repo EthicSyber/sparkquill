@@ -2038,6 +2038,422 @@
       "answer": "C",
       "category": "L20: Dependency injection & configuration",
       "explanation": "A wrong setting stops the program at the door, with a message about that setting."
+    },
+    {
+      "id": "l21-q1",
+      "type": "multiple-choice",
+      "prompt": "A hero loses a battle. Which status code should POST /battle give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200 OK"
+        },
+        {
+          "id": "B",
+          "text": "400 Bad Request"
+        },
+        {
+          "id": "C",
+          "text": "409 Conflict"
+        },
+        {
+          "id": "D",
+          "text": "500 Internal Server Error"
+        }
+      ],
+      "answer": "A",
+      "category": "L21: Quest Server",
+      "explanation": "The request worked. Losing is one of its normal results."
+    },
+    {
+      "id": "l21-q2",
+      "type": "multiple-choice",
+      "prompt": "The route is /heroes/{id:int}. What does GET /heroes/abc give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "400, because abc isn't a number"
+        },
+        {
+          "id": "B",
+          "text": "500, because the conversion throws"
+        },
+        {
+          "id": "C",
+          "text": "404, because no route matches"
+        },
+        {
+          "id": "D",
+          "text": "The first hero in the list"
+        }
+      ],
+      "answer": "C",
+      "category": "L21: Quest Server",
+      "explanation": ":int is part of the route. Text that isn't a number doesn't match it."
+    },
+    {
+      "id": "l21-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the parameter NewHero request get its value in a MapPost handler?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the query string"
+        },
+        {
+          "id": "B",
+          "text": "From the JSON body"
+        },
+        {
+          "id": "C",
+          "text": "From appsettings.json"
+        },
+        {
+          "id": "D",
+          "text": "From the route"
+        }
+      ],
+      "answer": "B",
+      "category": "L21: Quest Server",
+      "explanation": "A complex type that isn't a registered service is read from the body."
+    },
+    {
+      "id": "l21-q4",
+      "type": "multiple-choice",
+      "prompt": "Many threads run gold++ on the same variable without a lock. What can happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler refuses it"
+        },
+        {
+          "id": "B",
+          "text": "The threads wait for each other by themselves"
+        },
+        {
+          "id": "C",
+          "text": "An exception every time two of them meet"
+        },
+        {
+          "id": "D",
+          "text": "Some of the additions get lost"
+        }
+      ],
+      "answer": "D",
+      "category": "L21: Quest Server",
+      "explanation": "gold++ reads, adds and writes. Two threads can read the same old value."
+    },
+    {
+      "id": "l22-q1",
+      "type": "multiple-choice",
+      "prompt": "A page loads 50 heroes, then runs one query for each hero's battles. How many queries is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "51"
+        },
+        {
+          "id": "B",
+          "text": "50"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "category": "L22: Persistence",
+      "explanation": "That's the N+1 problem. Include or a Select does it in one."
+    },
+    {
+      "id": "l22-q2",
+      "type": "multiple-choice",
+      "prompt": "When does db.Heroes.Where(hero => hero.Gold > 20) go to the database?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the line runs"
+        },
+        {
+          "id": "B",
+          "text": "When SaveChangesAsync is called"
+        },
+        {
+          "id": "C",
+          "text": "When you ask for results, such as with ToListAsync"
+        },
+        {
+          "id": "D",
+          "text": "When the DbContext is created"
+        }
+      ],
+      "answer": "C",
+      "category": "L22: Persistence",
+      "explanation": "It's only a query until something asks for its results."
+    },
+    {
+      "id": "l22-q3",
+      "type": "multiple-choice",
+      "prompt": "Version is a concurrency token. Another request has changed the hero since you loaded it. What does SaveChangesAsync do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It overwrites the other change"
+        },
+        {
+          "id": "B",
+          "text": "It throws a DbUpdateConcurrencyException"
+        },
+        {
+          "id": "C",
+          "text": "It waits until the other request is done"
+        },
+        {
+          "id": "D",
+          "text": "It merges both changes"
+        }
+      ],
+      "answer": "B",
+      "category": "L22: Persistence",
+      "explanation": "The update asks for the old version, finds no such row, and reports that."
+    },
+    {
+      "id": "l22-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the safest way to make sure that two heroes never share a name?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask with AnyAsync before you add one"
+        },
+        {
+          "id": "B",
+          "text": "Keep all names in a static list"
+        },
+        {
+          "id": "C",
+          "text": "Tell players to choose carefully"
+        },
+        {
+          "id": "D",
+          "text": "A unique index, and catching the error it gives"
+        }
+      ],
+      "answer": "D",
+      "category": "L22: Persistence",
+      "explanation": "Between asking and adding, another request can slip in. The index has no such gap."
+    },
+    {
+      "id": "l23-q1",
+      "type": "multiple-choice",
+      "prompt": "RequestLog should also log requests that crash. Where does it belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Before UseExceptionHandler, so it's outside"
+        },
+        {
+          "id": "B",
+          "text": "After UseExceptionHandler, so it's inside"
+        },
+        {
+          "id": "C",
+          "text": "After the endpoints"
+        },
+        {
+          "id": "D",
+          "text": "Its place makes no difference"
+        }
+      ],
+      "answer": "A",
+      "category": "L23: Middleware & logging",
+      "explanation": "From outside, it sees the finished 500. From inside, the exception would fly past it."
+    },
+    {
+      "id": "l23-q2",
+      "type": "multiple-choice",
+      "prompt": "Why write \"Hero {HeroId} fought\" with a value, and not $\"Hero {id} fought\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's shorter"
+        },
+        {
+          "id": "B",
+          "text": "It hides the id from the log"
+        },
+        {
+          "id": "C",
+          "text": "The value is kept by name, so you can search for it"
+        },
+        {
+          "id": "D",
+          "text": "Interpolated strings aren't allowed in logs"
+        }
+      ],
+      "answer": "C",
+      "category": "L23: Middleware & logging",
+      "explanation": "With interpolation, the id is only a few characters in a sentence."
+    },
+    {
+      "id": "l23-q3",
+      "type": "multiple-choice",
+      "prompt": "The server crashes on a request. What should the caller get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exception's message and stack trace"
+        },
+        {
+          "id": "B",
+          "text": "A 500 with a trace id, and no details"
+        },
+        {
+          "id": "C",
+          "text": "A 200 with an empty body"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, the connection is just closed"
+        }
+      ],
+      "answer": "B",
+      "category": "L23: Middleware & logging",
+      "explanation": "The details belong in the log. The trace id connects the two."
+    },
+    {
+      "id": "l23-q4",
+      "type": "multiple-choice",
+      "prompt": "Which check can't be an attribute on the contract?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name is at most 20 characters"
+        },
+        {
+          "id": "B",
+          "text": "The hero's id is 1 or more"
+        },
+        {
+          "id": "C",
+          "text": "The name isn't empty"
+        },
+        {
+          "id": "D",
+          "text": "The name isn't taken yet"
+        }
+      ],
+      "answer": "D",
+      "category": "L23: Middleware & logging",
+      "explanation": "Attributes only see the request. That one needs the database."
+    },
+    {
+      "id": "l24-q1",
+      "type": "multiple-choice",
+      "prompt": "A friend without .NET wants to play. Which way of publishing does not work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Framework-dependent"
+        },
+        {
+          "id": "B",
+          "text": "Self-contained"
+        },
+        {
+          "id": "C",
+          "text": "Self-contained, in a single file"
+        },
+        {
+          "id": "D",
+          "text": "Native AOT"
+        }
+      ],
+      "answer": "A",
+      "category": "L24: Ship it",
+      "explanation": "It leaves .NET out, so it has to be installed already."
+    },
+    {
+      "id": "l24-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the native game need a JsonSerializerContext?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make the saved files smaller"
+        },
+        {
+          "id": "B",
+          "text": "To encrypt the saved games"
+        },
+        {
+          "id": "C",
+          "text": "Because reflection-based serialization doesn't work there"
+        },
+        {
+          "id": "D",
+          "text": "Because JSON isn't part of .NET itself"
+        }
+      ],
+      "answer": "C",
+      "category": "L24: Ship it",
+      "explanation": "The compiler writes the JSON code beforehand, so nothing has to be looked up at run time."
+    },
+    {
+      "id": "l24-q3",
+      "type": "multiple-choice",
+      "prompt": "A Dockerfile has two FROM lines. What does the second stage do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs the tests of the first"
+        },
+        {
+          "id": "B",
+          "text": "It takes only the finished result into a small image"
+        },
+        {
+          "id": "C",
+          "text": "It makes a backup of the first image"
+        },
+        {
+          "id": "D",
+          "text": "It builds for a second system"
+        }
+      ],
+      "answer": "B",
+      "category": "L24: Ship it",
+      "explanation": "The SDK stays behind in the first stage."
+    },
+    {
+      "id": "l24-q4",
+      "type": "multiple-choice",
+      "prompt": "The server's container is deleted and started again. What keeps the heroes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Docker's build cache"
+        },
+        {
+          "id": "B",
+          "text": "The image, which stores every change"
+        },
+        {
+          "id": "C",
+          "text": "The --read-only flag"
+        },
+        {
+          "id": "D",
+          "text": "The volume that's mounted at /data"
+        }
+      ],
+      "answer": "D",
+      "category": "L24: Ship it",
+      "explanation": "A container's own files go with it. A volume stays."
     }
   ]
 }

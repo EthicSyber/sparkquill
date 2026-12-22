@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.40] - 2026-12-22
+
+Pocket Quest leaves the terminal: a web server with a database, logs and a container, and a native game. Arc 5 is finished.
+
+### Added
+
+- **Pocket Quest L21, Quest Server**: a minimal API on top of the same rules, `GET /heroes` and `POST /battle`, binding, status codes, contracts, locking shared state, and tests that run the whole server in memory.
+- **Pocket Quest L22, Persistence**: EF Core with SQLite, migrations, the N+1 problem measured (51 queries against 1), a JSON column, a concurrency token that stops two fights from overwriting each other, and a unique index instead of check-then-insert.
+- **Pocket Quest L23, Middleware and logging**: a request log, structured messages with `[LoggerMessage]`, ProblemDetails for every error, validation on the contract, and why the order of middleware matters.
+- **Pocket Quest L24, Ship it**: four ways to publish, measured, a Native AOT build that starts in 15 ms and what had to change for it, and the server in a locked-down chiseled container with a health check.
+- 16 quiz questions for the four lessons (1,509 in all).
+
 ## [1.19.39] - 2026-12-22
 
 Pocket Quest grows up: tests, a solution with three projects, and the generic host. Arc 4 is finished.
