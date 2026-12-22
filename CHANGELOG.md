@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.26] - 2026-12-22
+
+The end of the ASP.NET track: testing, deployment, and a capstone that uses all of it.
+
+### Added
+
+- **A19: Testing web apps**: a test suite for the A11 Books API: unit tests for the token service on in-memory SQLite and a fake clock, and integration tests with `WebApplicationFactory` that give each test class its own environment, settings, migrated database and clock. They cover registration, lockout, refresh-token rotation, forged tokens (wrong key, `alg: none`, no expiry, changed signature) and ProblemDetails, with real logins and with a test authentication handler. The first run found two real bugs in the API (books were never validated, and anyone could delete anyone's book) and that JwtBearer checked expiry on the system clock, all fixed in the lesson. Practices: a locked-out user can't refresh, why tests need their own environment, and a test that no password or token ever reaches the logs.
+- **A20: Deployment**: the A9 Library API on PostgreSQL behind HTTPS in Docker Compose: the three ways to publish (with real sizes), moving from SQLite (including the quoting problem in raw SQL), settings and secret files with `AddKeyPerFile`, a two-stage `Dockerfile` on the chiseled runtime image, a one-off migration service, live and ready health checks used by Compose, Caddy as a reverse proxy with forwarded headers trusted only from Docker's networks, JSON logs, and where to run it. Every step was run for real, including the database stopping and coming back, and a secret file the non-root API couldn't read. Practices: what the app sees with and without forwarded headers, why secrets don't belong in environment variables, and a backup restored into an empty volume.
+- **A21: Capstone: full-stack Expense Tracker**: an API with Identity's ready-made account endpoints, an owner check in every query, validation with field errors, ProblemDetails, logs without personal data, and month and category reports computed by PostgreSQL; a JavaScript front end served by the API with a content security policy, a `HttpOnly`, `Secure`, `SameSite=Strict` cookie, and user text shown only with `textContent`; 24 integration tests on a real PostgreSQL database per test class; and deployment with Compose and Caddy, driven in Chrome over HTTPS. The tests found a report query EF Core couldn't translate, and a cookie the test client threw away because of the fake clock. Practices: a CSV export that spreadsheets can't run as formulas, cookies or tokens, and deleting an account with its expenses.
+- 12 quiz questions for A19 to A21 in the ASP.NET lesson quiz.
+- `dockerfile` and `caddyfile` labels for code blocks.
+
 ## [1.19.25] - 2026-12-22
 
 Pages that update themselves, and work that happens after the response.
@@ -855,7 +867,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.25...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.26...HEAD
+[1.19.26]: https://github.com/EthicSyber/sparkquill/compare/v1.19.25...v1.19.26
 [1.19.25]: https://github.com/EthicSyber/sparkquill/compare/v1.19.24...v1.19.25
 [1.19.24]: https://github.com/EthicSyber/sparkquill/compare/v1.19.23...v1.19.24
 [1.19.23]: https://github.com/EthicSyber/sparkquill/compare/v1.19.22...v1.19.23

@@ -31,6 +31,7 @@ LANG_LABELS = {
     "kql": "KQL", "kusto": "KQL",
     "toml": "TOML", "make": "Makefile", "makefile": "Makefile", "cmake": "CMake",
     "razor": "Razor", "ini": "INI", "editorconfig": "INI",
+    "dockerfile": "Dockerfile", "docker": "Dockerfile", "caddyfile": "Caddyfile",
     "text": "text", "": "text",
 }
 

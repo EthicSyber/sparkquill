@@ -1727,6 +1727,318 @@
       "answer": "D",
       "category": "A18: Background work",
       "explanation": "Recovering in ExecuteAsync raced with the first requests and reset a live email to Queued, which was then sent twice."
+    },
+    {
+      "id": "a19-q1",
+      "type": "multiple-choice",
+      "prompt": "WebApplicationFactory runs the app in Development unless told otherwise. Why does that matter for tests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Development turns off model validation for every endpoint"
+        },
+        {
+          "id": "B",
+          "text": "Development loads user secrets from whichever machine runs the tests"
+        },
+        {
+          "id": "C",
+          "text": "Development makes every response much slower to produce"
+        },
+        {
+          "id": "D",
+          "text": "Development turns HTTPS redirection on for the test client"
+        }
+      ],
+      "answer": "B",
+      "category": "A19: Testing web apps",
+      "explanation": "Tests could pass on your machine because of a secret CI doesn't have. UseEnvironment(\"Testing\") and UseSetting give tests their own settings."
+    },
+    {
+      "id": "a19-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the test factory keep a SQLite connection open that it never uses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A named in-memory database is deleted when its last connection closes"
+        },
+        {
+          "id": "B",
+          "text": "EF Core needs one spare connection to apply migrations"
+        },
+        {
+          "id": "C",
+          "text": "SQLite refuses to start a write without an extra open reader"
+        },
+        {
+          "id": "D",
+          "text": "It stops other test classes from opening the same database file"
+        }
+      ],
+      "answer": "A",
+      "category": "A19: Testing web apps",
+      "explanation": "EF Core opens and closes connections per operation, so one held-open connection keeps the database alive."
+    },
+    {
+      "id": "a19-q3",
+      "type": "multiple-choice",
+      "prompt": "The fake clock moved 16 minutes on, yet an expired token still got 200. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fake clock only changes DateTime.Now, not DateTimeOffset values"
+        },
+        {
+          "id": "B",
+          "text": "Refresh tokens quietly renewed the access token for the client"
+        },
+        {
+          "id": "C",
+          "text": "JwtBearer checked the token's lifetime on the system clock"
+        },
+        {
+          "id": "D",
+          "text": "Tokens are cached by the test client until it is disposed"
+        }
+      ],
+      "answer": "C",
+      "category": "A19: Testing web apps",
+      "explanation": "The API issued tokens on its TimeProvider but validated them on the real clock. A LifetimeValidator using TimeProvider fixed it."
+    },
+    {
+      "id": "a19-q4",
+      "type": "multiple-choice",
+      "prompt": "Every forged token gets 401. Why add a test that a correctly signed token gets 200?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To measure how long signature checks take on a slow machine"
+        },
+        {
+          "id": "B",
+          "text": "To make the test class run its cases in a predictable order"
+        },
+        {
+          "id": "C",
+          "text": "To keep code coverage above the build server's threshold"
+        },
+        {
+          "id": "D",
+          "text": "To prove the 401s come from the forgeries, not a broken test setup"
+        }
+      ],
+      "answer": "D",
+      "category": "A19: Testing web apps",
+      "explanation": "If every token were refused (say, a wrong key in the test setup), the forged-token tests would still pass."
+    },
+    {
+      "id": "a20-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the Library API get its database password from /run/secrets instead of an environment variable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Environment variables show in docker inspect and pass to child processes"
+        },
+        {
+          "id": "B",
+          "text": "Environment variables can hold no more than 32 characters each"
+        },
+        {
+          "id": "C",
+          "text": "ASP.NET Core can't read settings from environment variables"
+        },
+        {
+          "id": "D",
+          "text": "Secret files load faster than environment variables at startup"
+        }
+      ],
+      "answer": "A",
+      "category": "A20: Deployment",
+      "explanation": "A secret file outside Git, readable only where it's needed, keeps the password out of compose.yaml, docker inspect and crash dumps."
+    },
+    {
+      "id": "a20-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between /health/live and /health/ready?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Live is only for HTTP/2 clients; ready is for HTTP/1.1 clients"
+        },
+        {
+          "id": "B",
+          "text": "Live checks the database; ready only checks the disk is writable"
+        },
+        {
+          "id": "C",
+          "text": "Live says the process answers; ready also checks it can reach the database"
+        },
+        {
+          "id": "D",
+          "text": "There is none: they are two names for exactly the same check"
+        }
+      ],
+      "answer": "C",
+      "category": "A20: Deployment",
+      "explanation": "A failing live check means restart the app; a failing ready check means stop sending it traffic, since a restart won't fix the database."
+    },
+    {
+      "id": "a20-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the API trust X-Forwarded-For only from Docker's private networks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Caddy refuses to send the header to public addresses"
+        },
+        {
+          "id": "B",
+          "text": "Anyone can send the header, so it could fake their address"
+        },
+        {
+          "id": "C",
+          "text": "Public networks strip all X- headers out of requests"
+        },
+        {
+          "id": "D",
+          "text": "The header only exists inside Docker's own networks"
+        }
+      ],
+      "answer": "B",
+      "category": "A20: Deployment",
+      "explanation": "Believing the header from anyone would let a client pretend to be any IP, getting round rate limits and filling logs with lies."
+    },
+    {
+      "id": "a20-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do migrations run as a separate one-off service before the API starts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chiseled runtime image can't run EF Core migrations"
+        },
+        {
+          "id": "B",
+          "text": "Docker only allows one database connection per container"
+        },
+        {
+          "id": "C",
+          "text": "Migrations need the full SDK image, which the API doesn't have"
+        },
+        {
+          "id": "D",
+          "text": "So they run once, even with several copies of the API starting"
+        }
+      ],
+      "answer": "D",
+      "category": "A20: Deployment",
+      "explanation": "Two copies migrating at once can clash, and a failed migration shouldn't take running copies down. Compose waits for service_completed_successfully."
+    },
+    {
+      "id": "a21-q1",
+      "type": "multiple-choice",
+      "prompt": "GET /api/expenses/5 belongs to another user. What does the API answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "404, exactly as for an expense that doesn't exist"
+        },
+        {
+          "id": "B",
+          "text": "403, saying the expense belongs to someone else"
+        },
+        {
+          "id": "C",
+          "text": "200 with the amount hidden and the description removed"
+        },
+        {
+          "id": "D",
+          "text": "401, asking the client to sign in again"
+        }
+      ],
+      "answer": "A",
+      "category": "A21: Capstone: full-stack Expense Tracker",
+      "explanation": "The owner is in every query, so someone else's expense isn't found. A 403 would confirm the id exists."
+    },
+    {
+      "id": "a21-q2",
+      "type": "multiple-choice",
+      "prompt": "The browser signs in with an HttpOnly cookie. What does HttpOnly stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cookie being sent over plain HTTP instead of HTTPS"
+        },
+        {
+          "id": "B",
+          "text": "Scripts in the page reading the cookie and stealing the sign-in"
+        },
+        {
+          "id": "C",
+          "text": "Other sites' forms posting to the API with the cookie"
+        },
+        {
+          "id": "D",
+          "text": "The cookie lasting after the browser window is closed"
+        }
+      ],
+      "answer": "B",
+      "category": "A21: Capstone: full-stack Expense Tracker",
+      "explanation": "Secure stops plain HTTP and SameSite stops other sites; HttpOnly hides the cookie from JavaScript, so injected scripts can't take it."
+    },
+    {
+      "id": "a21-q3",
+      "type": "multiple-choice",
+      "prompt": "Why did OrderByDescending(r => r.Total) fail after Select(g => new CategoryTotal(...))?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL can't sort by a column produced by sum()"
+        },
+        {
+          "id": "B",
+          "text": "Records can't be compared, so they can't be ordered at all"
+        },
+        {
+          "id": "C",
+          "text": "EF Core can't see inside a constructor call to translate Total"
+        },
+        {
+          "id": "D",
+          "text": "OrderByDescending only works on ids, never on computed columns"
+        }
+      ],
+      "answer": "C",
+      "category": "A21: Capstone: full-stack Expense Tracker",
+      "explanation": "Selecting an anonymous object, sorting, and making records after ToListAsync lets EF Core translate the whole query."
+    },
+    {
+      "id": "a21-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do the capstone's tests run on PostgreSQL rather than SQLite in memory?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQLite in memory can't store decimal values exactly enough"
+        },
+        {
+          "id": "B",
+          "text": "Identity's tables require features only PostgreSQL offers"
+        },
+        {
+          "id": "C",
+          "text": "WebApplicationFactory only supports server databases"
+        },
+        {
+          "id": "D",
+          "text": "Because the app runs on PostgreSQL, and databases differ in what they accept"
+        }
+      ],
+      "answer": "D",
+      "category": "A21: Capstone: full-stack Expense Tracker",
+      "explanation": "A query EF Core translates for SQLite can fail on PostgreSQL, or the other way round. Test on what you run."
     }
   ]
 }
