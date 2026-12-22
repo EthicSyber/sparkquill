@@ -511,6 +511,7 @@ public class Inventory(Dictionary<string, int> stock)
 public class PaymentGateway
 {
     readonly Dictionary<string, int> _timeoutsLeft = new() { ["4000-0000-0000-0119"] = 2 };   // fails twice, then works
+    int _charges;
 
     public string Charge(string card, decimal amount)
     {
@@ -521,7 +522,7 @@ public class PaymentGateway
             throw new GatewayException("gateway timeout", isTransient: true);
         }
         if (card == "4000-0000-0000-0666") throw new GatewayException("gateway down for maintenance", isTransient: true);
-        return $"ch_{Math.Abs(HashCode.Combine(card, amount)) % 100000:D5}";
+        return $"ch_{++_charges:D5}";
     }
 }
 ```
@@ -670,10 +671,10 @@ processor.Process(new Order(1008, "Ada", "4242-4242-4242-4242", [new("XX-99", 1)
 
 ```text
 $ dotnet run
-OK   1001  charged $119.97 (ch_17183)
+OK   1001  charged $119.97 (ch_00001)
 FAIL 1002  Order 1002: payment declined (card_declined: insufficient funds)
-OK   1003  charged $189.00 (ch_35405)
-OK   1004  charged $59.97 (ch_84338)
+OK   1003  charged $189.00 (ch_00002)
+OK   1004  charged $59.97 (ch_00003)
 FAIL 1005  Order 1005: only 3 of KB-01 left, 9 requested
 FAIL 1006  Order 1006: payment declined (gateway down for maintenance)
 3 processed, 3 failed, 4 retries

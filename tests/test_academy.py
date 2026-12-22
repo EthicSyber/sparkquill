@@ -127,6 +127,7 @@ def test_highlight_spans_and_labels():
     rs = highlight("fn first<'a>(s: &'a str) -> char { 'x' }", "rust")
     assert '<span class="tok-keyword">fn</span>' in rs and '<span class="tok-string">\'x\'</span>' in rs
     assert language_label("toml") == "TOML" and language_label("cmake") == "CMake"
+    assert language_label("razor") == "Razor" and language_label("ini") == "INI"
     sql = highlight("select name from t where x = 'a' -- note\nAND n > 42 AND d::date IS NOT NULL", "sql")
     assert '<span class="tok-keyword">select</span>' in sql and '<span class="tok-keyword">AND</span>' in sql
     assert '<span class="tok-string">\'a\'</span>' in sql and '<span class="tok-comment">-- note</span>' in sql
@@ -374,3 +375,8 @@ def test_lessons_assume_no_other_language():
             if banned.search(line):
                 hits.append(f"{rel}:{number}: {line.strip()[:80]}")
     assert hits == []
+
+
+def test_html_highlight_keeps_razor_attribute_text():
+    out = highlight('<link rel="stylesheet" href="@Assets["app.css"]" />', "razor")
+    assert htmllib.unescape(re.sub(r"</?span[^>]*>", "", out)) == '<link rel="stylesheet" href="@Assets["app.css"]" />'

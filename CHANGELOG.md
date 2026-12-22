@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.7] - 2026-12-22
+
+The C# Guide is complete: its last seven modules take one Expense Tracker from a tested library to an app that ships in containers.
+
+### Added
+
+- **M24 Unit testing**: xUnit v3 facts and theories, the test runner, assertions that say what went wrong, code designed for testing, fakes and stubs, and `TimeProvider` with `FakeTimeProvider`. The project tests the toolbox from earlier modules.
+- **M25 Solutions, libraries and NuGet**: a solution with Core, command-line and test projects, folders and namespaces, an `IExpenseStore` interface, `public` and `internal` with `InternalsVisibleTo`, NuGet packages with central package management (exact versions; floating ones are refused), shared settings and analyzers in `Directory.Build.props`. Expense Tracker step 1.
+- **M26 DI, configuration and logging**: the service container and lifetimes, the generic host, configuration sources and their order, the options pattern with validation on start, user secrets, structured logging, and a JSON file store. Step 2.
+- **M27 Web APIs with ASP.NET Core**: minimal API endpoints and binding, typed results, problem details for every error, middleware and its order, OpenAPI, and `.http` files. Step 3.
+- **M28 Databases with EF Core**: a Data project on SQLite, the `DbContext`, migrations (read before applying), queries, `Include` and projections against N+1, a concurrency token, and tests against real SQLite. Step 4.
+- **M29 A web UI with Blazor**: a typed `HttpClient`, components and parameters, prerendering and `[PersistentState]`, events and binding, forms with validation that also shows the API's errors, and tests for the client. Step 5.
+- **M30 Capstone: ship the Expense Tracker**: errors from Core to the screen with an error boundary, integration tests with `WebApplicationFactory`, the OWASP API Security Top 10 applied to the app (an API key compared in fixed time, rate-limited writes, secrets in user secrets and environment variables), publishing framework-dependent, self-contained and as a container image, compose, a migration bundle, and a production checklist. The finished solution has 43 tests.
+- 22 quiz questions for M24 to M30 in the C# Guide's lesson quiz.
+- Razor and INI code labels in lessons.
+
+### Fixed
+
+- M20's payment example made charge ids with `HashCode.Combine`, which .NET seeds randomly in each run, so the ids never matched the output shown. They now count up from a private field (`ch_00001`, `ch_00002`, ...), the same every run.
+- HTML and Razor highlighting dropped text it couldn't read as an attribute, such as the `app.css"]"` in `href="@Assets["app.css"]"`; it now keeps every character.
+
 ## [1.19.6] - 2026-12-22
 
 Notes can be written in Markdown, and everything you have earned and written fits in one backup file.
@@ -631,7 +652,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.6...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.7...HEAD
+[1.19.7]: https://github.com/EthicSyber/sparkquill/compare/v1.19.6...v1.19.7
 [1.19.6]: https://github.com/EthicSyber/sparkquill/compare/v1.19.5...v1.19.6
 [1.19.5]: https://github.com/EthicSyber/sparkquill/compare/v1.19.4...v1.19.5
 [1.19.4]: https://github.com/EthicSyber/sparkquill/compare/v1.19.3...v1.19.4

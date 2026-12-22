@@ -2038,6 +2038,578 @@
       "answer": "A",
       "category": "M23: Async and await",
       "explanation": "Back-pressure. When the channel is full, `WriteAsync` waits until a consumer takes an item, so a fast producer can't fill memory with work the consumers haven't reached yet."
+    },
+    {
+      "id": "m24-q1",
+      "type": "multiple-choice",
+      "prompt": "Which xUnit attribute runs one test method once for each set of inputs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[Fact]"
+        },
+        {
+          "id": "B",
+          "text": "[Theory] with [InlineData]"
+        },
+        {
+          "id": "C",
+          "text": "[Trait]"
+        },
+        {
+          "id": "D",
+          "text": "[Collection]"
+        }
+      ],
+      "answer": "B",
+      "category": "M24: Unit testing",
+      "explanation": "A `[Theory]` takes parameters, and each `[InlineData(...)]` row runs it once, so one test covers many cases."
+    },
+    {
+      "id": "m24-q2",
+      "type": "multiple-choice",
+      "prompt": "A method calls `DateTime.Now` to check whether a coupon has expired. What makes it testable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take a TimeProvider and use a fake in tests"
+        },
+        {
+          "id": "B",
+          "text": "Run the tests at midnight"
+        },
+        {
+          "id": "C",
+          "text": "Catch the exception it throws"
+        },
+        {
+          "id": "D",
+          "text": "Mark the test [Fact(Skip = \"time\")]"
+        }
+      ],
+      "answer": "A",
+      "category": "M24: Unit testing",
+      "explanation": "Pass time in. With a `TimeProvider` parameter, production uses `TimeProvider.System` and tests use `FakeTimeProvider`, set to any moment."
+    },
+    {
+      "id": "m24-q3",
+      "type": "multiple-choice",
+      "prompt": "Why watch a new test fail before making it pass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the suite run faster"
+        },
+        {
+          "id": "B",
+          "text": "It proves the test can catch the bug"
+        },
+        {
+          "id": "C",
+          "text": "xUnit requires a failure first"
+        },
+        {
+          "id": "D",
+          "text": "It resets the test's state"
+        }
+      ],
+      "answer": "B",
+      "category": "M24: Unit testing",
+      "explanation": "A test that never failed might pass for the wrong reason, such as asserting on the wrong value. Seeing it fail shows it really checks something."
+    },
+    {
+      "id": "m25-q1",
+      "type": "multiple-choice",
+      "prompt": "How can Core use storage without referencing the project that holds the database code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copy the database classes into Core"
+        },
+        {
+          "id": "B",
+          "text": "Make every class public"
+        },
+        {
+          "id": "C",
+          "text": "Define an interface in Core; the other project implements it"
+        },
+        {
+          "id": "D",
+          "text": "Reference the database project from Core anyway"
+        }
+      ],
+      "answer": "C",
+      "category": "M25: Solutions, libraries and NuGet",
+      "explanation": "Core owns `IExpenseStore`; the Data project references Core and implements it. Dependencies point inward, toward the rules."
+    },
+    {
+      "id": "m25-q2",
+      "type": "multiple-choice",
+      "prompt": "What access does a top-level class with no modifier get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "internal"
+        },
+        {
+          "id": "B",
+          "text": "public"
+        },
+        {
+          "id": "C",
+          "text": "private"
+        },
+        {
+          "id": "D",
+          "text": "protected"
+        }
+      ],
+      "answer": "A",
+      "category": "M25: Solutions, libraries and NuGet",
+      "explanation": "A top-level type with no modifier is `internal`: visible inside its own project (assembly) only."
+    },
+    {
+      "id": "m25-q3",
+      "type": "multiple-choice",
+      "prompt": "With central package management, where does a package's version go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In every project's PackageReference"
+        },
+        {
+          "id": "B",
+          "text": "In Directory.Packages.props, once"
+        },
+        {
+          "id": "C",
+          "text": "In global.json"
+        },
+        {
+          "id": "D",
+          "text": "In the .slnx file"
+        }
+      ],
+      "answer": "B",
+      "category": "M25: Solutions, libraries and NuGet",
+      "explanation": "`Directory.Packages.props` holds one `PackageVersion` per package; projects list the package without a version. Floating versions such as `10.*` aren't allowed there."
+    },
+    {
+      "id": "m26-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a singleton that takes a scoped service in its constructor a bug?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Singletons can't have constructors"
+        },
+        {
+          "id": "B",
+          "text": "Scoped services are always null"
+        },
+        {
+          "id": "C",
+          "text": "It keeps one scope's instance alive for the app's life"
+        },
+        {
+          "id": "D",
+          "text": "The container creates it twice"
+        }
+      ],
+      "answer": "C",
+      "category": "M26: DI, configuration and logging",
+      "explanation": "The singleton lives forever, so it holds on to the first scope's instance (a captive dependency). In Development the container refuses to build it."
+    },
+    {
+      "id": "m26-q2",
+      "type": "multiple-choice",
+      "prompt": "appsettings.json says `Storage` is `JsonFile`, and the environment sets `ExpenseTracker__Storage=Memory`. Which wins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "JsonFile, because files load first"
+        },
+        {
+          "id": "B",
+          "text": "Memory, because environment variables load later"
+        },
+        {
+          "id": "C",
+          "text": "Neither: the app refuses to start"
+        },
+        {
+          "id": "D",
+          "text": "Whichever key is longer"
+        }
+      ],
+      "answer": "B",
+      "category": "M26: DI, configuration and logging",
+      "explanation": "Later configuration sources override earlier ones, and the default host reads environment variables after the JSON files. `__` stands for `:`."
+    },
+    {
+      "id": "m26-q3",
+      "type": "multiple-choice",
+      "prompt": "Why log `\"Added expense {Id}\", id` rather than an interpolated string?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Interpolation is not allowed in C# 14"
+        },
+        {
+          "id": "B",
+          "text": "It keeps Id as a field you can search and filter on"
+        },
+        {
+          "id": "C",
+          "text": "It writes the log to disk sooner"
+        },
+        {
+          "id": "D",
+          "text": "It hides the value from the log"
+        }
+      ],
+      "answer": "B",
+      "category": "M26: DI, configuration and logging",
+      "explanation": "A message template keeps `Id` as structured data, and the string is only built when the level is enabled."
+    },
+    {
+      "id": "m27-q1",
+      "type": "multiple-choice",
+      "prompt": "Which status code fits a POST that created an expense?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200 OK"
+        },
+        {
+          "id": "B",
+          "text": "204 No Content"
+        },
+        {
+          "id": "C",
+          "text": "201 Created with a Location header"
+        },
+        {
+          "id": "D",
+          "text": "202 Accepted"
+        }
+      ],
+      "answer": "C",
+      "category": "M27: Web APIs with ASP.NET Core",
+      "explanation": "201 Created says something new exists, and `Location` gives its URL."
+    },
+    {
+      "id": "m27-q2",
+      "type": "multiple-choice",
+      "prompt": "The request log is added after `UseExceptionHandler()`. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing changes"
+        },
+        {
+          "id": "B",
+          "text": "Failed requests are logged with the wrong status code"
+        },
+        {
+          "id": "C",
+          "text": "The API stops starting"
+        },
+        {
+          "id": "D",
+          "text": "Every request is logged twice"
+        }
+      ],
+      "answer": "B",
+      "category": "M27: Web APIs with ASP.NET Core",
+      "explanation": "Middleware runs in order. Added after the exception handler, the log sees the exception, not the 500 the handler writes later, so it must come first."
+    },
+    {
+      "id": "m27-q3",
+      "type": "multiple-choice",
+      "prompt": "What format does the API use for error responses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Problem details (application/problem+json)"
+        },
+        {
+          "id": "B",
+          "text": "Plain text with the stack trace"
+        },
+        {
+          "id": "C",
+          "text": "HTML error pages"
+        },
+        {
+          "id": "D",
+          "text": "An empty body"
+        }
+      ],
+      "answer": "A",
+      "category": "M27: Web APIs with ASP.NET Core",
+      "explanation": "Problem details (RFC 9457) give `type`, `title`, `status`, `detail` and, for validation, an `errors` map, without internals."
+    },
+    {
+      "id": "m28-q1",
+      "type": "multiple-choice",
+      "prompt": "Listing 100 expenses with their category names sends 101 queries. What is the problem called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The N+1 problem"
+        },
+        {
+          "id": "B",
+          "text": "A deadlock"
+        },
+        {
+          "id": "C",
+          "text": "Connection pooling"
+        },
+        {
+          "id": "D",
+          "text": "A migration conflict"
+        }
+      ],
+      "answer": "A",
+      "category": "M28: Databases with EF Core",
+      "explanation": "One query for the list, then one per row for its category. Fix it with `Include` or by projecting with `Select` into the shape you need."
+    },
+    {
+      "id": "m28-q2",
+      "type": "multiple-choice",
+      "prompt": "Why read a generated migration before applying it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Migrations are written by hand"
+        },
+        {
+          "id": "B",
+          "text": "It might drop or rebuild data you meant to rename"
+        },
+        {
+          "id": "C",
+          "text": "EF needs you to sign it"
+        },
+        {
+          "id": "D",
+          "text": "Reading it makes it run faster"
+        }
+      ],
+      "answer": "B",
+      "category": "M28: Databases with EF Core",
+      "explanation": "EF can mistake a rename for a drop and an add. The migration is code you own; check what it does to real data."
+    },
+    {
+      "id": "m28-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the Version concurrency token prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two people reading at once"
+        },
+        {
+          "id": "B",
+          "text": "A save silently overwriting someone else's newer change"
+        },
+        {
+          "id": "C",
+          "text": "SQL injection"
+        },
+        {
+          "id": "D",
+          "text": "Duplicate ids"
+        }
+      ],
+      "answer": "B",
+      "category": "M28: Databases with EF Core",
+      "explanation": "EF adds the version to the UPDATE's WHERE. If someone changed the row first, no row matches and EF throws `DbUpdateConcurrencyException`."
+    },
+    {
+      "id": "m29-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a prerendered page call the API twice on load?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The browser retries every request"
+        },
+        {
+          "id": "B",
+          "text": "It renders once on the server, then again when it becomes interactive"
+        },
+        {
+          "id": "C",
+          "text": "Blazor always sends two requests"
+        },
+        {
+          "id": "D",
+          "text": "The HttpClient has a retry policy"
+        }
+      ],
+      "answer": "B",
+      "category": "M29: A web UI with Blazor",
+      "explanation": "The server renders the HTML first, then the interactive render runs `OnInitializedAsync` again. `[PersistentState]` carries the first result across."
+    },
+    {
+      "id": "m29-q2",
+      "type": "multiple-choice",
+      "prompt": "The form checks `[Range]` already. Why does the API check the amount again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The form's checks run too late"
+        },
+        {
+          "id": "B",
+          "text": "Any client can call the API, so it can't trust the form"
+        },
+        {
+          "id": "C",
+          "text": "Blazor removes the attributes"
+        },
+        {
+          "id": "D",
+          "text": "To make the form faster"
+        }
+      ],
+      "answer": "B",
+      "category": "M29: A web UI with Blazor",
+      "explanation": "The API is the last line: other clients, scripts or a changed browser page skip the form. The form's checks are for a quick, friendly answer."
+    },
+    {
+      "id": "m29-q3",
+      "type": "multiple-choice",
+      "prompt": "Why register the client with `AddHttpClient` instead of `new HttpClient()` each time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "new HttpClient() is not allowed in Blazor"
+        },
+        {
+          "id": "B",
+          "text": "The factory reuses connections and lets you configure it once"
+        },
+        {
+          "id": "C",
+          "text": "It makes every request cached"
+        },
+        {
+          "id": "D",
+          "text": "It skips JSON parsing"
+        }
+      ],
+      "answer": "B",
+      "category": "M29: A web UI with Blazor",
+      "explanation": "`IHttpClientFactory` pools the handlers, avoiding socket exhaustion and stale DNS, and the base address and headers live in one place."
+    },
+    {
+      "id": "m30-q1",
+      "type": "multiple-choice",
+      "prompt": "Why compare the API key with `CryptographicOperations.FixedTimeEquals`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's faster than =="
+        },
+        {
+          "id": "B",
+          "text": "== stops at the first difference, leaking timing"
+        },
+        {
+          "id": "C",
+          "text": "It decrypts the key first"
+        },
+        {
+          "id": "D",
+          "text": "It ignores letter case"
+        }
+      ],
+      "answer": "B",
+      "category": "M30: Capstone: ship the Expense Tracker",
+      "explanation": "A comparison that stops early takes measurably longer for keys with a right prefix, which lets an attacker guess one character at a time."
+    },
+    {
+      "id": "m30-q2",
+      "type": "multiple-choice",
+      "prompt": "A container exits with \"SQLite Error 14: unable to open database file\". What's the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run the container as root"
+        },
+        {
+          "id": "B",
+          "text": "Delete the image and rebuild"
+        },
+        {
+          "id": "C",
+          "text": "Put the database on a volume the app user can write"
+        },
+        {
+          "id": "D",
+          "text": "Turn off migrations"
+        }
+      ],
+      "answer": "C",
+      "category": "M30: Capstone: ship the Expense Tracker",
+      "explanation": "The image runs as the non-root `app` user, who can't write to `/app`. A volume on `/home/app` is writable and keeps the data when the container is replaced."
+    },
+    {
+      "id": "m30-q3",
+      "type": "multiple-choice",
+      "prompt": "Which OWASP API risk does rate-limiting writes address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "API1 Broken object level authorization"
+        },
+        {
+          "id": "B",
+          "text": "API4 Unrestricted resource consumption"
+        },
+        {
+          "id": "C",
+          "text": "API7 Server-side request forgery"
+        },
+        {
+          "id": "D",
+          "text": "API9 Improper inventory management"
+        }
+      ],
+      "answer": "B",
+      "category": "M30: Capstone: ship the Expense Tracker",
+      "explanation": "Without limits, one caller can flood the API. A fixed window of writes per client keeps it available for everyone else."
+    },
+    {
+      "id": "m30-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `--self-contained` add to a published app?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The .NET runtime, so nothing needs installing"
+        },
+        {
+          "id": "B",
+          "text": "A Dockerfile"
+        },
+        {
+          "id": "C",
+          "text": "Debug symbols only"
+        },
+        {
+          "id": "D",
+          "text": "A migration bundle"
+        }
+      ],
+      "answer": "A",
+      "category": "M30: Capstone: ship the Expense Tracker",
+      "explanation": "The folder carries the runtime for one platform (`-r osx-arm64` etc.). Bigger, but the target machine needs no .NET installed."
     }
   ]
 }

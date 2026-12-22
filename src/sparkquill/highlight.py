@@ -30,6 +30,7 @@ LANG_LABELS = {
     "http": "HTTP", "sql": "SQL", "yaml": "YAML", "markdown": "Markdown", "md": "Markdown",
     "kql": "KQL", "kusto": "KQL",
     "toml": "TOML", "make": "Makefile", "makefile": "Makefile", "cmake": "CMake",
+    "razor": "Razor", "ini": "INI", "editorconfig": "INI",
     "text": "text", "": "text",
 }
 
@@ -107,7 +108,7 @@ _FAMILY = {
     "c": "c", "h": "c",
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
-    "json": "json", "css": "css", "html": "html", "xml": "html",
+    "json": "json", "css": "css", "html": "html", "xml": "html", "razor": "html",
     "sql": "sql", "kql": "kql", "kusto": "kql",
 }
 
@@ -298,12 +299,17 @@ def _html(code: str) -> str:
             i = j
             continue
         out.append(_span("keyword", "<" + m.group(1) + m.group(2)))
-        for a in _ATTR.finditer(m.group(3)):
+        attrs, pos = m.group(3), 0
+        for a in _ATTR.finditer(attrs):
+            # Text the attribute pattern can't place (Razor's href="@Assets["app.css"]") is kept as plain text.
+            out.append(html.escape(attrs[pos:a.start()], quote=False))
+            pos = a.end()
             out.append(html.escape(a.group(1), quote=False))
             out.append(_span("type", a.group(2)))
             if a.group(3) is not None:
                 out.append(html.escape(a.group(3), quote=False))
                 out.append(_span("string", a.group(4)))
+        out.append(html.escape(attrs[pos:], quote=False))
         tail = code[m.start(3) + len(m.group(3)):m.end()]
         out.append(_span("keyword", tail) if tail.strip() else html.escape(tail, quote=False))
         i = m.end()
