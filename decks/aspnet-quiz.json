@@ -1311,6 +1311,214 @@
       "answer": "B",
       "category": "A14: Razor Pages",
       "explanation": "TempData keeps a value (in a cookie by default) until the next request reads it, once."
+    },
+    {
+      "id": "a15-q1",
+      "type": "multiple-choice",
+      "prompt": "RecipesController's Details action returns View(model). Which file renders it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pages/Details.cshtml"
+        },
+        {
+          "id": "B",
+          "text": "Views/Shared/Recipes.cshtml"
+        },
+        {
+          "id": "C",
+          "text": "Views/Recipes/Details.cshtml"
+        },
+        {
+          "id": "D",
+          "text": "Views/Details/Recipes.cshtml"
+        }
+      ],
+      "answer": "C",
+      "category": "A15: MVC controllers and views",
+      "explanation": "Views are found by controller and action name: Views/<Controller>/<Action>.cshtml, then Views/Shared/."
+    },
+    {
+      "id": "a15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the recipe form bind to a RecipeForm view model instead of the Recipe entity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A forged form could set any entity property, such as Id or AddedAt"
+        },
+        {
+          "id": "B",
+          "text": "Entities can't have validation attributes"
+        },
+        {
+          "id": "C",
+          "text": "Views can only use records"
+        },
+        {
+          "id": "D",
+          "text": "EF Core forbids binding entities"
+        }
+      ],
+      "answer": "A",
+      "category": "A15: MVC controllers and views",
+      "explanation": "Binding to an entity allows over-posting. A view model has only the fields the form should send."
+    },
+    {
+      "id": "a15-q3",
+      "type": "multiple-choice",
+      "prompt": "A form has an empty title and only one ingredient. Why is only the title reported?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Validation stops at the first error"
+        },
+        {
+          "id": "B",
+          "text": "The browser hides the second message"
+        },
+        {
+          "id": "C",
+          "text": "IValidatableObject.Validate runs only after every attribute passes"
+        },
+        {
+          "id": "D",
+          "text": "Ingredients are checked on GET only"
+        }
+      ],
+      "answer": "C",
+      "category": "A15: MVC controllers and views",
+      "explanation": "Cross-field rules in Validate run once the attributes pass; fix the title and the ingredient rule speaks."
+    },
+    {
+      "id": "a15-q4",
+      "type": "multiple-choice",
+      "prompt": "Both actions return NotFound(), but /api/recipes/99 answers JSON while /recipes/99 gets the HTML page. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The API runs before the status code pages"
+        },
+        {
+          "id": "B",
+          "text": "JSON is the default for every 404"
+        },
+        {
+          "id": "C",
+          "text": "Browsers ask for HTML"
+        },
+        {
+          "id": "D",
+          "text": "[ApiController] gives the 404 a problem details body, and only empty responses are re-executed"
+        }
+      ],
+      "answer": "D",
+      "category": "A15: MVC controllers and views",
+      "explanation": "UseStatusCodePagesWithReExecute only fills in responses with no body; [ApiController] turns NotFound() into problem details."
+    },
+    {
+      "id": "a16-q1",
+      "type": "multiple-choice",
+      "prompt": "A page has no @rendermode. What can it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run @onclick handlers on the server"
+        },
+        {
+          "id": "B",
+          "text": "Render HTML once, with links and form posts"
+        },
+        {
+          "id": "C",
+          "text": "Run in WebAssembly"
+        },
+        {
+          "id": "D",
+          "text": "Keep a WebSocket open"
+        }
+      ],
+      "answer": "B",
+      "category": "A16: Blazor",
+      "explanation": "Static server rendering sends plain HTML; event handlers need an interactive render mode."
+    },
+    {
+      "id": "a16-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a child component tell its parent that the user picked a category?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes its own [Parameter] property"
+        },
+        {
+          "id": "B",
+          "text": "It calls StateHasChanged on the parent"
+        },
+        {
+          "id": "C",
+          "text": "It raises an EventCallback<Category> parameter"
+        },
+        {
+          "id": "D",
+          "text": "It writes to a static field"
+        }
+      ],
+      "answer": "C",
+      "category": "A16: Blazor",
+      "explanation": "EventCallback.InvokeAsync calls the parent's handler, and the parent re-renders afterwards."
+    },
+    {
+      "id": "a16-q3",
+      "type": "multiple-choice",
+      "prompt": "The singleton store raises Changed on another user's circuit. What must the dashboard do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Update through InvokeAsync, and unsubscribe in Dispose"
+        },
+        {
+          "id": "B",
+          "text": "Nothing: Blazor re-renders on its own"
+        },
+        {
+          "id": "C",
+          "text": "Reload the page with NavigateTo"
+        },
+        {
+          "id": "D",
+          "text": "Lock the store while rendering"
+        }
+      ],
+      "answer": "A",
+      "category": "A16: Blazor",
+      "explanation": "The event arrives on another thread, so InvokeAsync(StateHasChanged); without unsubscribing, closed dashboards stay in memory."
+    },
+    {
+      "id": "a16-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does an interactive server page's OnInitialized run twice on one visit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Blazor retries failed renders"
+        },
+        {
+          "id": "B",
+          "text": "Debug builds render twice"
+        },
+        {
+          "id": "C",
+          "text": "Two circuits are opened"
+        },
+        {
+          "id": "D",
+          "text": "Prerendering renders static HTML first, then the component is created again when the circuit starts"
+        }
+      ],
+      "answer": "D",
+      "category": "A16: Blazor",
+      "explanation": "The first render is prerendered HTML; the second is the interactive component. RendererInfo.IsInteractive tells them apart."
     }
   ]
 }

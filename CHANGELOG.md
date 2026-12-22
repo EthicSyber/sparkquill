@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.24] - 2026-12-22
+
+Two more ways to build pages with ASP.NET Core.
+
+### Added
+
+- **A15: MVC controllers and views**: a recipe site with controllers, actions and the results they return; attribute routing with constraints and a permanent redirect to each recipe's one address; views, partials and view models (and why a view never gets an entity); a form with model binding, validation across fields, the antiforgery token and Post/Redirect/Get; a filter that adds a `Server-Timing` header to every action; friendly 404 pages; an API controller next to the pages, compared with minimal APIs; and tests through HTTP. Practices add editing with a shared partial and move the API's reads to minimal APIs with the tests unchanged.
+- **A16: Blazor**: an expense dashboard with a static overview, an interactive server dashboard (filters, a clickable and keyboard-friendly SVG bar chart, a table) and a static form with validation; parameters, `EventCallback` and component binding; the four render modes and when each fits; prerendering; where state lives; live updates across tabs from a shared store, safely through `InvokeAsync` and unsubscribed on close; and bUnit tests for the components with HTTP tests for the static pages. Three real problems found while building it are in the lesson: numbers written with a German culture break SVG, form fields bound through a copy of the model bind nothing, and an enhanced form post can lose the query string on the next page. Practices keep the filter in the address and add budgets to the chart.
+- 8 quiz questions for A15 and A16 in the ASP.NET lesson quiz.
+
 ## [1.19.23] - 2026-12-22
 
 The last Sentinel lesson that today's C# can teach.
@@ -831,7 +841,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.23...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.24...HEAD
+[1.19.24]: https://github.com/EthicSyber/sparkquill/compare/v1.19.23...v1.19.24
 [1.19.23]: https://github.com/EthicSyber/sparkquill/compare/v1.19.22...v1.19.23
 [1.19.22]: https://github.com/EthicSyber/sparkquill/compare/v1.19.21...v1.19.22
 [1.19.21]: https://github.com/EthicSyber/sparkquill/compare/v1.19.20...v1.19.21
