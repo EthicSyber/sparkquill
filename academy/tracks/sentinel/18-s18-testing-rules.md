@@ -600,7 +600,9 @@ public sealed class LogTailTests : IDisposable
     {
         var tail = new LogTail(_path, TimeProvider.System);
         using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(5));   // a safety net
-        await using var lines = tail.FollowAsync(stop.Token).GetAsyncEnumerator();
+        // Two tokens: ours, and the test run's (cancelled if the run is stopped). LogTail's
+        // [EnumeratorCancellation] combines them, so either one ends the loop.
+        await using var lines = tail.FollowAsync(stop.Token).GetAsyncEnumerator(TestContext.Current.CancellationToken);
 
         Task<bool> next = lines.MoveNextAsync().AsTask();
         Append("2026-11-22T03:00:00Z FAIL user=a ip=203.0");
@@ -618,7 +620,7 @@ public sealed class LogTailTests : IDisposable
         Append("old line that was there before we started\n");
         var tail = new LogTail(_path, TimeProvider.System);
         using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-        await using var lines = tail.FollowAsync(stop.Token).GetAsyncEnumerator();
+        await using var lines = tail.FollowAsync(stop.Token).GetAsyncEnumerator(TestContext.Current.CancellationToken);
 
         Task<bool> next = lines.MoveNextAsync().AsTask();
         await Task.Delay(300, TestContext.Current.CancellationToken);   // let it open the file and go to the end
@@ -633,7 +635,7 @@ public sealed class LogTailTests : IDisposable
 }
 ```
 
-Both use `GetAsyncEnumerator` to pull lines one at a time, instead of `await foreach`, so the test can start waiting for a line, write to the file, and then check what arrived. The 5-second token is a safety net: if `LogTail` never yields, the test ends with a cancellation instead of running forever. 41 tests now pass.
+Both use `GetAsyncEnumerator` to pull lines one at a time, instead of `await foreach`, so the test can start waiting for a line, write to the file, and then check what arrived. The 5-second token is a safety net: if `LogTail` never yields, the test ends with a cancellation instead of running forever. The test run's own token goes to `GetAsyncEnumerator`, which xUnit's analyzer asks for (warning xUnit1051): if you stop the test run, the loop stops too. 41 tests now pass.
 
 **3.** Either the change found a real problem in that hour (unlikely, since it's generated as ordinary traffic) or it made a rule fire on ordinary behaviour: a new false positive. That's exactly what the normal-traffic test is for. Look at which alert appeared and which lines caused it, and decide whether the rule is too sensitive. Only accept the new output if, after looking at the lines, you'd want a person woken up for it.
 

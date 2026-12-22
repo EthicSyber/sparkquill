@@ -1414,6 +1414,162 @@
       "answer": "D",
       "category": "S18: Testing detection rules",
       "explanation": "Accepting turns current output into 'correct', including any bug that is already there."
+    },
+    {
+      "id": "s19-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the test project reference Sentinel.Core instead of the Sentinel command-line app?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Test projects are not allowed to reference an app that has a Main"
+        },
+        {
+          "id": "B",
+          "text": "The tests need the detection logic, which now lives in the library"
+        },
+        {
+          "id": "C",
+          "text": "Referencing the library makes the test run noticeably faster"
+        },
+        {
+          "id": "D",
+          "text": "The app's classes are all internal, so the tests can't see them"
+        }
+      ],
+      "answer": "B",
+      "category": "S19: Project structure",
+      "explanation": "The library holds what's worth testing; the app is a thin front end over it."
+    },
+    {
+      "id": "s19-q2",
+      "type": "multiple-choice",
+      "prompt": "SlidingWindow<T> is internal in Sentinel.Core. Which code can use it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any project in the same solution as the library"
+        },
+        {
+          "id": "B",
+          "text": "Only the library itself, and projects named in InternalsVisibleTo"
+        },
+        {
+          "id": "C",
+          "text": "Any code at all, as long as it adds a using Sentinel line"
+        },
+        {
+          "id": "D",
+          "text": "Only classes that inherit from DetectionRule in another project"
+        }
+      ],
+      "answer": "B",
+      "category": "S19: Project structure",
+      "explanation": "internal means the same assembly; InternalsVisibleTo opens it to named assemblies such as the tests."
+    },
+    {
+      "id": "s19-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do LogFormats and Detection.Build return results and problems instead of printing them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Printing from a library is impossible in .NET 10"
+        },
+        {
+          "id": "B",
+          "text": "A library may run where nobody reads the console, so the caller decides"
+        },
+        {
+          "id": "C",
+          "text": "Returning values is the only way to make a method static"
+        },
+        {
+          "id": "D",
+          "text": "System.CommandLine refuses to run code that writes to the console"
+        }
+      ],
+      "answer": "B",
+      "category": "S19: Project structure",
+      "explanation": "The same library serves the command line and the service; only the front end knows how to show things."
+    },
+    {
+      "id": "s20-q1",
+      "type": "multiple-choice",
+      "prompt": "Where should a chat webhook address that pages on-call be kept during development?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In appsettings.Development.json, which is only used on your machine"
+        },
+        {
+          "id": "B",
+          "text": "In user secrets, stored in your profile outside the project folder"
+        },
+        {
+          "id": "C",
+          "text": "In a comment in Program.cs, so it's easy to find when needed"
+        },
+        {
+          "id": "D",
+          "text": "In appsettings.json, but with the file marked as read-only"
+        }
+      ],
+      "answer": "B",
+      "category": "S20: DI and options",
+      "explanation": "Anything in the project folder can be committed; user secrets live outside it."
+    },
+    {
+      "id": "s20-q2",
+      "type": "multiple-choice",
+      "prompt": "What does ValidateOnStart do for the service's options?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Checks the settings once a day while the service is running"
+        },
+        {
+          "id": "B",
+          "text": "Checks them when the service starts, instead of when first used"
+        },
+        {
+          "id": "C",
+          "text": "Restarts the service whenever a setting fails a check"
+        },
+        {
+          "id": "D",
+          "text": "Skips checking settings that came from environment variables"
+        }
+      ],
+      "answer": "B",
+      "category": "S20: DI and options",
+      "explanation": "A bad deploy fails immediately with a clear message, not hours later."
+    },
+    {
+      "id": "s20-q3",
+      "type": "multiple-choice",
+      "prompt": "ScanWorker asks for IEnumerable<IAlertSink> in its constructor. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the last IAlertSink that was registered in Program.cs"
+        },
+        {
+          "id": "B",
+          "text": "An empty list, which the worker is expected to fill itself"
+        },
+        {
+          "id": "C",
+          "text": "Every registered IAlertSink, in the order they were registered"
+        },
+        {
+          "id": "D",
+          "text": "One new sink of each kind, created again for every alert"
+        }
+      ],
+      "answer": "C",
+      "category": "S20: DI and options",
+      "explanation": "Several registrations of one type are all supplied when you ask for an IEnumerable of it."
     }
   ]
 }
