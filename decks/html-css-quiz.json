@@ -1779,6 +1779,422 @@
       "answer": "C",
       "category": "H17: Modern CSS",
       "explanation": "Layer order is compared before specificity."
+    },
+    {
+      "id": "h18-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these did an automated checker (axe) miss on the H18 garden page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A missing lang attribute on html"
+        },
+        {
+          "id": "B",
+          "text": "Fields labelled only by placeholder text"
+        },
+        {
+          "id": "C",
+          "text": "An image with no alt attribute"
+        },
+        {
+          "id": "D",
+          "text": "A positive tabindex value"
+        }
+      ],
+      "answer": "B",
+      "category": "H18: Accessibility in practice",
+      "explanation": "axe accepted the placeholders as accessible names; a person had to spot that the labels vanish while typing."
+    },
+    {
+      "id": "h18-q2",
+      "type": "multiple-choice",
+      "prompt": "What is the first rule of ARIA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add a role to every interactive element"
+        },
+        {
+          "id": "B",
+          "text": "Always use aria-label instead of visible text"
+        },
+        {
+          "id": "C",
+          "text": "Use a native HTML element when one does the job"
+        },
+        {
+          "id": "D",
+          "text": "Put aria-live on every region that changes"
+        }
+      ],
+      "answer": "C",
+      "category": "H18: Accessibility in practice",
+      "explanation": "A real button, link or checkbox already has the keyboard support, role and states that ARIA would have to fake."
+    },
+    {
+      "id": "h18-q3",
+      "type": "multiple-choice",
+      "prompt": "How should an error message be tied to its input?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give it an id and point aria-describedby at it, with aria-invalid on the input"
+        },
+        {
+          "id": "B",
+          "text": "Make the message red and put it straight after the input in the HTML"
+        },
+        {
+          "id": "C",
+          "text": "Put the message text inside the input's placeholder attribute"
+        },
+        {
+          "id": "D",
+          "text": "Add a title attribute to the input that repeats the message"
+        }
+      ],
+      "answer": "A",
+      "category": "H18: Accessibility in practice",
+      "explanation": "aria-describedby makes screen readers read the message with the field; aria-invalid marks the state."
+    },
+    {
+      "id": "h18-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is aria-hidden=\"true\" on a link a problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Links aren't allowed to take any ARIA attributes at all"
+        },
+        {
+          "id": "B",
+          "text": "It makes the link invisible on screen for sighted users"
+        },
+        {
+          "id": "C",
+          "text": "It stops the link from being clicked with a mouse or by touch"
+        },
+        {
+          "id": "D",
+          "text": "Keyboard users can still reach it, but screen readers announce nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "H18: Accessibility in practice",
+      "explanation": "aria-hidden removes it from the accessibility tree but not from the tab order."
+    },
+    {
+      "id": "h19-q1",
+      "type": "multiple-choice",
+      "prompt": "Which selector waits until someone has interacted before marking a field invalid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ":invalid"
+        },
+        {
+          "id": "B",
+          "text": ":user-invalid"
+        },
+        {
+          "id": "C",
+          "text": ":placeholder-shown"
+        },
+        {
+          "id": "D",
+          "text": ":out-of-range"
+        }
+      ],
+      "answer": "B",
+      "category": "H19: Styling forms and UI components",
+      "explanation": ":invalid matches an empty required field as soon as the page loads; :user-invalid waits."
+    },
+    {
+      "id": "h19-q2",
+      "type": "multiple-choice",
+      "prompt": "What does accent-color do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Recolours the browser's own checkboxes, radios and progress bars"
+        },
+        {
+          "id": "B",
+          "text": "Removes the browser's styling from every control"
+        },
+        {
+          "id": "C",
+          "text": "Sets the colour of focus outlines"
+        },
+        {
+          "id": "D",
+          "text": "Changes the colour of selected text"
+        }
+      ],
+      "answer": "A",
+      "category": "H19: Styling forms and UI components",
+      "explanation": "It keeps the real control and its behaviour, and only changes its colour."
+    },
+    {
+      "id": "h19-q3",
+      "type": "multiple-choice",
+      "prompt": "What contrast does a text field's border need against its background?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None, borders are decoration"
+        },
+        {
+          "id": "B",
+          "text": "4.5:1, like body text"
+        },
+        {
+          "id": "C",
+          "text": "3:1, as non-text contrast"
+        },
+        {
+          "id": "D",
+          "text": "7:1, the AAA level"
+        }
+      ],
+      "answer": "C",
+      "category": "H19: Styling forms and UI components",
+      "explanation": "WCAG's non-text contrast asks for 3:1 for the parts of controls people need to see."
+    },
+    {
+      "id": "h19-q4",
+      "type": "multiple-choice",
+      "prompt": "In a delete confirmation dialog, which button should get focus first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The delete button, since that's why it opened"
+        },
+        {
+          "id": "B",
+          "text": "The dialog's heading"
+        },
+        {
+          "id": "C",
+          "text": "No element: focus should stay on the page"
+        },
+        {
+          "id": "D",
+          "text": "The safe choice, such as Keep it"
+        }
+      ],
+      "answer": "D",
+      "category": "H19: Styling forms and UI components",
+      "explanation": "Pressing Enter by habit then does no harm."
+    },
+    {
+      "id": "h20-q1",
+      "type": "multiple-choice",
+      "prompt": "In BEM, which class names a modifier?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ".card__title"
+        },
+        {
+          "id": "B",
+          "text": ".card--featured"
+        },
+        {
+          "id": "C",
+          "text": ".card-title"
+        },
+        {
+          "id": "D",
+          "text": ".card .featured"
+        }
+      ],
+      "answer": "B",
+      "category": "H20: Organizing CSS",
+      "explanation": "Modifiers use two hyphens; elements use two underscores."
+    },
+    {
+      "id": "h20-q2",
+      "type": "multiple-choice",
+      "prompt": "Without layers, why does .t1 td { text-align: start } beat a later .t1__number { text-align: end }?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Element selectors always win over classes"
+        },
+        {
+          "id": "B",
+          "text": "The first rule in the file wins"
+        },
+        {
+          "id": "C",
+          "text": ".t1 td is more specific: (0,1,1) against (0,1,0)"
+        },
+        {
+          "id": "D",
+          "text": "Modifiers only apply inside @layer"
+        }
+      ],
+      "answer": "C",
+      "category": "H20: Organizing CSS",
+      "explanation": "Specificity is compared before order; :where(td) would bring it down to (0,1,0)."
+    },
+    {
+      "id": "h20-q3",
+      "type": "multiple-choice",
+      "prompt": "How do cascade layers let a utility beat a more specific component rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Layers are compared before specificity, and utilities come last"
+        },
+        {
+          "id": "B",
+          "text": "Layers add !important to every rule"
+        },
+        {
+          "id": "C",
+          "text": "Utilities get the specificity of an id"
+        },
+        {
+          "id": "D",
+          "text": "Layers sort rules by how short their selectors are"
+        }
+      ],
+      "answer": "A",
+      "category": "H20: Organizing CSS",
+      "explanation": "A rule in a later layer wins whatever its specificity."
+    },
+    {
+      "id": "h20-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Blazor do with a rule in Home.razor.css?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Inlines it into a style attribute on each element"
+        },
+        {
+          "id": "B",
+          "text": "Copies it to every component's stylesheet"
+        },
+        {
+          "id": "C",
+          "text": "Wraps it in an @layer named after the component"
+        },
+        {
+          "id": "D",
+          "text": "Adds a component-unique attribute to its selectors at build time"
+        }
+      ],
+      "answer": "D",
+      "category": "H20: Organizing CSS",
+      "explanation": "h1 became h1[b-05awhpo97a], and the component's elements get the same attribute."
+    },
+    {
+      "id": "h21-q1",
+      "type": "multiple-choice",
+      "prompt": "Why did the expense list switch to cards with a container query instead of a media query?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Media queries aren't able to change display on table elements"
+        },
+        {
+          "id": "B",
+          "text": "Container queries are faster for the browser to work out"
+        },
+        {
+          "id": "C",
+          "text": "The same list sits in a narrow card and on a wide page"
+        },
+        {
+          "id": "D",
+          "text": "Media queries don't work inside @layer"
+        }
+      ],
+      "answer": "C",
+      "category": "H21: Capstone: the Expense Tracker interface",
+      "explanation": "At 768px the dashboard's card was 326px wide; a media query left a five-column table in it and the page overflowed to 790px."
+    },
+    {
+      "id": "h21-q2",
+      "type": "multiple-choice",
+      "prompt": "How do the capstone's loading, empty, error and ready views get chosen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One data-state attribute on the region, matched by CSS"
+        },
+        {
+          "id": "B",
+          "text": "Four separate pages, one for each of the states"
+        },
+        {
+          "id": "C",
+          "text": "The hidden attribute, set on each part by CSS rules"
+        },
+        {
+          "id": "D",
+          "text": "A different media query written for each state"
+        }
+      ],
+      "answer": "A",
+      "category": "H21: Capstone: the Expense Tracker interface",
+      "explanation": "JavaScript sets data-state in J30; CSS shows the matching data-show part."
+    },
+    {
+      "id": "h21-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the amount field type=\"text\" with inputmode=\"decimal\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "type=number can't hold decimals"
+        },
+        {
+          "id": "B",
+          "text": "Number fields change on scroll and drop trailing zeros"
+        },
+        {
+          "id": "C",
+          "text": "inputmode is required for the API"
+        },
+        {
+          "id": "D",
+          "text": "Text fields can't be validated"
+        }
+      ],
+      "answer": "B",
+      "category": "H21: Capstone: the Expense Tracker interface",
+      "explanation": "inputmode still gives phones a number keyboard without number fields' problems."
+    },
+    {
+      "id": "h21-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are the chart's bars aria-hidden?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Screen readers can't read anything sized with custom properties"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise every bar would be read out twice in a row"
+        },
+        {
+          "id": "C",
+          "text": "aria-hidden makes the browser draw them much faster"
+        },
+        {
+          "id": "D",
+          "text": "The amount and percentage beside each bar carry the information"
+        }
+      ],
+      "answer": "D",
+      "category": "H21: Capstone: the Expense Tracker interface",
+      "explanation": "Nothing depends on seeing the bars, so they're decoration."
     }
   ]
 }

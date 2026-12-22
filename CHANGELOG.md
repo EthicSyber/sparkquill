@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.30] - 2026-12-22
+
+Real pages: accessibility, components, organisation, and the capstone. The HTML & CSS track is now complete.
+
+### Added
+
+- **H18: Accessibility in practice**: WCAG's four principles, keyboard testing, VoiceOver and the accessibility tree, colour and contrast, accessible forms with linked hints and errors, the first rule of ARIA (with a `div` that Tab skipped and a `button` that worked), live regions, and an audit routine. The project is a community garden sign-up page with twenty problems: axe-core found 11 of them, and the keyboard and Chrome's accessibility tree found the rest (including fields labelled only by placeholders, which axe accepted). The fixed page passes all three.
+- **H19: Styling forms and UI components**: fields in the page's font with 44px targets and 3:1 borders, `accent-color` and `appearance: none`, `:user-invalid` against `:invalid` (measured), a button system, alerts and badges from one `--tone`, and `details` and `dialog` with `::backdrop`. Practice builds a switch from a real checkbox with `role="switch"`. The project is a UI kit page in light and dark with no axe problems and every text at 5.46:1 or more.
+- **H20: Organizing CSS**: a small modern reset, files for tokens, base, layout, components and utilities, BEM names, `:where()` to stop a component beating its own modifier, utility classes and frameworks (Tailwind 4.3, Bootstrap 5.3), cascade layers, Blazor's scoped `.razor.css` (from a real .NET 10 build), and Stylelint 18 with Prettier. The project reorganises the UI kit and proves a utility beats a more specific component rule with layers, and loses without them; Stylelint's first run found 24 problems, 19 of them BEM names its standard config didn't expect.
+- **H21: Capstone: the Expense Tracker interface**: planned from real responses of the A21 API (expenses, category and month reports, and a ProblemDetails error), with a dashboard, a CSS bar chart, an expense list that turns into cards by container query (a media query first made the dashboard overflow to 790px at 768px wide), add and edit forms named after the API's fields with an error summary, and loading, empty and error states switched by one attribute. Six pages with no axe problems in light or dark, and no sideways scrolling from 320px.
+- 16 quiz questions for H18 to H21 in the HTML & CSS lesson quiz.
+
 ## [1.19.29] - 2026-12-22
 
 Polish and modern CSS: themes, motion, and the features that changed how CSS is written.
@@ -900,7 +912,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.29...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.30...HEAD
+[1.19.30]: https://github.com/EthicSyber/sparkquill/compare/v1.19.29...v1.19.30
 [1.19.29]: https://github.com/EthicSyber/sparkquill/compare/v1.19.28...v1.19.29
 [1.19.28]: https://github.com/EthicSyber/sparkquill/compare/v1.19.27...v1.19.28
 [1.19.27]: https://github.com/EthicSyber/sparkquill/compare/v1.19.26...v1.19.27
