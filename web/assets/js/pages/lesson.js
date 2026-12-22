@@ -6,7 +6,8 @@
  * notes, and done marks on the section index.
  */
 import { boot } from '../ui/shell.js';
-import { h, mount, richText } from '../ui/dom.js';
+import { h, mount } from '../ui/dom.js';
+import { noteView } from '../ui/notes.js';
 import { toast, toastError } from '../ui/fault.js';
 import { awardPanel } from '../ui/profile.js';
 import { awardLesson, loadAcademy, saveAcademy } from '../core/storage.js';
@@ -197,8 +198,24 @@ function setUpLesson(store, main) {
 
   const renderNotes = () => {
     const list = state.notes[key] || [];
-    const field = h('textarea', { id: 'note-text', class: 'notes__input', rows: '4', maxlength: String(MAX_NOTE), placeholder: 'Write a note: an answer in your own words, a bug you hit, a question…' });
+    const field = h('textarea', { id: 'note-text', class: 'notes__input', rows: '5', maxlength: String(MAX_NOTE), placeholder: 'Write a note: an answer in your own words, a bug you hit, a question…', 'aria-describedby': 'note-help' });
     const status = h('span', { class: 'muted', 'aria-live': 'polite' });
+    const preview = h('div', { id: 'note-preview', class: 'notes__preview', hidden: true, 'aria-live': 'polite' });
+    const previewBtn = h('button', {
+      class: 'btn btn--ghost btn--small',
+      type: 'button',
+      'aria-controls': 'note-preview',
+      'aria-pressed': 'false',
+      onclick: () => {
+        const on = preview.hidden;
+        preview.hidden = !on;
+        field.hidden = on;
+        previewBtn.setAttribute('aria-pressed', String(on));
+        previewBtn.textContent = on ? 'Write' : 'Preview';
+        if (on) mount(preview, field.value.trim() ? noteView(field.value) : h('p', { class: 'empty' }, 'Nothing to preview yet.'));
+        else field.focus();
+      },
+    }, 'Preview');
     let editing = null;
     const form = h(
       'form',
@@ -219,7 +236,9 @@ function setUpLesson(store, main) {
       },
       h('label', { class: 'field__label', for: 'note-text' }, 'New note'),
       field,
-      h('div', { class: 'actions' }, h('button', { class: 'btn btn--small', type: 'submit' }, 'Save note'), status),
+      preview,
+      h('p', { id: 'note-help', class: 'notes__help muted' }, 'Markdown works: **bold**, *italic*, `code`, ``` for a code block, - lists, 1. lists, > quotes, # headings and [links](https://example.com).'),
+      h('div', { class: 'actions' }, h('button', { class: 'btn btn--small', type: 'submit' }, 'Save note'), previewBtn, status),
     );
     field.addEventListener('input', () => {
       status.textContent = field.value.length > MAX_NOTE * 0.9 ? `${field.value.length}/${MAX_NOTE}` : '';
@@ -231,7 +250,7 @@ function setUpLesson(store, main) {
         h(
           'li',
           { class: 'notes__item' },
-          richText(note.text, 'rich notes__text'),
+          noteView(note.text),
           h(
             'div',
             { class: 'notes__meta' },
@@ -241,6 +260,7 @@ function setUpLesson(store, main) {
               type: 'button',
               onclick: () => {
                 editing = note.id;
+                if (!preview.hidden) previewBtn.click();
                 field.value = note.text;
                 form.querySelector('.field__label').textContent = 'Edit note';
                 field.focus();

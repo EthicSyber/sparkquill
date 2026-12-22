@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.6] - 2026-12-22
+
+Notes can be written in Markdown, and everything you have earned and written fits in one backup file.
+
+### Added
+
+- **Notes in Markdown**: bold, italic, inline code, fenced code blocks, bullet and numbered lists, quotes, headings and links, with a **Preview** button in the notes box. Notes are untrusted text, so they are parsed into a small tree and built with text nodes only: no HTML ever reaches the page, and links keep only `http`, `https` and `mailto` addresses. Notes written before keep working: plain text and backticks mean the same as before.
+- **Download as Markdown** on the Academy home: every note in one `.md` file, lesson by lesson in Academy order, with a link back to each lesson.
+- **Back up and Restore** on the home page: one file (`sparkquill.backup/1`) with your XP profile, finished lessons and every Academy note. Restoring merges it with what the browser has (the larger XP, every badge, lab and lesson, newer notes win), so restoring a backup twice changes nothing.
+- `sparkquill profile --export FILE` and `--import FILE` read and write the same backup file in the terminal, so progress moves between the site and the terminal both ways.
+- `gamify.merge_profiles`, `export_backup` and `check_backup` in Python, and `mergeProfiles` in JavaScript, checked against shared fixtures (`tests/fixtures/gamify.json`, `tests/fixtures/backup.json`).
+- ROADMAP: a new v1.20 milestone, "Academy, wider": a data dashboard for practice files of many types, security dashboards as projects, robust-code lessons in every language, more projects in each school, more C# and game projects, and a Linux track. Later milestones move up by one.
+
 ## [1.19.5] - 2026-12-22
 
 The Academy can now be searched by everything it says, not only by titles.
@@ -618,7 +631,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.5...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.6...HEAD
+[1.19.6]: https://github.com/EthicSyber/sparkquill/compare/v1.19.5...v1.19.6
 [1.19.5]: https://github.com/EthicSyber/sparkquill/compare/v1.19.4...v1.19.5
 [1.19.4]: https://github.com/EthicSyber/sparkquill/compare/v1.19.3...v1.19.4
 [1.19.3]: https://github.com/EthicSyber/sparkquill/compare/v1.19.2...v1.19.3

@@ -31,6 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from pathlib import Path
 
 PROFILE_VERSION = 1
+BACKUP_SCHEMA = "sparkquill.backup/1"
 
 #: XP needed for each rank, lowest first.
 RANKS: tuple[tuple[int, str], ...] = (
@@ -294,6 +295,25 @@ def record_lesson(profile: Any, key: str, today: str) -> tuple[dict[str, Any], d
     return _finish(before, p, award, {})
 
 
+def merge_profiles(current: Any, incoming: Any) -> dict[str, Any]:
+    """Combine two profiles, for importing a backup: nothing earned on either side is lost.
+
+    XP, quizzes and the best streak take the larger value; cleared labs, shells, platforms,
+    badges and lessons are joined (``current``'s first); the running streak comes from
+    whichever profile was played on the later day (the longer one on a tie).
+    """
+    a, b = normalise_profile(current), normalise_profile(incoming)
+    p = copy.deepcopy(a)
+    p["xp"] = max(a["xp"], b["xp"])
+    p["quizzes"] = max(a["quizzes"], b["quizzes"])
+    for k in ("cleared", "shells", "platforms", "badges", "lessons"):
+        p[k] = a[k] + [v for v in b[k] if v not in a[k]]
+    sa, sb = a["streak"], b["streak"]
+    newer = sb if (sb["last"] or "") > (sa["last"] or "") or (sb["last"] == sa["last"] and sb["days"] > sa["days"]) else sa
+    p["streak"] = {"days": newer["days"], "best": max(sa["best"], sb["best"], newer["days"]), "last": newer["last"]}
+    return p
+
+
 # --------------------------------------------------------------------------- the profile file (terminal only)
 
 def profile_path() -> "Path":
@@ -340,7 +360,44 @@ def badge_info(badge_id: str) -> dict[str, str]:
     raise InvalidArgumentError(f"Unknown badge {badge_id!r}.")
 
 
+# --------------------------------------------------------------------------- backups (the same file as the website's)
+
+def export_backup(profile: Any, exported_at: str | None = None) -> dict[str, Any]:
+    """A ``sparkquill.backup/1`` file for ``profile``. Its Academy part is empty: only the browser keeps notes."""
+    from datetime import datetime, timezone
+    at = exported_at or datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return {"schema": BACKUP_SCHEMA, "exportedAt": at, "profile": normalise_profile(profile),
+            "academy": {"done": {}, "notes": {}}}
+
+
+def check_backup(raw: Any) -> dict[str, Any]:
+    """Return the profile in a backup file (from the website or :func:`export_backup`).
+
+    Raises :class:`~sparkquill.errors.ImportExportError` listing every problem. The Academy part
+    must be an object, but its notes are left alone: the terminal has nowhere to keep them.
+    """
+    from .errors import ImportExportError
+    if not isinstance(raw, dict):
+        raise ImportExportError("This is not a SparkQuill backup.", details={"issues": [{"path": "file", "message": "must be a JSON object"}]})
+    if raw.get("schema") == "sparkquill.academy-notes/1":
+        raise ImportExportError("This is an Academy notes file, not a backup.",
+                                hint="Import it on the website's Academy page, under Your notes.")
+    issues = []
+    if raw.get("schema") != BACKUP_SCHEMA:
+        issues.append({"path": "schema", "message": f'must be "{BACKUP_SCHEMA}"'})
+    issues += [{"path": k, "message": "is not allowed"} for k in raw if k not in ("schema", "exportedAt", "profile", "academy")]
+    if not isinstance(raw.get("profile"), dict) or raw["profile"].get("version") != PROFILE_VERSION:
+        issues.append({"path": "profile", "message": f'must be a profile object with "version": {PROFILE_VERSION}'})
+    if not isinstance(raw.get("academy"), dict):
+        issues.append({"path": "academy", "message": "must be an object with done and notes"})
+    if issues:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in issues[:5])
+        raise ImportExportError(f"The backup was refused. {shown}", details={"issues": issues})
+    return normalise_profile(raw["profile"])
+
+
 __all__ = [
     "PROFILE_VERSION", "RANKS", "BADGES", "new_profile", "normalise_profile", "rank", "lab_xp", "quiz_xp",
     "beat_the_clock", "record_lab", "record_quiz", "record_lesson", "badge_info", "profile_path", "load_profile", "save_profile",
+    "merge_profiles", "BACKUP_SCHEMA", "export_backup", "check_backup",
 ]

@@ -159,10 +159,21 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, No
 - 🔨 Write the outline lessons left, track by track (✅ SQL S5 to S9 in 1.19.0; ✅ NoSQL N5 to N9 in 1.19.1; ✅ KQL K5 to K9 in 1.19.2; next up elsewhere: C# Guide M24 testing to M30 capstone, A12 authorization to A14 Razor Pages, H6 page structure to H8 the cascade, J5 strings to J9 objects and JSON, Pocket Quest L6 part 3 and L7 interfaces, Sentinel's next lessons)
 - ✅ A short quiz deck per track, built from the lessons' self-check questions, so every lesson can link to a matching quiz (1.19.3: 12 decks, 420 questions; every written lesson has a "Quiz on this lesson" link that opens only its questions)
 - ✅ C# code labs for the Pocket Quest and Sentinel projects, a console lab per written arc (1.19.4: Pocket Quest "objects first" and "abstractions", Sentinel "events and parsing"; every output is real C# console output)
-- ⬜ Notes in Markdown, and notes inside the XP profile export
+- ✅ Notes in Markdown, and notes inside the XP profile export (1.19.6: notes take a safe Markdown subset with a preview; "Download as Markdown" for every note; one backup file with your XP profile and every note, restorable on the site and with `sparkquill profile --import`)
 - ✅ Full-text lesson search (1.19.5: an index of every lesson, reference page and doc, built at build time; results link to the matching section and quote it)
 
-## v1.20: Terminal Lab, level two ⬜
+## v1.20: Academy, wider ⬜
+
+After the outline lessons are written, every school grows: more projects to build on, and more on writing code that holds up.
+
+- ⬜ **Data dashboard**: a page that opens practice data files of many types (CSV, JSON, JSON Lines, logs, SQLite, Parquet) and charts and filters them in the browser, with sample datasets to practise on
+- ⬜ **Security dashboards** as projects: a sign-in and alert dashboard in KQL and Sentinel workbooks, a log dashboard in Python, a live web dashboard for the C# Sentinel project
+- ⬜ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults
+- ⬜ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development
+- ⬜ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest
+- ⬜ More Linux: a Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match
+
+## v1.21: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
 - ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
@@ -172,10 +183,10 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, No
 - ⬜ IOS labs whose `show running-config` reflects what you typed
 - ⬜ More labs: networking (`ip`, `dig`, `Test-NetConnection`), file forensics (`find`, `stat`, `Get-FileHash`), Active Directory recon (`net`, `Get-AD*`), bash and PowerShell scripting, Go and JavaScript consoles
 - ⬜ Multi-line code objectives (a function or a loop, not just one line)
-- ⬜ Rank and streak on the library page; export and import your profile
+- ⬜ Rank and streak on the library page (export and import of the profile shipped in 1.19.6)
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
-## v1.21: Hardening and polish ⬜
+## v1.22: Hardening and polish ⬜
 
 Make the foundation provably solid before adding features.
 
@@ -188,7 +199,7 @@ Make the foundation provably solid before adding features.
 - ⬜ Builder: undo and redo, drag to reorder, collapse question cards
 - ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
 
-## v1.22: Study modes ⬜
+## v1.23: Study modes ⬜
 
 Turn a quiz runner into a study tool.
 
@@ -199,7 +210,7 @@ Turn a quiz runner into a study tool.
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 
-## v1.23: Content engine ⬜
+## v1.24: Content engine ⬜
 
 More ways to make questions.
 
@@ -214,7 +225,7 @@ More ways to make questions.
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
-## v1.24: Offline and installable ⬜
+## v1.25: Offline and installable ⬜
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast

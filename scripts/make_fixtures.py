@@ -355,8 +355,24 @@ GAMIFY_PROFILES = [
 ]
 
 
+_P = {"version": 1, "xp": 120, "cleared": ["bash-basics"], "shells": ["bash"], "platforms": ["linux"], "quizzes": 3,
+      "streak": {"days": 2, "best": 4, "last": "2026-12-20"}, "badges": ["first-root"], "lessons": ["sentinel/s01-a"]}
+GAMIFY_MERGES = [
+    (None, None),
+    (_P, None),
+    (None, _P),
+    (_P, {"version": 1, "xp": 300, "cleared": ["bash-basics", "ps-basics"], "shells": ["powershell"], "platforms": [],
+          "quizzes": 1, "streak": {"days": 5, "best": 5, "last": "2026-12-22"}, "badges": ["first-root", "bookworm"],
+          "lessons": ["docs/start", "sentinel/s01-a"]}),
+    (_P, {"version": 1, "xp": 10, "streak": {"days": 7, "best": 7, "last": "2026-12-19"}}),
+    (_P, {"version": 1, "streak": {"days": 3, "best": 3, "last": "2026-12-20"}}),
+    (_P, "junk"),
+]
+
+
 def gamify_fixture() -> dict:
-    from sparkquill.gamify import new_profile, normalise_profile, rank, record_lab, record_lesson, record_quiz
+    from sparkquill.gamify import (merge_profiles, new_profile, normalise_profile, rank, record_lab, record_lesson,
+                                   record_quiz)
     profile = new_profile()
     steps = []
     for ev in GAMIFY_EVENTS:
@@ -372,7 +388,14 @@ def gamify_fixture() -> dict:
         steps.append({"event": list(ev), "award": award, "profile": profile})
     return {"labs": GAMIFY_LABS, "steps": steps,
             "normalise": [{"raw": raw, "profile": normalise_profile(raw)} for raw in GAMIFY_PROFILES],
-            "ranks": [{"xp": xp, "rank": rank(xp)} for xp in (0, 99, 100, 299, 650, 1500, 5999, 6000, 99999)]}
+            "ranks": [{"xp": xp, "rank": rank(xp)} for xp in (0, 99, 100, 299, 650, 1500, 5999, 6000, 99999)],
+            "merge": [{"current": a, "incoming": b, "profile": merge_profiles(a, b)} for a, b in GAMIFY_MERGES]}
+
+
+def backup_fixture() -> dict:
+    """A terminal backup the website must accept (tests/js/backup.test.mjs)."""
+    from sparkquill.gamify import export_backup
+    return export_backup(_P, exported_at="2026-12-22T00:00:00.000Z")
 
 
 def lab_sim() -> list[dict]:
@@ -432,6 +455,7 @@ def render() -> dict[Path, str]:
                                               "iosSubmodes": [list(m) for m in IOS_SUBMODES],
                                               "runs": lab_sim()})
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
+    files[ROOT / "backup.json"] = dump(backup_fixture())
     return files
 
 

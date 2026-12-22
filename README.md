@@ -89,7 +89,7 @@ The Labs page also opens the **SQL console**: real SQLite running in your browse
 
 ### 🏆 XP, ranks and badges
 
-Every lab and quiz earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser; in the terminal, `sparkquill profile` shows it.
+Every lab and quiz earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with every Academy note in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
 
 Type `hint` when stuck and `tasks` to see what is left. Play them on the site or in your terminal:
 
@@ -98,6 +98,7 @@ sparkquill labs                         # list the labs
 sparkquill lab linux-incident-triage    # run one (add --no-timer to practise)
 sparkquill lab python-repl-basics       # a language console
 sparkquill profile                      # your XP, rank, streak and badges
+sparkquill profile --export backup.json # back up (the website can restore it)
 ```
 
 Questions can also carry a **lesson** (a briefing shown before the question) and a **time limit**. Turn on "Timed challenge" and you have to answer before the clock runs out. Labs use their own format, described in [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md#terminal-labs).
@@ -158,7 +159,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
 - `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers, lessons, timers and a results breakdown
 - `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions and Python, C# and Rust consoles, with objectives, hints and a clock
-- `profile`: your XP, rank, streak and badges
+- `profile`: your XP, rank, streak and badges, and backups the website can restore
 - `academy`: the Academy's tracks and lessons
 - `new`, `info`, `schema` and `serve`
 - A typed API (`Deck`, `Question`, `QuizSession`), atomic and canonical file writes, and the **SparkQuill exceptions toolkit** (`SparkQuillError` plus subclasses with stable `SQ_*` codes, shared with the web app)
@@ -166,7 +167,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 **Website**
 
 - One menu on every page: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI (it folds into a Menu button on phones)
-- The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes, progress, and full-text search over every lesson and reference page
+- The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes in Markdown, progress, and full-text search over every lesson and reference page
 - A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling

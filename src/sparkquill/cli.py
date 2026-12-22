@@ -9,6 +9,7 @@
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
     sparkquill profile [--reset]          your XP, rank, streak and badges
+    sparkquill profile --export FILE      back up your profile (--import FILE merges one back)
     sparkquill academy [TRACK]            list the Academy tracks, or one track's lessons
     sparkquill new ID --title T           start a new deck file from the template
     sparkquill convert FILE [options]     convert a CCNA_STUDY / QuizModel file
@@ -27,8 +28,8 @@ from pathlib import Path
 from typing import Sequence
 
 from . import __version__
-from .errors import BuildError, DeckLoadError, ErrorCode, SparkQuillError
-from .files import load_deck, load_decks_dir, read_json, save_deck
+from .errors import BuildError, DeckLoadError, ErrorCode, ImportExportError, SparkQuillError
+from .files import load_deck, load_decks_dir, read_json, save_deck, write_text_atomic
 from .gamify import record_lab, record_quiz
 from .tui import Console
 
@@ -403,8 +404,27 @@ def cmd_academy(args: argparse.Namespace) -> int:
 
 
 def cmd_profile(args: argparse.Namespace) -> int:
-    from .gamify import load_profile, new_profile, profile_path, save_profile
+    from .gamify import (check_backup, export_backup, load_profile, merge_profiles, new_profile, profile_path,
+                         save_profile)
     from .tui import show_profile
+    if args.export:
+        out = Path(args.export)
+        write_text_atomic(out, json.dumps(export_backup(load_profile()), indent=2) + "\n")
+        _console().line(f"Backed up your profile to {out}", "green")
+        return 0
+    if args.restore:
+        src = Path(args.restore)
+        try:
+            raw = json.loads(src.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as err:
+            raise ImportExportError(f"{src} is not a readable JSON file.", details={"path": str(src)}) from err
+        before = load_profile()
+        after = merge_profiles(before, check_backup(raw))
+        save_profile(after)
+        _console().line(f"Restored from {src}: +{after['xp'] - before['xp']} XP, "
+                        f"{len(after['badges']) - len(before['badges'])} new badges.", "green")
+        _console().line("Academy notes in the file are only kept on the website: restore it there to get them.", "muted")
+        return 0
     if args.reset:
         save_profile(new_profile())
         _console().line(f"Profile reset: {profile_path()}", "amber")
@@ -565,6 +585,9 @@ def make_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("profile", help="show your XP, rank, streak and badges")
     s.add_argument("--json", action="store_true", help="machine-readable output")
     s.add_argument("--reset", action="store_true", help="start again from zero")
+    s.add_argument("--export", metavar="FILE", help="back up your profile to a file the website can restore too")
+    s.add_argument("--import", dest="restore", metavar="FILE",
+                   help="merge a backup (from the website or --export) into your profile; nothing is lost")
     s.set_defaults(fn=cmd_profile)
 
     s = sub.add_parser("academy", help="list the Academy tracks and shelves, or one track or shelf")

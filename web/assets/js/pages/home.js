@@ -1,10 +1,13 @@
 /** Home page (index.html): stats, the ways in, your progress and recent runs. */
 import { boot } from '../ui/shell.js';
-import { h, mount, $ } from '../ui/dom.js';
-import { fetchJson, loadCatalog } from '../core/decks.js';
+import { h, mount, $, download } from '../ui/dom.js';
+import { toast, toastError } from '../ui/fault.js';
+import { checkBackup, exportBackup, mergeBackup } from '../core/backup.js';
+import { ImportExportError, wrapError } from '../core/errors.js';
+import { MAX_IMPORT_BYTES, fetchJson, loadCatalog } from '../core/decks.js';
 import { allEntries } from '../core/academy.js';
 import { loadLabCatalog } from '../core/lab.js';
-import { Keys, loadProfile } from '../core/storage.js';
+import { Keys, loadAcademy, loadProfile, saveAcademy, saveProfile } from '../core/storage.js';
 import { profileCard } from '../ui/profile.js';
 import { clock } from '../ui/labgrid.js';
 
@@ -12,9 +15,43 @@ const RECENT = 5;
 
 boot(async ({ store }) => {
   const stats = $('#hero-stats');
-  const profile = loadProfile(store);
+  mount($('#progress'), profileCard(loadProfile(store), { level: 3 }));
 
-  mount($('#progress'), profileCard(profile, { level: 3 }));
+  // Back up and restore: the profile plus Academy notes, in one file.
+  const exportBtn = $('#backup-export');
+  exportBtn.disabled = false;
+  exportBtn.addEventListener('click', () => {
+    try {
+      const file = exportBackup(loadProfile(store), loadAcademy(store));
+      download(`sparkquill-backup-${file.exportedAt.slice(0, 10)}.json`, `${JSON.stringify(file, null, 2)}\n`);
+    } catch (err) {
+      toastError(wrapError(err, ImportExportError, 'Could not make the backup.'));
+    }
+  });
+  const importInput = $('#backup-import');
+  importInput.disabled = false;
+  importInput.addEventListener('change', async () => {
+    const file = importInput.files && importInput.files[0];
+    importInput.value = '';
+    if (!file) return;
+    try {
+      if (file.size > MAX_IMPORT_BYTES) throw new ImportExportError('That file is too large to be a SparkQuill backup.', { hint: `The limit is ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB.` });
+      let raw;
+      try {
+        raw = JSON.parse(await file.text());
+      } catch (err) {
+        throw new ImportExportError(`${file.name} is not valid JSON.`, { cause: err });
+      }
+      const merged = mergeBackup(loadProfile(store), loadAcademy(store), checkBackup(raw));
+      saveProfile(store, merged.profile);
+      saveAcademy(store, merged.academy);
+      mount($('#progress'), profileCard(merged.profile, { level: 3 }));
+      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      toast(`Restored: +${merged.xpGained} XP, ${plural(merged.notesAdded, 'new note')}, ${merged.notesUpdated} updated, ${plural(merged.lessonsDone, 'lesson')} marked done.`, 'success');
+    } catch (err) {
+      toastError(err);
+    }
+  });
 
   // Quiz runs and lab runs, newest first.
   const history = Array.isArray(store.get(Keys.history, [])) ? store.get(Keys.history, []) : [];
@@ -79,7 +116,7 @@ boot(async ({ store }) => {
       [questions ?? '–', 'questions'],
       [labs ? labs.labs.length : '–', 'terminal labs'],
       [lessons ?? '–', 'lessons'],
-      [profile.xp, 'your XP'],
+      [loadProfile(store).xp, 'your XP'],
     ].map(([n, label]) => h('div', { class: 'stat' }, h('span', { class: 'stat__value' }, String(n)), h('span', { class: 'stat__label' }, label))),
   );
 });

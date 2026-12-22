@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { BADGES, badgeInfo, localDay, newProfile, normaliseProfile, rank, recordLab, recordLesson, recordQuiz } from '../../web/assets/js/core/gamify.js';
+import { BADGES, badgeInfo, localDay, mergeProfiles, newProfile, normaliseProfile, rank, recordLab, recordLesson, recordQuiz } from '../../web/assets/js/core/gamify.js';
 import { InvalidArgumentError } from '../../web/assets/js/core/errors.js';
 
 const fixture = JSON.parse(await readFile(new URL('../fixtures/gamify.json', import.meta.url), 'utf8'));
@@ -61,4 +61,9 @@ test('a bad day counts as today (kept out of the shared fixture, which must not 
     assert.equal(p.streak.last, localDay());
     assert.equal(p.streak.days, 1);
   }
+});
+
+test('profile merges match Python (fixtures/gamify.json)', () => {
+  assert.ok(fixture.merge.length >= 5);
+  for (const { current, incoming, profile } of fixture.merge) assert.deepEqual(mergeProfiles(current, incoming), profile, JSON.stringify([current, incoming]));
 });

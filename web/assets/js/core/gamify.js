@@ -101,6 +101,24 @@ export function normaliseProfile(raw) {
   return p;
 }
 
+/**
+ * Combine two profiles, for importing a backup: nothing earned on either side
+ * is lost. Mirrors sparkquill.gamify.merge_profiles.
+ */
+export function mergeProfiles(current, incoming) {
+  const a = normaliseProfile(current);
+  const b = normaliseProfile(incoming);
+  const p = normaliseProfile(a);
+  p.xp = Math.max(a.xp, b.xp);
+  p.quizzes = Math.max(a.quizzes, b.quizzes);
+  for (const k of ['cleared', 'shells', 'platforms', 'badges', 'lessons']) p[k] = [...a[k], ...b[k].filter((v) => !a[k].includes(v))];
+  const sa = a.streak;
+  const sb = b.streak;
+  const newer = (sb.last || '') > (sa.last || '') || (sb.last === sa.last && sb.days > sa.days) ? sb : sa;
+  p.streak = { days: newer.days, best: Math.max(sa.best, sb.best, newer.days), last: newer.last };
+  return p;
+}
+
 /** The rank for an XP total: { level, name, floor, next, progress }. */
 export function rank(xp) {
   xp = count(xp);

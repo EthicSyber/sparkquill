@@ -6,9 +6,10 @@ import json
 import pytest
 
 from sparkquill.cli import run
-from sparkquill.errors import ErrorCode, InvalidArgumentError, StorageError
-from sparkquill.gamify import (BADGES, badge_info, lab_xp, load_profile, new_profile, normalise_profile, profile_path,
-                               rank, record_lab, record_lesson, record_quiz, save_profile)
+from sparkquill.errors import ErrorCode, ImportExportError, InvalidArgumentError, StorageError
+from sparkquill.gamify import (BACKUP_SCHEMA, BADGES, badge_info, check_backup, export_backup, lab_xp, load_profile,
+                               merge_profiles, new_profile, normalise_profile, profile_path, rank, record_lab,
+                               record_lesson, record_quiz, save_profile)
 
 from .conftest import FIXTURES
 
@@ -126,3 +127,39 @@ def test_a_bad_day_counts_as_today():
     for bad in ("not-a-day", "2026-02-30", "", None):
         profile, _ = record_quiz(new_profile(), 5, 5, bad)
         assert profile["streak"]["last"] == date.today().isoformat() and profile["streak"]["days"] == 1
+
+
+def test_profile_merges_match_the_fixture():
+    assert len(FIX["merge"]) >= 5
+    for case in FIX["merge"]:
+        assert merge_profiles(case["current"], case["incoming"]) == case["profile"]
+    a = {"version": 1, "xp": 5, "lessons": ["docs/a"]}
+    assert merge_profiles(a, a)["lessons"] == ["docs/a"], "merging a backup into itself changes nothing"
+
+
+def test_backup_round_trip_and_refusals():
+    profile = record_quiz(None, 10, 10, "2026-12-20")[0]
+    file = export_backup(profile, exported_at="2026-12-22T00:00:00.000Z")
+    assert file["schema"] == BACKUP_SCHEMA and file["academy"] == {"done": {}, "notes": {}}
+    assert check_backup(json.loads(json.dumps(file))) == profile
+    assert FIX["merge"] and json.loads((FIXTURES / "backup.json").read_text(encoding="utf-8")) == \
+        export_backup(FIX["merge"][3]["current"], exported_at="2026-12-22T00:00:00.000Z")
+    with pytest.raises(ImportExportError, match="Academy notes file"):
+        check_backup({"schema": "sparkquill.academy-notes/1", "done": {}, "notes": {}})
+    with pytest.raises(ImportExportError) as info:
+        check_backup({"schema": "x", "extra": 1, "profile": {"version": 9}, "academy": []})
+    assert [i["path"] for i in info.value.details["issues"]] == ["schema", "extra", "profile", "academy"]
+
+
+def test_profile_export_and_import_commands(tmp_path, capsys):
+    save_profile(record_quiz(None, 10, 10, "2026-12-20")[0])
+    out = tmp_path / "backup.json"
+    assert run(["profile", "--export", str(out)]) == 0
+    saved = load_profile()
+    save_profile(new_profile())
+    assert run(["profile", "--import", str(out)]) == 0
+    assert load_profile() == saved
+    assert f"+{saved['xp']} XP" in capsys.readouterr().out
+    (tmp_path / "bad.json").write_text("{nope", encoding="utf-8")
+    assert run(["profile", "--import", str(tmp_path / "bad.json")]) == 1
+    assert "SQ_IMPORT_FAILED" in capsys.readouterr().err

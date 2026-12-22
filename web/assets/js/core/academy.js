@@ -204,6 +204,29 @@ export function mergeAcademy(current, incoming) {
   return { state: s, added, updated, done };
 }
 
+/**
+ * Every note as one Markdown document, lesson by lesson in Academy order
+ * (pages that no longer exist come last, under their key). `entries` comes from
+ * allEntries; `base` is the site's address, so lesson links work outside it.
+ */
+export function notesMarkdown(state, entries, base = '', exportedAt = new Date().toISOString()) {
+  const s = normaliseAcademy(state);
+  const order = new Map(entries.map((e, i) => [e.key, i]));
+  const byKey = new Map(entries.map((e) => [e.key, e]));
+  const keys = Object.keys(s.notes).sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity) || a.localeCompare(b));
+  const count = keys.reduce((n, k) => n + s.notes[k].length, 0);
+  const out = ['# SparkQuill Academy notes', '', `${count} note${count === 1 ? '' : 's'} on ${keys.length} page${keys.length === 1 ? '' : 's'}, exported ${exportedAt.slice(0, 10)}.`];
+  for (const key of keys) {
+    const e = byKey.get(key);
+    out.push('', `## ${e ? e.title : key}`, '');
+    out.push(e ? `${e.sectionTitle} · [open the lesson](${base}${e.url})` : `\`${key}\` (this page is no longer in the Academy)`);
+    for (const note of s.notes[key].slice().sort((a, b) => a.at.localeCompare(b.at))) {
+      out.push('', `### ${note.at.slice(0, 16).replace('T', ' ')} UTC`, '', note.text.trim());
+    }
+  }
+  return `${out.join('\n')}\n`;
+}
+
 /** Progress through a list of index entries: only written lessons count. */
 export function progress(entries, state) {
   const written = entries.filter((e) => !e.outline);

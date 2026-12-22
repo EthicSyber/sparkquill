@@ -175,10 +175,10 @@ $ sparkquill lab python-repl-basics
 ### `profile`: XP, rank, streak and badges
 
 ```
-sparkquill profile [--json] [--reset]
+sparkquill profile [--json] [--reset] [--export FILE] [--import FILE]
 ```
 
-Shows your rank, XP, progress to the next rank, daily streak, cleared labs and every badge (earned ★ or locked ☆). `play` and `lab` add to it after each run. It is stored in `~/.sparkquill/profile.json`, or `$SPARKQUILL_HOME/profile.json` when that variable is set. `--reset` starts again from zero. The website keeps its own profile in the browser.
+Shows your rank, XP, progress to the next rank, daily streak, cleared labs and every badge (earned ★ or locked ☆). `play` and `lab` add to it after each run. It is stored in `~/.sparkquill/profile.json`, or `$SPARKQUILL_HOME/profile.json` when that variable is set. `--reset` starts again from zero. The website keeps its own profile in the browser; `--export FILE` writes a backup (`sparkquill.backup/1`) that the website's **Restore** button accepts, and `--import FILE` merges a backup from the website or from `--export` into your profile without losing anything earned on either side. Academy notes in a website backup stay on the website: the terminal has nowhere to keep them.
 
 How XP is earned:
 
@@ -695,6 +695,8 @@ Pure functions over a profile dict; the website's `gamify.js` scores exactly the
 | `rank(xp)` | `{level, name, floor, next, progress}` |
 | `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
 | `profile_path()`, `load_profile(path=None)`, `save_profile(profile, path=None)` | The terminal's profile file |
+| `merge_profiles(current, incoming)` | Combine two profiles without losing anything: the larger XP, quiz count and best streak, every cleared lab, shell, platform, badge and lesson, and the running streak from the more recent one |
+| `export_backup(profile, exported_at=None)`, `check_backup(raw)` | A `sparkquill.backup/1` file (the website's backup format) for a profile; the profile in one, or `ImportExportError` listing every problem |
 
 An `award` is `{xp, parts, replay, badges, rank, rankUp, streak}`: `parts` lists `{label, xp}`, `badges` the ones just unlocked.
 

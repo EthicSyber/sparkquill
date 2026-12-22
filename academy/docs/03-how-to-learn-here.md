@@ -56,13 +56,13 @@ Lessons that have a matching quiz deck or Terminal Lab end with a **Practice in 
 
 ## Notes
 
-Every lesson and reference page has a **Your notes** box at the bottom. Notes are plain text; wrap code in backticks to show it as `code`. Good things to note:
+Every lesson and reference page has a **Your notes** box at the bottom. Notes are written in Markdown: `**bold**`, `*italic*`, backticks for `code`, three backticks on their own lines for a code block, `-` or `1.` for lists, `>` for a quote, `#` for a heading and `[text](https://…)` for a link. Press **Preview** to see the note before you save it. Good things to note:
 
 - the self-check answers, in your own words
 - the bug you hit and how you fixed it
 - anything that surprised you
 
-All notes are also listed on the [Academy home](/academy#notes), where you can search, export and import them.
+All notes are also listed on the [Academy home](/academy#notes), where you can export and import them, or download them all as one Markdown file to keep with your own notes. The **Back up** button on the home page saves your XP profile and every note in one file, and **Restore** merges it back, in this browser or another one.
 
 ## With your Claude chats
 

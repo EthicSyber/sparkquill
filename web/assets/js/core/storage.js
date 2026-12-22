@@ -205,6 +205,11 @@ export function awardLesson(store, key, today = localDay()) {
   return award;
 }
 
+/** Save the XP profile (cleaned first). */
+export function saveProfile(store, profile) {
+  store.set(Keys.profile, normaliseProfile(profile));
+}
+
 /** Saved Academy done marks and notes (cleaned; an empty state if there are none). */
 export function loadAcademy(store) {
   return normaliseAcademy(store.get(Keys.academy, null));

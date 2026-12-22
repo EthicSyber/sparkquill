@@ -3046,6 +3046,51 @@ pre.has-copy {
   margin: 0 0 0.4rem;
 }
 
+/* Notes written in Markdown (ui/notes.js) */
+.note-md > :last-child {
+  margin-bottom: 0;
+}
+
+.note-md ul,
+.note-md ol {
+  margin: 0 0 0.4rem;
+  padding-left: 1.4rem;
+}
+
+.note-md blockquote {
+  margin: 0 0 0.4rem;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.note-md .note-md__heading {
+  margin: 0.3rem 0 0.4rem;
+  font: 600 0.95rem/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+}
+
+.note-md .note-md__code {
+  margin: 0 0 0.4rem;
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: 0.82rem/1.5 var(--font-mono);
+}
+
+.notes__preview {
+  min-height: 6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--line);
+}
+
+.notes__help {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.82rem;
+}
+
 .notes__meta {
   display: flex;
   flex-wrap: wrap;
@@ -3379,4 +3424,9 @@ pre.has-copy {
 
 .sql-card {
   margin-bottom: var(--gap);
+}
+
+.backup-help {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
 }

@@ -4,12 +4,13 @@
  * module reads academy/index.json and adds the rest.
  */
 import { boot } from '../ui/shell.js';
-import { h, mount, $, download, richText } from '../ui/dom.js';
+import { h, mount, $, download } from '../ui/dom.js';
+import { noteView } from '../ui/notes.js';
 import { toast, toastError } from '../ui/fault.js';
 import { fetchJson, MAX_IMPORT_BYTES } from '../core/decks.js';
 import { ImportExportError, SearchIndexError, wrapError } from '../core/errors.js';
 import { loadAcademy, loadProfile, saveAcademy } from '../core/storage.js';
-import { allEntries, checkImport, exportAcademy, mergeAcademy, progress, searchAcademy } from '../core/academy.js';
+import { allEntries, checkImport, exportAcademy, mergeAcademy, notesMarkdown, progress, searchAcademy } from '../core/academy.js';
 import { fullTextSearch, prepareSearch } from '../core/search.js';
 
 boot(async ({ store }) => {
@@ -143,7 +144,7 @@ boot(async ({ store }) => {
                 'li',
                 { class: 'notes__group' },
                 h('p', { class: 'notes__where' }, entry ? h('a', { href: entry.url }, entry.title) : h('span', {}, key), entry ? h('span', { class: 'muted' }, ` · ${entry.sectionTitle}`) : h('span', { class: 'muted' }, ' · page not found')),
-                list.map((n) => h('div', { class: 'notes__item' }, richText(n.text, 'rich notes__text'), h('time', { class: 'muted', datetime: n.at }, new Date(n.at).toLocaleString()))),
+                list.map((n) => h('div', { class: 'notes__item' }, noteView(n.text), h('time', { class: 'muted', datetime: n.at }, new Date(n.at).toLocaleString()))),
               ),
             ),
           )
@@ -158,6 +159,16 @@ boot(async ({ store }) => {
       download(`sparkquill-academy-notes-${new Date().toISOString().slice(0, 10)}.json`, `${JSON.stringify(exportAcademy(state), null, 2)}\n`);
     } catch (err) {
       toastError(wrapError(err, ImportExportError, 'Could not export your notes.'));
+    }
+  });
+  const markdownBtn = $('#notes-markdown');
+  markdownBtn.disabled = false;
+  markdownBtn.addEventListener('click', () => {
+    try {
+      const base = new URL('.', window.location.href).href;
+      download(`sparkquill-academy-notes-${new Date().toISOString().slice(0, 10)}.md`, notesMarkdown(state, entries, base), 'text/markdown');
+    } catch (err) {
+      toastError(wrapError(err, ImportExportError, 'Could not export your notes as Markdown.'));
     }
   });
   const importInput = $('#notes-import');
