@@ -1258,6 +1258,162 @@
       "answer": "B",
       "category": "S16: Rule config and export",
       "explanation": "The file only states what differs, and the defaults live in one place: the code."
+    },
+    {
+      "id": "s17-q1",
+      "type": "multiple-choice",
+      "prompt": "A program writes half a log line, then the rest a second later. What does LogTail yield after the first half?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing yet: it keeps the half line until its newline arrives"
+        },
+        {
+          "id": "B",
+          "text": "The half line, which the parser then counts as malformed"
+        },
+        {
+          "id": "C",
+          "text": "The half line, then the rest as a second separate line"
+        },
+        {
+          "id": "D",
+          "text": "An empty line, so the reader knows that more is coming"
+        }
+      ],
+      "answer": "A",
+      "category": "S17: Tailing live logs",
+      "explanation": "LogTail keeps unfinished text in a pending buffer and only yields complete lines."
+    },
+    {
+      "id": "s17-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the channel between the reading task and the rules bounded, with FullMode.Wait?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unbounded channels can only be read by one task at a time"
+        },
+        {
+          "id": "B",
+          "text": "Bounded channels deliver lines in order and unbounded ones don't"
+        },
+        {
+          "id": "C",
+          "text": "If the rules fall behind, the reader pauses instead of filling memory"
+        },
+        {
+          "id": "D",
+          "text": "Wait mode drops the oldest lines so the alerts stay current"
+        }
+      ],
+      "answer": "C",
+      "category": "S17: Tailing live logs",
+      "explanation": "This is backpressure: a burst of lines can't grow memory without limit."
+    },
+    {
+      "id": "s17-q3",
+      "type": "multiple-choice",
+      "prompt": "After Ctrl+C, why does the main loop read the channel without the cancellation token?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that every line already read is still checked before exiting"
+        },
+        {
+          "id": "B",
+          "text": "Because ReadAllAsync doesn't accept a cancellation token"
+        },
+        {
+          "id": "C",
+          "text": "So that Ctrl+C has to be pressed twice before the program stops"
+        },
+        {
+          "id": "D",
+          "text": "Because the token was already disposed by the reading task"
+        }
+      ],
+      "answer": "A",
+      "category": "S17: Tailing live logs",
+      "explanation": "The reader stops; the detector drains what's left, so no read line goes unchecked."
+    },
+    {
+      "id": "s18-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the brute-force tests class include 'five failures over eleven minutes must not alert'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "xUnit needs at least one test in each class that expects nothing"
+        },
+        {
+          "id": "B",
+          "text": "It tests the window, so ordinary forgetful users aren't flagged"
+        },
+        {
+          "id": "C",
+          "text": "It checks that the rule runs fast on logs covering long periods"
+        },
+        {
+          "id": "D",
+          "text": "It is needed so the golden files can be created the first time"
+        }
+      ],
+      "answer": "B",
+      "category": "S18: Testing detection rules",
+      "explanation": "Near-misses decide a rule's real behaviour; a rule that fires on everything passes every hit test."
+    },
+    {
+      "id": "s18-q2",
+      "type": "multiple-choice",
+      "prompt": "How do the QuietLogWatch tests check two minutes of silence without waiting two minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They run the watch with a quiet time of two milliseconds instead"
+        },
+        {
+          "id": "B",
+          "text": "They pass a FakeTimeProvider and move it forward with Advance"
+        },
+        {
+          "id": "C",
+          "text": "They change the computer's clock forward for the length of the test"
+        },
+        {
+          "id": "D",
+          "text": "They call Thread.Sleep in a background thread while the test continues"
+        }
+      ],
+      "answer": "B",
+      "category": "S18: Testing detection rules",
+      "explanation": "QuietLogWatch asks its TimeProvider for the time, and the fake one only moves when told."
+    },
+    {
+      "id": "s18-q3",
+      "type": "multiple-choice",
+      "prompt": "What should you do after running the golden tests with SENTINEL_ACCEPT=1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing more: the expected files are now correct by definition"
+        },
+        {
+          "id": "B",
+          "text": "Delete the old expected files so that git doesn't show changes"
+        },
+        {
+          "id": "C",
+          "text": "Run the tests once more with the same setting to confirm the files"
+        },
+        {
+          "id": "D",
+          "text": "Read the difference in the expected files before committing them"
+        }
+      ],
+      "answer": "D",
+      "category": "S18: Testing detection rules",
+      "explanation": "Accepting turns current output into 'correct', including any bug that is already there."
     }
   ]
 }
