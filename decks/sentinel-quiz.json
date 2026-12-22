@@ -1570,6 +1570,162 @@
       "answer": "C",
       "category": "S20: DI and options",
       "explanation": "Several registrations of one type are all supplied when you ask for an IEnumerable of it."
+    },
+    {
+      "id": "s21-q1",
+      "type": "multiple-choice",
+      "prompt": "A log shipper's valid API key calls GET /alerts, which needs the analyst role. What status code is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "401, because the shipper has not proved who it is"
+        },
+        {
+          "id": "B",
+          "text": "403, because the key is known but lacks the role"
+        },
+        {
+          "id": "C",
+          "text": "404, so that the shipper can't tell the endpoint exists"
+        },
+        {
+          "id": "D",
+          "text": "429, because shippers have their own rate limit"
+        }
+      ],
+      "answer": "B",
+      "category": "S21: The Alerts API",
+      "explanation": "401 means unknown caller; 403 means known caller, not allowed."
+    },
+    {
+      "id": "s21-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are API keys compared with CryptographicOperations.FixedTimeEquals instead of ==?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "== can't compare strings longer than 32 characters"
+        },
+        {
+          "id": "B",
+          "text": "So the time taken doesn't reveal how many characters matched"
+        },
+        {
+          "id": "C",
+          "text": "FixedTimeEquals also checks the key's expiry date"
+        },
+        {
+          "id": "D",
+          "text": "== is case-insensitive for strings, so keys would leak"
+        }
+      ],
+      "answer": "B",
+      "category": "S21: The Alerts API",
+      "explanation": "An early exit on the first mismatch leaks timing an attacker can measure."
+    },
+    {
+      "id": "s21-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the updatedBy name on an alert change come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From an updatedBy field in the JSON request body"
+        },
+        {
+          "id": "B",
+          "text": "From the authenticated API key's name"
+        },
+        {
+          "id": "C",
+          "text": "From the X-Forwarded-For header of the request"
+        },
+        {
+          "id": "D",
+          "text": "From the last analyst who listed the alerts"
+        }
+      ],
+      "answer": "B",
+      "category": "S21: The Alerts API",
+      "explanation": "Identity comes only from authentication; a body field could name anyone."
+    },
+    {
+      "id": "s22-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is the audit entry saved in the same SaveChanges as the change it records?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "EF Core can only save one table per SaveChanges call"
+        },
+        {
+          "id": "B",
+          "text": "So the change and its record are saved together or not at all"
+        },
+        {
+          "id": "C",
+          "text": "Separate saves would give the entries different actors"
+        },
+        {
+          "id": "D",
+          "text": "It makes the triggers in the database run faster"
+        }
+      ],
+      "answer": "B",
+      "category": "S22: Cases and audit trail",
+      "explanation": "One SaveChanges is one transaction: no change without its record."
+    },
+    {
+      "id": "s22-q2",
+      "type": "multiple-choice",
+      "prompt": "DatabaseAlertSink is a singleton. Why does it use IDbContextFactory instead of taking a SentinelDb?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A DbContext can only be created by a factory in .NET 10"
+        },
+        {
+          "id": "B",
+          "text": "A singleton holding a scoped context would keep and share one forever"
+        },
+        {
+          "id": "C",
+          "text": "The factory caches alerts so that they're saved in batches"
+        },
+        {
+          "id": "D",
+          "text": "SentinelDb can't be used from a background thread at all"
+        }
+      ],
+      "answer": "B",
+      "category": "S22: Cases and audit trail",
+      "explanation": "A context is short-lived and not thread-safe: make a fresh one per unit of work."
+    },
+    {
+      "id": "s22-q3",
+      "type": "multiple-choice",
+      "prompt": "What do the AuditAppendOnly triggers protect against that the check in SentinelDb doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bugs in the API's own endpoints that edit entries"
+        },
+        {
+          "id": "B",
+          "text": "UPDATE or DELETE from anything else, such as a SQL prompt"
+        },
+        {
+          "id": "C",
+          "text": "Someone replacing the database file with a copy"
+        },
+        {
+          "id": "D",
+          "text": "Entries being added by a stolen analyst key"
+        }
+      ],
+      "answer": "B",
+      "category": "S22: Cases and audit trail",
+      "explanation": "The program's check only covers this program; the database guards every connection, not the file itself."
     }
   ]
 }

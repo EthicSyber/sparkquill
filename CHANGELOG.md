@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.21] - 2026-12-22
+
+Sentinel's service gets an API, and a record of everything the team does.
+
+### Added
+
+- **S21: The Alerts API**: the service becomes a web app with `POST /ingest` for log shippers and `GET`/`PATCH /alerts` for analysts; API keys kept as secrets, checked in constant time by an authentication handler, with two roles and route-group policies; a per-key rate limit with `Retry-After`; bounded input; and a curl session showing 401, 403, 404, 409, 415, 429 and validation problem details. Detection is shared safely between the log worker and the API. The challenge adds `WebApplicationFactory` integration tests (kept away from user secrets) and a result limit.
+- **S22: Cases and audit trail**: EF Core with SQLite for alerts, cases and an audit trail; migrations, including one that adds triggers refusing `UPDATE` and `DELETE` on the audit table; scoped contexts for requests and a context factory for the alert sink; cases that group alerts and close with a summary; every change audited in the same transaction, with the actor taken from the API key. The challenge lists cases with alert counts and tests both guards on the audit trail.
+- 6 quiz questions for S21 and S22 in the Sentinel lesson quiz.
+
 ## [1.19.20] - 2026-12-22
 
 Sentinel becomes a library, a command-line app and a service.
@@ -798,7 +808,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.20...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.21...HEAD
+[1.19.21]: https://github.com/EthicSyber/sparkquill/compare/v1.19.20...v1.19.21
 [1.19.20]: https://github.com/EthicSyber/sparkquill/compare/v1.19.19...v1.19.20
 [1.19.19]: https://github.com/EthicSyber/sparkquill/compare/v1.19.18...v1.19.19
 [1.19.18]: https://github.com/EthicSyber/sparkquill/compare/v1.19.17...v1.19.18
