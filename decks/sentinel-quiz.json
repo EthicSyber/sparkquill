@@ -556,6 +556,84 @@
       "answer": "B",
       "category": "S6: The DetectionRule base class",
       "explanation": "Putting streaks in the base class would push them onto rules like credential stuffing that don't need them."
+    },
+    {
+      "id": "s07-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are ILogParser and IAlertSink interfaces, while DetectionRule is an abstract class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Interfaces always run faster than abstract classes do at runtime"
+        },
+        {
+          "id": "B",
+          "text": "Rules share real code; parsers and sinks only share what they can do"
+        },
+        {
+          "id": "C",
+          "text": "Abstract classes aren't allowed to declare a Name property at all"
+        },
+        {
+          "id": "D",
+          "text": "Interfaces are required for anything that reads files"
+        }
+      ],
+      "answer": "B",
+      "category": "S7: Parsers and sinks as interfaces",
+      "explanation": "DetectionRule shares Raise and Describe; parsers and sinks share no code or data, only a contract."
+    },
+    {
+      "id": "s07-q2",
+      "type": "multiple-choice",
+      "prompt": "A CSV file starts with a header line. Why does the default CanParse (\"try to parse it\") fail?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CanParse only ever runs for the first parser registered in the list"
+        },
+        {
+          "id": "B",
+          "text": "The header isn't an event, so TryParse rejects it and the file is refused"
+        },
+        {
+          "id": "C",
+          "text": "Default interface methods can't read strings or call other members"
+        },
+        {
+          "id": "D",
+          "text": "CSV files can't be opened with File.ReadLines, only with a CSV library"
+        }
+      ],
+      "answer": "B",
+      "category": "S7: Parsers and sinks as interfaces",
+      "explanation": "A parser for a format with a header writes its own CanParse that recognizes the header."
+    },
+    {
+      "id": "s07-q3",
+      "type": "multiple-choice",
+      "prompt": "Syslog lines from sshd have no year and no time zone. What does SshdLogParser do about it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Guesses the year from the log file's name and its modified time"
+        },
+        {
+          "id": "B",
+          "text": "Takes the year as a parameter, assumes UTC, and says so in its Name"
+        },
+        {
+          "id": "C",
+          "text": "Uses the current local time of the machine for every single event"
+        },
+        {
+          "id": "D",
+          "text": "Rejects every sshd line as malformed until the format adds a year"
+        }
+      ],
+      "answer": "B",
+      "category": "S7: Parsers and sinks as interfaces",
+      "explanation": "Write missing information down as an explicit assumption instead of hiding it."
     }
   ]
 }

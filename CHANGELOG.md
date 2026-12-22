@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.14] - 2026-12-22
+
+Sentinel reads more than one log format.
+
+### Added
+
+- **S7: Parsers and sinks as interfaces**: `ILogParser` with a default `CanParse`, a portal parser and an OpenSSH `sshd` parser (a `[GeneratedRegex]`, with the missing year and time zone written down as assumptions), the parser chosen by sniffing the first line, and `IAlertSink` with a default `Flush`, a console sink and an append-only tab-separated file sink. Every rule fires unchanged on a new SSH log. The challenge adds a VPN CSV parser with a header line and a decorator sink that passes on only HIGH alerts.
+- 3 quiz questions for S7 in the Sentinel lesson quiz.
+
 ## [1.19.13] - 2026-12-22
 
 Sentinel handles missing data and gets a proper rule engine.
@@ -725,7 +734,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.13...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.14...HEAD
+[1.19.14]: https://github.com/EthicSyber/sparkquill/compare/v1.19.13...v1.19.14
 [1.19.13]: https://github.com/EthicSyber/sparkquill/compare/v1.19.12...v1.19.13
 [1.19.12]: https://github.com/EthicSyber/sparkquill/compare/v1.19.11...v1.19.12
 [1.19.11]: https://github.com/EthicSyber/sparkquill/compare/v1.19.10...v1.19.11
