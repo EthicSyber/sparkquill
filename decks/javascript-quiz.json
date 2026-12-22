@@ -2298,6 +2298,318 @@
       "answer": "B",
       "category": "J27: npm, Vite and tooling",
       "explanation": "ESLint reports things like misspelt names. Prettier only changes how the code is laid out."
+    },
+    {
+      "id": "j28-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens to your types when the program runs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They check every value as it arrives"
+        },
+        {
+          "id": "B",
+          "text": "They have gone: they're removed before it runs"
+        },
+        {
+          "id": "C",
+          "text": "They turn text from outside into the right type"
+        },
+        {
+          "id": "D",
+          "text": "They slow the program down slightly"
+        }
+      ],
+      "answer": "B",
+      "category": "J28: TypeScript essentials",
+      "explanation": "Types are only for checking beforehand. That's why data from outside needs a check in code."
+    },
+    {
+      "id": "j28-q2",
+      "type": "multiple-choice",
+      "prompt": "What type should you give the result of JSON.parse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "any"
+        },
+        {
+          "id": "B",
+          "text": "object"
+        },
+        {
+          "id": "C",
+          "text": "string"
+        },
+        {
+          "id": "D",
+          "text": "unknown"
+        }
+      ],
+      "answer": "D",
+      "category": "J28: TypeScript essentials",
+      "explanation": "unknown makes you check the value before using it. JSON.parse returns any, which switches checking off."
+    },
+    {
+      "id": "j28-q3",
+      "type": "multiple-choice",
+      "prompt": "In a union of { status: \"done\"; file: string } and { status: \"error\"; message: string }, when can you read message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After checking that status is \"error\""
+        },
+        {
+          "id": "B",
+          "text": "At any time, because both shapes are known"
+        },
+        {
+          "id": "C",
+          "text": "Only after using as"
+        },
+        {
+          "id": "D",
+          "text": "Only inside try and catch"
+        }
+      ],
+      "answer": "A",
+      "category": "J28: TypeScript essentials",
+      "explanation": "Checking the shared field narrows the union to the one shape that has a message."
+    },
+    {
+      "id": "j28-q4",
+      "type": "multiple-choice",
+      "prompt": "Vite builds a project that has type errors. Why doesn't it complain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The errors are only warnings"
+        },
+        {
+          "id": "B",
+          "text": "strict mode is switched off for every build"
+        },
+        {
+          "id": "C",
+          "text": "Vite removes the types without checking them"
+        },
+        {
+          "id": "D",
+          "text": "Vite fixes the errors by itself"
+        }
+      ],
+      "answer": "C",
+      "category": "J28: TypeScript essentials",
+      "explanation": "Vite only strips types, which is quick. Run tsc as well to check them."
+    },
+    {
+      "id": "j29-q1",
+      "type": "multiple-choice",
+      "prompt": "expect([1, 2]).toBe([1, 2]) fails. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "toBe asks for the very same array, not equal contents"
+        },
+        {
+          "id": "B",
+          "text": "Arrays can't be compared in a test at all"
+        },
+        {
+          "id": "C",
+          "text": "toBe only works with text and numbers, not arrays"
+        },
+        {
+          "id": "D",
+          "text": "The array needs sorting first"
+        }
+      ],
+      "answer": "A",
+      "category": "J29: Testing JavaScript",
+      "explanation": "Use toEqual to compare what's inside arrays and objects."
+    },
+    {
+      "id": "j29-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a test of a 300 ms debounce need, to be fast and exact?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A shorter delay in the app"
+        },
+        {
+          "id": "B",
+          "text": "A longer time limit for the test"
+        },
+        {
+          "id": "C",
+          "text": "Several attempts in a row"
+        },
+        {
+          "id": "D",
+          "text": "Fake timers that the test moves forward"
+        }
+      ],
+      "answer": "D",
+      "category": "J29: Testing JavaScript",
+      "explanation": "With vi.useFakeTimers, the test moves the clock itself, so nothing really waits."
+    },
+    {
+      "id": "j29-q3",
+      "type": "multiple-choice",
+      "prompt": "Every line of a function is covered by tests. What does that prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function is correct for every possible input"
+        },
+        {
+          "id": "B",
+          "text": "The lines ran, but not that results were checked"
+        },
+        {
+          "id": "C",
+          "text": "There are no missing cases"
+        },
+        {
+          "id": "D",
+          "text": "The tests are independent"
+        }
+      ],
+      "answer": "B",
+      "category": "J29: Testing JavaScript",
+      "explanation": "A test without any expect still covers what it runs. Coverage shows what you forgot, not what works."
+    },
+    {
+      "id": "j29-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these can jsdom NOT tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What text an element contains"
+        },
+        {
+          "id": "B",
+          "text": "Whether a click handler ran"
+        },
+        {
+          "id": "C",
+          "text": "Whether a button is off the screen"
+        },
+        {
+          "id": "D",
+          "text": "Which element has focus"
+        }
+      ],
+      "answer": "C",
+      "category": "J29: Testing JavaScript",
+      "explanation": "jsdom has no layout. Use a real browser to check where things are and how they look."
+    },
+    {
+      "id": "j30-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the page send requests to /api on its own address and let Vite pass them on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes every request a good deal faster to answer"
+        },
+        {
+          "id": "B",
+          "text": "It hides the API from visitors"
+        },
+        {
+          "id": "C",
+          "text": "The browser sees one origin, so nothing is blocked"
+        },
+        {
+          "id": "D",
+          "text": "Vite checks the types of the replies"
+        }
+      ],
+      "answer": "C",
+      "category": "J30: Capstone: a front end for your API",
+      "explanation": "The page and the API share an origin, in development and in production, so the cookie works and no CORS settings are needed."
+    },
+    {
+      "id": "j30-q2",
+      "type": "multiple-choice",
+      "prompt": "An optimistic delete was refused by the server. What should the page do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put the row back and say why"
+        },
+        {
+          "id": "B",
+          "text": "Keep the row hidden"
+        },
+        {
+          "id": "C",
+          "text": "Send the request again until it works"
+        },
+        {
+          "id": "D",
+          "text": "Sign the person out"
+        }
+      ],
+      "answer": "A",
+      "category": "J30: Capstone: a front end for your API",
+      "explanation": "An optimistic update has two parts: showing the result early, and undoing it if the server says no."
+    },
+    {
+      "id": "j30-q3",
+      "type": "multiple-choice",
+      "prompt": "document.createElement(\"rect\") draws nothing inside an SVG. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "rect needs a closing tag before it is drawn"
+        },
+        {
+          "id": "B",
+          "text": "It makes an HTML element, not an SVG one"
+        },
+        {
+          "id": "C",
+          "text": "SVG can't be changed by scripts"
+        },
+        {
+          "id": "D",
+          "text": "The bar has no colour yet"
+        }
+      ],
+      "answer": "B",
+      "category": "J30: Capstone: a front end for your API",
+      "explanation": "Use createElementNS with the SVG namespace."
+    },
+    {
+      "id": "j30-q4",
+      "type": "multiple-choice",
+      "prompt": "Which file should browsers check for changes every time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "index-kFrp6tWv.js"
+        },
+        {
+          "id": "B",
+          "text": "index-DDwRYkmM.css"
+        },
+        {
+          "id": "C",
+          "text": "All of them"
+        },
+        {
+          "id": "D",
+          "text": "index.html"
+        }
+      ],
+      "answer": "D",
+      "category": "J30: Capstone: a front end for your API",
+      "explanation": "The hashed names change when their contents do. index.html keeps its name and says which of them to load."
     }
   ]
 }

@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.35] - 2026-12-22
+
+The JavaScript track is complete.
+
+### Added
+
+- **J28: TypeScript essentials**: annotations and inference, interfaces and types, unions and narrowing, `unknown` against `any`, generics, typing code that touches the page, `strict`, and why Vite doesn't check types. The project converts the todo app, and the guards for saved data fix a real bug: one damaged entry used to lose every job.
+- **J29: Testing JavaScript**: Vitest, reading a failure, making code easy to test by passing in what it depends on, mocks, fake timers, the page in jsdom, what coverage does and doesn't tell you, and what to test. The project gives the todo app 31 tests, then breaks the app in eight ways to see which ones notice.
+- **J30: Capstone: a front end for your API**: a complete TypeScript client for the ASP.NET track's Expense Tracker (A21), with the HTML track's pages (H21). Screens with addresses, a typed API client that checks every reply, loading, empty and error states, form errors from the page and the server in one place, an optimistic delete that puts the row back if the server refuses, an SVG chart, 30 tests, and one container for the page and the API.
+- 12 quiz questions for J28 to J30 in the JavaScript lesson quiz.
+
 ## [1.19.34] - 2026-12-22
 
 Better collections, patterns for text, and the tools of a real project.
