@@ -790,6 +790,162 @@
       "answer": "B",
       "category": "S10: Extension members for security helpers",
       "explanation": "An extension that only makes sense for some values of a type usually means a new type is missing."
+    },
+    {
+      "id": "s11-q1",
+      "type": "multiple-choice",
+      "prompt": "Sentinel checks every event against a 300,000-address threat feed. Which collection should hold the feed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A List<IPAddress>, searched from the start for every event"
+        },
+        {
+          "id": "B",
+          "text": "A HashSet<IPAddress>, whose Contains stays fast however big it gets"
+        },
+        {
+          "id": "C",
+          "text": "A Queue<IPAddress>, so the oldest addresses are checked first"
+        },
+        {
+          "id": "D",
+          "text": "A string with every address joined by commas, searched with Contains"
+        }
+      ],
+      "answer": "B",
+      "category": "S11: Collections for detection state",
+      "explanation": "HashSet lookups take about the same time for 3 items or 300,000; a List checks every item."
+    },
+    {
+      "id": "s11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does KeyedWindows.Prune collect empty keys in a list and remove them after the loop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Removing keys is only allowed from inside a static method"
+        },
+        {
+          "id": "B",
+          "text": "Changing a collection while a foreach walks it is a classic bug"
+        },
+        {
+          "id": "C",
+          "text": "Lists are faster than dictionaries for every kind of lookup"
+        },
+        {
+          "id": "D",
+          "text": "Prune has to return the removed keys to every rule that asks"
+        }
+      ],
+      "answer": "B",
+      "category": "S11: Collections for detection state",
+      "explanation": "List and HashSet throw 'Collection was modified'; collecting first is safe with any collection."
+    },
+    {
+      "id": "s11-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the main risk of allowlisting the uptime monitor's IP address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Allowlists make every scan noticeably slower to finish"
+        },
+        {
+          "id": "B",
+          "text": "Anything from that address, including an attacker on it, skips every rule"
+        },
+        {
+          "id": "C",
+          "text": "The monitor's own events disappear from the summary counts too"
+        },
+        {
+          "id": "D",
+          "text": "HashSet can't store private addresses such as 10.20.0.250"
+        }
+      ],
+      "answer": "B",
+      "category": "S11: Collections for detection state",
+      "explanation": "An allowlist is a deliberate blind spot: keep it narrow (user@address), documented and temporary."
+    },
+    {
+      "id": "s12-q1",
+      "type": "multiple-choice",
+      "prompt": "Three Count() calls on a lazy LINQ query over File.ReadLines parsed 179,211 lines for a 59,737-line file. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "File.ReadLines always reads each file three times over"
+        },
+        {
+          "id": "B",
+          "text": "Each enumeration runs the whole query again, re-reading the file"
+        },
+        {
+          "id": "C",
+          "text": "Count() parses each line once for every column it finds"
+        },
+        {
+          "id": "D",
+          "text": "The parser retries every malformed line up to three times"
+        }
+      ],
+      "answer": "B",
+      "category": "S12: LINQ reports",
+      "explanation": "Queries are recipes: each Count re-runs them. Materialize once with ToList when you need the items again."
+    },
+    {
+      "id": "s12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does every report sort end with a unique tie-breaker such as ThenBy(address)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "OrderBy refuses to run unless a ThenBy follows it"
+        },
+        {
+          "id": "B",
+          "text": "So rows with equal counts never swap places between runs"
+        },
+        {
+          "id": "C",
+          "text": "ThenBy makes the whole query run noticeably faster"
+        },
+        {
+          "id": "D",
+          "text": "Without it, GroupBy would merge rows that have equal counts"
+        }
+      ],
+      "answer": "B",
+      "category": "S12: LINQ reports",
+      "explanation": "Reports that reshuffle when nothing changed make people distrust them."
+    },
+    {
+      "id": "s12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does Reports.ByHour return all 24 hours, even ones with no events?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GroupBy can only produce exactly 24 groups for timestamps"
+        },
+        {
+          "id": "B",
+          "text": "A chart that drops quiet hours misrepresents the trend"
+        },
+        {
+          "id": "C",
+          "text": "ToLookup throws when asked for an hour that has no events"
+        },
+        {
+          "id": "D",
+          "text": "The CSV export needs exactly 25 lines or it fails to save"
+        }
+      ],
+      "answer": "B",
+      "category": "S12: LINQ reports",
+      "explanation": "Enumerable.Range(0, 24) with a lookup gives empty hours as empty bars instead of hiding them."
     }
   ]
 }

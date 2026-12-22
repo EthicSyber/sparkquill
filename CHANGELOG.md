@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.16] - 2026-12-22
+
+Sentinel takes on a realistic day of logs.
+
+### Added
+
+- **S11: Collections for detection state**: a seeded generator (`tools/makeday.cs`, run with `dotnet run --file`) for a 59,737-line day of portal logs, `HashSet`-based allowlist and blocklist files that refuse to half-load, a HIGH rule for successful logins from blocklisted addresses, per-address statistics in a `Dictionary` with `TryGetValue`, and pruning of rule state (1,140 keys down to 212), with each rule reporting what it holds. The challenge adds blocklisted networks and `user@address` allowlisting.
+- **S12: LINQ reports**: top attacking addresses, accounts failing from many addresses, a 24-hour failure chart and "how many of each" reports as LINQ queries with stable ordering, and deferred execution measured on the day log (three counts parsed the file three times). The challenge ranks addresses by their worst minute and exports the hourly numbers as CSV.
+- 6 quiz questions for S11 and S12 in the Sentinel lesson quiz.
+
 ## [1.19.15] - 2026-12-22
 
 Sentinel's rules can't be dodged by pacing, and its reports stop leaking.
@@ -744,7 +754,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.15...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.16...HEAD
+[1.19.16]: https://github.com/EthicSyber/sparkquill/compare/v1.19.15...v1.19.16
 [1.19.15]: https://github.com/EthicSyber/sparkquill/compare/v1.19.14...v1.19.15
 [1.19.14]: https://github.com/EthicSyber/sparkquill/compare/v1.19.13...v1.19.14
 [1.19.13]: https://github.com/EthicSyber/sparkquill/compare/v1.19.12...v1.19.13
