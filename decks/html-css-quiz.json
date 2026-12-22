@@ -1467,6 +1467,318 @@
       "answer": "D",
       "category": "H14: Responsive design",
       "explanation": "Sizes only in vw ignore zoom and font-size settings; the rem part keeps text growing with them."
+    },
+    {
+      "id": "h15-q1",
+      "type": "multiple-choice",
+      "prompt": "With :root { --space: red; } and .box { padding: var(--space, 2rem); }, how much padding does .box get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2rem, from the fallback"
+        },
+        {
+          "id": "B",
+          "text": "0, the initial value"
+        },
+        {
+          "id": "C",
+          "text": "1rem, the browser default"
+        },
+        {
+          "id": "D",
+          "text": "The padding is red"
+        }
+      ],
+      "answer": "B",
+      "category": "H15: Custom properties and theming",
+      "explanation": "The fallback is only for an unset property. red isn't a length, so padding is invalid at computed-value time and becomes 0."
+    },
+    {
+      "id": "h15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why name a token --color-accent rather than --blue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Custom property names can't contain colour words"
+        },
+        {
+          "id": "B",
+          "text": "Shorter names are faster for the browser to look up"
+        },
+        {
+          "id": "C",
+          "text": "Its value can change by theme without the name lying"
+        },
+        {
+          "id": "D",
+          "text": "Only role names work inside light-dark()"
+        }
+      ],
+      "answer": "C",
+      "category": "H15: Custom properties and theming",
+      "explanation": "In a dark or high-contrast theme the accent may be light blue or yellow; the name describes its job, not its value."
+    },
+    {
+      "id": "h15-q3",
+      "type": "multiple-choice",
+      "prompt": "What does light-dark(#1e293b, #e2e8f0) need in order to work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "color-scheme allowing both light and dark"
+        },
+        {
+          "id": "B",
+          "text": "A prefers-color-scheme media query around it"
+        },
+        {
+          "id": "C",
+          "text": "A data-theme attribute on html"
+        },
+        {
+          "id": "D",
+          "text": "An @property rule for the colour"
+        }
+      ],
+      "answer": "A",
+      "category": "H15: Custom properties and theming",
+      "explanation": "light-dark() picks a value by the used colour scheme, so color-scheme: light dark must allow both."
+    },
+    {
+      "id": "h15-q4",
+      "type": "multiple-choice",
+      "prompt": "A transition on a custom property jumps instead of animating. What fixes it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Using transition: all on the element instead"
+        },
+        {
+          "id": "B",
+          "text": "Declaring the property on :root"
+        },
+        {
+          "id": "C",
+          "text": "Adding a fallback value inside var()"
+        },
+        {
+          "id": "D",
+          "text": "Registering it with @property and a syntax"
+        }
+      ],
+      "answer": "D",
+      "category": "H15: Custom properties and theming",
+      "explanation": "An unregistered custom property is just text; a typed one has values in between that can be animated."
+    },
+    {
+      "id": "h16-q1",
+      "type": "multiple-choice",
+      "prompt": "A box gets transform: scale(1.5). What happens to the elements beside it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They move along to make room for it"
+        },
+        {
+          "id": "B",
+          "text": "Nothing: transforms don't change layout"
+        },
+        {
+          "id": "C",
+          "text": "They shrink so the row still fits"
+        },
+        {
+          "id": "D",
+          "text": "They wrap onto the next line below"
+        }
+      ],
+      "answer": "B",
+      "category": "H16: Transitions, transforms and animation",
+      "explanation": "Transforms change how an element is drawn, not where layout puts it."
+    },
+    {
+      "id": "h16-q2",
+      "type": "multiple-choice",
+      "prompt": "Which pair of properties is usually cheapest to animate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "width and height together"
+        },
+        {
+          "id": "B",
+          "text": "top and left on a positioned box"
+        },
+        {
+          "id": "C",
+          "text": "transform and opacity"
+        },
+        {
+          "id": "D",
+          "text": "margin and padding"
+        }
+      ],
+      "answer": "C",
+      "category": "H16: Transitions, transforms and animation",
+      "explanation": "They can usually be handled by compositing alone, with no layout or paint on each frame."
+    },
+    {
+      "id": "h16-q3",
+      "type": "multiple-choice",
+      "prompt": "A delayed fade-in shows the element at full opacity, hides it, then fades it in. What is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "animation-fill-mode: both (or backwards)"
+        },
+        {
+          "id": "B",
+          "text": "animation-iteration-count: 1 on the element"
+        },
+        {
+          "id": "C",
+          "text": "a transition-delay matching the animation"
+        },
+        {
+          "id": "D",
+          "text": "will-change: opacity on the element"
+        }
+      ],
+      "answer": "A",
+      "category": "H16: Transitions, transforms and animation",
+      "explanation": "A backwards fill applies the first keyframe during the delay, so the element starts hidden."
+    },
+    {
+      "id": "h16-q4",
+      "type": "multiple-choice",
+      "prompt": "Why put motion inside @media (prefers-reduced-motion: no-preference)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Animations inside media queries run at a higher frame rate"
+        },
+        {
+          "id": "B",
+          "text": "Other media queries aren't allowed to contain keyframes"
+        },
+        {
+          "id": "C",
+          "text": "It turns every animation off for everyone, which is safest"
+        },
+        {
+          "id": "D",
+          "text": "New motion can't be forgotten for people who asked for less"
+        }
+      ],
+      "answer": "D",
+      "category": "H16: Transitions, transforms and animation",
+      "explanation": "Motion is only added for people who haven't asked for less, rather than removed case by case."
+    },
+    {
+      "id": "h17-q1",
+      "type": "multiple-choice",
+      "prompt": "Which selector colours a label when the input in the same .field is invalid after typing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ".field label:invalid:focus"
+        },
+        {
+          "id": "B",
+          "text": ".field:has(input:user-invalid) label"
+        },
+        {
+          "id": "C",
+          "text": ".field > label + input:invalid"
+        },
+        {
+          "id": "D",
+          "text": ".field:is(:invalid, :focus) label"
+        }
+      ],
+      "answer": "B",
+      "category": "H17: Modern CSS",
+      "explanation": ":has() looks inside .field; :user-invalid waits until the person has interacted."
+    },
+    {
+      "id": "h17-q2",
+      "type": "multiple-choice",
+      "prompt": "What is the specificity of :where(#main, .nav) a?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same as a alone"
+        },
+        {
+          "id": "B",
+          "text": "The same as #main a"
+        },
+        {
+          "id": "C",
+          "text": "The same as .nav a"
+        },
+        {
+          "id": "D",
+          "text": "It has the highest specificity"
+        }
+      ],
+      "answer": "A",
+      "category": "H17: Modern CSS",
+      "explanation": ":where() always counts as zero, so only the a is counted."
+    },
+    {
+      "id": "h17-q3",
+      "type": "multiple-choice",
+      "prompt": "In a right-to-left paragraph, where does border-inline-start appear?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always on the left"
+        },
+        {
+          "id": "B",
+          "text": "At the top"
+        },
+        {
+          "id": "C",
+          "text": "At the bottom"
+        },
+        {
+          "id": "D",
+          "text": "On the right"
+        }
+      ],
+      "answer": "D",
+      "category": "H17: Modern CSS",
+      "explanation": "Inline-start is where lines begin, which is the right in right-to-left text."
+    },
+    {
+      "id": "h17-q4",
+      "type": "multiple-choice",
+      "prompt": "A rule in an earlier @layer has an id selector; one in a later layer uses only a class. Which wins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The id rule, by specificity"
+        },
+        {
+          "id": "B",
+          "text": "Whichever comes last in the file"
+        },
+        {
+          "id": "C",
+          "text": "The class rule, from the later layer"
+        },
+        {
+          "id": "D",
+          "text": "Neither: both are ignored"
+        }
+      ],
+      "answer": "C",
+      "category": "H17: Modern CSS",
+      "explanation": "Layer order is compared before specificity."
     }
   ]
 }

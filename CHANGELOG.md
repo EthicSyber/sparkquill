@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.29] - 2026-12-22
+
+Polish and modern CSS: themes, motion, and the features that changed how CSS is written.
+
+### Added
+
+- **H15: Custom properties and theming**: declaring and using custom properties, fallbacks, inheritance, what happens when a value is the wrong type (both boxes in the example got no padding at all), design tokens named by role, dark mode with `color-scheme` and `light-dark()`, a `data-theme` attribute ready for a JavaScript switch, `prefers-contrast` and forced colours, and `@property` for custom properties that animate. The project puts the personal site on tokens with automatic dark mode and a high-contrast theme, with the lowest contrast ratio measured in each theme; checking it found light-mode links at 6.94 to 1, just under AAA, and fixed them.
+- **H16: Transitions, transforms and animation**: transforms (measured to show they don't move anything else), transitions and timing functions compared half-way through, keyframes and fill modes, why `transform` and `opacity` animate cheaply (a `width` change pushed its neighbour 32px; `scaleX` didn't), reduced motion, and view transitions briefly. The project is a grid of project cards with a lift on hover and focus, a CSS spinner and a staggered entrance, checked with and without reduced motion.
+- **H17: Modern CSS**: `:has()` (including a label that turns red only after someone has typed an invalid address), `:is()` and `:where()` specificity, nesting, logical properties in right-to-left text, cascade layers, scroll snap, and checking support with Baseline, caniuse.com and `@supports`. The project is a scroll-snap photo carousel with no JavaScript, written with layers, nesting and logical properties, with snap points and link jumps measured at 360 and 700px.
+- 12 quiz questions for H15 to H17 in the HTML & CSS lesson quiz.
+
 ## [1.19.28] - 2026-12-22
 
 Layout: flexbox, grid, and pages that work at every width.
@@ -889,7 +900,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.28...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.29...HEAD
+[1.19.29]: https://github.com/EthicSyber/sparkquill/compare/v1.19.28...v1.19.29
 [1.19.28]: https://github.com/EthicSyber/sparkquill/compare/v1.19.27...v1.19.28
 [1.19.27]: https://github.com/EthicSyber/sparkquill/compare/v1.19.26...v1.19.27
 [1.19.26]: https://github.com/EthicSyber/sparkquill/compare/v1.19.25...v1.19.26
