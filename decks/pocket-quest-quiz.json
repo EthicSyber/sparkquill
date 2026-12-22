@@ -634,6 +634,162 @@
       "answer": "A",
       "category": "L6 Part 2: virtual and override",
       "explanation": "It runs the parent's version too, so `Enemy` reuses the HP text instead of writing it again."
+    },
+    {
+      "id": "l06-3-q1",
+      "type": "multiple-choice",
+      "prompt": "What does sealed override string ToString() in Character do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stops anyone from calling ToString on a Character"
+        },
+        {
+          "id": "B",
+          "text": "Stops subclasses from overriding ToString again"
+        },
+        {
+          "id": "C",
+          "text": "Makes ToString run faster but only for heroes"
+        },
+        {
+          "id": "D",
+          "text": "Hides ToString from code outside the class"
+        }
+      ],
+      "answer": "B",
+      "category": "L6 Part 3: sealed, and when not to inherit",
+      "explanation": "A sealed override is final: subclasses customise Describe instead, so $\"{character}\" and Describe() always agree."
+    },
+    {
+      "id": "l06-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is PoisonedHero : Hero a poor way to add poison?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Poison comes and goes, but an object can never change its class"
+        },
+        {
+          "id": "B",
+          "text": "C# doesn't allow more than two levels of classes"
+        },
+        {
+          "id": "C",
+          "text": "Subclasses can't call TakeDamage on themselves"
+        },
+        {
+          "id": "D",
+          "text": "Hero is abstract, so it can't have subclasses"
+        }
+      ],
+      "answer": "A",
+      "category": "L6 Part 3: sealed, and when not to inherit",
+      "explanation": "Poison is a state a character has for a while. Effects combine and change at run time, so they belong in a component."
+    },
+    {
+      "id": "l06-3-q3",
+      "type": "multiple-choice",
+      "prompt": "A class overrides Equals but not GetHashCode. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, as long as Equals is correct"
+        },
+        {
+          "id": "B",
+          "text": "The class can no longer be compared with =="
+        },
+        {
+          "id": "C",
+          "text": "Equal objects can both end up in a HashSet"
+        },
+        {
+          "id": "D",
+          "text": "It throws when it's printed with ToString"
+        }
+      ],
+      "answer": "C",
+      "category": "L6 Part 3: sealed, and when not to inherit",
+      "explanation": "HashSet and Dictionary pick a bucket by hash code first, so equal objects with different hash codes are never compared."
+    },
+    {
+      "id": "l07-q1",
+      "type": "multiple-choice",
+      "prompt": "How many interfaces can a C# class implement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only one, like base classes"
+        },
+        {
+          "id": "B",
+          "text": "Any number"
+        },
+        {
+          "id": "C",
+          "text": "Two at most"
+        },
+        {
+          "id": "D",
+          "text": "None if it already has a base class"
+        }
+      ],
+      "answer": "B",
+      "category": "L7: Interfaces",
+      "explanation": "A class has one base class but can implement any number of interfaces."
+    },
+    {
+      "id": "l07-q2",
+      "type": "multiple-choice",
+      "prompt": "Crate writes bool IAttackable.IsAlive => !IsBroken; Why does crate.IsAlive fail to compile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "IsAlive is private inside Crate"
+        },
+        {
+          "id": "B",
+          "text": "An explicit implementation is only reachable through the interface"
+        },
+        {
+          "id": "C",
+          "text": "Interfaces can't have properties, only methods"
+        },
+        {
+          "id": "D",
+          "text": "Crate must be sealed for IsAlive to work"
+        }
+      ],
+      "answer": "B",
+      "category": "L7: Interfaces",
+      "explanation": "Use ((IAttackable)crate).IsAlive or an IAttackable variable; the crate's own word is IsBroken."
+    },
+    {
+      "id": "l07-q3",
+      "type": "multiple-choice",
+      "prompt": "Antidote doesn't write MenuLabel. What does IUsable item = new Antidote(); item.MenuLabel give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A compile error: every member must be written"
+        },
+        {
+          "id": "B",
+          "text": "null, because nothing was set"
+        },
+        {
+          "id": "C",
+          "text": "The default body from the interface: its Name"
+        },
+        {
+          "id": "D",
+          "text": "An empty string, like other missing text"
+        }
+      ],
+      "answer": "C",
+      "category": "L7: Interfaces",
+      "explanation": "MenuLabel has a default body (=> Name), so implementers that don't write their own get it."
     }
   ]
 }

@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.11] - 2026-12-22
+
+Pocket Quest finishes inheritance and moves on to interfaces.
+
+### Added
+
+- **L6 Part 3: sealed, and when not to inherit**: `sealed` classes and `sealed override` (with the real CS0509 and CS0239 errors), the virtual methods every class gets from `object`, why `Equals` and `GetHashCode` go together (a `HashSet` lab, warning CS0659), the is-a test and its limits, and the fragile base class problem. Slimes now poison the hero through a `StatusEffects` component on every character, instead of a `PoisonedHero` subclass. The challenge adds bleeding skeletons and stacking effects.
+- **L7: Interfaces**: `IAttackable` for anything that takes a hit (characters and new smashable crates share one `Hero.Strike`), `IUsable` for potions and antidotes in a new bag menu, explicit implementation, default interface methods, and how to choose between an interface and an abstract class. The challenge adds a bandage and a heavy door.
+- 6 quiz questions for L6 Part 3 and L7 in the Pocket Quest lesson quiz.
+
+Every snippet was built and run on .NET 10, and the compiler messages and game output are copied from those runs.
+
 ## [1.19.10] - 2026-12-22
 
 The JavaScript track finishes Part 1, Language foundations.
@@ -689,7 +701,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.10...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.11...HEAD
+[1.19.11]: https://github.com/EthicSyber/sparkquill/compare/v1.19.10...v1.19.11
 [1.19.10]: https://github.com/EthicSyber/sparkquill/compare/v1.19.9...v1.19.10
 [1.19.9]: https://github.com/EthicSyber/sparkquill/compare/v1.19.8...v1.19.9
 [1.19.8]: https://github.com/EthicSyber/sparkquill/compare/v1.19.7...v1.19.8
