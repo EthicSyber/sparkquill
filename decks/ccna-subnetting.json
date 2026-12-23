@@ -29,7 +29,7 @@
         }
       ],
       "answer": "C",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "entry",
       "explanation": "Binary logic operates entirely on Base-2 math, leveraging bits containing two discrete states (0 or 1) to convey electrical or optical signaling."
     },
@@ -52,7 +52,7 @@
         }
       ],
       "answer": "A",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "entry",
       "explanation": "Human-readable IPv4 configurations use Dotted-Decimal notation, which maps 32 binary bits into four human-friendly Base-10 octets."
     },
@@ -75,7 +75,7 @@
         }
       ],
       "answer": "C",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "entry",
       "explanation": "MAC addresses and IPv6 configurations use Hexadecimal (Base-16) notation to compress long strings of 0s and 1s into concise characters (0-9, A-F)."
     },
@@ -106,7 +106,7 @@
         }
       ],
       "answer": "B",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Binary column values run from right to left (1, 2, 4, 8...). Placing a 1 in the third column from the right evaluates cleanly to 4."
     },
@@ -133,7 +133,7 @@
         }
       ],
       "answer": "B",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Decimal 9 is calculated by adding the 8-bit column value and the 1-bit column value together (8 + 1 = 9), matching binary position 00001001."
     },
@@ -160,7 +160,7 @@
         }
       ],
       "answer": "A",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Unpacking binary 1001 yields a 1 in the '8' column and a 1 in the '1' column. Adding them together gives you a decimal value of 9."
     },
@@ -187,7 +187,7 @@
         }
       ],
       "answer": "D",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "2 raised to the 6th power calculates to 64 (2 * 2 * 2 * 2 * 2 * 2), defining total raw host combinations."
     },
@@ -210,7 +210,7 @@
         }
       ],
       "answer": "B",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Calculating the exponents sequentially: 2^6 equals 64, 2^3 equals 8, and 2^4 equals 16."
     },
@@ -237,7 +237,7 @@
         }
       ],
       "answer": "A",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "The value 192 turns on the first two high-order binary bits (128 + 64 = 192), making the remainder of the octet all zeroes."
     },
@@ -264,7 +264,7 @@
         }
       ],
       "answer": "C",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "The highest-order bit in a standard network octet carries a positional weight of 128. Turning this single bit on produces 10000000."
     },
@@ -291,7 +291,7 @@
         }
       ],
       "answer": "D",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Summing the first four bits from the left (128 + 64 + 32 + 16) equals exactly 240, yielding four consecutive high bits."
     },
@@ -318,14 +318,14 @@
         }
       ],
       "answer": "D",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "The active bit columns in 00101100 are the 32, 8, and 4 columns. Adding these active weights (32 + 8 + 4) equals 44."
     },
     {
       "id": "q13",
       "type": "multiple-choice",
-      "prompt": "A network automation script extracts a interface mask value yielding a binary pattern of 11111100. What is the matching dotted-decimal value for this mask byte?",
+      "prompt": "A network automation script extracts an interface mask value yielding a binary pattern of 11111100. What is the matching dotted-decimal value for this mask byte?",
       "choices": [
         {
           "id": "A",
@@ -345,7 +345,7 @@
         }
       ],
       "answer": "C",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "A mask byte with six continuous bits turned on totals 252 (128 + 64 + 32 + 16 + 8 + 4), common in point-to-point /30 link allocations."
     },
@@ -372,7 +372,7 @@
         }
       ],
       "answer": "D",
-      "category": "Base-# Scheme",
+      "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Activating the 128, 32, and 8 positional bit columns (128 + 32 + 8) computes to 168, commonly seen in 192.168.0.0 private blocks."
     },
@@ -391,7 +391,7 @@
         }
       ],
       "answer": "B",
-      "category": "IP Address",
+      "category": "Subnetting",
       "difficulty": "entry",
       "explanation": "An IPv4 address is structurally composed of 32 total bits divided evenly into four 8-bit octets separated by dots."
     },
@@ -687,7 +687,7 @@
     {
       "id": "q27",
       "type": "multiple-choice",
-      "prompt": "A large dataclass design splits a /16 corporate supernet footprint into tighter, adjacent /23 virtualization zones. How many discrete operational subnets does this VLSM conversion generate?",
+      "prompt": "A large data center design splits a /16 corporate supernet footprint into tighter, adjacent /23 virtualization zones. How many discrete operational subnets does this VLSM conversion generate?",
       "choices": [
         {
           "id": "A",
@@ -849,7 +849,7 @@
     {
       "id": "q33",
       "type": "multiple-choice",
-      "prompt": "A network engineer plans to provision a virtualization host inside a /20 network boundaries block. What is the maximum number of usable host IP addresses available to allocate to virtual machine NICs in this segment?",
+      "prompt": "A network engineer plans to provision a virtualization host inside a /20 network. What is the maximum number of usable host IP addresses available to allocate to virtual machine NICs in this segment?",
       "choices": [
         {
           "id": "A",
@@ -984,7 +984,7 @@
         }
       ],
       "answer": "A",
-      "category": "NFLB Ranges",
+      "category": "Subnetting / Ranges",
       "difficulty": "advanced",
       "explanation": "A /26 mask increments block intervals by 64. The address .57 falls between 0 and 63, making 10.0.9.0 the Network ID and 10.0.9.63 the Broadcast boundary."
     },
@@ -1007,7 +1007,7 @@
         }
       ],
       "answer": "B",
-      "category": "NFLB Ranges",
+      "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /23 mask increments the third octet by blocks of 2. For an address containing .52 in its third octet, the network ranges from 172.19.52.0 through 172.19.53.255."
     },
@@ -1026,7 +1026,7 @@
         }
       ],
       "answer": "B",
-      "category": "NFLB Ranges",
+      "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /27 prefix segments domains into intervals of 32. Host .62 lives in the 10.0.59.32/27 subnet (valid range .33 to .62). Host .65 lives in the next subnet, 10.0.59.64/27 (valid range .65 to .94)."
     },
@@ -1101,9 +1101,9 @@
         }
       ],
       "answer": "A",
-      "category": "Configure Network",
+      "category": "Subnetting / Ranges",
       "difficulty": "expert",
-      "explanation": "Evaluating Choice A: The first usable of 10.0.100.0/27 is .1; the 5th usable is .5. The last usable of the 10.0.10.0/30 link is .2 (since .3 is broadcast). The last usable of the 10.0.200.16/28 block (range .16-.31) is .30."
+      "explanation": "The first usable of 10.0.100.0/27 is .1; the 5th usable is .5. The last usable of the 10.0.10.0/30 link is .2 (since .3 is broadcast). The last usable of the 10.0.200.16/28 block (range .16-.31) is .30."
     },
     {
       "id": "q44",
@@ -1162,7 +1162,7 @@
     {
       "id": "q46",
       "type": "multiple-choice",
-      "prompt": "A packet is arriving at a distribution node targeted toward destination host 192.168.5.114. The routing table contains three matching OSPF entries. Under the rules of prefix specificity, which network entry is selected by the switching fabric?",
+      "prompt": "A packet is arriving at a distribution node targeted toward destination host 192.168.5.114. The routing table contains four matching OSPF entries. Under the rules of prefix specificity, which network entry is selected by the switching fabric?",
       "choices": [
         {
           "id": "A",
@@ -1181,10 +1181,10 @@
           "text": "O 192.168.5.112/30 [110/20] via 10.1.1.4"
         }
       ],
-      "answer": "C",
+      "answer": "D",
       "category": "Subnetting / Routing",
       "difficulty": "expert",
-      "explanation": "First, evaluate network ranges for 192.168.5.114: A /30 at .112 has a range of .112 to .115, so .114 matches. A /29 at .112 spans .112 to .119, matching .114. A /27 at .96 spans .96 to .127, matching .114. The /24 also matches. Under the Longest Match Rule, the longest prefix length wins. However, let's verify if .114 is valid for a /30 boundary: the host bits are 2, giving .112 (Network), .113 (Usable), .114 (Usable), and .115 (Broadcast). Wait, let's look at option C vs D. A /30 prefix length is longer than /29, but let's re-verify option C. Since /30 is longer than /29, it would win if both are matching. Let's look closely at option C: /29 mask allows 8 addresses. .112 to .119. .114 is a valid host. Option D: /30 mask allows 4 addresses. .112 to .115. .114 is a valid usable host. Since /30 is a longer mask than /29, it represents a more specific match, so option D is preferred over C under the longest prefix match engine."
+      "explanation": "All four entries contain 192.168.5.114: the /24, the /27 (.96 to .127), the /29 (.112 to .119) and the /30 (.112 to .115). Under the Longest Match Rule the most specific prefix wins, so the /30 route is used even though its cost of 20 is the highest. A metric only decides between routes to the same prefix."
     },
     {
       "id": "q47",
@@ -1724,7 +1724,7 @@
       "answer": "B",
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
-      "explanation": "A /20 prefix length increments by 16 in the third octet (32 - 20 = 12 network bits; 4 host bits in the third octet. 2^4 = 16). Multiples of 16 lead to a boundary at .144 (16 x 9 = 144). The next subnet starts at .160 (.144 + 16 = 160). The broadcast address is the final value before the next block: 10.1.159.255."
+      "explanation": "A /20 prefix length increments by 16 in the third octet (32 - 20 = 12 host bits; 4 of them in the third octet. 2^4 = 16). Multiples of 16 lead to a boundary at .144 (16 x 9 = 144). The next subnet starts at .160 (.144 + 16 = 160). The broadcast address is the final value before the next block: 10.1.159.255."
     },
     {
       "id": "q67",

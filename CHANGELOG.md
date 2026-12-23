@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.22.4] - 2026-12-23
+
+### Added
+
+- A test that reads every question in every deck. It stops repeated questions, known typos, and answers such as "Both B and C" that point at the wrong line once the answers are shuffled.
+
+### Changed
+
+- **Duplicate questions replaced.** The OSI deck asked what RAM stands for, as Computing Trivia does; it now asks about the Transport layer. The Python deck asked for the same venv command twice; the typed one is now about `requirements.txt`. Its `__main__` question, which was also in a lesson quiz, now shows code to read.
+- **Category names tidied**: "Base-# Scheme" is now "Number Bases", "NFLB Ranges" is part of "Subnetting / Ranges", and five categories that held a single question were merged into their neighbours.
+- `scripts/import_legacy.py` needs an `--out` folder and no longer writes to `decks/`, because the decks now have corrections that the original projects lack. Its `--check` option is gone.
+
+### Fixed
+
+- **Two CCNA questions marked the wrong answer as right.** CCNA Routing q42 and CCNA Subnetting q46 both ask for the longest matching prefix, and the answer key had the second longest. Their explanations are rewritten too.
+- The HTTP deck called status code 302 "Not Found". It is "302 Found".
+- Answers that pointed at other answers by letter or position (CCNA Lab Commands q17, CCNA Routing q17, q23 and q35) are rewritten, so shuffling can't break them.
+- CCNA Routing q56 showed a routing table that a router would never print, q58 had two right answers, and q65 had two valid ones. Each now has exactly one.
+- Spelling and grammar mistakes in the HTTP, OSI and CCNA decks.
+
 ## [1.22.3] - 2026-12-23
 
 ### Added
@@ -1396,7 +1416,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.4...HEAD
+[1.22.4]: https://github.com/EthicSyber/sparkquill/compare/v1.22.3...v1.22.4
 [1.22.3]: https://github.com/EthicSyber/sparkquill/compare/v1.22.2...v1.22.3
 [1.22.2]: https://github.com/EthicSyber/sparkquill/compare/v1.22.1...v1.22.2
 [1.22.1]: https://github.com/EthicSyber/sparkquill/compare/v1.22.0...v1.22.1

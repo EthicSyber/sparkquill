@@ -67,7 +67,7 @@
     {
       "id": "q3",
       "type": "multiple-choice",
-      "prompt": "A network security policy requires stopping unauthorized frames from traversing specific local ports based on explicit port security metrics or destination boundaries. Which fundamental switch behavior describes making a conscious decision *not* to forward a frame out an interface?",
+      "prompt": "A network security policy requires stopping unauthorized frames from traversing specific local ports based on explicit port security metrics or destination boundaries. Which fundamental switch behavior describes making a conscious decision not to forward a frame out an interface?",
       "choices": [
         {
           "id": "A",
@@ -94,7 +94,7 @@
     {
       "id": "q4",
       "type": "multiple-choice",
-      "prompt": "An engineer audits a legacy topology segment where all connected nodes compete for the same physical layer space, share a single shared collision domain, and communicate strictly using half-duplex rules. Which physical network device acts as a multiport repeater and exhibits this restrictive communication behavior?",
+      "prompt": "An engineer audits a legacy topology segment where all connected nodes compete for the same physical layer space, share a single collision domain, and communicate strictly using half-duplex rules. Which physical network device acts as a multiport repeater and exhibits this restrictive communication behavior?",
       "choices": [
         {
           "id": "A",
@@ -193,12 +193,12 @@
       "answer": "A",
       "category": "Network Communication",
       "difficulty": "intermediate",
-      "explanation": "A switch looks up the incoming frame's Destination MAC address in its CAM table to decide where the traffic is going. It *only* looks at the Source MAC address to build or update its address table."
+      "explanation": "A switch looks up the incoming frame's Destination MAC address in its CAM table to decide where the traffic is going. It only looks at the Source MAC address to build or update its address table."
     },
     {
       "id": "q8",
       "type": "multiple-choice",
-      "prompt": "An engineer captures a packet trace targeting an individual interface workstation and notes an destination ethernet string formatted precisely as 22-22-22-22-00-22. What categorical type of layer 2 transmission profile does this destination address isolate?",
+      "prompt": "An engineer captures a packet trace targeting an individual interface workstation and notes a destination Ethernet address formatted precisely as 22-22-22-22-00-22. What categorical type of layer 2 transmission profile does this destination address isolate?",
       "choices": [
         {
           "id": "A",
@@ -305,7 +305,7 @@
     {
       "id": "q13",
       "type": "true-false",
-      "prompt": "Is the following statement true or false? Depending on the exact operational status of the internal CAM table, a classic Unicast data frame can either be forward directly or flooded across the environment.",
+      "prompt": "Is the following statement true or false? Depending on the exact operational status of the internal CAM table, a classic Unicast data frame can either be forwarded directly or flooded across the environment.",
       "choices": [
         {
           "id": "A",
@@ -576,7 +576,7 @@
       "answer": "B",
       "category": "Switch Operations",
       "difficulty": "advanced",
-      "explanation": "For known unicast traffic, the switch looks up the destination MAC address in its table and performs a precise forward action, sending the frame out single target destination port."
+      "explanation": "For known unicast traffic, the switch looks up the destination MAC address in its table and performs a precise forward action, sending the frame out that single port."
     },
     {
       "id": "q25",
@@ -920,7 +920,7 @@
       "code": "Switch# show etherchannel summary\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n2      Po2(RD)       LACP        Gi1/0/21(D)  Gi1/0/22(D)",
       "category": "EtherChannel",
       "difficulty": "expert",
-      "explanation": "The flags table for the Port-channel interface are interpreted as follows: 'R' indicates a Layer 3 routed interface parameter (not a Layer 2 switchport). The 'D' flag indicates the entire bundle is currently Down/Failed. Furthermore, the member interfaces display a 'D' code, showing they have failed negotiation or are physically down."
+      "explanation": "The flags for the Port-channel interface are interpreted as follows: 'R' indicates a Layer 3 routed interface parameter (not a Layer 2 switchport). The 'D' flag indicates the entire bundle is currently Down/Failed. Furthermore, the member interfaces display a 'D' code, showing they have failed negotiation or are physically down."
     },
     {
       "id": "q38",
@@ -974,12 +974,12 @@
       "answer": "C",
       "category": "Switch Security",
       "difficulty": "expert",
-      "explanation": "Dynamic ARP Inspection (DAI) intercept and validates all incoming ARP frames on untrusted switchports. It evaluates the source MAC and source IP inside the ARP packet against the trusted database generated by DHCP Snooping. If the mappings do not match, the fake ARP reply is discarded."
+      "explanation": "Dynamic ARP Inspection (DAI) intercepts and validates all incoming ARP frames on untrusted switchports. It evaluates the source MAC and source IP inside the ARP packet against the trusted database generated by DHCP Snooping. If the mappings do not match, the fake ARP reply is discarded."
     },
     {
       "id": "q40",
       "type": "multiple-choice",
-      "prompt": "You are configuring DHCP Snooping across an access switch segment to prevent rogue DHCP server injection attacks. After enabling the feature globally, what configuration mandatory execution task must be completed on the uplink interface connecting toward the legitimate enterprise DHCP server?",
+      "prompt": "You are configuring DHCP Snooping across an access switch segment to prevent rogue DHCP server injection attacks. After enabling the feature globally, what must be configured on the uplink interface connecting toward the legitimate enterprise DHCP server?",
       "choices": [
         {
           "id": "A",

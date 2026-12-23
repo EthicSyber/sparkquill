@@ -333,7 +333,7 @@
         }
       ],
       "answer": "D",
-      "code": "Switch# show ip route\n...output omitted...\nGateway of last resort is not set\n\nD    10.200.0.0/14 [90/3072]00] via 192.168.1.1, GigabitEthernet0/1\nO    10.200.4.0/22 [110/30] via 192.168.2.1, GigabitEthernet0/2\nD    10.200.5.0/24 [90/156200] via 192.168.1.1, GigabitEthernet0/1\nO    10.200.5.64/26 [110/12] via 192.168.2.1, GigabitEthernet0/2",
+      "code": "Switch# show ip route\n...output omitted...\nGateway of last resort is not set\n\nD    10.200.0.0/14 [90/307200] via 192.168.1.1, GigabitEthernet0/1\nO    10.200.4.0/22 [110/30] via 192.168.2.1, GigabitEthernet0/2\nD    10.200.5.0/24 [90/156200] via 192.168.1.1, GigabitEthernet0/1\nO    10.200.5.64/26 [110/12] via 192.168.2.1, GigabitEthernet0/2",
       "category": "Subnetting / Routing",
       "difficulty": "expert",
       "explanation": "The destination address 10.200.5.99 falls cleanly into multiple matching network ranges: the /14 block, the /22 block, the /24 block, and the /26 block (range .64 to .127). Under the Longest Match Rule, the router evaluates prefix length specificity first and completely ignores AD or metric tie-breakers. Since /26 is the longest prefix mask, the switch selects it."

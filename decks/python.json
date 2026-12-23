@@ -659,29 +659,30 @@
     {
       "id": "q25",
       "type": "multiple-choice",
-      "prompt": "What does 'if __name__ == \"__main__\":' do?",
+      "prompt": "Another file runs 'import report'. What does this report.py print?",
       "choices": [
         {
           "id": "A",
-          "text": "Marks the main class"
+          "text": "6"
         },
         {
           "id": "B",
-          "text": "Makes the module private"
+          "text": "None"
         },
         {
           "id": "C",
-          "text": "Runs the block first, before imports"
+          "text": "A NameError"
         },
         {
           "id": "D",
-          "text": "Runs the block only when the file is executed directly, not when it is imported"
+          "text": "Nothing"
         }
       ],
       "answer": "D",
+      "code": "def total(values):\n    return sum(values)\n\nif __name__ == \"__main__\":\n    print(total([1, 2, 3]))",
       "category": "Standard Library & Tooling",
       "difficulty": "intermediate",
-      "explanation": "When imported, __name__ is the module name. This guard keeps scripts importable without side effects."
+      "explanation": "When a file is imported, __name__ is the module name ('report'), so the guarded block is skipped. It runs only when the file is started directly, as in 'python report.py'."
     },
     {
       "id": "q26",
@@ -805,21 +806,6 @@
       "explanation": "range(1, 6) stops before 6. Any variable name works; these are the common ones."
     },
     {
-      "id": "q31",
-      "type": "command",
-      "prompt": "Type the shell command that creates a virtual environment in a folder named .venv.",
-      "shell": "$",
-      "accept": [
-        "python3 -m venv .venv",
-        "python -m venv .venv",
-        "py -m venv .venv"
-      ],
-      "language": "bash",
-      "category": "Standard Library & Tooling",
-      "difficulty": "entry",
-      "explanation": "venv ships with Python."
-    },
-    {
       "id": "q32",
       "type": "command",
       "prompt": "Type one line that sets token to a URL-safe random token from the secrets module (32 bytes).",
@@ -832,6 +818,26 @@
       "category": "Secure Coding",
       "difficulty": "intermediate",
       "explanation": "secrets uses a cryptographically secure random source."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "Type the shell command that installs every package listed in requirements.txt.",
+      "shell": "$",
+      "accept": [
+        "python3 -m pip install -r requirements.txt",
+        "python -m pip install -r requirements.txt",
+        "py -m pip install -r requirements.txt",
+        "pip install -r requirements.txt",
+        "pip3 install -r requirements.txt",
+        "python3 -m pip install --requirement requirements.txt",
+        "python -m pip install --requirement requirements.txt",
+        "pip install --requirement requirements.txt"
+      ],
+      "language": "bash",
+      "category": "Standard Library & Tooling",
+      "difficulty": "entry",
+      "explanation": "-r (--requirement) reads package names from a file. 'python3 -m pip' makes sure the packages go to the Python you are running."
     }
   ]
 }

@@ -365,23 +365,23 @@
     {
       "id": "q17",
       "type": "multiple-choice",
-      "prompt": "Through which combinational data methods does a functional Cisco router populate its primary routing table database matrix?",
+      "prompt": "Which sources can a Cisco router use to fill its routing table?",
       "choices": [
         {
           "id": "A",
-          "text": "Assigning IP to a specific Interface (Connected)"
+          "text": "Connected routes only"
         },
         {
           "id": "B",
-          "text": "Using Protocols to learn other routes from routers (Dynamic)"
+          "text": "Dynamic routing protocols only"
         },
         {
           "id": "C",
-          "text": "Manually Assigning Routes (Static)"
+          "text": "Static routes only"
         },
         {
           "id": "D",
-          "text": "All the Above"
+          "text": "Connected, static and dynamic routes together"
         }
       ],
       "answer": "D",
@@ -527,13 +527,13 @@
         },
         {
           "id": "D",
-          "text": "All are Incorrect."
+          "text": "1 (Best), 100 (Worst)"
         }
       ],
       "answer": "B",
       "category": "Routing Table",
       "difficulty": "entry",
-      "explanation": "An AD value of 0 indicates a directly connected interface and is the most trusted value. A value of 255 represents an untrusted, un-installable route route entry."
+      "explanation": "An AD value of 0 indicates a directly connected interface and is the most trusted value. A value of 255 represents an untrusted, route that is never installed."
     },
     {
       "id": "q24",
@@ -770,7 +770,7 @@
     {
       "id": "q34",
       "type": "multiple-choice",
-      "prompt": "A Cisco router evaluates four potential paths to reach the remote network boundary 10.0.0.0/24. Based on the advertised metrics below, which action will the routing table engine take?",
+      "prompt": "A Cisco router evaluates three potential paths to reach the remote network boundary 10.0.0.0/24. Based on the advertised metrics below, which action will the routing table engine take?",
       "choices": [
         {
           "id": "A",
@@ -798,25 +798,25 @@
     {
       "id": "q35",
       "type": "multiple-choice",
-      "prompt": "When a router receives an active IP packet, on what core foundational criteria does it base its final layer 3 forwarding and exit interface lookup decision?",
+      "prompt": "When a router forwards an IP packet, what decides which entry in its routing table is used?",
       "choices": [
         {
           "id": "A",
-          "text": "Finding any valid network entry where the target destination IP address resides"
+          "text": "The lowest Administrative Distance among all the routes in the table"
         },
         {
           "id": "B",
-          "text": "Evaluating multiple overlapping matches to select the subnet mask closest to a specific /32 prefix length"
+          "text": "The longest prefix among the routes that contain the destination address"
         },
         {
           "id": "C",
-          "text": "All of the above parameters combined"
+          "text": "The lowest metric among all the routes in the table"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "category": "Routing Decision",
       "difficulty": "entry",
-      "explanation": "A router matches the destination IP to an overlapping network block in its table, prioritizing the most specific route entry matching that range (the Longest Match Rule)."
+      "explanation": "The router looks at the entries whose network contains the destination address and uses the one with the longest prefix (the Longest Match Rule). Administrative Distance and metric were used earlier, to decide which routes got into the table."
     },
     {
       "id": "q36",
@@ -943,7 +943,7 @@
         }
       ],
       "answer": "B",
-      "code": "Router# show ip route\n...output ommitted...\ni L1 10.0.0.0/13 [115/30] via 10.0.1.1\nR    10.0.0.0/27 [120/3] via 10.0.2.1\nD    10.0.0.0/24 [90/3587] via 10.0.3.1\nO    10.0.0.0/23 [110/2] via 10.0.4.1",
+      "code": "Router# show ip route\n...output omitted...\ni L1 10.0.0.0/13 [115/30] via 10.0.1.1\nR    10.0.0.0/27 [120/3] via 10.0.2.1\nD    10.0.0.0/24 [90/3587] via 10.0.3.1\nO    10.0.0.0/23 [110/2] via 10.0.4.1",
       "category": "Routing Decision",
       "difficulty": "entry",
       "explanation": "The routing table is already built and active. During an operational lookup event, the router ignores the protocol AD and metric values, and strictly follows the Longest Match Rule. Since /27 is the longest, most specific subnet mask matching the target 10.0.0.3, the RIP route wins."
@@ -997,10 +997,10 @@
           "text": "R 172.16.45.0/26 [120/4] via 10.1.4.1"
         }
       ],
-      "answer": "C",
+      "answer": "D",
       "category": "Routing Decision",
       "difficulty": "intermediate",
-      "explanation": "To solve this, first check which subnets actually contain the host 172.16.45.14. The /26 mask has a range of .0 to .63, but the network ID is 172.16.45.0, so it matches. The /24 network spans .0 to .255, so it matches. The /21 spans .40.0 to .47.255, so it matches. Finally, the /16 matches. Now, apply the Longest Match Rule among the valid matches (/16, /21, /24, /26). The /26 route seems longest, but let's re-verify the matches: /26 matches (range .0-.63), /24 matches (range .0-.255). Since /26 is the longest prefix mask, the router selects it over the others regardless of AD or metric. Wait, let's double check option D vs C. Option D has a /26 prefix length which is longer than /24. Therefore, option D wins based strictly on prefix length specificity."
+      "explanation": "All four entries contain 172.16.45.14: the /16, the /21 (172.16.40.0 to 172.16.47.255), the /24 and the /26 (172.16.45.0 to 172.16.45.63). Under the Longest Match Rule the most specific prefix wins, so the router uses the RIP /26 route. Administrative Distance and metric only decide between routes to the same prefix, so EIGRP's better AD doesn't help the /24 here."
     },
     {
       "id": "q43",
@@ -1167,7 +1167,7 @@
         "B",
         "C"
       ],
-      "category": "OSPF Commands",
+      "category": "OSPF Architecture",
       "difficulty": "intermediate",
       "explanation": "Enabling OSPF directly on an interface triggers immediate protocol discovery. The port binds to the 224.0.0.5 multicast group, injects its network prefix into the LSDB, and begins sending out Hello packets to establish neighborhood adjacencies."
     },
@@ -1182,7 +1182,7 @@
         },
         {
           "id": "B",
-          "text": "It prevents subnets from being rolled up into generic classful boundaries, avoiding unreachable suboptimal routing in discontiguous networks."
+          "text": "It prevents subnets from being rolled up into generic classful boundaries, which breaks routing to discontiguous networks."
         },
         {
           "id": "C",
@@ -1194,14 +1194,14 @@
         }
       ],
       "answer": "B",
-      "category": "Routing Engineering",
+      "category": "Routing Protocols",
       "difficulty": "intermediate",
       "explanation": "Auto-summarization automatically condenses subnets down to their default classful boundaries (/8, /16, or /24) when crossing network lines. In modern networks with discontiguous designs, this creates duplicate routing announcements that misroute or drop legitimate data traffic."
     },
     {
       "id": "q50",
       "type": "true-false",
-      "prompt": "When a router processes a packet forwarding lookup, it strictly evaluates the Administrative Distance (AD) and internal metric weights of candidate routes *before* evaluating the prefix length specificity under the Longest Match Rule.",
+      "prompt": "When a router processes a packet forwarding lookup, it strictly evaluates the Administrative Distance (AD) and internal metric weights of candidate routes before evaluating the prefix length specificity under the Longest Match Rule.",
       "choices": [
         {
           "id": "A",
@@ -1358,7 +1358,7 @@
     {
       "id": "q56",
       "type": "multiple-choice",
-      "prompt": "Review the active routing state snippet provided below. If an administrator manually shuts down interface GigabitEthernet0/1, what modification will occur within the active operational layout of the routing table?",
+      "prompt": "Review the two default routes configured below. Both interfaces are up. If an administrator shuts down interface GigabitEthernet0/1, what changes in the routing table?",
       "choices": [
         {
           "id": "A",
@@ -1370,7 +1370,7 @@
         },
         {
           "id": "C",
-          "text": "The router will fallback to using a legacy classful RIPv2 hop metric calculation string."
+          "text": "The router will fall back to using a legacy classful RIPv2 hop metric calculation string."
         },
         {
           "id": "D",
@@ -1378,10 +1378,10 @@
         }
       ],
       "answer": "B",
-      "code": "Router# show ip route\n...output omitted...\nS*   0.0.0.0/0 [1/0] via 203.0.113.1, GigabitEthernet0/1\nS    0.0.0.0/0 [10/0] via 198.51.100.1, GigabitEthernet0/2",
+      "code": "Router# show running-config | include ip route\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/1 203.0.113.1\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/2 198.51.100.1 10",
       "category": "Routing Protocol Interpretation",
       "difficulty": "expert",
-      "explanation": "The second static default route is a floating static route because its Administrative Distance has been manually inflated to 10. As long as the primary default route (AD 1) remains up/up on GigabitEthernet0/1, the backup path stays hidden. Shutting down the primary interface forces the router to purge the AD 1 entry, allowing the floating route (AD 10) to enter the routing table."
+      "explanation": "The second static default route is a floating static route because its Administrative Distance has been manually inflated to 10. As long as the primary default route (AD 1) is usable through GigabitEthernet0/1, the backup path stays out of the routing table. Shutting down the primary interface forces the router to purge the AD 1 entry, allowing the floating route (AD 10) to enter the routing table."
     },
     {
       "id": "q57",
@@ -1414,23 +1414,23 @@
     {
       "id": "q58",
       "type": "multiple-choice",
-      "prompt": "Review the OSPF interface diagnostic metric output below. If a corporate workstation attempts to route a packet through this specific router node, what calculated mathematical cost value will this outbound link add to the packet's cumulative OSPF path calculation?",
+      "prompt": "Review the OSPF interface diagnostic metric output below. If a packet leaves this router through GigabitEthernet0/1, what cost does that link add to the OSPF path?",
       "choices": [
         {
           "id": "A",
-          "text": "A cost value of 1 for interface GigabitEthernet0/0"
+          "text": "1"
         },
         {
           "id": "B",
-          "text": "A cost value of 4 for interface GigabitEthernet0/1"
+          "text": "4"
         },
         {
           "id": "C",
-          "text": "A baseline reference metric cost value of 110"
+          "text": "110"
         },
         {
           "id": "D",
-          "text": "A variable path cost determined by the local VTP domain name"
+          "text": "It depends on the VTP domain name"
         }
       ],
       "answer": "B",
@@ -1607,7 +1607,7 @@
     {
       "id": "q65",
       "type": "multiple-choice",
-      "prompt": "An engineer needs to compress the unshortened IPv6 address string '2001:0DB8:0000:0000:0008:0000:0000:1000' down to its shortest legally valid compressed representation. Which choice represents the correct compression implementation?",
+      "prompt": "An engineer needs to compress the unshortened IPv6 address string '2001:0DB8:0000:0000:0008:0000:0000:1000' to the form that RFC 5952 recommends. Which choice is correct?",
       "choices": [
         {
           "id": "A",
@@ -1629,7 +1629,7 @@
       "answer": "B",
       "category": "IPv6 Architecture",
       "difficulty": "expert",
-      "explanation": "IPv6 compression allows removing leading zeros within a hextet (e.g., 0DB8 becomes DB8). The double-colon (::) can replace contiguous blocks of all-zero hextets, but **it can only be used once per address string** to prevent ambiguity. In this address, compressing the second group of consecutive zeros yields '2001:DB8:0:0:8::1000' or compressing the first group yields '2001:DB8::8:0:0:1000'. Evaluating the choices, option B is fully legal and optimally compressed."
+      "explanation": "Leading zeros in each group can go (0DB8 becomes DB8), and a double colon (::) can replace one run of all-zero groups, once per address. Here there are two runs of the same length. Both '2001:DB8::8:0:0:1000' and '2001:DB8:0:0:8::1000' are valid addresses, but RFC 5952 says to shorten the first run when they tie. (It also recommends lowercase letters.)"
     },
     {
       "id": "q66",
@@ -1715,7 +1715,7 @@
     {
       "id": "q69",
       "type": "multiple-choice",
-      "prompt": "A corporate multi-layer switch interface is configured to run OSPFv3. The router needs to transmit a dynamic link-state update targeted strictly toward **All OSPF Routers** on the local segment. Which destination address parameter will be stamped inside the IPv6 header?",
+      "prompt": "A corporate multi-layer switch interface is configured to run OSPFv3. The router needs to transmit a dynamic link-state update targeted strictly toward all OSPF routers on the local segment. Which destination address parameter will be stamped inside the IPv6 header?",
       "choices": [
         {
           "id": "A",
@@ -1810,7 +1810,7 @@
       "answer": "B",
       "category": "OSPF Architecture",
       "difficulty": "expert",
-      "explanation": "This statement is false. The OSPF Router ID is a 32-bit unique naming string formatted to *look* like an IP address, but it is unroutable. It is purely used to identify which router generated a specific LSA inside the LSDB topology map."
+      "explanation": "This statement is false. The OSPF Router ID is a 32-bit unique naming string formatted to look like an IP address, but it is unroutable. It is purely used to identify which router generated a specific LSA inside the LSDB topology map."
     },
     {
       "id": "q73",
@@ -2019,7 +2019,7 @@
       "answer": "B",
       "category": "OSPF Architecture",
       "difficulty": "expert",
-      "explanation": "The passive-interface command silences Hello transmissions on a port to prevent neighbor formation, but it does *not* stop the OSPF process from reading the interface subnet. The local network prefix continues to be injected into the LSDB and advertised normally to all adjacent neighbors."
+      "explanation": "The passive-interface command silences Hello transmissions on a port to prevent neighbor formation, but it does not stop the OSPF process from reading the interface subnet. The local network prefix continues to be injected into the LSDB and advertised normally to all adjacent neighbors."
     },
     {
       "id": "q81",
@@ -2181,7 +2181,7 @@
       "answer": "A",
       "category": "OSPF Architecture",
       "difficulty": "expert",
-      "explanation": "On multi-access broadcast segments, routers that are neither the Designated Router (DR) nor the Backup Designated Router (BDR) are flagged as DROTHERs. To optimize link overhead, DROTHERs form full adjacencies *only* with the DR and BDR. They intentionally remain in the 2-Way state with each other, making this a completely healthy and normal operational state."
+      "explanation": "On multi-access broadcast segments, routers that are neither the Designated Router (DR) nor the Backup Designated Router (BDR) are flagged as DROTHERs. To optimize link overhead, DROTHERs form full adjacencies only with the DR and BDR. They intentionally remain in the 2-Way state with each other, making this a completely healthy and normal operational state."
     },
     {
       "id": "q87",

@@ -12,7 +12,7 @@
     {
       "id": "q1",
       "type": "multiple-choice",
-      "prompt": "This class of status code indicates an interim response for communicating connection status or request prior to completing the requested action and sending the final response.",
+      "prompt": "This class of status code indicates an interim response for communicating connection status or request progress before completing the requested action and sending the final response.",
       "choices": [
         {
           "id": "A",
@@ -42,7 +42,7 @@
     {
       "id": "q2",
       "type": "multiple-choice",
-      "prompt": "This class of status code indicates that the client's request was successfully recieved, understood, and accepted.",
+      "prompt": "This class of status code indicates that the client's request was successfully received, understood, and accepted.",
       "choices": [
         {
           "id": "A",
@@ -72,7 +72,7 @@
     {
       "id": "q3",
       "type": "multiple-choice",
-      "prompt": "This class of status code indicates that further action needs to be taken by the user agent in order to fullfill the request.",
+      "prompt": "This class of status code indicates that further action needs to be taken by the user agent in order to fulfill the request.",
       "choices": [
         {
           "id": "A",
@@ -132,7 +132,7 @@
     {
       "id": "q5",
       "type": "multiple-choice",
-      "prompt": "This class of status code indicates that the server is aware it has erred or is incapable of performing the requested method",
+      "prompt": "This class of status code indicates that the server is aware it has erred or is incapable of performing the requested method.",
       "choices": [
         {
           "id": "A",
@@ -162,7 +162,7 @@
     {
       "id": "q6",
       "type": "multiple-choice",
-      "prompt": "This type of status code indicates that the initial part of a request has been recieved and has not yet been rejected by the server. The server sends the final response after the request has been fully recieved and acted on.",
+      "prompt": "This type of status code indicates that the initial part of a request has been received and has not yet been rejected by the server. The server sends the final response after the request has been fully received and acted on.",
       "choices": [
         {
           "id": "A",
@@ -214,7 +214,7 @@
     {
       "id": "q8",
       "type": "multiple-choice",
-      "prompt": "This status code indicates that the request has been fullfilled and has resulted in one or more new resources being created.",
+      "prompt": "This status code indicates that the request has been fulfilled and has resulted in one or more new resources being created.",
       "choices": [
         {
           "id": "A",
@@ -292,7 +292,7 @@
     {
       "id": "q11",
       "type": "multiple-choice",
-      "prompt": "This status code indicates that the server has fullfilled the request and desires that the uer agent reset the 'document view', which cause the request to be sent to its original state as recieved from the origin server.",
+      "prompt": "This status code indicates that the server has fulfilled the request and wants the user agent to reset the document view (for example, to clear a form) to the state it had when it was first received from the server.",
       "choices": [
         {
           "id": "A",
@@ -318,7 +318,7 @@
     {
       "id": "q12",
       "type": "multiple-choice",
-      "prompt": "The indication of a server successfully fullfiling the request with no additional content to send in the response content is what type of status code?",
+      "prompt": "Which status code indicates that the server has fulfilled the request and has no additional content to send in the response?",
       "choices": [
         {
           "id": "A",
@@ -344,7 +344,7 @@
     {
       "id": "q13",
       "type": "multiple-choice",
-      "prompt": "An indication the server is successful at fullfilling a range request for the target resource by transferring one or more part of the selected representation.",
+      "prompt": "Which status code indicates that the server has fulfilled a range request by transferring one or more parts of the selected representation?",
       "choices": [
         {
           "id": "A",
@@ -370,7 +370,7 @@
     {
       "id": "q14",
       "type": "multiple-choice",
-      "prompt": "A status code that has more than one representation, each with its own more specific identifier, and information about the alternatives is eing provided so that the user agent can select the perferred representation by redirecting its request to one or more of those identifiers.",
+      "prompt": "Which status code indicates that the target resource has more than one representation, each with its own identifier, and that the user agent can pick the one it prefers?",
       "choices": [
         {
           "id": "A",
@@ -378,7 +378,7 @@
         },
         {
           "id": "B",
-          "text": "302 Not Found"
+          "text": "302 Found"
         },
         {
           "id": "C",
@@ -396,7 +396,7 @@
     {
       "id": "q15",
       "type": "multiple-choice",
-      "prompt": "A status code that indicates a targets resources resides temporarily under a different URI.",
+      "prompt": "A status code that indicates the target resource resides temporarily under a different URI.",
       "choices": [
         {
           "id": "A",
@@ -404,7 +404,7 @@
         },
         {
           "id": "B",
-          "text": "302 Not Found"
+          "text": "302 Found"
         },
         {
           "id": "C",
@@ -448,7 +448,7 @@
     {
       "id": "q17",
       "type": "multiple-choice",
-      "prompt": "This type of status code indicates that a conditional GET or HEAD request has been recieved and would have resulted in a 200 (OK) response but the condition evaluated to false.",
+      "prompt": "This type of status code indicates that a conditional GET or HEAD request has been received and would have resulted in a 200 (OK) response but the condition evaluated to false.",
       "choices": [
         {
           "id": "A",
@@ -526,7 +526,7 @@
     {
       "id": "q20",
       "type": "multiple-choice",
-      "prompt": "The server cannot or will not process the request due to something that is percieved as an error (e.g., malformed request) on the client side.",
+      "prompt": "The server cannot or will not process the request due to something that is perceived as an error (e.g., malformed request) on the client side.",
       "choices": [
         {
           "id": "A",
@@ -552,7 +552,7 @@
     {
       "id": "q21",
       "type": "multiple-choice",
-      "prompt": "The request has not been applied because it lacks valid authentication credentials for the target resource",
+      "prompt": "The request has not been applied because it lacks valid authentication credentials for the target resource.",
       "choices": [
         {
           "id": "A",

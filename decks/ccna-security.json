@@ -133,7 +133,7 @@
         },
         {
           "id": "C",
-          "text": "Nothing happens to the existing obfuscated passwords; the 'no' variant stops future plain-text conversions but will not decrypt passwords already processed."
+          "text": "Nothing happens to the existing obfuscated passwords; the 'no' variant stops future passwords from being obfuscated but will not decrypt passwords already processed."
         },
         {
           "id": "D",
@@ -143,7 +143,7 @@
       "answer": "C",
       "category": "Device Access Control",
       "difficulty": "expert",
-      "explanation": "The 'no service password-encryption' command disables the background password encryption service for any *future* configuration entries. It has no reverse decoding capabilities, meaning any legacy plain-text passwords that were already converted into weak Type 7 strings will remain obfuscated."
+      "explanation": "The 'no service password-encryption' command disables the background password encryption service for any future configuration entries. It has no reverse decoding capabilities, meaning passwords that were already converted into weak Type 7 strings stay that way."
     },
     {
       "id": "q6",

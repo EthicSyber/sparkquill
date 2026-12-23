@@ -175,7 +175,7 @@
     {
       "id": "q7",
       "type": "multiple-choice",
-      "prompt": "A network technician types a command typo directly from the Privileged EXEC prompt. The CLI freezes instantly and displays the message 'Translating... Domain server (255.255.255.255)'. Which global configuration command parameter completely disables this time-wasting background DNS lookup lookup stall?",
+      "prompt": "A network technician types a command typo directly from the Privileged EXEC prompt. The CLI freezes instantly and displays the message 'Translating... Domain server (255.255.255.255)'. Which global configuration command parameter completely disables this time-wasting background DNS lookup?",
       "choices": [
         {
           "id": "A",
@@ -437,21 +437,21 @@
         },
         {
           "id": "B",
-          "text": "config t"
+          "text": "conf t"
         },
         {
           "id": "C",
-          "text": "configure termi"
+          "text": "co t"
         },
         {
           "id": "D",
-          "text": "Both B and C are valid unique shortcuts."
+          "text": "con t"
         }
       ],
-      "answer": "D",
+      "answer": "B",
       "category": "Router Commands",
       "difficulty": "entry",
-      "explanation": "Cisco's command parser natively accepts shortened command forms as long as they provide enough characters to remain unique. Both 'config t' and 'configure termi' break any ties with other commands, making them perfectly valid executables."
+      "explanation": "IOS accepts a shortened command as long as only one command starts with those letters. 'conf' can only be 'configure', and 't' can only be 'terminal' after it. 'c', 'co' and 'con' are ambiguous, because 'connect', 'copy' or 'clear' start the same way."
     },
     {
       "id": "q18",
@@ -478,7 +478,7 @@
       "answer": "B",
       "category": "Router Commands",
       "difficulty": "entry",
-      "explanation": "In Privileged EXEC mode, the letter 'r' is ambiguous because it conflicts with commands like 'reload'. Typing 'ru' is completely unique to 'running-config', allowing the tab autocompletion engine to expand the word instantly."
+      "explanation": "After 'copy', the letter 'r' is ambiguous because it also matches file locations such as 'rcp:'. Typing 'ru' only matches 'running-config', allowing the tab autocompletion engine to expand the word instantly."
     },
     {
       "id": "q19",

@@ -56,7 +56,7 @@ def test_shipped_decks_total():
     assert sum(len(d) for _, d in report.decks) == 1713
     timed = [q for _, d in report.decks for q in d if q.time_limit]
     assert len(timed) >= 40 and all(q.lesson or q.category for q in timed)
-    # the 308 legacy questions are still all there, in their nine decks
+    # the nine legacy decks still hold 308 questions
     manifest = json.loads((ROOT / "scripts/legacy_manifest.json").read_text(encoding="utf-8"))
     legacy = {m["id"] for m in manifest["decks"]}
     assert len(legacy) == 9

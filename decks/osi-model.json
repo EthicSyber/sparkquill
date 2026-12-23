@@ -30,7 +30,7 @@
     {
       "id": "q2",
       "type": "multiple-choice",
-      "prompt": "What is layer 7 of the OSI Called?",
+      "prompt": "What is layer 7 of the OSI model called?",
       "choices": [
         {
           "id": "A",
@@ -56,7 +56,7 @@
     {
       "id": "q3",
       "type": "multiple-choice",
-      "prompt": "What is layer 3 of the OSI called?",
+      "prompt": "What is layer 3 of the OSI model called?",
       "choices": [
         {
           "id": "A",
@@ -68,7 +68,7 @@
         },
         {
           "id": "C",
-          "text": "Physcial"
+          "text": "Physical"
         },
         {
           "id": "D",
@@ -82,7 +82,7 @@
     {
       "id": "q4",
       "type": "multiple-choice",
-      "prompt": "What layer of OSI deals with converting its into signals to transmit over a medium (e.g., cable, wireless, etc.)?",
+      "prompt": "Which layer of the OSI model converts bits into signals to transmit over a medium (e.g., cable, wireless, etc.)?",
       "choices": [
         {
           "id": "A",
@@ -108,7 +108,7 @@
     {
       "id": "q5",
       "type": "multiple-choice",
-      "prompt": "What layer of the OSI deals with error detection, correction, and handling frames for transmission?",
+      "prompt": "Which layer of the OSI model deals with error detection, correction, and handling frames for transmission?",
       "choices": [
         {
           "id": "A",
@@ -186,7 +186,7 @@
     {
       "id": "q8",
       "type": "true-false",
-      "prompt": "The Presentation layer handles data formatting, encryption, and compression for ensure data usability and correct format for the application layer.",
+      "prompt": "The Presentation layer handles data formatting, encryption, and compression, so that the application layer gets data it can use.",
       "choices": [
         {
           "id": "A",
@@ -202,27 +202,9 @@
       "difficulty": "entry"
     },
     {
-      "id": "q9",
-      "type": "true-false",
-      "prompt": "RAM stands for Random Access Memory.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "True"
-        },
-        {
-          "id": "B",
-          "text": "False"
-        }
-      ],
-      "answer": "A",
-      "category": "General",
-      "difficulty": "entry"
-    },
-    {
       "id": "q10",
       "type": "multiple-choice",
-      "prompt": "What layer of the OSI Model, does it provide an interface for software to access network services, handle transfers (e.g., files, email, web browsing) and deals with protocols like HTTP, FTP, SMTP?",
+      "prompt": "Which layer of the OSI model gives software an interface to network services such as file transfer, email and web browsing, with protocols like HTTP, FTP and SMTP?",
       "choices": [
         {
           "id": "A",
@@ -244,6 +226,33 @@
       "answer": "D",
       "category": "OSI Model",
       "difficulty": "entry"
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "Which layer of the OSI model delivers data between programs on two hosts, using port numbers, and is where TCP and UDP work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Transport"
+        },
+        {
+          "id": "B",
+          "text": "Network"
+        },
+        {
+          "id": "C",
+          "text": "Session"
+        },
+        {
+          "id": "D",
+          "text": "Data Link"
+        }
+      ],
+      "answer": "A",
+      "category": "OSI Model",
+      "difficulty": "entry",
+      "explanation": "Layer 4, Transport, adds port numbers so the data reaches the right program. TCP also makes delivery reliable; UDP doesn't."
     }
   ]
 }

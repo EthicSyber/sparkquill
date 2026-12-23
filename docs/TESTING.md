@@ -28,6 +28,10 @@ npx playwright install chromium     # or set BROWSER_PATH to a Chromium you alre
 
 `npm run test:browser -- builder` runs one file, and `-- --ui` shows each step. When a test fails in CI, the run keeps a `browser-report` with a recording of what the page did.
 
+## Deck wording
+
+`tests/test_deck_content.py` reads every question. It fails when the same question is in two decks, when a word is on its list of old typos or appears twice in a row, and when an answer or explanation refers to another answer by letter or position ("Both B and C", "option D", "all of the above"), because answers are shuffled.
+
 ## Python/JavaScript parity
 
 `scripts/make_fixtures.py` writes valid and invalid decks to `tests/fixtures/` and records the Python validator's exact output in `expected.json`. `tests/js/parity.test.mjs` runs the web validator over the same files and must produce identical issues and normalised decks. Both suites also compare their limits, field lists and enums with `schema/deck.schema.json`, and `tests/test_errors.py` compares the two error-code lists.
