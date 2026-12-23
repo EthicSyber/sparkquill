@@ -57,7 +57,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "Interface-level OSPF is clearer than network statements: you see the area on the interface itself."
+      "explanation": "Interface-level OSPF is clearer than network statements: you see the area on the interface itself.",
+      "section": "interface GigabitEthernet0/0"
     },
     {
       "id": "p2p",
@@ -68,7 +69,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "No DR or BDR election on a link with only two routers, so adjacency is faster."
+      "explanation": "No DR or BDR election on a link with only two routers, so adjacency is faster.",
+      "section": "interface GigabitEthernet0/0"
     },
     {
       "id": "g1",
@@ -96,7 +98,8 @@
       "match": "abbrev",
       "in": "(config-if)#",
       "output": "%OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.10 on GigabitEthernet0/1 from LOADING to FULL, Loading Done",
-      "explanation": "With interfaces in two areas, ABR1 is now an area border router."
+      "explanation": "With interfaces in two areas, ABR1 is now an area border router.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "rtr",
@@ -205,5 +208,6 @@
       "in": "#",
       "output": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nGi0/0        1     0               10.0.0.1/30        1     P2P   1/1\nGi0/1        1     10              10.0.10.1/30       1     BDR   1/1"
     }
-  ]
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname ABR1\ninterface GigabitEthernet0/0\n description Backbone\n ip address 10.0.0.1 255.255.255.252\ninterface GigabitEthernet0/1\n description Branch\n ip address 10.0.10.1 255.255.255.252\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

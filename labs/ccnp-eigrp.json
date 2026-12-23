@@ -1,0 +1,217 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ccnp-eigrp",
+  "title": "Cisco: EIGRP and a second path",
+  "description": "Run EIGRP to two neighbours, read the topology table and use both paths with variance.",
+  "tags": [
+    "cisco",
+    "ccnp",
+    "routing",
+    "eigrp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "advanced",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "R1 reaches the server network 10.2.2.0/24 through R2 (G0/1, 10.0.12.0/30) and through R3 (G0/2, 10.0.13.0/30). The link to R3 has half the bandwidth. R1's own users are in 10.1.1.0/24 on G0/0. The others already run EIGRP in AS 100.\n\n  router eigrp 100                    the AS number has to match on every neighbour\n  network 10.0.12.0 0.0.0.3           which interfaces take part (a wildcard mask)\n  passive-interface g0/0              advertise the LAN, but look for no neighbours there\n  show ip eigrp neighbors / show ip eigrp topology\n  variance 2                          also use paths up to twice as bad as the best one\n\nIn the topology table, (3072/2816) is this router's distance and the neighbour's. A second path is a feasible successor, safe from loops, when the neighbour's distance is lower than the best path's.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "router",
+      "task": "Start EIGRP in autonomous system 100.",
+      "hint": "router eigrp 100",
+      "accept": [
+        "router eigrp 100"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#",
+      "explanation": "Unlike an OSPF process number, this number has to be the same on both sides."
+    },
+    {
+      "id": "rid",
+      "task": "Set the router ID to 1.1.1.1.",
+      "hint": "eigrp router-id 1.1.1.1",
+      "accept": [
+        "eigrp router-id 1.1.1.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "Without it EIGRP takes the highest loopback address, or else the highest interface address. Two routers with the same ID ignore each other's external routes.",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "n12",
+      "task": "Run EIGRP on the link to R2, 10.0.12.0/30.",
+      "hint": "network 10.0.12.0 0.0.0.3",
+      "accept": [
+        "network 10.0.12.0 0.0.0.3"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "output": "%DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.0.12.2 (GigabitEthernet0/1) is up: new adjacency",
+      "explanation": "EIGRP sends hellos to 224.0.0.10, and R2 answered.",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "n13",
+      "task": "Run it on the link to R3, 10.0.13.0/30.",
+      "hint": "network 10.0.13.0 0.0.0.3",
+      "accept": [
+        "network 10.0.13.0 0.0.0.3"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "output": "%DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.0.13.2 (GigabitEthernet0/2) is up: new adjacency",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "nlan",
+      "task": "Advertise the user LAN, 10.1.1.0/24.",
+      "hint": "network 10.1.1.0 0.0.0.255",
+      "accept": [
+        "network 10.1.1.0 0.0.0.255"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "network does two things: it advertises the network and it sends hellos on that interface.",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "passive",
+      "task": "Look for no neighbours on the LAN.",
+      "hint": "passive-interface GigabitEthernet0/0",
+      "accept": [
+        "passive-interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "The LAN is still advertised. In EIGRP a passive interface can have no neighbours at all.",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "passive"
+    },
+    {
+      "id": "nbr",
+      "task": "Show the EIGRP neighbours.",
+      "hint": "show ip eigrp neighbors",
+      "accept": [
+        "show ip eigrp neighbors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "EIGRP-IPv4 Neighbors for AS(100)\nH   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq\n                                                   (sec)         (ms)       Cnt Num\n1   10.0.13.2               Gi0/2                    12 00:00:41    4   100  0  9\n0   10.0.12.2               Gi0/1                    13 00:00:58    3   100  0  12",
+      "explanation": "Q Cnt should be 0. Packets waiting there mean the neighbour does not answer.",
+      "after": "n13"
+    },
+    {
+      "id": "topo",
+      "task": "Show the topology table.",
+      "hint": "show ip eigrp topology",
+      "accept": [
+        "show ip eigrp topology"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "EIGRP-IPv4 Topology Table for AS(100)/ID(1.1.1.1)\nCodes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,\n       r - reply Status, s - sia Status \n\nP 10.2.2.0/24, 1 successors, FD is 3072\n        via 10.0.12.2 (3072/2816), GigabitEthernet0/1\n        via 10.0.13.2 (5632/2816), GigabitEthernet0/2\nP 10.0.13.0/30, 1 successors, FD is 5376\n        via Connected, GigabitEthernet0/2\nP 10.0.12.0/30, 1 successors, FD is 2816\n        via Connected, GigabitEthernet0/1\nP 10.1.1.0/24, 1 successors, FD is 2816\n        via Connected, GigabitEthernet0/0",
+      "explanation": "For 10.2.2.0/24, R2 is the successor at 3072. R3 says 2816, which is lower than 3072, so R3 is a feasible successor: if R2 fails, R1 switches at once.",
+      "after": "n13"
+    },
+    {
+      "id": "again",
+      "task": "Go back to the EIGRP process.",
+      "hint": "conf t, then router eigrp 100",
+      "accept": [
+        "router eigrp 100"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#",
+      "after": "topo"
+    },
+    {
+      "id": "variance",
+      "task": "Use every feasible path up to twice as bad as the best.",
+      "hint": "variance 2",
+      "accept": [
+        "variance 2"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "5632 is less than 2 × 3072, so the path through R3 is used too. EIGRP shares traffic in proportion to the metrics.",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "route",
+      "task": "Show the routes EIGRP put in the routing table. You can stay in configuration mode.",
+      "hint": "do show ip route eigrp",
+      "accept": [
+        "show ip route eigrp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "      10.0.0.0/8 is variably subnetted, 7 subnets, 3 masks\nD        10.2.2.0/24 [90/5632] via 10.0.13.2, 00:00:08, GigabitEthernet0/2\n                     [90/3072] via 10.0.12.2, 00:00:08, GigabitEthernet0/1",
+      "explanation": "Two next hops for one network, with different metrics. OSPF can't do that: it only shares traffic between equal costs.",
+      "after": "variance"
+    },
+    {
+      "id": "run",
+      "task": "Show the EIGRP section of the running-config.",
+      "hint": "do show running-config | section eigrp",
+      "accept": [
+        "show running-config | section router eigrp",
+        "show running-config | section eigrp",
+        "show running-config | section router",
+        "show running-config | section router eigrp 100"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The lines are the ones you typed, in the order IOS keeps them.",
+      "after": "variance"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip protocols"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "*** IP Routing is NSF aware ***\n\nRouting Protocol is \"eigrp 100\"\n  Default networks flagged in outgoing updates\n  Default networks accepted from incoming updates\n  EIGRP-IPv4 Protocol for AS(100)\n    Metric weight K1=1, K2=0, K3=1, K4=0, K5=0\n    Router-ID: 1.1.1.1\n    Topology : 0 (base) \n      Active Timer: 3 min\n      Distance: internal 90 external 170\n      Maximum path: 4\n      Maximum hopcount 100"
+    },
+    {
+      "accept": [
+        "show ip eigrp interfaces"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "EIGRP-IPv4 Interfaces for AS(100)\n                              Xmit Queue   PeerQ        Mean   Pacing Time   Multicast    Pending\nInterface              Peers  Un/Reliable  Un/Reliable  SRTT   Un/Reliable   Flow Timer   Routes\nGi0/1                    1        0/0       0/0           3       0/0           50           0\nGi0/2                    1        0/0       0/0           4       0/0           50           0"
+    }
+  ],
+  "config": "!\nversion 15.9\n!\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\n!\nno service password-encryption\n!\nhostname R1\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n description Users\n ip address 10.1.1.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n description To R2\n ip address 10.0.12.1 255.255.255.252\n!\ninterface GigabitEthernet0/2\n description To R3\n ip address 10.0.13.1 255.255.255.252\n bandwidth 500000\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh\n!\nend"
+}

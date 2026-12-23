@@ -39,6 +39,8 @@ from typing import Any
 
 from .errors import InvalidArgumentError, LabStateError, LabValidationError
 from .labcode import CONTINUATION, indent_problem, needs_more, same_block
+from .iosconf import (MAX_CONFIG, IosConfig, check_config, is_show_startup, refused, saved_reply, section_heads,
+                      understand)
 from .labfs import POSIX_COMMANDS, LabFS, check_files
 from .labman import CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, asked_manual, manual, no_manual
 from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, is_match, regex_problem, trim
@@ -77,8 +79,8 @@ LAB_LIMITS = MappingProxyType({
 })
 
 LAB_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "platform", "shell", "difficulty", "host",
-            "user", "cwd", "timeLimit", "briefing", "objectives", "commands", "files")
-OBJECTIVE_KEYS = ("id", "task", "hint", "accept", "match", "caseSensitive", "in", "output", "cwd", "explanation", "after")
+            "user", "cwd", "timeLimit", "briefing", "objectives", "commands", "files", "config")
+OBJECTIVE_KEYS = ("id", "task", "hint", "accept", "match", "caseSensitive", "in", "output", "cwd", "explanation", "after", "section")
 COMMAND_KEYS = ("accept", "match", "caseSensitive", "in", "output", "cwd")
 
 HOST = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$")
@@ -313,6 +315,14 @@ def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
                     obj["after"] = after
                 else:
                     add(f"{p}.after", "must be the id of an objective above this one")
+            if o.get("section") is not None:
+                section = o["section"].strip() if isinstance(o["section"], str) else ""
+                if "config" not in raw:
+                    add(f"{p}.section", "needs the lab's config")
+                elif not section_heads(section):
+                    add(f"{p}.section", 'must be a line that opens a section, such as "interface GigabitEthernet0/1"')
+                else:
+                    obj["section"] = section
             objectives.append(obj)
 
     commands: list[dict[str, Any]] = []
@@ -336,6 +346,12 @@ def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
                 commands.append(cmd)
 
     files = check_files(raw["files"], shell, add) if "files" in raw else []
+    config = ""
+    if "config" in raw:
+        if shell and shell != "ios":
+            add("config", "is only for ios labs")
+        else:
+            config = check_config(raw["config"], add)
 
     if issues:
         return None, issues
@@ -362,6 +378,8 @@ def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
         lab["commands"] = commands
     if files:
         lab["files"] = files
+    if config:
+        lab["config"] = config
     return lab, issues
 
 
@@ -429,6 +447,7 @@ IOS_SUBMODES = (
     (_INT + r"[ \t]+range[ \t]+[^ \t].*", "(config-if-range)#"),
     (_INT + r"[ \t]*[A-Za-z-]+[0-9/]+\.[0-9]+", "(config-subif)#"),
     (_INT + r"[ \t]*[A-Za-z-]+[ \t]*[0-9/.:]+", "(config-if)#"),
+    (r"ipv6[ \t]+router[ \t]+(?:ospf|eigrp)[ \t]+[0-9]+", "(config-rtr)#"),
     (r"router[ \t]+(?:ospf|eigrp|bgp|rip)(?:[ \t]+[0-9]+)?", "(config-router)#"),
     (r"line[ \t]+(?:con|console|vty|aux)(?:[ \t]+[0-9]+)*", "(config-line)#"),
     (r"vlan[ \t]+[0-9]+(?:[,-][0-9]+)*", "(config-vlan)#"),
@@ -569,6 +588,8 @@ class LabSession:
         #: The lab's files, or ``None`` when it has none.
         self.fs = LabFS(lab, home=home_dir(lab), start=start_dir(lab), user=lab.get("user", DEFAULT_USER),
                         host=lab.get("host", DEFAULT_HOST)) if lab.get("files") else None
+        #: The running configuration of a Cisco lab with ``config``, or ``None``.
+        self.config = IosConfig(state.get("config", lab["config"])) if lab.get("config") else None
 
     @classmethod
     def create(cls, lab: dict[str, Any], *, timed: bool = True) -> "LabSession":
@@ -599,6 +620,11 @@ class LabSession:
             fail("the saved state is damaged")
         if "host" in saved and not (isinstance(saved["host"], str) and HOST.match(saved["host"])):
             fail("the saved state is damaged")
+        if "config" in saved:
+            texts = [saved["config"], saved.get("startup", "")]
+            if (not lab.get("config") or any(not isinstance(t, str) or len(t) > 2 * MAX_CONFIG for t in texts)
+                    or IosConfig(saved["config"]).unknown or not isinstance(saved.get("section", []), list)):
+                fail("the saved state is damaged")
         misses = saved.get("misses", 0)
         if not isinstance(misses, int) or isinstance(misses, bool) or misses < 0:
             fail("the saved state is damaged")
@@ -669,7 +695,9 @@ class LabSession:
                 here = self.state["cwd"]
                 self._arrive(hit, obj)
                 self._rename(renamed)
-                output = obj.get("output") or self._command_output(attempts)
+                shown = self._ios_exec(attempts)
+                output = obj.get("output") or self._command_output(attempts) or shown or ""
+                self._configure(typed, here, output)
                 found = None if output or not self.fs else self.fs.run(typed, here)
                 if found:
                     output = found[0]
@@ -683,16 +711,29 @@ class LabSession:
         for cmd in self.lab.get("commands", []):
             hit = self._hit(cmd, attempts)
             if hit is not None:
+                here = self.state["cwd"]
                 self._arrive(hit, cmd)
                 self._rename(renamed)
-                return Reply("command", cmd.get("output", ""))
+                shown = self._ios_exec(attempts)
+                self._configure(typed, here, cmd.get("output", ""))
+                return Reply("command", cmd.get("output", "") or shown or "")
         shell = self.lab["shell"]
         if shell == "ios":
+            shown = self._ios_exec(attempts)
+            if shown is not None:
+                return Reply("command", shown)
+            if self._configure(typed, self.state["cwd"], ""):
+                self._rename(renamed)
+                return Reply("command")
+            if self.config and self.state["cwd"] not in IOS_EXEC_MODES and section_heads(typed):  # no such interface
+                self.state["misses"] = self.state.get("misses", 0) + 1
+                return Reply("unknown", not_found(shell, "", mode=self.state["cwd"], pad=len(self.prompt)))
             target = ios_navigate(self.state["cwd"], typed)
             if target == IOS_EXIT:
                 return Reply("exit")
             if target is not None:
                 self.state["cwd"] = target
+                self._leave_section()
                 return Reply("command")
             if renamed:
                 self._rename(renamed)
@@ -884,10 +925,68 @@ class LabSession:
             self.state["cwd"] = hit
         self._move(entry)
 
+    def _configure(self, typed: str, mode: str, output: str) -> bool:
+        """Put a configuration command typed in ``mode`` into the running configuration. ``False`` when it isn't one."""
+        if not self.config:
+            return False
+        done = None
+        if mode not in IOS_EXEC_MODES and not refused(output):
+            done = self.config.apply(typed, self.state.get("section", []))
+        if done:
+            opened, heads, is_global = done
+            if opened:
+                self.state["cwd"] = "(config-if-range)#" if len(heads) > 1 and heads[0].startswith("interface ") \
+                    else ios_navigate("(config)#", heads[0]) or self.state["cwd"]
+            elif is_global:
+                self.state["cwd"] = "(config)#"
+            self.state["section"] = heads
+            self.state["config"] = self.config.text(everything=True)
+        self._leave_section()
+        return done is not None
+
+    def _leave_section(self) -> None:
+        if self.config and self.state["cwd"] in ("(config)#", *IOS_EXEC_MODES):
+            self.state["section"] = []
+
+    def _ios_exec(self, attempts: list[tuple[str, str]]) -> str | None:
+        """The output of an EXEC command that reads or saves the configuration, else ``None``."""
+        if not self.config:
+            return None
+        for text, where in attempts:
+            if where != "#":
+                continue
+            shown = self.config.show(text)
+            if shown is not None:
+                return shown
+            saved = saved_reply(text)
+            if saved:
+                self.state["startup"] = self.config.text()
+                return saved
+            if is_show_startup(text):
+                startup = self.state.get("startup") or IosConfig(self.lab["config"]).text()
+                return f"Using {len(startup) + 1} out of 262136 bytes\n{startup}"
+        return None
+
+    def _same_config(self, entry: dict[str, Any], text: str, where: str) -> bool:
+        """The same configuration command, written another way (only in labs with ``config``)."""
+        if not self.config or where in IOS_EXEC_MODES or entry.get("match") != "abbrev":
+            return False
+        heads = self.state.get("section", [])
+        kind = "global" if where == "(config)#" or not heads else understand("global", heads[0]).opens
+        typed = understand(kind, text)
+        if typed is None or "<removed>" in typed.text:  # a password has to be the right one
+            return False
+        return any(other is not None and other.text == typed.text for other in (understand(kind, a) for a in entry["accept"]))
+
+    def _in_section(self, entry: dict[str, Any]) -> bool:
+        """Whether the player is in the section an objective asks for (``section``)."""
+        return "section" not in entry or set(section_heads(entry["section"])) <= set(self.state.get("section", []))
+
     def _hit(self, entry: dict[str, Any], attempts: list[tuple[str, str]]) -> str | None:
         """The folder (mode) an entry matched in, or ``None``."""
         for text, where in attempts:
-            if entry.get("in", where) == where and (_matches(entry, text, self.lab["shell"]) or self._same_files(entry, text, where)):
+            if entry.get("in", where) == where and self._in_section(entry) and (
+                    _matches(entry, text, self.lab["shell"]) or self._same_files(entry, text, where) or self._same_config(entry, text, where)):
                 return where
         return None
 
@@ -911,6 +1010,8 @@ class LabSession:
 
     def _came_up_empty(self, obj: dict[str, Any], typed: str, attempts: list[tuple[str, str]]) -> bool:
         """An accepted line that found nothing in the lab's files, such as the right name in the wrong folder."""
+        if self.config and not obj.get("output") and any(where == "#" and self.config.show(text) == "" for text, where in attempts):
+            return True
         if not self.fs or obj.get("output") or obj.get("cwd"):
             return False
         if any(self._hit(cmd, attempts) is not None for cmd in self.lab.get("commands", [])):

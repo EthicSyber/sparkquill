@@ -96,7 +96,8 @@
       "match": "abbrev",
       "in": "(config-if)#",
       "output": "%Warning: portfast should only be enabled on ports connected to a single\n host. Connecting hubs, concentrators, switches, bridges, etc... to this\n interface  when portfast is enabled, can cause temporary bridging loops.\n Use with CAUTION",
-      "explanation": "The PC gets a working port straight away, so DHCP doesn't time out at boot."
+      "explanation": "The PC gets a working port straight away, so DHCP doesn't time out at boot.",
+      "section": "interface FastEthernet0/5"
     },
     {
       "id": "bpduguard",
@@ -107,7 +108,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "A BPDU arriving on the port puts it in err-disabled. spanning-tree portfast bpduguard default does this for every PortFast port."
+      "explanation": "A BPDU arriving on the port puts it in err-disabled. spanning-tree portfast bpduguard default does this for every PortFast port.",
+      "section": "interface FastEthernet0/5"
     },
     {
       "id": "end",
@@ -158,5 +160,6 @@
       "in": "#",
       "output": "Port      Name   Status       Reason               Err-disabled Vlans"
     }
-  ]
+  ],
+  "config": "version 15.2\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname CORE1\nspanning-tree mode pvst\nspanning-tree extend system-id\ninterface FastEthernet0/1\ninterface FastEthernet0/2\ninterface FastEthernet0/3\ninterface FastEthernet0/4\ninterface FastEthernet0/5\n switchport access vlan 10\n switchport mode access\ninterface FastEthernet0/6\ninterface FastEthernet0/7\ninterface FastEthernet0/8\ninterface FastEthernet0/9\ninterface FastEthernet0/10\ninterface FastEthernet0/11\ninterface FastEthernet0/12\ninterface FastEthernet0/13\ninterface FastEthernet0/14\ninterface FastEthernet0/15\ninterface FastEthernet0/16\ninterface FastEthernet0/17\ninterface FastEthernet0/18\ninterface FastEthernet0/19\ninterface FastEthernet0/20\ninterface FastEthernet0/21\ninterface FastEthernet0/22\ninterface FastEthernet0/23\ninterface FastEthernet0/24\ninterface GigabitEthernet0/1\n switchport mode trunk\ninterface GigabitEthernet0/2\n switchport mode trunk\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

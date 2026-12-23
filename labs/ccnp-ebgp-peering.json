@@ -218,5 +218,6 @@
       "in": "#",
       "output": "route-map FROM-ISP-A, permit, sequence 10\n  Match clauses:\n  Set clauses:\n    local-preference 200"
     }
-  ]
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname EDGE1\ninterface Loopback0\n ip address 192.0.2.1 255.255.255.255\ninterface GigabitEthernet0/0\n description To ISP-A\n ip address 198.51.100.2 255.255.255.252\ninterface GigabitEthernet0/1\n description To ISP-B\n ip address 203.0.113.2 255.255.255.252\nrouter bgp 65010\n bgp log-neighbor-changes\n neighbor 203.0.113.1 remote-as 64501\n neighbor 203.0.113.1 description ISP-B\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

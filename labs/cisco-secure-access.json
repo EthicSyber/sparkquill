@@ -211,7 +211,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "Extended ACLs go close to the source, standard ones close to the destination. One ACL per interface, per direction."
+      "explanation": "Extended ACLs go close to the source, standard ones close to the destination. One ACL per interface, per direction.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "end",
@@ -255,5 +256,6 @@
       "in": "#",
       "output": "    Line       User       Host(s)              Idle       Location\n*  0 con 0                idle                 00:00:00"
     }
-  ]
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\ninterface GigabitEthernet0/0\n ip address 192.168.1.1 255.255.255.0\ninterface GigabitEthernet0/1\n ip address 10.10.10.1 255.255.255.0\nline con 0\n logging synchronous\nline vty 0 4\n password letmein\n login\n transport input telnet"
 }

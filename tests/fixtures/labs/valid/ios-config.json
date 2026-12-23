@@ -1,0 +1,72 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-ios-config",
+  "title": "Cisco IOS with a configuration",
+  "platform": "cisco",
+  "shell": "ios",
+  "host": "R1",
+  "cwd": "#",
+  "briefing": "Configure the router.",
+  "config": "version 15.9\nhostname R1\n!\nno ip domain lookup\nvlan 10\n name STAFF\ninterface GigabitEthernet0/1\n no ip address\n shutdown\ninterface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.0\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\nend",
+  "objectives": [
+    {
+      "id": "ip",
+      "task": "Address g0/1.",
+      "accept": [
+        "ip address 203.0.113.2 255.255.255.252"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface g0/1"
+    },
+    {
+      "id": "up",
+      "task": "Turn it on.",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface g0/1",
+      "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up"
+    },
+    {
+      "id": "passive",
+      "task": "Keep hellos off g0/0.",
+      "accept": [
+        "passive-interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#"
+    },
+    {
+      "id": "check",
+      "task": "Show the router section.",
+      "accept": [
+        "show running-config | section router"
+      ],
+      "match": "abbrev",
+      "in": "#"
+    },
+    {
+      "id": "save",
+      "task": "Save.",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory"
+      ],
+      "match": "abbrev",
+      "in": "#"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ip address 10.0.0.9 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "% 10.0.0.0 overlaps with GigabitEthernet0/0"
+    }
+  ]
+}

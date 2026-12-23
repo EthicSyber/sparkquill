@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
-from sparkquill import labman
+from sparkquill import iosconf, labman
 from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
 from sparkquill.matching import is_match
 from sparkquill.schema import check_deck
@@ -365,13 +366,87 @@ def invalid_lab_cases():
             {"path": "C:\\logs\\A"}, {"path": "C:\\h", "hidden": "yes"}])),
         "after-bad": case(lambda d: (lab0(d).update(after="ps"), d["objectives"].extend(
             {"id": f"o{i}", "task": "x", "accept": ["x"], "after": a} for i, a in enumerate(["later", "", 3, "o4", "ps"]))) and None),
+        "config-not-ios": case(lambda d: d.update(config="hostname R1")),
+        "config-bad": case(lambda d: d.update(platform="cisco", shell="ios", config="hostname R1\n bogus\nfoo bar\nint g0/1\n ip address 1.2.3\n shutdown")),
+        "config-blank": case(lambda d: d.update(platform="cisco", shell="ios", config="  ")),
+        "section-bad": case(lambda d: (d.update(platform="cisco", shell="ios", config="hostname R1"), lab0(d).update(section="ip route")) and None),
+        "section-without-config": case(lambda d: lab0(d).update(section="router ospf 1")),
         "briefing-blank": case(lambda d: d.update(briefing="   ")),
     }
 
 
+LAB_IOS_CONFIG = {
+    "schema": "sparkquill.lab/1", "id": "fixture-ios-config", "title": "Cisco IOS with a configuration", "platform": "cisco",
+    "shell": "ios", "host": "R1", "cwd": "#", "briefing": "Configure the router.",
+    "config": ("version 15.9\nhostname R1\n!\nno ip domain lookup\nvlan 10\n name STAFF\ninterface GigabitEthernet0/1\n no ip address\n shutdown\n"
+               "interface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.0\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\nend"),
+    "objectives": [
+        {"id": "ip", "task": "Address g0/1.", "accept": ["ip address 203.0.113.2 255.255.255.252"], "match": "abbrev",
+         "in": "(config-if)#", "section": "interface g0/1"},
+        {"id": "up", "task": "Turn it on.", "accept": ["no shutdown"], "match": "abbrev", "in": "(config-if)#",
+         "section": "interface g0/1", "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up"},
+        {"id": "passive", "task": "Keep hellos off g0/0.", "accept": ["passive-interface GigabitEthernet0/0"], "match": "abbrev", "in": "(config-router)#"},
+        {"id": "check", "task": "Show the router section.", "accept": ["show running-config | section router"], "match": "abbrev", "in": "#"},
+        {"id": "save", "task": "Save.", "accept": ["copy running-config startup-config", "write memory"], "match": "abbrev", "in": "#"}],
+    "commands": [{"accept": ["ip address 10.0.0.9 255.255.255.0"], "match": "abbrev", "in": "(config-if)#",
+                  "output": "% 10.0.0.0 overlaps with GigabitEthernet0/0"}]}
+
+
+def ios_config_cases() -> dict:
+    """What sparkquill.iosconf makes of a line for every command it knows, typed in full, shortened and undone."""
+    values = {"<word>": "NAME", "<num>": "7", "<ip>": "192.0.2.1", "<area>": "0", "<v6>": "2001:db8:1::1/64", "<mac>": "0050.56AB.cd01",
+              "<if>": "gi 0/1", "<ifs>": "f0/1 - 3 , g0/2", "<vlans>": "10,20-22", "<line>": "Some more text", "<rest>": "metric 5",
+              "<secret>": "Sp4rk", "<banner>": "#Keep out#"}
+    lines = []
+    for kind, rows in iosconf.GRAMMAR.items():
+        for row in rows:
+            words = [w for w in re.sub(r"\|(?![^(]*\))", " ", row.split(" = ")[0].split(" > ")[0]).split()]
+            full = [values.get(w, w.strip("()").split("|")[-1]) for w in words]
+            short = [v if w[0] == "<" else v[:4] for w, v in zip(words, full)]
+            lines += [[kind, " ".join(full)], [kind, " ".join(short)]]
+    lines += [["interface", t] for t in ("ip address 192.0.2.256 255.0.0.0", "ip", "ip address", "switchport mode dynamic desirable", "shut down")]
+    lines += [["global", t] for t in ("int Vlan10", "int vl 10", "int l0", "int g0/0.10", "int nu0", "int range f0/9-3", "int range f0/1", "vlan ten",
+                                      "line vty 0 15", "banner motd #oops", "enable secret 5 $1$x", "username ada secret 0 x", "ip route 0.0.0.0 0.0.0.0 null0 250", "")]
+    read = []
+    for kind, line in lines:
+        found = iosconf.understand(kind, line)
+        read.append({"kind": kind, "line": line, "result": found and {"text": found.text, "key": found.key, "order": found.order, "opens": found.opens}})
+    start = LAB_IOS_CONFIG["config"]
+    config = iosconf.IosConfig(start)
+    heads: list[str] = []
+    steps = []
+    for typed in IOS_CONFIG_LINES:
+        done = config.apply(typed, heads)
+        heads = done[1] if done else heads
+        steps.append({"typed": typed, "result": done and {"opened": done[0], "heads": done[1], "isGlobal": done[2]}, "text": config.text(everything=True)})
+    shows = [{"typed": t, "output": config.show(t)} for t in IOS_CONFIG_SHOWS]
+    return {"read": read, "start": start, "steps": steps, "shows": shows, "plain": config.text(),
+            "heads": [{"line": t, "heads": iosconf.section_heads(t)} for t in ("int range g0/1 - 3", "vlan 5,7-8", "line vty 0 4", "ip route 1.1.1.1", "foo", "")]}
+
+
+IOS_CONFIG_LINES = [
+    "int gi 0/1", "ip add 203.0.113.2 255.255.255.252", "no sh", "ip nat out", "int g0/0", "ip nat inside", "ip nat outside", "ip nat inside",
+    "ip add 10.0.9.1 255.255.255.0 secondary", "access-list 1 permit 10.0.0.0 0.0.0.255", "access-list 1 deny any", "ip nat ins so li 1 int g0/1 over",
+    "ip nat inside source static 10.0.0.5 203.0.113.9", "router bgp 65010", "nei 203.0.113.1 remote-as 64500", "nei 198.51.100.1 rem 64501",
+    "nei 203.0.113.1 route-map IN in", "nei 203.0.113.1 route-map OUT out", "nei 203.0.113.1 route-map IN2 in", "network 192.0.2.0 mask 255.255.255.0",
+    "no nei 198.51.100.1", "bogus", "ip prefix-list P permit 10.0.0.0/8", "ip prefix-list P seq 12 deny 11.0.0.0/8", "ip prefix-list P permit 0.0.0.0/0 le 32",
+    "ip domain-look", "ip domain-name lab.example", "line vty 0 15", "login local", "exec-t 5 0", "exec-t 10 0", "transport input ssh", "route-map X", "set local 200",
+    "route-map X deny 20", "match ip add 1", "int lo0", "ip ad 1.1.1.1 255.255.255.255", "no ip ad", "int lo 10", "int g0/7", "router ospf 1", "passive default",
+    "no passive g0/0", "no passive-interface g0/0", "network 10.0.0.0 0.0.0.255 area 0", "network 10.0.0.0 0.0.0.255 area 1", "no network 10.0.0.0 0.0.0.255 area 1",
+    "default-information originate", "router eigrp 100", "passive g0/1", "no passive g0/1", "redistribute ospf 1 metric 1 2 3 4 5", "redistribute ospf 1 metric 9 2 3 4 5",
+    "no redistribute ospf 1", "eigrp router-id 1.1.1.1", "int range g0/0 - 1", "description Both", "switchport port-security maximum 2", "switchport port-security maximum 1",
+    "channel-group 1 mode active", "int po1", "switchport mode trunk", "no switchport mode trunk", "no int lo10", "no int g0/0", "no router bgp 65010", "vlan 20,30-31", "name LAB", "no vlan 30",
+    "ip access-list extended WEB", "permit tcp any any eq 443", "deny ip any any", "no deny ip any any", "int g0/0.10", "enc dot1q 10", "ena sec foo", "banner motd #Keep out#",
+    "ipv6 unicast-routing", "ipv6 route ::/0 2001:db8::1", "ipv6 router ospf 1", "router-id 1.1.1.1", "int g0/1", "ipv6 address 2001:db8:1::1/64", "ipv6 address fe80::1 link-local", "ipv6 ospf 1 area 0",
+    "no spanning-tree vlan 1", "spanning-tree vlan 10 root primary", "vtp mode server", "hostname Edge-1", "no", "no bogus", "interface",
+]
+IOS_CONFIG_SHOWS = ["show running-config", "sh run", "sh run int g0/1", "sh run int g 0/9", "sh run int", "sh run | s ospf|access", "sh run | i ^ip", "sh run | include 0$",
+                    "sh run | b router", "sh run | begin nope", "sh run | ex ^ ", "sh run | sec ^router ospf 1$", "sh run |", "sh run | nope x", "sh ver", "show run all", "sh"]
+
+
 def valid_lab_cases():
     return {"minimal": LAB_BASE, "after": LAB_AFTER, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
-            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS,
+            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS, "ios-config": LAB_IOS_CONFIG,
             "files": LAB_FILES, "files-mac": LAB_FILES_MAC, "files-cmd": LAB_FILES_CMD, "files-ps": LAB_FILES_PS}
 
 
@@ -392,6 +467,10 @@ SIM_SCRIPTS = {
             "do sh ip int br", "hostname Edge-1", "int g0/0", "ip add 192.0.2.1 255.255.255.0", "no shut",
             "bogus words", "do show version", "router ospf 1", "exit", "line con 0", "end", "configure terminal",
             "interface range g0/1 - 2", "exit", "vlan 10", "ip dhcp pool LAN", "exit", "route-map OUT permit 10", "end", "disable", "logout"],
+    "ios-config": ["show startup-config", "sh run | s router", "conf t", "int g0/9", "int g0/0", "ip address 203.0.113.2 255.255.255.252", "no shut", "ip add 10.0.0.9 255.255.255.0",
+                   "do sh run int g0/0", "int gi 0/1", "ip  add 203.0.113.2 255.255.255.252", "no shut", "router ospf 1", "passive g 0/0", "network 10.0.0.0 0.0.0.255 area 0", "nonsense here",
+                   "hostname Edge", "exit", "sh run | sec router", "show running-config", "sh start", "wr", "show startup-config", "conf t", "int range g0/0 - 1", "desc Both", "exit", "vlan 20", "end",
+                   "sh run | i desc", "copy run start", "sh run | i nope"],
 }
 
 _UNIX_LINES = """
@@ -613,6 +692,14 @@ def manuals_js() -> str:
     return template
 
 
+def ios_grammar_js() -> str:
+    """web/assets/js/core/iosgrammar.js: the tables of sparkquill.iosconf, for the browser."""
+    template = (ROOT.parent.parent / "scripts" / "iosgrammar.template.js").read_text(encoding="utf-8")
+    for name in ("GRAMMAR", "DEFAULTS", "INSTEAD", "INTERFACES", "LOGICAL"):
+        template = template.replace(f"/*{name}*/", json.dumps(getattr(iosconf, name), indent=2))
+    return template
+
+
 def dump(obj) -> str:
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
@@ -655,6 +742,8 @@ def render() -> dict[Path, str]:
                                               "runs": lab_sim(), "tabs": tab_cases()})
     files[ROOT / "labs" / "code.json"] = dump(code_cases())
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "labman.js"] = manuals_js()
+    files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "iosgrammar.js"] = ios_grammar_js()
+    files[ROOT / "labs" / "iosconf.json"] = dump(ios_config_cases())
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     files[ROOT / "backup.json"] = dump(backup_fixture())
     return files

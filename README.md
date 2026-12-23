@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,713 questions and 46 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,713 questions and 52 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -79,10 +79,10 @@ Learn the command line and new languages by using them. A lab opens with a short
 | **Python** (`>>>`) | REPL first steps · Loops and functions, line by line · Log and data drills · The analyst's standard library (hashlib, base64, ipaddress, re, json) |
 | **C#** (`>`) | Interactive first steps · LINQ drills · Build an app with the dotnet CLI |
 | **Rust** (`>>`) | REPL: vectors, strings and iterators · Build a project with cargo |
-| **Cisco IOS**, CCNA (`R1#`) | First steps on a router · VLANs and trunks · Spanning tree · Router-on-a-stick and DHCP · Single-area OSPF · Troubleshooting a down branch · SSH and access lists |
-| **Cisco IOS**, CCNP | Multi-area OSPF · eBGP to two providers · EtherChannel and HSRP |
+| **Cisco IOS**, CCNA (`R1#`) | First steps on a router · VLANs and trunks · Spanning tree · Router-on-a-stick and DHCP · Single-area OSPF · Troubleshooting a down branch · SSH and access lists · NAT and PAT · IPv6 and OSPFv3 · Port security and DHCP snooping |
+| **Cisco IOS**, CCNP | Multi-area OSPF · eBGP to two providers · EtherChannel and HSRP · EIGRP with a backup path · Redistribution without loops · Steering BGP with path attributes |
 
-Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs have real IOS modes: `enable`, `conf t`, `interface g0/1`, `exit`, `end` and `do show ...` move you around as they would on a router, and every word can be shortened (`sh ip int br`). SparkQuill is not affiliated with Cisco.
+Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs have real IOS modes: `enable`, `conf t`, `interface g0/1`, `exit`, `end` and `do show ...` move you around as they would on a router, and every word can be shortened (`sh ip int br`). `show running-config` prints the configuration you typed, with `| section` and `| include`. SparkQuill is not affiliated with Cisco.
 
 ### ⏱️ Speed run
 

@@ -13,6 +13,7 @@ import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, isMatch, 
 import { DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, isPlainObject, text, unknownKeys } from './schema.js';
 import { fetchJson } from './decks.js';
 import { CONTINUATION, indentProblem, needsMore, sameBlock } from './labcode.js';
+import { IosConfig, MAX_CONFIG, checkConfig, isShowStartup, refused, savedReply, sectionHeads, understand } from './iosconf.js';
 import { LabFS, POSIX_COMMANDS, checkFiles } from './labfs.js';
 import { CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, askedManual, manual, noManual } from './labman.js';
 
@@ -47,8 +48,8 @@ export const LAB_LIMITS = Object.freeze({
   maxHistory: 200,
 });
 
-export const LAB_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'platform', 'shell', 'difficulty', 'host', 'user', 'cwd', 'timeLimit', 'briefing', 'objectives', 'commands', 'files']);
-export const OBJECTIVE_KEYS = Object.freeze(['id', 'task', 'hint', 'accept', 'match', 'caseSensitive', 'in', 'output', 'cwd', 'explanation', 'after']);
+export const LAB_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'platform', 'shell', 'difficulty', 'host', 'user', 'cwd', 'timeLimit', 'briefing', 'objectives', 'commands', 'files', 'config']);
+export const OBJECTIVE_KEYS = Object.freeze(['id', 'task', 'hint', 'accept', 'match', 'caseSensitive', 'in', 'output', 'cwd', 'explanation', 'after', 'section']);
 export const COMMAND_KEYS = Object.freeze(['accept', 'match', 'caseSensitive', 'in', 'output', 'cwd']);
 
 const HOST = /^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$/;
@@ -214,6 +215,12 @@ export function checkLab(raw) {
         if (after && after !== oid && objectives.some((x) => x.id === after)) obj.after = after;
         else add(`${p}.after`, 'must be the id of an objective above this one');
       }
+      if (o.section !== undefined && o.section !== null) {
+        const section = typeof o.section === 'string' ? o.section.trim() : '';
+        if (!('config' in raw)) add(`${p}.section`, "needs the lab's config");
+        else if (!sectionHeads(section).length) add(`${p}.section`, 'must be a line that opens a section, such as "interface GigabitEthernet0/1"');
+        else obj.section = section;
+      }
       objectives.push(obj);
       return undefined;
     });
@@ -237,6 +244,11 @@ export function checkLab(raw) {
   }
 
   const files = raw.files !== undefined ? checkFiles(raw.files, shell, add) : [];
+  let config = '';
+  if (raw.config !== undefined) {
+    if (shell && shell !== 'ios') add('config', 'is only for ios labs');
+    else config = checkConfig(raw.config, add);
+  }
 
   if (issues.length) return { lab: null, issues };
   // Key order matches the Python writer.
@@ -254,6 +266,7 @@ export function checkLab(raw) {
   lab.objectives = objectives;
   if (commands.length) lab.commands = commands;
   if (files.length) lab.files = files;
+  if (config) lab.config = config;
   return { lab, issues };
 }
 
@@ -314,6 +327,7 @@ export const IOS_SUBMODES = Object.freeze([
   [`${INT}[ \\t]+range[ \\t]+[^ \\t].*`, '(config-if-range)#'],
   [`${INT}[ \\t]*[A-Za-z-]+[0-9/]+\\.[0-9]+`, '(config-subif)#'],
   [`${INT}[ \\t]*[A-Za-z-]+[ \\t]*[0-9/.:]+`, '(config-if)#'],
+  ['ipv6[ \\t]+router[ \\t]+(?:ospf|eigrp)[ \\t]+[0-9]+', '(config-rtr)#'],
   ['router[ \\t]+(?:ospf|eigrp|bgp|rip)(?:[ \\t]+[0-9]+)?', '(config-router)#'],
   ['line[ \\t]+(?:con|console|vty|aux)(?:[ \\t]+[0-9]+)*', '(config-line)#'],
   ['vlan[ \\t]+[0-9]+(?:[,-][0-9]+)*', '(config-vlan)#'],
@@ -420,6 +434,8 @@ export class LabSession {
     this.state = state;
     /** The lab's files, or null when it has none. */
     this.fs = lab.files && lab.files.length ? new LabFS(lab, { home: homeDir(lab), start: startDir(lab), user: lab.user || DEFAULT_USER, host: lab.host || DEFAULT_HOST }) : null;
+    /** The running configuration of a Cisco lab with config, or null. */
+    this.config = lab.config ? new IosConfig(state.config ?? lab.config) : null;
   }
 
   /** @param {object} lab From validateLab. @param {{timed?: boolean}} [options] */
@@ -454,6 +470,12 @@ export class LabSession {
     if (!Array.isArray(done) || done.some((d) => !ids.includes(d)) || new Set(done).size !== done.length) fail('the lab has changed');
     if (typeof saved.cwd !== 'string' || !Array.isArray(saved.history)) fail('the saved state is damaged');
     if (!Number.isInteger(saved.hints) || saved.hints < 0) fail('the saved state is damaged');
+    if ('config' in saved) {
+      const texts = [saved.config, saved.startup ?? ''];
+      if (!lab.config || texts.some((t) => typeof t !== 'string' || t.length > 2 * MAX_CONFIG) || new IosConfig(saved.config).unknown.length || !Array.isArray(saved.section ?? [])) {
+        fail('the saved state is damaged');
+      }
+    }
     const misses = saved.misses === undefined ? 0 : saved.misses;
     if (!Number.isInteger(misses) || misses < 0) fail('the saved state is damaged');
     if ('host' in saved && !(typeof saved.host === 'string' && HOST.test(saved.host))) fail('the saved state is damaged');
@@ -519,7 +541,9 @@ export class LabSession {
         const here = this.state.cwd;
         this.arrive(hit, obj);
         this.rename(renamed);
-        let output = obj.output || this.commandOutput(attempts);
+        const shown = this.iosExec(attempts);
+        let output = obj.output || this.commandOutput(attempts) || shown || '';
+        this.configure(typed, here, output);
         const found = output || !this.fs ? null : this.fs.run(typed, here);
         if (found) {
           output = found[0];
@@ -533,17 +557,32 @@ export class LabSession {
     for (const cmd of this.lab.commands || []) {
       const hit = this.hit(cmd, attempts);
       if (hit !== null) {
+        const here = this.state.cwd;
         this.arrive(hit, cmd);
         this.rename(renamed);
-        return reply('command', cmd.output || '');
+        const shown = this.iosExec(attempts);
+        this.configure(typed, here, cmd.output || '');
+        return reply('command', cmd.output || shown || '');
       }
     }
     const shell = this.lab.shell;
     if (shell === 'ios') {
+      const shown = this.iosExec(attempts);
+      if (shown !== null) return reply('command', shown);
+      if (this.configure(typed, this.state.cwd, '')) {
+        this.rename(renamed);
+        return reply('command');
+      }
+      if (this.config && !IOS_EXEC_MODES.includes(this.state.cwd) && sectionHeads(typed).length) {
+        // no such interface
+        this.state.misses = (this.state.misses || 0) + 1;
+        return reply('unknown', notFound(shell, '', { mode: this.state.cwd, pad: this.prompt.length }));
+      }
       const target = iosNavigate(this.state.cwd, typed);
       if (target === IOS_EXIT) return reply('exit');
       if (target !== null) {
         this.state.cwd = target;
+        this.leaveSection();
         return reply('command');
       }
       if (renamed) {
@@ -736,7 +775,8 @@ export class LabSession {
   /** @private The folder (mode) an entry matched in, or null. An entry with "in" only applies there. */
   hit(entry, attempts) {
     for (const [text, where] of attempts) {
-      if ((entry.in === undefined || entry.in === where) && (matches(entry, text, this.lab.shell) || this.sameFiles(entry, text, where))) return where;
+      if ((entry.in === undefined || entry.in === where) && this.inSection(entry)
+        && (matches(entry, text, this.lab.shell) || this.sameFiles(entry, text, where) || this.sameConfig(entry, text, where))) return where;
     }
     return null;
   }
@@ -769,7 +809,62 @@ export class LabSession {
     if (name) this.state.host = name;
   }
 
+  /** @private Put a configuration command typed in `mode` into the running configuration. False when it isn't one. */
+  configure(typed, mode, output) {
+    if (!this.config) return false;
+    const done = IOS_EXEC_MODES.includes(mode) || refused(output) ? null : this.config.apply(typed, this.state.section ?? []);
+    if (done) {
+      const { opened, heads, isGlobal } = done;
+      if (opened) {
+        this.state.cwd = heads.length > 1 && heads[0].startsWith('interface ') ? '(config-if-range)#' : iosNavigate('(config)#', heads[0]) || this.state.cwd;
+      } else if (isGlobal) this.state.cwd = '(config)#';
+      this.state.section = heads;
+      this.state.config = this.config.text({ everything: true });
+    }
+    this.leaveSection();
+    return done !== null;
+  }
+
   /** @private */
+  leaveSection() {
+    if (this.config && (this.state.cwd === '(config)#' || IOS_EXEC_MODES.includes(this.state.cwd))) this.state.section = [];
+  }
+
+  /** @private The output of an EXEC command that reads or saves the configuration, else null. */
+  iosExec(attempts) {
+    if (!this.config) return null;
+    for (const [line, where] of attempts) {
+      if (where !== '#') continue;
+      const shown = this.config.show(line);
+      if (shown !== null) return shown;
+      const saved = savedReply(line);
+      if (saved) {
+        this.state.startup = this.config.text();
+        return saved;
+      }
+      if (isShowStartup(line)) {
+        const startup = this.state.startup || new IosConfig(this.lab.config).text();
+        return `Using ${Array.from(startup).length + 1} out of 262136 bytes\n${startup}`;
+      }
+    }
+    return null;
+  }
+
+  /** @private The same configuration command, written another way (only in labs with config). */
+  sameConfig(entry, line, where) {
+    if (!this.config || IOS_EXEC_MODES.includes(where) || entry.match !== 'abbrev') return false;
+    const heads = this.state.section ?? [];
+    const kind = where === '(config)#' || !heads.length ? 'global' : understand('global', heads[0]).opens;
+    const typed = understand(kind, line);
+    if (typed === null || typed.text.includes('<removed>')) return false; // a password has to be the right one
+    return entry.accept.some((a) => understand(kind, a)?.text === typed.text);
+  }
+
+  /** @private Whether the player is in the section an objective asks for (section). */
+  inSection(entry) {
+    return entry.section === undefined || sectionHeads(entry.section).every((h) => (this.state.section ?? []).includes(h));
+  }
+
   /**
    * Objectives in the order a line is tried: open ones, then solved ones with the newest answer first.
    * One that waits for another (after) is left out until that one is solved.
@@ -783,6 +878,7 @@ export class LabSession {
 
   /** An accepted line that found nothing in the lab's files, such as the right name in the wrong folder. */
   cameUpEmpty(obj, typed, attempts) {
+    if (this.config && !obj.output && attempts.some(([line, where]) => where === '#' && this.config.show(line) === '')) return true;
     if (!this.fs || obj.output || obj.cwd) return false;
     if ((this.lab.commands || []).some((cmd) => this.hit(cmd, attempts) !== null)) return false;
     return this.fs.run(typed, this.state.cwd) !== null && this.fs.failed;

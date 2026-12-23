@@ -5,6 +5,7 @@
 import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE } from './matching.js';
 import { CODE_SHELLS, LAB_LIMITS, LAB_SCHEMA, LabSession, checkLab } from './lab.js';
 import { FS_SHELLS } from './labfs.js';
+import { sectionHeads } from './iosconf.js';
 import { slugify } from './schema.js';
 
 /** Where a lab can run, as "platform/shell". */
@@ -26,14 +27,14 @@ export function splitAnswers(text) {
 
 const joinAnswers = (accept) => (accept.some((a) => a.includes('\n')) ? `${accept.join('\n---\n')}\n---` : accept.join('\n'));
 
-export const blankObjective = () => ({ id: '', task: '', hint: '', acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '', explanation: '', after: '' });
+export const blankObjective = () => ({ id: '', task: '', hint: '', acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '', explanation: '', after: '', section: '' });
 export const blankCommand = () => ({ acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '' });
 export const blankFile = () => ({ path: '', kind: 'text', content: '', size: '', modified: '', owner: '', mode: '', hidden: false });
 
 export function blankLab() {
   return {
     originalId: null, id: '', idTouched: false, title: '', description: '', tags: '', place: 'linux/bash', difficulty: '',
-    host: '', user: '', cwd: '', timeLimit: '', briefing: '', objectives: [{ ...blankObjective(), id: 't1' }], commands: [], files: [],
+    host: '', user: '', cwd: '', timeLimit: '', briefing: '', objectives: [{ ...blankObjective(), id: 't1' }], commands: [], files: [], config: '',
   };
 }
 
@@ -65,7 +66,7 @@ export function toDraft(lab, { asCopy = false } = {}) {
     cwd: str(lab.cwd),
     timeLimit: str(lab.timeLimit),
     briefing: lab.briefing,
-    objectives: lab.objectives.map((o) => ({ id: o.id, task: o.task, hint: str(o.hint), ...toLines(o), explanation: str(o.explanation), after: str(o.after) })),
+    objectives: lab.objectives.map((o) => ({ id: o.id, task: o.task, hint: str(o.hint), ...toLines(o), explanation: str(o.explanation), after: str(o.after), section: str(o.section) })),
     commands: (lab.commands || []).map(toLines),
     files: (lab.files || []).map((f) => ({
       path: f.path,
@@ -77,6 +78,7 @@ export function toDraft(lab, { asCopy = false } = {}) {
       mode: str(f.mode),
       hidden: Boolean(f.hidden),
     })),
+    config: str(lab.config),
   };
 }
 
@@ -154,10 +156,12 @@ export function toLab(draft) {
     Object.assign(out, fromLines(o));
     if (o.explanation.trim()) out.explanation = o.explanation;
     if (o.after) out.after = o.after;
+    if (shell === 'ios' && o.section.trim()) out.section = o.section;
     return out;
   });
   if (draft.commands.length) lab.commands = draft.commands.map(fromLines);
   if (draft.files.length && FS_SHELLS.includes(shell)) lab.files = draft.files.map(fromFile);
+  if (draft.config.trim() && shell === 'ios') lab.config = draft.config;
   return lab;
 }
 
@@ -180,7 +184,11 @@ export function tryObjectives(lab) {
       if (obj.cwd) session.state.cwd = obj.cwd;
       return { id: obj.id, ok: !problems.length, line: '', output: obj.output || '', problems };
     }
-    if (obj.in !== undefined) session.state.cwd = obj.in;
+    if (obj.in !== undefined && obj.in !== session.state.cwd) {
+      session.state.cwd = obj.in;
+      if (session.config) session.state.section = [];
+    }
+    if (obj.section !== undefined) session.state.section = sectionHeads(obj.section);
     const before = session.toJSON();
     let first = null;
     obj.accept.forEach((line, i) => {
@@ -218,7 +226,7 @@ export function playable(raw) {
       const bad = new Set(issues.filter((i) => i.path.startsWith(`${list}[`)).map((i) => Number(/\[(\d+)\]/.exec(i.path)[1])));
       if (bad.size) lab[list] = lab[list].filter((_, i) => !bad.has(i));
     }
-    for (const key of ['host', 'user', 'cwd']) if (issues.some((i) => i.path === key)) delete lab[key];
+    for (const key of ['host', 'user', 'cwd', 'config']) if (issues.some((i) => i.path === key)) delete lab[key];
   }
   return null;
 }

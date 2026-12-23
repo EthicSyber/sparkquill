@@ -113,7 +113,7 @@ def test_published_labs_can_be_finished(path):
             assert obj.get("hint") and (obj.get("output") or obj.get("explanation") or lab.get("files")), \
                 f"{obj['id']}: regex objectives need a hint, and an output, an explanation or files"
             continue
-        for accepted in obj["accept"][1:] if lab.get("files") else []:  # every other way works with the files too
+        for accepted in obj["accept"][1:] if lab.get("files") or lab.get("config") else []:  # every other way works too
             other = LabSession.restore(lab, session.to_dict())
             assert other.run(accepted).completed == [obj["id"]], accepted
         reply = session.run(obj["accept"][0])

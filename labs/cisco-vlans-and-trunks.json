@@ -107,7 +107,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if-range)#",
-      "explanation": "An access port never trunks, even if the other end asks with DTP."
+      "explanation": "An access port never trunks, even if the other end asks with DTP.",
+      "section": "interface range FastEthernet0/1 - 12"
     },
     {
       "id": "accvlan",
@@ -118,7 +119,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if-range)#",
-      "explanation": "Untagged frames on these ports now belong to VLAN 10."
+      "explanation": "Untagged frames on these ports now belong to VLAN 10.",
+      "section": "interface range FastEthernet0/1 - 12"
     },
     {
       "id": "uplink",
@@ -147,7 +149,8 @@
       "match": "abbrev",
       "in": "(config-if)#",
       "output": "%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
-      "explanation": "On some switches you must first set switchport trunk encapsulation dot1q. This one only does 802.1Q."
+      "explanation": "On some switches you must first set switchport trunk encapsulation dot1q. This one only does 802.1Q.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "native",
@@ -158,7 +161,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "Both ends must agree, or CDP logs a native VLAN mismatch. Moving it off VLAN 1 is a security habit."
+      "explanation": "Both ends must agree, or CDP logs a native VLAN mismatch. Moving it off VLAN 1 is a security habit.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "allowed",
@@ -170,7 +174,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "Careful: switchport trunk allowed vlan add 30 adds one. Without add, the list is replaced."
+      "explanation": "Careful: switchport trunk allowed vlan add 30 adds one. Without add, the list is replaced.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "nonego",
@@ -181,7 +186,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "DTP lets an attacker's PC ask for a trunk. Hard-code the mode and turn it off."
+      "explanation": "DTP lets an attacker's PC ask for a trunk. Hard-code the mode and turn it off.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "end",
@@ -254,5 +260,6 @@
       "in": "#",
       "output": "Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nSW2              Gig 0/1           144             S I    WS-C2960X Gig 0/1"
     }
-  ]
+  ],
+  "config": "version 15.2\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname SW1\nvtp mode transparent\nspanning-tree mode rapid-pvst\nspanning-tree extend system-id\nvlan 99\n name NATIVE\ninterface FastEthernet0/1\ninterface FastEthernet0/2\ninterface FastEthernet0/3\ninterface FastEthernet0/4\ninterface FastEthernet0/5\ninterface FastEthernet0/6\ninterface FastEthernet0/7\ninterface FastEthernet0/8\ninterface FastEthernet0/9\ninterface FastEthernet0/10\ninterface FastEthernet0/11\ninterface FastEthernet0/12\ninterface FastEthernet0/13\ninterface FastEthernet0/14\ninterface FastEthernet0/15\ninterface FastEthernet0/16\ninterface FastEthernet0/17\ninterface FastEthernet0/18\ninterface FastEthernet0/19\ninterface FastEthernet0/20\ninterface FastEthernet0/21\ninterface FastEthernet0/22\ninterface FastEthernet0/23\ninterface FastEthernet0/24\ninterface GigabitEthernet0/1\ninterface GigabitEthernet0/2\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

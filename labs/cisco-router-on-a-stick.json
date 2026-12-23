@@ -59,7 +59,8 @@
       ],
       "match": "abbrev",
       "in": "(config-subif)#",
-      "explanation": "You must set the encapsulation before IOS will take an IP address on a subinterface."
+      "explanation": "You must set the encapsulation before IOS will take an IP address on a subinterface.",
+      "section": "interface GigabitEthernet0/0.10"
     },
     {
       "id": "ip10",
@@ -70,7 +71,8 @@
       ],
       "match": "abbrev",
       "in": "(config-subif)#",
-      "explanation": "IOS wants a dotted mask, not /24."
+      "explanation": "IOS wants a dotted mask, not /24.",
+      "section": "interface GigabitEthernet0/0.10"
     },
     {
       "id": "sub20",
@@ -97,7 +99,8 @@
       ],
       "match": "abbrev",
       "in": "(config-subif)#",
-      "explanation": "Each subinterface needs its own VLAN."
+      "explanation": "Each subinterface needs its own VLAN.",
+      "section": "interface GigabitEthernet0/0.20"
     },
     {
       "id": "ip20",
@@ -108,7 +111,8 @@
       ],
       "match": "abbrev",
       "in": "(config-subif)#",
-      "explanation": "Two gateways on one cable."
+      "explanation": "Two gateways on one cable.",
+      "section": "interface GigabitEthernet0/0.20"
     },
     {
       "id": "phys",
@@ -136,7 +140,8 @@
       "match": "abbrev",
       "in": "(config-if)#",
       "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up",
-      "explanation": "Router interfaces start shut down. Subinterfaces come up with their parent."
+      "explanation": "Router interfaces start shut down. Subinterfaces come up with their parent.",
+      "section": "interface GigabitEthernet0/0"
     },
     {
       "id": "exclude",
@@ -245,5 +250,6 @@
       "in": "#",
       "output": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 192.168.20.50, timeout is 2 seconds:\n.!!!!\nSuccess rate is 80 percent (4/5), round-trip min/avg/max = 1/1/2 ms"
     }
-  ]
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\ninterface GigabitEthernet0/0\n no ip address\n shutdown\ninterface GigabitEthernet0/1\n no ip address\n shutdown\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

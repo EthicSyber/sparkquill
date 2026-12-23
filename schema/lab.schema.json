@@ -125,6 +125,12 @@
         "$ref": "#/$defs/file"
       },
       "description": "Files and folders of a small read-only disk (bash, zsh, cmd and powershell). ls, cd, cat, grep and similar commands then answer from it. Folders on the way are made for you"
+    },
+    "config": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "description": "ios labs: the running configuration at the start. Commands change it, and show running-config prints it"
     }
   },
   "$defs": {
@@ -198,6 +204,10 @@
         "after": {
           "type": "string",
           "description": "Id of an objective above this one that must be solved first, so checking a fix doesn't count before the fix"
+        },
+        "section": {
+          "type": "string",
+          "description": "ios labs with config: the command counts only in this section, such as interface GigabitEthernet0/1"
         }
       }
     },
@@ -321,7 +331,8 @@
       "A typed line completes the first open objective it matches (one with after waits for that objective), and a line for solved objectives gets the newest answer; otherwise the first matching command answers; otherwise a request for help prints a short manual page; otherwise files answer; otherwise a built-in (help, hint, tasks, history, clear, exit); otherwise a known command says there is no output for it, and anything else gets the shell's own not-found error.",
       "The lab file is named <id>.json.",
       "Strings are trimmed (outputs keep their leading spaces) and blank required strings are rejected.",
-      "files need a system shell. Paths are unique (ignoring case on Windows), nothing is inside a file, and a file has content or a size, not both."
+      "files need a system shell. Paths are unique (ignoring case on Windows), nothing is inside a file, and a file has content or a size, not both.",
+      "config needs an ios lab, and every line in it must be an IOS command the simulator knows (GRAMMAR in src/sparkquill/iosconf.py). section needs config, and opens a section of it."
     ]
   }
 }

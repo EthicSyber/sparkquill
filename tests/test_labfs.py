@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+import select
 import subprocess
 import sys
 import time
@@ -93,27 +94,34 @@ def test_tab_in_a_real_terminal():
     seen = b""
 
     def until(text: bytes):
+        """Read up to and including ``text``. What came after it stays for the next call."""
         nonlocal seen
         end = time.monotonic() + 20
         while text not in seen:
-            assert time.monotonic() < end, seen
+            ready = select.select([fd], [], [], max(0, end - time.monotonic()))[0]
+            assert ready, f"{text!r} did not come: {seen.decode(errors='replace')}"
             try:
                 seen += os.read(fd, 4096)
             except OSError:  # the program ended: show what it said
                 pytest.fail(f"sparkquill lab stopped before {text!r}:\n{seen.decode(errors='replace')}")
-        seen = b""
-    until(b"open the terminal")
-    os.write(fd, b"\n")
-    until(b"$ ")
-    os.write(fd, b"cat no\t")
-    until(b"tes.txt")
-    os.write(fd, b"\n")
-    until(b"TODO")
-    until(b"$ ")
-    os.write(fd, b"exit\n")
-    until(b"hints used")
-    assert player.wait(20) in (0, 1)
-    os.close(fd)
+        seen = seen.split(text, 1)[1]
+
+    try:
+        until(b"open the terminal")
+        os.write(fd, b"\n")
+        until(b"$ ")
+        os.write(fd, b"cat no\t")
+        until(b"tes.txt")
+        os.write(fd, b"\n")
+        until(b"TODO")
+        until(b"$ ")
+        os.write(fd, b"exit\n")
+        until(b"hints used")
+        assert player.wait(20) in (0, 1)
+    finally:
+        player.kill()
+        player.wait()
+        os.close(fd)
 
 
 def test_labs_with_files_load():

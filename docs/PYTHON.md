@@ -278,6 +278,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.speedrun` | The website's speed-run ladders: loading and checking them |
 | `sparkquill.labfs` | The read-only files of a lab and the commands that answer from them |
 | `sparkquill.labman` | Short manual pages for the commands in labs |
+| `sparkquill.iosconf` | The running configuration of a Cisco lab |
 | `sparkquill.matching` | How typed answers are compared |
 | `sparkquill.csvio` | CSV import and export |
 | `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
@@ -660,6 +661,7 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | `complete(line)` | What Tab does: `(line, choices)`. The line comes back longer when there is one way to go on; several ways are listed in `choices`. Objectives are never used, and language consoles have no completion |
 | `needs_more(text)`, `continuation` | True while the typed code is not finished (a Python block, an open bracket), and the prompt to show for its next line (`"... "`). Join the lines with `\n` and pass them to `run` |
 | `fs` | The lab's files, a `labfs.LabFS`, or `None` |
+| `config` | The running configuration of a Cisco lab, an `iosconf.IosConfig`, or `None` |
 | `hint()` | The next objective's hint (counted in `results()`) |
 | `expire()` | The countdown hit zero |
 | `prompt`, `cwd`, `done`, `total`, `time_limit` | Current prompt and folder, completed objective ids, objective count, seconds allowed |
@@ -700,6 +702,19 @@ print(code.needs_more("\n".join(lines)), repr(code.continuation))   # True '... 
 ```
 
 `labcode.needs_more(shell, text)` is the rule behind it, `labcode.indent_problem(text)` finds a Python line with the wrong indentation, `labcode.same_block(typed, answer)` compares two blocks of Python however far each is indented, and `labcode.CONTINUATION` has the prompt of each shell.
+
+**Cisco configurations.** A Cisco lab with `config` keeps a [running configuration](SCHEMA.md#the-configuration-of-a-cisco-lab). `iosconf.IosConfig(text)` works on its own too:
+
+```python
+from sparkquill.iosconf import IosConfig
+
+config = IosConfig("interface GigabitEthernet0/0\n shutdown")
+opened, heads, is_global = config.apply("int g0/0", [])      # opens the section
+config.apply("ip add 192.0.2.1 255.255.255.0", heads)
+print(config.show("sh run | include address"))              #  ip address 192.0.2.1 255.255.255.0
+```
+
+`apply(typed, heads)` returns `None` for a line IOS would refuse. `text()` is the whole configuration, and `show(typed)` answers `show running-config` and its forms. `understand(kind, line)` reads one line, `section_heads(line)` names the sections it opens, and `check_config(raw, add)` validates a lab's `config`. `GRAMMAR` lists every command, by section.
 
 **Files and manual pages.** A lab with `files` answers `ls`, `cd`, `cat`, `grep` and similar commands from them ([what is simulated](SCHEMA.md#files-in-a-lab)). `labfs.LabFS` is that disk: `run(typed, cwd)` returns `(output, folder)`, or `None` for a line it doesn't simulate, and `failed` says whether the last line found nothing. `labfs.check_files(raw, shell, add)` validates the list, and `FS_SHELLS`, `FS_LIMITS` and `FILE_KEYS` are its constants. `labman.manual(shell, name)` returns a manual page or `None`, and `labman.asked_manual(shell, typed)` the command a line such as `man ls` or `dir /?` asks about.
 

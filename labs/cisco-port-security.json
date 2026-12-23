@@ -1,0 +1,243 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-port-security",
+  "title": "Cisco switching: port security and DHCP snooping",
+  "description": "Limit which devices a port accepts, and stop a fake DHCP server from handing out addresses.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "switching",
+    "security"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "SW1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "Someone plugged a home router into a desk socket. It answered DHCP requests, and half the floor lost the network. Make that impossible on SW1. Desks are on F0/1 to F0/4 in VLAN 10. The real DHCP server is behind the uplink, G0/1.\n\n  switchport port-security                     turn it on (the settings alone do nothing)\n  switchport port-security maximum 2           a PC and the phone it plugs into\n  switchport port-security violation restrict  drop and count; shutdown (the default) closes the port\n  switchport port-security mac-address sticky  learn addresses and keep them in the config\n  ip dhcp snooping / ip dhcp snooping vlan 10  only trusted ports may answer DHCP\n  ip dhcp snooping trust                       (interface) the way to the real server\n  ip dhcp snooping limit rate 15               (interface) DHCP packets a second\n  show port-security / show ip dhcp snooping\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "range",
+      "task": "Open the desk ports F0/1 to F0/4 together.",
+      "hint": "interface range f0/1 - 4",
+      "accept": [
+        "interface range FastEthernet0/1 - 4"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if-range)#"
+    },
+    {
+      "id": "max",
+      "task": "Allow two devices on each port.",
+      "hint": "switchport port-security maximum 2",
+      "accept": [
+        "switchport port-security maximum 2"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "The default is one, too few for a PC behind an IP phone.",
+      "section": "interface range FastEthernet0/1 - 4"
+    },
+    {
+      "id": "viol",
+      "task": "When a third shows up, drop its frames and count them, but leave the port on.",
+      "hint": "violation protect, restrict or shutdown?",
+      "accept": [
+        "switchport port-security violation restrict"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "protect drops without counting. shutdown, the default, puts the port in err-disabled.",
+      "section": "interface range FastEthernet0/1 - 4"
+    },
+    {
+      "id": "sticky",
+      "task": "Learn the addresses and keep them in the configuration.",
+      "hint": "switchport port-security mac-address sticky",
+      "accept": [
+        "switchport port-security mac-address sticky"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "On a real switch, each address it learns becomes a line of the running-config. Save it, or a reload forgets them.",
+      "section": "interface range FastEthernet0/1 - 4"
+    },
+    {
+      "id": "on",
+      "task": "Turn port security on.",
+      "hint": "The command without any option.",
+      "accept": [
+        "switchport port-security"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "Easy to forget: without this line the others are only settings.",
+      "section": "interface range FastEthernet0/1 - 4"
+    },
+    {
+      "id": "snoop",
+      "task": "Turn on DHCP snooping for the switch.",
+      "hint": "ip dhcp snooping",
+      "accept": [
+        "ip dhcp snooping"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Now the switch reads DHCP messages and notes which address each device got."
+    },
+    {
+      "id": "snoopvlan",
+      "task": "Turn it on for VLAN 10.",
+      "hint": "ip dhcp snooping vlan 10",
+      "accept": [
+        "ip dhcp snooping vlan 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "It needs both: once for the switch and once for each VLAN."
+    },
+    {
+      "id": "opt82",
+      "task": "Stop the switch from adding option 82 to requests.",
+      "hint": "no ip dhcp snooping information option",
+      "accept": [
+        "no ip dhcp snooping information option"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Many DHCP servers ignore requests that carry option 82 without a relay address, so clients would get nothing."
+    },
+    {
+      "id": "up",
+      "task": "Open the uplink, G0/1.",
+      "hint": "interface GigabitEthernet0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "trust",
+      "task": "Trust DHCP answers from there.",
+      "hint": "ip dhcp snooping trust",
+      "accept": [
+        "ip dhcp snooping trust"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Every other port is untrusted. A DHCP offer that comes in on one is dropped.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "range2",
+      "task": "Open the desk ports again.",
+      "hint": "interface range f0/1 - 4",
+      "accept": [
+        "interface range FastEthernet0/1 - 4"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if-range)#",
+      "after": "trust"
+    },
+    {
+      "id": "rate",
+      "task": "Allow at most 15 DHCP packets a second on them.",
+      "hint": "ip dhcp snooping limit rate 15",
+      "accept": [
+        "ip dhcp snooping limit rate 15"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "explanation": "That stops a tool that asks for every free address (DHCP starvation).",
+      "section": "interface range FastEthernet0/1 - 4"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "rate"
+    },
+    {
+      "id": "ps",
+      "task": "Show port security for every port.",
+      "hint": "show port-security",
+      "accept": [
+        "show port-security"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action\n                (Count)       (Count)          (Count)\n---------------------------------------------------------------------------\n      Fa0/1              2            1                  0         Restrict\n      Fa0/2              2            2                  0         Restrict\n      Fa0/3              2            1                  0         Restrict\n      Fa0/4              2            0                  0         Restrict\n---------------------------------------------------------------------------\nTotal Addresses in System (excluding one mac per port)     : 1\nMax Addresses limit in System (excluding one mac per port) : 8192",
+      "explanation": "F0/2 has a phone and a PC. Nobody sits at F0/4.",
+      "after": "on"
+    },
+    {
+      "id": "snoopshow",
+      "task": "Show the DHCP snooping settings.",
+      "hint": "show ip dhcp snooping",
+      "accept": [
+        "show ip dhcp snooping"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Switch DHCP snooping is enabled\nDHCP snooping is configured on following VLANs:\n10\nDHCP snooping is operational on following VLANs:\n10\nInsertion of option 82 is disabled\n   circuit-id default format: vlan-mod-port\n   remote-id: 0011.2233.4400 (MAC)\nOption 82 on untrusted port is not allowed\nVerification of hwaddr field is enabled\nVerification of giaddr field is enabled\nDHCP snooping trust/rate is configured on the following Interfaces:\n\nInterface                  Trusted    Allow option    Rate limit (pps)\n-----------------------    -------    ------------    ----------------\nFastEthernet0/1            no         no              15\nFastEthernet0/2            no         no              15\nFastEthernet0/3            no         no              15\nFastEthernet0/4            no         no              15\nGigabitEthernet0/1         yes        yes             unlimited",
+      "explanation": "Only G0/1 is trusted. Check this line first when nobody gets an address.",
+      "after": "rate"
+    },
+    {
+      "id": "run",
+      "task": "Show the running-config of F0/1 only.",
+      "hint": "show running-config interface f0/1",
+      "accept": [
+        "show running-config interface FastEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "One interface range, four ports: every port has all the lines.",
+      "after": "rate"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show port-security interface f0/1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port Security              : Enabled\nPort Status                : Secure-up\nViolation Mode             : Restrict\nAging Time                 : 0 mins\nAging Type                 : Absolute\nSecureStatic Address Aging : Disabled\nMaximum MAC Addresses      : 2\nTotal MAC Addresses        : 1\nConfigured MAC Addresses   : 0\nSticky MAC Addresses       : 1\nLast Source Address:Vlan   : 0050.56a1.0021:10\nSecurity Violation Count   : 0"
+    },
+    {
+      "accept": [
+        "show ip dhcp snooping binding"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface\n------------------  ---------------  ----------  -------------  ----  --------------------\n00:50:56:A1:00:21   192.168.10.21    86112       dhcp-snooping   10    FastEthernet0/1\n00:50:56:A1:00:22   192.168.10.22    85903       dhcp-snooping   10    FastEthernet0/2\n00:50:56:A1:00:23   192.168.10.23    86240       dhcp-snooping   10    FastEthernet0/3\nTotal number of bindings: 3"
+    }
+  ],
+  "config": "!\nversion 15.2\n!\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\n!\nno service password-encryption\n!\nhostname SW1\n!\nvtp mode transparent\n!\nspanning-tree mode rapid-pvst\nspanning-tree extend system-id\n!\nvlan 10\n name STAFF\n!\ninterface FastEthernet0/1\n switchport access vlan 10\n switchport mode access\n!\ninterface FastEthernet0/2\n switchport access vlan 10\n switchport mode access\n!\ninterface FastEthernet0/3\n switchport access vlan 10\n switchport mode access\n!\ninterface FastEthernet0/4\n switchport access vlan 10\n switchport mode access\n!\ninterface FastEthernet0/5\n!\ninterface FastEthernet0/6\n!\ninterface FastEthernet0/7\n!\ninterface FastEthernet0/8\n!\ninterface GigabitEthernet0/1\n description Uplink\n switchport mode trunk\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh\n!\nend"
+}

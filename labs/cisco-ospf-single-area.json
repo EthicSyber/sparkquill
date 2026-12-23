@@ -177,5 +177,6 @@
       "in": "(config-router)#",
       "output": "% OSPF: Reference bandwidth is changed.\n        Please ensure reference bandwidth is consistent across all routers."
     }
-  ]
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\ninterface GigabitEthernet0/0\n description Users\n ip address 192.168.1.1 255.255.255.0\ninterface GigabitEthernet0/1\n description To R2\n ip address 10.0.12.1 255.255.255.252\n ip ospf network point-to-point\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

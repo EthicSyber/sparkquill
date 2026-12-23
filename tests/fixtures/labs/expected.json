@@ -359,6 +359,44 @@
       "message": "must be the id of an objective above this one"
     }
   ],
+  "invalid/config-not-ios": [
+    {
+      "path": "config",
+      "message": "is only for ios labs"
+    }
+  ],
+  "invalid/config-bad": [
+    {
+      "path": "config",
+      "message": "line 2 is not an IOS command this simulator knows: \"bogus\""
+    },
+    {
+      "path": "config",
+      "message": "line 3 is not an IOS command this simulator knows: \"foo bar\""
+    },
+    {
+      "path": "config",
+      "message": "line 5 is not an IOS command this simulator knows: \"ip address 1.2.3\""
+    }
+  ],
+  "invalid/config-blank": [
+    {
+      "path": "config",
+      "message": "must be a non-empty string"
+    }
+  ],
+  "invalid/section-bad": [
+    {
+      "path": "objectives[0].section",
+      "message": "must be a line that opens a section, such as \"interface GigabitEthernet0/1\""
+    }
+  ],
+  "invalid/section-without-config": [
+    {
+      "path": "objectives[0].section",
+      "message": "needs the lab's config"
+    }
+  ],
   "invalid/briefing-blank": [
     {
       "path": "briefing",
@@ -762,6 +800,78 @@
         "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up"
       }
     ]
+  },
+  "valid/ios-config": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-ios-config",
+    "title": "Cisco IOS with a configuration",
+    "platform": "cisco",
+    "shell": "ios",
+    "host": "R1",
+    "cwd": "#",
+    "briefing": "Configure the router.",
+    "objectives": [
+      {
+        "id": "ip",
+        "task": "Address g0/1.",
+        "accept": [
+          "ip address 203.0.113.2 255.255.255.252"
+        ],
+        "match": "abbrev",
+        "in": "(config-if)#",
+        "section": "interface g0/1"
+      },
+      {
+        "id": "up",
+        "task": "Turn it on.",
+        "accept": [
+          "no shutdown"
+        ],
+        "match": "abbrev",
+        "in": "(config-if)#",
+        "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up",
+        "section": "interface g0/1"
+      },
+      {
+        "id": "passive",
+        "task": "Keep hellos off g0/0.",
+        "accept": [
+          "passive-interface GigabitEthernet0/0"
+        ],
+        "match": "abbrev",
+        "in": "(config-router)#"
+      },
+      {
+        "id": "check",
+        "task": "Show the router section.",
+        "accept": [
+          "show running-config | section router"
+        ],
+        "match": "abbrev",
+        "in": "#"
+      },
+      {
+        "id": "save",
+        "task": "Save.",
+        "accept": [
+          "copy running-config startup-config",
+          "write memory"
+        ],
+        "match": "abbrev",
+        "in": "#"
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "ip address 10.0.0.9 255.255.255.0"
+        ],
+        "match": "abbrev",
+        "in": "(config-if)#",
+        "output": "% 10.0.0.0 overlaps with GigabitEthernet0/0"
+      }
+    ],
+    "config": "!\nversion 15.9\n!\nhostname R1\n!\nno ip domain lookup\n!\nvlan 10\n name STAFF\n!\ninterface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n no ip address\n shutdown\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n!\nend"
   },
   "valid/files": {
     "schema": "sparkquill.lab/1",

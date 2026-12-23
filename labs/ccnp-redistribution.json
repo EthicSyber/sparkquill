@@ -1,0 +1,247 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ccnp-redistribution",
+  "title": "Cisco: redistribution between OSPF and EIGRP",
+  "description": "Exchange routes between OSPF and EIGRP, with route tags so nothing comes back the way it went.",
+  "tags": [
+    "cisco",
+    "ccnp",
+    "routing",
+    "ospf",
+    "eigrp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "expert",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 900,
+  "briefing": "Two companies merged. Yours runs OSPF, theirs EIGRP 100, and R1 is in both. A second router, R4, will redistribute as well, so a route could go from OSPF to EIGRP on R1 and come back into OSPF on R4. Tags stop that loop: mark every route you carry over, and refuse the ones that are already marked.\n\n  From OSPF into EIGRP: tag 110        From EIGRP into OSPF: tag 90\n\n  route-map NAME deny 10 / match tag 90            drop what came from there\n  route-map NAME permit 20 / set tag 110           mark the rest\n  redistribute ospf 1 metric 1000000 10 255 1 1500 route-map NAME\n                                                   EIGRP needs a metric: bandwidth, delay, reliability, load, MTU\n  redistribute eigrp 100 subnets route-map NAME    without subnets, OSPF takes classful networks only\n\nOSPF and EIGRP are already running.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "oe10",
+      "task": "Start the route map OSPF-TO-EIGRP with a deny entry, number 10.",
+      "hint": "route-map OSPF-TO-EIGRP deny 10",
+      "accept": [
+        "route-map OSPF-TO-EIGRP deny 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#"
+    },
+    {
+      "id": "oe10m",
+      "task": "Make it match routes with tag 90.",
+      "hint": "match tag 90",
+      "accept": [
+        "match tag 90"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Tag 90 means: this route came from EIGRP. It must not go back.",
+      "section": "route-map OSPF-TO-EIGRP deny 10"
+    },
+    {
+      "id": "oe20",
+      "task": "Add a permit entry, number 20.",
+      "hint": "route-map OSPF-TO-EIGRP permit 20",
+      "accept": [
+        "route-map OSPF-TO-EIGRP permit 20"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#",
+      "explanation": "A route map ends with a hidden deny. Without this entry nothing would pass."
+    },
+    {
+      "id": "oe20s",
+      "task": "Give everything else tag 110.",
+      "hint": "set tag 110",
+      "accept": [
+        "set tag 110"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "The tag travels with each route, so R4 can tell that these came from OSPF.",
+      "section": "route-map OSPF-TO-EIGRP permit 20"
+    },
+    {
+      "id": "eo10",
+      "task": "Now the other direction: start EIGRP-TO-OSPF with a deny entry, number 10.",
+      "hint": "route-map EIGRP-TO-OSPF deny 10",
+      "accept": [
+        "route-map EIGRP-TO-OSPF deny 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#"
+    },
+    {
+      "id": "eo10m",
+      "task": "Make it match tag 110.",
+      "hint": "match tag 110",
+      "accept": [
+        "match tag 110"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Tag 110 means: this route came from OSPF. It must not go back.",
+      "section": "route-map EIGRP-TO-OSPF deny 10"
+    },
+    {
+      "id": "eo20",
+      "task": "Add a permit entry, number 20.",
+      "hint": "route-map EIGRP-TO-OSPF permit 20",
+      "accept": [
+        "route-map EIGRP-TO-OSPF permit 20"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#"
+    },
+    {
+      "id": "eo20s",
+      "task": "Give everything else tag 90.",
+      "hint": "set tag 90",
+      "accept": [
+        "set tag 90"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "The same rule the other way round. Give R4 the same two route maps, and no route goes round in circles.",
+      "section": "route-map EIGRP-TO-OSPF permit 20"
+    },
+    {
+      "id": "eigrp",
+      "task": "Open EIGRP 100.",
+      "hint": "router eigrp 100",
+      "accept": [
+        "router eigrp 100"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#"
+    },
+    {
+      "id": "redo",
+      "task": "Redistribute OSPF 1 with the metric 1000000 10 255 1 1500 and your route map.",
+      "hint": "redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPF-TO-EIGRP",
+      "accept": [
+        "redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPF-TO-EIGRP",
+        "redistribute ospf 1 route-map OSPF-TO-EIGRP metric 1000000 10 255 1 1500"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "EIGRP can't turn an OSPF cost into its own metric. Without one, the routes are never advertised.",
+      "section": "router eigrp 100"
+    },
+    {
+      "id": "ospf",
+      "task": "Open OSPF 1.",
+      "hint": "router ospf 1",
+      "accept": [
+        "router ospf 1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#"
+    },
+    {
+      "id": "rede",
+      "task": "Redistribute EIGRP 100, subnets too, with your route map.",
+      "hint": "redistribute eigrp 100 subnets route-map EIGRP-TO-OSPF",
+      "accept": [
+        "redistribute eigrp 100 subnets route-map EIGRP-TO-OSPF",
+        "redistribute eigrp 100 route-map EIGRP-TO-OSPF subnets"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "R1 is an ASBR now. The routes enter OSPF as type 5 LSAs, E2 with metric 20 unless you say otherwise.",
+      "section": "router ospf 1"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "rede"
+    },
+    {
+      "id": "lsa",
+      "task": "Show the OSPF database.",
+      "hint": "show ip ospf database",
+      "accept": [
+        "show ip ospf database"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "            OSPF Router with ID (1.1.1.1) (Process ID 1)\n\n                Router Link States (Area 0)\n\nLink ID         ADV Router      Age         Seq#       Checksum Link count\n1.1.1.1         1.1.1.1         24          0x80000005 0x00B2C1 1\n3.3.3.3         3.3.3.3         611         0x80000007 0x0051D9 2\n\n                Net Link States (Area 0)\n\nLink ID         ADV Router      Age         Seq#       Checksum\n10.0.13.2       3.3.3.3         611         0x80000002 0x0077AE\n\n                Type-5 AS External Link States\n\nLink ID         ADV Router      Age         Seq#       Checksum Tag\n10.0.12.0       1.1.1.1         24          0x80000001 0x00E415 90\n10.20.1.0       1.1.1.1         24          0x80000001 0x006A8C 90\n10.20.2.0       1.1.1.1         24          0x80000001 0x005F96 90",
+      "explanation": "The networks from EIGRP are type 5 LSAs with tag 90. R4 will see the tag and leave them alone.",
+      "after": "rede"
+    },
+    {
+      "id": "topo",
+      "task": "Show how EIGRP sees 10.30.1.0/24, a network from OSPF.",
+      "hint": "show ip eigrp topology 10.30.1.0/24",
+      "accept": [
+        "show ip eigrp topology 10.30.1.0/24"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "EIGRP-IPv4 Topology Entry for AS(100)/ID(1.1.1.1) for 10.30.1.0/24\n  State is Passive, Query origin flag is 1, 1 Successor(s), FD is 5120\n  Descriptor Blocks:\n  10.0.13.2, from Redistributed, Send flag is 0x0\n      Composite metric is (5120/0), route is External\n      Vector metric:\n        Minimum bandwidth is 1000000 Kbit\n        Total delay is 100 microseconds\n        Reliability is 255/255\n        Load is 1/255\n        Minimum MTU is 1500\n        Hop count is 0\n        Originating router is 1.1.1.1\n      External data:\n        AS number of route is 1\n        External protocol is OSPF, external metric is 2\n        Administrator tag is 110 (0x0000006E)",
+      "explanation": "External, protocol OSPF, tag 110. External EIGRP routes get administrative distance 170, so a real EIGRP route always wins.",
+      "after": "redo"
+    },
+    {
+      "id": "run",
+      "task": "Show the route maps in the running-config.",
+      "hint": "show running-config | section route-map",
+      "accept": [
+        "show running-config | section route-map",
+        "show running-config | section ^route-map"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "section also finds the two redistribute lines, because they name a route map. Put ^ in front to see only lines that start with it.",
+      "after": "rede"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show route-map"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "route-map EIGRP-TO-OSPF, deny, sequence 10\n  Match clauses:\n    tag 110 \n  Set clauses:\n  Policy routing matches: 0 packets, 0 bytes\nroute-map EIGRP-TO-OSPF, permit, sequence 20\n  Match clauses:\n  Set clauses:\n    tag 90\n  Policy routing matches: 0 packets, 0 bytes\nroute-map OSPF-TO-EIGRP, deny, sequence 10\n  Match clauses:\n    tag 90 \n  Set clauses:\n  Policy routing matches: 0 packets, 0 bytes\nroute-map OSPF-TO-EIGRP, permit, sequence 20\n  Match clauses:\n  Set clauses:\n    tag 110\n  Policy routing matches: 0 packets, 0 bytes"
+    },
+    {
+      "accept": [
+        "show ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Gateway of last resort is not set\n\n      1.0.0.0/32 is subnetted, 1 subnets\nC        1.1.1.1 is directly connected, Loopback0\n      10.0.0.0/8 is variably subnetted, 7 subnets, 3 masks\nC        10.0.12.0/30 is directly connected, GigabitEthernet0/0\nL        10.0.12.1/32 is directly connected, GigabitEthernet0/0\nC        10.0.13.0/30 is directly connected, GigabitEthernet0/1\nL        10.0.13.1/32 is directly connected, GigabitEthernet0/1\nD        10.20.1.0/24 [90/3072] via 10.0.12.2, 01:12:09, GigabitEthernet0/0\nD        10.20.2.0/24 [90/3072] via 10.0.12.2, 01:12:09, GigabitEthernet0/0\nO        10.30.1.0/24 [110/2] via 10.0.13.2, 01:10:44, GigabitEthernet0/1"
+    }
+  ],
+  "config": "!\nversion 15.9\n!\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\n!\nno service password-encryption\n!\nhostname R1\n!\nno ip domain lookup\n!\ninterface Loopback0\n ip address 1.1.1.1 255.255.255.255\n!\ninterface GigabitEthernet0/0\n description To R2, EIGRP\n ip address 10.0.12.1 255.255.255.252\n!\ninterface GigabitEthernet0/1\n description To R3, OSPF\n ip address 10.0.13.1 255.255.255.252\n!\nrouter eigrp 100\n network 10.0.12.0 0.0.0.3\n eigrp router-id 1.1.1.1\n!\nrouter ospf 1\n router-id 1.1.1.1\n network 10.0.13.0 0.0.0.3 area 0\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh\n!\nend"
+}

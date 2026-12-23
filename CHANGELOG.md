@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.21.4] - 2026-12-23
+
+### Added
+
+- **`show running-config` shows what you typed.** Every Cisco lab now keeps a real running configuration: each configuration command changes it, `no` takes a line out, and `show running-config` prints it in the order IOS does, also with `interface g0/1`, `| section`, `| include`, `| exclude` and `| begin`. `copy running-config startup-config` saves it for `show startup-config`.
+- **Six new Cisco labs**: NAT and PAT, IPv6 addresses and OSPFv3, port security and DHCP snooping, EIGRP with a second path, redistribution between OSPF and EIGRP, and BGP path attributes.
+- Labs can have a `config`, and an objective a `section`, so a command counts only on the interface or router it belongs to. The lab builder has fields for both.
+- Python: `sparkquill.iosconf`, `LabSession.config`.
+
+### Changed
+
+- In Cisco labs, interface names can be shortened in any way (`g0/1`, `gi 0/1`), and an interface the router doesn't have is refused.
+
+### Fixed
+
+- The terminal test could wait forever when the lab's answer and its next prompt arrived together, which left a CI run hanging.
+
 ## [1.21.3] - 2026-12-23
 
 ### Fixed
@@ -1316,7 +1333,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.4...HEAD
+[1.21.4]: https://github.com/EthicSyber/sparkquill/compare/v1.21.3...v1.21.4
 [1.21.3]: https://github.com/EthicSyber/sparkquill/compare/v1.21.2...v1.21.3
 [1.21.2]: https://github.com/EthicSyber/sparkquill/compare/v1.21.1...v1.21.2
 [1.21.1]: https://github.com/EthicSyber/sparkquill/compare/v1.21.0...v1.21.1

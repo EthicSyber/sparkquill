@@ -1,0 +1,20 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-lab",
+  "title": "Fixture lab",
+  "platform": "cisco",
+  "shell": "ios",
+  "briefing": "Find the process.",
+  "objectives": [
+    {
+      "id": "ps",
+      "task": "List processes.",
+      "accept": [
+        "ps aux",
+        "ps -ef"
+      ],
+      "output": "PID CMD\n1 init"
+    }
+  ],
+  "config": "hostname R1\n bogus\nfoo bar\nint g0/1\n ip address 1.2.3\n shutdown"
+}

@@ -436,6 +436,10 @@
       "(config-if)#"
     ],
     [
+      "ipv6[ \\t]+router[ \\t]+(?:ospf|eigrp)[ \\t]+[0-9]+",
+      "(config-rtr)#"
+    ],
+    [
       "router[ \\t]+(?:ospf|eigrp|bgp|rip)(?:[ \\t]+[0-9]+)?",
       "(config-router)#"
     ],
@@ -2258,6 +2262,572 @@
           ],
           "hints": 0,
           "misses": 5
+        }
+      ]
+    },
+    {
+      "lab": "valid/ios-config",
+      "steps": [
+        {
+          "prompt": "R1#"
+        },
+        {
+          "input": "show startup-config",
+          "reply": {
+            "kind": "command",
+            "output": "Using 233 out of 262136 bytes\n!\nversion 15.9\n!\nhostname R1\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n no ip address\n shutdown\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n!\nend",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1#",
+          "done": [],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "sh run | s router",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1#",
+          "done": [],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "conf t",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config)#",
+          "done": [],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "int g0/9",
+          "reply": {
+            "kind": "unknown",
+            "output": "           ^\n% Invalid input detected at '^' marker.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "int g0/0",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "ip address 203.0.113.2 255.255.255.252",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "no shut",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "ip add 10.0.0.9 255.255.255.0",
+          "reply": {
+            "kind": "command",
+            "output": "% 10.0.0.0 overlaps with GigabitEthernet0/0",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "do sh run int g0/0",
+          "reply": {
+            "kind": "command",
+            "output": "Building configuration...\n\nCurrent configuration : 75 bytes\n!\ninterface GigabitEthernet0/0\n ip address 203.0.113.2 255.255.255.252\nend",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "int gi 0/1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "ip  add 203.0.113.2 255.255.255.252",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "ip"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [
+            "ip"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "no shut",
+          "reply": {
+            "kind": "objective",
+            "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up",
+            "completed": [
+              "up"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-if)#",
+          "done": [
+            "ip",
+            "up"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "router ospf 1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-router)#",
+          "done": [
+            "ip",
+            "up"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "passive g 0/0",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "passive"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-router)#",
+          "done": [
+            "ip",
+            "up",
+            "passive"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "network 10.0.0.0 0.0.0.255 area 0",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-router)#",
+          "done": [
+            "ip",
+            "up",
+            "passive"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "nonsense here",
+          "reply": {
+            "kind": "unknown",
+            "output": "                  ^\n% Invalid input detected at '^' marker.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "R1(config-router)#",
+          "done": [
+            "ip",
+            "up",
+            "passive"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "hostname Edge",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config)#",
+          "done": [
+            "ip",
+            "up",
+            "passive"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "sh run | sec router",
+          "reply": {
+            "kind": "objective",
+            "output": "router ospf 1\n passive-interface GigabitEthernet0/0\n network 10.0.0.0 0.0.0.255 area 0",
+            "completed": [
+              "check"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "show running-config",
+          "reply": {
+            "kind": "command",
+            "output": "Building configuration...\n\nCurrent configuration : 344 bytes\n!\nversion 15.9\n!\nhostname Edge\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n ip address 203.0.113.2 255.255.255.252\n!\ninterface GigabitEthernet0/1\n ip address 203.0.113.2 255.255.255.252\n!\nrouter ospf 1\n passive-interface GigabitEthernet0/0\n network 10.0.0.0 0.0.0.255 area 0\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n!\nend",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "sh start",
+          "reply": {
+            "kind": "command",
+            "output": "Using 233 out of 262136 bytes\n!\nversion 15.9\n!\nhostname R1\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n no ip address\n shutdown\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n!\nend",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "wr",
+          "reply": {
+            "kind": "command",
+            "output": "Building configuration...\n[OK]",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "show startup-config",
+          "reply": {
+            "kind": "command",
+            "output": "Using 344 out of 262136 bytes\n!\nversion 15.9\n!\nhostname Edge\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n ip address 203.0.113.2 255.255.255.252\n!\ninterface GigabitEthernet0/1\n ip address 203.0.113.2 255.255.255.252\n!\nrouter ospf 1\n passive-interface GigabitEthernet0/0\n network 10.0.0.0 0.0.0.255 area 0\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n!\nend",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "conf t",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "int range g0/0 - 1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-if-range)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "desc Both",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-if-range)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "exit",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "vlan 20",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-vlan)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "end",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "sh run | i desc",
+          "reply": {
+            "kind": "command",
+            "output": " description Both\n description Both",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "copy run start",
+          "reply": {
+            "kind": "objective",
+            "output": "Destination filename [startup-config]? \nBuilding configuration...\n[OK]",
+            "completed": [
+              "save"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "sh run | i nope",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
         }
       ]
     },

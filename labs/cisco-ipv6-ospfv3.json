@@ -1,0 +1,247 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-ipv6-ospfv3",
+  "title": "Cisco: IPv6 addresses and OSPFv3",
+  "description": "Turn on IPv6 routing, address two interfaces and let OSPFv3 learn the far network.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "ccnp",
+    "ipv6",
+    "ospf"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "R1 needs IPv6. Its LAN is 2001:db8:1::/64 on G0/0, and G0/1 goes to R2 over 2001:db8:12::/64. R2 already runs OSPFv3 in area 0.\n\n  ipv6 unicast-routing                 off by default: without it, no IPv6 is routed\n  ipv6 address 2001:db8:1::1/64        a prefix length, never a mask\n  ipv6 address fe80::1 link-local      a readable link-local address (every interface has one)\n  ipv6 router ospf 1 / router-id 1.1.1.1\n  ipv6 ospf 1 area 0                   (interface) OSPFv3 has no network command\n  show ipv6 interface brief / show ipv6 ospf neighbor / show ipv6 route ospf\n\nAn interface can have several IPv6 addresses. A new one adds to the others.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "routing",
+      "task": "Turn on IPv6 routing.",
+      "hint": "ipv6 unicast-routing",
+      "accept": [
+        "ipv6 unicast-routing"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Now R1 forwards IPv6 and sends router advertisements, so hosts on the LAN can make their own addresses (SLAAC)."
+    },
+    {
+      "id": "lan",
+      "task": "Open the LAN interface, G0/0.",
+      "hint": "interface GigabitEthernet0/0",
+      "accept": [
+        "interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "lanip",
+      "task": "Give it 2001:db8:1::1/64.",
+      "hint": "ipv6 address 2001:db8:1::1/64",
+      "accept": [
+        "ipv6 address 2001:db8:1::1/64"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "IPv6 has no broadcast and no small LAN subnets: a LAN gets a /64.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "lanospf",
+      "task": "Put it in OSPF process 1, area 0.",
+      "hint": "ipv6 ospf 1 area 0",
+      "accept": [
+        "ipv6 ospf 1 area 0"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "OSPFv3 is turned on for each interface. This also creates the process when it isn't there yet.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "wan",
+      "task": "Open the link to R2, G0/1.",
+      "hint": "interface GigabitEthernet0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "ll",
+      "task": "Set its link-local address to fe80::1.",
+      "hint": "ipv6 address fe80::1 link-local",
+      "accept": [
+        "ipv6 address fe80::1 link-local"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Routers use link-local addresses as next hops, so a short one makes the routing table easier to read.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "wanip",
+      "task": "Give it 2001:db8:12::1/64.",
+      "hint": "ipv6 address 2001:db8:12::1/64",
+      "accept": [
+        "ipv6 address 2001:db8:12::1/64"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "An interface can have several IPv6 addresses. This one is added to the link-local address.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "wanospf",
+      "task": "Put it in OSPF process 1, area 0 as well.",
+      "hint": "ipv6 ospf 1 area 0",
+      "accept": [
+        "ipv6 ospf 1 area 0"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "The two routers become neighbours through their link-local addresses.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "proc",
+      "task": "Open OSPFv3 process 1.",
+      "hint": "ipv6 router ospf 1",
+      "accept": [
+        "ipv6 router ospf 1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-rtr)#"
+    },
+    {
+      "id": "rid",
+      "task": "Set the router ID to 1.1.1.1.",
+      "hint": "router-id 1.1.1.1",
+      "accept": [
+        "router-id 1.1.1.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-rtr)#",
+      "output": "%OSPFv3-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from LOADING to FULL, Loading Done",
+      "explanation": "The router ID is still 32 bits, written like an IPv4 address. On a router without any IPv4 address, OSPFv3 does not start until you set it.",
+      "section": "ipv6 router ospf 1"
+    },
+    {
+      "id": "passive",
+      "task": "Send no hellos into the LAN.",
+      "hint": "passive-interface GigabitEthernet0/0",
+      "accept": [
+        "passive-interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config-rtr)#",
+      "explanation": "The LAN is still advertised, but no PC there can pose as an OSPF router.",
+      "section": "ipv6 router ospf 1"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "passive"
+    },
+    {
+      "id": "brief",
+      "task": "Show the IPv6 addresses of every interface, short.",
+      "hint": "show ipv6 interface brief",
+      "accept": [
+        "show ipv6 interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "GigabitEthernet0/0         [up/up]\n    FE80::5200:FF:FE01:0\n    2001:DB8:1::1\nGigabitEthernet0/1         [up/up]\n    FE80::1\n    2001:DB8:12::1",
+      "explanation": "Each interface has a link-local address (FE80::) next to its global one. On G0/0 the router made it from the MAC address.",
+      "after": "wanip"
+    },
+    {
+      "id": "nbr",
+      "task": "Show the OSPFv3 neighbours.",
+      "hint": "show ipv6 ospf neighbor",
+      "accept": [
+        "show ipv6 ospf neighbor"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "            OSPFv3 Router with ID (1.1.1.1) (Process ID 1)\n\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\n2.2.2.2           1   FULL/DR         00:00:34    3               GigabitEthernet0/1",
+      "explanation": "FULL: both routers have the same link-state database. OSPFv3 shows an interface ID instead of an address.",
+      "after": "rid"
+    },
+    {
+      "id": "route",
+      "task": "Show the routes OSPFv3 learned.",
+      "hint": "show ipv6 route ospf",
+      "accept": [
+        "show ipv6 route ospf"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "IPv6 Routing Table - default - 6 entries\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\n       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2\nO   2001:DB8:2::/64 [110/2]\n     via FE80::2, GigabitEthernet0/1",
+      "explanation": "The next hop is R2's link-local address, so the route also has to name the interface.",
+      "after": "rid"
+    },
+    {
+      "id": "run",
+      "task": "Show the running-config of G0/1 only.",
+      "hint": "show running-config interface g0/1",
+      "accept": [
+        "show running-config interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "IOS writes IPv6 addresses in capitals. Both addresses are there: the second did not replace the first.",
+      "after": "wanospf"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ping 2001:db8:2::1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 2001:DB8:2::1, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/3 ms"
+    },
+    {
+      "accept": [
+        "show ipv6 route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "IPv6 Routing Table - default - 6 entries\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\n       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2\nC   2001:DB8:1::/64 [0/0]\n     via GigabitEthernet0/0, directly connected\nL   2001:DB8:1::1/128 [0/0]\n     via GigabitEthernet0/0, receive\nO   2001:DB8:2::/64 [110/2]\n     via FE80::2, GigabitEthernet0/1\nC   2001:DB8:12::/64 [0/0]\n     via GigabitEthernet0/1, directly connected\nL   2001:DB8:12::1/128 [0/0]\n     via GigabitEthernet0/1, receive\nL   FF00::/8 [0/0]\n     via Null0, receive"
+    }
+  ],
+  "config": "!\nversion 15.9\n!\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\n!\nno service password-encryption\n!\nhostname R1\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n description LAN\n no ip address\n!\ninterface GigabitEthernet0/1\n description To R2\n no ip address\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh\n!\nend"
+}

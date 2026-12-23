@@ -69,7 +69,8 @@
       ],
       "match": "abbrev",
       "in": "(config-if)#",
-      "explanation": "A new ip address replaces the old one. .6 sat in the next /30 (198.51.100.4), so HQ could never answer."
+      "explanation": "A new ip address replaces the old one. .6 sat in the next /30 (198.51.100.4), so HQ could never answer.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "noshut",
@@ -81,7 +82,8 @@
       "match": "abbrev",
       "in": "(config-if)#",
       "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
-      "explanation": "administratively down always means someone typed shutdown."
+      "explanation": "administratively down always means someone typed shutdown.",
+      "section": "interface GigabitEthernet0/1"
     },
     {
       "id": "end",
@@ -144,16 +146,6 @@
     },
     {
       "accept": [
-        "show running-config interface g0/1",
-        "show running-config interface gi0/1",
-        "show run int g0/1"
-      ],
-      "match": "abbrev",
-      "in": "#",
-      "output": "Building configuration...\n\nCurrent configuration : 96 bytes\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.6 255.255.255.252\n shutdown\nend"
-    },
-    {
-      "accept": [
         "show cdp neighbors"
       ],
       "match": "abbrev",
@@ -176,5 +168,6 @@
       "in": "#",
       "output": "Type escape sequence to abort.\nTracing the route to 203.0.113.10\n  1 198.51.100.1 1 msec 1 msec 1 msec\n  2 203.0.113.10 2 msec 2 msec 3 msec"
     }
-  ]
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname BR1\ninterface GigabitEthernet0/0\n description Branch LAN\n ip address 192.168.50.1 255.255.255.0\ninterface GigabitEthernet0/1\n description To HQ\n ip address 198.51.100.6 255.255.255.252\n shutdown\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
 }

@@ -10,6 +10,7 @@ import {
   validateLab, checkLab, LabSession, COMMON_COMMANDS, LAB_KEYS, OBJECTIVE_KEYS, COMMAND_KEYS, PLATFORMS, SHELLS, LAB_LIMITS,
   validateLabCatalog, prompt, notFound, IOS_SUBMODES,
 } from '../../web/assets/js/core/lab.js';
+import { IosConfig, sectionHeads, understand } from '../../web/assets/js/core/iosconf.js';
 import { indentProblem, needsMore, sameBlock } from '../../web/assets/js/core/labcode.js';
 import { FILE_KEYS, FS_LIMITS } from '../../web/assets/js/core/labfs.js';
 import { LabValidationError, LabStateError, ErrorCode } from '../../web/assets/js/core/errors.js';
@@ -145,6 +146,23 @@ test('the lab catalog is validated', () => {
   assert.throws(() => validateLabCatalog({ schema: 'x', labs: [] }), (e) => e.code === ErrorCode.CATALOG_INVALID);
   const ok = validateLabCatalog({ schema: 'sparkquill.labs/1', labs: [{ id: 'a', file: 'a.json', title: 'A', platform: 'linux', shell: 'bash' }] });
   assert.equal(ok.labs[0].objectives, 0);
+});
+
+test('IOS configurations change and print exactly like in Python', async () => {
+  const f = await read(new URL('iosconf.json', FIX));
+  for (const c of f.read) assert.deepEqual(understand(c.kind, c.line), c.result, `${c.kind}: ${c.line}`);
+  const config = new IosConfig(f.start);
+  assert.deepEqual(config.unknown, []);
+  let heads = [];
+  for (const step of f.steps) {
+    const done = config.apply(step.typed, heads);
+    assert.deepEqual(done, step.result, step.typed);
+    heads = done ? done.heads : heads;
+    assert.equal(config.text({ everything: true }), step.text, step.typed);
+  }
+  assert.equal(config.text(), f.plain);
+  for (const c of f.shows) assert.equal(config.show(c.typed), c.output, c.typed);
+  for (const c of f.heads) assert.deepEqual(sectionHeads(c.line), c.heads, c.line);
 });
 
 test('unfinished code and Python blocks are read exactly like Python does', async () => {

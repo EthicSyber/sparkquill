@@ -165,6 +165,7 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 | `objectives` | yes | 1 to 20 tasks, completed in any order |
 | `commands` | no | Up to 120 extra commands that print output but complete nothing (for exploring) |
 | `files` | no | Up to 200 files and folders of a small read-only disk, for `bash`, `zsh`, `cmd` and `powershell`. See [Files in a lab](#files-in-a-lab) |
+| `config` | no | `ios` labs: the running configuration at the start, up to 20,000 characters. See [The configuration of a Cisco lab](#the-configuration-of-a-cisco-lab) |
 
 **Objective and command fields**
 
@@ -178,8 +179,31 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 | `cwd` | see rule | Changes the current folder (for `cd`-style commands), or for `ios` the mode |
 | `explanation` | no | Shown when the objective completes |
 | `after` | no | Objectives only: the id of an objective higher up that must be solved first. Use it to check a fix with a command that also works before the fix |
+| `section` | no | Objectives of an `ios` lab with `config`: the command counts only in this section, such as `interface GigabitEthernet0/1` |
 
 A command needs `output` or `cwd`. In a language console (prompts `>>>`, `>` and `>>`), the "command" is the name a line starts with, so `print(x)` counts as `print`; use `match: "code"` or `regex` for code answers. Lines the lab does not know get the language's error for an unknown name (`NameError`, `CS0103`, `E0425`). Commands the lab does not know get the shell's real "not found" message, or "(no output in this simulation)" for well-known commands. `help`, `hint`, `tasks`, `history`, `clear` (`cls`, `Clear-Host`) and `exit` are built in. **Cisco IOS labs** (`"platform": "cisco", "shell": "ios"`) keep the IOS mode where other labs keep the folder: `>`, `#`, `(config)#`, `(config-if)#`, `(config-subif)#`, `(config-if-range)#`, `(config-router)#`, `(config-line)#`, `(config-vlan)#`, `(config-std-nacl)#`, `(config-ext-nacl)#`, `(dhcp-config)#` and `(config-route-map)#`. The prompt is `host` (default `Router`) plus the mode. Every IOS lab understands `enable`, `disable`, `configure terminal` (`conf t`), `end`, `exit` and the commands that enter a sub-mode (`interface g0/1`, `interface range f0/1 - 12`, `router ospf 1`, `line vty 0 4`, `vlan 10`, `ip access-list extended NAME`, `ip dhcp pool NAME`, `route-map NAME permit 10`) without listing them. As on a real router, a global command typed in a sub-mode runs in `(config)#` and moves there, `do CMD` runs an EXEC (`#`) command without leaving configuration mode, and `hostname NAME` renames the prompt. Unknown lines get `% Unknown command…` in EXEC modes and `% Invalid input detected at '^' marker.` in configuration modes, and `show` in configuration mode gets a tip about `do`. Use `"match": "abbrev"` so `sh ip int br` counts; list `conf t` and interface spellings (`g0/1`, `gi0/1`, `GigabitEthernet0/1`) yourself, because words with digits must match in full. Give configuration objectives an `explanation`, since IOS prints nothing when a command works.
+
+### The configuration of a Cisco lab
+
+With `config`, the router keeps a real running configuration. Every configuration command changes it, and `show running-config` prints it:
+
+```json
+"config": "hostname R1\n!\ninterface GigabitEthernet0/0\n no ip address\n shutdown\n!\nline vty 0 4\n login\nend",
+"objectives": [
+  { "id": "ip", "task": "Give G0/0 the address 192.0.2.1/24.", "accept": ["ip address 192.0.2.1 255.255.255.0"], "match": "abbrev",
+    "in": "(config-if)#", "section": "interface GigabitEthernet0/0", "explanation": "IOS prints nothing when it works." },
+  { "id": "run", "task": "Show the configuration of G0/0.", "accept": ["show running-config interface GigabitEthernet0/0"], "match": "abbrev", "in": "#" }
+]
+```
+
+- `no` takes a line out, and a second `ip address` or `description` replaces the first. A range changes every port in it.
+- `show running-config` also takes `interface g0/0`, `| section`, `| include`, `| exclude` and `| begin`, with `^`, `$` and `|` in the text. These need no `output`.
+- `copy running-config startup-config` and `write memory` save it, and `show startup-config` prints what was saved.
+- In these labs interface names can be shortened in any way (`g0/0`, `gi 0/0`), so you don't list the spellings. Only ports in `config` exist. Loopbacks, VLAN interfaces, port channels and subinterfaces can be created.
+- An `output` that starts with an IOS error, such as `% 10.0.0.0 overlaps with GigabitEthernet0/1`, means the router refused the command, so nothing changes.
+- Other `show` commands still need an `output`. The simulator doesn't work out routes or neighbours.
+
+Every line of `config` must be a command the simulator knows. The list is `GRAMMAR` in `src/sparkquill/iosconf.py`, and `sparkquill check` names the lines it doesn't know.
 
 ### Files in a lab
 
@@ -218,7 +242,7 @@ An objective on files needs no `output`. It counts when the command is accepted 
 
 A typed line is tried in this order: objectives, `commands`, manual pages, files, built-ins. A canned `output` therefore always wins over the files. `man ls`, `ls --help`, `dir /?` and `Get-Help Get-ChildItem` print a short manual page in every system lab, and Tab completes commands and paths. Tab never uses the objectives, so it gives no answers away.
 
-The simulator lives in `src/sparkquill/labs.py` (with `labfs.py` for files and `labman.py` for manual pages) and `web/assets/js/core/lab.js` (with `labfs.js` and `labman.js`); `tests/fixtures/labs/` keeps them in step.
+The simulator lives in `src/sparkquill/labs.py` (with `labfs.py` for files and `labman.py` for manual pages and `iosconf.py` for Cisco configurations) and `web/assets/js/core/lab.js` (with `labfs.js`, `labman.js` and `iosconf.js`); `tests/fixtures/labs/` keeps them in step.
 
 The website's **lab builder** (`lab-builder.html`) writes this format. It checks every rule while you type, tries every accepted answer the way a player would, and exports the file.
 

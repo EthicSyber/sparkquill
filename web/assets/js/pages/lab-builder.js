@@ -11,6 +11,7 @@ import { bindSelect, bindText, field, issueList } from '../ui/form.js';
 import { PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { CODE_SHELLS, LAB_LIMITS, LabSession, checkLab, homeDir, loadLab, loadLabCatalog, validateLab } from '../core/lab.js';
+import { MAX_CONFIG } from '../core/iosconf.js';
 import { FS_LIMITS, FS_SHELLS } from '../core/labfs.js';
 import { PLACES, blankCommand, blankFile, blankLab, blankObjective, caseDefault, freeId, playable, removeObjective, repairDraft, splitAnswers, toDraft, toLab, tryObjectives } from '../core/labdraft.js';
 import { CUSTOM, labToJson, loadCustomLabs, parseLabText, saveCustomLab } from '../core/labstore.js';
@@ -226,7 +227,7 @@ boot(async ({ store }) => {
   function refreshTerm(lab) {
     const json = JSON.stringify(lab);
     if (!lab || (json === triedJson && session)) return;
-    const look = (l) => `${l.shell} ${l.host || ''} ${l.user || ''} ${l.platform} ${l.cwd || ''}`;
+    const look = (l) => `${l.shell} ${l.host || ''} ${l.user || ''} ${l.platform} ${l.cwd || ''} ${l.config || ''}`;
     const same = session && look(session.lab) === look(lab);
     triedJson = json;
     if (same) {
@@ -308,6 +309,20 @@ boot(async ({ store }) => {
     );
   }
 
+  /** The configuration a Cisco lab starts from. */
+  function renderConfig() {
+    return h(
+      'section',
+      { class: 'panel deck-meta' },
+      h('h2', { class: 'panel__title' }, 'Starting configuration'),
+      field(
+        'Running configuration',
+        text(draft, 'config', { ...MONO, rows: 12, maxlength: MAX_CONFIG, wrap: 'off', placeholder: 'hostname R1\ninterface GigabitEthernet0/0\n no ip address\n shutdown' }, 'textarea'),
+        'What show running-config prints before the player types anything. Every configuration command changes it, so you don\'t write that output yourself. Leave it blank for a lab without one.',
+      ),
+    );
+  }
+
   /** The fields objectives and commands share. */
   function lineFields(item, { objective }) {
     const ios = shell() === 'ios';
@@ -357,7 +372,8 @@ boot(async ({ store }) => {
         field('Task', text(o, 'task', { maxlength: LAB_LIMITS.maxTask, required: true, placeholder: 'Show the last 5 lines of auth.log.' })),
         lineFields(o, { objective: true }),
         draft.objectives.indexOf(o) > 0 ? field('Only after', select(o, 'after', [['', 'Any time'], ...draft.objectives.slice(0, draft.objectives.indexOf(o)).map((x, i) => [x.id, `#${i + 1} ${x.task}`.slice(0, 60)])]), 'For checking a fix: the same command before the fix doesn\'t count.') : null,
-        field('Hint', text(o, 'hint', { maxlength: LAB_LIMITS.maxHint, placeholder: 'tail -n NUMBER FILE' })),
+        shell() === 'ios' ? field('Only in this section', text(o, 'section', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: 'interface GigabitEthernet0/1' }), 'For a lab with a starting configuration: the command counts only on this interface, router or line.') : null,
+        field('Hint', text(o, 'hint', { maxlength: LAB_LIMITS.maxHint, placeholder: shell() === 'ios' ? 'show ip ...' : 'tail -n NUMBER FILE' })),
         field('Explanation', text(o, 'explanation', { rows: 2, maxlength: LAB_LIMITS.maxExplanation }, 'textarea'), 'Shown when it is solved.'),
       ],
     },
@@ -495,6 +511,7 @@ boot(async ({ store }) => {
           { class: 'lab-forge__form' },
           renderMeta(),
           hasFiles() ? renderList('files', 'A small read-only disk. ls, cd, cat, grep and friends answer from it, so you don\'t write their output yourself.') : null,
+          shell() === 'ios' ? renderConfig() : null,
           renderList('objectives', 'What the player has to do, in any order.'),
           renderList('commands', 'Commands that print something but solve nothing, so there is more to explore.'),
         ),

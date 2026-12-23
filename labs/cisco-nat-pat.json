@@ -1,0 +1,227 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-nat-pat",
+  "title": "Cisco: NAT and PAT",
+  "description": "Hide a LAN behind one public address with PAT, and publish a server with static NAT.",
+  "tags": [
+    "cisco",
+    "ccna",
+    "nat",
+    "routing"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "R1 connects the office LAN 192.168.10.0/24 (G0/0) to the internet (G0/1, 203.0.113.2/29). Private addresses can't cross the internet, so R1 has to translate them.\n\n  ip nat inside / ip nat outside               which side each interface is on\n  ip access-list standard LAN                  which private addresses to translate\n  ip nat inside source list LAN interface g0/1 overload\n                                               PAT: everyone shares one address, told apart by port\n  ip nat inside source static PRIVATE PUBLIC   one fixed pair, so outsiders can reach a server\n  show ip nat translations / show ip nat statistics\n  show running-config | include nat            your own lines, back from the router\n\nThe web server is 192.168.10.80, and 203.0.113.3 is free for it.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "lan",
+      "task": "Open the LAN interface, G0/0.",
+      "hint": "interface GigabitEthernet0/0",
+      "accept": [
+        "interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "inside",
+      "task": "Mark it as the inside of NAT.",
+      "hint": "ip nat inside",
+      "accept": [
+        "ip nat inside"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "NAT only looks at packets that go from an inside interface to an outside one, or back.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "wan",
+      "task": "Open the internet interface, G0/1.",
+      "hint": "interface GigabitEthernet0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "outside",
+      "task": "Mark it as the outside.",
+      "hint": "ip nat outside",
+      "accept": [
+        "ip nat outside"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "With one inside and one outside interface, NAT knows which way a packet goes.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "acl",
+      "task": "Create a standard access list called LAN.",
+      "hint": "ip access-list standard LAN",
+      "accept": [
+        "ip access-list standard LAN"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-std-nacl)#"
+    },
+    {
+      "id": "permit",
+      "task": "Permit 192.168.10.0/24 in it.",
+      "hint": "permit 192.168.10.0 0.0.0.255",
+      "accept": [
+        "permit 192.168.10.0 0.0.0.255"
+      ],
+      "match": "abbrev",
+      "in": "(config-std-nacl)#",
+      "explanation": "Here the list does not filter anything. It only says whose addresses get translated.",
+      "section": "ip access-list standard LAN"
+    },
+    {
+      "id": "pat",
+      "task": "Translate that list to the address of G0/1, shared by everyone.",
+      "hint": "ip nat inside source list LAN interface GigabitEthernet0/1 overload",
+      "accept": [
+        "ip nat inside source list LAN interface GigabitEthernet0/1 overload"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "overload is what makes it PAT: many hosts share one address, and the port number tells them apart."
+    },
+    {
+      "id": "static",
+      "task": "Give the web server 192.168.10.80 the public address 203.0.113.3.",
+      "hint": "ip nat inside source static 192.168.10.80 203.0.113.3",
+      "accept": [
+        "ip nat inside source static 192.168.10.80 203.0.113.3"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "A static entry is always there, so connections can also start from the outside."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "static"
+    },
+    {
+      "id": "trans",
+      "task": "Show the translations.",
+      "hint": "show ip nat translations",
+      "accept": [
+        "show ip nat translations"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Pro Inside global         Inside local          Outside local         Outside global\nicmp 203.0.113.2:1        192.168.10.21:1       198.51.100.10:1       198.51.100.10:1\ntcp 203.0.113.2:51514     192.168.10.22:51514   198.51.100.10:443     198.51.100.10:443\n--- 203.0.113.3           192.168.10.80         ---                   ---",
+      "explanation": "Inside local is the private address, inside global the public one. The two dynamic entries share 203.0.113.2. The static one has no protocol and never times out.",
+      "after": "static"
+    },
+    {
+      "id": "stats",
+      "task": "Show the NAT statistics.",
+      "hint": "show ip nat statistics",
+      "accept": [
+        "show ip nat statistics"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Total active translations: 3 (1 static, 2 dynamic; 2 extended)\nPeak translations: 3, occurred 00:00:41 ago\nOutside interfaces:\n  GigabitEthernet0/1\nInside interfaces: \n  GigabitEthernet0/0\nHits: 46  Misses: 0\nCEF Translated packets: 46, CEF Punted packets: 0\nExpired translations: 0\nDynamic mappings:\n-- Inside Source\n[Id: 1] access-list LAN interface GigabitEthernet0/1 refcount 2",
+      "explanation": "When NAT does nothing, look here first: is each interface on the right side, and do the hits go up?",
+      "after": "static"
+    },
+    {
+      "id": "run",
+      "task": "Show only the lines of the running-config that contain nat.",
+      "hint": "show running-config | include nat",
+      "accept": [
+        "show running-config | include nat",
+        "show running-config | include ip nat",
+        "show running-config | section nat",
+        "show running-config | section ip nat"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "These are the lines you typed, in the order IOS keeps them.",
+      "after": "static"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip access-lists"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Standard IP access list LAN\n    10 permit 192.168.10.0, wildcard bits 0.0.0.255 (2 matches)"
+    },
+    {
+      "accept": [
+        "show access-lists"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Standard IP access list LAN\n    10 permit 192.168.10.0, wildcard bits 0.0.0.255 (2 matches)"
+    },
+    {
+      "accept": [
+        "show ip interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface                  IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0         192.168.10.1    YES NVRAM  up                    up      \nGigabitEthernet0/1         203.0.113.2     YES NVRAM  up                    up"
+    },
+    {
+      "accept": [
+        "show ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.1\n      192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks\nC        192.168.10.0/24 is directly connected, GigabitEthernet0/0\nL        192.168.10.1/32 is directly connected, GigabitEthernet0/0\n      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks\nC        203.0.113.0/29 is directly connected, GigabitEthernet0/1\nL        203.0.113.2/32 is directly connected, GigabitEthernet0/1"
+    }
+  ],
+  "config": "!\nversion 15.9\n!\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\n!\nno service password-encryption\n!\nhostname R1\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n description Office LAN\n ip address 192.168.10.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n description Internet\n ip address 203.0.113.2 255.255.255.248\n!\nip route 0.0.0.0 0.0.0.0 203.0.113.1\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh\n!\nend"
+}

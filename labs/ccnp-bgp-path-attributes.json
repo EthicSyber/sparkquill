@@ -1,0 +1,272 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ccnp-bgp-path-attributes",
+  "title": "Cisco: steer BGP with path attributes",
+  "description": "Make one provider the backup for traffic coming in, and send one partner's traffic out through it.",
+  "tags": [
+    "cisco",
+    "ccnp",
+    "routing",
+    "bgp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "expert",
+  "host": "EDGE1",
+  "cwd": "#",
+  "timeLimit": 900,
+  "briefing": "EDGE1 (AS 65010, 192.0.2.0/24) peers with ISP-A (AS 64500, 198.51.100.1) and ISP-B (AS 64501, 203.0.113.1). Local preference already sends traffic out through ISP-A. Two things are left:\n\n  1. Traffic coming in should also prefer ISP-A.\n  2. Traffic to the partner network 198.18.0.0/15 should leave through ISP-B.\n\nBGP compares, in this order: weight (Cisco only, this router only), local preference (inside your AS), your own routes, AS path length, origin, MED, eBGP before iBGP.\nYou can't set those for others, but you can make a path look longer:\n\n  ip prefix-list OURS permit 192.0.2.0/24\n  route-map NAME permit 10 / match ip address prefix-list OURS\n  set as-path prepend 65010 65010 65010         always your own AS number\n  set weight 500\n  neighbor 203.0.113.1 route-map NAME in | out\n  clear ip bgp * soft                           apply it without dropping the sessions\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "ours",
+      "task": "Make a prefix list OURS that permits 192.0.2.0/24.",
+      "hint": "ip prefix-list OURS permit 192.0.2.0/24",
+      "accept": [
+        "ip prefix-list OURS permit 192.0.2.0/24",
+        "ip prefix-list OURS seq 5 permit 192.0.2.0/24",
+        "ip prefix-list OURS seq 10 permit 192.0.2.0/24"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "A prefix list matches the network and its length. IOS numbers the entries 5, 10, 15 when you don't."
+    },
+    {
+      "id": "out",
+      "task": "Start the route map TO-ISP-B with permit entry 10.",
+      "hint": "route-map TO-ISP-B permit 10",
+      "accept": [
+        "route-map TO-ISP-B permit 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#"
+    },
+    {
+      "id": "outm",
+      "task": "Match the prefix list OURS.",
+      "hint": "match ip address prefix-list OURS",
+      "accept": [
+        "match ip address prefix-list OURS"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Everything else meets the hidden deny at the end. That also keeps you from passing ISP-A's routes to ISP-B, which would make you a transit network.",
+      "section": "route-map TO-ISP-B permit 10"
+    },
+    {
+      "id": "prepend",
+      "task": "Add your AS number three more times to the path.",
+      "hint": "set as-path prepend 65010 65010 65010",
+      "accept": [
+        "set as-path prepend 65010 65010 65010"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Through ISP-B your network now looks four ASes away instead of one, so most of the internet comes in through ISP-A.",
+      "section": "route-map TO-ISP-B permit 10"
+    },
+    {
+      "id": "partner",
+      "task": "Make a prefix list PARTNER that permits 198.18.0.0/15.",
+      "hint": "ip prefix-list PARTNER permit 198.18.0.0/15",
+      "accept": [
+        "ip prefix-list PARTNER permit 198.18.0.0/15",
+        "ip prefix-list PARTNER seq 5 permit 198.18.0.0/15",
+        "ip prefix-list PARTNER seq 10 permit 198.18.0.0/15"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "This is the partner network that you want to reach through ISP-B."
+    },
+    {
+      "id": "in10",
+      "task": "Start the route map FROM-ISP-B with permit entry 10.",
+      "hint": "route-map FROM-ISP-B permit 10",
+      "accept": [
+        "route-map FROM-ISP-B permit 10"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#"
+    },
+    {
+      "id": "in10m",
+      "task": "Match the prefix list PARTNER.",
+      "hint": "match ip address prefix-list PARTNER",
+      "accept": [
+        "match ip address prefix-list PARTNER"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Only the partner's routes get what this entry sets.",
+      "section": "route-map FROM-ISP-B permit 10"
+    },
+    {
+      "id": "weight",
+      "task": "Give those routes weight 500.",
+      "hint": "set weight 500",
+      "accept": [
+        "set weight 500"
+      ],
+      "match": "abbrev",
+      "in": "(config-route-map)#",
+      "explanation": "Weight comes first in the comparison, so it beats local preference 200. It never leaves this router.",
+      "section": "route-map FROM-ISP-B permit 10"
+    },
+    {
+      "id": "in20",
+      "task": "Let every other route from ISP-B through unchanged: permit entry 20.",
+      "hint": "route-map FROM-ISP-B permit 20",
+      "accept": [
+        "route-map FROM-ISP-B permit 20"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-route-map)#",
+      "explanation": "An entry without match and set lets everything pass as it is. Without it, ISP-B would only be good for one prefix, and not a backup."
+    },
+    {
+      "id": "bgp",
+      "task": "Open the BGP process.",
+      "hint": "router bgp 65010",
+      "accept": [
+        "router bgp 65010"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-router)#"
+    },
+    {
+      "id": "nout",
+      "task": "Use TO-ISP-B for what you send to ISP-B.",
+      "hint": "neighbor 203.0.113.1 route-map TO-ISP-B out",
+      "accept": [
+        "neighbor 203.0.113.1 route-map TO-ISP-B out"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "A route map works in one direction. out changes what the neighbour hears from you.",
+      "section": "router bgp 65010"
+    },
+    {
+      "id": "nin",
+      "task": "Use FROM-ISP-B for what you receive from it.",
+      "hint": "neighbor 203.0.113.1 route-map FROM-ISP-B in",
+      "accept": [
+        "neighbor 203.0.113.1 route-map FROM-ISP-B in"
+      ],
+      "match": "abbrev",
+      "in": "(config-router)#",
+      "explanation": "in changes what you hear from the neighbour, before BGP picks the best path.",
+      "section": "router bgp 65010"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "nin"
+    },
+    {
+      "id": "clear",
+      "task": "Apply the new policy without dropping the sessions.",
+      "hint": "clear ip bgp * soft",
+      "accept": [
+        "clear ip bgp * soft",
+        "clear ip bgp 203.0.113.1 soft"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "A plain clear ip bgp * would tear down both sessions, and your internet with them.",
+      "after": "nin"
+    },
+    {
+      "id": "table",
+      "task": "Show the BGP table.",
+      "hint": "show ip bgp",
+      "accept": [
+        "show ip bgp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BGP table version is 14, local router ID is 192.0.2.1\nStatus codes: s suppressed, d damped, h history, * valid, > best, i - internal\nOrigin codes: i - IGP, e - EGP, ? - incomplete\n\n     Network          Next Hop            Metric LocPrf Weight Path\n *>  0.0.0.0          198.51.100.1             0    200      0 64500 i\n *                    203.0.113.1              0             0 64501 i\n *>  192.0.2.0        0.0.0.0                  0         32768 i\n *   198.18.0.0/15    198.51.100.1                  200      0 64500 64496 i\n *>                   203.0.113.1                          500 64501 64496 i",
+      "explanation": "198.18.0.0/15 now goes out through ISP-B: weight 500 wins. Everything else still uses ISP-A, by local preference.",
+      "after": "clear"
+    },
+    {
+      "id": "rm",
+      "task": "Check the outgoing route map.",
+      "hint": "show route-map TO-ISP-B",
+      "accept": [
+        "show route-map TO-ISP-B",
+        "show route-map"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "route-map TO-ISP-B, permit, sequence 10\n  Match clauses:\n    ip address prefix-lists: OURS \n  Set clauses:\n    as-path prepend 65010 65010 65010\n  Policy routing matches: 0 packets, 0 bytes",
+      "explanation": "To see the longer path itself, ask a router outside your network: many providers have a public looking glass.",
+      "after": "prepend"
+    },
+    {
+      "id": "run",
+      "task": "Show the BGP section of the running-config.",
+      "hint": "show running-config | section router bgp",
+      "accept": [
+        "show running-config | section router bgp",
+        "show running-config | section bgp",
+        "show running-config | section router",
+        "show running-config | section router bgp 65010"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "IOS keeps the lines of each neighbour together.",
+      "after": "nin"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip bgp 198.18.0.0"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BGP routing table entry for 198.18.0.0/15, version 14\nPaths: (2 available, best #1, table default)\n  Not advertised to any peer\n  Refresh Epoch 2\n  64501 64496\n    203.0.113.1 from 203.0.113.1 (203.0.113.254)\n      Origin IGP, localpref 100, weight 500, valid, external, best\n  Refresh Epoch 1\n  64500 64496\n    198.51.100.1 from 198.51.100.1 (198.51.100.254)\n      Origin IGP, localpref 200, valid, external"
+    },
+    {
+      "accept": [
+        "show ip bgp summary"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BGP router identifier 192.0.2.1, local AS number 65010\nBGP table version is 14, main routing table version 14\n\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\n198.51.100.1    4        64500    1204    1198       14    0    0 18:04:31        2\n203.0.113.1     4        64501    1216    1201       14    0    0 18:05:02        2"
+    },
+    {
+      "accept": [
+        "show ip prefix-list"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "ip prefix-list OURS: 1 entries\n   seq 5 permit 192.0.2.0/24\nip prefix-list PARTNER: 1 entries\n   seq 5 permit 198.18.0.0/15"
+    }
+  ],
+  "config": "!\nversion 15.9\n!\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\n!\nno service password-encryption\n!\nhostname EDGE1\n!\nno ip domain lookup\n!\ninterface GigabitEthernet0/0\n description To ISP-A\n ip address 198.51.100.2 255.255.255.252\n!\ninterface GigabitEthernet0/1\n description To ISP-B\n ip address 203.0.113.2 255.255.255.252\n!\nrouter bgp 65010\n bgp router-id 192.0.2.1\n bgp log-neighbor-changes\n network 192.0.2.0 mask 255.255.255.0\n neighbor 198.51.100.1 remote-as 64500\n neighbor 198.51.100.1 description ISP-A\n neighbor 198.51.100.1 route-map FROM-ISP-A in\n neighbor 203.0.113.1 remote-as 64501\n neighbor 203.0.113.1 description ISP-B\n!\nip route 192.0.2.0 255.255.255.0 Null0\n!\nroute-map FROM-ISP-A permit 10\n set local-preference 200\n!\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh\n!\nend"
+}
