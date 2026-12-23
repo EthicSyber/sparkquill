@@ -97,7 +97,10 @@ def test_tab_in_a_real_terminal():
         end = time.monotonic() + 20
         while text not in seen:
             assert time.monotonic() < end, seen
-            seen += os.read(fd, 4096)
+            try:
+                seen += os.read(fd, 4096)
+            except OSError:  # the program ended: show what it said
+                pytest.fail(f"sparkquill lab stopped before {text!r}:\n{seen.decode(errors='replace')}")
         seen = b""
     until(b"open the terminal")
     os.write(fd, b"\n")

@@ -26,7 +26,7 @@ const STARTER = '-- Write SQL here. Ctrl+Enter (Cmd+Enter on a Mac) runs it.\nSE
 async function fetchText(url) {
   let response;
   try {
-    response = await fetch(url);
+    response = await fetch(url, { cache: 'no-cache' });
   } catch (err) {
     throw wrapError(err, SqlConsoleError, `Could not reach ${url}.`);
   }

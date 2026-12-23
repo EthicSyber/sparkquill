@@ -36,7 +36,7 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 | `labfs.py` | the read-only files of a lab and the commands that answer from them (`ls`, `grep`, `dir`, `Select-String` ...); mirrored by `web/assets/js/core/labfs.js` |
 | `labman.py` | short manual pages for `man`, `--help`, `/?` and `Get-Help`. `web/assets/js/core/labman.js` is **generated** from it by `scripts/make_fixtures.py` |
 | `gamify.py` | XP, ranks, badges, streaks and the terminal profile file; mirrored by `web/assets/js/core/gamify.js` |
-| `build.py` | `check_project` + `build`: decks, HTML/CSP/link/JS checks, version agreement, `_site/` |
+| `build.py` | `check_project` + `build`: decks, HTML/CSP/link/JS checks, version agreement, `_site/`. `stamp_assets` adds `?v=<hash>` to every script and style address in the built pages and imports, so a browser never mixes files from two deploys. Import scripts with a plain relative path, and fetch data with `fetchJson` or `cache: 'no-cache'` |
 | `tui.py`, `cli.py` | terminal quiz and the `sparkquill` command |
 | `web/assets/js/core/` | engine, schema, storage, decks, errors. **No DOM**; tested in Node. |
 | `web/assets/js/ui/`, `pages/` | DOM helpers, fault panels, page `boot`; one module per page |

@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import os
+import re
 
 import pytest
 
@@ -33,6 +35,38 @@ def test_project_fixture_builds_and_rebuilds(project):
     first = build(p)
     second = build(p)  # _site/ is ours, so it may be replaced
     assert first.out == second.out == project / "_site"
+
+
+def test_every_script_and_style_address_is_stamped(tmp_path):
+    out = build(Project(ROOT), tmp_path / "_site").out
+    stamps = set()
+    pages = [p for p in out.rglob("*.html") if p.name != "404.html"]
+    for page in pages:
+        found = re.findall(r'(?:src|href)="[^"]*assets/(?:js|css)/[^"?]+([^"]*)"', page.read_text(encoding="utf-8"))
+        assert found, page
+        stamps.update(found)
+    imports = 0
+    for script in (out / "assets/js").rglob("*.js"):
+        # Static imports, exports from another file, and import() in case one is ever added.
+        for path, query in re.findall(r"""(?:from|import)\s*\(?\s*['"](\.{1,2}/[^'"?\n]+\.js)([^'"\n]*)['"]""", script.read_text(encoding="utf-8")):
+            assert (script.parent / path).is_file(), (script, path)
+            stamps.add(query)
+            imports += 1
+    assert imports > 100
+    assert len(stamps) == 1 and re.fullmatch(r"\?v=[0-9a-f]{12}", stamps.pop())
+
+
+def test_the_stamp_changes_with_any_script(project):
+    p = Project(project)
+    script = project / "web/assets/js/core/errors.js"
+    page = project / "_site/about.html"
+    build(p)
+    first = page.read_text(encoding="utf-8")
+    build(p)
+    assert page.read_text(encoding="utf-8") == first
+    script.write_text(script.read_text(encoding="utf-8") + "\n// changed\n", encoding="utf-8")
+    build(p)
+    assert page.read_text(encoding="utf-8") != first
 
 
 def problems_after(project, mutate):
@@ -224,3 +258,10 @@ def test_style_attribute_inside_a_code_sample_is_allowed(project):
     mutate(project)
     problems, _ = check_project(Project(project))
     assert problems == []
+
+
+@pytest.mark.parametrize("columns, width", [(0, 88), (5, 20), (72, 72), (300, 100)])
+def test_console_width_survives_any_terminal(monkeypatch, columns, width):
+    # Python 3.10 returns the 0 that some terminals report; textwrap then refuses to wrap.
+    monkeypatch.setattr("sparkquill.tui.shutil.get_terminal_size", lambda fallback: os.terminal_size((columns, 24)))
+    assert Console(io.StringIO()).width == width

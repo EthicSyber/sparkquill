@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.21.3] - 2026-12-23
+
+### Fixed
+
+- **Pages that stayed empty just after an update.** GitHub Pages lets a browser keep each file for ten minutes, so a browser could mix old scripts with new ones, and the Labs page then stopped at its title. The build now puts a hash of the code in every script and stylesheet address, so a page only loads scripts from its own version. Quiz, lab and practice files are checked with the server on every load.
+- **`sparkquill lab` and `sparkquill play` crashed on Python 3.10** when the terminal reported a width of 0. They now use a normal width, and text never wraps narrower than 20 columns.
+
 ## [1.21.2] - 2026-12-23
 
 ### Added
@@ -1309,7 +1316,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.3...HEAD
+[1.21.3]: https://github.com/EthicSyber/sparkquill/compare/v1.21.2...v1.21.3
 [1.21.2]: https://github.com/EthicSyber/sparkquill/compare/v1.21.1...v1.21.2
 [1.21.1]: https://github.com/EthicSyber/sparkquill/compare/v1.21.0...v1.21.1
 [1.21.0]: https://github.com/EthicSyber/sparkquill/compare/v1.20.17...v1.21.0

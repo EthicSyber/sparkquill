@@ -33,11 +33,16 @@ def colour_enabled(stream: TextIO) -> bool:
     return hasattr(stream, "isatty") and stream.isatty()
 
 
+#: Text is never wrapped narrower than this, however small the terminal says it is.
+MIN_WIDTH = 20
+
+
 class Console:
     def __init__(self, out: TextIO | None = None, colour: bool | None = None, width: int | None = None):
         self.out = out or sys.stdout
         self.colour = colour_enabled(self.out) if colour is None else colour
-        self.width = width or min(shutil.get_terminal_size((88, 24)).columns, 100)
+        # A terminal can report 0 columns. Python 3.10 passes that on, later versions use the fallback.
+        self.width = width or min(max(shutil.get_terminal_size((88, 24)).columns or 88, MIN_WIDTH), 100)
 
     def paint(self, text: str, *styles: str) -> str:
         if not self.colour or not styles:

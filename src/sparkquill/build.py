@@ -26,7 +26,8 @@ Output: the web app, canonical deck and lab files, generated ``decks/index.json`
 and ``labs/index.json``, both JSON Schemas, ``api.html`` filled in from
 ``docs/PYTHON.md`` (see :func:`render_api_page`), the Academy (one page per
 lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
-``build-info.json`` with a SHA-256 for every file.
+``build-info.json`` with a SHA-256 for every file. Script and stylesheet addresses
+carry a hash of the code (see :func:`stamp_assets`).
 """
 from __future__ import annotations
 
@@ -335,6 +336,40 @@ def _check_versions(project: Project) -> list[str]:
     return problems
 
 
+#: A script or stylesheet named by a page, and a script named by another script's import.
+ASSET_LINK = re.compile(r'((?:src|href)="(?:\.\./)*assets/(?:js|css)/[^"?#]+)(")')
+JS_IMPORT = re.compile(r"""((?:\bfrom|\bimport)\s*\(?\s*(['"])\.{1,2}/[^'"?#\n]+\.js)(\2)""")
+
+
+def stamp_assets(out_dir: Path) -> str:
+    """Add ``?v=<hash>`` to every script and stylesheet address in the built site, and return the hash.
+
+    GitHub Pages lets a browser keep each file for ten minutes. Without the stamp, a browser that
+    visited just before a deploy mixes old scripts with new ones, and a new script that imports a
+    name the old one doesn't have stops the whole page. The hash covers every script and
+    stylesheet, so any change gives all of them new addresses and a page only loads its own set.
+    """
+    assets = out_dir / "assets"
+    code = sorted(p for kind in ("js", "css") for p in (assets / kind).rglob("*") if p.suffix in (".js", ".css"))
+    digest = hashlib.sha256()
+    for path in code:
+        digest.update(path.relative_to(out_dir).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
+    stamp = digest.hexdigest()[:12]
+    for path in code:
+        if path.suffix == ".js":
+            _rewrite(path, JS_IMPORT, rf"\g<1>?v={stamp}\g<3>")
+    for path in sorted(out_dir.rglob("*.html")):
+        _rewrite(path, ASSET_LINK, rf"\g<1>?v={stamp}\g<2>")
+    return stamp
+
+
+def _rewrite(path: Path, pattern: re.Pattern[str], new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    changed = pattern.sub(new, text)
+    if changed != text:
+        write_text_atomic(path, changed)
+
+
 def _clean(out: Path) -> None:
     if out.exists():
         if not out.is_dir():
@@ -389,6 +424,7 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     shutil.copy2(project.schema, out_dir / "schema" / "deck.schema.json")
     if project.lab_schema.is_file():
         shutil.copy2(project.lab_schema, out_dir / "schema" / "lab.schema.json")
+    stamp_assets(out_dir)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / MARKER).write_text(f"sparkquill {__version__}\n", encoding="utf-8")
 

@@ -123,7 +123,7 @@ boot(async ({ store }) => {
     mount(stage, h('p', { class: 'loading', role: 'status' }, `Opening ${sample.file}…`));
     let blob;
     try {
-      const response = await fetch(`${BASE}${sample.file}`);
+      const response = await fetch(`${BASE}${sample.file}`, { cache: 'no-cache' });
       if (!response.ok) throw new DataFileError(`The server answered ${response.status} for ${sample.file}.`, { hint: 'Reload the page and try again.' });
       blob = await response.blob();
     } catch (err) {

@@ -298,7 +298,7 @@ def test_build_writes_the_academy(site):
     assert '<h1 class="page-title">S2: Parsing log lines safely</h1>' in lesson_page
     assert 'data-key="sentinel/s02-parsing-log-lines"' in lesson_page and "Practice in SparkQuill" in lesson_page
     assert 'href="../../terminal.html?lab=linux-pipes-and-text"' in lesson_page
-    assert 'src="../../assets/js/pages/lesson.js"' in lesson_page
+    assert 'src="../../assets/js/pages/lesson.js?v=' in lesson_page
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))

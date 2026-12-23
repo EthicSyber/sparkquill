@@ -11,6 +11,8 @@ export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 
 /**
  * fetch() JSON with a timeout, turning every failure into DeckLoadError.
+ * `no-cache` asks the server whether a kept copy is still current, so a page never
+ * reads data from before the last deploy.
  * @param {string} url
  * @param {{timeoutMs?: number, fetchImpl?: typeof fetch}} [options]
  */
@@ -19,7 +21,7 @@ export async function fetchJson(url, { timeoutMs = FETCH_TIMEOUT_MS, fetchImpl =
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response;
   try {
-    response = await fetchImpl(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    response = await fetchImpl(url, { signal: controller.signal, cache: 'no-cache', headers: { Accept: 'application/json' } });
   } catch (err) {
     const timedOut = err && err.name === 'AbortError';
     throw new DeckLoadError(timedOut ? `Timed out loading ${url}.` : `Could not reach ${url}.`, {

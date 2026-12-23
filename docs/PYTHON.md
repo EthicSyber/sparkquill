@@ -89,7 +89,7 @@ $ sparkquill check
 sparkquill build [--root DIR] [--out DIR]
 ```
 
-Runs `check`, then writes the site to `_site/` (or `--out`), including one page per Academy lesson under `academy/`. If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file.
+Runs `check`, then writes the site to `_site/` (or `--out`), including one page per Academy lesson under `academy/`. If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file. Script and stylesheet addresses in the built site carry a hash of the code (`?v=…`), so a browser never mixes files from two deploys.
 
 ### `serve`: preview the website
 
