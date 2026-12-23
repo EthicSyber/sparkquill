@@ -98,8 +98,8 @@ def test_every_real_page_renders_without_problems():
     assert problems == []
     assert "academy/sentinel/s02-parsing-log-lines.html" in pages and "academy/sentinel/index.html" in pages
     for path, text in pages.items():
-        assert "<script>" not in text, path  # only the page module, never inline code
-        assert text.count("<script ") == 1, path
+        assert "<script>" not in text, path  # never inline code
+        assert text.count("<script ") == 2, path  # guard.js and the page module
 
 
 def test_lessons_link_to_real_decks_and_labs():

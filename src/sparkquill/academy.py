@@ -477,6 +477,7 @@ def _page(template: str, *, title: str, description: str, body: str, data: dict[
   <title>{_e(title)} · SparkQuill Academy</title>
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}assets/css/sparkquill.css">
+  <script src="{prefix}assets/js/ui/guard.js"></script>
   <script type="module" src="{prefix}assets/js/pages/{script}"></script>
 </head>
 <body>

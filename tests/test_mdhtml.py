@@ -66,7 +66,7 @@ def test_api_page_is_built_from_python_md(tmp_path):
     assert '<h2 id="library-api">Library API</h2>' in page
     assert '<a href="#terminal-lab-sparkquilllabs">Terminal Lab (sparkquill.labs)</a>' in page
     assert "is filled in from" not in page  # the placeholder was replaced
-    assert page.count("<script") == 1  # only the page module
+    assert page.count("<script") == 2  # the guard and the page module
     slots = "<!-- sparkquill:api-toc --><!-- /sparkquill:api-toc --><!-- sparkquill:api-body --><!-- /sparkquill:api-body -->"
     filled = render_api_page(slots, "# T\n\n## A\n\n### B\n\n## C\n")
     assert '<ul><li><a href="#a">A</a><ul><li><a href="#b">B</a></li></ul></li><li><a href="#c">C</a></li></ul>' in filled

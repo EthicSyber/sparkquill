@@ -25,7 +25,7 @@ sparkquill validate              # check every deck in decks/
 1. Write it: `sparkquill new ospf-basics --title "CCNA: OSPF basics"`, use the web **Builder** and **Export JSON**, or `sparkquill import-csv questions.csv`.
 2. Put the file in `decks/` as `<id>.json`.
 3. Run `sparkquill check`. It must pass; anything not in the SparkQuill format is refused with the reason.
-4. Commit and push. CI runs the same checks and the Pages workflow publishes the site.
+4. Commit and push. CI runs the same checks and publishes the site when they all pass.
 
 ## Push to GitHub the first time
 

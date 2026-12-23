@@ -43,6 +43,7 @@ def test_page_has_the_shared_menu(page):
     links = nav_links(html)
     assert [(href, label) for href, label, _ in links] == [(href, label) for label, href in MENU] + EXTERNAL
     assert [href for href, _, current in links if current] == ([CURRENT[page]] if CURRENT[page] else [])
+    assert html.index('<script src="assets/js/ui/guard.js"></script>') < html.index('<script type="module"')
     assert 'class="nav-toggle"' in html and 'aria-controls="site-nav"' in html and " hidden>" in html
     assert 'class="footer-nav"' in html and 'href="about.html"' in html
 

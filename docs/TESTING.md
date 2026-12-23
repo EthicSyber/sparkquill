@@ -6,9 +6,23 @@ pytest                                          # Python: data layer, build, CLI
 npm test                                        # JavaScript: engine, schema, storage, site checks, parity
 sparkquill check                                # decks, labs, Academy + web app
 python scripts/make_fixtures.py --check         # shared fixtures are current
+sparkquill build && npm run test:browser        # the built site in a real browser
 ```
 
-CI runs all of these on Python 3.10 to 3.14 and Node 22, and the Pages workflow runs them again before publishing.
+CI runs these on Python 3.10 to 3.14 and Node 22. The site is published only when every job has passed, and what goes live is the same `_site/` the browser tests opened.
+
+## In a browser
+
+The tests in `tests/browser/` use [Playwright](https://playwright.dev) and open the built site in Chromium, at desktop and phone size. Set it up once:
+
+```bash
+npm ci
+npx playwright install chromium     # or set BROWSER_PATH to a Chromium you already have
+```
+
+`tests/browser/server.mjs` serves `_site/` the way GitHub Pages does (under `/sparkquill/`, with the 404 page and ten minutes of cache). Import `test` from `helpers.mjs`: it fails a test when the page logs an error, throws, or can't load a file. When a test causes a problem on purpose, name it with `expectedProblems.push(/pattern/)`. Every page in `web/` and every Academy section is opened without being listed, so a new page is covered from its first commit.
+
+`npm run test:browser -- builder` runs one file, and `-- --ui` shows each step. When a test fails in CI, the run keeps a `browser-report` with a recording of what the page did.
 
 ## Python/JavaScript parity
 
@@ -22,4 +36,4 @@ When you change a validation rule:
 
 ## By hand
 
-Before a release, open `sparkquill serve` and check: library search and tags, a full run with an exhibit question, pause and resume, results and "retry missed", builder save, export and import (and that importing an old-format file is refused), the lab builder (start from a published lab, edit, try it in the terminal, save and play, export and import), a speed run (a wrong answer, a skip, the clock running out, the leaderboard), a function typed over several lines in a Python lab, the 404 page, and a phone-width window. In the Academy: a lesson with `js run` and `html run` examples (Run, Edit, Reset, resize the preview), Mark as done and its XP, a note saved and edited, notes export and import (a damaged file is refused), and search on the Academy home.
+The browser tests cover the library, a full run, resume, the deck builder, one lab, the SQL console, the practice files, notes and backups. Before a release, open `sparkquill serve` and check what they don't: a question with an exhibit, the lab builder (start from a published lab, edit, try it in the terminal, save and play, export and import), a speed run (a wrong answer, a skip, the clock running out, the leaderboard), a function typed over several lines in a Python lab. In the Academy: an `html run` example (resize the preview), a note edited, and notes export and import (a damaged file is refused). Try it in Safari and Firefox too: CI only has Chromium.

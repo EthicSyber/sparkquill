@@ -5,7 +5,7 @@
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
 
-export const VERSION = '1.21.5';
+export const VERSION = '1.22.0';
 
 let warnedStorage = false;
 
@@ -13,6 +13,7 @@ let warnedStorage = false;
  * @param {(ctx: {store: ReturnType<typeof createStore>, main: HTMLElement}) => (void|Promise<void>)} page
  */
 export async function boot(page) {
+  document.documentElement.dataset.boot = 'started'; // from here on, guard.js leaves errors to the handlers below
   installGlobalHandlers();
   const store = createStore({
     onWarning(err) {

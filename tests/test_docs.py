@@ -11,6 +11,8 @@ def test_versions_agree():
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1) == __version__
     assert json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"] == __version__
+    lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
+    assert lock["version"] == lock["packages"][""]["version"] == __version__
 
 
 def test_changelog_has_this_version():
@@ -51,6 +53,16 @@ def test_release_workflow_uses_trusted_publishing():
     wf = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     assert "id-token: write" in wf and "pypa/gh-action-pypi-publish" in wf
     assert "password" not in wf and "PYPI_API_TOKEN" not in wf
+
+
+def test_only_a_fully_tested_site_is_published():
+    """The deploy waits for every other CI job, and no other workflow publishes the site."""
+    folder = ROOT / ".github" / "workflows"
+    assert [p.name for p in folder.glob("*.yml") if "deploy-pages" in p.read_text(encoding="utf-8")] == ["ci.yml"]
+    jobs = (folder / "ci.yml").read_text(encoding="utf-8").split("\njobs:\n")[1]
+    names = re.findall(r"^  ([a-z]+):$", jobs, re.M)
+    needs = re.search(r"^  deploy:\n.*?needs: \[(.*?)\]", jobs, re.M | re.S).group(1).split(", ")
+    assert "site" in names and sorted(needs) == sorted(set(names) - {"deploy"})
 
 
 def test_package_ships_the_decks():

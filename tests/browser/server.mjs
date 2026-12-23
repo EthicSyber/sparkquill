@@ -1,0 +1,37 @@
+/**
+ * Serves _site/ the way GitHub Pages does: under /sparkquill/, with 404.html for missing pages,
+ * `name` answering with `name.html`, and ten minutes of browser cache for every file.
+ *   node tests/browser/server.mjs [port]
+ */
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+
+const SITE = path.resolve(import.meta.dirname, '../../_site');
+const BASE = '/sparkquill/';
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm',
+};
+
+async function find(pathname) {
+  const file = path.join(SITE, pathname);
+  if (file !== SITE && !file.startsWith(SITE + path.sep)) return null;
+  for (const candidate of [pathname.endsWith('/') ? path.join(file, 'index.html') : file, `${file}.html`]) {
+    if ((await stat(candidate).catch(() => null))?.isFile()) return candidate;
+  }
+  return null;
+}
+
+createServer(async (req, res) => {
+  let pathname = '';
+  try {
+    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  } catch {
+    // a malformed address is a missing page
+  }
+  const found = pathname.startsWith(BASE) ? await find(pathname.slice(BASE.length) || '/') : null;
+  const file = found || path.join(SITE, '404.html');
+  res.writeHead(found ? 200 : 404, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=600' });
+  res.end(req.method === 'HEAD' ? undefined : await readFile(file));
+}).listen(Number(process.argv[2]) || 8099, '127.0.0.1');

@@ -1,0 +1,44 @@
+/** Lessons: search, run an example, mark as done, notes, and a backup of it all. */
+import { test, expect, open } from './helpers.mjs';
+
+const LESSON = 'academy/javascript/j02-values-and-types.html';
+
+test('search finds a lesson by its text', async ({ page }) => {
+  await open(page, 'academy.html');
+  await page.getByLabel('Search every lesson and reference page').fill('list comprehension');
+  await expect(page.locator('#search-results a').first()).toBeVisible();
+  await page.locator('#search-results a').first().click();
+  await expect(page).toHaveURL(/\/academy\/[a-z-]+\//);
+});
+
+test('an example runs in its sandbox', async ({ page }) => {
+  await open(page, LESSON);
+  const block = page.locator('[data-run="js"]').first();
+  await block.getByRole('button', { name: 'Edit' }).click();
+  await block.locator('.code__editor').fill("console.log('sum', 40 + 2); try { localStorage.length } catch { console.log('no storage') }");
+  await block.getByRole('button', { name: 'Run' }).click();
+  await expect(block.getByRole('log')).toContainText('sum 42');
+  await expect(block.getByRole('log')).toContainText('no storage');
+});
+
+test('done marks and notes are kept, and a backup restores them', async ({ page, browser, baseURL }) => {
+  await open(page, LESSON);
+  await page.getByRole('button', { name: 'Mark as done' }).click();
+  await expect(page.locator('.toast--success')).toContainText('XP');
+  await page.locator('#note-text').fill('Use **const** first.');
+  await page.getByRole('button', { name: 'Save note' }).click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /^Done/ })).toBeVisible();
+  await expect(page.locator('[data-notes] strong').filter({ hasText: 'const' })).toBeVisible();
+
+  await open(page, './');
+  const [backup] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Back up' }).click()]);
+  const other = await browser.newContext({ baseURL });
+  const fresh = await other.newPage();
+  await open(fresh, './');
+  await fresh.setInputFiles('#backup-import', await backup.path());
+  await expect(fresh.locator('.toast--success')).toContainText('1 new note');
+  await open(fresh, LESSON);
+  await expect(fresh.getByRole('button', { name: /^Done/ })).toBeVisible();
+  await other.close();
+});

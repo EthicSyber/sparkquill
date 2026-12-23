@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-23
+
+### Added
+
+- **Browser tests in CI.** Every page, every deck and every lab is opened in a real browser, at desktop and phone size, and the main things you can do are done for real: search the library, play a full quiz, stop and resume it, write, export and import a deck, finish a lab, run SQL, open the practice files, take notes, and restore a backup. A page that logs an error, misses a file or scrolls sideways fails. Run them with `npm run test:browser`.
+- **A page that can't start says so.** If one of its files didn't arrive, or belongs to another version of the site, you now see a message and a Reload button instead of an empty page.
+
+### Changed
+
+- **The site is published only when every check has passed**, on every Python version and in the browser, and what goes live is the same build the browser tests opened. Before, the site had its own workflow, which could publish while CI was failing.
+
 ## [1.21.5] - 2026-12-23
 
 ### Added
@@ -1343,7 +1354,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.5...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.0...HEAD
+[1.22.0]: https://github.com/EthicSyber/sparkquill/compare/v1.21.5...v1.22.0
 [1.21.5]: https://github.com/EthicSyber/sparkquill/compare/v1.21.4...v1.21.5
 [1.21.4]: https://github.com/EthicSyber/sparkquill/compare/v1.21.3...v1.21.4
 [1.21.3]: https://github.com/EthicSyber/sparkquill/compare/v1.21.2...v1.21.3

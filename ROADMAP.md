@@ -191,7 +191,8 @@ After the outline lessons are written, every school grows: more projects to buil
 
 Make the foundation provably solid before adding features.
 
-- ⬜ Browser end-to-end tests (Playwright) in CI: library, full run, resume, builder, import, 404
+- ✅ Browser end-to-end tests (Playwright) in CI: every page, library, full run, resume, builder, import, labs, 404 (v1.22.0)
+- ✅ The site is published only after every CI job has passed, and a page whose script can't start says so (v1.22.0)
 - ⬜ Automated accessibility audit (axe) in CI, zero serious violations
 - ⬜ ESLint and Prettier configs, enforced in CI
 - ✅ Publish `sparkquill` to PyPI with a release workflow (trusted publishing, v1.2.1)

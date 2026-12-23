@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/EthicSyber/sparkquill/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/EthicSyber/sparkquill/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0a0e17&color=3dff9a&logo=githubactions&logoColor=3dff9a"></a>
-  <a href="https://github.com/EthicSyber/sparkquill/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/EthicSyber/sparkquill/pages.yml?branch=main&style=for-the-badge&label=Pages&labelColor=0a0e17&color=00e5ff&logo=github&logoColor=00e5ff"></a>
+  <a href="https://ethicsyber.github.io/sparkquill/"><img alt="Site" src="https://img.shields.io/website?url=https%3A%2F%2Fethicsyber.github.io%2Fsparkquill%2F&style=for-the-badge&label=Site&labelColor=0a0e17&up_color=00e5ff&logo=github&logoColor=00e5ff"></a>
   <a href="https://pypi.org/project/sparkquill/"><img alt="PyPI" src="https://img.shields.io/pypi/v/sparkquill?style=for-the-badge&label=PyPI&labelColor=0a0e17&color=ff2e97&logo=pypi&logoColor=ff2e97"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-00e5ff?style=for-the-badge&labelColor=0a0e17&logo=python&logoColor=00e5ff">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-3dff9a?style=for-the-badge&labelColor=0a0e17">
@@ -220,7 +220,7 @@ _site/            Build output (git-ignored); what GitHub Pages publishes
 
 ## 📡 Deploy
 
-Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub Actions**. The workflow runs every test, builds with `sparkquill build`, and publishes `_site/` to `https://ethicsyber.github.io/sparkquill/`.
+Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub Actions**. The CI workflow runs every test, builds with `sparkquill build`, opens the built pages in a browser, and only when all of that passes publishes the same `_site/` to `https://ethicsyber.github.io/sparkquill/`.
 
 <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/divider.svg" alt="" width="100%">
 
