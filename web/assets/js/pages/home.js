@@ -10,11 +10,13 @@ import { loadLabCatalog } from '../core/lab.js';
 import { Keys, loadAcademy, loadProfile, saveAcademy, saveProfile } from '../core/storage.js';
 import { profileCard } from '../ui/profile.js';
 import { clock } from '../ui/labgrid.js';
+import { addEmbers } from '../ui/sparks.js';
 
 const RECENT = 5;
 
 boot(async ({ store }) => {
   const stats = $('#hero-stats');
+  addEmbers($('.hero'));
   mount($('#progress'), profileCard(loadProfile(store), { level: 3 }));
 
   // Back up and restore: the profile plus Academy notes, in one file.

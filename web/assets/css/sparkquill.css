@@ -27,6 +27,8 @@
 
   --glow-cyan: 0 0 0.5rem rgb(0 229 255 / 0.45), 0 0 1.5rem rgb(0 229 255 / 0.15);
   --glow-magenta: 0 0 0.5rem rgb(255 46 151 / 0.45), 0 0 1.5rem rgb(255 46 151 / 0.15);
+  /* Glows inwards: chamfered corners (clip-path) cut off an outer glow. */
+  --glow-inner: inset 0 0 1.75rem rgb(0 229 255 / 0.18);
 
   /* Type */
   --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -482,13 +484,12 @@ main:focus {
   border-radius: var(--radius);
   cursor: pointer;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, text-shadow 0.2s;
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--c);
-  color: var(--bg);
-  box-shadow: var(--glow-cyan);
+  box-shadow: inset 0 0 1rem -0.15rem var(--c);
+  text-shadow: 0 0 0.6rem var(--c);
 }
 
 .btn:disabled {
@@ -503,6 +504,8 @@ main:focus {
 
 .btn--primary:hover:not(:disabled) {
   background: #7ff3ff;
+  box-shadow: inset 0 0 0.9rem rgb(255 255 255 / 0.7);
+  text-shadow: none;
 }
 
 .btn--ghost {
@@ -511,7 +514,7 @@ main:focus {
 }
 
 .btn--ghost:hover:not(:disabled) {
-  --c: var(--text);
+  --c: var(--cyan);
 }
 
 .btn--danger {
@@ -982,6 +985,8 @@ input[type="radio"] {
 
 /* Library */
 .hero {
+  position: relative;
+  isolation: isolate; /* keeps the embers behind the text */
   padding: 2rem 0 2.5rem;
 }
 
@@ -1026,11 +1031,12 @@ input[type="radio"] {
 .deck-card {
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .deck-card:hover {
-  border-color: var(--line-hot);
+  border-color: var(--cyan);
+  box-shadow: var(--glow-inner);
   transform: translateY(-2px);
 }
 
@@ -2185,6 +2191,7 @@ pre.has-copy {
 }
 
 .badge__icon {
+  position: relative;
   grid-row: span 2;
   font-size: 1.25rem;
   line-height: 1.2;
@@ -2226,6 +2233,7 @@ pre.has-copy {
 }
 
 .award__rankup {
+  position: relative;
   margin: 0;
   font-family: var(--font-mono);
   font-weight: 700;
@@ -2267,7 +2275,7 @@ pre.has-copy {
 .mode-card:hover,
 .mode-card:focus-visible {
   border-color: var(--cyan);
-  box-shadow: var(--glow-cyan);
+  box-shadow: var(--glow-inner);
 }
 
 .mode-card__icon {
@@ -2339,7 +2347,105 @@ pre.has-copy {
   }
 }
 
+/* ---------------------------------------------------------------- sparks
+   Built by ui/sparks.js. Only transform and opacity move, so it stays cheap. */
+.embers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 15%, #000 70%, transparent);
+  mask-image: linear-gradient(to top, transparent, #000 15%, #000 70%, transparent);
+}
+
+/* A full-height strip, so moving it by 100% crosses the whole field. */
+.ember {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--size);
+  opacity: 0;
+  color: var(--cyan);
+  animation: ember-rise 15s linear infinite;
+}
+
+.ember::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0.5rem 1px currentColor;
+}
+
+.ember--magenta {
+  color: var(--magenta);
+}
+
+.embers.is-resting .ember {
+  animation-play-state: paused;
+}
+
+@keyframes ember-rise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: var(--peak); }
+  70% { opacity: var(--peak); }
+  100% { opacity: 0; transform: translate(var(--drift), -100%); }
+}
+
+@media (max-width: 40rem) {
+  .ember:nth-child(even) {
+    display: none;
+  }
+}
+
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  pointer-events: none;
+}
+
+/* The star is on the first line of a two-line box. */
+.badge__icon .burst {
+  top: 0.75rem;
+}
+
+.burst__spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  opacity: 0;
+  color: var(--cyan);
+  background: currentColor;
+  box-shadow: 0 0 0.4rem currentColor;
+}
+
+.burst__spark--magenta { color: var(--magenta); }
+.burst__spark--amber { color: var(--amber); }
+
+.burst.is-lit .burst__spark {
+  animation: spark-fly 0.9s ease-out 0.15s;
+}
+
+@keyframes spark-fly {
+  0% { opacity: 1; transform: translate(0, 0); }
+  60% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.4); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .embers,
+  .burst {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -2437,7 +2543,7 @@ pre.has-copy {
 .track-card:hover,
 .track-card:focus-visible {
   border-color: var(--cyan);
-  box-shadow: var(--glow-cyan);
+  box-shadow: var(--glow-inner);
   color: var(--text);
 }
 

@@ -95,4 +95,4 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 
 **Writing style** in docs, messages and the UI: plain, direct, short sentences. Cyber flavour belongs in labels and status text (`ACCESS GRANTED`), never in instructions or error hints.
 
-**Theme.** Use the CSS custom properties in `web/assets/css/sparkquill.css` (`--cyan`, `--magenta`, `--lime`, `--amber`, `--red`, …) and the matching `tui.CODES` in the terminal. Everything works by keyboard, shows `:focus-visible`, and respects `prefers-reduced-motion`.
+**Theme.** Use the CSS custom properties in `web/assets/css/sparkquill.css` (`--cyan`, `--magenta`, `--lime`, `--amber`, `--red`, …) and the matching `tui.CODES` in the terminal. Everything works by keyboard, shows `:focus-visible`, and respects `prefers-reduced-motion`. Animation stays soft and out of the way: embers only behind the home page heading, one burst per award (`ui/sparks.js`), nothing moving on lessons, questions or labs while someone is working. `.panel` and `.btn` have a `clip-path`, so an outer `box-shadow` on them is invisible: use `--glow-inner`.

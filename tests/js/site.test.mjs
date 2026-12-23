@@ -81,3 +81,11 @@ test('the code runner is a classic script that only talks to its parent and its 
   assert.match(lesson, /sandbox: 'allow-scripts allow-modals allow-forms'/);
   assert.match(lesson, /e\.source !== frame\.contentWindow/);
 });
+
+test('drifting embers stay on the home page, away from anything you study', async () => {
+  const users = [];
+  for (const file of await readdir(path.join(SITE, 'assets/js/pages'))) {
+    if (/\baddEmbers\b/.test(await readFile(path.join(SITE, 'assets/js/pages', file), 'utf8'))) users.push(file);
+  }
+  assert.deepEqual(users, ['home.js']);
+});

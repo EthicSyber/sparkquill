@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.43] - 2026-12-22
+
+Soft cyber touches, kept away from anything you read or answer.
+
+### Added
+
+- **Drifting sparks** on the home page: a few faint cyan and magenta embers rise slowly behind the heading. They rest when the heading is off screen.
+- **Spark burst**: one short flash of sparks when a quiz, lab or lesson earns you a new badge or a new rank.
+- All of it is off when your device is set to reduce motion.
+
+### Changed
+
+- **Neon hover**: buttons and cards get a soft inner glow when you point at them. The old card glow was cut off by the angled corners, and buttons no longer fill with solid colour.
+
 ## [1.19.42] - 2026-12-22
 
 ### Added

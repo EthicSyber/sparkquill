@@ -179,6 +179,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, local saving, and JSON export and import (SparkQuill format only)
+- Soft cyber touches: drifting sparks on the home page, neon hover, and a spark burst for new badges and ranks
 - Keyboard play (`1`–`8`, `Enter`); respects reduced-motion and high-contrast settings
 - A strict CSP, no `innerHTML` anywhere, and fault screens instead of blank pages
 
