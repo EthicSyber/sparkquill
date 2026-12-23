@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.6] - 2026-12-22
+
+The third security dashboard: Sentinel, the C# project, gets a live web page. This completes the set.
+
+### Added
+
+- **Extra: A live dashboard**, a new lesson at the end of the Sentinel track. Alerts appear on the page as they happen, with counts by severity, alerts per hour, open cases, and buttons to acknowledge and resolve that everyone with the page open sees at once.
+- It covers what a security page needs: analysts trade their API key for a cookie scripts can't read, requests from other sites are refused, text written by attackers is shown without ever running, and an open connection ends when the key does.
+- The page says when its numbers are old, so a dashboard that froze doesn't look like a quiet night.
+- A program sends a made-up day of attacks to your own Sentinel, so there's something to watch. 15 new tests, 108 in all.
+- 4 more questions in the track's lesson quiz.
+
 ## [1.20.5] - 2026-12-22
 
 The second security dashboard: a live page over web server and SSH logs, in Python.
@@ -1149,7 +1161,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.5...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.6...HEAD
+[1.20.6]: https://github.com/EthicSyber/sparkquill/compare/v1.20.5...v1.20.6
 [1.20.5]: https://github.com/EthicSyber/sparkquill/compare/v1.20.4...v1.20.5
 [1.20.4]: https://github.com/EthicSyber/sparkquill/compare/v1.20.3...v1.20.4
 [1.20.3]: https://github.com/EthicSyber/sparkquill/compare/v1.20.2...v1.20.3

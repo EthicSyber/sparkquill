@@ -168,7 +168,7 @@ After the outline lessons are written, every school grows: more projects to buil
 
 - ✅ **Data dashboard** (1.20.0): a page that opens your own data files or practice files (CSV, JSON, JSON Lines, logs, Excel, SQLite, Parquet, XML, also gzipped or zipped), then filters and charts them in the browser, with nine practice files and 27 questions
 - 💭 Data dashboard, next: Zstandard-compressed Parquet in every browser, packet captures (pcap), and joining two files
-- 🔨 **Security dashboards** as projects: ✅ a sign-in and alert dashboard in KQL and Sentinel workbooks (K10, 1.20.4), ✅ a log dashboard in Python (P10, 1.20.5), ⬜ a live web dashboard for the C# Sentinel project
+- ✅ **Security dashboards** as projects: ✅ a sign-in and alert dashboard in KQL and Sentinel workbooks (K10, 1.20.4), ✅ a log dashboard in Python (P10, 1.20.5), ✅ a live web dashboard for the C# Sentinel project (1.20.6)
 - ⬜ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults
 - ⬜ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development
 - ⬜ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest

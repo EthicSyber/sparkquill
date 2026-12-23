@@ -2142,6 +2142,110 @@
       "answer": "C",
       "category": "S8: Findings as unions",
       "explanation": "Treating unknown as elsewhere would report every login from the office network."
+    },
+    {
+      "id": "s26-q1",
+      "type": "multiple-choice",
+      "prompt": "The dashboard's stream sends a message every 10 seconds, even when nothing has changed. What is that for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps the cookie from expiring"
+        },
+        {
+          "id": "B",
+          "text": "So the page can tell that silence means something broke"
+        },
+        {
+          "id": "C",
+          "text": "It makes the chart move smoothly"
+        },
+        {
+          "id": "D",
+          "text": "Browsers close streams after 15 seconds"
+        }
+      ],
+      "answer": "B",
+      "category": "Extra: A live dashboard",
+      "explanation": "An open connection proves nothing: a frozen server keeps its connections. When messages are promised every 10 seconds, missing ones mean trouble, and the page can say so."
+    },
+    {
+      "id": "s26-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does each message hold the whole state instead of only what changed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A page that missed messages is right again after the next one"
+        },
+        {
+          "id": "B",
+          "text": "It makes the messages smaller"
+        },
+        {
+          "id": "C",
+          "text": "Server-sent events can't carry single changes"
+        },
+        {
+          "id": "D",
+          "text": "It hides the changes from attackers"
+        }
+      ],
+      "answer": "A",
+      "category": "Extra: A live dashboard",
+      "explanation": "Changes must all arrive, once and in order. A full state just replaces what was there, so a page that slept for an hour catches up with one message."
+    },
+    {
+      "id": "s26-q3",
+      "type": "multiple-choice",
+      "prompt": "`SameSite=Strict` is set. Why does Sentinel also check `Sec-Fetch-Site` before it accepts a change made with the cookie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`SameSite` only works on GET requests"
+        },
+        {
+          "id": "B",
+          "text": "`Sec-Fetch-Site` holds the user's name"
+        },
+        {
+          "id": "C",
+          "text": "API keys need the header to work"
+        },
+        {
+          "id": "D",
+          "text": "Another port or subdomain still counts as the same site"
+        }
+      ],
+      "answer": "D",
+      "category": "Extra: A live dashboard",
+      "explanation": "`https://localhost:3000` and `https://localhost:5443` are the same site, so the cookie goes along. `Sec-Fetch-Site: same-origin` is only sent for the dashboard's own page."
+    },
+    {
+      "id": "s26-q4",
+      "type": "multiple-choice",
+      "prompt": "An analyst's stream was allowed when it opened at 9:00, and the key expires at 10:00. What must the stream do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Carry on, since it was authorized"
+        },
+        {
+          "id": "B",
+          "text": "Ask for the key in every message"
+        },
+        {
+          "id": "C",
+          "text": "End at 10:00 by itself"
+        },
+        {
+          "id": "D",
+          "text": "Wait for the browser to close it"
+        }
+      ],
+      "answer": "C",
+      "category": "Extra: A live dashboard",
+      "explanation": "Authorization runs once, when a request starts. A request that lasts for hours has to know when its permission ends."
     }
   ]
 }

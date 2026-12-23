@@ -19,6 +19,7 @@ Your job, over this track, is to build **Sentinel**:
 3. **Alert** the team with clear findings and severity, without flooding them with noise.
 4. **Report** the numbers that management and auditors ask for: failed logins per day, top offending IPs, time to respond.
 5. **Serve** everything through a small, secure web API.
+6. **Show** it on a live dashboard that the whole team can keep open.
 
 Every lesson adds one real capability, and the C# concepts come in because Sentinel needs them, the same way they do in Pocket Quest.
 
