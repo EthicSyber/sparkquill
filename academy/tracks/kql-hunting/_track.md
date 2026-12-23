@@ -1,7 +1,7 @@
 ---
 title: "KQL threat hunting"
 summary: Learn the Kusto Query Language by investigating real-looking attacks in Microsoft Sentinel and Defender style data - a password spray, a stolen account, a server break-in and a phishing email that became a beacon - then turn your hunts into detections, with every query's output checked.
-project: 10 investigations → hunting queries, timelines and detection rules you can re-run and test
+project: 11 projects → hunting queries, timelines, detection rules and a dashboard you can re-run and test
 school: KQL
 order: 70
 decks: [kql]
@@ -40,8 +40,9 @@ KQL is the language of Microsoft's security tools: Microsoft Sentinel, Defender 
 | K7 | A hunting library | stored functions, parameters, parsers, a deploy script and tests |
 | K8 | Baselines and anomalies | `make-series`, `series_decompose_anomalies`, first-seen and rare, with no names in the query |
 | K9 | Ship it | an incident report with evidence queries, rules deployed as an ARM template, CI against the emulator, a review checklist |
+| K10 | A security dashboard | parameters, `SecurityAlert` and `SecurityIncident`, a Sentinel workbook built from files, data health |
 
-All ten modules are written.
+All eleven modules are written.
 
 ## Related
 

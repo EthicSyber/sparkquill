@@ -89,4 +89,4 @@ Useful ones: `title`, `xtitle`, `ytitle`, `kind` (`stacked`, `stacked100`, `unst
 
 ## Where charts work
 
-The Azure Data Explorer web UI, Kusto.Explorer, Log Analytics, Sentinel and Defender advanced hunting all draw `render` charts. Workbooks and dashboards use the same queries. When you send a query from code (Python, for example), `render` is ignored except for a small description of the chart that comes back with the results, so it's safe to leave it in.
+The Azure Data Explorer web UI, Kusto.Explorer, Log Analytics, Sentinel and Defender advanced hunting all draw `render` charts. Workbooks and dashboards use the same queries; [K10](/tracks/kql-hunting/k10-security-dashboard) builds one. When you send a query from code (Python, for example), `render` is ignored except for a small description of the chart that comes back with the results, so it's safe to leave it in.

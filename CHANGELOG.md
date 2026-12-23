@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.4] - 2026-12-22
+
+The first of three security dashboards: sign-ins and alerts in KQL, as a Microsoft Sentinel workbook.
+
+### Added
+
+- **K10: A security dashboard**, a new module at the end of KQL threat hunting. Nine panels show what changed, which incidents are waiting, which addresses mostly fail and whether every log still arrives. The queries stay in files, and a script builds a Sentinel workbook and its deployment template from them.
+- A local preview draws the same dashboard as a web page from the sample data, so the module needs no Sentinel workspace. `check.sh` runs every query in the finished workbook and compares the results.
+- Sample `SecurityAlert` and `SecurityIncident` tables, with alerts from the K6 rules and what a small team did about them.
+- 4 more questions in the track's lesson quiz.
+
 ## [1.20.3] - 2026-12-22
 
 The last part of the Linux track: networks, logs and defence. All twelve modules are written.
@@ -1127,7 +1138,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.4...HEAD
+[1.20.4]: https://github.com/EthicSyber/sparkquill/compare/v1.20.3...v1.20.4
 [1.20.3]: https://github.com/EthicSyber/sparkquill/compare/v1.20.2...v1.20.3
 [1.20.2]: https://github.com/EthicSyber/sparkquill/compare/v1.20.1...v1.20.2
 [1.20.1]: https://github.com/EthicSyber/sparkquill/compare/v1.20.0...v1.20.1

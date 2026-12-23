@@ -567,6 +567,7 @@ Copy this into the pull request and tick every line before you merge.
 
 You can now hunt across sign-in, Windows, endpoint and Linux logs, turn hunts into tested rules, and ship them. Some places to keep going:
 
+- **[K10: A security dashboard](/tracks/kql-hunting/k10-security-dashboard)** puts your alerts, incidents and hunts on one page, as a Sentinel workbook built from files.
 - **The KQL reference** on this site, and Microsoft's Kusto Query Language documentation, for every operator and function.
 - **Community content**: the `Azure/Azure-Sentinel` repository on GitHub holds hundreds of hunting queries and detection rules. Read them with a critical eye, the way you'd review a pull request: many are good, some are noisy, and all were written for someone else's data.
 - **SC-200** (Microsoft Security Operations Analyst) covers KQL, Sentinel and Defender, if you want a certificate for what you can now do.

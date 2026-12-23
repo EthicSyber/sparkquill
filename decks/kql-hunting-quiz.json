@@ -1311,6 +1311,110 @@
       "answer": "A",
       "category": "K9: Ship it",
       "explanation": "Any two of: a description an analyst can't act on, missing entity mappings, an unclear display name, a query that's too expensive, a threshold without numbers behind it, and a rule with no owner."
+    },
+    {
+      "id": "k10-q1",
+      "type": "multiple-choice",
+      "prompt": "`SecurityIncident | where Status == \"New\" | count` says 8, but only 2 incidents are new. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The table counts each alert in an incident as its own row"
+        },
+        {
+          "id": "B",
+          "text": "Every change adds a row, so older rows still say `New`"
+        },
+        {
+          "id": "C",
+          "text": "Incidents are copied once for every analyst who opens them"
+        },
+        {
+          "id": "D",
+          "text": "`count` includes incidents from before the chosen period"
+        }
+      ],
+      "answer": "B",
+      "category": "K10: A security dashboard",
+      "explanation": "The table is a history. `summarize arg_max(TimeGenerated, *) by IncidentNumber` keeps the latest row of each incident; filter on the status after that."
+    },
+    {
+      "id": "k10-q2",
+      "type": "multiple-choice",
+      "prompt": "A workbook panel compares this week with the week before, and the week before is always 0. What's the likely cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The query uses `countif`, which only looks at the newest rows"
+        },
+        {
+          "id": "B",
+          "text": "Log Analytics deletes rows once a workbook has shown them"
+        },
+        {
+          "id": "C",
+          "text": "The workbook's time range is applied on top of the query's own"
+        },
+        {
+          "id": "D",
+          "text": "The panel was built as a table instead of as a set of tiles"
+        }
+      ],
+      "answer": "C",
+      "category": "K10: A security dashboard",
+      "explanation": "With the page's time range bound to the query, every table is cut to the chosen period first. \"Set in query\" leaves the period to the query."
+    },
+    {
+      "id": "k10-q3",
+      "type": "multiple-choice",
+      "prompt": "The median time to close high incidents drops from 11 hours to 3. What should you check before celebrating?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the median was rounded to one decimal or to two"
+        },
+        {
+          "id": "B",
+          "text": "Whether the incidents were sorted by severity before the median"
+        },
+        {
+          "id": "C",
+          "text": "Whether the closed incidents had more than one alert each"
+        },
+        {
+          "id": "D",
+          "text": "How many high incidents aren't closed and so aren't counted"
+        }
+      ],
+      "answer": "D",
+      "category": "K10: A security dashboard",
+      "explanation": "Open incidents have no closing time, so they aren't in the median. Ignoring the hard ones makes the number better."
+    },
+    {
+      "id": "k10-q4",
+      "type": "multiple-choice",
+      "prompt": "A dashboard shows no failed Windows logons since yesterday. Which panel tells you whether that's good news?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data health: hours since each source's last event"
+        },
+        {
+          "id": "B",
+          "text": "Headlines: failed logons against the period before"
+        },
+        {
+          "id": "C",
+          "text": "Alerts per day: the number of alerts by severity"
+        },
+        {
+          "id": "D",
+          "text": "Failing addresses: those with five failures or more"
+        }
+      ],
+      "answer": "A",
+      "category": "K10: A security dashboard",
+      "explanation": "No failures and no data look the same everywhere else. Comparing each source's silence with its own longest gap shows a log that stopped."
     }
   ]
 }
