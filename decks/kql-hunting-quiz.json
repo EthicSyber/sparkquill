@@ -1415,6 +1415,110 @@
       "answer": "A",
       "category": "K10: A security dashboard",
       "explanation": "No failures and no data look the same everywhere else. Comparing each source's silence with its own longest gap shows a log that stopped."
+    },
+    {
+      "id": "k11-q1",
+      "type": "multiple-choice",
+      "prompt": "A rule filters on `ProcessName == \"sshd\"`. After an upgrade the program is called `sshd-session`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule fails with an error and is switched off"
+        },
+        {
+          "id": "B",
+          "text": "The rule alerts on every login, good or bad"
+        },
+        {
+          "id": "C",
+          "text": "The rule keeps running and never finds anything again"
+        },
+        {
+          "id": "D",
+          "text": "The rule goes on, because `==` ignores what follows"
+        }
+      ],
+      "answer": "C",
+      "category": "K11: Rules that notice they've gone blind",
+      "explanation": "The query is still correct, so there's no error. No results looks like good news, and that's the dangerous part."
+    },
+    {
+      "id": "k11-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `column_ifexists(\"UserAgent\", \"\")` do when the table has no such column?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives an empty text, and the query runs"
+        },
+        {
+          "id": "B",
+          "text": "It adds the column to the table for good"
+        },
+        {
+          "id": "C",
+          "text": "It leaves out the rows that lack a value"
+        },
+        {
+          "id": "D",
+          "text": "It stops the query with a clear message"
+        }
+      ],
+      "answer": "A",
+      "category": "K11: Rules that notice they've gone blind",
+      "explanation": "That's right for a column that's only shown on the alert. For one the rule depends on, add a canary, or an error turns into silence."
+    },
+    {
+      "id": "k11-q3",
+      "type": "multiple-choice",
+      "prompt": "A script fails to log in as `canary` every hour. What does it prove when the event comes out of your parser function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That an attack there would reach the rule as well"
+        },
+        {
+          "id": "B",
+          "text": "That nobody has attacked the server during the last hour"
+        },
+        {
+          "id": "C",
+          "text": "That the rule's threshold is set to the right number"
+        },
+        {
+          "id": "D",
+          "text": "That the account `canary` is still locked, as it should be"
+        }
+      ],
+      "answer": "A",
+      "category": "K11: Rules that notice they've gone blind",
+      "explanation": "The event takes the same road as an attack: server, agent, workspace, function. If it doesn't arrive, neither would the real thing."
+    },
+    {
+      "id": "k11-q4",
+      "type": "multiple-choice",
+      "prompt": "Logs sometimes arrive three hours late. How does a rule catch the attack, without alerting again on each run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run every five minutes, and look back over the five minutes before each run"
+        },
+        {
+          "id": "B",
+          "text": "Look back several hours, and switch the rule off for a day once it has fired"
+        },
+        {
+          "id": "C",
+          "text": "Look back several hours, and keep only groups where something has just arrived"
+        },
+        {
+          "id": "D",
+          "text": "Use the time of arrival in place of the event's time in every column shown"
+        }
+      ],
+      "answer": "C",
+      "category": "K11: Rules that notice they've gone blind",
+      "explanation": "`max(ingestion_time()) > ago(1h)` asks for something new in the group, and the long lookback makes sure that the group is complete."
     }
   ]
 }

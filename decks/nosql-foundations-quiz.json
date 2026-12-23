@@ -1156,6 +1156,110 @@
       "answer": "C",
       "category": "N9: Ship it",
       "explanation": "A backup can fail in ways that only show when you restore it: an empty or cut-off file, a missing collection, wrong permissions, a tool version that can't read it. A restore test turns \"we have backups\" from a hope into a fact, every night, while the last good backup is still there."
+    },
+    {
+      "id": "n10-q1",
+      "type": "multiple-choice",
+      "prompt": "Two customers want seat C5 at the same moment. How can one MongoDB update make sure that only one gets it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its filter asks for a free C5, so it matches nothing for the second one"
+        },
+        {
+          "id": "B",
+          "text": "It reads the show first and updates it only if C5 was free in that copy"
+        },
+        {
+          "id": "C",
+          "text": "It uses `upsert`, so the second customer gets a new document of their own"
+        },
+        {
+          "id": "D",
+          "text": "It sets a write concern of `majority`, which puts the two in a queue"
+        }
+      ],
+      "answer": "A",
+      "category": "N10: A box office that can't sell a seat twice",
+      "explanation": "MongoDB finds and changes one document in a single step. A check in the program comes too early: by the time you write, someone else may have been faster."
+    },
+    {
+      "id": "n10-q2",
+      "type": "multiple-choice",
+      "prompt": "Free seats have no `order` field. Why is the filter `{\"seats.Z99.order\": null}` dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It matches only fields that hold the text \"null\""
+        },
+        {
+          "id": "B",
+          "text": "It ends with an error if one seat has an order"
+        },
+        {
+          "id": "C",
+          "text": "It also matches a seat that doesn't exist at all"
+        },
+        {
+          "id": "D",
+          "text": "It locks the whole collection while it's looking"
+        }
+      ],
+      "answer": "C",
+      "category": "N10: A box office that can't sell a seat twice",
+      "explanation": "In a filter, `null` means \"null or missing\". Give every seat a `state` and ask for `free`."
+    },
+    {
+      "id": "n10-q3",
+      "type": "multiple-choice",
+      "prompt": "`pay` ended with a timeout. The customer presses the button again, with the same order number. What should happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer is an error, because the seat is no longer being held"
+        },
+        {
+          "id": "B",
+          "text": "The seat is released first, so that the sale can start from zero"
+        },
+        {
+          "id": "C",
+          "text": "The answer is `sold`, whether it worked the first time or only now"
+        },
+        {
+          "id": "D",
+          "text": "A second order is made, and the older of the two is deleted later"
+        }
+      ],
+      "answer": "C",
+      "category": "N10: A box office that can't sell a seat twice",
+      "explanation": "After a timeout nobody knows whether the update happened. If it finds nothing to do, the program looks whether this order has the seat already."
+    },
+    {
+      "id": "n10-q4",
+      "type": "multiple-choice",
+      "prompt": "Redis hangs and doesn't answer. What does a circuit breaker do for the seat map?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After one failure it stops asking Redis for a few seconds"
+        },
+        {
+          "id": "B",
+          "text": "It restarts Redis and then repeats the question"
+        },
+        {
+          "id": "C",
+          "text": "It sends every question to two Redis servers at once"
+        },
+        {
+          "id": "D",
+          "text": "It waits longer after each question that got no answer"
+        }
+      ],
+      "answer": "A",
+      "category": "N10: A box office that can't sell a seat twice",
+      "explanation": "A timeout alone makes every visitor wait. With the breaker, one visitor finds the problem, and the others go straight to the database."
     }
   ]
 }

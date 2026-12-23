@@ -1,7 +1,7 @@
 ---
 title: "Linux from the ground up"
 summary: "Learn Linux by looking after a real machine: tidy an inherited server, dig answers out of logs, share files safely, run services, find an attacker's tracks and lock the door."
-project: 12 projects → a server you built, checked and can rebuild
+project: 13 projects → a server you built, checked and can rebuild
 school: Linux
 order: 80
 decks: [sysrecon-linux, shells-use-cases]
@@ -45,8 +45,9 @@ Most servers, nearly all cloud machines and containers, and many of the devices 
 | LX9 | An SSH attack, from the logs | `journalctl`, `/var/log`, rotation, building a timeline |
 | LX10 | A hardened server and a checker | SSH settings, `ufw`, sudo rules, Fail2ban, auditd |
 | LX11 | A small server, start to finish | nginx, TLS, one setup script, backups, a restore drill |
+| LX12 | A release you can pull the plug on | switching in one step, health checks and going back, `BASH_ENV`, a `DEBUG` trap, `kill -9` before every command |
 
-All twelve modules are written.
+All thirteen modules are written.
 
 ## Related
 

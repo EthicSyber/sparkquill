@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.10] - 2026-12-22
+
+### Added
+
+- The last three **robust code** lessons, so every language in the Academy has one now:
+  - **N10: A box office that can't sell a seat twice** (NoSQL): conditions in the filter, two traps with missing fields, holds that run out by themselves, answers that get lost, killing MongoDB in the middle of a sale, a page that works without Redis, and Hypothesis playing the customers.
+  - **K11: Rules that notice they've gone blind** (KQL): break the logs inside a query, one function per source, `column_ifexists`, late logs with `ingestion_time()`, and canaries that prove every hour that a rule could see an attack.
+  - **LX12: A release you can pull the plug on** (Bash): prepare out of sight, switch in one step, check from the outside and go back by itself, tested by killing the script before every single command.
+- Twelve lesson-quiz questions for the new lessons.
+
 ## [1.20.9] - 2026-12-22
 
 ### Added
@@ -1188,7 +1198,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.9...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.10...HEAD
+[1.20.10]: https://github.com/EthicSyber/sparkquill/compare/v1.20.9...v1.20.10
 [1.20.9]: https://github.com/EthicSyber/sparkquill/compare/v1.20.8...v1.20.9
 [1.20.8]: https://github.com/EthicSyber/sparkquill/compare/v1.20.7...v1.20.8
 [1.20.7]: https://github.com/EthicSyber/sparkquill/compare/v1.20.6...v1.20.7

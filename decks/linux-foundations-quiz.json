@@ -1258,6 +1258,110 @@
       "answer": "B",
       "category": "LX11: Ship it",
       "explanation": "Everything before that is a hope. Practise the restore, and write down the date."
+    },
+    {
+      "id": "lx12-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `ship.sh` make a new link and then use `mv -T` to put it over `current`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`mv` copies the files as well, so the old version can be deleted"
+        },
+        {
+          "id": "B",
+          "text": "Renaming is one step, so there's always a complete site to see"
+        },
+        {
+          "id": "C",
+          "text": "`ln` can't make links to folders, only links to single files"
+        },
+        {
+          "id": "D",
+          "text": "`mv` waits until nginx has finished with the visitors it has"
+        }
+      ],
+      "answer": "B",
+      "category": "LX12: A release you can pull the plug on",
+      "explanation": "`ln -sfn` may delete the old link before it makes the new one. In between, `current` doesn't exist. A rename has no in-between."
+    },
+    {
+      "id": "lx12-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the line `trap '...' DEBUG` do in a Bash script?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs something when a command fails"
+        },
+        {
+          "id": "B",
+          "text": "It prints every command before it runs"
+        },
+        {
+          "id": "C",
+          "text": "It ignores `kill -9` until the script ends"
+        },
+        {
+          "id": "D",
+          "text": "It runs something before every command"
+        }
+      ],
+      "answer": "D",
+      "category": "LX12: A release you can pull the plug on",
+      "explanation": "The test counts the commands this way and ends the script with `kill -9` just before the one it has chosen."
+    },
+    {
+      "id": "lx12-q3",
+      "type": "multiple-choice",
+      "prompt": "The script was killed right after the switch to 1.1.0. You run it again with 1.1.0. Why does it still check the website?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The link may have gone back to 1.0.0 by itself"
+        },
+        {
+          "id": "B",
+          "text": "The check is what tells nginx to load the new files"
+        },
+        {
+          "id": "C",
+          "text": "The checksum has to be compared with the live files"
+        },
+        {
+          "id": "D",
+          "text": "The first run never got to look whether 1.1.0 works"
+        }
+      ],
+      "answer": "D",
+      "category": "LX12: A release you can pull the plug on",
+      "explanation": "\"Live\" and \"works\" are two different things. The first run ended between them, so somebody still has to look."
+    },
+    {
+      "id": "lx12-q4",
+      "type": "multiple-choice",
+      "prompt": "The checksum of a build matches. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The build was made by someone you can trust"
+        },
+        {
+          "id": "B",
+          "text": "The file was not damaged on the way"
+        },
+        {
+          "id": "C",
+          "text": "The site inside it works on your server"
+        },
+        {
+          "id": "D",
+          "text": "The file has no harmful programs in it"
+        }
+      ],
+      "answer": "B",
+      "category": "LX12: A release you can pull the plug on",
+      "explanation": "It finds damage on the way. Whoever can change the build on the server can change the checksum too, and only looking at the running site shows that it works."
     }
   ]
 }

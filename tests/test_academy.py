@@ -72,12 +72,12 @@ def test_the_real_academy_loads_cleanly():
     assert sql.school == "SQL" and sql.written == 11 and len(sql.lessons) == 11 and sql.decks == ["sql"]
     assert len(academy.shelf("nosql-reference").pages) >= 27
     nosql = next(t for t in academy.tracks if t.id == "nosql-foundations")
-    assert nosql.school == "NoSQL" and nosql.written == 10 and len(nosql.lessons) == 10 and nosql.decks == ["nosql"]
+    assert nosql.school == "NoSQL" and nosql.written == 11 and len(nosql.lessons) == 11 and nosql.decks == ["nosql"]
     assert len(academy.shelf("kql-reference").pages) >= 27
     kql = next(t for t in academy.tracks if t.id == "kql-hunting")
-    assert kql.school == "KQL" and kql.written == 11 and len(kql.lessons) == 11 and kql.decks == ["kql"]
+    assert kql.school == "KQL" and kql.written == 12 and len(kql.lessons) == 12 and kql.decks == ["kql"]
     linux = next(t for t in academy.tracks if t.id == "linux-foundations")
-    assert linux.school == "Linux" and linux.written == len(linux.lessons) == 12
+    assert linux.school == "Linux" and linux.written == len(linux.lessons) == 13
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
