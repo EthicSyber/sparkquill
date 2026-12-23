@@ -530,6 +530,630 @@
       "answer": "D",
       "category": "D4: What you can see",
       "explanation": "That's why Slope has FloorDivide: on the left side of the view it needs -1."
+    },
+    {
+      "id": "d05-q1",
+      "type": "multiple-choice",
+      "prompt": "In a distance map, how does a drone find the best next step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It steps to the neighbour with the highest number"
+        },
+        {
+          "id": "B",
+          "text": "It follows a list of steps worked out beforehand"
+        },
+        {
+          "id": "C",
+          "text": "It draws a straight line to the tile marked 0"
+        },
+        {
+          "id": "D",
+          "text": "It steps to the neighbour with the lowest number"
+        }
+      ],
+      "answer": "D",
+      "category": "D5: Finding the way",
+      "explanation": "Each number is the cost from there to the goal. Going to a lower one always brings you closer, so there's no route to store."
+    },
+    {
+      "id": "d05-q2",
+      "type": "multiple-choice",
+      "prompt": "When does a plain queue no longer give the shortest way, so that you need a priority queue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the map has more than one goal"
+        },
+        {
+          "id": "B",
+          "text": "When steps can cost different amounts"
+        },
+        {
+          "id": "C",
+          "text": "When the walker can't move diagonally"
+        },
+        {
+          "id": "D",
+          "text": "When some tiles can't be reached at all"
+        }
+      ],
+      "answer": "B",
+      "category": "D5: Finding the way",
+      "explanation": "If every step costs the same, the tiles that went in first are the nearest. With embers at 8 and floor at 1, you must always take the lowest number next."
+    },
+    {
+      "id": "d05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the map for the drones start at the probe, and not at each drone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A map that starts at a drone would be far too large"
+        },
+        {
+          "id": "B",
+          "text": "Dijkstra's algorithm can only start from the player"
+        },
+        {
+          "id": "C",
+          "text": "The drones aren't allowed to know where they stand"
+        },
+        {
+          "id": "D",
+          "text": "One map then answers the question for all drones"
+        }
+      ],
+      "answer": "D",
+      "category": "D5: Finding the way",
+      "explanation": "The numbers say how far every tile is from the probe. Each drone only has to look at its own neighbours."
+    },
+    {
+      "id": "d05-q4",
+      "type": "multiple-choice",
+      "prompt": "The autopilot counts embers as 8. What does it do when embers are the only way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It walks through them"
+        },
+        {
+          "id": "B",
+          "text": "It stops and waits for a key"
+        },
+        {
+          "id": "C",
+          "text": "It looks for a way for ever"
+        },
+        {
+          "id": "D",
+          "text": "It counts them as a wall"
+        }
+      ],
+      "answer": "A",
+      "category": "D5: Finding the way",
+      "explanation": "A high cost makes a way unattractive, not impossible. Only null means: can't go there."
+    },
+    {
+      "id": "d06-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the union Mind work better here than four fields such as isHunting and searchTurns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A union takes up no memory while the game is running"
+        },
+        {
+          "id": "B",
+          "text": "Fields can't be changed once the drone has been made"
+        },
+        {
+          "id": "C",
+          "text": "Combinations that make no sense can't be written down"
+        },
+        {
+          "id": "D",
+          "text": "A union picks the next state by itself when time is up"
+        }
+      ],
+      "answer": "C",
+      "category": "D6: Drones with a mind",
+      "explanation": "A drone is in exactly one state, and each state holds only its own data. \"Hunting and searching\" doesn't exist."
+    },
+    {
+      "id": "d06-q2",
+      "type": "multiple-choice",
+      "prompt": "You add a fourth state to the union. Which code does the compiler warn you about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "switch expressions that don't handle it"
+        },
+        {
+          "id": "B",
+          "text": "switch statements that have no case for it"
+        },
+        {
+          "id": "C",
+          "text": "every method that takes a Mind as a parameter"
+        },
+        {
+          "id": "D",
+          "text": "all tests that were written before the change"
+        }
+      ],
+      "answer": "A",
+      "category": "D6: Drones with a mind",
+      "explanation": "A switch expression must give a value, so a missing case is reported (CS8509). A switch statement without a matching case silently does nothing."
+    },
+    {
+      "id": "d06-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the game decide which drones hear a noise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By the straight distance, through any walls"
+        },
+        {
+          "id": "B",
+          "text": "By whether the drone can see where it was made"
+        },
+        {
+          "id": "C",
+          "text": "By the number of steps the sound has to walk"
+        },
+        {
+          "id": "D",
+          "text": "By a throw of the dice for each of the drones"
+        }
+      ],
+      "answer": "C",
+      "category": "D6: Drones with a mind",
+      "explanation": "It's a distance map that starts at the noise. A drone just behind a wall may be 40 steps away, and hears nothing."
+    },
+    {
+      "id": "d06-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a drone lose its turn when it first sees you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the other drones have time to catch up"
+        },
+        {
+          "id": "B",
+          "text": "So that the player can react before being hit"
+        },
+        {
+          "id": "C",
+          "text": "Because turning round uses all of its energy"
+        },
+        {
+          "id": "D",
+          "text": "Because it can't see and move in the same method"
+        }
+      ],
+      "answer": "B",
+      "category": "D6: Drones with a mind",
+      "explanation": "Otherwise walking round a corner would cost you charge before you could press a key."
+    },
+    {
+      "id": "d07-q1",
+      "type": "multiple-choice",
+      "prompt": "When should a difference between two kinds of drone go into the JSON file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it's something new that a drone can do"
+        },
+        {
+          "id": "B",
+          "text": "When it's a number, such as sight or speed"
+        },
+        {
+          "id": "C",
+          "text": "When it's a rule that all drones share"
+        },
+        {
+          "id": "D",
+          "text": "When it's used by only one of the kinds"
+        }
+      ],
+      "answer": "B",
+      "category": "D7: Things to use",
+      "explanation": "Numbers are data. New behaviour needs code. The lookout's siren is just an alarm distance that's 0 for the others."
+    },
+    {
+      "id": "d07-q2",
+      "type": "multiple-choice",
+      "prompt": "The file says \"sped\": 50 by mistake. What happens in this game?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The drone gets speed 50, because the names are close"
+        },
+        {
+          "id": "B",
+          "text": "The drone gets speed 0 and never moves, silently"
+        },
+        {
+          "id": "C",
+          "text": "The value is ignored and 100 is used in its place"
+        },
+        {
+          "id": "D",
+          "text": "Loading fails, because that name doesn't exist"
+        }
+      ],
+      "answer": "D",
+      "category": "D7: Things to use",
+      "explanation": "UnmappedMemberHandling.Disallow turns an unknown name into an error. Without the strict settings, the speed would quietly be 0."
+    },
+    {
+      "id": "d07-q3",
+      "type": "multiple-choice",
+      "prompt": "Each turn a drone earns its speed in energy, and an action costs 100. How often does speed 75 act?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In every turn, but more weakly"
+        },
+        {
+          "id": "B",
+          "text": "In three of every four turns"
+        },
+        {
+          "id": "C",
+          "text": "In one of every four turns"
+        },
+        {
+          "id": "D",
+          "text": "In every second turn, exactly"
+        }
+      ],
+      "answer": "B",
+      "category": "D7: Things to use",
+      "explanation": "75, 150 (acts, 50 left), 125 (acts, 25 left), 100 (acts, 0 left). Three actions, spread over four turns."
+    },
+    {
+      "id": "d07-q4",
+      "type": "multiple-choice",
+      "prompt": "Why did the shortcut \"if I can't see it, it can't see me\" stop being true in D7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pulses can blind the probe for a few turns"
+        },
+        {
+          "id": "B",
+          "text": "Items on the floor block the line of sight"
+        },
+        {
+          "id": "C",
+          "text": "A lookout sees further than the probe does"
+        },
+        {
+          "id": "D",
+          "text": "Wardens can look through a single wall"
+        }
+      ],
+      "answer": "C",
+      "category": "D7: Things to use",
+      "explanation": "It relied on everyone seeing equally far. Now the line of sight and the distance are two separate checks."
+    },
+    {
+      "id": "d08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a saved game contain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The seed and every command, but not the level"
+        },
+        {
+          "id": "B",
+          "text": "The level, the drones and everything in the bag"
+        },
+        {
+          "id": "C",
+          "text": "A picture of the screen and the number of turns"
+        },
+        {
+          "id": "D",
+          "text": "The position of the probe and the state of the dice"
+        }
+      ],
+      "answer": "A",
+      "category": "D8: Saved games and replays",
+      "explanation": "The same commands on the same seed give the same game, so it can be played again up to where you were."
+    },
+    {
+      "id": "d08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does RulesVersion go up when a warden's damage changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The JSON format of the recordings has changed"
+        },
+        {
+          "id": "B",
+          "text": "Every seed would then give a different level"
+        },
+        {
+          "id": "C",
+          "text": "Old recordings would now go a different way"
+        },
+        {
+          "id": "D",
+          "text": "The checkpoints are counted from the version"
+        }
+      ],
+      "answer": "C",
+      "category": "D8: Saved games and replays",
+      "explanation": "A replay only works under the rules it was recorded with. The version gives an honest message instead of a strange game."
+    },
+    {
+      "id": "d08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a command added to the history before it's carried out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it crashes the game, it's still in the recording"
+        },
+        {
+          "id": "B",
+          "text": "It would be too late to undo the command afterwards"
+        },
+        {
+          "id": "C",
+          "text": "The fingerprint can only be made from old commands"
+        },
+        {
+          "id": "D",
+          "text": "The drones need to know the command before they act"
+        }
+      ],
+      "answer": "A",
+      "category": "D8: Saved games and replays",
+      "explanation": "The command that caused the crash is the one you need most when you replay the bug."
+    },
+    {
+      "id": "d08-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does Save write a new file first, and then move it over the old one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Moving a file is faster than writing to one twice"
+        },
+        {
+          "id": "B",
+          "text": "Two programs can then write to the file together"
+        },
+        {
+          "id": "C",
+          "text": "The old file is kept as a backup of the last game"
+        },
+        {
+          "id": "D",
+          "text": "If the power goes, there's still one complete file"
+        }
+      ],
+      "answer": "D",
+      "category": "D8: Saved games and replays",
+      "explanation": "Writing over the old file empties it first. A move within a folder happens completely or not at all."
+    },
+    {
+      "id": "d09-q1",
+      "type": "multiple-choice",
+      "prompt": "The bot wins 92% under the old rules and 57% under new ones. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bot has got worse at playing"
+        },
+        {
+          "id": "B",
+          "text": "People will now win 57% of games"
+        },
+        {
+          "id": "C",
+          "text": "The new rules are more fun to play"
+        },
+        {
+          "id": "D",
+          "text": "The new rules are clearly harder"
+        }
+      ],
+      "answer": "D",
+      "category": "D9: A bot that plays all night",
+      "explanation": "The bot always plays the same way, so the difference comes from the rules. It measures changes, not people and not fun."
+    },
+    {
+      "id": "d09-q2",
+      "type": "multiple-choice",
+      "prompt": "You measure 38% and 35% wins, with 500 games each. What can you say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first set of rules is easier by 3%"
+        },
+        {
+          "id": "B",
+          "text": "The difference is too small to be sure"
+        },
+        {
+          "id": "C",
+          "text": "One of the two runs must have a bug"
+        },
+        {
+          "id": "D",
+          "text": "500 games always give an exact answer"
+        }
+      ],
+      "answer": "B",
+      "category": "D9: A bot that plays all night",
+      "explanation": "With 500 games the error is about 4 or 5 points either way. To halve it, you need four times as many games."
+    },
+    {
+      "id": "d09-q3",
+      "type": "multiple-choice",
+      "prompt": "49 of 1,000 games never ended. What was behind it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The drones and the probe waited for each other's move"
+        },
+        {
+          "id": "B",
+          "text": "The level had no lift, so the probe looked for one"
+        },
+        {
+          "id": "C",
+          "text": "The dice repeated the same numbers after 5,000 turns"
+        },
+        {
+          "id": "D",
+          "text": "The autopilot forgot an item as soon as it was out of view"
+        }
+      ],
+      "answer": "D",
+      "category": "D9: A bot that plays all night",
+      "explanation": "One step towards the item hid it, so it was no longer a goal. One step back, it was visible again. For ever."
+    },
+    {
+      "id": "d09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can the games safely be played in parallel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No game shares anything that changes with another"
+        },
+        {
+          "id": "B",
+          "text": "Parallel.For puts a lock around every single step"
+        },
+        {
+          "id": "C",
+          "text": "Each game is played on a computer of its own"
+        },
+        {
+          "id": "D",
+          "text": "The bot remembers which game it's playing"
+        }
+      ],
+      "answer": "A",
+      "category": "D9: A bot that plays all night",
+      "explanation": "Each game has its own dice, level and drones, and writes to its own place in the array."
+    },
+    {
+      "id": "d10-q1",
+      "type": "multiple-choice",
+      "prompt": "Why must every line of the frame bring its own colours, once only changed lines are sent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Terminals forget all colours after each new line"
+        },
+        {
+          "id": "B",
+          "text": "A line may be drawn without the line before it"
+        },
+        {
+          "id": "C",
+          "text": "Colour codes only work at the start of a line"
+        },
+        {
+          "id": "D",
+          "text": "Lines with colours are shorter than lines without"
+        }
+      ],
+      "answer": "B",
+      "category": "D10: Ship it",
+      "explanation": "Before, a colour could carry on from the line above. If that line isn't sent, the colour would be whatever came last."
+    },
+    {
+      "id": "d10-q2",
+      "type": "multiple-choice",
+      "prompt": "What does publishing with native AOT do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It packs the .NET runtime and your program into one compressed file"
+        },
+        {
+          "id": "B",
+          "text": "It makes one file that runs on macOS, Linux and Windows without changes"
+        },
+        {
+          "id": "C",
+          "text": "It downloads the parts of .NET that are needed at the first start"
+        },
+        {
+          "id": "D",
+          "text": "It makes machine code when you publish, not while the program runs"
+        }
+      ],
+      "answer": "D",
+      "category": "D10: Ship it",
+      "explanation": "Ahead of time. Nothing has to be translated or installed on the player's computer: here 2.8 MB, and it starts in a few milliseconds."
+    },
+    {
+      "id": "d10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is code that uses reflection risky with native AOT?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reflection is not allowed to read private members"
+        },
+        {
+          "id": "B",
+          "text": "Types that seem unused are left out of the program"
+        },
+        {
+          "id": "C",
+          "text": "Reflection makes the program file many times larger"
+        },
+        {
+          "id": "D",
+          "text": "Reflection only works while a debugger is attached"
+        }
+      ],
+      "answer": "B",
+      "category": "D10: Ship it",
+      "explanation": "What's looked up by name at run time can be missing. JsonSerializerContext avoids it by writing the JSON code at build time."
+    },
+    {
+      "id": "d10-q4",
+      "type": "multiple-choice",
+      "prompt": "All tests pass. Why should you still play the published file before sending it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tests are left out when the program is published"
+        },
+        {
+          "id": "B",
+          "text": "Tests can't check anything that is drawn in colour"
+        },
+        {
+          "id": "C",
+          "text": "The tests ran the ordinary build, not the native one"
+        },
+        {
+          "id": "D",
+          "text": "Publishing changes the seed of every random level"
+        }
+      ],
+      "answer": "C",
+      "category": "D10: Ship it",
+      "explanation": "What works in the ordinary build may be missing in the native one. IL2026 and IL3050 warnings point at such places."
     }
   ]
 }

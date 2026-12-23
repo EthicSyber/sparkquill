@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.12] - 2026-12-22
+
+### Added
+
+- **Cinderdeep** is complete, with six more lessons:
+  - **D5: Finding the way**: distance maps with Dijkstra and `PriorityQueue`, floors that burn, and a key that explores for you.
+  - **D6: Drones with a mind**: patrol, hunt and search as a C# 15 union, eyes in front, noise that goes round corners, and sneaking up from behind.
+  - **D7: Things to use**: pulses, decoys and charge cells, and three kinds of drone read from a strictly checked JSON file.
+  - **D8: Saved games and replays**: save the commands instead of the state, fingerprints that notice a different game, and crash reports you can play.
+  - **D9: A bot that plays all night**: hundreds of games in parallel, a bug that 61 tests missed, and difficulty as something you measure.
+  - **D10: Ship it**: draw only the lines that changed, and publish the game with native AOT as one 2.8 MB file.
+- 24 lesson-quiz questions for the new lessons.
+
 ## [1.20.11] - 2026-12-22
 
 ### Added
@@ -1210,7 +1223,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.11...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.12...HEAD
+[1.20.12]: https://github.com/EthicSyber/sparkquill/compare/v1.20.11...v1.20.12
 [1.20.11]: https://github.com/EthicSyber/sparkquill/compare/v1.20.10...v1.20.11
 [1.20.10]: https://github.com/EthicSyber/sparkquill/compare/v1.20.9...v1.20.10
 [1.20.9]: https://github.com/EthicSyber/sparkquill/compare/v1.20.8...v1.20.9

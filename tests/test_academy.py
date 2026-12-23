@@ -60,7 +60,7 @@ def test_the_real_academy_loads_cleanly():
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert len(academy.shelf("python-reference").pages) >= 32
     game = next(t for t in academy.tracks if t.id == "cinderdeep")
-    assert game.school == "C# and .NET" and game.written == len(game.lessons) == 5
+    assert game.school == "C# and .NET" and game.written == len(game.lessons) == 11
     python = next(t for t in academy.tracks if t.id == "python-projects")
     assert python.school == "Python" and python.written == 12 and len(python.lessons) == 12
     assert len(academy.shelf("rust-reference").pages) >= 36

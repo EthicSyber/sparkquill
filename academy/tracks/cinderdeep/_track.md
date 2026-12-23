@@ -1,6 +1,6 @@
 ---
 title: "Cinderdeep: a stealth roguelike"
-summary: "Build a game that draws its own screen: random levels, line of sight, drones that hunt and search, saved games and replays, and a bot that plays a thousand rounds to check it's fair."
+summary: "Build a game that draws its own screen: random levels, line of sight, drones that hunt and search, saved games and replays, and a bot that plays hundreds of rounds to check it's fair."
 project: A turn-based stealth game for the terminal, playable after every lesson
 school: C# and .NET
 order: 5
@@ -47,8 +47,12 @@ One project grows from lesson to lesson. Every lesson ends with a game you can p
 | D2 | send drones after you | turns, a pure `Step`, tests written as pictures |
 | D3 | make new levels for ever | seeds, your own dice, proving 10,000 levels can be finished |
 | D4 | hide what you can't see | line of sight, exact fractions, a promise tested on every pair |
-
-More lessons are on the way: finding a path, drones that search and listen, items, saved games and replays, a bot that checks the balance, and publishing the game as one file.
+| D5 | find its own way | breadth-first search, Dijkstra, `PriorityQueue`, auto-explore |
+| D6 | think like a guard | state machines with C# 15 unions, sound, sneaking up |
+| D7 | give you tools | items, drone kinds from JSON, speed |
+| D8 | save and replay | event recording, checksums, bug reports you can play |
+| D9 | play itself | a bot, hundreds of games in parallel, balance by numbers |
+| D10 | go to your friends | drawing only what changed, native AOT, one file |
 
 ## Related
 
