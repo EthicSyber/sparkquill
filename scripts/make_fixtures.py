@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+from sparkquill import labman
 from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
 from sparkquill.matching import is_match
 from sparkquill.schema import check_deck
@@ -253,6 +254,59 @@ LAB_IOS = {"schema": "sparkquill.lab/1", "id": "fixture-ios", "title": "Cisco IO
                          "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up"}]}
 
 
+def _log(n):
+    return "\n".join(f"Dec 20 03:1{i}:0{i} web01 sshd[{300 + i}]: " + (
+        f"Failed password for root from 198.51.100.7 port 4000{i} ssh2" if i % 3 else
+        f"Accepted publickey for ada from 10.0.0.{i} port 5000{i} ssh2") for i in range(n))
+
+
+#: A lab with files in bash; the zsh one is the same disk on a Mac.
+LAB_FILES = {"schema": "sparkquill.lab/1", "id": "fixture-files", "title": "Files fixture", "platform": "linux",
+             "shell": "bash", "user": "ada", "host": "web01", "briefing": "Look around.",
+             "objectives": [{"id": "log", "task": "Read the log.", "accept": ["cat /var/log/auth.log"]},
+                            {"id": "go", "task": "Go to the log folder.", "accept": ["cd /var/log"]},
+                            {"id": "count", "task": "Count the failures.", "accept": ["grep -c Failed auth.log"],
+                             "in": "/var/log", "explanation": "Six."},
+                            {"id": "note", "task": "Read your notes.", "accept": ["cat notes.txt"]}],
+             "commands": [{"accept": ["uptime"], "output": "up 3 days"}, {"accept": ["cd /srv/www"], "cwd": "/srv/www"}],
+             "files": [{"path": "/home/ada/notes.txt", "content": "TODO\n- read auth.log\n- call Bob", "modified": "2026-12-20 12:01"},
+                       {"path": "/home/ada/.bashrc", "content": "alias ll='ls -alF'"},
+                       {"path": "/home/ada/README", "content": "read me"},
+                       {"path": "/home/ada/data/users.csv", "content": "id,name,city\n1,Ada,Leeds\n2,Bob,York\n10,cy,Leeds\n2,Bob,York"},
+                       {"path": "/home/ada/data/nums", "content": "10\n9\n-3\n9\n2.5\nabc\n100"},
+                       {"path": "/home/ada/data/empty", "content": ""},
+                       {"path": "/home/ada/my file.txt", "content": "spaced"},
+                       {"path": "/home/ada/run.sh", "content": "#!/bin/bash\necho hi", "mode": "755"},
+                       {"path": "/home/ada/photo.jpg", "size": 2457600, "modified": "2026-11-02 07:05"},
+                       {"path": "/home/ada/Zoo", "content": "\u00e9 \u00fc \U0001f525"}, {"path": "/home/ada/zoo", "content": "1"},
+                       {"path": "/var/log/auth.log", "content": _log(9), "owner": "root:adm", "modified": "2026-12-20 03:18"},
+                       {"path": "/var/log/old/auth.log.1", "content": "Dec 13 01:00:00 web01 sshd[9]: Failed password for bob"},
+                       {"path": "/etc/shadow", "content": "root:*:19000:0:99999:7:::", "owner": "root:shadow", "mode": "640"},
+                       {"path": "/root", "dir": True, "mode": "700"}, {"path": "/root/key", "content": "secret", "mode": "600"},
+                       {"path": "/usr/bin/passwd", "size": 64152, "mode": "4755"},
+                       {"path": "/tmp", "dir": True, "mode": "1777"}]}
+LAB_FILES_MAC = {**copy.deepcopy(LAB_FILES), "id": "fixture-files-mac", "platform": "macos", "shell": "zsh",
+                 "files": [{**f, "path": f["path"].replace("/home/", "/Users/"),
+                            **({"owner": f["owner"].split(":")[0]} if "owner" in f else {})} for f in LAB_FILES["files"]]}
+LAB_FILES_CMD = {"schema": "sparkquill.lab/1", "id": "fixture-files-cmd", "title": "Files on Windows", "platform": "windows",
+                 "shell": "cmd", "user": "jdoe", "host": "WS-042", "briefing": "Look around.",
+                 "objectives": [{"id": "read", "task": "Read the log.", "accept": ["type C:\\Logs\\app.log"]},
+                                {"id": "go", "task": "Go to the logs.", "accept": ["cd C:\\Logs"]},
+                                {"id": "note", "task": "Read your notes.", "accept": ["type notes.txt"]},
+                                {"id": "hits", "task": "Find ERROR.", "in": "C:\\Logs", "accept": ["findstr ERROR app.log", "dir /b *.zip"]}],
+                 "files": [{"path": "C:\\Logs\\app.log", "content": "08:40 INFO  started\n08:41 ERROR timeout\n08:45 INFO  ok\n08:52 error again",
+                            "modified": "2026-12-20 08:59"},
+                           {"path": "C:\\Logs\\app.log.1", "content": "old ERROR", "modified": "2026-12-19 23:12"},
+                           {"path": "C:\\Logs\\Archive\\my notes.txt", "content": "10.0.0.1 is db01\n10x0y0z1 is not"},
+                           {"path": "C:\\Logs\\dump.bin", "size": 412672}, {"path": "C:\\Logs\\secret.txt", "content": "hidden", "hidden": True},
+                           {"path": "C:\\Users\\jdoe\\notes.txt", "content": "- look in C:\\Logs"},
+                           {"path": "C:\\Users\\jdoe\\Desktop", "dir": True}]}
+LAB_FILES_PS = {**copy.deepcopy(LAB_FILES_CMD), "id": "fixture-files-ps", "shell": "powershell",
+                "objectives": [{"id": "read", "task": "Read the log.", "accept": ["Get-Content C:\\Logs\\app.log", "cat C:\\Logs\\app.log"]},
+                               {"id": "go", "task": "Go to the logs.", "accept": ["cd C:\\Logs"]},
+                               {"id": "note", "task": "Read your notes.", "accept": ["cat notes.txt", "sls nothing notes.txt"]}]}
+
+
 def lab0(d):
     return d["objectives"][0]
 
@@ -286,13 +340,28 @@ def invalid_lab_cases():
         "command-without-output": case(lambda d: d.update(commands=[{"accept": ["ls"]}, "ls", {"output": "x"}])),
         "commands-not-array": case(lambda d: d.update(commands="ls")),
         "bad-in": case(lambda d: d.update(commands=[{"accept": ["ls"], "in": 5, "output": "x"}])),
+        "files-not-array": case(lambda d: d.update(files={"a": 1})),
+        "files-too-many": case(lambda d: d.update(files=[{"path": f"/f{i}"} for i in range(201)])),
+        "files-in-a-console": case(lambda d: d.update(platform="any", shell="python", files=[{"path": "/a"}])),
+        "files-bad-fields": case(lambda d: d.update(files=[
+            "x", {"path": "relative.txt"}, {"path": "/a/../b"}, {"path": "/a/"}, {"path": "/caf\u00e9"}, {"content": "x"},
+            {"path": "/d", "dir": False}, {"path": "/e", "dir": True, "content": "x", "size": 3},
+            {"path": "/f", "content": "x", "size": 3}, {"path": "/g", "size": -1}, {"path": "/h", "size": "3"},
+            {"path": "/i", "modified": "2026-13-01 09:00"}, {"path": "/j", "owner": "Root", "mode": "rwx", "hidden": True},
+            {"path": "/k", "content": 5, "colour": "red"}])),
+        "files-clash": case(lambda d: d.update(files=[{"path": "/a", "content": "x"}, {"path": "/a"}, {"path": "/a/b"},
+                                                      {"path": "/A"}])),
+        "files-bad-windows": case(lambda d: d.update(platform="windows", shell="cmd", files=[
+            {"path": "/etc/passwd"}, {"path": "C:\\a?b"}, {"path": "c:\\x"}, {"path": "C:\\dot."}, {"path": "C:\\Logs\\a", "owner": "root", "mode": "644"},
+            {"path": "C:\\logs\\A"}, {"path": "C:\\h", "hidden": "yes"}])),
         "briefing-blank": case(lambda d: d.update(briefing="   ")),
     }
 
 
 def valid_lab_cases():
     return {"minimal": LAB_BASE, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
-            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS}
+            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS,
+            "files": LAB_FILES, "files-mac": LAB_FILES_MAC, "files-cmd": LAB_FILES_CMD, "files-ps": LAB_FILES_PS}
 
 
 #: Lines typed into each fixture lab. lab-sim.json records Python's replies, prompts and progress.
@@ -312,6 +381,67 @@ SIM_SCRIPTS = {
             "bogus words", "do show version", "router ospf 1", "exit", "line con 0", "end", "configure terminal",
             "interface range g0/1 - 2", "exit", "vlan 10", "ip dhcp pool LAN", "exit", "route-map OUT permit 10", "end", "disable", "logout"],
 }
+
+_UNIX_LINES = """
+cd /var/log ¦ cat notes.txt ¦ cd ¦ cat ./notes.txt
+ls ¦ ls -l ¦ ls -la ¦ ls -lah ¦ ls -A ¦ ls -F ¦ ls -1 ¦ ls -lt ¦ ls -lSr ¦ ls -a data /var/log ¦ ls data notes.txt nope ¦ ls -ld data ¦ ls *.txt ¦ ls -l /usr/bin
+ls /root ¦ sudo ls -l /root ¦ ls -l / ¦ ls | wc -l ¦ ls --bogus ¦ ls -Z ¦ cat notes.txt ¦ cat -n notes.txt README ¦ cat nope notes.txt ¦ cat data
+cat "my file.txt" ¦ cat my\\ file.txt ¦ cat 'my file.txt' $HOME/README ¦ cat $SHELL ¦ cat /etc/shadow ¦ sudo cat /etc/shadow ¦ cat photo.jpg ¦ cat notes.txt/
+cat < notes.txt ¦ cat notes.txt > x ¦ cat notes.txt; ls ¦ cat ¦ cat "open ¦ cat Zoo ¦ less notes.txt ¦ more README ¦ head -n 2 /var/log/auth.log
+tail -3 /var/log/auth.log ¦ tail -n +8 /var/log/auth.log ¦ head notes.txt README ¦ head data ¦ head -n x README ¦ tail -f notes.txt
+wc notes.txt ¦ wc -l notes.txt README ¦ wc -c Zoo ¦ wc data notes.txt ¦ cat notes.txt | wc ¦ cat notes.txt | wc -w ¦ wc nope
+grep Failed /var/log/auth.log ¦ grep -c Failed /var/log/auth.log ¦ grep -i FAILED /var/log/auth.log | wc -l ¦ grep -vn Failed /var/log/auth.log
+grep -rn Failed /var/log ¦ grep -rl Failed /var ¦ grep -r TODO ¦ grep -r root /etc ¦ grep -r root /etc 2>/dev/null ¦ grep -w Bob data/users.csv notes.txt
+grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' /var/log/auth.log | sort | uniq -c | sort -rn ¦ grep 'Ada\\|cy' data/users.csv ¦ grep -E 'Ada|cy' data/users.csv
+grep '^2,' data/users.csv ¦ grep 'Leeds$' data/users.csv ¦ grep -A1 Accepted /var/log/auth.log ¦ grep -n -C 1 40004 /var/log/auth.log ¦ grep -m1 Failed /var/log/auth.log
+grep x nope data ¦ grep -h Failed /var/log/auth.log /var/log/old/auth.log.1 ¦ grep -F '[301]' /var/log/auth.log ¦ grep '\\[30[1-3]\\]' /var/log/auth.log
+grep '[[:upper:]]o' notes.txt ¦ grep '*' notes.txt ¦ grep -E '(a+)+b' notes.txt ¦ grep -P '\\d' notes.txt ¦ grep '\\bcall\\b' notes.txt ¦ grep -c "" notes.txt ¦ grep
+sort data/nums ¦ sort -n data/nums ¦ sort -rn data/nums ¦ sort -nu data/nums ¦ sort -u data/users.csv ¦ sort data/users.csv | uniq -c ¦ sort data/users.csv | uniq -d
+cut -d, -f2 data/users.csv ¦ cut -d , -f 1,3 data/users.csv ¦ cut -c1-3 data/users.csv ¦ cut -f2- -d: data/users.csv ¦ cut data/nums
+awk '{print $1}' /var/log/auth.log ¦ awk '{print $1, $NF}' /var/log/auth.log ¦ awk -F, '{print $2}' data/users.csv ¦ awk -F, '{print $3 $1}' data/users.csv ¦ awk 'NR==1' notes.txt
+find . -name '*.txt' ¦ find /var/log ¦ find . -type d ¦ find / -perm -4000 ¦ find / -perm -4000 2>/dev/null ¦ find . -maxdepth 1 -type f ¦ find . -size +1M ¦ find nope ¦ find . -mtime -1 ¦ find / -user ada -name 'n*'
+file notes.txt data run.sh data/empty Zoo nope ¦ file photo.jpg ¦ echo hello   world ¦ echo "$HOME" ¦ echo '$HOME' done ¦ echo $(id) ¦ pwd ¦ whoami ¦ sudo whoami ¦ hostname
+cd nope ¦ cd notes.txt ¦ cd /root ¦ cd data ¦ pwd ¦ cat users.csv | head -1 ¦ cd .. ¦ cd ../../var/log/old ¦ grep -c Failed auth.log ¦ cat ../auth.log ¦ cd ¦ cd /var//log/./ ¦ grep -c Failed ./auth.log ¦ cat ~/README ¦ wc ~/README ¦ cat ~/nope "~/README" a~ ¦ cat ~bob/x ¦ ls ~
+cd - ¦ cd /srv/www ¦ ls ¦ ls -la ¦ man ls ¦ ls --help ¦ man nope ¦ man 5 crontab ¦ help cd ¦ man uptime ¦ man ¦ less ¦ uptime ¦ tree ¦ nonsense
+"""
+_CMD_LINES = """
+cd C:\\Logs ¦ type notes.txt ¦ findstr error app.log ¦ dir /b *.zip ¦ findstr ERROR app.log ¦ cd C:\\Users\\jdoe ¦ type .\\notes.txt
+dir ¦ dir /a ¦ DIR C:\\Logs ¦ dir C:\\Logs /a ¦ dir C:\\Logs\\*.log ¦ dir /b C:\\Logs ¦ dir /s /b C:\\Logs ¦ dir /s C:\\Logs ¦ dir /ad C:\\Logs ¦ dir /ah C:\\Logs ¦ dir nope ¦ dir C:\\nope\\x ¦ dir /o:d ¦ dir C:\\
+type notes.txt ¦ type nope ¦ type C:\\Logs ¦ type C:\\Logs\\dump.bin ¦ type C:\\Logs\\*.txt ¦ more notes.txt ¦ type notes.txt | more ¦ type
+cd ¦ cd C:\\Logs ¦ cd ¦ type app.log ¦ type .\\app.log ¦ type app.log app.log.1 ¦ findstr ERROR app.log ¦ findstr /i error app.log ¦ findstr /n /i "error ok" app.log ¦ findstr /c:"INFO  ok" app.log
+findstr /i error app* ¦ findstr /m ERROR *.log ¦ findstr /v INFO app.log ¦ findstr 10.0.0.1 "Archive\\my notes.txt" ¦ findstr 10\\.0\\.0\\.1 "Archive\\my notes.txt" ¦ findstr /s x * ¦ findstr x nope ¦ type app.log | findstr /i error
+find "ERROR" app.log ¦ find /c /i "error" app.log ¦ find ERROR app.log ¦ find /n "INFO" app.log ¦ find "x" nope ¦ type app.log | find /c "INFO"
+cd archive ¦ type "my notes.txt" ¦ cd .. ¦ cd.. ¦ cd\\ ¦ cd /d C:\\users\\JDOE ¦ cd nope ¦ cd notes.txt ¦ cd D:\\ ¦ cd %userprofile% ¦ echo %username% on %computername% ¦ echo %nothing% ¦ echo a & b ¦ echo
+dir /? ¦ help type ¦ help nope ¦ sc /? ¦ cd "C:\\Logs\\Archive" ¦ nonsense ¦ tree
+"""
+_PS_LINES = """
+cd C:\\Logs ¦ cat notes.txt ¦ cd ~ ¦ sls nothing notes.txt ¦ cat .\\notes.txt
+ls ¦ Get-ChildItem C:\\Logs ¦ gci C:\\Logs -Force ¦ gci C:\\Logs -Hidden ¦ gci C:\\Logs *.log ¦ gci C:\\Logs\\*.log ¦ gci C:\\Logs -Recurse ¦ gci C:\\Logs -r -Filter *.txt ¦ gci C:\\Logs -Directory ¦ gci C:\\Logs -File -Name ¦ gci nope ¦ gci -F
+pwd ¦ cd C:\\Logs ¦ cd nope ¦ cd app.log ¦ cat .\\app.log ¦ gc app.log -Tail 2 ¦ gc app.log -TotalCount 1 ¦ gc app.log -Head x ¦ gc nope ¦ gc Archive ¦ gc dump.bin ¦ gc app.log, app.log.1 ¦ gc 'Archive\\my notes.txt' ¦ gc "$env:USERPROFILE\\notes.txt"
+Select-String ERROR app.log ¦ sls -Path *.log* -Pattern error ¦ sls ERROR app.log -CaseSensitive ¦ sls '\\d+:4\\d' app.log ¦ sls 10.0.0.1 'Archive\\my notes.txt' -SimpleMatch ¦ sls -NotMatch INFO app.log ¦ sls '(' app.log ¦ sls x nope
+gc app.log | sls error ¦ gc app.log | sls error | measure ¦ gc app.log | Measure-Object -Line ¦ gci -r | sls ERROR ¦ gci | sort Length -Descending ¦ gci | Sort-Object LastWriteTime | select -First 1 ¦ gci | select -Last 2 -Skip 1 ¦ gci | where Length -gt 5
+gc app.log | sort ¦ gc app.log | sort -Descending -Unique ¦ gci | measure ¦ Test-Path app.log ¦ test-path nope ¦ echo hello 'big world' ¦ (gc app.log).Count ¦ gc app.log > x ¦ cd ~ ¦ cd C:\\ ¦ cd ¦ cd ..\\..\\logs\\archive
+Get-Help Get-ChildItem ¦ help sls -Examples ¦ man ls ¦ Get-Content -? ¦ Get-Help nope ¦ Get-Help Set-Acl ¦ gsv ¦ Get-Thing
+"""
+
+
+def _script(text):
+    """The commands in a block of text: one on each line, or several with ¦ between them."""
+    return [c for line in text.strip().split("\n") for c in line.split(" ¦ ")]
+
+
+SIM_SCRIPTS |= {"files": _script(_UNIX_LINES), "files-mac": _script(_UNIX_LINES), "files-cmd": _script(_CMD_LINES), "files-ps": _script(_PS_LINES)}
+
+#: What Tab does: (lab, lines typed first, the line when Tab is pressed).
+TAB_CASES = [
+    *[("files", (), t) for t in ("", "c", "ca", "cat", "cat ", "cat n", "cat no", "cat my", "cat 'my", "cat \"my f", "cat my\\ f", "ls /v", "ls /var/l",
+                                 "cd d", "cd n", "cat .", "cat .b", "cat Z", "cat nope", "sudo ca", "cat notes.txt | gr", "ls ~", "ls /root/", "upt", "cd /srv/", "ls da")],
+    *[("files-mac", (), t) for t in ("cat z", "launchc", "ls /Users/a")],
+    *[("files-cmd", (), t) for t in ("ty", "TYPE N", "type C:\\Logs\\", "type C:\\Logs\\app", "cd d", "type C:\\Logs\\Archive\\m", "dir c:\\l", "find")],
+    *[("files-ps", ("cd C:\\Logs",), t) for t in ("get-c", "Get-Chi", "gc a", "gc app.log | sel", "cat Archive\\", "cd a", "gc 'arch", "zz")],
+    *[("ios", ("en", *more), t) for more, t in (((), "sh"), ((), "sho"), ((), "do sh"), (("conf t",), "do sho"), (("conf t",), "int"), ((), "show ip"), ((), ""))],
+    ("bash", (), "ls /v"), ("bash", (), "whoa"), ("python", (), "pri"), ("powershell", (), "Get-P"),
+]
 
 #: Profile events replayed by both suites: ("lab", lab name, results, seconds, today) or ("quiz", correct, total, today).
 GAMIFY_LABS = {
@@ -414,6 +544,29 @@ def lab_sim() -> list[dict]:
     return out
 
 
+def tab_cases() -> list[dict]:
+    out = []
+    labs = valid_lab_cases()
+    for name, before, line in TAB_CASES:
+        lab, _ = check_lab(labs[name])
+        session = LabSession.create(lab)
+        for typed in before:
+            session.run(typed)
+        done, choices = session.complete(line)
+        out.append({"lab": f"valid/{name}", "before": list(before), "line": line, "result": done, "choices": choices})
+    return out
+
+
+def manuals_js() -> str:
+    """web/assets/js/core/labman.js: the pages of sparkquill.labman, for the browser."""
+    def pages(table) -> str:
+        return "{\n" + "".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)},\n" for k, v in table.items()) + "}"
+    template = (ROOT.parent.parent / "scripts" / "labman.template.js").read_text(encoding="utf-8")
+    for name in ("POSIX_PAGES", "CMD_PAGES", "POWERSHELL_PAGES", "POWERSHELL_SHORT"):
+        template = template.replace(f"/*{name}*/", pages(getattr(labman, name)))
+    return template
+
+
 def dump(obj) -> str:
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
@@ -453,7 +606,8 @@ def render() -> dict[Path, str]:
     files[ROOT / "labs" / "expected.json"] = dump(lab_expected)
     files[ROOT / "labs" / "sim.json"] = dump({"commonCommands": {k: sorted(v) for k, v in COMMON_COMMANDS.items()},
                                               "iosSubmodes": [list(m) for m in IOS_SUBMODES],
-                                              "runs": lab_sim()})
+                                              "runs": lab_sim(), "tabs": tab_cases()})
+    files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "labman.js"] = manuals_js()
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     files[ROOT / "backup.json"] = dump(backup_fixture())
     return files

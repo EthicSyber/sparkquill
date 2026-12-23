@@ -171,22 +171,48 @@
         "get-ciminstance -classname win32_operatingsystem"
       ],
       "output": "SystemDirectory     Organization BuildNumber RegisteredUser SerialNumber            Version\n---------------     ------------ ----------- -------------- ------------            -------\nC:\\WINDOWS\\system32               26100       jdoe           00330-80000-00000-AA123 10.0.26100"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\jdoe\\Desktop",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
     },
     {
-      "accept": [
-        "get-location",
-        "pwd",
-        "gl"
-      ],
-      "output": "Path\n----\nC:\\Users\\jdoe"
+      "path": "C:\\Users\\jdoe\\Documents",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
     },
     {
-      "accept": [
-        "get-help get-winevent",
-        "help get-winevent",
-        "get-help get-winevent -examples"
-      ],
-      "output": "NAME\n    Get-WinEvent\n\nSYNOPSIS\n    Gets events from event logs and event tracing log files on local and remote computers.\n\n    -FilterHashtable <hashtable>  e.g. @{LogName='Security'; Id=4625}"
+      "path": "C:\\Users\\jdoe\\Downloads",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
+    },
+    {
+      "path": "C:\\Users\\Public\\Documents",
+      "dir": true,
+      "modified": "2026-12-18 08:29"
+    },
+    {
+      "path": "C:\\Users\\Public\\Downloads",
+      "dir": true,
+      "modified": "2026-12-18 08:29"
+    },
+    {
+      "path": "C:\\Users\\Public\\svch0st.exe",
+      "size": 412672,
+      "modified": "2026-12-18 08:30"
+    },
+    {
+      "path": "C:\\Program Files",
+      "dir": true,
+      "modified": "2026-11-09 10:20"
+    },
+    {
+      "path": "C:\\Windows",
+      "dir": true,
+      "modified": "2026-12-18 08:02"
     }
   ]
 }

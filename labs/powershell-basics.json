@@ -37,8 +37,7 @@
         "ls",
         "dir"
       ],
-      "in": "C:\\Users\\jdoe",
-      "output": "    Directory: C:\\Users\\jdoe\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd-r--          12/18/2026  8:03 AM                Desktop\nd-r--          12/18/2026  8:03 AM                Documents\n-a---          12/20/2026  9:02 AM            141 notes.txt"
+      "in": "C:\\Users\\jdoe"
     },
     {
       "id": "read",
@@ -51,8 +50,7 @@
         "type notes.txt",
         "get-content .\\notes.txt",
         "cat .\\notes.txt"
-      ],
-      "output": "- app is throwing errors, logs are in C:\\Logs\n- find the ERROR lines and count them\n- find the cmdlet that lists services"
+      ]
     },
     {
       "id": "move",
@@ -78,7 +76,6 @@
       ],
       "match": "regex",
       "in": "C:\\Logs",
-      "output": "app.log:2:2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\napp.log:4:2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\napp.log:5:2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433",
       "explanation": "Select-String is PowerShell's grep. It returns match objects with the file, line number and line."
     },
     {
@@ -91,7 +88,6 @@
       ],
       "match": "regex",
       "in": "C:\\Logs",
-      "output": "Count             : 3\nAverage           :\nSum               :\nMaximum           :\nMinimum           :\nProperty          :",
       "explanation": "Measure-Object counts whatever objects reach it. (... ).Count works too."
     },
     {
@@ -114,87 +110,6 @@
   "commands": [
     {
       "accept": [
-        "get-childitem",
-        "gci",
-        "ls",
-        "dir"
-      ],
-      "in": "C:\\Logs",
-      "output": "    Directory: C:\\Logs\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n-a---          12/20/2026  8:59 AM          24118 app.log\n-a---          12/19/2026 11:12 PM          10402 app.log.1"
-    },
-    {
-      "accept": [
-        "get-childitem",
-        "gci",
-        "ls",
-        "dir"
-      ],
-      "output": "[sim] Nothing interesting here. Try C:\\Users\\jdoe or C:\\Logs."
-    },
-    {
-      "accept": [
-        "get-content app.log",
-        "gc app.log",
-        "cat app.log",
-        "type app.log"
-      ],
-      "in": "C:\\Logs",
-      "output": "2026-12-20 08:40:00 INFO  Service started\n2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:45:12 INFO  Health check ok\n2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433"
-    },
-    {
-      "accept": [
-        "get-content app.log -tail 2",
-        "gc app.log -tail 2",
-        "cat app.log -tail 2"
-      ],
-      "in": "C:\\Logs",
-      "output": "2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433"
-    },
-    {
-      "accept": [
-        "set-location ~",
-        "cd ~",
-        "cd c:\\users\\jdoe",
-        "set-location c:\\users\\jdoe"
-      ],
-      "cwd": "C:\\Users\\jdoe"
-    },
-    {
-      "accept": [
-        "cd ..",
-        "set-location .."
-      ],
-      "in": "C:\\Logs",
-      "cwd": "C:\\"
-    },
-    {
-      "accept": [
-        "cd \\",
-        "cd c:\\",
-        "set-location c:\\"
-      ],
-      "cwd": "C:\\"
-    },
-    {
-      "accept": [
-        "get-help get-childitem",
-        "help get-childitem",
-        "get-help ls",
-        "help ls",
-        "man ls"
-      ],
-      "output": "NAME\n    Get-ChildItem\n\nSYNOPSIS\n    Gets the items and child items in one or more specified locations.\n\nALIASES\n    gci\n    ls\n    dir"
-    },
-    {
-      "accept": [
-        "get-help select-string",
-        "help select-string",
-        "get-help sls"
-      ],
-      "output": "NAME\n    Select-String\n\nSYNOPSIS\n    Finds text in strings and files.\n\nSYNTAX\n    Select-String [-Pattern] <string[]> [-Path] <string[]> [-CaseSensitive] [-SimpleMatch]"
-    },
-    {
-      "accept": [
         "get-alias ls",
         "get-alias -name ls"
       ],
@@ -211,7 +126,7 @@
       "accept": [
         "get-date"
       ],
-      "output": "Saturday, December 20, 2026 2:10:03 PM"
+      "output": "Sunday, December 20, 2026 2:10:03 PM"
     },
     {
       "accept": [
@@ -224,6 +139,48 @@
         "whoami"
       ],
       "output": "corp\\jdoe"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\jdoe\\notes.txt",
+      "content": "- app is throwing errors, logs are in C:\\Logs\n- find the ERROR lines and count them\n- find the cmdlet that lists services",
+      "modified": "2026-12-20 09:02"
+    },
+    {
+      "path": "C:\\Users\\jdoe\\Desktop",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
+    },
+    {
+      "path": "C:\\Users\\jdoe\\Documents",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
+    },
+    {
+      "path": "C:\\Logs\\app.log",
+      "content": "2026-12-20 08:40:00 INFO  Service started\n2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:45:12 INFO  Health check ok\n2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433",
+      "modified": "2026-12-20 08:59"
+    },
+    {
+      "path": "C:\\Logs\\app.log.1",
+      "content": "2026-12-19 22:58:10 INFO  Service started\n2026-12-19 23:04:31 WARN  Slow query: 2100 ms\n2026-12-19 23:12:00 INFO  Service stopped for updates",
+      "modified": "2026-12-19 23:12"
+    },
+    {
+      "path": "C:\\Users\\Public",
+      "dir": true,
+      "modified": "2026-11-09 10:20"
+    },
+    {
+      "path": "C:\\Program Files",
+      "dir": true,
+      "modified": "2026-11-09 10:20"
+    },
+    {
+      "path": "C:\\Windows",
+      "dir": true,
+      "modified": "2026-12-18 08:02"
     }
   ]
 }

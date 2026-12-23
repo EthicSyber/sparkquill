@@ -35,8 +35,7 @@
         "dir",
         "dir /a"
       ],
-      "in": "C:\\Users\\jdoe",
-      "output": " Volume in drive C has no label.\n Volume Serial Number is 6A1F-22C0\n\n Directory of C:\\Users\\jdoe\n\n12/20/2026  09:02 AM    <DIR>          .\n12/18/2026  08:03 AM    <DIR>          Desktop\n12/18/2026  08:03 AM    <DIR>          Documents\n12/20/2026  09:02 AM               141 notes.txt\n               1 File(s)            141 bytes\n               3 Dir(s)  88,214,503,424 bytes free"
+      "in": "C:\\Users\\jdoe"
     },
     {
       "id": "type",
@@ -46,8 +45,7 @@
         "type notes.txt",
         "more notes.txt",
         "type C:\\Users\\jdoe\\notes.txt"
-      ],
-      "output": "- app is throwing errors, logs are in C:\\Logs\n- find the ERROR lines\n- check this PC's IP address for the ticket"
+      ]
     },
     {
       "id": "cd",
@@ -70,25 +68,23 @@
         "dir",
         "dir /a"
       ],
-      "in": "C:\\Logs",
-      "output": " Directory of C:\\Logs\n\n12/20/2026  08:59 AM            24,118 app.log\n12/19/2026  11:12 PM            10,402 app.log.1\n               2 File(s)         34,520 bytes"
+      "in": "C:\\Logs"
     },
     {
       "id": "findstr",
       "task": "Show only the lines of app.log that contain ERROR.",
       "hint": "findstr ERROR app.log  (/i ignores case)",
       "accept": [
-        "findstr error app.log",
+        "findstr ERROR app.log",
         "findstr /i error app.log",
-        "findstr \"error\" app.log",
+        "findstr \"ERROR\" app.log",
         "findstr /i \"error\" app.log",
-        "findstr /c:\"error\" app.log",
-        "type app.log | findstr error",
+        "findstr /c:\"ERROR\" app.log",
+        "type app.log | findstr ERROR",
         "type app.log | findstr /i error"
       ],
       "in": "C:\\Logs",
-      "output": "2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433",
-      "explanation": "findstr is cmd's grep. The errors point at the network: the database host is unreachable."
+      "explanation": "findstr is cmd's grep, and it cares about capitals unless you add /i. The errors point at the network: the database host is unreachable."
     },
     {
       "id": "ip",
@@ -104,58 +100,6 @@
     }
   ],
   "commands": [
-    {
-      "accept": [
-        "dir"
-      ],
-      "output": "[sim] Nothing interesting in this folder. Go to C:\\Users\\jdoe or C:\\Logs."
-    },
-    {
-      "accept": [
-        "cd \\",
-        "cd C:\\",
-        "cd /d C:\\"
-      ],
-      "cwd": "C:\\"
-    },
-    {
-      "accept": [
-        "cd %userprofile%",
-        "cd C:\\Users\\jdoe",
-        "cd \\Users\\jdoe"
-      ],
-      "cwd": "C:\\Users\\jdoe"
-    },
-    {
-      "accept": [
-        "cd .."
-      ],
-      "in": "C:\\Logs",
-      "cwd": "C:\\"
-    },
-    {
-      "accept": [
-        "cd .."
-      ],
-      "in": "C:\\Users\\jdoe",
-      "cwd": "C:\\Users"
-    },
-    {
-      "accept": [
-        "type app.log",
-        "more app.log"
-      ],
-      "in": "C:\\Logs",
-      "output": "2026-12-20 08:40:00 INFO  Service started\n2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:45:12 INFO  Health check ok\n2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433\n[sim] Shortened."
-    },
-    {
-      "accept": [
-        "find /c \"error\" app.log",
-        "find /c /i \"error\" app.log"
-      ],
-      "in": "C:\\Logs",
-      "output": "---------- APP.LOG: 3"
-    },
     {
       "accept": [
         "ping db01.corp.example",
@@ -184,29 +128,57 @@
     },
     {
       "accept": [
-        "echo %username%"
-      ],
-      "output": "jdoe"
-    },
-    {
-      "accept": [
         "ver"
       ],
       "output": "Microsoft Windows [Version 10.0.26100.2605]"
     },
     {
       "accept": [
-        "help",
-        "dir /?",
-        "help dir"
+        "help"
       ],
-      "output": "[sim] Add /? to any cmd command for its help, e.g. dir /? or findstr /?."
+      "output": "[sim] Type help and a command, such as help dir, or add /? to the command: findstr /?"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\jdoe\\notes.txt",
+      "content": "- app is throwing errors, logs are in C:\\Logs\n- find the ERROR lines\n- check this PC's IP address for the ticket",
+      "modified": "2026-12-20 09:02"
     },
     {
-      "accept": [
-        "findstr /?"
-      ],
-      "output": "Searches for strings in files.\n\n  /I         Specifies that the search is not to be case-sensitive.\n  /C:string  Uses specified string as a literal search string.\n  /N         Prints the line number before each line that matches."
+      "path": "C:\\Users\\jdoe\\Desktop",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
+    },
+    {
+      "path": "C:\\Users\\jdoe\\Documents",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
+    },
+    {
+      "path": "C:\\Logs\\app.log",
+      "content": "2026-12-20 08:40:00 INFO  Service started\n2026-12-20 08:41:07 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:45:12 INFO  Health check ok\n2026-12-20 08:52:13 ERROR Payment service timeout after 30000 ms\n2026-12-20 08:58:40 ERROR Could not reach db01.corp.example:1433",
+      "modified": "2026-12-20 08:59"
+    },
+    {
+      "path": "C:\\Logs\\app.log.1",
+      "content": "2026-12-19 22:58:10 INFO  Service started\n2026-12-19 23:04:31 WARN  Slow query: 2100 ms\n2026-12-19 23:12:00 INFO  Service stopped for updates",
+      "modified": "2026-12-19 23:12"
+    },
+    {
+      "path": "C:\\Users\\Public",
+      "dir": true,
+      "modified": "2026-11-09 10:20"
+    },
+    {
+      "path": "C:\\Program Files",
+      "dir": true,
+      "modified": "2026-11-09 10:20"
+    },
+    {
+      "path": "C:\\Windows",
+      "dir": true,
+      "modified": "2026-12-18 08:02"
     }
   ]
 }

@@ -168,54 +168,6 @@
     },
     {
       "accept": [
-        "cd"
-      ],
-      "output": "C:\\Users\\jdoe"
-    },
-    {
-      "accept": [
-        "cd \\",
-        "cd C:\\"
-      ],
-      "cwd": "C:\\"
-    },
-    {
-      "accept": [
-        "cd C:\\Users\\Public",
-        "cd \\Users\\Public",
-        "cd /d C:\\Users\\Public"
-      ],
-      "cwd": "C:\\Users\\Public"
-    },
-    {
-      "accept": [
-        "cd %userprofile%",
-        "cd C:\\Users\\jdoe"
-      ],
-      "cwd": "C:\\Users\\jdoe"
-    },
-    {
-      "accept": [
-        "dir"
-      ],
-      "in": "C:\\Users\\Public",
-      "output": " Volume in drive C has no label.\n\n Directory of C:\\Users\\Public\n\n12/18/2026  08:29 AM    <DIR>          Documents\n12/18/2026  08:29 AM    <DIR>          Downloads\n12/18/2026  08:30 AM           412,672 svch0st.exe\n               1 File(s)        412,672 bytes"
-    },
-    {
-      "accept": [
-        "dir C:\\Users\\Public",
-        "dir \\Users\\Public"
-      ],
-      "output": " Directory of C:\\Users\\Public\n\n12/18/2026  08:29 AM    <DIR>          Documents\n12/18/2026  08:29 AM    <DIR>          Downloads\n12/18/2026  08:30 AM           412,672 svch0st.exe"
-    },
-    {
-      "accept": [
-        "dir"
-      ],
-      "output": " Volume in drive C has no label.\n\n Directory of C:\\Users\\jdoe\n\n12/18/2026  08:03 AM    <DIR>          Desktop\n12/18/2026  08:03 AM    <DIR>          Documents\n12/18/2026  08:03 AM    <DIR>          Downloads\n               0 File(s)              0 bytes"
-    },
-    {
-      "accept": [
         "sc query",
         "sc query state= all"
       ],
@@ -236,18 +188,48 @@
         "taskkill /f /im svch0st.exe"
       ],
       "output": "[sim] Hold on. Finish the triage first: once it is killed, you lose the live connection details."
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\jdoe\\Desktop",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
     },
     {
-      "accept": [
-        "echo %username%"
-      ],
-      "output": "jdoe"
+      "path": "C:\\Users\\jdoe\\Documents",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
     },
     {
-      "accept": [
-        "echo %computername%"
-      ],
-      "output": "WS-042"
+      "path": "C:\\Users\\jdoe\\Downloads",
+      "dir": true,
+      "modified": "2026-12-18 08:03"
+    },
+    {
+      "path": "C:\\Users\\Public\\Documents",
+      "dir": true,
+      "modified": "2026-12-18 08:29"
+    },
+    {
+      "path": "C:\\Users\\Public\\Downloads",
+      "dir": true,
+      "modified": "2026-12-18 08:29"
+    },
+    {
+      "path": "C:\\Users\\Public\\svch0st.exe",
+      "size": 412672,
+      "modified": "2026-12-18 08:30"
+    },
+    {
+      "path": "C:\\Program Files",
+      "dir": true,
+      "modified": "2026-11-09 10:20"
+    },
+    {
+      "path": "C:\\Windows",
+      "dir": true,
+      "modified": "2026-12-18 08:02"
     }
   ]
 }

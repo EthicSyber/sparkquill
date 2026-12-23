@@ -15,13 +15,18 @@ How a lab answers a line you type (:meth:`LabSession.run`):
 3. Otherwise the first entry in ``commands`` that matches is shown.
    An entry with ``in`` only matches while the prompt is in that folder, so
    ``ls`` can answer differently in ``~`` and in ``/var/log``.
-4. Otherwise a built-in runs: ``help``, ``hint``, ``tasks``, ``history``,
+4. Otherwise, a request for help (``man ls``, ``dir /?``, ``Get-Help Get-Item``)
+   prints a short manual page from :mod:`sparkquill.labman`.
+5. Otherwise, in a lab with ``files``, :mod:`sparkquill.labfs` answers everyday
+   commands (``ls``, ``cd``, ``cat``, ``grep`` ...) from those files. An objective
+   without an ``output`` prints what the files say too.
+6. Otherwise a built-in runs: ``help``, ``hint``, ``tasks``, ``history``,
    ``clear`` (also ``cls`` and ``Clear-Host``) and ``exit``.
-5. Otherwise, if the first word is a command the lab knows, the lab says it has
+7. Otherwise, if the first word is a command the lab knows, the lab says it has
    no output for those options; if not, the shell's own "not found" error.
 
 Matching uses :mod:`sparkquill.matching`, exactly like typed-answer questions.
-Nothing is executed: every output is text from the lab file.
+Nothing is executed: every output is text from the lab file, or worked out from its ``files``.
 """
 from __future__ import annotations
 
@@ -33,6 +38,8 @@ from types import MappingProxyType
 from typing import Any
 
 from .errors import InvalidArgumentError, LabStateError, LabValidationError
+from .labfs import POSIX_COMMANDS, LabFS, check_files
+from .labman import CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, asked_manual, manual, no_manual
 from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, is_match, regex_problem, trim
 from .schema import DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, Adder, Issue, _text, _unknown_keys
 
@@ -69,7 +76,7 @@ LAB_LIMITS = MappingProxyType({
 })
 
 LAB_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "platform", "shell", "difficulty", "host",
-            "user", "cwd", "timeLimit", "briefing", "objectives", "commands")
+            "user", "cwd", "timeLimit", "briefing", "objectives", "commands", "files")
 OBJECTIVE_KEYS = ("id", "task", "hint", "accept", "match", "caseSensitive", "in", "output", "cwd", "explanation")
 COMMAND_KEYS = ("accept", "match", "caseSensitive", "in", "output", "cwd")
 
@@ -321,6 +328,8 @@ def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
                     add(p, "needs an output or a cwd")
                 commands.append(cmd)
 
+    files = check_files(raw["files"], shell, add) if "files" in raw else []
+
     if issues:
         return None, issues
     lab: dict[str, Any] = {"schema": LAB_SCHEMA, "id": lab_id, "title": title}
@@ -344,6 +353,8 @@ def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
     lab["objectives"] = objectives
     if commands:
         lab["commands"] = commands
+    if files:
+        lab["files"] = files
     return lab, issues
 
 
@@ -489,6 +500,9 @@ def not_found(shell: str, word: str, *, mode: str = "", pad: int = 0) -> str:
     return f"bash: {word}: command not found"
 
 
+_IOS_DO = re.compile(r"^[ \t]*do[ \t]+", re.IGNORECASE)
+_LETTERS = re.compile(r"^[A-Za-z-]+$")
+_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 NO_OUTPUT = "[sim] This lab has no output for that exact command. Type hint if you are stuck."
 _FIRST_WORD = re.compile(r"^[^ \t|;&<>]+")
 #: In a language console the "command" is the name a line starts with: ``print`` in ``print(x)``.
@@ -541,6 +555,9 @@ class LabSession:
     def __init__(self, lab: dict[str, Any], state: dict[str, Any]):
         self.lab = lab
         self.state = state
+        #: The lab's files, or ``None`` when it has none.
+        self.fs = LabFS(lab, home=home_dir(lab), start=start_dir(lab), user=lab.get("user", DEFAULT_USER),
+                        host=lab.get("host", DEFAULT_HOST)) if lab.get("files") else None
 
     @classmethod
     def create(cls, lab: dict[str, Any], *, timed: bool = True) -> "LabSession":
@@ -634,13 +651,19 @@ class LabSession:
         renamed = self._ios_hostname(typed)
         for obj in self.lab["objectives"]:
             hit = self._hit(obj, attempts)
-            if hit is not None:
+            if hit is not None and not self._came_up_empty(obj, typed, attempts):
                 fresh = obj["id"] not in self.state["done"]
                 if fresh:
                     self.state["done"].append(obj["id"])
+                here = self.state["cwd"]
                 self._arrive(hit, obj)
                 self._rename(renamed)
                 output = obj.get("output") or self._command_output(attempts)
+                found = None if output or not self.fs else self.fs.run(typed, here)
+                if found:
+                    output = found[0]
+                    if not obj.get("cwd") and self.state["cwd"] == here:
+                        self.state["cwd"] = found[1]
                 finished = fresh and self.is_complete
                 if finished:
                     self.state["finishedAt"] = _now()
@@ -664,6 +687,13 @@ class LabSession:
                 self._rename(renamed)
                 self.state["cwd"] = "(config)#"
                 return Reply("command")
+        topic = asked_manual(shell, typed)
+        if topic:
+            return Reply("command", manual(shell, topic) or no_manual(shell, topic, self._is_known(topic.lower())))
+        found = self.fs.run(typed, self.state["cwd"]) if self.fs else None
+        if found:
+            self.state["cwd"] = found[1]
+            return Reply("command", found[0])
         word = _first_word(typed, shell)
         if word in BUILTINS and typed.lower() == word:
             return self._builtin(word)
@@ -678,6 +708,88 @@ class LabSession:
         if shell in CODE_SHELLS:
             return Reply("unknown", not_found(shell, _FIRST_NAME.match(typed).group(0) if word else ""))
         return Reply("unknown", not_found(shell, _FIRST_WORD.match(typed).group(0) if word else typed))
+
+    def complete(self, line: str) -> tuple[str, list[str]]:
+        """What Tab does: ``(line, choices)``.
+
+        ``line`` comes back longer when there is one way to go on, or a shared beginning. When there
+        are several, ``choices`` lists them. Command names come from the shell; objectives are never
+        used, so Tab does not give answers away. Language consoles have no completion.
+        """
+        shell = self.lab["shell"]
+        if shell in CODE_SHELLS or len(line) > MAX_INPUT:
+            return line, []
+        posix = shell in ("bash", "zsh")
+        if shell == "ios":
+            lead = _IOS_DO.match(line) if self.state["cwd"] not in IOS_EXEC_MODES else None
+            start = lead.end() if lead else 0
+            part = line[start:]
+            words = sorted(COMMON_COMMANDS["ios"]) if _LETTERS.match(part) else []
+            return self._completed(line, start, [(w, False) for w in words if w.startswith(part.lower())])
+        start = 0
+        quote = ""
+        for i, ch in enumerate(line):  # find where the word under the cursor starts
+            if quote:
+                quote = "" if ch == quote else quote
+            elif ch == '"' or (ch == "'" and shell != "cmd"):
+                quote = ch
+            elif ch in " \t|;" and not (posix and i and line[i - 1] == "\\"):
+                start = i + 1
+        before = trim(re.split(r"[|;]", line[:start])[-1])
+        part = line[start:]
+        if posix and before == "sudo":
+            before = ""
+        if not before and _NAME.match(part):
+            low = part if posix else part.lower()
+            names = [n for n in self._command_names() if (n if posix else n.lower()).startswith(low)]
+            return self._completed(line, start, [(n, False) for n in names])
+        if not self.fs:
+            return line, []
+        mark = part[:1] if part[:1] in ('"', "'") else ""
+        bare = part[1:] if mark else part.replace("\\ ", " ") if posix else part
+        folders = _first_word(before, shell) in ("cd", "chdir", "sl", "set-location")
+        return self._completed(line, start, self.fs.complete(bare, self.state["cwd"], folders), mark, bare)
+
+    def _completed(self, line: str, start: int, found: list[tuple[str, bool]], mark: str = "",
+                   bare: str | None = None) -> tuple[str, list[str]]:
+        """Write the completion of ``line[start:]`` (``bare`` without its quotes) into the line."""
+        if not found:
+            return line, []
+        posix = self.lab["shell"] in ("bash", "zsh")
+        sep = "/" if posix else "\\"
+
+        def written(text: str, whole: bool) -> str:
+            if not mark and posix:
+                return text.replace(" ", "\\ ")
+            edge = mark or ('"' if " " in text else "")
+            return edge + text + (edge if whole else "")
+        if len(found) == 1:
+            text, is_dir = found[0]
+            return line[:start] + (written(text + sep, False) if is_dir else written(text, True) + " "), []
+        shared = found[0][0]
+        for text, _ in found[1:]:
+            k = 0
+            while k < min(len(shared), len(text)) and (shared[k] == text[k] or (not posix and shared[k].lower() == text[k].lower())):
+                k += 1
+            shared = shared[:k]
+        if len(shared) > len(line[start:] if bare is None else bare):
+            line = line[:start] + written(shared, False)
+        return line, [text.rsplit(sep, 1)[-1] + (sep if is_dir else "") for text, is_dir in found]
+
+    def _command_names(self) -> list[str]:
+        """Every command name Tab knows, as the shell writes it. Objectives are left out."""
+        shell = self.lab["shell"]
+        names = {w: w for w in COMMON_COMMANDS[shell]}
+        for entry in self.lab.get("commands", []):
+            if entry.get("match") != "regex":
+                for a in entry["accept"]:
+                    w = _first_word(a, shell)
+                    if _NAME.match(w):
+                        names.setdefault(w, w)
+        if shell == "powershell":
+            names.update({w: w for w in POWERSHELL_SHORT if _NAME.match(w)})
+            names.update({w.lower(): w for w in POWERSHELL_PAGES})
+        return [names[w] for w in sorted(names)]
 
     def hint(self) -> str:
         """The next objective's hint (counted)."""
@@ -747,9 +859,25 @@ class LabSession:
     def _hit(self, entry: dict[str, Any], attempts: list[tuple[str, str]]) -> str | None:
         """The folder (mode) an entry matched in, or ``None``."""
         for text, where in attempts:
-            if entry.get("in", where) == where and _matches(entry, text):
+            if entry.get("in", where) == where and (_matches(entry, text) or self._same_files(entry, text, where)):
                 return where
         return None
+
+    def _same_files(self, entry: dict[str, Any], text: str, where: str) -> bool:
+        """The same command on the same files, with the paths written another way (only in labs with ``files``)."""
+        if not self.fs or entry.get("match", DEFAULT_MODE) != DEFAULT_MODE:
+            return False
+        typed = self.fs.canonical(text, where)
+        base = entry.get("in", self.fs.start)
+        return is_match(typed, [self.fs.canonical(a, base) for a in entry["accept"]], DEFAULT_MODE, entry.get("caseSensitive"))
+
+    def _came_up_empty(self, obj: dict[str, Any], typed: str, attempts: list[tuple[str, str]]) -> bool:
+        """An accepted line that found nothing in the lab's files, such as the right name in the wrong folder."""
+        if not self.fs or obj.get("output") or obj.get("cwd"):
+            return False
+        if any(self._hit(cmd, attempts) is not None for cmd in self.lab.get("commands", [])):
+            return False
+        return self.fs.run(typed, self.state["cwd"]) is not None and self.fs.failed
 
     def _command_output(self, attempts: list[tuple[str, str]]) -> str:
         for cmd in self.lab.get("commands", []):
@@ -762,6 +890,12 @@ class LabSession:
     def _is_known(self, word: str) -> bool:
         """A command this shell or lab knows. IOS also knows abbreviations of 2+ letters (``sh`` = ``show``)."""
         known = self._known_words() | COMMON_COMMANDS[self.lab["shell"]]
+        if self.lab["shell"] == "powershell":
+            known |= {*POWERSHELL_SHORT, *(w.lower() for w in POWERSHELL_PAGES)}
+        elif self.lab["shell"] == "cmd":
+            known |= set(CMD_PAGES)
+        elif self.fs:
+            known |= set(POSIX_COMMANDS)
         if word in known:
             return True
         return self.lab["shell"] == "ios" and len(word) >= 2 and any(k.startswith(word) for k in known)
@@ -777,12 +911,21 @@ class LabSession:
                     words.add(w)
         return words
 
+    def _help_extras(self) -> list[str]:
+        """The lines of ``help`` about manual pages and Tab, where the shell has them."""
+        shell = self.lab["shell"]
+        if shell in CODE_SHELLS:
+            return []
+        ask = {"bash": "man ls", "zsh": "man ls", "cmd": "dir /?", "powershell": "Get-Help Get-ChildItem"}.get(shell)
+        return ["", *([f"  {ask}: a short manual page (works for most commands)"] if ask else []),
+                "  Tab: finish the word you are typing"]
+
     def _builtin(self, word: str) -> Reply:
         if word == "help":
             lines = ["SparkQuill Terminal Lab: every output here is simulated. Nothing runs on your machine.",
                      "", "  help      this list", "  tasks     show the objectives", "  hint      a nudge for the next objective",
                      "  history   commands you have typed", "  clear     clear the screen (cls, Clear-Host)",
-                     "  exit      leave the lab", "", "Everything else is sent to the simulated shell."]
+                     "  exit      leave the lab", *self._help_extras(), "", "Everything else is sent to the simulated shell."]
             return Reply("builtin", "\n".join(lines))
         if word == "tasks":
             lines = [f"[{'x' if ok else ' '}] {i + 1}. {o['task']}" for i, (o, ok) in enumerate(self.objectives())]

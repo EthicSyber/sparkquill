@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-23
+
+### Added
+
+- **Labs with files.** A lab can carry a small read-only disk, and `ls`, `cd`, `cat`, `grep`, `find`, `sort`, `dir`, `findstr`, `Get-ChildItem`, `Select-String` and more answer from it, with pipes, wildcards and permissions. Bash basics, CMD basics, PowerShell basics, the Linux incident triage and the two Windows triage labs have files now, so you can look around anywhere in them.
+- **Tab** completes commands, files and folders, on the website and in `sparkquill lab`. When there are several ways to go on, it lists them. It never uses the objectives, so it gives no answers away. Press Esc and then Tab to leave the terminal.
+- **Manual pages**: `man grep`, `ls --help`, `dir /?` and `Get-Help Select-String` print a short page with the options that matter and examples.
+- `LabSession.complete()` and the modules `sparkquill.labfs` and `sparkquill.labman`.
+
+### Changed
+
+- In a lab with files, an accepted command counts only when it finds something: `cat notes.txt` in the wrong folder no longer completes an objective. The same command with its path written another way (`cat ./notes.txt`) now does.
+- CMD basics accepts `findstr error app.log` only with `/i`, because the log says ERROR and the real `findstr` cares about capitals.
+
 ## [1.20.17] - 2026-12-22
 
 ### Added
@@ -1268,7 +1282,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.17...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.0...HEAD
+[1.21.0]: https://github.com/EthicSyber/sparkquill/compare/v1.20.17...v1.21.0
 [1.20.17]: https://github.com/EthicSyber/sparkquill/compare/v1.20.16...v1.20.17
 [1.20.16]: https://github.com/EthicSyber/sparkquill/compare/v1.20.15...v1.20.16
 [1.20.15]: https://github.com/EthicSyber/sparkquill/compare/v1.20.14...v1.20.15

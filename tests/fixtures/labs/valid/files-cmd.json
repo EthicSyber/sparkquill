@@ -1,0 +1,75 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-files-cmd",
+  "title": "Files on Windows",
+  "platform": "windows",
+  "shell": "cmd",
+  "user": "jdoe",
+  "host": "WS-042",
+  "briefing": "Look around.",
+  "objectives": [
+    {
+      "id": "read",
+      "task": "Read the log.",
+      "accept": [
+        "type C:\\Logs\\app.log"
+      ]
+    },
+    {
+      "id": "go",
+      "task": "Go to the logs.",
+      "accept": [
+        "cd C:\\Logs"
+      ]
+    },
+    {
+      "id": "note",
+      "task": "Read your notes.",
+      "accept": [
+        "type notes.txt"
+      ]
+    },
+    {
+      "id": "hits",
+      "task": "Find ERROR.",
+      "in": "C:\\Logs",
+      "accept": [
+        "findstr ERROR app.log",
+        "dir /b *.zip"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Logs\\app.log",
+      "content": "08:40 INFO  started\n08:41 ERROR timeout\n08:45 INFO  ok\n08:52 error again",
+      "modified": "2026-12-20 08:59"
+    },
+    {
+      "path": "C:\\Logs\\app.log.1",
+      "content": "old ERROR",
+      "modified": "2026-12-19 23:12"
+    },
+    {
+      "path": "C:\\Logs\\Archive\\my notes.txt",
+      "content": "10.0.0.1 is db01\n10x0y0z1 is not"
+    },
+    {
+      "path": "C:\\Logs\\dump.bin",
+      "size": 412672
+    },
+    {
+      "path": "C:\\Logs\\secret.txt",
+      "content": "hidden",
+      "hidden": true
+    },
+    {
+      "path": "C:\\Users\\jdoe\\notes.txt",
+      "content": "- look in C:\\Logs"
+    },
+    {
+      "path": "C:\\Users\\jdoe\\Desktop",
+      "dir": true
+    }
+  ]
+}

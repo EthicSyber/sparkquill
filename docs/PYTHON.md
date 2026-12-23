@@ -273,6 +273,8 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.files` | Reading and writing deck files, folder checks |
 | `sparkquill.engine` | `QuizSession`, `Outcome`, `Results` |
 | `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
+| `sparkquill.labfs` | The read-only files of a lab and the commands that answer from them |
+| `sparkquill.labman` | Short manual pages for the commands in labs |
 | `sparkquill.matching` | How typed answers are compared |
 | `sparkquill.csvio` | CSV import and export |
 | `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
@@ -631,7 +633,7 @@ print(score in (0, 50, 100), "RUN COMPLETE" in out.getvalue())   # True True
 
 ### Terminal Lab (`sparkquill.labs`)
 
-A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, and canned outputs for the commands it knows. The format is `sparkquill.lab/1`, described in [SCHEMA.md](SCHEMA.md#terminal-labs). Nothing is ever executed.
+A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, and what its commands print: outputs written in the lab, or answers worked out from its `files`. The format is `sparkquill.lab/1`, described in [SCHEMA.md](SCHEMA.md#terminal-labs). Nothing is ever executed.
 
 | Name | Meaning |
 |---|---|
@@ -652,6 +654,8 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | Member | Meaning |
 |---|---|
 | `run(line)` | Type one line. Returns a `Reply(kind, output, completed, clear, finished)`. `kind` is `empty`, `objective`, `command`, `builtin`, `partial` (a known command with options the lab has no output for), `unknown` or `exit`. Raises `LabStateError` once time is up |
+| `complete(line)` | What Tab does: `(line, choices)`. The line comes back longer when there is one way to go on; several ways are listed in `choices`. Objectives are never used, and language consoles have no completion |
+| `fs` | The lab's files, a `labfs.LabFS`, or `None` |
 | `hint()` | The next objective's hint (counted in `results()`) |
 | `expire()` | The countdown hit zero |
 | `prompt`, `cwd`, `done`, `total`, `time_limit` | Current prompt and folder, completed objective ids, objective count, seconds allowed |
@@ -679,6 +683,20 @@ for line in ("en", "conf t", "hostname R1", "int g0/0/0"):
 print(ios.prompt)                           # R1(config-if)#
 print(ios.run("do sh ip int br").kind)      # objective
 print(ios.run("end").kind, ios.prompt)      # command R1#
+```
+
+**Files and manual pages.** A lab with `files` answers `ls`, `cd`, `cat`, `grep` and similar commands from them ([what is simulated](SCHEMA.md#files-in-a-lab)). `labfs.LabFS` is that disk: `run(typed, cwd)` returns `(output, folder)`, or `None` for a line it doesn't simulate, and `failed` says whether the last line found nothing. `labfs.check_files(raw, shell, add)` validates the list, and `FS_SHELLS`, `FS_LIMITS` and `FILE_KEYS` are its constants. `labman.manual(shell, name)` returns a manual page or `None`, and `labman.asked_manual(shell, typed)` the command a line such as `man ls` or `dir /?` asks about.
+
+```python
+from sparkquill import load_lab, LabSession
+from sparkquill.labman import manual
+
+files = LabSession.create(load_lab("labs/bash-basics.json"))
+print(files.complete("cat no"))                    # ('cat notes.txt ', [])
+files.run("cd /var/log")
+print(files.run("ls *.log | wc -l").output)        # 3
+print(files.run("cat notes.txt").output)           # cat: notes.txt: No such file or directory
+print(manual("bash", "wc").splitlines()[0])
 ```
 
 ### XP, ranks and badges (`sparkquill.gamify`)

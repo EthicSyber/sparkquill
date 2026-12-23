@@ -119,7 +119,7 @@ Validation reports every problem at once, with paths such as `questions[4].answe
 
 ## Terminal labs
 
-A lab is a simulated shell session: a briefing, then objectives the player completes by typing real commands. Every output is canned text written in the lab file, so nothing runs on the player's machine. Labs live in `labs/<id>.json` (only lab files and a `README.md` are allowed there) and use their own format, `sparkquill.lab/1`, defined by [`schema/lab.schema.json`](../schema/lab.schema.json).
+A lab is a simulated shell session: a briefing, then objectives the player completes by typing real commands. Every output comes from the lab file: written out by hand, or worked out from the small set of `files` a lab can carry. Nothing runs on the player's machine. Labs live in `labs/<id>.json` (only lab files and a `README.md` are allowed there) and use their own format, `sparkquill.lab/1`, defined by [`schema/lab.schema.json`](../schema/lab.schema.json).
 
 ```json
 {
@@ -164,6 +164,7 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 | `briefing` | yes | The lesson shown before the terminal opens. Up to 4000 characters |
 | `objectives` | yes | 1 to 20 tasks, completed in any order |
 | `commands` | no | Up to 120 extra commands that print output but complete nothing (for exploring) |
+| `files` | no | Up to 200 files and folders of a small read-only disk, for `bash`, `zsh`, `cmd` and `powershell`. See [Files in a lab](#files-in-a-lab) |
 
 **Objective and command fields**
 
@@ -179,7 +180,42 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 
 A command needs `output` or `cwd`. In a language console (prompts `>>>`, `>` and `>>`), the "command" is the name a line starts with, so `print(x)` counts as `print`; use `match: "code"` or `regex` for code answers. Lines the lab does not know get the language's error for an unknown name (`NameError`, `CS0103`, `E0425`). Commands the lab does not know get the shell's real "not found" message, or "(no output in this simulation)" for well-known commands. `help`, `hint`, `tasks`, `history`, `clear` (`cls`, `Clear-Host`) and `exit` are built in. **Cisco IOS labs** (`"platform": "cisco", "shell": "ios"`) keep the IOS mode where other labs keep the folder: `>`, `#`, `(config)#`, `(config-if)#`, `(config-subif)#`, `(config-if-range)#`, `(config-router)#`, `(config-line)#`, `(config-vlan)#`, `(config-std-nacl)#`, `(config-ext-nacl)#`, `(dhcp-config)#` and `(config-route-map)#`. The prompt is `host` (default `Router`) plus the mode. Every IOS lab understands `enable`, `disable`, `configure terminal` (`conf t`), `end`, `exit` and the commands that enter a sub-mode (`interface g0/1`, `interface range f0/1 - 12`, `router ospf 1`, `line vty 0 4`, `vlan 10`, `ip access-list extended NAME`, `ip dhcp pool NAME`, `route-map NAME permit 10`) without listing them. As on a real router, a global command typed in a sub-mode runs in `(config)#` and moves there, `do CMD` runs an EXEC (`#`) command without leaving configuration mode, and `hostname NAME` renames the prompt. Unknown lines get `% Unknown command…` in EXEC modes and `% Invalid input detected at '^' marker.` in configuration modes, and `show` in configuration mode gets a tip about `do`. Use `"match": "abbrev"` so `sh ip int br` counts; list `conf t` and interface spellings (`g0/1`, `gi0/1`, `GigabitEthernet0/1`) yourself, because words with digits must match in full. Give configuration objectives an `explanation`, since IOS prints nothing when a command works.
 
-The simulator lives in `src/sparkquill/labs.py` and `web/assets/js/core/lab.js`; `tests/fixtures/labs/` keeps them in step.
+### Files in a lab
+
+With `files`, commands such as `ls`, `cd`, `cat` and `grep` answer by themselves and always agree with each other, so you write a file once and not its every listing:
+
+```json
+"files": [
+  { "path": "/home/analyst/notes.txt", "content": "TODO\n- read auth.log", "modified": "2026-12-20 12:01" },
+  { "path": "/var/log/auth.log", "content": "Dec 20 11:40:17 sparkbox sshd[2391]: Failed password for root", "owner": "root:adm" },
+  { "path": "/opt/tool", "size": 2457600, "mode": "755" },
+  { "path": "/root", "dir": true, "mode": "700" }
+]
+```
+
+| Field | Required | Rules |
+|---|---|---|
+| `path` | yes | The full path: `/var/log/auth.log`, or `C:\\Logs\\app.log` on Windows. Folders on the way are made for you |
+| `dir` | no | `true` for a folder (needed only for an empty one, or to give it a mode or a date) |
+| `content` | no | The text, up to 20,000 characters. A last line break is added |
+| `size` | no | Bytes of a binary file, instead of `content`. It's listed, but it can't be read |
+| `modified` | no | `YYYY-MM-DD HH:MM`. Without it: 2026-12-01 09:00, and a folder takes the newest time inside it |
+| `owner`, `mode` | no | bash and zsh: `root` or `root:adm`, and `640` or `4755`. Someone who may not read a file gets "Permission denied", and `sudo` gets past it |
+| `hidden` | no | `true` for the Hidden attribute on Windows. On Linux and macOS a name that starts with a dot is hidden |
+
+What answers from the files:
+
+- **bash and zsh:** `ls`, `cat`, `less`, `more`, `head`, `tail`, `wc`, `grep`, `egrep`, `sort`, `uniq`, `cut`, `awk` (printing columns), `find`, `file`, `echo`, `pwd`, `cd`, `whoami` and `hostname`, with pipes, wildcards, `sudo`, `$HOME`, `~` and `2>/dev/null`
+- **CMD:** `dir`, `type`, `more`, `findstr`, `find`, `echo` and `cd`, with pipes and wildcards
+- **PowerShell:** `Get-ChildItem`, `Get-Content`, `Select-String`, `Measure-Object`, `Select-Object`, `Sort-Object`, `Test-Path`, `Get-Location`, `Set-Location`, `Write-Output` and their aliases
+
+An option that isn't simulated says "no output in this simulation" rather than something wrong. Nothing changes the disk: there is no `rm`, `mv` or `>`.
+
+An objective on files needs no `output`. It counts when the command is accepted **and** finds something, so `cat notes.txt` in the wrong folder, or a search with no result, doesn't count. The same command with the path written another way (`cat ./notes.txt`, `cat ~/notes.txt`) counts too.
+
+A typed line is tried in this order: objectives, `commands`, manual pages, files, built-ins. A canned `output` therefore always wins over the files. `man ls`, `ls --help`, `dir /?` and `Get-Help Get-ChildItem` print a short manual page in every system lab, and Tab completes commands and paths. Tab never uses the objectives, so it gives no answers away.
+
+The simulator lives in `src/sparkquill/labs.py` (with `labfs.py` for files and `labman.py` for manual pages) and `web/assets/js/core/lab.js` (with `labfs.js` and `labman.js`); `tests/fixtures/labs/` keeps them in step.
 
 ## Catalog (`decks/index.json` in the built site)
 

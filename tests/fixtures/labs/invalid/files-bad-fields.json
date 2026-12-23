@@ -1,0 +1,75 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-lab",
+  "title": "Fixture lab",
+  "platform": "linux",
+  "shell": "bash",
+  "briefing": "Find the process.",
+  "objectives": [
+    {
+      "id": "ps",
+      "task": "List processes.",
+      "accept": [
+        "ps aux",
+        "ps -ef"
+      ],
+      "output": "PID CMD\n1 init"
+    }
+  ],
+  "files": [
+    "x",
+    {
+      "path": "relative.txt"
+    },
+    {
+      "path": "/a/../b"
+    },
+    {
+      "path": "/a/"
+    },
+    {
+      "path": "/café"
+    },
+    {
+      "content": "x"
+    },
+    {
+      "path": "/d",
+      "dir": false
+    },
+    {
+      "path": "/e",
+      "dir": true,
+      "content": "x",
+      "size": 3
+    },
+    {
+      "path": "/f",
+      "content": "x",
+      "size": 3
+    },
+    {
+      "path": "/g",
+      "size": -1
+    },
+    {
+      "path": "/h",
+      "size": "3"
+    },
+    {
+      "path": "/i",
+      "modified": "2026-13-01 09:00"
+    },
+    {
+      "path": "/j",
+      "owner": "Root",
+      "mode": "rwx",
+      "hidden": true
+    },
+    {
+      "path": "/k",
+      "content": 5,
+      "colour": "red"
+    }
+  ]
+}

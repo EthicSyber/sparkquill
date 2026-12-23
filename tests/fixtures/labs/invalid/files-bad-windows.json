@@ -1,0 +1,45 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-lab",
+  "title": "Fixture lab",
+  "platform": "windows",
+  "shell": "cmd",
+  "briefing": "Find the process.",
+  "objectives": [
+    {
+      "id": "ps",
+      "task": "List processes.",
+      "accept": [
+        "ps aux",
+        "ps -ef"
+      ],
+      "output": "PID CMD\n1 init"
+    }
+  ],
+  "files": [
+    {
+      "path": "/etc/passwd"
+    },
+    {
+      "path": "C:\\a?b"
+    },
+    {
+      "path": "c:\\x"
+    },
+    {
+      "path": "C:\\dot."
+    },
+    {
+      "path": "C:\\Logs\\a",
+      "owner": "root",
+      "mode": "644"
+    },
+    {
+      "path": "C:\\logs\\A"
+    },
+    {
+      "path": "C:\\h",
+      "hidden": "yes"
+    }
+  ]
+}

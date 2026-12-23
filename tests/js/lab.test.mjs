@@ -10,6 +10,7 @@ import {
   validateLab, checkLab, LabSession, COMMON_COMMANDS, LAB_KEYS, OBJECTIVE_KEYS, COMMAND_KEYS, PLATFORMS, SHELLS, LAB_LIMITS,
   validateLabCatalog, prompt, notFound, IOS_SUBMODES,
 } from '../../web/assets/js/core/lab.js';
+import { FILE_KEYS, FS_LIMITS } from '../../web/assets/js/core/labfs.js';
 import { LabValidationError, LabStateError, ErrorCode } from '../../web/assets/js/core/errors.js';
 
 const FIX = new URL('../fixtures/labs/', import.meta.url);
@@ -58,11 +59,24 @@ test('the simulated shell answers every line exactly like Python', async () => {
   }
 });
 
+test('Tab completes exactly like Python', () => {
+  assert.ok(sim.tabs.length > 40);
+  for (const tab of sim.tabs) {
+    const session = LabSession.create(expected[tab.lab]);
+    for (const line of tab.before) session.run(line);
+    assert.deepEqual(session.complete(tab.line), { line: tab.result, choices: tab.choices }, `${tab.lab}: ${tab.line}`);
+  }
+});
+
 test('lab keys and enums match schema/lab.schema.json', async () => {
   const schema = await read(new URL('../../schema/lab.schema.json', import.meta.url));
   assert.deepEqual(Object.keys(schema.properties), [...LAB_KEYS]);
   assert.deepEqual(Object.keys(schema.$defs.objective.properties), [...OBJECTIVE_KEYS]);
   assert.deepEqual(Object.keys(schema.$defs.command.properties), [...COMMAND_KEYS]);
+  assert.deepEqual(Object.keys(schema.$defs.file.properties), [...FILE_KEYS]);
+  assert.equal(schema.properties.files.maxItems, FS_LIMITS.maxFiles);
+  assert.equal(schema.$defs.file.properties.content.maxLength, FS_LIMITS.maxContent);
+  assert.equal(schema.$defs.file.properties.size.maximum, FS_LIMITS.maxSize);
   assert.deepEqual(schema.properties.platform.enum, [...PLATFORMS]);
   assert.deepEqual(schema.properties.shell.enum, [...SHELLS]);
   assert.equal(schema.properties.timeLimit.minimum, LAB_LIMITS.minTimeLimit);
@@ -120,7 +134,7 @@ test('published labs are valid, named by id, listed by platform and finishable',
       assert.ok(reply.output || obj.cwd || obj.explanation, `${file}: objective ${obj.id} prints, moves or explains`);
     }
     for (const obj of lab.objectives.filter((o) => o.match === 'regex')) {
-      assert.ok(obj.hint && (obj.output || obj.explanation), `${file}: regex objective ${obj.id} needs a hint and an output or explanation`);
+      assert.ok(obj.hint && (obj.output || obj.explanation || lab.files), `${file}: regex objective ${obj.id} needs a hint, and an output, an explanation or files`);
     }
   }
   assert.deepEqual([...shells].sort(), [...SHELLS].sort());

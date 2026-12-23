@@ -48,6 +48,14 @@ def test_simulated_shell_matches_the_recorded_runs():
             assert session.state["hints"] == step["hints"] and session.state["misses"] == step["misses"]
 
 
+def test_tab_completion_matches_the_recorded_cases():
+    for tab in json.loads((FIX / "sim.json").read_text(encoding="utf-8"))["tabs"]:
+        session = LabSession.create(EXPECTED[tab["lab"]])
+        for line in tab["before"]:
+            session.run(line)
+        assert session.complete(tab["line"]) == (tab["result"], tab["choices"]), tab["line"]
+
+
 def test_schema_file_lists_every_field():
     schema = json.loads((ROOT / "schema" / "lab.schema.json").read_text(encoding="utf-8"))
     assert tuple(schema["properties"]) == LAB_KEYS
@@ -101,12 +109,16 @@ def test_published_labs_can_be_finished(path):
     for obj in lab["objectives"]:
         if lab["shell"] == "ios" and "in" in obj:
             walk_to(session, obj["in"])
-        assert obj.get("output") or obj.get("cwd") or obj.get("explanation"), obj["id"]
         if obj.get("match") == "regex":
-            assert obj.get("hint") and (obj.get("output") or obj.get("explanation")), \
-                f"{obj['id']}: regex objectives need a hint, and an output or an explanation"
+            assert obj.get("hint") and (obj.get("output") or obj.get("explanation") or lab.get("files")), \
+                f"{obj['id']}: regex objectives need a hint, and an output, an explanation or files"
             continue
-        assert session.run(obj["accept"][0]).completed == [obj["id"]], obj["accept"][0]
+        for accepted in obj["accept"][1:] if lab.get("files") else []:  # every other way works with the files too
+            other = LabSession.restore(lab, session.to_dict())
+            assert other.run(accepted).completed == [obj["id"]], accepted
+        reply = session.run(obj["accept"][0])
+        assert reply.completed == [obj["id"]], obj["accept"][0]
+        assert reply.output or obj.get("cwd") or obj.get("explanation"), f"{obj['id']}: prints, moves or explains"
 
 
 def test_published_labs_cover_every_shell():

@@ -117,6 +117,14 @@
         "$ref": "#/$defs/command"
       },
       "description": "Extra commands the shell knows, for exploring"
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "description": "Files and folders of a small read-only disk (bash, zsh, cmd and powershell). ls, cd, cat, grep and similar commands then answer from it. Folders on the way are made for you"
     }
   },
   "$defs": {
@@ -249,6 +257,55 @@
           "description": "Move the prompt to this folder (for cd), or for ios to this mode"
         }
       }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Full path: /var/log/auth.log, or C:\\Logs\\app.log in a Windows lab. Printable ASCII"
+        },
+        "dir": {
+          "const": true,
+          "description": "This is a folder"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Text of the file. A last line break is added"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000,
+          "description": "Size in bytes of a binary file, whose content can't be shown. Instead of content"
+        },
+        "modified": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01]) (?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "When it last changed (default 2026-12-01 09:00; a folder takes the newest time inside it)"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_-]{0,31}(?::[a-z_][a-z0-9_-]{0,31})?$",
+          "description": "user or user:group, for bash and zsh labs (default: the player in the home folder, root elsewhere)"
+        },
+        "mode": {
+          "type": "string",
+          "pattern": "^[0-7]{3,4}$",
+          "description": "Permissions for bash and zsh labs, such as 640 (default 644, folders 755)"
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Hidden attribute, for Windows labs"
+        }
+      }
     }
   },
   "x-sparkquill": {
@@ -257,9 +314,10 @@
       "Objective ids are unique within a lab.",
       "Accepted commands are unique within an objective or command; regex patterns follow the same rules as deck questions.",
       "The shell must suit the platform.",
-      "A typed line completes the first objective it matches; otherwise the first matching command answers; otherwise a built-in (help, hint, tasks, history, clear, exit); otherwise a known command says there is no output for it, and anything else gets the shell's own not-found error.",
+      "A typed line completes the first objective it matches; otherwise the first matching command answers; otherwise a request for help prints a short manual page; otherwise files answer; otherwise a built-in (help, hint, tasks, history, clear, exit); otherwise a known command says there is no output for it, and anything else gets the shell's own not-found error.",
       "The lab file is named <id>.json.",
-      "Strings are trimmed (outputs keep their leading spaces) and blank required strings are rejected."
+      "Strings are trimmed (outputs keep their leading spaces) and blank required strings are rejected.",
+      "files need a system shell. Paths are unique (ignoring case on Windows), nothing is inside a file, and a file has content or a size, not both."
     ]
   }
 }

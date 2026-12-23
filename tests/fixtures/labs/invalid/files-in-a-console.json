@@ -1,0 +1,24 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-lab",
+  "title": "Fixture lab",
+  "platform": "any",
+  "shell": "python",
+  "briefing": "Find the process.",
+  "objectives": [
+    {
+      "id": "ps",
+      "task": "List processes.",
+      "accept": [
+        "ps aux",
+        "ps -ef"
+      ],
+      "output": "PID CMD\n1 init"
+    }
+  ],
+  "files": [
+    {
+      "path": "/a"
+    }
+  ]
+}

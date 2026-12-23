@@ -177,8 +177,8 @@ After the outline lessons are written, every school grows: more projects to buil
 ## v1.21: Terminal Lab, level two ⬜
 
 - ⬜ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder)
-- ⬜ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand
-- ⬜ Tab completion and `man`/`Get-Help` pages for the commands a lab knows
+- ✅ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand (1.21.0)
+- ✅ Tab completion and `man`/`Get-Help` pages for the commands a lab knows (1.21.0)
 - ⬜ **Speed-run mode**: a ladder of timed command challenges with a combo multiplier and a local leaderboard
 - ⬜ More Cisco labs: EIGRP, NAT and PAT, IPv6 addressing and OSPFv3, port security and DHCP snooping, route redistribution, BGP path attributes beyond local preference
 - ⬜ IOS labs whose `show running-config` reflects what you typed

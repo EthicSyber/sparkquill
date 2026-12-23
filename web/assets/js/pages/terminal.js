@@ -8,7 +8,7 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $, param, richText, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
-import { LabSession, loadLab, loadLabCatalog } from '../core/lab.js';
+import { CODE_SHELLS, LabSession, loadLab, loadLabCatalog } from '../core/lab.js';
 import { labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
 import { awardPanel, profileCard } from '../ui/profile.js';
@@ -137,6 +137,7 @@ boot(async ({ store }) => {
       spellcheck: 'false',
       maxlength: String(MAX_INPUT),
       'aria-label': `Type a ${SHELL_LABEL[lab.shell]} command`,
+      'aria-describedby': 'term-keys',
     });
     const term = h(
       'div',
@@ -178,8 +179,20 @@ boot(async ({ store }) => {
     };
     const banner = (text, cls) => print(h('p', { class: ['term__banner', cls] }, text));
 
+    const completes = !CODE_SHELLS.includes(lab.shell);
     let history = [];
     let cursor = 0;
+    let leaving = false; // Escape was pressed: the next Tab moves the focus as usual
+
+    /** Tab: finish the word being typed, or list the ways to go on. */
+    function completeInput() {
+      const { line, choices } = session.complete(input.value);
+      input.value = line;
+      if (choices.length) {
+        print(h('p', { class: 'term__echo' }, h('span', { class: 'term__prompt' }, session.prompt), line));
+        out(choices.join('  '), 'is-note');
+      }
+    }
 
     function finish(reason) {
       stopTicker();
@@ -231,6 +244,14 @@ boot(async ({ store }) => {
       }
     });
     input.addEventListener('keydown', (event) => {
+      if (event.key === 'Tab') {
+        const plain = !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey;
+        if (plain && !leaving && completes && input.value) {
+          completeInput();
+          event.preventDefault();
+        }
+      }
+      leaving = event.key === 'Escape';
       if (event.key === 'ArrowUp' && history.length) {
         cursor = Math.max(0, cursor - 1);
         input.value = history[cursor];
@@ -284,7 +305,7 @@ boot(async ({ store }) => {
             h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => { stopTicker(); elapsedBefore = elapsed(); startedAt = 0; save(); renderBriefing(); } }, 'Pause'),
             h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => finish('exit') }, 'End lab'),
           ),
-          h('p', { class: 'kbd-hint' }, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' history · ', h('kbd', {}, 'Ctrl'), '+', h('kbd', {}, 'L'), ' clear · type ', h('code', {}, 'help')),
+          h('p', { class: 'kbd-hint', id: 'term-keys' }, completes ? [h('kbd', {}, 'Tab'), ' completes (', h('kbd', {}, 'Esc'), ' then ', h('kbd', {}, 'Tab'), ' leaves) · '] : null, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' history · ', h('kbd', {}, 'Ctrl'), '+', h('kbd', {}, 'L'), ' clear · type ', h('code', {}, 'help')),
         ),
       ),
     );

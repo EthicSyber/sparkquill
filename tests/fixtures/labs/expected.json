@@ -201,6 +201,142 @@
       "message": "must be a string"
     }
   ],
+  "invalid/files-not-array": [
+    {
+      "path": "files",
+      "message": "must be an array"
+    }
+  ],
+  "invalid/files-too-many": [
+    {
+      "path": "files",
+      "message": "at most 200 files"
+    }
+  ],
+  "invalid/files-in-a-console": [
+    {
+      "path": "files",
+      "message": "only work in a system shell (bash, zsh, cmd, powershell)"
+    }
+  ],
+  "invalid/files-bad-fields": [
+    {
+      "path": "files[0]",
+      "message": "must be an object"
+    },
+    {
+      "path": "files[1].path",
+      "message": "must be a full path such as \"/var/log/auth.log\""
+    },
+    {
+      "path": "files[2].path",
+      "message": "must be a full path such as \"/var/log/auth.log\""
+    },
+    {
+      "path": "files[3].path",
+      "message": "must be a full path such as \"/var/log/auth.log\""
+    },
+    {
+      "path": "files[4].path",
+      "message": "must be a full path such as \"/var/log/auth.log\""
+    },
+    {
+      "path": "files[5].path",
+      "message": "is required"
+    },
+    {
+      "path": "files[6].dir",
+      "message": "must be true, or left out for a file"
+    },
+    {
+      "path": "files[7].content",
+      "message": "is for files, not folders"
+    },
+    {
+      "path": "files[7].size",
+      "message": "is for files, not folders"
+    },
+    {
+      "path": "files[8]",
+      "message": "give content or a size, not both"
+    },
+    {
+      "path": "files[9].size",
+      "message": "must be a whole number of bytes from 0 to 1000000000000"
+    },
+    {
+      "path": "files[10].size",
+      "message": "must be a whole number of bytes from 0 to 1000000000000"
+    },
+    {
+      "path": "files[11].modified",
+      "message": "must be a date and time such as \"2026-12-20 09:14\""
+    },
+    {
+      "path": "files[12].owner",
+      "message": "must look like \"root\" or \"root:adm\""
+    },
+    {
+      "path": "files[12].mode",
+      "message": "must look like \"640\" or \"4755\""
+    },
+    {
+      "path": "files[12].hidden",
+      "message": "is only for Windows labs; start the name with a dot instead"
+    },
+    {
+      "path": "files[13].colour",
+      "message": "is not a SparkQuill field"
+    },
+    {
+      "path": "files[13].content",
+      "message": "must be a string"
+    }
+  ],
+  "invalid/files-clash": [
+    {
+      "path": "files[1].path",
+      "message": "duplicate path \"/a\""
+    },
+    {
+      "path": "files[2].path",
+      "message": "\"/a\" is a file, so nothing can be inside it"
+    }
+  ],
+  "invalid/files-bad-windows": [
+    {
+      "path": "files[0].path",
+      "message": "must be a full Windows path such as \"C:\\Logs\\app.log\""
+    },
+    {
+      "path": "files[1].path",
+      "message": "must be a full Windows path such as \"C:\\Logs\\app.log\""
+    },
+    {
+      "path": "files[2].path",
+      "message": "must be a full Windows path such as \"C:\\Logs\\app.log\""
+    },
+    {
+      "path": "files[3].path",
+      "message": "must be a full Windows path such as \"C:\\Logs\\app.log\""
+    },
+    {
+      "path": "files[4].owner",
+      "message": "is only for bash and zsh labs"
+    },
+    {
+      "path": "files[4].mode",
+      "message": "is only for bash and zsh labs"
+    },
+    {
+      "path": "files[5].path",
+      "message": "duplicate path \"C:\\logs\\A\""
+    },
+    {
+      "path": "files[6].hidden",
+      "message": "must be true or false"
+    }
+  ],
   "invalid/briefing-blank": [
     {
       "path": "briefing",
@@ -557,6 +693,431 @@
         "match": "abbrev",
         "in": "(config-if)#",
         "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up"
+      }
+    ]
+  },
+  "valid/files": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-files",
+    "title": "Files fixture",
+    "platform": "linux",
+    "shell": "bash",
+    "host": "web01",
+    "user": "ada",
+    "briefing": "Look around.",
+    "objectives": [
+      {
+        "id": "log",
+        "task": "Read the log.",
+        "accept": [
+          "cat /var/log/auth.log"
+        ]
+      },
+      {
+        "id": "go",
+        "task": "Go to the log folder.",
+        "accept": [
+          "cd /var/log"
+        ]
+      },
+      {
+        "id": "count",
+        "task": "Count the failures.",
+        "accept": [
+          "grep -c Failed auth.log"
+        ],
+        "in": "/var/log",
+        "explanation": "Six."
+      },
+      {
+        "id": "note",
+        "task": "Read your notes.",
+        "accept": [
+          "cat notes.txt"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "uptime"
+        ],
+        "output": "up 3 days"
+      },
+      {
+        "accept": [
+          "cd /srv/www"
+        ],
+        "cwd": "/srv/www"
+      }
+    ],
+    "files": [
+      {
+        "path": "/home/ada/notes.txt",
+        "content": "TODO\n- read auth.log\n- call Bob",
+        "modified": "2026-12-20 12:01"
+      },
+      {
+        "path": "/home/ada/.bashrc",
+        "content": "alias ll='ls -alF'"
+      },
+      {
+        "path": "/home/ada/README",
+        "content": "read me"
+      },
+      {
+        "path": "/home/ada/data/users.csv",
+        "content": "id,name,city\n1,Ada,Leeds\n2,Bob,York\n10,cy,Leeds\n2,Bob,York"
+      },
+      {
+        "path": "/home/ada/data/nums",
+        "content": "10\n9\n-3\n9\n2.5\nabc\n100"
+      },
+      {
+        "path": "/home/ada/data/empty",
+        "content": ""
+      },
+      {
+        "path": "/home/ada/my file.txt",
+        "content": "spaced"
+      },
+      {
+        "path": "/home/ada/run.sh",
+        "content": "#!/bin/bash\necho hi",
+        "mode": "755"
+      },
+      {
+        "path": "/home/ada/photo.jpg",
+        "size": 2457600,
+        "modified": "2026-11-02 07:05"
+      },
+      {
+        "path": "/home/ada/Zoo",
+        "content": "é ü 🔥"
+      },
+      {
+        "path": "/home/ada/zoo",
+        "content": "1"
+      },
+      {
+        "path": "/var/log/auth.log",
+        "content": "Dec 20 03:10:00 web01 sshd[300]: Accepted publickey for ada from 10.0.0.0 port 50000 ssh2\nDec 20 03:11:01 web01 sshd[301]: Failed password for root from 198.51.100.7 port 40001 ssh2\nDec 20 03:12:02 web01 sshd[302]: Failed password for root from 198.51.100.7 port 40002 ssh2\nDec 20 03:13:03 web01 sshd[303]: Accepted publickey for ada from 10.0.0.3 port 50003 ssh2\nDec 20 03:14:04 web01 sshd[304]: Failed password for root from 198.51.100.7 port 40004 ssh2\nDec 20 03:15:05 web01 sshd[305]: Failed password for root from 198.51.100.7 port 40005 ssh2\nDec 20 03:16:06 web01 sshd[306]: Accepted publickey for ada from 10.0.0.6 port 50006 ssh2\nDec 20 03:17:07 web01 sshd[307]: Failed password for root from 198.51.100.7 port 40007 ssh2\nDec 20 03:18:08 web01 sshd[308]: Failed password for root from 198.51.100.7 port 40008 ssh2",
+        "modified": "2026-12-20 03:18",
+        "owner": "root:adm"
+      },
+      {
+        "path": "/var/log/old/auth.log.1",
+        "content": "Dec 13 01:00:00 web01 sshd[9]: Failed password for bob"
+      },
+      {
+        "path": "/etc/shadow",
+        "content": "root:*:19000:0:99999:7:::",
+        "owner": "root:shadow",
+        "mode": "640"
+      },
+      {
+        "path": "/root",
+        "dir": true,
+        "mode": "700"
+      },
+      {
+        "path": "/root/key",
+        "content": "secret",
+        "mode": "600"
+      },
+      {
+        "path": "/usr/bin/passwd",
+        "size": 64152,
+        "mode": "4755"
+      },
+      {
+        "path": "/tmp",
+        "dir": true,
+        "mode": "1777"
+      }
+    ]
+  },
+  "valid/files-mac": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-files-mac",
+    "title": "Files fixture",
+    "platform": "macos",
+    "shell": "zsh",
+    "host": "web01",
+    "user": "ada",
+    "briefing": "Look around.",
+    "objectives": [
+      {
+        "id": "log",
+        "task": "Read the log.",
+        "accept": [
+          "cat /var/log/auth.log"
+        ]
+      },
+      {
+        "id": "go",
+        "task": "Go to the log folder.",
+        "accept": [
+          "cd /var/log"
+        ]
+      },
+      {
+        "id": "count",
+        "task": "Count the failures.",
+        "accept": [
+          "grep -c Failed auth.log"
+        ],
+        "in": "/var/log",
+        "explanation": "Six."
+      },
+      {
+        "id": "note",
+        "task": "Read your notes.",
+        "accept": [
+          "cat notes.txt"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "uptime"
+        ],
+        "output": "up 3 days"
+      },
+      {
+        "accept": [
+          "cd /srv/www"
+        ],
+        "cwd": "/srv/www"
+      }
+    ],
+    "files": [
+      {
+        "path": "/Users/ada/notes.txt",
+        "content": "TODO\n- read auth.log\n- call Bob",
+        "modified": "2026-12-20 12:01"
+      },
+      {
+        "path": "/Users/ada/.bashrc",
+        "content": "alias ll='ls -alF'"
+      },
+      {
+        "path": "/Users/ada/README",
+        "content": "read me"
+      },
+      {
+        "path": "/Users/ada/data/users.csv",
+        "content": "id,name,city\n1,Ada,Leeds\n2,Bob,York\n10,cy,Leeds\n2,Bob,York"
+      },
+      {
+        "path": "/Users/ada/data/nums",
+        "content": "10\n9\n-3\n9\n2.5\nabc\n100"
+      },
+      {
+        "path": "/Users/ada/data/empty",
+        "content": ""
+      },
+      {
+        "path": "/Users/ada/my file.txt",
+        "content": "spaced"
+      },
+      {
+        "path": "/Users/ada/run.sh",
+        "content": "#!/bin/bash\necho hi",
+        "mode": "755"
+      },
+      {
+        "path": "/Users/ada/photo.jpg",
+        "size": 2457600,
+        "modified": "2026-11-02 07:05"
+      },
+      {
+        "path": "/Users/ada/Zoo",
+        "content": "é ü 🔥"
+      },
+      {
+        "path": "/Users/ada/zoo",
+        "content": "1"
+      },
+      {
+        "path": "/var/log/auth.log",
+        "content": "Dec 20 03:10:00 web01 sshd[300]: Accepted publickey for ada from 10.0.0.0 port 50000 ssh2\nDec 20 03:11:01 web01 sshd[301]: Failed password for root from 198.51.100.7 port 40001 ssh2\nDec 20 03:12:02 web01 sshd[302]: Failed password for root from 198.51.100.7 port 40002 ssh2\nDec 20 03:13:03 web01 sshd[303]: Accepted publickey for ada from 10.0.0.3 port 50003 ssh2\nDec 20 03:14:04 web01 sshd[304]: Failed password for root from 198.51.100.7 port 40004 ssh2\nDec 20 03:15:05 web01 sshd[305]: Failed password for root from 198.51.100.7 port 40005 ssh2\nDec 20 03:16:06 web01 sshd[306]: Accepted publickey for ada from 10.0.0.6 port 50006 ssh2\nDec 20 03:17:07 web01 sshd[307]: Failed password for root from 198.51.100.7 port 40007 ssh2\nDec 20 03:18:08 web01 sshd[308]: Failed password for root from 198.51.100.7 port 40008 ssh2",
+        "modified": "2026-12-20 03:18",
+        "owner": "root"
+      },
+      {
+        "path": "/var/log/old/auth.log.1",
+        "content": "Dec 13 01:00:00 web01 sshd[9]: Failed password for bob"
+      },
+      {
+        "path": "/etc/shadow",
+        "content": "root:*:19000:0:99999:7:::",
+        "owner": "root",
+        "mode": "640"
+      },
+      {
+        "path": "/root",
+        "dir": true,
+        "mode": "700"
+      },
+      {
+        "path": "/root/key",
+        "content": "secret",
+        "mode": "600"
+      },
+      {
+        "path": "/usr/bin/passwd",
+        "size": 64152,
+        "mode": "4755"
+      },
+      {
+        "path": "/tmp",
+        "dir": true,
+        "mode": "1777"
+      }
+    ]
+  },
+  "valid/files-cmd": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-files-cmd",
+    "title": "Files on Windows",
+    "platform": "windows",
+    "shell": "cmd",
+    "host": "WS-042",
+    "user": "jdoe",
+    "briefing": "Look around.",
+    "objectives": [
+      {
+        "id": "read",
+        "task": "Read the log.",
+        "accept": [
+          "type C:\\Logs\\app.log"
+        ]
+      },
+      {
+        "id": "go",
+        "task": "Go to the logs.",
+        "accept": [
+          "cd C:\\Logs"
+        ]
+      },
+      {
+        "id": "note",
+        "task": "Read your notes.",
+        "accept": [
+          "type notes.txt"
+        ]
+      },
+      {
+        "id": "hits",
+        "task": "Find ERROR.",
+        "accept": [
+          "findstr ERROR app.log",
+          "dir /b *.zip"
+        ],
+        "in": "C:\\Logs"
+      }
+    ],
+    "files": [
+      {
+        "path": "C:\\Logs\\app.log",
+        "content": "08:40 INFO  started\n08:41 ERROR timeout\n08:45 INFO  ok\n08:52 error again",
+        "modified": "2026-12-20 08:59"
+      },
+      {
+        "path": "C:\\Logs\\app.log.1",
+        "content": "old ERROR",
+        "modified": "2026-12-19 23:12"
+      },
+      {
+        "path": "C:\\Logs\\Archive\\my notes.txt",
+        "content": "10.0.0.1 is db01\n10x0y0z1 is not"
+      },
+      {
+        "path": "C:\\Logs\\dump.bin",
+        "size": 412672
+      },
+      {
+        "path": "C:\\Logs\\secret.txt",
+        "content": "hidden",
+        "hidden": true
+      },
+      {
+        "path": "C:\\Users\\jdoe\\notes.txt",
+        "content": "- look in C:\\Logs"
+      },
+      {
+        "path": "C:\\Users\\jdoe\\Desktop",
+        "dir": true
+      }
+    ]
+  },
+  "valid/files-ps": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-files-ps",
+    "title": "Files on Windows",
+    "platform": "windows",
+    "shell": "powershell",
+    "host": "WS-042",
+    "user": "jdoe",
+    "briefing": "Look around.",
+    "objectives": [
+      {
+        "id": "read",
+        "task": "Read the log.",
+        "accept": [
+          "Get-Content C:\\Logs\\app.log",
+          "cat C:\\Logs\\app.log"
+        ]
+      },
+      {
+        "id": "go",
+        "task": "Go to the logs.",
+        "accept": [
+          "cd C:\\Logs"
+        ]
+      },
+      {
+        "id": "note",
+        "task": "Read your notes.",
+        "accept": [
+          "cat notes.txt",
+          "sls nothing notes.txt"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "C:\\Logs\\app.log",
+        "content": "08:40 INFO  started\n08:41 ERROR timeout\n08:45 INFO  ok\n08:52 error again",
+        "modified": "2026-12-20 08:59"
+      },
+      {
+        "path": "C:\\Logs\\app.log.1",
+        "content": "old ERROR",
+        "modified": "2026-12-19 23:12"
+      },
+      {
+        "path": "C:\\Logs\\Archive\\my notes.txt",
+        "content": "10.0.0.1 is db01\n10x0y0z1 is not"
+      },
+      {
+        "path": "C:\\Logs\\dump.bin",
+        "size": 412672
+      },
+      {
+        "path": "C:\\Logs\\secret.txt",
+        "content": "hidden",
+        "hidden": true
+      },
+      {
+        "path": "C:\\Users\\jdoe\\notes.txt",
+        "content": "- look in C:\\Logs"
+      },
+      {
+        "path": "C:\\Users\\jdoe\\Desktop",
+        "dir": true
       }
     ]
   }

@@ -7,11 +7,13 @@ Input and output are injectable so the quiz can be tested.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import sys
 import textwrap
 import time
-from typing import Any, Callable, TextIO
+from contextlib import contextmanager
+from typing import Any, Callable, Iterator, TextIO
 
 from .engine import QuizSession
 from .errors import ErrorCode, QuizStateError
@@ -20,6 +22,7 @@ from .models import Deck
 CODES = {"cyan": "38;5;51", "magenta": "38;5;199", "lime": "38;5;48", "amber": "38;5;214",
          "red": "38;5;203", "muted": "38;5;245", "bold": "1", "reset": "0"}
 KEYS = "12345678"
+_ANSI = re.compile("\x1b\\[[0-9;]*m")
 
 
 def colour_enabled(stream: TextIO) -> bool:
@@ -238,6 +241,47 @@ def _clock(seconds: float) -> str:
     return f"{seconds // 60:02d}:{seconds % 60:02d}"
 
 
+@contextmanager
+def _lab_input(session: Any) -> Iterator[Callable[[str], str]]:
+    """``input`` with Tab completion from the lab, where the terminal and Python's readline allow it."""
+    try:
+        import readline
+    except ImportError:  # Windows
+        yield input
+        return
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        yield input
+        return
+    shown = ""
+    editline = "libedit" in (readline.__doc__ or "")
+
+    def complete(_text: str, state: int) -> str | None:
+        if state:
+            return None
+        typed = readline.get_line_buffer()
+        line, choices = session.complete(typed)
+        if choices and line == typed:
+            sys.stdout.write("\n" + "  ".join(choices) + "\n" + shown.replace("\001", "").replace("\002", "") + typed)
+            sys.stdout.flush()
+        return line if line != typed else None
+
+    def read(prompt: str) -> str:
+        nonlocal shown
+        # readline must know which characters of the prompt take no room; editline can't be told
+        shown = _ANSI.sub("" if editline else "\001\\g<0>\002", prompt)
+        return input(shown)
+
+    before = readline.get_completer(), readline.get_completer_delims()
+    readline.set_completer(complete)
+    readline.set_completer_delims("")  # the lab looks at the whole line
+    readline.parse_and_bind("bind ^I rl_complete" if editline else "tab: complete")
+    try:
+        yield read
+    finally:
+        readline.set_completer(before[0])
+        readline.set_completer_delims(before[1])
+
+
 def run_lab(session: Any, *, console: Console | None = None, read: Callable[[str], str] | None = None,
             clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
     """Play a Terminal Lab in the real terminal. Returns ``session.results()`` plus ``seconds``.
@@ -246,8 +290,10 @@ def run_lab(session: Any, *, console: Console | None = None, read: Callable[[str
     clock starts after the briefing and the time left is shown before each prompt.
     """
     from .errors import LabStateError
+    if read is None:
+        with _lab_input(session) as typed:
+            return run_lab(session, console=console, read=typed, clock=clock)
     c = console or Console()
-    read = read or input
     lab = session.lab
     c.line()
     c.line("⚡ SPARKQUILL TERMINAL LAB", "bold", "cyan")
@@ -261,7 +307,7 @@ def run_lab(session: Any, *, console: Console | None = None, read: Callable[[str
     c.line("OBJECTIVES", "bold", "cyan")
     for i, (obj, done) in enumerate(session.objectives()):
         c.wrap(obj["task"], f"  [{'x' if done else ' '}] {i + 1}. ")
-    c.line("Every output is simulated. help lists the lab commands; exit leaves.", "muted")
+    c.line("Every output is simulated. help lists the lab commands, Tab completes, exit leaves.", "muted")
     c.line()
     started = clock()
     left = (lambda: session.time_limit - (clock() - started)) if session.time_limit else None

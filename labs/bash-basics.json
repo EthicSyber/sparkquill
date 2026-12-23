@@ -22,8 +22,7 @@
       "hint": "pwd (print working directory)",
       "accept": [
         "pwd"
-      ],
-      "output": "/home/analyst"
+      ]
     },
     {
       "id": "ls",
@@ -40,7 +39,6 @@
         "ls -al ~"
       ],
       "in": "/home/analyst",
-      "output": "total 32\ndrwxr-x--- 4 analyst analyst 4096 Dec 20 12:01 .\ndrwxr-xr-x 3 root    root    4096 Nov  9 10:49 ..\n-rw------- 1 analyst analyst  812 Dec 20 12:05 .bash_history\n-rw-r--r-- 1 analyst analyst 3771 Nov  9 10:49 .bashrc\ndrwx------ 2 analyst analyst 4096 Nov  9 10:52 .ssh\n-rw-r--r-- 1 analyst analyst  118 Dec 20 12:01 notes.txt",
       "explanation": "Files that start with a dot are hidden from plain ls. -l shows permissions, owner, size and date."
     },
     {
@@ -53,8 +51,7 @@
         "cat /home/analyst/notes.txt",
         "less notes.txt",
         "more notes.txt"
-      ],
-      "output": "TODO\n- check who is failing to log in (auth.log in /var/log)\n- count the failures"
+      ]
     },
     {
       "id": "cd",
@@ -78,8 +75,7 @@
         "ls -al",
         "ls -lh"
       ],
-      "in": "/var/log",
-      "output": "apt  auth.log  dpkg.log  journal  kern.log  syslog"
+      "in": "/var/log"
     },
     {
       "id": "tail",
@@ -94,7 +90,6 @@
         "sudo tail -n 5 auth.log",
         "sudo tail -n 5 /var/log/auth.log"
       ],
-      "output": "Dec 20 09:14:02 sparkbox sshd[2210]: Accepted publickey for analyst from 10.0.8.15 port 50122 ssh2\nDec 20 11:40:17 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:19 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:22 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 12:05:51 sparkbox sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/apt update",
       "explanation": "tail shows the end of a file, where the newest log lines are. tail -f follows a log live."
     },
     {
@@ -110,116 +105,10 @@
         "grep -c 'Failed password' /var/log/auth.log"
       ],
       "match": "code",
-      "output": "3",
       "explanation": "grep searches text; -c counts matching lines. Piping to wc -l (count lines) gives the same answer."
     }
   ],
   "commands": [
-    {
-      "accept": [
-        "ls"
-      ],
-      "in": "/home/analyst",
-      "output": "notes.txt"
-    },
-    {
-      "accept": [
-        "ls"
-      ],
-      "in": "/",
-      "output": "bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var"
-    },
-    {
-      "accept": [
-        "ls /",
-        "ls -l /"
-      ],
-      "output": "bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var"
-    },
-    {
-      "accept": [
-        "ls /var/log"
-      ],
-      "output": "apt  auth.log  dpkg.log  journal  kern.log  syslog"
-    },
-    {
-      "accept": [
-        "cd",
-        "cd ~",
-        "cd /home/analyst",
-        "cd $HOME"
-      ],
-      "cwd": "/home/analyst"
-    },
-    {
-      "accept": [
-        "cd /"
-      ],
-      "cwd": "/"
-    },
-    {
-      "accept": [
-        "cd .."
-      ],
-      "in": "/var/log",
-      "cwd": "/var"
-    },
-    {
-      "accept": [
-        "cd .."
-      ],
-      "in": "/home/analyst",
-      "cwd": "/home"
-    },
-    {
-      "accept": [
-        "cd /var",
-        "cd .."
-      ],
-      "in": "/var/log",
-      "cwd": "/var"
-    },
-    {
-      "accept": [
-        "ls"
-      ],
-      "in": "/var",
-      "output": "backups  cache  lib  local  lock  log  mail  opt  run  spool  tmp"
-    },
-    {
-      "accept": [
-        "ls"
-      ],
-      "in": "/home",
-      "output": "analyst"
-    },
-    {
-      "accept": [
-        "cat auth.log"
-      ],
-      "in": "/var/log",
-      "output": "Dec 20 09:14:02 sparkbox sshd[2210]: Accepted publickey for analyst from 10.0.8.15 port 50122 ssh2\nDec 20 11:40:17 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:19 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:22 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 12:05:51 sparkbox sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/apt update"
-    },
-    {
-      "accept": [
-        "cat /var/log/auth.log"
-      ],
-      "output": "Dec 20 09:14:02 sparkbox sshd[2210]: Accepted publickey for analyst from 10.0.8.15 port 50122 ssh2\nDec 20 11:40:17 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:19 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:22 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 12:05:51 sparkbox sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/apt update"
-    },
-    {
-      "accept": [
-        "head -n 2 auth.log",
-        "head -2 auth.log"
-      ],
-      "in": "/var/log",
-      "output": "Dec 20 09:14:02 sparkbox sshd[2210]: Accepted publickey for analyst from 10.0.8.15 port 50122 ssh2\nDec 20 11:40:17 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2"
-    },
-    {
-      "accept": [
-        "whoami"
-      ],
-      "output": "analyst"
-    },
     {
       "accept": [
         "echo $shell"
@@ -242,27 +131,216 @@
       "accept": [
         "date"
       ],
-      "output": "Sat Dec 20 14:10:03 UTC 2026"
-    },
-    {
-      "accept": [
-        "man ls",
-        "ls --help"
-      ],
-      "output": "LS(1)                     User Commands                    LS(1)\n\nNAME\n       ls - list directory contents\n\n       -a, --all     do not ignore entries starting with .\n       -l            use a long listing format\n       -h, --human-readable  with -l, print sizes like 1K 234M 2G"
-    },
-    {
-      "accept": [
-        "cat .bashrc",
-        "cat ~/.bashrc"
-      ],
-      "output": "# ~/.bashrc: executed by bash(1) for non-login shells.\nalias ll='ls -alF'\nalias la='ls -A'\nexport EDITOR=nano"
+      "output": "Sun Dec 20 14:10:03 UTC 2026"
     },
     {
       "accept": [
         "ll"
       ],
       "output": "bash: ll: command not found\n[sim] ll is an alias from .bashrc on many systems. Here, use ls -alF."
+    }
+  ],
+  "files": [
+    {
+      "path": "/home/analyst",
+      "dir": true,
+      "modified": "2026-12-20 12:01",
+      "mode": "750"
+    },
+    {
+      "path": "/home/analyst/notes.txt",
+      "content": "TODO\n- check who is failing to log in (auth.log in /var/log)\n- count the failures",
+      "modified": "2026-12-20 12:01"
+    },
+    {
+      "path": "/home/analyst/.bash_history",
+      "content": "sudo apt update\nls\nexit",
+      "modified": "2026-12-20 12:05",
+      "mode": "600"
+    },
+    {
+      "path": "/home/analyst/.bashrc",
+      "content": "# ~/.bashrc: executed by bash(1) for non-login shells.\nalias ll='ls -alF'\nalias la='ls -A'\nexport EDITOR=nano",
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/home/analyst/.ssh",
+      "dir": true,
+      "modified": "2026-11-09 10:52",
+      "mode": "700"
+    },
+    {
+      "path": "/var/log/auth.log",
+      "content": "Dec 20 09:14:02 sparkbox sshd[2210]: Accepted publickey for analyst from 10.0.8.15 port 50122 ssh2\nDec 20 11:40:17 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:19 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 11:40:22 sparkbox sshd[2391]: Failed password for root from 198.51.100.7 port 40022 ssh2\nDec 20 12:05:51 sparkbox sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/apt update",
+      "modified": "2026-12-20 12:05",
+      "owner": "root:adm"
+    },
+    {
+      "path": "/var/log/apt",
+      "dir": true,
+      "modified": "2026-12-20 12:06"
+    },
+    {
+      "path": "/var/log/journal",
+      "dir": true,
+      "modified": "2026-11-09 10:50",
+      "owner": "root:systemd-journal"
+    },
+    {
+      "path": "/var/log/dpkg.log",
+      "content": "2026-12-19 06:12:44 upgrade tzdata:all 2026a-1 2026b-1\n2026-12-19 06:12:45 status installed tzdata:all 2026b-1",
+      "modified": "2026-12-19 06:12"
+    },
+    {
+      "path": "/var/log/kern.log",
+      "content": "Dec 20 08:58:01 sparkbox kernel: Linux version 6.8.0-49-generic\nDec 20 08:58:02 sparkbox kernel: EXT4-fs (sda1): mounted filesystem with ordered data mode",
+      "modified": "2026-12-20 08:58",
+      "owner": "root:adm"
+    },
+    {
+      "path": "/var/log/syslog",
+      "content": "Dec 20 08:58:03 sparkbox systemd[1]: Started ssh.service - OpenBSD Secure Shell server.\nDec 20 09:00:01 sparkbox CRON[2188]: (root) CMD (command -v debian-sa1 > /dev/null)\nDec 20 12:06:10 sparkbox systemd[1]: Finished apt-daily.service - Daily apt download activities.",
+      "modified": "2026-12-20 12:06",
+      "owner": "root:adm"
+    },
+    {
+      "path": "/etc/hostname",
+      "content": "sparkbox",
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/etc/os-release",
+      "content": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu",
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/etc/shadow",
+      "content": "root:*:20401:0:99999:7:::\nanalyst:!:20401:0:99999:7:::",
+      "modified": "2026-11-09 10:49",
+      "owner": "root:shadow",
+      "mode": "640"
+    },
+    {
+      "path": "/tmp",
+      "dir": true,
+      "modified": "2026-12-20 12:06",
+      "mode": "1777"
+    },
+    {
+      "path": "/root",
+      "dir": true,
+      "modified": "2026-11-09 10:49",
+      "mode": "700"
+    },
+    {
+      "path": "/bin",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/boot",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/dev",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/lib",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/media",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/mnt",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/opt",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/proc",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/run",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/sbin",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/srv",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/sys",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/usr",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/backups",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/cache",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/lib",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/local",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/lock",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/mail",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/opt",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/run",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
+    },
+    {
+      "path": "/var/spool",
+      "dir": true,
+      "modified": "2026-11-09 10:49"
     }
   ]
 }

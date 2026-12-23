@@ -5,13 +5,15 @@
  * test suites, so a lab validates and answers the same way in the browser and
  * in the terminal. See that module for how a typed line is answered.
  *
- * Nothing is executed: every output is text from the lab file, shown with
- * textContent. This module has no DOM dependencies.
+ * Nothing is executed: every output is text from the lab file, or worked out
+ * from its files (labfs.js), and shown with textContent. This module has no DOM dependencies.
  */
 import { InvalidArgumentError, LabStateError, LabValidationError, DeckLoadError, ErrorCode } from './errors.js';
 import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, isMatch, regexProblem, trim } from './matching.js';
 import { DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, isPlainObject, text, unknownKeys } from './schema.js';
 import { fetchJson } from './decks.js';
+import { LabFS, POSIX_COMMANDS, checkFiles } from './labfs.js';
+import { CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, askedManual, manual, noManual } from './labman.js';
 
 export const LAB_SCHEMA = 'sparkquill.lab/1';
 export const LAB_CATALOG_SCHEMA = 'sparkquill.labs/1';
@@ -44,7 +46,7 @@ export const LAB_LIMITS = Object.freeze({
   maxHistory: 200,
 });
 
-export const LAB_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'platform', 'shell', 'difficulty', 'host', 'user', 'cwd', 'timeLimit', 'briefing', 'objectives', 'commands']);
+export const LAB_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'platform', 'shell', 'difficulty', 'host', 'user', 'cwd', 'timeLimit', 'briefing', 'objectives', 'commands', 'files']);
 export const OBJECTIVE_KEYS = Object.freeze(['id', 'task', 'hint', 'accept', 'match', 'caseSensitive', 'in', 'output', 'cwd', 'explanation']);
 export const COMMAND_KEYS = Object.freeze(['accept', 'match', 'caseSensitive', 'in', 'output', 'cwd']);
 
@@ -228,6 +230,8 @@ export function checkLab(raw) {
     }
   }
 
+  const files = raw.files !== undefined ? checkFiles(raw.files, shell, add) : [];
+
   if (issues.length) return { lab: null, issues };
   // Key order matches the Python writer.
   const lab = { schema: LAB_SCHEMA, id, title };
@@ -243,6 +247,7 @@ export function checkLab(raw) {
   lab.briefing = briefing;
   lab.objectives = objectives;
   if (commands.length) lab.commands = commands;
+  if (files.length) lab.files = files;
   return { lab, issues };
 }
 
@@ -368,6 +373,9 @@ export function notFound(shell, word, { mode = '', pad = 0 } = {}) {
   return `bash: ${word}: command not found`;
 }
 
+const IOS_DO = /^[ \t]*do[ \t]+/i;
+const LETTERS = /^[A-Za-z-]+$/;
+const NAME = /^[A-Za-z][A-Za-z0-9_-]*$/;
 export const NO_OUTPUT = '[sim] This lab has no output for that exact command. Type hint if you are stuck.';
 const FIRST_WORD = /^[^ \t|;&<>]+/;
 /** In a language console the "command" is the name a line starts with: print in print(x). */
@@ -400,6 +408,8 @@ export class LabSession {
   constructor(lab, state) {
     this.lab = lab;
     this.state = state;
+    /** The lab's files, or null when it has none. */
+    this.fs = lab.files && lab.files.length ? new LabFS(lab, { home: homeDir(lab), start: startDir(lab), user: lab.user || DEFAULT_USER, host: lab.host || DEFAULT_HOST }) : null;
   }
 
   /** @param {object} lab From validateLab. @param {{timed?: boolean}} [options] */
@@ -493,12 +503,18 @@ export class LabSession {
     const renamed = this.iosHostname(typed);
     for (const obj of this.lab.objectives) {
       const hit = this.hit(obj, attempts);
-      if (hit !== null) {
+      if (hit !== null && !this.cameUpEmpty(obj, typed, attempts)) {
         const fresh = !this.state.done.includes(obj.id);
         if (fresh) this.state.done.push(obj.id);
+        const here = this.state.cwd;
         this.arrive(hit, obj);
         this.rename(renamed);
-        const output = obj.output || this.commandOutput(attempts);
+        let output = obj.output || this.commandOutput(attempts);
+        const found = output || !this.fs ? null : this.fs.run(typed, here);
+        if (found) {
+          output = found[0];
+          if (!obj.cwd && this.state.cwd === here) this.state.cwd = found[1];
+        }
         const finished = fresh && this.isComplete;
         if (finished) this.state.finishedAt = new Date().toISOString();
         return reply(fresh ? 'objective' : 'command', output, { completed: fresh ? [obj.id] : [], finished });
@@ -526,6 +542,13 @@ export class LabSession {
         return reply('command');
       }
     }
+    const topic = askedManual(shell, typed);
+    if (topic) return reply('command', manual(shell, topic) || noManual(shell, topic, this.isKnown(topic.toLowerCase())));
+    const found = this.fs ? this.fs.run(typed, this.state.cwd) : null;
+    if (found) {
+      this.state.cwd = found[1];
+      return reply('command', found[0]);
+    }
     const code = CODE_SHELLS.includes(shell);
     const word = firstWord(typed, shell);
     if (BUILTINS.includes(word) && typed.toLowerCase() === word) return this.builtin(word);
@@ -538,6 +561,92 @@ export class LabSession {
     if (shell === 'ios') return reply('unknown', notFound(shell, word, { mode: this.state.cwd, pad: this.prompt.length }));
     if (code) return reply('unknown', notFound(shell, word ? FIRST_NAME.exec(typed)[0] : ''));
     return reply('unknown', notFound(shell, word ? FIRST_WORD.exec(typed)[0] : typed));
+  }
+
+  /**
+   * What Tab does: { line, choices }. The line comes back longer when there is one way to go on,
+   * or a shared beginning; several ways are listed in choices. Objectives are never used, so Tab
+   * does not give answers away. Language consoles have no completion.
+   */
+  complete(line) {
+    const shell = this.lab.shell;
+    if (CODE_SHELLS.includes(shell) || line.length > MAX_INPUT) return { line, choices: [] };
+    const posix = shell === 'bash' || shell === 'zsh';
+    let start = 0;
+    if (shell === 'ios') {
+      const lead = IOS_EXEC_MODES.includes(this.state.cwd) ? null : IOS_DO.exec(line);
+      start = lead ? lead[0].length : 0;
+      const typed = line.slice(start);
+      const words = LETTERS.test(typed) ? [...COMMON_COMMANDS.ios].sort() : [];
+      return this.completed(line, start, words.filter((w) => w.startsWith(typed.toLowerCase())).map((w) => [w, false]));
+    }
+    let quote = '';
+    for (let i = 0; i < line.length; i += 1) {
+      // find where the word under the cursor starts
+      const ch = line[i];
+      if (quote) quote = ch === quote ? '' : quote;
+      else if (ch === '"' || (ch === "'" && shell !== 'cmd')) quote = ch;
+      else if (' \t|;'.includes(ch) && !(posix && i && line[i - 1] === '\\')) start = i + 1;
+    }
+    let before = trim(line.slice(0, start).split(/[|;]/).pop());
+    const part = line.slice(start);
+    if (posix && before === 'sudo') before = '';
+    if (!before && NAME.test(part)) {
+      const low = posix ? part : part.toLowerCase();
+      const names = this.commandNames().filter((n) => (posix ? n : n.toLowerCase()).startsWith(low));
+      return this.completed(line, start, names.map((n) => [n, false]));
+    }
+    if (!this.fs) return { line, choices: [] };
+    const mark = part[0] === '"' || part[0] === "'" ? part[0] : '';
+    let bare = part;
+    if (mark) bare = part.slice(1);
+    else if (posix) bare = part.replaceAll('\\ ', ' ');
+    const folders = ['cd', 'chdir', 'sl', 'set-location'].includes(firstWord(before, shell));
+    return this.completed(line, start, this.fs.complete(bare, this.state.cwd, folders), mark, bare);
+  }
+
+  /** @private Write the completion of line.slice(start) (bare: without its quotes) into the line. */
+  completed(line, start, found, mark = '', bare = line.slice(start)) {
+    if (!found.length) return { line, choices: [] };
+    const posix = this.lab.shell === 'bash' || this.lab.shell === 'zsh';
+    const sep = posix ? '/' : '\\';
+    const written = (text, whole) => {
+      if (!mark && posix) return text.replaceAll(' ', '\\ ');
+      const edge = mark || (text.includes(' ') ? '"' : '');
+      return edge + text + (whole ? edge : '');
+    };
+    if (found.length === 1) {
+      const [text, isDir] = found[0];
+      return { line: line.slice(0, start) + (isDir ? written(text + sep, false) : `${written(text, true)} `), choices: [] };
+    }
+    let shared = found[0][0];
+    for (const [text] of found.slice(1)) {
+      let k = 0;
+      while (k < Math.min(shared.length, text.length) && (shared[k] === text[k] || (!posix && shared[k].toLowerCase() === text[k].toLowerCase()))) k += 1;
+      shared = shared.slice(0, k);
+    }
+    return {
+      line: shared.length > bare.length ? line.slice(0, start) + written(shared, false) : line,
+      choices: found.map(([text, isDir]) => text.slice(text.lastIndexOf(sep) + 1) + (isDir ? sep : '')),
+    };
+  }
+
+  /** @private Every command name Tab knows, as the shell writes it. Objectives are left out. */
+  commandNames() {
+    const shell = this.lab.shell;
+    const names = new Map([...COMMON_COMMANDS[shell]].map((w) => [w, w]));
+    for (const entry of this.lab.commands || []) {
+      if (entry.match === 'regex') continue;
+      for (const a of entry.accept) {
+        const w = firstWord(a, shell);
+        if (NAME.test(w) && !names.has(w)) names.set(w, w);
+      }
+    }
+    if (shell === 'powershell') {
+      for (const w of Object.keys(POWERSHELL_SHORT)) if (NAME.test(w)) names.set(w, w);
+      for (const w of Object.keys(POWERSHELL_PAGES)) names.set(w.toLowerCase(), w);
+    }
+    return [...names.keys()].sort().map((w) => names.get(w));
   }
 
   /** The next objective's hint (counted). */
@@ -599,9 +708,16 @@ export class LabSession {
   /** @private The folder (mode) an entry matched in, or null. An entry with "in" only applies there. */
   hit(entry, attempts) {
     for (const [text, where] of attempts) {
-      if ((entry.in === undefined || entry.in === where) && matches(entry, text)) return where;
+      if ((entry.in === undefined || entry.in === where) && (matches(entry, text) || this.sameFiles(entry, text, where))) return where;
     }
     return null;
+  }
+
+  /** @private The same command on the same files, with the paths written another way (only in labs with files). */
+  sameFiles(entry, text, where) {
+    if (!this.fs || (entry.match || DEFAULT_MODE) !== DEFAULT_MODE) return false;
+    const base = entry.in === undefined ? this.fs.start : entry.in;
+    return isMatch(this.fs.canonical(text, where), entry.accept.map((a) => this.fs.canonical(a, base)), DEFAULT_MODE, entry.caseSensitive);
   }
 
   /** @private A do command stays put; a global one leaves the sub-mode. */
@@ -626,6 +742,13 @@ export class LabSession {
   }
 
   /** @private */
+  /** An accepted line that found nothing in the lab's files, such as the right name in the wrong folder. */
+  cameUpEmpty(obj, typed, attempts) {
+    if (!this.fs || obj.output || obj.cwd) return false;
+    if ((this.lab.commands || []).some((cmd) => this.hit(cmd, attempts) !== null)) return false;
+    return this.fs.run(typed, this.state.cwd) !== null && this.fs.failed;
+  }
+
   commandOutput(attempts) {
     for (const cmd of this.lab.commands || []) {
       const hit = this.hit(cmd, attempts);
@@ -640,6 +763,9 @@ export class LabSession {
   /** @private A command this shell or lab knows. IOS also knows abbreviations of 2+ letters. */
   isKnown(word) {
     const known = new Set([...this.knownWords(), ...COMMON_COMMANDS[this.lab.shell]]);
+    if (this.lab.shell === 'powershell') for (const w of [...Object.keys(POWERSHELL_SHORT), ...Object.keys(POWERSHELL_PAGES)]) known.add(w.toLowerCase());
+    else if (this.lab.shell === 'cmd') for (const w of Object.keys(CMD_PAGES)) known.add(w);
+    else if (this.fs) for (const w of POSIX_COMMANDS) known.add(w);
     if (known.has(word)) return true;
     return this.lab.shell === 'ios' && word.length >= 2 && [...known].some((k) => k.startsWith(word));
   }
@@ -657,6 +783,14 @@ export class LabSession {
     return words;
   }
 
+  /** @private The lines of help about manual pages and Tab, where the shell has them. */
+  helpExtras() {
+    const shell = this.lab.shell;
+    if (CODE_SHELLS.includes(shell)) return [];
+    const ask = { bash: 'man ls', zsh: 'man ls', cmd: 'dir /?', powershell: 'Get-Help Get-ChildItem' }[shell];
+    return ['', ...(ask ? [`  ${ask}: a short manual page (works for most commands)`] : []), '  Tab: finish the word you are typing'];
+  }
+
   /** @private */
   builtin(word) {
     if (word === 'help') {
@@ -671,6 +805,7 @@ export class LabSession {
           '  history   commands you have typed',
           '  clear     clear the screen (cls, Clear-Host)',
           '  exit      leave the lab',
+          ...this.helpExtras(),
           '',
           'Everything else is sent to the simulated shell.',
         ].join('\n'),

@@ -69,7 +69,7 @@ Write them in JSON, the web builder (with a box to test answers) or a spreadshee
 
 ## `$_` Terminal Lab
 
-Learn the command line and new languages by using them. A lab opens with a short briefing, then gives you a simulated shell or language console and a list of objectives. Type real commands or real code. Every output is written in the lab file, so nothing runs on your machine.
+Learn the command line and new languages by using them. A lab opens with a short briefing, then gives you a simulated shell or language console and a list of objectives. Type real commands or real code. Everything it prints comes from the lab file, so nothing runs on your machine. Tab completes commands and paths, and `man grep`, `dir /?` or `Get-Help Select-String` explain a command. In the basics and triage labs there are real files to explore, so `ls`, `cd`, `cat` and `grep` work anywhere, not only where the objectives send you.
 
 | Track | Labs |
 |---|---|
@@ -180,7 +180,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Configurable runs: question count, difficulty, category, and shuffling
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
-- A **Terminal Lab** with command history, hints, pause and resume, best times and a lab report
+- A **Terminal Lab** with command history, Tab completion, manual pages, files to explore, hints, pause and resume, best times and a lab report
 - A **SQL console** with real SQLite in the browser and exercises that check your query's rows
 - A **data dashboard** that opens CSV, JSON, logs, Excel, SQLite, Parquet and XML files, with practice files and questions
 - XP, ranks, badges and daily streaks
