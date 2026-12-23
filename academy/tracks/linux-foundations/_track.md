@@ -6,7 +6,7 @@ school: Linux
 order: 80
 decks: [sysrecon-linux, shells-use-cases]
 quiz: linux-foundations-quiz
-labs: [bash-basics, linux-find-files, linux-pipes-and-text, linux-permissions, linux-processes, linux-bash-scripting, linux-admin-services, linux-disk-space]
+labs: [bash-basics, linux-permissions, linux-processes, linux-bash-scripting, linux-disk-space, linux-networking, linux-log-hunt, linux-hardening]
 ---
 ## How this track works
 
@@ -46,7 +46,7 @@ Most servers, nearly all cloud machines and containers, and many of the devices 
 | LX10 | A hardened server and a checker | SSH settings, `ufw`, sudo rules, Fail2ban, auditd |
 | LX11 | A small server, start to finish | nginx, TLS, one setup script, backups, a restore drill |
 
-LX0 to LX7 are written. The rest are outlines for now, and come next.
+All twelve modules are written.
 
 ## Related
 

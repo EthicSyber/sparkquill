@@ -1,0 +1,238 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-log-hunt",
+  "title": "Linux: the quiet break-in",
+  "description": "Nobody noticed anything on files01, but a login at night looks odd. Read two login logs, one of them compressed, and find out who got in, how, and what they left behind.",
+  "tags": [
+    "linux",
+    "bash",
+    "logs",
+    "ssh",
+    "security"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "soc01",
+  "user": "analyst",
+  "cwd": "/home/analyst/case",
+  "timeLimit": 780,
+  "briefing": "You are an analyst. The folder ~/case holds copies of the login logs of the server files01: auth.log from this week, and auth.log.1.gz from the week before.\n\n  grep -c TEXT FILE                       count matching lines\n  grep -oE 'from [0-9.]+' FILE            only the part that matches\n  ... | sort | uniq -c | sort -rn         count equal lines, biggest first\n  grep TEXT FILE | head -n 5              the first five\n  zgrep TEXT FILE.gz                      search a compressed log\n  sha256sum FILE > SHA256SUMS             a checksum, to show nothing was changed\n\nA failure is only an attempt. Look for the success.",
+  "objectives": [
+    {
+      "id": "hash",
+      "task": "Before you touch anything: write the SHA-256 checksum of auth.log to the file SHA256SUMS.",
+      "hint": "sha256sum auth.log > SHA256SUMS",
+      "accept": [
+        "sha256sum auth.log > SHA256SUMS",
+        "sha256sum auth.log | tee SHA256SUMS",
+        "sha256sum auth.log auth.log.1.gz > SHA256SUMS",
+        "sha256sum auth.log* > SHA256SUMS",
+        "sha256sum * > SHA256SUMS"
+      ],
+      "explanation": "If somebody asks later whether the log was changed, sha256sum -c SHA256SUMS gives the answer."
+    },
+    {
+      "id": "count",
+      "task": "Count the lines in auth.log with \"Failed password\".",
+      "hint": "grep -c 'Failed password' auth.log",
+      "accept": [
+        "grep -c 'Failed password' auth.log",
+        "grep -c \"Failed password\" auth.log",
+        "grep 'Failed password' auth.log | wc -l",
+        "grep \"Failed password\" auth.log | wc -l",
+        "grep -c Failed auth.log"
+      ],
+      "output": "178",
+      "explanation": "That's normal for a week on the internet. The number alone says little."
+    },
+    {
+      "id": "who",
+      "task": "Which addresses fail most often? Count the failures per address, biggest first, and show the top 5.",
+      "hint": "grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -n 5",
+      "accept": [
+        "grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -n 5",
+        "grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -5",
+        "grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head",
+        "grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn",
+        "grep \"Failed password\" auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -n 5",
+        "grep \"Failed password\" auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -5",
+        "grep \"Failed password\" auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head",
+        "grep \"Failed password\" auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn",
+        "grep Failed auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -n 5",
+        "grep Failed auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head -5",
+        "grep Failed auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn | head",
+        "grep Failed auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn"
+      ],
+      "output": "     38 from 203.0.113.24\n     10 from 203.0.113.58\n      9 from 203.0.113.11\n      7 from 203.0.113.91\n      5 from 198.51.100.81",
+      "explanation": "Several addresses in 203.0.113.x lead the list. Somebody spread the guesses over more than one machine."
+    },
+    {
+      "id": "accepted",
+      "task": "An attempt isn't a break-in. Show every successful login in auth.log.",
+      "hint": "grep 'Accepted' auth.log",
+      "accept": [
+        "grep 'Accepted' auth.log",
+        "grep \"Accepted\" auth.log",
+        "grep Accepted auth.log",
+        "grep 'Accepted ' auth.log",
+        "grep \"Accepted \" auth.log"
+      ],
+      "output": "2026-11-09T01:30:04.318032+00:00 files01 sshd-session[912]: Accepted publickey for backup from 192.0.2.30 port 55632 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-09T08:35:30.162501+00:00 files01 sshd-session[1043]: Accepted publickey for maya from 192.0.2.50 port 34179 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-10T01:30:03.373116+00:00 files01 sshd-session[1275]: Accepted publickey for backup from 192.0.2.30 port 56475 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-10T08:47:20.665251+00:00 files01 sshd-session[1386]: Accepted publickey for maya from 192.0.2.50 port 38511 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-11T01:30:05.148586+00:00 files01 sshd-session[1648]: Accepted publickey for backup from 192.0.2.30 port 33680 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-11T08:30:36.122533+00:00 files01 sshd-session[1691]: Accepted publickey for maya from 192.0.2.50 port 45204 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-12T01:30:06.083561+00:00 files01 sshd-session[1932]: Accepted publickey for backup from 192.0.2.30 port 60805 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-12T02:12:57.720575+00:00 files01 sshd-session[3501]: Accepted password for backup from 203.0.113.24 port 60937 ssh2\n2026-11-12T08:43:57.011064+00:00 files01 sshd-session[3594]: Accepted publickey for maya from 192.0.2.50 port 59449 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-13T01:30:07.677047+00:00 files01 sshd-session[3915]: Accepted publickey for backup from 192.0.2.30 port 37887 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-13T04:22:44.720575+00:00 files01 sshd-session[4003]: Accepted password for logrotated from 203.0.113.58 port 51519 ssh2\n2026-11-13T08:31:41.389959+00:00 files01 sshd-session[4069]: Accepted publickey for maya from 192.0.2.50 port 37722 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-14T01:30:01.995353+00:00 files01 sshd-session[4310]: Accepted publickey for backup from 192.0.2.30 port 34685 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-14T03:56:44.720575+00:00 files01 sshd-session[4349]: Accepted password for logrotated from 203.0.113.91 port 37209 ssh2\n2026-11-15T01:30:08.655418+00:00 files01 sshd-session[4720]: Accepted publickey for backup from 192.0.2.30 port 43113 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0",
+      "explanation": "backup normally uses a key, always at half past one. Once it used a password, from 203.0.113.24. And who is logrotated?"
+    },
+    {
+      "id": "before",
+      "task": "Was that usual? Show the successful logins of backup in last week's compressed log.",
+      "hint": "zgrep 'Accepted publickey for backup' auth.log.1.gz",
+      "accept": [
+        "zgrep 'Accepted publickey for backup' auth.log.1.gz",
+        "zgrep \"Accepted publickey for backup\" auth.log.1.gz",
+        "zgrep 'for backup' auth.log.1.gz",
+        "zgrep \"for backup\" auth.log.1.gz",
+        "zgrep 'backup' auth.log.1.gz",
+        "zgrep \"backup\" auth.log.1.gz",
+        "zgrep backup auth.log.1.gz",
+        "zgrep Accepted auth.log.1.gz | grep backup",
+        "zgrep 'Accepted' auth.log.1.gz | grep backup",
+        "zgrep 'Accepted.*backup' auth.log.1.gz"
+      ],
+      "output": "2026-11-02T01:30:06.420832+00:00 files01 sshd-session[989]: Accepted publickey for backup from 192.0.2.30 port 42126 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-03T01:30:04.005695+00:00 files01 sshd-session[1418]: Accepted publickey for backup from 192.0.2.30 port 38343 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-04T01:30:03.350014+00:00 files01 sshd-session[1904]: Accepted publickey for backup from 192.0.2.30 port 33045 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-05T01:30:05.655238+00:00 files01 sshd-session[2398]: Accepted publickey for backup from 192.0.2.30 port 38586 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-06T01:30:04.211557+00:00 files01 sshd-session[2988]: Accepted publickey for backup from 192.0.2.30 port 35316 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-07T01:30:06.331196+00:00 files01 sshd-session[3389]: Accepted publickey for backup from 192.0.2.30 port 40955 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-08T01:30:05.311463+00:00 files01 sshd-session[3892]: Accepted publickey for backup from 192.0.2.30 port 43653 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0",
+      "explanation": "Every night from 192.0.2.30, with a key. So the password login is not the backup job."
+    },
+    {
+      "id": "guesses",
+      "task": "Count the failed passwords for the user backup in auth.log.",
+      "hint": "grep -c 'Failed password for backup' auth.log",
+      "accept": [
+        "grep -c 'Failed password for backup' auth.log",
+        "grep -c \"Failed password for backup\" auth.log",
+        "grep 'Failed password for backup' auth.log | wc -l"
+      ],
+      "output": "64",
+      "explanation": "Few enough to stay under many alarms, and enough for a weak password."
+    },
+    {
+      "id": "sudo",
+      "task": "What did they do as root? Show the commands that backup ran with sudo.",
+      "hint": "grep 'sudo: backup' auth.log",
+      "accept": [
+        "grep 'sudo: backup' auth.log",
+        "grep \"sudo: backup\" auth.log",
+        "grep 'COMMAND=' auth.log",
+        "grep COMMAND= auth.log",
+        "grep COMMAND auth.log",
+        "grep sudo: auth.log",
+        "grep 'sudo:' auth.log"
+      ],
+      "output": "2026-11-12T02:13:31.720575+00:00 files01 sudo: backup : TTY=/dev/pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow\n2026-11-12T02:14:19.720575+00:00 files01 sudo: backup : TTY=/dev/pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/sbin/useradd -m -G sudo -s /bin/bash logrotated\n2026-11-12T02:14:49.720575+00:00 files01 sudo: backup : TTY=/dev/pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/passwd logrotated\n2026-11-12T02:15:44.720575+00:00 files01 sudo: backup : TTY=/dev/pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/tee -a /etc/cron.d/logrotated",
+      "explanation": "They read the password hashes, made an account with admin rights, and added a scheduled job."
+    },
+    {
+      "id": "account",
+      "task": "Find the line in which the new account was made.",
+      "hint": "grep 'new user' auth.log",
+      "accept": [
+        "grep 'new user' auth.log",
+        "grep \"new user\" auth.log",
+        "grep 'useradd' auth.log",
+        "grep \"useradd\" auth.log",
+        "grep useradd auth.log",
+        "grep 'new user: name=' auth.log",
+        "grep \"new user: name=\" auth.log"
+      ],
+      "output": "2026-11-12T02:14:19.760575+00:00 files01 useradd[2871]: new user: name=logrotated, UID=1004, GID=1004, home=/home/logrotated, shell=/bin/bash, from=/dev/pts/1",
+      "explanation": "logrotated sounds like the real tool logrotate. A name that nobody looks at twice is a common trick."
+    },
+    {
+      "id": "return",
+      "task": "Did they come back? Show the successful logins of logrotated.",
+      "hint": "grep 'Accepted password for logrotated' auth.log",
+      "accept": [
+        "grep 'Accepted password for logrotated' auth.log",
+        "grep \"Accepted password for logrotated\" auth.log",
+        "grep 'for logrotated' auth.log",
+        "grep \"for logrotated\" auth.log",
+        "grep 'Accepted.*logrotated' auth.log",
+        "grep \"Accepted.*logrotated\" auth.log",
+        "grep Accepted.*logrotated auth.log",
+        "grep Accepted auth.log | grep logrotated",
+        "grep 'Accepted' auth.log | grep logrotated"
+      ],
+      "output": "2026-11-13T04:22:44.720575+00:00 files01 sshd-session[4003]: Accepted password for logrotated from 203.0.113.58 port 51519 ssh2\n2026-11-14T03:56:44.720575+00:00 files01 sshd-session[4349]: Accepted password for logrotated from 203.0.113.91 port 37209 ssh2",
+      "explanation": "Two more visits, from two other addresses, and not one failure. A list of failures would never have shown them."
+    },
+    {
+      "id": "check",
+      "task": "Show that the evidence is still unchanged: check it against SHA256SUMS.",
+      "hint": "sha256sum -c SHA256SUMS",
+      "accept": [
+        "sha256sum -c SHA256SUMS",
+        "sha256sum --check SHA256SUMS"
+      ],
+      "output": "auth.log: OK",
+      "explanation": "Now tell the owner: cut files01 off, build it new, and switch off passwords for SSH. The accounts, the scheduled job and every secret on it must be treated as known to the attacker."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "analyst"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/home/analyst/case"
+    },
+    {
+      "accept": [
+        "ls",
+        "ls ~/case"
+      ],
+      "output": "auth.log  auth.log.1.gz"
+    },
+    {
+      "accept": [
+        "ls -l",
+        "ls -la"
+      ],
+      "output": "total 32\n-rw-r----- 1 analyst analyst 26423 Dec 23 01:45 auth.log\n-rw-r----- 1 analyst analyst  3469 Dec 23 01:45 auth.log.1.gz"
+    },
+    {
+      "accept": [
+        "wc -l auth.log"
+      ],
+      "output": "198 auth.log"
+    },
+    {
+      "accept": [
+        "head auth.log"
+      ],
+      "output": "2026-11-09T01:30:04.318032+00:00 files01 sshd-session[912]: Accepted publickey for backup from 192.0.2.30 port 55632 ssh2: ED25519 SHA256:T4mWc9LrXe2VgPz7JbKq1NsYh5DfUo8AiRt3BxQnEw0\n2026-11-09T01:35:40.217316+00:00 files01 sshd-session[950]: Failed password for invalid user admin from 198.51.100.76 port 41053 ssh2\n2026-11-09T04:38:32.643961+00:00 files01 sshd-session[961]: Failed password for invalid user test from 198.51.100.57 port 52544 ssh2\n2026-11-09T05:35:50.423314+00:00 files01 sshd-session[967]: Failed password for invalid user test from 198.51.100.25 port 34656 ssh2\n2026-11-09T05:56:08.392499+00:00 files01 sshd-session[1004]: Failed password for invalid user test from 198.51.100.31 port 58800 ssh2\n2026-11-09T06:16:52.309872+00:00 files01 sshd-session[1029]: Failed password for root from 198.51.100.53 port 58229 ssh2\n2026-11-09T08:05:51.236473+00:00 files01 sshd-session[1037]: Failed password for invalid user oracle from 198.51.100.84 port 40155 ssh2\n2026-11-09T08:35:30.162501+00:00 files01 sshd-session[1043]: Accepted publickey for maya from 192.0.2.50 port 34179 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-09T10:10:09.941425+00:00 files01 sshd-session[1055]: Failed password for invalid user test from 198.51.100.75 port 46790 ssh2\n2026-11-09T11:06:14.203065+00:00 files01 sshd-session[1092]: Failed password for invalid user test from 198.51.100.86 port 49518 ssh2"
+    },
+    {
+      "accept": [
+        "tail auth.log"
+      ],
+      "output": "2026-11-15T07:10:13.602369+00:00 files01 sshd-session[4803]: Failed password for invalid user test from 198.51.100.46 port 55087 ssh2\n2026-11-15T10:29:51.100972+00:00 files01 sshd-session[4811]: Failed password for invalid user admin from 198.51.100.47 port 32588 ssh2\n2026-11-15T11:50:54.702002+00:00 files01 sshd-session[4832]: Failed password for root from 198.51.100.85 port 60270 ssh2\n2026-11-15T13:05:43.079123+00:00 files01 sshd-session[4841]: Failed password for invalid user ftpuser from 198.51.100.51 port 33276 ssh2\n2026-11-15T15:10:20.591625+00:00 files01 sshd-session[4852]: Failed password for invalid user oracle from 198.51.100.24 port 37664 ssh2\n2026-11-15T16:13:22.289703+00:00 files01 sshd-session[4863]: Failed password for invalid user test from 198.51.100.37 port 54829 ssh2\n2026-11-15T21:17:16.496664+00:00 files01 sshd-session[4895]: Failed password for invalid user test from 198.51.100.62 port 56765 ssh2\n2026-11-15T21:21:49.139820+00:00 files01 sshd-session[4926]: Failed password for invalid user test from 198.51.100.58 port 60111 ssh2\n2026-11-15T22:16:44.643709+00:00 files01 sshd-session[4951]: Failed password for invalid user admin from 198.51.100.25 port 48321 ssh2\n2026-11-15T22:47:50.753719+00:00 files01 sshd-session[4980]: Failed password for invalid user oracle from 198.51.100.61 port 56585 ssh2"
+    },
+    {
+      "accept": [
+        "grep maya auth.log"
+      ],
+      "output": "2026-11-09T08:35:30.162501+00:00 files01 sshd-session[1043]: Accepted publickey for maya from 192.0.2.50 port 34179 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-10T08:47:20.665251+00:00 files01 sshd-session[1386]: Accepted publickey for maya from 192.0.2.50 port 38511 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-11T08:30:36.122533+00:00 files01 sshd-session[1691]: Accepted publickey for maya from 192.0.2.50 port 45204 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-12T08:43:57.011064+00:00 files01 sshd-session[3594]: Accepted publickey for maya from 192.0.2.50 port 59449 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs\n2026-11-13T08:31:41.389959+00:00 files01 sshd-session[4069]: Accepted publickey for maya from 192.0.2.50 port 37722 ssh2: ED25519 SHA256:q8ZsVtW3nYb0RkLmJ6uXcE1oPaHdG5iTfN7y2BxKlQs"
+    },
+    {
+      "accept": [
+        "zgrep Failed auth.log.1.gz | wc -l",
+        "zgrep -c 'Failed password' auth.log.1.gz",
+        "zgrep -c Failed auth.log.1.gz"
+      ],
+      "output": "140"
+    }
+  ]
+}

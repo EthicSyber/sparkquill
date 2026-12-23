@@ -77,7 +77,7 @@ def test_the_real_academy_loads_cleanly():
     kql = next(t for t in academy.tracks if t.id == "kql-hunting")
     assert kql.school == "KQL" and kql.written == 10 and len(kql.lessons) == 10 and kql.decks == ["kql"]
     linux = next(t for t in academy.tracks if t.id == "linux-foundations")
-    assert linux.school == "Linux" and linux.written >= 4 and len(linux.lessons) == 12
+    assert linux.school == "Linux" and linux.written == len(linux.lessons) == 12
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35

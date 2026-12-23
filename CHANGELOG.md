@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.3] - 2026-12-22
+
+The last part of the Linux track: networks, logs and defence. All twelve modules are written.
+
+### Added
+
+- **LX8: Networking** follows a connection from your own address to the web server's answer, with `ip`, `dig`, `ss`, `nc`, `curl` and `tcpdump`, and covers SSH keys, `rsync` and tunnels. Project: `netcheck.sh`, which names the first thing that's broken.
+- **LX9: Logs** covers the journal, `/var/log`, rotation and sending logs to a second machine, then solves a break-in from two log files. Project: `sshreport.sh`, which finds logins that came after guessing and can't be fooled by a made-up user name.
+- **LX10: Hardening** closes a server down: SSH with keys only, a firewall, narrow `sudo` rules, Fail2ban and audit rules, tested from a second machine. Project: `hardcheck.sh`, which reports when something changes back.
+- **LX11: Ship it** builds a complete server with one script: a guestbook behind nginx with HTTPS, nightly backups, a health check and an alarm. Then the server is thrown away and rebuilt from its backup.
+- Three Terminal Labs: **Nobody can reach web1**, **The quiet break-in** and **The server somebody else set up**, with outputs captured from real machines.
+- 16 more questions in the track's lesson quiz.
+
 ## [1.20.2] - 2026-12-22
 
 The second part of the Linux track: a running system.
@@ -1114,7 +1127,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.3...HEAD
+[1.20.3]: https://github.com/EthicSyber/sparkquill/compare/v1.20.2...v1.20.3
 [1.20.2]: https://github.com/EthicSyber/sparkquill/compare/v1.20.1...v1.20.2
 [1.20.1]: https://github.com/EthicSyber/sparkquill/compare/v1.20.0...v1.20.1
 [1.20.0]: https://github.com/EthicSyber/sparkquill/compare/v1.19.43...v1.20.0

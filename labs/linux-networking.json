@@ -1,0 +1,347 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-networking",
+  "title": "Linux: nobody can reach web1",
+  "description": "The shop's website is down, for more than one reason. Follow the connection from the name to the firewall to the program, and repair each break in turn.",
+  "tags": [
+    "linux",
+    "bash",
+    "networking",
+    "ssh"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "ops01",
+  "user": "root",
+  "cwd": "/root",
+  "timeLimit": 780,
+  "briefing": "You are root on ops01. The site http://web1/ doesn't answer. You can log in to web1 with your SSH key, so \"ssh web1 COMMAND\" runs a command there.\n\n  curl -I -m 5 http://web1/         only the headers, give up after 5 seconds\n  getent hosts NAME                 the address that programs on this machine use\n  dig +short NAME                   the address that DNS gives\n  nc -vz -w 3 HOST PORT             is that port open?\n  ssh web1 ss -tlnp                 who listens on web1, and on which address\n  ssh web1 systemctl restart nginx  restart its web server\n  ssh web1 ufw status               its firewall\n  sed -i 's/OLD/NEW/' FILE          change a line in a file\n\nIn DNS, the server is called web1.sparkbox.example. Remember the three answers of a port: open, refused, timed out.",
+  "objectives": [
+    {
+      "id": "try",
+      "task": "See the problem for yourself: ask for the headers of http://web1/ and give up after 5 seconds.",
+      "hint": "curl -I -m 5 http://web1/",
+      "accept": [
+        "curl -I -m 5 http://web1/",
+        "curl -I -m 5 http://web1",
+        "curl -Im 5 http://web1/",
+        "curl -m 5 -I http://web1/",
+        "curl -m 5 http://web1/",
+        "curl -I http://web1/",
+        "curl http://web1/",
+        "curl -I http://web1",
+        "curl http://web1",
+        "curl web1",
+        "curl -I web1",
+        "curl -I -m 5 web1"
+      ],
+      "output": "curl: (7) Failed to connect to web1 port 80 after 3052 ms: Could not connect to server",
+      "explanation": "Not refused: nobody answers at that address at all. Is it the right one?"
+    },
+    {
+      "id": "name",
+      "task": "Which address does this machine use for the name web1?",
+      "hint": "getent hosts web1",
+      "accept": [
+        "getent hosts web1",
+        "getent ahosts web1",
+        "grep web1 /etc/hosts"
+      ],
+      "output": "192.0.2.99      web1",
+      "explanation": "getent looks names up the way programs do, with /etc/hosts first."
+    },
+    {
+      "id": "dns",
+      "task": "Which address does DNS give for web1.sparkbox.example?",
+      "hint": "dig +short web1.sparkbox.example",
+      "accept": [
+        "dig +short web1.sparkbox.example",
+        "dig web1.sparkbox.example +short",
+        "dig web1.sparkbox.example",
+        "resolvectl query web1.sparkbox.example",
+        "host web1.sparkbox.example",
+        "getent hosts web1.sparkbox.example"
+      ],
+      "output": "192.0.2.20",
+      "explanation": "The two disagree. The server has moved, and somebody left the old address in /etc/hosts."
+    },
+    {
+      "id": "hosts",
+      "task": "Correct the address in /etc/hosts with sed: 192.0.2.99 becomes 192.0.2.20.",
+      "hint": "sed -i 's/192.0.2.99/192.0.2.20/' /etc/hosts",
+      "accept": [
+        "sed -i 's/192.0.2.99/192.0.2.20/' /etc/hosts",
+        "sed -i 's/192.0.2.99/192.0.2.20/g' /etc/hosts",
+        "sed -i \"s/192.0.2.99/192.0.2.20/\" /etc/hosts",
+        "sed -i 's/192\\.0\\.2\\.99/192.0.2.20/' /etc/hosts",
+        "sed -i s/192.0.2.99/192.0.2.20/ /etc/hosts",
+        "sed -i '/web1/d' /etc/hosts"
+      ],
+      "explanation": "Better still is no line at all, so that DNS alone decides. Old lines in /etc/hosts cause puzzles like this one."
+    },
+    {
+      "id": "port",
+      "task": "Test port 80 on web1 with nc, for at most 3 seconds.",
+      "hint": "nc -vz -w 3 web1 80",
+      "accept": [
+        "nc -vz -w 3 web1 80",
+        "nc -zv -w 3 web1 80",
+        "nc -w 3 -vz web1 80",
+        "nc -vzw 3 web1 80",
+        "nc -zvw3 web1 80",
+        "nc -vz web1 80",
+        "nc -zv web1 80",
+        "nc -vzw3 web1 80"
+      ],
+      "output": "nc: connect to web1 (192.0.2.20) port 80 (tcp) timed out: Operation now in progress",
+      "explanation": "You can log in to this address with SSH, so the machine is there. A timeout then points to a firewall that drops packets without a word."
+    },
+    {
+      "id": "firewall",
+      "task": "Look at the firewall on web1.",
+      "hint": "ssh web1 ufw status",
+      "accept": [
+        "ssh web1 'ufw status'",
+        "ssh web1 \"ufw status\"",
+        "ssh web1 ufw status",
+        "ssh root@web1 'ufw status'",
+        "ssh root@web1 \"ufw status\"",
+        "ssh root@web1 ufw status",
+        "ssh web1 'ufw status verbose'",
+        "ssh web1 \"ufw status verbose\"",
+        "ssh web1 ufw status verbose",
+        "ssh root@web1 'ufw status verbose'",
+        "ssh root@web1 \"ufw status verbose\"",
+        "ssh root@web1 ufw status verbose",
+        "ssh web1 'ufw status numbered'",
+        "ssh web1 \"ufw status numbered\"",
+        "ssh web1 ufw status numbered",
+        "ssh root@web1 'ufw status numbered'",
+        "ssh root@web1 \"ufw status numbered\"",
+        "ssh root@web1 ufw status numbered"
+      ],
+      "output": "Status: active\n\nTo                         Action      From\n--                         ------      ----\nOpenSSH                    ALLOW       Anywhere",
+      "explanation": "Only SSH may come in. Nobody opened the port for the web site."
+    },
+    {
+      "id": "allow",
+      "task": "Allow port 80 for TCP.",
+      "hint": "ssh web1 ufw allow 80/tcp",
+      "accept": [
+        "ssh web1 'ufw allow 80/tcp'",
+        "ssh web1 \"ufw allow 80/tcp\"",
+        "ssh web1 ufw allow 80/tcp",
+        "ssh root@web1 'ufw allow 80/tcp'",
+        "ssh root@web1 \"ufw allow 80/tcp\"",
+        "ssh root@web1 ufw allow 80/tcp",
+        "ssh web1 'ufw allow http'",
+        "ssh web1 \"ufw allow http\"",
+        "ssh web1 ufw allow http",
+        "ssh root@web1 'ufw allow http'",
+        "ssh root@web1 \"ufw allow http\"",
+        "ssh root@web1 ufw allow http",
+        "ssh web1 'ufw allow 80'",
+        "ssh web1 \"ufw allow 80\"",
+        "ssh web1 ufw allow 80",
+        "ssh root@web1 'ufw allow 80'",
+        "ssh root@web1 \"ufw allow 80\"",
+        "ssh root@web1 ufw allow 80"
+      ],
+      "output": "Rule added",
+      "explanation": "Test the port again now, and nc says \"connection refused\". That's progress: packets get through, but nothing listens there."
+    },
+    {
+      "id": "listen",
+      "task": "The port now refuses instead of timing out. See which programs listen on web1, and on which address.",
+      "hint": "ssh web1 ss -tlnp",
+      "accept": [
+        "ssh web1 'ss -tlnp'",
+        "ssh web1 \"ss -tlnp\"",
+        "ssh web1 ss -tlnp",
+        "ssh root@web1 'ss -tlnp'",
+        "ssh root@web1 \"ss -tlnp\"",
+        "ssh root@web1 ss -tlnp",
+        "ssh web1 'ss -tulnp'",
+        "ssh web1 \"ss -tulnp\"",
+        "ssh web1 ss -tulnp",
+        "ssh root@web1 'ss -tulnp'",
+        "ssh root@web1 \"ss -tulnp\"",
+        "ssh root@web1 ss -tulnp",
+        "ssh web1 'ss -lntp'",
+        "ssh web1 \"ss -lntp\"",
+        "ssh web1 ss -lntp",
+        "ssh root@web1 'ss -lntp'",
+        "ssh root@web1 \"ss -lntp\"",
+        "ssh root@web1 ss -lntp"
+      ],
+      "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=180,fd=18))\nLISTEN 0      511        127.0.0.1:80         0.0.0.0:*    users:((\"nginx\",pid=204,fd=5),(\"nginx\",pid=203,fd=5),(\"nginx\",pid=202,fd=5),(\"nginx\",pid=201,fd=5),(\"nginx\",pid=200,fd=5))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=306,fd=3),(\"systemd\",pid=1,fd=62))\nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=180,fd=20))",
+      "explanation": "nginx is running, but on 127.0.0.1:80. Only programs on web1 itself can reach that."
+    },
+    {
+      "id": "config",
+      "task": "Look at the site's settings on web1, in /etc/nginx/conf.d/shop.conf.",
+      "hint": "ssh web1 cat /etc/nginx/conf.d/shop.conf",
+      "accept": [
+        "ssh web1 'cat /etc/nginx/conf.d/shop.conf'",
+        "ssh web1 \"cat /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 cat /etc/nginx/conf.d/shop.conf",
+        "ssh root@web1 'cat /etc/nginx/conf.d/shop.conf'",
+        "ssh root@web1 \"cat /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 cat /etc/nginx/conf.d/shop.conf",
+        "ssh web1 'grep listen /etc/nginx/conf.d/shop.conf'",
+        "ssh web1 \"grep listen /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 grep listen /etc/nginx/conf.d/shop.conf",
+        "ssh root@web1 'grep listen /etc/nginx/conf.d/shop.conf'",
+        "ssh root@web1 \"grep listen /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 grep listen /etc/nginx/conf.d/shop.conf",
+        "ssh web1 'grep -n listen /etc/nginx/conf.d/shop.conf'",
+        "ssh web1 \"grep -n listen /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 grep -n listen /etc/nginx/conf.d/shop.conf",
+        "ssh root@web1 'grep -n listen /etc/nginx/conf.d/shop.conf'",
+        "ssh root@web1 \"grep -n listen /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 grep -n listen /etc/nginx/conf.d/shop.conf"
+      ],
+      "output": "server {\n    listen 127.0.0.1:80;\n    root /srv/shop;\n}",
+      "explanation": "Somebody tried the site out on 127.0.0.1 and forgot to change it back."
+    },
+    {
+      "id": "edit",
+      "task": "Change \"127.0.0.1:80\" to \"80\" in that file, with sed over SSH.",
+      "hint": "ssh web1 \"sed -i 's/127.0.0.1:80/80/' /etc/nginx/conf.d/shop.conf\"",
+      "accept": [
+        "ssh web1 \"sed -i 's/127.0.0.1:80/80/' /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 \"sed -i 's/127.0.0.1:80/80/g' /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 \"sed -i 's/127\\.0\\.0\\.1:80/80/' /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 \"sed -i 's/127\\.0\\.0\\.1:80/80/g' /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 \"sed -i 's/127.0.0.1:80/80/' /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 \"sed -i 's/127.0.0.1:80/80/g' /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 \"sed -i 's/127\\.0\\.0\\.1:80/80/' /etc/nginx/conf.d/shop.conf\"",
+        "ssh root@web1 \"sed -i 's/127\\.0\\.0\\.1:80/80/g' /etc/nginx/conf.d/shop.conf\"",
+        "ssh web1 'sed -i \"s/127.0.0.1:80/80/\" /etc/nginx/conf.d/shop.conf'",
+        "ssh web1 'sed -i s/127.0.0.1:80/80/ /etc/nginx/conf.d/shop.conf'",
+        "ssh web1 sed -i s/127.0.0.1:80/80/ /etc/nginx/conf.d/shop.conf"
+      ],
+      "explanation": "The outer quotes keep the whole command together for web1. The inner ones are for sed."
+    },
+    {
+      "id": "restart",
+      "task": "Restart nginx on web1.",
+      "hint": "ssh web1 systemctl restart nginx",
+      "accept": [
+        "ssh web1 'systemctl restart nginx'",
+        "ssh web1 \"systemctl restart nginx\"",
+        "ssh web1 systemctl restart nginx",
+        "ssh root@web1 'systemctl restart nginx'",
+        "ssh root@web1 \"systemctl restart nginx\"",
+        "ssh root@web1 systemctl restart nginx",
+        "ssh web1 'nginx -t && systemctl restart nginx'",
+        "ssh web1 \"nginx -t && systemctl restart nginx\"",
+        "ssh web1 nginx -t && systemctl restart nginx",
+        "ssh root@web1 'nginx -t && systemctl restart nginx'",
+        "ssh root@web1 \"nginx -t && systemctl restart nginx\"",
+        "ssh root@web1 nginx -t && systemctl restart nginx",
+        "ssh web1 'service nginx restart'",
+        "ssh web1 \"service nginx restart\"",
+        "ssh web1 service nginx restart",
+        "ssh root@web1 'service nginx restart'",
+        "ssh root@web1 \"service nginx restart\"",
+        "ssh root@web1 service nginx restart"
+      ],
+      "explanation": "A reload isn't enough here: nginx can't take over port 80 on every address while its old self still holds it on one."
+    },
+    {
+      "id": "verify",
+      "task": "Fetch the page http://web1/ with a tool that also shows its text.",
+      "hint": "curl http://web1/",
+      "accept": [
+        "curl -s http://web1/",
+        "curl http://web1/",
+        "curl http://web1",
+        "curl -s http://web1",
+        "curl -i http://web1/",
+        "curl -v http://web1/",
+        "curl web1",
+        "wget -qO- http://web1/"
+      ],
+      "output": "<h1>Welcome to the shop</h1>",
+      "explanation": "Three faults, one on top of the other: a wrong address for the name, a closed firewall and a server that only listened to itself. After each repair, test again, because the message changes."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "root"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/root"
+    },
+    {
+      "accept": [
+        "hostname"
+      ],
+      "output": "ops01"
+    },
+    {
+      "accept": [
+        "cat /etc/hosts"
+      ],
+      "output": "127.0.0.1       localhost\n192.0.2.10      sparkbox\n192.0.2.99 web1"
+    },
+    {
+      "accept": [
+        "ip -br addr",
+        "ip -br a"
+      ],
+      "output": "lo               UNKNOWN        127.0.0.1/8 \neth0             UP             192.0.2.10/24 "
+    },
+    {
+      "accept": [
+        "ip route",
+        "ip r"
+      ],
+      "output": "default via 192.0.2.1 dev eth0 \n192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.10 "
+    },
+    {
+      "accept": [
+        "ping -c 2 web1",
+        "ping -c 3 web1",
+        "ping web1"
+      ],
+      "output": "PING web1 (192.0.2.99) 56(84) bytes of data.\nFrom sparkbox (192.0.2.10) icmp_seq=1 Destination Host Unreachable\nFrom sparkbox (192.0.2.10) icmp_seq=2 Destination Host Unreachable\n\n--- web1 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1010ms\npipe 2"
+    },
+    {
+      "accept": [
+        "ping -c 2 192.0.2.20",
+        "ping -c 3 192.0.2.20",
+        "ping 192.0.2.20"
+      ],
+      "output": "PING 192.0.2.20 (192.0.2.20) 56(84) bytes of data.\n64 bytes from 192.0.2.20: icmp_seq=1 ttl=64 time=0.109 ms\n64 bytes from 192.0.2.20: icmp_seq=2 ttl=64 time=0.076 ms\n\n--- 192.0.2.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1025ms\nrtt min/avg/max/mdev = 0.076/0.092/0.109/0.016 ms"
+    },
+    {
+      "accept": [
+        "resolvectl dns"
+      ],
+      "output": "Global: 192.0.2.53\nLink 2 (eth0):"
+    },
+    {
+      "accept": [
+        "dig web1.sparkbox.example +noall +answer"
+      ],
+      "output": "web1.sparkbox.example.  300     IN      A       192.0.2.20"
+    },
+    {
+      "accept": [
+        "ls",
+        "ls /root"
+      ],
+      "output": "(no output)"
+    }
+  ]
+}

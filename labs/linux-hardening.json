@@ -1,0 +1,373 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-hardening",
+  "title": "Linux: the server somebody else set up",
+  "description": "You take over shop02. Find the doors that were left open, from SSH passwords to a hidden root shell, and close them without locking yourself out.",
+  "tags": [
+    "linux",
+    "bash",
+    "hardening",
+    "ssh",
+    "firewall",
+    "security"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "advanced",
+  "host": "shop02",
+  "user": "root",
+  "cwd": "/root",
+  "timeLimit": 900,
+  "briefing": "You are root on shop02, a web server that you've just taken over. Your SSH key is already installed. Only SSH and the web site on port 80 should be reachable.\n\n  ss -tlnp                               who listens, and on which address\n  sshd -T | grep passwordauth            the setting that's really in force\n  /etc/ssh/sshd_config.d/                small files, read in order. The first value wins\n  sshd -t                                look for mistakes before a reload\n  ufw allow OpenSSH ; ufw enable         the firewall: first allow, then switch on\n  getent group sudo                      who may become root\n  gpasswd -d USER GROUP                  take a user out of a group\n  grep -r TEXT FOLDER                    search a whole folder\n  find / -xdev -type f -perm -4000       programs that always run with their owner's rights\n  chmod u-s FILE                         take that right away",
+  "objectives": [
+    {
+      "id": "listen",
+      "task": "Which programs listen for connections, and on which addresses?",
+      "hint": "ss -tlnp",
+      "accept": [
+        "ss -tlnp",
+        "ss -tulnp",
+        "ss -lntp",
+        "ss -ltnp",
+        "ss -plnt",
+        "netstat -tlnp"
+      ],
+      "output": "State        Recv-Q       Send-Q             Local Address:Port              Peer Address:Port      Process\nLISTEN       0            4096                     0.0.0.0:22                     0.0.0.0:*          users:((\"sshd\",pid=237,fd=3),(\"systemd\",pid=1,fd=58))\nLISTEN       0            511                      0.0.0.0:80                     0.0.0.0:*          users:((\"nginx\",pid=204,fd=5),(\"nginx\",pid=203,fd=5),(\"nginx\",pid=202,fd=5),(\"nginx\",pid=201,fd=5),(\"nginx\",pid=200,fd=5))\nLISTEN       0            5                        0.0.0.0:8000                   0.0.0.0:*          users:((\"python3\",pid=223,fd=3))\nLISTEN       0            4096                  127.0.0.54:53                     0.0.0.0:*          users:((\"systemd-resolve\",pid=65,fd=19))\nLISTEN       0            4096               127.0.0.53%lo:53                     0.0.0.0:*          users:((\"systemd-resolve\",pid=65,fd=17))",
+      "explanation": "SSH and nginx belong here. python3 on 0.0.0.0:8000 hands out a folder with customer data to everybody."
+    },
+    {
+      "id": "stop",
+      "task": "Stop the program on port 8000.",
+      "hint": "pkill -f 'http.server 8000'",
+      "accept": [
+        "pkill -f 'http.server 8000'",
+        "pkill -f \"http.server 8000\"",
+        "pkill -f http.server",
+        "pkill python3",
+        "kill 223",
+        "kill -TERM 223",
+        "pkill -f 'http.server'",
+        "fuser -k 8000/tcp"
+      ],
+      "explanation": "A firewall would hide it too, but what doesn't run can't be reached at all."
+    },
+    {
+      "id": "ssh",
+      "task": "Does SSH accept passwords? Ask sshd for the setting that's in force.",
+      "hint": "sshd -T | grep passwordauth",
+      "accept": [
+        "sshd -T | grep passwordauth",
+        "sshd -T | grep passwordauthentication",
+        "sshd -T | grep -i passwordauth",
+        "sshd -T | grep -i passwordauthentication",
+        "sshd -T | grep -i PasswordAuthentication",
+        "sshd -T | grep password",
+        "sshd -T | grep -i password"
+      ],
+      "output": "passwordauthentication yes",
+      "explanation": "Yes, although nobody meant it to. The setting can come from several files, so ask sshd and not the main file."
+    },
+    {
+      "id": "where",
+      "task": "Find the file in /etc/ssh/sshd_config.d/ that sets PasswordAuthentication.",
+      "hint": "grep -r PasswordAuthentication /etc/ssh/sshd_config.d/",
+      "accept": [
+        "grep -r PasswordAuthentication /etc/ssh/sshd_config.d/",
+        "grep -r PasswordAuthentication /etc/ssh/sshd_config.d",
+        "grep -r PasswordAuthentication /etc/ssh",
+        "grep -r PasswordAuthentication /etc/ssh/",
+        "grep -rn PasswordAuthentication /etc/ssh/sshd_config.d/",
+        "grep -rn PasswordAuthentication /etc/ssh/sshd_config.d",
+        "grep -rn PasswordAuthentication /etc/ssh",
+        "grep -rn PasswordAuthentication /etc/ssh/",
+        "grep -R PasswordAuthentication /etc/ssh/sshd_config.d/",
+        "grep -R PasswordAuthentication /etc/ssh/sshd_config.d",
+        "grep -R PasswordAuthentication /etc/ssh",
+        "grep -R PasswordAuthentication /etc/ssh/",
+        "grep -ri PasswordAuthentication /etc/ssh/sshd_config.d/",
+        "grep -ri PasswordAuthentication /etc/ssh/sshd_config.d",
+        "grep -ri PasswordAuthentication /etc/ssh",
+        "grep -ri PasswordAuthentication /etc/ssh/",
+        "grep PasswordAuthentication /etc/ssh/sshd_config.d/*",
+        "grep -r Password /etc/ssh/sshd_config.d/",
+        "grep -i passwordauthentication /etc/ssh/sshd_config.d/*"
+      ],
+      "output": "/etc/ssh/sshd_config.d/05-migration.conf:PasswordAuthentication yes",
+      "explanation": "05- is read before a file of yours that starts with 10-, and the first value wins. Your setting would have had no effect."
+    },
+    {
+      "id": "remove",
+      "task": "Delete that file.",
+      "hint": "rm /etc/ssh/sshd_config.d/05-migration.conf",
+      "accept": [
+        "rm /etc/ssh/sshd_config.d/05-migration.conf",
+        "rm -f /etc/ssh/sshd_config.d/05-migration.conf",
+        "rm -v /etc/ssh/sshd_config.d/05-migration.conf",
+        "rm -i /etc/ssh/sshd_config.d/05-migration.conf"
+      ],
+      "explanation": "\"Take out later\" is a promise that nobody keeps. Without the file, the default is still yes, so you need your own setting."
+    },
+    {
+      "id": "keys",
+      "task": "Write the line \"PasswordAuthentication no\" to 10-hardening.conf in the same folder.",
+      "hint": "echo 'PasswordAuthentication no' > /etc/ssh/sshd_config.d/10-hardening.conf",
+      "accept": [
+        "echo 'PasswordAuthentication no' > /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo 'PasswordAuthentication no' >> /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo 'PasswordAuthentication no' | tee /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo \"PasswordAuthentication no\" > /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo \"PasswordAuthentication no\" >> /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo \"PasswordAuthentication no\" | tee /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo PasswordAuthentication no > /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo PasswordAuthentication no >> /etc/ssh/sshd_config.d/10-hardening.conf",
+        "echo PasswordAuthentication no | tee /etc/ssh/sshd_config.d/10-hardening.conf"
+      ],
+      "explanation": "Files are read in order of their names, so 10- comes before most others. Your key still works, so you can get in."
+    },
+    {
+      "id": "reload",
+      "task": "Check the settings for mistakes, and reload SSH only if there are none.",
+      "hint": "sshd -t && systemctl reload ssh",
+      "accept": [
+        "sshd -t && systemctl reload ssh",
+        "sshd -t && systemctl restart ssh",
+        "sshd -t && systemctl try-reload-or-restart ssh",
+        "sshd -t && systemctl reload sshd",
+        "sshd -t; systemctl reload ssh",
+        "systemctl reload ssh",
+        "systemctl restart ssh"
+      ],
+      "explanation": "On a real server, now try a new login before you close this one."
+    },
+    {
+      "id": "allow",
+      "task": "Now the firewall. Allow SSH first.",
+      "hint": "ufw allow OpenSSH",
+      "accept": [
+        "ufw allow OpenSSH",
+        "ufw allow 'OpenSSH'",
+        "ufw allow ssh",
+        "ufw allow 22/tcp",
+        "ufw allow 22",
+        "ufw limit OpenSSH",
+        "ufw limit ssh"
+      ],
+      "output": "Rules updated",
+      "explanation": "The other way round, switching it on would have cut you off."
+    },
+    {
+      "id": "web",
+      "task": "Allow port 80 for TCP as well.",
+      "hint": "ufw allow 80/tcp",
+      "accept": [
+        "ufw allow 80/tcp",
+        "ufw allow http",
+        "ufw allow 80",
+        "ufw allow 'Nginx HTTP'"
+      ],
+      "output": "Rules updated",
+      "explanation": "Two doors are allowed now, and nothing is blocked yet. That comes next."
+    },
+    {
+      "id": "enable",
+      "task": "Switch the firewall on.",
+      "hint": "ufw enable (or ufw --force enable, which doesn't ask)",
+      "accept": [
+        "ufw enable",
+        "ufw --force enable",
+        "yes | ufw enable"
+      ],
+      "output": "Firewall is active and enabled on system startup",
+      "explanation": "By default, everything that comes in is refused unless a rule allows it."
+    },
+    {
+      "id": "admins",
+      "task": "Who is in the group sudo?",
+      "hint": "getent group sudo",
+      "accept": [
+        "getent group sudo",
+        "grep sudo /etc/group",
+        "grep '^sudo' /etc/group",
+        "grep ^sudo: /etc/group"
+      ],
+      "output": "sudo:x:27:contractor,maya",
+      "explanation": "maya is a colleague. The contractor's work ended months ago."
+    },
+    {
+      "id": "contractor",
+      "task": "Take contractor out of the group sudo.",
+      "hint": "gpasswd -d contractor sudo",
+      "accept": [
+        "gpasswd -d contractor sudo",
+        "deluser contractor sudo",
+        "gpasswd --delete contractor sudo",
+        "usermod -rG sudo contractor"
+      ],
+      "output": "Removing user contractor from group sudo",
+      "explanation": "To close the account completely, add: usermod --lock --expiredate 1 contractor."
+    },
+    {
+      "id": "nopasswd",
+      "task": "Search /etc/sudoers.d for rules that need no password (NOPASSWD).",
+      "hint": "grep -r NOPASSWD /etc/sudoers.d",
+      "accept": [
+        "grep -r NOPASSWD /etc/sudoers.d",
+        "grep -r NOPASSWD /etc/sudoers.d/",
+        "grep -r NOPASSWD /etc/sudoers /etc/sudoers.d",
+        "grep -r NOPASSWD /etc/sudoers*",
+        "grep -rn NOPASSWD /etc/sudoers.d",
+        "grep -rn NOPASSWD /etc/sudoers.d/",
+        "grep -rn NOPASSWD /etc/sudoers /etc/sudoers.d",
+        "grep -rn NOPASSWD /etc/sudoers*",
+        "grep -R NOPASSWD /etc/sudoers.d",
+        "grep -R NOPASSWD /etc/sudoers.d/",
+        "grep -R NOPASSWD /etc/sudoers /etc/sudoers.d",
+        "grep -R NOPASSWD /etc/sudoers*",
+        "grep NOPASSWD /etc/sudoers.d/*"
+      ],
+      "output": "/etc/sudoers.d/deploy:deploy ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx\n/etc/sudoers.d/zz-temp:maya ALL=(root) NOPASSWD: ALL",
+      "explanation": "deploy may do exactly one thing, which is fine. maya may do everything without a password: whoever gets that account is root."
+    },
+    {
+      "id": "rule",
+      "task": "Delete the file with maya's rule. (maya keeps sudo through the group, with a password.)",
+      "hint": "rm /etc/sudoers.d/zz-temp",
+      "accept": [
+        "rm /etc/sudoers.d/zz-temp",
+        "rm -f /etc/sudoers.d/zz-temp",
+        "rm -v /etc/sudoers.d/zz-temp"
+      ],
+      "explanation": "One narrow rule is left. sudo reads the folder each time, so there's nothing to reload."
+    },
+    {
+      "id": "setuid",
+      "task": "List the setuid programs on this disk, and look for one that doesn't belong.",
+      "hint": "find / -xdev -type f -perm -4000",
+      "accept": [
+        "find / -xdev -type f -perm -4000",
+        "find / -xdev -type f -perm -4000 2>/dev/null",
+        "find / -xdev -type f -perm -4000 2> /dev/null",
+        "find / -type f -perm -4000",
+        "find / -type f -perm -4000 2>/dev/null",
+        "find / -type f -perm -4000 2> /dev/null",
+        "find / -perm -4000",
+        "find / -perm -4000 2>/dev/null",
+        "find / -perm -4000 2> /dev/null",
+        "find / -xdev -perm -4000",
+        "find / -xdev -perm -4000 2>/dev/null",
+        "find / -xdev -perm -4000 2> /dev/null",
+        "find / -perm -u=s -type f",
+        "find / -perm -u=s -type f 2>/dev/null",
+        "find / -perm -u=s -type f 2> /dev/null",
+        "find / -perm /4000",
+        "find / -perm /4000 2>/dev/null",
+        "find / -perm /4000 2> /dev/null"
+      ],
+      "output": "/usr/lib/cargo/bin/sudo\n/usr/lib/cargo/bin/su\n/usr/lib/openssh/ssh-keysign\n/usr/lib/dbus-1.0/dbus-daemon-launch-helper\n/usr/local/bin/syscheck\n/usr/bin/gpasswd\n/usr/bin/chfn\n/usr/bin/umount\n/usr/bin/mount\n/usr/bin/passwd\n/usr/bin/chsh\n/usr/bin/su\n/usr/bin/sudo.ws",
+      "explanation": "/usr/local/bin/syscheck isn't from any package. cmp shows that it's a copy of bash: every user can become root with it."
+    },
+    {
+      "id": "shell",
+      "task": "Take away its setuid bit.",
+      "hint": "chmod u-s /usr/local/bin/syscheck",
+      "accept": [
+        "chmod u-s /usr/local/bin/syscheck",
+        "chmod 755 /usr/local/bin/syscheck",
+        "chmod -s /usr/local/bin/syscheck",
+        "chmod 0755 /usr/local/bin/syscheck",
+        "rm /usr/local/bin/syscheck",
+        "rm -f /usr/local/bin/syscheck"
+      ],
+      "explanation": "On a real server, don't stop here. A hidden root shell means that somebody was root before you, so plan to build the machine new."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "root"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/root"
+    },
+    {
+      "accept": [
+        "ls /etc/ssh/sshd_config.d",
+        "ls /etc/ssh/sshd_config.d/",
+        "ls -l /etc/ssh/sshd_config.d"
+      ],
+      "output": "05-migration.conf"
+    },
+    {
+      "accept": [
+        "cat /etc/ssh/sshd_config.d/05-migration.conf"
+      ],
+      "output": "# added for the move, take out later\nPasswordAuthentication yes"
+    },
+    {
+      "accept": [
+        "ufw status",
+        "ufw status verbose"
+      ],
+      "output": "Status: inactive"
+    },
+    {
+      "accept": [
+        "ls /etc/sudoers.d",
+        "ls -l /etc/sudoers.d",
+        "ls /etc/sudoers.d/"
+      ],
+      "output": "README  deploy  zz-temp"
+    },
+    {
+      "accept": [
+        "cat /etc/sudoers.d/deploy"
+      ],
+      "output": "deploy ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx"
+    },
+    {
+      "accept": [
+        "cat /etc/sudoers.d/zz-temp"
+      ],
+      "output": "maya ALL=(root) NOPASSWD: ALL"
+    },
+    {
+      "accept": [
+        "ls /srv/export",
+        "ls -l /srv/export"
+      ],
+      "output": "customers.csv"
+    },
+    {
+      "accept": [
+        "ls -l /usr/local/bin/syscheck",
+        "ls -l /usr/local/bin"
+      ],
+      "output": "-rwsr-xr-x 1 root root 1540520 Dec 23 01:45 /usr/local/bin/syscheck"
+    },
+    {
+      "accept": [
+        "getent passwd | grep sh$",
+        "getent passwd | grep 'sh$'"
+      ],
+      "output": "root:x:0:0:root:/root:/bin/bash\nubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash\nmaya:x:1001:1001::/home/maya:/bin/bash\ncontractor:x:1002:1002::/home/contractor:/bin/bash\ndeploy:x:990:990::/home/deploy:/bin/sh"
+    },
+    {
+      "accept": [
+        "wc -l ~/.ssh/authorized_keys"
+      ],
+      "output": "1 /root/.ssh/authorized_keys"
+    },
+    {
+      "accept": [
+        "cmp /bin/bash /usr/local/bin/syscheck"
+      ],
+      "output": "(no output)"
+    }
+  ]
+}

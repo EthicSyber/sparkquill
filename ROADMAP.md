@@ -172,7 +172,7 @@ After the outline lessons are written, every school grows: more projects to buil
 - ⬜ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults
 - ⬜ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development
 - ⬜ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest
-- 🔨 **Linux from the ground up**: a Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match. LX0–LX3 and two labs (1.20.1), LX4–LX7 and three labs (1.20.2) written; LX8–LX11 outlined
+- ✅ **Linux from the ground up**: a 12-lesson Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match. LX0–LX3 and two labs (1.20.1), LX4–LX7 and three labs (1.20.2), LX8–LX11 and three labs (1.20.3)
 
 ## v1.21: Terminal Lab, level two ⬜
 

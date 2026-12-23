@@ -842,6 +842,422 @@
       "answer": "B",
       "category": "LX7: Disks, packages and updates",
       "explanation": "A running program keeps the old code in memory. `needrestart` lists what still needs a restart."
+    },
+    {
+      "id": "lx08-q1",
+      "type": "multiple-choice",
+      "prompt": "`nc -vz web1 80` says \"connection refused\". What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The machine is switched off or has a wrong address"
+        },
+        {
+          "id": "B",
+          "text": "The machine answers, but nothing listens on port 80"
+        },
+        {
+          "id": "C",
+          "text": "A firewall on the way silently drops the packets"
+        },
+        {
+          "id": "D",
+          "text": "The web server is running but answers with an error"
+        }
+      ],
+      "answer": "B",
+      "category": "LX8: Networking",
+      "explanation": "Refused is an answer, so the machine and the route are fine. A silent firewall or a missing machine gives a timeout."
+    },
+    {
+      "id": "lx08-q2",
+      "type": "multiple-choice",
+      "prompt": "`ss -tlnp` shows a database on `127.0.0.1:5432`. Who can connect to it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every machine on the local network"
+        },
+        {
+          "id": "B",
+          "text": "Only programs on the same machine"
+        },
+        {
+          "id": "C",
+          "text": "Every machine that has an SSH key"
+        },
+        {
+          "id": "D",
+          "text": "Only the user who started the database"
+        }
+      ],
+      "answer": "B",
+      "category": "LX8: Networking",
+      "explanation": "`127.0.0.1` is loopback. From elsewhere, an SSH tunnel with `-L` reaches it without opening the port."
+    },
+    {
+      "id": "lx08-q3",
+      "type": "multiple-choice",
+      "prompt": "Which file goes on a server so that you can log in with a key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Your private key, as the file `~/.ssh/id_ed25519`"
+        },
+        {
+          "id": "B",
+          "text": "Your public key, as a line in `~/.ssh/authorized_keys`"
+        },
+        {
+          "id": "C",
+          "text": "Both keys together, as a file in `/etc/ssh/keys/`"
+        },
+        {
+          "id": "D",
+          "text": "The server's own key, as a line in `~/.ssh/known_hosts`"
+        }
+      ],
+      "answer": "B",
+      "category": "LX8: Networking",
+      "explanation": "The private key never leaves your machine. The public one isn't a secret."
+    },
+    {
+      "id": "lx08-q4",
+      "type": "multiple-choice",
+      "prompt": "A program finds `web1`, but `dig web1` returns nothing. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`dig` only works for names that end in `.com`"
+        },
+        {
+          "id": "B",
+          "text": "The name is in `/etc/hosts`, which `dig` doesn't read"
+        },
+        {
+          "id": "C",
+          "text": "The program uses IPv6, and `dig` can't show that"
+        },
+        {
+          "id": "D",
+          "text": "The DNS answer has a TTL that is too short to show"
+        }
+      ],
+      "answer": "B",
+      "category": "LX8: Networking",
+      "explanation": "`dig` asks a DNS server. `getent hosts` looks names up the way programs do, with `/etc/hosts` first."
+    },
+    {
+      "id": "lx09-q1",
+      "type": "multiple-choice",
+      "prompt": "The server restarted in the night. Which command shows errors from before the restart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`journalctl -b -p err`"
+        },
+        {
+          "id": "B",
+          "text": "`journalctl -b -1 -p err`"
+        },
+        {
+          "id": "C",
+          "text": "`journalctl -f -p err`"
+        },
+        {
+          "id": "D",
+          "text": "`journalctl -k -n 1`"
+        }
+      ],
+      "answer": "B",
+      "category": "LX9: Logs",
+      "explanation": "`-b -1` is the previous run, `-b` alone the current one. `-p err` keeps errors and worse."
+    },
+    {
+      "id": "lx09-q2",
+      "type": "multiple-choice",
+      "prompt": "What in `auth.log` is the clearest sign of a break-in by guessing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Thousands of `Failed password` lines from one address"
+        },
+        {
+          "id": "B",
+          "text": "An `Accepted` line from an address that failed many times before"
+        },
+        {
+          "id": "C",
+          "text": "A `Failed password` line for a user who exists"
+        },
+        {
+          "id": "D",
+          "text": "Many `invalid user` lines within a few minutes"
+        }
+      ],
+      "answer": "B",
+      "category": "LX9: Logs",
+      "explanation": "Failures are attempts, and every public server has them. The success afterwards is what counts."
+    },
+    {
+      "id": "lx09-q3",
+      "type": "multiple-choice",
+      "prompt": "Why should `sshreport.sh` read the address from the end of a failed login line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The end of the line is quicker for `awk` to find"
+        },
+        {
+          "id": "B",
+          "text": "The user name before it is chosen by the attacker"
+        },
+        {
+          "id": "C",
+          "text": "The address at the start is always the server's own"
+        },
+        {
+          "id": "D",
+          "text": "The start of the line is missing in rotated logs"
+        }
+      ],
+      "answer": "B",
+      "category": "LX9: Logs",
+      "explanation": "A name such as `x from 192.0.2.1` would put a false address in front of the real one."
+    },
+    {
+      "id": "lx09-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `logrotate` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sends each log line to a second machine"
+        },
+        {
+          "id": "B",
+          "text": "Renames, compresses and in the end deletes old logs"
+        },
+        {
+          "id": "C",
+          "text": "Sorts the lines of a log by time and priority"
+        },
+        {
+          "id": "D",
+          "text": "Moves the log files between two disks"
+        }
+      ],
+      "answer": "B",
+      "category": "LX9: Logs",
+      "explanation": "Without it, text logs grow until the disk is full. The journal has its own limit."
+    },
+    {
+      "id": "lx10-q1",
+      "type": "multiple-choice",
+      "prompt": "You set `PasswordAuthentication no` in `sshd_config`, but passwords still work after a reload. How do you find out why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run `sudo ufw status` and look for a rule that allows port 22 twice"
+        },
+        {
+          "id": "B",
+          "text": "Run `sudo sshd -T` and look for a file in `sshd_config.d` that says yes"
+        },
+        {
+          "id": "C",
+          "text": "Restart the machine, because SSH reads its settings only at boot"
+        },
+        {
+          "id": "D",
+          "text": "Delete `~/.ssh/known_hosts`, where the old setting is remembered"
+        }
+      ],
+      "answer": "B",
+      "category": "LX10: Hardening",
+      "explanation": "The files in `sshd_config.d` are read first, and the first value wins. `-T` shows what's in force."
+    },
+    {
+      "id": "lx10-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do before `ufw enable` on a server that you reach by SSH?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`ufw default allow incoming`"
+        },
+        {
+          "id": "B",
+          "text": "`ufw allow OpenSSH`"
+        },
+        {
+          "id": "C",
+          "text": "`systemctl stop ssh`"
+        },
+        {
+          "id": "D",
+          "text": "`ufw deny 22/tcp`"
+        }
+      ],
+      "answer": "B",
+      "category": "LX10: Hardening",
+      "explanation": "Otherwise the firewall blocks your next connection. Test with a new session while the old one is open."
+    },
+    {
+      "id": "lx10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a `sudo` rule for `find` as good as full root rights?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`find` can show the contents of every folder"
+        },
+        {
+          "id": "B",
+          "text": "`find` can start any other program with `-exec`"
+        },
+        {
+          "id": "C",
+          "text": "`find` always runs with the setuid bit"
+        },
+        {
+          "id": "D",
+          "text": "`find` remembers the `sudo` password for later"
+        }
+      ],
+      "answer": "B",
+      "category": "LX10: Hardening",
+      "explanation": "The same goes for `vim`, `less`, `tar` and others that can start a shell. Allow a fixed command or a small script instead."
+    },
+    {
+      "id": "lx10-q4",
+      "type": "multiple-choice",
+      "prompt": "What is configuration drift?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A clock on a server runs slower than the others"
+        },
+        {
+          "id": "B",
+          "text": "A machine slowly moves away from how it was set up"
+        },
+        {
+          "id": "C",
+          "text": "An attacker moves from one machine to the next"
+        },
+        {
+          "id": "D",
+          "text": "A service moves to another port after a restart"
+        }
+      ],
+      "answer": "B",
+      "category": "LX10: Hardening",
+      "explanation": "Tests, updates and quick fixes add up. A script such as `hardcheck.sh` compares the machine with your rules."
+    },
+    {
+      "id": "lx11-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that `setup.sh` is idempotent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can only be run once on each machine"
+        },
+        {
+          "id": "B",
+          "text": "Running it again changes nothing that's already right"
+        },
+        {
+          "id": "C",
+          "text": "It undoes all its changes if one step fails"
+        },
+        {
+          "id": "D",
+          "text": "It runs faster on machines with more processors"
+        }
+      ],
+      "answer": "B",
+      "category": "LX11: Ship it",
+      "explanation": "So you can run it after every change to the folder, or when it stopped halfway."
+    },
+    {
+      "id": "lx11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why put nginx in front of a small Python service?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It translates the Python code into something a browser can read"
+        },
+        {
+          "id": "B",
+          "text": "It handles HTTPS and bad visitors, and the service stays on `127.0.0.1`"
+        },
+        {
+          "id": "C",
+          "text": "It keeps a copy of the database in case the service loses its data"
+        },
+        {
+          "id": "D",
+          "text": "It starts the service again whenever the program has crashed"
+        }
+      ],
+      "answer": "B",
+      "category": "LX11: Ship it",
+      "explanation": "nginx is built for the open internet. Restarting after a crash is systemd's job."
+    },
+    {
+      "id": "lx11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `backup.sh` use `.backup` in `sqlite3` and not `cp`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`cp` can't read files that belong to another user"
+        },
+        {
+          "id": "B",
+          "text": "`cp` could copy the file in the middle of a change"
+        },
+        {
+          "id": "C",
+          "text": "`cp` would change the time of the original file"
+        },
+        {
+          "id": "D",
+          "text": "`cp` needs the guestbook to be running"
+        }
+      ],
+      "answer": "B",
+      "category": "LX11: Ship it",
+      "explanation": "`.backup` gives a complete copy while the program keeps running."
+    },
+    {
+      "id": "lx11-q4",
+      "type": "multiple-choice",
+      "prompt": "When do you know that a backup works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the backup job ends without an error"
+        },
+        {
+          "id": "B",
+          "text": "When you've restored it and checked the result"
+        },
+        {
+          "id": "C",
+          "text": "When the file is bigger than the one before"
+        },
+        {
+          "id": "D",
+          "text": "When a copy of it is on a second machine"
+        }
+      ],
+      "answer": "B",
+      "category": "LX11: Ship it",
+      "explanation": "Everything before that is a hope. Practise the restore, and write down the date."
     }
   ]
 }
