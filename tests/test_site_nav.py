@@ -1,4 +1,4 @@
-"""Every page shares one main menu: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI."""
+"""Every page shares one main menu: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI icons, and the author's profile."""
 from __future__ import annotations
 
 import re
@@ -12,6 +12,8 @@ from .conftest import ROOT
 WEB = ROOT / "web"
 REPO = "https://github.com/EthicSyber/sparkquill"
 PYPI = "https://pypi.org/project/sparkquill/"
+PROFILE = "https://ethicsyber.github.io/cyber-profile/"
+EXTERNAL = [(REPO, "GitHub"), (PYPI, "PyPI"), (PROFILE, "EthicSyber")]
 CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html",
            "builder.html": "quizzes.html", "terminal.html": "terminal.html", "academy.html": "academy.html",
            "api.html": "api.html", "about.html": None, "sql.html": "terminal.html"}
@@ -24,8 +26,10 @@ MENU = [("Home", "./"), ("Quizzes", "quizzes.html"), ("Labs", "terminal.html"), 
 def nav_links(html: str) -> list[tuple[str, str, bool]]:
     nav = re.search(r'<nav id="site-nav" class="site-nav" aria-label="Main">(.*?)</nav>', html, re.S)
     assert nav, "missing the main menu"
+    # what a screen reader hears: icons and the ">_" mark are aria-hidden, so they don't count as a label
+    spoken = re.sub(r'<(svg|span)\b[^>]*aria-hidden="true"[^>]*>.*?</\1>', "", nav.group(1), flags=re.S)
     return [(href, re.sub(r"<[^>]+>", "", label).strip(), "aria-current" in attrs)
-            for attrs, href, label in re.findall(r'<a ((?:[^>]*?)href="([^"]+)"[^>]*)>(.*?)</a>', nav.group(1), re.S)]
+            for attrs, href, label in re.findall(r'<a ((?:[^>]*?)href="([^"]+)"[^>]*)>(.*?)</a>', spoken, re.S)]
 
 
 def test_every_page_is_covered():
@@ -36,7 +40,7 @@ def test_every_page_is_covered():
 def test_page_has_the_shared_menu(page):
     html = (WEB / page).read_text(encoding="utf-8")
     links = nav_links(html)
-    assert [(href, label) for href, label, _ in links] == [(href, label) for label, href in MENU] + [(REPO, "GitHub"), (PYPI, "PyPI")]
+    assert [(href, label) for href, label, _ in links] == [(href, label) for label, href in MENU] + EXTERNAL
     assert [href for href, _, current in links if current] == ([CURRENT[page]] if CURRENT[page] else [])
     assert 'class="nav-toggle"' in html and 'aria-controls="site-nav"' in html and " hidden>" in html
     assert 'class="footer-nav"' in html and 'href="about.html"' in html
@@ -53,6 +57,6 @@ def test_academy_pages_have_the_menu_one_level_up(site, page):
     html = (site / page).read_text(encoding="utf-8")
     links = nav_links(html)
     assert [(href, label) for href, label, _ in links] == \
-        [("../../" + href.removeprefix("./"), label) for label, href in MENU] + [(REPO, "GitHub"), (PYPI, "PyPI")]
+        [("../../" + href.removeprefix("./"), label) for label, href in MENU] + EXTERNAL
     assert [href for href, _, current in links if current] == ["../../academy.html"]
     assert 'href="#main"' in html and 'href="../../about.html"' in html

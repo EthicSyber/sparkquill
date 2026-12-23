@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.19.42] - 2026-12-22
+
+### Added
+
+- Main menu: **EthicSyber**, a button on every page that links to the author's [profile site](https://ethicsyber.github.io/cyber-profile/).
+
+### Changed
+
+- Main menu: GitHub and PyPI are now icons (their own logos, with the name as a tooltip and for screen readers), and Python API is a Python logo in blue and cyan followed by **API**. On phones the two icons share one row, and narrow windows switch to the Menu button a little sooner so labels never wrap.
+
 ## [1.19.41] - 2026-12-22
 
 The last two outlined lessons, both about C# 15 unions. Every lesson in the Academy is now written.
