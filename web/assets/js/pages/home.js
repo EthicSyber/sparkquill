@@ -4,7 +4,8 @@ import { h, mount, $, download } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
 import { checkBackup, exportBackup, mergeBackup } from '../core/backup.js';
 import { ImportExportError, wrapError } from '../core/errors.js';
-import { MAX_IMPORT_BYTES, fetchJson, loadCatalog } from '../core/decks.js';
+import { MAX_IMPORT_BYTES, fetchJson, loadCatalog, loadCustomDecks } from '../core/decks.js';
+import { studyCounts } from '../core/study.js';
 import { allEntries } from '../core/academy.js';
 import { loadLabCatalog } from '../core/lab.js';
 import { Keys, loadAcademy, loadProfile, saveAcademy, saveProfile } from '../core/storage.js';
@@ -129,6 +130,13 @@ boot(async ({ store }) => {
     if (id && titles[id]) a.textContent = titles[id];
   }
   if (decks) $('#mode-quizzes').textContent = `${decks.decks.length} decks, ${questions} questions →`;
+  if (decks) {
+    const { due } = studyCounts(store, [...decks.decks.map((d) => d.id), ...Object.keys(loadCustomDecks(store)).map((id) => `custom:${id}`)]);
+    if (due) {
+      mount($('#due-today'), h('a', { href: 'play.html?deck=study:due' }, `${due} question${due === 1 ? ' is' : 's are'} due for review today →`));
+      $('#due-today').hidden = false;
+    }
+  }
   if (labs) $('#mode-labs').textContent = `${labs.labs.length} labs →`;
   if (lessons !== null) $('#mode-academy').textContent = `${academy.tracks.length} tracks, ${lessons} lessons →`;
   mount(

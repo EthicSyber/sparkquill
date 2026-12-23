@@ -5,6 +5,7 @@
 import { DeckLoadError, ImportExportError, LegacyFormatError, ErrorCode, wrapError } from './errors.js';
 import { validateCatalog, validateDeck, DECK_SCHEMA } from './schema.js';
 import { Keys } from './storage.js';
+import { STUDY_KINDS, forget, studyRefs } from './study.js';
 
 export const FETCH_TIMEOUT_MS = 10000;
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
@@ -86,14 +87,15 @@ export function deleteCustomDeck(store, id) {
   const saved = store.get(Keys.customDecks, {}) || {};
   delete saved[id];
   store.set(Keys.customDecks, saved);
-  store.remove(Keys.session(id));
+  store.remove(Keys.session(`custom:${id}`));
+  forget(store, `custom:${id}`);
 }
 
 /**
  * Find a deck by id: custom decks first (prefixed "custom:"), then the catalog.
  * @returns {Promise<{deck: object, source: 'custom'|'builtin'}>}
  */
-export async function loadDeck(id, { store, base = 'decks/', ...opts } = {}) {
+export async function loadDeck(id, { store, base = 'decks/', catalog = null, ...opts } = {}) {
   if (typeof id !== 'string' || !id) {
     throw new DeckLoadError('No deck was chosen.', { code: ErrorCode.DECK_NOT_FOUND, hint: 'Pick a deck from the library.' });
   }
@@ -108,8 +110,8 @@ export async function loadDeck(id, { store, base = 'decks/', ...opts } = {}) {
     }
     return { deck, source: 'custom' };
   }
-  const catalog = await loadCatalog({ base, ...opts });
-  const entry = catalog.decks.find((d) => d.id === id);
+  const { decks } = catalog ?? (await loadCatalog({ base, ...opts }));
+  const entry = decks.find((d) => d.id === id);
   if (!entry) {
     throw new DeckLoadError(`There is no deck called "${id}".`, { code: ErrorCode.DECK_NOT_FOUND, hint: 'Pick a deck from the library.' });
   }
@@ -121,6 +123,49 @@ export async function loadDeck(id, { store, base = 'decks/', ...opts } = {}) {
     });
   }
   return { deck, source: 'builtin' };
+}
+
+/** Most questions one study run offers. The rest wait for the next run. */
+export const MAX_STUDY = 200;
+export const STUDY_PREFIX = 'study:';
+
+/**
+ * Build the deck of a study run ("study:due", "study:weak", "study:flagged") from questions of many
+ * decks. Each question keeps everything it has, gets the id "<deck>/<question>" and a `source` with
+ * the deck and question it came from. Questions that no longer exist are forgotten.
+ * @param {string[]} [options.savedIds]  Question ids of a paused run: `all` has these too, `deck` only what is up now.
+ * @returns {Promise<{deck: object, all: object}>}
+ */
+export async function loadStudyDeck(id, { store, savedIds = [], ...opts }) {
+  const kind = id.slice(STUDY_PREFIX.length);
+  if (!Object.hasOwn(STUDY_KINDS, kind)) {
+    throw new DeckLoadError(`There is no study run called "${kind}".`, { code: ErrorCode.DECK_NOT_FOUND, hint: 'Pick one on the quizzes page.' });
+  }
+  const catalog = await loadCatalog(opts);
+  const known = new Set([...catalog.decks.map((d) => d.id), ...Object.keys(loadCustomDecks(store)).map((c) => `custom:${c}`)]);
+  const refs = studyRefs(store, kind)
+    .filter((r) => known.has(r.deckId))
+    .slice(0, MAX_STUDY);
+  // A deck id never has a slash, so the first one ends it.
+  const saved = savedIds.map((s) => ({ deckId: s.slice(0, s.indexOf('/')), id: s.slice(s.indexOf('/') + 1) })).filter((r) => known.has(r.deckId));
+  const deckIds = [...new Set([...refs, ...saved].map((r) => r.deckId))];
+  const decks = new Map(await Promise.all(deckIds.map(async (d) => [d, (await loadDeck(d, { store, catalog, ...opts })).deck])));
+
+  const questions = new Map();
+  const gone = {};
+  for (const { deckId, id: questionId } of [...refs, ...saved]) {
+    const deck = decks.get(deckId);
+    const question = deck.questions.find((q) => q.id === questionId);
+    if (question)
+      questions.set(`${deckId}/${questionId}`, { ...question, id: `${deckId}/${questionId}`, source: { deckId, id: questionId, title: deck.title } });
+    else (gone[deckId] ??= []).push(questionId);
+  }
+  for (const [deckId, ids] of Object.entries(gone)) forget(store, deckId, ids);
+
+  const { title, about } = STUDY_KINDS[kind];
+  const all = { id, title, description: about, questions: [...questions.values()] };
+  const now = new Set(refs.map((r) => `${r.deckId}/${r.id}`));
+  return { all, deck: { ...all, questions: all.questions.filter((q) => now.has(q.id)) } };
 }
 
 /**

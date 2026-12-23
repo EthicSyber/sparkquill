@@ -57,6 +57,10 @@ test('a quiz is accessible from setup to results', async ({ page }) => {
   for (let i = 0; i < DECK.questions.length; i += 1) await answer(page, { wrong: i === 0, exam: true });
   await audit(page, 'exam results');
   await open(page, 'quizzes.html');
+  await audit(page, 'study cards with questions');
+  await open(page, 'play.html?deck=study:due');
+  await audit(page, 'nothing due');
+  await open(page, 'quizzes.html');
   await audit(page, 'library with a deck of your own');
 });
 

@@ -2,9 +2,9 @@
 import { VERSION, boot } from '../ui/shell.js';
 import { h, mount, $, param, richText, exhibit, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
-import { loadDeck } from '../core/decks.js';
+import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../core/engine.js';
-import { isFlagged, loadFlags, setFlag } from '../core/study.js';
+import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
 import { answerIds } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
@@ -51,10 +51,20 @@ boot(async ({ store }) => {
   const sessionKey = Keys.session(deckId || '');
 
   mount(stage, h('p', { class: 'loading' }, 'Loading deck…'));
-  const { deck } = await loadDeck(deckId, { store });
+  /** A study run (study:due, study:weak, study:flagged) mixes questions from many decks. */
+  const study = deckId?.startsWith(STUDY_PREFIX) ? deckId.slice(STUDY_PREFIX.length) : null;
+  const savedOrder = store.get(sessionKey)?.order;
+  const loaded = study
+    ? await loadStudyDeck(deckId, { store, savedIds: Array.isArray(savedOrder) ? savedOrder.filter((id) => typeof id === 'string') : [] })
+    : await loadDeck(deckId, { store });
+  const { deck } = loaded;
+  /** What a paused run is restored from: a study run may hold questions that are no longer on its list. */
+  const resumeDeck = loaded.all ?? deck;
+  /** Where a question is remembered: its own deck, also in a study run. */
+  const home = (question) => question.source ?? { deckId, id: question.id, title: deck.title };
   document.title = `${deck.title} · SparkQuill`;
   $('#deck-title').textContent = deck.title;
-  $('#deck-meta').textContent = `${deck.questions.length} questions${deck.description ? ` · ${deck.description}` : ''}`;
+  $('#deck-meta').textContent = `${deck.questions.length} question${deck.questions.length === 1 ? '' : 's'}${deck.description ? ` · ${deck.description}` : ''}`;
 
   let session = null;
   let keyHandler = null;
@@ -66,13 +76,14 @@ boot(async ({ store }) => {
 
   /** Published decks only: nobody else can fix a deck that lives in your browser. */
   function reportLink(question) {
-    if (deckId.startsWith('custom:')) return null;
+    const from = home(question);
+    if (from.deckId.startsWith('custom:')) return null;
     return h(
       'p',
       { class: 'report-link' },
       h(
         'a',
-        { href: reportUrl(deck, question, VERSION), target: '_blank', rel: 'noopener noreferrer' },
+        { href: reportUrl({ id: from.deckId, title: from.title }, { ...question, id: from.id }, VERSION), target: '_blank', rel: 'noopener noreferrer' },
         'Report a problem with this question',
         h('span', { class: 'visually-hidden' }, ' (opens GitHub in a new tab)'),
       ),
@@ -141,7 +152,9 @@ boot(async ({ store }) => {
         warnings: limit > 10 ? [[10, '10 seconds left']] : [],
         onTimeout: guard(() => {
           if (session.isAnswered) return;
+          const { question } = session.current();
           const result = session.timeout();
+          remember(question, result, limit);
           save();
           showOutcome(result);
         }),
@@ -159,10 +172,31 @@ boot(async ({ store }) => {
     renderResults();
   }
 
+  /** Put the answer on the question's card, for the weak spots and the review days. */
+  function remember(question, result, seconds) {
+    const from = home(question);
+    try {
+      result.card = recordAnswer(store, from.deckId, from.id, result.correct, seconds);
+    } catch (err) {
+      toastError(err);
+    }
+  }
+
+  /** When the question comes back, under the feedback. */
+  function reviewNote({ card }) {
+    if (!card) return null;
+    const days = Math.round((Date.parse(card.due) - Date.parse(card.last)) / 86_400_000);
+    const when = days === 1 ? 'tomorrow' : `in ${days} days`;
+    return h('p', { class: 'review-note' }, `Memory box ${card.box} of ${BOX_DAYS.length} · comes back ${when}`);
+  }
+
   /** Record an answer. In an exam that goes straight on to the next question. */
   function submitAnswer(picked, elapsed, showOutcome) {
     if (session.examEndsAt !== null && Date.now() >= session.examEndsAt) return endExam();
-    const result = session.answer(picked, { elapsed: elapsed() });
+    const { question } = session.current();
+    const seconds = elapsed();
+    const result = session.answer(picked, { elapsed: seconds });
+    remember(question, result, seconds);
     if (session.examMinutes !== null) return goOn();
     save();
     return showOutcome(result);
@@ -194,10 +228,11 @@ boot(async ({ store }) => {
       button.setAttribute('aria-pressed', String(on));
       mount(button, h('span', { 'aria-hidden': 'true' }, on ? '⚑ ' : '⚐ '), on ? 'Flagged' : 'Flag');
     };
-    draw(isFlagged(loadFlags(store), deckId, question.id));
+    const from = home(question);
+    draw(isFlagged(loadFlags(store), from.deckId, from.id));
     button.addEventListener('click', () => {
       try {
-        draw(setFlag(store, deckId, question.id, button.getAttribute('aria-pressed') !== 'true'));
+        draw(setFlag(store, from.deckId, from.id, button.getAttribute('aria-pressed') !== 'true'));
       } catch (err) {
         toastError(err);
       }
@@ -262,7 +297,7 @@ boot(async ({ store }) => {
     let resumable = null;
     if (saved) {
       try {
-        resumable = QuizSession.restore(deck, saved);
+        resumable = QuizSession.restore(resumeDeck, saved);
       } catch {
         store.remove(sessionKey);
       }
@@ -274,8 +309,15 @@ boot(async ({ store }) => {
       return;
     }
 
+    if (!deck.questions.length) {
+      renderEmptyStudy(resumable);
+      return;
+    }
+
     const difficulties = deckDifficulties(deck);
-    const categories = deckCategories(deck);
+    /** A study run is narrowed down by deck; its categories come from everywhere. */
+    const groupOf = (q) => (study ? q.source.title : q.category);
+    const categories = study ? [...new Set(deck.questions.map(groupOf))].sort((a, b) => a.localeCompare(b)) : deckCategories(deck);
     const counts = [10, 20, 30, 50].filter((n) => n < deck.questions.length);
 
     const form = h(
@@ -308,8 +350,8 @@ boot(async ({ store }) => {
           h(
             'select',
             { name: 'limit' },
-            counts.map((n) => h('option', { value: String(n) }, String(n))),
-            h('option', { value: '', selected: true }, `All (${deck.questions.length})`),
+            counts.map((n) => h('option', { value: String(n), selected: study !== null && n === 20 }, String(n))),
+            h('option', { value: '', selected: study === null || deck.questions.length <= 20 }, `All (${deck.questions.length})`),
           ),
         ),
         difficulties.length > 1
@@ -329,7 +371,7 @@ boot(async ({ store }) => {
           ? h(
               'label',
               { class: 'field' },
-              h('span', { class: 'field__label' }, 'Category'),
+              h('span', { class: 'field__label' }, study ? 'Deck' : 'Category'),
               h(
                 'select',
                 { name: 'category' },
@@ -369,35 +411,15 @@ boot(async ({ store }) => {
           : null,
       ),
       h('p', { class: 'form-error', role: 'alert', hidden: true }),
-      h(
-        'div',
-        { class: 'actions' },
-        h('button', { class: 'btn btn--primary', type: 'submit' }, 'Start run'),
-        resumable
-          ? h(
-              'button',
-              {
-                class: 'btn',
-                type: 'button',
-                onclick: guard(() => {
-                  session = resumable;
-                  renderQuestion();
-                }),
-              },
-              resumable.examEndsAt === null
-                ? `Resume (${resumable.index + (resumable.isAnswered ? 1 : 0)}/${resumable.total} answered)`
-                : `Resume exam (${resumable.index}/${resumable.total} answered, clock running)`,
-            )
-          : null,
-      ),
+      h('div', { class: 'actions' }, h('button', { class: 'btn btn--primary', type: 'submit' }, 'Start run'), resumable ? resumeButton(resumable) : null),
     );
 
-    /** How many questions the chosen settings give. */
-    const poolSize = () => {
-      const { limit, difficulty, category } = Object.fromEntries(new FormData(form));
-      const pool = deck.questions.filter((q) => (!difficulty || q.difficulty === difficulty) && (!category || q.category === category)).length;
-      return limit ? Math.min(Number(limit), pool) : pool;
+    /** The questions the chosen settings leave, before the limit. */
+    const pool = () => {
+      const { difficulty, category } = Object.fromEntries(new FormData(form));
+      return deck.questions.filter((q) => (!difficulty || q.difficulty === difficulty) && (!category || groupOf(q) === category));
     };
+    const poolSize = () => Math.min(Number(form.elements.limit.value) || Infinity, pool().length);
     const { minutes } = form.elements;
     let ownMinutes = false;
     minutes.addEventListener('input', () => {
@@ -418,9 +440,14 @@ boot(async ({ store }) => {
       try {
         lessonSeen.clear();
         session = QuizSession.create(deck, {
-          limit,
-          difficulty: data.get('difficulty') || undefined,
-          category: data.get('category') || undefined,
+          // A study list has its most useful questions first, so the limit takes those before anything is shuffled.
+          ...(study
+            ? {
+                questionIds: pool()
+                  .slice(0, limit)
+                  .map((q) => q.id),
+              }
+            : { limit, difficulty: data.get('difficulty') || undefined, category: data.get('category') || undefined }),
           shuffleQuestions: data.get('shuffleQuestions') === 'on',
           shuffleChoices: data.get('shuffleChoices') === 'on',
           lessons: data.get('lessons') === 'on',
@@ -439,6 +466,37 @@ boot(async ({ store }) => {
 
     mount(stage, form);
     form.querySelector('select')?.focus();
+  }
+
+  function resumeButton(resumable) {
+    return h(
+      'button',
+      {
+        class: 'btn',
+        type: 'button',
+        onclick: guard(() => {
+          session = resumable;
+          renderQuestion();
+        }),
+      },
+      resumable.examEndsAt === null
+        ? `Resume (${resumable.index + (resumable.isAnswered ? 1 : 0)}/${resumable.total} answered)`
+        : `Resume exam (${resumable.index}/${resumable.total} answered, clock running)`,
+    );
+  }
+
+  /** A study list with nothing on it, maybe with a paused run. */
+  function renderEmptyStudy(resumable) {
+    mount(
+      stage,
+      h(
+        'section',
+        { class: 'setup panel' },
+        h('h2', { class: 'panel__title' }, 'All clear'),
+        h('p', {}, STUDY_KINDS[study].empty),
+        h('div', { class: 'actions' }, resumable ? resumeButton(resumable) : null, h('a', { class: 'btn', href: 'quizzes.html' }, 'All quizzes')),
+      ),
+    );
   }
 
   /* ------------------------------------------------------------- question */
@@ -504,6 +562,7 @@ boot(async ({ store }) => {
               h('span', {}, result.correct ? ' Correct.' : ` Correct answer: ${rightText}`),
             ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
+        reviewNote(result),
         reportLink(question),
       );
       const last = session.index + 1 >= session.total;
@@ -646,6 +705,7 @@ boot(async ({ store }) => {
       h(
         'ul',
         { class: 'tags' },
+        question.source ? h('li', { class: 'tag' }, question.source.title) : null,
         question.category ? h('li', { class: 'tag' }, question.category) : null,
         question.difficulty ? h('li', { class: `tag tag--${question.difficulty}` }, DIFFICULTY_LABEL[question.difficulty]) : null,
         tags,
@@ -732,6 +792,7 @@ boot(async ({ store }) => {
           question.accept.map((a) => h('code', { class: 'accepted__item' }, a)),
         ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
+        reviewNote(result),
         reportLink(question),
       );
       const last = session.index + 1 >= session.total;
@@ -854,7 +915,7 @@ boot(async ({ store }) => {
 
     const settings = r.settings || {};
     const flags = loadFlags(store);
-    const flagged = r.answers.filter((a) => isFlagged(flags, deckId, a.question.id));
+    const flagged = r.answers.filter((a) => isFlagged(flags, home(a.question).deckId, home(a.question).id));
     /** Practise some of this run's questions again. */
     const retry = (answers, word) =>
       answers.length
@@ -865,7 +926,7 @@ boot(async ({ store }) => {
               type: 'button',
               onclick: guard(() => {
                 lessonSeen.clear();
-                session = QuizSession.create(deck, {
+                session = QuizSession.create(session.deck, {
                   questionIds: answers.map((a) => a.question.id),
                   shuffleChoices: settings.shuffleChoices !== false,
                   timed: settings.timed !== false,
@@ -905,26 +966,28 @@ boot(async ({ store }) => {
         h(
           'div',
           { class: 'actions' },
-          h(
-            'button',
-            {
-              class: 'btn btn--primary',
-              type: 'button',
-              onclick: guard(() => {
-                lessonSeen.clear();
-                session = QuizSession.create(deck, {
-                  ...settings,
-                  examMinutes: settings.examMinutes || null,
-                  limit: settings.limit || undefined,
-                  difficulty: settings.difficulty || undefined,
-                  category: settings.category || undefined,
-                });
-                save();
-                renderQuestion();
-              }),
-            },
-            'Run again',
-          ),
+          study
+            ? h('a', { class: 'btn btn--primary', href: `play.html?deck=${encodeURIComponent(deckId)}` }, 'Go again')
+            : h(
+                'button',
+                {
+                  class: 'btn btn--primary',
+                  type: 'button',
+                  onclick: guard(() => {
+                    lessonSeen.clear();
+                    session = QuizSession.create(deck, {
+                      ...settings,
+                      examMinutes: settings.examMinutes || null,
+                      limit: settings.limit || undefined,
+                      difficulty: settings.difficulty || undefined,
+                      category: settings.category || undefined,
+                    });
+                    save();
+                    renderQuestion();
+                  }),
+                },
+                'Run again',
+              ),
           retry(r.missed, 'missed'),
           retry(flagged, 'flagged'),
           h('a', { class: 'btn btn--ghost', href: 'quizzes.html' }, 'All quizzes'),

@@ -16,6 +16,7 @@ export const Keys = Object.freeze({
   customDecks: 'custom-decks',
   history: 'history',
   flags: 'flags',
+  study: 'study',
   settings: 'settings',
   session: (deckId) => `session:${deckId}`,
   builderDraft: 'builder-draft',

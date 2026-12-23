@@ -4,6 +4,8 @@ import { h, mount, $ } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
 import { loadCatalog, loadCustomDecks, deleteCustomDeck } from '../core/decks.js';
 import { Keys, loadProfile, summariseHistory } from '../core/storage.js';
+import { studyCounts } from '../core/study.js';
+import { studyCards } from '../ui/studycards.js';
 import { profileStrip } from '../ui/profile.js';
 
 boot(async ({ store }) => {
@@ -70,6 +72,7 @@ boot(async ({ store }) => {
                       deleteCustomDeck(store, d.id);
                       toast(`Deleted "${d.title}".`, 'success');
                       renderCustom();
+                      renderStudy();
                     } catch (err) {
                       toastError(err);
                     }
@@ -113,6 +116,11 @@ boot(async ({ store }) => {
     );
   }
 
+  function renderStudy() {
+    const ids = [...catalog.decks.map((d) => d.id), ...Object.keys(loadCustomDecks(store)).map((id) => `custom:${id}`)];
+    mount($('#study-cards'), studyCards(studyCounts(store, ids)));
+  }
+
   function renderTags() {
     const tags = [...new Set(catalog.decks.flatMap((d) => d.tags || []))].sort();
     const chip = (tag, label) =>
@@ -151,6 +159,7 @@ boot(async ({ store }) => {
       catalog = await loadCatalog();
       renderTags();
       renderBuiltin();
+      renderStudy();
     } catch (err) {
       showFault(err, { container: grid, title: 'Deck index offline', retry: loadBuiltin, home: false });
     }

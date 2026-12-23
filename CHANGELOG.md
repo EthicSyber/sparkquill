@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.23.1] - 2026-12-23
+
+### Added
+
+- **Spaced repetition.** Every question you answer goes into one of five memory boxes and comes back after 1, 3, 7, 14 or 30 days. A right answer on the day moves it one box up, a wrong one puts it back in box 1, and a right answer before the day changes nothing. The line under each explanation says when you'll see the question again.
+- **Study cards on the Quizzes page.** *Due today* has the questions whose day has come, *Weak spots* the ones you miss most (three right answers in a row take one off), and *Flagged questions* everything you flagged. Each makes one run from all your decks, your own included, and can be narrowed to one deck or taken as an exam.
+- The home page says how many questions are due today.
+
+### Fixed
+
+- Deleting one of your own decks left its paused run behind in the browser.
+
 ## [1.23.0] - 2026-12-23
 
 ### Added
@@ -1425,7 +1437,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.23.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.23.1...HEAD
+[1.23.1]: https://github.com/EthicSyber/sparkquill/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/EthicSyber/sparkquill/compare/v1.22.4...v1.23.0
 [1.22.4]: https://github.com/EthicSyber/sparkquill/compare/v1.22.3...v1.22.4
 [1.22.3]: https://github.com/EthicSyber/sparkquill/compare/v1.22.2...v1.22.3

@@ -2192,6 +2192,41 @@ pre.has-copy {
 
 /* ------------------------------------------------- exam mode and flags */
 
+.study-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  min-height: 11rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .study-card {
+    padding: 1rem 1.2rem;
+  }
+
+  .study-card .mode-card__icon {
+    display: none;
+  }
+}
+
+.study-card.is-empty,
+.study-card.is-empty:hover {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.study-card.is-empty .mode-card__icon {
+  color: var(--muted);
+  text-shadow: none;
+}
+
+.review-note {
+  margin: 0.6rem 0 0;
+  font: 0.8rem/1.5 var(--font-mono);
+  color: var(--muted);
+}
+
 .modes-pick {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
@@ -2202,7 +2237,7 @@ pre.has-copy {
 }
 
 .modes-pick legend {
-  padding: 0 0 0.4rem;
+  padding: 0 0 0.7rem;
 }
 
 .modes-pick__item {

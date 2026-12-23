@@ -206,8 +206,8 @@ Make the foundation provably solid before adding features.
 Turn a quiz runner into a study tool.
 
 - ✅ **Exam mode** (v1.23.0): a whole-run timer, no feedback until the end, CCNA-style pacing (configurable minutes and question count), also in the terminal (`sparkquill play --exam`)
-- ⬜ **Weak spots**: a run built from the questions you miss most, across all decks
-- ⬜ **Spaced repetition** (Leitner boxes) per question, stored locally
+- ✅ **Weak spots** (v1.23.1): a run built from the questions you miss most, across all decks
+- ✅ **Spaced repetition** (v1.23.1): five Leitner boxes per question, stored locally
 - ✅ Flag questions during a run and review flagged ones afterwards (v1.23.0)
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
