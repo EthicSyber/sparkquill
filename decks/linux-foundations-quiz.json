@@ -1,0 +1,431 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "linux-foundations-quiz",
+  "title": "Linux from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Linux from the ground up track in the Academy. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "linux",
+    "bash"
+  ],
+  "questions": [
+    {
+      "id": "lx00-q1",
+      "type": "multiple-choice",
+      "prompt": "Your prompt ends in `#` instead of `$`. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shell is waiting for the rest of a command"
+        },
+        {
+          "id": "B",
+          "text": "You are working as root, the administrator"
+        },
+        {
+          "id": "C",
+          "text": "The last command you ran ended with an error"
+        },
+        {
+          "id": "D",
+          "text": "You are connected to a machine over the network"
+        }
+      ],
+      "answer": "B",
+      "category": "LX0: Set up your Linux machine",
+      "explanation": "`#` marks root's prompt. Nothing will stop a mistake there, so leave with `exit` and use `sudo` for single commands."
+    },
+    {
+      "id": "lx00-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `sudo apt update` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Installs newer versions of every package"
+        },
+        {
+          "id": "B",
+          "text": "Refreshes the list of available packages"
+        },
+        {
+          "id": "C",
+          "text": "Upgrades Ubuntu to its next release"
+        },
+        {
+          "id": "D",
+          "text": "Removes packages that nothing needs any more"
+        }
+      ],
+      "answer": "B",
+      "category": "LX0: Set up your Linux machine",
+      "explanation": "`update` only downloads the package lists. `apt upgrade` installs the newer versions."
+    },
+    {
+      "id": "lx00-q3",
+      "type": "multiple-choice",
+      "prompt": "A command has been running for a minute and the prompt hasn't come back. Which keys stop it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ctrl+S"
+        },
+        {
+          "id": "B",
+          "text": "Ctrl+C"
+        },
+        {
+          "id": "C",
+          "text": "Ctrl+L"
+        },
+        {
+          "id": "D",
+          "text": "Ctrl+A"
+        }
+      ],
+      "answer": "B",
+      "category": "LX0: Set up your Linux machine",
+      "explanation": "Ctrl+C interrupts the running command. Ctrl+L only clears the screen, Ctrl+A moves to the start of the line, and Ctrl+S pauses the output."
+    },
+    {
+      "id": "lx00-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does this track use a virtual machine, even on a Mac?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "macOS has no terminal, so there is nowhere to type commands"
+        },
+        {
+          "id": "B",
+          "text": "macOS isn't Linux, and a VM can be broken and rebuilt safely"
+        },
+        {
+          "id": "C",
+          "text": "Linux commands need an Intel processor, which the VM provides"
+        },
+        {
+          "id": "D",
+          "text": "Ubuntu can only be used after its files are copied to a server"
+        }
+      ],
+      "answer": "B",
+      "category": "LX0: Set up your Linux machine",
+      "explanation": "macOS has a similar shell but different options and no `systemd` or `apt`. A VM also keeps your experiments away from your own files."
+    },
+    {
+      "id": "lx01-q1",
+      "type": "multiple-choice",
+      "prompt": "You are in `/home/ubuntu`. Where does `cd logs` take you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To `/logs`"
+        },
+        {
+          "id": "B",
+          "text": "To `/home/ubuntu/logs`"
+        },
+        {
+          "id": "C",
+          "text": "To `/var/log`"
+        },
+        {
+          "id": "D",
+          "text": "To the last folder you were in"
+        }
+      ],
+      "answer": "B",
+      "category": "LX1: Find your way around",
+      "explanation": "`logs` has no leading slash, so it's relative to the folder you're in. `/logs` would be absolute."
+    },
+    {
+      "id": "lx01-q2",
+      "type": "multiple-choice",
+      "prompt": "A folder looks empty with `ls`, but `du -sh` says it holds 60 MB. What do you try first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`sudo ls`, because only root can list large files"
+        },
+        {
+          "id": "B",
+          "text": "`ls -la`, because names that start with a dot are hidden"
+        },
+        {
+          "id": "C",
+          "text": "`cd ..` and back, because the listing is out of date"
+        },
+        {
+          "id": "D",
+          "text": "`file *`, because `ls` shows only files it recognises"
+        }
+      ],
+      "answer": "B",
+      "category": "LX1: Find your way around",
+      "explanation": "`ls` leaves out names that start with a dot. `-a` shows them."
+    },
+    {
+      "id": "lx01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why write `find . -name '*.log'` with quotes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So `find` ignores upper and lower case"
+        },
+        {
+          "id": "B",
+          "text": "So the shell passes the pattern to `find` unchanged"
+        },
+        {
+          "id": "C",
+          "text": "So `find` also matches names with spaces"
+        },
+        {
+          "id": "D",
+          "text": "So the results are sorted by name"
+        }
+      ],
+      "answer": "B",
+      "category": "LX1: Find your way around",
+      "explanation": "Without quotes the shell replaces `*.log` with matching names in the current folder before `find` starts."
+    },
+    {
+      "id": "lx01-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you delete a file called `-old`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`rm -old`"
+        },
+        {
+          "id": "B",
+          "text": "`rm ./-old`"
+        },
+        {
+          "id": "C",
+          "text": "`rm \"-old\"`"
+        },
+        {
+          "id": "D",
+          "text": "`rm -f -old`"
+        }
+      ],
+      "answer": "B",
+      "category": "LX1: Find your way around",
+      "explanation": "The dash makes `rm` read the name as options, and quotes don't change that. A path such as `./-old`, or `--` before the name, does."
+    },
+    {
+      "id": "lx02-q1",
+      "type": "multiple-choice",
+      "prompt": "`cut -d' ' -f1 access.log | uniq -c` lists the same address many times. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`grep` before `cut`"
+        },
+        {
+          "id": "B",
+          "text": "`sort` before `uniq -c`"
+        },
+        {
+          "id": "C",
+          "text": "`-n` on the `uniq` command"
+        },
+        {
+          "id": "D",
+          "text": "`sort -rn` at the very end"
+        }
+      ],
+      "answer": "B",
+      "category": "LX2: Text and pipes",
+      "explanation": "`uniq` merges only lines that are next to each other, so equal lines have to be sorted together first."
+    },
+    {
+      "id": "lx02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `ls nothing.log > out.txt` do with the error message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writes it to `out.txt`, because `>` redirects everything a command prints"
+        },
+        {
+          "id": "B",
+          "text": "Shows it on the screen, because `>` redirects only standard output"
+        },
+        {
+          "id": "C",
+          "text": "Throws it away, because errors can't be written to a file"
+        },
+        {
+          "id": "D",
+          "text": "Adds it to the end of `out.txt`, after the normal output"
+        }
+      ],
+      "answer": "B",
+      "category": "LX2: Text and pipes",
+      "explanation": "Errors go to standard error, stream 2. Use `2>` to catch them, or `> out.txt 2>&1` for both."
+    },
+    {
+      "id": "lx02-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `awk '$9 == 500 { print $7 }' access.log` print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Field 9 of every line that has the number 500 in it"
+        },
+        {
+          "id": "B",
+          "text": "Field 7 of every line whose ninth field is 500"
+        },
+        {
+          "id": "C",
+          "text": "The first 500 lines, with only the seventh field"
+        },
+        {
+          "id": "D",
+          "text": "Line 7 of the file, if line 9 contains 500"
+        }
+      ],
+      "answer": "B",
+      "category": "LX2: Text and pipes",
+      "explanation": "`condition { action }` runs on every line. `$7` and `$9` are fields, counted from 1."
+    },
+    {
+      "id": "lx02-q4",
+      "type": "multiple-choice",
+      "prompt": "You run `sort names.txt > names.txt`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file is sorted in place"
+        },
+        {
+          "id": "B",
+          "text": "The file ends up empty"
+        },
+        {
+          "id": "C",
+          "text": "The shell refuses, because the file is in use"
+        },
+        {
+          "id": "D",
+          "text": "The sorted lines are added below the old ones"
+        }
+      ],
+      "answer": "B",
+      "category": "LX2: Text and pipes",
+      "explanation": "The shell empties the output file before `sort` reads it. Write to a new name and `mv` it back, or use `sort -o names.txt names.txt`."
+    },
+    {
+      "id": "lx03-q1",
+      "type": "multiple-choice",
+      "prompt": "What does mode `640` allow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The owner reads, the group writes, others nothing"
+        },
+        {
+          "id": "B",
+          "text": "The owner reads and writes, the group reads, others nothing"
+        },
+        {
+          "id": "C",
+          "text": "The owner reads and runs, the group writes, others read"
+        },
+        {
+          "id": "D",
+          "text": "Everyone reads, but only the owner and the group write"
+        }
+      ],
+      "answer": "B",
+      "category": "LX3: Users and permissions",
+      "explanation": "6 is 4+2 (read and write), 4 is read, and 0 is nothing, in the order owner, group, others."
+    },
+    {
+      "id": "lx03-q2",
+      "type": "multiple-choice",
+      "prompt": "You can't write to a file, but `rm` deletes it. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`rm` runs as root when a file is write-protected"
+        },
+        {
+          "id": "B",
+          "text": "Deleting needs write permission on the folder, not on the file"
+        },
+        {
+          "id": "C",
+          "text": "Read permission on a file is enough to delete it"
+        },
+        {
+          "id": "D",
+          "text": "The file was already open in another program"
+        }
+      ],
+      "answer": "B",
+      "category": "LX3: Users and permissions",
+      "explanation": "Removing a name is a change to the folder. The sticky bit adds the rule that you must own the file."
+    },
+    {
+      "id": "lx03-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the setgid bit do on a shared folder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the folder's owner can delete files"
+        },
+        {
+          "id": "B",
+          "text": "New files in it get the folder's group"
+        },
+        {
+          "id": "C",
+          "text": "Members of the group become root inside it"
+        },
+        {
+          "id": "D",
+          "text": "New files in it can't be read by others"
+        }
+      ],
+      "answer": "B",
+      "category": "LX3: Users and permissions",
+      "explanation": "Without setgid, new files get their creator's main group, so teammates may not be able to use them."
+    },
+    {
+      "id": "lx03-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is `usermod -G web maya` dangerous without `-a`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It adds every member of web to maya's group"
+        },
+        {
+          "id": "B",
+          "text": "It removes maya from all other extra groups"
+        },
+        {
+          "id": "C",
+          "text": "It changes the group of all maya's files"
+        },
+        {
+          "id": "D",
+          "text": "It locks maya's account until the next login"
+        }
+      ],
+      "answer": "B",
+      "category": "LX3: Users and permissions",
+      "explanation": "`-G` sets the whole list of extra groups. `-aG` appends to it."
+    }
+  ]
+}

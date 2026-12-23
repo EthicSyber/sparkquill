@@ -162,7 +162,7 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, No
 - ✅ Notes in Markdown, and notes inside the XP profile export (1.19.6: notes take a safe Markdown subset with a preview; "Download as Markdown" for every note; one backup file with your XP profile and every note, restorable on the site and with `sparkquill profile --import`)
 - ✅ Full-text lesson search (1.19.5: an index of every lesson, reference page and doc, built at build time; results link to the matching section and quote it)
 
-## v1.20: Academy, wider ⬜
+## v1.20: Academy, wider 🔨
 
 After the outline lessons are written, every school grows: more projects to build on, and more on writing code that holds up.
 
@@ -172,7 +172,7 @@ After the outline lessons are written, every school grows: more projects to buil
 - ⬜ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults
 - ⬜ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development
 - ⬜ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest
-- ⬜ More Linux: a Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match
+- 🔨 **Linux from the ground up**: a Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match. LX0–LX3 and two labs written (1.20.1); LX4–LX11 outlined
 
 ## v1.21: Terminal Lab, level two ⬜
 

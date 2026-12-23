@@ -1,0 +1,314 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-find-files",
+  "title": "Linux: the full disk and the lost config",
+  "description": "A shared folder is filling the disk and a config file has gone missing. Find both with ls, find, du and file, then clean up and pack the evidence.",
+  "tags": [
+    "linux",
+    "bash",
+    "files",
+    "find"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "entry",
+  "host": "files01",
+  "user": "ubuntu",
+  "cwd": "/srv/share",
+  "timeLimit": 720,
+  "briefing": "files01 holds a team's shared folder, /srv/share. The disk is filling up, nobody knows why, and app.conf has gone missing from where it should be. You start inside the folder.\n\n  ls -la                      list everything, hidden files too\n  du -sh * | sort -h          size of each entry, biggest last\n  find . -type f -size +20M   files bigger than 20 MB\n  find . -name 'app*'         files by name (keep the quotes)\n  find . -type f -mtime -1    files changed in the last day\n  file NAME                   what a file really is\n  cp FROM TO / mv FROM TO     copy, move or rename\n  truncate -s 0 NAME          empty a file but keep it\n  rm NAME                     delete, with no way back\n  tar -czf OUT.tar.gz DIR     pack a folder; tar -tzf lists what's inside\n\nA name with a space needs quotes: 'old notes.txt'. Look before you delete.",
+  "objectives": [
+    {
+      "id": "all",
+      "task": "List everything in this folder, including hidden files, in long form.",
+      "hint": "ls -la",
+      "accept": [
+        "ls -la",
+        "ls -al",
+        "ls -l -a",
+        "ls -a -l",
+        "ls -lah",
+        "ls -alh",
+        "ls -lha",
+        "ls -la .",
+        "ll"
+      ],
+      "output": "total 28\ndrwxr-xr-x 6 ubuntu ubuntu 4096 Nov  2 10:15  .\ndrwxr-xr-x 1 root   root   4096 Dec 23 01:05  ..\ndrwxr-xr-x 2 ubuntu ubuntu 4096 Nov  2 10:15  .cache\ndrwxr-xr-x 3 ubuntu ubuntu 4096 Nov  2 10:15  docs\n-rw-r--r-- 1 ubuntu ubuntu   24 Nov  2 10:15 'old notes.txt'\ndrwxr-xr-x 2 ubuntu ubuntu 4096 Nov  2 10:15  photos\ndrwxr-xr-x 3 ubuntu ubuntu 4096 Nov  2 10:15  web",
+      "explanation": "Names that start with a dot are hidden. A plain ls would never have shown you .cache."
+    },
+    {
+      "id": "size",
+      "task": "Show the size of the hidden .cache folder in readable units.",
+      "hint": "du -sh .cache",
+      "accept": [
+        "du -sh .cache",
+        "du -sh .cache/",
+        "du -hs .cache",
+        "du -sh ./.cache",
+        "du -s -h .cache",
+        "du -h .cache"
+      ],
+      "output": "60M     .cache",
+      "explanation": "`du -sh *` misses it, because * skips hidden names too."
+    },
+    {
+      "id": "big",
+      "task": "Find every file bigger than 20 MB below this folder.",
+      "hint": "find . -type f -size +20M",
+      "accept": [
+        "find . -type f -size +20M",
+        "find . -size +20M",
+        "find . -size +20M -type f",
+        "find /srv/share -type f -size +20M",
+        "find -type f -size +20M",
+        "find -size +20M"
+      ],
+      "output": "./.cache/sync.log"
+    },
+    {
+      "id": "recent",
+      "task": "Find the files that changed in the last day.",
+      "hint": "find . -type f -mtime -1",
+      "accept": [
+        "find . -type f -mtime -1",
+        "find . -mtime -1 -type f",
+        "find . -type f -mtime 0",
+        "find . -type f -newermt yesterday",
+        "find . -type f -mmin -1440",
+        "find -type f -mtime -1"
+      ],
+      "output": "./.cache/sync.log",
+      "explanation": "One file is both huge and still being written: something is retrying over and over. Fix that cause too, or the log comes back."
+    },
+    {
+      "id": "empty",
+      "task": "Empty that log to free the space, but keep the file, because a program still has it open.",
+      "hint": "truncate -s 0 .cache/sync.log",
+      "accept": [
+        "truncate -s 0 .cache/sync.log",
+        "truncate --size 0 .cache/sync.log",
+        "truncate --size=0 .cache/sync.log",
+        "truncate -s0 .cache/sync.log",
+        "> .cache/sync.log",
+        ">.cache/sync.log",
+        ": > .cache/sync.log",
+        "truncate -s 0 ./.cache/sync.log"
+      ],
+      "explanation": "If you delete a file that a program has open, the space isn't freed until the program closes it. Emptying it works at once."
+    },
+    {
+      "id": "config",
+      "task": "Find app.conf, wherever it went.",
+      "hint": "find . -name app.conf",
+      "accept": [
+        "find . -name app.conf",
+        "find . -name 'app.conf'",
+        "find . -name 'app*'",
+        "find . -name '*.conf'",
+        "find . -iname app.conf",
+        "find . -type f -name app.conf",
+        "find -name app.conf",
+        "find . -type f -name '*.conf'"
+      ],
+      "output": "./docs/old/app.conf"
+    },
+    {
+      "id": "restore",
+      "task": "Copy it to web/conf, where the app looks for it.",
+      "hint": "cp docs/old/app.conf web/conf/",
+      "accept": [
+        "cp docs/old/app.conf web/conf/",
+        "cp docs/old/app.conf web/conf",
+        "cp ./docs/old/app.conf web/conf/",
+        "cp ./docs/old/app.conf ./web/conf/",
+        "cp docs/old/app.conf web/conf/app.conf",
+        "cp -i docs/old/app.conf web/conf/",
+        "cp -v docs/old/app.conf web/conf/",
+        "cp -p docs/old/app.conf web/conf/"
+      ],
+      "explanation": "cp prints nothing when it works. `cp -v` says what it did."
+    },
+    {
+      "id": "type",
+      "task": "photos/export has no ending. Find out what kind of file it is.",
+      "hint": "file photos/export",
+      "accept": [
+        "file photos/export",
+        "file ./photos/export",
+        "file photos/*"
+      ],
+      "output": "photos/export: gzip compressed data, max compression, from Unix, original size modulo 2^32 10781",
+      "explanation": "The contents decide what a file is, not its name. This isn't a photo at all."
+    },
+    {
+      "id": "space",
+      "task": "Delete the file called: old notes.txt",
+      "hint": "Quote the name: rm 'old notes.txt'",
+      "accept": [
+        "rm 'old notes.txt'",
+        "rm \"old notes.txt\"",
+        "rm old\\ notes.txt",
+        "rm ./'old notes.txt'",
+        "rm './old notes.txt'",
+        "rm -i 'old notes.txt'",
+        "rm -- 'old notes.txt'"
+      ],
+      "explanation": "Without quotes, rm looks for two files: old and notes.txt."
+    },
+    {
+      "id": "pack",
+      "task": "Pack the docs folder into docs.tar.gz.",
+      "hint": "tar -czf docs.tar.gz docs",
+      "accept": [
+        "tar -czf docs.tar.gz docs",
+        "tar -czf docs.tar.gz docs/",
+        "tar czf docs.tar.gz docs",
+        "tar czf docs.tar.gz docs/",
+        "tar -zcf docs.tar.gz docs",
+        "tar -czvf docs.tar.gz docs",
+        "tar -czvf docs.tar.gz docs/",
+        "tar czvf docs.tar.gz docs"
+      ],
+      "explanation": "c creates, z compresses with gzip, and f says the file name comes next."
+    },
+    {
+      "id": "verify",
+      "task": "Check the archive: list what's inside without unpacking it.",
+      "hint": "tar -tzf docs.tar.gz",
+      "accept": [
+        "tar -tzf docs.tar.gz",
+        "tar tzf docs.tar.gz",
+        "tar -tf docs.tar.gz",
+        "tar tf docs.tar.gz",
+        "tar -ztf docs.tar.gz"
+      ],
+      "output": "docs/\ndocs/minutes.txt\ndocs/old/\ndocs/old/app.conf",
+      "explanation": "A backup you haven't checked is only a hope."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/srv/share"
+    },
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "ubuntu"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "output": " docs  'old notes.txt'   photos   web"
+    },
+    {
+      "accept": [
+        "ls -l"
+      ],
+      "output": "total 16\ndrwxr-xr-x 3 ubuntu ubuntu 4096 Nov  2 10:15  docs\n-rw-r--r-- 1 ubuntu ubuntu   24 Nov  2 10:15 'old notes.txt'\ndrwxr-xr-x 2 ubuntu ubuntu 4096 Nov  2 10:15  photos\ndrwxr-xr-x 3 ubuntu ubuntu 4096 Nov  2 10:15  web"
+    },
+    {
+      "accept": [
+        "ls docs"
+      ],
+      "output": "minutes.txt  old"
+    },
+    {
+      "accept": [
+        "ls -la docs",
+        "ls -l docs"
+      ],
+      "output": "total 16\ndrwxr-xr-x 3 ubuntu ubuntu 4096 Nov  2 10:15 .\ndrwxr-xr-x 6 ubuntu ubuntu 4096 Nov  2 10:15 ..\n-rw-r--r-- 1 ubuntu ubuntu    8 Nov  2 10:15 minutes.txt\ndrwxr-xr-x 2 ubuntu ubuntu 4096 Nov  2 10:15 old"
+    },
+    {
+      "accept": [
+        "ls photos"
+      ],
+      "output": "export  team.jpg"
+    },
+    {
+      "accept": [
+        "ls web"
+      ],
+      "output": "conf  index.html"
+    },
+    {
+      "accept": [
+        "du -sh *"
+      ],
+      "output": "16K     docs\n4.0K    old notes.txt\n1.2M    photos\n12K     web"
+    },
+    {
+      "accept": [
+        "du -sh * | sort -h"
+      ],
+      "output": "4.0K    old notes.txt\n12K     web\n16K     docs\n1.2M    photos"
+    },
+    {
+      "accept": [
+        "cat 'old notes.txt'",
+        "cat old\\ notes.txt"
+      ],
+      "output": "call the printer people"
+    },
+    {
+      "accept": [
+        "cat docs/minutes.txt"
+      ],
+      "output": "minutes"
+    },
+    {
+      "accept": [
+        "ls -la .cache",
+        "ls -l .cache",
+        "ls -lh .cache"
+      ],
+      "output": "total 60556\ndrwxr-xr-x 2 ubuntu ubuntu     4096 Nov  2 10:15 .\ndrwxr-xr-x 6 ubuntu ubuntu     4096 Nov  2 10:15 ..\n-rw-r--r-- 1 ubuntu ubuntu 62000000 Dec 23 01:05 sync.log"
+    },
+    {
+      "accept": [
+        "cat docs/old/app.conf",
+        "cat ./docs/old/app.conf"
+      ],
+      "output": "port = 8080"
+    },
+    {
+      "accept": [
+        "cat old notes.txt"
+      ],
+      "output": "cat: old: No such file or directory\ncat: notes.txt: No such file or directory"
+    },
+    {
+      "accept": [
+        "rm old notes.txt"
+      ],
+      "output": "rm: cannot remove 'old': No such file or directory\nrm: cannot remove 'notes.txt': No such file or directory"
+    },
+    {
+      "accept": [
+        "ls -la photos",
+        "ls -l photos"
+      ],
+      "output": "total 1184\ndrwxr-xr-x 2 ubuntu ubuntu    4096 Nov  2 10:15 .\ndrwxr-xr-x 6 ubuntu ubuntu    4096 Nov  2 10:15 ..\n-rw-r--r-- 1 ubuntu ubuntu    3513 Nov  2 10:15 export\n-rw-r--r-- 1 ubuntu ubuntu 1200000 Nov  2 10:15 team.jpg"
+    },
+    {
+      "accept": [
+        "head -n 3 .cache/sync.log",
+        "tail .cache/sync.log",
+        "tail -n 3 .cache/sync.log"
+      ],
+      "output": "retry failed: connection refused\nretry failed: connection refused\nretry failed: connection refused"
+    },
+    {
+      "accept": [
+        "wc -l .cache/sync.log"
+      ],
+      "output": "1878787 .cache/sync.log"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-permissions",
+  "title": "Linux: lock down a shared folder",
+  "description": "A shared project folder is open to everyone, a private key is readable, and an auditor needs to look without touching. Fix it with chmod, chgrp, setgid, the sticky bit and an access list.",
+  "tags": [
+    "linux",
+    "bash",
+    "permissions",
+    "security"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "files01",
+  "user": "root",
+  "cwd": "/srv/project",
+  "timeLimit": 720,
+  "briefing": "You are root on files01. The group devs works in /srv/project, but somebody \"fixed\" a problem with chmod 777. Put it right without breaking the team's work.\n\nPermissions come in threes: owner, group, others. r=4, w=2, x=1.\n\n  stat -c '%a %U:%G %n' F    mode as a number, with owner and group\n  chmod 640 F                rw for the owner, r for the group, nothing for others\n  chmod o-w F                take write away from others\n  chgrp devs F               change the group\n  chmod 2770 DIR             leading 2 = setgid: new files get the folder's group\n  chmod +t DIR               sticky: only owners delete their own files\n  setfacl -m u:NAME:rX F     an extra rule for one person; getfacl F shows it\n  find . -type f -perm -0002   files anyone can write\n  find DIR -type f -perm -4000 programs that run as their owner (setuid)\n\nOn a folder, w means \"create and delete names in it\" and x means \"enter it\".",
+  "objectives": [
+    {
+      "id": "look",
+      "task": "Show the mode (as a number), owner and group of the current folder.",
+      "hint": "stat -c '%a %U:%G %n' .",
+      "accept": [
+        "stat -c '%a %U:%G %n' .",
+        "stat -c \"%a %U:%G %n\" .",
+        "stat -c '%a %U:%G %n' /srv/project",
+        "stat -c '%a %U:%G' .",
+        "stat -c '%a %U %G' ."
+      ],
+      "output": "777 maya:maya .",
+      "explanation": "777 lets every user and every service on the machine create, change and delete here."
+    },
+    {
+      "id": "open",
+      "task": "Find every file below this folder that anyone can write to.",
+      "hint": "find . -type f -perm -0002",
+      "accept": [
+        "find . -type f -perm -0002",
+        "find . -type f -perm -002",
+        "find . -type f -perm -2",
+        "find . -type f -perm -o+w",
+        "find . -type f -perm -o=w",
+        "find . -perm -0002 -type f",
+        "find . -perm -002 -type f",
+        "find /srv/project -type f -perm -0002"
+      ],
+      "output": "./src/settings.conf"
+    },
+    {
+      "id": "fix-open",
+      "task": "Set src/settings.conf to read and write for the owner, read for the group, nothing for others.",
+      "hint": "chmod 640 src/settings.conf",
+      "accept": [
+        "chmod 640 src/settings.conf",
+        "chmod u=rw,g=r,o= src/settings.conf",
+        "chmod 0640 src/settings.conf",
+        "chmod 640 ./src/settings.conf"
+      ],
+      "explanation": "6 = r+w for the owner, 4 = r for the group, 0 = nothing for everyone else."
+    },
+    {
+      "id": "key",
+      "task": "Make keys/deploy.key readable and writable by its owner only.",
+      "hint": "chmod 600 keys/deploy.key",
+      "accept": [
+        "chmod 600 keys/deploy.key",
+        "chmod 0600 keys/deploy.key",
+        "chmod u=rw,go= keys/deploy.key",
+        "chmod u=rw,g=,o= keys/deploy.key",
+        "chmod go= keys/deploy.key",
+        "chmod go-r keys/deploy.key",
+        "chmod 600 ./keys/deploy.key"
+      ],
+      "explanation": "ssh refuses to use a private key that others can read, for good reason."
+    },
+    {
+      "id": "suid",
+      "task": "Find programs below this folder that run as their owner (setuid).",
+      "hint": "find . -type f -perm -4000",
+      "accept": [
+        "find . -type f -perm -4000",
+        "find . -perm -4000",
+        "find . -perm -4000 -type f",
+        "find . -perm -u+s",
+        "find . -type f -perm -u=s",
+        "find . -type f -perm -u+s",
+        "find . -perm -u=s",
+        "find /srv/project -type f -perm -4000",
+        "find . -perm /4000",
+        "find . -type f -perm /4000"
+      ],
+      "output": "./src/helper",
+      "explanation": "It belongs to root, so whoever runs it acts as root. That has no place in a project folder."
+    },
+    {
+      "id": "unsuid",
+      "task": "Take the setuid bit off that program.",
+      "hint": "chmod u-s src/helper",
+      "accept": [
+        "chmod u-s src/helper",
+        "chmod u-s ./src/helper",
+        "chmod 755 src/helper",
+        "chmod 0755 src/helper",
+        "chmod 750 src/helper"
+      ],
+      "explanation": "Next you'd ask who put it there. A setuid copy of a system tool is a well-known way to keep root access."
+    },
+    {
+      "id": "group",
+      "task": "Give the whole project folder, and everything in it, to the group devs.",
+      "hint": "chgrp -R devs /srv/project",
+      "accept": [
+        "chgrp -R devs /srv/project",
+        "chgrp -R devs .",
+        "chown -R :devs /srv/project",
+        "chown -R :devs .",
+        "chgrp -R devs /srv/project/"
+      ],
+      "explanation": "The owner stays the same. Only the group changes, so the team's permissions now apply to the right people."
+    },
+    {
+      "id": "setgid",
+      "task": "Set the project folder to full access for owner and group, none for others, with setgid so new files belong to devs.",
+      "hint": "chmod 2770 /srv/project",
+      "accept": [
+        "chmod 2770 /srv/project",
+        "chmod 2770 .",
+        "chmod u=rwx,g=rwxs,o= .",
+        "chmod u=rwx,g=rwxs,o= /srv/project",
+        "chmod 2770 /srv/project/"
+      ],
+      "explanation": "Without the 2, each new file would get its creator's own group and teammates couldn't use it."
+    },
+    {
+      "id": "sticky",
+      "task": "In inbox, make sure people can delete only their own files.",
+      "hint": "chmod +t inbox",
+      "accept": [
+        "chmod +t inbox",
+        "chmod +t inbox/",
+        "chmod +t ./inbox",
+        "chmod o+t inbox",
+        "chmod 1770 inbox",
+        "chmod 3770 inbox",
+        "chmod a+t inbox"
+      ],
+      "explanation": "The sticky bit is what keeps /tmp usable for everyone at once."
+    },
+    {
+      "id": "acl",
+      "task": "Ines, the auditor, isn't in devs. Let her read and enter /srv/project itself, and nothing more.",
+      "hint": "setfacl -m u:ines:rx /srv/project",
+      "accept": [
+        "setfacl -m u:ines:rx /srv/project",
+        "setfacl -m u:ines:rx .",
+        "setfacl -m u:ines:r-x /srv/project",
+        "setfacl -m u:ines:r-x .",
+        "setfacl -m user:ines:rx /srv/project",
+        "setfacl -m user:ines:rx .",
+        "setfacl -m u:ines:rX /srv/project",
+        "setfacl -m u:ines:rX .",
+        "setfacl -m u:ines:5 .",
+        "setfacl -m u:ines:5 /srv/project"
+      ],
+      "explanation": "An access list handles the one person who doesn't fit owner, group or others."
+    },
+    {
+      "id": "verify",
+      "task": "Show the folder's full access list.",
+      "hint": "getfacl /srv/project",
+      "accept": [
+        "getfacl /srv/project",
+        "getfacl .",
+        "getfacl -p /srv/project",
+        "getfacl -p ."
+      ],
+      "output": "# file: /srv/project\n# owner: maya\n# group: devs\n# flags: -s-\nuser::rwx\nuser:ines:r-x\ngroup::rwx\nmask::rwx\nother::---",
+      "explanation": "In ls -l, only a + after the mode tells you that a list like this exists."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "root"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/srv/project"
+    },
+    {
+      "accept": [
+        "ls"
+      ],
+      "output": "inbox  keys  src"
+    },
+    {
+      "accept": [
+        "ls -l"
+      ],
+      "output": "total 12\ndrwxrwxrwx 2 maya maya 4096 Dec 14 09:30 inbox\ndrwxr-xr-x 2 maya maya 4096 Dec 14 09:30 keys\ndrwxrwxrwx 2 maya maya 4096 Dec 14 09:30 src"
+    },
+    {
+      "accept": [
+        "ls -la",
+        "ls -al"
+      ],
+      "output": "total 20\ndrwxrwxrwx 5 maya maya 4096 Dec 14 09:30 .\ndrwxr-xr-x 1 root root 4096 Dec 23 01:05 ..\ndrwxrwxrwx 2 maya maya 4096 Dec 14 09:30 inbox\ndrwxr-xr-x 2 maya maya 4096 Dec 14 09:30 keys\ndrwxrwxrwx 2 maya maya 4096 Dec 14 09:30 src"
+    },
+    {
+      "accept": [
+        "ls -l src",
+        "ls -l src/"
+      ],
+      "output": "total 11540\n-rw-r--r-- 1 maya maya       15 Dec 14 09:30 app.py\n-rwsr-xr-x 1 root maya 11807104 Dec 14 09:30 helper\n-rw-rw-rw- 1 maya maya       13 Dec 14 09:30 settings.conf"
+    },
+    {
+      "accept": [
+        "ls -l keys",
+        "ls -l keys/"
+      ],
+      "output": "total 4\n-rw-r--r-- 1 maya maya 15 Dec 14 09:30 deploy.key"
+    },
+    {
+      "accept": [
+        "cat src/settings.conf"
+      ],
+      "output": "debug = true"
+    },
+    {
+      "accept": [
+        "id maya"
+      ],
+      "output": "uid=1001(maya) gid=1002(maya) groups=1002(maya),1001(devs)"
+    },
+    {
+      "accept": [
+        "id tom"
+      ],
+      "output": "uid=1002(tom) gid=1003(tom) groups=1003(tom),1001(devs)"
+    },
+    {
+      "accept": [
+        "id ines"
+      ],
+      "output": "uid=1003(ines) gid=1004(ines) groups=1004(ines)"
+    },
+    {
+      "accept": [
+        "getent group devs",
+        "grep devs /etc/group"
+      ],
+      "output": "devs:x:1001:maya,tom"
+    },
+    {
+      "accept": [
+        "umask"
+      ],
+      "output": "0022"
+    },
+    {
+      "accept": [
+        "ls -ld .",
+        "ls -ld /srv/project"
+      ],
+      "output": "drwxrwxrwx 5 maya maya 4096 Dec 14 09:30 ."
+    }
+  ]
+}

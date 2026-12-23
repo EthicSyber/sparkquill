@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.1] - 2026-12-22
+
+A new school in the Academy: Linux, learned by looking after a real machine.
+
+### Added
+
+- **Linux from the ground up**, a 12-lesson track. The first part, *The shell*, is written:
+  - **LX0** sets up a small Ubuntu 26.04 machine on a Mac, Windows or Linux computer, with a way back when it breaks.
+  - **LX1** tidies a server somebody left behind: finding a 40 MB log, a hidden password file and files with awkward names, then packing up what matters.
+  - **LX2** turns a web server's log into a one-page report with `grep`, `sort`, `uniq`, `sed` and `awk`, and finds the backup that should never have been public.
+  - **LX3** builds a shared team folder with groups, setgid, the sticky bit and an access list, and proves who can do what.
+- LX4 to LX11 (processes, scripts, services, disks, networking, logs, hardening, ship it) are outlined.
+- Two Terminal Labs: **The full disk and the lost config** and **Lock down a shared folder**. Their outputs were captured from a real machine.
+- A lesson quiz deck for the track, with 16 questions so far.
+
+### Changed
+
+- The home page and the Academy's description name every school.
+
 ## [1.20.0] - 2026-12-22
 
 A new tool: open almost any data file, see what is in it, and practise finding answers.
@@ -1082,7 +1101,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.1...HEAD
+[1.20.1]: https://github.com/EthicSyber/sparkquill/compare/v1.20.0...v1.20.1
 [1.20.0]: https://github.com/EthicSyber/sparkquill/compare/v1.19.43...v1.20.0
 [1.19.43]: https://github.com/EthicSyber/sparkquill/compare/v1.19.42...v1.19.43
 [1.19.42]: https://github.com/EthicSyber/sparkquill/compare/v1.19.41...v1.19.42
