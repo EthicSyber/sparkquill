@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.21.2] - 2026-12-23
+
+### Added
+
+- **Speed run** (`speedrun.html`, from the Labs page): six ladders of 16 timed commands: Linux files and text, Linux services and network, CMD, PowerShell, Cisco IOS and Git. Right answers in a row multiply your points up to four times, a miss costs one of three lives and shows the answer, and the ten best runs of each ladder stay on a leaderboard in your browser. Practice runs have no clock. Each command earns 2 XP, and a new badge, Speed demon, goes to a whole ladder on the clock without losing a life.
+- **Code on several lines** in Python labs, on the website and in the terminal: the console shows `...`, indents the next line for you and waits until the block is finished. You can paste a whole function, and Ctrl+C drops a block you started. Answers count whatever width you indent by.
+- A new Python lab, "Loops and functions, line by line" (`python-functions`), which ends with `try`.
+- **Rank, XP and streak on the Quizzes page**, above the deck library.
+- Python: `sparkquill.speedrun`, `sparkquill.labcode`, `LabSession.needs_more`, `gamify.record_speedrun` and `gamify.streak_days`.
+
+### Fixed
+
+- The profile kept showing an old streak after you missed a day. It now shows 0 until you study again.
+
 ## [1.21.1] - 2026-12-23
 
 ### Added
@@ -1295,7 +1309,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.2...HEAD
+[1.21.2]: https://github.com/EthicSyber/sparkquill/compare/v1.21.1...v1.21.2
 [1.21.1]: https://github.com/EthicSyber/sparkquill/compare/v1.21.0...v1.21.1
 [1.21.0]: https://github.com/EthicSyber/sparkquill/compare/v1.20.17...v1.21.0
 [1.20.17]: https://github.com/EthicSyber/sparkquill/compare/v1.20.16...v1.20.17

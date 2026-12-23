@@ -315,6 +315,8 @@ def run_lab(session: Any, *, console: Console | None = None, read: Callable[[str
         stamp = c.paint(f"[{_clock(left())}] ", "amber") if left else ""
         try:
             line = read(stamp + c.paint(session.prompt, "lime"))
+            while session.needs_more(line):
+                line += "\n" + read(c.paint(session.continuation, "lime"))
         except EOFError:
             c.line()
             break
@@ -385,7 +387,8 @@ def show_award(award: dict[str, Any], *, console: Console | None = None) -> None
 
 def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> None:
     """Print a profile: rank, XP, streak, cleared labs and every badge (earned or locked)."""
-    from .gamify import BADGES, normalise_profile, rank
+    from datetime import date
+    from .gamify import BADGES, normalise_profile, rank, streak_days
     c = console or Console()
     p = normalise_profile(profile)
     r = rank(p["xp"])
@@ -395,7 +398,7 @@ def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> 
     nxt = f"{r['next'] - p['xp']} XP to the next rank" if r["next"] is not None else "top rank reached"
     c.line(f"  {c.paint(_bar(r['progress']), 'cyan')} {r['progress']}%  ({nxt})")
     c.line(f"  labs cleared: {len(p['cleared'])} · quizzes finished: {p['quizzes']} · "
-           f"streak: {p['streak']['days']} (best {p['streak']['best']})", "muted")
+           f"streak: {streak_days(p, date.today().isoformat())} (best {p['streak']['best']})", "muted")
     c.line()
     c.line("BADGES", "bold", "cyan")
     for bid, name, how in BADGES:

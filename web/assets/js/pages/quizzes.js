@@ -3,7 +3,8 @@ import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
 import { loadCatalog, loadCustomDecks, deleteCustomDeck } from '../core/decks.js';
-import { Keys, summariseHistory } from '../core/storage.js';
+import { Keys, loadProfile, summariseHistory } from '../core/storage.js';
+import { profileStrip } from '../ui/profile.js';
 
 boot(async ({ store }) => {
   const grid = $('#deck-grid');
@@ -12,6 +13,8 @@ boot(async ({ store }) => {
   const tagBar = $('#tag-bar');
 
   let catalog = { decks: [] };
+
+  mount($('#profile-strip'), profileStrip(loadProfile(store)));
   let activeTag = '';
 
   const history = () => summariseHistory(store.get(Keys.history, []));

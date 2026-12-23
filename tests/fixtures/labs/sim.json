@@ -1354,6 +1354,72 @@
           "prompt": ">>> "
         },
         {
+          "input": "def twice(n):\n    return n*2",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "twice"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "twice"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "def twice(n):\nreturn n * 2",
+          "reply": {
+            "kind": "unknown",
+            "output": "  File \"<stdin>\", line 2\n    return n * 2\nIndentationError: expected an indented block after function definition on line 1",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "twice"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "def twice(n):\n  return n * 2",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "twice"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "def other():\n    pass",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": ">>> ",
+          "done": [
+            "twice"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
           "input": "name",
           "reply": {
             "kind": "command",
@@ -1363,9 +1429,11 @@
             "finished": false
           },
           "prompt": ">>> ",
-          "done": [],
+          "done": [
+            "twice"
+          ],
           "hints": 0,
-          "misses": 0
+          "misses": 2
         },
         {
           "input": "len( name )",
@@ -1380,10 +1448,11 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len"
           ],
           "hints": 0,
-          "misses": 0
+          "misses": 2
         },
         {
           "input": "print(name)",
@@ -1396,10 +1465,11 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len"
           ],
           "hints": 0,
-          "misses": 1
+          "misses": 3
         },
         {
           "input": "spam(1)",
@@ -1412,10 +1482,11 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len"
           ],
           "hints": 0,
-          "misses": 2
+          "misses": 4
         },
         {
           "input": "'x' * 3",
@@ -1428,10 +1499,11 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len"
           ],
           "hints": 0,
-          "misses": 3
+          "misses": 5
         },
         {
           "input": "_private",
@@ -1444,10 +1516,11 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len"
           ],
           "hints": 0,
-          "misses": 4
+          "misses": 6
         },
         {
           "input": "help",
@@ -1460,10 +1533,11 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len"
           ],
           "hints": 0,
-          "misses": 4
+          "misses": 6
         },
         {
           "input": "name.upper()",
@@ -1478,11 +1552,12 @@
           },
           "prompt": ">>> ",
           "done": [
+            "twice",
             "len",
             "upper"
           ],
           "hints": 0,
-          "misses": 4
+          "misses": 6
         }
       ]
     },

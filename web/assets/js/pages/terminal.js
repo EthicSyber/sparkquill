@@ -12,6 +12,7 @@ import { LabSession, loadLabCatalog } from '../core/lab.js';
 import { CUSTOM, deleteCustomLab, findLab, loadCustomLabs } from '../core/labstore.js';
 import { labCard, labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
+import { loadBoards } from '../core/speedrun.js';
 import { awardPanel, profileCard } from '../ui/profile.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -170,7 +171,6 @@ boot(async ({ store }) => {
     }
 
     function runLine(line) {
-      term.echo(line);
       let reply;
       try {
         reply = session.run(line);
@@ -331,7 +331,7 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
-    mount(stage, profileCard(loadProfile(store)), dataCards(), labGrid(catalog.labs, results), h('section', { class: 'library lab-group', id: 'your-labs' }));
+    mount(stage, profileCard(loadProfile(store)), speedrunCard(), dataCards(), labGrid(catalog.labs, results), h('section', { class: 'library lab-group', id: 'your-labs' }));
     renderOwn();
   }
 
@@ -362,6 +362,26 @@ boot(async ({ store }) => {
         ? h('div', { class: 'deck-grid' }, labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), remove(l)] })))
         : h('p', { class: 'muted' }, 'Write a lab of your own: a scenario, objectives, and files or outputs for the shell. Nothing here yet.'),
       h('p', { class: 'actions' }, h('a', { class: 'btn', href: 'lab-builder.html' }, 'Build a lab')),
+    );
+  }
+
+  /** Speed runs have their own page (speedrun.html). */
+  function speedrunCard() {
+    const { boards } = loadBoards(store.get(Keys.speedrun, null));
+    const best = Math.max(0, ...Object.values(boards).flat().map((r) => r.score));
+    return h(
+      'section',
+      { class: 'library lab-group' },
+      h('h2', { class: 'section-title' }, 'Against the clock'),
+      h('div', { class: 'deck-grid' }, h(
+        'article',
+        { class: 'deck-card lab-card panel' },
+        h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'Speed run'), h('span', { class: 'deck-card__count' }, '3 lives')),
+        h('p', { class: 'deck-card__desc' }, 'One task, one command, a few seconds. Climb from pwd to the hard ones, keep the combo going, and beat your own leaderboard.'),
+        h('ul', { class: 'tags' }, ['Linux', 'Windows', 'PowerShell', 'Cisco IOS', 'Git'].map((t) => h('li', { class: 'tag' }, t))),
+        h('p', { class: 'deck-card__score' }, best ? `Best score ${best.toLocaleString('en-US')}` : 'Not attempted'),
+        h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'speedrun.html' }, 'Start a run')),
+      )),
     );
   }
 

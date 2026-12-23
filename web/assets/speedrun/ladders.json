@@ -1,0 +1,1217 @@
+{
+  "format": "sparkquill.speedrun/1",
+  "ladders": [
+    {
+      "id": "linux-files",
+      "title": "Linux: files and text",
+      "description": "Find your way, read files, search them and count what you find.",
+      "shell": "bash",
+      "prompt": "$",
+      "caseSensitive": true,
+      "rungs": [
+        {
+          "level": 1,
+          "task": "Print the folder you are in.",
+          "accept": [
+            "pwd"
+          ],
+          "note": "print working directory"
+        },
+        {
+          "level": 1,
+          "task": "List all files here with details, hidden ones too.",
+          "accept": [
+            "ls -la",
+            "ls -al",
+            "ls -l -a",
+            "ls -a -l",
+            "ls -lA",
+            "ls -Al",
+            "ls -lah",
+            "ls -alh"
+          ],
+          "note": "-l details, -a hidden files too"
+        },
+        {
+          "level": 1,
+          "task": "Go one folder up.",
+          "accept": [
+            "cd ..",
+            "cd ../"
+          ],
+          "note": ".. is the folder above"
+        },
+        {
+          "level": 1,
+          "task": "Show the last 5 lines of app.log.",
+          "accept": [
+            "tail -n 5 app.log",
+            "tail -5 app.log",
+            "tail -n5 app.log",
+            "tail --lines=5 app.log"
+          ],
+          "note": "-n says how many lines"
+        },
+        {
+          "level": 2,
+          "task": "Count the lines in users.csv.",
+          "accept": [
+            "wc -l users.csv",
+            "wc --lines users.csv",
+            "wc -l < users.csv",
+            "cat users.csv | wc -l"
+          ],
+          "note": "-l lines, -w words, -c bytes"
+        },
+        {
+          "level": 2,
+          "task": "Show the lines of app.log that contain ERROR.",
+          "accept": [
+            "grep ERROR app.log",
+            "grep 'ERROR' app.log",
+            "grep \"ERROR\" app.log",
+            "cat app.log | grep ERROR"
+          ],
+          "note": "grep PATTERN FILE"
+        },
+        {
+          "level": 2,
+          "task": "Copy the folder site to site-old.",
+          "accept": [
+            "cp -r site site-old",
+            "cp -R site site-old",
+            "cp -a site site-old",
+            "cp -r site/ site-old",
+            "cp -a site/ site-old",
+            "cp --recursive site site-old"
+          ],
+          "note": "a folder needs -r"
+        },
+        {
+          "level": 2,
+          "task": "Make the folders a/b/c in one go.",
+          "accept": [
+            "mkdir -p a/b/c",
+            "mkdir -p a/b/c/",
+            "mkdir --parents a/b/c"
+          ],
+          "note": "-p makes the ones on the way too"
+        },
+        {
+          "level": 3,
+          "task": "Follow app.log while new lines arrive.",
+          "accept": [
+            "tail -f app.log",
+            "tail -F app.log",
+            "tail --follow app.log",
+            "less +F app.log"
+          ],
+          "note": "Ctrl+C stops it"
+        },
+        {
+          "level": 3,
+          "task": "Search for TODO in every file below this folder, with line numbers.",
+          "accept": [
+            "grep -rn TODO .",
+            "grep -nr TODO .",
+            "grep -rn TODO",
+            "grep -nr TODO",
+            "grep -r -n TODO .",
+            "grep -Rn TODO .",
+            "grep -rn 'TODO' .",
+            "grep -rn \"TODO\" .",
+            "grep -rn 'TODO'",
+            "grep -rn \"TODO\""
+          ],
+          "note": "-r every folder below, -n line numbers"
+        },
+        {
+          "level": 3,
+          "task": "Count the lines of app.log that contain error, in any mix of capitals.",
+          "accept": [
+            "grep -ci error app.log",
+            "grep -ic error app.log",
+            "grep -c -i error app.log",
+            "grep -i -c error app.log",
+            "grep -i error app.log | wc -l"
+          ],
+          "note": "-i ignores case, -c counts"
+        },
+        {
+          "level": 3,
+          "task": "Make backup.sh executable for its owner.",
+          "accept": [
+            "chmod u+x backup.sh",
+            "chmod u+x ./backup.sh"
+          ],
+          "note": "u is the owner, x is execute"
+        },
+        {
+          "level": 4,
+          "task": "Find every file ending in .conf below /etc.",
+          "accept": [
+            "find /etc -name '*.conf'",
+            "find /etc -name \"*.conf\"",
+            "find /etc -type f -name '*.conf'",
+            "find /etc -type f -name \"*.conf\"",
+            "find /etc -name '*.conf' -type f",
+            "find /etc -name \"*.conf\" -type f",
+            "find /etc -name \\*.conf"
+          ],
+          "note": "quote the pattern, or the shell expands it first"
+        },
+        {
+          "level": 4,
+          "task": "Pack the folder site into site.tar.gz.",
+          "accept": [
+            "tar -czf site.tar.gz site",
+            "tar czf site.tar.gz site",
+            "tar -czvf site.tar.gz site",
+            "tar czvf site.tar.gz site",
+            "tar -czf site.tar.gz site/",
+            "tar czf site.tar.gz site/",
+            "tar -czvf site.tar.gz site/",
+            "tar czvf site.tar.gz site/"
+          ],
+          "note": "c create, z gzip, f file name"
+        },
+        {
+          "level": 4,
+          "task": "Find files over 100 MB below /var (use M).",
+          "accept": [
+            "find /var -size +100M",
+            "find /var -type f -size +100M",
+            "find /var -size +100M -type f"
+          ],
+          "note": "+100M means more than 100 MiB"
+        },
+        {
+          "level": 4,
+          "task": "Print the second comma-separated column of users.csv with cut.",
+          "accept": [
+            "cut -d, -f2 users.csv",
+            "cut -d , -f 2 users.csv",
+            "cut -d, -f 2 users.csv",
+            "cut -d ',' -f 2 users.csv",
+            "cut -d',' -f2 users.csv",
+            "cut -f2 -d, users.csv",
+            "cut -d \",\" -f 2 users.csv",
+            "cut -d\",\" -f2 users.csv"
+          ],
+          "note": "-d the separator, -f the field"
+        }
+      ]
+    },
+    {
+      "id": "linux-admin",
+      "title": "Linux: services, users and network",
+      "description": "What runs, who is on, what listens, and what the logs say.",
+      "shell": "bash",
+      "prompt": "$",
+      "caseSensitive": true,
+      "rungs": [
+        {
+          "level": 1,
+          "task": "Show the name of the user you are.",
+          "accept": [
+            "whoami",
+            "id -un"
+          ],
+          "note": "id says more"
+        },
+        {
+          "level": 1,
+          "task": "Show how full the disks are, in readable units.",
+          "accept": [
+            "df -h",
+            "df -hT",
+            "df --human-readable",
+            "df -Th"
+          ],
+          "note": "df disks, du folders"
+        },
+        {
+          "level": 1,
+          "task": "Show every process of every user, BSD style.",
+          "accept": [
+            "ps aux",
+            "ps -aux",
+            "ps auxw"
+          ],
+          "note": "ps -ef is the other common form"
+        },
+        {
+          "level": 1,
+          "task": "Show memory use in readable units.",
+          "accept": [
+            "free -h",
+            "free --human"
+          ],
+          "note": "look at available, not free"
+        },
+        {
+          "level": 2,
+          "task": "Show the status of the ssh service.",
+          "accept": [
+            "systemctl status ssh",
+            "systemctl status ssh.service",
+            "sudo systemctl status ssh",
+            "sudo systemctl status ssh.service"
+          ],
+          "note": "it also prints the last log lines"
+        },
+        {
+          "level": 2,
+          "task": "Restart nginx.",
+          "accept": [
+            "systemctl restart nginx",
+            "systemctl restart nginx.service",
+            "sudo systemctl restart nginx",
+            "sudo systemctl restart nginx.service"
+          ],
+          "note": "reload keeps the connections"
+        },
+        {
+          "level": 2,
+          "task": "Show the IP addresses of this machine, with the ip command.",
+          "accept": [
+            "ip a",
+            "ip addr",
+            "ip address",
+            "ip addr show",
+            "ip a s",
+            "ip -br a",
+            "ip -br addr",
+            "ip address show",
+            "ip a show",
+            "ip -brief address"
+          ],
+          "note": "ip -br a is the short view"
+        },
+        {
+          "level": 2,
+          "task": "End the process with PID 4242, politely.",
+          "accept": [
+            "kill 4242",
+            "kill -15 4242",
+            "kill -TERM 4242",
+            "kill -s TERM 4242",
+            "kill -SIGTERM 4242",
+            "sudo kill 4242",
+            "sudo kill -15 4242",
+            "sudo kill -TERM 4242",
+            "sudo kill -s TERM 4242",
+            "sudo kill -SIGTERM 4242"
+          ],
+          "note": "no -9: let it clean up first"
+        },
+        {
+          "level": 3,
+          "task": "Make nginx start at boot, and start it now, in one command.",
+          "accept": [
+            "systemctl enable --now nginx",
+            "systemctl enable nginx --now",
+            "systemctl --now enable nginx",
+            "systemctl enable --now nginx.service",
+            "sudo systemctl enable --now nginx",
+            "sudo systemctl enable nginx --now",
+            "sudo systemctl --now enable nginx",
+            "sudo systemctl enable --now nginx.service"
+          ],
+          "note": "enable alone waits for the next boot"
+        },
+        {
+          "level": 3,
+          "task": "Show listening TCP ports with their programs, as numbers, with ss.",
+          "accept": [
+            "ss -tlnp",
+            "ss -ltnp",
+            "ss -tnlp",
+            "ss -lntp",
+            "ss -plnt",
+            "ss -ltpn",
+            "ss -tlpn",
+            "ss -nltp",
+            "ss -t -l -n -p",
+            "sudo ss -tlnp",
+            "sudo ss -ltnp",
+            "sudo ss -tnlp",
+            "sudo ss -lntp",
+            "sudo ss -plnt",
+            "sudo ss -ltpn",
+            "sudo ss -tlpn",
+            "sudo ss -nltp",
+            "sudo ss -t -l -n -p"
+          ],
+          "note": "t TCP, l listening, n numbers, p programs"
+        },
+        {
+          "level": 3,
+          "task": "Show the log of the ssh unit from the last hour.",
+          "accept": [
+            "journalctl -u ssh --since \"1 hour ago\"",
+            "journalctl -u ssh --since '1 hour ago'",
+            "journalctl -u ssh -S '1 hour ago'",
+            "journalctl -u ssh -S \"1 hour ago\"",
+            "journalctl -u ssh --since -1h",
+            "journalctl -u ssh -S -1h",
+            "journalctl -u ssh.service --since \"1 hour ago\"",
+            "journalctl --since \"1 hour ago\" -u ssh",
+            "journalctl --since '1 hour ago' -u ssh",
+            "sudo journalctl -u ssh --since \"1 hour ago\"",
+            "sudo journalctl -u ssh --since '1 hour ago'",
+            "sudo journalctl -u ssh -S '1 hour ago'",
+            "sudo journalctl -u ssh -S \"1 hour ago\"",
+            "sudo journalctl -u ssh --since -1h",
+            "sudo journalctl -u ssh -S -1h",
+            "sudo journalctl -u ssh.service --since \"1 hour ago\"",
+            "sudo journalctl --since \"1 hour ago\" -u ssh",
+            "sudo journalctl --since '1 hour ago' -u ssh"
+          ],
+          "note": "--until sets the other end"
+        },
+        {
+          "level": 3,
+          "task": "Show how much space /var/log takes, as one readable total.",
+          "accept": [
+            "du -sh /var/log",
+            "du -hs /var/log",
+            "du -s -h /var/log",
+            "du -sh /var/log/",
+            "du -hs /var/log/",
+            "du -h -s /var/log",
+            "sudo du -sh /var/log",
+            "sudo du -hs /var/log",
+            "sudo du -s -h /var/log",
+            "sudo du -sh /var/log/",
+            "sudo du -hs /var/log/",
+            "sudo du -h -s /var/log"
+          ],
+          "note": "-s one total instead of every folder"
+        },
+        {
+          "level": 4,
+          "task": "Add the user ada to the group docker, and keep the other groups.",
+          "accept": [
+            "usermod -aG docker ada",
+            "usermod -a -G docker ada",
+            "gpasswd -a ada docker",
+            "adduser ada docker",
+            "usermod --append --groups docker ada",
+            "sudo usermod -aG docker ada",
+            "sudo usermod -a -G docker ada",
+            "sudo gpasswd -a ada docker",
+            "sudo adduser ada docker",
+            "sudo usermod --append --groups docker ada"
+          ],
+          "note": "without -a, ada loses the other groups"
+        },
+        {
+          "level": 4,
+          "task": "Give /srv/www and everything in it to the user and the group www-data.",
+          "accept": [
+            "chown -R www-data:www-data /srv/www",
+            "chown -R www-data: /srv/www",
+            "chown -R www-data:www-data /srv/www/",
+            "chown --recursive www-data:www-data /srv/www",
+            "chown -R www-data: /srv/www/",
+            "sudo chown -R www-data:www-data /srv/www",
+            "sudo chown -R www-data: /srv/www",
+            "sudo chown -R www-data:www-data /srv/www/",
+            "sudo chown --recursive www-data:www-data /srv/www",
+            "sudo chown -R www-data: /srv/www/"
+          ],
+          "note": "-R goes through every folder"
+        },
+        {
+          "level": 4,
+          "task": "Show the units that failed.",
+          "accept": [
+            "systemctl --failed",
+            "systemctl list-units --failed",
+            "systemctl list-units --state=failed",
+            "systemctl --state=failed",
+            "systemctl list-units --state failed",
+            "sudo systemctl --failed",
+            "sudo systemctl list-units --failed",
+            "sudo systemctl list-units --state=failed",
+            "sudo systemctl --state=failed",
+            "sudo systemctl list-units --state failed"
+          ],
+          "note": "a good first look on a sick server"
+        },
+        {
+          "level": 4,
+          "task": "Look up only the address of example.com with dig, short output.",
+          "accept": [
+            "dig +short example.com",
+            "dig example.com +short",
+            "dig +short example.com A",
+            "dig +short A example.com",
+            "dig example.com A +short",
+            "dig A example.com +short"
+          ],
+          "note": "+short leaves out everything else"
+        }
+      ]
+    },
+    {
+      "id": "windows-cmd",
+      "title": "Windows: Command Prompt",
+      "description": "The commands that work on every Windows machine.",
+      "shell": "cmd",
+      "prompt": "C:\\>",
+      "rungs": [
+        {
+          "level": 1,
+          "task": "List the files in this folder.",
+          "accept": [
+            "dir"
+          ],
+          "note": "dir /a shows hidden files too"
+        },
+        {
+          "level": 1,
+          "task": "Print the text file notes.txt.",
+          "accept": [
+            "type notes.txt",
+            "more notes.txt"
+          ],
+          "note": "type is cmd's cat"
+        },
+        {
+          "level": 1,
+          "task": "Show the IP configuration with every detail.",
+          "accept": [
+            "ipconfig /all"
+          ],
+          "note": "MAC address, DNS servers and DHCP too"
+        },
+        {
+          "level": 1,
+          "task": "Print the name of this computer.",
+          "accept": [
+            "hostname",
+            "echo %computername%"
+          ],
+          "note": "%COMPUTERNAME% holds it too"
+        },
+        {
+          "level": 2,
+          "task": "Show who you are, with your groups.",
+          "accept": [
+            "whoami /groups",
+            "whoami /all"
+          ],
+          "note": "/priv shows your privileges"
+        },
+        {
+          "level": 2,
+          "task": "List the running processes.",
+          "accept": [
+            "tasklist"
+          ],
+          "note": "tasklist /svc adds the services"
+        },
+        {
+          "level": 2,
+          "task": "Clear the DNS cache.",
+          "accept": [
+            "ipconfig /flushdns"
+          ],
+          "note": "/displaydns shows what's in it"
+        },
+        {
+          "level": 2,
+          "task": "Show the lines of app.log that contain error, ignoring case, with findstr.",
+          "accept": [
+            "findstr /i error app.log",
+            "findstr /i \"error\" app.log",
+            "findstr /i /c:\"error\" app.log",
+            "type app.log | findstr /i error"
+          ],
+          "note": "without /i, capitals count"
+        },
+        {
+          "level": 3,
+          "task": "Show all connections and listening ports, as numbers, with the process id.",
+          "accept": [
+            "netstat -ano",
+            "netstat -aon",
+            "netstat -nao",
+            "netstat -noa",
+            "netstat -oan",
+            "netstat -ona",
+            "netstat -a -n -o"
+          ],
+          "note": "match the PID with tasklist"
+        },
+        {
+          "level": 3,
+          "task": "End the process with PID 6120 by force.",
+          "accept": [
+            "taskkill /pid 6120 /f",
+            "taskkill /f /pid 6120",
+            "taskkill /f /pid 6120 /t",
+            "taskkill /pid 6120 /t /f"
+          ],
+          "note": "/t ends its children too"
+        },
+        {
+          "level": 3,
+          "task": "List the members of the local group Administrators.",
+          "accept": [
+            "net localgroup administrators",
+            "net localgroup \"administrators\""
+          ],
+          "note": "net user lists the accounts"
+        },
+        {
+          "level": 3,
+          "task": "Print only the names of all .log files here and in every folder below.",
+          "accept": [
+            "dir /s /b *.log",
+            "dir /b /s *.log",
+            "dir *.log /s /b",
+            "dir *.log /b /s",
+            "dir /s/b *.log",
+            "dir /b/s *.log"
+          ],
+          "note": "/s folders below, /b bare names"
+        },
+        {
+          "level": 4,
+          "task": "Show the state of the service named spooler.",
+          "accept": [
+            "sc query spooler",
+            "sc.exe query spooler",
+            "sc queryex spooler"
+          ],
+          "note": "sc qc shows how it's set up"
+        },
+        {
+          "level": 4,
+          "task": "Trace the route to 192.0.2.1 without looking up names.",
+          "accept": [
+            "tracert -d 192.0.2.1",
+            "tracert /d 192.0.2.1"
+          ],
+          "note": "-d skips the slow name lookups"
+        },
+        {
+          "level": 4,
+          "task": "Show the Run key of the current user.",
+          "accept": [
+            "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+            "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\"",
+            "reg query HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+          ],
+          "note": "what starts when you sign in"
+        },
+        {
+          "level": 4,
+          "task": "List every scheduled task with all details, as a list.",
+          "accept": [
+            "schtasks /query /fo list /v",
+            "schtasks /query /v /fo list",
+            "schtasks /fo list /v",
+            "schtasks /v /fo list"
+          ],
+          "note": "/v adds the command each task runs"
+        }
+      ]
+    },
+    {
+      "id": "powershell",
+      "title": "PowerShell",
+      "description": "Verb-Noun, objects and the pipeline. Aliases count.",
+      "shell": "powershell",
+      "prompt": "PS>",
+      "rungs": [
+        {
+          "level": 1,
+          "task": "List the files in this folder.",
+          "accept": [
+            "get-childitem",
+            "gci",
+            "ls",
+            "dir"
+          ],
+          "note": "gci, ls and dir are aliases"
+        },
+        {
+          "level": 1,
+          "task": "List the services.",
+          "accept": [
+            "get-service",
+            "gsv"
+          ],
+          "note": "Verb-Noun, with a singular noun"
+        },
+        {
+          "level": 1,
+          "task": "Show the help for Get-Process.",
+          "accept": [
+            "get-help get-process",
+            "help get-process",
+            "man get-process",
+            "get-help get-process -full",
+            "get-help get-process -examples",
+            "get-process -?"
+          ],
+          "note": "-Examples is often all you need"
+        },
+        {
+          "level": 1,
+          "task": "Print the text file notes.txt.",
+          "accept": [
+            "get-content notes.txt",
+            "gc notes.txt",
+            "cat notes.txt",
+            "type notes.txt",
+            "get-content -path notes.txt",
+            "get-content .\\notes.txt",
+            "cat .\\notes.txt",
+            "gc .\\notes.txt"
+          ],
+          "note": "-Tail 5 shows only the end"
+        },
+        {
+          "level": 2,
+          "task": "Find the lines of app.log that contain error.",
+          "accept": [
+            "select-string error app.log",
+            "sls error app.log",
+            "select-string -pattern error -path app.log",
+            "select-string -path app.log -pattern error",
+            "select-string error -path app.log",
+            "get-content app.log | select-string error",
+            "gc app.log | sls error",
+            "cat app.log | sls error",
+            "select-string \"error\" app.log",
+            "select-string 'error' app.log",
+            "sls -path app.log -pattern error",
+            "sls -pattern error -path app.log",
+            "select-string -path app.log -pattern \"error\""
+          ],
+          "note": "it ignores case unless you say -CaseSensitive"
+        },
+        {
+          "level": 2,
+          "task": "Count the files and folders here.",
+          "accept": [
+            "get-childitem | measure-object",
+            "get-childitem | measure",
+            "gci | measure-object",
+            "gci | measure",
+            "ls | measure-object",
+            "ls | measure",
+            "dir | measure-object",
+            "dir | measure",
+            "(get-childitem).count",
+            "(gci).count",
+            "(ls).count",
+            "(dir).count"
+          ],
+          "note": "or put it in brackets and ask for .Count"
+        },
+        {
+          "level": 2,
+          "task": "Restart the service spooler.",
+          "accept": [
+            "restart-service spooler",
+            "restart-service -name spooler"
+          ],
+          "note": "Get-Service spooler shows its state"
+        },
+        {
+          "level": 2,
+          "task": "List the processes named chrome.",
+          "accept": [
+            "get-process chrome",
+            "get-process -name chrome",
+            "gps chrome",
+            "ps chrome",
+            "gps -name chrome"
+          ],
+          "note": "wildcards work: chr*"
+        },
+        {
+          "level": 3,
+          "task": "Test whether port 443 on web1 answers.",
+          "accept": [
+            "test-netconnection web1 -port 443",
+            "test-netconnection -computername web1 -port 443",
+            "tnc web1 -port 443",
+            "test-netconnection -port 443 -computername web1",
+            "test-netconnection -port 443 web1",
+            "tnc web1 443",
+            "test-netconnection web1 443"
+          ],
+          "note": "look at TcpTestSucceeded"
+        },
+        {
+          "level": 3,
+          "task": "Print the SHA-256 hash of setup.exe.",
+          "accept": [
+            "get-filehash setup.exe",
+            "get-filehash .\\setup.exe",
+            "get-filehash -path setup.exe",
+            "get-filehash setup.exe -algorithm sha256",
+            "get-filehash -algorithm sha256 setup.exe",
+            "get-filehash -path setup.exe -algorithm sha256",
+            "get-filehash .\\setup.exe -algorithm sha256"
+          ],
+          "note": "SHA256 is the default"
+        },
+        {
+          "level": 3,
+          "task": "Show what properties and methods a service object has.",
+          "accept": [
+            "get-service | get-member",
+            "get-service | gm",
+            "gsv | gm",
+            "gsv | get-member"
+          ],
+          "note": "Get-Member is how you explore objects"
+        },
+        {
+          "level": 3,
+          "task": "Show only the running services. Use Where-Object with Status -eq Running.",
+          "accept": [
+            "get-service | where-object status -eq running",
+            "get-service | where-object {$_.status -eq 'running'}",
+            "get-service | where-object {$_.status -eq \"running\"}",
+            "get-service | where status -eq running",
+            "get-service | where {$_.status -eq 'running'}",
+            "get-service | where {$_.status -eq \"running\"}",
+            "get-service | ? status -eq running",
+            "get-service | ? {$_.status -eq 'running'}",
+            "get-service | ? {$_.status -eq \"running\"}",
+            "gsv | where-object status -eq running",
+            "gsv | where-object {$_.status -eq 'running'}",
+            "gsv | where-object {$_.status -eq \"running\"}",
+            "gsv | where status -eq running",
+            "gsv | where {$_.status -eq 'running'}",
+            "gsv | where {$_.status -eq \"running\"}",
+            "gsv | ? status -eq running",
+            "gsv | ? {$_.status -eq 'running'}",
+            "gsv | ? {$_.status -eq \"running\"}",
+            "get-service | where-object status -eq 'running'"
+          ],
+          "note": "filter early, format late"
+        },
+        {
+          "level": 4,
+          "task": "Show the 5 processes that use the most CPU: sort by CPU, then take the first 5.",
+          "accept": [
+            "get-process | sort-object cpu -descending | select-object -first 5",
+            "get-process | sort-object cpu -descending | select -first 5",
+            "get-process | sort cpu -descending | select-object -first 5",
+            "get-process | sort cpu -descending | select -first 5",
+            "gps | sort-object cpu -descending | select-object -first 5",
+            "gps | sort-object cpu -descending | select -first 5",
+            "gps | sort cpu -descending | select-object -first 5",
+            "gps | sort cpu -descending | select -first 5",
+            "ps | sort-object cpu -descending | select-object -first 5",
+            "ps | sort-object cpu -descending | select -first 5",
+            "ps | sort cpu -descending | select-object -first 5",
+            "ps | sort cpu -descending | select -first 5",
+            "get-process | sort-object -property cpu -descending | select-object -first 5",
+            "get-process | sort-object -descending cpu | select-object -first 5",
+            "get-process | sort -descending cpu | select -first 5",
+            "get-process | sort cpu -desc | select -first 5"
+          ],
+          "note": "the pipeline passes objects, so CPU is a number"
+        },
+        {
+          "level": 4,
+          "task": "List every .log file below C:\\Logs, in all folders.",
+          "accept": [
+            "get-childitem c:\\logs -recurse -filter *.log",
+            "get-childitem c:\\logs -filter *.log -recurse",
+            "gci c:\\logs -recurse -filter *.log",
+            "gci c:\\logs -filter *.log -recurse",
+            "get-childitem -path c:\\logs -recurse -filter *.log",
+            "get-childitem -path c:\\logs -filter *.log -recurse",
+            "get-childitem c:\\logs -recurse -include *.log",
+            "gci c:\\logs -r -filter *.log",
+            "ls c:\\logs -recurse -filter *.log",
+            "dir c:\\logs -recurse -filter *.log",
+            "get-childitem c:\\logs *.log -recurse",
+            "gci c:\\logs *.log -recurse",
+            "get-childitem c:\\logs\\*.log -recurse"
+          ],
+          "note": "-Filter is faster than -Include"
+        },
+        {
+          "level": 4,
+          "task": "Show the listening TCP connections.",
+          "accept": [
+            "get-nettcpconnection -state listen",
+            "get-nettcpconnection | where-object state -eq listen",
+            "get-nettcpconnection | where state -eq listen",
+            "get-nettcpconnection | where-object {$_.state -eq 'listen'}",
+            "get-nettcpconnection | where-object {$_.state -eq \"listen\"}",
+            "get-nettcpconnection | ? state -eq listen"
+          ],
+          "note": "OwningProcess is the PID"
+        },
+        {
+          "level": 4,
+          "task": "Write the services to services.csv, without type information in the file.",
+          "accept": [
+            "get-service | export-csv services.csv -notypeinformation",
+            "get-service | export-csv -path services.csv -notypeinformation",
+            "get-service | export-csv services.csv -nti",
+            "get-service | export-csv -notypeinformation services.csv",
+            "gsv | export-csv services.csv -notypeinformation",
+            "get-service | export-csv -notypeinformation -path services.csv",
+            "gsv | export-csv services.csv -nti",
+            "get-service | export-csv .\\services.csv -notypeinformation",
+            "get-service | epcsv services.csv -notypeinformation"
+          ],
+          "note": "PowerShell 7 leaves it out by itself"
+        }
+      ]
+    },
+    {
+      "id": "cisco-ios",
+      "title": "Cisco IOS",
+      "description": "From > to a working router. Short forms count: sh ip int br.",
+      "shell": "ios",
+      "prompt": "R1#",
+      "rungs": [
+        {
+          "level": 1,
+          "task": "From R1>, go to privileged EXEC mode.",
+          "accept": [
+            "enable"
+          ],
+          "match": "abbrev",
+          "prompt": "R1>",
+          "note": "the prompt changes from > to #"
+        },
+        {
+          "level": 1,
+          "task": "From R1#, go to global configuration mode.",
+          "accept": [
+            "configure terminal",
+            "conf t"
+          ],
+          "match": "abbrev",
+          "note": "the prompt becomes (config)#"
+        },
+        {
+          "level": 1,
+          "task": "Show a short list of interfaces with their addresses and state.",
+          "accept": [
+            "show ip interface brief"
+          ],
+          "match": "abbrev",
+          "note": "sh ip int br: the most typed command of all"
+        },
+        {
+          "level": 1,
+          "task": "Show the configuration that is running now.",
+          "accept": [
+            "show running-config"
+          ],
+          "match": "abbrev",
+          "note": "startup-config is what survives a reload"
+        },
+        {
+          "level": 2,
+          "task": "Save the running configuration for the next boot.",
+          "accept": [
+            "copy running-config startup-config",
+            "write memory",
+            "write"
+          ],
+          "match": "abbrev",
+          "note": "wr does the same"
+        },
+        {
+          "level": 2,
+          "task": "In (config)#, name this router Edge1.",
+          "accept": [
+            "hostname Edge1"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config)#",
+          "note": "the prompt changes at once"
+        },
+        {
+          "level": 2,
+          "task": "In (config-if)#, turn the interface on.",
+          "accept": [
+            "no shutdown"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config-if)#",
+          "note": "router interfaces are off from the factory"
+        },
+        {
+          "level": 2,
+          "task": "In (config-if)#, set the address 192.0.2.1 with a /24 mask.",
+          "accept": [
+            "ip address 192.0.2.1 255.255.255.0"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config-if)#",
+          "note": "IOS wants the mask in full for IPv4"
+        },
+        {
+          "level": 3,
+          "task": "Show the routing table.",
+          "accept": [
+            "show ip route"
+          ],
+          "match": "abbrev",
+          "note": "C connected, S static, O OSPF"
+        },
+        {
+          "level": 3,
+          "task": "In (config)#, add a default route to 203.0.113.1.",
+          "accept": [
+            "ip route 0.0.0.0 0.0.0.0 203.0.113.1"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config)#",
+          "note": "all zeros means any network"
+        },
+        {
+          "level": 3,
+          "task": "Show the VLANs of a switch with their ports, short form of the table.",
+          "accept": [
+            "show vlan brief",
+            "show vlan"
+          ],
+          "match": "abbrev",
+          "note": "trunk ports are not in this list"
+        },
+        {
+          "level": 3,
+          "task": "Show the OSPF neighbors.",
+          "accept": [
+            "show ip ospf neighbor"
+          ],
+          "match": "abbrev",
+          "note": "FULL is what you want to see"
+        },
+        {
+          "level": 4,
+          "task": "In (config-if)#, make the switch port a trunk.",
+          "accept": [
+            "switchport mode trunk"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config-if)#",
+          "note": "check it with show interfaces trunk"
+        },
+        {
+          "level": 4,
+          "task": "In (config-router)# for OSPF, put 10.1.1.0/24 in area 0.",
+          "accept": [
+            "network 10.1.1.0 0.0.0.255 area 0"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config-router)#",
+          "note": "a wildcard mask, not a subnet mask"
+        },
+        {
+          "level": 4,
+          "task": "In (config-line)#, allow only SSH.",
+          "accept": [
+            "transport input ssh"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config-line)#",
+          "note": "that closes Telnet"
+        },
+        {
+          "level": 4,
+          "task": "In (config-if)#, use access list 10 on traffic that comes in.",
+          "accept": [
+            "ip access-group 10 in"
+          ],
+          "match": "abbrev",
+          "prompt": "R1(config-if)#",
+          "note": "access-group on interfaces, access-class on lines"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "description": "Save your work, look back, and get out of trouble.",
+      "shell": "bash",
+      "prompt": "$",
+      "caseSensitive": true,
+      "rungs": [
+        {
+          "level": 1,
+          "task": "Show what changed and what is staged.",
+          "accept": [
+            "git status",
+            "git status -s",
+            "git status -sb",
+            "git status --short"
+          ],
+          "note": "the command to type when unsure"
+        },
+        {
+          "level": 1,
+          "task": "Stage every change in this folder.",
+          "accept": [
+            "git add .",
+            "git add -A",
+            "git add --all"
+          ],
+          "note": "git add -p asks for each piece"
+        },
+        {
+          "level": 1,
+          "task": "Commit the staged changes with the message fix login.",
+          "accept": [
+            "git commit -m \"fix login\"",
+            "git commit -m 'fix login'",
+            "git commit --message \"fix login\"",
+            "git commit -m\"fix login\"",
+            "git commit --message=\"fix login\""
+          ],
+          "note": "say what the commit does"
+        },
+        {
+          "level": 1,
+          "task": "Send your commits to the remote.",
+          "accept": [
+            "git push",
+            "git push origin",
+            "git push origin HEAD"
+          ],
+          "note": "the first time: git push -u origin BRANCH"
+        },
+        {
+          "level": 2,
+          "task": "Show the changes you have not staged yet.",
+          "accept": [
+            "git diff"
+          ],
+          "note": "git diff --staged shows the staged ones"
+        },
+        {
+          "level": 2,
+          "task": "Create the branch login and switch to it.",
+          "accept": [
+            "git switch -c login",
+            "git checkout -b login",
+            "git switch --create login"
+          ],
+          "note": "switch is the newer, safer command"
+        },
+        {
+          "level": 2,
+          "task": "Show the history, one line for each commit.",
+          "accept": [
+            "git log --oneline",
+            "git log --oneline --graph",
+            "git log --pretty=oneline",
+            "git log --graph --oneline",
+            "git log --oneline --all --graph"
+          ],
+          "note": "--graph draws the branches"
+        },
+        {
+          "level": 2,
+          "task": "Merge the branch login into the branch you are on.",
+          "accept": [
+            "git merge login"
+          ],
+          "note": "be on the branch that receives the work"
+        },
+        {
+          "level": 3,
+          "task": "Take app.py out of the staging area, but keep your changes.",
+          "accept": [
+            "git restore --staged app.py",
+            "git reset app.py",
+            "git reset HEAD app.py",
+            "git reset -- app.py",
+            "git reset HEAD -- app.py",
+            "git restore -S app.py"
+          ],
+          "note": "your file stays as it is"
+        },
+        {
+          "level": 3,
+          "task": "Throw away the unstaged changes in app.py.",
+          "accept": [
+            "git restore app.py",
+            "git checkout -- app.py",
+            "git checkout app.py",
+            "git restore -- app.py"
+          ],
+          "note": "there's no way back from this one"
+        },
+        {
+          "level": 3,
+          "task": "Put your unfinished changes aside.",
+          "accept": [
+            "git stash",
+            "git stash push"
+          ],
+          "note": "git stash pop brings them back"
+        },
+        {
+          "level": 3,
+          "task": "Show who last changed each line of app.py.",
+          "accept": [
+            "git blame app.py",
+            "git annotate app.py"
+          ],
+          "note": "-w ignores changes in spacing"
+        },
+        {
+          "level": 4,
+          "task": "Make a new commit that undoes the last commit.",
+          "accept": [
+            "git revert HEAD",
+            "git revert --no-edit HEAD",
+            "git revert HEAD --no-edit"
+          ],
+          "note": "safe for commits you already pushed"
+        },
+        {
+          "level": 4,
+          "task": "Add the staged changes to the last commit and keep its message.",
+          "accept": [
+            "git commit --amend --no-edit",
+            "git commit --no-edit --amend"
+          ],
+          "note": "only before you push it"
+        },
+        {
+          "level": 4,
+          "task": "Delete the branch login, which is already merged.",
+          "accept": [
+            "git branch -d login",
+            "git branch --delete login"
+          ],
+          "note": "-D deletes it even when it isn't merged"
+        },
+        {
+          "level": 4,
+          "task": "Show where HEAD has been, so you can find a lost commit.",
+          "accept": [
+            "git reflog",
+            "git reflog show",
+            "git log -g",
+            "git reflog show HEAD"
+          ],
+          "note": "almost nothing is ever really gone"
+        }
+      ]
+    }
+  ]
+}

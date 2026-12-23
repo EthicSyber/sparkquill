@@ -54,6 +54,7 @@ QUIZ_XP_PER_CORRECT = 2
 PERFECT_QUIZ_XP = 10
 PERFECT_QUIZ_MIN = 5
 LESSON_XP = 10
+SPEEDRUN_XP_PER_RUNG = 2
 #: Academy lesson keys: ``<section>/<slug>``.
 LESSON_KEY = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$")
 
@@ -72,6 +73,7 @@ BADGES: tuple[tuple[str, str, str], ...] = (
     ("week-streak", "Week streak", "Study 7 days in a row"),
     ("first-lesson", "Class is in", "Finish an Academy lesson"),
     ("bookworm", "Bookworm", "Finish 10 Academy lessons"),
+    ("speed-demon", "Speed demon", "Finish a speed-run ladder without losing a life"),
 )
 BADGE_IDS = tuple(b[0] for b in BADGES)
 
@@ -232,6 +234,8 @@ def _earned(p: dict[str, Any], event: dict[str, Any]) -> list[str]:
         have.append("first-lesson")
     if len(p["lessons"]) >= 10:
         have.append("bookworm")
+    if event.get("cleanSpeedrun"):
+        have.append("speed-demon")
     return have
 
 
@@ -275,6 +279,29 @@ def record_quiz(profile: Any, correct: int, total: int, today: str) -> tuple[dic
     award = quiz_xp(correct, total)
     event = {"flawless": _count(total) >= 10 and _count(correct) == _count(total)}
     return _finish(before, p, award, event)
+
+
+def streak_days(profile: Any, today: str) -> int:
+    """The running streak in days as of ``today``: 0 once a whole day has gone by without studying."""
+    streak = normalise_profile(profile)["streak"]
+    now = _day(today)
+    if streak["last"] is None or now is None:
+        return 0
+    return streak["days"] if (date.fromisoformat(now) - date.fromisoformat(streak["last"])).days <= 1 else 0
+
+
+def record_speedrun(profile: Any, solved: int, clean: bool, today: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Add a speed run to a profile. Returns ``(new_profile, award)`` like :func:`record_lab`.
+
+    ``solved`` counts the commands answered right; ``clean`` is a whole ladder on the clock without losing a life.
+    """
+    before = normalise_profile(profile)
+    p = copy.deepcopy(before)
+    p["streak"] = _streak(p["streak"], _day(today) or date.today().isoformat())
+    solved = _count(solved)
+    parts = [{"label": f"{solved} command{'s' if solved != 1 else ''} × {SPEEDRUN_XP_PER_RUNG}", "xp": solved * SPEEDRUN_XP_PER_RUNG}] if solved else []
+    award = {"xp": solved * SPEEDRUN_XP_PER_RUNG, "parts": parts, "replay": False}
+    return _finish(before, p, award, {"cleanSpeedrun": clean is True})
 
 
 def record_lesson(profile: Any, key: str, today: str) -> tuple[dict[str, Any], dict[str, Any]]:

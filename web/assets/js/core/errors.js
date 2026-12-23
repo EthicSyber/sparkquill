@@ -53,6 +53,7 @@ export const ErrorCode = Object.freeze({
   LAB_STATE: 'SQ_LAB_STATE',
   LESSON_INVALID: 'SQ_LESSON_INVALID',
   SQL_CONSOLE: 'SQ_SQL_CONSOLE',
+  SPEEDRUN: 'SQ_SPEEDRUN',
   SEARCH_INDEX: 'SQ_SEARCH_INDEX',
   DATA_FILE: 'SQ_DATA_FILE',
 });
@@ -255,6 +256,19 @@ export class SqlConsoleError extends SparkQuillError {
     const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
     const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
     return `${this.message} ${shown.join('; ')}${more}`.trim();
+  }
+}
+
+/** The speed-run ladders did not load, or their file breaks its format. `issues` lists the problems. */
+export class SpeedrunError extends SparkQuillError {
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.SPEEDRUN,
+      hint: 'Reload the page. If it keeps happening, please report it.',
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
   }
 }
 

@@ -12,7 +12,7 @@ import { PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { CODE_SHELLS, LAB_LIMITS, LabSession, checkLab, homeDir, loadLab, loadLabCatalog, validateLab } from '../core/lab.js';
 import { FS_LIMITS, FS_SHELLS } from '../core/labfs.js';
-import { PLACES, blankCommand, blankFile, blankLab, blankObjective, caseDefault, freeId, playable, removeObjective, repairDraft, toDraft, toLab, tryObjectives } from '../core/labdraft.js';
+import { PLACES, blankCommand, blankFile, blankLab, blankObjective, caseDefault, freeId, playable, removeObjective, repairDraft, splitAnswers, toDraft, toLab, tryObjectives } from '../core/labdraft.js';
 import { CUSTOM, labToJson, loadCustomLabs, parseLabText, saveCustomLab } from '../core/labstore.js';
 import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { DIFFICULTIES, slugify } from '../core/schema.js';
@@ -247,7 +247,6 @@ boot(async ({ store }) => {
   function tryLine(line) {
     clearTimeout(checkTimer);
     check(); // the newest edits count
-    term.echo(line);
     const reply = session.run(line);
     if (reply.clear) term.clear();
     term.out(reply.output, reply.kind === 'unknown' || reply.kind === 'partial' ? 'is-error' : '');
@@ -320,7 +319,7 @@ boot(async ({ store }) => {
       tryIt();
     });
     function tryIt() {
-      const accept = item.acceptText.split('\n').filter((l) => l.trim());
+      const accept = splitAnswers(item.acceptText);
       const bad = item.match === 'regex' ? accept.map(regexProblem).find(Boolean) : null;
       const empty = !tryIn.value.trim() || !accept.length;
       const ok = !empty && !bad && isMatch(tryIn.value, accept, item.match, item.caseMode ? item.caseMode === 'yes' : null);
@@ -333,7 +332,7 @@ boot(async ({ store }) => {
     const place = ios ? 'mode' : 'folder';
     const example = ios ? '(config-if)#' : draft.place.startsWith('windows/') ? 'C:\\Logs' : '/var/log';
     return [
-      field(objective ? 'Accepted answers' : 'Commands', accept, `One per line, up to ${LAB_LIMITS.maxAccept}. The first one is the model answer.`),
+      field(objective ? 'Accepted answers' : 'Commands', accept, `One per line, up to ${LAB_LIMITS.maxAccept}. The first one is the model answer.${CODE_SHELLS.includes(shell()) || ['bash', 'zsh', 'powershell'].includes(shell()) ? ' Several lines in one answer? Put a line with --- after each answer.' : ''}`),
       h('div', { class: 'try' }, tryIn, tryOut),
       h(
         'div',

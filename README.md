@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,713 questions and 45 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,713 questions and 46 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -69,20 +69,24 @@ Write them in JSON, the web builder (with a box to test answers) or a spreadshee
 
 ## `$_` Terminal Lab
 
-Learn the command line and new languages by using them. A lab opens with a short briefing, then gives you a simulated shell or language console and a list of objectives. Type real commands or real code. Everything it prints comes from the lab file, so nothing runs on your machine. Tab completes commands and paths, and `man grep`, `dir /?` or `Get-Help Select-String` explain a command. In the basics and triage labs there are real files to explore, so `ls`, `cd`, `cat` and `grep` work anywhere, not only where the objectives send you.
+Learn the command line and new languages by using them. A lab opens with a short briefing, then gives you a simulated shell or language console and a list of objectives. Type real commands or real code. Everything it prints comes from the lab file, so nothing runs on your machine. In Python, functions and loops can take several lines, as in the real REPL. Tab completes commands and paths, and `man grep`, `dir /?` or `Get-Help Select-String` explain a command. In the basics and triage labs there are real files to explore, so `ls`, `cd`, `cat` and `grep` work anywhere, not only where the objectives send you.
 
 | Track | Labs |
 |---|---|
 | **Linux** (bash) | Bash basics · The full disk and the lost config · Pipes, grep and friends · Users, groups and permissions · Lock down a shared folder · What's eating app01 · Bash scripting drills · No space left on device · Nobody can reach web1 · The quiet break-in · The server somebody else set up · The site is down (systemctl, journalctl, df) · Cron jobs and systemd timers · Incident triage |
 | **macOS** (zsh) | Persistence hunt · launchd agents and daemons · Scripting the Mac (osascript, defaults, mdfind) |
 | **Windows** | CMD basics · PowerShell basics · CMD triage · PowerShell triage · Task Scheduler from PowerShell |
-| **Python** (`>>>`) | REPL first steps · Log and data drills · The analyst's standard library (hashlib, base64, ipaddress, re, json) |
+| **Python** (`>>>`) | REPL first steps · Loops and functions, line by line · Log and data drills · The analyst's standard library (hashlib, base64, ipaddress, re, json) |
 | **C#** (`>`) | Interactive first steps · LINQ drills · Build an app with the dotnet CLI |
 | **Rust** (`>>`) | REPL: vectors, strings and iterators · Build a project with cargo |
 | **Cisco IOS**, CCNA (`R1#`) | First steps on a router · VLANs and trunks · Spanning tree · Router-on-a-stick and DHCP · Single-area OSPF · Troubleshooting a down branch · SSH and access lists |
 | **Cisco IOS**, CCNP | Multi-area OSPF · eBGP to two providers · EtherChannel and HSRP |
 
 Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs have real IOS modes: `enable`, `conf t`, `interface g0/1`, `exit`, `end` and `do show ...` move you around as they would on a router, and every word can be shortened (`sh ip int br`). SparkQuill is not affiliated with Cisco.
+
+### ⏱️ Speed run
+
+One task, one command, a few seconds. The [speed run](https://ethicsyber.github.io/sparkquill/speedrun.html) page has six ladders of 16 commands: Linux files and text, Linux services and network, CMD, PowerShell, Cisco IOS and Git. Each climbs from `pwd` level to the commands you look up. Right answers in a row multiply your points, up to four times, and a miss costs one of three lives and shows the answer. The ten best runs of each ladder stay on a leaderboard in your browser. A practice run has no clock.
 
 ### 🛠️ Lab builder
 
@@ -100,7 +104,7 @@ Nine practice files come with 27 questions to answer from the data: find the add
 
 ### 🏆 XP, ranks and badges
 
-Every lab and quiz earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with every Academy note in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
+Every lab, quiz and speed run earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with every Academy note in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
 
 Type `hint` when stuck and `tasks` to see what is left. Play them on the site or in your terminal:
 
@@ -185,6 +189,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
 - A **Terminal Lab** with command history, Tab completion, manual pages, files to explore, hints, pause and resume, best times and a lab report
+- **Speed runs**: timed command ladders with a combo multiplier, three lives and a leaderboard
 - A **SQL console** with real SQLite in the browser and exercises that check your query's rows
 - A **data dashboard** that opens CSV, JSON, logs, Excel, SQLite, Parquet and XML files, with practice files and questions
 - XP, ranks, badges and daily streaks

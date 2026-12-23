@@ -231,7 +231,9 @@ LAB_PY = {"schema": "sparkquill.lab/1", "id": "fixture-python", "title": "Python
           "objectives": [{"id": "len", "task": "Length of name.", "accept": ["len(name)"], "match": "code",
                           "output": "4"},
                          {"id": "upper", "task": "Upper case.", "accept": ["name.upper()"], "match": "code",
-                          "output": "'ADA!'"}],
+                          "output": "'ADA!'"},
+                         {"id": "twice", "task": "Write twice(n).", "accept": ["def twice(n):\n    return n * 2"], "match": "code",
+                          "explanation": "Printed nothing: it's only defined."}],
           "commands": [{"accept": ["name"], "match": "code", "output": "'ada!'"}]}
 
 LAB_CS = {"schema": "sparkquill.lab/1", "id": "fixture-csharp", "title": "C# fixture", "platform": "any",
@@ -383,7 +385,7 @@ SIM_SCRIPTS = {
     "zsh": ["sw_vers", "cd /", "nmap", "ls ~/Library/LaunchAgents", "Clear-Host"],
     "cmd": ["dir", "cd C:\\Windows", "TASKLIST", "cls", "exit"],
     "powershell": ["Get-ChildItem", "gps", "get-service|where-object {$_.status -eq 'running'}", "Exit"],
-    "python": ["name", "len( name )", "print(name)", "spam(1)", "'x' * 3", "_private", "help", "name.upper()"],
+    "python": ["def twice(n):\n    return n*2", "def twice(n):\nreturn n * 2", "def twice(n):\n  return n * 2", "def other():\n    pass", "name", "len( name )", "print(name)", "spam(1)", "'x' * 3", "_private", "help", "name.upper()"],
     "csharp": ["Console.WriteLine(1)", "nums.Sum()", "Nums.Sum()", "@x", "tasks"],
     "rust": ["println!(\"hi\")", "foo", "let v=vec![1,2,3];", "exit"],
     "ios": ["show ip int brief", "sh ver", "foo", "en", "show ip int br", "disable", "enable", "conf t", "sh run",
@@ -485,6 +487,9 @@ GAMIFY_EVENTS = [
     ("lesson", "sentinel/s00-the-business-case", "2026-12-30"),
     ("lesson", "sentinel/s00-the-business-case", "2026-12-30"),
     *[("lesson", f"javascript/j{n:02d}-lesson", "2026-12-31") for n in range(9)],
+    ("speedrun", 1, False, "2026-12-31"),
+    ("speedrun", 16, True, "2027-01-01"),
+    ("speedrun", 0, False, "2027-01-02"),
 ]
 GAMIFY_PROFILES = [
     None, "junk", {"version": 2, "xp": 50},
@@ -512,7 +517,7 @@ GAMIFY_MERGES = [
 
 def gamify_fixture() -> dict:
     from sparkquill.gamify import (merge_profiles, new_profile, normalise_profile, rank, record_lab, record_lesson,
-                                   record_quiz)
+                                   record_quiz, record_speedrun, streak_days)
     profile = new_profile()
     steps = []
     for ev in GAMIFY_EVENTS:
@@ -522,12 +527,17 @@ def gamify_fixture() -> dict:
         elif ev[0] == "lesson":
             _, key, today = ev
             profile, award = record_lesson(profile, key, today)
+        elif ev[0] == "speedrun":
+            profile, award = record_speedrun(profile, *ev[1:])
         else:
             _, correct, total, today = ev
             profile, award = record_quiz(profile, correct, total, today)
         steps.append({"event": list(ev), "award": award, "profile": profile})
     return {"labs": GAMIFY_LABS, "steps": steps,
             "normalise": [{"raw": raw, "profile": normalise_profile(raw)} for raw in GAMIFY_PROFILES],
+            "streaks": [{"streak": s, "today": t, "days": streak_days({"version": 1, "streak": s}, t)}
+                        for s in ({"days": 5, "best": 6, "last": "2026-12-20"}, {"days": 0, "best": 0, "last": None})
+                        for t in ("2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "junk")],
             "ranks": [{"xp": xp, "rank": rank(xp)} for xp in (0, 99, 100, 299, 650, 1500, 5999, 6000, 99999)],
             "merge": [{"current": a, "incoming": b, "profile": merge_profiles(a, b)} for a, b in GAMIFY_MERGES]}
 
@@ -552,6 +562,32 @@ def lab_sim() -> list[dict]:
                           "hints": session.state["hints"], "misses": session.state["misses"]})
         out.append({"lab": f"valid/{name}", "steps": steps})
     return out
+
+
+#: Code over several lines: (shell, text) for needs_more, then (typed, accepted, case counts) for same_block.
+CODE_MORE = [
+    ("python", t) for t in ("x = 1", "def f(x):", "def f(x):\n    return x", "def f(x):\n    return x\n", "x = [1,", "x = [1,\n2]", "print('a:')",
+                            "# note:", "x = \"\"\"a", "x = \"\"\"a\n\nb", "x = '''a\nb'''", "if a:  # why", "f('(')", "s = 'it\\'s ('", "", "   ", "d = {'a': 1}")
+] + [("csharp", t) for t in ("int F(int x)", "int F(int x) {", "int F(int x) {\n return x; }", "var c = '{';", "var s = \"{\"; // {", "if (a) {\n\n")] + [
+    ("rust", t) for t in ("fn f<'a>(x: &'a str) -> &'a str {", "fn f() {\n}", "let c = '{';", "let c = '\\u{41}';", "vec![1,")] + [
+    ("bash", t) for t in ("for f in *.log; do", "for f in *.log\ndo\n echo $f", "for f in *.log; do echo $f; done", "if [ -f x ]; then", "if [ -f x ]; then\necho y\nfi",
+                          "while read l; do\n if true; then\n x\n fi", "case $x in", "echo for", "echo 'for x'", "hi() {", "hi() {\n echo hi\n}", "ls |", "true &&",
+                          "ls | while read f; do", "echo (", "for i in 1; do\n", "git commit -m 'if'")] + [
+    ("powershell", t) for t in ("Get-Process |", "foreach ($f in $a) {", "foreach ($f in $a) {\n $f }", "\"{\"", "'it' # {", "gci | where {")] + [
+    ("cmd", "for %f in ("), ("ios", "interface g0/1"), ("zsh", "until false; do")]
+CODE_BLOCKS = [
+    ("def f(x):\n  return x*2", "def f(x):\n    return x * 2", True), ("def f(x):\nreturn x", "def f(x):\n    return x", True),
+    ("for x in a:\n    t += x\n    print(t)", "for x in a:\n    t += x\nprint(t)", True), ("for x in a:\n    t += x  # add\n\nprint( t )", "for x in a:\n    t += x\nprint(t)", True),
+    ("def F():\n\tpass", "def f():\n    pass", True), ("def F():\n\tpass", "def f():\n    pass", False), ("x = [1,\n   2]", "x = [1, 2]", True),
+    ("s = '#x'  # y", "s = '#x'", True), ("s = 'a  b'", "s = 'a b'", True), ("def f():\n    \"\"\"Hi.\n\n    there\"\"\"\n    return 1", "def f():\n    \"\"\"Hi.\n\n    there\"\"\"\n    return 1", True),
+    ("try:\n    x\nexcept E:\ny", "x", True), ("x\n  y", "x", True), ("if a:\n    x\n  y", "x", True), ("async def f():\nx", "x", True), ("class A:\nx", "x", True), ("async with a:\nx", "x", True),
+]
+
+
+def code_cases() -> dict:
+    from sparkquill.labcode import indent_problem, needs_more, same_block
+    return {"more": [{"shell": s, "text": t, "more": needs_more(s, t)} for s, t in CODE_MORE],
+            "blocks": [{"typed": a, "accepted": b, "case": c, "same": same_block(a, b, c), "problem": indent_problem(a)} for a, b, c in CODE_BLOCKS]}
 
 
 def tab_cases() -> list[dict]:
@@ -617,6 +653,7 @@ def render() -> dict[Path, str]:
     files[ROOT / "labs" / "sim.json"] = dump({"commonCommands": {k: sorted(v) for k, v in COMMON_COMMANDS.items()},
                                               "iosSubmodes": [list(m) for m in IOS_SUBMODES],
                                               "runs": lab_sim(), "tabs": tab_cases()})
+    files[ROOT / "labs" / "code.json"] = dump(code_cases())
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "labman.js"] = manuals_js()
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     files[ROOT / "backup.json"] = dump(backup_fixture())

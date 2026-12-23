@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { BADGES, badgeInfo, localDay, mergeProfiles, newProfile, normaliseProfile, rank, recordLab, recordLesson, recordQuiz } from '../../web/assets/js/core/gamify.js';
+import { BADGES, badgeInfo, localDay, mergeProfiles, newProfile, normaliseProfile, rank, recordLab, recordLesson, recordQuiz, recordSpeedrun, streakDays } from '../../web/assets/js/core/gamify.js';
 import { InvalidArgumentError } from '../../web/assets/js/core/errors.js';
 
 const fixture = JSON.parse(await readFile(new URL('../fixtures/gamify.json', import.meta.url), 'utf8'));
@@ -19,6 +19,8 @@ test('a run of labs and quizzes earns the same XP, badges and streaks as Python'
     } else if (kind === 'lesson') {
       const [key, today] = args;
       [profile, award] = recordLesson(profile, key, today);
+    } else if (kind === 'speedrun') {
+      [profile, award] = recordSpeedrun(profile, ...args);
     } else {
       const [correct, total, today] = args;
       [profile, award] = recordQuiz(profile, correct, total, today);
@@ -30,6 +32,10 @@ test('a run of labs and quizzes earns the same XP, badges and streaks as Python'
 
 test('damaged profiles are cleaned the same way', () => {
   for (const { raw, profile } of fixture.normalise) assert.deepEqual(normaliseProfile(raw), profile, JSON.stringify(raw));
+});
+
+test('a streak ends after a day without studying', () => {
+  for (const c of fixture.streaks) assert.equal(streakDays({ version: 1, streak: c.streak }, c.today), c.days, JSON.stringify(c));
 });
 
 test('ranks match', () => {

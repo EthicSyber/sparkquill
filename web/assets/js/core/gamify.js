@@ -30,6 +30,7 @@ export const QUIZ_XP_PER_CORRECT = 2;
 export const PERFECT_QUIZ_XP = 10;
 export const PERFECT_QUIZ_MIN = 5;
 export const LESSON_XP = 10;
+export const SPEEDRUN_XP_PER_RUNG = 2;
 /** Academy lesson keys: `<section>/<slug>`. */
 export const LESSON_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
 
@@ -48,6 +49,7 @@ export const BADGES = Object.freeze([
   ['week-streak', 'Week streak', 'Study 7 days in a row'],
   ['first-lesson', 'Class is in', 'Finish an Academy lesson'],
   ['bookworm', 'Bookworm', 'Finish 10 Academy lessons'],
+  ['speed-demon', 'Speed demon', 'Finish a speed-run ladder without losing a life'],
 ]);
 export const BADGE_IDS = Object.freeze(BADGES.map((b) => b[0]));
 
@@ -189,6 +191,7 @@ function earned(p, event) {
   if (p.streak.days >= 7) have.push('week-streak');
   if (p.lessons.length) have.push('first-lesson');
   if (p.lessons.length >= 10) have.push('bookworm');
+  if (event.cleanSpeedrun) have.push('speed-demon');
   return have;
 }
 
@@ -229,6 +232,28 @@ export function recordQuiz(profile, correct, total, today) {
   const award = quizXp(correct, total);
   const event = { flawless: count(total) >= 10 && count(correct) === count(total) };
   return finish(before, p, award, event);
+}
+
+/** The running streak in days as of `today`: 0 once a whole day has gone by without studying. */
+export function streakDays(profile, today = localDay()) {
+  const { streak } = normaliseProfile(profile);
+  const now = day(today);
+  if (streak.last === null || now === null) return 0;
+  return dayNumber(now) - dayNumber(streak.last) <= 1 ? streak.days : 0;
+}
+
+/**
+ * Add a speed run to a profile. Returns [newProfile, award]. `solved` counts the commands
+ * answered right; `clean` is a whole ladder on the clock without losing a life.
+ */
+export function recordSpeedrun(profile, solved, clean, today) {
+  const before = normaliseProfile(profile);
+  const p = normaliseProfile(before);
+  p.streak = nextStreak(p.streak, day(today) || localDay());
+  solved = count(solved);
+  const xp = solved * SPEEDRUN_XP_PER_RUNG;
+  const parts = solved ? [{ label: `${solved} command${solved !== 1 ? 's' : ''} × ${SPEEDRUN_XP_PER_RUNG}`, xp }] : [];
+  return finish(before, p, { xp, parts, replay: false }, { cleanSpeedrun: clean === true });
 }
 
 /**

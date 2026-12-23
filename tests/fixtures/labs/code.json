@@ -1,0 +1,388 @@
+{
+  "more": [
+    {
+      "shell": "python",
+      "text": "x = 1",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "def f(x):",
+      "more": true
+    },
+    {
+      "shell": "python",
+      "text": "def f(x):\n    return x",
+      "more": true
+    },
+    {
+      "shell": "python",
+      "text": "def f(x):\n    return x\n",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "x = [1,",
+      "more": true
+    },
+    {
+      "shell": "python",
+      "text": "x = [1,\n2]",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "print('a:')",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "# note:",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "x = \"\"\"a",
+      "more": true
+    },
+    {
+      "shell": "python",
+      "text": "x = \"\"\"a\n\nb",
+      "more": true
+    },
+    {
+      "shell": "python",
+      "text": "x = '''a\nb'''",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "if a:  # why",
+      "more": true
+    },
+    {
+      "shell": "python",
+      "text": "f('(')",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "s = 'it\\'s ('",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "   ",
+      "more": false
+    },
+    {
+      "shell": "python",
+      "text": "d = {'a': 1}",
+      "more": false
+    },
+    {
+      "shell": "csharp",
+      "text": "int F(int x)",
+      "more": false
+    },
+    {
+      "shell": "csharp",
+      "text": "int F(int x) {",
+      "more": true
+    },
+    {
+      "shell": "csharp",
+      "text": "int F(int x) {\n return x; }",
+      "more": false
+    },
+    {
+      "shell": "csharp",
+      "text": "var c = '{';",
+      "more": false
+    },
+    {
+      "shell": "csharp",
+      "text": "var s = \"{\"; // {",
+      "more": false
+    },
+    {
+      "shell": "csharp",
+      "text": "if (a) {\n\n",
+      "more": false
+    },
+    {
+      "shell": "rust",
+      "text": "fn f<'a>(x: &'a str) -> &'a str {",
+      "more": true
+    },
+    {
+      "shell": "rust",
+      "text": "fn f() {\n}",
+      "more": false
+    },
+    {
+      "shell": "rust",
+      "text": "let c = '{';",
+      "more": false
+    },
+    {
+      "shell": "rust",
+      "text": "let c = '\\u{41}';",
+      "more": false
+    },
+    {
+      "shell": "rust",
+      "text": "vec![1,",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "for f in *.log; do",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "for f in *.log\ndo\n echo $f",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "for f in *.log; do echo $f; done",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "if [ -f x ]; then",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "if [ -f x ]; then\necho y\nfi",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "while read l; do\n if true; then\n x\n fi",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "case $x in",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "echo for",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "echo 'for x'",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "hi() {",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "hi() {\n echo hi\n}",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "ls |",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "true &&",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "ls | while read f; do",
+      "more": true
+    },
+    {
+      "shell": "bash",
+      "text": "echo (",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "for i in 1; do\n",
+      "more": false
+    },
+    {
+      "shell": "bash",
+      "text": "git commit -m 'if'",
+      "more": false
+    },
+    {
+      "shell": "powershell",
+      "text": "Get-Process |",
+      "more": true
+    },
+    {
+      "shell": "powershell",
+      "text": "foreach ($f in $a) {",
+      "more": true
+    },
+    {
+      "shell": "powershell",
+      "text": "foreach ($f in $a) {\n $f }",
+      "more": false
+    },
+    {
+      "shell": "powershell",
+      "text": "\"{\"",
+      "more": false
+    },
+    {
+      "shell": "powershell",
+      "text": "'it' # {",
+      "more": false
+    },
+    {
+      "shell": "powershell",
+      "text": "gci | where {",
+      "more": true
+    },
+    {
+      "shell": "cmd",
+      "text": "for %f in (",
+      "more": false
+    },
+    {
+      "shell": "ios",
+      "text": "interface g0/1",
+      "more": false
+    },
+    {
+      "shell": "zsh",
+      "text": "until false; do",
+      "more": true
+    }
+  ],
+  "blocks": [
+    {
+      "typed": "def f(x):\n  return x*2",
+      "accepted": "def f(x):\n    return x * 2",
+      "case": true,
+      "same": true,
+      "problem": ""
+    },
+    {
+      "typed": "def f(x):\nreturn x",
+      "accepted": "def f(x):\n    return x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 2\n    return x\nIndentationError: expected an indented block after function definition on line 1"
+    },
+    {
+      "typed": "for x in a:\n    t += x\n    print(t)",
+      "accepted": "for x in a:\n    t += x\nprint(t)",
+      "case": true,
+      "same": false,
+      "problem": ""
+    },
+    {
+      "typed": "for x in a:\n    t += x  # add\n\nprint( t )",
+      "accepted": "for x in a:\n    t += x\nprint(t)",
+      "case": true,
+      "same": true,
+      "problem": ""
+    },
+    {
+      "typed": "def F():\n\tpass",
+      "accepted": "def f():\n    pass",
+      "case": true,
+      "same": false,
+      "problem": ""
+    },
+    {
+      "typed": "def F():\n\tpass",
+      "accepted": "def f():\n    pass",
+      "case": false,
+      "same": true,
+      "problem": ""
+    },
+    {
+      "typed": "x = [1,\n   2]",
+      "accepted": "x = [1, 2]",
+      "case": true,
+      "same": true,
+      "problem": ""
+    },
+    {
+      "typed": "s = '#x'  # y",
+      "accepted": "s = '#x'",
+      "case": true,
+      "same": true,
+      "problem": ""
+    },
+    {
+      "typed": "s = 'a  b'",
+      "accepted": "s = 'a b'",
+      "case": true,
+      "same": false,
+      "problem": ""
+    },
+    {
+      "typed": "def f():\n    \"\"\"Hi.\n\n    there\"\"\"\n    return 1",
+      "accepted": "def f():\n    \"\"\"Hi.\n\n    there\"\"\"\n    return 1",
+      "case": true,
+      "same": true,
+      "problem": ""
+    },
+    {
+      "typed": "try:\n    x\nexcept E:\ny",
+      "accepted": "x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 4\n    y\nIndentationError: expected an indented block after 'except' statement on line 3"
+    },
+    {
+      "typed": "x\n  y",
+      "accepted": "x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 2\n    y\nIndentationError: unexpected indent"
+    },
+    {
+      "typed": "if a:\n    x\n  y",
+      "accepted": "x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 3\n    y\nIndentationError: unindent does not match any outer indentation level"
+    },
+    {
+      "typed": "async def f():\nx",
+      "accepted": "x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 2\n    x\nIndentationError: expected an indented block after function definition on line 1"
+    },
+    {
+      "typed": "class A:\nx",
+      "accepted": "x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 2\n    x\nIndentationError: expected an indented block after class definition on line 1"
+    },
+    {
+      "typed": "async with a:\nx",
+      "accepted": "x",
+      "case": true,
+      "same": false,
+      "problem": "  File \"<stdin>\", line 2\n    x\nIndentationError: expected an indented block after 'with' statement on line 1"
+    }
+  ]
+}

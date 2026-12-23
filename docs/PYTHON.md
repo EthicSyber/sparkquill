@@ -189,6 +189,7 @@ How XP is earned:
 | Lab cleared before | 25% of the above |
 | Quiz | 2 per correct answer, plus 10 for 100% on 5 or more questions |
 | Academy lesson | 10 the first time it is marked done (on the website) |
+| Speed run | 2 per command answered right (on the website) |
 
 Ranks: Newbie (0), Script runner (100), Operator (300), Specialist (700), Engineer (1500), Architect (3000), Root (6000).
 
@@ -273,6 +274,8 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.files` | Reading and writing deck files, folder checks |
 | `sparkquill.engine` | `QuizSession`, `Outcome`, `Results` |
 | `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
+| `sparkquill.labcode` | Code that takes several lines in a language console |
+| `sparkquill.speedrun` | The website's speed-run ladders: loading and checking them |
 | `sparkquill.labfs` | The read-only files of a lab and the commands that answer from them |
 | `sparkquill.labman` | Short manual pages for the commands in labs |
 | `sparkquill.matching` | How typed answers are compared |
@@ -655,6 +658,7 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 |---|---|
 | `run(line)` | Type one line. Returns a `Reply(kind, output, completed, clear, finished)`. `kind` is `empty`, `objective`, `command`, `builtin`, `partial` (a known command with options the lab has no output for), `unknown` or `exit`. Raises `LabStateError` once time is up |
 | `complete(line)` | What Tab does: `(line, choices)`. The line comes back longer when there is one way to go on; several ways are listed in `choices`. Objectives are never used, and language consoles have no completion |
+| `needs_more(text)`, `continuation` | True while the typed code is not finished (a Python block, an open bracket), and the prompt to show for its next line (`"... "`). Join the lines with `\n` and pass them to `run` |
 | `fs` | The lab's files, a `labfs.LabFS`, or `None` |
 | `hint()` | The next objective's hint (counted in `results()`) |
 | `expire()` | The countdown hit zero |
@@ -685,6 +689,18 @@ print(ios.run("do sh ip int br").kind)      # objective
 print(ios.run("end").kind, ios.prompt)      # command R1#
 ```
 
+**Code on several lines.** In a language console, ask `session.needs_more(text)` after each line and call `run` once it is false:
+
+```python
+from sparkquill import load_lab, LabSession
+
+code = LabSession.create(load_lab("labs/python-functions.json"), timed=False)
+lines = ["def double(n):"]
+print(code.needs_more("\n".join(lines)), repr(code.continuation))   # True '... '
+```
+
+`labcode.needs_more(shell, text)` is the rule behind it, `labcode.indent_problem(text)` finds a Python line with the wrong indentation, `labcode.same_block(typed, answer)` compares two blocks of Python however far each is indented, and `labcode.CONTINUATION` has the prompt of each shell.
+
 **Files and manual pages.** A lab with `files` answers `ls`, `cd`, `cat`, `grep` and similar commands from them ([what is simulated](SCHEMA.md#files-in-a-lab)). `labfs.LabFS` is that disk: `run(typed, cwd)` returns `(output, folder)`, or `None` for a line it doesn't simulate, and `failed` says whether the last line found nothing. `labfs.check_files(raw, shell, add)` validates the list, and `FS_SHELLS`, `FS_LIMITS` and `FILE_KEYS` are its constants. `labman.manual(shell, name)` returns a manual page or `None`, and `labman.asked_manual(shell, typed)` the command a line such as `man ls` or `dir /?` asks about.
 
 ```python
@@ -709,6 +725,8 @@ Pure functions over a profile dict; the website's `gamify.js` scores exactly the
 | `record_lab(profile, lab, results, seconds, today)` | Add a lab run. Returns `(new_profile, award)` |
 | `record_quiz(profile, correct, total, today)` | Add a finished quiz. Returns `(new_profile, award)` |
 | `record_lesson(profile, key, today)` | Mark an Academy lesson done (`key` is `<section>/<slug>`). 10 XP the first time, a 0 XP replay after. Raises `InvalidArgumentError` for a bad key |
+| `record_speedrun(profile, solved, clean, today)` | Add a speed run: `solved` commands answered right; `clean` is a whole ladder on the clock with no life lost. Returns `(new_profile, award)` |
+| `streak_days(profile, today)` | The running streak as of `today`: 0 once a whole day has gone by without studying |
 | `lab_xp(lab, results, seconds=None, *, replay=False)`, `quiz_xp(correct, total)`, `beat_the_clock(lab, results, seconds)` | The scoring on its own |
 | `rank(xp)` | `{level, name, floor, next, progress}` |
 | `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
@@ -729,6 +747,16 @@ profile, award = record_lab(profile, lab, result, 50, "2026-12-21")
 print(award["xp"], award["streak"], profile["xp"])   # 95 2 125
 print(award["rank"]["name"], award["rankUp"])        # Script runner True
 ```
+
+### Speed-run ladders (`sparkquill.speedrun`)
+
+The website's speed runs read `web/assets/speedrun/ladders.json` (`sparkquill.speedrun/1`): ladders with an `id`, `title`, `description`, `shell`, `prompt`, an optional `caseSensitive`, and `rungs`. A rung has a `level` from 1 to 4 that never goes down, a `task`, 1 to 20 `accept`ed commands, an optional `match` mode (`command` by default), an optional `prompt` of its own (`R1(config)#`) and a `note` shown with the answer.
+
+| Name | Meaning |
+|---|---|
+| `load_ladders(path)` | The file as a dict. Raises `SpeedrunError` listing every problem |
+| `validate_ladders(data)` | The problems as `[{"path", "message"}]`, empty when it is fine. Two rungs of a ladder can't share an answer |
+| `check_ladders(path)` | The same as strings, for `sparkquill check` |
 
 ### Library index (`sparkquill.catalog`)
 
@@ -756,6 +784,7 @@ SparkQuillError                 SQ_UNKNOWN
 ├── LabStateError               SQ_LAB_STATE          (a lab used after its time ran out, or a bad save)
 ├── LessonValidationError       SQ_LESSON_INVALID     has .issues (an Academy file breaks the lesson format)
 ├── SqlConsoleError             SQ_SQL_CONSOLE        has .issues (the SQL console's exercise file is invalid)
+├── SpeedrunError               SQ_SPEEDRUN           has .issues (the speed-run ladder file is invalid)
 ├── SearchIndexError            SQ_SEARCH_INDEX       (the Academy's full-text index is too large to ship)
 └── DataFileError               SQ_DATA_FILE          has .issues (the data dashboard's practice files are incomplete)
 ```

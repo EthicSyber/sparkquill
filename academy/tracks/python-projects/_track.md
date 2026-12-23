@@ -6,7 +6,7 @@ school: Python
 order: 20
 decks: [python]
 quiz: python-projects-quiz
-labs: [python-repl-basics, python-data-drills, python-security-toolkit]
+labs: [python-repl-basics, python-functions, python-data-drills, python-security-toolkit]
 ---
 ## How this track works
 

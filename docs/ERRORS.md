@@ -25,7 +25,9 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `LabValidationError` | `SQ_LAB_INVALID` | A Terminal Lab file breaks the lab schema. Has `issues` |
 | `LabStateError` | `SQ_LAB_STATE` | A lab session was used after its time ran out, or a saved lab can't be resumed |
 | `LessonValidationError` | `SQ_LESSON_INVALID` | An Academy lesson, track or page breaks the lesson format (Python), or an imported notes file is damaged (web). Has `issues` |
-| `SqlConsoleError` | `SQ_SQL_CONSOLE` | The SQL console could not start (SQLite or the sample database didn't load, web), or its exercise file is invalid or a model solution doesn't run (Python). Has `issues`. A learner's own SQL error is not an exception: it is shown as SQLite's message |
+| `SqlConsoleError` | `SQ_SPEEDRUN` | The speed-run ladder file failed to validate |
+| `SQ_SQL_CONSOLE` | The SQL console could not start (SQLite or the sample database didn't load, web), or its exercise file is invalid or a model solution doesn't run (Python). Has `issues`. A learner's own SQL error is not an exception: it is shown as SQLite's message |
+| `SpeedrunError` | `SQ_SPEEDRUN` | The speed-run ladders are damaged (web), or their file breaks its format (Python). Has `issues` |
 | `SearchIndexError` | `SQ_SEARCH_INDEX` | The Academy's full-text index is too large to ship (Python), or did not load or is damaged (web: search falls back to titles and summaries) |
 | `DataFileError` | `SQ_DATA_FILE` | The data dashboard can't open a file: it is damaged, too large, or stored in a way the page can't read (web), or the practice files don't match their list (Python). Has `issues` in Python |
 

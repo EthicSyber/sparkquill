@@ -49,6 +49,7 @@ from .errors import BuildError, SparkQuillError
 from .files import dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 from .mdhtml import render_markdown
+from .speedrun import check_ladders
 from .sqlconsole import check_sql_exercises
 
 MARKER = ".sparkquill-build"
@@ -223,6 +224,10 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
     if exercises.is_file():
         reference = {page.slug for page in academy.academy.pages() if page.section == "sql-reference"}
         problems.extend(check_sql_exercises(exercises, exercises.with_name("shop.sql"), reference or None))
+
+    ladders = project.web / "assets" / "speedrun" / "ladders.json"
+    if ladders.is_file():
+        problems.extend(check_ladders(ladders))
 
     if (project.web / "assets" / "data").is_dir():
         problems.extend(check_data_samples(project.web / "assets" / "data"))

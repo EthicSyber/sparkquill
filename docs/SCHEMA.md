@@ -212,6 +212,8 @@ What answers from the files:
 
 An option that isn't simulated says "no output in this simulation" rather than something wrong. Nothing changes the disk: there is no `rm`, `mv` or `>`.
 
+**Code on several lines.** In a `python` lab with `"match": "code"`, an accepted answer can hold a whole block, with `\n` between the lines. The console asks for the next line until the block is finished. Line breaks count, and each line must sit in the same block as in your answer, but the player may indent by any width. In the lab builder, end each answer with a line that says `---` when an answer has several lines.
+
 An objective on files needs no `output`. It counts when the command is accepted **and** finds something, so `cat notes.txt` in the wrong folder, or a search with no result (also when `-c` or `wc -l` prints 0), doesn't count. Give the objective an `output` when finding nothing is the answer. The same command with the path written another way (`cat ./notes.txt`, `cat ~/notes.txt`) counts too.
 
 A typed line is tried in this order: objectives, `commands`, manual pages, files, built-ins. A canned `output` therefore always wins over the files. `man ls`, `ls --help`, `dir /?` and `Get-Help Get-ChildItem` print a short manual page in every system lab, and Tab completes commands and paths. Tab never uses the objectives, so it gives no answers away.

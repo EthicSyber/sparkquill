@@ -1,0 +1,179 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "python-functions",
+  "title": "Python: loops and functions, line by line",
+  "description": "Code that takes more than one line: for loops with an if, a counter, functions that return something, a dictionary of counts, and try with except.",
+  "tags": [
+    "python",
+    "functions",
+    "multi-line"
+  ],
+  "platform": "any",
+  "shell": "python",
+  "difficulty": "intermediate",
+  "briefing": "In this lab your code has several lines. After a line that ends with a colon, Python shows ... and waits for the block that belongs to it. An empty line ends the block and runs it.\n\nfor name in names:\n    if name == 'root':\n        print(name)\n\nThe spaces at the start of a line are part of the code. Four for each step is the habit, and the lab puts them there for you: press Backspace to go one step back to the left. Ctrl+C throws the block away.\n\nTwo variables are ready for you:\n\nlog = [\"203.0.113.7 FAIL\", \"10.0.0.5 OK\", \"203.0.113.7 FAIL\", \"198.51.100.4 FAIL\", \"10.0.0.9 OK\"]\nages = [\"41\", \"n/a\", \"17\"]",
+  "objectives": [
+    {
+      "id": "loop",
+      "task": "Go through log with a for loop. Print each line that contains FAIL. Call the loop variable line.",
+      "hint": "for line in log:, then an indented if, then an indented print. An empty line ends the block.",
+      "accept": [
+        "for line in log:\n    if 'FAIL' in line:\n        print(line)",
+        "for line in log:\n    if \"FAIL\" in line:\n        print(line)",
+        "for line in log:\n    if line.endswith('FAIL'):\n        print(line)",
+        "for line in log:\n    if line.endswith(\"FAIL\"):\n        print(line)"
+      ],
+      "match": "code",
+      "output": "203.0.113.7 FAIL\n203.0.113.7 FAIL\n198.51.100.4 FAIL",
+      "explanation": "Indentation is the structure: print belongs to the if, and the if belongs to the for."
+    },
+    {
+      "id": "total",
+      "task": "Next, count them. First make a variable total that is 0.",
+      "hint": "total = 0",
+      "accept": [
+        "total = 0",
+        "total=0"
+      ],
+      "match": "code",
+      "explanation": "It has to exist before you can add to it."
+    },
+    {
+      "id": "count",
+      "task": "Loop over log and add 1 to total for each line that contains FAIL. Use line for the loop variable.",
+      "hint": "for line in log: / if ... in line: / total += 1",
+      "accept": [
+        "for line in log:\n    if 'FAIL' in line:\n        total += 1",
+        "for line in log:\n    if \"FAIL\" in line:\n        total += 1",
+        "for line in log:\n    if 'FAIL' in line:\n        total = total + 1",
+        "for line in log:\n    if \"FAIL\" in line:\n        total = total + 1"
+      ],
+      "match": "code",
+      "explanation": "It prints nothing, because it only changes total.",
+      "after": "total"
+    },
+    {
+      "id": "show",
+      "task": "Look at total.",
+      "hint": "total, or print(total)",
+      "accept": [
+        "total",
+        "print(total)"
+      ],
+      "match": "code",
+      "output": "3",
+      "after": "count"
+    },
+    {
+      "id": "def",
+      "task": "Write a function ip(line) that returns the first word of a line.",
+      "hint": "def ip(line): and then return line.split()[0]",
+      "accept": [
+        "def ip(line):\n    return line.split()[0]",
+        "def ip(line):\n    return line.split(' ')[0]",
+        "def ip(line):\n    return line.split(\" \")[0]",
+        "def ip(line):\n    return line.partition(' ')[0]"
+      ],
+      "match": "code",
+      "explanation": "A function also prints nothing when you define it. It runs when you call it."
+    },
+    {
+      "id": "call",
+      "task": "Make a list of the address of every line in log, with your function and a list comprehension. Call the variable line.",
+      "hint": "[ip(line) for line in log]",
+      "accept": [
+        "[ip(line) for line in log]",
+        "list(map(ip, log))"
+      ],
+      "match": "code",
+      "output": "['203.0.113.7', '10.0.0.5', '203.0.113.7', '198.51.100.4', '10.0.0.9']",
+      "after": "def"
+    },
+    {
+      "id": "dict",
+      "task": "Write a function tally(items) that returns a dictionary with how often each item occurs. Inside: counts = {}, a for loop with the variable item, and counts.get(item, 0) + 1.",
+      "hint": "counts[item] = counts.get(item, 0) + 1 goes in the loop. return counts goes after it, one step to the left.",
+      "accept": [
+        "def tally(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts",
+        "def tally(items):\n    counts = dict()\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts"
+      ],
+      "match": "code",
+      "explanation": "If return were indented under the for, the function would stop after the first item."
+    },
+    {
+      "id": "use",
+      "task": "Count the addresses in log: call tally with that list comprehension.",
+      "hint": "tally([ip(line) for line in log])",
+      "accept": [
+        "tally([ip(line) for line in log])",
+        "tally(ip(line) for line in log)",
+        "tally(list(map(ip, log)))",
+        "tally(map(ip, log))"
+      ],
+      "match": "code",
+      "output": "{'203.0.113.7': 2, '10.0.0.5': 1, '198.51.100.4': 1, '10.0.0.9': 1}",
+      "after": "dict"
+    },
+    {
+      "id": "try",
+      "task": "ages holds text, and one entry is not a number. Loop over ages with the variable age, print int(age), and print bad for a ValueError.",
+      "hint": "try: and except ValueError: stand at the same depth inside the for.",
+      "accept": [
+        "for age in ages:\n    try:\n        print(int(age))\n    except ValueError:\n        print('bad')",
+        "for age in ages:\n    try:\n        print(int(age))\n    except ValueError:\n        print(\"bad\")"
+      ],
+      "match": "code",
+      "output": "41\nbad\n17",
+      "explanation": "Only the ValueError is caught. A typing mistake such as a wrong name would still stop the loop, and that's what you want."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "log",
+        "print(log)"
+      ],
+      "match": "code",
+      "output": "['203.0.113.7 FAIL', '10.0.0.5 OK', '203.0.113.7 FAIL', '198.51.100.4 FAIL', '10.0.0.9 OK']"
+    },
+    {
+      "accept": [
+        "ages",
+        "print(ages)"
+      ],
+      "match": "code",
+      "output": "['41', 'n/a', '17']"
+    },
+    {
+      "accept": [
+        "len(log)"
+      ],
+      "match": "code",
+      "output": "5"
+    },
+    {
+      "accept": [
+        "log[0]"
+      ],
+      "match": "code",
+      "output": "'203.0.113.7 FAIL'"
+    },
+    {
+      "accept": [
+        "ages[0]"
+      ],
+      "match": "code",
+      "output": "'41'"
+    },
+    {
+      "accept": [
+        "int('n/a')",
+        "int(\"n/a\")",
+        "int(ages[1])"
+      ],
+      "match": "code",
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: 'n/a'"
+    }
+  ]
+}

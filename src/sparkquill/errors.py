@@ -56,6 +56,7 @@ class ErrorCode(str, enum.Enum):
 
     LESSON_INVALID = "SQ_LESSON_INVALID"
     SQL_CONSOLE = "SQ_SQL_CONSOLE"
+    SPEEDRUN = "SQ_SPEEDRUN"
     SEARCH_INDEX = "SQ_SEARCH_INDEX"
     DATA_FILE = "SQ_DATA_FILE"
 
@@ -212,6 +213,24 @@ class LessonValidationError(SparkQuillError):
     """An Academy lesson, track or page breaks the lesson format. ``issues`` lists every problem."""
 
     default_code = ErrorCode.LESSON_INVALID
+    default_hint = "Fix the listed problems and build again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
+class SpeedrunError(SparkQuillError):
+    """The speed-run ladder file breaks its format. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.SPEEDRUN
     default_hint = "Fix the listed problems and build again."
 
     def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:

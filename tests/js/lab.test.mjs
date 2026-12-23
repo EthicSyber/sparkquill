@@ -10,6 +10,7 @@ import {
   validateLab, checkLab, LabSession, COMMON_COMMANDS, LAB_KEYS, OBJECTIVE_KEYS, COMMAND_KEYS, PLATFORMS, SHELLS, LAB_LIMITS,
   validateLabCatalog, prompt, notFound, IOS_SUBMODES,
 } from '../../web/assets/js/core/lab.js';
+import { indentProblem, needsMore, sameBlock } from '../../web/assets/js/core/labcode.js';
 import { FILE_KEYS, FS_LIMITS } from '../../web/assets/js/core/labfs.js';
 import { LabValidationError, LabStateError, ErrorCode } from '../../web/assets/js/core/errors.js';
 
@@ -144,4 +145,13 @@ test('the lab catalog is validated', () => {
   assert.throws(() => validateLabCatalog({ schema: 'x', labs: [] }), (e) => e.code === ErrorCode.CATALOG_INVALID);
   const ok = validateLabCatalog({ schema: 'sparkquill.labs/1', labs: [{ id: 'a', file: 'a.json', title: 'A', platform: 'linux', shell: 'bash' }] });
   assert.equal(ok.labs[0].objectives, 0);
+});
+
+test('unfinished code and Python blocks are read exactly like Python does', async () => {
+  const { more, blocks } = await read(new URL('code.json', FIX));
+  for (const c of more) assert.equal(needsMore(c.shell, c.text), c.more, `${c.shell}: ${JSON.stringify(c.text)}`);
+  for (const c of blocks) {
+    assert.equal(sameBlock(c.typed, c.accepted, c.case), c.same, JSON.stringify(c.typed));
+    assert.equal(indentProblem(c.typed), c.problem, JSON.stringify(c.typed));
+  }
 });

@@ -13,7 +13,7 @@ const MAX_TYPED = 100;
 /**
  * @param {object} options
  * @param {() => import('../core/lab.js').LabSession} options.session  The session in use (it may be replaced).
- * @param {(line: string) => void} options.onLine  Runs a line; call `echo` and `out` from it.
+ * @param {(line: string) => void} options.onLine  Runs a finished line (or block, with line breaks). It is already on the screen; print the answer with `out`.
  * @param {string} options.id  Id of the input.
  * @param {string} [options.describedBy]  Id of the element that explains the keys.
  */
@@ -62,6 +62,28 @@ export function createTerm({ session, onLine, id, describedBy }) {
     promptEl.textContent = session().prompt;
   };
 
+  let waiting = []; // lines of an unfinished block: the shell asked for more
+  const stopWaiting = () => {
+    waiting = [];
+    input.value = '';
+    refresh();
+  };
+
+  /** One line was entered. Runs it, or shows the continuation prompt when the code isn't finished. */
+  function enter(line) {
+    print(h('p', { class: 'term__echo' }, h('span', { class: 'term__prompt' }, promptEl.textContent), line));
+    waiting.push(line);
+    const text = waiting.join('\n');
+    if (session().needsMore(text)) {
+      promptEl.textContent = session().continuation;
+      const indent = /^[ \t]*/.exec(line)[0];
+      if (!completes) input.value = /[:{([][ \t]*$/.test(line) ? `${indent}    ` : indent;
+      return;
+    }
+    waiting = [];
+    onLine(text);
+  }
+
   let typed = [];
   let cursor = 0;
   let leaving = false; // Escape was pressed: the next Tab moves the focus as usual
@@ -82,7 +104,19 @@ export function createTerm({ session, onLine, id, describedBy }) {
     input.value = '';
     if (line.trim()) typed = [...typed, line].slice(-MAX_TYPED);
     cursor = typed.length;
-    onLine(line);
+    enter(line);
+  });
+  input.addEventListener('paste', (event) => {
+    const text = event.clipboardData?.getData('text/plain').replace(/\r\n?/g, '\n') || '';
+    if (!text.trim().includes('\n')) return;
+    event.preventDefault(); // an input would join the lines
+    const lines = (input.value.slice(0, input.selectionStart) + text + input.value.slice(input.selectionEnd)).split('\n');
+    input.value = '';
+    for (const line of lines.slice(0, -1)) {
+      input.value = '';
+      enter(line);
+    }
+    input.value = lines[lines.length - 1];
   });
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') {
@@ -93,7 +127,17 @@ export function createTerm({ session, onLine, id, describedBy }) {
       }
     }
     leaving = event.key === 'Escape';
-    if (event.key === 'ArrowUp' && typed.length) {
+    if (event.key === 'c' && event.ctrlKey && !event.shiftKey && !event.altKey && input.selectionStart === input.selectionEnd) {
+      print(h('p', { class: 'term__echo' }, h('span', { class: 'term__prompt' }, promptEl.textContent), `${input.value}^C`));
+      stopWaiting();
+      event.preventDefault();
+    }
+    if (event.key === 'Backspace' && waiting.length && !completes && /^ +$/.test(input.value.slice(0, input.selectionStart)) && input.selectionStart === input.selectionEnd) {
+      const at = input.selectionStart; // one step to the left, not one space
+      const back = at % 4 || 4;
+      input.setRangeText('', at - back, at, 'end');
+      event.preventDefault();
+    } else if (event.key === 'ArrowUp' && typed.length) {
       cursor = Math.max(0, cursor - 1);
       input.value = typed[cursor];
       event.preventDefault();
@@ -110,7 +154,7 @@ export function createTerm({ session, onLine, id, describedBy }) {
     if (!window.getSelection()?.toString()) input.focus();
   });
 
-  return { el, input, screen, out, banner, echo, clear, refresh, completes };
+  return { el, input, screen, out, banner, clear, refresh, completes };
 }
 
 /** The line under a terminal that says which keys do what. */
@@ -120,6 +164,6 @@ export function keyHints(id, completes) {
     'p',
     { class: 'kbd-hint', id },
     completes ? [kbd('Tab'), ' completes (', kbd('Esc'), ' then ', kbd('Tab'), ' leaves) · '] : null,
-    kbd('↑'), kbd('↓'), ' history · ', kbd('Ctrl'), '+', kbd('L'), ' clear · type ', h('code', {}, 'help'),
+    kbd('↑'), kbd('↓'), ' history · ', kbd('Ctrl'), '+', kbd('L'), ' clear · ', kbd('Ctrl'), '+', kbd('C'), ' cancel · type ', h('code', {}, 'help'),
   );
 }

@@ -179,12 +179,12 @@ After the outline lessons are written, every school grows: more projects to buil
 - ✅ **Lab builder** page: write a scenario, objectives and outputs with live validation (like the deck builder) (1.21.1)
 - ✅ A small virtual filesystem per lab, so `ls`, `cd` and `cat` agree with each other without listing every output by hand (1.21.0)
 - ✅ Tab completion and `man`/`Get-Help` pages for the commands a lab knows (1.21.0)
-- ⬜ **Speed-run mode**: a ladder of timed command challenges with a combo multiplier and a local leaderboard
+- ✅ **Speed-run mode**: a ladder of timed command challenges with a combo multiplier and a local leaderboard (1.21.2)
 - ⬜ More Cisco labs: EIGRP, NAT and PAT, IPv6 addressing and OSPFv3, port security and DHCP snooping, route redistribution, BGP path attributes beyond local preference
 - ⬜ IOS labs whose `show running-config` reflects what you typed
 - ⬜ More labs: networking (`ip`, `dig`, `Test-NetConnection`), file forensics (`find`, `stat`, `Get-FileHash`), Active Directory recon (`net`, `Get-AD*`), bash and PowerShell scripting, Go and JavaScript consoles
-- ⬜ Multi-line code objectives (a function or a loop, not just one line)
-- ⬜ Rank and streak on the library page (export and import of the profile shipped in 1.19.6)
+- ✅ Multi-line code objectives (a function or a loop, not just one line) (1.21.2)
+- ✅ Rank and streak on the library page (1.21.2) (export and import of the profile shipped in 1.19.6)
 - 💭 A daily challenge: one random timed command question per day, same for everyone (seeded by date, no server)
 
 ## v1.22: Hardening and polish ⬜

@@ -3,7 +3,7 @@ title: "P2: Downloads folder organizer"
 group: "Part 1: Everyday tools"
 summary: Sort a messy folder into tidy subfolders by file type or by month, safely, with a dry run, name-clash handling and a JSON undo log.
 decks: [python]
-labs: [python-data-drills]
+labs: [python-functions, python-data-drills]
 ---
 ## What you'll build
 

@@ -12,6 +12,7 @@ import { InvalidArgumentError, LabStateError, LabValidationError, DeckLoadError,
 import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, isMatch, regexProblem, trim } from './matching.js';
 import { DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, isPlainObject, text, unknownKeys } from './schema.js';
 import { fetchJson } from './decks.js';
+import { CONTINUATION, indentProblem, needsMore, sameBlock } from './labcode.js';
 import { LabFS, POSIX_COMMANDS, checkFiles } from './labfs.js';
 import { CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, askedManual, manual, noManual } from './labman.js';
 
@@ -382,7 +383,7 @@ const IOS_DO = /^[ \t]*do[ \t]+/i;
 const LETTERS = /^[A-Za-z-]+$/;
 const NAME = /^[A-Za-z][A-Za-z0-9_-]*$/;
 export const NO_OUTPUT = '[sim] This lab has no output for that exact command. Type hint if you are stuck.';
-const FIRST_WORD = /^[^ \t|;&<>]+/;
+const FIRST_WORD = /^[^ \t\n|;&<>]+/;
 /** In a language console the "command" is the name a line starts with: print in print(x). */
 const FIRST_NAME = /^[A-Za-z_][A-Za-z0-9_]*/;
 
@@ -400,7 +401,11 @@ export function isCodeLab(lab) {
   return CODE_SHELLS.includes(lab && lab.shell);
 }
 
-function matches(entry, typed) {
+function matches(entry, typed, shell) {
+  if (shell === 'python' && entry.match === 'code') {
+    // indentation is part of the code
+    return entry.accept.some((a) => (typed.includes('\n') || a.split('\n').length > 2 ? sameBlock(typed, a, entry.caseSensitive !== false) : isMatch(typed, [a], 'code', entry.caseSensitive)));
+  }
   return isMatch(typed, entry.accept, entry.match || DEFAULT_MODE, entry.caseSensitive);
 }
 
@@ -554,6 +559,11 @@ export class LabSession {
       this.state.cwd = found[1];
       return reply('command', found[0]);
     }
+    const wrong = shell === 'python' && typed.includes('\n') ? indentProblem(typed) : '';
+    if (wrong) {
+      this.state.misses = (this.state.misses || 0) + 1;
+      return reply('unknown', wrong);
+    }
     const code = CODE_SHELLS.includes(shell);
     const word = firstWord(typed, shell);
     if (BUILTINS.includes(word) && typed.toLowerCase() === word) return this.builtin(word);
@@ -566,6 +576,19 @@ export class LabSession {
     if (shell === 'ios') return reply('unknown', notFound(shell, word, { mode: this.state.cwd, pad: this.prompt.length }));
     if (code) return reply('unknown', notFound(shell, word ? FIRST_NAME.exec(typed)[0] : ''));
     return reply('unknown', notFound(shell, word ? FIRST_WORD.exec(typed)[0] : typed));
+  }
+
+  /**
+   * Whether the shell waits for another line after the text (the lines so far, joined with \n).
+   * Show `continuation` as the prompt then, and run everything at once when this is false.
+   */
+  needsMore(text) {
+    return needsMore(this.lab.shell, text);
+  }
+
+  /** The prompt for the next line of an unfinished command, such as "... ". */
+  get continuation() {
+    return CONTINUATION[this.lab.shell] || '> ';
   }
 
   /**
@@ -713,7 +736,7 @@ export class LabSession {
   /** @private The folder (mode) an entry matched in, or null. An entry with "in" only applies there. */
   hit(entry, attempts) {
     for (const [text, where] of attempts) {
-      if ((entry.in === undefined || entry.in === where) && (matches(entry, text) || this.sameFiles(entry, text, where))) return where;
+      if ((entry.in === undefined || entry.in === where) && (matches(entry, text, this.lab.shell) || this.sameFiles(entry, text, where))) return where;
     }
     return null;
   }

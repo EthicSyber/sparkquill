@@ -1,7 +1,7 @@
 /** XP, rank and badge panels for the Terminal Lab and quiz results. */
 import { h } from './dom.js';
 import { sparkBurst } from './sparks.js';
-import { BADGES, badgeInfo, rank } from '../core/gamify.js';
+import { BADGES, badgeInfo, rank, streakDays } from '../core/gamify.js';
 
 function meter(r, label) {
   return h(
@@ -14,6 +14,7 @@ function meter(r, label) {
 /** The player's rank, XP bar, streak and every badge (earned or locked). */
 export function profileCard(profile, { level = 2 } = {}) {
   const r = rank(profile.xp);
+  const days = streakDays(profile);
   const toNext = r.next === null ? 'Top rank reached' : `${r.next - profile.xp} XP to the next rank`;
   return h(
     'section',
@@ -25,7 +26,7 @@ export function profileCard(profile, { level = 2 } = {}) {
       h(`h${level}`, { class: 'profile__rank' }, `Level ${r.level}: ${r.name}`),
       h('p', { class: 'profile__xp' }, `${profile.xp} XP · ${toNext}`),
       meter(r, 'Progress to the next rank'),
-      h('p', { class: 'muted' }, `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${profile.streak.days} day${profile.streak.days === 1 ? '' : 's'} (best ${profile.streak.best})`),
+      h('p', { class: 'muted' }, `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${days} day${days === 1 ? '' : 's'} (best ${profile.streak.best})`),
     ),
     h(
       'ul',
@@ -42,6 +43,21 @@ export function profileCard(profile, { level = 2 } = {}) {
         );
       }),
     ),
+  );
+}
+
+/** Rank, XP bar and streak in one line, for the quizzes page. */
+export function profileStrip(profile) {
+  const r = rank(profile.xp);
+  const days = streakDays(profile);
+  const { best } = profile.streak;
+  return h(
+    'section',
+    { class: 'profile-strip panel', 'aria-label': 'Your progress' },
+    h('p', { class: 'profile-strip__rank' }, h('span', { class: 'muted' }, `Level ${r.level} `), r.name),
+    h('div', { class: 'profile-strip__xp' }, h('span', {}, r.next === null ? `${profile.xp} XP · top rank` : `${profile.xp} XP · ${r.next - profile.xp} to the next rank`), meter(r, 'Progress to the next rank')),
+    h('p', { class: 'profile-strip__streak' }, `🔥 ${days} day${days === 1 ? '' : 's'}`, h('span', { class: 'muted' }, ` streak · best ${best}`)),
+    h('a', { class: 'profile-strip__more', href: 'terminal.html' }, 'Badges'),
   );
 }
 

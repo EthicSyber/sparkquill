@@ -38,6 +38,7 @@ from types import MappingProxyType
 from typing import Any
 
 from .errors import InvalidArgumentError, LabStateError, LabValidationError
+from .labcode import CONTINUATION, indent_problem, needs_more, same_block
 from .labfs import POSIX_COMMANDS, LabFS, check_files
 from .labman import CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, asked_manual, manual, no_manual
 from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, is_match, regex_problem, trim
@@ -510,7 +511,7 @@ _IOS_DO = re.compile(r"^[ \t]*do[ \t]+", re.IGNORECASE)
 _LETTERS = re.compile(r"^[A-Za-z-]+$")
 _NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 NO_OUTPUT = "[sim] This lab has no output for that exact command. Type hint if you are stuck."
-_FIRST_WORD = re.compile(r"^[^ \t|;&<>]+")
+_FIRST_WORD = re.compile(r"^[^ \t\n|;&<>]+")
 #: In a language console the "command" is the name a line starts with: ``print`` in ``print(x)``.
 _FIRST_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*")
 
@@ -524,7 +525,11 @@ def _first_word(text: str, shell: str = "bash") -> str:
     return m.group(0).lower() if m else ""
 
 
-def _matches(entry: dict[str, Any], typed: str) -> bool:
+def _matches(entry: dict[str, Any], typed: str, shell: str) -> bool:
+    if shell == "python" and entry.get("match") == "code":  # indentation is part of the code
+        case = entry.get("caseSensitive")
+        return any(same_block(typed, a, case is not False) if "\n" in typed or a.count("\n") > 1
+                   else is_match(typed, [a], "code", case) for a in entry["accept"])
     return is_match(typed, entry["accept"], entry.get("match", DEFAULT_MODE), entry.get("caseSensitive"))
 
 
@@ -700,6 +705,10 @@ class LabSession:
         if found:
             self.state["cwd"] = found[1]
             return Reply("command", found[0])
+        wrong = indent_problem(typed) if shell == "python" and "\n" in typed else ""
+        if wrong:
+            self.state["misses"] = self.state.get("misses", 0) + 1
+            return Reply("unknown", wrong)
         word = _first_word(typed, shell)
         if word in BUILTINS and typed.lower() == word:
             return self._builtin(word)
@@ -714,6 +723,19 @@ class LabSession:
         if shell in CODE_SHELLS:
             return Reply("unknown", not_found(shell, _FIRST_NAME.match(typed).group(0) if word else ""))
         return Reply("unknown", not_found(shell, _FIRST_WORD.match(typed).group(0) if word else typed))
+
+    def needs_more(self, text: str) -> bool:
+        """Whether the shell waits for another line after ``text`` (lines so far, joined with ``\\n``).
+
+        Show :attr:`continuation` as the prompt then, and :meth:`run` everything at once when this is ``False``.
+        An empty line always ends the input.
+        """
+        return needs_more(self.lab["shell"], text)
+
+    @property
+    def continuation(self) -> str:
+        """The prompt for the next line of an unfinished command, such as ``...``."""
+        return CONTINUATION.get(self.lab["shell"], "> ")
 
     def complete(self, line: str) -> tuple[str, list[str]]:
         """What Tab does: ``(line, choices)``.
@@ -865,7 +887,7 @@ class LabSession:
     def _hit(self, entry: dict[str, Any], attempts: list[tuple[str, str]]) -> str | None:
         """The folder (mode) an entry matched in, or ``None``."""
         for text, where in attempts:
-            if entry.get("in", where) == where and (_matches(entry, text) or self._same_files(entry, text, where)):
+            if entry.get("in", where) == where and (_matches(entry, text, self.lab["shell"]) or self._same_files(entry, text, where)):
                 return where
         return None
 

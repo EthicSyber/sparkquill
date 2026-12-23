@@ -9,7 +9,7 @@ from sparkquill.cli import run
 from sparkquill.errors import ErrorCode, ImportExportError, InvalidArgumentError, StorageError
 from sparkquill.gamify import (BACKUP_SCHEMA, BADGES, badge_info, check_backup, export_backup, lab_xp, load_profile,
                                merge_profiles, new_profile, normalise_profile, profile_path, rank, record_lab,
-                               record_lesson, record_quiz, save_profile)
+                               record_lesson, record_quiz, record_speedrun, save_profile, streak_days)
 
 from .conftest import FIXTURES
 
@@ -25,10 +25,25 @@ def test_recorded_run_matches_the_fixture():
             profile, award = record_lab(profile, FIX["labs"][name], results, seconds, today)
         elif kind == "lesson":
             profile, award = record_lesson(profile, *args)
+        elif kind == "speedrun":
+            profile, award = record_speedrun(profile, *args)
         else:
             profile, award = record_quiz(profile, *args)
         assert award == step["award"], step["event"]
         assert profile == step["profile"], step["event"]
+
+
+def test_a_streak_ends_after_a_day_without_studying():
+    assert [c["days"] for c in FIX["streaks"]] == [5, 5, 5, 0, 0] + [0] * 5
+    for c in FIX["streaks"]:
+        assert streak_days({"version": 1, "streak": c["streak"]}, c["today"]) == c["days"], c
+
+
+def test_a_clean_speed_run_earns_its_badge():
+    p, award = record_speedrun(new_profile(), 16, True, "2026-12-20")
+    assert award["xp"] == 32 and award["badges"] == ["speed-demon"]
+    p, award = record_speedrun(new_profile(), 1, False, "2026-12-20")
+    assert award["parts"] == [{"label": "1 command × 2", "xp": 2}] and award["badges"] == []
 
 
 def test_lessons_earn_xp_once_and_badges():

@@ -12,6 +12,20 @@ export const PLACES = Object.freeze(['linux/bash', 'linux/zsh', 'macos/zsh', 'ma
 
 const str = (value) => (value === undefined || value === null ? '' : String(value));
 
+/** Answers in a text box: one per line, or parted by lines with --- when an answer has several lines. */
+export function splitAnswers(text) {
+  const lines = text.split('\n');
+  if (!lines.some((l) => l.trim() === '---')) return lines.filter((l) => l.trim());
+  const answers = [[]];
+  for (const l of lines) {
+    if (l.trim() === '---') answers.push([]);
+    else answers[answers.length - 1].push(l);
+  }
+  return answers.map((a) => a.join('\n').replace(/^\n+|\s+$/g, '')).filter((a) => a.trim());
+}
+
+const joinAnswers = (accept) => (accept.some((a) => a.includes('\n')) ? `${accept.join('\n---\n')}\n---` : accept.join('\n'));
+
 export const blankObjective = () => ({ id: '', task: '', hint: '', acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '', explanation: '', after: '' });
 export const blankCommand = () => ({ acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '' });
 export const blankFile = () => ({ path: '', kind: 'text', content: '', size: '', modified: '', owner: '', mode: '', hidden: false });
@@ -25,7 +39,7 @@ export function blankLab() {
 
 function toLines(entry) {
   return {
-    acceptText: entry.accept.join('\n'),
+    acceptText: joinAnswers(entry.accept),
     match: entry.match || DEFAULT_MODE,
     caseMode: entry.caseSensitive === undefined ? '' : entry.caseSensitive ? 'yes' : 'no',
     in: str(entry.in),
@@ -91,7 +105,7 @@ export function repairDraft(saved) {
 const number = (text) => (/^\d+$/.test(text.trim()) ? Number(text) : text.trim());
 
 function fromLines(entry) {
-  const out = { accept: entry.acceptText.split('\n').filter((line) => line.trim()) };
+  const out = { accept: splitAnswers(entry.acceptText) };
   if (entry.match !== DEFAULT_MODE) out.match = entry.match;
   if (entry.caseMode) out.caseSensitive = entry.caseMode === 'yes';
   if (entry.in.trim()) out.in = entry.in;
