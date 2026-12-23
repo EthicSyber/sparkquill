@@ -426,6 +426,422 @@
       "answer": "B",
       "category": "LX3: Users and permissions",
       "explanation": "`-G` sets the whole list of extra groups. `-aG` appends to it."
+    },
+    {
+      "id": "lx04-q1",
+      "type": "multiple-choice",
+      "prompt": "The load average is 4.0. When is that a problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, because anything above 1.0 is overload"
+        },
+        {
+          "id": "B",
+          "text": "When the machine has fewer than four processors"
+        },
+        {
+          "id": "C",
+          "text": "Never, because load only counts sleeping programs"
+        },
+        {
+          "id": "D",
+          "text": "Only when the memory is full at the same time"
+        }
+      ],
+      "answer": "B",
+      "category": "LX4: Processes",
+      "explanation": "Load counts processes that want to run or wait for a disk. Compare it with `nproc`: 4.0 on eight processors is half busy, on one it's a queue."
+    },
+    {
+      "id": "lx04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why try plain `kill PID` before `kill -KILL PID`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works on processes that belong to other users"
+        },
+        {
+          "id": "B",
+          "text": "The program gets a chance to save its data and clean up"
+        },
+        {
+          "id": "C",
+          "text": "It also removes zombies that the program left behind"
+        },
+        {
+          "id": "D",
+          "text": "It frees the memory faster than `-KILL` does"
+        }
+      ],
+      "answer": "B",
+      "category": "LX4: Processes",
+      "explanation": "`TERM` can be handled by the program, `KILL` can't. Use `KILL` when the polite request doesn't work."
+    },
+    {
+      "id": "lx04-q3",
+      "type": "multiple-choice",
+      "prompt": "You deleted a 10 GB log, but `df` shows no change. What's the likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`df` only updates its numbers once an hour"
+        },
+        {
+          "id": "B",
+          "text": "A process still has the file open"
+        },
+        {
+          "id": "C",
+          "text": "The file was moved to a recycle bin first"
+        },
+        {
+          "id": "D",
+          "text": "Deleted space is freed at the next restart"
+        }
+      ],
+      "answer": "B",
+      "category": "LX4: Processes",
+      "explanation": "The contents stay until the last process closes the file. `lsof +L1` shows which one it is."
+    },
+    {
+      "id": "lx04-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `ls -l /proc/1234/exe` tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which files process 1234 has read so far"
+        },
+        {
+          "id": "B",
+          "text": "Which program file process 1234 really runs from"
+        },
+        {
+          "id": "C",
+          "text": "Which user is allowed to stop process 1234"
+        },
+        {
+          "id": "D",
+          "text": "Which command line process 1234 was given"
+        }
+      ],
+      "answer": "B",
+      "category": "LX4: Processes",
+      "explanation": "The name in `ps` can be anything the program likes. The `exe` link comes from the kernel."
+    },
+    {
+      "id": "lx05-q1",
+      "type": "multiple-choice",
+      "prompt": "A script without `set -e` runs `cp report.txt /missing/` and then `rm report.txt`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The script stops at the failed copy"
+        },
+        {
+          "id": "B",
+          "text": "The copy fails and the file is deleted anyway"
+        },
+        {
+          "id": "C",
+          "text": "`rm` asks for confirmation because `cp` failed"
+        },
+        {
+          "id": "D",
+          "text": "`cp` creates `/missing/` and the copy works"
+        }
+      ],
+      "answer": "B",
+      "category": "LX5: Bash scripts that fail safely",
+      "explanation": "Bash carries on after a failed command unless you tell it not to, with `set -e` or `&&`."
+    },
+    {
+      "id": "lx05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why write `\"$@\"` with quotes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It joins all the arguments into a single long word"
+        },
+        {
+          "id": "B",
+          "text": "Each argument stays one word, even with spaces in it"
+        },
+        {
+          "id": "C",
+          "text": "It removes empty arguments and duplicates"
+        },
+        {
+          "id": "D",
+          "text": "It lets the script change its own arguments"
+        }
+      ],
+      "answer": "B",
+      "category": "LX5: Bash scripts that fail safely",
+      "explanation": "Without the quotes, `'Tom B'` is split into `Tom` and `B`."
+    },
+    {
+      "id": "lx05-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `trap 'rm -rf \"$work\"' EXIT` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Deletes the folder at once and then ends the script"
+        },
+        {
+          "id": "B",
+          "text": "Runs the cleanup when the script ends, however it ends"
+        },
+        {
+          "id": "C",
+          "text": "Stops other users from deleting the folder"
+        },
+        {
+          "id": "D",
+          "text": "Ignores Ctrl+C until the folder has been deleted"
+        }
+      ],
+      "answer": "B",
+      "category": "LX5: Bash scripts that fail safely",
+      "explanation": "It runs after success, after an error and after an interruption, so nothing half-done is left behind."
+    },
+    {
+      "id": "lx05-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `keep.sh` write to a temporary name and `mv` it into place at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the archive compresses better than a direct write"
+        },
+        {
+          "id": "B",
+          "text": "So nobody ever finds a half-written backup under the real name"
+        },
+        {
+          "id": "C",
+          "text": "So two backups can safely write to the file at the same time"
+        },
+        {
+          "id": "D",
+          "text": "So the file gets the permissions of the folder it's moved to"
+        }
+      ],
+      "answer": "B",
+      "category": "LX5: Bash scripts that fail safely",
+      "explanation": "On one disk `mv` is a single step. Others see either no file or a complete, checked one."
+    },
+    {
+      "id": "lx06-q1",
+      "type": "multiple-choice",
+      "prompt": "A service works, but it's gone after the machine restarts. What was forgotten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`systemctl daemon-reload`"
+        },
+        {
+          "id": "B",
+          "text": "`systemctl enable`"
+        },
+        {
+          "id": "C",
+          "text": "`systemctl reload`"
+        },
+        {
+          "id": "D",
+          "text": "`systemctl unmask`"
+        }
+      ],
+      "answer": "B",
+      "category": "LX6: Services and timers",
+      "explanation": "`start` runs it now, `enable` starts it at every boot. `enable --now` does both."
+    },
+    {
+      "id": "lx06-q2",
+      "type": "multiple-choice",
+      "prompt": "You edited a unit file and restarted the service, but nothing changed. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unit files are only read when the machine boots"
+        },
+        {
+          "id": "B",
+          "text": "systemd still uses the old file until `daemon-reload`"
+        },
+        {
+          "id": "C",
+          "text": "The service has to be disabled before it's edited"
+        },
+        {
+          "id": "D",
+          "text": "`restart` keeps the old process if it's healthy"
+        }
+      ],
+      "answer": "B",
+      "category": "LX6: Services and timers",
+      "explanation": "Run `sudo systemctl daemon-reload` after every change to a unit file, then restart."
+    },
+    {
+      "id": "lx06-q3",
+      "type": "multiple-choice",
+      "prompt": "Which unit do you enable for a nightly job made of `job.service` and `job.timer`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`job.service`"
+        },
+        {
+          "id": "B",
+          "text": "`job.timer`"
+        },
+        {
+          "id": "C",
+          "text": "Both, the service first"
+        },
+        {
+          "id": "D",
+          "text": "Neither, `daemon-reload` is enough"
+        }
+      ],
+      "answer": "B",
+      "category": "LX6: Services and timers",
+      "explanation": "The timer starts the service at the right time. Start the service by hand only to test it."
+    },
+    {
+      "id": "lx06-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `ProtectSystem=strict` do to a service?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stops the service if it uses too much memory"
+        },
+        {
+          "id": "B",
+          "text": "Makes nearly all of the file system read-only for it"
+        },
+        {
+          "id": "C",
+          "text": "Asks for a password before the service starts"
+        },
+        {
+          "id": "D",
+          "text": "Encrypts every file the service writes to disk"
+        }
+      ],
+      "answer": "B",
+      "category": "LX6: Services and timers",
+      "explanation": "It can still read, but it can only write where you allow it, for example with `ReadWritePaths=`."
+    },
+    {
+      "id": "lx07-q1",
+      "type": "multiple-choice",
+      "prompt": "Writing fails with \"No space left on device\", but `df -h` shows 40% free. What do you check next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`free -h`, for memory"
+        },
+        {
+          "id": "B",
+          "text": "`df -i`, for inodes"
+        },
+        {
+          "id": "C",
+          "text": "`lsblk`, for a new disk"
+        },
+        {
+          "id": "D",
+          "text": "`uptime`, for the load"
+        }
+      ],
+      "answer": "B",
+      "category": "LX7: Disks, packages and updates",
+      "explanation": "A file system can run out of inodes, the records for files, when there are very many small ones."
+    },
+    {
+      "id": "lx07-q2",
+      "type": "multiple-choice",
+      "prompt": "Why use the option `nofail` for a data disk in `/etc/fstab`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The disk is repaired by itself after an error"
+        },
+        {
+          "id": "B",
+          "text": "The machine still boots if the disk is missing"
+        },
+        {
+          "id": "C",
+          "text": "Writes to the disk can never fail while it's mounted"
+        },
+        {
+          "id": "D",
+          "text": "Other users can't unmount the disk by mistake"
+        }
+      ],
+      "answer": "B",
+      "category": "LX7: Disks, packages and updates",
+      "explanation": "Without it, one bad line can leave a remote server stuck during boot."
+    },
+    {
+      "id": "lx07-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you test a new line in `/etc/fstab`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Restart the machine and see whether it comes back"
+        },
+        {
+          "id": "B",
+          "text": "Run `sudo mount -a` and see that it mounts without errors"
+        },
+        {
+          "id": "C",
+          "text": "Run `df -h`, which reads the file and reports mistakes"
+        },
+        {
+          "id": "D",
+          "text": "Run `sudo mkfs.ext4` on the disk named in the line"
+        }
+      ],
+      "answer": "B",
+      "category": "LX7: Disks, packages and updates",
+      "explanation": "`mount -a` mounts everything that isn't mounted yet. Always do it before you restart the machine."
+    },
+    {
+      "id": "lx07-q4",
+      "type": "multiple-choice",
+      "prompt": "A library got a security update last night. When is a running web server protected?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As soon as the update was installed"
+        },
+        {
+          "id": "B",
+          "text": "After the web server has been restarted"
+        },
+        {
+          "id": "C",
+          "text": "After the next `apt update`"
+        },
+        {
+          "id": "D",
+          "text": "When its next visitor connects"
+        }
+      ],
+      "answer": "B",
+      "category": "LX7: Disks, packages and updates",
+      "explanation": "A running program keeps the old code in memory. `needrestart` lists what still needs a restart."
     }
   ]
 }

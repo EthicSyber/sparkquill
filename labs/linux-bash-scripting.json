@@ -1,0 +1,222 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-bash-scripting",
+  "title": "Linux: Bash scripting drills",
+  "description": "The building blocks of a safe script, one line at a time: exit codes, defaults, tests, loops, arrays, temporary folders and ShellCheck.",
+  "tags": [
+    "linux",
+    "bash",
+    "scripting"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "sparkbox",
+  "user": "ubuntu",
+  "cwd": "/home/ubuntu/drills",
+  "timeLimit": 780,
+  "briefing": "Short drills on the pieces that make up a script. The folder holds three logs (app.log, web.log and \"old web.log\"), a script backup.sh, and an empty folder called archive.\n\n  $?                         exit code of the last command: 0 is success\n  A && B    A || B           B only if A worked / only if A failed\n  ${name:-default}           a default, if name has no value\n  ${file%.log}               cut .log off the end\n  [[ -d $x ]]  [[ -f $x ]]   is it a folder? a file?\n  for f in *.log; do ...; done\n  list=(*.log)  ${#list[@]}  an array, and how many items it has\n  mktemp -d                  a new temporary folder with a unique name\n  bash -n FILE               check the grammar without running it\n  shellcheck FILE            find the classic mistakes\n\nPut \"$variables\" in double quotes, always. Start every script with: set -euo pipefail",
+  "objectives": [
+    {
+      "id": "code",
+      "task": "Search app.log quietly for the word ready and print the exit code, on one line.",
+      "hint": "grep -q ready app.log; echo $?",
+      "accept": [
+        "grep -q ready app.log; echo $?",
+        "grep -q 'ready' app.log; echo $?",
+        "grep -q \"ready\" app.log; echo $?",
+        "grep -q ready app.log ; echo $?",
+        "grep -qF ready app.log; echo $?"
+      ],
+      "output": "0",
+      "explanation": "0 means found. grep gives 1 when there's no match and 2 for a real error, such as a missing file."
+    },
+    {
+      "id": "or",
+      "task": "Search app.log quietly for ERROR, and print clean if it isn't there.",
+      "hint": "grep -q ERROR app.log || echo clean",
+      "accept": [
+        "grep -q ERROR app.log || echo clean",
+        "grep -q 'ERROR' app.log || echo clean",
+        "grep -q ERROR app.log || echo 'clean'",
+        "grep -q ERROR app.log || echo \"clean\"",
+        "grep -q \"ERROR\" app.log || echo \"clean\"",
+        "! grep -q ERROR app.log && echo clean"
+      ],
+      "output": "clean"
+    },
+    {
+      "id": "default",
+      "task": "Print the variable city, with Lisbon as the default if it has no value.",
+      "hint": "echo ${city:-Lisbon}",
+      "accept": [
+        "echo ${city:-Lisbon}",
+        "echo \"${city:-Lisbon}\"",
+        "printf '%s\\n' \"${city:-Lisbon}\""
+      ],
+      "output": "Lisbon",
+      "explanation": "In a script, limit=${1:-100} gives an optional argument a default."
+    },
+    {
+      "id": "test",
+      "task": "If archive is a folder, print yes. Use [[ ]] and &&.",
+      "hint": "[[ -d archive ]] && echo yes",
+      "accept": [
+        "[[ -d archive ]] && echo yes",
+        "[[ -d ./archive ]] && echo yes",
+        "[[ -d \"archive\" ]] && echo yes",
+        "[[ -d archive ]] && echo 'yes'",
+        "[[ -d archive ]] && echo \"yes\"",
+        "[[ -d archive/ ]] && echo yes"
+      ],
+      "output": "yes",
+      "explanation": "The spaces inside the brackets are required: [[ is a command, and -d is its argument."
+    },
+    {
+      "id": "loop",
+      "task": "Print the name of every .log file with a for loop on one line, safe for names with spaces.",
+      "hint": "for f in *.log; do echo \"$f\"; done",
+      "accept": [
+        "for\\s+(\\w+)\\s+in\\s+(\\./)?\\*\\.log\\s*;\\s*do\\s+echo\\s+\"\\$\\{?\\1\\}?\"\\s*;\\s*done"
+      ],
+      "match": "regex",
+      "output": "app.log\nold web.log\nweb.log",
+      "explanation": "The wildcard keeps each name whole, and the quotes keep it whole when you use it."
+    },
+    {
+      "id": "cut",
+      "task": "Set f=web.log and print it without its .log ending, on one line.",
+      "hint": "f=web.log; echo \"${f%.log}\"",
+      "accept": [
+        "f=web.log; echo \"${f%.log}\"",
+        "f=web.log; echo ${f%.log}",
+        "f=web.log && echo \"${f%.log}\"",
+        "f=web.log && echo ${f%.log}",
+        "f=\"web.log\"; echo \"${f%.log}\""
+      ],
+      "output": "web",
+      "explanation": "% cuts from the end and # from the start: ${path##*/} is the file name without its folders."
+    },
+    {
+      "id": "array",
+      "task": "Put all .log files in an array called logs and print how many there are, on one line.",
+      "hint": "logs=(*.log); echo \"${#logs[@]}\"",
+      "accept": [
+        "logs=(*.log); echo \"${#logs[@]}\"",
+        "logs=(*.log); echo ${#logs[@]}",
+        "logs=(*.log) && echo \"${#logs[@]}\"",
+        "logs=(*.log) && echo ${#logs[@]}",
+        "logs=( *.log ); echo ${#logs[@]}",
+        "logs=( *.log ); echo \"${#logs[@]}\""
+      ],
+      "output": "3",
+      "explanation": "Three, although one name has a space. Counting the words of ls would give four."
+    },
+    {
+      "id": "temp",
+      "task": "Make a temporary folder with a unique name.",
+      "hint": "mktemp -d",
+      "accept": [
+        "mktemp -d",
+        "mktemp --directory"
+      ],
+      "output": "/tmp/tmp.DvE7GI9rAF",
+      "explanation": "In a script: work=$(mktemp -d), and on the next line: trap 'rm -rf \"$work\"' EXIT"
+    },
+    {
+      "id": "lint",
+      "task": "Let ShellCheck look at backup.sh.",
+      "hint": "shellcheck backup.sh",
+      "accept": [
+        "shellcheck backup.sh",
+        "shellcheck ./backup.sh"
+      ],
+      "output": "\nIn backup.sh line 3:\ncd /srv/backup\n^------------^ SC2164 (warning): Use 'cd ... || exit' or 'cd ... || return' in case cd fails.\n\nDid you mean:\ncd /srv/backup || exit\n\n\nIn backup.sh line 5:\ncp -r $src .\n      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.\n\nDid you mean:\ncp -r \"$src\" .\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2164 -- Use 'cd ... || exit' or 'cd ... |...\n  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...",
+      "explanation": "If cd fails, the next line deletes a folder called old wherever you happen to be."
+    },
+    {
+      "id": "strict",
+      "task": "Type the line that goes at the top of a script so it stops at errors, unset variables and failed pipelines.",
+      "hint": "set -euo pipefail",
+      "accept": [
+        "set -euo pipefail",
+        "set -eu -o pipefail",
+        "set -e -u -o pipefail",
+        "set -ueo pipefail"
+      ],
+      "explanation": "It belongs in scripts, not in your interactive shell: there, the first failed command would close the window."
+    },
+    {
+      "id": "run",
+      "task": "Make backup.sh executable for its owner.",
+      "hint": "chmod u+x backup.sh",
+      "accept": [
+        "chmod u+x backup.sh",
+        "chmod +x backup.sh",
+        "chmod 755 backup.sh",
+        "chmod 744 backup.sh",
+        "chmod 700 backup.sh",
+        "chmod u+x ./backup.sh",
+        "chmod +x ./backup.sh"
+      ],
+      "explanation": "Now ./backup.sh would run it. Fix what ShellCheck found first."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ls"
+      ],
+      "output": " app.log   archive   backup.sh  'old web.log'   web.log"
+    },
+    {
+      "accept": [
+        "ls -l"
+      ],
+      "output": "total 20\n-rw-rw-r-- 1 ubuntu ubuntu   12 Dec 23 01:21  app.log\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Dec 23 01:21  archive\n-rw-r--r-- 1 ubuntu ubuntu   76 Dec 23 01:21  backup.sh\n-rw-rw-r-- 1 ubuntu ubuntu    9 Dec 23 01:21 'old web.log'\n-rw-rw-r-- 1 ubuntu ubuntu   23 Dec 23 01:21  web.log"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/home/ubuntu/drills"
+    },
+    {
+      "accept": [
+        "cat backup.sh"
+      ],
+      "output": "#!/bin/bash\nsrc=$1\ncd /srv/backup\nrm -rf old\ncp -r $src .\necho \"saved $src\""
+    },
+    {
+      "accept": [
+        "cat app.log"
+      ],
+      "output": "start\nready"
+    },
+    {
+      "accept": [
+        "cat web.log"
+      ],
+      "output": "GET /\nGET /about\nGET /"
+    },
+    {
+      "accept": [
+        "./backup.sh"
+      ],
+      "output": "bash: ./backup.sh: Permission denied"
+    },
+    {
+      "accept": [
+        "wc -l *.log"
+      ],
+      "output": " 2 app.log\n 1 old web.log\n 3 web.log\n 6 total"
+    },
+    {
+      "accept": [
+        "ls archive"
+      ],
+      "output": "(no output)"
+    }
+  ]
+}

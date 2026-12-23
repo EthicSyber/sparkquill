@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.2] - 2026-12-22
+
+The second part of the Linux track: a running system.
+
+### Added
+
+- **LX4: Processes** starts four badly behaved programs, then tracks them down with `ps`, `top`, `/proc` and `lsof`: one in a hidden folder, one that won't stop, a zombie, and a deleted log that still fills the disk. Project: `procwatch.sh`.
+- **LX5: Bash scripts that fail safely** shows how a careless script loses data, and builds `keep.sh`, a backup script with checks, rotation, a lock and 11 tests.
+- **LX6: Services and timers** turns a small web server into a systemd service that restarts after a crash and can touch almost nothing, and runs the backup every night.
+- **LX7: Disks, packages and updates** adds a disk, fills it in two different ways and rescues it, then installs, inspects and undoes a package. Project: `diskcheck.sh`.
+- Three Terminal Labs: **What's eating app01?**, **Bash scripting drills** and **No space left on device**, with outputs captured from a real machine.
+- 16 more questions in the track's lesson quiz.
+
 ## [1.20.1] - 2026-12-22
 
 A new school in the Academy: Linux, learned by looking after a real machine.
@@ -1101,7 +1114,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.2...HEAD
+[1.20.2]: https://github.com/EthicSyber/sparkquill/compare/v1.20.1...v1.20.2
 [1.20.1]: https://github.com/EthicSyber/sparkquill/compare/v1.20.0...v1.20.1
 [1.20.0]: https://github.com/EthicSyber/sparkquill/compare/v1.19.43...v1.20.0
 [1.19.43]: https://github.com/EthicSyber/sparkquill/compare/v1.19.42...v1.19.43

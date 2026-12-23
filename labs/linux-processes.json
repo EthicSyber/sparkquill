@@ -1,0 +1,265 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-processes",
+  "title": "Linux: what's eating app01?",
+  "description": "A server is slow. Find the busy process, work out where it really came from, stop it properly, and track down a deleted file that still fills the disk.",
+  "tags": [
+    "linux",
+    "bash",
+    "processes",
+    "security"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "app01",
+  "user": "root",
+  "cwd": "/root",
+  "timeLimit": 720,
+  "briefing": "You are root on app01. The website is slow and the disk is filling up. Something is running that shouldn't be.\n\n  uptime ; nproc              load average, and how many processors there are\n  ps aux --sort=-%cpu         every process, busiest first\n  ps -o pid,ppid,user,etime,args -p PID    details of one process\n  ls -l /proc/PID/exe         the program file it really runs from\n  ls -l /proc/PID/cwd         the folder it works in\n  kill -STOP PID              pause it, so nothing more happens while you look\n  cp /proc/PID/exe FILE       save the program as evidence, even if it was deleted\n  kill PID                    ask it to finish (TERM)\n  kill -KILL PID              force it, when it won't\n  lsof -nP +L1                deleted files that are still open\n\nNames can lie. /proc can't.",
+  "objectives": [
+    {
+      "id": "load",
+      "task": "Show the load average.",
+      "hint": "uptime",
+      "accept": [
+        "uptime",
+        "cat /proc/loadavg",
+        "w"
+      ],
+      "output": " 01:21:38 up 29 min,  0 users,  load average: 0.92, 0.65, 0.51",
+      "explanation": "Compare it with nproc. The first number is the last minute, the third the last 15: is it rising or falling?"
+    },
+    {
+      "id": "busy",
+      "task": "List all processes with the biggest processor users first (the top 5 lines are enough).",
+      "hint": "ps aux --sort=-%cpu | head -n 5",
+      "accept": [
+        "ps aux --sort=-%cpu | head -n 5",
+        "ps aux --sort=-%cpu | head -5",
+        "ps aux --sort=-%cpu",
+        "ps aux --sort=-%cpu | head",
+        "ps aux --sort=-pcpu",
+        "ps aux --sort=-pcpu | head",
+        "ps aux --sort -%cpu | head",
+        "ps aux --sort -%cpu",
+        "ps aux --sort=-%cpu | head -n 10",
+        "ps aux --sort -pcpu | head",
+        "ps -aux --sort=-%cpu",
+        "ps -aux --sort=-%cpu | head"
+      ],
+      "output": "USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\ndeploy       181 98.7  0.0   4948  3652 ?        Rs   01:21   0:08 ./kworkerd ./.rc\ndeploy       183  6.1  0.0  16212  9400 ?        Ss   01:21   0:00 python3 /opt/shop/worker.py\nroot           1  1.9  0.0  23584 14676 ?        Ss   01:21   0:00 /sbin/init\nroot          84  1.3  0.1  44108 29400 ?        Ss   01:21   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+      "explanation": "kworkerd looks like a kernel thread, but those are shown in [brackets] and belong to root. This one belongs to deploy."
+    },
+    {
+      "id": "exe",
+      "task": "Find out which program file process 181 really runs from.",
+      "hint": "ls -l /proc/181/exe",
+      "accept": [
+        "ls -l /proc/181/exe",
+        "readlink /proc/181/exe",
+        "readlink -f /proc/181/exe",
+        "file /proc/181/exe",
+        "ls -la /proc/181/exe",
+        "stat /proc/181/exe"
+      ],
+      "output": "lrwxrwxrwx 1 deploy deploy 0 Dec 23 01:21 /proc/181/exe -> /var/tmp/.fonts/kworkerd",
+      "explanation": "A hidden folder below /var/tmp, where any user can write. Real system software lives in /usr."
+    },
+    {
+      "id": "details",
+      "task": "Show its PID, parent, user, running time and full command line with ps -o.",
+      "hint": "ps -o pid,ppid,user,etime,args -p 181",
+      "accept": [
+        "ps -o pid,ppid,user,etime,args -p 181",
+        "ps -p 181 -o pid,ppid,user,etime,args",
+        "ps -o pid,ppid,user,etime,cmd -p 181",
+        "ps -p 181 -o pid,ppid,user,etime,cmd",
+        "ps -o pid,ppid,user,etime,command -p 181"
+      ],
+      "output": "    PID    PPID USER         ELAPSED COMMAND\n    181       1 deploy         00:08 ./kworkerd ./.rc",
+      "explanation": "The start time is a clue: look in the logs for what happened just before it."
+    },
+    {
+      "id": "pause",
+      "task": "Pause it, without ending it, while you collect evidence.",
+      "hint": "kill -STOP 181",
+      "accept": [
+        "kill -STOP 181",
+        "kill -SIGSTOP 181",
+        "kill -s STOP 181",
+        "kill -19 181",
+        "pkill -STOP kworkerd"
+      ],
+      "explanation": "It stops using the processor at once, and its memory, files and connections stay as they were."
+    },
+    {
+      "id": "save",
+      "task": "Save a copy of its program to /root/sample.",
+      "hint": "cp /proc/181/exe /root/sample",
+      "accept": [
+        "cp /proc/181/exe /root/sample",
+        "cp /proc/181/exe sample",
+        "cp /proc/181/exe ./sample",
+        "cp /proc/181/exe ~/sample",
+        "cp /var/tmp/.fonts/kworkerd /root/sample",
+        "cp /var/tmp/.fonts/kworkerd sample"
+      ],
+      "explanation": "Copying from /proc works even if the file on disk has already been deleted."
+    },
+    {
+      "id": "kill",
+      "task": "It ignores TERM. Force it to end.",
+      "hint": "kill -KILL 181",
+      "accept": [
+        "kill -KILL 181",
+        "kill -9 181",
+        "kill -SIGKILL 181",
+        "kill -s KILL 181",
+        "pkill -KILL kworkerd",
+        "pkill -9 kworkerd"
+      ],
+      "explanation": "Normally you'd try a plain kill first and wait. This program's script sets a trap that ignores it."
+    },
+    {
+      "id": "deleted",
+      "task": "Now the disk. List deleted files that a process still has open.",
+      "hint": "lsof -nP +L1",
+      "accept": [
+        "lsof -nP +L1",
+        "lsof +L1",
+        "lsof -n +L1",
+        "lsof -P +L1",
+        "lsof -Pn +L1",
+        "lsof -nP +L1 /var"
+      ],
+      "output": "COMMAND PID   USER FD   TYPE DEVICE  SIZE/OFF NLINK   NODE NAME\npython3 183 deploy 3w   REG   0,62 300000000     0 936645 /var/log/shop-worker.log (deleted)",
+      "explanation": "Somebody deleted the log, but the worker still has it open, so the space isn't free."
+    },
+    {
+      "id": "term",
+      "task": "Ask process 183 to finish, so the space is freed.",
+      "hint": "kill 183",
+      "accept": [
+        "kill 183",
+        "kill -TERM 183",
+        "kill -15 183",
+        "kill -SIGTERM 183",
+        "kill -s TERM 183",
+        "pkill -f worker.py",
+        "pkill -f shop/worker.py",
+        "pkill -u deploy python3"
+      ],
+      "explanation": "This one is only a buggy program, so it gets the polite signal. On a real server you'd restart its service."
+    },
+    {
+      "id": "verify",
+      "task": "Check that the user deploy has no processes left.",
+      "hint": "pgrep -u deploy (no output means none)",
+      "accept": [
+        "pgrep -u deploy",
+        "pgrep -a -u deploy",
+        "pgrep -au deploy",
+        "ps -u deploy",
+        "pgrep -u deploy -a",
+        "pgrep -u deploy -l",
+        "pgrep -lu deploy"
+      ],
+      "explanation": "No output: all quiet. Next you'd ask how it got in. Check deploy's crontab and SSH keys, and change its password."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "root"
+    },
+    {
+      "accept": [
+        "pwd"
+      ],
+      "output": "/root"
+    },
+    {
+      "accept": [
+        "free -h"
+      ],
+      "output": "               total        used        free      shared  buff/cache   available\nMem:            15Gi       811Mi        14Gi        20Mi       1.0Gi        14Gi\nSwap:             0B          0B          0B"
+    },
+    {
+      "accept": [
+        "nproc"
+      ],
+      "output": "4"
+    },
+    {
+      "accept": [
+        "id deploy"
+      ],
+      "output": "uid=1001(deploy) gid=1001(deploy) groups=1001(deploy)"
+    },
+    {
+      "accept": [
+        "ls -la /var/tmp/.fonts",
+        "ls -la /var/tmp/.fonts/",
+        "ls -al /var/tmp/.fonts"
+      ],
+      "output": "total 1520\ndrwxr-xr-x 2 deploy deploy    4096 Dec 23 01:21 .\ndrwxrwxrwt 1 root   root      4096 Dec 23 01:21 ..\n-rw-r--r-- 1 deploy deploy      37 Dec 23 01:21 .rc\n-rwxr-xr-x 1 deploy deploy 1540520 Dec 23 01:21 kworkerd"
+    },
+    {
+      "accept": [
+        "cat /var/tmp/.fonts/.rc"
+      ],
+      "output": "trap \"\" TERM; while true; do :; done"
+    },
+    {
+      "accept": [
+        "pgrep -a kworkerd",
+        "pgrep -af kworkerd"
+      ],
+      "output": "181 ./kworkerd ./.rc"
+    },
+    {
+      "accept": [
+        "ls -l /proc/181/cwd"
+      ],
+      "output": "lrwxrwxrwx 1 deploy deploy 0 Dec 23 01:21 /proc/181/cwd -> /var/tmp/.fonts"
+    },
+    {
+      "accept": [
+        "tr '\\0' ' ' < /proc/181/cmdline",
+        "cat /proc/181/cmdline"
+      ],
+      "output": "./kworkerd ./.rc "
+    },
+    {
+      "accept": [
+        "crontab -l -u deploy",
+        "crontab -u deploy -l"
+      ],
+      "output": "no crontab for deploy"
+    },
+    {
+      "accept": [
+        "ls -l /opt/shop",
+        "ls /opt/shop"
+      ],
+      "output": "total 8\n-rw-r--r-- 1 root root  35 Dec 23 01:21 run.sh\n-rw-r--r-- 1 root root 143 Dec 23 01:21 worker.py"
+    },
+    {
+      "accept": [
+        "pgrep -a python3"
+      ],
+      "output": "183 python3 /opt/shop/worker.py"
+    },
+    {
+      "accept": [
+        "ls /root",
+        "ls"
+      ],
+      "output": "(no output)"
+    }
+  ]
+}

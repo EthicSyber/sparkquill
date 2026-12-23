@@ -1,0 +1,260 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-disk-space",
+  "title": "Linux: no space left on device",
+  "description": "The database can't write and nobody can upload. Two disks are full in two different ways. Find out why, free the space, and mount a new disk so it survives a restart.",
+  "tags": [
+    "linux",
+    "bash",
+    "disks",
+    "administration"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "db01",
+  "user": "root",
+  "cwd": "/root",
+  "timeLimit": 780,
+  "briefing": "You are root on db01. Every write to /srv/data and /srv/cache fails with \"No space left on device\".\n\n  df -h FOLDER...            space used per disk\n  df -i FOLDER...            inodes used: a disk can also run out of room for more files\n  du -xh --max-depth=1 DIR | sort -h     which folder is big, biggest last\n  du --inodes DIR | sort -n              which folder holds the most files\n  find DIR -type f -size +50M            big files\n  lsof -nP +L1               deleted files that are still open\n  systemctl restart NAME     restart a service, which closes its files\n  lsblk -f DISK              what's on a disk\n  mkfs.ext4 DISK             new file system (erases the disk)\n  mount -a                   mount everything in /etc/fstab\n\nLook first, delete second.",
+  "objectives": [
+    {
+      "id": "space",
+      "task": "Show in readable units how full /srv/data and /srv/cache are.",
+      "hint": "df -h /srv/data /srv/cache",
+      "accept": [
+        "df -h /srv/data /srv/cache",
+        "df -h",
+        "df -h /srv/cache /srv/data",
+        "df -h /srv/*",
+        "df -hT /srv/data /srv/cache"
+      ],
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/loop0      359M  350M     0 100% /srv/data\n/dev/loop1       36M  176K   33M   1% /srv/cache",
+      "explanation": "/srv/data is out of space. /srv/cache has plenty, yet it can't write either. That one needs another question."
+    },
+    {
+      "id": "inodes",
+      "task": "Show the inodes used on both.",
+      "hint": "df -i /srv/data /srv/cache",
+      "accept": [
+        "df -i /srv/data /srv/cache",
+        "df -i",
+        "df -i /srv/cache /srv/data",
+        "df -i /srv/*",
+        "df -ih /srv/data /srv/cache"
+      ],
+      "output": "Filesystem     Inodes IUsed  IFree IUse% Mounted on\n/dev/loop0     102400    20 102380    1% /srv/data\n/dev/loop1       1024  1024      0  100% /srv/cache",
+      "explanation": "/srv/cache has room for data but not for one more file: every inode is taken."
+    },
+    {
+      "id": "big",
+      "task": "Find the files over 50 MB on /srv/data.",
+      "hint": "find /srv/data -type f -size +50M",
+      "accept": [
+        "find /srv/data -type f -size +50M",
+        "find /srv/data -size +50M",
+        "find /srv/data -size +50M -type f",
+        "find /srv/data -xdev -type f -size +50M",
+        "find /srv/data/ -type f -size +50M"
+      ],
+      "output": "/srv/data/dumps/2025-01-full.sql\n/srv/data/pg/base.dat"
+    },
+    {
+      "id": "dump",
+      "task": "The team says the dump from January 2025 can go. Delete it.",
+      "hint": "rm /srv/data/dumps/2025-01-full.sql",
+      "accept": [
+        "rm /srv/data/dumps/2025-01-full.sql",
+        "rm -f /srv/data/dumps/2025-01-full.sql",
+        "rm -v /srv/data/dumps/2025-01-full.sql",
+        "rm -i /srv/data/dumps/2025-01-full.sql",
+        "rm /srv/data/dumps/*.sql",
+        "rm /srv/data/dumps/2025*"
+      ],
+      "explanation": "Ask before you delete data, and check that there's a newer dump somewhere else."
+    },
+    {
+      "id": "held",
+      "task": "The files you can see don't add up to what df says. List deleted files that are still open.",
+      "hint": "lsof -nP +L1",
+      "accept": [
+        "lsof -nP +L1",
+        "lsof +L1",
+        "lsof -n +L1",
+        "lsof -P +L1",
+        "lsof -nP +L1 /srv/data",
+        "lsof +L1 /srv/data",
+        "lsof -Pn +L1"
+      ],
+      "output": "COMMAND PID USER FD   TYPE DEVICE  SIZE/OFF NLINK NODE NAME\npython3 213 root 3w   REG    7,0 144000000     0   17 /srv/data/events.log (deleted)",
+      "explanation": "Somebody deleted events.log, but the logger still has it open, so its space isn't free."
+    },
+    {
+      "id": "restart",
+      "task": "That process is the service eventlog. Restart it so it lets go of the file.",
+      "hint": "systemctl restart eventlog",
+      "accept": [
+        "systemctl restart eventlog",
+        "systemctl restart eventlog.service"
+      ],
+      "explanation": "To shrink a log in use without a restart: truncate -s 0 FILE, or empty it through /proc/PID/fd/N."
+    },
+    {
+      "id": "many",
+      "task": "Now /srv/cache. Count the files per folder, with the most last.",
+      "hint": "du --inodes /srv/cache | sort -n",
+      "accept": [
+        "du --inodes /srv/cache | sort -n",
+        "du --inodes -x /srv/cache | sort -n",
+        "du --inodes --max-depth=1 /srv/cache | sort -n",
+        "du -x --inodes /srv/cache | sort -n",
+        "du --inodes /srv/cache/* | sort -n"
+      ],
+      "output": "1       /srv/cache/lost+found\n1       /srv/cache/thumbs\n1011    /srv/cache/sessions\n1014    /srv/cache"
+    },
+    {
+      "id": "clean",
+      "task": "Delete everything named s* in /srv/cache/sessions, using find.",
+      "hint": "find /srv/cache/sessions -type f -name 's*' -delete",
+      "accept": [
+        "find /srv/cache/sessions -type f -name 's*' -delete",
+        "find /srv/cache/sessions -name 's*' -type f -delete",
+        "find /srv/cache/sessions -type f -delete",
+        "find /srv/cache/sessions/ -type f -name 's*' -delete",
+        "find /srv/cache/sessions -name 's*' -delete",
+        "find /srv/cache/sessions/ -type f -delete"
+      ],
+      "explanation": "With very many files, rm s* can fail with \"Argument list too long\". find has no such limit. Put -delete last, always."
+    },
+    {
+      "id": "format",
+      "task": "A new empty disk, /dev/loop6, will hold old dumps. Put an ext4 file system on it.",
+      "hint": "mkfs.ext4 -q /dev/loop6",
+      "accept": [
+        "mkfs.ext4 -q /dev/loop6",
+        "mkfs.ext4 /dev/loop6",
+        "mkfs -t ext4 /dev/loop6",
+        "mkfs.ext4 -L archive /dev/loop6",
+        "mkfs.ext4 -q -L archive /dev/loop6"
+      ],
+      "explanation": "mkfs erases the disk. On a real server, check with lsblk -f that you have the right one."
+    },
+    {
+      "id": "fstab",
+      "task": "Add it to /etc/fstab for /srv/archive with the options defaults,nofail (use echo and >>).",
+      "hint": "echo '/dev/loop6 /srv/archive ext4 defaults,nofail 0 2' >> /etc/fstab",
+      "accept": [
+        "echo '/dev/loop6 /srv/archive ext4 defaults,nofail 0 2' >> /etc/fstab",
+        "echo \"/dev/loop6 /srv/archive ext4 defaults,nofail 0 2\" >> /etc/fstab",
+        "echo '/dev/loop6 /srv/archive ext4 defaults,nofail 0 0' >> /etc/fstab",
+        "echo \"/dev/loop6 /srv/archive ext4 defaults,nofail 0 0\" >> /etc/fstab",
+        "echo '/dev/loop6 /srv/archive ext4 defaults,nofail 0 2' | tee -a /etc/fstab"
+      ],
+      "explanation": "Two arrows add a line; one arrow would replace the whole file. On a real disk, write UUID=... instead of the name."
+    },
+    {
+      "id": "mounta",
+      "task": "Test the line by mounting everything in fstab.",
+      "hint": "mount -a",
+      "accept": [
+        "mount -a",
+        "mount -av",
+        "mount -a -v",
+        "mount /srv/archive"
+      ],
+      "explanation": "No output means no mistake. Never restart a server with an fstab line you haven't tested."
+    },
+    {
+      "id": "verify",
+      "task": "Check that all three folders are healthy: space on /srv/data, /srv/cache and /srv/archive.",
+      "hint": "df -h /srv/data /srv/cache /srv/archive",
+      "accept": [
+        "df -h /srv/data /srv/cache /srv/archive",
+        "df -h /srv/*",
+        "df -h /srv/archive /srv/cache /srv/data",
+        "df -h /srv/archive /srv/data /srv/cache"
+      ],
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/loop0      359M   83M  249M  25% /srv/data\n/dev/loop1       36M  176K   33M   1% /srv/cache\n/dev/loop6      265M  152K  244M   1% /srv/archive"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "whoami"
+      ],
+      "output": "root"
+    },
+    {
+      "accept": [
+        "ls /srv"
+      ],
+      "output": "archive  cache  data"
+    },
+    {
+      "accept": [
+        "ls -l /srv/data",
+        "ls /srv/data"
+      ],
+      "output": "total 28\ndrwxr-xr-x 2 root root  4096 Dec 23 01:20 dumps\ndrwx------ 2 root root 16384 Dec 23 01:20 lost+found\ndrwxr-xr-x 2 root root  4096 Dec 23 01:20 pg\ndrwxr-xr-x 2 root root  4096 Dec 23 01:20 uploads"
+    },
+    {
+      "accept": [
+        "ls -lh /srv/data/dumps",
+        "ls -l /srv/data/dumps"
+      ],
+      "output": "total 130M\n-rw-r--r-- 1 root root 130M Dec 23 01:20 2025-01-full.sql"
+    },
+    {
+      "accept": [
+        "ls -lh /srv/data/uploads",
+        "ls -l /srv/data/uploads"
+      ],
+      "output": "total 22M\n-rw-r--r-- 1 root root 9.0M Dec 23 01:20 a.jpg\n-rw-r--r-- 1 root root  13M Dec 23 01:20 b.mov"
+    },
+    {
+      "accept": [
+        "ls /srv/cache"
+      ],
+      "output": "lost+found  sessions  thumbs"
+    },
+    {
+      "accept": [
+        "touch /srv/cache/test",
+        "touch /srv/cache/x"
+      ],
+      "output": "touch: cannot touch '/srv/cache/test': No space left on device"
+    },
+    {
+      "accept": [
+        "cp /etc/services /srv/data/",
+        "cp /etc/services /srv/data"
+      ],
+      "output": "(no output)"
+    },
+    {
+      "accept": [
+        "systemctl is-active eventlog"
+      ],
+      "output": "active"
+    },
+    {
+      "accept": [
+        "du --inodes /srv/cache"
+      ],
+      "output": "1       /srv/cache/thumbs\n1011    /srv/cache/sessions\n1       /srv/cache/lost+found\n1014    /srv/cache"
+    },
+    {
+      "accept": [
+        "lsblk /dev/loop6"
+      ],
+      "output": "NAME  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nloop6   7:6    0  300M  0 loop "
+    },
+    {
+      "accept": [
+        "cat /etc/fstab"
+      ],
+      "output": "# UNCONFIGURED FSTAB FOR BASE SYSTEM"
+    }
+  ]
+}
