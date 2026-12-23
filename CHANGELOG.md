@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.16] - 2026-12-22
+
+### Added
+
+- **N11: What's near me?** (NoSQL): the nearest scooters, racks and rules around a place, with 2dsphere indexes in MongoDB and live positions in Redis. It measures the mistakes that maps invite: distances in degrees, swapped numbers, and filtering after the limit.
+- **K12: Adding up small things** (KQL): ten weak signals from three tables, points for each, and a score for any 24 hours. Four accounts cross the line, and all four were really taken over. It also shows which one the list can't see.
+- Eight questions for the two lesson quizzes.
+
 ## [1.20.15] - 2026-12-22
 
 ### Added
@@ -1252,7 +1260,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.15...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.16...HEAD
+[1.20.16]: https://github.com/EthicSyber/sparkquill/compare/v1.20.15...v1.20.16
 [1.20.15]: https://github.com/EthicSyber/sparkquill/compare/v1.20.14...v1.20.15
 [1.20.14]: https://github.com/EthicSyber/sparkquill/compare/v1.20.13...v1.20.14
 [1.20.13]: https://github.com/EthicSyber/sparkquill/compare/v1.20.12...v1.20.13

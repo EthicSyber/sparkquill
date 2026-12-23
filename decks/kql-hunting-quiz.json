@@ -1519,6 +1519,110 @@
       "answer": "C",
       "category": "K11: Rules that notice they've gone blind",
       "explanation": "`max(ingestion_time()) > ago(1h)` asks for something new in the group, and the long lookback makes sure that the group is complete."
+    },
+    {
+      "id": "k12-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a signal and an alert?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A signal comes from Windows, an alert from the cloud"
+        },
+        {
+          "id": "B",
+          "text": "A signal is always harmless, an alert is always an attack"
+        },
+        {
+          "id": "C",
+          "text": "A signal is remembered, an alert calls somebody"
+        },
+        {
+          "id": "D",
+          "text": "A signal is deleted at night, an alert is kept for ever"
+        }
+      ],
+      "answer": "C",
+      "category": "K12: Adding up small things",
+      "explanation": "Weak signals are noise one by one. Added up for one person, they can be worth an alert."
+    },
+    {
+      "id": "k12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does each kind of signal count only once in 24 hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise harmless repeats would add up to a lot"
+        },
+        {
+          "id": "B",
+          "text": "KQL can't add up the same number more than once"
+        },
+        {
+          "id": "C",
+          "text": "The log only keeps the first signal of each kind"
+        },
+        {
+          "id": "D",
+          "text": "An attacker never does the same thing twice a day"
+        }
+      ],
+      "answer": "A",
+      "category": "K12: Adding up small things",
+      "explanation": "Five late sign-ins are one odd thing. Different kinds of evidence say more than the same one again."
+    },
+    {
+      "id": "k12-q3",
+      "type": "multiple-choice",
+      "prompt": "Points are added up by calendar day. Which attack may be missed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One that starts shortly before midnight"
+        },
+        {
+          "id": "B",
+          "text": "One that comes from a foreign country"
+        },
+        {
+          "id": "C",
+          "text": "One that uses more than one account"
+        },
+        {
+          "id": "D",
+          "text": "One that happens on the first of a month"
+        }
+      ],
+      "answer": "A",
+      "category": "K12: Adding up small things",
+      "explanation": "Its points are split between two days. Looking back 24 hours from each signal has no such edge."
+    },
+    {
+      "id": "k12-q4",
+      "type": "multiple-choice",
+      "prompt": "The account `deploy` on a Linux server was taken over and has a score of 0. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its points were removed after 24 hours"
+        },
+        {
+          "id": "B",
+          "text": "Linux accounts can't be attacked this way"
+        },
+        {
+          "id": "C",
+          "text": "None of the signals reads the Linux logs"
+        },
+        {
+          "id": "D",
+          "text": "The line of 25 points was set too high"
+        }
+      ],
+      "answer": "C",
+      "category": "K12: Adding up small things",
+      "explanation": "A score of 0 can mean that nothing was odd, or that nobody was looking. Write down what your signals don't cover."
     }
   ]
 }

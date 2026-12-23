@@ -1260,6 +1260,110 @@
       "answer": "A",
       "category": "N10: A box office that can't sell a seat twice",
       "explanation": "A timeout alone makes every visitor wait. With the breaker, one visitor finds the problem, and the others go straight to the database."
+    },
+    {
+      "id": "n11-q1",
+      "type": "multiple-choice",
+      "prompt": "In which order does MongoDB want the two numbers of a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Longitude first, then latitude"
+        },
+        {
+          "id": "B",
+          "text": "Latitude first, then longitude"
+        },
+        {
+          "id": "C",
+          "text": "The larger number always first"
+        },
+        {
+          "id": "D",
+          "text": "In any order, it can tell them apart"
+        }
+      ],
+      "answer": "A",
+      "category": "N11: What's near me?",
+      "explanation": "GeoJSON, MongoDB and Redis all put longitude first. If you swap them, there's usually no error, only a point far away."
+    },
+    {
+      "id": "n11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the school formula for distances fail with degrees?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Degrees can't be squared like other numbers"
+        },
+        {
+          "id": "B",
+          "text": "The formula works for miles but not for metres"
+        },
+        {
+          "id": "C",
+          "text": "A degree east is shorter than a degree north"
+        },
+        {
+          "id": "D",
+          "text": "MongoDB rounds all degrees to whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "N11: What's near me?",
+      "explanation": "In Oslo, a degree of longitude is about half as long as one of latitude. 80 of 300 nearest racks came out wrong."
+    },
+    {
+      "id": "n11-q3",
+      "type": "multiple-choice",
+      "prompt": "You need the five nearest racks that have a charger. Where does that condition belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In a loop over the five nearest racks"
+        },
+        {
+          "id": "B",
+          "text": "In a second search after the first one"
+        },
+        {
+          "id": "C",
+          "text": "Inside the search, in the query of $geoNear"
+        },
+        {
+          "id": "D",
+          "text": "In the index, as a separate collection"
+        }
+      ],
+      "answer": "C",
+      "category": "N11: What's near me?",
+      "explanation": "If you filter afterwards, most of the nearest five have no charger, and the list is empty although there's one close by."
+    },
+    {
+      "id": "n11-q4",
+      "type": "multiple-choice",
+      "prompt": "A scooter's battery dies. Why doesn't EXPIRE remove it from the positions in Redis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works on a whole key, not on one member"
+        },
+        {
+          "id": "B",
+          "text": "It only works for keys that hold text"
+        },
+        {
+          "id": "C",
+          "text": "It would also delete the scooter's rack"
+        },
+        {
+          "id": "D",
+          "text": "It needs a replica set with three members"
+        }
+      ],
+      "answer": "A",
+      "category": "N11: What's near me?",
+      "explanation": "All scooters are in one sorted set. A second set with the time of the last report shows which ones to remove."
     }
   ]
 }

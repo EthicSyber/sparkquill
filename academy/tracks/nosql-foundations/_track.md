@@ -1,7 +1,7 @@
 ---
 title: "NoSQL from the ground up"
 summary: Learn document databases with MongoDB and key-value stores with Redis by building real things - a recipe box, the shop's sales report, a game leaderboard with sessions and rate limits, and an SSH attack hunt - with every query's output checked.
-project: 11 projects → document stores, caches and detections you can rebuild and test
+project: 12 projects → document stores, caches and detections you can rebuild and test
 school: NoSQL
 order: 60
 decks: [nosql]
@@ -42,8 +42,9 @@ Most real systems use more than one kind of database. A relational database ofte
 | N8 | Live updates | change streams and resume tokens, Redis streams with consumer groups, idempotent Lua, pub/sub |
 | N9 | Ship it | settings from the environment, TLS, least-privilege users and Redis ACLs, eviction, tested backups, CI |
 | N10 | A box office | conditions in the filter, holds that run out, safe retries, what "saved" means, living without Redis, stateful tests with Hypothesis |
+| N11 | What's near me? | points and areas, 2dsphere indexes, `$geoNear`, live positions in Redis, checking a fast search against a simple one |
 
-All eleven modules are written.
+All twelve modules are written.
 
 ## Related
 
