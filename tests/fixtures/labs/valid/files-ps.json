@@ -28,7 +28,9 @@
       "task": "Read your notes.",
       "accept": [
         "cat notes.txt",
-        "sls nothing notes.txt"
+        "sls nothing notes.txt",
+        "sls nothing notes.txt | measure",
+        "gc notes.txt | sls nothing | measure"
       ]
     }
   ],

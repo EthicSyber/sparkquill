@@ -7,15 +7,14 @@
  */
 import { boot } from '../ui/shell.js';
 import { h, mount, $, param, richText, DIFFICULTY_LABEL } from '../ui/dom.js';
-import { showFault, toastError } from '../ui/fault.js';
-import { CODE_SHELLS, LabSession, loadLab, loadLabCatalog } from '../core/lab.js';
-import { labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
+import { showFault, toast, toastError } from '../ui/fault.js';
+import { LabSession, loadLabCatalog } from '../core/lab.js';
+import { CUSTOM, deleteCustomLab, findLab, loadCustomLabs } from '../core/labstore.js';
+import { labCard, labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
 import { awardPanel, profileCard } from '../ui/profile.js';
-import { MAX_INPUT } from '../core/matching.js';
+import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
-
-const MAX_LINES = 400;
 
 boot(async ({ store }) => {
   const stage = $('#stage');
@@ -27,10 +26,12 @@ boot(async ({ store }) => {
   }
 
   mount(stage, h('p', { class: 'loading' }, 'Booting lab…'));
-  const lab = await loadLab(labId);
+  const lab = await findLab(labId, { store });
+  const own = labId.startsWith(CUSTOM);
+  const saveId = own ? labId : lab.id; // a lab of your own never touches the results of a published one
   document.title = `${lab.title} · SparkQuill Terminal Lab`;
   $('#lab-title').textContent = lab.title;
-  $('#lab-meta').textContent = `${PLATFORM_LABEL[lab.platform]} · ${SHELL_LABEL[lab.shell]} · ${lab.objectives.length} objectives${lab.timeLimit ? ` · ${clock(lab.timeLimit)} challenge` : ''}`;
+  $('#lab-meta').textContent = `${PLATFORM_LABEL[lab.platform]} · ${SHELL_LABEL[lab.shell]} · ${lab.objectives.length} objective${lab.objectives.length === 1 ? '' : 's'}${lab.timeLimit ? ` · ${clock(lab.timeLimit)} challenge` : ''}`;
 
   let session = null;
   let ticker = null;
@@ -45,8 +46,8 @@ boot(async ({ store }) => {
 
   function save() {
     try {
-      if (session && !session.isOver) store.set(Keys.lab(lab.id), { session: session.toJSON(), elapsed: elapsed() });
-      else store.remove(Keys.lab(lab.id));
+      if (session && !session.isOver) store.set(Keys.lab(saveId), { session: session.toJSON(), elapsed: elapsed() });
+      else store.remove(Keys.lab(saveId));
     } catch (err) {
       toastError(err);
     }
@@ -55,14 +56,14 @@ boot(async ({ store }) => {
   /* -------------------------------------------------------------- briefing */
   function renderBriefing() {
     stopTicker();
-    const saved = store.get(Keys.lab(lab.id));
+    const saved = store.get(Keys.lab(saveId));
     let resumable = null;
     if (saved && typeof saved === 'object') {
       try {
         resumable = LabSession.restore(lab, saved.session);
         if (resumable.isOver) resumable = null;
       } catch {
-        store.remove(Keys.lab(lab.id));
+        store.remove(Keys.lab(saveId));
       }
     }
     const timedBox = lab.timeLimit ? h('input', { type: 'checkbox', name: 'timed', checked: true }) : null;
@@ -71,7 +72,7 @@ boot(async ({ store }) => {
       elapsedBefore = before;
       renderTerminal();
     };
-    const best = (store.get(Keys.labResults, {}) || {})[lab.id];
+    const best = (store.get(Keys.labResults, {}) || {})[saveId];
     mount(
       stage,
       h(
@@ -103,7 +104,7 @@ boot(async ({ store }) => {
               type: 'button',
               id: 'open-terminal',
               onclick: () => {
-                store.remove(Keys.lab(lab.id));
+                store.remove(Keys.lab(saveId));
                 start(LabSession.create(lab, { timed: timedBox ? timedBox.checked : true }));
               },
             },
@@ -116,8 +117,10 @@ boot(async ({ store }) => {
                 `Resume (${resumable.done.length}/${resumable.total} done)`,
               )
             : null,
+          own ? h('a', { class: 'btn btn--ghost', href: `lab-builder.html?lab=${encodeURIComponent(lab.id)}` }, 'Edit') : null,
           h('a', { class: 'btn btn--ghost', href: 'terminal.html' }, 'All labs'),
         ),
+        own ? h('p', { class: 'muted' }, 'A lab of your own. It keeps your best time but earns no XP.') : null,
       ),
     );
     stage.querySelector('#open-terminal')?.focus({ preventScroll: true });
@@ -125,32 +128,19 @@ boot(async ({ store }) => {
 
   /* -------------------------------------------------------------- terminal */
   function renderTerminal() {
-    const screen = h('div', { class: 'term__screen', role: 'log', 'aria-label': 'Terminal output', 'aria-live': 'polite' });
-    const promptEl = h('span', { class: 'term__prompt' }, session.prompt);
-    const input = h('input', {
-      class: 'term__input',
+    const term = createTerm({
+      session: () => session,
       id: 'term-input',
-      type: 'text',
-      autocomplete: 'off',
-      autocapitalize: 'off',
-      autocorrect: 'off',
-      spellcheck: 'false',
-      maxlength: String(MAX_INPUT),
-      'aria-label': `Type a ${SHELL_LABEL[lab.shell]} command`,
-      'aria-describedby': 'term-keys',
+      describedBy: 'term-keys',
+      onLine: (line) => {
+        try {
+          runLine(line);
+        } catch (err) {
+          showFault(err, { container: stage, retry: () => renderBriefing() });
+        }
+      },
     });
-    const term = h(
-      'div',
-      { class: ['term', `term--${lab.shell}`] },
-      h(
-        'div',
-        { class: 'terminal__bar', 'aria-hidden': 'true' },
-        h('span', { class: 'terminal__dots' }),
-        h('span', { class: 'terminal__lang' }, `${SHELL_LABEL[lab.shell]} · ${lab.host || 'sparkbox'} · simulated`),
-      ),
-      screen,
-      h('form', { class: 'term__line', autocomplete: 'off' }, h('label', { for: 'term-input', class: 'term__label' }, promptEl), input),
-    );
+    const { input, out, banner } = term;
     const timerEl = session.timeLimit ? h('strong', { class: 'lab-timer__value' }, clock(session.timeLimit - elapsedBefore)) : null;
     const timerBox = timerEl ? h('p', { class: 'lab-timer', role: 'timer', 'aria-label': 'Time left' }, h('span', { 'aria-hidden': 'true' }, '⏱ '), timerEl) : null;
     const timeLive = h('p', { class: 'visually-hidden', 'aria-live': 'assertive' });
@@ -169,43 +159,18 @@ boot(async ({ store }) => {
       hintsEl.textContent = `Hints used: ${session.state.hints}`;
     }
 
-    function print(node) {
-      screen.appendChild(node);
-      while (screen.childNodes.length > MAX_LINES) screen.firstChild.remove();
-      screen.scrollTop = screen.scrollHeight;
-    }
-    const out = (text, cls = '') => {
-      if (text) print(h('pre', { class: ['term__out', cls] }, text));
-    };
-    const banner = (text, cls) => print(h('p', { class: ['term__banner', cls] }, text));
-
-    const completes = !CODE_SHELLS.includes(lab.shell);
-    let history = [];
-    let cursor = 0;
-    let leaving = false; // Escape was pressed: the next Tab moves the focus as usual
-
-    /** Tab: finish the word being typed, or list the ways to go on. */
-    function completeInput() {
-      const { line, choices } = session.complete(input.value);
-      input.value = line;
-      if (choices.length) {
-        print(h('p', { class: 'term__echo' }, h('span', { class: 'term__prompt' }, session.prompt), line));
-        out(choices.join('  '), 'is-note');
-      }
-    }
-
     function finish(reason) {
       stopTicker();
       const used = elapsed();
       startedAt = 0;
       elapsedBefore = used;
       input.disabled = true;
-      store.remove(Keys.lab(lab.id));
+      store.remove(Keys.lab(saveId));
       renderResults(reason, used);
     }
 
     function runLine(line) {
-      print(h('p', { class: 'term__echo' }, h('span', { class: 'term__prompt' }, session.prompt), line));
+      term.echo(line);
       let reply;
       try {
         reply = session.run(line);
@@ -213,61 +178,20 @@ boot(async ({ store }) => {
         if (isSparkQuillError(err) && err.code === 'SQ_LAB_STATE') return finish('timeout');
         throw err;
       }
-      if (reply.clear) screen.replaceChildren();
+      if (reply.clear) term.clear();
       out(reply.output, reply.kind === 'unknown' || reply.kind === 'partial' ? 'is-error' : '');
       for (const id of reply.completed) {
         const obj = lab.objectives.find((o) => o.id === id);
         banner(`✓ OBJECTIVE COMPLETE  ${obj.task}  (${session.done.length}/${session.total})`, 'is-ok');
         if (obj.explanation) out(obj.explanation, 'is-note');
       }
-      promptEl.textContent = session.prompt;
+      term.refresh();
       drawObjectives();
       save();
       if (reply.finished) return finish('complete');
       if (reply.kind === 'exit') return finish('exit');
       return undefined;
     }
-
-    term.querySelector('form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const line = input.value;
-      input.value = '';
-      if (line.trim()) {
-        history.push(line);
-        if (history.length > 100) history = history.slice(-100);
-      }
-      cursor = history.length;
-      try {
-        runLine(line);
-      } catch (err) {
-        showFault(err, { container: stage, retry: () => renderBriefing() });
-      }
-    });
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Tab') {
-        const plain = !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey;
-        if (plain && !leaving && completes && input.value) {
-          completeInput();
-          event.preventDefault();
-        }
-      }
-      leaving = event.key === 'Escape';
-      if (event.key === 'ArrowUp' && history.length) {
-        cursor = Math.max(0, cursor - 1);
-        input.value = history[cursor];
-        event.preventDefault();
-      } else if (event.key === 'ArrowDown' && history.length) {
-        cursor = Math.min(history.length, cursor + 1);
-        input.value = history[cursor] ?? '';
-        event.preventDefault();
-      } else if (event.key === 'l' && event.ctrlKey) {
-        screen.replaceChildren();
-        event.preventDefault();
-      }
-    });
-    screen.addEventListener('click', () => {
-      if (!window.getSelection()?.toString()) input.focus();
-    });
 
     const hintBtn = h(
       'button',
@@ -289,7 +213,7 @@ boot(async ({ store }) => {
       h(
         'div',
         { class: 'lab' },
-        term,
+        term.el,
         h(
           'aside',
           { class: 'panel lab-side', 'aria-label': 'Lab status' },
@@ -305,7 +229,7 @@ boot(async ({ store }) => {
             h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => { stopTicker(); elapsedBefore = elapsed(); startedAt = 0; save(); renderBriefing(); } }, 'Pause'),
             h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => finish('exit') }, 'End lab'),
           ),
-          h('p', { class: 'kbd-hint', id: 'term-keys' }, completes ? [h('kbd', {}, 'Tab'), ' completes (', h('kbd', {}, 'Esc'), ' then ', h('kbd', {}, 'Tab'), ' leaves) · '] : null, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' history · ', h('kbd', {}, 'Ctrl'), '+', h('kbd', {}, 'L'), ' clear · type ', h('code', {}, 'help')),
+          keyHints('term-keys', term.completes),
         ),
       ),
     );
@@ -341,8 +265,8 @@ boot(async ({ store }) => {
     let entry = null;
     let award = null;
     try {
-      entry = recordLabResult(store, r, seconds);
-      if (r.commands) award = awardLab(store, lab, r, seconds);
+      entry = recordLabResult(store, { ...r, labId: saveId }, seconds);
+      if (r.commands && !own) award = awardLab(store, lab, r, seconds);
     } catch (err) {
       toastError(err);
     }
@@ -384,7 +308,7 @@ boot(async ({ store }) => {
         h(
           'div',
           { class: 'actions' },
-          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => { store.remove(Keys.lab(lab.id)); session = null; renderBriefing(); } }, 'Run it again'),
+          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => { store.remove(Keys.lab(saveId)); session = null; renderBriefing(); } }, 'Run it again'),
           h('a', { class: 'btn btn--ghost', href: 'terminal.html' }, 'All labs'),
         ),
       ),
@@ -407,7 +331,38 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
-    mount(stage, profileCard(loadProfile(store)), dataCards(), labGrid(catalog.labs, results));
+    mount(stage, profileCard(loadProfile(store)), dataCards(), labGrid(catalog.labs, results), h('section', { class: 'library lab-group', id: 'your-labs' }));
+    renderOwn();
+  }
+
+  /** Labs made in the lab builder. */
+  function renderOwn() {
+    const labs = Object.values(loadCustomLabs(store)).map((l) => ({ ...l, objectives: l.objectives.length }));
+    const results = store.get(Keys.labResults, {}) || {};
+    const remove = (l) => h('button', {
+      class: 'btn btn--danger',
+      type: 'button',
+      onclick: () => {
+        // eslint-disable-next-line no-alert
+        if (!window.confirm(`Delete "${l.title}" from this browser? Export it first if you want to keep it.`)) return;
+        try {
+          deleteCustomLab(store, l.id);
+          toast(`Deleted "${l.title}".`, 'success');
+          renderOwn();
+        } catch (err) {
+          toastError(err);
+        }
+      },
+    }, 'Delete');
+    const edit = (l) => h('a', { class: 'btn btn--ghost', href: `lab-builder.html?lab=${encodeURIComponent(l.id)}` }, 'Edit');
+    mount(
+      $('#your-labs'),
+      h('h2', { class: 'section-title' }, 'Your labs'),
+      labs.length
+        ? h('div', { class: 'deck-grid' }, labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), remove(l)] })))
+        : h('p', { class: 'muted' }, 'Write a lab of your own: a scenario, objectives, and files or outputs for the shell. Nothing here yet.'),
+      h('p', { class: 'actions' }, h('a', { class: 'btn', href: 'lab-builder.html' }, 'Build a lab')),
+    );
   }
 
   /** The SQL console and the data dashboard are separate pages (real engines, not a simulated shell). */

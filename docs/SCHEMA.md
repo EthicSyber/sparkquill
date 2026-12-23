@@ -177,6 +177,7 @@ A lab is a simulated shell session: a briefing, then objectives the player compl
 | `output` | see rule | Text printed when the command runs. Whitespace is kept |
 | `cwd` | see rule | Changes the current folder (for `cd`-style commands), or for `ios` the mode |
 | `explanation` | no | Shown when the objective completes |
+| `after` | no | Objectives only: the id of an objective higher up that must be solved first. Use it to check a fix with a command that also works before the fix |
 
 A command needs `output` or `cwd`. In a language console (prompts `>>>`, `>` and `>>`), the "command" is the name a line starts with, so `print(x)` counts as `print`; use `match: "code"` or `regex` for code answers. Lines the lab does not know get the language's error for an unknown name (`NameError`, `CS0103`, `E0425`). Commands the lab does not know get the shell's real "not found" message, or "(no output in this simulation)" for well-known commands. `help`, `hint`, `tasks`, `history`, `clear` (`cls`, `Clear-Host`) and `exit` are built in. **Cisco IOS labs** (`"platform": "cisco", "shell": "ios"`) keep the IOS mode where other labs keep the folder: `>`, `#`, `(config)#`, `(config-if)#`, `(config-subif)#`, `(config-if-range)#`, `(config-router)#`, `(config-line)#`, `(config-vlan)#`, `(config-std-nacl)#`, `(config-ext-nacl)#`, `(dhcp-config)#` and `(config-route-map)#`. The prompt is `host` (default `Router`) plus the mode. Every IOS lab understands `enable`, `disable`, `configure terminal` (`conf t`), `end`, `exit` and the commands that enter a sub-mode (`interface g0/1`, `interface range f0/1 - 12`, `router ospf 1`, `line vty 0 4`, `vlan 10`, `ip access-list extended NAME`, `ip dhcp pool NAME`, `route-map NAME permit 10`) without listing them. As on a real router, a global command typed in a sub-mode runs in `(config)#` and moves there, `do CMD` runs an EXEC (`#`) command without leaving configuration mode, and `hostname NAME` renames the prompt. Unknown lines get `% Unknown command…` in EXEC modes and `% Invalid input detected at '^' marker.` in configuration modes, and `show` in configuration mode gets a tip about `do`. Use `"match": "abbrev"` so `sh ip int br` counts; list `conf t` and interface spellings (`g0/1`, `gi0/1`, `GigabitEthernet0/1`) yourself, because words with digits must match in full. Give configuration objectives an `explanation`, since IOS prints nothing when a command works.
 
@@ -211,11 +212,13 @@ What answers from the files:
 
 An option that isn't simulated says "no output in this simulation" rather than something wrong. Nothing changes the disk: there is no `rm`, `mv` or `>`.
 
-An objective on files needs no `output`. It counts when the command is accepted **and** finds something, so `cat notes.txt` in the wrong folder, or a search with no result, doesn't count. The same command with the path written another way (`cat ./notes.txt`, `cat ~/notes.txt`) counts too.
+An objective on files needs no `output`. It counts when the command is accepted **and** finds something, so `cat notes.txt` in the wrong folder, or a search with no result (also when `-c` or `wc -l` prints 0), doesn't count. Give the objective an `output` when finding nothing is the answer. The same command with the path written another way (`cat ./notes.txt`, `cat ~/notes.txt`) counts too.
 
 A typed line is tried in this order: objectives, `commands`, manual pages, files, built-ins. A canned `output` therefore always wins over the files. `man ls`, `ls --help`, `dir /?` and `Get-Help Get-ChildItem` print a short manual page in every system lab, and Tab completes commands and paths. Tab never uses the objectives, so it gives no answers away.
 
 The simulator lives in `src/sparkquill/labs.py` (with `labfs.py` for files and `labman.py` for manual pages) and `web/assets/js/core/lab.js` (with `labfs.js` and `labman.js`); `tests/fixtures/labs/` keeps them in step.
+
+The website's **lab builder** (`lab-builder.html`) writes this format. It checks every rule while you type, tries every accepted answer the way a player would, and exports the file.
 
 ## Catalog (`decks/index.json` in the built site)
 

@@ -1,0 +1,60 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-lab",
+  "title": "Fixture lab",
+  "platform": "linux",
+  "shell": "bash",
+  "briefing": "Find the process.",
+  "objectives": [
+    {
+      "id": "ps",
+      "task": "List processes.",
+      "accept": [
+        "ps aux",
+        "ps -ef"
+      ],
+      "output": "PID CMD\n1 init",
+      "after": "ps"
+    },
+    {
+      "id": "o0",
+      "task": "x",
+      "accept": [
+        "x"
+      ],
+      "after": "later"
+    },
+    {
+      "id": "o1",
+      "task": "x",
+      "accept": [
+        "x"
+      ],
+      "after": ""
+    },
+    {
+      "id": "o2",
+      "task": "x",
+      "accept": [
+        "x"
+      ],
+      "after": 3
+    },
+    {
+      "id": "o3",
+      "task": "x",
+      "accept": [
+        "x"
+      ],
+      "after": "o4"
+    },
+    {
+      "id": "o4",
+      "task": "x",
+      "accept": [
+        "x"
+      ],
+      "after": "ps"
+    }
+  ]
+}

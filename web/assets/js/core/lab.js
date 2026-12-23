@@ -47,7 +47,7 @@ export const LAB_LIMITS = Object.freeze({
 });
 
 export const LAB_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'platform', 'shell', 'difficulty', 'host', 'user', 'cwd', 'timeLimit', 'briefing', 'objectives', 'commands', 'files']);
-export const OBJECTIVE_KEYS = Object.freeze(['id', 'task', 'hint', 'accept', 'match', 'caseSensitive', 'in', 'output', 'cwd', 'explanation']);
+export const OBJECTIVE_KEYS = Object.freeze(['id', 'task', 'hint', 'accept', 'match', 'caseSensitive', 'in', 'output', 'cwd', 'explanation', 'after']);
 export const COMMAND_KEYS = Object.freeze(['accept', 'match', 'caseSensitive', 'in', 'output', 'cwd']);
 
 const HOST = /^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$/;
@@ -208,6 +208,11 @@ export function checkLab(raw) {
       Object.assign(obj, checkLines(o, p, add), checkOutput(o, p, add));
       const explanation = text(o.explanation, `${p}.explanation`, LAB_LIMITS.maxExplanation, add, false);
       if (explanation) obj.explanation = explanation;
+      if (o.after !== undefined && o.after !== null) {
+        const after = typeof o.after === 'string' ? o.after.trim() : '';
+        if (after && after !== oid && objectives.some((x) => x.id === after)) obj.after = after;
+        else add(`${p}.after`, 'must be the id of an objective above this one');
+      }
       objectives.push(obj);
       return undefined;
     });
@@ -501,7 +506,7 @@ export class LabSession {
 
     const attempts = this.attempts(typed);
     const renamed = this.iosHostname(typed);
-    for (const obj of this.lab.objectives) {
+    for (const obj of this.inTurn()) {
       const hit = this.hit(obj, attempts);
       if (hit !== null && !this.cameUpEmpty(obj, typed, attempts)) {
         const fresh = !this.state.done.includes(obj.id);
@@ -742,6 +747,17 @@ export class LabSession {
   }
 
   /** @private */
+  /**
+   * Objectives in the order a line is tried: open ones, then solved ones with the newest answer first.
+   * One that waits for another (after) is left out until that one is solved.
+   */
+  inTurn() {
+    const { done } = this.state;
+    const byId = new Map(this.lab.objectives.map((o) => [o.id, o]));
+    const open = this.lab.objectives.filter((o) => !done.includes(o.id) && (o.after === undefined || done.includes(o.after)));
+    return [...open, ...[...done].reverse().map((id) => byId.get(id))];
+  }
+
   /** An accepted line that found nothing in the lab's files, such as the right name in the wrong folder. */
   cameUpEmpty(obj, typed, attempts) {
     if (!this.fs || obj.output || obj.cwd) return false;

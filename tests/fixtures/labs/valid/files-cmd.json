@@ -35,7 +35,9 @@
       "in": "C:\\Logs",
       "accept": [
         "findstr ERROR app.log",
-        "dir /b *.zip"
+        "dir /b *.zip",
+        "find /c \"ERROR\" app.log",
+        "type app.log | find /c \"ERROR\""
       ]
     }
   ],

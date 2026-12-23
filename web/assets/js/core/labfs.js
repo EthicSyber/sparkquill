@@ -407,6 +407,7 @@ export class LabFS {
     this.host = host;
     this.start = start;
     this.failed = false;
+    this.empty = false; // a search in this line had no match
     this.root = false;
     const listed = new Map((lab.files || []).map((f) => [this.key(f.path), f]));
     this.nodes = new Map();
@@ -563,12 +564,13 @@ export class LabFS {
   run(typed, cwd) {
     this.root = false;
     this.failed = false;
+    this.empty = false;
     try {
       if (!this.nodes.has(this.key(cwd))) return null;
       let answer;
       if (this.shell === 'powershell') answer = this.runPowershell(typed, cwd);
       else answer = this.windows ? this.runCmd(typed, cwd) : this.runPosix(typed, cwd);
-      if (answer && !answer[0] && answer[1] === cwd) this.failed = true;
+      if (answer && (this.empty || (!answer[0] && answer[1] === cwd))) this.failed = true;
       return answer;
     } catch (err) {
       if (err instanceof Need) return null;
@@ -1068,12 +1070,14 @@ export class LabFS {
       }
     }
     const named = Boolean(opts.H) || (!opts.h && (rest.length > 1 || (deep && rest.some((p) => this.find(p, cwd)?.isDir))));
+    this.empty = true;
     for (const [label, text] of sources) {
       const shownName = label || '(standard input)';
       const tag = named ? shownName : '';
       const all = lines(text);
       let hits = range(0, all.length).filter((k) => rx.test(all[k]) !== Boolean(opts.v));
       if (around.m !== undefined) hits = hits.slice(0, around.m);
+      if (hits.length) this.empty = false;
       if (opts.q) continue;
       if (opts.l || opts.L) {
         if (hits.length > 0 === Boolean(opts.l)) chunks.push([false, `${shownName}\n`]);
@@ -1473,8 +1477,10 @@ export class LabFS {
       texts.push(...files);
     }
     const named = rest.length > 1 || rest.some((p) => /[*?]/.test(p));
+    this.empty = true;
     for (const [label, text] of texts) {
       const hits = lines(text).map((x, k) => [k + 1, x]).filter(([, x]) => rx.test(x) !== flags.has('v'));
+      if (hits.length) this.empty = false;
       if (flags.has('m')) {
         if (hits.length) out.push(`${label}\n`);
       } else out.push(...hits.map(([k, x]) => `${named ? `${label}:` : ''}${flags.has('n') ? `${k}:` : ''}${x}\n`));
@@ -1498,14 +1504,17 @@ export class LabFS {
     if (rest.length === 1) {
       if (stdin === null) need();
       const hits = search(stdin);
+      this.empty = !hits.length;
       return count ? `${hits.length}\n` : joined(hits);
     }
     const out = [];
+    this.empty = true;
     for (const p of rest.slice(1)) {
       const [files, problem] = this.cmdText(p, cwd);
       if (problem) out.push(this.fail(`File not found - ${unquote(p).toUpperCase()}\n`));
       for (const [label, text] of files) {
         const hits = search(text);
+        if (hits.length) this.empty = false;
         out.push(`\n---------- ${label.toUpperCase()}${count ? `: ${hits.length}\n` : `\n${joined(hits)}`}`);
       }
     }
@@ -1648,7 +1657,11 @@ export class LabFS {
       return p.list ? hits.slice(0, 1) : hits;
     };
     let nodes;
-    if (value && path === undefined && value[0] === 'lines') return ['matches', search('', value[1])];
+    if (value && path === undefined && value[0] === 'lines') {
+      const hits = search('', value[1]);
+      this.empty = !hits.length;
+      return ['matches', hits];
+    }
     if (value && path === undefined && value[0] === 'items') nodes = value[1];
     else if (value || path === undefined) need();
     else {
@@ -1666,6 +1679,7 @@ export class LabFS {
       const label = node.path.toLowerCase().startsWith(base.toLowerCase()) ? node.path.slice(base.length) : node.path;
       out.push(...search(label, lines(node.content)));
     }
+    this.empty = !out.length;
     return ['matches', out];
   }
 

@@ -175,7 +175,8 @@
         "df -h /srv/archive /srv/cache /srv/data",
         "df -h /srv/archive /srv/data /srv/cache"
       ],
-      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/loop0      359M   83M  249M  25% /srv/data\n/dev/loop1       36M  176K   33M   1% /srv/cache\n/dev/loop6      265M  152K  244M   1% /srv/archive"
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/loop0      359M   83M  249M  25% /srv/data\n/dev/loop1       36M  176K   33M   1% /srv/cache\n/dev/loop6      265M  152K  244M   1% /srv/archive",
+      "after": "mounta"
     }
   ],
   "commands": [

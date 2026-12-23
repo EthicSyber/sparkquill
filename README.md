@@ -84,6 +84,10 @@ Learn the command line and new languages by using them. A lab opens with a short
 
 Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs have real IOS modes: `enable`, `conf t`, `interface g0/1`, `exit`, `end` and `do show ...` move you around as they would on a router, and every word can be shortened (`sh ip int br`). SparkQuill is not affiliated with Cisco.
 
+### 🛠️ Lab builder
+
+Write a lab of your own on the [lab builder](https://ethicsyber.github.io/sparkquill/lab-builder.html) page, or start from a published one: a scenario, objectives, files and outputs. It checks every accepted answer while you type, and the terminal next to the form plays the lab as it is right now. Save it in your browser, or export the file and share it.
+
 ### 🗄️ SQL console
 
 The Labs page also opens the **SQL console**: real SQLite running in your browser (compiled to WebAssembly), loaded with the shop database the SQL reference uses. Run any query, change the data and reset it, or work through 16 exercises from `SELECT` to window functions. Your answer is marked right when it returns the same rows as the model solution, so any correct query counts. Nothing is sent anywhere.

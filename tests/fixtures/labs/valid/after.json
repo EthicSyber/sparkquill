@@ -1,0 +1,36 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-after",
+  "title": "Fix it, then check it",
+  "platform": "linux",
+  "shell": "bash",
+  "briefing": "The site is down.",
+  "objectives": [
+    {
+      "id": "see",
+      "task": "See the problem.",
+      "accept": [
+        "curl web1"
+      ],
+      "output": "curl: (7) Failed to connect"
+    },
+    {
+      "id": "fix",
+      "task": "Fix it.",
+      "accept": [
+        "systemctl start nginx"
+      ],
+      "explanation": "Silent when it works."
+    },
+    {
+      "id": "check",
+      "task": "Check the fix.",
+      "accept": [
+        "curl web1",
+        "curl -s web1"
+      ],
+      "after": "fix",
+      "output": "<h1>Hi</h1>"
+    }
+  ]
+}

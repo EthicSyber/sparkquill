@@ -337,6 +337,28 @@
       "message": "must be true or false"
     }
   ],
+  "invalid/after-bad": [
+    {
+      "path": "objectives[0].after",
+      "message": "must be the id of an objective above this one"
+    },
+    {
+      "path": "objectives[1].after",
+      "message": "must be the id of an objective above this one"
+    },
+    {
+      "path": "objectives[2].after",
+      "message": "must be the id of an objective above this one"
+    },
+    {
+      "path": "objectives[3].after",
+      "message": "must be the id of an objective above this one"
+    },
+    {
+      "path": "objectives[4].after",
+      "message": "must be the id of an objective above this one"
+    }
+  ],
   "invalid/briefing-blank": [
     {
       "path": "briefing",
@@ -359,6 +381,42 @@
           "ps -ef"
         ],
         "output": "PID CMD\n1 init"
+      }
+    ]
+  },
+  "valid/after": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-after",
+    "title": "Fix it, then check it",
+    "platform": "linux",
+    "shell": "bash",
+    "briefing": "The site is down.",
+    "objectives": [
+      {
+        "id": "see",
+        "task": "See the problem.",
+        "accept": [
+          "curl web1"
+        ],
+        "output": "curl: (7) Failed to connect"
+      },
+      {
+        "id": "fix",
+        "task": "Fix it.",
+        "accept": [
+          "systemctl start nginx"
+        ],
+        "explanation": "Silent when it works."
+      },
+      {
+        "id": "check",
+        "task": "Check the fix.",
+        "accept": [
+          "curl web1",
+          "curl -s web1"
+        ],
+        "output": "<h1>Hi</h1>",
+        "after": "fix"
       }
     ]
   },
@@ -735,6 +793,14 @@
         "accept": [
           "cat notes.txt"
         ]
+      },
+      {
+        "id": "ada",
+        "task": "Count the lines with ada.",
+        "accept": [
+          "grep -c ada /var/log/auth.log",
+          "grep ada /var/log/auth.log | wc -l"
+        ]
       }
     ],
     "commands": [
@@ -876,6 +942,14 @@
         "accept": [
           "cat notes.txt"
         ]
+      },
+      {
+        "id": "ada",
+        "task": "Count the lines with ada.",
+        "accept": [
+          "grep -c ada /var/log/auth.log",
+          "grep ada /var/log/auth.log | wc -l"
+        ]
       }
     ],
     "commands": [
@@ -1014,7 +1088,9 @@
         "task": "Find ERROR.",
         "accept": [
           "findstr ERROR app.log",
-          "dir /b *.zip"
+          "dir /b *.zip",
+          "find /c \"ERROR\" app.log",
+          "type app.log | find /c \"ERROR\""
         ],
         "in": "C:\\Logs"
       }
@@ -1083,7 +1159,9 @@
         "task": "Read your notes.",
         "accept": [
           "cat notes.txt",
-          "sls nothing notes.txt"
+          "sls nothing notes.txt",
+          "sls nothing notes.txt | measure",
+          "gc notes.txt | sls nothing | measure"
         ]
       }
     ],

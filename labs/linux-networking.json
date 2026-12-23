@@ -266,7 +266,8 @@
         "wget -qO- http://web1/"
       ],
       "output": "<h1>Welcome to the shop</h1>",
-      "explanation": "Three faults, one on top of the other: a wrong address for the name, a closed firewall and a server that only listened to itself. After each repair, test again, because the message changes."
+      "explanation": "Three faults, one on top of the other: a wrong address for the name, a closed firewall and a server that only listened to itself. After each repair, test again, because the message changes.",
+      "after": "restart"
     }
   ],
   "commands": [

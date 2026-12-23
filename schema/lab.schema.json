@@ -194,6 +194,10 @@
           "type": "string",
           "maxLength": 2000,
           "description": "Shown when the objective is completed"
+        },
+        "after": {
+          "type": "string",
+          "description": "Id of an objective above this one that must be solved first, so checking a fix doesn't count before the fix"
         }
       }
     },
@@ -311,10 +315,10 @@
   "x-sparkquill": {
     "version": "sparkquill.lab/1",
     "rulesBeyondJsonSchema": [
-      "Objective ids are unique within a lab.",
+      "Objective ids are unique within a lab, and after names an objective higher up.",
       "Accepted commands are unique within an objective or command; regex patterns follow the same rules as deck questions.",
       "The shell must suit the platform.",
-      "A typed line completes the first objective it matches; otherwise the first matching command answers; otherwise a request for help prints a short manual page; otherwise files answer; otherwise a built-in (help, hint, tasks, history, clear, exit); otherwise a known command says there is no output for it, and anything else gets the shell's own not-found error.",
+      "A typed line completes the first open objective it matches (one with after waits for that objective), and a line for solved objectives gets the newest answer; otherwise the first matching command answers; otherwise a request for help prints a short manual page; otherwise files answer; otherwise a built-in (help, hint, tasks, history, clear, exit); otherwise a known command says there is no output for it, and anything else gets the shell's own not-found error.",
       "The lab file is named <id>.json.",
       "Strings are trimmed (outputs keep their leading spaces) and blank required strings are rejected.",
       "files need a system shell. Paths are unique (ignoring case on Windows), nothing is inside a file, and a file has content or a size, not both."

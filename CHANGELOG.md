@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-23
+
+### Added
+
+- **Lab builder** (`lab-builder.html`): write a Terminal Lab in the browser, from nothing or from a published lab. It covers every field of the format, checks the rules while you type, tries each accepted answer the way a player would, and shows what a player sees. A terminal next to the form plays the lab as it is right now. Drafts save themselves; finished labs are saved in the browser or exported as a file for `labs/`.
+- **Your labs** on the Labs page: play, edit and delete labs you made. They keep your best time but earn no XP.
+- `after` on an objective: it counts only once another objective is solved, for checking a fix with the command that showed the problem.
+
+### Fixed
+
+- A command that fits two objectives now goes to the one that's still open. "No space left on device" and "Nobody can reach web1" had accepted answers for their last step that could never count.
+- In labs with files, a search with no match no longer completes an objective, also when it's counted: `grep -c failed` and `| wc -l` that print 0.
+
 ## [1.21.0] - 2026-12-23
 
 ### Added
@@ -1282,7 +1295,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.1...HEAD
+[1.21.1]: https://github.com/EthicSyber/sparkquill/compare/v1.21.0...v1.21.1
 [1.21.0]: https://github.com/EthicSyber/sparkquill/compare/v1.20.17...v1.21.0
 [1.20.17]: https://github.com/EthicSyber/sparkquill/compare/v1.20.16...v1.20.17
 [1.20.16]: https://github.com/EthicSyber/sparkquill/compare/v1.20.15...v1.20.16

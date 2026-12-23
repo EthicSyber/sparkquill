@@ -189,6 +189,7 @@ class LabFS:
         self.host = host
         self.start = start
         self.failed = False
+        self.empty = False  # a search in this line had no match
         self.root = False
         top = self.start[:3] if self.windows and re.match(r"^[A-Za-z]:\\", start) else "C:\\" if self.windows else "/"
         self.top = top[:1].upper() + top[1:]
@@ -340,7 +341,7 @@ class LabFS:
         ``failed`` then says whether the line found nothing: an error, or no output and no move.
         """
         self.root = False
-        self.failed = False
+        self.failed = self.empty = False
         try:
             if self._key(cwd) not in self.nodes:
                 return None
@@ -348,7 +349,7 @@ class LabFS:
                 reply = self._run_powershell(typed, cwd)
             else:
                 reply = self._run_cmd(typed, cwd) if self.windows else self._run_posix(typed, cwd)
-            if reply is not None and not reply[0] and reply[1] == cwd:
+            if reply is not None and (self.empty or not reply[0] and reply[1] == cwd):
                 self.failed = True
             return reply
         except Need:
@@ -857,12 +858,14 @@ class LabFS:
                     sources.append((label, found.content))
         named = bool(opts.get("H")) or (not opts.get("h") and (len(rest) > 1 or deep and any(
             n is not None and n.is_dir for n in (self.find(p, cwd) for p in rest))))
+        self.empty = True
         for label, text in sources:
             tag = f"{label or '(standard input)'}" if named else ""
             lines = _lines(text)
             hits = [k for k, line in enumerate(lines) if bool(rx.search(line)) != bool(opts.get("v"))]
             if "m" in around:
                 hits = hits[: around["m"]]
+            self.empty = self.empty and not hits
             if opts.get("q"):
                 continue
             if opts.get("l") or opts.get("L"):
@@ -1294,8 +1297,10 @@ class LabFS:
                 out.append(self._fail(f"FINDSTR: Cannot open {_unquote(p)}\n"))
             texts += files
         named = len(rest) > 1 or any(re.search(r"[*?]", p) for p in rest)
+        self.empty = True
         for label, text in texts:
             hits = [(k, x) for k, x in enumerate(_lines(text), 1) if bool(rx.search(x)) != ("v" in flags)]
+            self.empty = self.empty and not hits
             if "m" in flags:
                 out += [f"{label}\n"] if hits else []
             else:
@@ -1320,14 +1325,17 @@ class LabFS:
             if stdin is None:
                 raise Need
             hits = search(stdin)
+            self.empty = not hits
             return f"{len(hits)}\n" if "/c" in flags else "".join(f"{x}\n" for x in hits)
         out = []
+        self.empty = True
         for p in rest[1:]:
             files, problem = self._cmd_text(p, cwd)
             if problem:
                 out.append(self._fail(f"File not found - {_unquote(p).upper()}\n"))
             for label, text in files:
                 hits = search(text)
+                self.empty = self.empty and not hits
                 out.append(f"\n---------- {label.upper()}" + (f": {len(hits)}\n" if "/c" in flags
                                                                else "\n" + "".join(f"{x}\n" for x in hits)))
         return "".join(out)
@@ -1486,6 +1494,7 @@ class LabFS:
         nodes: list[Node] = []
         if value is not None and path is None and value[0] == "lines":
             hits = [("", k, x) for k, x in enumerate(value[1], 1) if bool(rx.search(x)) != bool(p.get("notmatch"))]
+            self.empty = not hits
             return "matches", hits[:1] if p.get("list") else hits
         if value is not None and path is None and value[0] == "items":
             nodes = [n for n in value[1] if not n.is_dir]
@@ -1509,6 +1518,7 @@ class LabFS:
             hits = [(label, k, x) for k, x in enumerate(_lines(node.content), 1)
                     if bool(rx.search(x)) != bool(p.get("notmatch"))]
             out += hits[:1] if p.get("list") else hits
+        self.empty = not out
         return "matches", out
 
     def _piped(self, value: Any) -> tuple[str, list[Any]]:

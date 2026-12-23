@@ -6,6 +6,8 @@ Only the SparkQuill lab format is accepted: see [Terminal labs in docs/SCHEMA.md
 
 Labs run in a system shell (`bash`, `zsh`, `cmd`, `powershell`), on a Cisco router or switch (`ios`, with `"platform": "cisco"`), or in a language console (`python`, `csharp`, `rust`, with `"platform": "any"`). IOS labs keep the mode (`#`, `(config-if)#` …) in `cwd` and `in`, and should use `"match": "abbrev"`. For code answers use `"match": "code"`, or `regex` with a backreference so any variable name works (`\[\s*(\w+)\s+for\s+\1\s+in ...`). Every objective needs an `output`, a `cwd` or an `explanation`, unless the lab's `files` answer it.
 
+The website's [lab builder](https://ethicsyber.github.io/sparkquill/lab-builder.html) writes these files, with a terminal to try them in. An accepted answer goes to the first open objective it fits; `after` makes a check wait for its fix.
+
 ```bash
 sparkquill validate labs        # check everything here
 sparkquill lab bash-basics      # try one in your terminal

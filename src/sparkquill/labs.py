@@ -77,7 +77,7 @@ LAB_LIMITS = MappingProxyType({
 
 LAB_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "platform", "shell", "difficulty", "host",
             "user", "cwd", "timeLimit", "briefing", "objectives", "commands", "files")
-OBJECTIVE_KEYS = ("id", "task", "hint", "accept", "match", "caseSensitive", "in", "output", "cwd", "explanation")
+OBJECTIVE_KEYS = ("id", "task", "hint", "accept", "match", "caseSensitive", "in", "output", "cwd", "explanation", "after")
 COMMAND_KEYS = ("accept", "match", "caseSensitive", "in", "output", "cwd")
 
 HOST = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$")
@@ -306,6 +306,12 @@ def check_lab(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
             explanation = _text(o.get("explanation"), f"{p}.explanation", LAB_LIMITS["maxExplanation"], add, False)
             if explanation:
                 obj["explanation"] = explanation
+            if o.get("after") is not None:
+                after = o["after"].strip() if isinstance(o["after"], str) else ""
+                if after and after != oid and any(x["id"] == after for x in objectives):
+                    obj["after"] = after
+                else:
+                    add(f"{p}.after", "must be the id of an objective above this one")
             objectives.append(obj)
 
     commands: list[dict[str, Any]] = []
@@ -649,7 +655,7 @@ class LabSession:
 
         attempts = self._attempts(typed)
         renamed = self._ios_hostname(typed)
-        for obj in self.lab["objectives"]:
+        for obj in self._in_turn():
             hit = self._hit(obj, attempts)
             if hit is not None and not self._came_up_empty(obj, typed, attempts):
                 fresh = obj["id"] not in self.state["done"]
@@ -870,6 +876,16 @@ class LabSession:
         typed = self.fs.canonical(text, where)
         base = entry.get("in", self.fs.start)
         return is_match(typed, [self.fs.canonical(a, base) for a in entry["accept"]], DEFAULT_MODE, entry.get("caseSensitive"))
+
+    def _in_turn(self) -> list[dict[str, Any]]:
+        """Objectives in the order a line is tried: open ones, then solved ones with the newest answer first.
+
+        One that waits for another (``after``) is left out until that one is solved.
+        """
+        done = self.state["done"]
+        waiting = [o for o in self.lab["objectives"] if o["id"] not in done]
+        solved = {o["id"]: o for o in self.lab["objectives"]}
+        return [o for o in waiting if o.get("after") is None or o["after"] in done] + [solved[i] for i in reversed(done)]
 
     def _came_up_empty(self, obj: dict[str, Any], typed: str, attempts: list[tuple[str, str]]) -> bool:
         """An accepted line that found nothing in the lab's files, such as the right name in the wrong folder."""

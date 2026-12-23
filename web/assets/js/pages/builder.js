@@ -7,6 +7,7 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $, param, download, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
+import { bindText as bindField, field } from '../ui/form.js';
 import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LANGUAGES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
 import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { loadCustomDecks, saveCustomDeck, loadDeck, parseDeckText, deckToJson } from '../core/decks.js';
@@ -257,19 +258,7 @@ boot(async ({ store }) => {
   }
 
   /* ---------------------------------------------------------------- render */
-  function field(label, input, hint) {
-    return h('label', { class: 'field' }, h('span', { class: 'field__label' }, label), input, hint ? h('span', { class: 'field__hint' }, hint) : null);
-  }
-
-  function bindText(obj, key, attrs = {}, tag = 'input') {
-    const el = h(tag, { ...attrs, ...(tag === 'input' ? { type: 'text', value: obj[key] ?? '' } : {}) });
-    if (tag === 'textarea') el.value = obj[key] ?? '';
-    el.addEventListener('input', () => {
-      obj[key] = el.value;
-      persistDraft();
-    });
-    return el;
-  }
+  const bindText = (obj, key, attrs, tag) => bindField(obj, key, attrs, tag, persistDraft);
 
   function issuesFor(prefix, issues) {
     return issues.filter((i) => i.path === prefix || i.path.startsWith(`${prefix}.`) || i.path.startsWith(`${prefix}[`));

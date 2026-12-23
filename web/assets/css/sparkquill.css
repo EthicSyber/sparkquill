@@ -4004,3 +4004,98 @@ pre.has-copy {
 .dd-question .reveal {
   margin: 0.6rem 0 0;
 }
+
+/* Lab builder: the form on the left, the lab itself on the right */
+.lab-forge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.lab-forge__form {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.lab-forge__try {
+  position: sticky;
+  top: 9rem;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.lab-forge__try .actions {
+  margin-top: 0.75rem;
+}
+.lab-check p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.lab-check .is-ok,
+.lab-card__status.is-ok {
+  color: var(--lime);
+}
+.lab-check .is-bad,
+.lab-card__status.is-bad {
+  color: var(--red);
+}
+.lab-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+.lab-card__head::before {
+  content: '▸';
+  color: var(--cyan);
+}
+[open] > .lab-card__head::before {
+  content: '▾';
+}
+.lab-card__head::-webkit-details-marker {
+  display: none;
+}
+.lab-card__no {
+  color: var(--muted);
+}
+.lab-card__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lab-card__status {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.lab-card-edit .q-card__tools {
+  justify-content: flex-end;
+}
+.lab-card__tried pre {
+  max-height: 12rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: #020308;
+  font-size: 0.8rem;
+}
+@media (max-width: 64rem) {
+  .lab-forge {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-forge__try {
+    position: static;
+  }
+}
+.toolbar select {
+  width: auto;
+  max-width: 14rem;
+}
+.lab-card-edit .try {
+  margin-bottom: 0.9rem;
+}
+.lab-card-edit .q-card__tools {
+  margin: 0.5rem 0 0.75rem;
+}

@@ -37,6 +37,14 @@
       "accept": [
         "cat notes.txt"
       ]
+    },
+    {
+      "id": "ada",
+      "task": "Count the lines with ada.",
+      "accept": [
+        "grep -c ada /var/log/auth.log",
+        "grep ada /var/log/auth.log | wc -l"
+      ]
     }
   ],
   "commands": [

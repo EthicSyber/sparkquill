@@ -20,6 +20,8 @@ export const Keys = Object.freeze({
   builderDraft: 'builder-draft',
   lab: (labId) => `lab:${labId}`,
   labResults: 'lab-results',
+  customLabs: 'custom-labs',
+  labDraft: 'lab-draft',
   profile: 'profile',
   academy: 'academy',
   sqlConsole: 'sql-console',

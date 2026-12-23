@@ -199,6 +199,12 @@ LAB_BASH = {"$schema": "../schema/lab.schema.json", "schema": "sparkquill.lab/1"
                 {"accept": ["ls"], "in": "/var/log", "output": "auth.log  syslog"},
                 {"accept": ["ls"], "output": "notes.txt"}]}
 
+LAB_AFTER = {"schema": "sparkquill.lab/1", "id": "fixture-after", "title": "Fix it, then check it", "platform": "linux",
+             "shell": "bash", "briefing": "The site is down.",
+             "objectives": [{"id": "see", "task": "See the problem.", "accept": ["curl web1"], "output": "curl: (7) Failed to connect"},
+                            {"id": "fix", "task": "Fix it.", "accept": ["systemctl start nginx"], "explanation": "Silent when it works."},
+                            {"id": "check", "task": "Check the fix.", "accept": ["curl web1", "curl -s web1"], "after": "fix", "output": "<h1>Hi</h1>"}]}
+
 LAB_ZSH = {"schema": "sparkquill.lab/1", "id": "fixture-zsh", "title": "Zsh fixture", "platform": "macos",
            "shell": "zsh", "briefing": "Look around.",
            "objectives": [{"id": "agents", "task": "List LaunchAgents.", "accept": ["ls ~/Library/LaunchAgents"],
@@ -267,7 +273,8 @@ LAB_FILES = {"schema": "sparkquill.lab/1", "id": "fixture-files", "title": "File
                             {"id": "go", "task": "Go to the log folder.", "accept": ["cd /var/log"]},
                             {"id": "count", "task": "Count the failures.", "accept": ["grep -c Failed auth.log"],
                              "in": "/var/log", "explanation": "Six."},
-                            {"id": "note", "task": "Read your notes.", "accept": ["cat notes.txt"]}],
+                            {"id": "note", "task": "Read your notes.", "accept": ["cat notes.txt"]},
+                            {"id": "ada", "task": "Count the lines with ada.", "accept": ["grep -c ada /var/log/auth.log", "grep ada /var/log/auth.log | wc -l"]}],
              "commands": [{"accept": ["uptime"], "output": "up 3 days"}, {"accept": ["cd /srv/www"], "cwd": "/srv/www"}],
              "files": [{"path": "/home/ada/notes.txt", "content": "TODO\n- read auth.log\n- call Bob", "modified": "2026-12-20 12:01"},
                        {"path": "/home/ada/.bashrc", "content": "alias ll='ls -alF'"},
@@ -293,7 +300,7 @@ LAB_FILES_CMD = {"schema": "sparkquill.lab/1", "id": "fixture-files-cmd", "title
                  "objectives": [{"id": "read", "task": "Read the log.", "accept": ["type C:\\Logs\\app.log"]},
                                 {"id": "go", "task": "Go to the logs.", "accept": ["cd C:\\Logs"]},
                                 {"id": "note", "task": "Read your notes.", "accept": ["type notes.txt"]},
-                                {"id": "hits", "task": "Find ERROR.", "in": "C:\\Logs", "accept": ["findstr ERROR app.log", "dir /b *.zip"]}],
+                                {"id": "hits", "task": "Find ERROR.", "in": "C:\\Logs", "accept": ["findstr ERROR app.log", "dir /b *.zip", "find /c \"ERROR\" app.log", "type app.log | find /c \"ERROR\""]}],
                  "files": [{"path": "C:\\Logs\\app.log", "content": "08:40 INFO  started\n08:41 ERROR timeout\n08:45 INFO  ok\n08:52 error again",
                             "modified": "2026-12-20 08:59"},
                            {"path": "C:\\Logs\\app.log.1", "content": "old ERROR", "modified": "2026-12-19 23:12"},
@@ -304,7 +311,7 @@ LAB_FILES_CMD = {"schema": "sparkquill.lab/1", "id": "fixture-files-cmd", "title
 LAB_FILES_PS = {**copy.deepcopy(LAB_FILES_CMD), "id": "fixture-files-ps", "shell": "powershell",
                 "objectives": [{"id": "read", "task": "Read the log.", "accept": ["Get-Content C:\\Logs\\app.log", "cat C:\\Logs\\app.log"]},
                                {"id": "go", "task": "Go to the logs.", "accept": ["cd C:\\Logs"]},
-                               {"id": "note", "task": "Read your notes.", "accept": ["cat notes.txt", "sls nothing notes.txt"]}]}
+                               {"id": "note", "task": "Read your notes.", "accept": ["cat notes.txt", "sls nothing notes.txt", "sls nothing notes.txt | measure", "gc notes.txt | sls nothing | measure"]}]}
 
 
 def lab0(d):
@@ -354,18 +361,21 @@ def invalid_lab_cases():
         "files-bad-windows": case(lambda d: d.update(platform="windows", shell="cmd", files=[
             {"path": "/etc/passwd"}, {"path": "C:\\a?b"}, {"path": "c:\\x"}, {"path": "C:\\dot."}, {"path": "C:\\Logs\\a", "owner": "root", "mode": "644"},
             {"path": "C:\\logs\\A"}, {"path": "C:\\h", "hidden": "yes"}])),
+        "after-bad": case(lambda d: (lab0(d).update(after="ps"), d["objectives"].extend(
+            {"id": f"o{i}", "task": "x", "accept": ["x"], "after": a} for i, a in enumerate(["later", "", 3, "o4", "ps"]))) and None),
         "briefing-blank": case(lambda d: d.update(briefing="   ")),
     }
 
 
 def valid_lab_cases():
-    return {"minimal": LAB_BASE, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
+    return {"minimal": LAB_BASE, "after": LAB_AFTER, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
             "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS,
             "files": LAB_FILES, "files-mac": LAB_FILES_MAC, "files-cmd": LAB_FILES_CMD, "files-ps": LAB_FILES_PS}
 
 
 #: Lines typed into each fixture lab. lab-sim.json records Python's replies, prompts and progress.
 SIM_SCRIPTS = {
+    "after": ["curl -s web1", "curl web1", "curl web1", "hint", "systemctl start nginx", "curl web1", "curl web1", "tasks"],
     "bash": ["", "whoami", "ps", "ps aux", "ps aux", "ss -tulpn", "ss -tlnp", "SS -TLNP", "foo --bar", "|| x",
              "help", "tasks", "hint", "HINT", "history", "clear", "cd /tmp", "cd", "cd /var/log",
              "grep -c \"failed password\" auth.log", "ls", "cd /tmp", "ls", "cd /var/log", "ls", "tasks", "hint",
@@ -383,7 +393,7 @@ SIM_SCRIPTS = {
 }
 
 _UNIX_LINES = """
-cd /var/log ¦ cat notes.txt ¦ cd ¦ cat ./notes.txt
+cd /var/log ¦ cat notes.txt ¦ grep -c ADA /var/log/auth.log ¦ grep ADA /var/log/auth.log | wc -l ¦ grep ada /var/log/auth.log | wc -l ¦ cd ¦ cat ./notes.txt
 ls ¦ ls -l ¦ ls -la ¦ ls -lah ¦ ls -A ¦ ls -F ¦ ls -1 ¦ ls -lt ¦ ls -lSr ¦ ls -a data /var/log ¦ ls data notes.txt nope ¦ ls -ld data ¦ ls *.txt ¦ ls -l /usr/bin
 ls /root ¦ sudo ls -l /root ¦ ls -l / ¦ ls | wc -l ¦ ls --bogus ¦ ls -Z ¦ cat notes.txt ¦ cat -n notes.txt README ¦ cat nope notes.txt ¦ cat data
 cat "my file.txt" ¦ cat my\\ file.txt ¦ cat 'my file.txt' $HOME/README ¦ cat $SHELL ¦ cat /etc/shadow ¦ sudo cat /etc/shadow ¦ cat photo.jpg ¦ cat notes.txt/
@@ -405,7 +415,7 @@ cd nope ¦ cd notes.txt ¦ cd /root ¦ cd data ¦ pwd ¦ cat users.csv | head -1
 cd - ¦ cd /srv/www ¦ ls ¦ ls -la ¦ man ls ¦ ls --help ¦ man nope ¦ man 5 crontab ¦ help cd ¦ man uptime ¦ man ¦ less ¦ uptime ¦ tree ¦ nonsense
 """
 _CMD_LINES = """
-cd C:\\Logs ¦ type notes.txt ¦ findstr error app.log ¦ dir /b *.zip ¦ findstr ERROR app.log ¦ cd C:\\Users\\jdoe ¦ type .\\notes.txt
+cd C:\\Logs ¦ type notes.txt ¦ findstr error app.log ¦ find /c "Error" app.log ¦ type app.log | find /c "Error" ¦ dir /b *.zip ¦ findstr ERROR app.log ¦ cd C:\\Users\\jdoe ¦ type .\\notes.txt
 dir ¦ dir /a ¦ DIR C:\\Logs ¦ dir C:\\Logs /a ¦ dir C:\\Logs\\*.log ¦ dir /b C:\\Logs ¦ dir /s /b C:\\Logs ¦ dir /s C:\\Logs ¦ dir /ad C:\\Logs ¦ dir /ah C:\\Logs ¦ dir nope ¦ dir C:\\nope\\x ¦ dir /o:d ¦ dir C:\\
 type notes.txt ¦ type nope ¦ type C:\\Logs ¦ type C:\\Logs\\dump.bin ¦ type C:\\Logs\\*.txt ¦ more notes.txt ¦ type notes.txt | more ¦ type
 cd ¦ cd C:\\Logs ¦ cd ¦ type app.log ¦ type .\\app.log ¦ type app.log app.log.1 ¦ findstr ERROR app.log ¦ findstr /i error app.log ¦ findstr /n /i "error ok" app.log ¦ findstr /c:"INFO  ok" app.log
@@ -415,7 +425,7 @@ cd archive ¦ type "my notes.txt" ¦ cd .. ¦ cd.. ¦ cd\\ ¦ cd /d C:\\users\\J
 dir /? ¦ help type ¦ help nope ¦ sc /? ¦ cd "C:\\Logs\\Archive" ¦ nonsense ¦ tree
 """
 _PS_LINES = """
-cd C:\\Logs ¦ cat notes.txt ¦ cd ~ ¦ sls nothing notes.txt ¦ cat .\\notes.txt
+cd C:\\Logs ¦ cat notes.txt ¦ cd ~ ¦ sls nothing notes.txt ¦ sls nothing notes.txt | measure ¦ gc notes.txt | sls nothing | measure ¦ cat .\\notes.txt
 ls ¦ Get-ChildItem C:\\Logs ¦ gci C:\\Logs -Force ¦ gci C:\\Logs -Hidden ¦ gci C:\\Logs *.log ¦ gci C:\\Logs\\*.log ¦ gci C:\\Logs -Recurse ¦ gci C:\\Logs -r -Filter *.txt ¦ gci C:\\Logs -Directory ¦ gci C:\\Logs -File -Name ¦ gci nope ¦ gci -F
 pwd ¦ cd C:\\Logs ¦ cd nope ¦ cd app.log ¦ cat .\\app.log ¦ gc app.log -Tail 2 ¦ gc app.log -TotalCount 1 ¦ gc app.log -Head x ¦ gc nope ¦ gc Archive ¦ gc dump.bin ¦ gc app.log, app.log.1 ¦ gc 'Archive\\my notes.txt' ¦ gc "$env:USERPROFILE\\notes.txt"
 Select-String ERROR app.log ¦ sls -Path *.log* -Pattern error ¦ sls ERROR app.log -CaseSensitive ¦ sls '\\d+:4\\d' app.log ¦ sls 10.0.0.1 'Archive\\my notes.txt' -SimpleMatch ¦ sls -NotMatch INFO app.log ¦ sls '(' app.log ¦ sls x nope

@@ -44,6 +44,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 | `datasets/kql/` | the KQL sample data (one CSV per table), `schema.kql` and `load_kql.py`; generated, so change the generator in the dev tools and regenerate rather than editing rows by hand. K9's example CI workflow downloads this data from the `v1.18.3` tag, so a change to the data needs a new tag there and new expected output in every KQL lesson |
 | `labs/`, `schema/lab.schema.json` | terminal labs, `<id>.json` only (plus README.md), and their canonical format |
 | `web/terminal.html`, `pages/terminal.js` | the Terminal Lab page |
+| `web/lab-builder.html`, `pages/lab-builder.js` | the lab builder. `core/labdraft.js` turns a lab into form fields and back and tries every objective; `core/labstore.js` holds saved labs, import and export; both have no DOM and are tested with every published lab. A new lab field goes into `labdraft.js` and the page too |
+| `ui/term.js`, `ui/form.js` | the simulated terminal and the form fields the pages share |
 | `academy/` | Academy content: `docs/`, `tracks/<track>/` (`_track.md` + `NN-<slug>.md`), and reference shelves `reference/` (C# and .NET) and `<lang>-reference/` (`_shelf.md` + `NN-<slug>.md`). Authoring guide: `academy/docs/04-adding-content.md` |
 | `academy.py`, `highlight.py` | load and check `academy/`, render lesson pages and `academy/index.json`; build-time code highlighting |
 | `web/academy.html`, `pages/academy.js` | Academy home (track cards filled in at build, full-text search, notes export/import) and the template whose header, footer and CSP every lesson page copies |

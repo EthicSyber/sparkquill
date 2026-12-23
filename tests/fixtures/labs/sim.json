@@ -466,6 +466,153 @@
   ],
   "runs": [
     {
+      "lab": "valid/after",
+      "steps": [
+        {
+          "prompt": "analyst@sparkbox:~$ "
+        },
+        {
+          "input": "curl -s web1",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that exact command. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "curl web1",
+          "reply": {
+            "kind": "objective",
+            "output": "curl: (7) Failed to connect",
+            "completed": [
+              "see"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "curl web1",
+          "reply": {
+            "kind": "command",
+            "output": "curl: (7) Failed to connect",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "hint",
+          "reply": {
+            "kind": "builtin",
+            "output": "Hint: Fix it.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see"
+          ],
+          "hints": 1,
+          "misses": 1
+        },
+        {
+          "input": "systemctl start nginx",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "fix"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see",
+            "fix"
+          ],
+          "hints": 1,
+          "misses": 1
+        },
+        {
+          "input": "curl web1",
+          "reply": {
+            "kind": "objective",
+            "output": "<h1>Hi</h1>",
+            "completed": [
+              "check"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see",
+            "fix",
+            "check"
+          ],
+          "hints": 1,
+          "misses": 1
+        },
+        {
+          "input": "curl web1",
+          "reply": {
+            "kind": "command",
+            "output": "<h1>Hi</h1>",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see",
+            "fix",
+            "check"
+          ],
+          "hints": 1,
+          "misses": 1
+        },
+        {
+          "input": "tasks",
+          "reply": {
+            "kind": "builtin",
+            "output": "[x] 1. See the problem.\n[x] 2. Fix it.\n[x] 3. Check the fix.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "analyst@sparkbox:~$ ",
+          "done": [
+            "see",
+            "fix",
+            "check"
+          ],
+          "hints": 1,
+          "misses": 1
+        }
+      ]
+    },
+    {
       "lab": "valid/bash",
       "steps": [
         {
@@ -2080,6 +2227,57 @@
           "misses": 0
         },
         {
+          "input": "grep -c ADA /var/log/auth.log",
+          "reply": {
+            "kind": "command",
+            "output": "0",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "ada@web01:/var/log$ ",
+          "done": [
+            "go"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "grep ADA /var/log/auth.log | wc -l",
+          "reply": {
+            "kind": "command",
+            "output": "0",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "ada@web01:/var/log$ ",
+          "done": [
+            "go"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "grep ada /var/log/auth.log | wc -l",
+          "reply": {
+            "kind": "objective",
+            "output": "3",
+            "completed": [
+              "ada"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "ada@web01:/var/log$ ",
+          "done": [
+            "go",
+            "ada"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
           "input": "cd",
           "reply": {
             "kind": "command",
@@ -2090,7 +2288,8 @@
           },
           "prompt": "ada@web01:~$ ",
           "done": [
-            "go"
+            "go",
+            "ada"
           ],
           "hints": 0,
           "misses": 0
@@ -2109,6 +2308,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2126,6 +2326,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2143,6 +2344,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2160,6 +2362,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2177,6 +2380,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2194,6 +2398,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2211,6 +2416,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2228,6 +2434,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2245,6 +2452,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2262,6 +2470,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2279,6 +2488,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2296,6 +2506,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2313,6 +2524,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2330,6 +2542,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2347,6 +2560,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2364,6 +2578,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2381,6 +2596,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2398,6 +2614,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2415,6 +2632,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2432,6 +2650,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2449,6 +2668,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2466,6 +2686,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2483,6 +2704,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2500,6 +2722,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2517,6 +2740,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2534,6 +2758,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2551,6 +2776,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2568,6 +2794,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2585,6 +2812,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2602,6 +2830,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2619,6 +2848,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2636,6 +2866,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2653,6 +2884,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2670,6 +2902,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2687,6 +2920,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2704,6 +2938,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2721,6 +2956,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2738,6 +2974,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2755,6 +2992,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2772,6 +3010,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2789,6 +3028,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2806,6 +3046,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2823,6 +3064,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2840,6 +3082,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2857,6 +3100,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2874,6 +3118,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2891,6 +3136,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2908,6 +3154,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2925,6 +3172,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2942,6 +3190,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2959,6 +3208,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2976,6 +3226,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -2993,6 +3244,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3010,6 +3262,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3027,6 +3280,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3044,6 +3298,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3061,6 +3316,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3078,6 +3334,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3095,6 +3352,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3112,6 +3370,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3129,6 +3388,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3146,6 +3406,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3163,6 +3424,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3180,6 +3442,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3197,6 +3460,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3214,6 +3478,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3231,6 +3496,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3248,6 +3514,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3265,6 +3532,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3282,6 +3550,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3299,6 +3568,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3316,6 +3586,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3333,6 +3604,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3350,6 +3622,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3367,6 +3640,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3384,6 +3658,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3401,6 +3676,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3418,6 +3694,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3435,6 +3712,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3452,6 +3730,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3469,6 +3748,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3486,6 +3766,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3503,6 +3784,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3520,6 +3802,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3537,6 +3820,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3554,6 +3838,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3571,6 +3856,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3588,6 +3874,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3605,6 +3892,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3622,6 +3910,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3639,6 +3928,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3656,6 +3946,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3673,6 +3964,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3690,6 +3982,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3707,6 +4000,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3724,6 +4018,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3741,6 +4036,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3758,6 +4054,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3775,6 +4072,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3792,6 +4090,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3809,6 +4108,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3826,6 +4126,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3843,6 +4144,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3860,6 +4162,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3877,6 +4180,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3894,6 +4198,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3911,6 +4216,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3928,6 +4234,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3945,6 +4252,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3962,6 +4270,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3979,6 +4288,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -3996,6 +4306,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4013,6 +4324,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4030,6 +4342,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4047,6 +4360,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4064,6 +4378,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4081,6 +4396,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4098,6 +4414,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4115,6 +4432,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4132,6 +4450,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4149,6 +4468,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4166,6 +4486,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4183,6 +4504,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4200,6 +4522,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4217,6 +4540,7 @@
           "prompt": "ada@web01:~/data$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4234,6 +4558,7 @@
           "prompt": "ada@web01:~/data$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4251,6 +4576,7 @@
           "prompt": "ada@web01:~/data$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4268,6 +4594,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4285,6 +4612,7 @@
           "prompt": "ada@web01:/var/log/old$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4302,6 +4630,7 @@
           "prompt": "ada@web01:/var/log/old$ ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4321,6 +4650,7 @@
           "prompt": "ada@web01:/var/log/old$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log"
           ],
@@ -4339,6 +4669,7 @@
           "prompt": "ada@web01:~$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log"
           ],
@@ -4357,6 +4688,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log"
           ],
@@ -4377,6 +4709,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4396,6 +4729,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4415,6 +4749,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4434,6 +4769,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4453,6 +4789,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4472,6 +4809,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4491,6 +4829,7 @@
           "prompt": "ada@web01:/var/log$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4510,6 +4849,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4529,6 +4869,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4548,6 +4889,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4567,6 +4909,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4586,6 +4929,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4605,6 +4949,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4624,6 +4969,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4643,6 +4989,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4662,6 +5009,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4681,6 +5029,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4700,6 +5049,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4719,6 +5069,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4738,6 +5089,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4757,6 +5109,7 @@
           "prompt": "ada@web01:/srv/www$ ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -4807,6 +5160,57 @@
           "misses": 0
         },
         {
+          "input": "grep -c ADA /var/log/auth.log",
+          "reply": {
+            "kind": "command",
+            "output": "0",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "ada@web01 log % ",
+          "done": [
+            "go"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "grep ADA /var/log/auth.log | wc -l",
+          "reply": {
+            "kind": "command",
+            "output": "       0",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "ada@web01 log % ",
+          "done": [
+            "go"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "grep ada /var/log/auth.log | wc -l",
+          "reply": {
+            "kind": "objective",
+            "output": "       3",
+            "completed": [
+              "ada"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "ada@web01 log % ",
+          "done": [
+            "go",
+            "ada"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
           "input": "cd",
           "reply": {
             "kind": "command",
@@ -4817,7 +5221,8 @@
           },
           "prompt": "ada@web01 ~ % ",
           "done": [
-            "go"
+            "go",
+            "ada"
           ],
           "hints": 0,
           "misses": 0
@@ -4836,6 +5241,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4853,6 +5259,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4870,6 +5277,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4887,6 +5295,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4904,6 +5313,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4921,6 +5331,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4938,6 +5349,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4955,6 +5367,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4972,6 +5385,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -4989,6 +5403,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5006,6 +5421,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5023,6 +5439,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5040,6 +5457,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5057,6 +5475,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5074,6 +5493,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5091,6 +5511,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5108,6 +5529,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5125,6 +5547,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5142,6 +5565,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5159,6 +5583,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5176,6 +5601,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5193,6 +5619,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5210,6 +5637,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5227,6 +5655,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5244,6 +5673,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5261,6 +5691,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5278,6 +5709,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5295,6 +5727,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5312,6 +5745,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5329,6 +5763,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5346,6 +5781,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5363,6 +5799,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5380,6 +5817,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5397,6 +5835,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5414,6 +5853,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5431,6 +5871,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5448,6 +5889,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5465,6 +5907,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5482,6 +5925,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5499,6 +5943,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5516,6 +5961,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5533,6 +5979,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5550,6 +5997,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5567,6 +6015,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5584,6 +6033,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5601,6 +6051,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5618,6 +6069,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5635,6 +6087,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5652,6 +6105,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5669,6 +6123,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5686,6 +6141,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5703,6 +6159,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5720,6 +6177,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5737,6 +6195,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5754,6 +6213,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5771,6 +6231,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5788,6 +6249,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5805,6 +6267,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5822,6 +6285,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5839,6 +6303,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5856,6 +6321,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5873,6 +6339,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5890,6 +6357,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5907,6 +6375,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5924,6 +6393,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5941,6 +6411,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5958,6 +6429,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5975,6 +6447,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -5992,6 +6465,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6009,6 +6483,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6026,6 +6501,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6043,6 +6519,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6060,6 +6537,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6077,6 +6555,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6094,6 +6573,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6111,6 +6591,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6128,6 +6609,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6145,6 +6627,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6162,6 +6645,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6179,6 +6663,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6196,6 +6681,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6213,6 +6699,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6230,6 +6717,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6247,6 +6735,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6264,6 +6753,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6281,6 +6771,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6298,6 +6789,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6315,6 +6807,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6332,6 +6825,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6349,6 +6843,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6366,6 +6861,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6383,6 +6879,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6400,6 +6897,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6417,6 +6915,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6434,6 +6933,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6451,6 +6951,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6468,6 +6969,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6485,6 +6987,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6502,6 +7005,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6519,6 +7023,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6536,6 +7041,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6553,6 +7059,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6570,6 +7077,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6587,6 +7095,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6604,6 +7113,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6621,6 +7131,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6638,6 +7149,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6655,6 +7167,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6672,6 +7185,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6689,6 +7203,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6706,6 +7221,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6723,6 +7239,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6740,6 +7257,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6757,6 +7275,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6774,6 +7293,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6791,6 +7311,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6808,6 +7329,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6825,6 +7347,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6842,6 +7365,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6859,6 +7383,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6876,6 +7401,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6893,6 +7419,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6910,6 +7437,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6927,6 +7455,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6944,6 +7473,7 @@
           "prompt": "ada@web01 data % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6961,6 +7491,7 @@
           "prompt": "ada@web01 data % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6978,6 +7509,7 @@
           "prompt": "ada@web01 data % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -6995,6 +7527,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -7012,6 +7545,7 @@
           "prompt": "ada@web01 old % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -7029,6 +7563,7 @@
           "prompt": "ada@web01 old % ",
           "done": [
             "go",
+            "ada",
             "note"
           ],
           "hints": 0,
@@ -7048,6 +7583,7 @@
           "prompt": "ada@web01 old % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log"
           ],
@@ -7066,6 +7602,7 @@
           "prompt": "ada@web01 ~ % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log"
           ],
@@ -7084,6 +7621,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log"
           ],
@@ -7104,6 +7642,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7123,6 +7662,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7142,6 +7682,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7161,6 +7702,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7180,6 +7722,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7199,6 +7742,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7218,6 +7762,7 @@
           "prompt": "ada@web01 log % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7237,6 +7782,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7256,6 +7802,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7275,6 +7822,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7294,6 +7842,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7313,6 +7862,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7332,6 +7882,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7351,6 +7902,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7370,6 +7922,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7389,6 +7942,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7408,6 +7962,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7427,6 +7982,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7446,6 +8002,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7465,6 +8022,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7484,6 +8042,7 @@
           "prompt": "ada@web01 www % ",
           "done": [
             "go",
+            "ada",
             "note",
             "log",
             "count"
@@ -7541,6 +8100,40 @@
             "completed": [
               "hits"
             ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "C:\\Logs>",
+          "done": [
+            "go",
+            "hits"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "find /c \"Error\" app.log",
+          "reply": {
+            "kind": "command",
+            "output": "\n---------- APP.LOG: 0",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "C:\\Logs>",
+          "done": [
+            "go",
+            "hits"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "type app.log | find /c \"Error\"",
+          "reply": {
+            "kind": "command",
+            "output": "0",
+            "completed": [],
             "clear": false,
             "finished": false
           },
@@ -8936,6 +9529,38 @@
           "reply": {
             "kind": "command",
             "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "PS C:\\Users\\jdoe> ",
+          "done": [
+            "go"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "sls nothing notes.txt | measure",
+          "reply": {
+            "kind": "command",
+            "output": "Count             : 0\nAverage           :\nSum               :\nMaximum           :\nMinimum           :\nStandardDeviation :\nProperty          :",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "PS C:\\Users\\jdoe> ",
+          "done": [
+            "go"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "gc notes.txt | sls nothing | measure",
+          "reply": {
+            "kind": "command",
+            "output": "Count             : 0\nAverage           :\nSum               :\nMaximum           :\nMinimum           :\nStandardDeviation :\nProperty          :",
             "completed": [],
             "clear": false,
             "finished": false
