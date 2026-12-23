@@ -1559,6 +1559,7 @@ input[type='radio'] {
 /* Builder */
 .builder {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
 }
 
@@ -1579,8 +1580,27 @@ input[type='radio'] {
 }
 
 .q-list {
+  position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* one long line must not widen the cards */
   gap: var(--gap);
+}
+
+.q-list__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.q-list__head .section-title {
+  flex: 1;
+  margin: 0;
+}
+
+/* what gets the focus back must not end up under the header and the toolbar */
+.builder :is(button, input, select, textarea) {
+  scroll-margin-block: 9rem 4rem;
 }
 
 .q-card__head {
@@ -1592,6 +1612,137 @@ input[type='radio'] {
 
 .q-card__head h3 {
   margin: 0;
+  color: var(--cyan);
+}
+
+.q-card > .q-card__head {
+  gap: 0.6rem;
+}
+
+.q-card > .q-card__head h3 {
+  flex: 1;
+  min-width: 0;
+}
+
+.q-card > .q-card__head:last-child {
+  margin-bottom: 0;
+}
+
+.q-card__fold {
+  display: block;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.q-card__caret {
+  color: var(--muted);
+}
+
+.q-card__about {
+  font: 400 0.9rem/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+/* an open card shows its question below: once is enough */
+.q-card__fold[aria-expanded='true'] .q-card__about {
+  visibility: hidden;
+}
+
+.q-card__left {
+  font: 0.75rem/1 var(--font-mono);
+  white-space: nowrap;
+  color: var(--amber);
+}
+
+.q-card__left.ok {
+  color: var(--lime);
+}
+
+@media (max-width: 40rem) {
+  .q-list__head .section-title {
+    flex-basis: 100%;
+  }
+
+  .q-card > .q-card__head {
+    flex-wrap: wrap;
+  }
+
+  .q-card > .q-card__head .q-card__tools {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+
+  .q-list.is-sorting .q-card__tools {
+    display: none;
+  }
+}
+
+.drag-handle {
+  padding: 0.5rem 0.3rem;
+  font: 700 1rem/1 var(--font-mono);
+  letter-spacing: -0.25em;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none; /* a finger on the handle drags the card, not the page */
+  user-select: none;
+}
+
+.drag-handle:hover {
+  color: var(--cyan);
+}
+
+/* while sorting, every card is one line */
+.q-list.is-sorting {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.q-list.is-sorting .q-card__body {
+  display: none;
+}
+
+.q-list.is-sorting .q-card__head {
+  margin-bottom: 0;
+}
+
+.q-list.is-sorting .q-card__about {
+  visibility: visible;
+}
+
+.q-card.is-dragging {
+  opacity: 0.45;
+}
+
+.drop-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  margin-top: calc(var(--gap) / -2 - 1.5px);
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+  pointer-events: none;
+}
+
+.report-link {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+}
+
+.report-link a {
+  color: var(--muted);
+}
+
+.report-link a:hover {
   color: var(--cyan);
 }
 

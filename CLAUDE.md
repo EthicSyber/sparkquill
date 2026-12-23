@@ -47,6 +47,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 | `labs/`, `schema/lab.schema.json` | terminal labs, `<id>.json` only (plus README.md), and their canonical format |
 | `web/terminal.html`, `pages/terminal.js` | the Terminal Lab page |
 | `web/lab-builder.html`, `pages/lab-builder.js` | the lab builder. `core/labdraft.js` turns a lab into form fields and back and tries every objective; `core/labstore.js` holds saved labs, import and export; both have no DOM and are tested with every published lab. A new lab field goes into `labdraft.js` and the page too |
+| `core/history.js`, `ui/reorder.js` | the deck builder's undo and redo (every change to the draft goes through `changed()`, a save through `amend`) and drag to reorder (always next to buttons that do the same) |
+| `core/report.js` | the prefilled GitHub issue behind "Report a problem with this question" (published decks only; the visitor sends it, never the site) |
 | `ui/term.js`, `ui/form.js` | the simulated terminal and the form fields the pages share |
 | `academy/` | Academy content: `docs/`, `tracks/<track>/` (`_track.md` + `NN-<slug>.md`), and reference shelves `reference/` (C# and .NET) and `<lang>-reference/` (`_shelf.md` + `NN-<slug>.md`). Authoring guide: `academy/docs/04-adding-content.md` |
 | `academy.py`, `highlight.py` | load and check `academy/`, render lesson pages and `academy/index.json`; build-time code highlighting |

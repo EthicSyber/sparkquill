@@ -84,3 +84,24 @@ test('an unknown deck is explained', async ({ page, expectedProblems }) => {
   await expect(page.locator('.fault')).toContainText('ERR::SQ_');
   await expect(page.getByRole('link', { name: 'Back to home' })).toBeVisible();
 });
+
+test('a published question can be reported, a deck of your own not', async ({ page }) => {
+  await open(page, 'play.html?deck=sysrecon-linux');
+  await page.getByLabel('Lesson before each question').uncheck();
+  await page.getByRole('button', { name: 'Start run' }).click();
+  const report = page.getByRole('link', { name: /^Report a problem with this question/ });
+  await expect(report).toHaveCount(0);
+  const typed = page.getByLabel('Your answer');
+  if (await typed.count()) await typed.fill('x');
+  else await page.locator('.choice').first().click();
+  await page.getByRole('button', { name: /^(Lock in|Run)$/ }).click();
+  await expect(report).toHaveAttribute('href', /^https:\/\/github\.com\/EthicSyber\/sparkquill\/issues\/new\?title=.*sysrecon-linux/);
+
+  await importDeck(page);
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await page.locator('.choice, .terminal__input').first().waitFor();
+  for (let i = 0; i < DECK.questions.length; i += 1) await answer(page, { wrong: true });
+  await expect(page.locator('.review__item')).toHaveCount(4);
+  await expect(report).toHaveCount(0);
+});

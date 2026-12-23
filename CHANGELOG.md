@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.22.3] - 2026-12-23
+
+### Added
+
+- **Undo and redo in the deck builder**, with buttons, Ctrl+Z and Ctrl+Shift+Z (⌘ on a Mac). A burst of typing is one step, and 100 steps are kept until you leave the page. Even an import or a new deck can be undone.
+- **Drag questions to reorder them** by the handle on each card, with a mouse or a finger. The arrow buttons still do the same.
+- **Question cards fold** to one line with the question and what is left to fill in. A deck with more than eight questions opens folded, and a card with a problem unfolds by itself.
+- **"Report a problem with this question"** after every answer and in the review. It opens a GitHub issue with the deck and question filled in; you decide whether to send it.
+
+### Changed
+
+- The builder keeps your place: after moving, duplicating or adding something, the keyboard focus stays where it was.
+
+### Fixed
+
+- The builder lost the last keystrokes when you left the page within half a second.
+
 ## [1.22.2] - 2026-12-23
 
 ### Changed
@@ -1379,7 +1396,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.3...HEAD
+[1.22.3]: https://github.com/EthicSyber/sparkquill/compare/v1.22.2...v1.22.3
 [1.22.2]: https://github.com/EthicSyber/sparkquill/compare/v1.22.1...v1.22.2
 [1.22.1]: https://github.com/EthicSyber/sparkquill/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/EthicSyber/sparkquill/compare/v1.21.5...v1.22.0

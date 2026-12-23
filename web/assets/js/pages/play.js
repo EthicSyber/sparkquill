@@ -1,5 +1,5 @@
 /** Play page (play.html?deck=<id>): setup → questions → results. */
-import { boot } from '../ui/shell.js';
+import { VERSION, boot } from '../ui/shell.js';
 import { h, mount, $, param, richText, exhibit, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
 import { loadDeck } from '../core/decks.js';
@@ -9,6 +9,7 @@ import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
 import { awardPanel } from '../ui/profile.js';
 import { isSparkQuillError } from '../core/errors.js';
+import { reportUrl } from '../core/report.js';
 
 const KEYS = '12345678';
 
@@ -52,6 +53,21 @@ boot(async ({ store }) => {
   const lessonSeen = new Set();
   const hasLessons = deck.questions.some((q) => q.lesson);
   const hasTimers = deck.questions.some((q) => q.timeLimit);
+
+  /** Published decks only: nobody else can fix a deck that lives in your browser. */
+  function reportLink(question) {
+    if (deckId.startsWith('custom:')) return null;
+    return h(
+      'p',
+      { class: 'report-link' },
+      h(
+        'a',
+        { href: reportUrl(deck, question, VERSION), target: '_blank', rel: 'noopener noreferrer' },
+        'Report a problem with this question',
+        h('span', { class: 'visually-hidden' }, ' (opens GitHub in a new tab)'),
+      ),
+    );
+  }
 
   function stopTimer() {
     if (timer) clearInterval(timer);
@@ -328,6 +344,7 @@ boot(async ({ store }) => {
               h('span', {}, result.correct ? ' Correct.' : ` Correct answer: ${rightText}`),
             ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
+        reportLink(question),
       );
       const last = session.index + 1 >= session.total;
       submitBtn.textContent = last ? 'View results' : 'Next question';
@@ -594,6 +611,7 @@ boot(async ({ store }) => {
           question.accept.map((a) => h('code', { class: 'accepted__item' }, a)),
         ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
+        reportLink(question),
       );
       const last = session.index + 1 >= session.total;
       submitBtn.textContent = last ? 'View results' : 'Next question';
@@ -788,6 +806,7 @@ boot(async ({ store }) => {
                         h('p', { class: 'review__right' }, 'Answer: ', m.correct.map((c) => c.text).join(' + ')),
                       ],
                   m.question.explanation ? richText(m.question.explanation, 'rich explanation') : null,
+                  reportLink(m.question),
                 ),
               ),
             )

@@ -8,9 +8,11 @@ import { boot } from '../ui/shell.js';
 import { h, mount, $, param, download, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
 import { bindText as bindField, field } from '../ui/form.js';
+import { makeSortable } from '../ui/reorder.js';
 import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LANGUAGES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
 import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { loadCustomDecks, saveCustomDeck, loadDeck, parseDeckText, deckToJson } from '../core/decks.js';
+import { createHistory } from '../core/history.js';
 import { Keys } from '../core/storage.js';
 import { isSparkQuillError, DeckValidationError } from '../core/errors.js';
 
@@ -37,6 +39,9 @@ const LANGUAGE_LABEL = {
   text: 'Plain text',
 };
 const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '' };
+
+/** A deck with more questions than this opens with its cards folded. */
+const FOLD_OVER = 8;
 
 let uidCounter = 0;
 const uid = () => `u${(uidCounter += 1)}`;
@@ -72,12 +77,13 @@ function blankQuestion(type = 'multiple-choice') {
 }
 
 function blankDraft() {
-  return { originalId: null, id: '', idTouched: false, title: '', description: '', tags: '', questions: [blankQuestion()] };
+  return { docId: uid(), originalId: null, id: '', idTouched: false, title: '', description: '', tags: '', questions: [blankQuestion()] };
 }
 
 /** Deck → editable draft. */
 function toDraft(deck, { asCopy = false } = {}) {
   return {
+    docId: uid(),
     originalId: asCopy ? null : deck.id,
     id: asCopy ? `${deck.id}-remix`.slice(0, 64) : deck.id,
     idTouched: true,
@@ -187,22 +193,73 @@ boot(async ({ store }) => {
   }
 
   function rehydrate(saved) {
-    const d = { ...blankDraft(), ...saved };
+    const d = { ...blankDraft(), ...saved, docId: uid() };
     d.questions = saved.questions.map((q) => ({ ...blankQuestion(q.type), ...q, uid: uid() }));
     if (!d.questions.length) d.questions = [blankQuestion()];
     return d;
   }
 
+  function storeDraft() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    try {
+      store.set(Keys.builderDraft, draft);
+      $('#draft-status').textContent = `Draft autosaved ${new Date().toLocaleTimeString()}`;
+    } catch (err) {
+      toastError(err);
+    }
+  }
+
   function persistDraft() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      try {
-        store.set(Keys.builderDraft, draft);
-        $('#draft-status').textContent = `Draft autosaved ${new Date().toLocaleTimeString()}`;
-      } catch (err) {
-        toastError(err);
-      }
-    }, 400);
+    saveTimer = setTimeout(storeDraft, 400);
+  }
+
+  // Leaving right after a keystroke must not lose it.
+  window.addEventListener('pagehide', () => {
+    if (saveTimer) storeDraft();
+  });
+
+  /* -------------------------------------------------- undo, redo and folding */
+  const history = createHistory(draft);
+  /** The saved deck each draft belongs to, so an undo past a save still knows it. */
+  const savedAs = new Map();
+  const undoBtn = h('button', { type: 'button', class: 'btn btn--ghost', title: 'Ctrl+Z or ⌘Z', onclick: () => travel('undo') }, 'Undo');
+  const redoBtn = h('button', { type: 'button', class: 'btn btn--ghost', title: 'Ctrl+Shift+Z or ⇧⌘Z', onclick: () => travel('redo') }, 'Redo');
+  const folded = new Set();
+
+  function showHistory() {
+    undoBtn.disabled = !history.canUndo;
+    redoBtn.disabled = !history.canRedo;
+  }
+
+  /** Call after every change to the draft. `key` names the text field, so a burst of typing is one step. */
+  function changed(key = null) {
+    history.record(draft, { key });
+    showHistory();
+    persistDraft();
+  }
+
+  function travel(direction) {
+    const state = history[direction]();
+    if (!state) return;
+    draft = state;
+    if (savedAs.has(draft.docId)) draft.originalId = savedAs.get(draft.docId);
+    render();
+    persistDraft();
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.target.closest?.('.try')) return;
+    const key = event.key.toLowerCase();
+    if (key !== 'z' && !(key === 'y' && event.ctrlKey)) return;
+    event.preventDefault();
+    travel(key === 'y' || event.shiftKey ? 'redo' : 'undo');
+  });
+
+  function foldLongDeck() {
+    folded.clear();
+    if (draft.questions.length > FOLD_OVER) for (const q of draft.questions) folded.add(q.uid);
   }
 
   /* --------------------------------------------------------------- toolbar */
@@ -222,8 +279,9 @@ boot(async ({ store }) => {
       const { deck } = parseDeckText(await file.text(), { fileName: file.name });
       draft = toDraft(deck);
       draft.originalId = null;
+      foldLongDeck();
       render();
-      persistDraft();
+      changed();
       toast(`Imported "${deck.title}" (${deck.questions.length} questions).`, 'success');
     } catch (err) {
       toastError(err);
@@ -232,10 +290,10 @@ boot(async ({ store }) => {
 
   function actionNew() {
     // eslint-disable-next-line no-alert
-    if (!window.confirm('Start a new deck? Unsaved changes to this draft will be lost.')) return;
+    if (!window.confirm('Start a new deck? Undo brings this draft back until you leave the page.')) return;
     draft = blankDraft();
     render();
-    persistDraft();
+    changed();
   }
 
   function validateAll() {
@@ -260,6 +318,8 @@ boot(async ({ store }) => {
       saveCustomDeck(store, deck);
       draft.originalId = deck.id;
       draft.id = deck.id;
+      savedAs.set(draft.docId, deck.id);
+      history.amend(draft);
       persistDraft();
       toast(`Saved "${deck.title}" to this browser.`, 'success');
       if (thenPlay) window.location.href = `play.html?deck=${encodeURIComponent(`custom:${deck.id}`)}`;
@@ -288,7 +348,14 @@ boot(async ({ store }) => {
   }
 
   /* ---------------------------------------------------------------- render */
-  const bindText = (obj, key, attrs, tag) => bindField(obj, key, attrs, tag, persistDraft);
+  /** A text field of the draft. `sync` runs after each edit, before the edit is remembered. */
+  function bindText(obj, key, attrs, tag, sync = () => {}) {
+    const field = uid();
+    return bindField(obj, key, attrs, tag, () => {
+      sync();
+      changed(field);
+    });
+  }
 
   function issuesFor(prefix, issues) {
     return issues.filter((i) => i.path === prefix || i.path.startsWith(`${prefix}.`) || i.path.startsWith(`${prefix}[`));
@@ -309,16 +376,13 @@ boot(async ({ store }) => {
   }
 
   function renderMeta(issues) {
-    const titleIn = bindText(draft, 'title', { maxlength: LIMITS.maxTitle, required: true, placeholder: 'e.g. CCNA: OSPF deep dive' });
-    const idIn = bindText(draft, 'id', { maxlength: 64, pattern: '[a-z0-9-]+', placeholder: 'auto from title', spellcheck: 'false' });
-    titleIn.addEventListener('input', () => {
-      if (!draft.idTouched) {
-        draft.id = slugify(draft.title);
-        idIn.value = draft.id;
-      }
-    });
-    idIn.addEventListener('input', () => {
+    const idIn = bindText(draft, 'id', { maxlength: 64, pattern: '[a-z0-9-]+', placeholder: 'auto from title', spellcheck: 'false' }, 'input', () => {
       draft.idTouched = true;
+    });
+    const titleIn = bindText(draft, 'title', { maxlength: LIMITS.maxTitle, required: true, placeholder: 'e.g. CCNA: OSPF deep dive' }, 'input', () => {
+      if (draft.idTouched) return;
+      draft.id = slugify(draft.title);
+      idIn.value = draft.id;
     });
     const deckIssues = issues.filter((i) => !i.path.startsWith('questions['));
     return h(
@@ -348,7 +412,7 @@ boot(async ({ store }) => {
       );
       el.addEventListener('change', () => {
         q[key] = el.value;
-        persistDraft();
+        changed();
         tryIt();
       });
       return el;
@@ -427,7 +491,7 @@ boot(async ({ store }) => {
           q.type === 'multi-select' ? (q.answer && !Array.isArray(q.answer) ? [q.answer] : []) : Array.isArray(q.answer) ? q.answer[0] || '' : q.answer;
       }
       render();
-      persistDraft();
+      changed();
     });
 
     const diffSel = h(
@@ -438,7 +502,7 @@ boot(async ({ store }) => {
     );
     diffSel.addEventListener('change', () => {
       q.difficulty = diffSel.value;
-      persistDraft();
+      changed();
     });
 
     const choiceRows = q.choices.map((c, ci) => {
@@ -452,7 +516,7 @@ boot(async ({ store }) => {
       marker.addEventListener('change', () => {
         if (multi) q.answer = q.choices.map((x) => x.id).filter((id) => (id === c.id ? marker.checked : q.answer.includes(id)));
         else q.answer = c.id;
-        persistDraft();
+        changed();
       });
       const text = bindText(c, 'text', { maxlength: LIMITS.maxChoiceText, placeholder: `Choice ${c.id}`, readonly: tf, 'aria-label': `Choice ${c.id} text` });
       return h(
@@ -475,7 +539,7 @@ boot(async ({ store }) => {
                   else if (q.answer === c.id) q.answer = '';
                   relabel(q);
                   render();
-                  persistDraft();
+                  changed();
                 },
               },
               '✕',
@@ -484,18 +548,22 @@ boot(async ({ store }) => {
       );
     });
 
-    const move = (delta) => {
-      const j = index + delta;
-      if (j < 0 || j >= draft.questions.length) return;
-      [draft.questions[index], draft.questions[j]] = [draft.questions[j], draft.questions[index]];
-      render();
-      persistDraft();
+    const isFolded = folded.has(q.uid);
+    const fold = () => {
+      if (isFolded) folded.delete(q.uid);
+      else folded.add(q.uid);
+      const next = renderQuestionCard(q, index, issues);
+      card.replaceWith(next);
+      next.querySelector('.q-card__fold').focus();
     };
 
+    const left = h('span', { class: 'q-card__left' });
     const live = h('div', { class: 'live-issues' }, issueList(myIssues));
     const recheck = () => {
       const { issues: now } = checkQuestion(toQuestion(q, q.id || 'q0'), 'question');
       mount(live, now.length ? h('p', { class: 'field__hint' }, `${now.length} thing(s) left to fill in.`) : h('p', { class: 'field__hint ok' }, '✓ Ready'));
+      left.textContent = now.length ? `${now.length} left` : '✓';
+      left.classList.toggle('ok', !now.length);
     };
 
     const card = h(
@@ -504,14 +572,36 @@ boot(async ({ store }) => {
       h(
         'header',
         { class: 'q-card__head' },
-        h('h3', {}, `#${index + 1}`, q.id ? h('span', { class: 'muted' }, ` ${q.id}`) : null),
+        h('span', { class: 'drag-handle', 'aria-hidden': 'true', title: 'Drag to reorder' }, '⋮⋮'),
+        h(
+          'h3',
+          {},
+          h(
+            'button',
+            { type: 'button', class: 'q-card__fold', 'aria-expanded': String(!isFolded), onclick: fold },
+            h('span', { class: 'q-card__caret', 'aria-hidden': 'true' }, isFolded ? '▸' : '▾'),
+            ` #${index + 1}`,
+            h('span', { class: 'q-card__about' }, ` ${q.prompt.trim().split('\n')[0] || TYPE_LABEL[q.type]}`),
+          ),
+        ),
+        left,
         h(
           'div',
           { class: 'q-card__tools' },
-          h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move up', disabled: index === 0, onclick: () => move(-1) }, '↑'),
           h(
             'button',
-            { type: 'button', class: 'icon-btn', 'aria-label': 'Move down', disabled: index === draft.questions.length - 1, onclick: () => move(1) },
+            { type: 'button', class: 'icon-btn', 'aria-label': 'Move up', disabled: index === 0, onclick: () => moveQuestion(index, index - 1) },
+            '↑',
+          ),
+          h(
+            'button',
+            {
+              type: 'button',
+              class: 'icon-btn',
+              'aria-label': 'Move down',
+              disabled: index === draft.questions.length - 1,
+              onclick: () => moveQuestion(index, index + 1),
+            },
             '↓',
           ),
           h(
@@ -526,7 +616,7 @@ boot(async ({ store }) => {
                 copy.id = '';
                 draft.questions.splice(index + 1, 0, copy);
                 render();
-                persistDraft();
+                changed();
               },
             },
             '⧉',
@@ -541,75 +631,129 @@ boot(async ({ store }) => {
               onclick: () => {
                 draft.questions.splice(index, 1);
                 render();
-                persistDraft();
+                changed();
               },
             },
             '✕',
           ),
         ),
       ),
-      h(
-        'div',
-        { class: 'field-grid' },
-        field('Type', typeSel),
-        field('Difficulty', diffSel),
-        field('Category', bindText(q, 'category', { maxlength: LIMITS.maxCategory })),
-        field(
-          'Time limit (seconds)',
-          bindText(q, 'timeLimit', { inputmode: 'numeric', placeholder: 'none', maxlength: '3' }),
-          `${LIMITS.minTimeLimit}-${LIMITS.maxTimeLimit}. Blank = untimed.`,
-        ),
-      ),
-      field(
-        'Lesson (optional)',
-        bindText(q, 'lesson', { rows: 3, maxlength: LIMITS.maxLesson }, 'textarea'),
-        'A short briefing shown before the question, e.g. what a command does. Backticks make `code`.',
-      ),
-      field(
-        'Question',
-        bindText(q, 'prompt', { rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'),
-        'Wrap `commands` in backticks for inline code.',
-      ),
-      field(
-        'Exhibit (optional)',
-        bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'),
-        'Device output or a table, shown in a monospace box.',
-      ),
-      q.type === 'command' ? commandEditor(q) : null,
-      q.type === 'command'
+      isFolded
         ? null
         : h(
-            'fieldset',
-            { class: 'choice-editor' },
-            h('legend', {}, multi ? 'Choices (tick every correct one)' : 'Choices (pick the correct one)'),
-            choiceRows,
-            !tf && q.choices.length < LIMITS.maxChoices
-              ? h(
-                  'button',
-                  {
-                    type: 'button',
-                    class: 'btn btn--ghost btn--small',
-                    onclick: () => {
-                      q.choices.push({ id: LETTERS[q.choices.length], text: '' });
-                      render();
-                      persistDraft();
-                    },
-                  },
-                  '+ Add choice',
-                )
-              : null,
+            'div',
+            { class: 'q-card__body' },
+            h(
+              'div',
+              { class: 'field-grid' },
+              field('Type', typeSel),
+              field('Difficulty', diffSel),
+              field('Category', bindText(q, 'category', { maxlength: LIMITS.maxCategory })),
+              field(
+                'Time limit (seconds)',
+                bindText(q, 'timeLimit', { inputmode: 'numeric', placeholder: 'none', maxlength: '3' }),
+                `${LIMITS.minTimeLimit}-${LIMITS.maxTimeLimit}. Blank = untimed.`,
+              ),
+            ),
+            field(
+              'Lesson (optional)',
+              bindText(q, 'lesson', { rows: 3, maxlength: LIMITS.maxLesson }, 'textarea'),
+              'A short briefing shown before the question, e.g. what a command does. Backticks make `code`.',
+            ),
+            field(
+              'Question',
+              bindText(q, 'prompt', { name: 'prompt', rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'),
+              'Wrap `commands` in backticks for inline code.',
+            ),
+            field(
+              'Exhibit (optional)',
+              bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'),
+              'Device output or a table, shown in a monospace box.',
+            ),
+            q.type === 'command' ? commandEditor(q) : null,
+            q.type === 'command'
+              ? null
+              : h(
+                  'fieldset',
+                  { class: 'choice-editor' },
+                  h('legend', {}, multi ? 'Choices (tick every correct one)' : 'Choices (pick the correct one)'),
+                  choiceRows,
+                  !tf && q.choices.length < LIMITS.maxChoices
+                    ? h(
+                        'button',
+                        {
+                          type: 'button',
+                          class: 'btn btn--ghost btn--small',
+                          onclick: () => {
+                            q.choices.push({ id: LETTERS[q.choices.length], text: '' });
+                            render();
+                            changed();
+                          },
+                        },
+                        '+ Add choice',
+                      )
+                    : null,
+                ),
+            field('Explanation (optional)', bindText(q, 'explanation', { rows: 2, maxlength: LIMITS.maxExplanation }, 'textarea'), 'Shown after answering.'),
+            live,
           ),
-      field('Explanation (optional)', bindText(q, 'explanation', { rows: 2, maxlength: LIMITS.maxExplanation }, 'textarea'), 'Shown after answering.'),
-      live,
     );
     card.addEventListener('input', recheck);
     card.addEventListener('change', recheck);
     if (!myIssues.length) recheck();
+    else left.textContent = `${myIssues.length} to fix`;
     return card;
   }
 
+  function moveQuestion(from, to) {
+    if (to < 0 || to >= draft.questions.length) return;
+    draft.questions.splice(to, 0, ...draft.questions.splice(from, 1));
+    render();
+    changed();
+  }
+
+  const CONTROLS = 'button, input, select, textarea';
+
+  /** Where the keyboard focus is, in words that still make sense after everything is drawn again. */
+  function focusPlace() {
+    const el = document.activeElement;
+    if (!root.contains(el)) return null;
+    const card = el.closest('[data-uid]');
+    return { uid: card?.dataset.uid, index: [...(card || root).querySelectorAll(CONTROLS)].indexOf(el), caret: el.selectionStart ?? null };
+  }
+
+  function returnFocus({ uid: cardId, index, caret }) {
+    const box = cardId ? root.querySelector(`[data-uid="${CSS.escape(cardId)}"]`) : root;
+    if (!box) return;
+    const controls = [...box.querySelectorAll(CONTROLS)];
+    let el = controls[index];
+    // "Move up" on the first card is off: stay next to it.
+    if (el?.disabled) el = [controls[index + 1], controls[index - 1]].find((c) => c && !c.disabled);
+    el ??= box.querySelector('.q-card__fold');
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (caret !== null && /^(text|textarea)$/.test(el.type)) el.setSelectionRange(caret, caret);
+    el.scrollIntoView({ block: 'nearest' });
+  }
+
+  function foldAll(on) {
+    folded.clear();
+    if (on) for (const q of draft.questions) folded.add(q.uid);
+    render();
+  }
+
   function render(issues = []) {
-    const focusedUid = document.activeElement?.closest?.('[data-uid]')?.dataset.uid;
+    const focus = focusPlace();
+    draft.questions.forEach((q, i) => {
+      if (issuesFor(`questions[${i}]`, issues).length) folded.delete(q.uid);
+    });
+    showHistory();
+    const list = h(
+      'div',
+      { class: 'q-list' },
+      draft.questions.map((q, i) => renderQuestionCard(q, i, issues)),
+    );
+    makeSortable(list, { item: '.q-card', handle: '.drag-handle', onMove: moveQuestion });
     mount(
       root,
       h(
@@ -621,14 +765,19 @@ boot(async ({ store }) => {
         h('button', { type: 'button', class: 'btn', onclick: () => fileInput.click() }, 'Import JSON'),
         fileInput,
         h('button', { type: 'button', class: 'btn btn--ghost', onclick: actionNew }, 'New deck'),
+        undoBtn,
+        redoBtn,
         h('span', { id: 'draft-status', class: 'muted toolbar__status' }, draft.originalId ? `Editing saved deck "${draft.originalId}"` : 'Unsaved draft'),
       ),
       renderMeta(issues),
       h(
         'div',
-        { class: 'q-list' },
-        draft.questions.map((q, i) => renderQuestionCard(q, i, issues)),
+        { class: 'q-list__head' },
+        h('h2', { class: 'section-title' }, `Questions (${draft.questions.length})`),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--small', onclick: () => foldAll(true) }, 'Fold all'),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--small', onclick: () => foldAll(false) }, 'Unfold all'),
       ),
+      list,
       h(
         'div',
         { class: 'actions add-row' },
@@ -641,8 +790,8 @@ boot(async ({ store }) => {
               onclick: () => {
                 draft.questions.push(blankQuestion(type));
                 render();
-                persistDraft();
-                root.querySelector('.q-card:last-of-type textarea')?.focus();
+                changed();
+                root.querySelector('.q-card:last-of-type [name="prompt"]')?.focus();
               },
             },
             `+ ${label}`,
@@ -650,8 +799,9 @@ boot(async ({ store }) => {
         ),
       ),
     );
-    if (focusedUid) root.querySelector(`[data-uid="${CSS.escape(focusedUid)}"]`)?.scrollIntoView({ block: 'nearest' });
+    if (focus) returnFocus(focus);
   }
 
+  foldLongDeck();
   render();
 });

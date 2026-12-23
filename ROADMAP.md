@@ -198,8 +198,8 @@ Make the foundation provably solid before adding features.
 - ✅ Publish `sparkquill` to PyPI with a release workflow (trusted publishing, v1.2.1)
 - ✅ Lighthouse budget in CI (performance, accessibility, best practices ≥ 95) (v1.22.1)
 - ⬜ Content review pass: duplicate questions across decks, consistent category names, typo sweep
-- ⬜ Builder: undo and redo, drag to reorder, collapse question cards
-- ⬜ "Report a problem with this question" link that opens a prefilled GitHub issue
+- ✅ Builder: undo and redo, drag to reorder, collapse question cards (v1.22.3)
+- ✅ "Report a problem with this question" link that opens a prefilled GitHub issue (v1.22.3)
 
 ## v1.23: Study modes ⬜
 
