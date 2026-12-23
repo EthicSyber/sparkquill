@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Practice data in the layout of an Nmap XML report. No real network was scanned. -->
+<nmaprun scanner="nmap" args="nmap -sV -oX network-scan.xml 10.20.30.0/24" version="7.98">
+  <host starttime="1795000000">
+    <status state="up"/>
+    <address addr="10.20.30.10" addrtype="ipv4"/>
+    <hostname name="srv-01"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+    </ports>
+    <times rtt="296"/>
+  </host>
+  <host starttime="1795000007">
+    <status state="up"/>
+    <address addr="10.20.30.11" addrtype="ipv4"/>
+    <hostname name="srv-02"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+    </ports>
+    <times rtt="455"/>
+  </host>
+  <host starttime="1795000014">
+    <status state="up"/>
+    <address addr="10.20.30.12" addrtype="ipv4"/>
+    <hostname name="srv-03"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+      <port protocol="tcp" portid="3306"><state state="open" reason="syn-ack"/><service name="mysql"/></port>
+    </ports>
+    <times rtt="2851"/>
+  </host>
+  <host starttime="1795000021">
+    <status state="up"/>
+    <address addr="10.20.30.13" addrtype="ipv4"/>
+    <hostname name="srv-04"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+    </ports>
+    <times rtt="1772"/>
+  </host>
+  <host starttime="1795000028">
+    <status state="up"/>
+    <address addr="10.20.30.14" addrtype="ipv4"/>
+    <hostname name="srv-05"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+      <port protocol="tcp" portid="5432"><state state="filtered" reason="no-response"/><service name="postgresql"/></port>
+    </ports>
+    <times rtt="3566"/>
+  </host>
+  <host starttime="1795000035">
+    <status state="up"/>
+    <address addr="10.20.30.15" addrtype="ipv4"/>
+    <hostname name="srv-06"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+    </ports>
+    <times rtt="2164"/>
+  </host>
+  <host starttime="1795000042">
+    <status state="up"/>
+    <address addr="10.20.30.16" addrtype="ipv4"/>
+    <hostname name="srv-07"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+      <port protocol="tcp" portid="6379"><state state="open" reason="syn-ack"/><service name="redis"/></port>
+    </ports>
+    <times rtt="1777"/>
+  </host>
+  <host starttime="1795000049">
+    <status state="up"/>
+    <address addr="10.20.30.17" addrtype="ipv4"/>
+    <hostname name="srv-08"/>
+    <os family="Linux"/>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https"/></port>
+    </ports>
+    <times rtt="1322"/>
+  </host>
+  <host starttime="1795000056">
+    <status state="up"/>
+    <address addr="10.20.30.18" addrtype="ipv4"/>
+    <hostname name="pc-01"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="4050"/>
+  </host>
+  <host starttime="1795000063">
+    <status state="up"/>
+    <address addr="10.20.30.19" addrtype="ipv4"/>
+    <hostname name="pc-02"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="2759"/>
+  </host>
+  <host starttime="1795000070">
+    <status state="up"/>
+    <address addr="10.20.30.20" addrtype="ipv4"/>
+    <hostname name="pc-03"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="4002"/>
+  </host>
+  <host starttime="1795000077">
+    <status state="up"/>
+    <address addr="10.20.30.21" addrtype="ipv4"/>
+    <hostname name="pc-04"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="2121"/>
+  </host>
+  <host starttime="1795000084">
+    <status state="up"/>
+    <address addr="10.20.30.22" addrtype="ipv4"/>
+    <hostname name="pc-05"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="2124"/>
+  </host>
+  <host starttime="1795000091">
+    <status state="up"/>
+    <address addr="10.20.30.23" addrtype="ipv4"/>
+    <hostname name="pc-06"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="2276"/>
+  </host>
+  <host starttime="1795000098">
+    <status state="up"/>
+    <address addr="10.20.30.24" addrtype="ipv4"/>
+    <hostname name="pc-07"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="4053"/>
+  </host>
+  <host starttime="1795000105">
+    <status state="up"/>
+    <address addr="10.20.30.25" addrtype="ipv4"/>
+    <hostname name="pc-08"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="904"/>
+  </host>
+  <host starttime="1795000112">
+    <status state="up"/>
+    <address addr="10.20.30.26" addrtype="ipv4"/>
+    <hostname name="pc-09"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="3790"/>
+  </host>
+  <host starttime="1795000119">
+    <status state="up"/>
+    <address addr="10.20.30.27" addrtype="ipv4"/>
+    <hostname name="pc-10"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="1886"/>
+  </host>
+  <host starttime="1795000126">
+    <status state="up"/>
+    <address addr="10.20.30.28" addrtype="ipv4"/>
+    <hostname name="pc-11"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+      <port protocol="tcp" portid="4444"><state state="open" reason="syn-ack"/><service name="krb524"/></port>
+    </ports>
+    <times rtt="3377"/>
+  </host>
+  <host starttime="1795000133">
+    <status state="up"/>
+    <address addr="10.20.30.29" addrtype="ipv4"/>
+    <hostname name="pc-12"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="3151"/>
+  </host>
+  <host starttime="1795000140">
+    <status state="up"/>
+    <address addr="10.20.30.30" addrtype="ipv4"/>
+    <hostname name="pc-13"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="1511"/>
+  </host>
+  <host starttime="1795000147">
+    <status state="up"/>
+    <address addr="10.20.30.31" addrtype="ipv4"/>
+    <hostname name="pc-14"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="3858"/>
+  </host>
+  <host starttime="1795000154">
+    <status state="up"/>
+    <address addr="10.20.30.32" addrtype="ipv4"/>
+    <hostname name="pc-15"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="339"/>
+  </host>
+  <host starttime="1795000161">
+    <status state="up"/>
+    <address addr="10.20.30.33" addrtype="ipv4"/>
+    <hostname name="pc-16"/>
+    <os family="Windows"/>
+    <ports>
+      <port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc"/></port>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="filtered" reason="no-response"/><service name="ms-wbt-server"/></port>
+    </ports>
+    <times rtt="1673"/>
+  </host>
+  <host starttime="1795000168">
+    <status state="up"/>
+    <address addr="10.20.30.34" addrtype="ipv4"/>
+    <hostname name="print-1"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="631"><state state="open" reason="syn-ack"/><service name="ipp"/></port>
+      <port protocol="tcp" portid="9100"><state state="open" reason="syn-ack"/><service name="jetdirect"/></port>
+    </ports>
+    <times rtt="3491"/>
+  </host>
+  <host starttime="1795000175">
+    <status state="up"/>
+    <address addr="10.20.30.35" addrtype="ipv4"/>
+    <hostname name="print-2"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="631"><state state="open" reason="syn-ack"/><service name="ipp"/></port>
+      <port protocol="tcp" portid="9100"><state state="open" reason="syn-ack"/><service name="jetdirect"/></port>
+    </ports>
+    <times rtt="2412"/>
+  </host>
+  <host starttime="1795000182">
+    <status state="up"/>
+    <address addr="10.20.30.36" addrtype="ipv4"/>
+    <hostname name="print-3"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="631"><state state="open" reason="syn-ack"/><service name="ipp"/></port>
+      <port protocol="tcp" portid="9100"><state state="open" reason="syn-ack"/><service name="jetdirect"/></port>
+    </ports>
+    <times rtt="4155"/>
+  </host>
+  <host starttime="1795000189">
+    <status state="up"/>
+    <address addr="10.20.30.37" addrtype="ipv4"/>
+    <hostname name="cam-1"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="554"><state state="open" reason="syn-ack"/><service name="rtsp"/></port>
+    </ports>
+    <times rtt="1878"/>
+  </host>
+  <host starttime="1795000196">
+    <status state="up"/>
+    <address addr="10.20.30.38" addrtype="ipv4"/>
+    <hostname name="cam-2"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="554"><state state="open" reason="syn-ack"/><service name="rtsp"/></port>
+    </ports>
+    <times rtt="4035"/>
+  </host>
+  <host starttime="1795000203">
+    <status state="up"/>
+    <address addr="10.20.30.39" addrtype="ipv4"/>
+    <hostname name="cam-3"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="554"><state state="open" reason="syn-ack"/><service name="rtsp"/></port>
+    </ports>
+    <times rtt="1199"/>
+  </host>
+  <host starttime="1795000210">
+    <status state="up"/>
+    <address addr="10.20.30.40" addrtype="ipv4"/>
+    <hostname name="cam-4"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="23"><state state="open" reason="syn-ack"/><service name="telnet"/></port>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="554"><state state="open" reason="syn-ack"/><service name="rtsp"/></port>
+    </ports>
+    <times rtt="3377"/>
+  </host>
+  <host starttime="1795000217">
+    <status state="up"/>
+    <address addr="10.20.30.41" addrtype="ipv4"/>
+    <hostname name="cam-5"/>
+    <os family="Embedded"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http"/></port>
+      <port protocol="tcp" portid="554"><state state="open" reason="syn-ack"/><service name="rtsp"/></port>
+    </ports>
+    <times rtt="4152"/>
+  </host>
+</nmaprun>

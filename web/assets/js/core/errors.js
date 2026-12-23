@@ -54,6 +54,7 @@ export const ErrorCode = Object.freeze({
   LESSON_INVALID: 'SQ_LESSON_INVALID',
   SQL_CONSOLE: 'SQ_SQL_CONSOLE',
   SEARCH_INDEX: 'SQ_SEARCH_INDEX',
+  DATA_FILE: 'SQ_DATA_FILE',
 });
 
 /** Base class for every SparkQuill error. */
@@ -318,5 +319,15 @@ function describeCause(cause, depth = 0) {
 export class SearchIndexError extends SparkQuillError {
   constructor(message, options = {}) {
     super(message, { code: ErrorCode.SEARCH_INDEX, hint: 'Titles and summaries can still be searched. Reload the page to try the full text again.', ...options });
+  }
+}
+
+/**
+ * The data dashboard could not open a file (damaged, too large, or stored in a
+ * way it can't read), or a practice data file or its questions did not load.
+ */
+export class DataFileError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.DATA_FILE, hint: 'Check that the file opens in the program that made it, then try again.', ...options });
   }
 }

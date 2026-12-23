@@ -23,6 +23,7 @@ export const Keys = Object.freeze({
   profile: 'profile',
   academy: 'academy',
   sqlConsole: 'sql-console',
+  dataDashboard: 'data-dashboard',
 });
 
 export const HISTORY_LIMIT = 100;

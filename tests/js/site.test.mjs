@@ -26,9 +26,9 @@ test('every page has a CSP, a lang, a title and a viewport', async () => {
     assert.match(html, /name="viewport"/, page);
     // runner.html is the one exception: the sandboxed lesson-code runner (pinned by sparkquill.build.RUNNER_CSP).
     if (page === 'runner.html') assert.match(html, /default-src 'none';.*connect-src 'none'/, page);
-    // sql.html runs SQLite as WebAssembly: 'wasm-unsafe-eval' allows compiling WebAssembly, never JavaScript eval
+    // sql.html and data.html run SQLite as WebAssembly: 'wasm-unsafe-eval' allows compiling WebAssembly, never JavaScript eval
     // (pinned by sparkquill.build.SQL_CONSOLE_CSP).
-    else if (page === 'sql.html') assert.doesNotMatch(html.replace("'wasm-unsafe-eval'", ''), /unsafe-inline|unsafe-eval/, page);
+    else if (page === 'sql.html' || page === 'data.html') assert.doesNotMatch(html.replace("'wasm-unsafe-eval'", ''), /unsafe-inline|unsafe-eval/, page);
     else assert.doesNotMatch(html, /unsafe-inline|unsafe-eval/, page);
     assert.doesNotMatch(html, /\sstyle="/, page);
   }

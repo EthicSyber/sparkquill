@@ -57,6 +57,7 @@ class ErrorCode(str, enum.Enum):
     LESSON_INVALID = "SQ_LESSON_INVALID"
     SQL_CONSOLE = "SQ_SQL_CONSOLE"
     SEARCH_INDEX = "SQ_SEARCH_INDEX"
+    DATA_FILE = "SQ_DATA_FILE"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -250,6 +251,24 @@ class SearchIndexError(SparkQuillError):
     default_hint = "Split the largest pages, or index less of them, and build again."
 
 
+class DataFileError(SparkQuillError):
+    """The data dashboard's practice files or their questions (``web/assets/data/``) break their format. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.DATA_FILE
+    default_hint = "Fix the listed problems and build again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -284,5 +303,5 @@ __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
-    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "wrap_error", "ensure", "attempt",
+    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "wrap_error", "ensure", "attempt",
 ]

@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-22
+
+A new tool: open almost any data file, see what is in it, and practise finding answers.
+
+### Added
+
+- **Data dashboard** (`data.html`, from Labs and the home page): open a file from your computer, or drop it on the page, to filter it, chart it and read its rows. It reads CSV and other separated text, JSON, JSON Lines, logs (syslog, web server, application, key=value, IIS and Zeek), Excel workbooks, SQLite databases, Parquet and XML, also gzipped or zipped. Other files open as plain lines or raw bytes. Files are read in the page and never sent anywhere.
+- **Charts** by category, over time, by hour of day or day of week, or as a histogram, measuring row counts, different values, totals, averages, medians, smallest or largest. Split by a second column, click a bar to filter by it, use the arrow keys to read the values, or show the numbers as a table. Save the rows that are left as CSV.
+- **Nine practice files with 27 questions**: an SSH attack, a web shop with a broken checkout, a password spray, game sales, server health, a guild's database, a home lab budget, a port scan and a game library. Every question has a hint and **Show me how**.
+- Academy pages can link to a practice file with `/data-dashboard#<id>`.
+- `DataFileError` (`SQ_DATA_FILE`) in both exception toolkits.
+
+### Known limits
+
+- Files up to 100 MB and the first 250,000 rows of a table. Parquet files with Zstandard compression open only in browsers that can unpack it.
+
 ## [1.19.43] - 2026-12-22
 
 Soft cyber touches, kept away from anything you read or answer.
@@ -1066,7 +1082,19 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.19.32...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.0...HEAD
+[1.20.0]: https://github.com/EthicSyber/sparkquill/compare/v1.19.43...v1.20.0
+[1.19.43]: https://github.com/EthicSyber/sparkquill/compare/v1.19.42...v1.19.43
+[1.19.42]: https://github.com/EthicSyber/sparkquill/compare/v1.19.41...v1.19.42
+[1.19.41]: https://github.com/EthicSyber/sparkquill/compare/v1.19.40...v1.19.41
+[1.19.40]: https://github.com/EthicSyber/sparkquill/compare/v1.19.39...v1.19.40
+[1.19.39]: https://github.com/EthicSyber/sparkquill/compare/v1.19.38...v1.19.39
+[1.19.38]: https://github.com/EthicSyber/sparkquill/compare/v1.19.37...v1.19.38
+[1.19.37]: https://github.com/EthicSyber/sparkquill/compare/v1.19.36...v1.19.37
+[1.19.36]: https://github.com/EthicSyber/sparkquill/compare/v1.19.35...v1.19.36
+[1.19.35]: https://github.com/EthicSyber/sparkquill/compare/v1.19.34...v1.19.35
+[1.19.34]: https://github.com/EthicSyber/sparkquill/compare/v1.19.33...v1.19.34
+[1.19.33]: https://github.com/EthicSyber/sparkquill/compare/v1.19.32...v1.19.33
 [1.19.32]: https://github.com/EthicSyber/sparkquill/compare/v1.19.31...v1.19.32
 [1.19.31]: https://github.com/EthicSyber/sparkquill/compare/v1.19.30...v1.19.31
 [1.19.30]: https://github.com/EthicSyber/sparkquill/compare/v1.19.29...v1.19.30

@@ -8,9 +8,9 @@ Standard library only.
 """
 from __future__ import annotations
 
-__version__ = "1.19.43"
+__version__ = "1.20.0"
 
-from .errors import (BuildError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
+from .errors import (BuildError, DataFileError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
                      InvalidArgumentError, LabStateError, LabValidationError, LegacyFormatError, LessonValidationError,
                      QuestionValidationError, QuizStateError, RenderError, SearchIndexError, SparkQuillError, SqlConsoleError,
                      StorageError,
@@ -30,5 +30,5 @@ __all__ = [
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError", "LegacyFormatError",
     "RenderError", "BuildError", "LabValidationError", "LabStateError", "wrap_error", "ensure", "attempt",
     "LAB_SCHEMA", "LabSession", "check_lab", "validate_lab", "load_lab", "load_labs_dir",
-    "LessonValidationError", "load_academy", "SqlConsoleError", "SearchIndexError",
+    "LessonValidationError", "load_academy", "SqlConsoleError", "SearchIndexError", "DataFileError",
 ]

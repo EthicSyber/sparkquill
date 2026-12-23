@@ -416,6 +416,8 @@ def link_resolver(academy: Academy, deck_ids: Iterable[str], lab_ids: Iterable[s
             return f"../../terminal.html?lab={parts[1]}"
         if parts == ["sql-console"]:  # /sql-console or /sql-console#<exercise id>
             return f"../../sql.html{frag}"
+        if parts == ["data-dashboard"]:  # /data-dashboard or /data-dashboard#<practice file id>
+            return f"../../data.html{frag}"
         return None
 
     return resolve

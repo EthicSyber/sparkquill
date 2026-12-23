@@ -166,7 +166,8 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, No
 
 After the outline lessons are written, every school grows: more projects to build on, and more on writing code that holds up.
 
-- ⬜ **Data dashboard**: a page that opens practice data files of many types (CSV, JSON, JSON Lines, logs, SQLite, Parquet) and charts and filters them in the browser, with sample datasets to practise on
+- ✅ **Data dashboard** (1.20.0): a page that opens your own data files or practice files (CSV, JSON, JSON Lines, logs, Excel, SQLite, Parquet, XML, also gzipped or zipped), then filters and charts them in the browser, with nine practice files and 27 questions
+- 💭 Data dashboard, next: Zstandard-compressed Parquet in every browser, packet captures (pcap), and joining two files
 - ⬜ **Security dashboards** as projects: a sign-in and alert dashboard in KQL and Sentinel workbooks, a log dashboard in Python, a live web dashboard for the C# Sentinel project
 - ⬜ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults
 - ⬜ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development

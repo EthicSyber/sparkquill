@@ -1,0 +1,598 @@
+{
+ "format": "sparkquill.data-samples/1",
+ "samples": [
+  {
+   "id": "ssh-attack",
+   "file": "auth.log",
+   "title": "Night shift on web01",
+   "kind": "Log",
+   "description": "A week of SSH sign-ins on one Linux server. Someone kept knocking, and one knock worked.",
+   "questions": [
+    {
+     "id": "loudest-address",
+     "prompt": "Which IP address has the most failed passwords?",
+     "hint": "Filter message contains \"Failed password\", then group by ip.",
+     "explain": "One address made 386 of the 481 failures. The rest is the background noise every public server gets.",
+     "answer": "203.0.113.45",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "message",
+        "op": "contains",
+        "value": "Failed password"
+       }
+      ],
+      "group": "ip"
+     }
+    },
+    {
+     "id": "busiest-hour",
+     "prompt": "In which hour of the day do most failed passwords happen? Answer like 09:00.",
+     "hint": "Keep the same filter, group by time, and set the time step to hour of day.",
+     "explain": "Staff work in the day. A pile of failures at 03:00 is a machine, not a person who forgot a password.",
+     "answer": "03:00",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "message",
+        "op": "contains",
+        "value": "Failed password"
+       }
+      ],
+      "group": "time",
+      "bin": "hour of day"
+     }
+    },
+    {
+     "id": "way-in",
+     "prompt": "Which user name did that address finally sign in as?",
+     "hint": "Filter ip is exactly that address, and message contains \"Accepted\". Then read the message in the table.",
+     "explain": "One line says it all: a password for backup was accepted. Look at what backup ran with sudo a minute later.",
+     "answer": "backup",
+     "from": "text",
+     "view": {
+      "filters": [
+       {
+        "column": "ip",
+        "op": "is",
+        "value": "203.0.113.45"
+       },
+       {
+        "column": "message",
+        "op": "contains",
+        "value": "Accepted"
+       }
+      ],
+      "group": "process"
+     }
+    }
+   ]
+  },
+  {
+   "id": "web-shop",
+   "file": "access.log.gz",
+   "title": "The shop that lost orders",
+   "kind": "Web log, gzip",
+   "description": "Three days of requests to a small web shop, still compressed. One page is broken, and one visitor isn't shopping.",
+   "questions": [
+    {
+     "id": "scanner",
+     "prompt": "Which IP address got the most 404 answers?",
+     "hint": "Filter status = 404, then group by ip.",
+     "explain": "Look at the paths it asked for: /.env, /.git/config, /wp-login.php. That is a scanner looking for secrets left online.",
+     "answer": "203.0.113.99",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "status",
+        "op": "is",
+        "value": 404
+       }
+      ],
+      "group": "ip"
+     }
+    },
+    {
+     "id": "broken-page",
+     "prompt": "Which path returns server errors (status 500 and up)?",
+     "hint": "Filter status ≥ 500, then group by path.",
+     "explain": "Only the checkout fails, so people could browse but not pay.",
+     "answer": "/checkout",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "status",
+        "op": "gte",
+        "value": 500
+       }
+      ],
+      "group": "path"
+     }
+    },
+    {
+     "id": "how-many-errors",
+     "prompt": "How many requests ended in a server error?",
+     "hint": "The same filter. Read the number of rows.",
+     "explain": "14 failed checkouts, all on 18 November from 12:00. Group by time to see when it started and stopped.",
+     "answer": 14,
+     "from": "rows",
+     "view": {
+      "filters": [
+       {
+        "column": "status",
+        "op": "gte",
+        "value": 500
+       }
+      ],
+      "group": "time",
+      "bin": "hour"
+     }
+    }
+   ]
+  },
+  {
+   "id": "password-spray",
+   "file": "signins.jsonl",
+   "title": "One password, many doors",
+   "kind": "JSON Lines",
+   "description": "A week of cloud sign-ins for a company of 24 people, one JSON record per line.",
+   "questions": [
+    {
+     "id": "odd-country",
+     "prompt": "Which country has the most failed sign-ins?",
+     "hint": "Filter result contains \"failure\", then group by location.country.",
+     "explain": "Nobody at this company works from there. The other countries show the normal rate of typing mistakes.",
+     "answer": "Netherlands",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "result",
+        "op": "contains",
+        "value": "failure"
+       }
+      ],
+      "group": "location.country"
+     }
+    },
+    {
+     "id": "how-many-people",
+     "prompt": "One address, 203.0.113.180, is behind it. How many different users did it try?",
+     "hint": "Filter ip is exactly 203.0.113.180. Measure different values of user.",
+     "explain": "It tried all 24 people, six times each. A few tries per account stays under the lockout limit: this is a password spray.",
+     "answer": 24,
+     "from": "measure",
+     "view": {
+      "filters": [
+       {
+        "column": "ip",
+        "op": "is",
+        "value": "203.0.113.180"
+       }
+      ],
+      "group": "time",
+      "bin": "hour",
+      "measure": {
+       "op": "distinct",
+       "column": "user"
+      }
+     }
+    },
+    {
+     "id": "who-fell",
+     "prompt": "Which user did it get in as? Give the full user name.",
+     "hint": "Add a second filter: result contains \"success\".",
+     "explain": "One success, with mfa false. A second factor would have stopped it.",
+     "answer": "priya@emberworks.example",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "ip",
+        "op": "is",
+        "value": "203.0.113.180"
+       },
+       {
+        "column": "result",
+        "op": "contains",
+        "value": "success"
+       }
+      ],
+      "group": "user"
+     }
+    }
+   ]
+  },
+  {
+   "id": "game-sales",
+   "file": "game-sales.csv",
+   "title": "A year of game sales",
+   "kind": "CSV",
+   "description": "1,661 lines of sales for five games on four platforms, with a few gaps in the data.",
+   "questions": [
+    {
+     "id": "top-platform",
+     "prompt": "Which platform brings in the most revenue?",
+     "hint": "Group by platform and measure the total of revenue.",
+     "explain": "PC makes about 36% of the money.",
+     "answer": "PC",
+     "from": "top",
+     "view": {
+      "group": "platform",
+      "measure": {
+       "op": "sum",
+       "column": "revenue"
+      }
+     }
+    },
+    {
+     "id": "units-or-money",
+     "prompt": "Lantern Keep sells more units than Circuit Saints. Which of those two earns more?",
+     "hint": "Group by game. Compare the total of units with the total of revenue.",
+     "explain": "Circuit Saints costs four times as much, so 3,823 units beat 6,223. Always ask what a chart is measuring.",
+     "answer": "Circuit Saints",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "game",
+        "op": "lacks",
+        "value": "Ember"
+       },
+       {
+        "column": "game",
+        "op": "lacks",
+        "value": "Void"
+       },
+       {
+        "column": "game",
+        "op": "lacks",
+        "value": "Nightshift"
+       }
+      ],
+      "group": "game",
+      "measure": {
+       "op": "sum",
+       "column": "revenue"
+      }
+     }
+    },
+    {
+     "id": "missing-region",
+     "prompt": "How many lines have no region?",
+     "hint": "Filter region is empty.",
+     "explain": "40 of 1,661 lines. A chart by region shows them as (empty) instead of hiding them.",
+     "answer": 40,
+     "from": "rows",
+     "view": {
+      "filters": [
+       {
+        "column": "region",
+        "op": "empty"
+       }
+      ],
+      "group": "platform"
+     }
+    }
+   ]
+  },
+  {
+   "id": "server-health",
+   "file": "server-metrics.parquet",
+   "title": "Five servers, thirty days",
+   "kind": "Parquet",
+   "description": "Hourly readings of CPU, memory, disk and temperature, in the column format data tools use.",
+   "questions": [
+    {
+     "id": "busiest-server",
+     "prompt": "Which server has the highest average CPU?",
+     "hint": "Group by server and measure the average of cpu_percent.",
+     "explain": "db01 averages 55%. Now try the largest value instead: build01 wins, because it works hard for two hours a night.",
+     "answer": "db01",
+     "from": "top",
+     "view": {
+      "group": "server",
+      "measure": {
+       "op": "avg",
+       "column": "cpu_percent"
+      }
+     }
+    },
+    {
+     "id": "unhealthy",
+     "prompt": "Which server is marked healthy = false?",
+     "hint": "Filter healthy is false, then group by server.",
+     "explain": "db01 dropped below 20 GB of free disk on the last day.",
+     "answer": "db01",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "healthy",
+        "op": "is",
+        "value": false
+       }
+      ],
+      "group": "server"
+     }
+    },
+    {
+     "id": "nightly-job",
+     "prompt": "At which hour of the day is build01 busiest? Answer like 09:00.",
+     "hint": "Filter server is exactly build01, group by time with the hour of day step, and measure the average of cpu_percent.",
+     "explain": "The nightly build runs at 01:00 and 02:00. Times are in UTC.",
+     "answer": "01:00",
+     "from": "top",
+     "view": {
+      "filters": [
+       {
+        "column": "server",
+        "op": "is",
+        "value": "build01"
+       }
+      ],
+      "group": "time",
+      "bin": "hour of day",
+      "measure": {
+       "op": "avg",
+       "column": "cpu_percent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "guild",
+   "file": "guild.db",
+   "title": "The guild's scoreboard",
+   "kind": "SQLite",
+   "description": "A game guild's database with three tables: players, matches and scores.",
+   "questions": [
+    {
+     "id": "top-class",
+     "prompt": "In the players table, which class has the highest average level?",
+     "hint": "Pick the players table, group by class and measure the average of level.",
+     "explain": "The mages average exactly 50.",
+     "answer": "Mage",
+     "from": "top",
+     "view": {
+      "table": "players",
+      "group": "class",
+      "measure": {
+       "op": "avg",
+       "column": "level"
+      }
+     }
+    },
+    {
+     "id": "top-scorer",
+     "prompt": "In the scores table, who has the most kills in total?",
+     "hint": "Pick the scores table, group by player and measure the total of kills.",
+     "explain": "Kestrel leads on the average per match too, so it isn't only from playing more.",
+     "answer": "Kestrel",
+     "from": "top",
+     "view": {
+      "table": "scores",
+      "group": "player",
+      "measure": {
+       "op": "sum",
+       "column": "kills"
+      }
+     }
+    },
+    {
+     "id": "never-seen",
+     "prompt": "How many players have never been seen online?",
+     "hint": "In the players table, filter last_seen is empty.",
+     "explain": "Two players joined and never logged in. An empty value is information too.",
+     "answer": 2,
+     "from": "rows",
+     "view": {
+      "table": "players",
+      "filters": [
+       {
+        "column": "last_seen",
+        "op": "empty"
+       }
+      ],
+      "group": "class"
+     }
+    }
+   ]
+  },
+  {
+   "id": "home-lab",
+   "file": "home-lab.xlsx",
+   "title": "Home lab budget",
+   "kind": "Excel",
+   "description": "A year of buying parts for a home lab, on two sheets, with a title row above the table.",
+   "questions": [
+    {
+     "id": "top-category",
+     "prompt": "Which category cost the most?",
+     "hint": "On the Purchases sheet, group by Category and measure the total of Total.",
+     "explain": "Networking, at $2,034 of $5,037.",
+     "answer": "Networking",
+     "from": "top",
+     "view": {
+      "table": "Purchases",
+      "group": "Category",
+      "measure": {
+       "op": "sum",
+       "column": "Total"
+      }
+     }
+    },
+    {
+     "id": "still-coming",
+     "prompt": "How much money is in orders that haven't been delivered? Give the number.",
+     "hint": "Filter Delivered is exactly no, and measure the total of Total.",
+     "explain": "Four orders, $208.",
+     "answer": 208,
+     "from": "measure",
+     "view": {
+      "table": "Purchases",
+      "filters": [
+       {
+        "column": "Delivered",
+        "op": "is",
+        "value": "no"
+       }
+      ],
+      "group": "Item",
+      "measure": {
+       "op": "sum",
+       "column": "Total"
+      }
+     }
+    },
+    {
+     "id": "power-month",
+     "prompt": "On the Electricity sheet, which month used the most kWh? Answer like 2026-01.",
+     "hint": "Pick the Electricity sheet, group by Month and measure the total of kWh.",
+     "explain": "June, at 76.5 kWh. Summer heat makes the fans work.",
+     "answer": "2026-06",
+     "from": "top",
+     "view": {
+      "table": "Electricity",
+      "group": "Month",
+      "measure": {
+       "op": "sum",
+       "column": "kWh"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "port-scan",
+   "file": "network-scan.xml",
+   "title": "What's listening?",
+   "kind": "XML",
+   "description": "A port scan of a small office in the layout Nmap writes. Pick the port table: each row also says which host it belongs to.",
+   "questions": [
+    {
+     "id": "open-ports",
+     "prompt": "How many ports are open?",
+     "hint": "In the port table, filter state.state is exactly open.",
+     "explain": "79 are open, and 17 more are filtered: something dropped the probe, so the scanner can't tell.",
+     "answer": 79,
+     "from": "rows",
+     "view": {
+      "table": "port",
+      "filters": [
+       {
+        "column": "state.state",
+        "op": "is",
+        "value": "open"
+       }
+      ],
+      "group": "service.name"
+     }
+    },
+    {
+     "id": "telnet",
+     "prompt": "Which host still runs telnet?",
+     "hint": "Filter service.name contains telnet, then group by host.hostname.name.",
+     "explain": "A camera. Telnet sends the password in clear text, so turn it off.",
+     "answer": "cam-4",
+     "from": "top",
+     "view": {
+      "table": "port",
+      "filters": [
+       {
+        "column": "service.name",
+        "op": "contains",
+        "value": "telnet"
+       }
+      ],
+      "group": "host.hostname.name"
+     }
+    },
+    {
+     "id": "odd-port",
+     "prompt": "One workstation has port 4444 open, a favourite of attack tools. What is its IP address?",
+     "hint": "Filter portid = 4444, then group by host.address.addr.",
+     "explain": "The scan calls it krb524, but that name is only a guess from the port number. Go and look at the machine.",
+     "answer": "10.20.30.28",
+     "from": "top",
+     "view": {
+      "table": "port",
+      "filters": [
+       {
+        "column": "portid",
+        "op": "is",
+        "value": 4444
+       }
+      ],
+      "group": "host.address.addr"
+     }
+    }
+   ]
+  },
+  {
+   "id": "game-library",
+   "file": "game-library.json",
+   "title": "The pile of shame",
+   "kind": "JSON",
+   "description": "64 games from one player's library, with nested play data opened up into columns.",
+   "questions": [
+    {
+     "id": "most-hours",
+     "prompt": "Which genre has the most hours played in total?",
+     "hint": "In the games table, group by genre and measure the total of play.hours.",
+     "explain": "453 hours of RPGs, more than a third of all play time.",
+     "answer": "RPG",
+     "from": "top",
+     "view": {
+      "table": "games",
+      "group": "genre",
+      "measure": {
+       "op": "sum",
+       "column": "play.hours"
+      }
+     }
+    },
+    {
+     "id": "never-played",
+     "prompt": "How many games were never played?",
+     "hint": "Filter play.hours = 0.",
+     "explain": "23 of 64. Measure the total of price to see what the pile cost.",
+     "answer": 23,
+     "from": "rows",
+     "view": {
+      "table": "games",
+      "filters": [
+       {
+        "column": "play.hours",
+        "op": "is",
+        "value": 0
+       }
+      ],
+      "group": "genre"
+     }
+    },
+    {
+     "id": "median",
+     "prompt": "Which genre has the highest median hours?",
+     "hint": "Group by genre and measure the median of play.hours.",
+     "explain": "Simulation. RPG has the biggest total, but a few very long games can lift a total or an average. The median is the game in the middle.",
+     "answer": "Simulation",
+     "from": "top",
+     "view": {
+      "table": "games",
+      "group": "genre",
+      "measure": {
+       "op": "median",
+       "column": "play.hours"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

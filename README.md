@@ -87,6 +87,12 @@ Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs 
 
 The Labs page also opens the **SQL console**: real SQLite running in your browser (compiled to WebAssembly), loaded with the shop database the SQL reference uses. Run any query, change the data and reset it, or work through 16 exercises from `SELECT` to window functions. Your answer is marked right when it returns the same rows as the model solution, so any correct query counts. Nothing is sent anywhere.
 
+### 📊 Data dashboard
+
+Open a data file, filter it, chart it and read its rows, right in the browser: **CSV** and other separated text, **JSON** and JSON Lines, **logs** (syslog, web server, application, key=value, IIS and Zeek), **Excel**, **SQLite**, **Parquet** and **XML**, also gzipped or zipped. The page works out the format from the file itself. Group by any column, measure totals, averages or medians, split by a second column, click a bar to filter by it, and save what is left as CSV. Files are read in the page and never sent anywhere.
+
+Nine practice files come with 27 questions to answer from the data: find the address behind an SSH attack, the page that stopped a shop taking orders, the account a password spray opened, and more. Each question has a hint and a **Show me how** button.
+
 ### 🏆 XP, ranks and badges
 
 Every lab and quiz earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with every Academy note in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
@@ -175,6 +181,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Lessons before questions and **timed challenges** with a visible countdown
 - A **Terminal Lab** with command history, hints, pause and resume, best times and a lab report
 - A **SQL console** with real SQLite in the browser and exercises that check your query's rows
+- A **data dashboard** that opens CSV, JSON, logs, Excel, SQLite, Parquet and XML files, with practice files and questions
 - XP, ranks, badges and daily streaks
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
@@ -219,6 +226,6 @@ SparkQuill is created and maintained by **[EthicSyber](https://github.com/EthicS
 
 You're free to use, change and share it, including in commercial work. The one condition is that you keep the copyright notice, `Copyright (c) 2026 EthicSyber`, and the licence text with any copy or substantial part of the code. If SparkQuill helps you pass an exam, a mention or a link back is appreciated.
 
-The SQL console includes [sql.js](https://github.com/sql-js/sql.js) (MIT licence, Copyright (c) 2017 sql.js authors), shipped unchanged with its licence in `web/assets/vendor/sql.js/`, and [SQLite](https://sqlite.org/), which is in the public domain.
+The SQL console and the data dashboard use [sql.js](https://github.com/sql-js/sql.js) (MIT licence, Copyright (c) 2017 sql.js authors), shipped unchanged with its licence in `web/assets/vendor/sql.js/`, and [SQLite](https://sqlite.org/), which is in the public domain.
 
 <p align="center"><sub><code>SPARKQUILL v1.4.1</code> · built by <a href="https://github.com/EthicSyber">EthicSyber</a> · <code>ACCESS GRANTED</code></sub></p>

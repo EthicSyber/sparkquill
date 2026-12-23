@@ -54,6 +54,8 @@ Every written lesson follows the same shape, so you always know where you are:
 
 Lessons that have a matching quiz deck or Terminal Lab end with a **Practice in SparkQuill** box. Do the lesson, then take the quiz to check what stuck, or open the lab to type the commands for real. Finished lessons, quizzes and labs all earn XP on the same profile.
 
+To practise reading data, open the [data dashboard](/data-dashboard). It opens your own files (CSV, JSON, logs, Excel, SQLite, Parquet and XML) and comes with practice files, such as [a night-time SSH attack](/data-dashboard#ssh-attack), each with questions to answer from the data.
+
 ## Notes
 
 Every lesson and reference page has a **Your notes** box at the bottom. Notes are written in Markdown: `**bold**`, `*italic*`, backticks for `code`, three backticks on their own lines for a code block, `-` or `1.` for lists, `>` for a quote, `#` for a heading and `[text](https://…)` for a link. Press **Preview** to see the note before you save it. Good things to note:

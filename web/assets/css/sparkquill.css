@@ -3572,3 +3572,435 @@ pre.has-copy {
   margin: 0 0 0.8rem;
   font-size: 0.85rem;
 }
+
+/* Data dashboard (data.html) */
+.dd-drop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 1.8rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px dashed var(--line-hot);
+  background: rgb(0 229 255 / 0.03);
+}
+
+.dd-drop p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.dd-drop.is-over {
+  border-color: var(--cyan);
+  background: rgb(0 229 255 / 0.12);
+}
+
+.dd-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0 1.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.dd-sample:hover {
+  color: var(--text);
+  border-color: var(--line-hot);
+  box-shadow: var(--glow-inner);
+}
+
+.dd-sample.is-current {
+  border-color: var(--cyan);
+}
+
+.dd-sample__kind {
+  font: 0.72rem/1.3 var(--font-mono);
+  color: var(--violet);
+}
+
+.dd-sample__title {
+  font: 700 0.98rem/1.3 var(--font-mono);
+}
+
+.dd-sample__text {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dd-sample__score {
+  font: 0.72rem/1.3 var(--font-mono);
+  color: var(--muted);
+}
+
+.dd-sample__score.is-done {
+  color: var(--lime);
+}
+
+.dd-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.dd-head__title {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.dd-head p {
+  margin: 0 0 0.5rem;
+}
+
+.dd-head__meta {
+  font: 0.8rem/1.5 var(--font-mono);
+}
+
+.dd-notes {
+  margin: 0 0 0.6rem;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--amber);
+}
+
+.dd-head__pick,
+.dd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.dd-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 0 1 12rem;
+  min-width: 8rem;
+}
+
+.dd-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+}
+
+.dd-filters__row > input {
+  flex: 1 1 13rem;
+}
+
+.dd-filters__add {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 3 1 28rem;
+  gap: 0.5rem;
+}
+
+.dd-filters__add > select,
+.dd-filters__add > input {
+  flex: 1 1 8rem;
+  width: auto;
+  min-width: 0;
+}
+
+.dd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-chips .chip {
+  max-width: 100%;
+  color: var(--text);
+  border-color: var(--cyan);
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.dd-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.2rem;
+  margin: 1.1rem 0 0;
+}
+
+.dd-stat dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dd-stat dd {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dd-stat__more {
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.dd-chart__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.dd-chart {
+  margin-top: 1.2rem;
+}
+
+.dd-chart__note {
+  margin: 0.6rem 0;
+  font-size: 0.82rem;
+}
+
+.dd-numbers > summary,
+.dd-columnpanel > summary {
+  cursor: pointer;
+  font: 600 0.85rem/1.4 var(--font-mono);
+  color: var(--cyan);
+}
+
+.dd-numbers .table-wrap {
+  max-height: 24rem;
+  margin-top: 0.6rem;
+}
+
+.dd-numbers tbody th {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.dd-empty {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* charts (ui/chart.js); the colours are checked for colour-blind readers on this background */
+.viz {
+  position: relative;
+  margin-top: 0.8rem;
+}
+
+.viz__plot {
+  min-height: 3rem;
+  cursor: pointer;
+}
+
+.viz__plot svg {
+  display: block;
+  max-width: 100%;
+}
+
+.viz-c0 { --series: #009fc0; }
+.viz-c1 { --series: #d95926; }
+.viz-c2 { --series: #8a78f0; }
+.viz-c3 { --series: #c98500; }
+.viz-c4 { --series: #e0408a; }
+.viz-c5 { --series: #7f8ea6; }
+
+.viz__mark,
+.viz__dot { fill: var(--series); }
+
+.viz__dot {
+  stroke: var(--panel-solid);
+  stroke-width: 2;
+}
+
+.viz__line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.viz__area {
+  fill: var(--series);
+  opacity: 0.12;
+}
+
+.viz__hit { fill: transparent; }
+.viz__row.is-active .viz__hit { fill: rgb(0 229 255 / 0.06); }
+.viz__row.is-active .viz__mark { filter: brightness(1.3); }
+.viz__grid { stroke: var(--line); }
+.viz__axis { stroke: var(--line-hot); }
+.viz__hair { stroke: var(--muted); }
+
+.viz__label,
+.viz__value,
+.viz__tick {
+  font: 12px var(--font-mono);
+  fill: var(--text);
+}
+
+.viz__tick {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.viz__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.viz__key {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  background: var(--series);
+}
+
+.viz__key--line {
+  height: 3px;
+  vertical-align: middle;
+}
+
+.viz__tip {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(18rem, 90%);
+  padding: 0.5rem 0.7rem;
+  font-size: 0.82rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line-hot);
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.viz__tip--below { transform: translate(-50%, 1.8rem); }
+
+.viz__tip p,
+.viz__tip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viz__tip .viz__tip-title,
+.viz__tip .viz__tip-more {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dd-rows__bar,
+.dd-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.dd-rows__table {
+  max-height: 36rem;
+  margin: 0.8rem 0;
+}
+
+.dd-rows__table td {
+  max-width: 48rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dd-rows__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+}
+
+.dd-sort {
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dd-sort:focus-visible {
+  outline-offset: -2px;
+}
+
+.dd-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.dd-column {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow-wrap: anywhere;
+}
+
+.dd-column p,
+.dd-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 0.78rem/1.5 var(--font-mono);
+}
+
+.dd-question-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem 1.6rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-question__prompt {
+  margin: 0 0 0.5rem;
+}
+
+.dd-question__form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dd-question .verdict {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.dd-question .reveal {
+  margin: 0.6rem 0 0;
+}

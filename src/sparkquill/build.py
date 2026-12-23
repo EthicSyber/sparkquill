@@ -13,9 +13,12 @@ problem at once:
   styles (except the hash-pinned 404 page), and must only link to files that
   exist. ``runner.html``, the sandboxed page that runs lesson examples, is the
   one page allowed inline code, and only with exactly :data:`RUNNER_CSP`;
-  ``sql.html`` (the SQL console) must use exactly :data:`SQL_CONSOLE_CSP`,
+  ``sql.html`` (the SQL console) and ``data.html`` (the data dashboard, which opens
+  SQLite files) must use exactly :data:`SQL_CONSOLE_CSP`,
 * the SQL console's exercises must be well formed and every model solution must
   run on the shop database (see :mod:`sparkquill.sqlconsole`),
+* the data dashboard's practice files must match their list, and every question
+  must be complete (see :mod:`sparkquill.datasamples`),
 * JavaScript must not use HTML-injection sinks,
 * the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
@@ -41,6 +44,7 @@ from typing import Any
 from . import __version__
 from .academy import Academy, build_academy_catalog, build_academy_search, load_academy, render_academy_home, render_site_pages
 from .catalog import build_catalog
+from .datasamples import check_data_samples
 from .errors import BuildError, SparkQuillError
 from .files import dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
@@ -50,6 +54,8 @@ from .sqlconsole import check_sql_exercises
 MARKER = ".sparkquill-build"
 WEB_SUFFIXES = {".html", ".css", ".js", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2",
                 ".json", ".sql", ".wasm"}
+#: Practice files for the data dashboard. These types are allowed in ``assets/data/`` and nowhere else.
+DATA_SUFFIXES = {".csv", ".db", ".gz", ".json", ".jsonl", ".log", ".parquet", ".xlsx", ".xml"}
 BANNED_JS = re.compile(r"\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML|document\.write|\beval\(|new Function\(")
 CSP_META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"')
 API_SLOTS = ("api-toc", "api-body")
@@ -59,7 +65,7 @@ ACADEMY_SLOT = "academy-tracks"
 RUNNER_CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; "
               "img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; "
               "object-src 'none'; base-uri 'none'; form-action 'none'")
-#: The SQL console runs SQLite compiled to WebAssembly (vendored sql.js). Compiling WebAssembly needs
+#: The SQL console and the data dashboard run SQLite compiled to WebAssembly (vendored sql.js). Compiling WebAssembly needs
 #: 'wasm-unsafe-eval', which allows WebAssembly only: JavaScript eval stays blocked. No inline code.
 SQL_CONSOLE_CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; "
                    "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
@@ -185,7 +191,8 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
         rel = f.relative_to(project.web).as_posix()
         if f.is_dir():
             continue
-        if f.name.startswith(".") or f.suffix not in WEB_SUFFIXES:
+        allowed = DATA_SUFFIXES if rel.startswith("assets/data/") else WEB_SUFFIXES
+        if f.name.startswith(".") or f.suffix not in allowed:
             problems.append(f"web/{rel}: file type not allowed in the site")
         elif f.suffix == ".html":
             problems.extend(_check_html_text(f.read_text(encoding="utf-8"), rel, site))
@@ -216,6 +223,9 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
     if exercises.is_file():
         reference = {page.slug for page in academy.academy.pages() if page.section == "sql-reference"}
         problems.extend(check_sql_exercises(exercises, exercises.with_name("shop.sql"), reference or None))
+
+    if (project.web / "assets" / "data").is_dir():
+        problems.extend(check_data_samples(project.web / "assets" / "data"))
 
     problems.extend(_check_versions(project))
     return problems, decks
@@ -268,9 +278,10 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
     elif rel == "runner.html":
         if csp.group(1) != RUNNER_CSP:
             problems.append(f"{where}: the runner page must use exactly RUNNER_CSP (see sparkquill.build)")
-    elif rel == "sql.html":
+    elif rel in ("sql.html", "data.html"):
         if csp.group(1) != SQL_CONSOLE_CSP:
-            problems.append(f"{where}: the SQL console must use exactly SQL_CONSOLE_CSP (see sparkquill.build)")
+            name = "SQL console" if rel == "sql.html" else "data dashboard"
+            problems.append(f"{where}: the {name} must use exactly SQL_CONSOLE_CSP (see sparkquill.build)")
     elif "unsafe-inline" in csp.group(1) or "unsafe-eval" in csp.group(1):
         problems.append(f"{where}: CSP must not allow unsafe-inline or unsafe-eval")
     for needed, label in ((r'<html lang="[a-z-]+">', "lang"), (r"<title>[^<]+</title>", "title"),

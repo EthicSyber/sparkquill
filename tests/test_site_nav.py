@@ -16,7 +16,7 @@ PROFILE = "https://ethicsyber.github.io/cyber-profile/"
 EXTERNAL = [(REPO, "GitHub"), (PYPI, "PyPI"), (PROFILE, "EthicSyber")]
 CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html",
            "builder.html": "quizzes.html", "terminal.html": "terminal.html", "academy.html": "academy.html",
-           "api.html": "api.html", "about.html": None, "sql.html": "terminal.html"}
+           "api.html": "api.html", "about.html": None, "sql.html": "terminal.html", "data.html": "terminal.html"}
 #: Pages without the menu: the self-contained 404 page and the sandboxed code runner.
 NO_MENU = {"404.html", "runner.html"}
 MENU = [("Home", "./"), ("Quizzes", "quizzes.html"), ("Labs", "terminal.html"), ("Academy", "academy.html"),

@@ -386,17 +386,19 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
-    mount(stage, profileCard(loadProfile(store)), sqlConsoleCard(), labGrid(catalog.labs, results));
+    mount(stage, profileCard(loadProfile(store)), dataCards(), labGrid(catalog.labs, results));
   }
 
-  /** The SQL console is a separate page (real SQLite, not a simulated shell). */
-  function sqlConsoleCard() {
+  /** The SQL console and the data dashboard are separate pages (real engines, not a simulated shell). */
+  function dataCards() {
     const saved = store.get(Keys.sqlConsole, {}) || {};
     const solved = Array.isArray(saved.solved) ? saved.solved.length : 0;
+    const dashboard = store.get(Keys.dataDashboard, {}) || {};
+    const answered = Array.isArray(dashboard.solved) ? dashboard.solved.length : 0;
     return h(
       'section',
       { class: 'library lab-group sql-card' },
-      h('h2', { class: 'section-title' }, 'Databases'),
+      h('h2', { class: 'section-title' }, 'Data and databases'),
       h('div', { class: 'deck-grid' }, h(
         'article',
         { class: 'deck-card lab-card panel' },
@@ -405,6 +407,14 @@ boot(async ({ store }) => {
         h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'SQL'), h('li', { class: 'tag' }, 'no clock')),
         h('p', { class: 'deck-card__score' }, solved ? `${solved} exercise${solved === 1 ? '' : 's'} solved` : 'Not attempted'),
         h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'sql.html' }, 'Open console')),
+      ), h(
+        'article',
+        { class: 'deck-card lab-card panel' },
+        h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'Data dashboard'), h('span', { class: 'deck-card__count' }, 'your files too')),
+        h('p', { class: 'deck-card__desc' }, 'Open logs, CSV, JSON, Excel, SQLite, Parquet and XML files, then filter and chart them. Nine practice files hide an attack, a broken checkout and more to find.'),
+        h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'Data files'), h('li', { class: 'tag' }, 'no clock')),
+        h('p', { class: 'deck-card__score' }, answered ? `${answered} question${answered === 1 ? '' : 's'} solved` : 'Not attempted'),
+        h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'data.html' }, 'Open dashboard')),
       )),
     );
   }

@@ -100,6 +100,7 @@ Raw HTML in a lesson is shown as text, never run. That keeps every page safe und
 | `[Lab setup](/docs/lab-setup)`, `[LINQ](/reference/linq)` | a doc or reference page (any shelf: `/<shelf>/<slug>`) |
 | `[the C# deck](/decks/csharp)` | a quiz deck, ready to play |
 | `[the LINQ lab](/labs/csharp-linq-drills)` | a Terminal Lab |
+| `[the SSH log](/data-dashboard#ssh-attack)` | a practice file in the data dashboard |
 | `[your notes](/academy#notes)` | the Academy home |
 
 A link to a page that doesn't exist stops the build, so links can't rot quietly.

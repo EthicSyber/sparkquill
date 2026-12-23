@@ -27,6 +27,7 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `LessonValidationError` | `SQ_LESSON_INVALID` | An Academy lesson, track or page breaks the lesson format (Python), or an imported notes file is damaged (web). Has `issues` |
 | `SqlConsoleError` | `SQ_SQL_CONSOLE` | The SQL console could not start (SQLite or the sample database didn't load, web), or its exercise file is invalid or a model solution doesn't run (Python). Has `issues`. A learner's own SQL error is not an exception: it is shown as SQLite's message |
 | `SearchIndexError` | `SQ_SEARCH_INDEX` | The Academy's full-text index is too large to ship (Python), or did not load or is damaged (web: search falls back to titles and summaries) |
+| `DataFileError` | `SQ_DATA_FILE` | The data dashboard can't open a file: it is damaged, too large, or stored in a way the page can't read (web), or the practice files don't match their list (Python). Has `issues` in Python |
 
 Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
 
@@ -61,6 +62,7 @@ Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JS
 | `SQ_LESSON_INVALID` | An Academy file failed validation, or an Academy notes import was refused |
 | `SQ_SQL_CONSOLE` | The SQL console's engine, database or exercise file failed to load or validate |
 | `SQ_SEARCH_INDEX` | The Academy's full-text index could not be built, or failed to load |
+| `SQ_DATA_FILE` | A data file could not be opened, or the data dashboard's practice files are incomplete |
 
 Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.
 
