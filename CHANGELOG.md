@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.8] - 2026-12-22
+
+### Added
+
+- Two more **robust code** lessons:
+  - **C10: settle** (C): a settings file loader and saver. Strict number parsing, safe defaults, one way out of each function, settings that change completely or not at all, and a test that makes every single system call fail in turn and checks what's left.
+  - **M31: When the other side lets you down** (C#): a client for a web service that is slow, down or wrong. Checked replies, two time limits, retries only where they help, old answers that say they're old, and tests with a pretend service, a pretend clock and CsCheck.
+- Eight lesson-quiz questions for the new lessons.
+
 ## [1.20.7] - 2026-12-22
 
 ### Added
@@ -1170,7 +1179,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.7...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.8...HEAD
+[1.20.8]: https://github.com/EthicSyber/sparkquill/compare/v1.20.7...v1.20.8
 [1.20.7]: https://github.com/EthicSyber/sparkquill/compare/v1.20.6...v1.20.7
 [1.20.6]: https://github.com/EthicSyber/sparkquill/compare/v1.20.5...v1.20.6
 [1.20.5]: https://github.com/EthicSyber/sparkquill/compare/v1.20.4...v1.20.5

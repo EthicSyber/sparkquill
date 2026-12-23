@@ -919,6 +919,110 @@
       "answer": "D",
       "category": "C9: Ship it",
       "explanation": "CI time is shared and every push waits for it. A minute per parser catches regressions in the code you just changed, which is what CI is for. Finding deep bugs takes hours or days of fuzzing, which belongs on a separate schedule or a dedicated fuzzing service, with the corpus kept between runs."
+    },
+    {
+      "id": "c10-q1",
+      "type": "multiple-choice",
+      "prompt": "`port` is a `uint16_t` and the file says `port = 80800`. What does `port = atoi(value)` give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "65535, because the value stops at the largest `uint16_t`"
+        },
+        {
+          "id": "B",
+          "text": "15264, with no error, because the top bits are cut off"
+        },
+        {
+          "id": "C",
+          "text": "0, because `atoi` returns 0 for numbers it can't store"
+        },
+        {
+          "id": "D",
+          "text": "A crash, because the value is larger than the variable"
+        }
+      ],
+      "answer": "B",
+      "category": "C10: settle, where every failure is tested",
+      "explanation": "80800 fits an `int`, so `atoi` is happy, and the assignment keeps only the lowest 16 bits. Use `strtol` and check the range before you store it."
+    },
+    {
+      "id": "c10-q2",
+      "type": "multiple-choice",
+      "prompt": "A settings file contains `uplaods = no`. Why should the program refuse it instead of skipping the line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An unknown key could overflow the buffer for the known ones"
+        },
+        {
+          "id": "B",
+          "text": "Skipped lines make the line numbers in later errors wrong"
+        },
+        {
+          "id": "C",
+          "text": "The C standard requires every line of a file to be used"
+        },
+        {
+          "id": "D",
+          "text": "The owner believes uploads are off, but the default applies"
+        }
+      ],
+      "answer": "D",
+      "category": "C10: settle, where every failure is tested",
+      "explanation": "A misspelled safety setting that is ignored is worse than no setting. Name the line, change nothing, and let a person correct it."
+    },
+    {
+      "id": "c10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the functions in `settle` start with `result = SET_SYSTEM`, a failure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler removes the variable if it starts as success"
+        },
+        {
+          "id": "B",
+          "text": "`errno` is only filled in while the result is a failure"
+        },
+        {
+          "id": "C",
+          "text": "It makes the `goto done` jump faster when a call fails"
+        },
+        {
+          "id": "D",
+          "text": "A path that forgets to set the result then reports an error"
+        }
+      ],
+      "answer": "D",
+      "category": "C10: settle, where every failure is tested",
+      "explanation": "Only the last line before the exit sets success. A forgotten case becomes a false alarm, not a silent loss of data."
+    },
+    {
+      "id": "c10-q4",
+      "type": "multiple-choice",
+      "prompt": "The fault test makes `test_write` accept at most 10 bytes at a time. Which mistake does that reveal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calling `write` on a file that was opened only for reading"
+        },
+        {
+          "id": "B",
+          "text": "Calling `write` once and assuming that everything was written"
+        },
+        {
+          "id": "C",
+          "text": "Writing text to a file without the zero byte at the end"
+        },
+        {
+          "id": "D",
+          "text": "Forgetting to call `fsync` before the file is renamed"
+        }
+      ],
+      "answer": "B",
+      "category": "C10: settle, where every failure is tested",
+      "explanation": "`write` may store less than you asked for, and that isn't an error. It rarely happens on your own machine, so the test makes it happen every time."
     }
   ]
 }

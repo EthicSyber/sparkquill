@@ -2610,6 +2610,110 @@
       "answer": "A",
       "category": "M30: Capstone: ship the Expense Tracker",
       "explanation": "The folder carries the runtime for one platform (`-r osx-arm64` etc.). Bigger, but the target machine needs no .NET installed."
+    },
+    {
+      "id": "m31-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these failures is worth another attempt a moment later?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "503 Service Unavailable"
+        },
+        {
+          "id": "B",
+          "text": "401 Unauthorized"
+        },
+        {
+          "id": "C",
+          "text": "404 Not Found"
+        },
+        {
+          "id": "D",
+          "text": "400 Bad Request"
+        }
+      ],
+      "answer": "A",
+      "category": "M31: When the other side lets you down",
+      "explanation": "A 5xx answer, a timeout or a lost connection often passes. A 4xx answer such as 400, 401 or 404 says that the request itself is the problem, so the same request gets the same answer."
+    },
+    {
+      "id": "m31-q2",
+      "type": "multiple-choice",
+      "prompt": "A client has a limit of 2 seconds per attempt. Why does it need a limit for the total as well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first limit stops working after the first retry"
+        },
+        {
+          "id": "B",
+          "text": "The total limit is needed to close the connection"
+        },
+        {
+          "id": "C",
+          "text": "Several slow attempts and their pauses still add up"
+        },
+        {
+          "id": "D",
+          "text": "The limit per attempt doesn't count slow replies"
+        }
+      ],
+      "answer": "C",
+      "category": "M31: When the other side lets you down",
+      "explanation": "The limit per attempt leaves room for a retry. The total limit is the one the waiting person feels."
+    },
+    {
+      "id": "m31-q3",
+      "type": "multiple-choice",
+      "prompt": "The service is down and the app shows yesterday's rates. What makes that acceptable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rates came from the same service"
+        },
+        {
+          "id": "B",
+          "text": "The log is kept free of any warnings"
+        },
+        {
+          "id": "C",
+          "text": "The answer says that the rates are old"
+        },
+        {
+          "id": "D",
+          "text": "The user can't tell the difference"
+        }
+      ],
+      "answer": "C",
+      "category": "M31: When the other side lets you down",
+      "explanation": "A fallback nobody notices hides the outage and misleads people. Label the data, log a warning, and stop using it when it's too old."
+    },
+    {
+      "id": "m31-q4",
+      "type": "multiple-choice",
+      "prompt": "A test has to cover a service that never answers, and must finish in milliseconds. How?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give the code a `FakeTimeProvider` and advance its clock"
+        },
+        {
+          "id": "B",
+          "text": "Run the test in parallel with the other slow tests"
+        },
+        {
+          "id": "C",
+          "text": "Set the limits to zero while the tests are running"
+        },
+        {
+          "id": "D",
+          "text": "Skip the wait by catching the exception in the test"
+        }
+      ],
+      "answer": "A",
+      "category": "M31: When the other side lets you down",
+      "explanation": "The code asks a `TimeProvider` for its timers. In the test, that clock moves only when you push it, so ten seconds pass at once and the real limits are tested."
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 title: "The C# Guide: zero to hero"
 summary: The complete tutorial and reference. Every concept from data types and casting to building a full app, with hints, practice exercises and a small project in every module.
-project: 30 small projects → a full Expense Tracker app
+project: 31 small projects → a full Expense Tracker app
 school: C# and .NET
 order: 1
 decks: [csharp]
@@ -27,9 +27,9 @@ Pocket Quest and Sentinel teach C# by building *one* project. This guide teaches
 | 2. Object-oriented C# | M9–M14 | design programs with classes, records, null safety, inheritance and interfaces |
 | 3. Collections and functional C# | M15–M19 | use generics, collections, lambdas, events and LINQ fluently |
 | 4. Robust code | M20–M24 | handle errors properly, work with files, JSON, time and async, and write tests |
-| 5. Building apps | M25–M30 | build and ship a real app: solution, DI, web API, database, UI, error handling, tests |
+| 5. Building apps | M25–M31 | build and ship a real app: solution, DI, web API, database, UI, error handling, tests, and coping with services that fail |
 
-The final module brings it all together in a complete **Expense Tracker** app.
+M30 brings it all together in a complete **Expense Tracker** app, and M31 adds what such an app needs when a service it depends on is slow, down or wrong.
 
 > [!TIP]
 > Type the examples instead of copying them, at least in Part 1. Your fingers learn the syntax faster than your eyes do, and the compiler errors you'll make are part of the lesson.
