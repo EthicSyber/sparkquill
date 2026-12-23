@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.13] - 2026-12-22
+
+### Added
+
+- **Small C# tools**, a new track in the Academy. Six command-line programs, one for each lesson, in any order, each with tests and a challenge:
+  - **T1: Find files you have twice**: three sieves from cheap to expensive, so only a quarter of the bytes are read.
+  - **T2: Stop passwords before they reach Git**: a secret scanner that runs as a Git hook and keeps quiet about ordinary code.
+  - **T3: Find the broken links on a website**: a crawler with a team of workers, polite retries, and a fake web for its tests.
+  - **T4: Keep your passwords in a vault**: AES-GCM, a key made slowly on purpose, and saving that can't lose the old file.
+  - **T5: A spreadsheet in the terminal**: a parser, C# 15 unions, and working out only the cells that changed.
+  - **T6: A chat server**: lines from a stream of bytes, and a queue for each guest so that one sleeper doesn't hold up the rest.
+- A lesson quiz for the track, with 24 questions.
+
 ## [1.20.12] - 2026-12-22
 
 ### Added
@@ -1223,7 +1236,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.12...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.13...HEAD
+[1.20.13]: https://github.com/EthicSyber/sparkquill/compare/v1.20.12...v1.20.13
 [1.20.12]: https://github.com/EthicSyber/sparkquill/compare/v1.20.11...v1.20.12
 [1.20.11]: https://github.com/EthicSyber/sparkquill/compare/v1.20.10...v1.20.11
 [1.20.10]: https://github.com/EthicSyber/sparkquill/compare/v1.20.9...v1.20.10

@@ -52,8 +52,8 @@ def test_shipped_decks_are_canonical():
 def test_shipped_decks_total():
     report = load_decks_dir(ROOT / "decks")
     assert report.ok
-    assert len(report.decks) == 39
-    assert sum(len(d) for _, d in report.decks) == 1657
+    assert len(report.decks) == 40
+    assert sum(len(d) for _, d in report.decks) == 1681
     timed = [q for _, d in report.decks for q in d if q.time_limit]
     assert len(timed) >= 40 and all(q.lesson or q.category for q in timed)
     # the 308 legacy questions are still all there, in their nine decks

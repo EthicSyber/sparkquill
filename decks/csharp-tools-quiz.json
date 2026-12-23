@@ -1,0 +1,639 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "csharp-tools-quiz",
+  "title": "Small C# tools: lesson quiz",
+  "description": "One short quiz per written lesson of the Small C# tools track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp",
+    "tools"
+  ],
+  "questions": [
+    {
+      "id": "t1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does dupes group the files by size before it reads any of them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Files with the same size always have the same content"
+        },
+        {
+          "id": "B",
+          "text": "The size costs no reading and rules out most files"
+        },
+        {
+          "id": "C",
+          "text": "A hash can only be made when the size is known first"
+        },
+        {
+          "id": "D",
+          "text": "Big files have to be read before the smaller ones"
+        }
+      ],
+      "answer": "B",
+      "category": "T1: Find files you have twice",
+      "explanation": "The file system knows every size already. A file with a size of its own can't have a double."
+    },
+    {
+      "id": "t1-q2",
+      "type": "multiple-choice",
+      "prompt": "Two files have the same hash for their first 4 kB. What does dupes do next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reports them as the same file"
+        },
+        {
+          "id": "B",
+          "text": "It compares the names of the files"
+        },
+        {
+          "id": "C",
+          "text": "It leaves them out of the result"
+        },
+        {
+          "id": "D",
+          "text": "It hashes both of them completely"
+        }
+      ],
+      "answer": "D",
+      "category": "T1: Find files you have twice",
+      "explanation": "Many files of one type start alike. The same start only means that they might be the same."
+    },
+    {
+      "id": "t1-q3",
+      "type": "multiple-choice",
+      "prompt": "Several threads run `_bytesRead += read` on one field. What can go wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program stops with an exception"
+        },
+        {
+          "id": "B",
+          "text": "Some of the additions get lost"
+        },
+        {
+          "id": "C",
+          "text": "The threads wait for each other for ever"
+        },
+        {
+          "id": "D",
+          "text": "The compiler refuses to build the code"
+        }
+      ],
+      "answer": "B",
+      "category": "T1: Find files you have twice",
+      "explanation": "It reads, adds and writes in three steps. Two threads can start from the same old value. Interlocked.Add does it in one step."
+    },
+    {
+      "id": "t1-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the finder skip symbolic links?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They can't be opened by a program written in C#"
+        },
+        {
+          "id": "B",
+          "text": "They always point to files on another computer"
+        },
+        {
+          "id": "C",
+          "text": "They can lead round in circles or to a file twice"
+        },
+        {
+          "id": "D",
+          "text": "They have no size, so the first sieve would fail"
+        }
+      ],
+      "answer": "C",
+      "category": "T1: Find files you have twice",
+      "explanation": "A link is a second name, not a copy. A link to a folder further up would never end."
+    },
+    {
+      "id": "t2-q1",
+      "type": "multiple-choice",
+      "prompt": "You pushed an API key an hour ago. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make a new key and switch off the old one"
+        },
+        {
+          "id": "B",
+          "text": "Delete the line and push another commit"
+        },
+        {
+          "id": "C",
+          "text": "Add the file to .gitignore and push again"
+        },
+        {
+          "id": "D",
+          "text": "Rename the file that contains the key"
+        }
+      ],
+      "answer": "A",
+      "category": "T2: Stop passwords before they reach Git",
+      "explanation": "The old commit still has the key, and someone may have copied it. Only a new key makes the old one worthless."
+    },
+    {
+      "id": "t2-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does leakcheck measure entropy?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Encrypted lines can only be read when it's high enough"
+        },
+        {
+          "id": "B",
+          "text": "It tells which cloud service a key was made for"
+        },
+        {
+          "id": "C",
+          "text": "Real keys look random, while most words and names don't"
+        },
+        {
+          "id": "D",
+          "text": "Git needs the number to decide which files to compare"
+        }
+      ],
+      "answer": "C",
+      "category": "T2: Stop passwords before they reach Git",
+      "explanation": "It filters out values such as \"changeme\". It's a rough measure, so it works together with a pattern."
+    },
+    {
+      "id": "t2-q3",
+      "type": "multiple-choice",
+      "prompt": "git diff fails, so leakcheck can't look. What should it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exit with an error, so that the commit stops"
+        },
+        {
+          "id": "B",
+          "text": "Exit with 0, because it found no secrets"
+        },
+        {
+          "id": "C",
+          "text": "Try again until the command succeeds"
+        },
+        {
+          "id": "D",
+          "text": "Scan every file in the folder instead"
+        }
+      ],
+      "answer": "A",
+      "category": "T2: Stop passwords before they reach Git",
+      "explanation": "\"Nothing found\" would be untrue if it never looked. A check that fails should fail loudly."
+    },
+    {
+      "id": "t2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why read the output and the errors of another program at the same time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two texts have to be sorted by the time they came"
+        },
+        {
+          "id": "B",
+          "text": "Errors disappear if they aren't read within a second"
+        },
+        {
+          "id": "C",
+          "text": "Reading them one by one would mix up the characters"
+        },
+        {
+          "id": "D",
+          "text": "One full buffer could make both programs wait for ever"
+        }
+      ],
+      "answer": "D",
+      "category": "T2: Stop passwords before they reach Git",
+      "explanation": "If git fills the error stream while you wait for the other one to end, git waits for you and you wait for git."
+    },
+    {
+      "id": "t3-q1",
+      "type": "multiple-choice",
+      "prompt": "The queue of addresses is empty. When is the link checker finished?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At once, since nothing is left to do"
+        },
+        {
+          "id": "B",
+          "text": "After it has waited for 30 seconds"
+        },
+        {
+          "id": "C",
+          "text": "When every worker has read one page"
+        },
+        {
+          "id": "D",
+          "text": "When no worker is still reading a page"
+        }
+      ],
+      "answer": "D",
+      "category": "T3: Find the broken links on a website",
+      "explanation": "A page that's being read may have new links. So the checker counts pages that are waiting or being read."
+    },
+    {
+      "id": "t3-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a HEAD request ask for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the part of a page between the head tags"
+        },
+        {
+          "id": "B",
+          "text": "The answer's status and headers, without the content"
+        },
+        {
+          "id": "C",
+          "text": "The first page of a site, with all of its links"
+        },
+        {
+          "id": "D",
+          "text": "The newest version of a page, not a cached one"
+        }
+      ],
+      "answer": "B",
+      "category": "T3: Find the broken links on a website",
+      "explanation": "It's enough to know whether the target is there. Some servers refuse HEAD, so the checker then tries GET."
+    },
+    {
+      "id": "t3-q3",
+      "type": "multiple-choice",
+      "prompt": "A server answers 429 with Retry-After: 5. What should a polite client do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Report the link as broken at once"
+        },
+        {
+          "id": "B",
+          "text": "Ask again with five requests at once"
+        },
+        {
+          "id": "C",
+          "text": "Ask five more times without a pause"
+        },
+        {
+          "id": "D",
+          "text": "Wait five seconds, then ask again"
+        }
+      ],
+      "answer": "D",
+      "category": "T3: Find the broken links on a website",
+      "explanation": "429 means \"too many requests\": not now. The header says when to come back."
+    },
+    {
+      "id": "t3-q4",
+      "type": "multiple-choice",
+      "prompt": "Two Uri objects differ only after the #. What does == say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equal"
+        },
+        {
+          "id": "B",
+          "text": "They're different"
+        },
+        {
+          "id": "C",
+          "text": "It throws an exception"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the site"
+        }
+      ],
+      "answer": "A",
+      "category": "T3: Find the broken links on a website",
+      "explanation": "Uri leaves the fragment out when it compares. To tell the two apart, compare AbsoluteUri."
+    },
+    {
+      "id": "t4-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the vault use PBKDF2 with 600,000 rounds and not one SHA-256 hash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The encrypted file becomes much smaller"
+        },
+        {
+          "id": "B",
+          "text": "The same password gives a longer key"
+        },
+        {
+          "id": "C",
+          "text": "Every guess at the password becomes slow"
+        },
+        {
+          "id": "D",
+          "text": "The key can then be stored in the file"
+        }
+      ],
+      "answer": "C",
+      "category": "T4: Keep your passwords in a vault",
+      "explanation": "You wait a fraction of a second once. Someone who tries millions of passwords waits that long for each."
+    },
+    {
+      "id": "t4-q2",
+      "type": "multiple-choice",
+      "prompt": "The salt isn't secret. What is it good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same password gives a different key in every vault"
+        },
+        {
+          "id": "B",
+          "text": "It hides how many entries there are in the vault"
+        },
+        {
+          "id": "C",
+          "text": "It lets you open the vault if you forget the password"
+        },
+        {
+          "id": "D",
+          "text": "It makes the password longer, so it's harder to type"
+        }
+      ],
+      "answer": "A",
+      "category": "T4: Keep your passwords in a vault",
+      "explanation": "Without it, someone could work out keys for common passwords once, and use them on every vault."
+    },
+    {
+      "id": "t4-q3",
+      "type": "multiple-choice",
+      "prompt": "What must never happen with AES-GCM?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Storing the nonce in the file with the data"
+        },
+        {
+          "id": "B",
+          "text": "Encrypting text that's shorter than the key"
+        },
+        {
+          "id": "C",
+          "text": "Using one nonce twice with the same key"
+        },
+        {
+          "id": "D",
+          "text": "Putting the tag in front of the encrypted data"
+        }
+      ],
+      "answer": "C",
+      "category": "T4: Keep your passwords in a vault",
+      "explanation": "It can reveal parts of the content and lets others forge messages. The vault makes a new salt and nonce at every save."
+    },
+    {
+      "id": "t4-q4",
+      "type": "multiple-choice",
+      "prompt": "The vault says \"Wrong password, or the file has been changed.\" Why not say which?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It would take twice as long to find out the reason"
+        },
+        {
+          "id": "B",
+          "text": "The tag doesn't fit in either case, so it can't know"
+        },
+        {
+          "id": "C",
+          "text": "It knows, but the message would be far too long"
+        },
+        {
+          "id": "D",
+          "text": "The operating system doesn't allow such messages"
+        }
+      ],
+      "answer": "B",
+      "category": "T4: Keep your passwords in a vault",
+      "explanation": "A wrong key and a changed byte look the same: the tag is wrong."
+    },
+    {
+      "id": "t5-q1",
+      "type": "multiple-choice",
+      "prompt": "In the parser, Sum calls Product and Product calls Factor. What does that order decide?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That formulas are read from the right"
+        },
+        {
+          "id": "B",
+          "text": "That products are worked out before sums"
+        },
+        {
+          "id": "C",
+          "text": "That cells are read before the numbers"
+        },
+        {
+          "id": "D",
+          "text": "That brackets can't be used in products"
+        }
+      ],
+      "answer": "B",
+      "category": "T5: A spreadsheet in the terminal",
+      "explanation": "A product is complete before the sum sees it. So 1+2*3 is 7."
+    },
+    {
+      "id": "t5-q2",
+      "type": "multiple-choice",
+      "prompt": "Only A1 changes. Which cells does the sheet work out again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All cells that contain a formula"
+        },
+        {
+          "id": "B",
+          "text": "Only the cells in the same column"
+        },
+        {
+          "id": "C",
+          "text": "Only the cells that mention A1 themselves"
+        },
+        {
+          "id": "D",
+          "text": "A1 and all that depend on it, directly or not"
+        }
+      ],
+      "answer": "D",
+      "category": "T5: A spreadsheet in the terminal",
+      "explanation": "It follows the arrows from A1 to its users, then to their users. The rest can't have changed."
+    },
+    {
+      "id": "t5-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the sheet find cells in a circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops after 100 rounds of calculation"
+        },
+        {
+          "id": "B",
+          "text": "They're still waiting when nobody else is"
+        },
+        {
+          "id": "C",
+          "text": "Their formulas are longer than the others"
+        },
+        {
+          "id": "D",
+          "text": "It catches the exception from a full stack"
+        }
+      ],
+      "answer": "B",
+      "category": "T5: A spreadsheet in the terminal",
+      "explanation": "Each cell waits for the ones it uses. In a circle everyone waits for someone, so the count never reaches 0."
+    },
+    {
+      "id": "t5-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the parser refuse more than 100 levels of brackets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More than 100 levels can't be shown on screen"
+        },
+        {
+          "id": "B",
+          "text": "Unions can only hold 100 values in each other"
+        },
+        {
+          "id": "C",
+          "text": "Endless nesting would crash the whole program"
+        },
+        {
+          "id": "D",
+          "text": "The result would no longer be exact enough"
+        }
+      ],
+      "answer": "C",
+      "category": "T5: A spreadsheet in the terminal",
+      "explanation": "Each level is a method call and needs memory. When it runs out, .NET ends the program, and you can't catch that."
+    },
+    {
+      "id": "t6-q1",
+      "type": "multiple-choice",
+      "prompt": "A guest sends two lines with two calls. How do they arrive at the server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In order, but in any number of pieces"
+        },
+        {
+          "id": "B",
+          "text": "In exactly two pieces, one for each line"
+        },
+        {
+          "id": "C",
+          "text": "In one piece, always with both of the lines"
+        },
+        {
+          "id": "D",
+          "text": "In two pieces, but perhaps in another order"
+        }
+      ],
+      "answer": "A",
+      "category": "T6: A chat server",
+      "explanation": "TCP keeps the bytes in order and knows nothing about lines. The program must look for the \\n itself."
+    },
+    {
+      "id": "t6-q2",
+      "type": "multiple-choice",
+      "prompt": "One guest stops reading, and the server awaits each write in turn. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That guest is disconnected at once"
+        },
+        {
+          "id": "B",
+          "text": "Only the sleeping guest gets no lines"
+        },
+        {
+          "id": "C",
+          "text": "Sooner or later everyone has to wait"
+        },
+        {
+          "id": "D",
+          "text": "The lines go to the next guest instead"
+        }
+      ],
+      "answer": "C",
+      "category": "T6: A chat server",
+      "explanation": "The system's buffers fill up, and then WriteAsync waits. In a plain loop, everyone after that guest waits too."
+    },
+    {
+      "id": "t6-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the chat do when a guest's queue of 100 lines is full?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It disconnects that guest"
+        },
+        {
+          "id": "B",
+          "text": "It waits until there's room"
+        },
+        {
+          "id": "C",
+          "text": "It makes the queue bigger"
+        },
+        {
+          "id": "D",
+          "text": "It deletes everyone's lines"
+        }
+      ],
+      "answer": "A",
+      "category": "T6: A chat server",
+      "explanation": "Waiting would slow everyone down, and an endless queue would fill the memory. The guest can join again."
+    },
+    {
+      "id": "t6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the server take control characters out of each line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Control characters take up more space than ordinary letters"
+        },
+        {
+          "id": "B",
+          "text": "TCP can only carry letters, digits and a few other signs"
+        },
+        {
+          "id": "C",
+          "text": "They would make a line longer than the limit of 1,000 bytes"
+        },
+        {
+          "id": "D",
+          "text": "Escape codes could change what others see on their screens"
+        }
+      ],
+      "answer": "D",
+      "category": "T6: A chat server",
+      "explanation": "A terminal obeys escape codes. A guest could clear the screens of all the others, or fake lines."
+    }
+  ]
+}

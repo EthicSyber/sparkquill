@@ -11,7 +11,7 @@ Do this once, in about 30 minutes, and every track works the same way. Each trac
 |---|---|---|
 | Homebrew | installing everything else | `brew --version` |
 | Git | saving your work, every track | `git --version` |
-| .NET SDK (11) | C# Guide, Pocket Quest, Sentinel, Cinderdeep, ASP.NET Core | `dotnet --version` |
+| .NET SDK (11) | C# Guide, Pocket Quest, Sentinel, Cinderdeep, Small C# tools, ASP.NET Core | `dotnet --version` |
 | Node.js (LTS) | JavaScript (Node parts and tooling) | `node --version` |
 | VS Code | editing everything | `code --version` |
 | A modern browser | JavaScript, the Academy, testing APIs | Chrome, Safari, Firefox or Edge |
@@ -89,7 +89,7 @@ code --install-extension ms-vscode.live-server          # Live Preview for HTML 
 Keep all your practice code in one place, with one folder per track:
 
 ```bash
-mkdir -p ~/CodingLab/{csharp-guide,pocket-quest,sentinel,cinderdeep,aspnet,javascript,html-css}
+mkdir -p ~/CodingLab/{csharp-guide,pocket-quest,sentinel,cinderdeep,csharp-tools,aspnet,javascript,html-css}
 cd ~/CodingLab
 git init
 dotnet new gitignore        # ignores bin/, obj/ and editor files
@@ -102,6 +102,7 @@ echo "node_modules/" >> .gitignore
   pocket-quest/    PocketQuest/
   sentinel/        Sentinel/
   cinderdeep/      Cinderdeep.slnx, src/, tests/
+  csharp-tools/    one folder for each tool: Dupes/, Leakcheck/, ...
   aspnet/          QuoteApi/, BooksApi/, EventsApi/, ...
   javascript/      j01/, j02/, ... an index.html + app.js per module
   html-css/        h01/, h02/, ... an index.html + styles.css per module
