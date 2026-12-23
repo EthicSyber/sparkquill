@@ -1,7 +1,7 @@
 ---
 title: "SQL from the ground up"
 summary: Learn SQL by building real databases - a library catalogue, a lending desk, a sales report and an SSH attack hunt - in SQLite and PostgreSQL side by side, with every query's output checked.
-project: 10 projects → databases, reports and detections you can rebuild and test
+project: 11 projects → databases, reports and detections you can rebuild and test
 school: SQL
 order: 50
 decks: [sql]
@@ -41,8 +41,9 @@ Almost every application keeps its data in a relational database, and SQL is how
 | S7 | A million rows | finding slow queries, plans, indexes, rewrites, batching |
 | S8 | Search a document library | full-text search with SQLite FTS5 and PostgreSQL |
 | S9 | Ship it | CI with a real database, migrations on deploy, backups, monitoring |
+| S10 | A ledger that can't be wrong | races, constraints, idempotent transfers, locks and deadlocks, one-door access, load tests with `pgbench` |
 
-All ten modules are written.
+All eleven modules are written.
 
 ## Related
 

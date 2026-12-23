@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.9] - 2026-12-22
+
+### Added
+
+- Two more **robust code** lessons:
+  - **J31: Keep, a form that never loses your words** (JavaScript): drafts that survive a reload, reports that arrive exactly once however often you press Send, saved data that may be old or damaged, blocked storage, errors reported from other people's browsers, and fast-check tests that invent bad days.
+  - **S10: A ledger that can't be wrong** (SQL, PostgreSQL): gift cards that eight tills at once can't overdraw. Lost updates, constraints, a history that can't be edited, transfers that are safe to repeat, deadlocks and a trap with foreign keys, one function as the only door, and load tests with pgbench.
+- Eight lesson-quiz questions for the new lessons.
+
 ## [1.20.8] - 2026-12-22
 
 ### Added
@@ -1179,7 +1188,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.8...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.9...HEAD
+[1.20.9]: https://github.com/EthicSyber/sparkquill/compare/v1.20.8...v1.20.9
 [1.20.8]: https://github.com/EthicSyber/sparkquill/compare/v1.20.7...v1.20.8
 [1.20.7]: https://github.com/EthicSyber/sparkquill/compare/v1.20.6...v1.20.7
 [1.20.6]: https://github.com/EthicSyber/sparkquill/compare/v1.20.5...v1.20.6

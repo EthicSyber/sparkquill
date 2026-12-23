@@ -972,6 +972,110 @@
       "answer": "B",
       "category": "S9: Ship it",
       "explanation": "Yes, if it runs very often. 0.03 ms × 1,000,000 calls is 30 seconds of server time, plus a network round trip for every call. That's usually a loop in the application doing one row at a time, and the fix is one set-based statement. Sort by total time, not mean time."
+    },
+    {
+      "id": "s10-q1",
+      "type": "multiple-choice",
+      "prompt": "Eight tills run `SELECT` the balance, decide, then `UPDATE` it, each inside `BEGIN` and `COMMIT`. Why is money lost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`COMMIT` writes only the first of several updates to the same row"
+        },
+        {
+          "id": "B",
+          "text": "A `SELECT` inside a transaction always returns the oldest value"
+        },
+        {
+          "id": "C",
+          "text": "PostgreSQL runs transactions from different clients in random order"
+        },
+        {
+          "id": "D",
+          "text": "Another till can change the row between the `SELECT` and the `UPDATE`"
+        }
+      ],
+      "answer": "D",
+      "category": "S10: A ledger that can't be wrong",
+      "explanation": "A transaction makes your changes all-or-nothing. It doesn't freeze the row you've read. Make the check and the change one step, or lock the row before you read it."
+    },
+    {
+      "id": "s10-q2",
+      "type": "multiple-choice",
+      "prompt": "The till sends `transfer` and the connection breaks before the answer. What should it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Call `transfer` again with a new id"
+        },
+        {
+          "id": "B",
+          "text": "Call `transfer` again with the same id"
+        },
+        {
+          "id": "C",
+          "text": "Wait for a minute and assume it worked"
+        },
+        {
+          "id": "D",
+          "text": "Delete the transfer and start from zero"
+        }
+      ],
+      "answer": "B",
+      "category": "S10: A ledger that can't be wrong",
+      "explanation": "The id is the primary key, so the second call either makes the payment or answers `repeated`. A new id would be a second payment."
+    },
+    {
+      "id": "s10-q3",
+      "type": "multiple-choice",
+      "prompt": "Two transfers lock the same two accounts in opposite orders and wait for each other. What prevents that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Locking the accounts one second apart"
+        },
+        {
+          "id": "B",
+          "text": "Always locking the accounts in the same order"
+        },
+        {
+          "id": "C",
+          "text": "Using a separate connection for each account"
+        },
+        {
+          "id": "D",
+          "text": "Raising `statement_timeout` for all tills"
+        }
+      ],
+      "answer": "B",
+      "category": "S10: A ledger that can't be wrong",
+      "explanation": "If everyone starts with the same account, the second one waits before it holds anything, so there's no circle."
+    },
+    {
+      "id": "s10-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the view `problems` add, when the constraints already refuse bad changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the constraints faster to check on big tables"
+        },
+        {
+          "id": "B",
+          "text": "It repairs balances that don't match their transfers"
+        },
+        {
+          "id": "C",
+          "text": "It keeps other users from reading the transfers table"
+        },
+        {
+          "id": "D",
+          "text": "It finds mistakes that nobody wrote a constraint for"
+        }
+      ],
+      "answer": "D",
+      "category": "S10: A ledger that can't be wrong",
+      "explanation": "Constraints check one row at the moment of writing. The view compares whole tables, and should always be empty. Run it every night and send an alert if it isn't."
     }
   ]
 }

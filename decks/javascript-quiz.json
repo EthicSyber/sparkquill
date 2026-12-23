@@ -2610,6 +2610,110 @@
       "answer": "D",
       "category": "J30: Capstone: a front end for your API",
       "explanation": "The hashed names change when their contents do. index.html keeps its name and says which of them to load."
+    },
+    {
+      "id": "j31-q1",
+      "type": "multiple-choice",
+      "prompt": "A form sends a report and gets a network error. What does the page know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing certain: the report may have arrived, and only the answer got lost"
+        },
+        {
+          "id": "B",
+          "text": "The report didn't arrive, because `fetch` rejects before sending anything"
+        },
+        {
+          "id": "C",
+          "text": "The report arrived, because the browser repeats failed requests by itself"
+        },
+        {
+          "id": "D",
+          "text": "The report was refused, because errors mean that the server said no"
+        }
+      ],
+      "answer": "A",
+      "category": "J31: Keep, a form that never loses your words",
+      "explanation": "The connection can break before or after the server saves the report. So keep the text, say that you don't know, and make it safe to send again."
+    },
+    {
+      "id": "j31-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the page create the report's id itself, before the first attempt?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the server doesn't have to check the report's contents"
+        },
+        {
+          "id": "B",
+          "text": "So that nobody can guess the addresses of other reports"
+        },
+        {
+          "id": "C",
+          "text": "So that every later attempt can say it is the same report"
+        },
+        {
+          "id": "D",
+          "text": "So that the report can be saved without using JSON"
+        }
+      ],
+      "answer": "C",
+      "category": "J31: Keep, a form that never loses your words",
+      "explanation": "With the same id, a repeated `PUT` replaces the report with itself. If the server made the id, the page would learn it only from the answer that got lost."
+    },
+    {
+      "id": "j31-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is `createDraftStore` given a function that returns `localStorage`, and not `localStorage` itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`localStorage` is slow the first time it is used"
+        },
+        {
+          "id": "B",
+          "text": "A function lets two tabs share the same storage"
+        },
+        {
+          "id": "C",
+          "text": "In some browsers just reading `localStorage` throws"
+        },
+        {
+          "id": "D",
+          "text": "`localStorage` can't be passed as an argument"
+        }
+      ],
+      "answer": "C",
+      "category": "J31: Keep, a form that never loses your words",
+      "explanation": "Where storage is blocked, touching the property already throws a `SecurityError`. Inside the function it happens within the `try`, so the form keeps working."
+    },
+    {
+      "id": "j31-q4",
+      "type": "multiple-choice",
+      "prompt": "fast-check reports `Counterexample: [[\"reply lost\"]]` with `Shrunk 1 time(s)`. What does shrinking do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It looks for a smaller input that still fails"
+        },
+        {
+          "id": "B",
+          "text": "It removes the test cases that have passed before"
+        },
+        {
+          "id": "C",
+          "text": "It shortens the pauses so that the test runs faster"
+        },
+        {
+          "id": "D",
+          "text": "It compresses the failing input to store it on disk"
+        }
+      ],
+      "answer": "A",
+      "category": "J31: Keep, a form that never loses your words",
+      "explanation": "The first failing input is often long and messy. Shrinking makes it simpler as long as it still fails, so what's left is usually the cause."
     }
   ]
 }
