@@ -24,8 +24,17 @@ const MATCH_LABEL = {
   regex: 'Regular expression',
 };
 const LANGUAGE_LABEL = {
-  'cisco-ios': 'Cisco IOS', bash: 'Bash', powershell: 'PowerShell', python: 'Python', csharp: 'C#',
-  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', kql: 'KQL', text: 'Plain text',
+  'cisco-ios': 'Cisco IOS',
+  bash: 'Bash',
+  powershell: 'PowerShell',
+  python: 'Python',
+  csharp: 'C#',
+  javascript: 'JavaScript',
+  html: 'HTML',
+  css: 'CSS',
+  sql: 'SQL',
+  kql: 'KQL',
+  text: 'Plain text',
 };
 const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '' };
 
@@ -33,7 +42,21 @@ let uidCounter = 0;
 const uid = () => `u${(uidCounter += 1)}`;
 
 function blankQuestion(type = 'multiple-choice') {
-  const q = { uid: uid(), id: '', type, lesson: '', prompt: '', code: '', category: '', difficulty: '', timeLimit: '', explanation: '', choices: [], answer: '', ...COMMAND_DEFAULTS };
+  const q = {
+    uid: uid(),
+    id: '',
+    type,
+    lesson: '',
+    prompt: '',
+    code: '',
+    category: '',
+    difficulty: '',
+    timeLimit: '',
+    explanation: '',
+    choices: [],
+    answer: '',
+    ...COMMAND_DEFAULTS,
+  };
   if (type === 'command') return q;
   if (type === 'true-false') {
     q.choices = [
@@ -183,7 +206,14 @@ boot(async ({ store }) => {
   }
 
   /* --------------------------------------------------------------- toolbar */
-  const fileInput = h('input', { type: 'file', accept: '.json,application/json', class: 'visually-hidden', id: 'import-file', tabindex: '-1', 'aria-hidden': 'true' });
+  const fileInput = h('input', {
+    type: 'file',
+    accept: '.json,application/json',
+    class: 'visually-hidden',
+    id: 'import-file',
+    tabindex: '-1',
+    'aria-hidden': 'true',
+  });
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     fileInput.value = '';
@@ -265,7 +295,17 @@ boot(async ({ store }) => {
   }
 
   function issueList(list) {
-    return list.length ? h('div', { role: 'alert' }, h('ul', { class: 'issues' }, list.map((i) => h('li', {}, h('code', {}, i.path.replace(/^questions\[\d+\]\.?/, '') || 'question'), ` ${i.message}`)))) : null;
+    return list.length
+      ? h(
+          'div',
+          { role: 'alert' },
+          h(
+            'ul',
+            { class: 'issues' },
+            list.map((i) => h('li', {}, h('code', {}, i.path.replace(/^questions\[\d+\]\.?/, '') || 'question'), ` ${i.message}`)),
+          ),
+        )
+      : null;
   }
 
   function renderMeta(issues) {
@@ -313,7 +353,14 @@ boot(async ({ store }) => {
       });
       return el;
     };
-    const tryInput = h('input', { type: 'text', class: 'mono', spellcheck: 'false', autocomplete: 'off', placeholder: 'Type an answer to test it', 'aria-label': 'Test an answer' });
+    const tryInput = h('input', {
+      type: 'text',
+      class: 'mono',
+      spellcheck: 'false',
+      autocomplete: 'off',
+      placeholder: 'Type an answer to test it',
+      'aria-label': 'Test an answer',
+    });
     const tryOut = h('span', { class: 'try__out', 'aria-live': 'polite' });
     function tryIt() {
       const accept = (q.acceptText || '').split('\n').filter((l) => l.trim());
@@ -341,7 +388,11 @@ boot(async ({ store }) => {
       h(
         'div',
         { class: 'field-grid' },
-        field('Shell prompt', bindText(q, 'shell', { maxlength: LIMITS.maxShell, class: 'mono', spellcheck: 'false', placeholder: 'R1#, $, >>>' }), 'Shown before the input.'),
+        field(
+          'Shell prompt',
+          bindText(q, 'shell', { maxlength: LIMITS.maxShell, class: 'mono', spellcheck: 'false', placeholder: 'R1#, $, >>>' }),
+          'Shown before the input.',
+        ),
         field('Language', select('language', LANGUAGES, LANGUAGE_LABEL, 'Not set')),
         field('Matching', select('match', MATCH_MODES, MATCH_LABEL)),
         field('Case', select('caseMode', ['yes', 'no'], { yes: 'Must match', no: 'Ignored' }, 'Mode default')),
@@ -372,13 +423,19 @@ boot(async ({ store }) => {
         q.answer = 'A';
       } else {
         if (q.choices.length < 2 || q.choices.every((c) => /^(true|false)$/i.test(c.text))) q.choices = fresh.choices;
-        q.answer = q.type === 'multi-select' ? (q.answer && !Array.isArray(q.answer) ? [q.answer] : []) : Array.isArray(q.answer) ? q.answer[0] || '' : q.answer;
+        q.answer =
+          q.type === 'multi-select' ? (q.answer && !Array.isArray(q.answer) ? [q.answer] : []) : Array.isArray(q.answer) ? q.answer[0] || '' : q.answer;
       }
       render();
       persistDraft();
     });
 
-    const diffSel = h('select', {}, h('option', { value: '' }, 'Unrated'), DIFFICULTIES.map((d) => h('option', { value: d, selected: d === q.difficulty }, DIFFICULTY_LABEL[d])));
+    const diffSel = h(
+      'select',
+      {},
+      h('option', { value: '' }, 'Unrated'),
+      DIFFICULTIES.map((d) => h('option', { value: d, selected: d === q.difficulty }, DIFFICULTY_LABEL[d])),
+    );
     diffSel.addEventListener('change', () => {
       q.difficulty = diffSel.value;
       persistDraft();
@@ -452,7 +509,11 @@ boot(async ({ store }) => {
           'div',
           { class: 'q-card__tools' },
           h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move up', disabled: index === 0, onclick: () => move(-1) }, '↑'),
-          h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move down', disabled: index === draft.questions.length - 1, onclick: () => move(1) }, '↓'),
+          h(
+            'button',
+            { type: 'button', class: 'icon-btn', 'aria-label': 'Move down', disabled: index === draft.questions.length - 1, onclick: () => move(1) },
+            '↓',
+          ),
           h(
             'button',
             {
@@ -504,32 +565,40 @@ boot(async ({ store }) => {
         bindText(q, 'lesson', { rows: 3, maxlength: LIMITS.maxLesson }, 'textarea'),
         'A short briefing shown before the question, e.g. what a command does. Backticks make `code`.',
       ),
-      field('Question', bindText(q, 'prompt', { rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'), 'Wrap `commands` in backticks for inline code.'),
-      field('Exhibit (optional)', bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'), 'Device output or a table, shown in a monospace box.'),
+      field(
+        'Question',
+        bindText(q, 'prompt', { rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'),
+        'Wrap `commands` in backticks for inline code.',
+      ),
+      field(
+        'Exhibit (optional)',
+        bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'),
+        'Device output or a table, shown in a monospace box.',
+      ),
       q.type === 'command' ? commandEditor(q) : null,
       q.type === 'command'
         ? null
         : h(
-        'fieldset',
-        { class: 'choice-editor' },
-        h('legend', {}, multi ? 'Choices (tick every correct one)' : 'Choices (pick the correct one)'),
-        choiceRows,
-        !tf && q.choices.length < LIMITS.maxChoices
-          ? h(
-              'button',
-              {
-                type: 'button',
-                class: 'btn btn--ghost btn--small',
-                onclick: () => {
-                  q.choices.push({ id: LETTERS[q.choices.length], text: '' });
-                  render();
-                  persistDraft();
-                },
-              },
-              '+ Add choice',
-            )
-          : null,
-      ),
+            'fieldset',
+            { class: 'choice-editor' },
+            h('legend', {}, multi ? 'Choices (tick every correct one)' : 'Choices (pick the correct one)'),
+            choiceRows,
+            !tf && q.choices.length < LIMITS.maxChoices
+              ? h(
+                  'button',
+                  {
+                    type: 'button',
+                    class: 'btn btn--ghost btn--small',
+                    onclick: () => {
+                      q.choices.push({ id: LETTERS[q.choices.length], text: '' });
+                      render();
+                      persistDraft();
+                    },
+                  },
+                  '+ Add choice',
+                )
+              : null,
+          ),
       field('Explanation (optional)', bindText(q, 'explanation', { rows: 2, maxlength: LIMITS.maxExplanation }, 'textarea'), 'Shown after answering.'),
       live,
     );
@@ -555,7 +624,11 @@ boot(async ({ store }) => {
         h('span', { id: 'draft-status', class: 'muted toolbar__status' }, draft.originalId ? `Editing saved deck "${draft.originalId}"` : 'Unsaved draft'),
       ),
       renderMeta(issues),
-      h('div', { class: 'q-list' }, draft.questions.map((q, i) => renderQuestionCard(q, i, issues))),
+      h(
+        'div',
+        { class: 'q-list' },
+        draft.questions.map((q, i) => renderQuestionCard(q, i, issues)),
+      ),
       h(
         'div',
         { class: 'actions add-row' },

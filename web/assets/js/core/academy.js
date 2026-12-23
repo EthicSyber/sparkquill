@@ -215,7 +215,11 @@ export function notesMarkdown(state, entries, base = '', exportedAt = new Date()
   const byKey = new Map(entries.map((e) => [e.key, e]));
   const keys = Object.keys(s.notes).sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity) || a.localeCompare(b));
   const count = keys.reduce((n, k) => n + s.notes[k].length, 0);
-  const out = ['# SparkQuill Academy notes', '', `${count} note${count === 1 ? '' : 's'} on ${keys.length} page${keys.length === 1 ? '' : 's'}, exported ${exportedAt.slice(0, 10)}.`];
+  const out = [
+    '# SparkQuill Academy notes',
+    '',
+    `${count} note${count === 1 ? '' : 's'} on ${keys.length} page${keys.length === 1 ? '' : 's'}, exported ${exportedAt.slice(0, 10)}.`,
+  ];
   for (const key of keys) {
     const e = byKey.get(key);
     out.push('', `## ${e ? e.title : key}`, '');
@@ -250,7 +254,10 @@ export function allEntries(index) {
 
 /** Search titles, summaries, groups and headings. Every word must match. Best matches first. */
 export function searchAcademy(index, query, limit = 30) {
-  const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
+  const words = String(query || '')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
   if (!words.length) return [];
   const scored = [];
   for (const e of allEntries(index)) {

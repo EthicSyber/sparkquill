@@ -116,7 +116,9 @@ function lines(inline) {
 
 /** Parse a note into blocks (see the module comment). */
 export function parseNote(text) {
-  const src = String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const src = String(text ?? '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n');
   const blocks = [];
   let i = 0;
   while (i < src.length) {
@@ -164,7 +166,15 @@ export function parseNote(text) {
       continue;
     }
     const para = [];
-    while (i < src.length && src[i].trim() && !FENCE.test(src[i]) && !HEADING.test(src[i]) && !QUOTE.test(src[i]) && !BULLET.test(src[i]) && !NUMBER.test(src[i])) {
+    while (
+      i < src.length &&
+      src[i].trim() &&
+      !FENCE.test(src[i]) &&
+      !HEADING.test(src[i]) &&
+      !QUOTE.test(src[i]) &&
+      !BULLET.test(src[i]) &&
+      !NUMBER.test(src[i])
+    ) {
       para.push(src[i].trim());
       i += 1;
     }

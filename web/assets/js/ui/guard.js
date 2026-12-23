@@ -41,9 +41,13 @@
     main.prepend(panel);
   }
 
-  window.addEventListener('error', (event) => {
-    // Once boot() has run, errors are its job. A picture that didn't load doesn't stop a page.
-    if (root.dataset.boot) return;
-    if (event.target === window || event.target instanceof HTMLScriptElement) show();
-  }, true);
-}());
+  window.addEventListener(
+    'error',
+    (event) => {
+      // Once boot() has run, errors are its job. A picture that didn't load doesn't stop a page.
+      if (root.dataset.boot) return;
+      if (event.target === window || event.target instanceof HTMLScriptElement) show();
+    },
+    true,
+  );
+})();

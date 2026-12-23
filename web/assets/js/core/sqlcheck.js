@@ -113,12 +113,14 @@ function sameRow(a, b) {
 
 /** A sort key that puts equal rows next to each other (numbers rounded so tiny float noise sorts together). */
 function rowKey(row) {
-  return JSON.stringify(row.map((v) => {
-    if (typeof v === 'number') return ['n', Math.round(v * 1e6) / 1e6];
-    if (v === null) return ['z'];
-    if (v instanceof Uint8Array) return ['b', Array.from(v)];
-    return ['s', String(v)];
-  }));
+  return JSON.stringify(
+    row.map((v) => {
+      if (typeof v === 'number') return ['n', Math.round(v * 1e6) / 1e6];
+      if (v === null) return ['z'];
+      if (v instanceof Uint8Array) return ['b', Array.from(v)];
+      return ['s', String(v)];
+    }),
+  );
 }
 
 /**
@@ -130,7 +132,10 @@ export function compareResults(expected, actual, { ordered = false } = {}) {
   const want = expected.values;
   const got = actual.values;
   if (actual.columns.length !== expected.columns.length) {
-    return { ok: false, reason: `Expected ${expected.columns.length} column${expected.columns.length === 1 ? '' : 's'}, your query returned ${actual.columns.length}.` };
+    return {
+      ok: false,
+      reason: `Expected ${expected.columns.length} column${expected.columns.length === 1 ? '' : 's'}, your query returned ${actual.columns.length}.`,
+    };
   }
   if (got.length !== want.length) {
     return { ok: false, reason: `Expected ${want.length} row${want.length === 1 ? '' : 's'}, your query returned ${got.length}.` };

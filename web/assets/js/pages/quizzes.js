@@ -41,7 +41,11 @@ boot(async ({ store }) => {
         h('span', { class: 'deck-card__count', title: 'Questions' }, `${d.count} Q`),
       ),
       d.description ? h('p', { class: 'deck-card__desc' }, d.description) : null,
-      h('ul', { class: 'tags', 'aria-label': 'Tags' }, (d.tags || []).map((t) => h('li', { class: 'tag' }, `#${t}`))),
+      h(
+        'ul',
+        { class: 'tags', 'aria-label': 'Tags' },
+        (d.tags || []).map((t) => h('li', { class: 'tag' }, `#${t}`)),
+      ),
       h(
         'p',
         { class: 'deck-card__score' },
@@ -83,9 +87,7 @@ boot(async ({ store }) => {
     const shown = catalog.decks.filter(matches);
     mount(
       grid,
-      shown.length
-        ? shown.map((d) => card(d))
-        : h('p', { class: 'empty' }, catalog.decks.length ? 'No decks match that search.' : 'No decks published yet.'),
+      shown.length ? shown.map((d) => card(d)) : h('p', { class: 'empty' }, catalog.decks.length ? 'No decks match that search.' : 'No decks published yet.'),
     );
   }
 
@@ -129,7 +131,11 @@ boot(async ({ store }) => {
         },
         label,
       );
-    mount(tagBar, chip('', 'all'), tags.map((t) => chip(t, `#${t}`)));
+    mount(
+      tagBar,
+      chip('', 'all'),
+      tags.map((t) => chip(t, `#${t}`)),
+    );
   }
 
   search.addEventListener('input', () => {

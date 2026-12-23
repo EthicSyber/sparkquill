@@ -188,7 +188,12 @@ function setUpLesson(store, main) {
       });
       mount(
         box,
-        h('div', { class: 'course__done' }, button, h('span', { class: 'muted', role: 'status' }, doneAt ? `Done on ${new Date(doneAt).toLocaleDateString()}` : 'Earn 10 XP the first time.')),
+        h(
+          'div',
+          { class: 'course__done' },
+          button,
+          h('span', { class: 'muted', role: 'status' }, doneAt ? `Done on ${new Date(doneAt).toLocaleDateString()}` : 'Earn 10 XP the first time.'),
+        ),
         award ? awardPanel(award) : null,
       );
       button.focus({ preventScroll: true });
@@ -198,24 +203,35 @@ function setUpLesson(store, main) {
 
   const renderNotes = () => {
     const list = state.notes[key] || [];
-    const field = h('textarea', { id: 'note-text', class: 'notes__input', rows: '5', maxlength: String(MAX_NOTE), placeholder: 'Write a note: an answer in your own words, a bug you hit, a question…', 'aria-describedby': 'note-help' });
+    const field = h('textarea', {
+      id: 'note-text',
+      class: 'notes__input',
+      rows: '5',
+      maxlength: String(MAX_NOTE),
+      placeholder: 'Write a note: an answer in your own words, a bug you hit, a question…',
+      'aria-describedby': 'note-help',
+    });
     const status = h('span', { class: 'muted', 'aria-live': 'polite' });
     const preview = h('div', { id: 'note-preview', class: 'notes__preview', hidden: true, 'aria-live': 'polite' });
-    const previewBtn = h('button', {
-      class: 'btn btn--ghost btn--small',
-      type: 'button',
-      'aria-controls': 'note-preview',
-      'aria-pressed': 'false',
-      onclick: () => {
-        const on = preview.hidden;
-        preview.hidden = !on;
-        field.hidden = on;
-        previewBtn.setAttribute('aria-pressed', String(on));
-        previewBtn.textContent = on ? 'Write' : 'Preview';
-        if (on) mount(preview, field.value.trim() ? noteView(field.value) : h('p', { class: 'empty' }, 'Nothing to preview yet.'));
-        else field.focus();
+    const previewBtn = h(
+      'button',
+      {
+        class: 'btn btn--ghost btn--small',
+        type: 'button',
+        'aria-controls': 'note-preview',
+        'aria-pressed': 'false',
+        onclick: () => {
+          const on = preview.hidden;
+          preview.hidden = !on;
+          field.hidden = on;
+          previewBtn.setAttribute('aria-pressed', String(on));
+          previewBtn.textContent = on ? 'Write' : 'Preview';
+          if (on) mount(preview, field.value.trim() ? noteView(field.value) : h('p', { class: 'empty' }, 'Nothing to preview yet.'));
+          else field.focus();
+        },
       },
-    }, 'Preview');
+      'Preview',
+    );
     let editing = null;
     const form = h(
       'form',
@@ -237,7 +253,11 @@ function setUpLesson(store, main) {
       h('label', { class: 'field__label', for: 'note-text' }, 'New note'),
       field,
       preview,
-      h('p', { id: 'note-help', class: 'notes__help muted' }, 'Markdown works: **bold**, *italic*, `code`, ``` for a code block, - lists, 1. lists, > quotes, # headings and [links](https://example.com).'),
+      h(
+        'p',
+        { id: 'note-help', class: 'notes__help muted' },
+        'Markdown works: **bold**, *italic*, `code`, ``` for a code block, - lists, 1. lists, > quotes, # headings and [links](https://example.com).',
+      ),
       h('div', { class: 'actions' }, h('button', { class: 'btn btn--small', type: 'submit' }, 'Save note'), previewBtn, status),
     );
     field.addEventListener('input', () => {
@@ -255,26 +275,34 @@ function setUpLesson(store, main) {
             'div',
             { class: 'notes__meta' },
             h('time', { datetime: note.at, class: 'muted' }, new Date(note.at).toLocaleString()),
-            h('button', {
-              class: 'btn btn--ghost btn--small',
-              type: 'button',
-              onclick: () => {
-                editing = note.id;
-                if (!preview.hidden) previewBtn.click();
-                field.value = note.text;
-                form.querySelector('.field__label').textContent = 'Edit note';
-                field.focus();
+            h(
+              'button',
+              {
+                class: 'btn btn--ghost btn--small',
+                type: 'button',
+                onclick: () => {
+                  editing = note.id;
+                  if (!preview.hidden) previewBtn.click();
+                  field.value = note.text;
+                  form.querySelector('.field__label').textContent = 'Edit note';
+                  field.focus();
+                },
               },
-            }, 'Edit'),
-            h('button', {
-              class: 'btn btn--danger btn--small',
-              type: 'button',
-              onclick: () => {
-                save(deleteNote(state, key, note.id));
-                toast('Note deleted.', 'info', { timeout: 2500 });
-                renderNotes();
+              'Edit',
+            ),
+            h(
+              'button',
+              {
+                class: 'btn btn--danger btn--small',
+                type: 'button',
+                onclick: () => {
+                  save(deleteNote(state, key, note.id));
+                  toast('Note deleted.', 'info', { timeout: 2500 });
+                  renderNotes();
+                },
               },
-            }, 'Delete'),
+              'Delete',
+            ),
           ),
         ),
       );

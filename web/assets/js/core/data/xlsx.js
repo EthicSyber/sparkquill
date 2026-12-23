@@ -15,11 +15,13 @@ const childOf = (node, name) => node.children.find((c) => local(c.name) === name
 /** All the text of a shared or inline string (rich text has several runs). */
 function stringText(node) {
   if (!node) return '';
-  return node.children.map((c) => {
-    const kind = local(c.name);
-    if (kind === 't') return c.text;
-    return kind === 'r' ? stringText(c) : '';
-  }).join('');
+  return node.children
+    .map((c) => {
+      const kind = local(c.name);
+      if (kind === 't') return c.text;
+      return kind === 'r' ? stringText(c) : '';
+    })
+    .join('');
 }
 
 /** Whether a number format shows a date: 'date', 'time' (with hours) or null. */
@@ -66,7 +68,7 @@ function sheetTable(sheet, name, strings, dateStyles, epoch) {
       next = at + 1;
       const kind = c.attrs.get('t') || 'n';
       const raw = childOf(c, 'v')?.text;
-      let value = null;
+      let value;
       if (kind === 'inlineStr') value = stringText(childOf(c, 'is'));
       else if (raw === undefined || raw === '') value = null;
       else if (kind === 's') value = strings[Number(raw)] ?? null;
@@ -74,7 +76,7 @@ function sheetTable(sheet, name, strings, dateStyles, epoch) {
       else if (kind === 'n') {
         value = Number(raw);
         const style = dateStyles[Number(c.attrs.get('s') || 0)];
-        if (style) value = { style, ms: Math.round(value * DAY / 1000) * 1000 + epoch };
+        if (style) value = { style, ms: Math.round((value * DAY) / 1000) * 1000 + epoch };
       } else value = raw; // 'str' (a formula's text), 'd' (ISO date) or 'e' (an error such as #N/A)
       cells[at] = value;
     }
@@ -105,7 +107,12 @@ function sheetTable(sheet, name, strings, dateStyles, epoch) {
   for (const row of rows) {
     row.forEach((v, i) => {
       if (v === null || typeof v !== 'object') return;
-      row[i] = types[i] ? v.ms : new Date(v.ms).toISOString().slice(0, v.style === 'date' ? 10 : 19).replace('T', ' ');
+      row[i] = types[i]
+        ? v.ms
+        : new Date(v.ms)
+            .toISOString()
+            .slice(0, v.style === 'date' ? 10 : 19)
+            .replace('T', ' ');
     });
   }
   return makeTable(name, names, rows, { types, notes });

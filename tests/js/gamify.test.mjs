@@ -2,7 +2,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { BADGES, badgeInfo, localDay, mergeProfiles, newProfile, normaliseProfile, rank, recordLab, recordLesson, recordQuiz, recordSpeedrun, streakDays } from '../../web/assets/js/core/gamify.js';
+import {
+  BADGES,
+  badgeInfo,
+  localDay,
+  mergeProfiles,
+  newProfile,
+  normaliseProfile,
+  rank,
+  recordLab,
+  recordLesson,
+  recordQuiz,
+  recordSpeedrun,
+  streakDays,
+} from '../../web/assets/js/core/gamify.js';
 import { InvalidArgumentError } from '../../web/assets/js/core/errors.js';
 
 const fixture = JSON.parse(await readFile(new URL('../fixtures/gamify.json', import.meta.url), 'utf8'));

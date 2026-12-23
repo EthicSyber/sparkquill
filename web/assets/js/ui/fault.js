@@ -54,12 +54,7 @@ export function showFault(err, { container, title = 'System fault', retry, home 
       retry ? h('button', { class: 'btn', type: 'button', onclick: retry }, 'Retry') : null,
       home ? h('a', { class: 'btn btn--ghost', href: './' }, 'Back to home') : null,
     ),
-    h(
-      'details',
-      { class: 'fault__details' },
-      h('summary', {}, 'Technical details'),
-      h('pre', {}, h('code', {}, JSON.stringify(e.toJSON(), null, 2))),
-    ),
+    h('details', { class: 'fault__details' }, h('summary', {}, 'Technical details'), h('pre', {}, h('code', {}, JSON.stringify(e.toJSON(), null, 2)))),
   );
   mount(target, panel);
   const titleEl = panel.querySelector('.fault__title');

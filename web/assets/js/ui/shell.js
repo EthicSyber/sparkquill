@@ -5,7 +5,7 @@
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
 
-export const VERSION = '1.22.1';
+export const VERSION = '1.22.2';
 
 let warnedStorage = false;
 
@@ -41,7 +41,11 @@ export function setUpWideTables(doc = document) {
   const watcher = new ResizeObserver((entries) => {
     for (const { target } of entries) {
       const wide = target.scrollWidth > target.clientWidth;
-      for (const [name, value] of [['tabindex', '0'], ['role', 'group'], ['aria-label', 'Table, scrolls sideways']]) {
+      for (const [name, value] of [
+        ['tabindex', '0'],
+        ['role', 'group'],
+        ['aria-label', 'Table, scrolls sideways'],
+      ]) {
         if (wide) target.setAttribute(name, value);
         else target.removeAttribute(name);
       }

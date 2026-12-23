@@ -217,7 +217,14 @@ export class IosConfig {
    */
   apply(typed, heads) {
     const here = this.sections.filter((s) => heads.includes(s.head.text));
-    if (here.length && this.#change(here[0].kind, typed, here.map((s) => s.lines))) {
+    if (
+      here.length &&
+      this.#change(
+        here[0].kind,
+        typed,
+        here.map((s) => s.lines),
+      )
+    ) {
       this.#follow(here, typed);
       return { opened: false, heads, isGlobal: false };
     }
@@ -303,7 +310,11 @@ export class IosConfig {
   /** The sections a line opens: one, or several for a range of interfaces, VLANs or terminal lines. */
   static heads(found, sections = []) {
     const { text } = found;
-    if (text.startsWith('interface range ')) return text.slice(16).split(',').map((name) => understand('global', `interface ${name}`));
+    if (text.startsWith('interface range '))
+      return text
+        .slice(16)
+        .split(',')
+        .map((name) => understand('global', `interface ${name}`));
     if (text.startsWith('vlan ')) {
       const numbers = [];
       for (const part of text.slice(5).split(',')) {
@@ -388,17 +399,20 @@ export class IosConfig {
   static #ordered(section) {
     if (section.kind === 'acl') return section.lines.map((s) => s.text);
     const peers = [];
-    return section.lines.map((s, n) => {
-      let { order } = s;
-      let peer = 0;
-      if (s.text.startsWith('neighbor ')) {
-        const name = s.text.split(' ')[1];
-        if (!peers.includes(name)) peers.push(name);
-        peer = peers.indexOf(name) + 1;
-        order = TEMPLATES[section.kind].find((t) => t.words[0] === 'neighbor').order;
-      }
-      return { at: [order, peer, s.order, n], text: s.text };
-    }).sort((a, b) => compare(a.at, b.at)).map((x) => x.text);
+    return section.lines
+      .map((s, n) => {
+        let { order } = s;
+        let peer = 0;
+        if (s.text.startsWith('neighbor ')) {
+          const name = s.text.split(' ')[1];
+          if (!peers.includes(name)) peers.push(name);
+          peer = peers.indexOf(name) + 1;
+          order = TEMPLATES[section.kind].find((t) => t.words[0] === 'neighbor').order;
+        }
+        return { at: [order, peer, s.order, n], text: s.text };
+      })
+      .sort((a, b) => compare(a.at, b.at))
+      .map((x) => x.text);
   }
 
   /** The output of `show running-config` and its forms (`| section`, `interface g0/1`), else null. */

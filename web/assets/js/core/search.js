@@ -23,7 +23,9 @@ const AFTER = 170;
 
 /** Split a query into lower-case terms: words, and "quoted phrases" kept whole. */
 export function parseQuery(query) {
-  const text = String(query ?? '').slice(0, MAX_QUERY).toLowerCase();
+  const text = String(query ?? '')
+    .slice(0, MAX_QUERY)
+    .toLowerCase();
   const terms = [];
   for (const m of text.matchAll(/"([^"]*)"|(\S+)/g)) {
     const term = (m[1] ?? m[2]).replace(/\s+/g, ' ').trim();
@@ -51,7 +53,15 @@ export function prepareSearch(index, raw) {
     for (const s of page[1]) {
       if (!Array.isArray(s) || s.length < 4 || !s.every((v) => typeof v === 'string')) continue;
       const [anchor, heading, text, code] = s;
-      sections.push({ anchor, heading, text, lower: text.toLowerCase(), headingLower: heading.toLowerCase(), code: code.toLowerCase(), names: code ? code.split(' ') : [] });
+      sections.push({
+        anchor,
+        heading,
+        text,
+        lower: text.toLowerCase(),
+        headingLower: heading.toLowerCase(),
+        code: code.toLowerCase(),
+        names: code ? code.split(' ') : [],
+      });
     }
     const meta = [entry.summary, entry.group, entry.sectionTitle, ...(Array.isArray(entry.headings) ? entry.headings : [])].join(' ');
     docs.push({ entry, sections, title: String(entry.title || '').toLowerCase(), meta: meta.toLowerCase() });
@@ -131,8 +141,8 @@ export function fullTextSearch(docs, query, limit = 30) {
   if (!terms.length || !Array.isArray(docs)) return [];
   const results = [];
   for (const doc of docs) {
-    const everywhere = (t) => doc.title.includes(t) || doc.meta.includes(t)
-      || doc.sections.some((s) => s.lower.includes(t) || s.headingLower.includes(t) || inCode(s, t));
+    const everywhere = (t) =>
+      doc.title.includes(t) || doc.meta.includes(t) || doc.sections.some((s) => s.lower.includes(t) || s.headingLower.includes(t) || inCode(s, t));
     if (!terms.every(everywhere)) continue;
     let best = null;
     let bestScore = 0;
@@ -149,9 +159,7 @@ export function fullTextSearch(docs, query, limit = 30) {
     }
     if (doc.entry.outline) score -= 2;
     const textHit = best && terms.some((t) => best.lower.includes(t));
-    const codeNames = best && !textHit
-      ? best.names.filter((name) => terms.some((t) => name.toLowerCase().includes(t))).slice(0, 6)
-      : [];
+    const codeNames = best && !textHit ? best.names.filter((name) => terms.some((t) => name.toLowerCase().includes(t))).slice(0, 6) : [];
     results.push({
       entry: doc.entry,
       url: best && best.anchor ? `${doc.entry.url}#${best.anchor}` : doc.entry.url,

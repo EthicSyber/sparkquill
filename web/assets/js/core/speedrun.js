@@ -25,7 +25,11 @@ export const LEVEL_NAMES = Object.freeze(['warm-up', 'daily work', 'on call', 'b
 export const LEVEL_POINTS = 100;
 export const SECOND_POINTS = 5;
 /** [right answers in a row, multiplier], best first. */
-export const COMBOS = Object.freeze([[10, 4], [6, 3], [3, 2]]);
+export const COMBOS = Object.freeze([
+  [10, 4],
+  [6, 3],
+  [3, 2],
+]);
 export const BOARD_SIZE = 10;
 export const MAX_NAME = 16;
 const DEFAULT_NAME = 'player';
@@ -75,7 +79,12 @@ export class SpeedRun {
     const rng = createRng(seed);
     this.ladder = ladder;
     this.practice = Boolean(practice);
-    this.rungs = LEVEL_SECONDS.flatMap((_, i) => shuffled(ladder.rungs.filter((r) => r.level === i + 1), rng));
+    this.rungs = LEVEL_SECONDS.flatMap((_, i) =>
+      shuffled(
+        ladder.rungs.filter((r) => r.level === i + 1),
+        rng,
+      ),
+    );
     this.index = 0;
     this.lives = LIVES;
     this.score = 0;

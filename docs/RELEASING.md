@@ -2,7 +2,7 @@
 
 1. Move the `## [Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and add the compare link at the bottom. The GitHub release uses this section as its notes.
 2. Set the version in all four places: `pyproject.toml`, `src/sparkquill/__init__.py`, `package.json` (then run `npm install --package-lock-only`), and `VERSION` in `web/assets/js/ui/shell.js` plus the footers (`<span data-version>`). `sparkquill check` and `pytest` fail if any disagree.
-3. Run the full check: `python -m pyflakes src tests scripts examples && pytest && npm test && sparkquill check`, then `sparkquill build && npm run test:browser`.
+3. Run the full check: `python -m pyflakes src tests scripts examples && pytest && npm run lint && npm test && sparkquill check`, then `sparkquill build && npm run test:browser`.
 4. Commit, tag and push: `git tag vX.Y.Z && git push origin main --tags`.
 5. The **Release** workflow then tests and builds the package, publishes it to PyPI, and creates the GitHub release with the wheel and sdist. It stops if the tag doesn't match the package version or the changelog has no section for it.
 6. The CI workflow publishes `main` to GitHub Pages once every job has passed. If one fails, the site stays on the version it has: fix the cause and push again, or use **Re-run failed jobs** if it was the machine. Confirm the site and its footer version.

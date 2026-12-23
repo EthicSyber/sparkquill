@@ -11,7 +11,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
 
 # the pre-push check: the same steps CI runs
-python -m pyflakes src tests scripts examples && pytest && npm test && sparkquill check
+python -m pyflakes src tests scripts examples && pytest && npm run lint && npm test && sparkquill check
 sparkquill build && npm run test:browser      # the built site in Chromium (npm ci and npx playwright install chromium once)
 
 sparkquill serve                      # build + serve on http://localhost:8080
@@ -96,6 +96,8 @@ python scripts/import_legacy.py <dir> --check   # decks still match the original
 **Data dashboard.** Files are opened in the page and never uploaded. Everything in a file is untrusted: show it with `h()` (or `textContent` in SVG), put a limit on every size a file declares, and turn every failure into a `DataFileError`. `data.html` uses `SQL_CONSOLE_CSP` and loads sql.js only when a SQLite file is opened. A new format needs a reader in `core/data/`, a line in `open.js`, and tests in `tests/js/data.test.mjs` with a file written by another program. Practice files hold invented data with documentation or private addresses. Their ids and question ids are permanent (progress is saved by id), and a question's `view` must lead to its `answer`: the tests work every answer out from the real rows. The chart colours (`.viz-c0` to `.viz-c4`) were checked for colour-blind readers on the panel colour in that order, so don't reorder them or add a sixth: extra series become "Other".
 
 **One menu everywhere.** Every page except `404.html` and `runner.html` has the same header menu (Home `./`, Quizzes `quizzes.html`, Labs `terminal.html`, Academy `academy.html`, Python API `api.html` as the Python logo in blue and cyan plus "API", GitHub and PyPI as icons with visually hidden names, and `>_ EthicSyber` linking to the author's profile site) with `aria-current` on the page's section, the hidden `.nav-toggle` button that `shell.js` turns on for small screens, and the footer links. `tests/test_site_nav.py` checks it, so a new page must be added to its `CURRENT` map. Generated Academy pages copy the header and footer from `web/academy.html` with links rewritten two levels up.
+
+**JavaScript style.** `npm run lint` must pass (ESLint for mistakes, Prettier for layout); `npm run format` fixes what it can. Prettier leaves HTML, JSON, Markdown and generated files alone (`.prettierignore`). `core/` may only use globals that both browsers and Node have. To keep a long table on one line, put `// prettier-ignore` above it.
 
 **Web security.** No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` or `new Function`; build DOM with `h()`. No inline `<script>`/`<style>` and no `style="…"` (use `h(tag, { style: {…} })`). Every page keeps its CSP meta. The only inline code is in the self-contained `404.html`, pinned by sha256 hashes that `sparkquill check` verifies, and the lesson examples inside the sandboxed runner (see Runnable examples). Treat every deck as untrusted.
 

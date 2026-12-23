@@ -5,9 +5,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
-import {
-  checkAnswer, compareResults, describeSchema, freshDatabase, runSql, validateExercises,
-} from '../../web/assets/js/core/sqlcheck.js';
+import { checkAnswer, compareResults, describeSchema, freshDatabase, runSql, validateExercises } from '../../web/assets/js/core/sqlcheck.js';
 import { SqlConsoleError } from '../../web/assets/js/core/errors.js';
 
 const WEB = new URL('../../web/', import.meta.url).pathname;
@@ -32,7 +30,9 @@ before(async () => {
 test('the vendored files match the hashes in VENDOR.txt', () => {
   const notes = readFileSync(`${VENDOR}VENDOR.txt`, 'utf8');
   for (const name of ['sql-wasm.js', 'sql-wasm.wasm']) {
-    const digest = createHash('sha256').update(readFileSync(`${VENDOR}${name}`)).digest('hex');
+    const digest = createHash('sha256')
+      .update(readFileSync(`${VENDOR}${name}`))
+      .digest('hex');
     assert.match(notes, new RegExp(`${digest}\\s+${name.replace('.', '\\.')}`), name);
   }
   assert.match(readFileSync(`${VENDOR}LICENSE.txt`, 'utf8'), /MIT license/);
@@ -62,7 +62,7 @@ test('every model solution passes its own check', () => {
 test('an empty query and a query that only changes data are wrong', () => {
   const ex = data.exercises[0];
   assert.equal(checkAnswer(SQL, shopSql, ex, '').ok, false);
-  const write = checkAnswer(SQL, shopSql, ex, "UPDATE products SET price = 0 WHERE id = 1;");
+  const write = checkAnswer(SQL, shopSql, ex, 'UPDATE products SET price = 0 WHERE id = 1;');
   assert.equal(write.ok, false);
   assert.match(write.reason, /returned no table/);
 });
@@ -117,7 +117,7 @@ test('floats compare with a tolerance', () => {
 
 test('the console database keeps changes until it is replaced', () => {
   const db = freshDatabase(SQL, shopSql);
-  const change = runSql(db, "DELETE FROM order_items WHERE order_id = 1");
+  const change = runSql(db, 'DELETE FROM order_items WHERE order_id = 1');
   assert.equal(change.error, undefined);
   assert.equal(change.changes, 2);
   assert.equal(runSql(db, 'SELECT COUNT(*) FROM order_items').results[0].values[0][0], 18);
@@ -138,7 +138,7 @@ test('runSql refuses empty and oversized input politely', () => {
 
 test('a SELECT with no matching rows still returns its columns', () => {
   const db = freshDatabase(SQL, shopSql);
-  const run = runSql(db, "SELECT name, price FROM products WHERE price > 1000; UPDATE products SET stock = stock WHERE 0");
+  const run = runSql(db, 'SELECT name, price FROM products WHERE price > 1000; UPDATE products SET stock = stock WHERE 0');
   assert.equal(run.results.length, 1);
   assert.deepEqual(run.results[0], { columns: ['name', 'price'], values: [] });
   assert.match(runSql(db, 'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT i FROM n').error, /more than 100000 rows/);

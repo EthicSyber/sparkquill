@@ -7,9 +7,45 @@ export function sampleDeck(overrides = {}) {
     id: 'sample',
     title: 'Sample deck',
     questions: [
-      { id: 'q1', type: 'multiple-choice', prompt: 'Layer 3 of OSI?', choices: [{ id: 'A', text: 'Network' }, { id: 'B', text: 'Transport' }, { id: 'C', text: 'Session' }], answer: 'A', category: 'OSI', difficulty: 'entry', explanation: 'Routing lives at layer 3.' },
-      { id: 'q2', type: 'true-false', prompt: 'Switches flood unknown unicast.', choices: [{ id: 'A', text: 'True' }, { id: 'B', text: 'False' }], answer: 'A', category: 'Switching', difficulty: 'intermediate' },
-      { id: 'q3', type: 'multi-select', prompt: 'Pick the routing protocols.', choices: [{ id: 'A', text: 'OSPF' }, { id: 'B', text: 'EIGRP' }, { id: 'C', text: 'STP' }], answer: ['A', 'B'], category: 'Routing', difficulty: 'expert' },
+      {
+        id: 'q1',
+        type: 'multiple-choice',
+        prompt: 'Layer 3 of OSI?',
+        choices: [
+          { id: 'A', text: 'Network' },
+          { id: 'B', text: 'Transport' },
+          { id: 'C', text: 'Session' },
+        ],
+        answer: 'A',
+        category: 'OSI',
+        difficulty: 'entry',
+        explanation: 'Routing lives at layer 3.',
+      },
+      {
+        id: 'q2',
+        type: 'true-false',
+        prompt: 'Switches flood unknown unicast.',
+        choices: [
+          { id: 'A', text: 'True' },
+          { id: 'B', text: 'False' },
+        ],
+        answer: 'A',
+        category: 'Switching',
+        difficulty: 'intermediate',
+      },
+      {
+        id: 'q3',
+        type: 'multi-select',
+        prompt: 'Pick the routing protocols.',
+        choices: [
+          { id: 'A', text: 'OSPF' },
+          { id: 'B', text: 'EIGRP' },
+          { id: 'C', text: 'STP' },
+        ],
+        answer: ['A', 'B'],
+        category: 'Routing',
+        difficulty: 'expert',
+      },
     ],
     ...overrides,
   };

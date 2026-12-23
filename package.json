@@ -1,6 +1,6 @@
 {
   "name": "sparkquill",
-  "version": "1.22.1",
+  "version": "1.22.2",
   "description": "SparkQuill web app tests. The packages here are test tools only: the site needs none, and Python (sparkquill) builds it.",
   "author": "EthicSyber",
   "private": true,
@@ -11,6 +11,8 @@
   },
   "scripts": {
     "test": "node --test \"tests/js/*.test.mjs\"",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
     "test:browser": "playwright test",
     "test:lighthouse": "node tests/browser/lighthouse.mjs"
   },
@@ -21,7 +23,11 @@
   "homepage": "https://ethicsyber.github.io/sparkquill/",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
-    "lighthouse": "^13.9.1"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3"
   }
 }

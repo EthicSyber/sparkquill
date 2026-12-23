@@ -18,12 +18,18 @@ const FROM = new Set(['top', 'rows', 'measure', 'text']);
 
 /** Check the parsed catalog.json; throws DataFileError on the first problem (the Python build lists them all). */
 export function validateSamples(data) {
-  const need = (ok, message) => { if (!ok) throw new DataFileError(`The list of practice files is damaged: ${message}.`, { hint: 'Reload the page. If it keeps happening, please report it.' }); };
+  const need = (ok, message) => {
+    if (!ok)
+      throw new DataFileError(`The list of practice files is damaged: ${message}.`, { hint: 'Reload the page. If it keeps happening, please report it.' });
+  };
   need(data && data.format === SAMPLES_FORMAT, 'unknown format');
   need(Array.isArray(data.samples) && data.samples.length, 'it is empty');
   for (const s of data.samples) {
     need(s && ID_RE.test(s.id) && typeof s.file === 'string' && typeof s.title === 'string', 'a file has no id, name or title');
-    need(Array.isArray(s.questions) && s.questions.every((q) => ID_RE.test(q.id) && typeof q.prompt === 'string' && FROM.has(q.from) && q.view), `the questions of ${s.id}`);
+    need(
+      Array.isArray(s.questions) && s.questions.every((q) => ID_RE.test(q.id) && typeof q.prompt === 'string' && FROM.has(q.from) && q.view),
+      `the questions of ${s.id}`,
+    );
   }
   return data.samples;
 }
@@ -35,13 +41,20 @@ export function solve(table, question) {
   if (question.from === 'rows') return rows.length;
   if (question.from === 'measure') return measureRows(table, rows, view.measure);
   if (question.from === 'text') {
-    return rows.length > 0 && rows.every((r) => table.rows[r].some((v) => typeof v === 'string' && v.split(/\s+/).includes(question.answer))) ? question.answer : null;
+    return rows.length > 0 && rows.every((r) => table.rows[r].some((v) => typeof v === 'string' && v.split(/\s+/).includes(question.answer)))
+      ? question.answer
+      : null;
   }
   const { groups } = groupRows(table, rows, view);
   return groups.reduce((best, g) => (g.value !== null && (!best || g.value > best.value) ? g : best), null)?.label ?? null;
 }
 
-const plain = (text) => text.trim().replace(/^["'`]+|["'`.]+$/g, '').replace(/\s+/g, ' ').toLowerCase();
+const plain = (text) =>
+  text
+    .trim()
+    .replace(/^["'`]+|["'`.]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
 
 /** Is what the learner typed right? Case, quotes, currency signs and thousands separators don't matter. */
 export function checkAnswer(question, typed) {

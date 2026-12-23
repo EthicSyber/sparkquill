@@ -3,13 +3,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  BOARD_SIZE, LEVEL_SECONDS, SpeedRun, addToBoard, cleanName, loadBoards, multiplier, points, validateLadders,
+  BOARD_SIZE,
+  LEVEL_SECONDS,
+  SpeedRun,
+  addToBoard,
+  cleanName,
+  loadBoards,
+  multiplier,
+  points,
+  validateLadders,
 } from '../../web/assets/js/core/speedrun.js';
 import { InvalidArgumentError, SpeedrunError } from '../../web/assets/js/core/errors.js';
 
 const shipped = JSON.parse(await readFile(new URL('../../web/assets/speedrun/ladders.json', import.meta.url), 'utf8'));
 const rung = (level, n) => ({ level, task: `task ${n}`, accept: [`cmd ${n}`, `other ${n}`], note: 'why' });
-const LADDER = { id: 'demo', title: 'Demo', description: 'd', shell: 'bash', prompt: '$', caseSensitive: true, rungs: [rung(1, 1), rung(1, 2), rung(2, 3), rung(3, 4), rung(4, 5)] };
+const LADDER = {
+  id: 'demo',
+  title: 'Demo',
+  description: 'd',
+  shell: 'bash',
+  prompt: '$',
+  caseSensitive: true,
+  rungs: [rung(1, 1), rung(1, 2), rung(2, 3), rung(3, 4), rung(4, 5)],
+};
 
 test('every answer on every shipped ladder is right, and a perfect run is clean', () => {
   validateLadders(shipped);
@@ -108,9 +124,12 @@ test('the leaderboard keeps the best ten, older first on a tie, and survives dam
   assert.equal(state.boards.demo.length, BOARD_SIZE);
   assert.equal(state.boards.demo[1].name, 'p700 x');
   assert.deepEqual(loadBoards(JSON.parse(JSON.stringify(state))), state);
-  assert.deepEqual(loadBoards({ name: 4, boards: { a: 'x', b: [null, { score: -1 }, { name: 'n', score: 5, solved: 1, combo: 1, day: '2026-12-23T10' }] } }).boards, {
-    b: [{ name: 'n', score: 5, solved: 1, combo: 1, day: '2026-12-23' }],
-  });
+  assert.deepEqual(
+    loadBoards({ name: 4, boards: { a: 'x', b: [null, { score: -1 }, { name: 'n', score: 5, solved: 1, combo: 1, day: '2026-12-23T10' }] } }).boards,
+    {
+      b: [{ name: 'n', score: 5, solved: 1, combo: 1, day: '2026-12-23' }],
+    },
+  );
   assert.equal(cleanName('a\nb'.repeat(20)).length, 16);
 });
 

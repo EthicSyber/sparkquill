@@ -10,9 +10,7 @@ import { awardPanel } from '../ui/profile.js';
 import { fetchJson } from '../core/decks.js';
 import { localDay } from '../core/gamify.js';
 import { Keys, awardSpeedrun } from '../core/storage.js';
-import {
-  COMBOS, LEVEL_NAMES, LEVEL_SECONDS, LIVES, MAX_NAME, SpeedRun, addToBoard, loadBoards, multiplier, validateLadders,
-} from '../core/speedrun.js';
+import { COMBOS, LEVEL_NAMES, LEVEL_SECONDS, LIVES, MAX_NAME, SpeedRun, addToBoard, loadBoards, multiplier, validateLadders } from '../core/speedrun.js';
 
 const URL_LADDERS = 'assets/speedrun/ladders.json';
 const LOW_SECONDS = 5;
@@ -26,12 +24,26 @@ function boardTable(runs, place = null) {
     h(
       'table',
       { class: 'board' },
-      h('thead', {}, h('tr', {}, ['#', 'Name', 'Score', 'Solved', 'Combo', 'Day'].map((t) => h('th', { scope: 'col' }, t)))),
-      h('tbody', {}, runs.map((r, i) => h(
-        'tr',
-        { class: i + 1 === place ? 'is-new' : null },
-        [String(i + 1), r.name, number(r.score), String(r.solved), String(r.combo), r.day].map((t) => h('td', {}, t)),
-      ))),
+      h(
+        'thead',
+        {},
+        h(
+          'tr',
+          {},
+          ['#', 'Name', 'Score', 'Solved', 'Combo', 'Day'].map((t) => h('th', { scope: 'col' }, t)),
+        ),
+      ),
+      h(
+        'tbody',
+        {},
+        runs.map((r, i) =>
+          h(
+            'tr',
+            { class: i + 1 === place ? 'is-new' : null },
+            [String(i + 1), r.name, number(r.score), String(r.solved), String(r.combo), r.day].map((t) => h('td', {}, t)),
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -60,14 +72,29 @@ boot(async ({ store }) => {
     mount(
       stage,
       wanted ? h('p', { class: 'form-error', role: 'alert' }, `There is no ladder called "${wanted}". Pick one of these.`) : null,
-      h('div', { class: 'deck-grid' }, ladders.map((l) => h(
-        'article',
-        { class: 'deck-card lab-card panel' },
-        h('header', { class: 'deck-card__head' }, h('h2', { class: 'deck-card__title' }, l.title), h('span', { class: 'deck-card__count' }, `${l.rungs.length} commands`)),
-        h('p', { class: 'deck-card__desc' }, l.description),
-        h('p', { class: 'deck-card__score' }, saved[l.id]?.length ? `Best score ${number(saved[l.id][0].score)} by ${saved[l.id][0].name}` : 'Not attempted'),
-        h('div', { class: 'actions' }, h('a', { class: 'btn', href: `speedrun.html?ladder=${encodeURIComponent(l.id)}` }, 'Climb')),
-      ))),
+      h(
+        'div',
+        { class: 'deck-grid' },
+        ladders.map((l) =>
+          h(
+            'article',
+            { class: 'deck-card lab-card panel' },
+            h(
+              'header',
+              { class: 'deck-card__head' },
+              h('h2', { class: 'deck-card__title' }, l.title),
+              h('span', { class: 'deck-card__count' }, `${l.rungs.length} commands`),
+            ),
+            h('p', { class: 'deck-card__desc' }, l.description),
+            h(
+              'p',
+              { class: 'deck-card__score' },
+              saved[l.id]?.length ? `Best score ${number(saved[l.id][0].score)} by ${saved[l.id][0].name}` : 'Not attempted',
+            ),
+            h('div', { class: 'actions' }, h('a', { class: 'btn', href: `speedrun.html?ladder=${encodeURIComponent(l.id)}` }, 'Climb')),
+          ),
+        ),
+      ),
     );
   }
 
@@ -95,16 +122,34 @@ boot(async ({ store }) => {
         h(
           'ul',
           { class: 'run-rules' },
-          rule(`Read the task, type one command, press Enter. ${l.rungs.length} commands on 4 levels, with ${LEVEL_SECONDS.join(', ')} seconds for each command.`),
-          rule(`A right answer scores 100 × its level, plus 5 for every second left. ${[...COMBOS].reverse().map(([need, times]) => `${need} in a row ×${times}`).join(', ')}.`),
+          rule(
+            `Read the task, type one command, press Enter. ${l.rungs.length} commands on 4 levels, with ${LEVEL_SECONDS.join(', ')} seconds for each command.`,
+          ),
+          rule(
+            `A right answer scores 100 × its level, plus 5 for every second left. ${[...COMBOS]
+              .reverse()
+              .map(([need, times]) => `${need} in a row ×${times}`)
+              .join(', ')}.`,
+          ),
           rule('A wrong answer ends the combo, but you can try again while the clock runs.'),
           rule(`Running out of time or skipping costs one of your ${LIVES} lives, and shows the answer.`),
         ),
         h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Name for the leaderboard'), nameInput),
         h('label', { class: 'toggle' }, practice, h('span', {}, 'Practice: no clock, no leaderboard')),
-        h('div', { class: 'actions' }, h('button', { class: 'btn btn--primary', type: 'submit' }, 'Start the clock'), h('a', { class: 'btn btn--ghost', href: 'speedrun.html' }, 'All ladders')),
+        h(
+          'div',
+          { class: 'actions' },
+          h('button', { class: 'btn btn--primary', type: 'submit' }, 'Start the clock'),
+          h('a', { class: 'btn btn--ghost', href: 'speedrun.html' }, 'All ladders'),
+        ),
       ),
-      h('section', { class: 'library' }, h('h2', { class: 'section-title' }, 'Leaderboard'), h('p', { class: 'muted' }, 'Saved in this browser only.'), boardTable(saved[l.id])),
+      h(
+        'section',
+        { class: 'library' },
+        h('h2', { class: 'section-title' }, 'Leaderboard'),
+        h('p', { class: 'muted' }, 'Saved in this browser only.'),
+        boardTable(saved[l.id]),
+      ),
     );
   }
 
@@ -125,16 +170,33 @@ boot(async ({ store }) => {
     const rungNo = stat('Command');
     const clockValue = h('span', { class: 'countdown__value' });
     const clockFill = h('span', { class: 'countdown__fill' });
-    const clock = h('div', { class: 'countdown run-clock', role: 'timer', 'aria-label': 'Seconds left' }, clockValue, h('span', { class: 'countdown__track', 'aria-hidden': 'true' }, clockFill));
+    const clock = h(
+      'div',
+      { class: 'countdown run-clock', role: 'timer', 'aria-label': 'Seconds left' },
+      clockValue,
+      h('span', { class: 'countdown__track', 'aria-hidden': 'true' }, clockFill),
+    );
     const level = h('p', { class: 'eyebrow' });
     const task = h('h2', { class: 'run-task', id: 'run-task' });
     const reply = h('p', { class: 'run-reply', role: 'status' });
     const input = h('input', {
-      class: 'term__input', id: 'run-input', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
-      enterkeyhint: 'send', maxlength: '400', 'aria-labelledby': 'run-task',
+      class: 'term__input',
+      id: 'run-input',
+      type: 'text',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      autocorrect: 'off',
+      spellcheck: 'false',
+      enterkeyhint: 'send',
+      maxlength: '400',
+      'aria-labelledby': 'run-task',
     });
     const promptEl = h('span', { class: 'term__prompt' });
-    const line = h('form', { class: ['term', `term--${l.shell}`, 'run-term'], onsubmit: submit }, h('div', { class: 'term__line' }, h('label', { class: 'term__label', for: 'run-input' }, promptEl), input));
+    const line = h(
+      'form',
+      { class: ['term', `term--${l.shell}`, 'run-term'], onsubmit: submit },
+      h('div', { class: 'term__line' }, h('label', { class: 'term__label', for: 'run-input' }, promptEl), input),
+    );
     const skip = h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => miss('skip') }, 'Skip (costs a life)');
     const next = h('button', { class: 'btn btn--primary', type: 'button', hidden: true, onclick: proceed }, 'Next command');
     const stop = h('button', { class: 'btn btn--ghost', type: 'button', onclick: finish }, 'Stop');
@@ -143,7 +205,15 @@ boot(async ({ store }) => {
     mount(
       stage,
       h('div', { class: 'run-hud panel' }, score.el, combo.el, lives.el, rungNo.el),
-      h('section', { class: 'panel run-card' }, h('div', { class: 'run-card__top' }, level, practice ? null : clock), task, line, reply, h('div', { class: 'actions' }, next, skip, stop)),
+      h(
+        'section',
+        { class: 'panel run-card' },
+        h('div', { class: 'run-card__top' }, level, practice ? null : clock),
+        task,
+        line,
+        reply,
+        h('div', { class: 'actions' }, next, skip, stop),
+      ),
       log,
     );
     window.addEventListener('pagehide', stopClock, { once: true });
@@ -247,7 +317,16 @@ boot(async ({ store }) => {
     }
 
     function addToLog(rung, right, command) {
-      log.prepend(h('li', { class: right ? 'is-right' : 'is-miss' }, h('span', { 'aria-hidden': 'true' }, right ? '✓ ' : '✗ '), h('span', { class: 'visually-hidden' }, right ? 'Right: ' : 'Missed: '), h('code', {}, command), h('span', { class: 'muted' }, ` ${rung.task}`)));
+      log.prepend(
+        h(
+          'li',
+          { class: right ? 'is-right' : 'is-miss' },
+          h('span', { 'aria-hidden': 'true' }, right ? '✓ ' : '✗ '),
+          h('span', { class: 'visually-hidden' }, right ? 'Right: ' : 'Missed: '),
+          h('code', {}, command),
+          h('span', { class: 'muted' }, ` ${rung.task}`),
+        ),
+      );
     }
 
     function finish() {
@@ -279,14 +358,33 @@ boot(async ({ store }) => {
         { class: 'panel results' },
         h('h2', { class: 'results__eyebrow' }, title),
         heading,
-        h('p', { class: 'results__line' }, `${r.solved} of ${r.total} commands · best combo ${r.bestCombo} · ${r.wrong} wrong ${r.wrong === 1 ? 'try' : 'tries'}`),
+        h(
+          'p',
+          { class: 'results__line' },
+          `${r.solved} of ${r.total} commands · best combo ${r.bestCombo} · ${r.wrong} wrong ${r.wrong === 1 ? 'try' : 'tries'}`,
+        ),
         place ? h('p', { class: 'run-place' }, place === 1 ? 'New top score on your leaderboard.' : `Number ${place} on your leaderboard.`) : null,
         r.practice ? h('p', { class: 'muted' }, 'A practice run does not go on the leaderboard.') : null,
         award ? awardPanel(award) : null,
         r.missed.length
-          ? h('div', { class: 'review' }, h('h3', {}, 'Learn these for the next run'), h('ul', { class: 'run-log' }, r.missed.map((m) => h('li', { class: 'is-miss' }, h('code', {}, m.accept[0]), h('span', { class: 'muted' }, ` ${m.task}`)))))
+          ? h(
+              'div',
+              { class: 'review' },
+              h('h3', {}, 'Learn these for the next run'),
+              h(
+                'ul',
+                { class: 'run-log' },
+                r.missed.map((m) => h('li', { class: 'is-miss' }, h('code', {}, m.accept[0]), h('span', { class: 'muted' }, ` ${m.task}`))),
+              ),
+            )
           : null,
-        h('div', { class: 'actions' }, h('button', { class: 'btn btn--primary', type: 'button', onclick: () => play(l, name, run.practice) }, 'Run it again'), h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => briefing(l) }, 'Change the settings'), h('a', { class: 'btn btn--ghost', href: 'speedrun.html' }, 'All ladders')),
+        h(
+          'div',
+          { class: 'actions' },
+          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => play(l, name, run.practice) }, 'Run it again'),
+          h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => briefing(l) }, 'Change the settings'),
+          h('a', { class: 'btn btn--ghost', href: 'speedrun.html' }, 'All ladders'),
+        ),
       ),
       h('section', { class: 'library' }, h('h2', { class: 'section-title' }, 'Leaderboard'), boardTable(state.boards[l.id], place)),
     );

@@ -24,7 +24,13 @@ export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell', 'ios', 
 /** Interactive language consoles: Python ">>>", C# ">" (csi / dotnet-script), Rust ">>" (evcxr). */
 export const CODE_SHELLS = Object.freeze(['python', 'csharp', 'rust', 'javascript', 'go']);
 /** The shells that make sense on each platform. Code consoles run anywhere, so their platform is "any". */
-export const PLATFORM_SHELLS = Object.freeze({ linux: ['bash', 'zsh'], macos: ['zsh', 'bash'], windows: ['cmd', 'powershell'], cisco: ['ios'], any: CODE_SHELLS });
+export const PLATFORM_SHELLS = Object.freeze({
+  linux: ['bash', 'zsh'],
+  macos: ['zsh', 'bash'],
+  windows: ['cmd', 'powershell'],
+  cisco: ['ios'],
+  any: CODE_SHELLS,
+});
 export const SESSION_VERSION = 1;
 
 export const LAB_LIMITS = Object.freeze({
@@ -48,8 +54,40 @@ export const LAB_LIMITS = Object.freeze({
   maxHistory: 200,
 });
 
-export const LAB_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'platform', 'shell', 'difficulty', 'host', 'user', 'cwd', 'timeLimit', 'briefing', 'objectives', 'commands', 'files', 'config']);
-export const OBJECTIVE_KEYS = Object.freeze(['id', 'task', 'hint', 'accept', 'match', 'caseSensitive', 'in', 'output', 'cwd', 'explanation', 'after', 'section']);
+export const LAB_KEYS = Object.freeze([
+  '$schema',
+  'schema',
+  'id',
+  'title',
+  'description',
+  'tags',
+  'platform',
+  'shell',
+  'difficulty',
+  'host',
+  'user',
+  'cwd',
+  'timeLimit',
+  'briefing',
+  'objectives',
+  'commands',
+  'files',
+  'config',
+]);
+export const OBJECTIVE_KEYS = Object.freeze([
+  'id',
+  'task',
+  'hint',
+  'accept',
+  'match',
+  'caseSensitive',
+  'in',
+  'output',
+  'cwd',
+  'explanation',
+  'after',
+  'section',
+]);
 export const COMMAND_KEYS = Object.freeze(['accept', 'match', 'caseSensitive', 'in', 'output', 'cwd']);
 
 const HOST = /^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,38}[A-Za-z0-9])?$/;
@@ -58,6 +96,7 @@ export const DEFAULT_HOST = 'sparkbox';
 export const DEFAULT_USER = 'analyst';
 const BUILTINS = ['help', 'hint', 'tasks', 'history', 'clear', 'cls', 'clear-host', 'exit', 'logout'];
 /** Real commands of each shell (lower case). Mirrors COMMON_COMMANDS in labs.py. */
+// prettier-ignore
 export const COMMON_COMMANDS = Object.freeze({
   bash: Object.freeze(new Set(['adduser', 'apt', 'at', 'atq', 'atrm', 'awk', 'cargo', 'cat', 'cd', 'chage', 'chmod', 'chown', 'cp', 'crontab', 'curl', 'cut', 'date', 'deluser', 'df', 'dig', 'dnf', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'gpasswd', 'grep', 'groupadd', 'groups', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'less', 'ls', 'lsof', 'man', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'passwd', 'ping', 'pkill', 'ps', 'pwd', 'python3', 'rm', 'rustc', 'rustup', 'sed', 'sort', 'ss', 'stat', 'sudo', 'systemctl', 'tail', 'tee', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'useradd', 'userdel', 'usermod', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
   zsh: Object.freeze(new Set(['awk', 'cat', 'cd', 'chmod', 'chown', 'cp', 'crontab', 'csrutil', 'curl', 'cut', 'date', 'defaults', 'df', 'dig', 'dscl', 'du', 'echo', 'env', 'export', 'file', 'find', 'free', 'grep', 'head', 'history', 'hostname', 'htop', 'id', 'ifconfig', 'ip', 'journalctl', 'kill', 'last', 'lastlog', 'launchctl', 'less', 'log', 'ls', 'lsof', 'man', 'mdfind', 'mkdir', 'more', 'mv', 'netstat', 'nslookup', 'open', 'osascript', 'pbcopy', 'pbpaste', 'ping', 'pkill', 'plutil', 'pmset', 'profiles', 'ps', 'pwd', 'rm', 'say', 'scutil', 'sed', 'shortcuts', 'sort', 'spctl', 'ss', 'stat', 'sudo', 'sw_vers', 'system_profiler', 'systemctl', 'tail', 'top', 'touch', 'tree', 'uname', 'uniq', 'uptime', 'w', 'wc', 'wget', 'who', 'whoami', 'xargs'])),
@@ -325,19 +364,21 @@ export const IOS_DO_TIP = '[sim] show is an EXEC command. In configuration mode,
 const IOS_CONF_T = ['configure terminal', 'conf t', 'config t', 'configure t', 'conf term', 'config terminal'];
 const INT = 'int(?:e|er|erf|erfa|erfac|erface)?';
 /** Built-in moves into configuration sub-modes, tried in order. Mirrors IOS_SUBMODES in labs.py. */
-export const IOS_SUBMODES = Object.freeze([
-  [`${INT}[ \\t]+range[ \\t]+[^ \\t].*`, '(config-if-range)#'],
-  [`${INT}[ \\t]*[A-Za-z-]+[0-9/]+\\.[0-9]+`, '(config-subif)#'],
-  [`${INT}[ \\t]*[A-Za-z-]+[ \\t]*[0-9/.:]+`, '(config-if)#'],
-  ['ipv6[ \\t]+router[ \\t]+(?:ospf|eigrp)[ \\t]+[0-9]+', '(config-rtr)#'],
-  ['router[ \\t]+(?:ospf|eigrp|bgp|rip)(?:[ \\t]+[0-9]+)?', '(config-router)#'],
-  ['line[ \\t]+(?:con|console|vty|aux)(?:[ \\t]+[0-9]+)*', '(config-line)#'],
-  ['vlan[ \\t]+[0-9]+(?:[,-][0-9]+)*', '(config-vlan)#'],
-  ['ip[ \\t]+access-list[ \\t]+standard[ \\t]+[^ \\t]+', '(config-std-nacl)#'],
-  ['ip[ \\t]+access-list[ \\t]+extended[ \\t]+[^ \\t]+', '(config-ext-nacl)#'],
-  ['ip[ \\t]+dhcp[ \\t]+pool[ \\t]+[^ \\t]+', '(dhcp-config)#'],
-  ['route-map[ \\t]+[^ \\t]+(?:[ \\t]+(?:permit|deny))?(?:[ \\t]+[0-9]+)?', '(config-route-map)#'],
-].map(([pattern, mode]) => Object.freeze([pattern, mode])));
+export const IOS_SUBMODES = Object.freeze(
+  [
+    [`${INT}[ \\t]+range[ \\t]+[^ \\t].*`, '(config-if-range)#'],
+    [`${INT}[ \\t]*[A-Za-z-]+[0-9/]+\\.[0-9]+`, '(config-subif)#'],
+    [`${INT}[ \\t]*[A-Za-z-]+[ \\t]*[0-9/.:]+`, '(config-if)#'],
+    ['ipv6[ \\t]+router[ \\t]+(?:ospf|eigrp)[ \\t]+[0-9]+', '(config-rtr)#'],
+    ['router[ \\t]+(?:ospf|eigrp|bgp|rip)(?:[ \\t]+[0-9]+)?', '(config-router)#'],
+    ['line[ \\t]+(?:con|console|vty|aux)(?:[ \\t]+[0-9]+)*', '(config-line)#'],
+    ['vlan[ \\t]+[0-9]+(?:[,-][0-9]+)*', '(config-vlan)#'],
+    ['ip[ \\t]+access-list[ \\t]+standard[ \\t]+[^ \\t]+', '(config-std-nacl)#'],
+    ['ip[ \\t]+access-list[ \\t]+extended[ \\t]+[^ \\t]+', '(config-ext-nacl)#'],
+    ['ip[ \\t]+dhcp[ \\t]+pool[ \\t]+[^ \\t]+', '(dhcp-config)#'],
+    ['route-map[ \\t]+[^ \\t]+(?:[ \\t]+(?:permit|deny))?(?:[ \\t]+[0-9]+)?', '(config-route-map)#'],
+  ].map(([pattern, mode]) => Object.freeze([pattern, mode])),
+);
 const IOS_SUBMODE_RES = IOS_SUBMODES.map(([pattern, mode]) => [new RegExp(`^(?:${pattern})$`, 'i'), mode]);
 const IOS_HOSTNAME = /^(?:hostname|hostnam|hostna|hostn|host|hos|ho)[ \t]+([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}[A-Za-z0-9])?)$/i;
 
@@ -424,9 +465,17 @@ export function isCodeLab(lab) {
 function matches(entry, typed, shell) {
   if (shell === 'python' && entry.match === 'code') {
     // indentation is part of the code
-    return entry.accept.some((a) => (typed.includes('\n') || a.split('\n').length > 2 ? sameBlock(typed, a, entry.caseSensitive !== false) : isMatch(typed, [a], 'code', entry.caseSensitive)));
+    return entry.accept.some((a) =>
+      typed.includes('\n') || a.split('\n').length > 2 ? sameBlock(typed, a, entry.caseSensitive !== false) : isMatch(typed, [a], 'code', entry.caseSensitive),
+    );
   }
-  if (entry.match === 'code') return isMatch(plainCode(shell, typed), entry.accept.map((a) => plainCode(shell, a)), 'code', entry.caseSensitive);
+  if (entry.match === 'code')
+    return isMatch(
+      plainCode(shell, typed),
+      entry.accept.map((a) => plainCode(shell, a)),
+      'code',
+      entry.caseSensitive,
+    );
   return isMatch(typed, entry.accept, entry.match || DEFAULT_MODE, entry.caseSensitive);
 }
 
@@ -440,7 +489,10 @@ export class LabSession {
     this.lab = lab;
     this.state = state;
     /** The lab's files, or null when it has none. */
-    this.fs = lab.files && lab.files.length ? new LabFS(lab, { home: homeDir(lab), start: startDir(lab), user: lab.user || DEFAULT_USER, host: lab.host || DEFAULT_HOST }) : null;
+    this.fs =
+      lab.files && lab.files.length
+        ? new LabFS(lab, { home: homeDir(lab), start: startDir(lab), user: lab.user || DEFAULT_USER, host: lab.host || DEFAULT_HOST })
+        : null;
     /** The running configuration of a Cisco lab with config, or null. */
     this.config = lab.config ? new IosConfig(state.config ?? lab.config) : null;
   }
@@ -479,7 +531,12 @@ export class LabSession {
     if (!Number.isInteger(saved.hints) || saved.hints < 0) fail('the saved state is damaged');
     if ('config' in saved) {
       const texts = [saved.config, saved.startup ?? ''];
-      if (!lab.config || texts.some((t) => typeof t !== 'string' || t.length > 2 * MAX_CONFIG) || new IosConfig(saved.config).unknown.length || !Array.isArray(saved.section ?? [])) {
+      if (
+        !lab.config ||
+        texts.some((t) => typeof t !== 'string' || t.length > 2 * MAX_CONFIG) ||
+        new IosConfig(saved.config).unknown.length ||
+        !Array.isArray(saved.section ?? [])
+      ) {
         fail('the saved state is damaged');
       }
     }
@@ -653,7 +710,11 @@ export class LabSession {
       start = lead ? lead[0].length : 0;
       const typed = line.slice(start);
       const words = LETTERS.test(typed) ? [...COMMON_COMMANDS.ios].sort() : [];
-      return this.completed(line, start, words.filter((w) => w.startsWith(typed.toLowerCase())).map((w) => [w, false]));
+      return this.completed(
+        line,
+        start,
+        words.filter((w) => w.startsWith(typed.toLowerCase())).map((w) => [w, false]),
+      );
     }
     let quote = '';
     for (let i = 0; i < line.length; i += 1) {
@@ -669,7 +730,11 @@ export class LabSession {
     if (!before && NAME.test(part)) {
       const low = posix ? part : part.toLowerCase();
       const names = this.commandNames().filter((n) => (posix ? n : n.toLowerCase()).startsWith(low));
-      return this.completed(line, start, names.map((n) => [n, false]));
+      return this.completed(
+        line,
+        start,
+        names.map((n) => [n, false]),
+      );
     }
     if (!this.fs) return { line, choices: [] };
     const mark = part[0] === '"' || part[0] === "'" ? part[0] : '';
@@ -783,8 +848,12 @@ export class LabSession {
   /** @private The folder (mode) an entry matched in, or null. An entry with "in" only applies there. */
   hit(entry, attempts) {
     for (const [text, where] of attempts) {
-      if ((entry.in === undefined || entry.in === where) && this.inSection(entry)
-        && (matches(entry, text, this.lab.shell) || this.sameFiles(entry, text, where) || this.sameConfig(entry, text, where))) return where;
+      if (
+        (entry.in === undefined || entry.in === where) &&
+        this.inSection(entry) &&
+        (matches(entry, text, this.lab.shell) || this.sameFiles(entry, text, where) || this.sameConfig(entry, text, where))
+      )
+        return where;
     }
     return null;
   }
@@ -793,7 +862,12 @@ export class LabSession {
   sameFiles(entry, text, where) {
     if (!this.fs || (entry.match || DEFAULT_MODE) !== DEFAULT_MODE) return false;
     const base = entry.in === undefined ? this.fs.start : entry.in;
-    return isMatch(this.fs.canonical(text, where), entry.accept.map((a) => this.fs.canonical(a, base)), DEFAULT_MODE, entry.caseSensitive);
+    return isMatch(
+      this.fs.canonical(text, where),
+      entry.accept.map((a) => this.fs.canonical(a, base)),
+      DEFAULT_MODE,
+      entry.caseSensitive,
+    );
   }
 
   /** @private A do command stays put; a global one leaves the sub-mode. */
@@ -955,7 +1029,12 @@ export class LabSession {
       );
     }
     if (word === 'tasks') {
-      return reply('builtin', this.objectives().map(({ objective, done }, i) => `[${done ? 'x' : ' '}] ${i + 1}. ${objective.task}`).join('\n'));
+      return reply(
+        'builtin',
+        this.objectives()
+          .map(({ objective, done }, i) => `[${done ? 'x' : ' '}] ${i + 1}. ${objective.task}`)
+          .join('\n'),
+      );
     }
     if (word === 'hint') return reply('builtin', this.hint());
     if (word === 'history') {

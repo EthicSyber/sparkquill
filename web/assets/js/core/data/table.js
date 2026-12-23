@@ -136,7 +136,10 @@ function inferColumn(rows, i, name, fromText) {
 export function uniqueNames(names) {
   const used = new Set();
   return names.map((raw, i) => {
-    const base = String(raw ?? '').replace(/\s+/g, ' ').trim() || `column ${i + 1}`;
+    const base =
+      String(raw ?? '')
+        .replace(/\s+/g, ' ')
+        .trim() || `column ${i + 1}`;
     let name = base;
     for (let n = 2; used.has(name); n += 1) name = `${base} (${n})`;
     used.add(name);
@@ -161,8 +164,7 @@ export function makeTable(name, names, rows, { fromText = false, types = [], tot
     row.length = width;
     for (let i = 0; i < width; i += 1) if (row[i] === undefined || row[i] === '') row[i] = null;
   }
-  const columns = uniqueNames(names.slice(0, width))
-    .map((column, i) => (types[i] ? { name: column, ...types[i] } : inferColumn(kept, i, column, fromText)));
+  const columns = uniqueNames(names.slice(0, width)).map((column, i) => (types[i] ? { name: column, ...types[i] } : inferColumn(kept, i, column, fromText)));
   return { name, columns, rows: kept, total, notes: allNotes };
 }
 
@@ -188,10 +190,36 @@ export function columnIndex(table, name) {
 
 /** Filter choices per column type, as [id, label]. `range` is made by clicking a chart. */
 export const FILTER_OPS = Object.freeze({
-  text: [['contains', 'contains'], ['lacks', 'does not contain'], ['is', 'is exactly'], ['not', 'is not'], ['empty', 'is empty'], ['filled', 'is not empty']],
-  number: [['is', '='], ['not', '≠'], ['gt', '>'], ['gte', '≥'], ['lt', '<'], ['lte', '≤'], ['empty', 'is empty'], ['filled', 'is not empty']],
-  time: [['gte', 'from'], ['lt', 'before'], ['is', 'is exactly'], ['empty', 'is empty'], ['filled', 'is not empty']],
-  boolean: [['is', 'is'], ['empty', 'is empty'], ['filled', 'is not empty']],
+  text: [
+    ['contains', 'contains'],
+    ['lacks', 'does not contain'],
+    ['is', 'is exactly'],
+    ['not', 'is not'],
+    ['empty', 'is empty'],
+    ['filled', 'is not empty'],
+  ],
+  number: [
+    ['is', '='],
+    ['not', '≠'],
+    ['gt', '>'],
+    ['gte', '≥'],
+    ['lt', '<'],
+    ['lte', '≤'],
+    ['empty', 'is empty'],
+    ['filled', 'is not empty'],
+  ],
+  time: [
+    ['gte', 'from'],
+    ['lt', 'before'],
+    ['is', 'is exactly'],
+    ['empty', 'is empty'],
+    ['filled', 'is not empty'],
+  ],
+  boolean: [
+    ['is', 'is'],
+    ['empty', 'is empty'],
+    ['filled', 'is not empty'],
+  ],
 });
 const NO_VALUE = new Set(['empty', 'filled']);
 export const needsValue = (op) => !NO_VALUE.has(op);
@@ -200,7 +228,7 @@ function filterValue(column, op, raw) {
   const bad = (hint) => new DataFileError(`"${raw}" doesn't fit the column ${column.name}.`, { hint });
   if (op === 'contains' || op === 'lacks') return String(raw).toLowerCase();
   if (column.type === 'number') {
-    const n = typeof raw === 'number' ? raw : readMoney(String(raw).trim()) ?? readNumber(String(raw).trim());
+    const n = typeof raw === 'number' ? raw : (readMoney(String(raw).trim()) ?? readNumber(String(raw).trim()));
     if (n === null) throw bad('Type a number, such as 42 or 3.5.');
     return n;
   }
@@ -232,15 +260,24 @@ export function compileFilter(table, filter) {
   if (op === 'weekday') return (row) => row[i] !== null && weekday(row[i]) === filter.value;
   const value = filterValue(column, op, filter.value);
   switch (op) {
-    case 'contains': return (row) => row[i] !== null && cellText(row[i], column).toLowerCase().includes(value);
-    case 'lacks': return (row) => row[i] === null || !cellText(row[i], column).toLowerCase().includes(value);
-    case 'is': return (row) => row[i] === value;
-    case 'not': return (row) => row[i] !== value;
-    case 'gt': return (row) => row[i] !== null && row[i] > value;
-    case 'gte': return (row) => row[i] !== null && row[i] >= value;
-    case 'lt': return (row) => row[i] !== null && row[i] < value;
-    case 'lte': return (row) => row[i] !== null && row[i] <= value;
-    default: throw new DataFileError(`Unknown filter "${op}".`);
+    case 'contains':
+      return (row) => row[i] !== null && cellText(row[i], column).toLowerCase().includes(value);
+    case 'lacks':
+      return (row) => row[i] === null || !cellText(row[i], column).toLowerCase().includes(value);
+    case 'is':
+      return (row) => row[i] === value;
+    case 'not':
+      return (row) => row[i] !== value;
+    case 'gt':
+      return (row) => row[i] !== null && row[i] > value;
+    case 'gte':
+      return (row) => row[i] !== null && row[i] >= value;
+    case 'lt':
+      return (row) => row[i] !== null && row[i] < value;
+    case 'lte':
+      return (row) => row[i] !== null && row[i] <= value;
+    default:
+      throw new DataFileError(`Unknown filter "${op}".`);
   }
 }
 
@@ -255,8 +292,7 @@ export function describeFilter(table, filter) {
     const show = (v) => (column.type === 'time' ? formatTime(v, v % DAY === 0) : formatNumber(v, 6));
     return `${column.name} from ${show(filter.value[0])} to before ${show(filter.value[1])}`;
   }
-  const label = FILTER_OPS[column.type].find(([id]) => id === filter.op)?.[1]
-    ?? FILTER_OPS.text.find(([id]) => id === filter.op)?.[1] ?? filter.op;
+  const label = FILTER_OPS[column.type].find(([id]) => id === filter.op)?.[1] ?? FILTER_OPS.text.find(([id]) => id === filter.op)?.[1] ?? filter.op;
   const value = typeof filter.value === 'number' ? cellText(filter.value, column) : String(filter.value);
   return `${column.name} ${label} ${value}`;
 }
@@ -319,7 +355,10 @@ function accumulator(op) {
   const values = op === 'median' ? [] : null;
   return {
     add(v) {
-      if (op === 'count') { n += 1; return; }
+      if (op === 'count') {
+        n += 1;
+        return;
+      }
       if (v === null) return;
       n += 1;
       if (op === 'distinct') seen.add(v);
@@ -353,7 +392,9 @@ function checkMeasure(table, measure) {
   if (measure.op === 'count') return -1;
   const i = columnIndex(table, measure.column);
   if (!known[2].includes(table.columns[i].type)) {
-    throw new DataFileError(`${known[1]} needs a number column, and ${measure.column} holds ${table.columns[i].type}.`, { hint: 'Pick another column or measure.' });
+    throw new DataFileError(`${known[1]} needs a number column, and ${measure.column} holds ${table.columns[i].type}.`, {
+      hint: 'Pick another column or measure.',
+    });
   }
   return i;
 }
@@ -431,27 +472,47 @@ function planGroups(table, indexes, group, bin) {
   const filterFor = (op, value) => ({ column: column.name, op, value });
   if (column.type === 'time' && bin === 'hour of day') {
     return {
-      i, kind: 'cycle', bin, key: (v) => new Date(v).getUTCHours(), keys: Array.from({ length: 24 }, (_, n) => n),
-      label: (k) => `${pad(k)}:00`, filter: (k) => filterFor('hour', k),
+      i,
+      kind: 'cycle',
+      bin,
+      key: (v) => new Date(v).getUTCHours(),
+      keys: Array.from({ length: 24 }, (_, n) => n),
+      label: (k) => `${pad(k)}:00`,
+      filter: (k) => filterFor('hour', k),
     };
   }
   if (column.type === 'time' && bin === 'day of week') {
     return {
-      i, kind: 'cycle', bin, key: weekday, keys: WEEKDAYS.map((_, n) => n),
-      label: (k) => WEEKDAYS[k], filter: (k) => filterFor('weekday', k),
+      i,
+      kind: 'cycle',
+      bin,
+      key: weekday,
+      keys: WEEKDAYS.map((_, n) => n),
+      label: (k) => WEEKDAYS[k],
+      filter: (k) => filterFor('weekday', k),
     };
   }
   const edges = column.type === 'time' || column.type === 'number' ? range(table.rows, indexes, i) : null;
   if (column.type === 'time' && edges) {
     const [lo, hi] = edges;
     const monthly = (v) => v === null || (v % DAY === 0 && new Date(v).getUTCDate() === 1);
-    let size = bin && bin !== 'auto' ? bin : hi > lo && indexes.every((r) => monthly(table.rows[r][i])) ? 'month' : BIN_ORDER.find((b) => (!column.dateOnly || approxBins(DAY, b) <= 1) && approxBins(hi - lo, b) <= 60) ?? 'year';
+    let size =
+      bin && bin !== 'auto'
+        ? bin
+        : hi > lo && indexes.every((r) => monthly(table.rows[r][i]))
+          ? 'month'
+          : (BIN_ORDER.find((b) => (!column.dateOnly || approxBins(DAY, b) <= 1) && approxBins(hi - lo, b) <= 60) ?? 'year');
     const asked = size;
     while (approxBins(hi - lo, size) > MAX_BINS && size !== 'year') size = BIN_ORDER[BIN_ORDER.indexOf(size) + 1];
     const keys = [];
     for (let k = binStart(lo, size); k <= hi && keys.length < 5000; k = nextBin(k, size)) keys.push(k);
     return {
-      i, kind: 'time', bin: size, keys, key: (v) => binStart(v, size), label: (k) => binLabel(k, size),
+      i,
+      kind: 'time',
+      bin: size,
+      keys,
+      key: (v) => binStart(v, size),
+      label: (k) => binLabel(k, size),
       filter: (k) => filterFor('range', [k, nextBin(k, size)]),
       note: size === asked ? '' : `One bar per ${asked} would be more than ${MAX_BINS} bars, so this shows one per ${size}.`,
     };
@@ -471,8 +532,14 @@ function planGroups(table, indexes, group, bin) {
       const last = Math.floor(hi / step);
       const at = (k) => Number((k * step).toPrecision(12));
       return {
-        i, kind: 'histogram', bin: step, keys: Array.from({ length: last - first + 1 }, (_, n) => first + n), key: (v) => Math.floor(v / step),
-        label: (k) => `${formatNumber(at(k), 6)} to ${formatNumber(at(k + 1), 6)}`, start: at, filter: (k) => filterFor('range', [at(k), at(k + 1)]),
+        i,
+        kind: 'histogram',
+        bin: step,
+        keys: Array.from({ length: last - first + 1 }, (_, n) => first + n),
+        key: (v) => Math.floor(v / step),
+        label: (k) => `${formatNumber(at(k), 6)} to ${formatNumber(at(k + 1), 6)}`,
+        start: at,
+        filter: (k) => filterFor('range', [at(k), at(k + 1)]),
       };
     }
     return { i, kind: 'bar', ordered: true, key: (v) => v, label: (k) => formatNumber(k, 6), filter: (k) => filterFor('is', k) };
@@ -524,7 +591,10 @@ export function groupRows(table, indexes, view) {
   for (const r of indexes) {
     const row = table.rows[r];
     const raw = row[plan.i];
-    if (raw === null && plan.kind !== 'bar') { missing += 1; continue; }
+    if (raw === null && plan.kind !== 'bar') {
+      missing += 1;
+      continue;
+    }
     const g = bucket(raw === null ? null : plan.key(raw));
     const v = m < 0 ? null : row[m];
     g.rows += 1;
@@ -579,7 +649,10 @@ export function profileColumn(table, indexes, name) {
     [out.min, out.max] = edges || [null, null];
     if (column.type === 'number') out.avg = filled ? total / filled : null;
   } else {
-    out.top = [...counts].sort((a, b) => b[1] - a[1] || compareValues(a[0], b[0])).slice(0, 3).map(([value, count]) => ({ value: String(value), count }));
+    out.top = [...counts]
+      .sort((a, b) => b[1] - a[1] || compareValues(a[0], b[0]))
+      .slice(0, 3)
+      .map(([value, count]) => ({ value: String(value), count }));
   }
   return out;
 }
@@ -592,8 +665,7 @@ export function suggestView(table) {
   const profiles = table.columns.map((c) => profileColumn(table, all, c.name));
   const usable = profiles.filter((p) => p.distinct > 1);
   const time = usable.find((p) => p.type === 'time');
-  const category = usable.filter((p) => p.type === 'text' || p.type === 'boolean')
-    .find((p) => p.distinct <= 30 && p.distinct <= Math.max(2, all.length / 2));
+  const category = usable.filter((p) => p.type === 'text' || p.type === 'boolean').find((p) => p.distinct <= 30 && p.distinct <= Math.max(2, all.length / 2));
   view.group = (time || category || usable.find((p) => p.type === 'number') || usable[0] || profiles[0]).name;
   return view;
 }

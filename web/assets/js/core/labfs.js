@@ -29,7 +29,13 @@ const isWindowsShell = (shell) => shell === 'cmd' || shell === 'powershell';
 
 function pathOk(path, shell) {
   if (isWindowsShell(shell)) {
-    return WINDOWS_PATH.test(path) && !path.split('\\').slice(1).some((p) => p.endsWith(' ') || p.endsWith('.'));
+    return (
+      WINDOWS_PATH.test(path) &&
+      !path
+        .split('\\')
+        .slice(1)
+        .some((p) => p.endsWith(' ') || p.endsWith('.'))
+    );
   }
   return POSIX_PATH.test(path) && !path.split('/').some((p) => p === '.' || p === '..');
 }
@@ -93,7 +99,10 @@ export function checkFiles(raw, shell, add) {
       if (typeof f.modified !== 'string' || !MODIFIED.test(f.modified)) add(`${p}.modified`, 'must be a date and time such as "2026-12-20 09:14"');
       else entry.modified = f.modified;
     }
-    for (const [k, pattern, example] of [['owner', OWNER, '"root" or "root:adm"'], ['mode', MODE, '"640" or "4755"']]) {
+    for (const [k, pattern, example] of [
+      ['owner', OWNER, '"root" or "root:adm"'],
+      ['mode', MODE, '"640" or "4755"'],
+    ]) {
       if (!given(f[k])) continue;
       if (windows) add(`${p}.${k}`, 'is only for bash and zsh labs');
       else if (typeof f[k] !== 'string' || !pattern.test(f[k])) add(`${p}.${k}`, `must look like ${example}`);
@@ -237,11 +246,20 @@ function globOne(pattern, at, ch) {
   return [end - at + 1, hit !== negate];
 }
 
-const CLASSES = { alnum: 'A-Za-z0-9', alpha: 'A-Za-z', digit: '0-9', lower: 'a-z', upper: 'A-Z', space: ' \\t', blank: ' \\t', xdigit: '0-9A-Fa-f', punct: '!-\\/:-@\\[-`{-~' };
+const CLASSES = {
+  alnum: 'A-Za-z0-9',
+  alpha: 'A-Za-z',
+  digit: '0-9',
+  lower: 'a-z',
+  upper: 'A-Z',
+  space: ' \\t',
+  blank: ' \\t',
+  xdigit: '0-9A-Fa-f',
+  punct: '!-\\/:-@\\[-`{-~',
+};
 const LETTER_CLASSES = { w: '[A-Za-z0-9_]', W: '[^A-Za-z0-9_]', s: '[ \\t]', S: '[^ \\t]' };
 const BOUNDARY = '(?:(?<![A-Za-z0-9_])(?=[A-Za-z0-9_])|(?<=[A-Za-z0-9_])(?![A-Za-z0-9_]))';
 const escapeChar = (ch) => ('\\^$.*+?()[]{}|/'.includes(ch) ? `\\${ch}` : ch);
-const has = (set, ch) => ch !== '' && set.includes(ch);
 
 /** A sticky match at `i`, or null. */
 function matchAt(re, s, i) {
@@ -618,7 +636,10 @@ export class LabFS {
       if (!Object.hasOwn(POSIX, name)) return null;
       const chunks = POSIX[name](this, this.expand(words.slice(1), cwd), stdin, cwd, last);
       shown.push(...chunks.filter((c) => (last || c[0]) && !(c[0] && quiet)));
-      stdin = chunks.filter((c) => !c[0]).map((c) => c[1]).join('');
+      stdin = chunks
+        .filter((c) => !c[0])
+        .map((c) => c[1])
+        .join('');
     }
     this.failed = !shown.some((c) => !c[0] && c[1]);
     return [this.show(shown), cwd];
@@ -721,7 +742,12 @@ export class LabFS {
         continue;
       }
       const folder = this.find(slash ? head + slash : '.', cwd);
-      const names = folder && folder.isDir ? this.listing(folder).filter((n) => globMatch(tail, n.name) && (tail.startsWith('.') || !n.hidden)).map((n) => n.name) : [];
+      const names =
+        folder && folder.isDir
+          ? this.listing(folder)
+              .filter((n) => globMatch(tail, n.name) && (tail.startsWith('.') || !n.hidden))
+              .map((n) => n.name)
+          : [];
       if (!names.length && this.shell === 'zsh') need();
       if (names.length) out.push(...names.map((name) => head + slash + name));
       else out.push(word);
@@ -808,7 +834,11 @@ export class LabFS {
 
   perms(node) {
     let out = node.isDir ? 'd' : '-';
-    for (const [shift, special, letter] of [[6, 0o4000, 's'], [3, 0o2000, 's'], [0, 0o1000, 't']]) {
+    for (const [shift, special, letter] of [
+      [6, 0o4000, 's'],
+      [3, 0o2000, 's'],
+      [0, 0o1000, 't'],
+    ]) {
       const bits = (node.mode >> shift) & 7;
       let x = bits & 1 ? 'x' : '-';
       if (node.mode & special) x = bits & 1 ? letter : letter.toUpperCase();
@@ -868,7 +898,12 @@ export class LabFS {
     const n = names.length;
     const grid = (rows, width) =>
       range(0, rows)
-        .map((r) => `${range(r, n, rows).map((k) => (k + rows < n ? names[k].padEnd(width(k)) : names[k])).join('')}\n`)
+        .map(
+          (r) =>
+            `${range(r, n, rows)
+              .map((k) => (k + rows < n ? names[k].padEnd(width(k)) : names[k]))
+              .join('')}\n`,
+        )
         .join('');
     if (this.mac) {
       const wide = Math.floor((widest(names) + 8) / 8) * 8;
@@ -925,7 +960,9 @@ export class LabFS {
         chunks.push([true, this.mac ? `ls: ${node.name}: Permission denied\n` : `ls: cannot open directory '${p}': Permission denied\n`]);
         return;
       }
-      const rows = this.listing(node).filter((n) => !n.hidden || opts.a || opts.A).map((n) => [n.name, n]);
+      const rows = this.listing(node)
+        .filter((n) => !n.hidden || opts.a || opts.A)
+        .map((n) => [n.name, n]);
       if (opts.a) rows.push(['.', node], ['..', this.parent(node)]);
       chunks.push([false, show(order(rows), true)]);
     });
@@ -939,10 +976,15 @@ export class LabFS {
     return this.read(files, stdin, cwd).map(([label, text, why]) => {
       if (text === null) return [true, `${name}: ${this.mac ? label : quoteName(label)}: ${why}\n`];
       if (!opts.n) return [false, text];
-      return [false, lines(text).map((line) => {
-        number += 1;
-        return `${String(number).padStart(6)}\t${line}\n`;
-      }).join('')];
+      return [
+        false,
+        lines(text)
+          .map((line) => {
+            number += 1;
+            return `${String(number).padStart(6)}\t${line}\n`;
+          })
+          .join(''),
+      ];
     });
   }
 
@@ -1020,8 +1062,18 @@ export class LabFS {
       .filter((a) => !['--color', '--color=auto', '--color=always', '--colour=auto'].includes(a))
       .map((a) => (/^-[0-9]+$/.test(a) ? `-C${a.slice(1)}` : a));
     const [opts, found, order] = this.options(args, 'ivcnlLowrRHhEFqs', 'eABCm', {
-      'ignore-case': 'i', 'invert-match': 'v', count: 'c', 'line-number': 'n', 'files-with-matches': 'l', 'only-matching': 'o', 'word-regexp': 'w',
-      recursive: 'r', 'extended-regexp': 'E', 'fixed-strings': 'F', 'no-filename': 'h', 'with-filename': 'H',
+      'ignore-case': 'i',
+      'invert-match': 'v',
+      count: 'c',
+      'line-number': 'n',
+      'files-with-matches': 'l',
+      'only-matching': 'o',
+      'word-regexp': 'w',
+      recursive: 'r',
+      'extended-regexp': 'E',
+      'fixed-strings': 'F',
+      'no-filename': 'h',
+      'with-filename': 'H',
     });
     let rest = found;
     let patterns = order.filter(([k]) => k === 'e').map(([, v]) => v);
@@ -1155,7 +1207,14 @@ export class LabFS {
       else groups.push([line, 1]);
     }
     const wide = this.mac ? 4 : 7;
-    return [[false, joined(groups.filter(([, n]) => (!opts.d || n > 1) && (!opts.u || n === 1)).map(([line, n]) => (opts.c ? `${String(n).padStart(wide)} ${line}` : line)))]];
+    return [
+      [
+        false,
+        joined(
+          groups.filter(([, n]) => (!opts.d || n > 1) && (!opts.u || n === 1)).map(([line, n]) => (opts.c ? `${String(n).padStart(wide)} ${line}` : line)),
+        ),
+      ],
+    ];
   }
 
   cut(args, stdin, cwd) {
@@ -1399,9 +1458,17 @@ export class LabFS {
         continue;
       }
       if (!rows.length && !(single && !deep)) continue;
-      const dots = single && ['', '/a', '/ad'].includes(kind) && place.path.length > 3 ? [['.', place], ['..', this.parent(place)]] : [];
+      const dots =
+        single && ['', '/a', '/ad'].includes(kind) && place.path.length > 3
+          ? [
+              ['.', place],
+              ['..', this.parent(place)],
+            ]
+          : [];
       const body = [...dots, ...rows.map((n) => [n.name, n])]
-        .map(([name, n]) => (n.isDir ? `${usDate(n.modified, true)}    <DIR>          ${name}\n` : `${usDate(n.modified, true)} ${commas(n.size).padStart(17)} ${name}\n`))
+        .map(([name, n]) =>
+          n.isDir ? `${usDate(n.modified, true)}    <DIR>          ${name}\n` : `${usDate(n.modified, true)} ${commas(n.size).padStart(17)} ${name}\n`,
+        )
         .join('');
       const here = rows.filter((n) => !n.isDir);
       const total = sum(here.map((n) => n.size));
@@ -1479,7 +1546,9 @@ export class LabFS {
     const named = rest.length > 1 || rest.some((p) => /[*?]/.test(p));
     this.empty = true;
     for (const [label, text] of texts) {
-      const hits = lines(text).map((x, k) => [k + 1, x]).filter(([, x]) => rx.test(x) !== flags.has('v'));
+      const hits = lines(text)
+        .map((x, k) => [k + 1, x])
+        .filter(([, x]) => rx.test(x) !== flags.has('v'));
       if (hits.length) this.empty = false;
       if (flags.has('m')) {
         if (hits.length) out.push(`${label}\n`);
@@ -1638,7 +1707,8 @@ export class LabFS {
     if ((first && last) || [first, last].some((x) => x !== undefined && !isDigits(x))) need();
     const out = [];
     for (const node of nodes) {
-      if (node.isDir) return ['error', [this.fail(`Get-Content: Unable to get content because it is a directory: '${node.path}'. Please use 'Get-ChildItem' instead.`)]];
+      if (node.isDir)
+        return ['error', [this.fail(`Get-Content: Unable to get content because it is a directory: '${node.path}'. Please use 'Get-ChildItem' instead.`)]];
       let here = lines(this.textOf(node));
       if (first !== undefined) here = here.slice(0, Number(first));
       if (last !== undefined) here = here.slice(Math.max(0, here.length - Number(last)));
@@ -1752,7 +1822,9 @@ export class LabFS {
     for (const n of data) {
       const folder = this.parent(n);
       if (folder !== place) {
-        out.push(`\n    Directory: ${folder.path}\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n`);
+        out.push(
+          `\n    Directory: ${folder.path}\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n`,
+        );
         place = folder;
       }
       const mode = `${n.isDir ? 'd-' : '-a'}-${n.hidden ? 'h' : '-'}-`;
@@ -1821,7 +1893,21 @@ const POWERSHELL = Object.freeze({
   'write-output': (fs, a, v) => fs.writeOutput(a, v),
 });
 const POWERSHELL_ALIASES = Object.freeze({
-  ls: 'get-childitem', dir: 'get-childitem', gci: 'get-childitem', cd: 'set-location', sl: 'set-location', chdir: 'set-location', pwd: 'get-location',
-  gl: 'get-location', cat: 'get-content', gc: 'get-content', type: 'get-content', sls: 'select-string', measure: 'measure-object', select: 'select-object',
-  sort: 'sort-object', echo: 'write-output', write: 'write-output',
+  ls: 'get-childitem',
+  dir: 'get-childitem',
+  gci: 'get-childitem',
+  cd: 'set-location',
+  sl: 'set-location',
+  chdir: 'set-location',
+  pwd: 'get-location',
+  gl: 'get-location',
+  cat: 'get-content',
+  gc: 'get-content',
+  type: 'get-content',
+  sls: 'select-string',
+  measure: 'measure-object',
+  select: 'select-object',
+  sort: 'sort-object',
+  echo: 'write-output',
+  write: 'write-output',
 });

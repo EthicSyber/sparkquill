@@ -5,7 +5,9 @@ import { test, expect, open, siteJson } from './helpers.mjs';
 const site = new URL('../../_site/', import.meta.url);
 const APART = ['404.html', 'runner.html']; // self-contained, tested on their own
 const pages = readdirSync(site).filter((f) => f.endsWith('.html') && !APART.includes(f));
-const academy = readdirSync(new URL('academy/', site), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+const academy = readdirSync(new URL('academy/', site), { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
 
 async function check(page, path) {
   await open(page, path);
@@ -13,7 +15,12 @@ async function check(page, path) {
   await expect(page.locator('.fault, .loading')).toHaveCount(0);
   await expect(page.locator('main')).not.toBeEmpty();
   // An address without the stamp can be answered from the cache of an older version (see build.stamp_assets).
-  const scripts = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => ['script', 'link'].includes(e.initiatorType) && /\.(js|css)\b/.test(e.name)).map((e) => e.name));
+  const scripts = await page.evaluate(() =>
+    performance
+      .getEntriesByType('resource')
+      .filter((e) => ['script', 'link'].includes(e.initiatorType) && /\.(js|css)\b/.test(e.name))
+      .map((e) => e.name),
+  );
   expect(scripts.length).toBeGreaterThan(2);
   expect(scripts.filter((url) => !url.includes('/vendor/') && !/\?v=[0-9a-f]{12}$/.test(url))).toEqual([]);
   const { wide, screen } = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth, screen: window.innerWidth }));

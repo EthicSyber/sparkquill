@@ -12,7 +12,11 @@ boot(async ({ store }) => {
     ['custom decks', String(Object.keys(loadCustomDecks(store)).length), 'ok'],
     ['runs logged', String((store.get(Keys.history, []) || []).length), 'ok'],
   ];
-  const draw = () => mount(list, rows.map(([k, v, s]) => [h('dt', {}, k), h('dd', { class: `status-${s}` }, v)]));
+  const draw = () =>
+    mount(
+      list,
+      rows.map(([k, v, s]) => [h('dt', {}, k), h('dd', { class: `status-${s}` }, v)]),
+    );
   draw();
   try {
     const catalog = await loadCatalog();

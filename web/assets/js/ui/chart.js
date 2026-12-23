@@ -69,9 +69,18 @@ export function chart(result, { slotOf, onPick, title }) {
   const rowCount = (g) => `${formatNumber(g.rows)} row${g.rows === 1 ? '' : 's'}`;
 
   const tip = h('div', { class: 'viz__tip', 'aria-live': 'polite', hidden: true });
-  const plot = h('div', { class: 'viz__plot', tabindex: '0', role: 'group', 'aria-label': `Chart: ${title}. Use the arrow keys to read the values${onPick ? ', and Enter to filter' : ''}.` });
+  const plot = h('div', {
+    class: 'viz__plot',
+    tabindex: '0',
+    role: 'group',
+    'aria-label': `Chart: ${title}. Use the arrow keys to read the values${onPick ? ', and Enter to filter' : ''}.`,
+  });
   const legend = split
-    ? h('ul', { class: 'viz__legend' }, series.map((name) => h('li', {}, h('span', { class: `viz__key ${isLine ? 'viz__key--line' : ''} ${classOf(name)}`, 'aria-hidden': 'true' }), name)))
+    ? h(
+        'ul',
+        { class: 'viz__legend' },
+        series.map((name) => h('li', {}, h('span', { class: `viz__key ${isLine ? 'viz__key--line' : ''} ${classOf(name)}`, 'aria-hidden': 'true' }), name)),
+      )
     : null;
   const wrap = h('div', { class: 'viz' }, legend, plot, tip);
   let active = -1;
@@ -88,13 +97,29 @@ export function chart(result, { slotOf, onPick, title }) {
     }
     if (index !== active) {
       const g = groups[index];
-      mount(tip,
+      mount(
+        tip,
         h('p', { class: 'viz__tip-title' }, g.label),
         split
-          ? h('ul', {}, series.filter((n) => g.parts.get(n)).map((n) => h('li', {}, h('span', { class: `viz__key viz__key--line ${classOf(n)}`, 'aria-hidden': 'true' }), h('strong', {}, show(g.parts.get(n))), ` ${n}`)))
+          ? h(
+              'ul',
+              {},
+              series
+                .filter((n) => g.parts.get(n))
+                .map((n) =>
+                  h(
+                    'li',
+                    {},
+                    h('span', { class: `viz__key viz__key--line ${classOf(n)}`, 'aria-hidden': 'true' }),
+                    h('strong', {}, show(g.parts.get(n))),
+                    ` ${n}`,
+                  ),
+                ),
+            )
           : h('p', {}, h('strong', {}, show(g.value)), counting ? ` row${g.rows === 1 ? '' : 's'}` : ` ${measureLabel(measure).toLowerCase()}`),
         split && counting ? h('p', { class: 'viz__tip-more' }, `${rowCount(g)} in all`) : null,
-        counting ? null : h('p', { class: 'viz__tip-more' }, `${split ? `${show(g.value)} overall, ` : ''}from ${rowCount(g)}`));
+        counting ? null : h('p', { class: 'viz__tip-more' }, `${split ? `${show(g.value)} overall, ` : ''}from ${rowCount(g)}`),
+      );
     }
     active = index;
     tip.hidden = false;
@@ -111,7 +136,7 @@ export function chart(result, { slotOf, onPick, title }) {
     const labelRoom = Math.min(width * 0.38, Math.max(60, ...groups.map((g) => Math.min(g.label.length, 30) * 7.4 + 14)));
     const valueRoom = 64;
     const height = groups.length * ROW + 6;
-    const total = (g) => (split ? series.reduce((n, name) => n + Math.max(0, g.parts.get(name) || 0), 0) : g.value ?? 0);
+    const total = (g) => (split ? series.reduce((n, name) => n + Math.max(0, g.parts.get(name) || 0), 0) : (g.value ?? 0));
     const lo = Math.min(0, ...groups.map(total));
     const hi = Math.max(0, ...groups.map(total)) || (lo < 0 ? 0 : 1);
     const left = labelRoom + (lo < 0 ? valueRoom : 0);
@@ -122,7 +147,13 @@ export function chart(result, { slotOf, onPick, title }) {
       const y = i * ROW + 3;
       const row = s('g', { class: 'viz__row' });
       row.append(s('rect', { class: 'viz__hit', x: 0, y, width, height: ROW }));
-      row.append(s('text', { class: 'viz__label', x: labelRoom - 10, y: y + ROW / 2, 'text-anchor': 'end', 'dominant-baseline': 'central' }, clip(g.label.replace(/\s+/g, ' '), Math.max(6, Math.floor((labelRoom - 12) / 7.4)))));
+      row.append(
+        s(
+          'text',
+          { class: 'viz__label', x: labelRoom - 10, y: y + ROW / 2, 'text-anchor': 'end', 'dominant-baseline': 'central' },
+          clip(g.label.replace(/\s+/g, ' '), Math.max(6, Math.floor((labelRoom - 12) / 7.4))),
+        ),
+      );
       const barY = y + (ROW - 18) / 2;
       if (split) {
         let x = zero;
@@ -130,7 +161,8 @@ export function chart(result, { slotOf, onPick, title }) {
         parts.forEach((name, n) => {
           const w = g.parts.get(name) * scale;
           const last = n === parts.length - 1;
-          if (w > 0.4) row.append(s('path', { class: `viz__mark ${classOf(name)}`, d: barPath(x, barY, Math.max(0.5, w - (last ? 0 : 2)), 18, last ? 'right' : '') }));
+          if (w > 0.4)
+            row.append(s('path', { class: `viz__mark ${classOf(name)}`, d: barPath(x, barY, Math.max(0.5, w - (last ? 0 : 2)), 18, last ? 'right' : '') }));
           x += w;
         });
       } else if (g.value) {
@@ -138,8 +170,14 @@ export function chart(result, { slotOf, onPick, title }) {
         row.append(s('path', { class: 'viz__mark viz-c0', d: barPath(g.value > 0 ? zero : zero - w, barY, w, 18, g.value > 0 ? 'right' : 'left') }));
       }
       const negative = !split && g.value < 0;
-      const end = zero + (split ? total(g) : g.value ?? 0) * scale + (negative ? -8 : 8);
-      row.append(s('text', { class: 'viz__value', x: end, y: y + ROW / 2, 'dominant-baseline': 'central', 'text-anchor': negative ? 'end' : 'start' }, g.value === null ? 'no value' : compact(g.value)));
+      const end = zero + (split ? total(g) : (g.value ?? 0)) * scale + (negative ? -8 : 8);
+      row.append(
+        s(
+          'text',
+          { class: 'viz__value', x: end, y: y + ROW / 2, 'dominant-baseline': 'central', 'text-anchor': negative ? 'end' : 'start' },
+          g.value === null ? 'no value' : compact(g.value),
+        ),
+      );
       return row;
     });
     svg.append(...rows, s('line', { class: 'viz__axis', x1: zero, x2: zero, y1: 0, y2: height }));
@@ -150,10 +188,12 @@ export function chart(result, { slotOf, onPick, title }) {
   }
 
   function drawPlot(width) {
-    const values = groups.flatMap((g) => {
-      if (split && !isLine) return [series.reduce((n, name) => n + Math.max(0, g.parts.get(name) || 0), 0)];
-      return names.map((n) => valueOf(g, n));
-    }).filter((v) => v !== null && v !== undefined);
+    const values = groups
+      .flatMap((g) => {
+        if (split && !isLine) return [series.reduce((n, name) => n + Math.max(0, g.parts.get(name) || 0), 0)];
+        return names.map((n) => valueOf(g, n));
+      })
+      .filter((v) => v !== null && v !== undefined);
     const edge = [Math.min(...values, isLine ? Infinity : 0), Math.max(...values, isLine ? -Infinity : 0)];
     if (!values.length) edge.splice(0, 2, 0, 1);
     // Lines may start above zero when the values sit far from it; bars never do.
@@ -199,7 +239,10 @@ export function chart(result, { slotOf, onPick, title }) {
         const alone = [];
         groups.forEach((g, i) => {
           const v = valueOf(g, name);
-          if (v === null || v === undefined) { pen = false; return; }
+          if (v === null || v === undefined) {
+            pen = false;
+            return;
+          }
           const before = i > 0 && valueOf(groups[i - 1], name) !== null;
           const after = i < groups.length - 1 && valueOf(groups[i + 1], name) !== null;
           if (!before && !after) alone.push([x(i), y(v)]);
@@ -227,28 +270,49 @@ export function chart(result, { slotOf, onPick, title }) {
             const tall = (g.parts.get(name) / (hi - lo)) * PLOT_HEIGHT;
             const last = n === parts.length - 1;
             const gap = last || tall < 3 ? 0 : 2;
-            column.append(s('path', { class: `viz__mark ${classOf(name)}`, d: barPath(at, base - tall + gap, w, Math.max(0.5, tall - gap), last ? 'top' : '') }));
+            column.append(
+              s('path', { class: `viz__mark ${classOf(name)}`, d: barPath(at, base - tall + gap, w, Math.max(0.5, tall - gap), last ? 'top' : '') }),
+            );
             base -= tall;
           });
         } else if (g.value) {
           const end = y(g.value);
-          column.append(s('path', { class: 'viz__mark viz-c0', d: barPath(at, Math.min(end, zero), w, Math.max(1, Math.abs(zero - end)), g.value > 0 ? 'top' : 'bottom') }));
+          column.append(
+            s('path', { class: 'viz__mark viz-c0', d: barPath(at, Math.min(end, zero), w, Math.max(1, Math.abs(zero - end)), g.value > 0 ? 'top' : 'bottom') }),
+          );
         }
         return column;
       });
       svg.append(...bars);
     }
     const topValue = (g) => Math.max(...names.map((n) => valueOf(g, n) ?? lo));
-    place = (i) => ({ x: x(i), y: isLine || !split ? y(Math.max(lo, topValue(groups[i]))) - 6 : y(Math.min(hi, series.reduce((n, name) => n + Math.max(0, groups[i].parts.get(name) || 0), 0))) - 6 });
+    place = (i) => ({
+      x: x(i),
+      y:
+        isLine || !split
+          ? y(Math.max(lo, topValue(groups[i]))) - 6
+          : y(
+              Math.min(
+                hi,
+                series.reduce((n, name) => n + Math.max(0, groups[i].parts.get(name) || 0), 0),
+              ),
+            ) - 6,
+    });
     highlight = (i) => {
       bars.forEach((bar, n) => bar.classList.toggle('is-active', n === i));
       if (!isLine) return;
       hair.setAttribute('visibility', i < 0 ? 'hidden' : 'visible');
-      if (i >= 0) { hair.setAttribute('x1', x(i)); hair.setAttribute('x2', x(i)); }
+      if (i >= 0) {
+        hair.setAttribute('x1', x(i));
+        hair.setAttribute('x2', x(i));
+      }
       dots.forEach((dot, n) => {
         const v = i < 0 ? null : valueOf(groups[i], names[n]);
         dot.setAttribute('visibility', v === null || v === undefined ? 'hidden' : 'visible');
-        if (v !== null && v !== undefined) { dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(v)); }
+        if (v !== null && v !== undefined) {
+          dot.setAttribute('cx', x(i));
+          dot.setAttribute('cy', y(v));
+        }
       });
     };
     nearest = (px) => (px < left - 4 ? -1 : Math.max(0, Math.min(groups.length - 1, Math.floor((px - left) / band))));
@@ -302,6 +366,6 @@ export function slotKeeper(count = 5) {
       for (const [old, taken] of slots) if (taken === slot) slots.delete(old);
       slots.set(name, slot);
     }
-    return (name) => (name === OTHER && !shown.has(name) ? count : slots.get(name) ?? count);
+    return (name) => (name === OTHER && !shown.has(name) ? count : (slots.get(name) ?? count));
   };
 }

@@ -11,10 +11,10 @@
 (function () {
   'use strict';
 
-  var inner = null;
-  var runId = null;
+  let inner = null;
+  let runId = null;
 
-  var BRIDGE = [
+  const BRIDGE = [
     '(function () {',
     '  var send = function (msg) { parent.postMessage(msg, "*"); };',
     '  function fmt(v, depth) {',
@@ -60,7 +60,7 @@
   ].join('\n');
 
   function bridgeTag() {
-    return '<script>' + BRIDGE + '<\/script>';
+    return '<script>' + BRIDGE + '</script>';
   }
 
   function run(kind, code) {
@@ -73,15 +73,16 @@
     inner.style.height = '100%';
     inner.style.display = 'block';
     inner.style.background = '#fff';
-    var safe = String(code).replace(/<\/script/gi, '<\\/script');
-    inner.srcdoc = kind === 'html'
-      ? bridgeTag() + String(code)
-      : '<!doctype html><html><head><meta charset="utf-8"></head><body>' + bridgeTag() + '<script>\n' + safe + '\n<\/script></body></html>';
+    const safe = String(code).replace(/<\/script/gi, '<\\/script');
+    inner.srcdoc =
+      kind === 'html'
+        ? bridgeTag() + String(code)
+        : '<!doctype html><html><head><meta charset="utf-8"></head><body>' + bridgeTag() + '<script>\n' + safe + '\n</script></body></html>';
     document.body.appendChild(inner);
   }
 
   window.addEventListener('message', function (e) {
-    var data = e.data;
+    const data = e.data;
     if (!data || typeof data !== 'object' || typeof data.sq !== 'string') return;
     if (e.source === window.parent && data.sq === 'run') {
       if ((data.kind !== 'js' && data.kind !== 'html') || typeof data.code !== 'string' || data.code.length > 100000) return;
@@ -90,7 +91,7 @@
       return;
     }
     if (inner && e.source === inner.contentWindow && runId !== null) {
-      var out = { sq: data.sq, id: runId };
+      const out = { sq: data.sq, id: runId };
       if (data.sq === 'out') {
         out.level = ['log', 'info', 'warn', 'error', 'debug'].indexOf(data.level) >= 0 ? data.level : 'log';
         out.text = String(data.text).slice(0, 10000);

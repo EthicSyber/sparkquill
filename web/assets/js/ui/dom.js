@@ -20,8 +20,7 @@ export function h(tag, attrs = {}, ...children) {
     else if (key === 'style') {
       if (typeof value !== 'object') throw new RenderError('style must be an object, e.g. { width: "50%" }.');
       for (const [prop, v] of Object.entries(value)) el.style.setProperty(prop, String(v));
-    }
-    else if (key.startsWith('on') && typeof value === 'function') el.addEventListener(key.slice(2), value);
+    } else if (key.startsWith('on') && typeof value === 'function') el.addEventListener(key.slice(2), value);
     else if (key === 'html') throw new RenderError('Refusing to set raw HTML.');
     else if (value === true) el.setAttribute(key, '');
     else el.setAttribute(key, String(value));

@@ -1,7 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore, recordResult, summariseHistory, Keys, NAMESPACE, HISTORY_LIMIT } from '../../web/assets/js/core/storage.js';
-import { fetchJson, parseDeckText, saveCustomDeck, loadCustomDecks, deleteCustomDeck, loadDeck, deckToJson, MAX_IMPORT_BYTES } from '../../web/assets/js/core/decks.js';
+import {
+  fetchJson,
+  parseDeckText,
+  saveCustomDeck,
+  loadCustomDecks,
+  deleteCustomDeck,
+  loadDeck,
+  deckToJson,
+  MAX_IMPORT_BYTES,
+} from '../../web/assets/js/core/decks.js';
 import { ErrorCode, StorageError, DeckValidationError, ImportExportError, DeckLoadError } from '../../web/assets/js/core/errors.js';
 import { FakeStorage, sampleDeck } from './helpers.mjs';
 
@@ -32,7 +41,10 @@ test('quota errors become StorageError(SQ_STORAGE_QUOTA)', () => {
     throw e;
   };
   const store = createStore({ backend });
-  assert.throws(() => store.set('k', 1), (e) => e instanceof StorageError && e.code === ErrorCode.STORAGE_QUOTA);
+  assert.throws(
+    () => store.set('k', 1),
+    (e) => e instanceof StorageError && e.code === ErrorCode.STORAGE_QUOTA,
+  );
 });
 
 test('missing localStorage falls back to memory', () => {
@@ -69,17 +81,26 @@ test('custom decks save, load, skip broken entries, and delete', () => {
 test('parseDeckText accepts only SparkQuill decks', () => {
   assert.equal(parseDeckText(JSON.stringify(sampleDeck())).deck.id, 'sample');
   const legacy = JSON.stringify([{ question: 'Q?', correct_answer: 'Yes', answers: ['Yes', 'No'] }]);
-  assert.throws(() => parseDeckText(legacy, { fileName: 'my_quiz.json' }), (e) => e.code === ErrorCode.LEGACY_FORMAT && /sparkquill convert my_quiz\.json/.test(e.hint));
+  assert.throws(
+    () => parseDeckText(legacy, { fileName: 'my_quiz.json' }),
+    (e) => e.code === ErrorCode.LEGACY_FORMAT && /sparkquill convert my_quiz\.json/.test(e.hint),
+  );
   assert.throws(() => parseDeckText('{oops'), ImportExportError);
   assert.throws(() => parseDeckText('   '), ImportExportError);
-  assert.throws(() => parseDeckText('x'.repeat(MAX_IMPORT_BYTES + 1)), (e) => e.code === ErrorCode.IMPORT_TOO_LARGE);
-  assert.throws(() => parseDeckText('{"hello":1}'), (e) => e.code === ErrorCode.LEGACY_FORMAT);
+  assert.throws(
+    () => parseDeckText('x'.repeat(MAX_IMPORT_BYTES + 1)),
+    (e) => e.code === ErrorCode.IMPORT_TOO_LARGE,
+  );
+  assert.throws(
+    () => parseDeckText('{"hello":1}'),
+    (e) => e.code === ErrorCode.LEGACY_FORMAT,
+  );
   assert.throws(() => parseDeckText(JSON.stringify({ ...sampleDeck(), extra: 1 })), DeckValidationError);
 });
 
 test('deckToJson validates before exporting', () => {
   const text = deckToJson(sampleDeck());
-  assert.match(text, /^\{\n  "\$schema": "\.\.\/schema\/deck\.schema\.json",\n  "schema": "sparkquill.deck\/1"/);
+  assert.match(text, /^\{\n {2}"\$schema": "\.\.\/schema\/deck\.schema\.json",\n {2}"schema": "sparkquill.deck\/1"/);
   assert.throws(() => deckToJson({}), DeckValidationError);
 });
 
@@ -105,7 +126,13 @@ test('fetchJson maps network failures to specific codes', async () => {
 
 test('loadDeck finds built-in and custom decks and checks the catalog id', async () => {
   const store = createStore({ backend: new FakeStorage() });
-  const catalog = { schema: 'sparkquill.catalog/1', decks: [{ id: 'sample', file: 'sample.json', title: 'Sample', count: 3 }, { id: 'liar', file: 'liar.json', title: 'Liar' }] };
+  const catalog = {
+    schema: 'sparkquill.catalog/1',
+    decks: [
+      { id: 'sample', file: 'sample.json', title: 'Sample', count: 3 },
+      { id: 'liar', file: 'liar.json', title: 'Liar' },
+    ],
+  };
   const fetchImpl = fakeFetch({ 'decks/index.json': catalog, 'decks/sample.json': sampleDeck(), 'decks/liar.json': sampleDeck() });
   const { deck, source } = await loadDeck('sample', { store, fetchImpl });
   assert.equal(source, 'builtin');

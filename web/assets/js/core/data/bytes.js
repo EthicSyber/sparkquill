@@ -14,7 +14,8 @@ export async function inflate(bytes, format, limit = MAX_UNPACKED) {
     stream = new DecompressionStream(format);
   } catch (err) {
     throw new DataFileError(`This browser can't unpack ${format} data.`, {
-      hint: 'Save the file again with gzip or Snappy compression, or without compression.', cause: err,
+      hint: 'Save the file again with gzip or Snappy compression, or without compression.',
+      cause: err,
     });
   }
   const chunks = [];
@@ -41,7 +42,10 @@ export async function inflate(bytes, format, limit = MAX_UNPACKED) {
   }
   const out = new Uint8Array(size);
   let at = 0;
-  for (const chunk of chunks) { out.set(chunk, at); at += chunk.length; }
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.length;
+  }
   return out;
 }
 
@@ -76,7 +80,8 @@ export function zipEntries(bytes) {
   if (end < stop || end < 0) throw new DataFileError('This ZIP archive is damaged: its list of files is missing.');
   const count = data.getUint16(end + 10, true);
   let at = data.getUint32(end + 16, true);
-  if (count === 0xffff || at === 0xffffffff) throw new DataFileError('This ZIP archive is too large to open here (ZIP64).', { hint: 'Unpack it and open one file.' });
+  if (count === 0xffff || at === 0xffffffff)
+    throw new DataFileError('This ZIP archive is too large to open here (ZIP64).', { hint: 'Unpack it and open one file.' });
   const entries = [];
   try {
     for (let n = 0; n < count; n += 1) {

@@ -32,7 +32,8 @@ boot(async ({ store }) => {
   const saveId = own ? labId : lab.id; // a lab of your own never touches the results of a published one
   document.title = `${lab.title} · SparkQuill Terminal Lab`;
   $('#lab-title').textContent = lab.title;
-  $('#lab-meta').textContent = `${PLATFORM_LABEL[lab.platform]} · ${SHELL_LABEL[lab.shell]} · ${lab.objectives.length} objective${lab.objectives.length === 1 ? '' : 's'}${lab.timeLimit ? ` · ${clock(lab.timeLimit)} challenge` : ''}`;
+  $('#lab-meta').textContent =
+    `${PLATFORM_LABEL[lab.platform]} · ${SHELL_LABEL[lab.shell]} · ${lab.objectives.length} objective${lab.objectives.length === 1 ? '' : 's'}${lab.timeLimit ? ` · ${clock(lab.timeLimit)} challenge` : ''}`;
 
   let session = null;
   let ticker = null;
@@ -90,11 +91,21 @@ boot(async ({ store }) => {
         ),
         richText(lab.briefing, 'rich lesson__body'),
         h('h2', { class: 'panel__title' }, 'Objectives'),
-        h('ol', { class: 'objectives objectives--preview' }, lab.objectives.map((o) => h('li', {}, o.task))),
+        h(
+          'ol',
+          { class: 'objectives objectives--preview' },
+          lab.objectives.map((o) => h('li', {}, o.task)),
+        ),
         timedBox
-          ? h('div', { class: 'toggles' }, h('label', { class: 'toggle' }, timedBox, h('span', {}, `Timed challenge (${clock(lab.timeLimit)}). Untick to practise without the clock.`)))
+          ? h(
+              'div',
+              { class: 'toggles' },
+              h('label', { class: 'toggle' }, timedBox, h('span', {}, `Timed challenge (${clock(lab.timeLimit)}). Untick to practise without the clock.`)),
+            )
           : null,
-        best?.best !== null && best?.best !== undefined ? h('p', { class: 'muted' }, `Your best time: ${clock(best.best)} · completed ${best.completions} of ${best.attempts} runs`) : null,
+        best?.best !== null && best?.best !== undefined
+          ? h('p', { class: 'muted' }, `Your best time: ${clock(best.best)} · completed ${best.completions} of ${best.attempts} runs`)
+          : null,
         h(
           'div',
           { class: 'actions' },
@@ -143,7 +154,9 @@ boot(async ({ store }) => {
     });
     const { input, out, banner } = term;
     const timerEl = session.timeLimit ? h('strong', { class: 'lab-timer__value' }, clock(session.timeLimit - elapsedBefore)) : null;
-    const timerBox = timerEl ? h('p', { class: 'lab-timer', role: 'timer', 'aria-label': 'Time left' }, h('span', { 'aria-hidden': 'true' }, '⏱ '), timerEl) : null;
+    const timerBox = timerEl
+      ? h('p', { class: 'lab-timer', role: 'timer', 'aria-label': 'Time left' }, h('span', { 'aria-hidden': 'true' }, '⏱ '), timerEl)
+      : null;
     const timeLive = h('p', { class: 'visually-hidden', 'aria-live': 'assertive' });
     const objectiveList = h('ol', { class: 'objectives' });
     const progress = h('p', { class: 'lab-progress' });
@@ -152,9 +165,16 @@ boot(async ({ store }) => {
     function drawObjectives() {
       mount(
         objectiveList,
-        session.objectives().map(({ objective, done }) =>
-          h('li', { class: ['objective', done && 'is-done'] }, h('span', { class: 'objective__mark', 'aria-hidden': 'true' }, done ? '✓' : '○'), h('span', {}, objective.task, done ? h('span', { class: 'visually-hidden' }, ' (done)') : null)),
-        ),
+        session
+          .objectives()
+          .map(({ objective, done }) =>
+            h(
+              'li',
+              { class: ['objective', done && 'is-done'] },
+              h('span', { class: 'objective__mark', 'aria-hidden': 'true' }, done ? '✓' : '○'),
+              h('span', {}, objective.task, done ? h('span', { class: 'visually-hidden' }, ' (done)') : null),
+            ),
+          ),
       );
       progress.textContent = `${session.done.length}/${session.total} objectives`;
       hintsEl.textContent = `Hints used: ${session.state.hints}`;
@@ -226,7 +246,21 @@ boot(async ({ store }) => {
             'div',
             { class: 'actions' },
             hintBtn,
-            h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => { stopTicker(); elapsedBefore = elapsed(); startedAt = 0; save(); renderBriefing(); } }, 'Pause'),
+            h(
+              'button',
+              {
+                class: 'btn btn--small btn--ghost',
+                type: 'button',
+                onclick: () => {
+                  stopTicker();
+                  elapsedBefore = elapsed();
+                  startedAt = 0;
+                  save();
+                  renderBriefing();
+                },
+              },
+              'Pause',
+            ),
             h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => finish('exit') }, 'End lab'),
           ),
           keyHints('term-keys', term.completes),
@@ -284,31 +318,54 @@ boot(async ({ store }) => {
         h('h2', { class: 'results__eyebrow' }, 'LAB REPORT'),
         h('p', { class: ['results__score', r.complete ? 'is-good' : r.done ? 'is-mid' : 'is-bad'], tabindex: '-1' }, title),
         h('p', { class: 'results__line' }, line),
-        h('p', { class: 'muted' }, `Hints used: ${r.hints} · wrong commands: ${r.misses} · commands typed: ${r.commands}${entry?.best ? ` · best: ${clock(entry.best)}` : ''}`),
+        h(
+          'p',
+          { class: 'muted' },
+          `Hints used: ${r.hints} · wrong commands: ${r.misses} · commands typed: ${r.commands}${entry?.best ? ` · best: ${clock(entry.best)}` : ''}`,
+        ),
         award ? awardPanel(award) : null,
         h(
           'ol',
           { class: 'objectives objectives--report' },
-          session.objectives().map(({ objective, done }) =>
-            h(
-              'li',
-              { class: ['objective', done && 'is-done'] },
-              h('span', { class: 'objective__mark', 'aria-hidden': 'true' }, done ? '✓' : '✗'),
+          session
+            .objectives()
+            .map(({ objective, done }) =>
               h(
-                'span',
-                {},
-                objective.task,
-                done
-                  ? null
-                  : h('span', { class: 'objective__answer' }, ' One answer: ', h('code', {}, objective.match === 'regex' ? objective.hint || objective.task : objective.accept[0])),
+                'li',
+                { class: ['objective', done && 'is-done'] },
+                h('span', { class: 'objective__mark', 'aria-hidden': 'true' }, done ? '✓' : '✗'),
+                h(
+                  'span',
+                  {},
+                  objective.task,
+                  done
+                    ? null
+                    : h(
+                        'span',
+                        { class: 'objective__answer' },
+                        ' One answer: ',
+                        h('code', {}, objective.match === 'regex' ? objective.hint || objective.task : objective.accept[0]),
+                      ),
+                ),
               ),
             ),
-          ),
         ),
         h(
           'div',
           { class: 'actions' },
-          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => { store.remove(Keys.lab(saveId)); session = null; renderBriefing(); } }, 'Run it again'),
+          h(
+            'button',
+            {
+              class: 'btn btn--primary',
+              type: 'button',
+              onclick: () => {
+                store.remove(Keys.lab(saveId));
+                session = null;
+                renderBriefing();
+              },
+            },
+            'Run it again',
+          ),
           h('a', { class: 'btn btn--ghost', href: 'terminal.html' }, 'All labs'),
         ),
       ),
@@ -331,7 +388,14 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
-    mount(stage, profileCard(loadProfile(store)), speedrunCard(), dataCards(), labGrid(catalog.labs, results), h('section', { class: 'library lab-group', id: 'your-labs' }));
+    mount(
+      stage,
+      profileCard(loadProfile(store)),
+      speedrunCard(),
+      dataCards(),
+      labGrid(catalog.labs, results),
+      h('section', { class: 'library lab-group', id: 'your-labs' }),
+    );
     renderOwn();
   }
 
@@ -339,27 +403,36 @@ boot(async ({ store }) => {
   function renderOwn() {
     const labs = Object.values(loadCustomLabs(store)).map((l) => ({ ...l, objectives: l.objectives.length }));
     const results = store.get(Keys.labResults, {}) || {};
-    const remove = (l) => h('button', {
-      class: 'btn btn--danger',
-      type: 'button',
-      onclick: () => {
-        // eslint-disable-next-line no-alert
-        if (!window.confirm(`Delete "${l.title}" from this browser? Export it first if you want to keep it.`)) return;
-        try {
-          deleteCustomLab(store, l.id);
-          toast(`Deleted "${l.title}".`, 'success');
-          renderOwn();
-        } catch (err) {
-          toastError(err);
-        }
-      },
-    }, 'Delete');
+    const remove = (l) =>
+      h(
+        'button',
+        {
+          class: 'btn btn--danger',
+          type: 'button',
+          onclick: () => {
+            // eslint-disable-next-line no-alert
+            if (!window.confirm(`Delete "${l.title}" from this browser? Export it first if you want to keep it.`)) return;
+            try {
+              deleteCustomLab(store, l.id);
+              toast(`Deleted "${l.title}".`, 'success');
+              renderOwn();
+            } catch (err) {
+              toastError(err);
+            }
+          },
+        },
+        'Delete',
+      );
     const edit = (l) => h('a', { class: 'btn btn--ghost', href: `lab-builder.html?lab=${encodeURIComponent(l.id)}` }, 'Edit');
     mount(
       $('#your-labs'),
       h('h2', { class: 'section-title' }, 'Your labs'),
       labs.length
-        ? h('div', { class: 'deck-grid' }, labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), remove(l)] })))
+        ? h(
+            'div',
+            { class: 'deck-grid' },
+            labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), remove(l)] })),
+          )
         : h('p', { class: 'muted' }, 'Write a lab of your own: a scenario, objectives, and files or outputs for the shell. Nothing here yet.'),
       h('p', { class: 'actions' }, h('a', { class: 'btn', href: 'lab-builder.html' }, 'Build a lab')),
     );
@@ -368,20 +441,37 @@ boot(async ({ store }) => {
   /** Speed runs have their own page (speedrun.html). */
   function speedrunCard() {
     const { boards } = loadBoards(store.get(Keys.speedrun, null));
-    const best = Math.max(0, ...Object.values(boards).flat().map((r) => r.score));
+    const best = Math.max(
+      0,
+      ...Object.values(boards)
+        .flat()
+        .map((r) => r.score),
+    );
     return h(
       'section',
       { class: 'library lab-group' },
       h('h2', { class: 'section-title' }, 'Against the clock'),
-      h('div', { class: 'deck-grid' }, h(
-        'article',
-        { class: 'deck-card lab-card panel' },
-        h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'Speed run'), h('span', { class: 'deck-card__count' }, '3 lives')),
-        h('p', { class: 'deck-card__desc' }, 'One task, one command, a few seconds. Climb from pwd to the hard ones, keep the combo going, and beat your own leaderboard.'),
-        h('ul', { class: 'tags' }, ['Linux', 'Windows', 'PowerShell', 'Cisco IOS', 'Git'].map((t) => h('li', { class: 'tag' }, t))),
-        h('p', { class: 'deck-card__score' }, best ? `Best score ${best.toLocaleString('en-US')}` : 'Not attempted'),
-        h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'speedrun.html' }, 'Start a run')),
-      )),
+      h(
+        'div',
+        { class: 'deck-grid' },
+        h(
+          'article',
+          { class: 'deck-card lab-card panel' },
+          h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'Speed run'), h('span', { class: 'deck-card__count' }, '3 lives')),
+          h(
+            'p',
+            { class: 'deck-card__desc' },
+            'One task, one command, a few seconds. Climb from pwd to the hard ones, keep the combo going, and beat your own leaderboard.',
+          ),
+          h(
+            'ul',
+            { class: 'tags' },
+            ['Linux', 'Windows', 'PowerShell', 'Cisco IOS', 'Git'].map((t) => h('li', { class: 'tag' }, t)),
+          ),
+          h('p', { class: 'deck-card__score' }, best ? `Best score ${best.toLocaleString('en-US')}` : 'Not attempted'),
+          h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'speedrun.html' }, 'Start a run')),
+        ),
+      ),
     );
   }
 
@@ -395,23 +485,46 @@ boot(async ({ store }) => {
       'section',
       { class: 'library lab-group sql-card' },
       h('h2', { class: 'section-title' }, 'Data and databases'),
-      h('div', { class: 'deck-grid' }, h(
-        'article',
-        { class: 'deck-card lab-card panel' },
-        h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'SQL console'), h('span', { class: 'deck-card__count' }, 'real SQLite')),
-        h('p', { class: 'deck-card__desc' }, 'Run real SQL on a sample shop database in your browser. Exercises from SELECT to window functions check your answers against the actual rows.'),
-        h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'SQL'), h('li', { class: 'tag' }, 'no clock')),
-        h('p', { class: 'deck-card__score' }, solved ? `${solved} exercise${solved === 1 ? '' : 's'} solved` : 'Not attempted'),
-        h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'sql.html' }, 'Open console')),
-      ), h(
-        'article',
-        { class: 'deck-card lab-card panel' },
-        h('header', { class: 'deck-card__head' }, h('h3', { class: 'deck-card__title' }, 'Data dashboard'), h('span', { class: 'deck-card__count' }, 'your files too')),
-        h('p', { class: 'deck-card__desc' }, 'Open logs, CSV, JSON, Excel, SQLite, Parquet and XML files, then filter and chart them. Nine practice files hide an attack, a broken checkout and more to find.'),
-        h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'Data files'), h('li', { class: 'tag' }, 'no clock')),
-        h('p', { class: 'deck-card__score' }, answered ? `${answered} question${answered === 1 ? '' : 's'} solved` : 'Not attempted'),
-        h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'data.html' }, 'Open dashboard')),
-      )),
+      h(
+        'div',
+        { class: 'deck-grid' },
+        h(
+          'article',
+          { class: 'deck-card lab-card panel' },
+          h(
+            'header',
+            { class: 'deck-card__head' },
+            h('h3', { class: 'deck-card__title' }, 'SQL console'),
+            h('span', { class: 'deck-card__count' }, 'real SQLite'),
+          ),
+          h(
+            'p',
+            { class: 'deck-card__desc' },
+            'Run real SQL on a sample shop database in your browser. Exercises from SELECT to window functions check your answers against the actual rows.',
+          ),
+          h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'SQL'), h('li', { class: 'tag' }, 'no clock')),
+          h('p', { class: 'deck-card__score' }, solved ? `${solved} exercise${solved === 1 ? '' : 's'} solved` : 'Not attempted'),
+          h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'sql.html' }, 'Open console')),
+        ),
+        h(
+          'article',
+          { class: 'deck-card lab-card panel' },
+          h(
+            'header',
+            { class: 'deck-card__head' },
+            h('h3', { class: 'deck-card__title' }, 'Data dashboard'),
+            h('span', { class: 'deck-card__count' }, 'your files too'),
+          ),
+          h(
+            'p',
+            { class: 'deck-card__desc' },
+            'Open logs, CSV, JSON, Excel, SQLite, Parquet and XML files, then filter and chart them. Nine practice files hide an attack, a broken checkout and more to find.',
+          ),
+          h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'Data files'), h('li', { class: 'tag' }, 'no clock')),
+          h('p', { class: 'deck-card__score' }, answered ? `${answered} question${answered === 1 ? '' : 's'} solved` : 'Not attempted'),
+          h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'data.html' }, 'Open dashboard')),
+        ),
+      ),
     );
   }
 });

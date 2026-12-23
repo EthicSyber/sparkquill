@@ -10,18 +10,27 @@ export const siteJson = (path) => JSON.parse(readFileSync(new URL(path, site), '
 
 export const test = base.extend({
   /** Add a pattern for a problem the test causes on purpose. */
-  expectedProblems: async ({}, use) => { await use([]); },
+  expectedProblems: async ({}, use) => {
+    await use([]);
+  },
   page: async ({ page, expectedProblems }, use) => {
     const problems = [];
     page.on('pageerror', (err) => problems.push(`error: ${err.message}`));
-    page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console: ${msg.text()}`); });
-    page.on('response', (res) => { if (res.status() >= 400) problems.push(`${res.status()}: ${res.url()}`); });
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) problems.push(`${res.status()}: ${res.url()}`);
+    });
     page.on('requestfailed', (req) => {
       // Leaving a page cancels what it was still loading.
       if (req.failure()?.errorText !== 'net::ERR_ABORTED') problems.push(`${req.failure()?.errorText}: ${req.url()}`);
     });
     await use(page);
-    expect(problems.filter((p) => !expectedProblems.some((known) => known.test(p))), 'problems the browser reported').toEqual([]);
+    expect(
+      problems.filter((p) => !expectedProblems.some((known) => known.test(p))),
+      'problems the browser reported',
+    ).toEqual([]);
   },
 });
 
@@ -37,9 +46,37 @@ export const DECK = {
   id: 'browser-test',
   title: 'Browser test deck',
   questions: [
-    { id: 'q1', type: 'multiple-choice', prompt: 'Which port does HTTPS use?', choices: [{ id: 'A', text: '443' }, { id: 'B', text: '80' }], answer: 'A' },
-    { id: 'q2', type: 'true-false', prompt: 'SSH encrypts its traffic.', choices: [{ id: 'A', text: 'True' }, { id: 'B', text: 'False' }], answer: 'A' },
-    { id: 'q3', type: 'multi-select', prompt: 'Which two are private ranges?', choices: [{ id: 'A', text: '10.0.0.0/8' }, { id: 'B', text: '192.168.0.0/16' }, { id: 'C', text: '8.8.8.0/24' }], answer: ['A', 'B'] },
+    {
+      id: 'q1',
+      type: 'multiple-choice',
+      prompt: 'Which port does HTTPS use?',
+      choices: [
+        { id: 'A', text: '443' },
+        { id: 'B', text: '80' },
+      ],
+      answer: 'A',
+    },
+    {
+      id: 'q2',
+      type: 'true-false',
+      prompt: 'SSH encrypts its traffic.',
+      choices: [
+        { id: 'A', text: 'True' },
+        { id: 'B', text: 'False' },
+      ],
+      answer: 'A',
+    },
+    {
+      id: 'q3',
+      type: 'multi-select',
+      prompt: 'Which two are private ranges?',
+      choices: [
+        { id: 'A', text: '10.0.0.0/8' },
+        { id: 'B', text: '192.168.0.0/16' },
+        { id: 'C', text: '8.8.8.0/24' },
+      ],
+      answer: ['A', 'B'],
+    },
     { id: 'q4', type: 'command', prompt: 'Print the working folder.', accept: ['pwd'], shell: '$' },
   ],
 };

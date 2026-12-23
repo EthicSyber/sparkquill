@@ -23,7 +23,14 @@ for (const file of pages) {
   });
 }
 
-for (const path of ['javascript/', 'javascript/j02-values-and-types', 'html-css/h02-text-and-meaning', 'python-reference/', 'kql-reference/joins-lookup-and-union', 'docs/how-to-learn-here']) {
+for (const path of [
+  'javascript/',
+  'javascript/j02-values-and-types',
+  'html-css/h02-text-and-meaning',
+  'python-reference/',
+  'kql-reference/joins-lookup-and-union',
+  'docs/how-to-learn-here',
+]) {
   test(`academy/${path} is accessible`, async ({ page }) => {
     await open(page, `academy/${path}`);
     await audit(page, path);

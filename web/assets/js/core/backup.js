@@ -28,7 +28,8 @@ export function exportBackup(profile, academy, exportedAt = new Date().toISOStri
  * listing every problem (an Academy notes file is pointed to the Academy page).
  */
 export function checkBackup(raw) {
-  if (!isPlainObject(raw)) throw new ImportExportError('This is not a SparkQuill backup.', { details: { issues: [{ path: 'file', message: 'must be a JSON object' }] } });
+  if (!isPlainObject(raw))
+    throw new ImportExportError('This is not a SparkQuill backup.', { details: { issues: [{ path: 'file', message: 'must be a JSON object' }] } });
   if (raw.schema === EXPORT_SCHEMA) {
     throw new ImportExportError('This is an Academy notes file, not a backup.', { hint: 'Import it on the Academy page, under Your notes.' });
   }
@@ -37,7 +38,8 @@ export function checkBackup(raw) {
   for (const k of Object.keys(raw)) {
     if (!['schema', 'exportedAt', 'profile', 'academy'].includes(k)) issues.push({ path: k, message: 'is not allowed' });
   }
-  if (!isPlainObject(raw.profile) || raw.profile.version !== PROFILE_VERSION) issues.push({ path: 'profile', message: `must be a profile object with "version": ${PROFILE_VERSION}` });
+  if (!isPlainObject(raw.profile) || raw.profile.version !== PROFILE_VERSION)
+    issues.push({ path: 'profile', message: `must be a profile object with "version": ${PROFILE_VERSION}` });
   let academy = null;
   if (!isPlainObject(raw.academy)) issues.push({ path: 'academy', message: 'must be an object with done and notes' });
   else {
@@ -49,7 +51,10 @@ export function checkBackup(raw) {
     }
   }
   if (issues.length) {
-    const shown = issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`).join('; ');
+    const shown = issues
+      .slice(0, 5)
+      .map((i) => `${i.path}: ${i.message}`)
+      .join('; ');
     throw new ImportExportError(`The backup was refused. ${shown}${issues.length > 5 ? ` (+${issues.length - 5} more)` : ''}`, { details: { issues } });
   }
   return { profile: normaliseProfile(raw.profile), academy };

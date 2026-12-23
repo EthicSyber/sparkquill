@@ -20,16 +20,37 @@ const HEX_ROWS = 4096;
 
 /** Ways to read a text file by hand, when the guess is wrong. */
 export const READ_AS = Object.freeze([
-  ['auto', 'Work it out'], ['delimited', 'CSV or other separated text'], ['json', 'JSON'], ['jsonl', 'JSON Lines'],
-  ['log', 'Log'], ['xml', 'XML'], ['lines', 'Plain lines'],
+  ['auto', 'Work it out'],
+  ['delimited', 'CSV or other separated text'],
+  ['json', 'JSON'],
+  ['jsonl', 'JSON Lines'],
+  ['log', 'Log'],
+  ['xml', 'XML'],
+  ['lines', 'Plain lines'],
 ]);
 
 const SIGNATURES = [
-  ['%PDF', 'PDF document'], ['\x89PNG', 'PNG image'], ['\xff\xd8\xff', 'JPEG image'], ['GIF8', 'GIF image'], ['\x7fELF', 'Linux program (ELF)'],
-  ['MZ', 'Windows program'], ['\xcf\xfa\xed\xfe', 'macOS program (Mach-O)'], ['\xca\xfe\xba\xbe', 'macOS program or Java class'],
-  ['\xd4\xc3\xb2\xa1', 'Packet capture (pcap)'], ['\x0a\x0d\x0d\x0a', 'Packet capture (pcapng)'], ['ElfFile\0', 'Windows event log (evtx)'],
-  ['7z\xbc\xaf\x27\x1c', '7-Zip archive'], ['Rar!', 'RAR archive'], ['BZh', 'bzip2 file'], ['\xfd7zXZ', 'xz file'], ['\x28\xb5\x2f\xfd', 'Zstandard file'],
-  ['\xd0\xcf\x11\xe0', 'Old Office document (.xls, .doc)'], ['ORC', 'ORC data'], ['Obj\x01', 'Avro data'], ['ARROW1', 'Arrow data'], ['RIFF', 'RIFF media file'],
+  ['%PDF', 'PDF document'],
+  ['\x89PNG', 'PNG image'],
+  ['\xff\xd8\xff', 'JPEG image'],
+  ['GIF8', 'GIF image'],
+  ['\x7fELF', 'Linux program (ELF)'],
+  ['MZ', 'Windows program'],
+  ['\xcf\xfa\xed\xfe', 'macOS program (Mach-O)'],
+  ['\xca\xfe\xba\xbe', 'macOS program or Java class'],
+  ['\xd4\xc3\xb2\xa1', 'Packet capture (pcap)'],
+  ['\x0a\x0d\x0d\x0a', 'Packet capture (pcapng)'],
+  ['ElfFile\0', 'Windows event log (evtx)'],
+  ['7z\xbc\xaf\x27\x1c', '7-Zip archive'],
+  ['Rar!', 'RAR archive'],
+  ['BZh', 'bzip2 file'],
+  ['\xfd7zXZ', 'xz file'],
+  ['\x28\xb5\x2f\xfd', 'Zstandard file'],
+  ['\xd0\xcf\x11\xe0', 'Old Office document (.xls, .doc)'],
+  ['ORC', 'ORC data'],
+  ['Obj\x01', 'Avro data'],
+  ['ARROW1', 'Arrow data'],
+  ['RIFF', 'RIFF media file'],
 ];
 
 const ascii = (bytes, n) => String.fromCharCode(...bytes.subarray(0, n));
@@ -64,7 +85,9 @@ function openSqlite(bytes, SQL) {
   let names;
   try {
     db = new SQL.Database(copy);
-    names = (db.exec("SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' ORDER BY type, name")[0]?.values || []).map(([n]) => n);
+    names = (db.exec("SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' ORDER BY type, name")[0]?.values || []).map(
+      ([n]) => n,
+    );
   } catch (err) {
     if (db) db.close();
     throw fail(err, 'SQLite could not open this database.');
@@ -98,10 +121,19 @@ function openText(text, name, readAs, now) {
   const start = clean.slice(0, 1000).trimStart();
   const extension = (/\.([a-z0-9]+)$/i.exec(name)?.[1] || '').toLowerCase();
   const title = name.replace(/\.[^.]+$/, '') || name;
-  const json = (strict) => { const t = readJson(clean, title, { strict }); return t && { format: 'json', label: 'JSON', tables: t }; };
-  const jsonl = (strict) => { const t = readJsonLines(clean, title, { strict }); return t && { format: 'jsonl', label: 'JSON Lines', tables: t }; };
+  const json = (strict) => {
+    const t = readJson(clean, title, { strict });
+    return t && { format: 'json', label: 'JSON', tables: t };
+  };
+  const jsonl = (strict) => {
+    const t = readJsonLines(clean, title, { strict });
+    return t && { format: 'jsonl', label: 'JSON Lines', tables: t };
+  };
   const xml = () => ({ format: 'xml', label: 'XML', tables: readXml(clean, title) });
-  const log = () => { const found = readLog(clean, title, { now }); return found && { format: 'log', ...found }; };
+  const log = () => {
+    const found = readLog(clean, title, { now });
+    return found && { format: 'log', ...found };
+  };
   const delimited = (delimiter) => {
     const t = readDelimited(clean, title, delimiter ? { delimiter } : {});
     const kind = { ',': 'CSV', '\t': 'Tab-separated text', ';': 'CSV (semicolons)', '|': 'Text separated by |' }[delimiter || sniffDelimiter(clean) || ','];
@@ -110,7 +142,8 @@ function openText(text, name, readAs, now) {
   const plain = () => ({ format: 'lines', label: 'Plain text', tables: readLines(clean, title) });
   if (readAs !== 'auto') {
     const found = { delimited, json: () => json(true), jsonl: () => jsonl(true), log, xml, lines: plain }[readAs]?.();
-    if (!found) throw new DataFileError(`This file doesn't read as ${READ_AS.find(([id]) => id === readAs)?.[1] ?? readAs}.`, { hint: 'Pick another way to read it.' });
+    if (!found)
+      throw new DataFileError(`This file doesn't read as ${READ_AS.find(([id]) => id === readAs)?.[1] ?? readAs}.`, { hint: 'Pick another way to read it.' });
     return found;
   }
   if (!start) throw new DataFileError('This file is empty.', { hint: 'Pick a file with some data in it.' });
@@ -140,7 +173,9 @@ function openText(text, name, readAs, now) {
  */
 export async function openFile(bytes, name, { loadSqlite, readAs = 'auto', now } = {}) {
   if (bytes.length > MAX_FILE) {
-    throw new DataFileError(`This file is ${Math.round(bytes.length / 1048576)} MB, and the limit is ${MAX_FILE / 1048576} MB.`, { hint: 'Open a smaller part of it.' });
+    throw new DataFileError(`This file is ${Math.round(bytes.length / 1048576)} MB, and the limit is ${MAX_FILE / 1048576} MB.`, {
+      hint: 'Open a smaller part of it.',
+    });
   }
   if (!bytes.length) throw new DataFileError('This file is empty.', { hint: 'Pick a file with some data in it.' });
   const base = { name, size: bytes.length, notes: [], isText: false };
@@ -174,7 +209,10 @@ export async function openFile(bytes, name, { loadSqlite, readAs = 'auto', now }
       const rows = files.map((e) => [e.name, e.size, e.packed, e.time, e.encrypted]);
       const types = [{ type: 'text' }, { type: 'number' }, { type: 'number' }, { type: 'time', dateOnly: false }, { type: 'boolean' }];
       return {
-        ...base, format: 'zip', label: 'ZIP archive', notes: ['This lists the files in the archive. Unpack it to open one of them.'],
+        ...base,
+        format: 'zip',
+        label: 'ZIP archive',
+        notes: ['This lists the files in the archive. Unpack it to open one of them.'],
         tables: ready([makeTable('files', ['file', 'size', 'packed size', 'changed', 'locked'], rows, { types })]),
       };
     }
@@ -182,8 +220,11 @@ export async function openFile(bytes, name, { loadSqlite, readAs = 'auto', now }
     const text = signature && !/^(MZ|ORC|BZh|RIFF|GIF8|Rar!)$/.test(signature[0]) ? null : decodeText(bytes);
     if (text === null) {
       return {
-        ...base, format: 'binary', label: signature ? signature[1] : 'Binary file', tables: ready([hexTable(bytes, 'bytes')]),
-        notes: ['This page can\'t read this kind of file as a table, so it shows the raw bytes.'],
+        ...base,
+        format: 'binary',
+        label: signature ? signature[1] : 'Binary file',
+        tables: ready([hexTable(bytes, 'bytes')]),
+        notes: ["This page can't read this kind of file as a table, so it shows the raw bytes."],
       };
     }
     const found = openText(text, name, readAs, now);

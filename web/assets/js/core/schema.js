@@ -65,7 +65,24 @@ export const LIMITS = Object.freeze({
 
 /** The only fields allowed at each level. Anything else is rejected, not ignored. */
 export const DECK_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'questions']);
-export const QUESTION_KEYS = Object.freeze(['id', 'type', 'lesson', 'prompt', 'code', 'choices', 'answer', 'shell', 'accept', 'match', 'caseSensitive', 'language', 'category', 'difficulty', 'timeLimit', 'explanation']);
+export const QUESTION_KEYS = Object.freeze([
+  'id',
+  'type',
+  'lesson',
+  'prompt',
+  'code',
+  'choices',
+  'answer',
+  'shell',
+  'accept',
+  'match',
+  'caseSensitive',
+  'language',
+  'category',
+  'difficulty',
+  'timeLimit',
+  'explanation',
+]);
 export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'caseSensitive', 'language']);
 export const CHOICE_KEYS = Object.freeze(['id', 'text']);
 

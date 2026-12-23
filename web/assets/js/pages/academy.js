@@ -103,10 +103,21 @@ boot(async ({ store }) => {
           url: r.url,
           heading: r.heading,
           body: r.snippet.length
-            ? h('span', { class: 'search-results__summary' }, r.snippet.map((s) => (s.hit ? h('mark', {}, s.text) : s.text)))
+            ? h(
+                'span',
+                { class: 'search-results__summary' },
+                r.snippet.map((s) => (s.hit ? h('mark', {}, s.text) : s.text)),
+              )
             : r.code.length
-              ? h('span', { class: 'search-results__summary' }, 'In code: ', r.code.map((name, i) => [i ? ', ' : '', h('code', {}, name)]))
-              : r.entry.summary ? h('span', { class: 'search-results__summary' }, r.entry.summary) : null,
+              ? h(
+                  'span',
+                  { class: 'search-results__summary' },
+                  'In code: ',
+                  r.code.map((name, i) => [i ? ', ' : '', h('code', {}, name)]),
+                )
+              : r.entry.summary
+                ? h('span', { class: 'search-results__summary' }, r.entry.summary)
+                : null,
         }),
       );
     } else {
@@ -143,8 +154,15 @@ boot(async ({ store }) => {
               h(
                 'li',
                 { class: 'notes__group' },
-                h('p', { class: 'notes__where' }, entry ? h('a', { href: entry.url }, entry.title) : h('span', {}, key), entry ? h('span', { class: 'muted' }, ` · ${entry.sectionTitle}`) : h('span', { class: 'muted' }, ' · page not found')),
-                list.map((n) => h('div', { class: 'notes__item' }, noteView(n.text), h('time', { class: 'muted', datetime: n.at }, new Date(n.at).toLocaleString()))),
+                h(
+                  'p',
+                  { class: 'notes__where' },
+                  entry ? h('a', { href: entry.url }, entry.title) : h('span', {}, key),
+                  entry ? h('span', { class: 'muted' }, ` · ${entry.sectionTitle}`) : h('span', { class: 'muted' }, ' · page not found'),
+                ),
+                list.map((n) =>
+                  h('div', { class: 'notes__item' }, noteView(n.text), h('time', { class: 'muted', datetime: n.at }, new Date(n.at).toLocaleString())),
+                ),
               ),
             ),
           )
@@ -178,7 +196,8 @@ boot(async ({ store }) => {
     importInput.value = '';
     if (!file) return;
     try {
-      if (file.size > MAX_IMPORT_BYTES) throw new ImportExportError('That file is too large to be a notes export.', { hint: `The limit is ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB.` });
+      if (file.size > MAX_IMPORT_BYTES)
+        throw new ImportExportError('That file is too large to be a notes export.', { hint: `The limit is ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB.` });
       let raw;
       try {
         raw = JSON.parse(await file.text());
@@ -188,7 +207,10 @@ boot(async ({ store }) => {
       const merged = mergeAcademy(state, checkImport(raw));
       saveAcademy(store, merged.state);
       state = merged.state;
-      toast(`Imported: ${merged.added} new note${merged.added === 1 ? '' : 's'}, ${merged.updated} updated, ${merged.done} lesson${merged.done === 1 ? '' : 's'} marked done.`, 'success');
+      toast(
+        `Imported: ${merged.added} new note${merged.added === 1 ? '' : 's'}, ${merged.updated} updated, ${merged.done} lesson${merged.done === 1 ? '' : 's'} marked done.`,
+        'success',
+      );
       renderNotes();
       renderStats();
       renderSearch();

@@ -26,7 +26,11 @@ export function splitDelimited(text, delimiter, limit = Infinity) {
       i += 1;
       for (;;) {
         const close = text.indexOf('"', i);
-        if (close < 0) { field += text.slice(i); i = end; break; }
+        if (close < 0) {
+          field += text.slice(i);
+          i = end;
+          break;
+        }
         field += text.slice(i, close);
         i = close + 1;
         if (text[i] !== '"') break;
@@ -34,14 +38,20 @@ export function splitDelimited(text, delimiter, limit = Infinity) {
         i += 1;
       }
       // Anything between the closing quote and the delimiter belongs to the field.
-      while (i < end && text[i] !== delimiter && text[i] !== '\n' && text[i] !== '\r') { field += text[i]; i += 1; }
+      while (i < end && text[i] !== delimiter && text[i] !== '\n' && text[i] !== '\r') {
+        field += text[i];
+        i += 1;
+      }
     } else {
       const from = i;
       while (i < end && text[i] !== delimiter && text[i] !== '\n' && text[i] !== '\r') i += 1;
       field = text.slice(from, i);
     }
     row.push(field);
-    if (i < end && text[i] === delimiter) { i += 1; continue; }
+    if (i < end && text[i] === delimiter) {
+      i += 1;
+      continue;
+    }
     if (row.length > 1 || row[0] !== '') rows.push(row);
     row = [];
     if (i >= end || rows.length >= limit) break;
@@ -77,7 +87,7 @@ export function readDelimited(text, name, { delimiter = sniffDelimiter(text) } =
   const body = header ? rows.slice(1) : rows;
   const uneven = body.filter((row) => row.length !== rows[0].length).length;
   const notes = [];
-  if (!header) notes.push('The first line doesn\'t look like column names, so the columns are numbered.');
+  if (!header) notes.push("The first line doesn't look like column names, so the columns are numbered.");
   if (uneven) notes.push(`${uneven} line${uneven === 1 ? ' has' : 's have'} more or fewer fields than the first line.`);
   return [makeTable(name, names, body, { fromText: true, notes })];
 }
@@ -100,7 +110,11 @@ function flatten(value, prefix = '', depth = 0, out = new Map()) {
 
 function tableFromList(name, list, options) {
   const kept = list.slice(0, MAX_ROWS);
-  return tableFromRecords(name, kept.map((item) => flatten(item)), { ...options, total: list.length });
+  return tableFromRecords(
+    name,
+    kept.map((item) => flatten(item)),
+    { ...options, total: list.length },
+  );
 }
 
 /** JSON values as tables: a list is one table; an object gives one table per list of objects inside it. */
@@ -113,13 +127,23 @@ export function tablesFromJson(value, name) {
     if (Array.isArray(v) && v.length && v.every(isObject)) tables.push(tableFromList(key, v));
     else if (isObject(v) && Object.values(v).length > 1 && Object.values(v).every(isObject)) {
       // { "alice": {…}, "bob": {…} }: the keys are the first column
-      tables.push(tableFromRecords(key, Object.entries(v).map(([k, item]) => flatten(item, '', 0, new Map([['key', k]])))));
+      tables.push(
+        tableFromRecords(
+          key,
+          Object.entries(v).map(([k, item]) => flatten(item, '', 0, new Map([['key', k]]))),
+        ),
+      );
     } else rest[key] = v;
   }
   if (!tables.length) {
     const items = Object.values(value);
     if (items.length > 1 && items.every(isObject)) {
-      return [tableFromRecords(name, Object.entries(value).map(([k, item]) => flatten(item, '', 0, new Map([['key', k]]))))];
+      return [
+        tableFromRecords(
+          name,
+          Object.entries(value).map(([k, item]) => flatten(item, '', 0, new Map([['key', k]]))),
+        ),
+      ];
     }
   }
   if (Object.keys(rest).length) {
@@ -161,7 +185,13 @@ export function readJsonLines(text, name, { strict = false } = {}) {
     return null;
   }
   const notes = bad ? [`${bad} line${bad === 1 ? ' is' : 's are'} not valid JSON and ${bad === 1 ? 'was' : 'were'} left out.`] : [];
-  return [tableFromRecords(name, values.map((v) => flatten(v)), { total: total - bad, notes })];
+  return [
+    tableFromRecords(
+      name,
+      values.map((v) => flatten(v)),
+      { total: total - bad, notes },
+    ),
+  ];
 }
 
 /* -------------------------------------------------------------------- logs */
@@ -172,7 +202,8 @@ const IPV4 = /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d
 const LEVEL = '(TRACE|DEBUG|INFO|INFORMATION|NOTICE|WARN|WARNING|ERROR|ERR|CRITICAL|CRIT|FATAL|ALERT|EMERG)';
 const STAMP = '(\\d{4}-\\d\\d-\\d\\d[T ]\\d\\d:\\d\\d:\\d\\d(?:[.,]\\d{1,9})?\\s?(?:Z|[-+]\\d\\d:?\\d\\d)?)';
 
-const ACCESS_RE = /^(\S+) (\S+) (\S+) \[(\d\d)\/([A-Z][a-z]{2})\/(\d{4}):(\d\d:\d\d:\d\d) ([-+]\d{4})\] "((?:[^"\\]|\\.)*)" (\d{3}) (\d+|-)(?: "((?:[^"\\]|\\.)*)" "((?:[^"\\]|\\.)*)")?/;
+const ACCESS_RE =
+  /^(\S+) (\S+) (\S+) \[(\d\d)\/([A-Z][a-z]{2})\/(\d{4}):(\d\d:\d\d:\d\d) ([-+]\d{4})\] "((?:[^"\\]|\\.)*)" (\d{3}) (\d+|-)(?: "((?:[^"\\]|\\.)*)" "((?:[^"\\]|\\.)*)")?/;
 const SYSLOG_RE = /^(?:<\d{1,3}>)?([A-Z][a-z]{2}) +(\d{1,2}) (\d\d:\d\d:\d\d) (\S+) ([^\s:[\]]+)(?:\[(\d+)\])?: ?(.*)$/;
 const SYSLOG_ISO_RE = /^(?:<(\d{1,3})>1 )?(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[-+]\d\d:\d\d)) (\S+) ([^\s:[\]]+)(?:\[(\d+)\])?: ?(.*)$/;
 const LEVEL_RE = new RegExp(`^\\[?${STAMP}\\]?\\s*(?:-\\s*|\\|\\s*)?\\[?${LEVEL}\\]?\\s*[:|-]?\\s*(.*)$`, 'i');
@@ -235,19 +266,27 @@ function readHeaderLog(all, name) {
   const at = all.slice(0, 50).findIndex((l) => /^#fields[:\t ]/i.test(l));
   if (at < 0) return null;
   const tab = all[at].includes('\t');
-  const names = all[at].replace(/^#fields[:\t ]\s*/i, '').split(tab ? '\t' : /\s+/).filter(Boolean);
+  const names = all[at]
+    .replace(/^#fields[:\t ]\s*/i, '')
+    .split(tab ? '\t' : /\s+/)
+    .filter(Boolean);
   const epoch = names.map((n) => tab && n === 'ts');
   const rows = [];
   for (const line of all) {
     if (!line || line.startsWith('#')) continue;
-    rows.push(line.split(tab ? '\t' : ' ').map((v, i) => {
-      if (v === '-' || v === '(empty)') return null;
-      return epoch[i] && /^\d+(\.\d+)?$/.test(v) ? new Date(Number(v) * 1000).toISOString() : v;
-    }));
+    rows.push(
+      line.split(tab ? '\t' : ' ').map((v, i) => {
+        if (v === '-' || v === '(empty)') return null;
+        return epoch[i] && /^\d+(\.\d+)?$/.test(v) ? new Date(Number(v) * 1000).toISOString() : v;
+      }),
+    );
   }
   const [d, t] = [names.indexOf('date'), names.indexOf('time')];
   if (d >= 0 && t >= 0) {
-    for (const row of rows) { row[d] = row[d] && row[t] ? `${row[d]}T${row[t]}Z` : null; row.splice(t, 1); }
+    for (const row of rows) {
+      row[d] = row[d] && row[t] ? `${row[d]}T${row[t]}Z` : null;
+      row.splice(t, 1);
+    }
     names[d] = 'time';
     names.splice(t, 1);
   }
@@ -323,5 +362,12 @@ export function readLog(text, name, { now = Date.now() } = {}) {
 export function readLines(text, name) {
   const all = lines(text);
   if (all.length && all[all.length - 1] === '') all.pop();
-  return [makeTable(name, ['line', 'text'], all.map((line, i) => [i + 1, line]), { types: [{ type: 'number' }, { type: 'text' }] })];
+  return [
+    makeTable(
+      name,
+      ['line', 'text'],
+      all.map((line, i) => [i + 1, line]),
+      { types: [{ type: 'number' }, { type: 'text' }] },
+    ),
+  ];
 }

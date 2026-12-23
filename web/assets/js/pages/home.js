@@ -37,7 +37,10 @@ boot(async ({ store }) => {
     importInput.value = '';
     if (!file) return;
     try {
-      if (file.size > MAX_IMPORT_BYTES) throw new ImportExportError('That file is too large to be a SparkQuill backup.', { hint: `The limit is ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB.` });
+      if (file.size > MAX_IMPORT_BYTES)
+        throw new ImportExportError('That file is too large to be a SparkQuill backup.', {
+          hint: `The limit is ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB.`,
+        });
       let raw;
       try {
         raw = JSON.parse(await file.text());
@@ -49,7 +52,10 @@ boot(async ({ store }) => {
       saveAcademy(store, merged.academy);
       mount($('#progress'), profileCard(merged.profile, { level: 3 }));
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-      toast(`Restored: +${merged.xpGained} XP, ${plural(merged.notesAdded, 'new note')}, ${merged.notesUpdated} updated, ${plural(merged.lessonsDone, 'lesson')} marked done.`, 'success');
+      toast(
+        `Restored: +${merged.xpGained} XP, ${plural(merged.notesAdded, 'new note')}, ${merged.notesUpdated} updated, ${plural(merged.lessonsDone, 'lesson')} marked done.`,
+        'success',
+      );
     } catch (err) {
       toastError(err);
     }
@@ -62,7 +68,13 @@ boot(async ({ store }) => {
   const runs = [
     ...history
       .filter((r) => r && typeof r.deckId === 'string' && typeof r.percent === 'number')
-      .map((r) => ({ when: String(r.finishedAt || ''), kind: 'Quiz', title: r.deckTitle || r.deckId, detail: `${r.percent}%`, href: `play.html?deck=${encodeURIComponent(r.deckId)}` })),
+      .map((r) => ({
+        when: String(r.finishedAt || ''),
+        kind: 'Quiz',
+        title: r.deckTitle || r.deckId,
+        detail: `${r.percent}%`,
+        href: `play.html?deck=${encodeURIComponent(r.deckId)}`,
+      })),
     ...Object.entries(labMap)
       .filter(([, r]) => r && typeof r === 'object')
       .map(([id, r]) => ({
@@ -92,7 +104,15 @@ boot(async ({ store }) => {
             ),
           ),
         )
-      : h('p', { class: 'empty' }, 'Nothing yet. Start with a ', h('a', { href: 'quizzes.html' }, 'quiz'), ' or the ', h('a', { href: 'terminal.html?lab=bash-basics' }, 'Bash basics lab'), '.'),
+      : h(
+          'p',
+          { class: 'empty' },
+          'Nothing yet. Start with a ',
+          h('a', { href: 'quizzes.html' }, 'quiz'),
+          ' or the ',
+          h('a', { href: 'terminal.html?lab=bash-basics' }, 'Bash basics lab'),
+          '.',
+        ),
   );
 
   // Counts load last: the page is useful without them.

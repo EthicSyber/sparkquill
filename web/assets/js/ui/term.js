@@ -132,7 +132,13 @@ export function createTerm({ session, onLine, id, describedBy }) {
       stopWaiting();
       event.preventDefault();
     }
-    if (event.key === 'Backspace' && waiting.length && !completes && /^ +$/.test(input.value.slice(0, input.selectionStart)) && input.selectionStart === input.selectionEnd) {
+    if (
+      event.key === 'Backspace' &&
+      waiting.length &&
+      !completes &&
+      /^ +$/.test(input.value.slice(0, input.selectionStart)) &&
+      input.selectionStart === input.selectionEnd
+    ) {
       const at = input.selectionStart; // one step to the left, not one space
       const back = at % 4 || 4;
       input.setRangeText('', at - back, at, 'end');
@@ -164,6 +170,17 @@ export function keyHints(id, completes) {
     'p',
     { class: 'kbd-hint', id },
     completes ? [kbd('Tab'), ' completes (', kbd('Esc'), ' then ', kbd('Tab'), ' leaves) · '] : null,
-    kbd('↑'), kbd('↓'), ' history · ', kbd('Ctrl'), '+', kbd('L'), ' clear · ', kbd('Ctrl'), '+', kbd('C'), ' cancel · type ', h('code', {}, 'help'),
+    kbd('↑'),
+    kbd('↓'),
+    ' history · ',
+    kbd('Ctrl'),
+    '+',
+    kbd('L'),
+    ' clear · ',
+    kbd('Ctrl'),
+    '+',
+    kbd('C'),
+    ' cancel · type ',
+    h('code', {}, 'help'),
   );
 }

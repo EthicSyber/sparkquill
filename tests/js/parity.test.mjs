@@ -45,7 +45,11 @@ test('uploads in any other format are refused, with a reason', async () => {
   };
   for (const [file, code] of Object.entries(cases)) {
     const text = await readFile(new URL(`uploads/${file}`, FIX), 'utf8');
-    assert.throws(() => parseDeckText(text, { fileName: file }), (e) => e.code === code && Boolean(e.hint), file);
+    assert.throws(
+      () => parseDeckText(text, { fileName: file }),
+      (e) => e.code === code && Boolean(e.hint),
+      file,
+    );
   }
 });
 

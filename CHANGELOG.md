@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.22.2] - 2026-12-23
+
+### Changed
+
+- ESLint and Prettier check every script and the stylesheet, in CI and with `npm run lint`; `npm run format` fixes what it can. All scripts now have one layout. Nothing on the site looks or works differently.
+
 ## [1.22.1] - 2026-12-23
 
 ### Added
@@ -1373,7 +1379,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.2...HEAD
+[1.22.2]: https://github.com/EthicSyber/sparkquill/compare/v1.22.1...v1.22.2
 [1.22.1]: https://github.com/EthicSyber/sparkquill/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/EthicSyber/sparkquill/compare/v1.21.5...v1.22.0
 [1.21.5]: https://github.com/EthicSyber/sparkquill/compare/v1.21.4...v1.21.5

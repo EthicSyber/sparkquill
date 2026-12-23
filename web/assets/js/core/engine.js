@@ -211,8 +211,7 @@ export class QuizSession {
     const { question } = this.current();
     if (question.type === 'command') return this.answerTyped(question, selection, elapsed);
     const picked = [...new Set(Array.isArray(selection) ? selection : [selection])];
-    const invalid = (why) =>
-      new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Pick a choice first.' });
+    const invalid = (why) => new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Pick a choice first.' });
     if (!picked.length) throw invalid('No choice was selected.');
     if (question.type !== 'multi-select' && picked.length > 1) throw invalid('Only one choice can be selected.');
     for (const id of picked) {

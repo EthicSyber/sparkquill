@@ -13,8 +13,17 @@ import { isSparkQuillError } from '../core/errors.js';
 const KEYS = '12345678';
 
 const LANGUAGE_LABEL = {
-  'cisco-ios': 'Cisco IOS', bash: 'Bash', powershell: 'PowerShell', python: 'Python', csharp: 'C#',
-  javascript: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', kql: 'KQL', text: 'Text',
+  'cisco-ios': 'Cisco IOS',
+  bash: 'Bash',
+  powershell: 'PowerShell',
+  python: 'Python',
+  csharp: 'C#',
+  javascript: 'JavaScript',
+  html: 'HTML',
+  css: 'CSS',
+  sql: 'SQL',
+  kql: 'KQL',
+  text: 'Text',
 };
 const DEFAULT_SHELL = { 'cisco-ios': 'Router#', bash: '$', powershell: 'PS>', python: '>>>', csharp: '>', javascript: '>', sql: 'SQL>', kql: 'KQL>' };
 
@@ -178,7 +187,12 @@ boot(async ({ store }) => {
               'label',
               { class: 'field' },
               h('span', { class: 'field__label' }, 'Category'),
-              h('select', { name: 'category' }, h('option', { value: '' }, 'Any'), categories.map((c) => h('option', { value: c, selected: c === presetCategory }, c))),
+              h(
+                'select',
+                { name: 'category' },
+                h('option', { value: '' }, 'Any'),
+                categories.map((c) => h('option', { value: c, selected: c === presetCategory }, c)),
+              ),
             )
           : null,
       ),
@@ -191,7 +205,12 @@ boot(async ({ store }) => {
           ? h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'lessons', checked: true }), h('span', {}, 'Lesson before each question'))
           : null,
         hasTimers
-          ? h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'timed', checked: true }), h('span', {}, 'Timed challenge (countdown per question)'))
+          ? h(
+              'label',
+              { class: 'toggle' },
+              h('input', { type: 'checkbox', name: 'timed', checked: true }),
+              h('span', {}, 'Timed challenge (countdown per question)'),
+            )
           : null,
       ),
       h('p', { class: 'form-error', role: 'alert', hidden: true }),
@@ -275,19 +294,9 @@ boot(async ({ store }) => {
     const form = h(
       'form',
       { class: 'question-form', novalidate: true },
-      h(
-        'fieldset',
-        { class: 'choices' },
-        h('legend', { class: 'visually-hidden' }, multi ? 'Choose all that apply' : 'Choose one answer'),
-        choiceEls,
-      ),
+      h('fieldset', { class: 'choices' }, h('legend', { class: 'visually-hidden' }, multi ? 'Choose all that apply' : 'Choose one answer'), choiceEls),
       feedback,
-      h(
-        'div',
-        { class: 'actions' },
-        submitBtn,
-        h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause'),
-      ),
+      h('div', { class: 'actions' }, submitBtn, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause')),
     );
 
     const selected = () => [...form.querySelectorAll('input[name="choice"]:checked')].map((i) => i.value);
@@ -371,7 +380,14 @@ boot(async ({ store }) => {
           h('span', { class: 'hud__item' }, 'Score ', h('strong', { id: 'hud-score' }, String(session.score))),
           h(
             'div',
-            { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(number - 1), 'aria-label': 'Progress' },
+            {
+              class: 'meter',
+              role: 'progressbar',
+              'aria-valuemin': '0',
+              'aria-valuemax': String(total),
+              'aria-valuenow': String(number - 1),
+              'aria-label': 'Progress',
+            },
             h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
           ),
           clock,
@@ -386,20 +402,40 @@ boot(async ({ store }) => {
         h('div', { id: 'q-prompt', class: 'prompt', tabindex: '-1' }, richText(question.prompt)),
         question.code ? exhibit(question.code) : null,
         form,
-        h('p', { class: 'kbd-hint' }, 'Keys: ', h('kbd', {}, '1'), '–', h('kbd', {}, String(Math.min(question.choices.length, 8))), ' select · ', h('kbd', {}, 'Enter'), ' lock in / next'),
+        h(
+          'p',
+          { class: 'kbd-hint' },
+          'Keys: ',
+          h('kbd', {}, '1'),
+          '–',
+          h('kbd', {}, String(Math.min(question.choices.length, 8))),
+          ' select · ',
+          h('kbd', {}, 'Enter'),
+          ' lock in / next',
+        ),
       ),
     );
     if (answered) {
-      showOutcome({ correct: response.correct, choiceIds: response.choiceIds, answer: answerIds(question), explanation: question.explanation, timedOut: response.timedOut });
+      showOutcome({
+        correct: response.correct,
+        choiceIds: response.choiceIds,
+        answer: answerIds(question),
+        explanation: question.explanation,
+        timedOut: response.timedOut,
+      });
     } else {
       document.getElementById('q-prompt')?.focus({ preventScroll: true });
       if (clock) {
-        elapsed = startTimer(limit, clock, guard(() => {
-          if (session.isAnswered) return;
-          const result = session.timeout();
-          save();
-          showOutcome(result);
-        }));
+        elapsed = startTimer(
+          limit,
+          clock,
+          guard(() => {
+            if (session.isAnswered) return;
+            const result = session.timeout();
+            save();
+            showOutcome(result);
+          }),
+        );
       }
     }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
@@ -457,7 +493,14 @@ boot(async ({ store }) => {
         h('span', { class: 'hud__item' }, 'Score ', h('strong', { id: 'hud-score' }, String(session.score))),
         h(
           'div',
-          { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(number - 1), 'aria-label': 'Progress' },
+          {
+            class: 'meter',
+            role: 'progressbar',
+            'aria-valuemin': '0',
+            'aria-valuemax': String(total),
+            'aria-valuenow': String(number - 1),
+            'aria-label': 'Progress',
+          },
           h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
         ),
         clock,
@@ -516,12 +559,7 @@ boot(async ({ store }) => {
       { class: 'question-form', novalidate: true, autocomplete: 'off' },
       terminal,
       feedback,
-      h(
-        'div',
-        { class: 'actions' },
-        submitBtn,
-        h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause'),
-      ),
+      h('div', { class: 'actions' }, submitBtn, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause')),
     );
 
     input.addEventListener('input', () => {
@@ -548,7 +586,11 @@ boot(async ({ store }) => {
         h(
           'p',
           { class: 'accepted' },
-          h('span', { class: 'accepted__label' }, question.match === 'regex' ? 'Accepted pattern (regex): ' : question.accept.length > 1 ? 'Accepted answers: ' : 'Accepted answer: '),
+          h(
+            'span',
+            { class: 'accepted__label' },
+            question.match === 'regex' ? 'Accepted pattern (regex): ' : question.accept.length > 1 ? 'Accepted answers: ' : 'Accepted answer: ',
+          ),
           question.accept.map((a) => h('code', { class: 'accepted__item' }, a)),
         ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
@@ -602,12 +644,16 @@ boot(async ({ store }) => {
     else {
       input.focus({ preventScroll: true });
       if (clock) {
-        elapsed = startTimer(limit, clock, guard(() => {
-          if (session.isAnswered) return;
-          const result = session.timeout();
-          save();
-          showOutcome(result);
-        }));
+        elapsed = startTimer(
+          limit,
+          clock,
+          guard(() => {
+            if (session.isAnswered) return;
+            const result = session.timeout();
+            save();
+            showOutcome(result);
+          }),
+        );
       }
     }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
@@ -627,7 +673,13 @@ boot(async ({ store }) => {
       toastError(err);
     }
     const verdict =
-      r.percent >= 90 ? 'Root access achieved.' : r.percent >= 75 ? 'Firewall breached.' : r.percent >= 50 ? 'Partial intrusion.' : 'Connection refused. Reboot and retry.';
+      r.percent >= 90
+        ? 'Root access achieved.'
+        : r.percent >= 75
+          ? 'Firewall breached.'
+          : r.percent >= 50
+            ? 'Partial intrusion.'
+            : 'Connection refused. Reboot and retry.';
 
     const bars = (title, bucket, labels = {}) =>
       Object.keys(bucket).length > 1
@@ -659,7 +711,13 @@ boot(async ({ store }) => {
         h('h2', { class: 'results__eyebrow' }, 'RUN COMPLETE'),
         h('p', { class: ['results__score', r.percent >= 75 ? 'is-good' : r.percent >= 50 ? 'is-mid' : 'is-bad'] }, `${r.percent}%`),
         h('p', { class: 'results__line' }, `${r.score} of ${r.total} correct. ${verdict}`),
-        r.timedOut ? h('p', { class: 'results__line results__timeouts' }, `${r.timedOut} ran out of time. Turn timers off in the run settings to practise without the clock.`) : null,
+        r.timedOut
+          ? h(
+              'p',
+              { class: 'results__line results__timeouts' },
+              `${r.timedOut} ran out of time. Turn timers off in the run settings to practise without the clock.`,
+            )
+          : null,
         award ? awardPanel(award) : null,
         h(
           'div',

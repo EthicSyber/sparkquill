@@ -7,8 +7,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import {
-  validateLab, checkLab, LabSession, COMMON_COMMANDS, LAB_KEYS, OBJECTIVE_KEYS, COMMAND_KEYS, PLATFORMS, SHELLS, LAB_LIMITS,
-  validateLabCatalog, prompt, notFound, IOS_SUBMODES,
+  validateLab,
+  checkLab,
+  LabSession,
+  COMMON_COMMANDS,
+  LAB_KEYS,
+  OBJECTIVE_KEYS,
+  COMMAND_KEYS,
+  PLATFORMS,
+  SHELLS,
+  LAB_LIMITS,
+  validateLabCatalog,
+  prompt,
+  notFound,
+  IOS_SUBMODES,
 } from '../../web/assets/js/core/lab.js';
 import { IosConfig, sectionHeads, understand } from '../../web/assets/js/core/iosconf.js';
 import { indentProblem, needsMore, sameBlock } from '../../web/assets/js/core/labcode.js';
@@ -30,7 +42,11 @@ test('every invalid lab fixture gives exactly the Python issues', async () => {
     const { lab, issues } = checkLab(raw);
     assert.equal(lab, null, key);
     assert.deepEqual(issues, expected[key], key);
-    assert.throws(() => validateLab(raw), (e) => e instanceof LabValidationError && e.code === ErrorCode.LAB_INVALID, key);
+    assert.throws(
+      () => validateLab(raw),
+      (e) => e instanceof LabValidationError && e.code === ErrorCode.LAB_INVALID,
+      key,
+    );
   }
 });
 
@@ -45,7 +61,10 @@ test('the simulated shell answers every line exactly like Python', async () => {
   for (const [shell, words] of Object.entries(sim.commonCommands)) {
     assert.deepEqual([...COMMON_COMMANDS[shell]].sort(), words, shell);
   }
-  assert.deepEqual(IOS_SUBMODES.map((m) => [...m]), sim.iosSubmodes);
+  assert.deepEqual(
+    IOS_SUBMODES.map((m) => [...m]),
+    sim.iosSubmodes,
+  );
   assert.ok(sim.runs.length >= 4);
   for (const run of sim.runs) {
     const session = LabSession.create(expected[run.lab]);
@@ -136,14 +155,20 @@ test('published labs are valid, named by id, listed by platform and finishable',
       assert.ok(reply.output || obj.cwd || obj.explanation, `${file}: objective ${obj.id} prints, moves or explains`);
     }
     for (const obj of lab.objectives.filter((o) => o.match === 'regex')) {
-      assert.ok(obj.hint && (obj.output || obj.explanation || lab.files), `${file}: regex objective ${obj.id} needs a hint, and an output, an explanation or files`);
+      assert.ok(
+        obj.hint && (obj.output || obj.explanation || lab.files),
+        `${file}: regex objective ${obj.id} needs a hint, and an output, an explanation or files`,
+      );
     }
   }
   assert.deepEqual([...shells].sort(), [...SHELLS].sort());
 });
 
 test('the lab catalog is validated', () => {
-  assert.throws(() => validateLabCatalog({ schema: 'x', labs: [] }), (e) => e.code === ErrorCode.CATALOG_INVALID);
+  assert.throws(
+    () => validateLabCatalog({ schema: 'x', labs: [] }),
+    (e) => e.code === ErrorCode.CATALOG_INVALID,
+  );
   const ok = validateLabCatalog({ schema: 'sparkquill.labs/1', labs: [{ id: 'a', file: 'a.json', title: 'A', platform: 'linux', shell: 'bash' }] });
   assert.equal(ok.labs[0].objectives, 0);
 });

@@ -54,13 +54,23 @@ class Thrift {
   value(type, depth) {
     if (depth > 40) throw damaged('its metadata is nested too deeply');
     switch (type) {
-      case 1: return true;
-      case 2: return false;
-      case 3: return (this.byte() << 24) >> 24;
-      case 4: case 5: case 6: return this.int();
-      case 7: this.at += 8; return null;
-      case 8: return this.binary();
-      case 9: case 10: {
+      case 1:
+        return true;
+      case 2:
+        return false;
+      case 3:
+        return (this.byte() << 24) >> 24;
+      case 4:
+      case 5:
+      case 6:
+        return this.int();
+      case 7:
+        this.at += 8;
+        return null;
+      case 8:
+        return this.binary();
+      case 9:
+      case 10: {
         const head = this.byte();
         const size = head >> 4 === 15 ? Number(this.varint()) : head >> 4;
         const kind = head & 15;
@@ -73,11 +83,16 @@ class Thrift {
         const size = Number(this.varint());
         if (size === 0) return null;
         const kinds = this.byte();
-        for (let i = 0; i < size; i += 1) { this.value(kinds >> 4, depth + 1); this.value(kinds & 15, depth + 1); }
+        for (let i = 0; i < size; i += 1) {
+          this.value(kinds >> 4, depth + 1);
+          this.value(kinds & 15, depth + 1);
+        }
         return null;
       }
-      case 12: return this.struct(depth + 1);
-      default: throw damaged('its metadata has an unknown type');
+      case 12:
+        return this.struct(depth + 1);
+      default:
+        throw damaged('its metadata has an unknown type');
     }
   }
 
@@ -157,7 +172,12 @@ export function unlz4(bytes, size) {
   let i = 0;
   const more = (n) => {
     let length = n;
-    if (n === 15) for (let b = 255; b === 255;) { b = bytes[i++]; if (b === undefined) throw damaged('its compressed data is cut short'); length += b; }
+    if (n === 15)
+      for (let b = 255; b === 255;) {
+        b = bytes[i++];
+        if (b === undefined) throw damaged('its compressed data is cut short');
+        length += b;
+      }
     return length;
   };
   while (i < bytes.length) {
@@ -178,14 +198,22 @@ export function unlz4(bytes, size) {
 
 async function unpack(bytes, codec, size) {
   switch (codec) {
-    case 0: return bytes;
-    case 1: return unsnappy(bytes);
-    case 2: return inflate(bytes, 'gzip');
-    case 4: return inflate(bytes, 'brotli');
-    case 6: return inflate(bytes, 'zstd');
-    case 7: return unlz4(bytes, size);
+    case 0:
+      return bytes;
+    case 1:
+      return unsnappy(bytes);
+    case 2:
+      return inflate(bytes, 'gzip');
+    case 4:
+      return inflate(bytes, 'brotli');
+    case 6:
+      return inflate(bytes, 'zstd');
+    case 7:
+      return unlz4(bytes, size);
     default:
-      throw new DataFileError(`This Parquet file uses ${CODECS[codec] || 'an unknown'} compression in an old layout, which this page can't read.`, { hint: 'Save it again with Snappy or gzip compression.' });
+      throw new DataFileError(`This Parquet file uses ${CODECS[codec] || 'an unknown'} compression in an old layout, which this page can't read.`, {
+        hint: 'Save it again with Snappy or gzip compression.',
+      });
   }
 }
 
@@ -285,15 +313,35 @@ function readPlain(bytes, from, column, count) {
   try {
     for (let n = 0; n < count; n += 1) {
       switch (column.physical) {
-        case 'BOOLEAN': out[n] = ((data.getUint8(from + (n >> 3)) >> (n % 8)) & 1) === 1; break;
-        case 'INT32': out[n] = data.getInt32(at, true); at += 4; break;
-        case 'INT64': out[n] = data.getBigInt64(at, true); at += 8; break;
-        case 'FLOAT': out[n] = data.getFloat32(at, true); at += 4; break;
-        case 'DOUBLE': out[n] = data.getFloat64(at, true); at += 8; break;
-        case 'INT96': out[n] = [data.getBigInt64(at, true), data.getInt32(at + 8, true)]; at += 12; break;
+        case 'BOOLEAN':
+          out[n] = ((data.getUint8(from + (n >> 3)) >> (n % 8)) & 1) === 1;
+          break;
+        case 'INT32':
+          out[n] = data.getInt32(at, true);
+          at += 4;
+          break;
+        case 'INT64':
+          out[n] = data.getBigInt64(at, true);
+          at += 8;
+          break;
+        case 'FLOAT':
+          out[n] = data.getFloat32(at, true);
+          at += 4;
+          break;
+        case 'DOUBLE':
+          out[n] = data.getFloat64(at, true);
+          at += 8;
+          break;
+        case 'INT96':
+          out[n] = [data.getBigInt64(at, true), data.getInt32(at + 8, true)];
+          at += 12;
+          break;
         default: {
           let size = column.width;
-          if (column.physical === 'BYTE_ARRAY') { size = data.getUint32(at, true); at += 4; }
+          if (column.physical === 'BYTE_ARRAY') {
+            size = data.getUint32(at, true);
+            at += 4;
+          }
           if (at + size > bytes.length) throw damaged('a page is cut short');
           out[n] = bytes.subarray(at, at + size);
           at += size;
@@ -310,18 +358,22 @@ function readPlain(bytes, from, column, count) {
 function readValues(bytes, encoding, column, count, dictionary) {
   const state = { at: 0 };
   switch (encoding) {
-    case 0: return readPlain(bytes, 0, column, count);
-    case 2: case 8: {
+    case 0:
+      return readPlain(bytes, 0, column, count);
+    case 2:
+    case 8: {
       if (!dictionary) throw damaged('a dictionary is missing');
       if (!count) return [];
       return readRuns(bytes, 1, bytes.length, bytes[0], count).map((i) => dictionary[i]);
     }
-    case 3: return readRuns(bytes, 4, bytes.length, 1, count).map((v) => v === 1);
+    case 3:
+      return readRuns(bytes, 4, bytes.length, 1, count).map((v) => v === 1);
     case 5: {
       const values = readDeltas(bytes, state);
       return column.physical === 'INT64' ? values : values.map((v) => Number(BigInt.asIntN(32, v)));
     }
-    case 6: case 7: {
+    case 6:
+    case 7: {
       const prefixes = encoding === 7 ? readDeltas(bytes, state).map(Number) : null;
       const sizes = readDeltas(bytes, state).map(Number);
       let last = new Uint8Array(0);
@@ -343,7 +395,8 @@ function readValues(bytes, encoding, column, count, dictionary) {
       for (let b = 0; b < width; b += 1) for (let n = 0; n < total; n += 1) plain[n * width + b] = bytes[b * total + n];
       return readPlain(plain, 0, column, count);
     }
-    default: throw new DataFileError(`This Parquet file uses an encoding this page doesn't know (number ${encoding}).`);
+    default:
+      throw new DataFileError(`This Parquet file uses an encoding this page doesn't know (number ${encoding}).`);
   }
 }
 
@@ -367,8 +420,15 @@ function readColumns(elements) {
       return;
     }
     columns.push({
-      path: next, physical: PHYSICAL[e[1]], width: e[2] || 0, converted: e[6], scale: e[7] || 0, logical: e[10] || {},
-      maxDef: def, maxRep: rep, listAt,
+      path: next,
+      physical: PHYSICAL[e[1]],
+      width: e[2] || 0,
+      converted: e[6],
+      scale: e[7] || 0,
+      logical: e[10] || {},
+      maxDef: def,
+      maxRep: rep,
+      listAt,
     });
   };
   walk(null, 0, 0, 0);
@@ -406,12 +466,20 @@ function converter(column) {
   if (logical[7] || converted === 7 || converted === 8) {
     const unit = logical[7] ? Object.keys(logical[7][2] || { 1: true })[0] : converted === 7 ? '1' : '2';
     const per = { 1: 1, 2: 1000, 3: 1000000 }[unit] || 1;
-    return { type: { type: 'text' }, read: (v) => new Date(Number(v) / per).toISOString().slice(11, 23).replace(/\.000$/, '') };
+    return {
+      type: { type: 'text' },
+      read: (v) =>
+        new Date(Number(v) / per)
+          .toISOString()
+          .slice(11, 23)
+          .replace(/\.000$/, ''),
+    };
   }
   if (physical === 'INT96') {
     return { type: { type: 'time', dateOnly: false }, read: ([nanos, julian]) => (julian - 2440588) * DAY + Number(nanos / 1000000n) };
   }
-  if (physical === 'INT32' && (converted === 13 || (logical[10] && logical[10][1] === 32 && logical[10][2] === false))) return { type: { type: 'number' }, read: (v) => v >>> 0 };
+  if (physical === 'INT32' && (converted === 13 || (logical[10] && logical[10][1] === 32 && logical[10][2] === false)))
+    return { type: { type: 'number' }, read: (v) => v >>> 0 };
   if (physical === 'INT64') {
     const unsigned = converted === 14 || (logical[10] && logical[10][2] === false);
     return { read: (v) => whole(unsigned ? BigInt.asUintN(64, v) : v) };
@@ -424,7 +492,11 @@ function converter(column) {
       type: { type: 'text' },
       read: (v) => {
         if (!declared && width) return hex(v);
-        try { return strict.decode(v); } catch { return hex(v); }
+        try {
+          return strict.decode(v);
+        } catch {
+          return hex(v);
+        }
       },
     };
   }
@@ -446,7 +518,9 @@ async function readChunk(bytes, meta, column, emit) {
   let dictionary = null;
   let left = meta[5];
   let list = null; // the list being collected, for a repeated column
-  const flush = () => { if (list) emit(list.length ? list.join(', ') : null); };
+  const flush = () => {
+    if (list) emit(list.length ? list.join(', ') : null);
+  };
   while (left > 0) {
     const reader = new Thrift(bytes, at);
     const head = reader.struct();
@@ -489,17 +563,26 @@ async function readChunk(bytes, meta, column, emit) {
       encoding = info[2];
     }
     let present = count;
-    if (defs) { present = 0; for (const d of defs) if (d === column.maxDef) present += 1; }
+    if (defs) {
+      present = 0;
+      for (const d of defs) if (d === column.maxDef) present += 1;
+    }
     const fromDictionary = encoding === 2 || encoding === 8;
     const cells = present ? readValues(values, encoding, column, present, dictionary) : [];
     let next = 0;
     for (let n = 0; n < count; n += 1) {
       const def = defs ? defs[n] : column.maxDef;
       let cell = null;
-      if (def === column.maxDef) { cell = fromDictionary ? cells[next] : read(cells[next]); next += 1; }
+      if (def === column.maxDef) {
+        cell = fromDictionary ? cells[next] : read(cells[next]);
+        next += 1;
+      }
       if (!reps) emit(cell);
       else {
-        if (reps[n] === 0) { flush(); list = []; }
+        if (reps[n] === 0) {
+          flush();
+          list = [];
+        }
         if (def >= column.listAt) list.push(cell === null ? 'null' : column.converter.type?.type === 'time' ? new Date(cell).toISOString() : cell);
       }
     }
@@ -552,5 +635,15 @@ export async function readParquet(bytes, name) {
     if (column.maxRep) for (const row of rows) if (row[i] !== null) row[i] = String(row[i]);
   }
   const compression = CODECS[meta[4]?.[0]?.[1]?.[0]?.[3]?.[4] || 0];
-  return { tables: [makeTable(name, usable.map((c) => columnName(c.path)), rows, { types, total, notes })], compression };
+  return {
+    tables: [
+      makeTable(
+        name,
+        usable.map((c) => columnName(c.path)),
+        rows,
+        { types, total, notes },
+      ),
+    ],
+    compression,
+  };
 }

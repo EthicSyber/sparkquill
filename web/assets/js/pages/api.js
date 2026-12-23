@@ -24,18 +24,26 @@ function addCopyButtons(doc) {
   for (const pre of doc.querySelectorAll('pre')) {
     const code = pre.querySelector('code');
     if (!code) continue;
-    const button = h('button', {
-      class: 'btn btn--ghost copy-btn', type: 'button', 'aria-label': 'Copy this code',
-      onclick: async () => {
-        try {
-          await navigator.clipboard.writeText(code.textContent);
-          button.textContent = 'Copied';
-          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-        } catch {
-          toast('Copying was blocked by the browser. Select the text instead.', 'warn');
-        }
+    const button = h(
+      'button',
+      {
+        class: 'btn btn--ghost copy-btn',
+        type: 'button',
+        'aria-label': 'Copy this code',
+        onclick: async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = 'Copied';
+            setTimeout(() => {
+              button.textContent = 'Copy';
+            }, 1500);
+          } catch {
+            toast('Copying was blocked by the browser. Select the text instead.', 'warn');
+          }
+        },
       },
-    }, 'Copy');
+      'Copy',
+    );
     pre.classList.add('has-copy');
     pre.append(button);
   }
@@ -47,7 +55,9 @@ boot(async () => {
   const input = $('#api-filter');
   const empty = h('p', { class: 'muted api-toc__empty', hidden: true }, 'No sections match.');
   nav.append(empty);
-  input.addEventListener('input', () => { empty.hidden = filterContents(nav, input.value) > 0; });
+  input.addEventListener('input', () => {
+    empty.hidden = filterContents(nav, input.value) > 0;
+  });
   input.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return;
     const q = input.value.trim().toLowerCase();

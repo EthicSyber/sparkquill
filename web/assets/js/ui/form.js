@@ -19,7 +19,11 @@ export function bindText(obj, key, attrs = {}, tag = 'input', changed = () => {}
 
 /** A select that keeps `obj[key]` up to date. `options` are [value, label] pairs. */
 export function bindSelect(obj, key, options, changed = () => {}) {
-  const el = h('select', {}, options.map(([value, label]) => h('option', { value, selected: value === obj[key] }, label)));
+  const el = h(
+    'select',
+    {},
+    options.map(([value, label]) => h('option', { value, selected: value === obj[key] }, label)),
+  );
   el.addEventListener('change', () => {
     obj[key] = el.value;
     changed();
@@ -31,5 +35,13 @@ export function bindSelect(obj, key, options, changed = () => {}) {
 export function issueList(issues, strip = '', fallback = '') {
   if (!issues.length) return null;
   const name = (path) => (path.startsWith(strip) ? path.slice(strip.length).replace(/^\./, '') : path) || fallback;
-  return h('div', { role: 'alert' }, h('ul', { class: 'issues' }, issues.map((i) => h('li', {}, name(i.path) ? h('code', {}, name(i.path)) : null, ` ${i.message}`))));
+  return h(
+    'div',
+    { role: 'alert' },
+    h(
+      'ul',
+      { class: 'issues' },
+      issues.map((i) => h('li', {}, name(i.path) ? h('code', {}, name(i.path)) : null, ` ${i.message}`)),
+    ),
+  );
 }

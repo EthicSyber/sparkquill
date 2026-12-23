@@ -55,7 +55,17 @@ export const BADGE_IDS = Object.freeze(BADGES.map((b) => b[0]));
 
 /** An empty profile. */
 export function newProfile() {
-  return { version: PROFILE_VERSION, xp: 0, cleared: [], shells: [], platforms: [], quizzes: 0, streak: { days: 0, best: 0, last: null }, badges: [], lessons: [] };
+  return {
+    version: PROFILE_VERSION,
+    xp: 0,
+    cleared: [],
+    shells: [],
+    platforms: [],
+    quizzes: 0,
+    streak: { days: 0, best: 0, last: null },
+    badges: [],
+    lessons: [],
+  };
 }
 
 function strings(value, allowed = null) {
@@ -215,7 +225,11 @@ export function recordLab(profile, lab, results, seconds, today) {
   const cleared = Boolean(results.complete);
   const award = labXp(lab, results, seconds, { replay: cleared && p.cleared.includes(lab.id) });
   if (cleared) {
-    for (const [key, value] of [['cleared', lab.id], ['shells', lab.shell], ['platforms', lab.platform]]) {
+    for (const [key, value] of [
+      ['cleared', lab.id],
+      ['shells', lab.shell],
+      ['platforms', lab.platform],
+    ]) {
       if (!p[key].includes(value)) p[key].push(value);
     }
   }

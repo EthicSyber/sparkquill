@@ -6,7 +6,16 @@
 import { codeKey, trim } from './matching.js';
 
 /** What each shell shows in front of the next line of an unfinished command. */
-export const CONTINUATION = Object.freeze({ python: '... ', csharp: '* ', rust: '.. ', javascript: '... ', go: '..... ', bash: '> ', zsh: '> ', powershell: '>> ' });
+export const CONTINUATION = Object.freeze({
+  python: '... ',
+  csharp: '* ',
+  rust: '.. ',
+  javascript: '... ',
+  go: '..... ',
+  bash: '> ',
+  zsh: '> ',
+  powershell: '>> ',
+});
 const SHELL_BLOCKS = new Set(['for', 'while', 'until', 'select', 'if', 'case']);
 const LINE_COMMENT = { python: '#', powershell: '#', csharp: '//', rust: '//', javascript: '//', go: '//' };
 /** Text between backticks may run over several lines. */
@@ -118,9 +127,12 @@ function pythonLines(text) {
   for (let i = 0; i < all.length; i += 1) {
     const line = all[i].replace(/\t/g, '        ').replace(/ +$/, '');
     const body = line.replace(/^ +/, '');
-    if (quoted) rows[rows.length - 1][1] += `\n${all[i]}`; // inside a long quote everything counts, spaces too
-    else if (!stripCode('python', body)[0].replace(/ +$/, '') && !/^("""|''')/.test(body)) continue; // empty, or only a comment
-    else if (bracket > 0) rows[rows.length - 1][1] += ` ${body}`; // inside brackets the indentation means nothing
+    if (quoted)
+      rows[rows.length - 1][1] += `\n${all[i]}`; // inside a long quote everything counts, spaces too
+    else if (!stripCode('python', body)[0].replace(/ +$/, '') && !/^("""|''')/.test(body))
+      continue; // empty, or only a comment
+    else if (bracket > 0)
+      rows[rows.length - 1][1] += ` ${body}`; // inside brackets the indentation means nothing
     else {
       const width = line.length - body.length;
       const wrong = (why) => [rows, `  File "<stdin>", line ${i + 1}\n    ${body}\nIndentationError: ${why}`];

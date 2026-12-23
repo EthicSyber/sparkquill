@@ -71,9 +71,7 @@ function abbrevMatch(typed, accepted, cs) {
   const t = fold(squash(typed), cs).split(' ');
   const a = fold(squash(accepted), cs).split(' ');
   if (t.length !== a.length) return false;
-  return t.every((word, i) =>
-    LETTERS.test(a[i]) ? a[i].startsWith(word) && word.length >= Math.min(2, a[i].length) : word === a[i],
-  );
+  return t.every((word, i) => (LETTERS.test(a[i]) ? a[i].startsWith(word) && word.length >= Math.min(2, a[i].length) : word === a[i]));
 }
 
 /** True when `typed` matches any accepted answer under `mode`. */
@@ -106,7 +104,7 @@ export function regexProblem(pattern) {
   if (/\(\?P|\(\?#|\\[AZz]|\(\?[aiLmsux-]+[:)]/.test(pattern)) return 'uses Python-only regex syntax';
   if (!/\(\?<[=!]/.test(pattern) && /\(\?<[A-Za-z]/.test(pattern)) return 'named groups are not allowed';
   try {
-    new RegExp(pattern); // eslint-disable-line no-new
+    new RegExp(pattern);
   } catch {
     return 'is not a valid regular expression';
   }

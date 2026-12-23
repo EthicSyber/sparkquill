@@ -1,0 +1,19 @@
+# Prettier formats the scripts and the stylesheet. Everything else is left alone:
+_site/
+build/
+dist/
+playwright-report/
+test-results/
+# copied unchanged from upstream
+web/assets/vendor/
+# written by scripts/make_fixtures.py or `sparkquill` itself
+web/assets/js/core/labman.js
+web/assets/js/core/iosgrammar.js
+scripts/
+*.json
+# the build reads and fills these in by their exact text
+*.html
+# prose, and code samples checked by other tools
+*.md
+academy/
+*.yml

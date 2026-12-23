@@ -50,8 +50,14 @@ test('the state machine refuses out-of-order calls', () => {
   assert.throws(() => s.next(), QuizStateError);
   assert.throws(() => s.results(), QuizStateError);
   const { question } = s.current();
-  assert.throws(() => s.answer('nope'), (e) => e.code === ErrorCode.QUIZ_ANSWER_INVALID);
-  assert.throws(() => s.answer([]), (e) => e.code === ErrorCode.QUIZ_ANSWER_INVALID);
+  assert.throws(
+    () => s.answer('nope'),
+    (e) => e.code === ErrorCode.QUIZ_ANSWER_INVALID,
+  );
+  assert.throws(
+    () => s.answer([]),
+    (e) => e.code === ErrorCode.QUIZ_ANSWER_INVALID,
+  );
   s.answer(question.choices[0].id);
   assert.throws(() => s.answer(question.choices[0].id), QuizStateError);
 });
@@ -65,7 +71,10 @@ test('filters and limits apply; an empty pool is a clear error', () => {
   assert.equal(QuizSession.create(deck, { limit: 2 }).total, 2);
   assert.equal(QuizSession.create(deck, { difficulty: 'expert' }).total, 1);
   assert.equal(QuizSession.create(deck, { category: 'OSI' }).total, 1);
-  assert.throws(() => QuizSession.create(deck, { category: 'Nope' }), (e) => e.code === ErrorCode.QUIZ_EMPTY);
+  assert.throws(
+    () => QuizSession.create(deck, { category: 'Nope' }),
+    (e) => e.code === ErrorCode.QUIZ_EMPTY,
+  );
   assert.throws(() => QuizSession.create(deck, { difficulty: 'godlike' }), InvalidArgumentError);
   assert.throws(() => QuizSession.create(deck, { limit: -1 }), InvalidArgumentError);
   assert.throws(() => QuizSession.create(null), InvalidArgumentError);
@@ -83,7 +92,10 @@ test('same seed gives the same order; the deck is never mutated', () => {
 test('true/false choices keep True before False even when shuffling', () => {
   for (let seed = 0; seed < 20; seed += 1) {
     const s = QuizSession.create(deck, { questionIds: ['q2'], seed });
-    assert.deepEqual(s.current().question.choices.map((c) => c.text), ['True', 'False']);
+    assert.deepEqual(
+      s.current().question.choices.map((c) => c.text),
+      ['True', 'False'],
+    );
   }
 });
 
@@ -130,8 +142,14 @@ test('command questions take typed answers, survive a restore and show the input
   const s = QuizSession.create(cmd, { shuffleQuestions: false });
   const { question } = s.current();
   assert.equal(question.type, 'command');
-  assert.throws(() => s.answer('   '), (e) => e instanceof QuizStateError && e.code === ErrorCode.QUIZ_ANSWER_INVALID);
-  assert.throws(() => s.answer('x'.repeat(1001)), (e) => e instanceof QuizStateError);
+  assert.throws(
+    () => s.answer('   '),
+    (e) => e instanceof QuizStateError && e.code === ErrorCode.QUIZ_ANSWER_INVALID,
+  );
+  assert.throws(
+    () => s.answer('x'.repeat(1001)),
+    (e) => e instanceof QuizStateError,
+  );
   const out = s.answer('sh ip ro');
   assert.equal(out.correct, true);
   assert.deepEqual(out.accept, question.accept);
@@ -139,7 +157,10 @@ test('command questions take typed answers, survive a restore and show the input
   again.next();
   assert.equal(again.answer('nope').correct, false);
   again.next();
-  while (!again.isComplete) { again.answer(again.current().question.accept[0]); again.next(); }
+  while (!again.isComplete) {
+    again.answer(again.current().question.accept[0]);
+    again.next();
+  }
   const r = again.results();
   assert.equal(r.missed.length, 2);
   assert.equal(r.missed[0].input, 'nope');
@@ -154,8 +175,27 @@ const timedDeck = () =>
     title: 'Timed',
     questions: [
       { id: 't1', type: 'command', lesson: 'uptime shows load.', prompt: 'Show load.', accept: ['uptime'], timeLimit: 20 },
-      { id: 't2', type: 'multiple-choice', prompt: 'Pick A.', timeLimit: 10, choices: [{ id: 'A', text: 'a' }, { id: 'B', text: 'b' }], answer: 'A' },
-      { id: 't3', type: 'true-false', prompt: 'Untimed.', choices: [{ id: 'A', text: 'True' }, { id: 'B', text: 'False' }], answer: 'A' },
+      {
+        id: 't2',
+        type: 'multiple-choice',
+        prompt: 'Pick A.',
+        timeLimit: 10,
+        choices: [
+          { id: 'A', text: 'a' },
+          { id: 'B', text: 'b' },
+        ],
+        answer: 'A',
+      },
+      {
+        id: 't3',
+        type: 'true-false',
+        prompt: 'Untimed.',
+        choices: [
+          { id: 'A', text: 'True' },
+          { id: 'B', text: 'False' },
+        ],
+        answer: 'A',
+      },
     ],
   });
 
@@ -176,7 +216,10 @@ test('late answers and timeouts count as wrong, like Python', () => {
   const r = s.results();
   assert.equal(r.score, 1);
   assert.equal(r.timedOut, 2);
-  assert.deepEqual(r.missed.map((m) => m.timedOut), [true, true]);
+  assert.deepEqual(
+    r.missed.map((m) => m.timedOut),
+    [true, true],
+  );
   assert.equal(QuizSession.restore(deck, s.toJSON()).results().timedOut, 2);
 });
 

@@ -13,7 +13,22 @@ import { createTerm, keyHints } from '../ui/term.js';
 import { CODE_SHELLS, LAB_LIMITS, LabSession, checkLab, homeDir, loadLab, loadLabCatalog, validateLab } from '../core/lab.js';
 import { MAX_CONFIG } from '../core/iosconf.js';
 import { FS_LIMITS, FS_SHELLS } from '../core/labfs.js';
-import { PLACES, blankCommand, blankFile, blankLab, blankObjective, caseDefault, freeId, playable, removeObjective, repairDraft, splitAnswers, toDraft, toLab, tryObjectives } from '../core/labdraft.js';
+import {
+  PLACES,
+  blankCommand,
+  blankFile,
+  blankLab,
+  blankObjective,
+  caseDefault,
+  freeId,
+  playable,
+  removeObjective,
+  repairDraft,
+  splitAnswers,
+  toDraft,
+  toLab,
+  tryObjectives,
+} from '../core/labdraft.js';
 import { CUSTOM, labToJson, loadCustomLabs, parseLabText, saveCustomLab } from '../core/labstore.js';
 import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { DIFFICULTIES, slugify } from '../core/schema.js';
@@ -97,7 +112,14 @@ boot(async ({ store }) => {
     changed();
   }
 
-  const fileInput = h('input', { type: 'file', accept: '.json,application/json', class: 'visually-hidden', id: 'import-file', tabindex: '-1', 'aria-hidden': 'true' });
+  const fileInput = h('input', {
+    type: 'file',
+    accept: '.json,application/json',
+    class: 'visually-hidden',
+    id: 'import-file',
+    tabindex: '-1',
+    'aria-hidden': 'true',
+  });
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     fileInput.value = '';
@@ -127,10 +149,12 @@ boot(async ({ store }) => {
       toastError(err);
     }
   });
-  loadLabCatalog().then(({ labs }) => {
-    starter.append(...labs.map((l) => h('option', { value: l.id }, `${SHELL_LABEL[l.shell]}: ${l.title}`)));
-    starter.disabled = false;
-  }).catch(toastError);
+  loadLabCatalog()
+    .then(({ labs }) => {
+      starter.append(...labs.map((l) => h('option', { value: l.id }, `${SHELL_LABEL[l.shell]}: ${l.title}`)));
+      starter.disabled = false;
+    })
+    .catch(toastError);
 
   function validated() {
     return validateLab(toLab(draft), { source: draft.title || 'This lab' });
@@ -208,13 +232,24 @@ boot(async ({ store }) => {
       mount(
         card.live,
         issueList([...own, ...wrong.map((message) => ({ path: '', message }))], prefix),
-        run?.ok && run.line ? h('div', { class: 'lab-card__tried' }, h('p', { class: 'field__hint' }, 'A player sees:'), h('pre', { class: 'mono' }, `${run.line}\n${run.output || '(nothing)'}`.slice(0, 1500))) : null,
+        run?.ok && run.line
+          ? h(
+              'div',
+              { class: 'lab-card__tried' },
+              h('p', { class: 'field__hint' }, 'A player sees:'),
+              h('pre', { class: 'mono' }, `${run.line}\n${run.output || '(nothing)'}`.slice(0, 1500)),
+            )
+          : null,
       );
     }
     mount(
       summary,
       lab && !left
-        ? h('p', { class: 'is-ok' }, `✓ Ready. ${lab.objectives.length === 1 ? 'The objective was' : `All ${lab.objectives.length} objectives were`} solved with every accepted answer.`)
+        ? h(
+            'p',
+            { class: 'is-ok' },
+            `✓ Ready. ${lab.objectives.length === 1 ? 'The objective was' : `All ${lab.objectives.length} objectives were`} solved with every accepted answer.`,
+          )
         : h('p', { class: 'is-bad' }, `${left} thing${left === 1 ? '' : 's'} left to fix. Look for the red marks.`),
     );
     refreshTerm(playable(raw));
@@ -239,7 +274,23 @@ boot(async ({ store }) => {
     mount(
       termBox,
       term.el,
-      h('div', { class: 'actions' }, h('button', { class: 'btn btn--small btn--ghost', type: 'button', onclick: () => { session = null; refreshTerm(playable(toLab(draft))); term.input.focus(); } }, 'Start over')),
+      h(
+        'div',
+        { class: 'actions' },
+        h(
+          'button',
+          {
+            class: 'btn btn--small btn--ghost',
+            type: 'button',
+            onclick: () => {
+              session = null;
+              refreshTerm(playable(toLab(draft)));
+              term.input.focus();
+            },
+          },
+          'Start over',
+        ),
+      ),
       keyHints('try-keys', term.completes),
     );
     term.out('Your lab, as it is right now. Type commands to try it.', 'is-note');
@@ -290,21 +341,42 @@ boot(async ({ store }) => {
         'div',
         { class: 'field-grid' },
         field('Title', titleIn),
-        field('Shell', select(draft, 'place', places, () => {
-          session = null;
-          render();
-          changed();
-        })),
+        field(
+          'Shell',
+          select(draft, 'place', places, () => {
+            session = null;
+            render();
+            changed();
+          }),
+        ),
         field('Difficulty', select(draft, 'difficulty', [['', 'Unrated'], ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABEL[d]])])),
-        field('Time limit (seconds)', text(draft, 'timeLimit', { inputmode: 'numeric', maxlength: '4', placeholder: 'none' }), `${LAB_LIMITS.minTimeLimit}-${LAB_LIMITS.maxTimeLimit}. Blank = no clock.`),
+        field(
+          'Time limit (seconds)',
+          text(draft, 'timeLimit', { inputmode: 'numeric', maxlength: '4', placeholder: 'none' }),
+          `${LAB_LIMITS.minTimeLimit}-${LAB_LIMITS.maxTimeLimit}. Blank = no clock.`,
+        ),
         code ? null : field('Host name', text(draft, 'host', { ...MONO, maxlength: '40', placeholder: ios ? 'Router' : 'sparkbox' })),
         code || ios ? null : field('User', text(draft, 'user', { ...MONO, maxlength: '32', placeholder: 'analyst' })),
-        code ? null : field(ios ? 'Starting mode' : 'Starting folder', text(draft, 'cwd', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: ios ? '>' : windows ? 'C:\\Users\\analyst' : 'the home folder' }), ios ? '> or #' : 'Blank = the home folder.'),
+        code
+          ? null
+          : field(
+              ios ? 'Starting mode' : 'Starting folder',
+              text(draft, 'cwd', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: ios ? '>' : windows ? 'C:\\Users\\analyst' : 'the home folder' }),
+              ios ? '> or #' : 'Blank = the home folder.',
+            ),
         field('Lab id', idIn, 'Lowercase letters, digits and dashes. Used in links and the file name.'),
         field('Tags', text(draft, 'tags', { placeholder: 'linux, disk' }), 'Comma separated.'),
       ),
-      field('Description', text(draft, 'description', { rows: 2, maxlength: LAB_LIMITS.maxDescription }, 'textarea'), 'One or two sentences for the card in the list.'),
-      field('Briefing', text(draft, 'briefing', { rows: 6, maxlength: LAB_LIMITS.maxBriefing, required: true }, 'textarea'), 'The story and the lesson, shown before the terminal opens. Backticks make `code`.'),
+      field(
+        'Description',
+        text(draft, 'description', { rows: 2, maxlength: LAB_LIMITS.maxDescription }, 'textarea'),
+        'One or two sentences for the card in the list.',
+      ),
+      field(
+        'Briefing',
+        text(draft, 'briefing', { rows: 6, maxlength: LAB_LIMITS.maxBriefing, required: true }, 'textarea'),
+        'The story and the lesson, shown before the terminal opens. Backticks make `code`.',
+      ),
       metaLive,
     );
   }
@@ -317,8 +389,13 @@ boot(async ({ store }) => {
       h('h2', { class: 'panel__title' }, 'Starting configuration'),
       field(
         'Running configuration',
-        text(draft, 'config', { ...MONO, rows: 12, maxlength: MAX_CONFIG, wrap: 'off', placeholder: 'hostname R1\ninterface GigabitEthernet0/0\n no ip address\n shutdown' }, 'textarea'),
-        'What show running-config prints before the player types anything. Every configuration command changes it, so you don\'t write that output yourself. Leave it blank for a lab without one.',
+        text(
+          draft,
+          'config',
+          { ...MONO, rows: 12, maxlength: MAX_CONFIG, wrap: 'off', placeholder: 'hostname R1\ninterface GigabitEthernet0/0\n no ip address\n shutdown' },
+          'textarea',
+        ),
+        "What show running-config prints before the player types anything. Every configuration command changes it, so you don't write that output yourself. Leave it blank for a lab without one.",
       ),
     );
   }
@@ -329,10 +406,19 @@ boot(async ({ store }) => {
     const code = CODE_SHELLS.includes(shell());
     const tryIn = h('input', { ...MONO, type: 'text', autocomplete: 'off', placeholder: 'Type an answer to test it', 'aria-label': 'Test an answer' });
     const tryOut = h('span', { class: 'try__out', 'aria-live': 'polite' });
-    const caseBox = select(item, 'caseMode', [['', caseDefault(item.match)], ['yes', 'capitals count'], ['no', 'capitals are ignored']], () => {
-      changed();
-      tryIt();
-    });
+    const caseBox = select(
+      item,
+      'caseMode',
+      [
+        ['', caseDefault(item.match)],
+        ['yes', 'capitals count'],
+        ['no', 'capitals are ignored'],
+      ],
+      () => {
+        changed();
+        tryIt();
+      },
+    );
     function tryIt() {
       const accept = splitAnswers(item.acceptText);
       const bad = item.match === 'regex' ? accept.map(regexProblem).find(Boolean) : null;
@@ -342,26 +428,53 @@ boot(async ({ store }) => {
       tryOut.className = `try__out ${empty ? '' : ok ? 'is-ok' : 'is-bad'}`;
     }
     tryIn.addEventListener('input', tryIt);
-    const accept = text(item, 'acceptText', { ...MONO, rows: 3, placeholder: ios ? 'show ip route' : code ? 'print(len(x))' : 'tail -n 5 auth.log' }, 'textarea');
+    const accept = text(
+      item,
+      'acceptText',
+      { ...MONO, rows: 3, placeholder: ios ? 'show ip route' : code ? 'print(len(x))' : 'tail -n 5 auth.log' },
+      'textarea',
+    );
     accept.addEventListener('input', tryIt);
     const place = ios ? 'mode' : 'folder';
     const example = ios ? '(config-if)#' : draft.place.startsWith('windows/') ? 'C:\\Logs' : '/var/log';
     return [
-      field(objective ? 'Accepted answers' : 'Commands', accept, `One per line, up to ${LAB_LIMITS.maxAccept}. The first one is the model answer.${CODE_SHELLS.includes(shell()) || ['bash', 'zsh', 'powershell'].includes(shell()) ? ' Several lines in one answer? Put a line with --- after each answer.' : ''}`),
+      field(
+        objective ? 'Accepted answers' : 'Commands',
+        accept,
+        `One per line, up to ${LAB_LIMITS.maxAccept}. The first one is the model answer.${CODE_SHELLS.includes(shell()) || ['bash', 'zsh', 'powershell'].includes(shell()) ? ' Several lines in one answer? Put a line with --- after each answer.' : ''}`,
+      ),
       h('div', { class: 'try' }, tryIn, tryOut),
       h(
         'div',
         { class: 'field-grid' },
-        field('Matching', select(item, 'match', MATCH_MODES.map((m) => [m, MATCH_LABEL[m]]), () => {
-          caseBox.options[0].textContent = caseDefault(item.match);
-          changed();
-          tryIt();
-        })),
+        field(
+          'Matching',
+          select(
+            item,
+            'match',
+            MATCH_MODES.map((m) => [m, MATCH_LABEL[m]]),
+            () => {
+              caseBox.options[0].textContent = caseDefault(item.match);
+              changed();
+              tryIt();
+            },
+          ),
+        ),
         field('Capitals', caseBox),
         code ? null : field(`Only in this ${place}`, text(item, 'in', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: example }), 'Blank = anywhere.'),
-        code ? null : field(`Moves to this ${place}`, text(item, 'cwd', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: example }), ios ? 'For commands that change the mode.' : 'For cd commands.'),
+        code
+          ? null
+          : field(
+              `Moves to this ${place}`,
+              text(item, 'cwd', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: example }),
+              ios ? 'For commands that change the mode.' : 'For cd commands.',
+            ),
       ),
-      field('Output', text(item, 'output', { ...MONO, rows: 4, maxlength: LAB_LIMITS.maxOutput, wrap: 'off' }, 'textarea'), hasFiles() ? 'Copied from the real tool. Leave it blank when your files answer the command.' : 'Copied from the real tool.'),
+      field(
+        'Output',
+        text(item, 'output', { ...MONO, rows: 4, maxlength: LAB_LIMITS.maxOutput, wrap: 'off' }, 'textarea'),
+        hasFiles() ? 'Copied from the real tool. Leave it blank when your files answer the command.' : 'Copied from the real tool.',
+      ),
     ];
   }
 
@@ -371,8 +484,23 @@ boot(async ({ store }) => {
       body: (o) => [
         field('Task', text(o, 'task', { maxlength: LAB_LIMITS.maxTask, required: true, placeholder: 'Show the last 5 lines of auth.log.' })),
         lineFields(o, { objective: true }),
-        draft.objectives.indexOf(o) > 0 ? field('Only after', select(o, 'after', [['', 'Any time'], ...draft.objectives.slice(0, draft.objectives.indexOf(o)).map((x, i) => [x.id, `#${i + 1} ${x.task}`.slice(0, 60)])]), 'For checking a fix: the same command before the fix doesn\'t count.') : null,
-        shell() === 'ios' ? field('Only in this section', text(o, 'section', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: 'interface GigabitEthernet0/1' }), 'For a lab with a starting configuration: the command counts only on this interface, router or line.') : null,
+        draft.objectives.indexOf(o) > 0
+          ? field(
+              'Only after',
+              select(o, 'after', [
+                ['', 'Any time'],
+                ...draft.objectives.slice(0, draft.objectives.indexOf(o)).map((x, i) => [x.id, `#${i + 1} ${x.task}`.slice(0, 60)]),
+              ]),
+              "For checking a fix: the same command before the fix doesn't count.",
+            )
+          : null,
+        shell() === 'ios'
+          ? field(
+              'Only in this section',
+              text(o, 'section', { ...MONO, maxlength: LAB_LIMITS.maxCwd, placeholder: 'interface GigabitEthernet0/1' }),
+              'For a lab with a starting configuration: the command counts only on this interface, router or line.',
+            )
+          : null,
         field('Hint', text(o, 'hint', { maxlength: LAB_LIMITS.maxHint, placeholder: shell() === 'ios' ? 'show ip ...' : 'tail -n NUMBER FILE' })),
         field('Explanation', text(o, 'explanation', { rows: 2, maxlength: LAB_LIMITS.maxExplanation }, 'textarea'), 'Shown when it is solved.'),
       ],
@@ -392,15 +520,39 @@ boot(async ({ store }) => {
           h(
             'div',
             { class: 'field-grid' },
-            field('Full path', text(f, 'path', { ...MONO, maxlength: FS_LIMITS.maxPath, required: true, placeholder: windows ? `${home}\\notes.txt` : `${home}/notes.txt` }), 'Folders on the way are made for you.'),
-            field('Kind', select(f, 'kind', [['text', 'Text file'], ['binary', 'Binary file'], ['folder', 'Folder']], () => {
-              render();
-              changed();
-            })),
+            field(
+              'Full path',
+              text(f, 'path', { ...MONO, maxlength: FS_LIMITS.maxPath, required: true, placeholder: windows ? `${home}\\notes.txt` : `${home}/notes.txt` }),
+              'Folders on the way are made for you.',
+            ),
+            field(
+              'Kind',
+              select(
+                f,
+                'kind',
+                [
+                  ['text', 'Text file'],
+                  ['binary', 'Binary file'],
+                  ['folder', 'Folder'],
+                ],
+                () => {
+                  render();
+                  changed();
+                },
+              ),
+            ),
             field('Changed on', text(f, 'modified', { ...MONO, maxlength: '16', placeholder: '2026-12-20 09:15' }), 'Blank = 2026-12-01 09:00.'),
-            windows ? null : field('Owner', text(f, 'owner', { ...MONO, maxlength: '65', placeholder: 'root:adm' }), 'Blank = the player at home, root elsewhere.'),
+            windows
+              ? null
+              : field('Owner', text(f, 'owner', { ...MONO, maxlength: '65', placeholder: 'root:adm' }), 'Blank = the player at home, root elsewhere.'),
             windows ? null : field('Permissions', text(f, 'mode', { ...MONO, maxlength: '4', placeholder: f.kind === 'folder' ? '755' : '644' })),
-            f.kind === 'binary' ? field('Size in bytes', text(f, 'size', { ...MONO, inputmode: 'numeric', maxlength: '13', placeholder: '412672' }), 'It is listed, but it can\'t be read.') : null,
+            f.kind === 'binary'
+              ? field(
+                  'Size in bytes',
+                  text(f, 'size', { ...MONO, inputmode: 'numeric', maxlength: '13', placeholder: '412672' }),
+                  "It is listed, but it can't be read.",
+                )
+              : null,
           ),
           windows ? h('div', { class: 'toggles' }, h('label', { class: 'toggle' }, hide, h('span', {}, 'Hidden'))) : null,
           f.kind === 'text' ? field('Text', text(f, 'content', { ...MONO, rows: 6, maxlength: FS_LIMITS.maxContent, wrap: 'off' }, 'textarea')) : null,
@@ -420,7 +572,8 @@ boot(async ({ store }) => {
       render();
       changed();
     };
-    const tool = (label, sign, off, act, danger = false) => h('button', { type: 'button', class: ['icon-btn', danger && 'icon-btn--danger'], 'aria-label': label, title: label, disabled: off, onclick: act }, sign);
+    const tool = (label, sign, off, act, danger = false) =>
+      h('button', { type: 'button', class: ['icon-btn', danger && 'icon-btn--danger'], 'aria-label': label, title: label, disabled: off, onclick: act }, sign);
     const swap = (other) => {
       [items[index], items[other]] = [items[other], items[index]];
       redraw();
@@ -440,11 +593,17 @@ boot(async ({ store }) => {
           open.add(copy);
           redraw();
         }),
-        tool('Delete', '✕', list === 'objectives' && items.length === 1, () => {
-          if (list === 'objectives') removeObjective(draft, item);
-          else items.splice(index, 1);
-          redraw();
-        }, true),
+        tool(
+          'Delete',
+          '✕',
+          list === 'objectives' && items.length === 1,
+          () => {
+            if (list === 'objectives') removeObjective(draft, item);
+            else items.splice(index, 1);
+            redraw();
+          },
+          true,
+        ),
       ),
       editor.body(item),
       live,
@@ -468,20 +627,27 @@ boot(async ({ store }) => {
       h(
         'div',
         { class: 'actions add-row' },
-        h('button', {
-          type: 'button',
-          class: 'btn btn--ghost',
-          disabled: items.length >= max,
-          onclick: () => {
-            const item = blank();
-            if (list === 'objectives') item.id = freeId(draft);
-            items.push(item);
-            open.add(item);
-            render();
-            changed();
-            cards.find((c) => c.item === item)?.el.querySelector('input, textarea')?.focus();
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn--ghost',
+            disabled: items.length >= max,
+            onclick: () => {
+              const item = blank();
+              if (list === 'objectives') item.id = freeId(draft);
+              items.push(item);
+              open.add(item);
+              render();
+              changed();
+              cards
+                .find((c) => c.item === item)
+                ?.el.querySelector('input, textarea')
+                ?.focus();
+            },
           },
-        }, add),
+          add,
+        ),
       ),
     );
   }
@@ -510,7 +676,9 @@ boot(async ({ store }) => {
           'div',
           { class: 'lab-forge__form' },
           renderMeta(),
-          hasFiles() ? renderList('files', 'A small read-only disk. ls, cd, cat, grep and friends answer from it, so you don\'t write their output yourself.') : null,
+          hasFiles()
+            ? renderList('files', "A small read-only disk. ls, cd, cat, grep and friends answer from it, so you don't write their output yourself.")
+            : null,
           shell() === 'ios' ? renderConfig() : null,
           renderList('objectives', 'What the player has to do, in any order.'),
           renderList('commands', 'Commands that print something but solve nothing, so there is more to explore.'),

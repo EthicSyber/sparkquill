@@ -26,7 +26,11 @@ export function profileCard(profile, { level = 2 } = {}) {
       h(`h${level}`, { class: 'profile__rank' }, `Level ${r.level}: ${r.name}`),
       h('p', { class: 'profile__xp' }, `${profile.xp} XP · ${toNext}`),
       meter(r, 'Progress to the next rank'),
-      h('p', { class: 'muted' }, `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${days} day${days === 1 ? '' : 's'} (best ${profile.streak.best})`),
+      h(
+        'p',
+        { class: 'muted' },
+        `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${days} day${days === 1 ? '' : 's'} (best ${profile.streak.best})`,
+      ),
     ),
     h(
       'ul',
@@ -55,7 +59,12 @@ export function profileStrip(profile) {
     'section',
     { class: 'profile-strip panel', 'aria-label': 'Your progress' },
     h('p', { class: 'profile-strip__rank' }, h('span', { class: 'muted' }, `Level ${r.level} `), r.name),
-    h('div', { class: 'profile-strip__xp' }, h('span', {}, r.next === null ? `${profile.xp} XP · top rank` : `${profile.xp} XP · ${r.next - profile.xp} to the next rank`), meter(r, 'Progress to the next rank')),
+    h(
+      'div',
+      { class: 'profile-strip__xp' },
+      h('span', {}, r.next === null ? `${profile.xp} XP · top rank` : `${profile.xp} XP · ${r.next - profile.xp} to the next rank`),
+      meter(r, 'Progress to the next rank'),
+    ),
     h('p', { class: 'profile-strip__streak' }, `🔥 ${days} day${days === 1 ? '' : 's'}`, h('span', { class: 'muted' }, ` streak · best ${best}`)),
     h('a', { class: 'profile-strip__more', href: 'terminal.html' }, 'Badges'),
   );
@@ -69,7 +78,13 @@ export function awardPanel(award) {
     'section',
     { class: 'award', 'aria-label': 'XP earned' },
     h('p', { class: 'award__xp' }, `+${award.xp} XP`, award.replay ? h('span', { class: 'muted' }, ' (replay: 25%)') : null),
-    award.parts.length ? h('ul', { class: 'award__parts' }, award.parts.map((p) => h('li', {}, h('span', {}, p.label), h('span', {}, `+${p.xp}`)))) : null,
+    award.parts.length
+      ? h(
+          'ul',
+          { class: 'award__parts' },
+          award.parts.map((p) => h('li', {}, h('span', {}, p.label), h('span', {}, `+${p.xp}`))),
+        )
+      : null,
     award.rankUp ? h('p', { class: 'award__rankup', role: 'status' }, burst, `RANK UP: level ${award.rank.level}, ${award.rank.name}`) : null,
     h('p', { class: 'muted' }, `${award.rank.name}: ${award.rank.progress}% to the next rank${award.streak > 1 ? ` · streak: ${award.streak} days` : ''}`),
     meter(award.rank, 'Progress to the next rank'),
@@ -79,7 +94,13 @@ export function awardPanel(award) {
           { class: 'award__badges' },
           award.badges.map((id, i) => {
             const b = badgeInfo(id);
-            return h('li', { class: 'badge is-earned is-new' }, h('span', { class: 'badge__icon', 'aria-hidden': 'true' }, '★', i === 0 && !award.rankUp ? burst : null), h('span', { class: 'badge__name' }, `Badge unlocked: ${b.name}`), h('span', { class: 'badge__how' }, b.description));
+            return h(
+              'li',
+              { class: 'badge is-earned is-new' },
+              h('span', { class: 'badge__icon', 'aria-hidden': 'true' }, '★', i === 0 && !award.rankUp ? burst : null),
+              h('span', { class: 'badge__name' }, `Badge unlocked: ${b.name}`),
+              h('span', { class: 'badge__how' }, b.description),
+            );
           }),
         )
       : null,

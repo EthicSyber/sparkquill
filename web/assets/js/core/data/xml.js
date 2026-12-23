@@ -34,7 +34,10 @@ export function parseXml(source) {
   while (i < source.length) {
     const open = source.indexOf('<', i);
     const top = stack[stack.length - 1];
-    if (open < 0) { top.text += source.slice(i); break; }
+    if (open < 0) {
+      top.text += source.slice(i);
+      break;
+    }
     if (open > i) top.text += decode(source.slice(i, open));
     if (source.startsWith('<!--', open)) i = skipTo('-->', open + 4);
     else if (source.startsWith('<![CDATA[', open)) {
@@ -133,10 +136,11 @@ export function readXml(text, name) {
     }
     return parents.get(parent.node);
   };
-  return repeated
-    .map((kind) => tableFromRecords(
+  return repeated.map((kind) =>
+    tableFromRecords(
       kind.name,
       kind.nodes.slice(0, MAX_ROWS).map(([node, parent]) => new Map([...(parent ? parentValues(parent) : []), ...record(node, listed)])),
       { fromText: true, total: kind.nodes.length },
-    ));
+    ),
+  );
 }

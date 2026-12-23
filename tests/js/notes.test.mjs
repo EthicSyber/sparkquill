@@ -13,10 +13,15 @@ const KEY = 'sentinel/s02-parsing-log-lines';
 
 test('inline Markdown: code, bold, italic, links', () => {
   assert.deepEqual(parseInline('use `a*b*c` **now**'), [
-    { t: 'text', text: 'use ' }, { t: 'code', text: 'a*b*c' }, { t: 'text', text: ' ' }, { t: 'strong', children: [{ t: 'text', text: 'now' }] },
+    { t: 'text', text: 'use ' },
+    { t: 'code', text: 'a*b*c' },
+    { t: 'text', text: ' ' },
+    { t: 'strong', children: [{ t: 'text', text: 'now' }] },
   ]);
   assert.deepEqual(parseInline('*it* and _it_ but snake_case_name and 2 * 3'), [
-    { t: 'em', children: [{ t: 'text', text: 'it' }] }, { t: 'text', text: ' and ' }, { t: 'em', children: [{ t: 'text', text: 'it' }] },
+    { t: 'em', children: [{ t: 'text', text: 'it' }] },
+    { t: 'text', text: ' and ' },
+    { t: 'em', children: [{ t: 'text', text: 'it' }] },
     { t: 'text', text: ' but snake_case_name and 2 * 3' },
   ]);
   assert.deepEqual(parseInline('[docs](https://learn.microsoft.com/dotnet)'), [
@@ -29,17 +34,44 @@ test('inline Markdown: code, bold, italic, links', () => {
 
 test('unsafe links stay text, and nothing becomes HTML', () => {
   for (const bad of ['javascript:alert(1)', 'data:text/html,x', '//evil.example', 'vbscript:x', 'https://a b']) assert.equal(safeHref(bad), false, bad);
-  assert.deepEqual(parseInline('[click](javascript:alert(1))'), [{ t: 'text', text: 'click' }, { t: 'text', text: ')' }]);
+  assert.deepEqual(parseInline('[click](javascript:alert(1))'), [
+    { t: 'text', text: 'click' },
+    { t: 'text', text: ')' },
+  ]);
   const blocks = parseNote('<img src=x onerror=alert(1)> <b>hi</b>');
   assert.deepEqual(blocks, [{ type: 'p', inline: [{ t: 'text', text: '<img src=x onerror=alert(1)> <b>hi</b>' }] }]);
 });
 
 test('blocks: headings, lists, quotes, fenced code and line breaks', () => {
-  const blocks = parseNote([
-    '# Why TryParse', '', 'line one', 'line two', '', '- a', '- **b**', '  more of b', '', '3. third', '4. fourth', '',
-    '> quoted', '> again', '', '```csharp', 'if (x) { }', '', '**not bold**', '```', 'after',
-  ].join('\n'));
-  assert.deepEqual(blocks.map((b) => b.type), ['h', 'p', 'ul', 'ol', 'quote', 'code', 'p']);
+  const blocks = parseNote(
+    [
+      '# Why TryParse',
+      '',
+      'line one',
+      'line two',
+      '',
+      '- a',
+      '- **b**',
+      '  more of b',
+      '',
+      '3. third',
+      '4. fourth',
+      '',
+      '> quoted',
+      '> again',
+      '',
+      '```csharp',
+      'if (x) { }',
+      '',
+      '**not bold**',
+      '```',
+      'after',
+    ].join('\n'),
+  );
+  assert.deepEqual(
+    blocks.map((b) => b.type),
+    ['h', 'p', 'ul', 'ol', 'quote', 'code', 'p'],
+  );
   assert.equal(blocks[0].level, 1);
   assert.deepEqual(blocks[1].inline, [{ t: 'text', text: 'line one' }, { t: 'br' }, { t: 'text', text: 'line two' }]);
   assert.equal(blocks[2].items.length, 2);
@@ -72,7 +104,7 @@ test('notes as one Markdown file, in Academy order', () => {
 });
 
 test('backups: export, check, merge', () => {
-  let academy = saveNote(markDone(newAcademyState(), KEY, AT), KEY, 'mine', { id: 'n1', at: AT });
+  const academy = saveNote(markDone(newAcademyState(), KEY, AT), KEY, 'mine', { id: 'n1', at: AT });
   const profile = { ...newProfile(), xp: 50, lessons: [KEY] };
   const file = exportBackup(profile, academy, AT);
   assert.equal(file.schema, BACKUP_SCHEMA);
@@ -87,7 +119,10 @@ test('backups: export, check, merge', () => {
 
 test('a bad backup is refused with every reason', () => {
   assert.throws(() => checkBackup('x'), ImportExportError);
-  assert.throws(() => checkBackup({ schema: EXPORT_SCHEMA, done: {}, notes: {} }), (e) => e.code === ErrorCode.IMPORT_FAILED && /Academy notes file/.test(e.message));
+  assert.throws(
+    () => checkBackup({ schema: EXPORT_SCHEMA, done: {}, notes: {} }),
+    (e) => e.code === ErrorCode.IMPORT_FAILED && /Academy notes file/.test(e.message),
+  );
   assert.throws(
     () => checkBackup({ schema: 'nope', extra: 1, profile: { version: 9 }, academy: { done: { 'Bad Key': AT }, notes: {} } }),
     (e) => {

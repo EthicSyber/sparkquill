@@ -11,7 +11,17 @@ import lighthouse from 'lighthouse';
 const BUDGET = 95;
 const TRIES = 3; // performance depends on how busy the machine is, so a page gets its best of three
 const CATEGORIES = ['performance', 'accessibility', 'best-practices'];
-const PAGES = ['', 'quizzes.html', 'play.html?deck=python', 'terminal.html', 'terminal.html?lab=bash-basics', 'academy.html', 'academy/javascript/j02-values-and-types.html', 'api.html', 'data.html'];
+const PAGES = [
+  '',
+  'quizzes.html',
+  'play.html?deck=python',
+  'terminal.html',
+  'terminal.html?lab=bash-basics',
+  'academy.html',
+  'academy/javascript/j02-values-and-types.html',
+  'api.html',
+  'data.html',
+];
 const PORT = 8098;
 const BASE = `http://127.0.0.1:${PORT}/sparkquill/`;
 
@@ -26,9 +36,11 @@ try {
       const { lhr } = await lighthouse(BASE + page, { port: chrome.port, onlyCategories: CATEGORIES, logLevel: 'error' });
       if (lhr.runtimeError) throw new Error(`${page || 'home'}: ${lhr.runtimeError.message}`);
       for (const c of CATEGORIES) best[c] = Math.max(best[c] ?? 0, Math.round(lhr.categories[c].score * 100));
-      notes = CATEGORIES.filter((c) => best[c] < BUDGET).flatMap((c) => lhr.categories[c].auditRefs
-        .filter((ref) => ref.weight && lhr.audits[ref.id].score !== null && lhr.audits[ref.id].score < 0.9)
-        .map((ref) => `    ${c}: ${lhr.audits[ref.id].title} ${lhr.audits[ref.id].displayValue ?? ''}`));
+      notes = CATEGORIES.filter((c) => best[c] < BUDGET).flatMap((c) =>
+        lhr.categories[c].auditRefs
+          .filter((ref) => ref.weight && lhr.audits[ref.id].score !== null && lhr.audits[ref.id].score < 0.9)
+          .map((ref) => `    ${c}: ${lhr.audits[ref.id].title} ${lhr.audits[ref.id].displayValue ?? ''}`),
+      );
     }
     const ok = CATEGORIES.every((c) => best[c] >= BUDGET);
     if (!ok) failed += 1;

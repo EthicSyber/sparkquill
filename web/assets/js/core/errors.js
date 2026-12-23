@@ -332,7 +332,11 @@ function describeCause(cause, depth = 0) {
  */
 export class SearchIndexError extends SparkQuillError {
   constructor(message, options = {}) {
-    super(message, { code: ErrorCode.SEARCH_INDEX, hint: 'Titles and summaries can still be searched. Reload the page to try the full text again.', ...options });
+    super(message, {
+      code: ErrorCode.SEARCH_INDEX,
+      hint: 'Titles and summaries can still be searched. Reload the page to try the full text again.',
+      ...options,
+    });
   }
 }
 

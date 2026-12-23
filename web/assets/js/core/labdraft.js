@@ -9,7 +9,20 @@ import { sectionHeads } from './iosconf.js';
 import { slugify } from './schema.js';
 
 /** Where a lab can run, as "platform/shell". */
-export const PLACES = Object.freeze(['linux/bash', 'linux/zsh', 'macos/zsh', 'macos/bash', 'windows/cmd', 'windows/powershell', 'cisco/ios', 'any/python', 'any/csharp', 'any/rust', 'any/javascript', 'any/go']);
+export const PLACES = Object.freeze([
+  'linux/bash',
+  'linux/zsh',
+  'macos/zsh',
+  'macos/bash',
+  'windows/cmd',
+  'windows/powershell',
+  'cisco/ios',
+  'any/python',
+  'any/csharp',
+  'any/rust',
+  'any/javascript',
+  'any/go',
+]);
 
 const str = (value) => (value === undefined || value === null ? '' : String(value));
 
@@ -27,14 +40,42 @@ export function splitAnswers(text) {
 
 const joinAnswers = (accept) => (accept.some((a) => a.includes('\n')) ? `${accept.join('\n---\n')}\n---` : accept.join('\n'));
 
-export const blankObjective = () => ({ id: '', task: '', hint: '', acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '', explanation: '', after: '', section: '' });
+export const blankObjective = () => ({
+  id: '',
+  task: '',
+  hint: '',
+  acceptText: '',
+  match: DEFAULT_MODE,
+  caseMode: '',
+  in: '',
+  output: '',
+  cwd: '',
+  explanation: '',
+  after: '',
+  section: '',
+});
 export const blankCommand = () => ({ acceptText: '', match: DEFAULT_MODE, caseMode: '', in: '', output: '', cwd: '' });
 export const blankFile = () => ({ path: '', kind: 'text', content: '', size: '', modified: '', owner: '', mode: '', hidden: false });
 
 export function blankLab() {
   return {
-    originalId: null, id: '', idTouched: false, title: '', description: '', tags: '', place: 'linux/bash', difficulty: '',
-    host: '', user: '', cwd: '', timeLimit: '', briefing: '', objectives: [{ ...blankObjective(), id: 't1' }], commands: [], files: [], config: '',
+    originalId: null,
+    id: '',
+    idTouched: false,
+    title: '',
+    description: '',
+    tags: '',
+    place: 'linux/bash',
+    difficulty: '',
+    host: '',
+    user: '',
+    cwd: '',
+    timeLimit: '',
+    briefing: '',
+    objectives: [{ ...blankObjective(), id: 't1' }],
+    commands: [],
+    files: [],
+    config: '',
   };
 }
 
@@ -66,7 +107,15 @@ export function toDraft(lab, { asCopy = false } = {}) {
     cwd: str(lab.cwd),
     timeLimit: str(lab.timeLimit),
     briefing: lab.briefing,
-    objectives: lab.objectives.map((o) => ({ id: o.id, task: o.task, hint: str(o.hint), ...toLines(o), explanation: str(o.explanation), after: str(o.after), section: str(o.section) })),
+    objectives: lab.objectives.map((o) => ({
+      id: o.id,
+      task: o.task,
+      hint: str(o.hint),
+      ...toLines(o),
+      explanation: str(o.explanation),
+      after: str(o.after),
+      section: str(o.section),
+    })),
     commands: (lab.commands || []).map(toLines),
     files: (lab.files || []).map((f) => ({
       path: f.path,
@@ -144,7 +193,10 @@ export function toLab(draft) {
   const [platform, shell] = draft.place.split('/');
   const lab = { schema: LAB_SCHEMA, id: draft.id || slugify(draft.title), title: draft.title };
   if (draft.description.trim()) lab.description = draft.description;
-  const tags = draft.tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+  const tags = draft.tags
+    .split(',')
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean);
   if (tags.length) lab.tags = tags;
   Object.assign(lab, { platform, shell });
   for (const key of ['difficulty', 'host', 'user', 'cwd']) if (draft[key].trim()) lab[key] = draft[key];
@@ -202,7 +254,9 @@ export function tryObjectives(lab) {
       else problems.push(`"${line}" does not solve it, because it finds nothing in the files.`);
     });
     if (!problems.length && !first.output && !obj.cwd && !obj.explanation) {
-      problems.push(`Nothing is printed when it is solved. Add an ${code || lab.shell === 'ios' ? 'output or an explanation' : 'output, an explanation or a file'}.`);
+      problems.push(
+        `Nothing is printed when it is solved. Add an ${code || lab.shell === 'ios' ? 'output or an explanation' : 'output, an explanation or a file'}.`,
+      );
     }
     session.run(obj.accept[0]);
     if (!session.done.includes(obj.id)) session.state.done.push(obj.id);

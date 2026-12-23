@@ -3,6 +3,7 @@
 ```bash
 python -m pyflakes src tests scripts examples   # lint
 pytest                                          # Python: data layer, build, CLI, terminal quiz, parity
+npm run lint                                    # JavaScript and CSS: ESLint and Prettier (npm run format fixes)
 npm test                                        # JavaScript: engine, schema, storage, site checks, parity
 sparkquill check                                # decks, labs, Academy + web app
 python scripts/make_fixtures.py --check         # shared fixtures are current
