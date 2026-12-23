@@ -375,6 +375,9 @@ def test_json_shape():
 > [!WARNING]
 > Only analyze logs from systems you own or are authorized to examine. The IP addresses in this lesson come from the ranges reserved for documentation (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), so they never belong to anyone real.
 
+> [!TIP]
+> [P10](/tracks/python-projects/p10-log-dashboard) grows this idea into a live dashboard that keeps watching your logs.
+
 ## Quick reference
 
 | Need | Use |

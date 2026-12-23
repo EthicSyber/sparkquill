@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.5] - 2026-12-22
+
+The second security dashboard: a live page over web server and SSH logs, in Python.
+
+### Added
+
+- **P10: Log dashboard**, a new project at the end of the Python track. `logdash` follows growing log files into SQLite, puts break-ins, scans and server errors at the top, draws its own charts, and shows everything one address did.
+- It covers what makes such a page trustworthy: no line lost or counted twice after a restart or log rotation, a warning when a log stops arriving, and log text written by attackers shown without ever running it. The page uses no JavaScript.
+- A script writes practice logs with a break-in hidden in them, and can keep adding lines so the page changes while you watch. 18 tests.
+- 4 more questions in the track's lesson quiz.
+
 ## [1.20.4] - 2026-12-22
 
 The first of three security dashboards: sign-ins and alerts in KQL, as a Microsoft Sentinel workbook.
@@ -1138,7 +1149,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.5...HEAD
+[1.20.5]: https://github.com/EthicSyber/sparkquill/compare/v1.20.4...v1.20.5
 [1.20.4]: https://github.com/EthicSyber/sparkquill/compare/v1.20.3...v1.20.4
 [1.20.3]: https://github.com/EthicSyber/sparkquill/compare/v1.20.2...v1.20.3
 [1.20.2]: https://github.com/EthicSyber/sparkquill/compare/v1.20.1...v1.20.2

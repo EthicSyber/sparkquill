@@ -763,6 +763,110 @@
       "answer": "D",
       "category": "P9: Ship it",
       "explanation": "File systems differ: path separators, case sensitivity, reserved names, how moving a file that's open behaves, and default text encodings. A tool that passes only on Linux may corrupt or lose files elsewhere."
+    },
+    {
+      "id": "p10-q1",
+      "type": "multiple-choice",
+      "prompt": "A log reader saves new events, then saves its position in a second transaction. The power fails between the two. What happens after the restart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lines are skipped, because the events were saved"
+        },
+        {
+          "id": "B",
+          "text": "The database refuses to open until it has been repaired"
+        },
+        {
+          "id": "C",
+          "text": "The same lines are read again and counted twice"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because SQLite undoes the first transaction too"
+        }
+      ],
+      "answer": "C",
+      "category": "P10: Log dashboard",
+      "explanation": "The events are saved but the position isn't. One transaction for both means they're saved together or not at all."
+    },
+    {
+      "id": "p10-q2",
+      "type": "multiple-choice",
+      "prompt": "A stranger tries to log in over SSH with the user name `<script>alert(1)</script>`. Why does that matter to a log dashboard?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name lands in the log, and an unescaped page would run it"
+        },
+        {
+          "id": "B",
+          "text": "The SSH server runs the script while it checks the password"
+        },
+        {
+          "id": "C",
+          "text": "The script stops the log reader from opening the file again"
+        },
+        {
+          "id": "D",
+          "text": "Log files can't hold angle brackets, so the line is lost"
+        }
+      ],
+      "answer": "A",
+      "category": "P10: Log dashboard",
+      "explanation": "This is stored cross-site scripting: the attacker writes to your log, and your browser is the target. Escape everything from a log, and send a policy that allows no scripts."
+    },
+    {
+      "id": "p10-q3",
+      "type": "multiple-choice",
+      "prompt": "Your reader's saved position is 80,000 bytes, but `access.log` is now a new file with another inode. What should it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Carry on at byte 80,000 of the new file, where it had stopped"
+        },
+        {
+          "id": "B",
+          "text": "Delete all saved events and read both of the files from the start"
+        },
+        {
+          "id": "C",
+          "text": "Wait until the new file is longer than 80,000 bytes, then go on"
+        },
+        {
+          "id": "D",
+          "text": "Finish the old file as `access.log.1`, then read the new one from 0"
+        }
+      ],
+      "answer": "D",
+      "category": "P10: Log dashboard",
+      "explanation": "The log was rotated. Lines added just before that are still in the renamed file, which kept its inode."
+    },
+    {
+      "id": "p10-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the dashboard rank a `200` for `/backup.zip` above 500 requests that ended in `404`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A 200 uses far more of the server's bandwidth than a 404"
+        },
+        {
+          "id": "B",
+          "text": "The download worked, and the 404s found nothing"
+        },
+        {
+          "id": "C",
+          "text": "404 answers aren't written to the access log by default"
+        },
+        {
+          "id": "D",
+          "text": "The address behind a 404 can't be known for certain"
+        }
+      ],
+      "answer": "B",
+      "category": "P10: Log dashboard",
+      "explanation": "Every public server is scanned all day. What makes something urgent is that it succeeded."
     }
   ]
 }
