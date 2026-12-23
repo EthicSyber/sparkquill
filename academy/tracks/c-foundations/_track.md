@@ -1,7 +1,7 @@
 ---
 title: "C from the ground up"
 summary: Learn C the way systems programmers and security researchers use it, by building real tools - a hex viewer, a word counter with its own hash table, a string library, and an SSH log analyzer - with pointers, memory and sanitizers explained along the way.
-project: 11 tools → your own C toolbox and a reusable library
+project: 12 tools → your own C toolbox and a reusable library
 school: C
 order: 40
 decks: [c-lang]
@@ -42,8 +42,9 @@ C is the language of operating systems, network devices, embedded firmware, and 
 | C8 | An arena allocator | alignment, memory layout, writing an allocator, benchmarking |
 | C9 | Ship it | CMake, CI on Linux and macOS, hardening flags, fuzzing in CI, releases |
 | C10 | `settle`, a settings file that survives anything | strict numbers, safe defaults, `goto done`, atomic saves, making every call fail |
+| C11 | `chip8`, a computer inside your computer | fetch, decode, execute, pixels, the terminal in raw mode, frames, untrusted programs |
 
-All eleven modules are written, from setup to a tested, hardened, released toolbox and a program whose every failure is tested.
+All twelve modules are written, from setup to a tested, hardened, released toolbox, a program whose every failure is tested, and an emulator with a game.
 
 ## Related
 

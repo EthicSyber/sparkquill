@@ -1023,6 +1023,110 @@
       "answer": "B",
       "category": "C10: settle, where every failure is tested",
       "explanation": "`write` may store less than you asked for, and that isn't an error. It rarely happens on your own machine, so the test makes it happen every time."
+    },
+    {
+      "id": "c11-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the three things a processor does again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read a line, compile it, print the result"
+        },
+        {
+          "id": "B",
+          "text": "Fetch an instruction, decode it, execute it"
+        },
+        {
+          "id": "C",
+          "text": "Open a program, copy it, close it again"
+        },
+        {
+          "id": "D",
+          "text": "Load a number, add one, store the number"
+        }
+      ],
+      "answer": "B",
+      "category": "C11: chip8, a computer inside your computer",
+      "explanation": "The emulator's `c8_step` does the same three things, and moves the program counter on after the fetch."
+    },
+    {
+      "id": "c11-q2",
+      "type": "multiple-choice",
+      "prompt": "`8F14` adds V1 to VF, and VF is also the flag. In which order should the code write?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The flag first and the sum last"
+        },
+        {
+          "id": "B",
+          "text": "The order makes no difference here"
+        },
+        {
+          "id": "C",
+          "text": "Only the sum, since VF is in use"
+        },
+        {
+          "id": "D",
+          "text": "The sum first and the flag last"
+        }
+      ],
+      "answer": "D",
+      "category": "C11: chip8, a computer inside your computer",
+      "explanation": "The flag has to be what's left in VF. Both old values are read before anything is written."
+    },
+    {
+      "id": "c11-q3",
+      "type": "multiple-choice",
+      "prompt": "A sprite is drawn by flipping pixels. What does VF = 1 tell the game afterwards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sprite was partly outside the screen"
+        },
+        {
+          "id": "B",
+          "text": "The sprite was drawn without any problem"
+        },
+        {
+          "id": "C",
+          "text": "The screen has to be cleared before the next one"
+        },
+        {
+          "id": "D",
+          "text": "A pixel that was on has been turned off"
+        }
+      ],
+      "answer": "D",
+      "category": "C11: chip8, a computer inside your computer",
+      "explanation": "Something was there already, so two things have touched. That's how `catch` sees that the bar was under the dot."
+    },
+    {
+      "id": "c11-q4",
+      "type": "multiple-choice",
+      "prompt": "Why change a few bytes of a working game for the tests, and not use random bytes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Random bytes can't be repeated in a second run"
+        },
+        {
+          "id": "B",
+          "text": "Random programs stop almost at once"
+        },
+        {
+          "id": "C",
+          "text": "A changed game never makes the emulator stop"
+        },
+        {
+          "id": "D",
+          "text": "Random programs are too large for the memory"
+        }
+      ],
+      "answer": "B",
+      "category": "C11: chip8, a computer inside your computer",
+      "explanation": "They ran 1.5 instructions on average before an instruction that doesn't exist. Damaged games got to 735."
     }
   ]
 }

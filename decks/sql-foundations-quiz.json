@@ -1076,6 +1076,110 @@
       "answer": "D",
       "category": "S10: A ledger that can't be wrong",
       "explanation": "Constraints check one row at the moment of writing. The view compares whole tables, and should always be empty. Run it every night and send an alert if it isn't."
+    },
+    {
+      "id": "s11-q1",
+      "type": "multiple-choice",
+      "prompt": "When do two periods overlap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both of them start at the same moment"
+        },
+        {
+          "id": "B",
+          "text": "When one of them lies completely in the other"
+        },
+        {
+          "id": "C",
+          "text": "When the first one ends after the second ends"
+        },
+        {
+          "id": "D",
+          "text": "When each one starts before the other ends"
+        }
+      ],
+      "answer": "D",
+      "category": "S11: Rooms that can't be booked twice",
+      "explanation": "`a.start < b.end AND b.start < a.end` covers all four ways to overlap in one condition."
+    },
+    {
+      "id": "s11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't \"look whether it's free, then insert\" safe, even in a transaction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A transaction can't contain a SELECT and an INSERT"
+        },
+        {
+          "id": "B",
+          "text": "Two people can look before either has committed"
+        },
+        {
+          "id": "C",
+          "text": "The SELECT would lock the whole table for everyone"
+        },
+        {
+          "id": "D",
+          "text": "The INSERT is always done before the SELECT is"
+        }
+      ],
+      "answer": "B",
+      "category": "S11: Rooms that can't be booked twice",
+      "explanation": "Neither sees the other's uncommitted booking. A constraint is checked when the row is written."
+    },
+    {
+      "id": "s11-q3",
+      "type": "multiple-choice",
+      "prompt": "A `CHECK` works out to NULL for a new row. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The row is refused"
+        },
+        {
+          "id": "B",
+          "text": "The row is accepted"
+        },
+        {
+          "id": "C",
+          "text": "The value is set to 0"
+        },
+        {
+          "id": "D",
+          "text": "The check is run again"
+        }
+      ],
+      "answer": "B",
+      "category": "S11: Rooms that can't be booked twice",
+      "explanation": "`CHECK` refuses only false. A booking without an end got past a check on its length in exactly this way."
+    },
+    {
+      "id": "s11-q4",
+      "type": "multiple-choice",
+      "prompt": "A meeting is every Monday at 9:00 in Berlin. Why not add 7 days to the first moment on a server in UTC?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Seven days can't be added to a time with a time zone"
+        },
+        {
+          "id": "B",
+          "text": "UTC has no Mondays, so the weekday would be wrong"
+        },
+        {
+          "id": "C",
+          "text": "The server would round each result to midnight"
+        },
+        {
+          "id": "D",
+          "text": "After the clocks change, it would be at another hour"
+        }
+      ],
+      "answer": "D",
+      "category": "S11: Rooms that can't be booked twice",
+      "explanation": "The day of the change has 23 or 25 hours. Count in dates and wall time, and turn the result into a moment at the end."
     }
   ]
 }

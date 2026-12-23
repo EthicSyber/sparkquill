@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.15] - 2026-12-22
+
+### Added
+
+- **C11: chip8, a computer inside your computer** (C): an emulator for the games computer of 1977 in 400 lines, with a terminal screen, a small game to read byte by byte, a bot that plays it, and 20,000 damaged programs that must not get outside the memory.
+- **S11: Rooms that can't be booked twice** (SQL): time ranges and exclusion constraints in PostgreSQL, free gaps with multiranges, weekly meetings across the change to summer time, and eight clients booking at once.
+- Eight questions for the two lesson quizzes.
+
 ## [1.20.14] - 2026-12-22
 
 ### Added
@@ -1244,7 +1252,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.14...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.15...HEAD
+[1.20.15]: https://github.com/EthicSyber/sparkquill/compare/v1.20.14...v1.20.15
 [1.20.14]: https://github.com/EthicSyber/sparkquill/compare/v1.20.13...v1.20.14
 [1.20.13]: https://github.com/EthicSyber/sparkquill/compare/v1.20.12...v1.20.13
 [1.20.12]: https://github.com/EthicSyber/sparkquill/compare/v1.20.11...v1.20.12

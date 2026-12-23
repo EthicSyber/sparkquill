@@ -70,10 +70,10 @@ def test_the_real_academy_loads_cleanly():
     assert rust.school == "Rust" and rust.written == 12 and len(rust.lessons) == 12
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
-    assert c.school == "C" and c.written == 11 and len(c.lessons) == 11
+    assert c.school == "C" and c.written == 12 and len(c.lessons) == 12
     assert len(academy.shelf("sql-reference").pages) >= 29
     sql = next(t for t in academy.tracks if t.id == "sql-foundations")
-    assert sql.school == "SQL" and sql.written == 11 and len(sql.lessons) == 11 and sql.decks == ["sql"]
+    assert sql.school == "SQL" and sql.written == 12 and len(sql.lessons) == 12 and sql.decks == ["sql"]
     assert len(academy.shelf("nosql-reference").pages) >= 27
     nosql = next(t for t in academy.tracks if t.id == "nosql-foundations")
     assert nosql.school == "NoSQL" and nosql.written == 11 and len(nosql.lessons) == 11 and nosql.decks == ["nosql"]
