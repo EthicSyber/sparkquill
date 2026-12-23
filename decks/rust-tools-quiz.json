@@ -789,6 +789,110 @@
       "answer": "A",
       "category": "R9: Ship it",
       "explanation": "There's no long-lived token to steal. GitHub issues a short-lived identity token to that specific workflow run, crates.io checks it matches the repository, workflow and environment you configured, and returns a crates.io token that expires within minutes. A leaked secret can't be reused, and there's nothing to rotate."
+    },
+    {
+      "id": "r10-q1",
+      "type": "multiple-choice",
+      "prompt": "A packet announces 4 billion numbers but is 13 bytes long. What is wrong with `Vec::with_capacity(count)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It panics, since a `Vec` can hold at most 65,535 items"
+        },
+        {
+          "id": "B",
+          "text": "It writes past the end of the packet that was received"
+        },
+        {
+          "id": "C",
+          "text": "It asks for gigabytes of memory because a stranger said so"
+        },
+        {
+          "id": "D",
+          "text": "It is slower than letting the `Vec` grow by itself"
+        }
+      ],
+      "answer": "C",
+      "category": "R10: tagwire, code that can't be knocked over",
+      "explanation": "Compare the announced count with the bytes that are really there before you reserve anything."
+    },
+    {
+      "id": "r10-q2",
+      "type": "multiple-choice",
+      "prompt": "`Humidity` has a private field, and `Humidity::new` returns `None` above 100. What does the rest of the program gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never has to check a `Humidity` again"
+        },
+        {
+          "id": "B",
+          "text": "It can change a `Humidity` without borrowing it"
+        },
+        {
+          "id": "C",
+          "text": "It uses less memory than it would with a `u8`"
+        },
+        {
+          "id": "D",
+          "text": "It can compare readings from different sensors"
+        }
+      ],
+      "answer": "A",
+      "category": "R10: tagwire, code that can't be knocked over",
+      "explanation": "The only way to get a value is through the check, so having a `Humidity` is proof that it's in range."
+    },
+    {
+      "id": "r10-q3",
+      "type": "multiple-choice",
+      "prompt": "All tests passed, but the fuzzer reported `out-of-memory`. Why did the tests miss it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They checked the answers, which were right, not the memory used"
+        },
+        {
+          "id": "B",
+          "text": "They only ran in debug mode, where memory isn't limited"
+        },
+        {
+          "id": "C",
+          "text": "They used the stable compiler, which reserves less memory"
+        },
+        {
+          "id": "D",
+          "text": "They stopped at the first packet that couldn't be decoded"
+        }
+      ],
+      "answer": "A",
+      "category": "R10: tagwire, code that can't be knocked over",
+      "explanation": "The wrong count was still refused in the end. The harm was in what happened on the way, and libFuzzer watches memory and time as well as panics."
+    },
+    {
+      "id": "r10-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `overflow-checks = true` change in a release build?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sum that doesn't fit becomes the largest possible value"
+        },
+        {
+          "id": "B",
+          "text": "An `as` conversion that loses digits becomes an error"
+        },
+        {
+          "id": "C",
+          "text": "A sum that doesn't fit panics instead of wrapping around"
+        },
+        {
+          "id": "D",
+          "text": "An index past the end returns `None` and not a panic"
+        }
+      ],
+      "answer": "C",
+      "category": "R10: tagwire, code that can't be knocked over",
+      "explanation": "Without it, release builds wrap: a `u8` with 250 + 10 becomes 4. `as` is not affected, so avoid it on untrusted numbers."
     }
   ]
 }

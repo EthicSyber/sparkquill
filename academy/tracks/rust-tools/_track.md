@@ -1,7 +1,7 @@
 ---
 title: "Rust tools: build fast, safe software"
 summary: Learn Rust by building command-line tools you will actually use, from a word counter to a log analyzer and a grep of your own, with ownership, errors, traits and testing explained along the way.
-project: 10 useful tools → your own Rust toolbox
+project: 11 useful tools → your own Rust toolbox
 school: Rust
 order: 30
 decks: [rust]
@@ -37,8 +37,9 @@ Every module has:
 | R7 | `tripwire`, a file integrity monitor | SHA-256 hashing, rayon, baselines in JSON |
 | R8 | A notes API | axum, SQLite, shared state, integration tests |
 | R9 | Ship it | docs, CI, cross-compiled binaries, publishing to crates.io |
+| R10 | `tagwire`, a decoder for untrusted bytes | code that never panics, strict types, Clippy lints, tracing, proptest, fuzzing |
 
-All ten modules are written, from setup to a published, released tool.
+All eleven modules are written, from setup to a released tool and one that strangers can't knock over.
 
 ## Related
 

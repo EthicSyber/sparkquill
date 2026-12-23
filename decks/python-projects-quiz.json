@@ -867,6 +867,110 @@
       "answer": "B",
       "category": "P10: Log dashboard",
       "explanation": "Every public server is scanned all day. What makes something urgent is that it succeeded."
+    },
+    {
+      "id": "p11-q1",
+      "type": "multiple-choice",
+      "prompt": "An importer hashes each file and uses the hash as a primary key. What does that make possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Spotting two deliveries of the same goods in different files"
+        },
+        {
+          "id": "B",
+          "text": "Finding out which supplier changed a file after it was sent"
+        },
+        {
+          "id": "C",
+          "text": "Reading very large files without loading them into memory"
+        },
+        {
+          "id": "D",
+          "text": "Running the same import again without counting anything twice"
+        }
+      ],
+      "answer": "D",
+      "category": "P11: Code that holds up",
+      "explanation": "The second run hits the existing key and adds nothing, so the import is idempotent. A file with the same delivery but different bytes has a different hash, so it isn't caught."
+    },
+    {
+      "id": "p11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `quantity.isdigit()` a poor check before `int(quantity)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is false for numbers with more than nine digits"
+        },
+        {
+          "id": "B",
+          "text": "It is also true for characters such as `²`, which `int` refuses"
+        },
+        {
+          "id": "C",
+          "text": "It changes the text while it is checking it"
+        },
+        {
+          "id": "D",
+          "text": "It raises an exception when the text is empty"
+        }
+      ],
+      "answer": "B",
+      "category": "P11: Code that holds up",
+      "explanation": "`isdigit` knows digits from every script and superscripts too. If you mean 0 to 9, use `re.fullmatch` with `[0-9]`."
+    },
+    {
+      "id": "p11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `write_atomic` make its temporary file in the same folder as the target?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python can't open files in the system's temp folder"
+        },
+        {
+          "id": "B",
+          "text": "`os.replace` is one step only within the same file system"
+        },
+        {
+          "id": "C",
+          "text": "Files in the temp folder can be read by all users"
+        },
+        {
+          "id": "D",
+          "text": "The target has to be locked while it is written"
+        }
+      ],
+      "answer": "B",
+      "category": "P11: Code that holds up",
+      "explanation": "A rename within one file system swaps the name in one step. Across file systems there is no such step: `os.replace` fails, and copying would leave a half-written file for a moment."
+    },
+    {
+      "id": "p11-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does a broad `except Exception` belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Around every line that reads something from the input file"
+        },
+        {
+          "id": "B",
+          "text": "In each function, so that no error can ever leave it"
+        },
+        {
+          "id": "C",
+          "text": "Nowhere, because it also stops Ctrl+C from working"
+        },
+        {
+          "id": "D",
+          "text": "At the outer edge of the program, where it logs the traceback"
+        }
+      ],
+      "answer": "D",
+      "category": "P11: Code that holds up",
+      "explanation": "One place, at the edge, turns a bug into a logged traceback and a clear exit code. Deeper inside it hides bugs. (Ctrl+C raises `KeyboardInterrupt`, which isn't an `Exception`.)"
     }
   ]
 }

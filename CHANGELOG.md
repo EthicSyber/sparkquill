@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.7] - 2026-12-22
+
+### Added
+
+- Two **robust code** lessons in the Academy, each about a program that keeps its promises when the input is wrong:
+  - **P11: Code that holds up** (Python): a delivery-file importer. Break a ten-line version five ways, then rebuild it with strict checks at the edge, all-or-nothing saves, imports that are harmless to repeat, files that are never half written, log lines that can't be faked, and tests with Hypothesis that invent their own hostile files.
+  - **R10: tagwire** (Rust): a decoder for packets from strangers that never panics, with types that can't hold illegal values, errors that name the byte, Clippy lints that refuse risky code, tracing, proptest and cargo-fuzz.
+- Eight lesson-quiz questions for the new lessons.
+
 ## [1.20.6] - 2026-12-22
 
 The third security dashboard: Sentinel, the C# project, gets a live web page. This completes the set.
@@ -1161,7 +1170,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.6...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.7...HEAD
+[1.20.7]: https://github.com/EthicSyber/sparkquill/compare/v1.20.6...v1.20.7
 [1.20.6]: https://github.com/EthicSyber/sparkquill/compare/v1.20.5...v1.20.6
 [1.20.5]: https://github.com/EthicSyber/sparkquill/compare/v1.20.4...v1.20.5
 [1.20.4]: https://github.com/EthicSyber/sparkquill/compare/v1.20.3...v1.20.4

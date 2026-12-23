@@ -1,7 +1,7 @@
 ---
 title: "Python projects: build useful tools"
 summary: Learn Python by building things you will actually use. Each module is one real project, from a password generator to a web API, with the standard library and the most useful packages explained along the way.
-project: 11 useful projects → your own Python toolbox
+project: 12 useful projects → your own Python toolbox
 school: Python
 order: 20
 decks: [python]
@@ -38,8 +38,9 @@ Every module has:
 | P8 | Daily report automation | pandas, scheduling, email, logging |
 | P9 | Ship it | pytest, ruff, type hints, packaging, publishing |
 | P10 | Log dashboard | following live logs, SQL for charts, SVG, Jinja2, safe pages |
+| P11 | A file importer that can't be broken | checking input at the edge, all-or-nothing saves, safe file writes, logging, Hypothesis |
 
-All eleven projects are written, each with a full solution and tests.
+All twelve projects are written, each with a full solution and tests.
 
 ## Related
 
