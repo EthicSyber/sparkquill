@@ -1,0 +1,200 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-dns-and-routes",
+  "title": "Linux: where did the mail go?",
+  "description": "Addresses, routes and neighbours with ip, then DNS with dig: records, name servers, and an answer that is out of date.",
+  "tags": [
+    "linux",
+    "networking",
+    "dns"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "desk7",
+  "user": "ada",
+  "cwd": "/home/ada",
+  "timeLimit": 720,
+  "briefing": "Yesterday the mail server of sparkbox.example moved to a new address, 203.0.113.25. The DNS record was changed at once. This morning your computer still sends mail to the old one.\n\nFirst check your own network, from the inside out: address, route, neighbour. Then ask DNS, and compare what your office's resolver says with what the domain's own name server says.\n\nA resolver may keep an answer for as long as its TTL allows, in seconds. That is what makes DNS fast, and what makes changes slow.",
+  "objectives": [
+    {
+      "id": "addr",
+      "task": "Show the addresses of your interfaces, one short line each.",
+      "hint": "ip -br addr",
+      "accept": [
+        "ip -br addr",
+        "ip -br a",
+        "ip -br address",
+        "ip --brief addr",
+        "ip -brief addr",
+        "ip -br addr show"
+      ],
+      "match": "code",
+      "output": "lo               UNKNOWN        127.0.0.1/8 ::1/128 \nenp1s0           UP             10.0.8.15/24 fe80::5054:ff:fe3a:91c2/64",
+      "explanation": "enp1s0 is up and has an address, so the cable and DHCP work."
+    },
+    {
+      "id": "route",
+      "task": "Show the routing table.",
+      "hint": "ip route",
+      "accept": [
+        "ip route",
+        "ip r",
+        "ip route show",
+        "ip r show"
+      ],
+      "match": "code",
+      "output": "default via 10.0.8.1 dev enp1s0 proto dhcp src 10.0.8.15 metric 100 \n10.0.8.0/24 dev enp1s0 proto kernel scope link src 10.0.8.15 metric 100",
+      "explanation": "Everything outside of 10.0.8.0/24 goes to the gateway, 10.0.8.1."
+    },
+    {
+      "id": "get",
+      "task": "Ask which way a packet to 203.0.113.25 would take.",
+      "hint": "ip route get ADDRESS",
+      "accept": [
+        "ip route get 203.0.113.25",
+        "ip r get 203.0.113.25"
+      ],
+      "match": "code",
+      "output": "203.0.113.25 via 10.0.8.1 dev enp1s0 src 10.0.8.15 uid 1000 \n    cache",
+      "explanation": "With many routes, this is quicker than reading the table yourself."
+    },
+    {
+      "id": "neigh",
+      "task": "Check that the gateway answers on the local network: list the neighbours.",
+      "hint": "ip neigh",
+      "accept": [
+        "ip neigh",
+        "ip n",
+        "ip neighbour",
+        "ip neighbor",
+        "ip neigh show"
+      ],
+      "match": "code",
+      "output": "10.0.8.1 dev enp1s0 lladdr 52:54:00:12:35:02 REACHABLE \n10.0.8.2 dev enp1s0 lladdr 52:54:00:12:35:03 STALE",
+      "explanation": "REACHABLE means it answered a moment ago. STALE is fine too: it was not needed lately. FAILED would mean that nobody is there."
+    },
+    {
+      "id": "mx",
+      "task": "The network is fine. Which server takes mail for sparkbox.example? Short answer only.",
+      "hint": "dig +short NAME MX",
+      "accept": [
+        "dig +short sparkbox.example MX",
+        "dig +short MX sparkbox.example",
+        "dig sparkbox.example MX +short",
+        "dig MX sparkbox.example +short",
+        "dig +short -t MX sparkbox.example"
+      ],
+      "match": "code",
+      "output": "10 mail.sparkbox.example.",
+      "explanation": "The number is the priority: the lowest one is tried first."
+    },
+    {
+      "id": "old",
+      "task": "Look up the address of mail.sparkbox.example, with the full answer this time.",
+      "hint": "dig NAME",
+      "accept": [
+        "dig mail.sparkbox.example",
+        "dig mail.sparkbox.example A",
+        "dig A mail.sparkbox.example"
+      ],
+      "match": "code",
+      "output": "; <<>> DiG 9.18.39-0ubuntu0.24.04.2-Ubuntu <<>> mail.sparkbox.example\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41822\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;mail.sparkbox.example.\t\tIN\tA\n\n;; ANSWER SECTION:\nmail.sparkbox.example.\t51840\tIN\tA\t198.51.100.25\n\n;; Query time: 11 msec\n;; SERVER: 10.0.8.2#53(10.0.8.2) (UDP)\n;; WHEN: Sat Dec 19 09:14:22 UTC 2026\n;; MSG SIZE  rcvd: 68",
+      "explanation": "That is the old address. 51840 is the time left in seconds: 14.4 hours. SERVER is who answered, your office's resolver."
+    },
+    {
+      "id": "ns",
+      "task": "Find the name servers of sparkbox.example, short.",
+      "hint": "dig +short NAME NS",
+      "accept": [
+        "dig +short sparkbox.example NS",
+        "dig +short NS sparkbox.example",
+        "dig sparkbox.example NS +short",
+        "dig NS sparkbox.example +short",
+        "dig +short -t NS sparkbox.example"
+      ],
+      "match": "code",
+      "output": "ns1.sparkbox.example.\nns2.sparkbox.example.",
+      "explanation": "These have the original. Everybody else has a copy."
+    },
+    {
+      "id": "auth",
+      "task": "Ask ns1.sparkbox.example directly for mail.sparkbox.example, with the full answer.",
+      "hint": "dig @SERVER NAME",
+      "accept": [
+        "dig @ns1.sparkbox.example mail.sparkbox.example",
+        "dig mail.sparkbox.example @ns1.sparkbox.example",
+        "dig @ns1.sparkbox.example mail.sparkbox.example A",
+        "dig @ns1.sparkbox.example A mail.sparkbox.example"
+      ],
+      "match": "code",
+      "output": "; <<>> DiG 9.18.39-0ubuntu0.24.04.2-Ubuntu <<>> @ns1.sparkbox.example mail.sparkbox.example\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41822\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;mail.sparkbox.example.\t\tIN\tA\n\n;; ANSWER SECTION:\nmail.sparkbox.example.\t86400\tIN\tA\t203.0.113.25\n\n;; Query time: 11 msec\n;; SERVER: 192.0.2.53#53(192.0.2.53) (UDP)\n;; WHEN: Sat Dec 19 09:14:22 UTC 2026\n;; MSG SIZE  rcvd: 68",
+      "explanation": "The new address, and aa in the flags: an authoritative answer, straight from the source. The TTL is a full day. Lower it to 300 the day before a move, and this can't happen."
+    },
+    {
+      "id": "ptr",
+      "task": "Look up which name belongs to 203.0.113.25, short.",
+      "hint": "dig +short -x ADDRESS",
+      "accept": [
+        "dig +short -x 203.0.113.25",
+        "dig -x 203.0.113.25 +short"
+      ],
+      "match": "code",
+      "output": "mail.sparkbox.example.",
+      "explanation": "Mail servers check this. When the address has no name, or another one, your mail lands in spam."
+    },
+    {
+      "id": "txt",
+      "task": "Check the SPF record too: show the TXT records of sparkbox.example, short.",
+      "hint": "dig +short NAME TXT",
+      "accept": [
+        "dig +short sparkbox.example TXT",
+        "dig +short TXT sparkbox.example",
+        "dig sparkbox.example TXT +short",
+        "dig TXT sparkbox.example +short",
+        "dig +short -t TXT sparkbox.example"
+      ],
+      "match": "code",
+      "output": "\"v=spf1 ip4:198.51.100.25 -all\"",
+      "explanation": "Here is a second problem, and time won't fix this one. SPF still allows only the old address, so mail from the new server gets refused."
+    },
+    {
+      "id": "flush",
+      "task": "Your own computer keeps DNS answers too. Clear the cache of systemd-resolved.",
+      "hint": "sudo resolvectl flush-caches",
+      "accept": [
+        "sudo resolvectl flush-caches",
+        "resolvectl flush-caches"
+      ],
+      "match": "code",
+      "explanation": "That clears your computer only. The resolver of the office needs the same, or 14 hours."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ip addr",
+        "ip a"
+      ],
+      "match": "code",
+      "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 52:54:00:3a:91:c2 brd ff:ff:ff:ff:ff:ff\n    inet 10.0.8.15/24 metric 100 brd 10.0.8.255 scope global dynamic enp1s0\n       valid_lft 2814sec preferred_lft 2814sec"
+    },
+    {
+      "accept": [
+        "dig +short mail.sparkbox.example",
+        "dig mail.sparkbox.example +short"
+      ],
+      "match": "code",
+      "output": "198.51.100.25"
+    },
+    {
+      "accept": [
+        "dig +short @ns1.sparkbox.example mail.sparkbox.example",
+        "dig @ns1.sparkbox.example mail.sparkbox.example +short"
+      ],
+      "match": "code",
+      "output": "203.0.113.25"
+    }
+  ]
+}

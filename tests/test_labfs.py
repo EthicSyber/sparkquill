@@ -16,7 +16,8 @@ from sparkquill.labs import LabSession, check_lab, load_lab, load_labs_dir
 from tests.conftest import ROOT
 
 #: Commands in published labs that get no manual page, with the reason.
-NO_PAGE = {"ll": "an alias, which the lab explains", "set": "part of bash; the lab explains it", "mkfs.ext4": "erases a disk, so it is shown, not taught"}
+NO_PAGE = {"ll": "an alias, which the lab explains", "set": "part of bash; the lab explains it", "mkfs.ext4": "erases a disk, so it is shown, not taught",
+           **dict.fromkeys(("die", "while", "foreach", "function", "try", "Get-Double"), "written in the lab, or part of the language")}
 
 
 def lab(**changes):
@@ -68,7 +69,7 @@ def test_tab_completes_commands_and_paths_but_not_answers():
 def test_every_command_in_a_published_lab_has_a_manual_page():
     missing = set()
     for _, found in load_labs_dir(ROOT / "labs").labs:
-        if found["shell"] in ("ios", "python", "csharp", "rust"):
+        if found["shell"] in ("ios", "python", "csharp", "rust", "javascript", "go"):
             continue
         for entry in [*found["objectives"], *found.get("commands", [])]:
             if entry.get("match") == "regex":

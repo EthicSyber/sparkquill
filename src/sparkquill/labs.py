@@ -38,7 +38,7 @@ from types import MappingProxyType
 from typing import Any
 
 from .errors import InvalidArgumentError, LabStateError, LabValidationError
-from .labcode import CONTINUATION, indent_problem, needs_more, same_block
+from .labcode import CONTINUATION, indent_problem, needs_more, plain_code, same_block
 from .iosconf import (MAX_CONFIG, IosConfig, check_config, is_show_startup, refused, saved_reply, section_heads,
                       understand)
 from .labfs import POSIX_COMMANDS, LabFS, check_files
@@ -49,9 +49,9 @@ from .schema import DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, Adder, I
 LAB_SCHEMA = "sparkquill.lab/1"
 LAB_CATALOG_SCHEMA = "sparkquill.labs/1"
 PLATFORMS = ("linux", "macos", "windows", "cisco", "any")
-SHELLS = ("bash", "zsh", "cmd", "powershell", "ios", "python", "csharp", "rust")
+SHELLS = ("bash", "zsh", "cmd", "powershell", "ios", "python", "csharp", "rust", "javascript", "go")
 #: Interactive language consoles (REPLs): Python ``>>>``, C# ``>`` (csi / dotnet-script) and Rust ``>>`` (evcxr).
-CODE_SHELLS = ("python", "csharp", "rust")
+CODE_SHELLS = ("python", "csharp", "rust", "javascript", "go")
 #: The shells that make sense on each platform. Code consoles run anywhere, so their platform is ``any``.
 PLATFORM_SHELLS = MappingProxyType({"linux": ("bash", "zsh"), "macos": ("zsh", "bash"), "windows": ("cmd", "powershell"),
                                     "cisco": ("ios",), "any": CODE_SHELLS})
@@ -144,6 +144,16 @@ COMMON_COMMANDS = MappingProxyType({
     "rust": frozenset("""
         let mut fn println print format vec string struct enum impl match if for while loop use
         some none ok err option result box
+    """.split()),
+    "javascript": frozenset("""
+        array async await boolean break class console const date delete error for function if import
+        json let map math new number object parsefloat parseint promise regexp require return set
+        string structuredclone switch throw try typeof var while
+    """.split()),
+    "go": frozenset("""
+        append bool byte cap close const copy defer delete errors float64 fmt for func go if int len
+        make map max min new os panic range return rune sort strconv string strings struct switch
+        time type var
     """.split()),
 })
 
@@ -491,7 +501,9 @@ def ios_navigate(mode: str, typed: str) -> str | None:
 
 
 #: The prompt of each language console.
-CODE_PROMPTS = MappingProxyType({"python": ">>> ", "csharp": "> ", "rust": ">> "})
+CODE_PROMPTS = MappingProxyType({"python": ">>> ", "csharp": "> ", "rust": ">> ", "javascript": "> ", "go": "gore> "})
+#: How some consoles are left in real life. ``exit`` works in every lab.
+CODE_EXITS = MappingProxyType({"javascript": (".exit",), "go": (":quit", ":q")})
 CODE_NO_OUTPUT = "[sim] This lab has no output for that line. Type hint if you are stuck."
 
 
@@ -514,6 +526,10 @@ def not_found(shell: str, word: str, *, mode: str = "", pad: int = 0) -> str:
                     f"NameError: name '{word}' is not defined")
         if shell == "csharp":
             return f"(1,1): error CS0103: The name '{word}' does not exist in the current context"
+        if shell == "javascript":
+            return f"Uncaught ReferenceError: {word} is not defined"
+        if shell == "go":
+            return f"undefined: {word}"
         return f"error[E0425]: cannot find value `{word}` in this scope"
     if shell == "zsh":
         return f"zsh: command not found: {word}"
@@ -549,7 +565,10 @@ def _matches(entry: dict[str, Any], typed: str, shell: str) -> bool:
         case = entry.get("caseSensitive")
         return any(same_block(typed, a, case is not False) if "\n" in typed or a.count("\n") > 1
                    else is_match(typed, [a], "code", case) for a in entry["accept"])
-    return is_match(typed, entry["accept"], entry.get("match", DEFAULT_MODE), entry.get("caseSensitive"))
+    accept = entry["accept"]
+    if entry.get("match") == "code":
+        typed, accept = plain_code(shell, typed), [plain_code(shell, a) for a in accept]
+    return is_match(typed, accept, entry.get("match", DEFAULT_MODE), entry.get("caseSensitive"))
 
 
 @dataclass
@@ -750,6 +769,8 @@ class LabSession:
         if wrong:
             self.state["misses"] = self.state.get("misses", 0) + 1
             return Reply("unknown", wrong)
+        if typed in CODE_EXITS.get(shell, ()):
+            return self._builtin("exit")
         word = _first_word(typed, shell)
         if word in BUILTINS and typed.lower() == word:
             return self._builtin(word)

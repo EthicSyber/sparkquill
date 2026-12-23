@@ -1,0 +1,192 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-file-forensics",
+  "title": "Linux: the picture that is a script",
+  "description": "Checksums, dates, file types and strings: find out which files on a web server were changed, and keep the proof.",
+  "tags": [
+    "linux",
+    "forensics",
+    "incident-response"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "web1",
+  "user": "ada",
+  "cwd": "/srv",
+  "timeLimit": 720,
+  "briefing": "A visitor says the shop's web page looks odd. Nobody deployed anything since November. You are on web1, in /srv, with a copy of the site in www.\n\nWhen the site went live, somebody saved the checksum of every program file in baseline.sha256. That is your starting point.\n\nLook, but don't change anything: opening a file can update its access time, and deleting one destroys the evidence. In real life you work on a copy of the disk.",
+  "objectives": [
+    {
+      "id": "check",
+      "task": "Compare the files with the checksums in baseline.sha256.",
+      "hint": "sha256sum -c FILE",
+      "accept": [
+        "sha256sum -c baseline.sha256",
+        "sha256sum --check baseline.sha256",
+        "sha256sum -c --quiet baseline.sha256"
+      ],
+      "match": "code",
+      "output": "www/index.php: OK\nwww/lib.php: FAILED\nwww/js/menu.js: OK\nsha256sum: WARNING: 1 computed checksum did NOT match",
+      "explanation": "One changed byte gives a completely different checksum. lib.php is not the file that was deployed. New files are not in the list, so this can't find them."
+    },
+    {
+      "id": "new",
+      "task": "Find every file under www that was modified after 2026-12-01.",
+      "hint": "find www -type f -newermt DATE",
+      "accept": [
+        "find www -type f -newermt 2026-12-01",
+        "find www -type f -newermt '2026-12-01'",
+        "find www -type f -newermt \"2026-12-01\"",
+        "find www -newermt '2026-12-01' -type f",
+        "find www -newermt \"2026-12-01\" -type f",
+        "find www/ -type f -newermt '2026-12-01'",
+        "find www/ -type f -newermt \"2026-12-01\"",
+        "find www -newermt 2026-12-01 -type f"
+      ],
+      "match": "code",
+      "output": "www/uploads/logo.png\nwww/lib.php",
+      "explanation": "-newermt compares with a date you write. -mtime counts in days from now."
+    },
+    {
+      "id": "stat",
+      "task": "Show all the dates of www/uploads/logo.png.",
+      "hint": "stat FILE",
+      "accept": [
+        "stat www/uploads/logo.png"
+      ],
+      "match": "code",
+      "output": "  File: www/uploads/logo.png\n  Size: 82        \tBlocks: 8          IO Block: 4096   regular file\nDevice: 254,0\tInode: 794805      Links: 1\nAccess: (0644/-rw-r--r--)  Uid: (   33/www-data)   Gid: (   33/www-data)\nAccess: 2026-12-19 02:47:31.000000000 +0000\nModify: 2026-12-19 02:47:31.000000000 +0000\nChange: 2026-12-19 02:47:31.404182611 +0000\n Birth: 2026-12-19 02:47:31.400182592 +0000",
+      "explanation": "Modify is when the content changed, Change when the content, owner or mode changed. touch can fake Modify, but it can't set Change. The owner is www-data, so the web server itself wrote it."
+    },
+    {
+      "id": "type",
+      "task": "Ask what kind of files are in www/uploads, whatever their names say.",
+      "hint": "file www/uploads/*",
+      "accept": [
+        "file www/uploads/*",
+        "file www/uploads/logo.png www/uploads/team.png",
+        "file www/uploads/logo.png"
+      ],
+      "match": "code",
+      "output": "www/uploads/logo.png: GIF image data, version 89a, 15370 x 28735\nwww/uploads/team.png: PNG image data, 64 x 64, 8-bit/color RGBA, non-interlaced",
+      "explanation": "A .png that is a GIF of 15370 by 28735 pixels, in 82 bytes. file only reads the first bytes, and those can be faked."
+    },
+    {
+      "id": "hex",
+      "task": "Look at the first 16 bytes of logo.png in hex.",
+      "hint": "xxd -l 16 FILE",
+      "accept": [
+        "xxd -l 16 www/uploads/logo.png",
+        "head -c 16 www/uploads/logo.png | xxd",
+        "xxd -l16 www/uploads/logo.png"
+      ],
+      "match": "code",
+      "output": "00000000: 4749 4638 3961 0a3c 3f70 6870 202f 2a20  GIF89a.<?php /*",
+      "explanation": "GIF89a is how a GIF starts. Right after it comes <?php. An upload form that only checks the start lets it through."
+    },
+    {
+      "id": "strings",
+      "task": "Print the readable text in it.",
+      "hint": "strings FILE",
+      "accept": [
+        "strings www/uploads/logo.png",
+        "strings -n 4 www/uploads/logo.png"
+      ],
+      "match": "code",
+      "output": "GIF89a\n<?php /* gallery */ $k = \"demo\"; echo \"This is harmless training text\"; ?>",
+      "explanation": "A real one would run whatever a visitor sends it. That is called a web shell. This one is harmless."
+    },
+    {
+      "id": "others",
+      "task": "List every file under www/uploads that contains <?php. Names only.",
+      "hint": "grep -rl '<?php' www/uploads",
+      "accept": [
+        "grep -rl '<?php' www/uploads",
+        "grep -rl \"<?php\" www/uploads",
+        "grep -rlF '<?php' www/uploads",
+        "grep -rl '<?php' www/uploads/",
+        "grep -lr '<?php' www/uploads"
+      ],
+      "match": "code",
+      "output": "www/uploads/logo.png",
+      "explanation": "Only one. Nothing in an upload folder should ever contain PHP, so this makes a good daily check."
+    },
+    {
+      "id": "include",
+      "task": "A picture doesn't run by itself. Find the lines under www that contain include, with line numbers.",
+      "hint": "grep -rn WORD FOLDER",
+      "accept": [
+        "grep -rn include www",
+        "grep -rn 'include' www",
+        "grep -rn \"include\" www",
+        "grep -rn include www/",
+        "grep -nr include www"
+      ],
+      "match": "code",
+      "output": "www/lib.php:2:@include 'uploads/logo.png'; ?>",
+      "explanation": "There is the link: the changed lib.php runs the picture. The @ hides the error message if the file is gone."
+    },
+    {
+      "id": "hash",
+      "task": "Get the SHA-256 of logo.png for your report.",
+      "hint": "sha256sum FILE",
+      "accept": [
+        "sha256sum www/uploads/logo.png"
+      ],
+      "match": "code",
+      "output": "1ccb8a35a1d822d5d350245f77fb137a55c0a42c762180a8f7b286ec058620a5  www/uploads/logo.png",
+      "explanation": "With the hash, others can search their own servers for the same file, even under another name."
+    },
+    {
+      "id": "pack",
+      "task": "Pack www into evidence.tar.gz.",
+      "hint": "tar -czf ARCHIVE FOLDER",
+      "accept": [
+        "tar -czf evidence.tar.gz www",
+        "tar czf evidence.tar.gz www",
+        "tar -czf evidence.tar.gz www/"
+      ],
+      "match": "code",
+      "explanation": "tar keeps the owners, modes and modification times. cp without -a would not."
+    },
+    {
+      "id": "seal",
+      "task": "Get the SHA-256 of the archive as well.",
+      "hint": "sha256sum FILE",
+      "accept": [
+        "sha256sum evidence.tar.gz"
+      ],
+      "match": "code",
+      "output": "3f64596129647f19d921da0a025214700f64d26a295994400134f773e2ff3b44  evidence.tar.gz",
+      "explanation": "Write it down now. Later it proves that nobody touched the archive. Then clean up: restore lib.php, delete the upload, and close the hole it came in through.",
+      "after": "pack"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ls",
+        "ls -l",
+        "ls -la"
+      ],
+      "match": "code",
+      "output": "baseline.sha256  www"
+    },
+    {
+      "accept": [
+        "cat baseline.sha256"
+      ],
+      "match": "code",
+      "output": "38cefdc0c63a5ceaacfe207632a915fdfe2bc0187e700c2c2de165a73c8097d6  www/index.php\na20cacdd30c98fe295b7dafab0d47c102337ac653398785854d87a373c6ca7f1  www/lib.php\n93c5d1f68608e77528d28badeb2b2560a76bda2c25f931d521b800ebb144b256  www/js/menu.js"
+    },
+    {
+      "accept": [
+        "cat www/lib.php"
+      ],
+      "match": "code",
+      "output": "<?php function page($n) { return file_get_contents(\"pages/$n.html\"); }\n@include 'uploads/logo.png'; ?>"
+    }
+  ]
+}

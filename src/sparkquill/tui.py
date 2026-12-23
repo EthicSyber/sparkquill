@@ -236,7 +236,8 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
 # --------------------------------------------------------------------------- Terminal Lab
 
 SHELL_LABEL = {"bash": "bash", "zsh": "zsh", "cmd": "Command Prompt", "powershell": "PowerShell",
-               "ios": "Cisco IOS", "python": "Python", "csharp": "C#", "rust": "Rust"}
+               "ios": "Cisco IOS", "python": "Python", "csharp": "C#", "rust": "Rust",
+               "javascript": "JavaScript", "go": "Go"}
 PLATFORM_LABEL = {"linux": "Linux", "macos": "macOS", "windows": "Windows", "cisco": "Cisco networking",
                   "any": "Code console"}
 

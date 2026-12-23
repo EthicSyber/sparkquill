@@ -12,7 +12,7 @@ import { InvalidArgumentError, LabStateError, LabValidationError, DeckLoadError,
 import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, isMatch, regexProblem, trim } from './matching.js';
 import { DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, isPlainObject, text, unknownKeys } from './schema.js';
 import { fetchJson } from './decks.js';
-import { CONTINUATION, indentProblem, needsMore, sameBlock } from './labcode.js';
+import { CONTINUATION, indentProblem, needsMore, plainCode, sameBlock } from './labcode.js';
 import { IosConfig, MAX_CONFIG, checkConfig, isShowStartup, refused, savedReply, sectionHeads, understand } from './iosconf.js';
 import { LabFS, POSIX_COMMANDS, checkFiles } from './labfs.js';
 import { CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, askedManual, manual, noManual } from './labman.js';
@@ -20,9 +20,9 @@ import { CMD_PAGES, POWERSHELL_PAGES, POWERSHELL_SHORT, askedManual, manual, noM
 export const LAB_SCHEMA = 'sparkquill.lab/1';
 export const LAB_CATALOG_SCHEMA = 'sparkquill.labs/1';
 export const PLATFORMS = Object.freeze(['linux', 'macos', 'windows', 'cisco', 'any']);
-export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell', 'ios', 'python', 'csharp', 'rust']);
+export const SHELLS = Object.freeze(['bash', 'zsh', 'cmd', 'powershell', 'ios', 'python', 'csharp', 'rust', 'javascript', 'go']);
 /** Interactive language consoles: Python ">>>", C# ">" (csi / dotnet-script), Rust ">>" (evcxr). */
-export const CODE_SHELLS = Object.freeze(['python', 'csharp', 'rust']);
+export const CODE_SHELLS = Object.freeze(['python', 'csharp', 'rust', 'javascript', 'go']);
 /** The shells that make sense on each platform. Code consoles run anywhere, so their platform is "any". */
 export const PLATFORM_SHELLS = Object.freeze({ linux: ['bash', 'zsh'], macos: ['zsh', 'bash'], windows: ['cmd', 'powershell'], cisco: ['ios'], any: CODE_SHELLS });
 export const SESSION_VERSION = 1;
@@ -67,6 +67,8 @@ export const COMMON_COMMANDS = Object.freeze({
   python: Object.freeze(new Set(['abs', 'all', 'any', 'bool', 'chr', 'class', 'def', 'dict', 'dir', 'divmod', 'enumerate', 'filter', 'float', 'for', 'format', 'from', 'help', 'hex', 'if', 'import', 'int', 'isinstance', 'lambda', 'len', 'list', 'map', 'max', 'min', 'open', 'ord', 'print', 'range', 'repr', 'reversed', 'round', 'set', 'sorted', 'str', 'sum', 'tuple', 'type', 'while', 'zip'])),
   csharp: Object.freeze(new Set(['array', 'bool', 'char', 'class', 'console', 'convert', 'datetime', 'decimal', 'dictionary', 'double', 'enumerable', 'for', 'foreach', 'guid', 'if', 'int', 'list', 'math', 'new', 'record', 'string', 'timespan', 'using', 'var', 'while'])),
   rust: Object.freeze(new Set(['box', 'enum', 'err', 'fn', 'for', 'format', 'if', 'impl', 'let', 'loop', 'match', 'mut', 'none', 'ok', 'option', 'print', 'println', 'result', 'some', 'string', 'struct', 'use', 'vec', 'while'])),
+  javascript: Object.freeze(new Set(['array', 'async', 'await', 'boolean', 'break', 'class', 'console', 'const', 'date', 'delete', 'error', 'for', 'function', 'if', 'import', 'json', 'let', 'map', 'math', 'new', 'number', 'object', 'parsefloat', 'parseint', 'promise', 'regexp', 'require', 'return', 'set', 'string', 'structuredclone', 'switch', 'throw', 'try', 'typeof', 'var', 'while'])),
+  go: Object.freeze(new Set(['append', 'bool', 'byte', 'cap', 'close', 'const', 'copy', 'defer', 'delete', 'errors', 'float64', 'fmt', 'for', 'func', 'go', 'if', 'int', 'len', 'make', 'map', 'max', 'min', 'new', 'os', 'panic', 'range', 'return', 'rune', 'sort', 'strconv', 'string', 'strings', 'struct', 'switch', 'time', 'type', 'var'])),
 });
 
 /* ------------------------------------------------------------- validation */
@@ -362,7 +364,9 @@ export function iosNavigate(mode, typed) {
 }
 
 /** The prompt of each language console. */
-export const CODE_PROMPTS = Object.freeze({ python: '>>> ', csharp: '> ', rust: '>> ' });
+export const CODE_PROMPTS = Object.freeze({ python: '>>> ', csharp: '> ', rust: '>> ', javascript: '> ', go: 'gore> ' });
+/** How some consoles are left in real life. `exit` works in every lab. */
+export const CODE_EXITS = Object.freeze({ javascript: ['.exit'], go: [':quit', ':q'] });
 export const CODE_NO_OUTPUT = '[sim] This lab has no output for that line. Type hint if you are stuck.';
 
 /**
@@ -379,6 +383,8 @@ export function notFound(shell, word, { mode = '', pad = 0 } = {}) {
     if (!word) return CODE_NO_OUTPUT;
     if (shell === 'python') return `Traceback (most recent call last):\n  File "<stdin>", line 1, in <module>\nNameError: name '${word}' is not defined`;
     if (shell === 'csharp') return `(1,1): error CS0103: The name '${word}' does not exist in the current context`;
+    if (shell === 'javascript') return `Uncaught ReferenceError: ${word} is not defined`;
+    if (shell === 'go') return `undefined: ${word}`;
     return `error[E0425]: cannot find value \`${word}\` in this scope`;
   }
   if (shell === 'zsh') return `zsh: command not found: ${word}`;
@@ -420,6 +426,7 @@ function matches(entry, typed, shell) {
     // indentation is part of the code
     return entry.accept.some((a) => (typed.includes('\n') || a.split('\n').length > 2 ? sameBlock(typed, a, entry.caseSensitive !== false) : isMatch(typed, [a], 'code', entry.caseSensitive)));
   }
+  if (entry.match === 'code') return isMatch(plainCode(shell, typed), entry.accept.map((a) => plainCode(shell, a)), 'code', entry.caseSensitive);
   return isMatch(typed, entry.accept, entry.match || DEFAULT_MODE, entry.caseSensitive);
 }
 
@@ -604,6 +611,7 @@ export class LabSession {
       return reply('unknown', wrong);
     }
     const code = CODE_SHELLS.includes(shell);
+    if ((CODE_EXITS[shell] || []).includes(typed)) return this.builtin('exit');
     const word = firstWord(typed, shell);
     if (BUILTINS.includes(word) && typed.toLowerCase() === word) return this.builtin(word);
     this.state.misses = (this.state.misses || 0) + 1;

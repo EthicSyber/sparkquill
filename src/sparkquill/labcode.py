@@ -10,13 +10,19 @@ import re
 from .matching import code_key, trim
 
 #: What each shell shows in front of the next line of an unfinished command.
-CONTINUATION = {"python": "... ", "csharp": "* ", "rust": ".. ", "bash": "> ", "zsh": "> ", "powershell": ">> "}
+CONTINUATION = {"python": "... ", "csharp": "* ", "rust": ".. ", "javascript": "... ", "go": "..... ",
+                "bash": "> ", "zsh": "> ", "powershell": ">> "}
 _OPEN = {"(": ")", "[": "]", "{": "}"}
 _SHELL_BLOCKS = {"for": "done", "while": "done", "until": "done", "select": "done", "if": "fi", "case": "esac"}
-_LINE_COMMENT = {"python": "#", "powershell": "#", "csharp": "//", "rust": "//"}
+_LINE_COMMENT = {"python": "#", "powershell": "#", "csharp": "//", "rust": "//", "javascript": "//", "go": "//"}
+#: Text between backticks may run over several lines.
+_BACKTICKS = ("javascript", "go")
 _CHAR = re.compile(r"'(?:\\[^\n]{1,9}|[^\\\n])'")
 _HEAD = re.compile(r"(async def|async for|async with|def|class|[a-z]+)")
 _BLANKS = " \t"
+_LINE_END = re.compile(r";(?=[ \t]*(?:[\n}]|$))")
+_DOUBLE_QUOTED = re.compile(r"\"([^\"'`\\\n]*)\"")
+_ONE_PARAMETER = re.compile(r"\([ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*\)[ \t]*=>")
 
 
 def _strip_code(shell: str, text: str) -> tuple[str, bool]:
@@ -38,6 +44,15 @@ def _strip_code(shell: str, text: str) -> tuple[str, bool]:
                 return "".join(out), True
             out.append("_")
             i = end + 3
+            continue
+        if ch == "`" and shell in _BACKTICKS:
+            end = i + 1
+            while end < n and text[end] != "`":
+                end += 2 if text[end] == "\\" and shell == "javascript" else 1
+            if end >= n:
+                return "".join(out), True
+            out.append("_")
+            i = end + 1
             continue
         if ch == '"' or (ch == "'" and shell != "rust" and shell != "csharp"):
             j = i + 1
@@ -100,6 +115,19 @@ def needs_more(shell: str, text: str) -> bool:
     if shell == "python":
         return any(line.rstrip(_BLANKS).endswith(":") for line in code.split("\n"))
     return False
+
+
+def plain_code(shell: str, text: str) -> str:
+    """JavaScript or Go code without the choices that change nothing, so two ways to write it compare equal.
+
+    Semicolons at the end of a line go. In JavaScript, so do the brackets around a single arrow
+    function parameter, and double quotes become single ones.
+    """
+    if shell in ("javascript", "go"):
+        text = _LINE_END.sub("", text)
+    if shell == "javascript":
+        text = _ONE_PARAMETER.sub(r"\1 =>", _DOUBLE_QUOTED.sub(r"'\1'", text))
+    return text
 
 
 def _head(line: str) -> str:
@@ -184,4 +212,4 @@ def _uncomment(line: str) -> str:
     return line
 
 
-__all__ = ["CONTINUATION", "indent_problem", "needs_more", "same_block"]
+__all__ = ["CONTINUATION", "indent_problem", "needs_more", "plain_code", "same_block"]

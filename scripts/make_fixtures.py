@@ -247,6 +247,18 @@ LAB_RS = {"schema": "sparkquill.lab/1", "id": "fixture-rust", "title": "Rust fix
           "objectives": [{"id": "vec", "task": "Make a vector.", "accept": ["let v = vec![1, 2, 3];"],
                           "match": "code"}]}
 
+LAB_JS = {"schema": "sparkquill.lab/1", "id": "fixture-javascript", "title": "JavaScript fixture", "platform": "any",
+          "shell": "javascript", "briefing": "Use node.",
+          "objectives": [{"id": "big", "task": "Filter.", "accept": ["nums.filter(n => n > 1)"], "match": "code", "output": "[ 2, 3 ]"},
+                         {"id": "fn", "task": "Write a function.", "accept": ["function hi(name) {\n  return 'hi ' + name\n}"], "match": "code",
+                          "output": "undefined"}]}
+
+LAB_GO = {"schema": "sparkquill.lab/1", "id": "fixture-go", "title": "Go fixture", "platform": "any",
+          "shell": "go", "briefing": "Use gore.",
+          "objectives": [{"id": "len", "task": "Count them.", "accept": ["len(nums)"], "match": "code", "output": "3"},
+                         {"id": "fn", "task": "Write a function.", "accept": ["func double(n int) int {\n\treturn n * 2\n}"], "match": "code",
+                          "explanation": "It prints nothing."}]}
+
 LAB_IOS = {"schema": "sparkquill.lab/1", "id": "fixture-ios", "title": "Cisco IOS fixture", "platform": "cisco",
            "shell": "ios", "host": "R1", "briefing": "Configure the router.",
            "objectives": [{"id": "en", "task": "Enter privileged EXEC mode.", "accept": ["enable"], "match": "abbrev",
@@ -446,7 +458,7 @@ IOS_CONFIG_SHOWS = ["show running-config", "sh run", "sh run int g0/1", "sh run 
 
 def valid_lab_cases():
     return {"minimal": LAB_BASE, "after": LAB_AFTER, "bash": LAB_BASH, "zsh": LAB_ZSH, "cmd": LAB_CMD, "powershell": LAB_PS,
-            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "ios": LAB_IOS, "ios-config": LAB_IOS_CONFIG,
+            "python": LAB_PY, "csharp": LAB_CS, "rust": LAB_RS, "javascript": LAB_JS, "go": LAB_GO, "ios": LAB_IOS, "ios-config": LAB_IOS_CONFIG,
             "files": LAB_FILES, "files-mac": LAB_FILES_MAC, "files-cmd": LAB_FILES_CMD, "files-ps": LAB_FILES_PS}
 
 
@@ -463,6 +475,8 @@ SIM_SCRIPTS = {
     "python": ["def twice(n):\n    return n*2", "def twice(n):\nreturn n * 2", "def twice(n):\n  return n * 2", "def other():\n    pass", "name", "len( name )", "print(name)", "spam(1)", "'x' * 3", "_private", "help", "name.upper()"],
     "csharp": ["Console.WriteLine(1)", "nums.Sum()", "Nums.Sum()", "@x", "tasks"],
     "rust": ["println!(\"hi\")", "foo", "let v=vec![1,2,3];", "exit"],
+    "javascript": ["nums.filter((n) => n > 1);", "Foo.bar", "console.log(1)", "[1]", "function hi(name) { return \"hi \" + name; }", ".exit"],
+    "go": ["len( nums );", "foo", "fmt.Println(1)", "func double(n int) int {\nreturn n*2;\n}", ":q"],
     "ios": ["show ip int brief", "sh ver", "foo", "en", "show ip int br", "disable", "enable", "conf t", "sh run",
             "do sh ip int br", "hostname Edge-1", "int g0/0", "ip add 192.0.2.1 255.255.255.0", "no shut",
             "bogus words", "do show version", "router ospf 1", "exit", "line con 0", "end", "configure terminal",
@@ -649,6 +663,8 @@ CODE_MORE = [
                             "# note:", "x = \"\"\"a", "x = \"\"\"a\n\nb", "x = '''a\nb'''", "if a:  # why", "f('(')", "s = 'it\\'s ('", "", "   ", "d = {'a': 1}")
 ] + [("csharp", t) for t in ("int F(int x)", "int F(int x) {", "int F(int x) {\n return x; }", "var c = '{';", "var s = \"{\"; // {", "if (a) {\n\n")] + [
     ("rust", t) for t in ("fn f<'a>(x: &'a str) -> &'a str {", "fn f() {\n}", "let c = '{';", "let c = '\\u{41}';", "vec![1,")] + [
+    ("javascript", t) for t in ("function f(x) {", "function f(x) {\n}", "`a", "`a\nb`", "`a\\``", "f('(', // (", "x = [\n1]", "const s = \"{\"")] + [
+    ("go", t) for t in ("func f() {", "func f() {\n}", "s := `a\\`", "s := `a", "r := '{'", "for {\n\n")] + [
     ("bash", t) for t in ("for f in *.log; do", "for f in *.log\ndo\n echo $f", "for f in *.log; do echo $f; done", "if [ -f x ]; then", "if [ -f x ]; then\necho y\nfi",
                           "while read l; do\n if true; then\n x\n fi", "case $x in", "echo for", "echo 'for x'", "hi() {", "hi() {\n echo hi\n}", "ls |", "true &&",
                           "ls | while read f; do", "echo (", "for i in 1; do\n", "git commit -m 'if'")] + [

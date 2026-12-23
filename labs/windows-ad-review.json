@@ -1,0 +1,274 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "windows-ad-review",
+  "title": "PowerShell: who holds the keys to the domain?",
+  "description": "Read Active Directory the way an attacker would, to find the weak spots first: admins, old accounts, and settings that give passwords away.",
+  "tags": [
+    "windows",
+    "active-directory",
+    "powershell"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "advanced",
+  "user": "ada",
+  "cwd": "C:\\Users\\ada",
+  "timeLimit": 900,
+  "briefing": "You do the yearly review of the domain corp.example.org, with permission from its owner.\n\nAny account in a domain may read almost everything in it. So whoever takes over one PC can ask these same questions. The answers tell them where to go next, and tell you what to fix today.\n\nThe net commands work on every Windows PC. The Get-AD commands need the ActiveDirectory module, which comes with the RSAT tools. Only ever do this in a domain where you have permission.",
+  "objectives": [
+    {
+      "id": "policy",
+      "task": "Show the password policy of the domain, with net.",
+      "hint": "net accounts /domain",
+      "accept": [
+        "net accounts /domain"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "The request will be processed at a domain controller for domain corp.example.org.\n\nForce user logoff how long after time expires?:       Never\nMinimum password age (days):                          1\nMaximum password age (days):                          42\nMinimum password length:                              7\nLength of password history maintained:                24\nLockout threshold:                                    Never\nLockout duration (minutes):                           30\nLockout observation window (minutes):                 30\nComputer role:                                        PRIMARY\nThe command completed successfully.",
+      "explanation": "Seven characters, and no lockout: anybody can guess for as long as they like. That is your first finding."
+    },
+    {
+      "id": "dc",
+      "task": "Find a domain controller of corp.example.org, with nltest.",
+      "hint": "nltest /dsgetdc:DOMAIN",
+      "accept": [
+        "nltest /dsgetdc:corp.example.org"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "           DC: \\\\DC01.corp.example.org\n      Address: \\\\10.20.0.10\n     Dom Guid: 3f2b6c1e-8d4a-4b57-9a0e-6c1d2f7e8b90\n     Dom Name: corp.example.org\n  Forest Name: corp.example.org\n Dc Site Name: Default-First-Site-Name\nOur Site Name: Default-First-Site-Name\n        Flags: PDC GC DS LDAP KDC TIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST\nThe command completed successfully",
+      "explanation": "KDC means it gives out Kerberos tickets. GC means it can search the whole forest."
+    },
+    {
+      "id": "netadmins",
+      "task": "List the members of Domain Admins, with net.",
+      "hint": "net group \"Domain Admins\" /domain",
+      "accept": [
+        "net group \"Domain Admins\" /domain",
+        "net group 'Domain Admins' /domain"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "The request will be processed at a domain controller for domain corp.example.org.\n\nGroup name     Domain Admins\nComment        Designated administrators of the domain\n\nMembers\n\n-------------------------------------------------------------------------------\nAdministrator            bob.hale                 \nThe command completed successfully.",
+      "explanation": "Two accounts. But net shows only users, and leaves out groups that are members."
+    },
+    {
+      "id": "members",
+      "task": "List them again with Get-ADGroupMember and -Recursive, and select only the name and the SamAccountName.",
+      "hint": "Get-ADGroupMember GROUP -Recursive | Select-Object Name, SamAccountName",
+      "accept": [
+        "Get-ADGroupMember 'Domain Admins' -Recursive | Select-Object Name, SamAccountName",
+        "Get-ADGroupMember 'Domain Admins' -Recursive | select Name, SamAccountName",
+        "Get-ADGroupMember 'Domain Admins' -Recursive | Format-Table Name, SamAccountName",
+        "Get-ADGroupMember 'Domain Admins' -Recursive | ft Name, SamAccountName",
+        "Get-ADGroupMember \"Domain Admins\" -Recursive | Select-Object Name, SamAccountName",
+        "Get-ADGroupMember \"Domain Admins\" -Recursive | select Name, SamAccountName",
+        "Get-ADGroupMember \"Domain Admins\" -Recursive | Format-Table Name, SamAccountName",
+        "Get-ADGroupMember \"Domain Admins\" -Recursive | ft Name, SamAccountName",
+        "Get-ADGroupMember -Identity 'Domain Admins' -Recursive | Select-Object Name, SamAccountName",
+        "Get-ADGroupMember -Identity 'Domain Admins' -Recursive | select Name, SamAccountName",
+        "Get-ADGroupMember -Identity 'Domain Admins' -Recursive | Format-Table Name, SamAccountName",
+        "Get-ADGroupMember -Identity 'Domain Admins' -Recursive | ft Name, SamAccountName",
+        "Get-ADGroupMember -Identity \"Domain Admins\" -Recursive | Select-Object Name, SamAccountName",
+        "Get-ADGroupMember -Identity \"Domain Admins\" -Recursive | select Name, SamAccountName",
+        "Get-ADGroupMember -Identity \"Domain Admins\" -Recursive | Format-Table Name, SamAccountName",
+        "Get-ADGroupMember -Identity \"Domain Admins\" -Recursive | ft Name, SamAccountName"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Name          SamAccountName\n----          --------------\nAdministrator Administrator\nBob Hale      bob.hale\nPrint Service svc-print\nMia Fox       mia.fox",
+      "explanation": "Two more, hidden inside a group. A service account for printers doesn't need the whole domain."
+    },
+    {
+      "id": "nested",
+      "task": "Which group is it? List the direct members of Domain Admins, and select the name and the objectClass.",
+      "hint": "The same command without -Recursive.",
+      "accept": [
+        "Get-ADGroupMember 'Domain Admins' | Select-Object Name, objectClass",
+        "Get-ADGroupMember 'Domain Admins' | select Name, objectClass",
+        "Get-ADGroupMember 'Domain Admins' | Format-Table Name, objectClass",
+        "Get-ADGroupMember 'Domain Admins' | ft Name, objectClass",
+        "Get-ADGroupMember \"Domain Admins\" | Select-Object Name, objectClass",
+        "Get-ADGroupMember \"Domain Admins\" | select Name, objectClass",
+        "Get-ADGroupMember \"Domain Admins\" | Format-Table Name, objectClass",
+        "Get-ADGroupMember \"Domain Admins\" | ft Name, objectClass",
+        "Get-ADGroupMember -Identity 'Domain Admins' | Select-Object Name, objectClass",
+        "Get-ADGroupMember -Identity 'Domain Admins' | select Name, objectClass",
+        "Get-ADGroupMember -Identity 'Domain Admins' | Format-Table Name, objectClass",
+        "Get-ADGroupMember -Identity 'Domain Admins' | ft Name, objectClass",
+        "Get-ADGroupMember -Identity \"Domain Admins\" | Select-Object Name, objectClass",
+        "Get-ADGroupMember -Identity \"Domain Admins\" | select Name, objectClass",
+        "Get-ADGroupMember -Identity \"Domain Admins\" | Format-Table Name, objectClass",
+        "Get-ADGroupMember -Identity \"Domain Admins\" | ft Name, objectClass"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Name          objectClass\n----          -----------\nAdministrator user\nBob Hale      user\nIT-Helpers    group",
+      "explanation": "IT-Helpers. Whoever may change that group can make themselves a domain admin."
+    },
+    {
+      "id": "user",
+      "task": "Look at svc-print: show its LastLogonDate and PasswordLastSet with the rest.",
+      "hint": "Get-ADUser NAME -Properties A, B",
+      "accept": [
+        "Get-ADUser svc-print -Properties LastLogonDate, PasswordLastSet",
+        "Get-ADUser -Identity svc-print -Properties LastLogonDate, PasswordLastSet",
+        "Get-ADUser svc-print -Properties PasswordLastSet, LastLogonDate",
+        "Get-ADUser -Identity svc-print -Properties PasswordLastSet, LastLogonDate"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "DistinguishedName : CN=Print Service,OU=Service,DC=corp,DC=example,DC=org\nEnabled           : True\nGivenName         :\nLastLogonDate     : 3/14/2023 7:12:40 AM\nName              : Print Service\nObjectClass       : user\nObjectGUID        : 7f0a1a52-3c5e-4a0f-9a2b-1d9f3e6b7c21\nPasswordLastSet   : 6/2/2019 10:31:05 AM\nSamAccountName    : svc-print\nSID               : S-1-5-21-1004336348-1177238915-682003330-1127\nSurname           :\nUserPrincipalName : svc-print@corp.example.org",
+      "explanation": "The password is from 2019, and nobody has used the account since 2023. It can go. Disable it first, wait a month, and then delete it."
+    },
+    {
+      "id": "spn",
+      "task": "Service accounts have a service principal name. List the users that have one: filter on ServicePrincipalName -like \"*\", and select only the SamAccountName.",
+      "hint": "Get-ADUser -Filter 'ServicePrincipalName -like \"*\"' | Select-Object SamAccountName",
+      "accept": [
+        "Get-ADUser -Filter 'ServicePrincipalName -like \"*\"' | Select-Object SamAccountName",
+        "Get-ADUser -Filter 'ServicePrincipalName -like \"*\"' | select SamAccountName",
+        "Get-ADUser -Filter 'ServicePrincipalName -like \"*\"' | Format-Table SamAccountName",
+        "Get-ADUser -Filter 'ServicePrincipalName -like \"*\"' | ft SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like \"*\"} | Select-Object SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like \"*\"} | select SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like \"*\"} | Format-Table SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like \"*\"} | ft SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like '*'} | Select-Object SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like '*'} | select SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like '*'} | Format-Table SamAccountName",
+        "Get-ADUser -Filter {ServicePrincipalName -like '*'} | ft SamAccountName",
+        "Get-ADUser -Filter \"ServicePrincipalName -like '*'\" | Select-Object SamAccountName",
+        "Get-ADUser -Filter \"ServicePrincipalName -like '*'\" | select SamAccountName",
+        "Get-ADUser -Filter \"ServicePrincipalName -like '*'\" | Format-Table SamAccountName",
+        "Get-ADUser -Filter \"ServicePrincipalName -like '*'\" | ft SamAccountName"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "SamAccountName\n--------------\nkrbtgt\nsvc-print\nsvc-sql",
+      "explanation": "Any user can ask for a ticket to such an account, and part of it is encrypted with the account's password. Then the password can be guessed offline (Kerberoasting). krbtgt is normal. For the rest, use long random passwords, or managed service accounts."
+    },
+    {
+      "id": "preauth",
+      "task": "Find the users that need no Kerberos pre-authentication: filter on DoesNotRequirePreAuth -eq $true, and select only the SamAccountName.",
+      "hint": "Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' | Select-Object SamAccountName",
+      "accept": [
+        "Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' | Select-Object SamAccountName",
+        "Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' | select SamAccountName",
+        "Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' | Format-Table SamAccountName",
+        "Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' | ft SamAccountName",
+        "Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} | Select-Object SamAccountName",
+        "Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} | select SamAccountName",
+        "Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} | Format-Table SamAccountName",
+        "Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} | ft SamAccountName",
+        "Get-ADUser -Filter \"DoesNotRequirePreAuth -eq `$true\" | Select-Object SamAccountName",
+        "Get-ADUser -Filter \"DoesNotRequirePreAuth -eq `$true\" | select SamAccountName",
+        "Get-ADUser -Filter \"DoesNotRequirePreAuth -eq `$true\" | Format-Table SamAccountName",
+        "Get-ADUser -Filter \"DoesNotRequirePreAuth -eq `$true\" | ft SamAccountName"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "SamAccountName\n--------------\nold-scanner",
+      "explanation": "For this one you don't even need an account: anybody on the network gets something to guess the password from (AS-REP roasting). Hardly any program still needs this setting."
+    },
+    {
+      "id": "never",
+      "task": "Find the users whose password never expires: filter on PasswordNeverExpires -eq $true, and select only the SamAccountName.",
+      "hint": "Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | Select-Object SamAccountName",
+      "accept": [
+        "Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | Select-Object SamAccountName",
+        "Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | select SamAccountName",
+        "Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | Format-Table SamAccountName",
+        "Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | ft SamAccountName",
+        "Get-ADUser -Filter {PasswordNeverExpires -eq $true} | Select-Object SamAccountName",
+        "Get-ADUser -Filter {PasswordNeverExpires -eq $true} | select SamAccountName",
+        "Get-ADUser -Filter {PasswordNeverExpires -eq $true} | Format-Table SamAccountName",
+        "Get-ADUser -Filter {PasswordNeverExpires -eq $true} | ft SamAccountName",
+        "Get-ADUser -Filter \"PasswordNeverExpires -eq `$true\" | Select-Object SamAccountName",
+        "Get-ADUser -Filter \"PasswordNeverExpires -eq `$true\" | select SamAccountName",
+        "Get-ADUser -Filter \"PasswordNeverExpires -eq `$true\" | Format-Table SamAccountName",
+        "Get-ADUser -Filter \"PasswordNeverExpires -eq `$true\" | ft SamAccountName"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "SamAccountName\n--------------\nsvc-print\nsvc-sql\nbob.hale",
+      "explanation": "bob.hale is a person, and a domain admin. A separate admin account with a second factor is the better answer."
+    },
+    {
+      "id": "fixauth",
+      "task": "Now fix something. Turn pre-authentication back on for old-scanner.",
+      "hint": "Set-ADAccountControl NAME -DoesNotRequirePreAuth $false",
+      "accept": [
+        "Set-ADAccountControl old-scanner -DoesNotRequirePreAuth $false",
+        "Set-ADAccountControl -Identity old-scanner -DoesNotRequirePreAuth $false",
+        "Set-ADAccountControl -Identity old-scanner -DoesNotRequirePreAuth:$false"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "explanation": "Change its password too: somebody may already have the old one to guess at."
+    },
+    {
+      "id": "disable",
+      "task": "Disable svc-print.",
+      "hint": "Disable-ADAccount NAME",
+      "accept": [
+        "Disable-ADAccount svc-print",
+        "Disable-ADAccount -Identity svc-print",
+        "Disable-ADAccount -Identity 'svc-print'",
+        "Set-ADUser svc-print -Enabled $false",
+        "Set-ADUser -Identity svc-print -Enabled $false"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "explanation": "A disabled account can be turned on again in a second, if something breaks after all."
+    },
+    {
+      "id": "check",
+      "task": "Check it: show svc-print again and select SamAccountName and Enabled.",
+      "hint": "Get-ADUser NAME | Select-Object SamAccountName, Enabled",
+      "accept": [
+        "Get-ADUser svc-print | Select-Object SamAccountName, Enabled",
+        "Get-ADUser svc-print | select SamAccountName, Enabled",
+        "Get-ADUser svc-print | Format-Table SamAccountName, Enabled",
+        "Get-ADUser svc-print | ft SamAccountName, Enabled",
+        "Get-ADUser -Identity svc-print | Select-Object SamAccountName, Enabled",
+        "Get-ADUser -Identity svc-print | select SamAccountName, Enabled",
+        "Get-ADUser -Identity svc-print | Format-Table SamAccountName, Enabled",
+        "Get-ADUser -Identity svc-print | ft SamAccountName, Enabled"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "SamAccountName Enabled\n-------------- -------\nsvc-print        False",
+      "explanation": "Write down what you found and what you changed. The lockout policy and the IT-Helpers group need a talk with the owner first.",
+      "after": "disable"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "net user /domain"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "The request will be processed at a domain controller for domain corp.example.org.\n\nUser accounts for \\\\DC01.corp.example.org\n\n-------------------------------------------------------------------------------\nada                      Administrator            bob.hale                 \nGuest                    krbtgt                   mia.fox                  \nold-scanner              svc-print                svc-sql                  \nThe command completed successfully."
+    },
+    {
+      "accept": [
+        "whoami"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "corp\\ada"
+    },
+    {
+      "accept": [
+        "Get-ADDomain"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "DistinguishedName     : DC=corp,DC=example,DC=org\nDNSRoot               : corp.example.org\nDomainMode            : Windows2016Domain\nForest                : corp.example.org\nNetBIOSName           : CORP\nPDCEmulator           : DC01.corp.example.org"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "windows-network-checks",
+  "title": "PowerShell: the share that disappeared",
+  "description": "Test-NetConnection, Resolve-DnsName and friends: find out why one PC can't reach the file server.",
+  "tags": [
+    "windows",
+    "powershell",
+    "networking"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "intermediate",
+  "user": "ada",
+  "cwd": "C:\\Users\\ada",
+  "timeLimit": 720,
+  "briefing": "A colleague can't open \\\\files.corp.example.org. Everybody else can. You sit at their PC, WS-04.\n\nGo outwards, one step at a time: this PC, the gateway, the name, the port. The first step that fails is where the problem is.\n\nFile shares use TCP port 445. The company's DNS server is 10.20.0.10.",
+  "objectives": [
+    {
+      "id": "config",
+      "task": "Show the IP configuration of this PC.",
+      "hint": "Get-NetIPConfiguration",
+      "accept": [
+        "Get-NetIPConfiguration",
+        "gip"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "InterfaceAlias       : Ethernet\nInterfaceIndex       : 12\nInterfaceDescription : Intel(R) Ethernet Connection I219-LM\nNetProfile.Name      : corp.example.org\nIPv4Address          : 10.20.0.14\nIPv4DefaultGateway   : 10.20.0.1\nDNSServer            : 10.20.0.10",
+      "explanation": "An address, a gateway and the right DNS server. An address that starts with 169.254 would mean that DHCP failed."
+    },
+    {
+      "id": "gateway",
+      "task": "Test the connection to the gateway.",
+      "hint": "Test-NetConnection ADDRESS",
+      "accept": [
+        "Test-NetConnection 10.20.0.1",
+        "Test-NetConnection -ComputerName 10.20.0.1",
+        "tnc 10.20.0.1"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "ComputerName           : 10.20.0.1\nRemoteAddress          : 10.20.0.1\nInterfaceAlias         : Ethernet\nSourceAddress          : 10.20.0.14\nPingSucceeded          : True\nPingReplyDetails (RTT) : 0 ms",
+      "explanation": "Without a port, it pings."
+    },
+    {
+      "id": "port",
+      "task": "Now test port 445 on files.corp.example.org.",
+      "hint": "Test-NetConnection NAME -Port 445",
+      "accept": [
+        "Test-NetConnection files.corp.example.org -Port 445",
+        "Test-NetConnection -ComputerName files.corp.example.org -Port 445",
+        "tnc files.corp.example.org -Port 445",
+        "Test-NetConnection files.corp.example.org -CommonTCPPort SMB",
+        "Test-NetConnection -ComputerName files.corp.example.org -CommonTCPPort SMB"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "WARNING: TCP connect to (10.20.0.99 : 445) failed\n\nComputerName     : files.corp.example.org\nRemoteAddress    : 10.20.0.99\nRemotePort       : 445\nInterfaceAlias   : Ethernet\nSourceAddress    : 10.20.0.14\nPingSucceeded    : True\nPingReplyDetails (RTT) : 1 ms\nTcpTestSucceeded : False",
+      "explanation": "Something answers the ping, but nothing listens on 445. Look at RemoteAddress: is that the file server at all?"
+    },
+    {
+      "id": "resolve",
+      "task": "Resolve the name files.corp.example.org.",
+      "hint": "Resolve-DnsName NAME",
+      "accept": [
+        "Resolve-DnsName files.corp.example.org",
+        "Resolve-DnsName -Name files.corp.example.org",
+        "Resolve-DnsName files.corp.example.org -Type A"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Name                                           Type   TTL   Section    IPAddress\n----                                           ----   ---   -------    ---------\nfiles.corp.example.org                         A      61211 Answer     10.20.0.99",
+      "explanation": "10.20.0.99, valid for another 17 hours. Windows took it from its own cache or the hosts file, if it is there."
+    },
+    {
+      "id": "server",
+      "task": "Ask the DNS server 10.20.0.10 directly.",
+      "hint": "Resolve-DnsName NAME -Server ADDRESS",
+      "accept": [
+        "Resolve-DnsName files.corp.example.org -Server 10.20.0.10",
+        "Resolve-DnsName -Name files.corp.example.org -Server 10.20.0.10"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Name                                           Type   TTL   Section    IPAddress\n----                                           ----   ---   -------    ---------\nfiles.corp.example.org                         A      3600  Answer     10.20.0.30",
+      "explanation": "The server says 10.20.0.30. So the record is right, and this PC remembers an old answer."
+    },
+    {
+      "id": "cache",
+      "task": "Show the entry in this PC's DNS cache.",
+      "hint": "Get-DnsClientCache NAME",
+      "accept": [
+        "Get-DnsClientCache files.corp.example.org",
+        "Get-DnsClientCache -Entry files.corp.example.org",
+        "Get-DnsClientCache -Name files.corp.example.org"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Entry                     RecordName                Record Status    Section TimeTo Data L Data\n                                                    Type                     Live   ength\n-----                     ----------                ------ ------    ------- ------ ------ ----\nfiles.corp.example.org    files.corp.example.org    A      Success   Answer   61190      4 10.20.0.99",
+      "explanation": "Found it."
+    },
+    {
+      "id": "clear",
+      "task": "Empty the cache.",
+      "hint": "Clear-DnsClientCache",
+      "accept": [
+        "Clear-DnsClientCache",
+        "ipconfig /flushdns"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "explanation": "The old command is ipconfig /flushdns."
+    },
+    {
+      "id": "again",
+      "task": "Test port 445 on files.corp.example.org again.",
+      "hint": "The same command as before.",
+      "accept": [
+        "Test-NetConnection files.corp.example.org -Port 445",
+        "Test-NetConnection -ComputerName files.corp.example.org -Port 445",
+        "tnc files.corp.example.org -Port 445",
+        "Test-NetConnection files.corp.example.org -CommonTCPPort SMB",
+        "Test-NetConnection -ComputerName files.corp.example.org -CommonTCPPort SMB"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "ComputerName     : files.corp.example.org\nRemoteAddress    : 10.20.0.30\nRemotePort       : 445\nInterfaceAlias   : Ethernet\nSourceAddress    : 10.20.0.14\nTcpTestSucceeded : True",
+      "explanation": "The right address, and the port is open. The share is back.",
+      "after": "clear"
+    },
+    {
+      "id": "listen",
+      "task": "Before you go: list the TCP ports that this PC itself listens on.",
+      "hint": "Get-NetTCPConnection -State Listen",
+      "accept": [
+        "Get-NetTCPConnection -State Listen"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "LocalAddress                        LocalPort RemoteAddress                       RemotePort State       AppliedSetting OwningProcess\n------------                        --------- -------------                       ---------- -----       -------------- -------------\n::                                  445       ::                                  0          Listen                     4\n::                                  135       ::                                  0          Listen                     1088\n0.0.0.0                             5900      0.0.0.0                             0          Listen                     7312\n0.0.0.0                             135       0.0.0.0                             0          Listen                     1088",
+      "explanation": "135 and 445 belong to Windows. 5900 is VNC, a remote control program, open to the whole network."
+    },
+    {
+      "id": "owner",
+      "task": "Find out which process listens on 5900.",
+      "hint": "Get-Process -Id NUMBER",
+      "accept": [
+        "Get-Process -Id 7312",
+        "ps -Id 7312",
+        "gps -Id 7312",
+        "Get-Process -Id (Get-NetTCPConnection -LocalPort 5900 -State Listen).OwningProcess",
+        "Get-Process -Id (Get-NetTCPConnection -LocalPort 5900).OwningProcess"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": " NPM(K)    PM(M)      WS(M)     CPU(s)      Id  SI ProcessName\n ------    -----      -----     ------      --  -- -----------\n     18     9.61      21.34       4.20    7312   0 winvnc",
+      "explanation": "Ask before you remove it: the help desk may have put it there. If nobody knows it, treat it as an incident."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "Get-NetIPAddress"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "IPAddress         : 10.20.0.14\nInterfaceIndex    : 12\nInterfaceAlias    : Ethernet\nAddressFamily     : IPv4\nPrefixLength      : 24\nPrefixOrigin      : Dhcp"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "go-repl-basics",
+  "title": "Go console: first steps",
+  "description": "Variables, slices, maps, errors, functions and structs in gore, a console for Go.",
+  "tags": [
+    "go",
+    "golang",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "go",
+  "difficulty": "entry",
+  "briefing": "Go has no console of its own. gore is one that many people use: it compiles each line and prints the value. To install it, run: go install github.com/x-motemen/gore/cmd/gore@latest\n\nStarted with gore -autoimport, it imports packages such as fmt and strings for you. In a real program you write the imports yourself.\n\nAlready defined:\n\nlog := []string{\"203.0.113.7 FAIL\", \"10.0.0.5 OK\", \"203.0.113.7 FAIL\", \"198.51.100.4 FAIL\"}\n\nWhen a bracket is still open, the console shows ..... and waits for the rest. gore also has commands of its own: :type EXPR shows a type, and :quit leaves.",
+  "objectives": [
+    {
+      "id": "var",
+      "task": "Make a variable called port with the value 8080, the short way.",
+      "hint": "NAME := VALUE",
+      "accept": [
+        "port := 8080"
+      ],
+      "match": "code",
+      "output": "8080",
+      "explanation": "Go works out the type: int. The long way is var port int = 8080, and it also works outside of functions."
+    },
+    {
+      "id": "sprintf",
+      "task": "Build the text Listening on 8080 from port, with fmt.Sprintf.",
+      "hint": "fmt.Sprintf(\"... %d\", port)",
+      "accept": [
+        "fmt.Sprintf(\"Listening on %d\", port)",
+        "fmt.Sprintf(\"Listening on %v\", port)"
+      ],
+      "match": "code",
+      "output": "\"Listening on 8080\"",
+      "explanation": "%d is for whole numbers, %s for text, and %v for anything. Printf prints, and Sprintf gives you the text."
+    },
+    {
+      "id": "len",
+      "task": "Count the lines in log.",
+      "hint": "len(...)",
+      "accept": [
+        "len(log)"
+      ],
+      "match": "code",
+      "output": "4"
+    },
+    {
+      "id": "slice",
+      "task": "Take the first two lines of log.",
+      "hint": "log[from:to]",
+      "accept": [
+        "log[:2]",
+        "log[0:2]"
+      ],
+      "match": "code",
+      "output": "[]string{\n  \"203.0.113.7 FAIL\",\n  \"10.0.0.5 OK\",\n}",
+      "explanation": "The end is not included. The new slice shares its memory with log, so a change in one shows in the other."
+    },
+    {
+      "id": "map",
+      "task": "Make an empty map from text to int, called counts.",
+      "hint": "map[KEY]VALUE{}",
+      "accept": [
+        "counts := map[string]int{}",
+        "counts := make(map[string]int)"
+      ],
+      "match": "code",
+      "output": "map[string]int{}",
+      "explanation": "A map declared with var and no value is nil: you can read it, but writing to it panics."
+    },
+    {
+      "id": "loop",
+      "task": "Count the addresses. Loop with for _, line := range log. Inside, set ip := strings.Fields(line)[0], and then add one to counts[ip] with ++.",
+      "hint": "for _, line := range log { two lines }",
+      "accept": [
+        "for _, line := range log {\n\tip := strings.Fields(line)[0]\n\tcounts[ip]++\n}"
+      ],
+      "match": "code",
+      "explanation": "range gives the index and the value, and _ throws the index away. A key that is missing counts as 0, so ++ just works.",
+      "after": "map"
+    },
+    {
+      "id": "show",
+      "task": "Look at counts.",
+      "hint": "counts",
+      "accept": [
+        "counts"
+      ],
+      "match": "code",
+      "output": "map[string]int{\n  \"10.0.0.5\":     1,\n  \"198.51.100.4\": 1,\n  \"203.0.113.7\":  2,\n}",
+      "after": "loop"
+    },
+    {
+      "id": "error",
+      "task": "Turn the text x12 into a number with strconv.Atoi. Keep both results: n and err.",
+      "hint": "n, err := strconv.Atoi(\"x12\")",
+      "accept": [
+        "n, err := strconv.Atoi(\"x12\")"
+      ],
+      "match": "code",
+      "output": "0\n&strconv.NumError{\n  Func: \"Atoi\",\n  Num:  \"x12\",\n  Err:  &errors.errorString{\n    s: \"invalid syntax\",\n  },\n}",
+      "explanation": "Go has no exceptions for this. A function returns an error as its last value, and you check it: if err != nil."
+    },
+    {
+      "id": "func",
+      "task": "Write a function failed(line string) bool that returns strings.HasSuffix(line, \"FAIL\").",
+      "hint": "func NAME(PARAMETER TYPE) RESULT { return ... }",
+      "accept": [
+        "func failed(line string) bool {\n\treturn strings.HasSuffix(line, \"FAIL\")\n}"
+      ],
+      "match": "code",
+      "explanation": "The type comes after the name, for parameters and for the result."
+    },
+    {
+      "id": "call",
+      "task": "Try failed on the second line of log.",
+      "hint": "failed(log[1])",
+      "accept": [
+        "failed(log[1])"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "Indexes start at 0.",
+      "after": "func"
+    },
+    {
+      "id": "type",
+      "task": "Define a struct type Host with two fields: Name string and Port int.",
+      "hint": "type Host struct { two lines }",
+      "accept": [
+        "type Host struct {\n\tName string\n\tPort int\n}",
+        "type Host struct { Name string; Port int }"
+      ],
+      "match": "code",
+      "explanation": "A name that starts with a capital can be used from other packages. One that starts small stays inside its own."
+    },
+    {
+      "id": "value",
+      "task": "Make a Host called web with the name web1 and the port 443. Name the fields.",
+      "hint": "web := Host{Name: ..., Port: ...}",
+      "accept": [
+        "web := Host{Name: \"web1\", Port: 443}",
+        "web := Host{Port: 443, Name: \"web1\"}"
+      ],
+      "match": "code",
+      "output": "main.Host{\n  Name: \"web1\",\n  Port: 443,\n}",
+      "after": "type"
+    }
+  ]
+}

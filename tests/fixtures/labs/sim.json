@@ -420,6 +420,84 @@
       "use",
       "vec",
       "while"
+    ],
+    "javascript": [
+      "array",
+      "async",
+      "await",
+      "boolean",
+      "break",
+      "class",
+      "console",
+      "const",
+      "date",
+      "delete",
+      "error",
+      "for",
+      "function",
+      "if",
+      "import",
+      "json",
+      "let",
+      "map",
+      "math",
+      "new",
+      "number",
+      "object",
+      "parsefloat",
+      "parseint",
+      "promise",
+      "regexp",
+      "require",
+      "return",
+      "set",
+      "string",
+      "structuredclone",
+      "switch",
+      "throw",
+      "try",
+      "typeof",
+      "var",
+      "while"
+    ],
+    "go": [
+      "append",
+      "bool",
+      "byte",
+      "cap",
+      "close",
+      "const",
+      "copy",
+      "defer",
+      "delete",
+      "errors",
+      "float64",
+      "fmt",
+      "for",
+      "func",
+      "go",
+      "if",
+      "int",
+      "len",
+      "make",
+      "map",
+      "max",
+      "min",
+      "new",
+      "os",
+      "panic",
+      "range",
+      "return",
+      "rune",
+      "sort",
+      "strconv",
+      "string",
+      "strings",
+      "struct",
+      "switch",
+      "time",
+      "type",
+      "var"
     ]
   },
   "iosSubmodes": [
@@ -1717,6 +1795,210 @@
           "prompt": ">> ",
           "done": [
             "vec"
+          ],
+          "hints": 0,
+          "misses": 2
+        }
+      ]
+    },
+    {
+      "lab": "valid/javascript",
+      "steps": [
+        {
+          "prompt": "> "
+        },
+        {
+          "input": "nums.filter((n) => n > 1);",
+          "reply": {
+            "kind": "objective",
+            "output": "[ 2, 3 ]",
+            "completed": [
+              "big"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "big"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "Foo.bar",
+          "reply": {
+            "kind": "unknown",
+            "output": "Uncaught ReferenceError: Foo is not defined",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "big"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "console.log(1)",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "big"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "[1]",
+          "reply": {
+            "kind": "unknown",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "big"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": "function hi(name) { return \"hi \" + name; }",
+          "reply": {
+            "kind": "objective",
+            "output": "undefined",
+            "completed": [
+              "fn"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "> ",
+          "done": [
+            "big",
+            "fn"
+          ],
+          "hints": 0,
+          "misses": 3
+        },
+        {
+          "input": ".exit",
+          "reply": {
+            "kind": "exit",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "> ",
+          "done": [
+            "big",
+            "fn"
+          ],
+          "hints": 0,
+          "misses": 3
+        }
+      ]
+    },
+    {
+      "lab": "valid/go",
+      "steps": [
+        {
+          "prompt": "gore> "
+        },
+        {
+          "input": "len( nums );",
+          "reply": {
+            "kind": "objective",
+            "output": "3",
+            "completed": [
+              "len"
+            ],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "gore> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 0
+        },
+        {
+          "input": "foo",
+          "reply": {
+            "kind": "unknown",
+            "output": "undefined: foo",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "gore> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 1
+        },
+        {
+          "input": "fmt.Println(1)",
+          "reply": {
+            "kind": "partial",
+            "output": "[sim] This lab has no output for that line. Type hint if you are stuck.",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "gore> ",
+          "done": [
+            "len"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "func double(n int) int {\nreturn n*2;\n}",
+          "reply": {
+            "kind": "objective",
+            "output": "",
+            "completed": [
+              "fn"
+            ],
+            "clear": false,
+            "finished": true
+          },
+          "prompt": "gore> ",
+          "done": [
+            "len",
+            "fn"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": ":q",
+          "reply": {
+            "kind": "exit",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "gore> ",
+          "done": [
+            "len",
+            "fn"
           ],
           "hints": 0,
           "misses": 2

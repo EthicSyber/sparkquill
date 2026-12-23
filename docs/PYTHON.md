@@ -645,7 +645,7 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | `load_lab(path)` | Read and validate one file; it must be named `<id>.json` |
 | `load_labs_dir(folder)` | `LabFolderReport(labs, errors)`: `(path, lab)` pairs and `(path, error)` pairs. Only `<id>.json` and `README.md` are allowed |
 | `build_lab_catalog(labs)` | The `sparkquill.labs/1` index the website reads, ordered by platform, shell and difficulty |
-| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `CODE_SHELLS`, `COMMON_COMMANDS` | Format constants. `CODE_SHELLS` are the language consoles (`python`, `csharp`, `rust`), whose platform is `any`. The `cisco` platform has one shell, `ios` |
+| `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `CODE_SHELLS`, `COMMON_COMMANDS` | Format constants. `CODE_SHELLS` are the language consoles (`python`, `csharp`, `rust`, `javascript`, `go`), whose platform is `any`. The `cisco` platform has one shell, `ios` |
 | `is_code_lab(lab)` | True for a language-console lab |
 | `prompt(lab, cwd)`, `not_found(shell, word, *, mode="", pad=0)` | The prompt and the "command not found" text each shell shows. For `ios`, `mode` is the IOS mode and `pad` the prompt width, so the `^` marker of `% Invalid input` lines up |
 | `ios_navigate(mode, typed)` | The Cisco IOS mode changes every `ios` lab gets for free (`enable`, `disable`, `conf t`, `end`, `exit` and the sub-mode commands). Returns the new mode, `"exit"` to leave, or `None` |
@@ -701,7 +701,7 @@ lines = ["def double(n):"]
 print(code.needs_more("\n".join(lines)), repr(code.continuation))   # True '... '
 ```
 
-`labcode.needs_more(shell, text)` is the rule behind it, `labcode.indent_problem(text)` finds a Python line with the wrong indentation, `labcode.same_block(typed, answer)` compares two blocks of Python however far each is indented, and `labcode.CONTINUATION` has the prompt of each shell.
+`labcode.needs_more(shell, text)` is the rule behind it, `labcode.indent_problem(text)` finds a Python line with the wrong indentation, `labcode.same_block(typed, answer)` compares two blocks of Python however far each is indented, `labcode.plain_code(shell, text)` drops what makes no difference in JavaScript and Go (such as a last semicolon), and `labcode.CONTINUATION` has the prompt of each shell.
 
 **Cisco configurations.** A Cisco lab with `config` keeps a [running configuration](SCHEMA.md#the-configuration-of-a-cisco-lab). `iosconf.IosConfig(text)` works on its own too:
 

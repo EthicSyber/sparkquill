@@ -141,6 +141,76 @@
       "more": true
     },
     {
+      "shell": "javascript",
+      "text": "function f(x) {",
+      "more": true
+    },
+    {
+      "shell": "javascript",
+      "text": "function f(x) {\n}",
+      "more": false
+    },
+    {
+      "shell": "javascript",
+      "text": "`a",
+      "more": true
+    },
+    {
+      "shell": "javascript",
+      "text": "`a\nb`",
+      "more": false
+    },
+    {
+      "shell": "javascript",
+      "text": "`a\\``",
+      "more": false
+    },
+    {
+      "shell": "javascript",
+      "text": "f('(', // (",
+      "more": true
+    },
+    {
+      "shell": "javascript",
+      "text": "x = [\n1]",
+      "more": false
+    },
+    {
+      "shell": "javascript",
+      "text": "const s = \"{\"",
+      "more": false
+    },
+    {
+      "shell": "go",
+      "text": "func f() {",
+      "more": true
+    },
+    {
+      "shell": "go",
+      "text": "func f() {\n}",
+      "more": false
+    },
+    {
+      "shell": "go",
+      "text": "s := `a\\`",
+      "more": false
+    },
+    {
+      "shell": "go",
+      "text": "s := `a",
+      "more": true
+    },
+    {
+      "shell": "go",
+      "text": "r := '{'",
+      "more": false
+    },
+    {
+      "shell": "go",
+      "text": "for {\n\n",
+      "more": false
+    },
+    {
       "shell": "bash",
       "text": "for f in *.log; do",
       "more": true

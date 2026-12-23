@@ -1,0 +1,28 @@
+{
+  "schema": "sparkquill.lab/1",
+  "id": "fixture-javascript",
+  "title": "JavaScript fixture",
+  "platform": "any",
+  "shell": "javascript",
+  "briefing": "Use node.",
+  "objectives": [
+    {
+      "id": "big",
+      "task": "Filter.",
+      "accept": [
+        "nums.filter(n => n > 1)"
+      ],
+      "match": "code",
+      "output": "[ 2, 3 ]"
+    },
+    {
+      "id": "fn",
+      "task": "Write a function.",
+      "accept": [
+        "function hi(name) {\n  return 'hi ' + name\n}"
+      ],
+      "match": "code",
+      "output": "undefined"
+    }
+  ]
+}

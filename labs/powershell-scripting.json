@@ -1,0 +1,217 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "powershell-scripting",
+  "title": "PowerShell: from one-liners to scripts",
+  "description": "Loops, hash tables, objects, functions with parameters, and errors you can catch.",
+  "tags": [
+    "windows",
+    "powershell",
+    "scripting"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "intermediate",
+  "user": "ada",
+  "cwd": "C:\\Scripts",
+  "timeLimit": 780,
+  "briefing": "A PowerShell script is made of the same lines you type at the prompt. These are the parts that turn them into a tool: variables, loops, your own objects, and functions with typed parameters.\n\nIn C:\\Scripts there is users.csv:\n\nName,Role\nada,admin\nbob,user\neve,user\n\nUse the names in the tasks for your variables. Capitals don't matter in PowerShell. Text in 'single quotes' stays as it is, and \"double quotes\" fill in variables.",
+  "objectives": [
+    {
+      "id": "array",
+      "task": "Put three names in $names: web1, web2 and db1.",
+      "hint": "$names = 'web1', 'web2', 'db1'",
+      "accept": [
+        "$names = 'web1', 'web2', 'db1'",
+        "$names = \"web1\", \"web2\", \"db1\"",
+        "$names = 'web1','web2','db1'",
+        "$names = \"web1\",\"web2\",\"db1\"",
+        "$names = @('web1', 'web2', 'db1')",
+        "$names = @(\"web1\", \"web2\", \"db1\")",
+        "$names = @('web1','web2','db1')",
+        "$names = @(\"web1\",\"web2\",\"db1\")"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "explanation": "A comma makes an array. Nothing is printed, because the value went into the variable."
+    },
+    {
+      "id": "foreach",
+      "task": "Go through $names with foreach and the variable $n, and output Checking and the name.",
+      "hint": "foreach ($n in $names) { \"Checking $n\" }",
+      "accept": [
+        "foreach ($n in $names) { \"Checking $n\" }",
+        "foreach ($n in $names) {\"Checking $n\"}",
+        "foreach ($n in $names) { Write-Output \"Checking $n\" }",
+        "$names | ForEach-Object { \"Checking $_\" }"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Checking web1\nChecking web2\nChecking db1",
+      "explanation": "A value you don't catch is the output. You don't need echo.",
+      "after": "array"
+    },
+    {
+      "id": "like",
+      "task": "Output only the names that start with web.",
+      "hint": "$names -like 'web*'",
+      "accept": [
+        "$names -like 'web*'",
+        "$names -like \"web*\"",
+        "$names | Where-Object { $_ -like 'web*' }",
+        "$names | Where-Object { $_ -like \"web*\" }",
+        "$names | where { $_ -like 'web*' }",
+        "$names | where { $_ -like \"web*\" }",
+        "$names | ? { $_ -like 'web*' }",
+        "$names | ? { $_ -like \"web*\" }"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "web1\nweb2",
+      "explanation": "-like with an array on the left filters it. -match does the same with a regular expression.",
+      "after": "array"
+    },
+    {
+      "id": "hash",
+      "task": "Make a hash table $ports with ssh = 22 and https = 443.",
+      "hint": "$ports = @{ ssh = 22; https = 443 }",
+      "accept": [
+        "$ports = @{ ssh = 22; https = 443 }",
+        "$ports = @{ssh = 22; https = 443}",
+        "$ports = @{ssh=22; https=443}",
+        "$ports = @{ssh=22;https=443}"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "explanation": "@{ } is a hash table and @( ) is an array."
+    },
+    {
+      "id": "key",
+      "task": "Read the port of https from it.",
+      "hint": "$ports.https",
+      "accept": [
+        "$ports.https",
+        "$ports['https']",
+        "$ports[\"https\"]"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "443",
+      "after": "hash"
+    },
+    {
+      "id": "object",
+      "task": "Make an object with the properties Name = web1 and Port = 443.",
+      "hint": "[pscustomobject]@{ Name = 'web1'; Port = 443 }",
+      "accept": [
+        "[pscustomobject]@{ Name = 'web1'; Port = 443 }",
+        "[pscustomobject]@{ Name = \"web1\"; Port = 443 }",
+        "[pscustomobject]@{Name = 'web1'; Port = 443}",
+        "[pscustomobject]@{Name = \"web1\"; Port = 443}",
+        "[pscustomobject]@{Name='web1'; Port=443}",
+        "[pscustomobject]@{Name=\"web1\"; Port=443}",
+        "[pscustomobject]@{Name='web1';Port=443}",
+        "[pscustomobject]@{Name=\"web1\";Port=443}"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Name Port\n---- ----\nweb1  443",
+      "explanation": "Give out objects, not text. Then the next command can sort, filter or export them."
+    },
+    {
+      "id": "func",
+      "task": "Write a function Get-Double, on one line. It has one parameter, [int]$Number, and outputs $Number * 2.",
+      "hint": "function Get-Double { param([int]$Number) $Number * 2 }",
+      "accept": [
+        "function Get-Double { param([int]$Number) $Number * 2 }",
+        "function Get-Double { param([int]$Number); $Number * 2 }",
+        "function Get-Double { param([int] $Number) $Number * 2 }",
+        "function Get-Double([int]$Number) { $Number * 2 }",
+        "function Get-Double { param([int]$Number) return $Number * 2 }"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "explanation": "Verb-Noun, like the built-in commands. Get-Verb lists the verbs to choose from."
+    },
+    {
+      "id": "call",
+      "task": "Call it with 21.",
+      "hint": "Get-Double -Number 21",
+      "accept": [
+        "Get-Double -Number 21",
+        "Get-Double 21"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "42",
+      "explanation": "No brackets and no commas: Get-Double(1, 2) would pass one array.",
+      "after": "func"
+    },
+    {
+      "id": "typed",
+      "task": "Call it with abc, and see what the type is good for.",
+      "hint": "Get-Double -Number abc",
+      "accept": [
+        "Get-Double -Number abc",
+        "Get-Double abc",
+        "Get-Double -Number 'abc'",
+        "Get-Double -Number \"abc\""
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Get-Double: Cannot process argument transformation on parameter 'Number'. Cannot convert value \"abc\" to type \"System.Int32\". Error: \"The input string 'abc' was not in a correct format.\"",
+      "explanation": "The function never ran. PowerShell checked the input for you.",
+      "after": "func"
+    },
+    {
+      "id": "catch",
+      "task": "Try to read missing.txt with Get-Content and -ErrorAction Stop. In the catch block, output the text skipped.",
+      "hint": "try { Get-Content missing.txt -ErrorAction Stop } catch { 'skipped' }",
+      "accept": [
+        "try { Get-Content missing.txt -ErrorAction Stop } catch { 'skipped' }",
+        "try { Get-Content missing.txt -ErrorAction Stop } catch { \"skipped\" }",
+        "try { Get-Content -Path missing.txt -ErrorAction Stop } catch { 'skipped' }",
+        "try { Get-Content -Path missing.txt -ErrorAction Stop } catch { \"skipped\" }",
+        "try { Get-Content .\\missing.txt -ErrorAction Stop } catch { 'skipped' }",
+        "try { Get-Content .\\missing.txt -ErrorAction Stop } catch { \"skipped\" }",
+        "try { gc missing.txt -ErrorAction Stop } catch { 'skipped' }",
+        "try { gc missing.txt -ErrorAction Stop } catch { \"skipped\" }"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "skipped",
+      "explanation": "Without -ErrorAction Stop, most commands only print the error and go on, and catch never runs."
+    },
+    {
+      "id": "group",
+      "task": "Import users.csv and count the users for each Role with Group-Object, without the members.",
+      "hint": "Import-Csv users.csv | Group-Object Role -NoElement",
+      "accept": [
+        "Import-Csv users.csv | Group-Object Role -NoElement",
+        "Import-Csv users.csv | Group-Object -Property Role -NoElement",
+        "Import-Csv .\\users.csv | Group-Object Role -NoElement",
+        "Import-Csv -Path users.csv | Group-Object Role -NoElement",
+        "ipcsv users.csv | group Role -NoElement"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Count Name\n----- ----\n    1 admin\n    2 user",
+      "explanation": "Every line of the file became an object with a Name and a Role."
+    },
+    {
+      "id": "json",
+      "task": "Import users.csv again, keep the first user, and turn it into JSON.",
+      "hint": "Import-Csv users.csv | Select-Object -First 1 | ConvertTo-Json",
+      "accept": [
+        "Import-Csv users.csv | Select-Object -First 1 | ConvertTo-Json",
+        "Import-Csv .\\users.csv | Select-Object -First 1 | ConvertTo-Json",
+        "Import-Csv users.csv | select -First 1 | ConvertTo-Json",
+        "(Import-Csv users.csv)[0] | ConvertTo-Json",
+        "(Import-Csv users.csv | Select-Object -First 1) | ConvertTo-Json"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "{\n  \"Name\": \"ada\",\n  \"Role\": \"admin\"\n}"
+    }
+  ]
+}

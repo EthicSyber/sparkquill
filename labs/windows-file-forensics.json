@@ -1,0 +1,201 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "windows-file-forensics",
+  "title": "PowerShell: an invoice that isn't one",
+  "description": "Hashes, dates, alternate data streams, signatures and the first bytes: what a downloaded file tells you before you open it.",
+  "tags": [
+    "windows",
+    "powershell",
+    "forensics"
+  ],
+  "platform": "windows",
+  "shell": "powershell",
+  "difficulty": "intermediate",
+  "user": "ada",
+  "cwd": "C:\\Users\\bob\\Downloads",
+  "timeLimit": 720,
+  "briefing": "Bob got a mail with a link to an invoice, and the PDF doesn't open. You look at it without opening it yourself.\n\nYou are in C:\\Users\\bob\\Downloads. Files on an NTFS disk carry more than their content: three dates, an owner, and sometimes hidden extra streams. Windows uses one of them to remember where a download came from.",
+  "objectives": [
+    {
+      "id": "list",
+      "task": "List the files in this folder.",
+      "hint": "Get-ChildItem",
+      "accept": [
+        "Get-ChildItem",
+        "ls",
+        "dir",
+        "gci",
+        "Get-ChildItem .",
+        "Get-ChildItem -File"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "    Directory: C:\\Users\\bob\\Downloads\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n-a---          12/19/2026  8:52 AM         482816 invoice.pdf\n-a---          11/30/2026  4:10 PM          88213 menu.pdf"
+    },
+    {
+      "id": "dates",
+      "task": "Show the CreationTime, LastWriteTime and LastAccessTime of invoice.pdf as a list.",
+      "hint": "Get-Item FILE | Format-List CreationTime, ...",
+      "accept": [
+        "Get-Item invoice.pdf | Format-List CreationTime, LastWriteTime, LastAccessTime",
+        "Get-Item invoice.pdf | fl CreationTime, LastWriteTime, LastAccessTime",
+        "Get-Item invoice.pdf | Select-Object CreationTime, LastWriteTime, LastAccessTime",
+        "Get-Item .\\invoice.pdf | Format-List CreationTime, LastWriteTime, LastAccessTime",
+        "Get-Item .\\invoice.pdf | fl CreationTime, LastWriteTime, LastAccessTime",
+        "Get-Item .\\invoice.pdf | Select-Object CreationTime, LastWriteTime, LastAccessTime",
+        "gi invoice.pdf | Format-List CreationTime, LastWriteTime, LastAccessTime",
+        "gi invoice.pdf | fl CreationTime, LastWriteTime, LastAccessTime",
+        "gi invoice.pdf | Select-Object CreationTime, LastWriteTime, LastAccessTime",
+        "gi .\\invoice.pdf | Format-List CreationTime, LastWriteTime, LastAccessTime",
+        "gi .\\invoice.pdf | fl CreationTime, LastWriteTime, LastAccessTime",
+        "gi .\\invoice.pdf | Select-Object CreationTime, LastWriteTime, LastAccessTime",
+        "Get-ChildItem invoice.pdf | Format-List CreationTime, LastWriteTime, LastAccessTime",
+        "Get-ChildItem invoice.pdf | fl CreationTime, LastWriteTime, LastAccessTime",
+        "Get-ChildItem invoice.pdf | Select-Object CreationTime, LastWriteTime, LastAccessTime",
+        "Get-ChildItem .\\invoice.pdf | Format-List CreationTime, LastWriteTime, LastAccessTime",
+        "Get-ChildItem .\\invoice.pdf | fl CreationTime, LastWriteTime, LastAccessTime",
+        "Get-ChildItem .\\invoice.pdf | Select-Object CreationTime, LastWriteTime, LastAccessTime"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "CreationTime   : 12/19/2026 8:52:07 AM\nLastWriteTime  : 12/19/2026 8:52:09 AM\nLastAccessTime : 12/19/2026 8:53:40 AM",
+      "explanation": "Written once, during the download, and opened a minute and a half later. All three can be faked by a program, so look for other proof too."
+    },
+    {
+      "id": "streams",
+      "task": "List all the streams of invoice.pdf.",
+      "hint": "Get-Item FILE -Stream *",
+      "accept": [
+        "Get-Item invoice.pdf -Stream *",
+        "Get-Item .\\invoice.pdf -Stream *",
+        "Get-Item -Path invoice.pdf -Stream *",
+        "Get-Item -Path .\\invoice.pdf -Stream *",
+        "Get-Item -Stream * invoice.pdf",
+        "gi invoice.pdf -Stream *"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "PSPath        : Microsoft.PowerShell.Core\\FileSystem::C:\\Users\\bob\\Downloads\\invoice.pdf::$DATA\nPSParentPath  : Microsoft.PowerShell.Core\\FileSystem::C:\\Users\\bob\\Downloads\nPSChildName   : invoice.pdf::$DATA\nPSDrive       : C\nPSProvider    : Microsoft.PowerShell.Core\\FileSystem\nPSIsContainer : False\nFileName      : C:\\Users\\bob\\Downloads\\invoice.pdf\nStream        : :$DATA\nLength        : 482816\n\nPSPath        : Microsoft.PowerShell.Core\\FileSystem::C:\\Users\\bob\\Downloads\\invoice.pdf:Zone.Identifier\nPSParentPath  : Microsoft.PowerShell.Core\\FileSystem::C:\\Users\\bob\\Downloads\nPSChildName   : invoice.pdf:Zone.Identifier\nPSDrive       : C\nPSProvider    : Microsoft.PowerShell.Core\\FileSystem\nPSIsContainer : False\nFileName      : C:\\Users\\bob\\Downloads\\invoice.pdf\nStream        : Zone.Identifier\nLength        : 120",
+      "explanation": "The normal content is the stream :$DATA. Zone.Identifier is the mark of the web, written by the browser."
+    },
+    {
+      "id": "zone",
+      "task": "Read the stream Zone.Identifier.",
+      "hint": "Get-Content FILE -Stream NAME",
+      "accept": [
+        "Get-Content invoice.pdf -Stream Zone.Identifier",
+        "Get-Content .\\invoice.pdf -Stream Zone.Identifier",
+        "Get-Content -Path invoice.pdf -Stream Zone.Identifier",
+        "Get-Content -Path .\\invoice.pdf -Stream Zone.Identifier",
+        "gc invoice.pdf -Stream Zone.Identifier",
+        "cat invoice.pdf -Stream Zone.Identifier",
+        "Get-Content -Stream Zone.Identifier invoice.pdf"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "[ZoneTransfer]\nZoneId=3\nReferrerUrl=https://mail.example.org/\nHostUrl=https://billing.example.net/files/invoice.pdf",
+      "explanation": "Zone 3 is the internet. HostUrl is where it came from: block that address, and search the proxy log for other people who went there."
+    },
+    {
+      "id": "hex",
+      "task": "Show the first 16 bytes of invoice.pdf in hex.",
+      "hint": "Format-Hex FILE -Count 16",
+      "accept": [
+        "Format-Hex invoice.pdf -Count 16",
+        "Format-Hex .\\invoice.pdf -Count 16",
+        "Format-Hex -Path invoice.pdf -Count 16",
+        "Format-Hex -Path .\\invoice.pdf -Count 16",
+        "fhx invoice.pdf -Count 16",
+        "Format-Hex -Count 16 invoice.pdf"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "   Label: C:\\Users\\bob\\Downloads\\invoice.pdf\n\n          Offset Bytes                                           Ascii\n                 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F\n          ------ ----------------------------------------------- -----\n0000000000000000 4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00 MZ� �   �   ÿÿ",
+      "explanation": "MZ: this is a Windows program. A PDF starts with %PDF. The name of a file proves nothing."
+    },
+    {
+      "id": "sign",
+      "task": "Check whether it is signed.",
+      "hint": "Get-AuthenticodeSignature FILE",
+      "accept": [
+        "Get-AuthenticodeSignature invoice.pdf",
+        "Get-AuthenticodeSignature .\\invoice.pdf",
+        "Get-AuthenticodeSignature -FilePath invoice.pdf",
+        "Get-AuthenticodeSignature -FilePath .\\invoice.pdf"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "    Directory: C:\\Users\\bob\\Downloads\n\nSignerCertificate                         Status                                 Path\n-----------------                         ------                                 ----\n                                          NotSigned                              invoice.pdf",
+      "explanation": "Nobody put their name on it. But a valid signature is no promise either, because certificates get stolen."
+    },
+    {
+      "id": "hash",
+      "task": "Get its SHA-256 hash.",
+      "hint": "Get-FileHash FILE",
+      "accept": [
+        "Get-FileHash invoice.pdf",
+        "Get-FileHash .\\invoice.pdf",
+        "Get-FileHash -Path invoice.pdf",
+        "Get-FileHash -Path .\\invoice.pdf",
+        "Get-FileHash invoice.pdf -Algorithm SHA256",
+        "Get-FileHash .\\invoice.pdf -Algorithm SHA256",
+        "Get-FileHash -Path invoice.pdf -Algorithm SHA256",
+        "Get-FileHash -Path .\\invoice.pdf -Algorithm SHA256"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Algorithm       Hash                                                                   Path\n---------       ----                                                                   ----\nSHA256          34B9348ECCCB09747637E5BDAA744E48362A9E684B260766E49868F2E50CECAB       C:\\Users\\bob\\Downloads\\invoice.pdf",
+      "explanation": "Search for the hash, not for the file name. Don't upload the file itself to a public scanner without asking: others can download it there."
+    },
+    {
+      "id": "spread",
+      "task": "Is there a copy under another name? Search C:\\Users with all subfolders for files with exactly this length, 482816, and leave errors out.",
+      "hint": "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object Length -eq 482816",
+      "accept": [
+        "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object Length -eq 482816",
+        "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -eq 482816 }",
+        "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | where Length -eq 482816",
+        "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | where { $_.Length -eq 482816 }",
+        "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | ? Length -eq 482816",
+        "Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | ? { $_.Length -eq 482816 }",
+        "gci C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object Length -eq 482816",
+        "gci C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -eq 482816 }",
+        "gci C:\\Users -Recurse -File -ErrorAction SilentlyContinue | where Length -eq 482816",
+        "gci C:\\Users -Recurse -File -ErrorAction SilentlyContinue | where { $_.Length -eq 482816 }",
+        "gci C:\\Users -Recurse -File -ErrorAction SilentlyContinue | ? Length -eq 482816",
+        "gci C:\\Users -Recurse -File -ErrorAction SilentlyContinue | ? { $_.Length -eq 482816 }",
+        "Get-ChildItem -Path C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object Length -eq 482816",
+        "Get-ChildItem -Path C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -eq 482816 }",
+        "Get-ChildItem -Path C:\\Users -Recurse -File -ErrorAction SilentlyContinue | where Length -eq 482816",
+        "Get-ChildItem -Path C:\\Users -Recurse -File -ErrorAction SilentlyContinue | where { $_.Length -eq 482816 }",
+        "Get-ChildItem -Path C:\\Users -Recurse -File -ErrorAction SilentlyContinue | ? Length -eq 482816",
+        "Get-ChildItem -Path C:\\Users -Recurse -File -ErrorAction SilentlyContinue | ? { $_.Length -eq 482816 }"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "    Directory: C:\\Users\\bob\\AppData\\Roaming\\Reader\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n-a---          12/19/2026  8:52 AM         482816 updater.exe\n\n    Directory: C:\\Users\\bob\\Downloads\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\n-a---          12/19/2026  8:52 AM         482816 invoice.pdf",
+      "explanation": "It ran, and it copied itself. A copy keeps the LastWriteTime of the original, so both show the same. Compare the hash to be sure. This is an incident now: take the PC off the network, and look at what starts with Windows."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "Get-Content invoice.pdf",
+        "cat invoice.pdf",
+        "type invoice.pdf"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "MZ� ♥   ♦   ÿÿ  ¸\n[sim] ... unreadable. This is not text."
+    },
+    {
+      "accept": [
+        "Get-FileHash C:\\Users\\bob\\AppData\\Roaming\\Reader\\updater.exe"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Algorithm       Hash                                                                   Path\n---------       ----                                                                   ----\nSHA256          34B9348ECCCB09747637E5BDAA744E48362A9E684B260766E49868F2E50CECAB       C:\\Users\\bob\\AppData\\Roaming\\Reader\\updater.exe"
+    }
+  ]
+}

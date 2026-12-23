@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.21.5] - 2026-12-23
+
+### Added
+
+- **JavaScript and Go consoles** in the Terminal Lab, on the website and in the terminal. They look like `node` and `gore`, take code over several lines, and don't mind a semicolon at the end of a line.
+- **Nine new labs:** JavaScript and Go first steps, Bash scripts that survive real files, PowerShell scripting, `ip` and `dig`, network checks with PowerShell, file forensics on Linux and on Windows, and a review of an Active Directory domain.
+- Manual pages for 23 more commands, among them `strings`, `xxd`, `Resolve-DnsName`, `Get-ADUser` and `Format-Hex`.
+- The JavaScript track in the Academy links to the JavaScript lab.
+- Python: `labcode.plain_code`.
+
 ## [1.21.4] - 2026-12-23
 
 ### Added
@@ -1333,7 +1343,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.21.5...HEAD
+[1.21.5]: https://github.com/EthicSyber/sparkquill/compare/v1.21.4...v1.21.5
 [1.21.4]: https://github.com/EthicSyber/sparkquill/compare/v1.21.3...v1.21.4
 [1.21.3]: https://github.com/EthicSyber/sparkquill/compare/v1.21.2...v1.21.3
 [1.21.2]: https://github.com/EthicSyber/sparkquill/compare/v1.21.1...v1.21.2

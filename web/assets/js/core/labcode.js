@@ -6,9 +6,11 @@
 import { codeKey, trim } from './matching.js';
 
 /** What each shell shows in front of the next line of an unfinished command. */
-export const CONTINUATION = Object.freeze({ python: '... ', csharp: '* ', rust: '.. ', bash: '> ', zsh: '> ', powershell: '>> ' });
+export const CONTINUATION = Object.freeze({ python: '... ', csharp: '* ', rust: '.. ', javascript: '... ', go: '..... ', bash: '> ', zsh: '> ', powershell: '>> ' });
 const SHELL_BLOCKS = new Set(['for', 'while', 'until', 'select', 'if', 'case']);
-const LINE_COMMENT = { python: '#', powershell: '#', csharp: '//', rust: '//' };
+const LINE_COMMENT = { python: '#', powershell: '#', csharp: '//', rust: '//', javascript: '//', go: '//' };
+/** Text between backticks may run over several lines. */
+const BACKTICKS = ['javascript', 'go'];
 const CHAR = /'(?:\\[^\n]{1,9}|[^\\\n])'/uy;
 const HEAD = /^(async def|async for|async with|def|class|[a-z]+)/;
 
@@ -32,6 +34,14 @@ function stripCode(shell, text) {
       if (end < 0) return [out, true];
       out += '_';
       i = end + 3;
+      continue;
+    }
+    if (ch === '`' && BACKTICKS.includes(shell)) {
+      let end = i + 1;
+      while (end < n && text[end] !== '`') end += text[end] === '\\' && shell === 'javascript' ? 2 : 1;
+      if (end >= n) return [out, true];
+      out += '_';
+      i = end + 1;
       continue;
     }
     if (ch === '"' || (ch === "'" && shell !== 'rust' && shell !== 'csharp')) {
@@ -158,4 +168,18 @@ export function sameBlock(typed, accepted, caseSensitive = true) {
     return caseSensitive ? k : k.toLowerCase();
   };
   return a.every((row, i) => key(row) === key(b[i]));
+}
+
+/**
+ * JavaScript or Go code without the choices that change nothing, so two ways to write it compare equal:
+ * semicolons at the end of a line, and in JavaScript the brackets around a single arrow function
+ * parameter and the kind of quotes.
+ */
+export function plainCode(shell, text) {
+  let out = text;
+  if (shell === 'javascript' || shell === 'go') out = out.replace(/;(?=[ \t]*(?:[\n}]|$))/g, '');
+  if (shell === 'javascript') {
+    out = out.replace(/"([^"'`\\\n]*)"/g, "'$1'").replace(/\([ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*\)[ \t]*=>/g, '$1 =>');
+  }
+  return out;
 }

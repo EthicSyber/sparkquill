@@ -9,7 +9,7 @@ import { sectionHeads } from './iosconf.js';
 import { slugify } from './schema.js';
 
 /** Where a lab can run, as "platform/shell". */
-export const PLACES = Object.freeze(['linux/bash', 'linux/zsh', 'macos/zsh', 'macos/bash', 'windows/cmd', 'windows/powershell', 'cisco/ios', 'any/python', 'any/csharp', 'any/rust']);
+export const PLACES = Object.freeze(['linux/bash', 'linux/zsh', 'macos/zsh', 'macos/bash', 'windows/cmd', 'windows/powershell', 'cisco/ios', 'any/python', 'any/csharp', 'any/rust', 'any/javascript', 'any/go']);
 
 const str = (value) => (value === undefined || value === null ? '' : String(value));
 

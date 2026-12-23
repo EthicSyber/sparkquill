@@ -1,0 +1,186 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-bash-robust",
+  "title": "Linux: Bash scripts that survive real files",
+  "description": "Arrays, read loops, names with spaces, functions, exit codes, trap, and two ways to debug a script.",
+  "tags": [
+    "linux",
+    "bash",
+    "scripting"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "advanced",
+  "host": "sparkbox",
+  "user": "ada",
+  "cwd": "/home/ada/ops",
+  "timeLimit": 780,
+  "briefing": "A script works on your files and breaks on somebody else's. Mostly it is a name with a space, a command that failed quietly, or a temporary file that stayed behind.\n\nIn ~/ops you have:\n\nusers.csv    two lines: name,address\nhosts.txt    one host per line\nlogs/        app one.log (with a space) and db.log\ndeploy.sh    somebody's script, which doesn't start\ngreet.sh     a small script to trace\njob.sh       a script that cleans up after itself\n\nUse the names in the tasks for your variables, so the lab can recognise your answer.",
+  "objectives": [
+    {
+      "id": "array",
+      "task": "Make an array called names with two elements: ada lovelace and bob.",
+      "hint": "names=(\"...\" ...)",
+      "accept": [
+        "names=(\"ada lovelace\" bob)",
+        "names=('ada lovelace' bob)",
+        "names=(\"ada lovelace\" \"bob\")",
+        "names=('ada lovelace' 'bob')"
+      ],
+      "match": "exact",
+      "explanation": "No spaces around the =. The quotes keep the first name together."
+    },
+    {
+      "id": "each",
+      "task": "Print every element of names on its own line with printf.",
+      "hint": "printf '%s\\n' \"${names[@]}\"",
+      "accept": [
+        "printf '%s\\n' \"${names[@]}\"",
+        "printf \"%s\\n\" \"${names[@]}\""
+      ],
+      "match": "exact",
+      "output": "ada lovelace\nbob",
+      "explanation": "With the quotes, \"${names[@]}\" gives exactly the elements. Without them you would get three lines: ada, lovelace and bob.",
+      "after": "array"
+    },
+    {
+      "id": "read",
+      "task": "Read users.csv line by line into the variables user and ip, and print the address, a space and the name with echo.",
+      "hint": "while IFS=, read -r user ip; do ...; done < users.csv",
+      "accept": [
+        "while IFS=, read -r user ip; do echo \"$ip $user\"; done < users.csv",
+        "while IFS=',' read -r user ip; do echo \"$ip $user\"; done < users.csv",
+        "while IFS=, read -r user ip; do echo \"$ip $user\"; done <users.csv",
+        "while IFS=, read -r user ip; do echo $ip $user; done < users.csv"
+      ],
+      "match": "exact",
+      "output": "10.0.8.15 ada\n10.0.8.22 bob",
+      "explanation": "IFS=, splits at commas, only for read. -r leaves backslashes alone."
+    },
+    {
+      "id": "mapfile",
+      "task": "Read the lines of hosts.txt into an array called hosts.",
+      "hint": "mapfile -t NAME < FILE",
+      "accept": [
+        "mapfile -t hosts < hosts.txt",
+        "readarray -t hosts < hosts.txt",
+        "mapfile -t hosts <hosts.txt"
+      ],
+      "match": "exact",
+      "explanation": "-t takes the line breaks off. It needs Bash 4 or later, so not the old one that comes with macOS."
+    },
+    {
+      "id": "last",
+      "task": "Print the last element of hosts.",
+      "hint": "echo \"${hosts[-1]}\"",
+      "accept": [
+        "echo \"${hosts[-1]}\"",
+        "echo ${hosts[-1]}"
+      ],
+      "match": "exact",
+      "output": "db1",
+      "after": "mapfile"
+    },
+    {
+      "id": "null",
+      "task": "Count the lines of every .log file under logs, safely for names with spaces: find with -print0, and xargs with -0.",
+      "hint": "find logs -name '*.log' -print0 | xargs -0 wc -l",
+      "accept": [
+        "find logs -name '*.log' -print0 | xargs -0 wc -l",
+        "find logs -name \"*.log\" -print0 | xargs -0 wc -l",
+        "find logs/ -name '*.log' -print0 | xargs -0 wc -l",
+        "find logs -type f -name '*.log' -print0 | xargs -0 wc -l"
+      ],
+      "match": "exact",
+      "output": "1 logs/db.log\n2 logs/app one.log\n3 total",
+      "explanation": "A name can contain a space or even a line break, but never a zero byte. So that is the safe separator."
+    },
+    {
+      "id": "func",
+      "task": "Define a function die on one line. It prints error: and its arguments to standard error, and returns 1.",
+      "hint": "die() { echo \"error: $*\" >&2; return 1; }",
+      "accept": [
+        "die() { echo \"error: $*\" >&2; return 1; }",
+        "die() { echo \"error: $*\" 1>&2; return 1; }",
+        "die(){ echo \"error: $*\" >&2; return 1; }",
+        "function die { echo \"error: $*\" >&2; return 1; }"
+      ],
+      "match": "exact",
+      "explanation": "On one line, the space after { and the last ; are required. Errors go to standard error, so they don't end up in a pipe."
+    },
+    {
+      "id": "or",
+      "task": "Call die with the words no config, and print stopped if it fails.",
+      "hint": "die no config || echo stopped",
+      "accept": [
+        "die no config || echo stopped",
+        "die \"no config\" || echo stopped",
+        "die 'no config' || echo stopped"
+      ],
+      "match": "exact",
+      "output": "error: no config\nstopped",
+      "explanation": "|| runs the right side when the left side fails, so when the exit code is not 0.",
+      "after": "func"
+    },
+    {
+      "id": "hidden",
+      "task": "Run false | true, and print the exit code after it, on the same line.",
+      "hint": "false | true; echo $?",
+      "accept": [
+        "false | true; echo $?"
+      ],
+      "match": "exact",
+      "output": "0",
+      "explanation": "A pipe reports only its last command. The failure of the first one is lost."
+    },
+    {
+      "id": "pipefail",
+      "task": "Turn on pipefail and do the same again, on one line.",
+      "hint": "set -o pipefail; false | true; echo $?",
+      "accept": [
+        "set -o pipefail; false | true; echo $?"
+      ],
+      "match": "exact",
+      "output": "1",
+      "explanation": "Now the pipe fails when any part of it fails. That is the pipefail in set -euo pipefail.",
+      "after": "hidden"
+    },
+    {
+      "id": "syntax",
+      "task": "deploy.sh does not start. Check its syntax without running it.",
+      "hint": "bash -n FILE",
+      "accept": [
+        "bash -n deploy.sh",
+        "bash -n ./deploy.sh"
+      ],
+      "match": "exact",
+      "output": "deploy.sh: line 4: syntax error: unexpected end of file",
+      "explanation": "Line 4 is the end of the file: Bash was still waiting for something there. It is the fi that closes the if."
+    },
+    {
+      "id": "trace",
+      "task": "Run greet.sh with the argument ada, and show each command as it runs.",
+      "hint": "bash -x FILE ARGUMENT",
+      "accept": [
+        "bash -x greet.sh ada",
+        "bash -x ./greet.sh ada"
+      ],
+      "match": "exact",
+      "output": "+ name=ada\n+ echo 'hello ada'\nhello ada",
+      "explanation": "The lines with + are the commands, with the variables already filled in."
+    },
+    {
+      "id": "trap",
+      "task": "Run job.sh with bash, and print its exit code after it.",
+      "hint": "bash job.sh; echo $?",
+      "accept": [
+        "bash job.sh; echo $?",
+        "bash ./job.sh; echo $?"
+      ],
+      "match": "exact",
+      "output": "working\ncleaned up\n3",
+      "explanation": "The script stopped in the middle with exit 3, and the trap still removed its temporary file. trap ... EXIT runs however a script ends."
+    }
+  ]
+}

@@ -52,7 +52,7 @@
         "cisco",
         "any"
       ],
-      "description": "cisco: a Cisco IOS router or switch CLI; any: a language console (python, csharp, rust) that runs on every system"
+      "description": "cisco: a Cisco IOS router or switch CLI; any: a language console (python, csharp, rust, javascript, go) that runs on every system"
     },
     "shell": {
       "enum": [
@@ -63,9 +63,11 @@
         "ios",
         "python",
         "csharp",
-        "rust"
+        "rust",
+        "javascript",
+        "go"
       ],
-      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell; cisco: ios; any: python, csharp or rust (language consoles)"
+      "description": "linux: bash or zsh; macos: zsh or bash; windows: cmd or powershell; cisco: ios; any: python, csharp, rust, javascript or go (language consoles)"
     },
     "difficulty": {
       "enum": [

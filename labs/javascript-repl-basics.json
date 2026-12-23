@@ -1,0 +1,154 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "javascript-repl-basics",
+  "title": "JavaScript console: first steps",
+  "description": "Values, arrays, arrow functions, objects and await in the Node.js console.",
+  "tags": [
+    "javascript",
+    "node",
+    "code"
+  ],
+  "platform": "any",
+  "shell": "javascript",
+  "difficulty": "entry",
+  "briefing": "Type node in a terminal and you get this console. It runs each line and prints the value. A line without a value, such as a declaration, prints undefined.\n\nAlready defined:\n\nconst logins = [\n  { user: 'ada', ip: '10.0.8.15', ok: true },\n  { user: 'root', ip: '203.0.113.7', ok: false },\n  { user: 'root', ip: '203.0.113.7', ok: false },\n  { user: 'bob', ip: '10.0.8.22', ok: true },\n];\n\nThere is also wait(value), a function that gives you the value a moment later, as a promise.\n\nIn every arrow function, call the parameter l, for login: l => l.user. Semicolons and the kind of quotes don't matter. When a bracket is still open, the console shows ... and waits for the rest.",
+  "objectives": [
+    {
+      "id": "const",
+      "task": "Make a constant called port with the value 8080.",
+      "hint": "const NAME = VALUE",
+      "accept": [
+        "const port = 8080"
+      ],
+      "match": "code",
+      "output": "undefined",
+      "explanation": "It prints undefined because a declaration has no value. Use const unless the variable has to change; then use let."
+    },
+    {
+      "id": "text",
+      "task": "Write a template literal that gives Listening on 8080, with the value of port.",
+      "hint": "`Listening on ${port}`",
+      "accept": [
+        "`Listening on ${port}`"
+      ],
+      "match": "code",
+      "output": "'Listening on 8080'",
+      "explanation": "Backticks, not quotes. ${ } takes any expression."
+    },
+    {
+      "id": "equal",
+      "task": "Compare port with the text '8080', without converting types.",
+      "hint": "port === '8080'",
+      "accept": [
+        "port === '8080'",
+        "'8080' === port"
+      ],
+      "match": "code",
+      "output": "false",
+      "explanation": "A number is not a text. With == JavaScript converts first and says true, which hides mistakes, so use ===."
+    },
+    {
+      "id": "filter",
+      "task": "List the logins that failed.",
+      "hint": "logins.filter(l => !l.ok)",
+      "accept": [
+        "logins.filter(l => !l.ok)",
+        "logins.filter(l => l.ok === false)"
+      ],
+      "match": "code",
+      "output": "[\n  { user: 'root', ip: '203.0.113.7', ok: false },\n  { user: 'root', ip: '203.0.113.7', ok: false }\n]"
+    },
+    {
+      "id": "map",
+      "task": "List only the user names of all logins.",
+      "hint": "logins.map(l => l.user)",
+      "accept": [
+        "logins.map(l => l.user)"
+      ],
+      "match": "code",
+      "output": "[ 'ada', 'root', 'root', 'bob' ]",
+      "explanation": "filter keeps some elements. map keeps them all and turns each into something else."
+    },
+    {
+      "id": "set",
+      "task": "List each user name once. Spread a Set into an array.",
+      "hint": "[...new Set(...)]",
+      "accept": [
+        "[...new Set(logins.map(l => l.user))]",
+        "Array.from(new Set(logins.map(l => l.user)))"
+      ],
+      "match": "code",
+      "output": "[ 'ada', 'root', 'bob' ]",
+      "explanation": "A Set keeps the order in which values first appear."
+    },
+    {
+      "id": "chain",
+      "task": "Find the login of eve and read its ip, without an error when there is none.",
+      "hint": "logins.find(l => l.user === 'eve')?.ip",
+      "accept": [
+        "logins.find(l => l.user === 'eve')?.ip"
+      ],
+      "match": "code",
+      "output": "undefined",
+      "explanation": "find gives undefined when nothing fits. ?. stops there; a plain . would throw a TypeError."
+    },
+    {
+      "id": "unpack",
+      "task": "Take user and ip out of the first login, into two constants, in one statement.",
+      "hint": "const { user, ip } = ...",
+      "accept": [
+        "const { user, ip } = logins[0]",
+        "const { ip, user } = logins[0]"
+      ],
+      "match": "code",
+      "output": "undefined",
+      "explanation": "This is called destructuring. The names have to be the names of the properties."
+    },
+    {
+      "id": "func",
+      "task": "Write a function tally(items) over several lines. Start with const counts = {}. Loop with for (const item of items) and set counts[item] to (counts[item] ?? 0) + 1. Return counts.",
+      "hint": "function tally(items) { ... return counts }",
+      "accept": [
+        "function tally(items) {\n  const counts = {}\n  for (const item of items) {\n    counts[item] = (counts[item] ?? 0) + 1\n  }\n  return counts\n}",
+        "function tally(items) {\n  const counts = {}\n  for (const item of items) counts[item] = (counts[item] ?? 0) + 1\n  return counts\n}"
+      ],
+      "match": "code",
+      "output": "undefined",
+      "explanation": "?? gives the right side only when the left is null or undefined. The first time, counts[item] is undefined, so it counts from 0."
+    },
+    {
+      "id": "call",
+      "task": "Count the logins of each user with tally.",
+      "hint": "tally(logins.map(l => l.user))",
+      "accept": [
+        "tally(logins.map(l => l.user))"
+      ],
+      "match": "code",
+      "output": "{ ada: 1, root: 2, bob: 1 }",
+      "after": "func"
+    },
+    {
+      "id": "json",
+      "task": "Turn the first login into JSON text.",
+      "hint": "JSON.stringify(...)",
+      "accept": [
+        "JSON.stringify(logins[0])"
+      ],
+      "match": "code",
+      "output": "'{\"user\":\"ada\",\"ip\":\"10.0.8.15\",\"ok\":true}'",
+      "explanation": "JSON puts double quotes around every name. JSON.parse goes the other way."
+    },
+    {
+      "id": "await",
+      "task": "Get the value of wait(42).",
+      "hint": "await wait(42)",
+      "accept": [
+        "await wait(42)"
+      ],
+      "match": "code",
+      "output": "42",
+      "explanation": "Without await you would see Promise { <pending> }. In a script, await works in modules and in async functions."
+    }
+  ]
+}

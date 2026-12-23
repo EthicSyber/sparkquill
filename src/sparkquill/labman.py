@@ -67,6 +67,12 @@ POSIX_PAGES = _pages(r"""
 - $0 :: the whole line
 > awk '{print $1}' access.log :: the first column of every line
 > awk -F: '{print $1, $7}' /etc/passwd :: user names and their shells
+# bash: run a script, or start a new shell
+= bash [OPTIONS] [SCRIPT] [ARGUMENTS]
+- -n :: check the syntax, run nothing
+- -x :: show each command as it runs
+- -c 'COMMANDS' :: run this text
+> bash -n deploy.sh :: find syntax errors before you run it
 # cargo: build, test and run Rust projects
 = cargo COMMAND [OPTIONS]
 - new NAME :: start a project
@@ -192,6 +198,8 @@ POSIX_PAGES = _pages(r"""
 # export: give a variable to the programs you start
 = export NAME=VALUE
 > export EDITOR=nano :: programs now open nano
+# false: do nothing, and fail (exit code 1)
+= false
 # file: say what kind of data a file holds
 = file FILE ...
 > file download.jpg :: looks at the content, not at the name
@@ -347,6 +355,10 @@ POSIX_PAGES = _pages(r"""
 = man [SECTION] COMMAND
 - -k WORD :: search the summaries
 > man ls :: how ls works (q leaves the page)
+# mapfile: read lines into an array (Bash 4 and later; also called readarray)
+= mapfile [-t] ARRAY
+- -t :: take the line breaks off
+> mapfile -t hosts < hosts.txt :: one element for each line
 # mdfind: search with Spotlight from the terminal (macOS)
 = mdfind [-name TEXT] [QUERY]
 > mdfind -name invoice.pdf :: find a file by its name
@@ -519,6 +531,10 @@ POSIX_PAGES = _pages(r"""
 = stat [-c FORMAT] FILE ...
 - -c '%a %U %n' :: mode as a number, owner, name (Linux)
 > stat notes.txt :: size, mode, owner and all the times
+# strings: print the readable text in a file
+= strings [OPTIONS] FILE
+- -n NUMBER :: only pieces of at least this many characters (4 if you don't say)
+> strings -n 8 upload.bin | less :: look for names and addresses
 # sudo: run one command as another user, usually root
 = sudo [-u USER] COMMAND
 - -u USER :: as this user
@@ -572,6 +588,8 @@ POSIX_PAGES = _pages(r"""
 = tree [-L N] [FOLDER]
 - -L N :: N levels deep
 > tree -L 2 :: two levels
+# true: do nothing, and succeed (exit code 0)
+= true
 # truncate: set the size of a file
 = truncate -s SIZE FILE
 > sudo truncate -s 0 app.log :: empty a log that a program still has open
@@ -636,6 +654,11 @@ POSIX_PAGES = _pages(r"""
 - -0 :: lines end with a zero byte (use find -print0)
 - -n N :: N arguments at a time
 > find . -name '*.tmp' -print0 | xargs -0 rm :: works with spaces in names
+# xxd: show a file in hex
+= xxd [OPTIONS] [FILE]
+- -l NUMBER :: stop after this many bytes
+- -r :: back from hex to bytes
+> xxd -l 16 photo.png :: the first bytes tell you the file type
 # zcat: print files packed with gzip
 = zcat FILE.gz ...
 > zcat syslog.2.gz | head :: read an old log
@@ -974,14 +997,73 @@ POWERSHELL_PAGES = _pages(r"""
 # whoami: Says who you are.
 = whoami [/groups | /priv | /all]
 > whoami /priv :: what this session may do
+# Clear-DnsClientCache: Empties this PC's DNS cache.
+= Clear-DnsClientCache
+# ConvertTo-Json: Turns objects into JSON text.
+= ConvertTo-Json [-Depth <int>] [-Compress]
+- -Depth :: how many levels to follow (2 if you don't say)
+> Get-Service | Select-Object Name, Status | ConvertTo-Json :: services as JSON
+# Disable-ADAccount: Turns off an account in Active Directory.
+= Disable-ADAccount [-Identity] <name>
+> Disable-ADAccount svc-old :: nobody can sign in with it until Enable-ADAccount
+# Format-Hex: Shows a file or text in hex.
+= Format-Hex [-Path] <string> [-Count <int>] [-Offset <int>]
+> Format-Hex photo.png -Count 16 :: the first bytes tell you the file type
+# Format-List: Shows objects as a list, one property on each line.
+= Format-List [[-Property] <names>]
+> Get-Item app.log | Format-List * :: every property
+# Get-ADDomain: Gets the Active Directory domain you are in.
+= Get-ADDomain [[-Identity] <name>]
+# Get-ADGroupMember: Gets the members of an Active Directory group.
+= Get-ADGroupMember [-Identity] <name> [-Recursive]
+- -Recursive :: look inside groups that are members, and list only the accounts
+> Get-ADGroupMember 'Domain Admins' -Recursive :: everyone who has these rights
+# Get-ADUser: Gets users from Active Directory.
+= Get-ADUser [-Identity] <name> | -Filter <string> [-Properties <names>]
+- -Filter * :: every user
+- -Properties :: load more than the ten usual properties
+> Get-ADUser ada -Properties LastLogonDate :: one user, with one property more
+> Get-ADUser -Filter 'Enabled -eq $false' :: the accounts that are turned off
+# Get-AuthenticodeSignature: Shows whether a file is signed, and by whom.
+= Get-AuthenticodeSignature [-FilePath] <string>
+# Get-DnsClientCache: Shows this PC's DNS cache.
+= Get-DnsClientCache [[-Entry] <string>]
+# Get-NetIPConfiguration: Shows the address, gateway and DNS server of each network interface.
+= Get-NetIPConfiguration [-Detailed]
+# Group-Object: Puts objects with the same value together, and counts them.
+= Group-Object [[-Property] <name>] [-NoElement]
+- -NoElement :: only the counts, without the members
+> Get-Service | Group-Object Status -NoElement :: how many run, how many are stopped
+# Import-Csv: Reads a CSV file into objects.
+= Import-Csv [-Path] <string> [-Delimiter <char>]
+> Import-Csv users.csv | Where-Object Role -eq admin :: only some lines
+# net: Users, groups, shares and the password policy, the old way.
+= net COMMAND
+- user [NAME] [/domain] :: users
+- group [NAME] /domain :: groups of the domain
+- localgroup [NAME] :: groups of this PC
+- accounts [/domain] :: the password policy
+> net localgroup Administrators :: who is an administrator here
+# nltest: Tests how this PC talks to its domain.
+= nltest /OPTION
+- /dsgetdc:DOMAIN :: find a domain controller
+- /domain_trusts :: domains that trust this one
+# Resolve-DnsName: Asks DNS about a name.
+= Resolve-DnsName [-Name] <string> [-Type <type>] [-Server <address>]
+- -Server :: ask this DNS server and not the usual one
+> Resolve-DnsName example.com -Type MX :: the mail servers
+# Set-ADAccountControl: Changes the security settings of an account in Active Directory.
+= Set-ADAccountControl [-Identity] <name> [-DoesNotRequirePreAuth <bool>] [-PasswordNeverExpires <bool>]
+> Set-ADAccountControl ada -PasswordNeverExpires $false :: the password expires again
 """)
 
 #: Short names PowerShell knows, in lower case.
 POWERSHELL_SHORT = MappingProxyType({
     "cat": "Get-Content", "cd": "Set-Location", "chdir": "Set-Location", "clear": "Clear-Host", "cls": "Clear-Host",
+    "fhx": "Format-Hex", "fl": "Format-List", "group": "Group-Object", "ipcsv": "Import-Csv", "tnc": "Test-NetConnection",
     "dir": "Get-ChildItem", "echo": "Write-Output", "gal": "Get-Alias", "gc": "Get-Content", "gci": "Get-ChildItem",
     "gcim": "Get-CimInstance", "gcm": "Get-Command", "gi": "Get-Item", "gl": "Get-Location", "gm": "Get-Member",
-    "gp": "Get-ItemProperty", "gps": "Get-Process", "gsv": "Get-Service", "help": "Get-Help", "kill": "Stop-Process",
+    "gip": "Get-NetIPConfiguration", "gp": "Get-ItemProperty", "gps": "Get-Process", "gsv": "Get-Service", "help": "Get-Help", "kill": "Stop-Process",
     "ls": "Get-ChildItem", "man": "Get-Help", "measure": "Measure-Object", "ps": "Get-Process", "pwd": "Get-Location",
     "select": "Select-Object", "sl": "Set-Location", "sls": "Select-String", "sort": "Sort-Object",
     "spps": "Stop-Process", "type": "Get-Content", "where": "Where-Object", "?": "Where-Object", "write": "Write-Output",

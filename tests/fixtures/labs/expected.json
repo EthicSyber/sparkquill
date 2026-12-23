@@ -36,7 +36,7 @@
     },
     {
       "path": "shell",
-      "message": "must be one of bash, zsh, cmd, powershell, ios, python, csharp, rust"
+      "message": "must be one of bash, zsh, cmd, powershell, ios, python, csharp, rust, javascript, go"
     },
     {
       "path": "briefing",
@@ -54,7 +54,7 @@
     },
     {
       "path": "shell",
-      "message": "must be one of bash, zsh, cmd, powershell, ios, python, csharp, rust"
+      "message": "must be one of bash, zsh, cmd, powershell, ios, python, csharp, rust, javascript, go"
     }
   ],
   "invalid/shell-wrong-platform": [
@@ -72,7 +72,7 @@
   "invalid/system-shell-on-any": [
     {
       "path": "shell",
-      "message": "powershell does not run on any; use python or csharp or rust"
+      "message": "powershell does not run on any; use python or csharp or rust or javascript or go"
     }
   ],
   "invalid/ios-on-linux": [
@@ -730,6 +730,62 @@
           "let v = vec![1, 2, 3];"
         ],
         "match": "code"
+      }
+    ]
+  },
+  "valid/javascript": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-javascript",
+    "title": "JavaScript fixture",
+    "platform": "any",
+    "shell": "javascript",
+    "briefing": "Use node.",
+    "objectives": [
+      {
+        "id": "big",
+        "task": "Filter.",
+        "accept": [
+          "nums.filter(n => n > 1)"
+        ],
+        "match": "code",
+        "output": "[ 2, 3 ]"
+      },
+      {
+        "id": "fn",
+        "task": "Write a function.",
+        "accept": [
+          "function hi(name) {\n  return 'hi ' + name\n}"
+        ],
+        "match": "code",
+        "output": "undefined"
+      }
+    ]
+  },
+  "valid/go": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-go",
+    "title": "Go fixture",
+    "platform": "any",
+    "shell": "go",
+    "briefing": "Use gore.",
+    "objectives": [
+      {
+        "id": "len",
+        "task": "Count them.",
+        "accept": [
+          "len(nums)"
+        ],
+        "match": "code",
+        "output": "3"
+      },
+      {
+        "id": "fn",
+        "task": "Write a function.",
+        "accept": [
+          "func double(n int) int {\n\treturn n * 2\n}"
+        ],
+        "match": "code",
+        "explanation": "It prints nothing."
       }
     ]
   },
