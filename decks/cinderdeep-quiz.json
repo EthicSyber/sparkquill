@@ -1,0 +1,535 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "cinderdeep-quiz",
+  "title": "Cinderdeep: lesson quiz",
+  "description": "One short quiz per written lesson of the Cinderdeep track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp",
+    "games"
+  ],
+  "questions": [
+    {
+      "id": "d00-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a terminal do when a program sends it the text \\e[H?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves the cursor to the top left corner"
+        },
+        {
+          "id": "B",
+          "text": "It prints those characters on the screen"
+        },
+        {
+          "id": "C",
+          "text": "It clears the screen and hides the cursor"
+        },
+        {
+          "id": "D",
+          "text": "It waits for the next key to be pressed"
+        }
+      ],
+      "answer": "A",
+      "category": "D0: A window of your own",
+      "explanation": "\\e is the escape character. It marks an order for the terminal, not text to print, and [H means: cursor to the top left corner."
+    },
+    {
+      "id": "d00-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the game send each frame as one long string?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the garbage collector has nothing to clean up"
+        },
+        {
+          "id": "B",
+          "text": "Because Console.Write only accepts one string"
+        },
+        {
+          "id": "C",
+          "text": "So the terminal never shows a half-drawn frame"
+        },
+        {
+          "id": "D",
+          "text": "Because escape codes only work once per write"
+        }
+      ],
+      "answer": "C",
+      "category": "D0: A window of your own",
+      "explanation": "With hundreds of small writes the terminal may show the window between any two of them, half old and half new. You see that as flicker."
+    },
+    {
+      "id": "d00-q3",
+      "type": "multiple-choice",
+      "prompt": "A game on the second screen crashes and nobody catches the exception. Why do you see no message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": ".NET prints it before the using gives the window back"
+        },
+        {
+          "id": "B",
+          "text": "The using throws the message away with the window"
+        },
+        {
+          "id": "C",
+          "text": "Exceptions are never printed while keys are read"
+        },
+        {
+          "id": "D",
+          "text": "The message is only written to the system's log"
+        }
+      ],
+      "answer": "A",
+      "category": "D0: A window of your own",
+      "explanation": "An exception that nobody catches is reported straight away, on the second screen. Then that screen disappears. Catching it outside the using changes the order: first the window, then the message."
+    },
+    {
+      "id": "d00-q4",
+      "type": "multiple-choice",
+      "prompt": "What does TreatControlCAsInput = true change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ctrl+C is ignored, so the program can't be stopped"
+        },
+        {
+          "id": "B",
+          "text": "Ctrl+C copies the screen, as it does in an editor"
+        },
+        {
+          "id": "C",
+          "text": "Ctrl+C ends the program faster than it did before"
+        },
+        {
+          "id": "D",
+          "text": "Ctrl+C arrives as a key, so the program can leave tidily"
+        }
+      ],
+      "answer": "D",
+      "category": "D0: A window of your own",
+      "explanation": "Normally Ctrl+C ends the program at once, without running finally or Dispose. As a key, it goes through the same way out as q."
+    },
+    {
+      "id": "d01-q1",
+      "type": "multiple-choice",
+      "prompt": "A level 10 tiles wide is kept in one array, row after row. Where is the point (2, 3)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At index 23"
+        },
+        {
+          "id": "B",
+          "text": "At index 30"
+        },
+        {
+          "id": "C",
+          "text": "At index 13"
+        },
+        {
+          "id": "D",
+          "text": "At index 32"
+        }
+      ],
+      "answer": "D",
+      "category": "D1: A map is a grid",
+      "explanation": "Y times the width, plus X: 3 × 10 + 2 = 32."
+    },
+    {
+      "id": "d01-q2",
+      "type": "multiple-choice",
+      "prompt": "What goes wrong without the Contains check, in a level 5 wide, for the point (5, 0)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes index 0, which is always a wall"
+        },
+        {
+          "id": "B",
+          "text": "It becomes index 5, a real tile on the next row"
+        },
+        {
+          "id": "C",
+          "text": "It throws an IndexOutOfRangeException at once"
+        },
+        {
+          "id": "D",
+          "text": "It becomes a negative index, which counts back"
+        }
+      ],
+      "answer": "B",
+      "category": "D1: A map is a grid",
+      "explanation": "0 × 5 + 5 = 5 is a valid index, for the point (0, 1). Nothing fails. The player just walks out on the right and comes in on the left."
+    },
+    {
+      "id": "d01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why may Cinderdeep.Core not use Console?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because a class library can't call Console methods at all"
+        },
+        {
+          "id": "B",
+          "text": "Because writing to the console would make levels too large"
+        },
+        {
+          "id": "C",
+          "text": "So that the game also runs on computers without .NET"
+        },
+        {
+          "id": "D",
+          "text": "So tests, replays and bots can use the rules without a window"
+        }
+      ],
+      "answer": "D",
+      "category": "D1: A map is a grid",
+      "explanation": "It would compile. It's a rule you keep yourself: decisions in the core, keys and drawing in a thin layer around it."
+    },
+    {
+      "id": "d01-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you get from making Point a record struct?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Comparing by X and Y, without an object on the heap"
+        },
+        {
+          "id": "B",
+          "text": "Points that can be changed in place by any method"
+        },
+        {
+          "id": "C",
+          "text": "A place on the map that can also be null when unknown"
+        },
+        {
+          "id": "D",
+          "text": "Points that are sorted from left to right by default"
+        }
+      ],
+      "answer": "A",
+      "category": "D1: A map is a grid",
+      "explanation": "A record compares its values and works as a key in a HashSet or Dictionary. A struct is copied like a number, so there's nothing for the garbage collector to do."
+    },
+    {
+      "id": "d02-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Step return when you walk into a wall, and what does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "true: you lose a turn, and the drones move"
+        },
+        {
+          "id": "B",
+          "text": "false: the game is over and stops reading keys"
+        },
+        {
+          "id": "C",
+          "text": "false: no time passes, so the drones don't move"
+        },
+        {
+          "id": "D",
+          "text": "true: the wall breaks and the probe goes through"
+        }
+      ],
+      "answer": "C",
+      "category": "D2: Turns, and something that hunts you",
+      "explanation": "A slip of the finger shouldn't give the drones a free turn. Step says false and nothing has changed."
+    },
+    {
+      "id": "d02-q2",
+      "type": "multiple-choice",
+      "prompt": "Step checks for the lift before the drones move. What follows from that order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reaching the lift counts, even next to a drone"
+        },
+        {
+          "id": "B",
+          "text": "Drones can never stand on the tile of the lift"
+        },
+        {
+          "id": "C",
+          "text": "The drones get one last move after you've won"
+        },
+        {
+          "id": "D",
+          "text": "The lift only works when no drone can see you"
+        }
+      ],
+      "answer": "A",
+      "category": "D2: Turns, and something that hunts you",
+      "explanation": "The order of the lines is a rule of the game. Here, arriving wins at once, and a test writes that choice down."
+    },
+    {
+      "id": "d02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why are the tests written with little pictures such as \"@..d\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The game can only be started from a picture like that"
+        },
+        {
+          "id": "B",
+          "text": "Pictures run faster than tests that compare numbers"
+        },
+        {
+          "id": "C",
+          "text": "A failing test shows both pictures, so you see who's wrong"
+        },
+        {
+          "id": "D",
+          "text": "xUnit needs text, and can't compare points or lists"
+        }
+      ],
+      "answer": "C",
+      "category": "D2: Turns, and something that hunts you",
+      "explanation": "Assert.Equal prints the expected and the actual picture one above the other. That says more than four asserts about coordinates."
+    },
+    {
+      "id": "d02-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens if a list loses an item while a foreach goes through it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The loop skips one item and carries on quietly"
+        },
+        {
+          "id": "B",
+          "text": "The loop throws an InvalidOperationException"
+        },
+        {
+          "id": "C",
+          "text": "The loop starts again from the first item"
+        },
+        {
+          "id": "D",
+          "text": "The removed item stays until the loop is done"
+        }
+      ],
+      "answer": "B",
+      "category": "D2: Turns, and something that hunts you",
+      "explanation": "\"Collection was modified.\" Mark the item and remove it after the loop, for example with RemoveAll."
+    },
+    {
+      "id": "d03-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the game have its own Dice instead of new Random(seed)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Random can't be given a seed, so games can't be repeated"
+        },
+        {
+          "id": "B",
+          "text": "A new .NET version may change what Random gives for a seed"
+        },
+        {
+          "id": "C",
+          "text": "Random is too slow to make a level of more than 1,000 tiles"
+        },
+        {
+          "id": "D",
+          "text": "Random gives numbers that are safe for passwords, not games"
+        }
+      ],
+      "answer": "B",
+      "category": "D3: New levels for ever",
+      "explanation": "Microsoft's documentation doesn't promise the same numbers in every version. Then every seed and every saved game would change."
+    },
+    {
+      "id": "d03-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the generator make sure that every level can be finished?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes levels until a check finds one that works"
+        },
+        {
+          "id": "B",
+          "text": "It puts the lift in the same room as the start"
+        },
+        {
+          "id": "C",
+          "text": "It lets the probe break through walls when stuck"
+        },
+        {
+          "id": "D",
+          "text": "It joins each room to the one before it with a corridor"
+        }
+      ],
+      "answer": "D",
+      "category": "D3: New levels for ever",
+      "explanation": "Every room is connected by how the level is built. The flood fill in the test checks that the argument is right."
+    },
+    {
+      "id": "d03-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a flood fill from the start tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which tiles can be seen from the start"
+        },
+        {
+          "id": "B",
+          "text": "Which tiles can be reached by walking"
+        },
+        {
+          "id": "C",
+          "text": "How many drones stand on the way"
+        },
+        {
+          "id": "D",
+          "text": "How long the shortest way to the lift is"
+        }
+      ],
+      "answer": "B",
+      "category": "D3: New levels for ever",
+      "explanation": "It colours a tile, then its open neighbours, and so on. An open tile without colour is closed off."
+    },
+    {
+      "id": "d03-q4",
+      "type": "multiple-choice",
+      "prompt": "You swap two lines in the generator that both roll the dice. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: the same seed still gives the same level"
+        },
+        {
+          "id": "B",
+          "text": "Only the levels below the first one will change"
+        },
+        {
+          "id": "C",
+          "text": "Every seed gives a different level from before"
+        },
+        {
+          "id": "D",
+          "text": "The dice throw an exception on the second roll"
+        }
+      ],
+      "answer": "C",
+      "category": "D3: New levels for ever",
+      "explanation": "Every roll takes the next number, so the order of the rolls is part of the result."
+    },
+    {
+      "id": "d04-q1",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with drawing a straight line on the grid from A to B to decide who sees whom?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rounding can make the line from B to A take other tiles"
+        },
+        {
+          "id": "B",
+          "text": "A line on a grid can't go round corners at all"
+        },
+        {
+          "id": "C",
+          "text": "It's too slow for levels with more than two rooms"
+        },
+        {
+          "id": "D",
+          "text": "It only works for tiles in the same row or column"
+        }
+      ],
+      "answer": "A",
+      "category": "D4: What you can see",
+      "explanation": "On one level, 5.6% of the pairs could see each other one way only: something sees you, and you see nothing."
+    },
+    {
+      "id": "d04-q2",
+      "type": "multiple-choice",
+      "prompt": "In symmetric shadowcasting, when is a floor tile visible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When any corner is in view"
+        },
+        {
+          "id": "B",
+          "text": "When all of it is in view"
+        },
+        {
+          "id": "C",
+          "text": "When its middle is in view"
+        },
+        {
+          "id": "D",
+          "text": "When a wall beside it is in view"
+        }
+      ],
+      "answer": "C",
+      "category": "D4: What you can see",
+      "explanation": "A line from middle to middle is the same line from both ends. That's what makes the view symmetric. Walls get a kinder rule."
+    },
+    {
+      "id": "d04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does Slope keep two whole numbers instead of one double?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A double can't hold 1/3 exactly, and edges are compared for equality"
+        },
+        {
+          "id": "B",
+          "text": "A double takes more memory than two whole numbers in a struct"
+        },
+        {
+          "id": "C",
+          "text": "A double can't be negative, and half the view is on the left"
+        },
+        {
+          "id": "D",
+          "text": "A double can't be used inside a readonly record struct in C#"
+        }
+      ],
+      "answer": "A",
+      "category": "D4: What you can see",
+      "explanation": "\"Exactly on the edge\" comes up all the time on a grid. With fractions compared by multiplying, nothing is rounded."
+    },
+    {
+      "id": "d04-q4",
+      "type": "multiple-choice",
+      "prompt": "What is -1 / 2 in C#, for two ints?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1, because division rounds down"
+        },
+        {
+          "id": "B",
+          "text": "-0.5, because the result isn't whole"
+        },
+        {
+          "id": "C",
+          "text": "An exception, because it isn't whole"
+        },
+        {
+          "id": "D",
+          "text": "0, because division rounds towards zero"
+        }
+      ],
+      "answer": "D",
+      "category": "D4: What you can see",
+      "explanation": "That's why Slope has FloorDivide: on the left side of the view it needs -1."
+    }
+  ]
+}

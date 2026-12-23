@@ -10,6 +10,7 @@ summary: The tracks, the lesson format, the callout boxes, notes, and how lesson
 | [The C# Guide](/tracks/csharp-guide) | full tutorial and reference, a project per module | learning C# thoroughly, topic by topic, and looking things up later |
 | [Pocket Quest](/tracks/pocket-quest) | one project: a console RPG that becomes a web API | learning C# by building, with fun stakes |
 | [Sentinel](/tracks/sentinel) | one project: a security log analyzer | applying C# to a real business problem in cyber |
+| [Cinderdeep](/tracks/cinderdeep) | one project: a stealth roguelike for the terminal | practising C# on game problems: grids, random levels, line of sight |
 | [ASP.NET Core](/tracks/aspnet) | full tutorial, a project per module | building web APIs and apps with .NET |
 | [JavaScript](/tracks/javascript) | full tutorial, runnable examples | the language of the browser, from zero |
 | [HTML & CSS](/tracks/html-css) | full tutorial, live resizable previews | page structure, styling, layout and accessibility |

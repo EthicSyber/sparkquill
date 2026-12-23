@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.11] - 2026-12-22
+
+### Added
+
+- **Cinderdeep**, a new C# track: a turn-based stealth game for the terminal that grows with every lesson. The first five lessons:
+  - **D0: A window of your own**: take over the terminal, read keys without Enter, and give the window back even after a crash.
+  - **D1: A map is a grid**: points, tiles and levels read from a text picture, in a core that never touches the console.
+  - **D2: Turns, and something that hunts you**: one method that plays one turn, and tests written as pictures.
+  - **D3: New levels for ever**: rooms and corridors from a seed, dice that never change, and a test that walks through 10,000 levels.
+  - **D4: What you can see**: line of sight with symmetric shadowcasting, colours, and a promise tested on every pair of tiles.
+- A lesson quiz deck for the track, with 20 questions.
+
 ## [1.20.10] - 2026-12-22
 
 ### Added
@@ -1198,7 +1210,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.10...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.11...HEAD
+[1.20.11]: https://github.com/EthicSyber/sparkquill/compare/v1.20.10...v1.20.11
 [1.20.10]: https://github.com/EthicSyber/sparkquill/compare/v1.20.9...v1.20.10
 [1.20.9]: https://github.com/EthicSyber/sparkquill/compare/v1.20.8...v1.20.9
 [1.20.8]: https://github.com/EthicSyber/sparkquill/compare/v1.20.7...v1.20.8

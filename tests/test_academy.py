@@ -51,7 +51,7 @@ def test_the_real_academy_loads_cleanly():
     report = load_academy(ACADEMY, deck_ids=DECKS, lab_ids=LABS)
     assert report.problems == []
     academy = report.academy
-    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "javascript", "html-css",
+    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "javascript", "html-css",
                                                 "python-projects", "rust-tools", "c-foundations", "sql-foundations",
                                                 "nosql-foundations", "kql-hunting", "linux-foundations"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
@@ -59,6 +59,8 @@ def test_the_real_academy_loads_cleanly():
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert len(academy.shelf("python-reference").pages) >= 32
+    game = next(t for t in academy.tracks if t.id == "cinderdeep")
+    assert game.school == "C# and .NET" and game.written == len(game.lessons) == 5
     python = next(t for t in academy.tracks if t.id == "python-projects")
     assert python.school == "Python" and python.written == 12 and len(python.lessons) == 12
     assert len(academy.shelf("rust-reference").pages) >= 36
