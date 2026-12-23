@@ -1,7 +1,8 @@
 /** Play page (play.html?deck=<id>): setup → questions → results. */
 import { VERSION, boot } from '../ui/shell.js';
-import { h, mount, $, param, richText, exhibit, DIFFICULTY_LABEL } from '../ui/dom.js';
+import { h, mount, $, param, richText, exhibit, download, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
+import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
@@ -9,6 +10,7 @@ import { answerIds } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
 import { awardPanel } from '../ui/profile.js';
+import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
 import { reportUrl } from '../core/report.js';
 
@@ -990,6 +992,16 @@ boot(async ({ store }) => {
               ),
           retry(r.missed, 'missed'),
           retry(flagged, 'flagged'),
+          h(
+            'button',
+            {
+              class: 'btn btn--ghost',
+              type: 'button',
+              onclick: () => download(`sparkquill-${deckId.replace(/[^\w-]+/g, '-')}-${localDay(new Date(r.finishedAt))}.csv`, answersCsv(r), 'text/csv'),
+            },
+            'Save as CSV',
+          ),
+          h('a', { class: 'btn btn--ghost', href: 'stats.html' }, 'Statistics'),
           h('a', { class: 'btn btn--ghost', href: 'quizzes.html' }, 'All quizzes'),
         ),
         bars('By category', r.byCategory),

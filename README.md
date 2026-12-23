@@ -190,6 +190,9 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Configurable runs: question count, difficulty, category, and shuffling
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
+- **Exam mode**: one clock for the whole run at the pace of the CCNA exam, and nothing marked until the end (in the terminal: `sparkquill play DECK --exam`)
+- **Study runs from every deck at once**: questions due today (spaced repetition with five memory boxes), your weak spots, and the questions you flagged
+- A **statistics page** with score trends by deck and category, time per question and streaks, and CSV files of your runs, questions and answers
 - A **Terminal Lab** with command history, Tab completion, manual pages, files to explore, hints, pause and resume, best times and a lab report
 - **Speed runs**: timed command ladders with a combo multiplier, three lives and a leaderboard
 - A **SQL console** with real SQLite in the browser and exercises that check your query's rows
@@ -199,7 +202,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, undo and redo, drag to reorder, local saving, and JSON export and import (SparkQuill format only)
 - Soft cyber touches: drifting sparks on the home page, neon hover, and a spark burst for new badges and ranks
-- Keyboard play (`1`–`8`, `Enter`); respects reduced-motion and high-contrast settings
+- Keyboard play (`1`–`8`, `F` to flag, `Enter`); respects reduced-motion and high-contrast settings
 - A strict CSP, no `innerHTML` anywhere, and fault screens instead of blank pages
 
 ## 🧬 Layout

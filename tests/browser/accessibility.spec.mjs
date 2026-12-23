@@ -60,6 +60,9 @@ test('a quiz is accessible from setup to results', async ({ page }) => {
   await audit(page, 'study cards with questions');
   await open(page, 'play.html?deck=study:due');
   await audit(page, 'nothing due');
+  await open(page, 'stats.html');
+  await page.getByText('Show the runs as a table').click();
+  await audit(page, 'statistics');
   await open(page, 'quizzes.html');
   await audit(page, 'library with a deck of your own');
 });

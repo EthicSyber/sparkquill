@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.23.2] - 2026-12-23
+
+### Added
+
+- **Statistics page**, linked from Home, the Quizzes page and every result. It charts your scores over time for all decks, one deck or one category, lists each deck's categories from weakest to strongest with how they moved lately, and shows your streak, the time you take per question and how many questions sit in each memory box.
+- **CSV export**: every run and every question from the statistics page, and one run with your answers from its results.
+
+### Changed
+
+- The browser keeps your last 500 quiz runs instead of 100, with the score per category and the time spent. Runs from before this version have neither, so they appear in the trend but not under a category.
+
 ## [1.23.1] - 2026-12-23
 
 ### Added
@@ -1437,7 +1448,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.23.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.23.2...HEAD
+[1.23.2]: https://github.com/EthicSyber/sparkquill/compare/v1.23.1...v1.23.2
 [1.23.1]: https://github.com/EthicSyber/sparkquill/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/EthicSyber/sparkquill/compare/v1.22.4...v1.23.0
 [1.22.4]: https://github.com/EthicSyber/sparkquill/compare/v1.22.3...v1.22.4

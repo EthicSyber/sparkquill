@@ -2192,6 +2192,77 @@ pre.has-copy {
 
 /* ------------------------------------------------- exam mode and flags */
 
+.stats-section {
+  margin-top: 1.5rem;
+}
+
+.stats-section .panel__title {
+  margin-bottom: 1rem;
+}
+
+.stats-note {
+  margin: 0.6rem 0;
+  font-size: 0.85rem;
+}
+
+.stats-sub {
+  margin: 1.4rem 0 0.8rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--cyan);
+}
+
+.bar.stats-bar {
+  grid-template-columns: minmax(8rem, 14rem) 1fr 7rem 5rem;
+}
+
+@media (max-width: 40rem) {
+  .bar.stats-bar {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+
+.stats-change {
+  font: 0.8rem/1 var(--font-mono);
+  color: var(--muted);
+}
+
+.stats-change.is-up {
+  color: var(--lime);
+}
+
+.stats-change.is-down {
+  color: var(--amber);
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.stats-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-table thead th {
+  font: 600 0.75rem/1.4 var(--font-mono);
+  color: var(--muted);
+}
+
+.stats-table tbody th {
+  font-weight: 400;
+}
+
 .study-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));

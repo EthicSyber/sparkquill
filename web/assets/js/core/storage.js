@@ -31,7 +31,7 @@ export const Keys = Object.freeze({
   speedrun: 'speedrun',
 });
 
-export const HISTORY_LIMIT = 100;
+export const HISTORY_LIMIT = 500;
 
 class MemoryBackend {
   constructor() {
@@ -134,7 +134,10 @@ export function createStore({ backend, onWarning = () => {} } = {}) {
   };
 }
 
-/** Append a result summary to history (newest first, capped). */
+/**
+ * Append a result summary to history (newest first, capped). `answers` (from QuizSession.results)
+ * adds the score per category as [right, answered] and the time spent, for the statistics page.
+ */
 export function recordResult(store, results) {
   const history = Array.isArray(store.get(Keys.history, [])) ? store.get(Keys.history, []) : [];
   const entry = {
@@ -145,6 +148,18 @@ export function recordResult(store, results) {
     percent: results.percent,
     finishedAt: results.finishedAt || new Date().toISOString(),
   };
+  if (results.examMinutes) entry.examMinutes = results.examMinutes;
+  if (results.answers) {
+    const clocked = results.answers.filter((a) => a.seconds !== null);
+    entry.seconds = Math.round(clocked.reduce((n, a) => n + a.seconds, 0));
+    entry.clocked = clocked.length;
+    entry.categories = {};
+    for (const a of results.answers) {
+      const tally = (entry.categories[a.question.category || 'General'] ??= [0, 0]);
+      tally[1] += 1;
+      if (a.isCorrect) tally[0] += 1;
+    }
+  }
   const next = [entry, ...history].slice(0, HISTORY_LIMIT);
   store.set(Keys.history, next);
   return next;

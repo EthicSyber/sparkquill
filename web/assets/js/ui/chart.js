@@ -55,8 +55,10 @@ function barPath(x, y, w, height, side) {
  * @param {(name: string) => number} options.slotOf  The colour slot of a series (0 to 4, or 5 for "Other").
  * @param {(group: object) => void} [options.onPick]
  * @param {string} options.title
+ * @param {[number, number]} [options.range]  Fixed ends of the value axis of a line, e.g. [0, 100] for percentages.
+ * @param {(group: object) => Node[]} [options.describe]  What the tooltip says under the label, instead of the value.
  */
-export function chart(result, { slotOf, onPick, title }) {
+export function chart(result, { slotOf, onPick, title, range = null, describe = null }) {
   const { kind, series, measure } = result;
   const split = series.length > 0;
   const groups = kind === 'bar' ? result.groups.slice(0, MAX_BARS) : result.groups;
@@ -100,25 +102,28 @@ export function chart(result, { slotOf, onPick, title }) {
       mount(
         tip,
         h('p', { class: 'viz__tip-title' }, g.label),
-        split
-          ? h(
-              'ul',
-              {},
-              series
-                .filter((n) => g.parts.get(n))
-                .map((n) =>
-                  h(
-                    'li',
-                    {},
-                    h('span', { class: `viz__key viz__key--line ${classOf(n)}`, 'aria-hidden': 'true' }),
-                    h('strong', {}, show(g.parts.get(n))),
-                    ` ${n}`,
+        describe ? describe(g) : null,
+        describe
+          ? null
+          : split
+            ? h(
+                'ul',
+                {},
+                series
+                  .filter((n) => g.parts.get(n))
+                  .map((n) =>
+                    h(
+                      'li',
+                      {},
+                      h('span', { class: `viz__key viz__key--line ${classOf(n)}`, 'aria-hidden': 'true' }),
+                      h('strong', {}, show(g.parts.get(n))),
+                      ` ${n}`,
+                    ),
                   ),
-                ),
-            )
-          : h('p', {}, h('strong', {}, show(g.value)), counting ? ` row${g.rows === 1 ? '' : 's'}` : ` ${measureLabel(measure).toLowerCase()}`),
-        split && counting ? h('p', { class: 'viz__tip-more' }, `${rowCount(g)} in all`) : null,
-        counting ? null : h('p', { class: 'viz__tip-more' }, `${split ? `${show(g.value)} overall, ` : ''}from ${rowCount(g)}`),
+              )
+            : h('p', {}, h('strong', {}, show(g.value)), counting ? ` row${g.rows === 1 ? '' : 's'}` : ` ${measureLabel(measure).toLowerCase()}`),
+        !describe && split && counting ? h('p', { class: 'viz__tip-more' }, `${rowCount(g)} in all`) : null,
+        counting || describe ? null : h('p', { class: 'viz__tip-more' }, `${split ? `${show(g.value)} overall, ` : ''}from ${rowCount(g)}`),
       );
     }
     active = index;
@@ -198,6 +203,7 @@ export function chart(result, { slotOf, onPick, title }) {
     if (!values.length) edge.splice(0, 2, 0, 1);
     // Lines may start above zero when the values sit far from it; bars never do.
     if (isLine && edge[0] > 0 && edge[0] < edge[1] * 0.6) edge[0] = 0;
+    if (range) edge.splice(0, 2, ...range);
     const marks = ticks(edge[0], edge[1]);
     const [lo, hi] = [marks[0], marks[marks.length - 1]];
     const tickText = marks.map(compact);

@@ -14,7 +14,7 @@ REPO = "https://github.com/EthicSyber/sparkquill"
 PYPI = "https://pypi.org/project/sparkquill/"
 PROFILE = "https://ethicsyber.github.io/cyber-profile/"
 EXTERNAL = [(REPO, "GitHub"), (PYPI, "PyPI"), (PROFILE, "EthicSyber")]
-CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html",
+CURRENT = {"index.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html", "stats.html": "quizzes.html",
            "builder.html": "quizzes.html", "lab-builder.html": "terminal.html", "terminal.html": "terminal.html", "academy.html": "academy.html",
            "api.html": "api.html", "about.html": None, "sql.html": "terminal.html", "data.html": "terminal.html",
            "speedrun.html": "terminal.html"}

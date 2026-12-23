@@ -201,7 +201,7 @@ Make the foundation provably solid before adding features.
 - ✅ Builder: undo and redo, drag to reorder, collapse question cards (v1.22.3)
 - ✅ "Report a problem with this question" link that opens a prefilled GitHub issue (v1.22.3)
 
-## v1.23: Study modes 🔨
+## v1.23: Study modes ✅
 
 Turn a quiz runner into a study tool.
 
@@ -209,8 +209,8 @@ Turn a quiz runner into a study tool.
 - ✅ **Weak spots** (v1.23.1): a run built from the questions you miss most, across all decks
 - ✅ **Spaced repetition** (v1.23.1): five Leitner boxes per question, stored locally
 - ✅ Flag questions during a run and review flagged ones afterwards (v1.23.0)
-- ⬜ **Stats page**: score trends per deck and category, streaks, time per question
-- ⬜ Export results to CSV
+- ✅ **Stats page** (v1.23.2): score trends per deck and category, streaks, time per question, memory boxes
+- ✅ Export results to CSV (v1.23.2): one run, every run, every question
 
 ## v1.24: Content engine ⬜
 
@@ -232,7 +232,7 @@ More ways to make questions.
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast
 - ⬜ Keyboard shortcut overlay (`?`)
-- ⬜ Backup and restore everything (decks, history, paused runs) as one file
+- ⬜ Backup and restore everything (decks, history, paused runs) as one file (the memory boxes, flags and run history of v1.23 are not in the backup yet)
 
 ## v2.0: Sharing 💭
 
