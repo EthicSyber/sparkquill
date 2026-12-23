@@ -183,7 +183,7 @@ boot(async ({ store }) => {
   }
 
   /* --------------------------------------------------------------- toolbar */
-  const fileInput = h('input', { type: 'file', accept: '.json,application/json', class: 'visually-hidden', id: 'import-file' });
+  const fileInput = h('input', { type: 'file', accept: '.json,application/json', class: 'visually-hidden', id: 'import-file', tabindex: '-1', 'aria-hidden': 'true' });
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     fileInput.value = '';
@@ -265,7 +265,7 @@ boot(async ({ store }) => {
   }
 
   function issueList(list) {
-    return list.length ? h('ul', { class: 'issues', role: 'alert' }, list.map((i) => h('li', {}, h('code', {}, i.path.replace(/^questions\[\d+\]\.?/, '') || 'question'), ` ${i.message}`))) : null;
+    return list.length ? h('div', { role: 'alert' }, h('ul', { class: 'issues' }, list.map((i) => h('li', {}, h('code', {}, i.path.replace(/^questions\[\d+\]\.?/, '') || 'question'), ` ${i.message}`)))) : null;
   }
 
   function renderMeta(issues) {
@@ -549,7 +549,7 @@ boot(async ({ store }) => {
         h('button', { type: 'button', class: 'btn btn--primary', onclick: () => actionSave() }, 'Save'),
         h('button', { type: 'button', class: 'btn', onclick: () => actionSave({ thenPlay: true }) }, 'Save & play'),
         h('button', { type: 'button', class: 'btn', onclick: actionExport }, 'Export JSON'),
-        h('label', { class: 'btn', for: 'import-file', tabindex: '0', role: 'button', onkeydown: (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), fileInput.click()) }, 'Import JSON'),
+        h('button', { type: 'button', class: 'btn', onclick: () => fileInput.click() }, 'Import JSON'),
         fileInput,
         h('button', { type: 'button', class: 'btn btn--ghost', onclick: actionNew }, 'New deck'),
         h('span', { id: 'draft-status', class: 'muted toolbar__status' }, draft.originalId ? `Editing saved deck "${draft.originalId}"` : 'Unsaved draft'),

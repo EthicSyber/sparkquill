@@ -115,6 +115,11 @@ code {
   border-radius: var(--radius);
 }
 
+/* A long name in a sentence breaks rather than push the page wider than a phone. */
+:not(pre) > code {
+  overflow-wrap: break-word;
+}
+
 kbd {
   display: inline-block;
   min-width: 1.6em;
@@ -317,45 +322,70 @@ kbd {
 }
 
 @media (max-width: 46rem) {
-  .site-header.has-menu .nav-toggle {
+  .js .site-header .nav-toggle {
     display: inline-flex;
   }
 
-  .site-header.has-menu .site-nav {
+  .js .site-header .site-nav {
     display: none;
     flex-basis: 100%;
   }
 
-  .site-header.has-menu.is-open .site-nav {
+  .js .site-header.is-open .site-nav {
     display: block;
   }
 
-  .site-header.has-menu .site-nav__list {
+  .js .site-header .site-nav__list {
     flex-wrap: wrap;
     padding: 0.5rem 0;
   }
 
-  .site-header.has-menu .site-nav__list > li {
+  .js .site-header .site-nav__list > li {
     flex: 1 0 100%;
   }
 
   /* the two icons share one row */
-  .site-header.has-menu .site-nav__list > .site-nav__icon-item {
+  .js .site-header .site-nav__list > .site-nav__icon-item {
     flex: 1 1 0;
   }
 
-  .site-header.has-menu .site-nav a {
+  .js .site-header .site-nav a {
     width: 100%;
     padding: 0.7rem 0.75rem;
   }
 
-  .site-header.has-menu .site-nav__icon-item .site-nav__external {
+  .js .site-header .site-nav__icon-item .site-nav__external {
     min-height: 2.75rem;
     border-color: var(--line);
   }
 
   .site-nav a.site-nav__profile {
     margin-left: 0;
+  }
+}
+
+/*
+ * While a page fills itself in (guard.js adds .js, boot() adds .is-ready), what comes after the part still
+ * loading waits, so nothing on screen jumps.
+ */
+.js:not(.is-ready) .site-footer,
+.js:not(.is-ready) .sqlc__credit,
+.js:not(.is-ready) .waits {
+  visibility: hidden;
+}
+
+.stats:empty {
+  min-height: 3.25rem;
+}
+
+@media (max-width: 56rem) {
+  .stats:empty {
+    min-height: 8.4rem;
+  }
+
+  /* lesson.js folds this list on small screens */
+  .js:not(.is-ready) .toc__details > .toc {
+    display: none;
   }
 }
 
@@ -1623,10 +1653,12 @@ main.api-page {
 }
 
 .api-toc li {
-  margin: 0.15rem 0;
+  margin: 0;
 }
 
 .api-toc a {
+  display: inline-block;
+  padding: 0.25rem 0; /* at least 24px high, so a finger hits the right one */
   color: var(--text);
   text-decoration: none;
 }
@@ -2768,7 +2800,7 @@ pre.has-copy {
 }
 
 .toc__item {
-  margin: 0.2rem 0;
+  margin: 0;
 }
 
 .toc__item--h3 {
@@ -2777,6 +2809,8 @@ pre.has-copy {
 }
 
 .toc a {
+  display: inline-block;
+  padding: 0.25rem 0;
   color: var(--text);
   text-decoration: none;
 }

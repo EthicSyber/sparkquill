@@ -31,11 +31,13 @@ export function showFault(err, { container, title = 'System fault', retry, home 
   const e = report(err);
   const target = container || document.querySelector('main') || document.body;
   const issues = Array.isArray(e.issues) ? e.issues.slice(0, 12) : [];
+  // The page keeps one main heading, also when the panel replaces the one it had.
+  const heading = [...document.querySelectorAll('h1')].some((el) => !target.contains(el)) ? 'h2' : 'h1';
   const panel = h(
     'section',
     { class: 'fault panel', role: 'alert', 'aria-live': 'assertive' },
     h('p', { class: 'fault__code' }, `ERR::${e.code}`),
-    h('h2', { class: 'fault__title glitch', 'data-text': title }, title),
+    h(heading, { class: 'fault__title glitch', 'data-text': title }, title),
     h('p', { class: 'fault__message' }, e.message),
     e.hint ? h('p', { class: 'fault__hint' }, `> ${e.hint}`) : null,
     issues.length
@@ -60,8 +62,9 @@ export function showFault(err, { container, title = 'System fault', retry, home 
     ),
   );
   mount(target, panel);
-  panel.querySelector('h2')?.setAttribute('tabindex', '-1');
-  panel.querySelector('h2')?.focus();
+  const titleEl = panel.querySelector('.fault__title');
+  titleEl.setAttribute('tabindex', '-1');
+  titleEl.focus();
   return e;
 }
 

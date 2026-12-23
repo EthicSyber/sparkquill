@@ -18,7 +18,7 @@ export function profileCard(profile, { level = 2 } = {}) {
   const toNext = r.next === null ? 'Top rank reached' : `${r.next - profile.xp} XP to the next rank`;
   return h(
     'section',
-    { class: 'profile panel', 'aria-label': 'Your progress' },
+    { class: 'profile panel', 'aria-label': 'Operator profile' },
     h(
       'div',
       { class: 'profile__head' },

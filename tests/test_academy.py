@@ -232,7 +232,7 @@ console.log(1)
 """
     doc = render_markdown(md, extended=True, skip_title=False)
     assert doc.problems == []
-    assert '<aside class="callout callout--tip"><p class="callout__title">Tip</p><p>Use <strong>this</strong>.</p></aside>' in doc.html
+    assert '<div class="callout callout--tip" role="note"><p class="callout__title">Tip</p><p>Use <strong>this</strong>.</p></div>' in doc.html
     assert '<details class="reveal reveal--solution"><summary>Project solution</summary>' in doc.html
     assert '<span class="code__lang">C#</span>' in doc.html and 'data-copy' in doc.html
     assert "<ul><li>one<ul><li>nested</li></ul></li><li>" in doc.html and "task--done" in doc.html

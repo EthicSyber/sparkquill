@@ -7,6 +7,7 @@ npm test                                        # JavaScript: engine, schema, st
 sparkquill check                                # decks, labs, Academy + web app
 python scripts/make_fixtures.py --check         # shared fixtures are current
 sparkquill build && npm run test:browser        # the built site in a real browser
+npm run test:lighthouse                         # speed, accessibility and best practices, at least 95 each
 ```
 
 CI runs these on Python 3.10 to 3.14 and Node 22. The site is published only when every job has passed, and what goes live is the same `_site/` the browser tests opened.
@@ -20,7 +21,9 @@ npm ci
 npx playwright install chromium     # or set BROWSER_PATH to a Chromium you already have
 ```
 
-`tests/browser/server.mjs` serves `_site/` the way GitHub Pages does (under `/sparkquill/`, with the 404 page and ten minutes of cache). Import `test` from `helpers.mjs`: it fails a test when the page logs an error, throws, or can't load a file. When a test causes a problem on purpose, name it with `expectedProblems.push(/pattern/)`. Every page in `web/` and every Academy section is opened without being listed, so a new page is covered from its first commit.
+`tests/browser/server.mjs` serves `_site/` the way GitHub Pages does (under `/sparkquill/`, with the 404 page and ten minutes of cache). Import `test` from `helpers.mjs`: it fails a test when the page logs an error, throws, or can't load a file. When a test causes a problem on purpose, name it with `expectedProblems.push(/pattern/)`. Every page in `web/` and every Academy page is opened without being listed, so a new page is covered from its first commit.
+
+`accessibility.spec.mjs` runs [axe](https://github.com/dequelabs/axe-core) and allows no violation at all. Give a new state of a page (a dialog, a results screen) an `audit()` there. `lighthouse.mjs` keeps the best of three tries for each page, because the speed score depends on how busy the machine is. Its most common complaint is layout shift: when a part of a page fills in after the first paint, add the class `waits` to what comes below it, and it stays invisible until the page is ready.
 
 `npm run test:browser -- builder` runs one file, and `-- --ui` shows each step. When a test fails in CI, the run keeps a `browser-report` with a recording of what the page did.
 

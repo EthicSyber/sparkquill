@@ -1,12 +1,13 @@
 /**
  * Says so when a page's own script never starts: a file that didn't arrive, or files from two versions of the
  * site that don't fit together. boot() in shell.js handles every error after that. A classic script with no
- * imports, so it runs even when the modules don't.
+ * imports, so it runs even when the modules don't, and before the page is first drawn.
  */
 (function guard() {
   'use strict';
   const root = document.documentElement;
   let shown = false;
+  root.classList.add('js'); // styles for a page that is about to fill itself in
 
   function show() {
     const main = document.querySelector('main');
@@ -16,6 +17,7 @@
     }
     if (shown) return;
     shown = true;
+    root.classList.remove('js');
     const make = (tag, className, text) => {
       const el = document.createElement(tag);
       el.className = className;

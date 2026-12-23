@@ -5,7 +5,7 @@
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
 
-export const VERSION = '1.22.0';
+export const VERSION = '1.22.1';
 
 let warnedStorage = false;
 
@@ -24,6 +24,7 @@ export async function boot(page) {
   });
   for (const el of document.querySelectorAll('[data-version]')) el.textContent = `v${VERSION}`;
   setUpNavMenu();
+  setUpWideTables();
   for (const el of document.querySelectorAll('[data-year]')) el.textContent = String(new Date().getFullYear());
   const main = document.querySelector('main');
   try {
@@ -33,6 +34,20 @@ export async function boot(page) {
   } finally {
     document.documentElement.classList.add('is-ready');
   }
+}
+
+/** A table wider than its box can be reached with Tab and scrolled with the arrow keys. */
+export function setUpWideTables(doc = document) {
+  const watcher = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const wide = target.scrollWidth > target.clientWidth;
+      for (const [name, value] of [['tabindex', '0'], ['role', 'group'], ['aria-label', 'Table, scrolls sideways']]) {
+        if (wide) target.setAttribute(name, value);
+        else target.removeAttribute(name);
+      }
+    }
+  });
+  for (const box of doc.querySelectorAll('.table-wrap')) watcher.observe(box);
 }
 
 /**

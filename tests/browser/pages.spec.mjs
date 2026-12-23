@@ -8,13 +8,12 @@ const pages = readdirSync(site).filter((f) => f.endsWith('.html') && !APART.incl
 const academy = readdirSync(new URL('academy/', site), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
 async function check(page, path) {
-  const scripts = [];
-  page.on('request', (req) => { if (['script', 'stylesheet'].includes(req.resourceType())) scripts.push(req.url()); });
   await open(page, path);
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('.fault, .loading')).toHaveCount(0);
   await expect(page.locator('main')).not.toBeEmpty();
   // An address without the stamp can be answered from the cache of an older version (see build.stamp_assets).
+  const scripts = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => ['script', 'link'].includes(e.initiatorType) && /\.(js|css)\b/.test(e.name)).map((e) => e.name));
   expect(scripts.length).toBeGreaterThan(2);
   expect(scripts.filter((url) => !url.includes('/vendor/') && !/\?v=[0-9a-f]{12}$/.test(url))).toEqual([]);
   const { wide, screen } = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth, screen: window.innerWidth }));
@@ -27,11 +26,14 @@ for (const file of pages) {
   });
 }
 
+// Every lesson and reference page, on a phone: long code and wide tables are what breaks them.
 for (const section of academy) {
-  test(`academy/${section} opens, and so does its first page`, async ({ page }) => {
-    await check(page, `academy/${section}/`);
-    const first = await page.locator('.lesson-list__link').first().getAttribute('href');
-    await check(page, `academy/${section}/${first}`);
+  test(`every page of academy/${section} opens`, async ({ page, isMobile }) => {
+    test.setTimeout(120_000);
+    const files = readdirSync(new URL(`academy/${section}/`, site));
+    for (const file of isMobile ? files : files.slice(0, 2)) {
+      await test.step(file, () => check(page, `academy/${section}/${file}`));
+    }
   });
 }
 

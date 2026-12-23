@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.22.1] - 2026-12-23
+
+### Added
+
+- **Accessibility checks in CI.** axe checks every page, five kinds of Academy page, and a quiz, a lab, a speed run, the SQL console and the data dashboard while they are in use, at desktop and phone size. One problem of any kind fails the run.
+- **A Lighthouse budget in CI** (`npm run test:lighthouse`): one page of each kind must score at least 95 for performance, accessibility and best practices on a simulated mid-range phone.
+- CI opens every Academy page at phone width.
+
+### Changed
+
+- **Pages no longer jump while they load.** The menu, the footer and the parts below a list that is still loading keep their place. The lab pages went from a Lighthouse performance score of about 80 to 99.
+- A table that is wider than the screen can be reached with Tab and scrolled with the arrow keys.
+- Links in the contents lists are taller, so they are easier to tap.
+
+### Fixed
+
+- 57 Academy pages scrolled sideways on a phone because of one long name in the text. Long names now break.
+- Screen readers: problems in the builders are read as a list, the results of a quiz and a lab have a heading, an error page has a main heading, callouts are notes instead of page regions, and an empty table corner is no longer called a heading.
+
 ## [1.22.0] - 2026-12-23
 
 ### Added
@@ -1354,7 +1373,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.1...HEAD
+[1.22.1]: https://github.com/EthicSyber/sparkquill/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/EthicSyber/sparkquill/compare/v1.21.5...v1.22.0
 [1.21.5]: https://github.com/EthicSyber/sparkquill/compare/v1.21.4...v1.21.5
 [1.21.4]: https://github.com/EthicSyber/sparkquill/compare/v1.21.3...v1.21.4

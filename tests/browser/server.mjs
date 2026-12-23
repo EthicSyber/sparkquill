@@ -1,11 +1,12 @@
 /**
  * Serves _site/ the way GitHub Pages does: under /sparkquill/, with 404.html for missing pages,
- * `name` answering with `name.html`, and ten minutes of browser cache for every file.
+ * `name` answering with `name.html`, gzip for text, and ten minutes of browser cache for every file.
  *   node tests/browser/server.mjs [port]
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const SITE = path.resolve(import.meta.dirname, '../../_site');
 const BASE = '/sparkquill/';
@@ -32,6 +33,13 @@ createServer(async (req, res) => {
   }
   const found = pathname.startsWith(BASE) ? await find(pathname.slice(BASE.length) || '/') : null;
   const file = found || path.join(SITE, '404.html');
-  res.writeHead(found ? 200 : 404, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=600' });
-  res.end(req.method === 'HEAD' ? undefined : await readFile(file));
+  const type = TYPES[path.extname(file)] || 'application/octet-stream';
+  const headers = { 'content-type': type, 'cache-control': 'max-age=600' };
+  let body = await readFile(file);
+  if (/^(text|application\/json|image\/svg)/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'])) {
+    headers['content-encoding'] = 'gzip';
+    body = gzipSync(body);
+  }
+  res.writeHead(found ? 200 : 404, headers);
+  res.end(req.method === 'HEAD' ? undefined : body);
 }).listen(Number(process.argv[2]) || 8099, '127.0.0.1');

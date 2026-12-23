@@ -656,7 +656,7 @@ boot(async ({ store }) => {
       h(
         'section',
         { class: 'results panel' },
-        h('p', { class: 'results__eyebrow' }, 'RUN COMPLETE'),
+        h('h2', { class: 'results__eyebrow' }, 'RUN COMPLETE'),
         h('p', { class: ['results__score', r.percent >= 75 ? 'is-good' : r.percent >= 50 ? 'is-mid' : 'is-bad'] }, `${r.percent}%`),
         h('p', { class: 'results__line' }, `${r.score} of ${r.total} correct. ${verdict}`),
         r.timedOut ? h('p', { class: 'results__line results__timeouts' }, `${r.timedOut} ran out of time. Turn timers off in the run settings to practise without the clock.`) : null,

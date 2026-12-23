@@ -1,0 +1,78 @@
+/** axe on every kind of page and on the states a visitor moves through. No violations of any severity are allowed. */
+import { readdirSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
+import { test as base, expect, open, importDeck, answer, DECK } from './helpers.mjs';
+
+// Things that move or fade in would be measured half way.
+const test = base.extend({ contextOptions: { reducedMotion: 'reduce' } });
+
+async function audit(page, state) {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  const found = violations.flatMap((v) => v.nodes.map((n) => `${v.impact} ${v.id}: ${n.target.join(' ')} (${n.failureSummary.split('\n')[1]?.trim()})`));
+  expect.soft(found, state).toEqual([]);
+}
+
+const site = new URL('../../_site/', import.meta.url);
+const pages = readdirSync(site).filter((f) => f.endsWith('.html') && !['runner.html', 'play.html'].includes(f));
+
+for (const file of pages) {
+  test(`${file} is accessible`, async ({ page }) => {
+    if (file === '404.html') await page.goto(file);
+    else await open(page, file);
+    await audit(page, file);
+  });
+}
+
+for (const path of ['javascript/', 'javascript/j02-values-and-types', 'html-css/h02-text-and-meaning', 'python-reference/', 'kql-reference/joins-lookup-and-union', 'docs/how-to-learn-here']) {
+  test(`academy/${path} is accessible`, async ({ page }) => {
+    await open(page, `academy/${path}`);
+    await audit(page, path);
+  });
+}
+
+test('a quiz is accessible from setup to results', async ({ page }) => {
+  await importDeck(page);
+  await audit(page, 'builder with a deck');
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await audit(page, 'setup');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  for (let i = 0; i < DECK.questions.length; i += 1) {
+    await audit(page, `question ${i + 1}`);
+    await answer(page, { wrong: i % 2 === 0 });
+  }
+  await audit(page, 'results');
+  await open(page, 'quizzes.html');
+  await audit(page, 'library with a deck of your own');
+});
+
+test('a lab is accessible from briefing to report', async ({ page }) => {
+  await open(page, 'terminal.html?lab=bash-basics');
+  await audit(page, 'briefing');
+  await page.locator('#open-terminal').click();
+  for (const line of ['pwd', 'nonsense', 'hint']) {
+    await page.locator('#term-input').fill(line);
+    await page.locator('#term-input').press('Enter');
+  }
+  await audit(page, 'terminal');
+  await page.getByRole('button', { name: 'End lab' }).click();
+  await audit(page, 'report');
+});
+
+test('a speed run, an SQL answer and an open data file are accessible', async ({ page }) => {
+  await open(page, 'speedrun.html?ladder=git');
+  await audit(page, 'speed run briefing');
+  await page.getByRole('button', { name: /^Start the clock/ }).click();
+  await audit(page, 'speed run');
+  await open(page, 'sql.html');
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
+  await audit(page, 'SQL result');
+  await open(page, 'data.html#ssh-attack');
+  await expect(page.locator('.dd-chart svg')).toBeVisible();
+  await audit(page, 'data file');
+});
+
+test('an error message is accessible', async ({ page, expectedProblems }) => {
+  expectedProblems.push(/404/, /\[SparkQuill\] SQ_/);
+  await open(page, 'play.html?deck=no-such-deck');
+  await audit(page, 'fault');
+});

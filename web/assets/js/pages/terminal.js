@@ -281,7 +281,7 @@ boot(async ({ store }) => {
       h(
         'section',
         { class: 'results panel' },
-        h('p', { class: 'results__eyebrow' }, 'LAB REPORT'),
+        h('h2', { class: 'results__eyebrow' }, 'LAB REPORT'),
         h('p', { class: ['results__score', r.complete ? 'is-good' : r.done ? 'is-mid' : 'is-bad'], tabindex: '-1' }, title),
         h('p', { class: 'results__line' }, line),
         h('p', { class: 'muted' }, `Hints used: ${r.hints} · wrong commands: ${r.misses} · commands typed: ${r.commands}${entry?.best ? ` · best: ${clock(entry.best)}` : ''}`),

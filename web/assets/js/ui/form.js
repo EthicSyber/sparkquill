@@ -31,5 +31,5 @@ export function bindSelect(obj, key, options, changed = () => {}) {
 export function issueList(issues, strip = '', fallback = '') {
   if (!issues.length) return null;
   const name = (path) => (path.startsWith(strip) ? path.slice(strip.length).replace(/^\./, '') : path) || fallback;
-  return h('ul', { class: 'issues', role: 'alert' }, issues.map((i) => h('li', {}, name(i.path) ? h('code', {}, name(i.path)) : null, ` ${i.message}`)));
+  return h('div', { role: 'alert' }, h('ul', { class: 'issues' }, issues.map((i) => h('li', {}, name(i.path) ? h('code', {}, name(i.path)) : null, ` ${i.message}`))));
 }

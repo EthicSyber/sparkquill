@@ -1,0 +1,45 @@
+/**
+ * The Lighthouse budget (npm run test:lighthouse): one page of each kind must score at least BUDGET
+ * for performance, accessibility and best practices, as a mid-range phone on a slow connection sees it.
+ * Run `sparkquill build` first.
+ */
+import { spawn } from 'node:child_process';
+import { chromium } from '@playwright/test';
+import { launch } from 'chrome-launcher';
+import lighthouse from 'lighthouse';
+
+const BUDGET = 95;
+const TRIES = 3; // performance depends on how busy the machine is, so a page gets its best of three
+const CATEGORIES = ['performance', 'accessibility', 'best-practices'];
+const PAGES = ['', 'quizzes.html', 'play.html?deck=python', 'terminal.html', 'terminal.html?lab=bash-basics', 'academy.html', 'academy/javascript/j02-values-and-types.html', 'api.html', 'data.html'];
+const PORT = 8098;
+const BASE = `http://127.0.0.1:${PORT}/sparkquill/`;
+
+const server = spawn(process.execPath, ['tests/browser/server.mjs', String(PORT)], { stdio: 'inherit' });
+const chrome = await launch({ chromePath: process.env.BROWSER_PATH || chromium.executablePath(), chromeFlags: ['--headless', '--no-sandbox'] });
+let failed = 0;
+try {
+  for (const page of PAGES) {
+    const best = {};
+    let notes = [];
+    for (let i = 0; i < TRIES && !CATEGORIES.every((c) => best[c] >= BUDGET); i += 1) {
+      const { lhr } = await lighthouse(BASE + page, { port: chrome.port, onlyCategories: CATEGORIES, logLevel: 'error' });
+      if (lhr.runtimeError) throw new Error(`${page || 'home'}: ${lhr.runtimeError.message}`);
+      for (const c of CATEGORIES) best[c] = Math.max(best[c] ?? 0, Math.round(lhr.categories[c].score * 100));
+      notes = CATEGORIES.filter((c) => best[c] < BUDGET).flatMap((c) => lhr.categories[c].auditRefs
+        .filter((ref) => ref.weight && lhr.audits[ref.id].score !== null && lhr.audits[ref.id].score < 0.9)
+        .map((ref) => `    ${c}: ${lhr.audits[ref.id].title} ${lhr.audits[ref.id].displayValue ?? ''}`));
+    }
+    const ok = CATEGORIES.every((c) => best[c] >= BUDGET);
+    if (!ok) failed += 1;
+    console.log(`${ok ? '✓' : '✗'} ${page || 'home'}  ${CATEGORIES.map((c) => `${c} ${best[c]}`).join(' · ')}`);
+    if (!ok) console.log(notes.join('\n'));
+  }
+} finally {
+  await chrome.kill();
+  server.kill();
+}
+if (failed) {
+  console.error(`${failed} page(s) under the budget of ${BUDGET}.`);
+  process.exitCode = 1;
+}

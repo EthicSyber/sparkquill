@@ -347,7 +347,7 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
                 rows.append(_cells(lines[i]))
                 i += 1
             parts = ["<div class=\"table-wrap\"><table><thead><tr>"]
-            parts += [f"<th>{_inline(c, ctx)}</th>" for c in head]
+            parts += [f"<th>{_inline(c, ctx)}</th>" if c else "<td></td>" for c in head]  # an empty corner is no heading
             parts.append("</tr></thead><tbody>")
             for row in rows:
                 row = (row + [""] * len(head))[: len(head)]
@@ -371,8 +371,8 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
                     ctx.problems.append(f"[!{callout.group(1)}] is not a callout kind ({', '.join(sorted(CALLOUTS))})")
                 rest = [callout.group(2)] + quote[1:]
                 label = html.escape(CALLOUTS.get(kind, callout.group(1)), quote=False)
-                out.append(f'<aside class="callout callout--{html.escape(kind, quote=True)}">'
-                           f'<p class="callout__title">{label}</p>{_blocks(rest, ctx, None)}</aside>')
+                out.append(f'<div class="callout callout--{html.escape(kind, quote=True)}" role="note">'
+                           f'<p class="callout__title">{label}</p>{_blocks(rest, ctx, None)}</div>')
             else:
                 out.append(f"<blockquote>{_blocks(quote, ctx, None)}</blockquote>")
             continue
