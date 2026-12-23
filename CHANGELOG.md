@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.17] - 2026-12-22
+
+### Added
+
+- **J32: Firewall, a game in the browser** (JavaScript): a complete little arcade game with canvas that you can play in the lesson. It shows why games run too fast on some screens and why balls fly through walls, and a bot plays it for an hour to check the rules.
+- **H22: A portfolio that prints well** (HTML & CSS): one page that's a dark portfolio on the screen and a black and white CV on paper, with page breaks, link addresses, unfolded text and page numbers.
+- Eight questions for the two lesson quizzes. With this, every language has its extra project, and v1.20 is complete.
+
 ## [1.20.16] - 2026-12-22
 
 ### Added
@@ -1260,7 +1268,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.16...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.17...HEAD
+[1.20.17]: https://github.com/EthicSyber/sparkquill/compare/v1.20.16...v1.20.17
 [1.20.16]: https://github.com/EthicSyber/sparkquill/compare/v1.20.15...v1.20.16
 [1.20.15]: https://github.com/EthicSyber/sparkquill/compare/v1.20.14...v1.20.15
 [1.20.14]: https://github.com/EthicSyber/sparkquill/compare/v1.20.13...v1.20.14

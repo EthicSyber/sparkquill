@@ -2195,6 +2195,110 @@
       "answer": "D",
       "category": "H21: Capstone: the Expense Tracker interface",
       "explanation": "Nothing depends on seeing the bars, so they're decoration."
+    },
+    {
+      "id": "h22-q1",
+      "type": "multiple-choice",
+      "prompt": "Your page has light text on a dark background. What happens when it's printed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The background is left out, so the text is pale on white"
+        },
+        {
+          "id": "B",
+          "text": "The whole sheet is printed dark, exactly as on the screen"
+        },
+        {
+          "id": "C",
+          "text": "The browser refuses to print and shows a warning"
+        },
+        {
+          "id": "D",
+          "text": "The colours are swapped, so the text comes out black"
+        }
+      ],
+      "answer": "A",
+      "category": "H22: A portfolio that prints well",
+      "explanation": "Browsers save ink by leaving out backgrounds. Set dark text on white in `@media print`."
+    },
+    {
+      "id": "h22-q2",
+      "type": "multiple-choice",
+      "prompt": "Which rule keeps a job's title and its list together on one page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "page-size: keep"
+        },
+        {
+          "id": "B",
+          "text": "overflow: hidden"
+        },
+        {
+          "id": "C",
+          "text": "break-inside: avoid"
+        },
+        {
+          "id": "D",
+          "text": "position: sticky"
+        }
+      ],
+      "answer": "C",
+      "category": "H22: A portfolio that prints well",
+      "explanation": "Put it on the block that holds both. If the block is longer than a page, it's broken anyway."
+    },
+    {
+      "id": "h22-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the address of a link get onto the paper?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a title attribute on every link"
+        },
+        {
+          "id": "B",
+          "text": "The browser adds it without being asked"
+        },
+        {
+          "id": "C",
+          "text": "With ::after and attr(href) in the print rules"
+        },
+        {
+          "id": "D",
+          "text": "With a second link that's hidden on screens"
+        }
+      ],
+      "answer": "C",
+      "category": "H22: A portfolio that prints well",
+      "explanation": "`content: \" (\" attr(href) \")\"` writes it behind the link, only for print."
+    },
+    {
+      "id": "h22-q4",
+      "type": "multiple-choice",
+      "prompt": "A table is longer than one page. What puts its headings on each page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Having them in thead"
+        },
+        {
+          "id": "B",
+          "text": "Writing them again every 30 rows"
+        },
+        {
+          "id": "C",
+          "text": "Setting position: fixed on them"
+        },
+        {
+          "id": "D",
+          "text": "Putting break-after: page on the table"
+        }
+      ],
+      "answer": "A",
+      "category": "H22: A portfolio that prints well",
+      "explanation": "Browsers repeat a `thead` at the top of each page. A heading row in `tbody` is printed only once."
     }
   ]
 }

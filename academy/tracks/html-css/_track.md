@@ -44,7 +44,7 @@ Blocks marked **editable** have a **▶ Run** button. Change the HTML or CSS, pr
 | 2. CSS foundations | H7–H10 | select elements, predict the cascade, control the box model, and set type and color |
 | 3. Layout | H11–H14 | position things, build layouts with flexbox and grid, and make them responsive |
 | 4. Polish and modern CSS | H15–H17 | theme with custom properties, animate, and use today's CSS features |
-| 5. Real pages | H18–H21 | audit accessibility, style real UI, organize your CSS, and ship the capstone |
+| 5. Real pages | H18–H22 | audit accessibility, style real UI, organize your CSS, ship the capstone, and make a page that prints well |
 
 ## How it fits with the other tracks
 

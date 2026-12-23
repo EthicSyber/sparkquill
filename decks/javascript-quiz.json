@@ -2714,6 +2714,110 @@
       "answer": "A",
       "category": "J31: Keep, a form that never loses your words",
       "explanation": "The first failing input is often long and messy. Shrinking makes it simpler as long as it still fails, so what's left is usually the cause."
+    },
+    {
+      "id": "j32-q1",
+      "type": "multiple-choice",
+      "prompt": "A ball moves 4 units in every picture. What's wrong with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's faster on screens with more pictures a second"
+        },
+        {
+          "id": "B",
+          "text": "It gets slower the longer the game is running"
+        },
+        {
+          "id": "C",
+          "text": "It can only move to the right and downwards"
+        },
+        {
+          "id": "D",
+          "text": "It's blurred on screens with many small dots"
+        }
+      ],
+      "answer": "A",
+      "category": "J32: Firewall, a game in the browser",
+      "explanation": "A 120 screen shows twice as many pictures as a 60 one, so the ball goes twice as fast. The movement must depend on time."
+    },
+    {
+      "id": "j32-q2",
+      "type": "multiple-choice",
+      "prompt": "What do fixed steps solve that `speed * seconds` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a fast computer, the ball gets too fast"
+        },
+        {
+          "id": "B",
+          "text": "The ball moves too slowly on small screens"
+        },
+        {
+          "id": "C",
+          "text": "On a slow computer, the ball can jump over things"
+        },
+        {
+          "id": "D",
+          "text": "The numbers get too large after an hour"
+        }
+      ],
+      "answer": "C",
+      "category": "J32: Firewall, a game in the browser",
+      "explanation": "With few pictures a second, each move is long. Small steps of the same size can't skip the bar."
+    },
+    {
+      "id": "j32-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find out if a ball touches a brick?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Compare the colour under the ball with the colour of the brick"
+        },
+        {
+          "id": "B",
+          "text": "Check if the middle of the ball is inside the brick"
+        },
+        {
+          "id": "C",
+          "text": "Compare the radius with the distance to the brick's nearest point"
+        },
+        {
+          "id": "D",
+          "text": "Listen for the `collision` event of the canvas"
+        }
+      ],
+      "answer": "C",
+      "category": "J32: Firewall, a game in the browser",
+      "explanation": "The nearest point comes from clamping the ball's position to the edges of the box."
+    },
+    {
+      "id": "j32-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the game keep its rules in a file that never touches the canvas?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that Node can play the game in a test"
+        },
+        {
+          "id": "B",
+          "text": "So that the browser draws more pictures a second"
+        },
+        {
+          "id": "C",
+          "text": "So that the best score can be saved for longer"
+        },
+        {
+          "id": "D",
+          "text": "So that nobody can read the rules in the page"
+        }
+      ],
+      "answer": "A",
+      "category": "J32: Firewall, a game in the browser",
+      "explanation": "Without a screen, a bot can play an hour in less than a second and check after each step what must always be true."
     }
   ]
 }

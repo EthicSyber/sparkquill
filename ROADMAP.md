@@ -162,7 +162,7 @@ Asked for on 2026-12-21: SQL, NoSQL and KQL. Shipped in parts: SQL in 1.18.0, No
 - ✅ Notes in Markdown, and notes inside the XP profile export (1.19.6: notes take a safe Markdown subset with a preview; "Download as Markdown" for every note; one backup file with your XP profile and every note, restorable on the site and with `sparkquill profile --import`)
 - ✅ Full-text lesson search (1.19.5: an index of every lesson, reference page and doc, built at build time; results link to the matching section and quote it)
 
-## v1.20: Academy, wider 🔨
+## v1.20: Academy, wider ✅
 
 After the outline lessons are written, every school grows: more projects to build on, and more on writing code that holds up.
 
@@ -170,7 +170,7 @@ After the outline lessons are written, every school grows: more projects to buil
 - 💭 Data dashboard, next: Zstandard-compressed Parquet in every browser, packet captures (pcap), and joining two files
 - ✅ **Security dashboards** as projects: ✅ a sign-in and alert dashboard in KQL and Sentinel workbooks (K10, 1.20.4), ✅ a log dashboard in Python (P10, 1.20.5), ✅ a live web dashboard for the C# Sentinel project (1.20.6)
 - ✅ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults. ✅ Python (P11) and Rust (R10), 1.20.7; ✅ C (C10) and C# (M31), 1.20.8; ✅ JavaScript (J31) and SQL (S10), 1.20.9; ✅ NoSQL (N10), KQL (K11) and Bash (LX12), 1.20.10
-- 🔨 More projects in Rust, Python, C, SQL, NoSQL, KQL and web development: ✅ a search engine for notes in Python (P12) and a crash-safe key-value store in Rust (R11), 1.20.14; ✅ a CHIP-8 emulator in C (C11) and room bookings that can't overlap in SQL (S11), 1.20.15; ✅ a map search in MongoDB and Redis (N11) and risk scores from weak signals in KQL (K12), 1.20.16; ⬜ JavaScript and HTML & CSS
+- ✅ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development: ✅ a search engine for notes in Python (P12) and a crash-safe key-value store in Rust (R11), 1.20.14; ✅ a CHIP-8 emulator in C (C11) and room bookings that can't overlap in SQL (S11), 1.20.15; ✅ a map search in MongoDB and Redis (N11) and risk scores from weak signals in KQL (K12), 1.20.16; ✅ a canvas game in JavaScript (J32) and a portfolio that prints well in HTML & CSS (H22), 1.20.17
 - ✅ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest: ✅ **Cinderdeep**, a stealth roguelike in C# (✅ D0–D4 in 1.20.11: the window, maps, turns, random levels and line of sight; ✅ D5–D10 in 1.20.12: path finding, drone brains, items, replays, balance and shipping), ✅ **Small C# tools** in 1.20.13 (T1–T6: duplicate finder, secret scanner, link checker, password vault, spreadsheet, chat server)
 - ✅ **Linux from the ground up**: a 12-lesson Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match. LX0–LX3 and two labs (1.20.1), LX4–LX7 and three labs (1.20.2), LX8–LX11 and three labs (1.20.3)
 
