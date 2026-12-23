@@ -201,14 +201,14 @@ Make the foundation provably solid before adding features.
 - ✅ Builder: undo and redo, drag to reorder, collapse question cards (v1.22.3)
 - ✅ "Report a problem with this question" link that opens a prefilled GitHub issue (v1.22.3)
 
-## v1.23: Study modes ⬜
+## v1.23: Study modes 🔨
 
 Turn a quiz runner into a study tool.
 
-- ⬜ **Exam mode**: a whole-run timer (per-question timers shipped in v1.3), no feedback until the end, CCNA-style pacing (configurable minutes and question count)
+- ✅ **Exam mode** (v1.23.0): a whole-run timer, no feedback until the end, CCNA-style pacing (configurable minutes and question count), also in the terminal (`sparkquill play --exam`)
 - ⬜ **Weak spots**: a run built from the questions you miss most, across all decks
 - ⬜ **Spaced repetition** (Leitner boxes) per question, stored locally
-- ⬜ Flag questions during a run and review flagged ones afterwards
+- ✅ Flag questions during a run and review flagged ones afterwards (v1.23.0)
 - ⬜ **Stats page**: score trends per deck and category, streaks, time per question
 - ⬜ Export results to CSV
 

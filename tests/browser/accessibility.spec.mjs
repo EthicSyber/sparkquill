@@ -48,6 +48,14 @@ test('a quiz is accessible from setup to results', async ({ page }) => {
     await answer(page, { wrong: i % 2 === 0 });
   }
   await audit(page, 'results');
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByRole('radio', { name: /^Exam/ }).check();
+  await audit(page, 'exam setup');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await page.getByRole('button', { name: 'Flag' }).click();
+  await audit(page, 'exam question');
+  for (let i = 0; i < DECK.questions.length; i += 1) await answer(page, { wrong: i === 0, exam: true });
+  await audit(page, 'exam results');
   await open(page, 'quizzes.html');
   await audit(page, 'library with a deck of your own');
 });

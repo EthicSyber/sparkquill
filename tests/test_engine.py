@@ -1,6 +1,7 @@
 import pytest
 
 from sparkquill import QuizSession
+from sparkquill.engine import MAX_EXAM_MINUTES, exam_pace
 from sparkquill.errors import ErrorCode, InvalidArgumentError, QuizStateError
 
 
@@ -125,3 +126,35 @@ def test_timeout_and_elapsed_are_checked():
     s.answer("uptime", elapsed=3)
     with pytest.raises(QuizStateError):
         s.timeout()
+
+
+def test_exam_pace_matches_the_website():
+    assert [exam_pace(n) for n in (1, 5, 10, 50, 100, 5000)] == [2, 6, 12, 60, 120, MAX_EXAM_MINUTES]
+
+
+def test_an_exam_has_one_clock_and_can_be_handed_in(deck):
+    s = QuizSession.create(deck, exam_minutes=10, seed=1)
+    assert s.exam_minutes == 10 and not s.timed and not s.lessons
+    assert QuizSession.restore(deck, s.to_dict()).exam_ends_at == s.exam_ends_at
+    assert QuizSession.create(deck).exam_ends_at is None
+    _, q, _ = s.current()
+    s.answer(list(q.answer) if q.is_multi else q.accept[0] if q.is_command else q.answer[0], elapsed=3.14159)
+    s.next()
+    s.state["startedAt"] = "2026-01-01T00:00:00.000Z"
+    s.finish()
+    r = s.results()
+    assert r.score == 1 and len(r.unanswered) == r.total - 1 == len(r.missed)
+    assert s.state["responses"][0]["seconds"] == 3.1
+    assert s.state["finishedAt"].startswith("2026-01-01T00:10:00")
+    with pytest.raises(QuizStateError):
+        s.finish()
+
+
+@pytest.mark.parametrize("minutes", [0, -1, 1.5, True, "30", 601])
+def test_bad_exam_minutes_are_refused(deck, minutes):
+    with pytest.raises(InvalidArgumentError):
+        QuizSession.create(deck, exam_minutes=minutes)
+    saved = QuizSession.create(deck, exam_minutes=5).to_dict()
+    saved["settings"]["examMinutes"] = minutes
+    with pytest.raises(QuizStateError):
+        QuizSession.restore(deck, saved)

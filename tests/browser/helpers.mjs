@@ -86,12 +86,17 @@ const RIGHT = { q1: ['443'], q2: ['True'], q3: ['10.0.0.0/8', '192.168.0.0/16'],
 const WRONG = { q1: ['80'], q2: ['False'], q3: ['8.8.8.0/24'], q4: 'ls' };
 
 /** Answer the DECK question on screen and go on to the next. Returns its id. */
-export async function answer(page, { wrong = false } = {}) {
+export async function answer(page, { wrong = false, exam = false } = {}) {
   const prompt = (await page.locator('#q-prompt').innerText()).trim();
   const { id } = DECK.questions.find((q) => q.prompt === prompt);
   const reply = (wrong ? WRONG : RIGHT)[id];
   if (typeof reply === 'string') await page.getByLabel('Your answer').fill(reply);
   else for (const text of reply) await page.locator('.choice').filter({ hasText: text }).click();
+  if (exam) {
+    await page.getByRole('button', { name: 'Next question' }).click();
+    await expect(page.locator('.verdict')).toHaveCount(0);
+    return id;
+  }
   await page.getByRole('button', { name: /^(Lock in|Run)$/ }).click();
   await expect(page.locator('.verdict')).toContainText(wrong ? 'ACCESS DENIED' : 'ACCESS GRANTED');
   await page.getByRole('button', { name: /^(Next question|View results)$/ }).click();

@@ -16,6 +16,16 @@ import { isMatch, trim, MAX_INPUT } from './matching.js';
 
 export const SESSION_VERSION = 1;
 
+/** Minutes an exam may last. */
+export const MAX_EXAM_MINUTES = 600;
+/** Exam pacing: the CCNA gives 120 minutes for about 100 questions. */
+export const EXAM_SECONDS_PER_QUESTION = 72;
+
+/** The usual number of minutes for an exam of `count` questions. */
+export function examPace(count) {
+  return Math.min(MAX_EXAM_MINUTES, Math.max(1, Math.ceil((count * EXAM_SECONDS_PER_QUESTION) / 60)));
+}
+
 export class QuizSession {
   /** Use QuizSession.create or QuizSession.restore. */
   constructor(deck, state) {
@@ -37,6 +47,8 @@ export class QuizSession {
    * @param {number}  [options.seed]        For reproducible order.
    * @param {boolean} [options.timed=true]   false ignores every question's timeLimit.
    * @param {boolean} [options.lessons=true] false skips lesson briefings.
+   * @param {number}  [options.examMinutes] Makes the run an exam: one clock for the whole run, which starts now
+   *   and never pauses. Question timers and lessons are off.
    */
   static create(deck, options = {}) {
     ensure(deck && Array.isArray(deck.questions), InvalidArgumentError, 'QuizSession.create needs a validated deck.');
@@ -50,13 +62,23 @@ export class QuizSession {
       seed = newSeed(),
       timed = true,
       lessons = true,
+      examMinutes = null,
     } = options;
+    const exam = examMinutes !== null;
 
     if (difficulty !== undefined && difficulty !== '') {
       ensure(DIFFICULTIES.includes(difficulty), InvalidArgumentError, `Unknown difficulty "${difficulty}".`);
     }
     if (limit !== undefined && limit !== null && limit !== '') {
       ensure(Number.isInteger(limit) && limit > 0, InvalidArgumentError, 'Question limit must be a positive whole number.');
+    }
+
+    if (exam) {
+      ensure(
+        Number.isInteger(examMinutes) && examMinutes > 0 && examMinutes <= MAX_EXAM_MINUTES,
+        InvalidArgumentError,
+        `Exam minutes must be a whole number from 1 to ${MAX_EXAM_MINUTES}.`,
+      );
     }
 
     let pool = deck.questions;
@@ -102,8 +124,9 @@ export class QuizSession {
         limit: limit || null,
         difficulty: difficulty || null,
         category: category || null,
-        timed: timed !== false,
-        lessons: lessons !== false,
+        timed: timed !== false && !exam,
+        lessons: lessons !== false && !exam,
+        examMinutes,
       },
     });
   }
@@ -138,6 +161,10 @@ export class QuizSession {
       }
     });
     if (saved.responses.length < saved.index || saved.responses.length > saved.index + 1) fail('answers are out of step');
+    const minutes = saved.settings?.examMinutes ?? null;
+    if (minutes !== null && !(Number.isInteger(minutes) && minutes > 0 && minutes <= MAX_EXAM_MINUTES && !Number.isNaN(Date.parse(saved.startedAt)))) {
+      fail('its exam clock is invalid');
+    }
     return new QuizSession(deck, structuredCloneSafe(saved));
   }
 
@@ -166,6 +193,16 @@ export class QuizSession {
   /** False when the run was started with lessons off. */
   get lessons() {
     return this.state.settings?.lessons !== false;
+  }
+
+  /** Length of the exam in minutes, or null for a practice run. */
+  get examMinutes() {
+    return this.state.settings?.examMinutes ?? null;
+  }
+
+  /** When the exam clock runs out (milliseconds since 1970), or null for a practice run. */
+  get examEndsAt() {
+    return this.examMinutes === null ? null : Date.parse(this.state.startedAt) + this.examMinutes * 60_000;
   }
 
   /** Seconds allowed for a question in this run, or null when untimed. */
@@ -202,7 +239,7 @@ export class QuizSession {
   /**
    * Answer the current question.
    * @param {string|string[]} selection  One choice id, or several for multi-select.
-   * @param {{elapsed?: number}} [options]  Seconds taken. On a timed question a late answer is recorded but wrong.
+   * @param {{elapsed?: number}} [options]  Seconds taken, kept with the answer. On a timed question a late answer is recorded but wrong.
    * @returns {{correct:boolean, choiceIds:string[], answer:string[], explanation?:string, timedOut:boolean}}
    */
   answer(selection, { elapsed } = {}) {
@@ -222,7 +259,7 @@ export class QuizSession {
     const correct = !late && picked.length === expected.length && expected.every((id) => picked.includes(id));
     // Keep the order the choices were shown in, for stable display and storage.
     const choiceIds = question.choices.map((c) => c.id).filter((id) => picked.includes(id));
-    this.state.responses.push(record({ questionId: question.id, choiceIds, correct }, late));
+    this.state.responses.push(record({ questionId: question.id, choiceIds, correct }, late, elapsed));
     return { correct, choiceIds, answer: expected, explanation: question.explanation, timedOut: late };
   }
 
@@ -233,7 +270,7 @@ export class QuizSession {
     const { question } = this.current();
     const typed = question.type === 'command';
     const entry = typed ? { questionId: question.id, input: '' } : { questionId: question.id, choiceIds: [] };
-    this.state.responses.push({ ...entry, correct: false, timedOut: true });
+    this.state.responses.push(record({ ...entry, correct: false }, true, this.timeLimit(question)));
     return {
       correct: false,
       timedOut: true,
@@ -264,7 +301,7 @@ export class QuizSession {
     }
     const late = this.isLate(question, elapsed);
     const correct = !late && isMatch(input, question.accept, question.match, question.caseSensitive);
-    this.state.responses.push(record({ questionId: question.id, input, correct }, late));
+    this.state.responses.push(record({ questionId: question.id, input, correct }, late, elapsed));
     return { correct, input, choiceIds: [], answer: [], accept: question.accept, explanation: question.explanation, timedOut: late };
   }
 
@@ -280,6 +317,21 @@ export class QuizSession {
     return true;
   }
 
+  /**
+   * End the run now. Every question without an answer counts as wrong and is marked
+   * `unanswered`. For an exam whose clock ran out, or one handed in early.
+   */
+  finish() {
+    if (this.isComplete) throw new QuizStateError('The quiz is already complete.');
+    for (const questionId of this.state.order.slice(this.state.responses.length)) {
+      const typed = this.byId.get(questionId).type === 'command';
+      this.state.responses.push({ questionId, ...(typed ? { input: '' } : { choiceIds: [] }), correct: false, unanswered: true });
+    }
+    this.state.index = this.total;
+    const now = Date.now();
+    this.state.finishedAt = new Date(this.examEndsAt === null ? now : Math.min(now, this.examEndsAt)).toISOString();
+  }
+
   /** Summary for the results screen. Only valid once complete. */
   results() {
     if (!this.isComplete) throw new QuizStateError('Results are only available once the quiz is complete.');
@@ -287,22 +339,21 @@ export class QuizSession {
     const score = this.score;
     const byCategory = {};
     const byDifficulty = {};
-    const missed = [];
-    let timedOut = 0;
+    const answers = [];
     for (const r of this.state.responses) {
-      if (r.timedOut) timedOut += 1;
       const q = this.byId.get(r.questionId);
       tally(byCategory, q.category || 'General', r.correct);
       tally(byDifficulty, q.difficulty || 'unrated', r.correct);
-      if (!r.correct) {
-        missed.push({
-          question: q,
-          chosen: (q.choices || []).filter((c) => (r.choiceIds || []).includes(c.id)),
-          correct: (q.choices || []).filter((c) => answerIds(q).includes(c.id)),
-          input: r.input ?? null,
-          timedOut: Boolean(r.timedOut),
-        });
-      }
+      answers.push({
+        question: q,
+        isCorrect: r.correct,
+        chosen: (q.choices || []).filter((c) => (r.choiceIds || []).includes(c.id)),
+        correct: (q.choices || []).filter((c) => answerIds(q).includes(c.id)),
+        input: r.input ?? null,
+        seconds: r.seconds ?? null,
+        timedOut: Boolean(r.timedOut),
+        unanswered: Boolean(r.unanswered),
+      });
     }
     return {
       deckId: this.deck.id,
@@ -312,8 +363,11 @@ export class QuizSession {
       percent: total ? Math.round((score / total) * 100) : 0,
       byCategory,
       byDifficulty,
-      missed,
-      timedOut,
+      answers,
+      missed: answers.filter((a) => !a.isCorrect),
+      timedOut: answers.filter((a) => a.timedOut).length,
+      unanswered: answers.filter((a) => a.unanswered).length,
+      examMinutes: this.examMinutes,
       startedAt: this.state.startedAt,
       finishedAt: this.state.finishedAt,
       settings: this.state.settings,
@@ -336,8 +390,9 @@ export function deckDifficulties(deck) {
   return DIFFICULTIES.filter((d) => present.has(d));
 }
 
-function record(entry, late) {
+function record(entry, late, elapsed) {
   if (late) entry.timedOut = true;
+  if (typeof elapsed === 'number') entry.seconds = Math.round(elapsed * 10) / 10;
   return entry;
 }
 

@@ -269,12 +269,16 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 
 def cmd_play(args: argparse.Namespace) -> int:
-    from .engine import QuizSession
+    from .engine import QuizSession, exam_pace
     from .tui import play
     deck = load_deck(_resolve_deck(args.deck))
-    session = QuizSession.create(deck, limit=args.limit, difficulty=args.difficulty, category=args.category,
-                                 shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
-                                 seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons)
+    options = dict(limit=args.limit, difficulty=args.difficulty, category=args.category,
+                   shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
+                   seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons)
+    session = QuizSession.create(deck, **options)
+    if args.exam is not None:
+        minutes = exam_pace(session.total) if args.exam is True else args.exam
+        session = QuizSession.create(deck, **options, exam_minutes=minutes)
     percent = play(deck, session)
     if percent >= 0 and not args.no_xp:
         r = session.results()
@@ -567,6 +571,8 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--category", help="only questions in this category (see `sparkquill info`)")
     s.add_argument("--seed", type=int, help="same seed, same order")
     s.add_argument("--no-shuffle", action="store_true", help="keep the deck's question and choice order")
+    s.add_argument("--exam", type=int, nargs="?", const=True, metavar="MINUTES",
+                   help="one clock for the whole run and no marking until the end (default: 72 seconds a question)")
     s.add_argument("--no-timer", action="store_true", help="ignore question time limits")
     s.add_argument("--no-lessons", action="store_true", help="skip lesson briefings")
     s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")

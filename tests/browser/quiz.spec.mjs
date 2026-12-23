@@ -105,3 +105,69 @@ test('a published question can be reported, a deck of your own not', async ({ pa
   await expect(page.locator('.review__item')).toHaveCount(4);
   await expect(report).toHaveCount(0);
 });
+
+test('an exam marks nothing until the end, and flagged questions can be reviewed', async ({ page }) => {
+  await importDeck(page);
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByLabel('Shuffle questions').uncheck();
+  await expect(page.getByLabel('Exam minutes')).toBeHidden();
+  await page.getByRole('radio', { name: /^Exam/ }).check();
+  await expect(page.getByLabel('Exam minutes')).toHaveValue('5');
+  await page.getByLabel('Exam minutes').fill('0');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await expect(page.locator('.form-error')).toContainText('from 1 to 600');
+  await page.getByLabel('Exam minutes').fill('7');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await expect(page.locator('.hud')).toContainText(/Exam.*(7:00|6:5\d)/is);
+  await expect(page.locator('.hud')).not.toContainText('Score');
+  await page.keyboard.press('f');
+  await expect(page.getByRole('button', { name: 'Flagged' })).toHaveAttribute('aria-pressed', 'true');
+  for (let i = 0; i < DECK.questions.length; i += 1) await answer(page, { wrong: i === 1, exam: true });
+
+  await expect(page.locator('.results')).toContainText('EXAM COMPLETE');
+  await expect(page.locator('.results')).toContainText('of 7:00');
+  await expect(page.locator('.results__score')).toHaveText('75%');
+  await expect(page.locator('.review').first()).toContainText('Flagged (1)');
+  await page.getByRole('button', { name: 'Retry 1 flagged' }).click();
+  await expect(page.locator('.hud')).toContainText('Score');
+  await expect(page.getByRole('button', { name: 'Flagged' })).toBeVisible();
+  await answer(page);
+  await expect(page.locator('.results__score')).toHaveText('100%');
+});
+
+test('the exam clock runs on while the page is closed, and ends the exam', async ({ page }) => {
+  await page.clock.install();
+  await importDeck(page);
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByRole('radio', { name: /^Exam/ }).check();
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await answer(page, { exam: true });
+  await page.clock.fastForward(60_000);
+  await page.reload();
+  await page.getByRole('button', { name: /^Resume exam \(1\/4 answered/ }).click();
+  await expect(page.locator('.hud')).toContainText(/3:5\d|4:00/);
+  await page.clock.runFor(241_000);
+  await expect(page.locator('.results')).toContainText('3 questions had no answer');
+  await expect(page.locator('.results__score')).toHaveText('25%');
+
+  await page.getByRole('button', { name: 'Run again' }).click();
+  await page.locator('#q-prompt').waitFor();
+  await open(page, 'quizzes.html');
+  await page.clock.fastForward(600_000);
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await expect(page.locator('.results__score')).toHaveText('0%');
+});
+
+test('an exam can be handed in early', async ({ page }) => {
+  await importDeck(page);
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByRole('radio', { name: /^Exam/ }).check();
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await answer(page, { exam: true });
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.getByRole('button', { name: 'Hand in' }).click();
+  await expect(page.locator('.hud')).toContainText('2/4');
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: 'Hand in' }).click();
+  await expect(page.locator('.results__score')).toHaveText('25%');
+});

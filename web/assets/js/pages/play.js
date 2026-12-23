@@ -3,7 +3,8 @@ import { VERSION, boot } from '../ui/shell.js';
 import { h, mount, $, param, richText, exhibit, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
 import { loadDeck } from '../core/decks.js';
-import { QuizSession, deckCategories, deckDifficulties } from '../core/engine.js';
+import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../core/engine.js';
+import { isFlagged, loadFlags, setFlag } from '../core/study.js';
 import { answerIds } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
@@ -12,6 +13,8 @@ import { isSparkQuillError } from '../core/errors.js';
 import { reportUrl } from '../core/report.js';
 
 const KEYS = '12345678';
+/** Longer than this on one question means the player left it open and walked away. */
+const MAX_SECONDS = 600;
 
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS',
@@ -27,6 +30,13 @@ const LANGUAGE_LABEL = {
   text: 'Text',
 };
 const DEFAULT_SHELL = { 'cisco-ios': 'Router#', bash: '$', powershell: 'PS>', python: '>>>', csharp: '>', javascript: '>', sql: 'SQL>', kql: 'KQL>' };
+
+/** 75 → "1:15", 3700 → "1:01:40". */
+function clockText(seconds) {
+  const whole = Math.ceil(Math.max(0, seconds));
+  const tail = `${String(Math.floor(whole / 60) % 60).padStart(whole >= 3600 ? 2 : 1, '0')}:${String(whole % 60).padStart(2, '0')}`;
+  return whole >= 3600 ? `${Math.floor(whole / 3600)}:${tail}` : tail;
+}
 
 /** How the right answer reads for a typed question (regex patterns are labelled as such). */
 function acceptedText(question) {
@@ -75,46 +85,141 @@ boot(async ({ store }) => {
   }
 
   /**
-   * Count down `limit` seconds into `el`. Calls onTimeout once at zero.
-   * Returns a function giving the seconds used so far.
+   * Count down into `el` until `left()` (seconds) reaches zero, then call onTimeout once.
+   * `low` is when the clock turns red; `warnings` are the moments a screen reader hears.
    */
-  function startTimer(limit, el, onTimeout) {
+  function startTimer(el, { limit, left, low, warnings, onTimeout }) {
     stopTimer();
-    const started = performance.now();
-    const elapsed = () => (performance.now() - started) / 1000;
     const label = el.querySelector('.countdown__value');
     const fill = el.querySelector('.countdown__fill');
     const live = el.querySelector('.countdown__live');
-    let announced = false;
+    // A warning whose moment has passed is not given late, on the next question.
+    const waiting = warnings.filter(([at]) => left() > at);
     const tick = () => {
-      const left = Math.max(0, limit - elapsed());
-      const whole = Math.ceil(left);
-      label.textContent = `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
-      fill.style.setProperty('width', `${(left / limit) * 100}%`);
-      el.classList.toggle('is-low', left <= Math.min(10, limit / 3));
-      if (!announced && left <= 10 && limit > 10) {
-        announced = true;
-        live.textContent = '10 seconds left';
-      }
-      if (left <= 0) {
+      const now = Math.max(0, left());
+      label.textContent = clockText(now);
+      fill.style.setProperty('width', `${Math.min(100, (now / limit) * 100)}%`);
+      el.classList.toggle('is-low', now <= low);
+      if (waiting.length && now <= waiting[0][0]) live.textContent = waiting.shift()[1];
+      if (now <= 0) {
         stopTimer();
         onTimeout();
       }
     };
-    tick();
     timer = setInterval(tick, 200);
-    return elapsed;
+    tick();
   }
 
-  /** The HUD countdown for a timed question. */
+  /** Seconds since now, for the time a question takes. */
+  function stopwatch() {
+    const started = performance.now();
+    return () => (performance.now() - started) / 1000;
+  }
+
+  /**
+   * Start whichever clock the question on screen runs under: its own, the exam's or none.
+   * Returns a function giving the seconds spent on the question.
+   */
+  function runClock(clock, limit, showOutcome) {
+    const elapsed = stopwatch();
+    if (session.examEndsAt !== null) {
+      startTimer(clock, {
+        limit: session.examMinutes * 60,
+        left: () => (session.examEndsAt - Date.now()) / 1000,
+        low: Math.min(300, session.examMinutes * 6),
+        warnings: [
+          [300, '5 minutes left'],
+          [60, '1 minute left'],
+        ],
+        onTimeout: guard(endExam),
+      });
+    } else if (limit) {
+      startTimer(clock, {
+        limit,
+        left: () => limit - elapsed(),
+        low: Math.min(10, limit / 3),
+        warnings: limit > 10 ? [[10, '10 seconds left']] : [],
+        onTimeout: guard(() => {
+          if (session.isAnswered) return;
+          const result = session.timeout();
+          save();
+          showOutcome(result);
+        }),
+      });
+      return elapsed;
+    }
+    return () => Math.min(MAX_SECONDS, elapsed());
+  }
+
+  /** Mark the exam as it stands and show the results. */
+  function endExam() {
+    if (session.isComplete) return;
+    session.finish();
+    save();
+    renderResults();
+  }
+
+  /** Record an answer. In an exam that goes straight on to the next question. */
+  function submitAnswer(picked, elapsed, showOutcome) {
+    if (session.examEndsAt !== null && Date.now() >= session.examEndsAt) return endExam();
+    const result = session.answer(picked, { elapsed: elapsed() });
+    if (session.examMinutes !== null) return goOn();
+    save();
+    return showOutcome(result);
+  }
+
+  function goOn() {
+    const more = session.next();
+    save();
+    if (more) renderQuestion();
+    else renderResults();
+  }
+
+  /** The HUD countdown for a timed question or an exam. */
   function countdown(limit) {
     return h(
       'div',
-      { class: 'countdown', role: 'timer', 'aria-label': `Time limit ${limit} seconds` },
+      { class: 'countdown', role: 'timer', 'aria-label': limit ? `Time limit ${limit} seconds` : `Exam time, ${session.examMinutes} minutes in all` },
       h('span', { class: 'countdown__icon', 'aria-hidden': 'true' }, '⏱'),
       h('strong', { class: 'countdown__value' }, ''),
       h('span', { class: 'countdown__track', 'aria-hidden': 'true' }, h('span', { class: 'countdown__fill' })),
       h('span', { class: 'visually-hidden countdown__live', 'aria-live': 'assertive' }),
+    );
+  }
+
+  /** The button that flags a question, here and in the review. */
+  function flagButton(question) {
+    const button = h('button', { class: 'btn btn--ghost btn--small flag-btn', type: 'button' });
+    const draw = (on) => {
+      button.setAttribute('aria-pressed', String(on));
+      mount(button, h('span', { 'aria-hidden': 'true' }, on ? '⚑ ' : '⚐ '), on ? 'Flagged' : 'Flag');
+    };
+    draw(isFlagged(loadFlags(store), deckId, question.id));
+    button.addEventListener('click', () => {
+      try {
+        draw(setFlag(store, deckId, question.id, button.getAttribute('aria-pressed') !== 'true'));
+      } catch (err) {
+        toastError(err);
+      }
+    });
+    return button;
+  }
+
+  /** Pause, or in an exam (whose clock cannot be paused) hand it in. */
+  function leaveButton() {
+    if (session.examMinutes === null) return h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause');
+    return h(
+      'button',
+      {
+        class: 'btn btn--ghost',
+        type: 'button',
+        onclick: guard(() => {
+          const open = session.total - session.index;
+          // eslint-disable-next-line no-alert
+          if (window.confirm(`Hand in the exam now? ${open} question${open === 1 ? ' has' : 's have'} no answer and will count as wrong.`)) endExam();
+        }),
+      },
+      'Hand in',
     );
   }
 
@@ -162,6 +267,12 @@ boot(async ({ store }) => {
         store.remove(sessionKey);
       }
     }
+    if (resumable && resumable.examEndsAt !== null && Date.now() >= resumable.examEndsAt) {
+      // The exam ran out while the page was closed: mark what was answered.
+      session = resumable;
+      endExam();
+      return;
+    }
 
     const difficulties = deckDifficulties(deck);
     const categories = deckCategories(deck);
@@ -171,6 +282,22 @@ boot(async ({ store }) => {
       'form',
       { class: 'setup panel', novalidate: true },
       h('h2', { class: 'panel__title' }, 'Configure run'),
+      h(
+        'fieldset',
+        { class: 'modes-pick' },
+        h('legend', { class: 'field__label' }, 'Mode'),
+        [
+          ['practice', 'Practice', 'See the answer and the explanation after each question.'],
+          ['exam', 'Exam', 'One clock for the whole run. Nothing is marked until the end, and there is no going back.'],
+        ].map(([value, name, about]) =>
+          h(
+            'label',
+            { class: 'modes-pick__item' },
+            h('input', { type: 'radio', name: 'mode', value, checked: value === 'practice' }),
+            h('span', {}, h('strong', {}, name), h('span', { class: 'modes-pick__about' }, about)),
+          ),
+        ),
+      ),
       h(
         'div',
         { class: 'field-grid' },
@@ -213,17 +340,29 @@ boot(async ({ store }) => {
           : null,
       ),
       h(
+        'label',
+        { class: 'field exam-minutes', hidden: true },
+        h('span', { class: 'field__label' }, 'Exam minutes'),
+        h('input', { type: 'number', name: 'minutes', min: '1', max: String(MAX_EXAM_MINUTES), step: '1', inputmode: 'numeric', autocomplete: 'off' }),
+        h('span', { class: 'field__hint' }, '72 seconds a question is about the pace of the CCNA exam. The clock keeps running if you close the page.'),
+      ),
+      h(
         'div',
         { class: 'toggles' },
         h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleQuestions', checked: true }), h('span', {}, 'Shuffle questions')),
         h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleChoices', checked: true }), h('span', {}, 'Shuffle answers')),
         hasLessons
-          ? h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'lessons', checked: true }), h('span', {}, 'Lesson before each question'))
+          ? h(
+              'label',
+              { class: 'toggle practice-only' },
+              h('input', { type: 'checkbox', name: 'lessons', checked: true }),
+              h('span', {}, 'Lesson before each question'),
+            )
           : null,
         hasTimers
           ? h(
               'label',
-              { class: 'toggle' },
+              { class: 'toggle practice-only' },
               h('input', { type: 'checkbox', name: 'timed', checked: true }),
               h('span', {}, 'Timed challenge (countdown per question)'),
             )
@@ -245,11 +384,31 @@ boot(async ({ store }) => {
                   renderQuestion();
                 }),
               },
-              `Resume (${resumable.index + (resumable.isAnswered ? 1 : 0)}/${resumable.total} answered)`,
+              resumable.examEndsAt === null
+                ? `Resume (${resumable.index + (resumable.isAnswered ? 1 : 0)}/${resumable.total} answered)`
+                : `Resume exam (${resumable.index}/${resumable.total} answered, clock running)`,
             )
           : null,
       ),
     );
+
+    /** How many questions the chosen settings give. */
+    const poolSize = () => {
+      const { limit, difficulty, category } = Object.fromEntries(new FormData(form));
+      const pool = deck.questions.filter((q) => (!difficulty || q.difficulty === difficulty) && (!category || q.category === category)).length;
+      return limit ? Math.min(Number(limit), pool) : pool;
+    };
+    const { minutes } = form.elements;
+    let ownMinutes = false;
+    minutes.addEventListener('input', () => {
+      ownMinutes = minutes.value !== '';
+    });
+    const isExam = () => form.elements.mode.value === 'exam';
+    form.addEventListener('change', () => {
+      form.querySelector('.exam-minutes').hidden = !isExam();
+      for (const el of form.querySelectorAll('.practice-only')) el.hidden = isExam();
+      if (!ownMinutes) minutes.value = String(examPace(poolSize()));
+    });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -266,6 +425,7 @@ boot(async ({ store }) => {
           shuffleChoices: data.get('shuffleChoices') === 'on',
           lessons: data.get('lessons') === 'on',
           timed: data.get('timed') === 'on',
+          examMinutes: isExam() ? Number(minutes.value) : null,
         });
       } catch (err) {
         if (!isSparkQuillError(err)) throw err;
@@ -278,7 +438,7 @@ boot(async ({ store }) => {
     });
 
     mount(stage, form);
-    form.querySelector('select, button')?.focus();
+    form.querySelector('select')?.focus();
   }
 
   /* ------------------------------------------------------------- question */
@@ -289,7 +449,7 @@ boot(async ({ store }) => {
     if (now.question.type === 'command') return renderCommand();
     const { number, total, question, response } = now;
     const limit = response ? null : session.timeLimit(question);
-    const clock = limit ? countdown(limit) : null;
+    const clock = limit || session.examMinutes ? countdown(limit) : null;
     let elapsed = () => 0;
     const multi = question.type === 'multi-select';
     const inputType = multi ? 'checkbox' : 'radio';
@@ -305,14 +465,14 @@ boot(async ({ store }) => {
       ),
     );
 
-    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, 'Lock in');
+    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, session.examMinutes ? 'Next question' : 'Lock in');
     const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const form = h(
       'form',
       { class: 'question-form', novalidate: true },
       h('fieldset', { class: 'choices' }, h('legend', { class: 'visually-hidden' }, multi ? 'Choose all that apply' : 'Choose one answer'), choiceEls),
       feedback,
-      h('div', { class: 'actions' }, submitBtn, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause')),
+      h('div', { class: 'actions' }, submitBtn, leaveButton()),
     );
 
     const selected = () => [...form.querySelectorAll('input[name="choice"]:checked')].map((i) => i.value);
@@ -357,16 +517,8 @@ boot(async ({ store }) => {
       'submit',
       guard((event) => {
         event.preventDefault();
-        if (!session.isAnswered) {
-          const result = session.answer(multi ? selected() : selected()[0], { elapsed: elapsed() });
-          save();
-          showOutcome(result);
-        } else {
-          const more = session.next();
-          save();
-          if (more) renderQuestion();
-          else renderResults();
-        }
+        if (session.isAnswered) goOn();
+        else submitAnswer(multi ? selected() : selected()[0], elapsed, showOutcome);
       }),
     );
 
@@ -378,58 +530,35 @@ boot(async ({ store }) => {
         input.checked = multi ? !input.checked : true;
         input.dispatchEvent(new Event('change', { bubbles: true }));
         event.preventDefault();
+      } else if (event.key.toLowerCase() === 'f') {
+        stage.querySelector('.flag-btn').click();
+        event.preventDefault();
       } else if (event.key === 'Enter' && !submitBtn.disabled && event.target.tagName !== 'BUTTON') {
         form.requestSubmit(submitBtn);
         event.preventDefault();
       }
     });
 
-    const pct = Math.round(((number - 1) / total) * 100);
     mount(
       stage,
-      h(
-        'section',
-        { class: 'quiz panel', 'aria-labelledby': 'q-prompt' },
-        h(
-          'div',
-          { class: 'hud' },
-          h('span', { class: 'hud__item' }, 'Q ', h('strong', {}, `${number}/${total}`)),
-          h('span', { class: 'hud__item' }, 'Score ', h('strong', { id: 'hud-score' }, String(session.score))),
-          h(
-            'div',
-            {
-              class: 'meter',
-              role: 'progressbar',
-              'aria-valuemin': '0',
-              'aria-valuemax': String(total),
-              'aria-valuenow': String(number - 1),
-              'aria-label': 'Progress',
-            },
-            h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
-          ),
-          clock,
-        ),
-        h(
-          'ul',
-          { class: 'tags' },
-          question.category ? h('li', { class: 'tag' }, question.category) : null,
-          question.difficulty ? h('li', { class: `tag tag--${question.difficulty}` }, DIFFICULTY_LABEL[question.difficulty]) : null,
-          multi ? h('li', { class: 'tag tag--warn' }, `Select ${answerIds(question).length}`) : null,
-        ),
-        h('div', { id: 'q-prompt', class: 'prompt', tabindex: '-1' }, richText(question.prompt)),
-        question.code ? exhibit(question.code) : null,
+      quizFrame(
+        number,
+        total,
+        question,
+        multi ? h('li', { class: 'tag tag--warn' }, `Select ${answerIds(question).length}`) : null,
         form,
-        h(
-          'p',
-          { class: 'kbd-hint' },
+        [
           'Keys: ',
           h('kbd', {}, '1'),
           '–',
           h('kbd', {}, String(Math.min(question.choices.length, 8))),
           ' select · ',
+          h('kbd', {}, 'F'),
+          ' flag · ',
           h('kbd', {}, 'Enter'),
-          ' lock in / next',
-        ),
+          session.examMinutes ? ' next' : ' lock in / next',
+        ],
+        clock,
       ),
     );
     if (answered) {
@@ -442,18 +571,7 @@ boot(async ({ store }) => {
       });
     } else {
       document.getElementById('q-prompt')?.focus({ preventScroll: true });
-      if (clock) {
-        elapsed = startTimer(
-          limit,
-          clock,
-          guard(() => {
-            if (session.isAnswered) return;
-            const result = session.timeout();
-            save();
-            showOutcome(result);
-          }),
-        );
-      }
+      elapsed = runClock(clock, limit, showOutcome);
     }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
   }
@@ -507,7 +625,9 @@ boot(async ({ store }) => {
         'div',
         { class: 'hud' },
         h('span', { class: 'hud__item' }, 'Q ', h('strong', {}, `${number}/${total}`)),
-        h('span', { class: 'hud__item' }, 'Score ', h('strong', { id: 'hud-score' }, String(session.score))),
+        session.examMinutes
+          ? h('span', { class: 'hud__item' }, 'Exam')
+          : h('span', { class: 'hud__item' }, 'Score ', h('strong', { id: 'hud-score' }, String(session.score))),
         h(
           'div',
           {
@@ -521,6 +641,7 @@ boot(async ({ store }) => {
           h('span', { class: 'meter__fill', style: { width: `${pct}%` } }),
         ),
         clock,
+        flagButton(question),
       ),
       h(
         'ul',
@@ -542,7 +663,7 @@ boot(async ({ store }) => {
     const answered = Boolean(response);
     const shell = question.shell || DEFAULT_SHELL[question.language] || '>';
     const limit = answered ? null : session.timeLimit(question);
-    const clock = limit ? countdown(limit) : null;
+    const clock = limit || session.examMinutes ? countdown(limit) : null;
     let elapsed = () => 0;
 
     const input = h('input', {
@@ -569,14 +690,14 @@ boot(async ({ store }) => {
       ),
       h('label', { class: 'terminal__line', for: 'typed-answer' }, h('span', { class: 'terminal__shell' }, shell), input),
     );
-    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, 'Run');
+    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, session.examMinutes ? 'Next question' : 'Run');
     const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const form = h(
       'form',
       { class: 'question-form', novalidate: true, autocomplete: 'off' },
       terminal,
       feedback,
-      h('div', { class: 'actions' }, submitBtn, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => renderSetup() }, 'Pause')),
+      h('div', { class: 'actions' }, submitBtn, leaveButton()),
     );
 
     input.addEventListener('input', () => {
@@ -624,16 +745,8 @@ boot(async ({ store }) => {
       'submit',
       guard((event) => {
         event.preventDefault();
-        if (!session.isAnswered) {
-          const result = session.answer(input.value, { elapsed: elapsed() });
-          save();
-          showOutcome(result);
-        } else {
-          const more = session.next();
-          save();
-          if (more) renderQuestion();
-          else renderResults();
-        }
+        if (session.isAnswered) goOn();
+        else submitAnswer(input.value, elapsed, showOutcome);
       }),
     );
 
@@ -654,31 +767,50 @@ boot(async ({ store }) => {
         question,
         h('li', { class: 'tag tag--warn' }, 'Type the answer'),
         form,
-        [modeHint[mode], ' ', h('kbd', {}, 'Enter'), ' run / next'],
+        [modeHint[mode], ' ', h('kbd', {}, 'Enter'), session.examMinutes ? ' next' : ' run / next'],
         clock,
       ),
     );
     if (answered) showOutcome({ correct: response.correct, input: response.input, explanation: question.explanation, timedOut: response.timedOut });
     else {
       input.focus({ preventScroll: true });
-      if (clock) {
-        elapsed = startTimer(
-          limit,
-          clock,
-          guard(() => {
-            if (session.isAnswered) return;
-            const result = session.timeout();
-            save();
-            showOutcome(result);
-          }),
-        );
-      }
+      elapsed = runClock(clock, limit, showOutcome);
     }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
     return undefined;
   }
 
   /* -------------------------------------------------------------- results */
+  /** One answered question in the review: what you gave, what was right, and why. */
+  function reviewItem(a) {
+    const { question } = a;
+    const note = a.timedOut ? ' (time ran out)' : a.unanswered ? ' (no answer)' : '';
+    const typed = question.type === 'command';
+    return h(
+      'details',
+      { class: ['review__item', a.isCorrect && 'is-right'] },
+      h('summary', {}, question.prompt.split('\n')[0]),
+      richText(question.prompt),
+      question.code ? exhibit(question.code) : null,
+      h(
+        'p',
+        { class: a.isCorrect ? 'review__right' : 'review__wrong' },
+        typed ? ['You typed: ', h('code', {}, a.input || '—')] : `You: ${a.chosen.map((c) => c.text).join(' + ') || '—'}`,
+        note,
+      ),
+      a.isCorrect
+        ? null
+        : h(
+            'p',
+            { class: 'review__right' },
+            typed ? ['Accepted: ', h('code', {}, acceptedText(question))] : `Answer: ${a.correct.map((c) => c.text).join(' + ')}`,
+          ),
+      question.explanation ? richText(question.explanation, 'rich explanation') : null,
+      h('div', { class: 'actions review__actions' }, flagButton(question)),
+      reportLink(question),
+    );
+  }
+
   function renderResults() {
     setKeys(null);
     stopTimer();
@@ -721,14 +853,47 @@ boot(async ({ store }) => {
         : null;
 
     const settings = r.settings || {};
+    const flags = loadFlags(store);
+    const flagged = r.answers.filter((a) => isFlagged(flags, deckId, a.question.id));
+    /** Practise some of this run's questions again. */
+    const retry = (answers, word) =>
+      answers.length
+        ? h(
+            'button',
+            {
+              class: 'btn',
+              type: 'button',
+              onclick: guard(() => {
+                lessonSeen.clear();
+                session = QuizSession.create(deck, {
+                  questionIds: answers.map((a) => a.question.id),
+                  shuffleChoices: settings.shuffleChoices !== false,
+                  timed: settings.timed !== false,
+                  lessons: settings.lessons !== false,
+                });
+                save();
+                renderQuestion();
+              }),
+            },
+            `Retry ${answers.length} ${word}`,
+          )
+        : null;
     mount(
       stage,
       h(
         'section',
         { class: 'results panel' },
-        h('h2', { class: 'results__eyebrow' }, 'RUN COMPLETE'),
+        h('h2', { class: 'results__eyebrow' }, r.examMinutes ? 'EXAM COMPLETE' : 'RUN COMPLETE'),
         h('p', { class: ['results__score', r.percent >= 75 ? 'is-good' : r.percent >= 50 ? 'is-mid' : 'is-bad'] }, `${r.percent}%`),
         h('p', { class: 'results__line' }, `${r.score} of ${r.total} correct. ${verdict}`),
+        r.examMinutes
+          ? h(
+              'p',
+              { class: 'results__line' },
+              `Time used: ${clockText((Date.parse(r.finishedAt) - Date.parse(r.startedAt)) / 1000)} of ${clockText(r.examMinutes * 60)}.`,
+              r.unanswered ? ` ${r.unanswered} question${r.unanswered === 1 ? '' : 's'} had no answer and count as wrong.` : '',
+            )
+          : null,
         r.timedOut
           ? h(
               'p',
@@ -749,6 +914,7 @@ boot(async ({ store }) => {
                 lessonSeen.clear();
                 session = QuizSession.create(deck, {
                   ...settings,
+                  examMinutes: settings.examMinutes || null,
                   limit: settings.limit || undefined,
                   difficulty: settings.difficulty || undefined,
                   category: settings.category || undefined,
@@ -759,57 +925,15 @@ boot(async ({ store }) => {
             },
             'Run again',
           ),
-          r.missed.length
-            ? h(
-                'button',
-                {
-                  class: 'btn',
-                  type: 'button',
-                  onclick: guard(() => {
-                    lessonSeen.clear();
-                    session = QuizSession.create(deck, {
-                      questionIds: r.missed.map((m) => m.question.id),
-                      shuffleChoices: settings.shuffleChoices !== false,
-                      timed: settings.timed !== false,
-                      lessons: settings.lessons !== false,
-                    });
-                    save();
-                    renderQuestion();
-                  }),
-                },
-                `Retry ${r.missed.length} missed`,
-              )
-            : null,
+          retry(r.missed, 'missed'),
+          retry(flagged, 'flagged'),
           h('a', { class: 'btn btn--ghost', href: 'quizzes.html' }, 'All quizzes'),
         ),
         bars('By category', r.byCategory),
         bars('By difficulty', r.byDifficulty, DIFFICULTY_LABEL),
+        flagged.length ? h('section', { class: 'review' }, h('h3', {}, `Flagged (${flagged.length})`), flagged.map(reviewItem)) : null,
         r.missed.length
-          ? h(
-              'section',
-              { class: 'review' },
-              h('h3', {}, `Review (${r.missed.length})`),
-              r.missed.map((m) =>
-                h(
-                  'details',
-                  { class: 'review__item' },
-                  h('summary', {}, m.question.prompt.split('\n')[0]),
-                  richText(m.question.prompt),
-                  m.question.code ? exhibit(m.question.code) : null,
-                  m.question.type === 'command'
-                    ? [
-                        h('p', { class: 'review__wrong' }, 'You typed: ', h('code', {}, m.input || '—'), m.timedOut ? ' (time ran out)' : ''),
-                        h('p', { class: 'review__right' }, 'Accepted: ', h('code', {}, acceptedText(m.question))),
-                      ]
-                    : [
-                        h('p', { class: 'review__wrong' }, 'You: ', m.chosen.map((c) => c.text).join(' + ') || '—', m.timedOut ? ' (time ran out)' : ''),
-                        h('p', { class: 'review__right' }, 'Answer: ', m.correct.map((c) => c.text).join(' + ')),
-                      ],
-                  m.question.explanation ? richText(m.question.explanation, 'rich explanation') : null,
-                  reportLink(m.question),
-                ),
-              ),
-            )
+          ? h('section', { class: 'review' }, h('h3', {}, `Review (${r.missed.length})`), r.missed.map(reviewItem))
           : h('p', { class: 'flawless' }, 'Flawless run. No misses to review.'),
       ),
     );

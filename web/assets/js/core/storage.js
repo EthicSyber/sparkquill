@@ -15,6 +15,7 @@ export const NAMESPACE = 'sparkquill:v1:';
 export const Keys = Object.freeze({
   customDecks: 'custom-decks',
   history: 'history',
+  flags: 'flags',
   settings: 'settings',
   session: (deckId) => `session:${deckId}`,
   builderDraft: 'builder-draft',

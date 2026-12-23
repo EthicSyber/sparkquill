@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-23
+
+### Added
+
+- **Exam mode.** Choose Exam before a run and one clock covers all of it. Nothing says whether you were right until the end, there is no going back, and closing the page doesn't stop the clock. You choose the number of questions and the minutes; the suggestion is 72 seconds a question, about the pace of the CCNA exam. The results show the time you used and how many questions had no answer.
+- `sparkquill play DECK --exam [MINUTES]` does the same in the terminal and lists your misses at the end. In Python: `QuizSession.create(…, exam_minutes=…)`, `exam_ends_at`, `finish()` and `Results.unanswered`.
+- **Flag a question** with the button above it or the `F` key. The results list the questions you flagged, right or wrong, with a button to practise only those. A flag stays until you take it off.
+- Every answer now keeps the seconds it took, ready for the statistics page.
+
 ## [1.22.4] - 2026-12-23
 
 ### Added
@@ -1416,7 +1425,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.22.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/EthicSyber/sparkquill/compare/v1.22.4...v1.23.0
 [1.22.4]: https://github.com/EthicSyber/sparkquill/compare/v1.22.3...v1.22.4
 [1.22.3]: https://github.com/EthicSyber/sparkquill/compare/v1.22.2...v1.22.3
 [1.22.2]: https://github.com/EthicSyber/sparkquill/compare/v1.22.1...v1.22.2

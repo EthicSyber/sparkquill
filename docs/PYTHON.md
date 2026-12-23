@@ -103,7 +103,7 @@ Builds, then serves the site on `http://localhost:8080` (bound to `127.0.0.1` on
 
 ```
 sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed N] [--no-shuffle]
-                     [--no-timer] [--no-lessons] [--no-xp]
+                     [--exam [MINUTES]] [--no-timer] [--no-lessons] [--no-xp]
 ```
 
 | Option | Meaning |
@@ -113,11 +113,14 @@ sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed 
 | `--category NAME` | Only questions in this category (exact name, see `info`) |
 | `--seed N` | Repeatable order: the same seed gives the same run |
 | `--no-shuffle` | Keep the deck's question and choice order |
+| `--exam [MINUTES]` | Exam mode: one clock for the whole run and nothing marked until the end. Without `MINUTES` it allows 72 seconds a question, about the pace of the CCNA exam |
 | `--no-timer` | Ignore question time limits |
 | `--no-lessons` | Skip lesson briefings |
 | `--no-xp` | Don't add this run to your profile (see `profile`) |
 
 Questions with a `lesson` show a **BRIEFING** first; press Enter for the question. On questions with a `timeLimit` the clock starts after the briefing and the limit is shown as `⏱ 30s`. The terminal cannot interrupt your typing, so an answer that takes longer than the limit is shown as **TIME OUT** and counts as wrong.
+
+In an exam there are no briefings or question timers, `q` (or `:q` on a typed question) hands it in, and questions without an answer count as wrong. An answer typed after the clock ran out does not count. The review at the end lists what you got wrong.
 
 Answer choice questions with `1`–`8` or `A`–`H`, several for multi-select (`1 3` or `A,C`). Typed-answer questions show a shell prompt (`R1#`, `$`, `>>>`): type the command or line of code and press Enter. `q` quits a choice question; `:q` or Ctrl-D quits a typed one (since `q` could be a real answer).
 
@@ -428,9 +431,9 @@ print(regex_problem("(?P<port>\\d+)"))   # uses Python-only regex syntax
 
 A quiz is a small state machine: `current()` → `answer()` → `next()` → … → `results()`. Using it out of order raises `QuizStateError`.
 
-**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None, timed=True, lessons=True)`**
+**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None, timed=True, lessons=True, exam_minutes=None)`**
 
-`timed=False` ignores every question's `timeLimit` and `lessons=False` tells players to skip briefings. Filters are combined. `limit` must be a positive integer and `difficulty` one of the four tiers (`InvalidArgumentError` otherwise). If nothing matches, it raises `QuizStateError` with code `SQ_QUIZ_EMPTY`. True/false choices are never shuffled. Give a `seed` for a repeatable run.
+`timed=False` ignores every question's `timeLimit` and `lessons=False` tells players to skip briefings. Filters are combined. `limit` must be a positive integer and `difficulty` one of the four tiers (`InvalidArgumentError` otherwise). If nothing matches, it raises `QuizStateError` with code `SQ_QUIZ_EMPTY`. True/false choices are never shuffled. Give a `seed` for a repeatable run. `exam_minutes` (1 to 600, `InvalidArgumentError` otherwise) makes the run an exam: its clock starts at once and never pauses, and question timers and lessons are off. The session doesn't stop by itself: compare `exam_ends_at` with `time.time()` and call `finish()`. `sparkquill.engine.exam_pace(count)` gives the usual minutes for a number of questions.
 
 | Member | Meaning |
 |---|---|
@@ -438,6 +441,8 @@ A quiz is a small state machine: `current()` → `answer()` → `next()` → …
 | `answer(picked, *, elapsed=None)` | A choice id, a list of ids (multi-select), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, or blank/too-long typed text; nothing is recorded. `elapsed` is the seconds taken: on a timed question a late answer is recorded but wrong (`Outcome.timed_out`). A negative `elapsed` raises `InvalidArgumentError` |
 | `timeout()` | The clock ran out before an answer: records the current question as timed out (wrong) and returns its `Outcome` |
 | `time_limit(question)` | Seconds allowed in this run, or `None` (untimed question, or timers off) |
+| `finish()` | End the run now. Questions without an answer count as wrong and are listed in `Results.unanswered` |
+| `exam_minutes`, `exam_ends_at` | The exam's length and when its clock runs out (seconds since 1970), both `None` for a practice run |
 | `timed`, `lessons` | The run's settings |
 | `next()` | Move on. Returns `False` after the last question |
 | `results()` | A `Results` once complete |
@@ -448,7 +453,7 @@ A quiz is a small state machine: `current()` → `answer()` → `next()` → …
 
 **`Outcome`** `(correct, picked, answer, explanation, timed_out)`: `answer` holds the correct choice ids, or the accepted answers for a typed question.
 
-**`Results`** `(deck_id, deck_title, score, total, by_category, by_difficulty, missed, timed_out)` and `percent`. `by_category` and `by_difficulty` map names to `{"correct", "total"}`. `missed` is a list of `(question, chosen choices, typed text)`; `timed_out` lists the ids of questions whose time ran out (they are in `missed` too).
+**`Results`** `(deck_id, deck_title, score, total, by_category, by_difficulty, missed, timed_out, unanswered)` and `percent`. `by_category` and `by_difficulty` map names to `{"correct", "total"}`. `missed` is a list of `(question, chosen choices, typed text)`; `timed_out` lists the ids of questions whose time ran out and `unanswered` those an exam ended without (both are in `missed` too).
 
 ```python
 from sparkquill import load_deck, QuizSession

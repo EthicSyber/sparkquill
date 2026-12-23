@@ -209,6 +209,39 @@ def test_terminal_quiz_can_quit(deck):
     assert "\x1b[" in out.getvalue()
 
 
+def test_terminal_exam_marks_nothing_until_the_end(deck):
+    session = QuizSession.create(deck, shuffle_questions=False, shuffle_choices=False, seed=1, exam_minutes=5)
+    answers = iter(["9", "2", "1", "q"])  # one bad input, a wrong answer, a right one, then hand it in
+    out = io.StringIO()
+    score = play(deck, session, console=Console(out, colour=False, width=80), read=lambda _: next(answers))
+    during, after = out.getvalue().split("EXAM COMPLETE")
+    assert score == 33 and session.results().unanswered == [deck.questions[2].id]
+    assert "05:00 left" in during or "04:59 left" in during
+    assert "ACCESS" not in during and "Answer:" not in during and "BRIEFING" not in during
+    assert "1 question(s) not answered" in after and "REVIEW" in after and after.count("Answer:") == 1
+
+
+def test_terminal_exam_ends_with_its_clock(deck):
+    session = QuizSession.create(deck, shuffle_questions=False, shuffle_choices=False, seed=1, exam_minutes=5)
+    now = [0.0]
+
+    def read(_):
+        now[0] += 200
+        return "1"
+    out = io.StringIO()
+    play(deck, session, console=Console(out, colour=False, width=80), read=read, clock=lambda: now[0])
+    assert "TIME OUT" in out.getvalue() and session.score == 1 and len(session.results().unanswered) == 2
+
+
+def test_play_exam_option_picks_the_minutes(monkeypatch):
+    made = []
+    monkeypatch.setattr("sparkquill.tui.play", lambda deck, session: made.append(session.exam_minutes) or -1)
+    for extra in ([], ["--exam"], ["--exam", "45"]):
+        assert run(["play", "python", "--limit", "10", *extra]) == 0
+    assert made == [None, 12, 45]
+    assert run(["play", "python", "--exam", "0"]) == 1
+
+
 def test_terminal_quiz_takes_typed_answers():
     from tests.test_matching import commands_deck
     deck = commands_deck()

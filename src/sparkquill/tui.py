@@ -153,7 +153,13 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
     Questions with a ``lesson`` show it first (unless the run has lessons off).
     On timed questions the clock starts after the lesson; an answer that takes
     longer than the limit is shown as TIME OUT and counts as wrong.
+
+    An exam (``exam_minutes``) marks nothing until the end, shows the time left
+    with each question, and ``q`` hands it in. An answer given after the clock
+    ran out is not counted.
     """
+    if session.exam_minutes is not None:
+        return _play_exam(deck, session, console or Console(), read, clock)
     c = console or Console()
     c.line()
     c.line("⚡ SPARKQUILL", "bold", "cyan")
@@ -219,13 +225,75 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
         if q.explanation:
             c.wrap(q.explanation, "  ", "muted")
         session.next()
+    return _show_results(c, session)
+
+
+def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str], str],
+               clock: Callable[[], float]) -> int:
+    ends = clock() + (session.exam_ends_at or 0) - time.time()
+    typed = any(q.is_command for q in deck.questions)
+    c.line()
+    c.line("⚡ SPARKQUILL EXAM", "bold", "cyan")
+    c.line(f"// {deck.title} · {session.total} questions · {session.exam_minutes} minutes · q to hand it in"
+           + (" (:q on typed questions)" if typed else ""), "magenta")
+    c.line("No answer is marked until the end, and there is no going back.", "muted")
+    while not session.is_complete:
+        number, q, shown = session.current()
+        c.line()
+        c.rule(f"Q {number}/{session.total} · {_clock(max(0.0, ends - clock()))} left")
+        if q.is_multi:
+            c.line(f"select {len(q.answer)}", "muted")
+        c.wrap(q.prompt, "", "bold")
+        if q.code:
+            c.exhibit(q.code)
+        for i, ch in enumerate(shown):
+            c.wrap(ch.text, f"  [{KEYS[i]}] ")
+        started = clock()
+        while not session.is_answered:
+            try:
+                raw = read(c.paint(f"{q.shell or DEFAULT_SHELL.get(q.language, '>')} " if q.is_command else "> ", "cyan"))
+            except EOFError:
+                raw = ":q"
+            if raw.strip().lower() in (TYPED_QUIT if q.is_command else ("q", "quit", "exit", ":q")):
+                session.finish()
+                break
+            if clock() > ends:
+                c.line("TIME OUT  The clock ran out, so that answer does not count.", "bold", "red")
+                session.finish()
+                break
+            try:
+                picked = raw if q.is_command else [shown[i].id for i in parse_choice(raw, len(shown), q.is_multi)]
+                session.answer(picked, elapsed=max(0.0, clock() - started))
+            except QuizStateError as err:
+                c.line(err.message, "red")
+        if not session.is_complete:
+            session.next()
+    percent = _show_results(c, session)
+    missed = [m for m in session.results().missed if m[0].id not in session.results().unanswered]
+    if missed:
+        c.line()
+        c.rule("REVIEW")
+    for q, chosen, text in missed:
+        c.wrap(q.prompt, "", "bold")
+        c.wrap(f"You: {text if q.is_command else ' + '.join(ch.text for ch in chosen)}", "  ", "red")
+        c.wrap(f"Answer: {' | '.join(q.accept) if q.is_command else ' + '.join(q.choice(a).text for a in q.answer)}",
+               "  ", "lime")
+        if q.explanation:
+            c.wrap(q.explanation, "  ", "muted")
+        c.line()
+    return percent
+
+
+def _show_results(c: Console, session: QuizSession) -> int:
     r = session.results()
     c.line()
-    c.rule("RUN COMPLETE")
+    c.rule("RUN COMPLETE" if session.exam_minutes is None else "EXAM COMPLETE")
     style = "lime" if r.percent >= 75 else "amber" if r.percent >= 50 else "red"
     c.line(f"{r.percent}%  ({r.score}/{r.total})", "bold", style)
     if r.timed_out:
         c.line(f"  {len(r.timed_out)} answer(s) ran out of time", "amber")
+    if r.unanswered:
+        c.line(f"  {len(r.unanswered)} question(s) not answered", "amber")
     if len(r.by_category) > 1:
         for name, v in sorted(r.by_category.items(), key=lambda kv: kv[1]["correct"] / kv[1]["total"]):
             filled = round(v["correct"] / v["total"] * 20)

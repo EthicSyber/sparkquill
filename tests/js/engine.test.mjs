@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { QuizSession, deckCategories, deckDifficulties } from '../../web/assets/js/core/engine.js';
+import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../../web/assets/js/core/engine.js';
 import { validateDeck } from '../../web/assets/js/core/schema.js';
 import { QuizStateError, InvalidArgumentError, ErrorCode } from '../../web/assets/js/core/errors.js';
 import { shuffled, createRng } from '../../web/assets/js/core/random.js';
@@ -233,4 +233,37 @@ test('timers and lessons can be turned off; elapsed is checked', () => {
   assert.throws(() => s.answer('uptime', { elapsed: -1 }), InvalidArgumentError);
   s.answer('uptime', { elapsed: 3 });
   assert.throws(() => s.timeout(), QuizStateError);
+});
+
+test('exam pace: 72 seconds a question, in whole minutes', () => {
+  assert.deepEqual([1, 5, 10, 50, 100, 5000].map(examPace), [2, 6, 12, 60, 120, MAX_EXAM_MINUTES]);
+});
+
+test('an exam has one clock, no question timers and no lessons', () => {
+  const s = QuizSession.create(deck, { examMinutes: 30, seed: 1 });
+  assert.equal(s.examMinutes, 30);
+  assert.equal(s.examEndsAt - Date.parse(s.state.startedAt), 30 * 60_000);
+  assert.ok(!s.timed && !s.lessons);
+  assert.equal(QuizSession.restore(deck, s.toJSON()).examEndsAt, s.examEndsAt);
+  assert.equal(QuizSession.create(deck).examEndsAt, null);
+  for (const examMinutes of [0, -1, 1.5, Number.NaN, '30', MAX_EXAM_MINUTES + 1]) {
+    assert.throws(() => QuizSession.create(deck, { examMinutes }), InvalidArgumentError);
+    const saved = s.toJSON();
+    saved.settings.examMinutes = examMinutes;
+    if (!Number.isNaN(examMinutes)) assert.throws(() => QuizSession.restore(deck, saved), QuizStateError);
+  }
+});
+
+test('finish() marks the open questions as unanswered and stops the clock at the end of the exam', () => {
+  const s = QuizSession.create(deck, { examMinutes: 10, seed: 1 });
+  s.answer(s.current().question.answer, { elapsed: 3.14159 });
+  s.next();
+  s.state.startedAt = new Date(Date.now() - 3600_000).toISOString();
+  s.finish();
+  const r = s.results();
+  assert.deepEqual([r.score, r.total, r.unanswered, r.missed.length], [1, 3, 2, 2]);
+  assert.equal(Date.parse(r.finishedAt), s.examEndsAt);
+  assert.equal(r.answers[0].seconds, 3.1);
+  assert.ok(r.answers[0].isCorrect && r.answers[2].unanswered);
+  assert.throws(() => s.finish(), QuizStateError);
 });

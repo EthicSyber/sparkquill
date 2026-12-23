@@ -668,6 +668,7 @@ main:focus {
 /* Forms */
 input[type='text'],
 input[type='search'],
+.exam-minutes input,
 select,
 textarea {
   width: 100%;
@@ -2187,6 +2188,56 @@ pre.has-copy {
 
 .results__timeouts {
   color: var(--amber);
+}
+
+/* ------------------------------------------------- exam mode and flags */
+
+.modes-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.modes-pick legend {
+  padding: 0 0 0.4rem;
+}
+
+.modes-pick__item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-hot);
+  background: var(--bg-2);
+  cursor: pointer;
+}
+
+.modes-pick__item:has(input:checked) {
+  border-color: var(--cyan);
+}
+
+.modes-pick__item strong {
+  display: block;
+}
+
+.modes-pick__about {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.btn.flag-btn[aria-pressed='true'] {
+  --c: var(--amber);
+}
+
+.review__item.is-right {
+  border-left-color: var(--lime);
+}
+
+.review__actions {
+  margin-top: 0.6rem;
 }
 
 /* -------------------------------------------------------- Terminal Lab */
