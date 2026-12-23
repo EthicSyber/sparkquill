@@ -971,6 +971,110 @@
       "answer": "D",
       "category": "P11: Code that holds up",
       "explanation": "One place, at the edge, turns a bug into a logged traceback and a clear exit code. Deeper inside it hides bugs. (Ctrl+C raises `KeyboardInterrupt`, which isn't an `Exception`.)"
+    },
+    {
+      "id": "p12-q1",
+      "type": "multiple-choice",
+      "prompt": "What does an inverted index store?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For each note, the words that it contains"
+        },
+        {
+          "id": "B",
+          "text": "For each note, its text in reverse order"
+        },
+        {
+          "id": "C",
+          "text": "For each question, the note that was best"
+        },
+        {
+          "id": "D",
+          "text": "For each word, the notes that contain it"
+        }
+      ],
+      "answer": "D",
+      "category": "P12: A search engine for your notes",
+      "explanation": "A search looks up only the words in the question. It never has to go through notes that don't have them."
+    },
+    {
+      "id": "p12-q2",
+      "type": "multiple-choice",
+      "prompt": "In BM25, a note has the word \"backup\" 50 times instead of 5. What happens to its score?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes ten times as high as before"
+        },
+        {
+          "id": "B",
+          "text": "It rises a little, and it can't go past a limit"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same, since only the first counts"
+        },
+        {
+          "id": "D",
+          "text": "It falls, because repeating a word is punished"
+        }
+      ],
+      "answer": "B",
+      "category": "P12: A search engine for your notes",
+      "explanation": "Each repeat is worth less than the one before. That also makes it pointless to repeat a word a thousand times."
+    },
+    {
+      "id": "p12-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the program check that \"password spray\" stands together in a note?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It searches the text of every note again"
+        },
+        {
+          "id": "B",
+          "text": "It compares the positions of the two words"
+        },
+        {
+          "id": "C",
+          "text": "It stores each pair of words in the index"
+        },
+        {
+          "id": "D",
+          "text": "It counts whether both appear equally often"
+        }
+      ],
+      "answer": "B",
+      "category": "P12: A search engine for your notes",
+      "explanation": "Take 1 from each position of \"spray\". A number that is also a position of \"password\" is where the phrase starts."
+    },
+    {
+      "id": "p12-q4",
+      "type": "multiple-choice",
+      "prompt": "Why write down the questions and the pages you want before you look at any results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The index can only be built from known questions"
+        },
+        {
+          "id": "B",
+          "text": "It makes the searches run faster the first time"
+        },
+        {
+          "id": "C",
+          "text": "The formula needs them to work out rare words"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise you'd accept whatever comes first as right"
+        }
+      ],
+      "answer": "D",
+      "category": "P12: A search engine for your notes",
+      "explanation": "The list has to say what's right without knowing what the program says. Then you can measure whether a change helps."
     }
   ]
 }

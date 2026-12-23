@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.14] - 2026-12-22
+
+### Added
+
+- **P12: A search engine for your notes** (Python): an index with positions, BM25, exact phrases, and 24 questions that measure whether the order is any good. It goes from 2 right first answers to 13.
+- **R11: kiln, a store that survives a crash** (Rust): a key-value store in one file, with an append-only log, checksums, compaction and locks. Its tests cut the file at every byte and kill the program 30 times.
+- Eight questions for the two lesson quizzes.
+
 ## [1.20.13] - 2026-12-22
 
 ### Added
@@ -1236,7 +1244,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.13...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.20.14...HEAD
+[1.20.14]: https://github.com/EthicSyber/sparkquill/compare/v1.20.13...v1.20.14
 [1.20.13]: https://github.com/EthicSyber/sparkquill/compare/v1.20.12...v1.20.13
 [1.20.12]: https://github.com/EthicSyber/sparkquill/compare/v1.20.11...v1.20.12
 [1.20.11]: https://github.com/EthicSyber/sparkquill/compare/v1.20.10...v1.20.11

@@ -64,10 +64,10 @@ def test_the_real_academy_loads_cleanly():
     tools = next(t for t in academy.tracks if t.id == "csharp-tools")
     assert tools.school == "C# and .NET" and tools.written == len(tools.lessons) == 6
     python = next(t for t in academy.tracks if t.id == "python-projects")
-    assert python.school == "Python" and python.written == 12 and len(python.lessons) == 12
+    assert python.school == "Python" and python.written == 13 and len(python.lessons) == 13
     assert len(academy.shelf("rust-reference").pages) >= 36
     rust = next(t for t in academy.tracks if t.id == "rust-tools")
-    assert rust.school == "Rust" and rust.written == 11 and len(rust.lessons) == 11
+    assert rust.school == "Rust" and rust.written == 12 and len(rust.lessons) == 12
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
     assert c.school == "C" and c.written == 11 and len(c.lessons) == 11

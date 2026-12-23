@@ -893,6 +893,110 @@
       "answer": "C",
       "category": "R10: tagwire, code that can't be knocked over",
       "explanation": "Without it, release builds wrap: a `u8` with 250 + 10 becomes 4. `as` is not affected, so avoid it on untrusted numbers."
+    },
+    {
+      "id": "r11-q1",
+      "type": "multiple-choice",
+      "prompt": "`kiln` only ever writes at the end of its file. What does that protect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The record that was being written at the time"
+        },
+        {
+          "id": "B",
+          "text": "The file against programs that change it later"
+        },
+        {
+          "id": "C",
+          "text": "Everything that was finished before the crash"
+        },
+        {
+          "id": "D",
+          "text": "The keys in memory while the program is off"
+        }
+      ],
+      "answer": "C",
+      "category": "R11: kiln, a store that survives a crash",
+      "explanation": "Old data is never written to, so a crash can only leave the newest record unfinished."
+    },
+    {
+      "id": "r11-q2",
+      "type": "multiple-choice",
+      "prompt": "`write_all` returned `Ok`, and then the power goes. Is the data safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Not surely, it may only have been in memory"
+        },
+        {
+          "id": "B",
+          "text": "Yes, `Ok` means that it's on the disk"
+        },
+        {
+          "id": "C",
+          "text": "Yes, if the record had a correct checksum"
+        },
+        {
+          "id": "D",
+          "text": "No, `write_all` keeps it until the file closes"
+        }
+      ],
+      "answer": "A",
+      "category": "R11: kiln, a store that survives a crash",
+      "explanation": "The operating system collects writes in memory. `sync_data` waits until the disk has them."
+    },
+    {
+      "id": "r11-q3",
+      "type": "multiple-choice",
+      "prompt": "A record in the middle of the file has a wrong checksum. What does `open` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops with an error and leaves the file alone"
+        },
+        {
+          "id": "B",
+          "text": "It cuts the file off there and carries on"
+        },
+        {
+          "id": "C",
+          "text": "It skips the record and reads the next one"
+        },
+        {
+          "id": "D",
+          "text": "It works out the right checksum and saves it"
+        }
+      ],
+      "answer": "A",
+      "category": "R11: kiln, a store that survives a crash",
+      "explanation": "That record was complete once, so this is lost data. Dropping it quietly would hide that from the owner."
+    },
+    {
+      "id": "r11-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `compact` sync the new file before it renames it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A file can't be renamed while it has unsaved data"
+        },
+        {
+          "id": "B",
+          "text": "The rename would otherwise copy the file twice"
+        },
+        {
+          "id": "C",
+          "text": "The name could reach the disk before the contents"
+        },
+        {
+          "id": "D",
+          "text": "The lock on the old file ends with the rename"
+        }
+      ],
+      "answer": "C",
+      "category": "R11: kiln, a store that survives a crash",
+      "explanation": "After a power cut, the store's name would then belong to an empty or half-written file."
     }
   ]
 }

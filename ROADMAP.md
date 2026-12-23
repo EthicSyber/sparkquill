@@ -170,7 +170,7 @@ After the outline lessons are written, every school grows: more projects to buil
 - 💭 Data dashboard, next: Zstandard-compressed Parquet in every browser, packet captures (pcap), and joining two files
 - ✅ **Security dashboards** as projects: ✅ a sign-in and alert dashboard in KQL and Sentinel workbooks (K10, 1.20.4), ✅ a log dashboard in Python (P10, 1.20.5), ✅ a live web dashboard for the C# Sentinel project (1.20.6)
 - ✅ **Robust code** lessons in every language: input validation, error handling, testing, logging, fuzzing and safe defaults. ✅ Python (P11) and Rust (R10), 1.20.7; ✅ C (C10) and C# (M31), 1.20.8; ✅ JavaScript (J31) and SQL (S10), 1.20.9; ✅ NoSQL (N10), KQL (K11) and Bash (LX12), 1.20.10
-- ⬜ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development
+- 🔨 More projects in Rust, Python, C, SQL, NoSQL, KQL and web development: ✅ a search engine for notes in Python (P12) and a crash-safe key-value store in Rust (R11), 1.20.14; ⬜ C and SQL, ⬜ NoSQL and KQL, ⬜ JavaScript and HTML & CSS
 - ✅ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest: ✅ **Cinderdeep**, a stealth roguelike in C# (✅ D0–D4 in 1.20.11: the window, maps, turns, random levels and line of sight; ✅ D5–D10 in 1.20.12: path finding, drone brains, items, replays, balance and shipping), ✅ **Small C# tools** in 1.20.13 (T1–T6: duplicate finder, secret scanner, link checker, password vault, spreadsheet, chat server)
 - ✅ **Linux from the ground up**: a 12-lesson Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match. LX0–LX3 and two labs (1.20.1), LX4–LX7 and three labs (1.20.2), LX8–LX11 and three labs (1.20.3)
 
