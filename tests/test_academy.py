@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations",
-                                                "nosql-foundations", "kql-hunting", "linux-foundations", "assembly", "compilers"]
+                                                "nosql-foundations", "kql-hunting", "databases-full-scale", "linux-foundations", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -95,6 +95,8 @@ def test_the_real_academy_loads_cleanly():
     assert len(academy.shelf("kql-reference").pages) >= 27
     kql = next(t for t in academy.tracks if t.id == "kql-hunting")
     assert kql.school == "KQL" and kql.written == 13 and len(kql.lessons) == 13 and kql.decks == ["kql"]
+    databases = next(t for t in academy.tracks if t.id == "databases-full-scale")
+    assert databases.school == "Databases" and databases.written == len(databases.lessons) == 5
     linux = next(t for t in academy.tracks if t.id == "linux-foundations")
     assert linux.school == "Linux" and linux.written == len(linux.lessons) == 13
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
@@ -327,7 +329,7 @@ def test_build_writes_the_academy(site):
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
-    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "SQL", "NoSQL", "KQL", "Linux", "Assembly and compilers"]
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
     search = json.loads((out / "academy" / "search.json").read_text(encoding="utf-8"))
     assert search == build_academy_search(load_academy(ACADEMY).academy)

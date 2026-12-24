@@ -49,6 +49,7 @@ All twelve modules are written.
 
 ## Related
 
+- [Databases full scale](/tracks/databases-full-scale) is a next step: large database projects that grow over several lessons
 - [SQL reference](/sql-reference/glossary): every statement and concept, with SQLite and PostgreSQL side by side
 - [SQL injection and parameters](/sql-reference/sql-injection-and-parameters): tested code in Python, C#, Rust and C
 - [C4 logwatch](/tracks/c-foundations/c04-logwatch): the SSH hunt from S4, written in C

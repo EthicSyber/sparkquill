@@ -1,0 +1,47 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "databases-full-scale",
+  "title": "Databases full scale",
+  "mark": "DB+",
+  "group": "academy",
+  "order": 72,
+  "achievements": [
+    {
+      "id": "dirty-data-handler",
+      "name": "Dirty data handler",
+      "tier": "foothold",
+      "about": "You loaded three messy exports without losing a line, and listed every value that couldn't be read.",
+      "needs": { "lessons": ["databases-full-scale/f1-1-raw-files"] }
+    },
+    {
+      "id": "identity-resolver",
+      "name": "Identity resolver",
+      "tier": "foothold",
+      "about": "You worked out which lines are the same machine, and weren't fooled by a shared dock or a fake serial number.",
+      "needs": { "lessons": ["databases-full-scale/f1-2-same-machine"] }
+    },
+    {
+      "id": "timeline-keeper",
+      "name": "Timeline keeper",
+      "tier": "foothold",
+      "about": "You built a history that says which machine had an IP address on the night of an incident.",
+      "needs": { "lessons": ["databases-full-scale/f1-3-history"] }
+    },
+    {
+      "id": "patch-gap",
+      "name": "Patch gap measured",
+      "tier": "foothold",
+      "about": "You matched installed programs against advisories, and measured for how many days each hole was open.",
+      "needs": { "lessons": ["databases-full-scale/f1-4-vulnerable"] }
+    },
+    {
+      "id": "asset-intelligence",
+      "name": "Asset intelligence",
+      "tier": "escalation",
+      "about": "You finished cinderstock: it refuses files that can't be true, and reports every weak machine each night.",
+      "needs": {
+        "lessons": ["databases-full-scale/f1-1-raw-files", "databases-full-scale/f1-2-same-machine", "databases-full-scale/f1-3-history", "databases-full-scale/f1-4-vulnerable", "databases-full-scale/f1-5-nightly"]
+      }
+    }
+  ]
+}

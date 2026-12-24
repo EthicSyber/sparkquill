@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.21] - 2026-12-24
+
+### Added
+
+- **Databases full scale**, a new Academy track for people who know the basics of SQL and want to build databases that others depend on. It has four levels, from solid to expert, and each level is one project that uses the database that suits it.
+- **Level 1: cinderstock** (F1.1 to F1.5) is finished. It's a register of every machine in a company, built from three lists that disagree. It knows who had which address on which day, which programs have a known hole and for how long, and it refuses files that can't be true. It's tested on PostgreSQL 16 to 19 and measured with 5,000 machines.
+- A lesson quiz for the new track, with 20 questions.
+- Five achievements for the track, from **Dirty data handler** to **Asset intelligence**.
+
 ## [1.25.20] - 2026-12-24
 
 ### Added
@@ -1792,7 +1801,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.20...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.21...HEAD
+[1.25.21]: https://github.com/EthicSyber/sparkquill/compare/v1.25.20...v1.25.21
 [1.25.20]: https://github.com/EthicSyber/sparkquill/compare/v1.25.19...v1.25.20
 [1.25.19]: https://github.com/EthicSyber/sparkquill/compare/v1.25.18...v1.25.19
 [1.25.18]: https://github.com/EthicSyber/sparkquill/compare/v1.25.17...v1.25.18

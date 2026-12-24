@@ -49,6 +49,7 @@ All twelve modules are written.
 
 ## Related
 
+- [Databases full scale](/tracks/databases-full-scale) is a next step: large database projects that grow over several lessons
 - [NoSQL reference](/nosql-reference/glossary): MongoDB and Redis, every concept with real output
 - [NoSQL injection](/nosql-reference/nosql-injection) and [securing MongoDB and Redis](/nosql-reference/securing-mongodb-and-redis)
 - [SQL from the ground up](/tracks/sql-foundations): the same shop data in a relational database, and the same SSH hunt in SQL (S4)

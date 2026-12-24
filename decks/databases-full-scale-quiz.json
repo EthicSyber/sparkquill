@@ -1,0 +1,535 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "databases-full-scale-quiz",
+  "title": "Databases full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the Databases full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "sql",
+    "postgresql"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does every column in the `inbox` tables have the type `text`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text takes less space than dates and addresses"
+        },
+        {
+          "id": "B",
+          "text": "PostgreSQL can only copy files into text columns"
+        },
+        {
+          "id": "C",
+          "text": "Any line fits, so one bad value can't stop the load"
+        },
+        {
+          "id": "D",
+          "text": "Text columns make every later query on them faster"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: Three lists that disagree",
+      "explanation": "With typed columns, one value that can't be read rejects the whole file. The conversion comes later, and it reports what it lost."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "PostgreSQL can read the date `04/03/2023`. Why does cinderstock refuse it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It means two different days, and a server setting decides"
+        },
+        {
+          "id": "B",
+          "text": "Dates with slashes are slower to compare than others"
+        },
+        {
+          "id": "C",
+          "text": "PostgreSQL will stop reading such dates in version 20"
+        },
+        {
+          "id": "D",
+          "text": "The day is before the first night in the register"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: Three lists that disagree",
+      "explanation": "With `MDY` it's 3 April, and with `DMY` it's 4 March. No answer is better than one that's right half of the time."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `./stock deploy` do with the files in `code/`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Runs only the files that are new since the last deploy"
+        },
+        {
+          "id": "B",
+          "text": "Compares them with the database and lists differences"
+        },
+        {
+          "id": "C",
+          "text": "Turns each view into a table to make it faster"
+        },
+        {
+          "id": "D",
+          "text": "Drops all functions and views, and builds them again"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: Three lists that disagree",
+      "explanation": "Functions and views hold no data, so they can be replaced each time. Tables hold data, so they change in numbered steps that run once."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "A test uses `IS DISTINCT FROM` to compare `got` with `want`. What would go wrong with `<>`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can't compare two values that have the type text"
+        },
+        {
+          "id": "B",
+          "text": "A comparison with NULL gives NULL, so the test always passes"
+        },
+        {
+          "id": "C",
+          "text": "It would ignore upper and lower case in the values"
+        },
+        {
+          "id": "D",
+          "text": "It raises an error as soon as one of them is empty"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: Three lists that disagree",
+      "explanation": "`NULL <> 'x'` isn't true, so the `IF` doesn't run. A test that expects NULL would then accept anything."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Two laptops report the same network card. What's the most likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both got the same IP address on two different days"
+        },
+        {
+          "id": "B",
+          "text": "Both have used the same dock, which has its own card"
+        },
+        {
+          "id": "C",
+          "text": "One of the laptops was given the name of the other"
+        },
+        {
+          "id": "D",
+          "text": "Their maker has used up all the numbers it had"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: One machine, many names",
+      "explanation": "A dock or a USB adapter has a network card of its own. So a card that two serial numbers report says nothing about who's there."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these says most reliably that two lines are about the same machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The host name"
+        },
+        {
+          "id": "B",
+          "text": "The IP address"
+        },
+        {
+          "id": "C",
+          "text": "The name of the owner"
+        },
+        {
+          "id": "D",
+          "text": "The serial number"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: One machine, many names",
+      "explanation": "Names and addresses go to the next machine or person. A serial number stays, as long as it isn't a filler such as `Default string`."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "`code.merge` forgets to move the rows of one table to the new machine. What tells you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The foreign key refuses to delete the old machine"
+        },
+        {
+          "id": "B",
+          "text": "The next deploy finds the rows and moves them"
+        },
+        {
+          "id": "C",
+          "text": "Nothing does, and the rows are deleted with it"
+        },
+        {
+          "id": "D",
+          "text": "The planner warns about rows without an owner"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: One machine, many names",
+      "explanation": "That works because the foreign key has no `ON DELETE CASCADE`. With it, the rows would be deleted without a word."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the test that shuffles the lines twenty times check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That twenty files can be loaded one after another"
+        },
+        {
+          "id": "B",
+          "text": "That the database is fast enough for twenty nights"
+        },
+        {
+          "id": "C",
+          "text": "That the order of the lines doesn't change the result"
+        },
+        {
+          "id": "D",
+          "text": "That each line is read exactly once in every round"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: One machine, many names",
+      "explanation": "It's a property test. It doesn't know the right answer, only something that's always true about it."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `EXCLUDE USING gist (machine_id WITH =, during WITH &&)` forbid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two machines that were first seen on the same day"
+        },
+        {
+          "id": "B",
+          "text": "A row for a machine that has no end date yet"
+        },
+        {
+          "id": "C",
+          "text": "Two rows for one machine whose days overlap"
+        },
+        {
+          "id": "D",
+          "text": "Days on which a machine has no row at all"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: What was true that day",
+      "explanation": "`=` means the same machine, and `&&` means that the ranges overlap. Both together may never be true for two rows."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "An address isn't in tonight's scan. Why is its row closed right away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tomorrow another machine may have this address"
+        },
+        {
+          "id": "B",
+          "text": "The scan is complete only once in every week"
+        },
+        {
+          "id": "C",
+          "text": "Rows without an end can't be used in a report"
+        },
+        {
+          "id": "D",
+          "text": "The machine has certainly been switched off for good"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: What was true that day",
+      "explanation": "If the row stayed open, the old machine would be blamed for what the next one does with the address."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `stock.address` hold a MAC address and not a machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A MAC address needs less space than a machine number"
+        },
+        {
+          "id": "B",
+          "text": "It's what we saw; whose card it is may be learned later"
+        },
+        {
+          "id": "C",
+          "text": "A machine can have only one address at any time"
+        },
+        {
+          "id": "D",
+          "text": "PostgreSQL has no foreign keys for tables with ranges"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: What was true that day",
+      "explanation": "Facts stay true. Conclusions can change, so they're worked out when somebody asks, with everything we know by then."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "What makes it possible to throw away the history and build it again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL keeps deleted rows until the next backup"
+        },
+        {
+          "id": "B",
+          "text": "The numbers of the machines are the same every time"
+        },
+        {
+          "id": "C",
+          "text": "Each table has a copy in the database for the tests"
+        },
+        {
+          "id": "D",
+          "text": "Everything in it was worked out from the raw files"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: What was true that day",
+      "explanation": "The inbox has every line as it came. After a rule changes, `code.rebuild` plays all the nights again with the new rule."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "The fix is in version 3.10.0, and a server has 3.9.4. What does a comparison as text say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Older, so the hole is reported correctly"
+        },
+        {
+          "id": "B",
+          "text": "An error, since the lengths are different"
+        },
+        {
+          "id": "C",
+          "text": "NULL, since text can't be put in order"
+        },
+        {
+          "id": "D",
+          "text": "Not older, so the hole isn't reported"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Who's vulnerable, and since when",
+      "explanation": "Text is compared letter by letter, and `9` comes after `1`. Split the version into numbers before you compare."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "`WHERE version < fixed` gives NULL for a version that can't be read. What happens to the machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's listed first, because NULL is sorted first"
+        },
+        {
+          "id": "B",
+          "text": "It's left out of the report, and it looks healthy"
+        },
+        {
+          "id": "C",
+          "text": "It stops the query with an error about the type"
+        },
+        {
+          "id": "D",
+          "text": "It's listed as vulnerable until it can be read"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Who's vulnerable, and since when",
+      "explanation": "`WHERE` keeps only what's true. With `IS NOT false`, the rows that nobody can judge stay in the report as 'can't tell'."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a host name good enough for matching tonight's software list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's looked up only in the list of agents of the same night"
+        },
+        {
+          "id": "B",
+          "text": "A host name never changes once a machine has an agent"
+        },
+        {
+          "id": "C",
+          "text": "The software list also has the serial number in it"
+        },
+        {
+          "id": "D",
+          "text": "Wrong matches are repaired by the next rebuild"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Who's vulnerable, and since when",
+      "explanation": "Within one night and one system, a name is one machine. If two agents have the same one tonight, no machine is picked."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "A program goes from one bad version to another bad one, and then to a good one. What does `range_agg` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It counts how many bad versions there were"
+        },
+        {
+          "id": "B",
+          "text": "It keeps only the longer of the two stretches"
+        },
+        {
+          "id": "C",
+          "text": "It joins the two bad stretches into one"
+        },
+        {
+          "id": "D",
+          "text": "It puts a gap of one day between the versions"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Who's vulnerable, and since when",
+      "explanation": "Ranges that touch become one. So the machine was open once, for the whole time, and not twice."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "A list of software stops in the middle of a server's lines. Without a guard, what's in the report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An error that names the line at which the file has stopped"
+        },
+        {
+          "id": "B",
+          "text": "The server is listed as silent, because its list isn't complete"
+        },
+        {
+          "id": "C",
+          "text": "The server's missing programs count as removed, so holes look fixed"
+        },
+        {
+          "id": "D",
+          "text": "Every program in the file is listed twice, as old and as new"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Every night, without you",
+      "explanation": "For the program, the server did send its list. The result is wrong good news, and that's what nobody checks."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "A view reads a table and calls a function. With whose rights, unless you say otherwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Table: the view's owner; function: whoever asks"
+        },
+        {
+          "id": "B",
+          "text": "Table: whoever asks; function: the view's owner"
+        },
+        {
+          "id": "C",
+          "text": "Both with the rights of the owner of the view"
+        },
+        {
+          "id": "D",
+          "text": "Both with the rights of whoever runs the query"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Every night, without you",
+      "explanation": "So a reader may need `USAGE` for functions that calculate. Functions that read tables can be `SECURITY DEFINER` with a fixed `search_path`."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A transaction adds 178,000 rows and uses them right away. Why can that be extremely slow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rows that aren't committed can only be read one at a time"
+        },
+        {
+          "id": "B",
+          "text": "New rows are kept on the disk until the transaction ends"
+        },
+        {
+          "id": "C",
+          "text": "Each new row has to be checked against all the others first"
+        },
+        {
+          "id": "D",
+          "text": "The planner has no numbers about them and expects about one row"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Every night, without you",
+      "explanation": "For one row, a plan that reads the other table from start to end looks fine. `ANALYZE` after filling the table gives the planner real numbers."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "`check.sh` fails, because the report is different from `expected.txt`. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copy the new report over the old one so that it passes"
+        },
+        {
+          "id": "B",
+          "text": "Read the difference, and approve it only if you wanted it"
+        },
+        {
+          "id": "C",
+          "text": "Leave the report out of the test, since it often changes"
+        },
+        {
+          "id": "D",
+          "text": "Run it again, since the order of the rows is random"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Every night, without you",
+      "explanation": "Approved output shows what a change does to a real report. It's only worth something if somebody reads the difference."
+    }
+  ]
+}

@@ -49,6 +49,7 @@ All thirteen modules are written.
 
 ## Related
 
+- [Databases full scale](/tracks/databases-full-scale) is a next step: large database projects that grow over several lessons
 - [KQL reference](/kql-reference/glossary): every operator and hunting pattern, with real output
 - [The sample data](/kql-reference/sample-data) and [where KQL runs](/kql-reference/where-kql-runs)
 - [SQL from the ground up](/tracks/sql-foundations) and [NoSQL from the ground up](/tracks/nosql-foundations): the same kind of SSH hunt in SQL and MongoDB
