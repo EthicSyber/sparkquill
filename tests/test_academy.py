@@ -51,7 +51,7 @@ def test_the_real_academy_loads_cleanly():
     report = load_academy(ACADEMY, deck_ids=DECKS, lab_ids=LABS)
     assert report.problems == []
     academy = report.academy
-    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "web-templates",
+    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations",
                                                 "nosql-foundations", "kql-hunting", "linux-foundations", "assembly"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
@@ -74,6 +74,8 @@ def test_the_real_academy_loads_cleanly():
     assert full.school == "Python" and full.written == len(full.lessons) == 10
     django = next(t for t in academy.tracks if t.id == "django")
     assert django.school == "Python" and django.written == 5 and len(django.lessons) == 23
+    js_full = next(t for t in academy.tracks if t.id == "javascript-full-scale")
+    assert js_full.school.startswith("Web") and js_full.written == len(js_full.lessons) == 5
     assert len(academy.shelf("rust-reference").pages) >= 36
     rust = next(t for t in academy.tracks if t.id == "rust-tools")
     assert rust.school == "Rust" and rust.written == 12 and len(rust.lessons) == 12

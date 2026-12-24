@@ -38,3 +38,5 @@ console.log(`Hello, ${name}! Edit this line and press Run.`);
 | 5. Real-world JavaScript | J27–J32 | use npm and Vite, TypeScript and tests, ship a front end for a real API, build a form that survives bad connections, and make a canvas game |
 
 J30 connects to the **ASP.NET Core** track: your JavaScript front end talks to the API you build there.
+
+When you're through, [JavaScript full scale](/tracks/javascript-full-scale) is the next step: large programs that grow over several lessons.

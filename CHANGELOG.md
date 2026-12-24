@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.13] - 2026-12-24
+
+### Added
+
+- **JavaScript full scale**, a new Academy track for people who can write JavaScript and want to build large programs with TypeScript and Node.js. It has four levels, from solid to expert, and each level is one program that grows over several lessons.
+- **Level 1: tinderlock** (F1.1 to F1.5) is finished. It checks what npm is about to put into a project: it reads the lockfile as a graph, applies your own policy, asks the registry about known holes, age and origin, opens packages without running them, and stops a bad update in CI. The program has about 1,700 lines and 108 tests, and it's tested on Node 24 and 26 and against the real npm registry.
+- A lesson quiz for the new track, with 20 questions.
+- Five achievements for the track, from **Lockfile forensics** to **Supply chain gatekeeper**.
+
 ## [1.25.12] - 2026-12-24
 
 ### Added
@@ -1729,7 +1738,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.12...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.13...HEAD
+[1.25.13]: https://github.com/EthicSyber/sparkquill/compare/v1.25.12...v1.25.13
 [1.25.12]: https://github.com/EthicSyber/sparkquill/compare/v1.25.11...v1.25.12
 [1.25.11]: https://github.com/EthicSyber/sparkquill/compare/v1.25.10...v1.25.11
 [1.25.10]: https://github.com/EthicSyber/sparkquill/compare/v1.25.9...v1.25.10

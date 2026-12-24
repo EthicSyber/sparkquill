@@ -1,0 +1,534 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "javascript-full-scale-quiz",
+  "title": "JavaScript full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the JavaScript full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A program puts every package of a lockfile into a table by name. What does the table say about `qs`, which is there as 6.17.2 and as 6.5.6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the version that was read first"
+        },
+        {
+          "id": "B",
+          "text": "Both versions, in a list"
+        },
+        {
+          "id": "C",
+          "text": "Only the version that was read last"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because the second one is an error"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: A lockfile is a graph",
+      "explanation": "The second entry overwrites the first. `node_modules` is made of folders, and one name can be in several of them."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Code in `node_modules/request` says `require(\"qs\")`. Which one does Node take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The nearest one, looking in its own folder first and then upwards"
+        },
+        {
+          "id": "B",
+          "text": "The newest one that fits the range in `package.json`"
+        },
+        {
+          "id": "C",
+          "text": "The one in the top `node_modules`, if there is one"
+        },
+        {
+          "id": "D",
+          "text": "The one that npm installed first"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: A lockfile is a graph",
+      "explanation": "Node doesn't look at versions at all. It takes the first folder that exists on the way up."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `JSON.parse(text) as Lockfile` check while the program runs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That all required fields are there"
+        },
+        {
+          "id": "B",
+          "text": "That the text is JSON with the right field names"
+        },
+        {
+          "id": "C",
+          "text": "That no field has the wrong type"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: A lockfile is a graph",
+      "explanation": "`JSON.parse` checks that it's JSON. `as` is only a promise to the compiler, and it's gone when the program runs."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "`tinderlock why left-pad` returns 1, and with a missing lockfile it returns 2. What's the difference for a script that calls it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 is a warning, and 2 is an error that stops the script"
+        },
+        {
+          "id": "B",
+          "text": "1 is the answer no, and 2 means that there's no answer"
+        },
+        {
+          "id": "C",
+          "text": "1 comes from tinderlock itself, and 2 comes from Node"
+        },
+        {
+          "id": "D",
+          "text": "1 can be tried again, and 2 is final"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: A lockfile is a graph",
+      "explanation": "If both were 1, a script would take \"I couldn't look\" for \"it isn't there\"."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "The rule `source` works out the one right address and reports everything else. Why is that better than a list of bad servers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's faster, since a list has to be searched"
+        },
+        {
+          "id": "B",
+          "text": "Nobody has to know the bad servers in advance"
+        },
+        {
+          "id": "C",
+          "text": "It also works when the registry can't be reached"
+        },
+        {
+          "id": "D",
+          "text": "A list couldn't be kept in the policy file"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Rules, and a policy you can trust",
+      "explanation": "The rule knows the good answer. Whatever an attacker thinks of, it's different from that."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `satisfies Record<string, Rule>` do that the annotation `const rules: Record<string, Rule>` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It checks every rule again when the program starts"
+        },
+        {
+          "id": "B",
+          "text": "It makes the object impossible to change"
+        },
+        {
+          "id": "C",
+          "text": "It allows entries that aren't rules"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the exact names of the rules in the type"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: Rules, and a policy you can trust",
+      "explanation": "Both check the entries. With the annotation, the type only knows that there are some names, so `keyof` gives you `string`."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "A policy has the key `licences` instead of `licenses`. What should a program that checks things do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Refuse the file and name the wrong key"
+        },
+        {
+          "id": "B",
+          "text": "Ignore the key and check without a list"
+        },
+        {
+          "id": "C",
+          "text": "Accept both spellings without a word"
+        },
+        {
+          "id": "D",
+          "text": "Print a warning and return 0"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: Rules, and a policy you can trust",
+      "explanation": "Without the list nothing is checked, and that looks exactly like a project without problems."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `licenseAllowed` say `result = both() || result`, and not `result || both()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`||` returns the wrong type when the left side is false"
+        },
+        {
+          "id": "B",
+          "text": "The right side of `||` is always calculated first"
+        },
+        {
+          "id": "C",
+          "text": "`both()` has to read its words even when the result is already true"
+        },
+        {
+          "id": "D",
+          "text": "The licence on the right is more important than the one on the left"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: Rules, and a policy you can trust",
+      "explanation": "`||` skips its right side when the left one is true. The words would stay unread, and the rest would look like a mistake."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "A registry refuses requests when more than 40 are open. Why did 250 at once take longer than 8 at once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Node can only open eight connections to one server"
+        },
+        {
+          "id": "B",
+          "text": "Each answer had to wait until all the others were read"
+        },
+        {
+          "id": "C",
+          "text": "Most were refused, and had to wait for their second try"
+        },
+        {
+          "id": "D",
+          "text": "The computer had no memory left for so many answers"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Ask the registry",
+      "explanation": "4.1 seconds against 0.8. A server that defends itself makes the greedy ones wait."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Eight workers loop over the same iterator. Why does no worker take an item that another one already has?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Taking the next item is one step, and only one piece of code runs at a time"
+        },
+        {
+          "id": "B",
+          "text": "`Promise.all` gives each worker a part of the list of its own"
+        },
+        {
+          "id": "C",
+          "text": "Each worker checks in `results` whether the item is done"
+        },
+        {
+          "id": "D",
+          "text": "`await` locks the iterator until the work is finished"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Ask the registry",
+      "explanation": "The iterator remembers where it is. JavaScript can only switch to another worker at an `await`, and there's none inside \"take the next\"."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "A server answers with status 503. What does `fetch` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It rejects with the message \"fetch failed\""
+        },
+        {
+          "id": "B",
+          "text": "It succeeds, and `response.status` is 503"
+        },
+        {
+          "id": "C",
+          "text": "It tries again until the time is up"
+        },
+        {
+          "id": "D",
+          "text": "It rejects with a `TypeError` that has a cause"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: Ask the registry",
+      "explanation": "`fetch` only rejects when there was no answer. Whether an answer is useful is your decision."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a server send when you ask with `If-None-Match` and nothing has changed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200, with the same body again"
+        },
+        {
+          "id": "B",
+          "text": "204, with a new `ETag`"
+        },
+        {
+          "id": "C",
+          "text": "404, since there's nothing new"
+        },
+        {
+          "id": "D",
+          "text": "304, without a body"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: Ask the registry",
+      "explanation": "For a package like Vite, that saves 39 MB of JSON each time."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "The checksum of a download is the one in the lockfile. What do you know now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file has no harmful code in it"
+        },
+        {
+          "id": "B",
+          "text": "The file was built from the source code on GitHub"
+        },
+        {
+          "id": "C",
+          "text": "The author of the package has signed the file"
+        },
+        {
+          "id": "D",
+          "text": "You have the same file that the lockfile was made for"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Open it without touching it",
+      "explanation": "A bad version has a checksum that fits as well. It proves that nothing was replaced, and nothing else."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "An archive has a file with the path `package/../../../.bashrc`. What does `join(folder, path)` make of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A path in the folder, without the dots"
+        },
+        {
+          "id": "B",
+          "text": "A path outside of the folder"
+        },
+        {
+          "id": "C",
+          "text": "An error, since the path isn't valid"
+        },
+        {
+          "id": "D",
+          "text": "A path in the folder, with the dots in the name"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Open it without touching it",
+      "explanation": "`join` follows the `..` as it's meant to. Checking whether that's allowed is your job. This trick is called Zip Slip."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does tinderlock report what a new version can do that the old one couldn't, and not simply what it can do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many honest packages start programs or use the network"
+        },
+        {
+          "id": "B",
+          "text": "Old versions can't be opened any more"
+        },
+        {
+          "id": "C",
+          "text": "The registry already says what a package can do"
+        },
+        {
+          "id": "D",
+          "text": "Patterns only work on the lines that have changed"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Open it without touching it",
+      "explanation": "42 of 275 honest packages use the network. A list like that isn't read. Something new is worth a look."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the safest protection against an archive that writes to the wrong place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Remove every `..` from the paths before writing"
+        },
+        {
+          "id": "B",
+          "text": "Unpack it as a user with fewer rights"
+        },
+        {
+          "id": "C",
+          "text": "Read it in memory and never write it to the disk"
+        },
+        {
+          "id": "D",
+          "text": "Compare the number of files with the header"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Open it without touching it",
+      "explanation": "A check can have a hole. A program that never writes has nothing to get wrong."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "CI checks a pull request with the `tinderlock.json` from the pull request. What's wrong with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file may not be there yet when CI starts"
+        },
+        {
+          "id": "B",
+          "text": "The rules would be read twice, once for each branch"
+        },
+        {
+          "id": "C",
+          "text": "The person who wants something allowed can allow it"
+        },
+        {
+          "id": "D",
+          "text": "The findings of the old rules would be lost"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: The gate",
+      "explanation": "Ask it about every check: can the thing I'm checking change the check? The rules have to come from the base."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the gate look at name, version, address **and** checksum to decide what's new?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same version from another place would go unnoticed otherwise"
+        },
+        {
+          "id": "B",
+          "text": "The registry can only be asked with all four of them"
+        },
+        {
+          "id": "C",
+          "text": "Two packages can have the same name and version by chance"
+        },
+        {
+          "id": "D",
+          "text": "The version alone can't be compared across branches"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: The gate",
+      "explanation": "A changed `resolved` line keeps the name and the version. It's one of the quietest attacks on a lockfile."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "The same message from a package goes to a log and to a Markdown table. Where should it be escaped?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once, as soon as it arrives from the registry"
+        },
+        {
+          "id": "B",
+          "text": "Only in the table, since a log is plain text"
+        },
+        {
+          "id": "C",
+          "text": "Nowhere, since GitHub escapes both by itself"
+        },
+        {
+          "id": "D",
+          "text": "At each place, in the way that this place needs"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: The gate",
+      "explanation": "A new line is dangerous in the log, and a `|` in the table. What's right for one place is useless in the other."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a trusted publisher on npm replace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The checksum of the package in the lockfile"
+        },
+        {
+          "id": "B",
+          "text": "A secret token in the settings of the repository"
+        },
+        {
+          "id": "C",
+          "text": "The review of a change by another person"
+        },
+        {
+          "id": "D",
+          "text": "The account of the author on npm"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: The gate",
+      "explanation": "GitHub proves which workflow is asking, and access lasts for minutes. A token that doesn't exist can't be stolen."
+    }
+  ]
+}
