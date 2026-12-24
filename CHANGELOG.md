@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.50] - 2026-12-24
+
+### Added
+
+- **KQL full scale, level 4: firedrill** (F4.1 to F4.5), a drill that attacks its own detection rules. It invents companies in which every attack is known, and counts what each rule catches, misses and reports for nothing. An attacker program tries every mixture of tricks to find the cheapest way past the rules. The same attacks go through pipes that double, lose and lie about the time. Limits are chosen within a budget of false alarms and checked on companies that weren't used for choosing. At the end, the drill plants 16 mistakes in the rules, one after the other, and its tests and promises notice all of them. It has 16 tests.
+- 20 more questions in the lesson quiz of the track, five achievements, from **Detection scientist** to **Drill sergeant**, and **Trail master** for the whole track.
+- With this level, the KQL full scale track is complete: 20 lessons, four projects and 80 quiz questions.
+
 ## [1.25.49] - 2026-12-24
 
 ### Added
@@ -2038,7 +2046,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.49...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.50...HEAD
+[1.25.50]: https://github.com/EthicSyber/sparkquill/compare/v1.25.49...v1.25.50
 [1.25.49]: https://github.com/EthicSyber/sparkquill/compare/v1.25.48...v1.25.49
 [1.25.48]: https://github.com/EthicSyber/sparkquill/compare/v1.25.47...v1.25.48
 [1.25.47]: https://github.com/EthicSyber/sparkquill/compare/v1.25.46...v1.25.47

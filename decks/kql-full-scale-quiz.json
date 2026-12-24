@@ -1570,6 +1570,526 @@
       "answer": "D",
       "category": "F3.5: Too many ways",
       "explanation": "Rare is always rare among somebody. Within one company, the tool ran on two machines."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a drill need people who do nothing bad?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Without them, the attacker can't log in"
+        },
+        {
+          "id": "B",
+          "text": "Without them, the tables are too small"
+        },
+        {
+          "id": "C",
+          "text": "Without them, the seed doesn't work"
+        },
+        {
+          "id": "D",
+          "text": "Without them, every rule looks perfect"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: What really happened",
+      "explanation": "False alarms come from habits. A world with only attackers can't show you any."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Out of 3,000 machine days, a rule set was right on 96 percent. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That 96 percent of attacks are caught"
+        },
+        {
+          "id": "B",
+          "text": "Nearly nothing, since attacks are rare"
+        },
+        {
+          "id": "C",
+          "text": "That 4 percent of alarms are false"
+        },
+        {
+          "id": "D",
+          "text": "That it's ready for the live system"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: What really happened",
+      "explanation": "Without any rules, you'd be right even more often. Ask for recall and precision instead."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Three findings of one rule are about the same attack. How often does it count as caught?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once"
+        },
+        {
+          "id": "B",
+          "text": "Three times"
+        },
+        {
+          "id": "C",
+          "text": "Not at all"
+        },
+        {
+          "id": "D",
+          "text": "Once for each machine that's named"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: What really happened",
+      "explanation": "Otherwise a noisy rule would get praise for its noise."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "What does recall tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many of the alarms were real"
+        },
+        {
+          "id": "B",
+          "text": "How many alarms there are in a day"
+        },
+        {
+          "id": "C",
+          "text": "How many of the attacks were caught"
+        },
+        {
+          "id": "D",
+          "text": "How quickly an attack was noticed"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: What really happened",
+      "explanation": "Precision is the other one: how many of the alarms were about an attack."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Which change is expensive for an attacker?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Waiting ten minutes between two tries"
+        },
+        {
+          "id": "B",
+          "text": "Calling home at an irregular pace"
+        },
+        {
+          "id": "C",
+          "text": "Guessing from six machines and not from one"
+        },
+        {
+          "id": "D",
+          "text": "Trying three accounts and not only one"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: The attacker reads along",
+      "explanation": "They'd have to break into six machines first. Time and another pace are nearly free."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "63 mixtures get past a rule. Why show only the smallest ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bigger ones are the same trick with more effort"
+        },
+        {
+          "id": "B",
+          "text": "The bigger ones take too long to print"
+        },
+        {
+          "id": "C",
+          "text": "The bigger ones are caught by other rules"
+        },
+        {
+          "id": "D",
+          "text": "The bigger ones exist only in the drill"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: The attacker reads along",
+      "explanation": "If three minutes are enough, three minutes and two machines are no news."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why could the new `Guess` have a lower limit than the old one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new one looks at a shorter time"
+        },
+        {
+          "id": "B",
+          "text": "The attacker now tries more often"
+        },
+        {
+          "id": "C",
+          "text": "The engine counts more exactly now"
+        },
+        {
+          "id": "D",
+          "text": "Mistyping at one's own desk no longer counts"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: The attacker reads along",
+      "explanation": "Most of the noise came from people at home. What's left is rare, so fewer failures are enough."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "An attack and a harmless habit look the same in every column. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lowering the limit until both are found"
+        },
+        {
+          "id": "B",
+          "text": "Collecting something that tells them apart"
+        },
+        {
+          "id": "C",
+          "text": "Raising the limit until neither is found"
+        },
+        {
+          "id": "D",
+          "text": "Letting the rule run more often"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: The attacker reads along",
+      "explanation": "No limit separates two things that are equal. Who owns the address, or which program calls it, would."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these faults may never change a finding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every third event is lost"
+        },
+        {
+          "id": "B",
+          "text": "Every event arrives twice"
+        },
+        {
+          "id": "C",
+          "text": "One machine sends nothing"
+        },
+        {
+          "id": "D",
+          "text": "The clocks are ten minutes off"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Broken pipes",
+      "explanation": "Nothing new is said, and nothing is lost. So the answer has to stay the same."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What's special about a metamorphic test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs no engine and no data"
+        },
+        {
+          "id": "B",
+          "text": "It runs only when a rule has changed"
+        },
+        {
+          "id": "C",
+          "text": "It finds the smallest world that fails"
+        },
+        {
+          "id": "D",
+          "text": "You don't have to know the right answer"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: Broken pipes",
+      "explanation": "You ask the same question in two ways that must give the same result, and compare."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "A third of the events is lost. Why does `Pulse` still catch everything, and `Guess` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`Guess` depends on one single event"
+        },
+        {
+          "id": "B",
+          "text": "`Guess` is limited to a shorter time"
+        },
+        {
+          "id": "C",
+          "text": "`Pulse` reads the lost events again"
+        },
+        {
+          "id": "D",
+          "text": "`Pulse` has a higher limit than `Guess`"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: Broken pipes",
+      "explanation": "If the good login at the end is gone, there's nothing to report. Somebody who talks around the clock is still seen."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "The score says `false alarm`. What do you do before you change the rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Raise the limit by one and run it again"
+        },
+        {
+          "id": "B",
+          "text": "Put the machine on the list of exceptions"
+        },
+        {
+          "id": "C",
+          "text": "Read the alarm and see what happened there"
+        },
+        {
+          "id": "D",
+          "text": "Take the world out of the drill"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: Broken pipes",
+      "explanation": "In the lesson, all four false alarms were about the real attack. The score had judged them by the time."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "No false alarms in 60 companies, nearly 200 in 60 others. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second ones had been attacked more often"
+        },
+        {
+          "id": "B",
+          "text": "The rules were sent to the engine twice"
+        },
+        {
+          "id": "C",
+          "text": "The rules were fitted to the first ones"
+        },
+        {
+          "id": "D",
+          "text": "The second ones had more machines"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: What an alarm costs",
+      "explanation": "They'd learned the habits of the first companies. That's called overfitting."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the limits checked on companies that weren't used for choosing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the first ones, the result is too good"
+        },
+        {
+          "id": "B",
+          "text": "The first ones have been deleted by then"
+        },
+        {
+          "id": "C",
+          "text": "The engine would remember the answers"
+        },
+        {
+          "id": "D",
+          "text": "More companies give more alarms"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: What an alarm costs",
+      "explanation": "You picked what fits them best. Only worlds that had no say in it are honest."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "A rule caught 27 of 30 attacks. How good is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly 90 percent"
+        },
+        {
+          "id": "B",
+          "text": "Probably between 74 and 97 percent"
+        },
+        {
+          "id": "C",
+          "text": "At least 90 percent"
+        },
+        {
+          "id": "D",
+          "text": "It can't be said at all"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: What an alarm costs",
+      "explanation": "Thirty attacks are few. With more of them, the range gets smaller."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "The same rule is used where attacks are a hundred times rarer. What changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It catches a smaller part of the attacks"
+        },
+        {
+          "id": "B",
+          "text": "It makes fewer false alarms each day"
+        },
+        {
+          "id": "C",
+          "text": "Its limit has to be a hundred times higher"
+        },
+        {
+          "id": "D",
+          "text": "A smaller part of its alarms is real"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: What an alarm costs",
+      "explanation": "The false alarms stay, and the real ones become rare. The rule itself is as good as before."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "You break a rule on purpose, and every test still passes. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule repairs itself on deployment"
+        },
+        {
+          "id": "B",
+          "text": "The mistake can't happen in real life"
+        },
+        {
+          "id": "C",
+          "text": "The tests have to be run once more"
+        },
+        {
+          "id": "D",
+          "text": "The tests don't look at this spot"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: The last gate",
+      "explanation": "Or the change makes no difference at all. Then the line may be superfluous."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "A test expects `no findings`. Why is that dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can't be run on an empty table"
+        },
+        {
+          "id": "B",
+          "text": "It can pass for another reason than you think"
+        },
+        {
+          "id": "C",
+          "text": "It takes longer than tests with findings"
+        },
+        {
+          "id": "D",
+          "text": "It fails whenever a new rule is added"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: The last gate",
+      "explanation": "In the lesson, the account was at home on the machine, so nothing would ever have been reported."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A promise can't be kept any more after a change. What should happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The promise is changed where all can see it"
+        },
+        {
+          "id": "B",
+          "text": "The gate is skipped for this one change"
+        },
+        {
+          "id": "C",
+          "text": "The worlds are exchanged for easier ones"
+        },
+        {
+          "id": "D",
+          "text": "The change is made after working hours"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: The last gate",
+      "explanation": "To catch less can be a good decision. It just mustn't happen by accident."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A real attack got past all of the rules. What comes first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lower the limits of all of the rules"
+        },
+        {
+          "id": "B",
+          "text": "Write a new rule on the same evening"
+        },
+        {
+          "id": "C",
+          "text": "Teach the drill to play this attack"
+        },
+        {
+          "id": "D",
+          "text": "Add the address to the exceptions"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: The last gate",
+      "explanation": "See it fail in the drill first. Then you'll know that your repair works, and that it stays."
     }
   ]
 }

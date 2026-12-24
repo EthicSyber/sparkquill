@@ -19,9 +19,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 1 Solid | **blazelens**, one picture from six kinds of log | turn messy logs into data that you can trust, test it, and share it |
 | 2 Running | **emberflume**, a log database that takes in lines day and night | run a KQL database: take in, clean, count and alert, without losing or doubling anything |
 | 3 Engine | **sparktrail**, an engine that links events into attacks | write functions that others build on: sequences, graphs and cases, each checked against a second implementation |
-| 4 Expert | a drill that attacks your own rules | say what a detection catches, what it misses and what it costs, and let a machine search for the hole |
-
-Levels 1 to 3 are written, and the last one follows.
+| 4 Expert | **firedrill**, a drill that attacks your own rules | say what a detection catches, what it misses and what it costs, and let a machine search for the hole |
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the stolen account](/tracks/kql-hunting/k02-the-stolen-account) and [a hunting library](/tracks/kql-hunting/k07-a-hunting-library) in the KQL threat hunting track. If you can follow those two, start here.
@@ -76,6 +74,16 @@ You need Docker for the emulator if you want to kill the engine in the last less
 | F3.5 | work through millions of events, and be checked on every change | ways that explode, earliest arrival, rows read, what `rare` means, CI |
 
 Everything also works with a cluster. The judge sends big queries, so it's faster with an engine on your own computer.
+
+## Level 4: firedrill
+
+| Lesson | The drill can now... | You'll learn |
+|---|---|---|
+| F4.1 | say what each rule catches, and how often it cries wolf | invented companies with a known truth, recall and precision, why accuracy fails |
+| F4.2 | search for the cheapest way past your rules | evasion, signs that are cheap or expensive to change, where a rule ends |
+| F4.3 | show what's left when events arrive twice, late or never | harmless and harmful faults, metamorphic tests, one place for cleaning |
+| F4.4 | choose limits that keep to a budget | the curve, tuning and checking on different worlds, exceptions with an end, rare attacks |
+| F4.5 | stop a bad change before it goes live | planted mistakes, tests that are green for the wrong reason, promises, a gate |
 
 ## Related
 

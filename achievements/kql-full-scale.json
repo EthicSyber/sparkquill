@@ -193,6 +193,77 @@
           "kql-full-scale/f3-5-too-many-ways"
         ]
       }
+    },
+    {
+      "id": "detection-scientist",
+      "name": "Detection scientist",
+      "tier": "foothold",
+      "about": "You measured three rules against 90 attacks of which you knew every detail, and saw why 96 percent right is worth nothing.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f4-1-what-really-happened"
+        ]
+      }
+    },
+    {
+      "id": "shapeshifter-hunter",
+      "name": "Shapeshifter hunter",
+      "tier": "foothold",
+      "about": "You let a program search for the cheapest way past your rules, and made that way six machines long.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f4-2-the-attacker-reads-along"
+        ]
+      }
+    },
+    {
+      "id": "noise-maker",
+      "name": "Noise maker",
+      "tier": "foothold",
+      "about": "You sent attacks through pipes that double, shout and lose, and cleaned up what can be cleaned.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f4-3-broken-pipes"
+        ]
+      }
+    },
+    {
+      "id": "alarm-budgeter",
+      "name": "Alarm budgeter",
+      "tier": "foothold",
+      "about": "You chose limits by what they cost, and checked them on companies that they hadn't seen.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f4-4-what-an-alarm-costs"
+        ]
+      }
+    },
+    {
+      "id": "drill-sergeant",
+      "name": "Drill sergeant",
+      "tier": "escalation",
+      "about": "You planted mistakes in your own rules, found eight that nobody noticed, and built a gate that stops them all.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f4-1-what-really-happened",
+          "kql-full-scale/f4-2-the-attacker-reads-along",
+          "kql-full-scale/f4-3-broken-pipes",
+          "kql-full-scale/f4-4-what-an-alarm-costs",
+          "kql-full-scale/f4-5-the-last-gate"
+        ]
+      }
+    },
+    {
+      "id": "trail-master",
+      "name": "Trail master",
+      "tier": "root",
+      "about": "You turned messy logs into data you can trust, kept it flowing, linked it into attacks, and proved what your rules are worth.",
+      "needs": {
+        "track": "kql-full-scale",
+        "quizzes": {
+          "kql-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }
