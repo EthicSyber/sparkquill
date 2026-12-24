@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.23] - 2026-12-24
+
+### Added
+
+- **C full scale, level 2: torchgate** (F2.1 to F2.5), a gateway that stands in front of web servers and shares the requests between them. One thread handles all connections. It refuses requests that two programs could read differently, throws out visitors who are slow on purpose, gets around dead servers, and stops without cutting anybody off. The program has about 1,750 lines and only needs the C library.
+- It builds without a warning in GCC and Clang, and its tests pass under the sanitizers. In one run it answered 1.1 million requests while a server was killed four times and 300 slow attackers tried to block it. It hasn't been tried on a Mac.
+- 20 questions for the lesson quiz, and five achievements, from **Flow controller** to **Edge gateway online**.
+
 ## [1.25.22] - 2026-12-24
 
 ### Added
@@ -1811,7 +1819,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.22...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.23...HEAD
+[1.25.23]: https://github.com/EthicSyber/sparkquill/compare/v1.25.22...v1.25.23
 [1.25.22]: https://github.com/EthicSyber/sparkquill/compare/v1.25.21...v1.25.22
 [1.25.21]: https://github.com/EthicSyber/sparkquill/compare/v1.25.20...v1.25.21
 [1.25.20]: https://github.com/EthicSyber/sparkquill/compare/v1.25.19...v1.25.20

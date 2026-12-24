@@ -529,6 +529,526 @@
       "answer": "B",
       "category": "F1.5: While it happens",
       "explanation": "A test that can't see anything is green as well. The first version of this one was, because a mistake made it stop at the first line."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A gateway handles one visitor after the other with blocking calls. A visitor connects and says nothing. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The system closes the silent connection after a second"
+        },
+        {
+          "id": "B",
+          "text": "Everybody else waits until that visitor leaves"
+        },
+        {
+          "id": "C",
+          "text": "The next `accept` starts a thread for the new visitor"
+        },
+        {
+          "id": "D",
+          "text": "`read` returns 0, and the gateway goes on with the next one"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: One thread, thousands of connections",
+      "explanation": "A blocking `read` doesn't return until something arrives. While it waits, the only thread of the program does nothing else."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "The server sends quickly, and the visitor reads slowly. What should the gateway do when its buffer is full?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make the buffer larger"
+        },
+        {
+          "id": "B",
+          "text": "Throw away the oldest bytes"
+        },
+        {
+          "id": "C",
+          "text": "Close the connection to the slow visitor"
+        },
+        {
+          "id": "D",
+          "text": "Stop reading from the server"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: One thread, thousands of connections",
+      "explanation": "That's backpressure. When the gateway stops reading, TCP slows down the server, and memory stays small. A growing buffer would let visitors decide how much memory you use."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "An event loop always asks for `POLLOUT`, even when there's nothing to send. What do you notice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses a whole processor and does nothing useful"
+        },
+        {
+          "id": "B",
+          "text": "Answers arrive in the wrong order now and then"
+        },
+        {
+          "id": "C",
+          "text": "`poll` fails as soon as there are many sockets"
+        },
+        {
+          "id": "D",
+          "text": "Visitors get empty answers when they connect"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: One thread, thousands of connections",
+      "explanation": "A socket almost always has room to write, so `poll` returns at once, every time. All answers are right, and that's why no ordinary test finds it."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the loop free a connection only at the end of the round?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`free` is too slow to be called in the middle of a round"
+        },
+        {
+          "id": "B",
+          "text": "The system still needs the memory to close the socket"
+        },
+        {
+          "id": "C",
+          "text": "Another event in the same round may still point to it"
+        },
+        {
+          "id": "D",
+          "text": "The next visitor gets the same memory and is faster"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: One thread, thousands of connections",
+      "explanation": "`poll` can report several sockets at once, and two of them can belong to the same connection. After the round, nobody holds a pointer to it any more."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A request has a `Content-Length` and `Transfer-Encoding: chunked`. What should a gateway do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use the length, because it comes first"
+        },
+        {
+          "id": "B",
+          "text": "Pass it on and let the server decide"
+        },
+        {
+          "id": "C",
+          "text": "Refuse it with 400"
+        },
+        {
+          "id": "D",
+          "text": "Remove the length and pass on the rest"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Requests from strangers",
+      "explanation": "Two programs can disagree about where such a request ends, and what one takes for the body is a new request for the other. That's request smuggling. The standard allows a repair, but refusing is the safe choice."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the gateway write a new head and not simply copy the old one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the server only sees what the gateway has understood"
+        },
+        {
+          "id": "B",
+          "text": "Because the old head is no longer in the buffer"
+        },
+        {
+          "id": "C",
+          "text": "Because HTTP wants the headers in alphabetical order"
+        },
+        {
+          "id": "D",
+          "text": "So that the head gets shorter and arrives sooner"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Requests from strangers",
+      "explanation": "Anything strange that the parser may have overlooked doesn't survive being written again. It's also the place where our own headers are added."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "A visitor sends `X-Forwarded-For: 10.0.0.1` with their request. What does the gateway do with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pass it on, since servers ignore it"
+        },
+        {
+          "id": "B",
+          "text": "Drop it and write the real address"
+        },
+        {
+          "id": "C",
+          "text": "Use it as the address in the log"
+        },
+        {
+          "id": "D",
+          "text": "Refuse the whole request with 400"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Requests from strangers",
+      "explanation": "Servers trust this header, because it's supposed to come from the gateway. If it passed through, anybody could pretend to come from an internal address."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The server's connection breaks in the middle of an answer. The head with `200 OK` has already been sent on. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Send a second head with `502 Bad Gateway`"
+        },
+        {
+          "id": "B",
+          "text": "Fill up the rest of the answer with zeros"
+        },
+        {
+          "id": "C",
+          "text": "Ask another server for the missing part"
+        },
+        {
+          "id": "D",
+          "text": "Break the visitor's connection with a reset"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Requests from strangers",
+      "explanation": "After the head, there's no way to say that something went wrong. An ordinary close could make half an answer look complete, so the connection has to look broken."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Slowloris sends one header each second and never finishes. Which rule stops it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Something has to arrive every ten seconds"
+        },
+        {
+          "id": "B",
+          "text": "The head may have at most a hundred headers"
+        },
+        {
+          "id": "C",
+          "text": "Each header has to be shorter than a kilobyte"
+        },
+        {
+          "id": "D",
+          "text": "The whole head has to arrive within ten seconds"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Time",
+      "explanation": "A deadline that moves with each byte can be stretched forever. This one is set with the first byte, and nothing moves it."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a binary heap know that makes it right for deadlines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order of all entries, from the first to the last"
+        },
+        {
+          "id": "B",
+          "text": "Which entry comes first, and nothing more about the order"
+        },
+        {
+          "id": "C",
+          "text": "How many entries are due in the next second"
+        },
+        {
+          "id": "D",
+          "text": "Which of the entries was added before the others"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Time",
+      "explanation": "The loop only asks for the earliest deadline. Keeping just that at the top makes changes cheap: about 13 steps for 10,000 entries."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the loop use `CLOCK_MONOTONIC` and not the time of day?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time of day can jump backwards"
+        },
+        {
+          "id": "B",
+          "text": "It has a much finer resolution"
+        },
+        {
+          "id": "C",
+          "text": "It's the only clock that a Mac has"
+        },
+        {
+          "id": "D",
+          "text": "It stops while the program is asleep"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Time",
+      "explanation": "Somebody can set the clock, and the network does it too. Deadlines would then be far too early or too late. The monotonic clock only goes forward."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "How does a test check a deadline of 30 seconds in a few milliseconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes the time of the whole computer"
+        },
+        {
+          "id": "B",
+          "text": "It sets the limit to a few milliseconds"
+        },
+        {
+          "id": "C",
+          "text": "It gives the loop a clock that the test sets"
+        },
+        {
+          "id": "D",
+          "text": "It calls `sleep` in a second thread"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Time",
+      "explanation": "The loop gets its clock as a function pointer. The test moves it on by 30 seconds, and the real limits are tested without waiting."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A server took an order and closed the connection without an answer. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order wasn't carried out, so it can be sent again"
+        },
+        {
+          "id": "B",
+          "text": "The order was carried out, only the answer got lost"
+        },
+        {
+          "id": "C",
+          "text": "Nothing about whether the order was carried out"
+        },
+        {
+          "id": "D",
+          "text": "The server is broken and has to be taken out at once"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Servers come and go",
+      "explanation": "It may have crashed before or after doing the work, and from outside both look the same. Sending it again could mean that it's done twice."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "When may a gateway send a request to a second server without any risk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the connection to the first one couldn't be made"
+        },
+        {
+          "id": "B",
+          "text": "When the first one hasn't answered within 30 seconds"
+        },
+        {
+          "id": "C",
+          "text": "When the first one has sent only half of its answer"
+        },
+        {
+          "id": "D",
+          "text": "When the first one closes the connection right away"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Servers come and go",
+      "explanation": "As long as not a single byte of the request was sent, the first server can't have done anything with it."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is 'the one with the least open requests' often better than taking turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs less memory for each of the servers"
+        },
+        {
+          "id": "B",
+          "text": "Each server gets exactly the same number"
+        },
+        {
+          "id": "C",
+          "text": "It works without knowing which ones are dead"
+        },
+        {
+          "id": "D",
+          "text": "A slow server gets less work by itself"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Servers come and go",
+      "explanation": "On a slow server, requests stay open longer, so it has more of them and is chosen less often. Nobody has to measure its speed."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "The health checks say that every server is dead. What does torchgate do with the next request?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It answers with 503 until a check succeeds"
+        },
+        {
+          "id": "B",
+          "text": "It tries one of them anyway"
+        },
+        {
+          "id": "C",
+          "text": "It keeps the request until a server is back"
+        },
+        {
+          "id": "D",
+          "text": "It stops, because there's nothing left to do"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Servers come and go",
+      "explanation": "It's more likely that the checks are wrong than that all servers died at once. If they're really dead, the visitor gets an error either way."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "What may the function for SIGTERM do in this program?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Close all connections and free them"
+        },
+        {
+          "id": "B",
+          "text": "Write one byte into a pipe"
+        },
+        {
+          "id": "C",
+          "text": "Print a message with `printf`"
+        },
+        {
+          "id": "D",
+          "text": "Wait until the last visitor has gone"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: Run for weeks",
+      "explanation": "The signal can arrive in the middle of `malloc` or `printf`, so hardly anything is allowed there. The loop reads the byte and does the work at a safe moment."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a gateway stop for an update without anybody noticing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It closes all connections, and the browsers try again"
+        },
+        {
+          "id": "B",
+          "text": "It waits for a moment when no connection is open"
+        },
+        {
+          "id": "C",
+          "text": "It sends `503` to everybody who is still waiting"
+        },
+        {
+          "id": "D",
+          "text": "It takes nobody new and lets running requests finish"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: Run for weeks",
+      "explanation": "First the listener closes, then the running work is finished, with a limit for how long that may take. Waiting for a quiet moment could take forever."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "99 requests take 1 ms and one takes 10 seconds. What does the average of about 100 ms tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing that is true for any of the visitors"
+        },
+        {
+          "id": "B",
+          "text": "That most of the visitors wait for about 100 ms"
+        },
+        {
+          "id": "C",
+          "text": "That the server is ten times slower than it should be"
+        },
+        {
+          "id": "D",
+          "text": "That one of the hundred requests has failed"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: Run for weeks",
+      "explanation": "Almost everybody was quick, and one person waited terribly long. Counting the times in steps shows both."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "9,000 connections are idle and 50 are busy. Why is `epoll` so much faster than `poll` here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It handles the sockets on several processors"
+        },
+        {
+          "id": "B",
+          "text": "It closes connections that have been idle too long"
+        },
+        {
+          "id": "C",
+          "text": "It reports only the sockets where something happened"
+        },
+        {
+          "id": "D",
+          "text": "It copies the data without calling `read`"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: Run for weeks",
+      "explanation": "`poll` goes through the whole list in every round, idle sockets included. With `epoll`, the system remembers the list, and quiet sockets cost nothing."
     }
   ]
 }

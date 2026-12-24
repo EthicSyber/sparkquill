@@ -64,6 +64,65 @@
           "c-full-scale/f1-5-live"
         ]
       }
+    },
+    {
+      "id": "flow-controller",
+      "name": "Flow controller",
+      "tier": "foothold",
+      "about": "You let one thread carry thousands of connections, and made a fast server wait for a slow visitor.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f2-1-one-thread"
+        ]
+      }
+    },
+    {
+      "id": "desync-defender",
+      "name": "Desync defender",
+      "tier": "foothold",
+      "about": "You watched two programs read one request differently, and built a gateway that refuses it.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f2-2-requests-from-strangers"
+        ]
+      }
+    },
+    {
+      "id": "slowloris-survivor",
+      "name": "Slowloris survivor",
+      "tier": "foothold",
+      "about": "You took a server down with 200 slow connections, then gave every wait an end and stayed up.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f2-3-time"
+        ]
+      }
+    },
+    {
+      "id": "failover-architect",
+      "name": "Failover architect",
+      "tier": "foothold",
+      "about": "You killed a web server behind your gateway, and no visitor noticed.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f2-4-servers-come-and-go"
+        ]
+      }
+    },
+    {
+      "id": "edge-gateway-online",
+      "name": "Edge gateway online",
+      "tier": "escalation",
+      "about": "You finished torchgate: it stops without cutting anybody off, and random chaos couldn't make it leak.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f2-1-one-thread",
+          "c-full-scale/f2-2-requests-from-strangers",
+          "c-full-scale/f2-3-time",
+          "c-full-scale/f2-4-servers-come-and-go",
+          "c-full-scale/f2-5-run-for-weeks"
+        ]
+      }
     }
   ]
 }

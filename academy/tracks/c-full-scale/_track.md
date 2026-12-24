@@ -22,7 +22,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **ashpack** is a compression library that reads and writes gzip files | run a service | build from a specification, measure, and make it fast without making it wrong |
 | 4 Expert | **pyrewire** is a TCP stack: reliable connections out of an unreliable network | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Level 1 is written, and the others follow in the next releases.
+Levels 1 and 2 are written, and the others follow in the next releases. Each level is a program of its own, so you can start with level 2 if level 1 looks too easy.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [bmpfilter](/tracks/c-foundations/c07-bmpfilter) and [settle](/tracks/c-foundations/c10-settle) in the C track. If you can follow those two, start here. [Ship it](/tracks/c-foundations/c09-ship-it) explains CMake, which every project here uses.
@@ -51,6 +51,18 @@ The code is C17. It builds without a warning in GCC 14 and Clang 18, and its tes
 | F1.5 | watch a network while it happens | pipes, damaged input by the hundred thousand, fuzzing, guarding the program's shape, CI |
 
 You don't need a network to follow along. A small program that comes with the first lesson writes a capture of ten minutes in an office, with three things in it that shouldn't be there.
+
+## Level 2: torchgate
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | pass on bytes for thousands of visitors at once | an event loop, sockets that don't wait, backpressure |
+| F2.2 | understand requests and refuse the ambiguous ones | strict parsing, request smuggling, a connection as a state machine |
+| F2.3 | throw out visitors who are slow on purpose | a heap of deadlines, limits, tests with a clock of their own |
+| F2.4 | share the work and get around dead servers | choosing by open work, health checks, when a second try is dangerous |
+| F2.5 | stop without cutting anybody off, and say how it's doing | signals, draining, metrics, `epoll` against `poll`, chaos tests |
+
+Everything runs on your own computer. A small web server to put behind the gateway comes with the first lesson.
 
 > [!PITFALL]
 > Network traffic belongs to the people who made it. Only capture on your own computer and network, or where you have permission in writing.
