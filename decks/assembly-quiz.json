@@ -1,0 +1,846 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "assembly-quiz",
+  "title": "Assembly from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Assembly from the ground up track in the Academy. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "assembly"
+  ],
+  "questions": [
+    {
+      "id": "as00-q1",
+      "type": "multiple-choice",
+      "prompt": "What is machine code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The words that an assembler reads, one on each line"
+        },
+        {
+          "id": "B",
+          "text": "The numbers that the processor reads as instructions"
+        },
+        {
+          "id": "C",
+          "text": "The notes that a compiler prints when it finds an error"
+        },
+        {
+          "id": "D",
+          "text": "The file with the names of all the functions in a program"
+        }
+      ],
+      "answer": "B",
+      "category": "AS0: Your first instructions",
+      "explanation": "Assembly is the readable form of the same instructions. The assembler turns the words into the numbers."
+    },
+    {
+      "id": "as00-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens in `mov w0, #42`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`w0` goes into memory place 42"
+        },
+        {
+          "id": "B",
+          "text": "`w0` and 42 are compared"
+        },
+        {
+          "id": "C",
+          "text": "42 is added to `w0`"
+        },
+        {
+          "id": "D",
+          "text": "42 goes into register `w0`"
+        }
+      ],
+      "answer": "D",
+      "category": "AS0: Your first instructions",
+      "explanation": "The place for the result comes first, and `#` marks a plain number."
+    },
+    {
+      "id": "as00-q3",
+      "type": "multiple-choice",
+      "prompt": "A program returns 300. What does `echo $?` show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "300"
+        },
+        {
+          "id": "B",
+          "text": "255"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "44"
+        }
+      ],
+      "answer": "D",
+      "category": "AS0: Your first instructions",
+      "explanation": "The shell keeps only the lowest 8 bits, and 300 - 256 is 44."
+    },
+    {
+      "id": "as00-q4",
+      "type": "multiple-choice",
+      "prompt": "Why must the source file end in `.S` with a capital S?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the program is built for a Mac"
+        },
+        {
+          "id": "B",
+          "text": "So that lines such as `#include` are handled first"
+        },
+        {
+          "id": "C",
+          "text": "So that the program runs at full speed"
+        },
+        {
+          "id": "D",
+          "text": "So that the debugger is allowed to open it"
+        }
+      ],
+      "answer": "B",
+      "category": "AS0: Your first instructions",
+      "explanation": "With a small `.s` the compiler skips the preprocessor, and names from `asm.h` such as `function` are unknown."
+    },
+    {
+      "id": "as01-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does a function on ARM64 find its first two 32-bit inputs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In `w1` and `w2`"
+        },
+        {
+          "id": "B",
+          "text": "In `w0` and `w1`"
+        },
+        {
+          "id": "C",
+          "text": "In `x29` and `x30`"
+        },
+        {
+          "id": "D",
+          "text": "On top of its own code"
+        }
+      ],
+      "answer": "B",
+      "category": "AS1: clock, seconds to hours",
+      "explanation": "Inputs go in `w0` to `w7` in order, and the result comes back in `w0`."
+    },
+    {
+      "id": "as01-q2",
+      "type": "multiple-choice",
+      "prompt": "Which two instructions give the remainder of a division on ARM64?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`udiv`, then `madd`"
+        },
+        {
+          "id": "B",
+          "text": "`msub`, then `lsr`"
+        },
+        {
+          "id": "C",
+          "text": "`mul`, then `sub`"
+        },
+        {
+          "id": "D",
+          "text": "`udiv`, then `msub`"
+        }
+      ],
+      "answer": "D",
+      "category": "AS1: clock, seconds to hours",
+      "explanation": "Divide, multiply back and subtract. `msub` does the last two in one."
+    },
+    {
+      "id": "as01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't there a `udiv w0, w0, #3600`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3600 is too large for a register of 32 bits"
+        },
+        {
+          "id": "B",
+          "text": "Division is only possible with 64-bit registers"
+        },
+        {
+          "id": "C",
+          "text": "A plain number must be written without the `#`"
+        },
+        {
+          "id": "D",
+          "text": "An instruction is 4 bytes, and `udiv` takes only registers"
+        }
+      ],
+      "answer": "D",
+      "category": "AS1: clock, seconds to hours",
+      "explanation": "Most ARM64 instructions have little or no room for a plain number, so it goes in a register first."
+    },
+    {
+      "id": "as01-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the processor do when a 32-bit sum is too big?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops the program with an error message"
+        },
+        {
+          "id": "B",
+          "text": "It keeps the lowest 32 bits and goes on"
+        },
+        {
+          "id": "C",
+          "text": "It moves the sum to a 64-bit register by itself"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the largest number that fits"
+        }
+      ],
+      "answer": "B",
+      "category": "AS1: clock, seconds to hours",
+      "explanation": "The number wraps. If that matters, use 64-bit registers or check the input first."
+    },
+    {
+      "id": "as02-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you write \"if they are equal, go on at done\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`b.eq`, then `cmp done`"
+        },
+        {
+          "id": "B",
+          "text": "`cmp`, then `b.eq done`"
+        },
+        {
+          "id": "C",
+          "text": "`csel w0, w1, done, eq`"
+        },
+        {
+          "id": "D",
+          "text": "`cbz done, w0`"
+        }
+      ],
+      "answer": "B",
+      "category": "AS2: numbers, answers by looping",
+      "explanation": "`cmp` sets the flags, and the conditional branch after it reads them."
+    },
+    {
+      "id": "as02-q2",
+      "type": "multiple-choice",
+      "prompt": "Which condition is right for \"the size is below the limit\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`b.lt`, because sizes are signed"
+        },
+        {
+          "id": "B",
+          "text": "`b.lt`, because it is faster"
+        },
+        {
+          "id": "C",
+          "text": "`b.eq`, because it checks both"
+        },
+        {
+          "id": "D",
+          "text": "`b.lo`, because sizes are unsigned"
+        }
+      ],
+      "answer": "D",
+      "category": "AS2: numbers, answers by looping",
+      "explanation": "A signed check lets -1 through, which is a huge number when it is used as a size."
+    },
+    {
+      "id": "as02-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes something a loop in assembly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A special pair of loop instructions"
+        },
+        {
+          "id": "B",
+          "text": "A label that is used only once"
+        },
+        {
+          "id": "C",
+          "text": "A `ret` in the middle of a function"
+        },
+        {
+          "id": "D",
+          "text": "A branch to a label further up"
+        }
+      ],
+      "answer": "D",
+      "category": "AS2: numbers, answers by looping",
+      "explanation": "There is no loop construct. The end is whichever branch leaves it."
+    },
+    {
+      "id": "as02-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `is_prime` multiply with `umull`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`mul` can't multiply a register by itself"
+        },
+        {
+          "id": "B",
+          "text": "The square of the divisor may need more than 32 bits"
+        },
+        {
+          "id": "C",
+          "text": "`umull` also gives the remainder"
+        },
+        {
+          "id": "D",
+          "text": "`umull` sets the flags for the next branch"
+        }
+      ],
+      "answer": "B",
+      "category": "AS2: numbers, answers by looping",
+      "explanation": "65,536 × 65,536 wraps to 0 in 32 bits, and the loop would miss its end."
+    },
+    {
+      "id": "as03-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `strb w2, [x1]` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reads one byte of memory into `w2`"
+        },
+        {
+          "id": "B",
+          "text": "Writes one byte of `w2` to memory"
+        },
+        {
+          "id": "C",
+          "text": "Writes the address `x1` into `w2`"
+        },
+        {
+          "id": "D",
+          "text": "Compares one byte with `w2`"
+        }
+      ],
+      "answer": "B",
+      "category": "AS3: bytes, work on text and lists",
+      "explanation": "In a store, the register is the source and the memory in brackets is the target."
+    },
+    {
+      "id": "as03-q2",
+      "type": "multiple-choice",
+      "prompt": "In `ldrsw x4, [x0, x3, lsl #2]`, what is the `lsl #2` for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The list starts 2 bytes later"
+        },
+        {
+          "id": "B",
+          "text": "Two numbers are loaded at once"
+        },
+        {
+          "id": "C",
+          "text": "The number is loaded and then doubled"
+        },
+        {
+          "id": "D",
+          "text": "Each number in the list takes 4 bytes"
+        }
+      ],
+      "answer": "D",
+      "category": "AS3: bytes, work on text and lists",
+      "explanation": "Shifting left by 2 multiplies the index by 4, so index 3 becomes +12."
+    },
+    {
+      "id": "as03-q3",
+      "type": "multiple-choice",
+      "prompt": "`text_length` gets a text without a 0 byte at its end. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It returns 0 because the text is not valid"
+        },
+        {
+          "id": "B",
+          "text": "It stops at the last letter by itself"
+        },
+        {
+          "id": "C",
+          "text": "It returns the size of the memory block"
+        },
+        {
+          "id": "D",
+          "text": "It reads on past the text until it finds a 0 or crashes"
+        }
+      ],
+      "answer": "D",
+      "category": "AS3: bytes, work on text and lists",
+      "explanation": "Nothing marks the end except the 0. That is why careful code passes a length."
+    },
+    {
+      "id": "as03-q4",
+      "type": "multiple-choice",
+      "prompt": "Memory holds the bytes `02 01 00 00`. What does a 4-byte load give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "513"
+        },
+        {
+          "id": "B",
+          "text": "258"
+        },
+        {
+          "id": "C",
+          "text": "33,619,968"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "B",
+      "category": "AS3: bytes, work on text and lists",
+      "explanation": "Little-endian: the lowest byte is first. 2 + 1 × 256 is 258."
+    },
+    {
+      "id": "as04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why must a function that calls another one save `x30` on ARM64?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The called function needs it as its first input"
+        },
+        {
+          "id": "B",
+          "text": "The call overwrites it with a new way back"
+        },
+        {
+          "id": "C",
+          "text": "`x30` always holds the size of the stack"
+        },
+        {
+          "id": "D",
+          "text": "The debugger changes it at every call"
+        }
+      ],
+      "answer": "B",
+      "category": "AS4: sorter, functions that call functions",
+      "explanation": "`bl` writes the return address to `x30`. Without a saved copy, the first way back is lost."
+    },
+    {
+      "id": "as04-q2",
+      "type": "multiple-choice",
+      "prompt": "A value must survive a call. Where do you keep it on ARM64?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In `x0` to `x7`, because those are the inputs"
+        },
+        {
+          "id": "B",
+          "text": "In `x18`, because no other function uses it"
+        },
+        {
+          "id": "C",
+          "text": "In `x9` to `x15`, because those are temporary"
+        },
+        {
+          "id": "D",
+          "text": "In `x19` to `x28`, after saving the old value"
+        }
+      ],
+      "answer": "D",
+      "category": "AS4: sorter, functions that call functions",
+      "explanation": "Functions must give `x19` to `x28` back unchanged, and that includes yours."
+    },
+    {
+      "id": "as04-q3",
+      "type": "multiple-choice",
+      "prompt": "What is a stack frame?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The full list of the functions in a program"
+        },
+        {
+          "id": "B",
+          "text": "The memory where the instructions are kept"
+        },
+        {
+          "id": "C",
+          "text": "The registers that a call must not change"
+        },
+        {
+          "id": "D",
+          "text": "The part of the stack that belongs to one call"
+        }
+      ],
+      "answer": "D",
+      "category": "AS4: sorter, functions that call functions",
+      "explanation": "Each call takes its own piece for saved registers and notes, and gives it back before it returns."
+    },
+    {
+      "id": "as04-q4",
+      "type": "multiple-choice",
+      "prompt": "How do Apple's ARM64 rules differ from Linux for `printf`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The text comes last, not first"
+        },
+        {
+          "id": "B",
+          "text": "The inputs that vary go on the stack"
+        },
+        {
+          "id": "C",
+          "text": "All inputs go in `x19` to `x28`"
+        },
+        {
+          "id": "D",
+          "text": "The result comes back in `x8`"
+        }
+      ],
+      "answer": "B",
+      "category": "AS4: sorter, functions that call functions",
+      "explanation": "Linux passes them in registers. Code that does both works on both systems."
+    },
+    {
+      "id": "as05-q1",
+      "type": "multiple-choice",
+      "prompt": "`write` returns 500 after you asked for 4096 bytes. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "End with an error, because the disk is full"
+        },
+        {
+          "id": "B",
+          "text": "Write the other 3596 bytes with another call"
+        },
+        {
+          "id": "C",
+          "text": "Write all 4096 bytes again from the start"
+        },
+        {
+          "id": "D",
+          "text": "Go on, because the system writes the rest later"
+        }
+      ],
+      "answer": "B",
+      "category": "AS5: shout, talk to the system",
+      "explanation": "A short write is normal. Move the address on by the result, and repeat until nothing is left."
+    },
+    {
+      "id": "as05-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a program know that its input has ended?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`read` returns -1"
+        },
+        {
+          "id": "B",
+          "text": "The last byte is 0"
+        },
+        {
+          "id": "C",
+          "text": "`read` returns less than was asked"
+        },
+        {
+          "id": "D",
+          "text": "`read` returns 0"
+        }
+      ],
+      "answer": "D",
+      "category": "AS5: shout, talk to the system",
+      "explanation": "Fewer bytes than asked only means that no more were there just now."
+    },
+    {
+      "id": "as05-q3",
+      "type": "multiple-choice",
+      "prompt": "Why should a Mac program not use `svc` for system calls itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`svc` doesn't exist on Apple's own processors"
+        },
+        {
+          "id": "B",
+          "text": "The library is needed to open the screen for printing"
+        },
+        {
+          "id": "C",
+          "text": "It would be slower than going through the library"
+        },
+        {
+          "id": "D",
+          "text": "The numbers are private and may change with every version"
+        }
+      ],
+      "answer": "D",
+      "category": "AS5: shout, talk to the system",
+      "explanation": "Apple promises only that the library functions keep working."
+    },
+    {
+      "id": "as05-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do error messages go to descriptor 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Descriptor 1 can only be used once"
+        },
+        {
+          "id": "B",
+          "text": "They stay visible when the output goes to a file"
+        },
+        {
+          "id": "C",
+          "text": "They are printed in red that way"
+        },
+        {
+          "id": "D",
+          "text": "Descriptor 2 is faster than descriptor 1"
+        }
+      ],
+      "answer": "B",
+      "category": "AS5: shout, talk to the system",
+      "explanation": "With `> file` only descriptor 1 is redirected, so the message doesn't end up in the data."
+    },
+    {
+      "id": "as06-q1",
+      "type": "multiple-choice",
+      "prompt": "A function starts by storing all its inputs on the stack, and loads them again for each step. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It was written by hand by a beginner"
+        },
+        {
+          "id": "B",
+          "text": "It was compiled without optimising"
+        },
+        {
+          "id": "C",
+          "text": "It protects itself against changes"
+        },
+        {
+          "id": "D",
+          "text": "It calls itself many times"
+        }
+      ],
+      "answer": "B",
+      "category": "AS6: detective, read what a compiler wrote",
+      "explanation": "`-O0` keeps every variable in memory so that a debugger can show it."
+    },
+    {
+      "id": "as06-q2",
+      "type": "multiple-choice",
+      "prompt": "You see `umull` with `0xCCCCCCCD`, then `lsr #35`. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A random number"
+        },
+        {
+          "id": "B",
+          "text": "A checksum of the input"
+        },
+        {
+          "id": "C",
+          "text": "A multiplication by 35"
+        },
+        {
+          "id": "D",
+          "text": "A division by 10"
+        }
+      ],
+      "answer": "D",
+      "category": "AS6: detective, read what a compiler wrote",
+      "explanation": "Compilers replace a slow division by a fixed number with a multiplication and a shift."
+    },
+    {
+      "id": "as06-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `sub w9, w9, #48` and then a comparison with 9 usually check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether a byte is a space"
+        },
+        {
+          "id": "B",
+          "text": "Whether a list has 9 entries"
+        },
+        {
+          "id": "C",
+          "text": "Whether a number is a multiple of 9"
+        },
+        {
+          "id": "D",
+          "text": "Whether a byte is a digit"
+        }
+      ],
+      "answer": "D",
+      "category": "AS6: detective, read what a compiler wrote",
+      "explanation": "48 is the code of the character `0`, so the ten digits become 0 to 9."
+    },
+    {
+      "id": "as06-q4",
+      "type": "multiple-choice",
+      "prompt": "In optimised code, where is the test of a loop usually found?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the top, right after the label"
+        },
+        {
+          "id": "B",
+          "text": "At the bottom, right before the branch back up"
+        },
+        {
+          "id": "C",
+          "text": "In a function of its own"
+        },
+        {
+          "id": "D",
+          "text": "In the middle, between two calls"
+        }
+      ],
+      "answer": "B",
+      "category": "AS6: detective, read what a compiler wrote",
+      "explanation": "That needs only one branch in each round. A check before the loop handles the case of no rounds."
+    },
+    {
+      "id": "as07-q1",
+      "type": "multiple-choice",
+      "prompt": "Which operation keeps only the bits that a mask marks with 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`orr`"
+        },
+        {
+          "id": "B",
+          "text": "`and`"
+        },
+        {
+          "id": "C",
+          "text": "`eor`"
+        },
+        {
+          "id": "D",
+          "text": "`mvn`"
+        }
+      ],
+      "answer": "B",
+      "category": "AS7: crc, bits and checksums",
+      "explanation": "A bit of the result is 1 only if it is 1 in both, so everything outside the mask becomes 0."
+    },
+    {
+      "id": "as07-q2",
+      "type": "multiple-choice",
+      "prompt": "What is `n and (n - 1)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of `n`"
+        },
+        {
+          "id": "B",
+          "text": "Always 0"
+        },
+        {
+          "id": "C",
+          "text": "`n` with all its bits flipped"
+        },
+        {
+          "id": "D",
+          "text": "`n` without its lowest 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AS7: crc, bits and checksums",
+      "explanation": "Subtracting 1 turns the lowest 1 into 0 and changes only the bits below it."
+    },
+    {
+      "id": "as07-q3",
+      "type": "multiple-choice",
+      "prompt": "What is a CRC good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Proving who wrote a file"
+        },
+        {
+          "id": "B",
+          "text": "Hiding what is in a file"
+        },
+        {
+          "id": "C",
+          "text": "Making a file smaller"
+        },
+        {
+          "id": "D",
+          "text": "Finding accidental damage to data"
+        }
+      ],
+      "answer": "D",
+      "category": "AS7: crc, bits and checksums",
+      "explanation": "It isn't made against people: anyone can change a file so that the CRC fits again."
+    },
+    {
+      "id": "as07-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the version with a table faster?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The table keeps the CRC of every file"
+        },
+        {
+          "id": "B",
+          "text": "One lookup replaces eight steps"
+        },
+        {
+          "id": "C",
+          "text": "It leaves out every second byte"
+        },
+        {
+          "id": "D",
+          "text": "It runs on several processors at once"
+        }
+      ],
+      "answer": "B",
+      "category": "AS7: crc, bits and checksums",
+      "explanation": "All 256 results of the eight steps are worked out once and then only looked up."
+    }
+  ]
+}

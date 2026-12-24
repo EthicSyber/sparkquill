@@ -2,7 +2,7 @@
 
 A small hand-written lexer, so the site needs no highlighting library and no
 JavaScript to colour code. It knows C#, JavaScript/TypeScript, Python, Rust,
-C, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
+C, assembly, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
 numbers, keywords, built-in types and capitalised names. Anything else is
 escaped and left plain.
 
@@ -24,6 +24,7 @@ LANG_LABELS = {
     "py": "Python", "python": "Python",
     "rust": "Rust", "rs": "Rust",
     "c": "C", "h": "C",
+    "asm": "Assembly",
     "bash": "Shell", "sh": "Shell", "shell": "Shell", "zsh": "Shell", "console": "Shell",
     "powershell": "PowerShell", "ps1": "PowerShell",
     "json": "JSON", "css": "CSS", "html": "HTML", "xml": "XML",
@@ -106,7 +107,7 @@ _FAMILY = {
     "js": "js", "javascript": "js", "mjs": "js", "ts": "js", "typescript": "js",
     "py": "python", "python": "python",
     "rust": "rust", "rs": "rust",
-    "c": "c", "h": "c",
+    "c": "c", "h": "c", "asm": "asm",
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
     "json": "json", "css": "css", "html": "html", "xml": "html", "razor": "html",
@@ -214,6 +215,33 @@ def _c_like(code: str, family: str) -> str:
         out.append(_span(cls, code[i:end]))
         i = plain_from = end
     flush(n)
+    return "".join(out)
+
+
+# ARM64 and x86-64 (Intel syntax) as the assembly track writes them: `//` comments, one instruction per line.
+_ASM = re.compile(r"""
+    (?P<comment>//[^\n]*|/\*.*?(?:\*/|\Z))
+  | (?P<string>"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])')
+  | (?P<name>^[ \t]*[A-Za-z_.$][\w.$]*(?=:))
+  | (?P<keyword>^[ \t]*[#.]?[A-Za-z][\w.]*)
+  | (?P<type>\b(?:[xwvqdshb](?:[12]?\d|3[01])(?:\.\d*[bhsd])?|[xw]zr|sp|wsp|lr|fp
+        |[re]?(?:[abcd]x|[sd]i|[bs]p|ip)|[abcd][lh]|(?:[sd]i|[bs]p)l|r(?:[89]|1[0-5])[dwb]?|[xy]mm(?:1[0-5]|\d))\b)
+  | (?P<number>\#?-?\b(?:0[xX][0-9A-Fa-f]+|\d+(?:\.\d+)?)\b)
+  | (?P<word>[A-Za-z_.$][\w.$]*)
+""", re.X | re.M | re.S)
+
+
+def _asm(code: str) -> str:
+    out: list[str] = []
+    at = 0
+    for m in _ASM.finditer(code):
+        out.append(html.escape(code[at:m.start()], quote=False))
+        text = m.group(0)
+        word = text.lstrip(" \t") if m.lastgroup in ("name", "keyword") else text
+        out.append(text[:len(text) - len(word)])
+        out.append(html.escape(word, quote=False) if m.lastgroup == "word" else _span(m.lastgroup or "", word))
+        at = m.end()
+    out.append(html.escape(code[at:], quote=False))
     return "".join(out)
 
 
@@ -333,4 +361,6 @@ def highlight(code: str, lang: str) -> str:
         return _css(code)
     if family == "html":
         return _html(code)
+    if family == "asm":
+        return _asm(code)
     return _c_like(code, family)

@@ -1,0 +1,632 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "assembly",
+  "title": "Assembly Language",
+  "description": "Registers, arithmetic, flags and branches, function calls, memory and the tools, for ARM64 (Apple silicon, Raspberry Pi) and x86-64. Several questions show a few instructions and ask what they do.",
+  "tags": [
+    "programming",
+    "assembly"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "On ARM64, what is the difference between `w3` and `x3`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`w3` is the lower 32 bits of `x3`"
+        },
+        {
+          "id": "B",
+          "text": "They are two separate registers"
+        },
+        {
+          "id": "C",
+          "text": "`w3` holds text and `x3` holds numbers"
+        },
+        {
+          "id": "D",
+          "text": "`w3` can only be read by the system"
+        }
+      ],
+      "answer": "A",
+      "category": "Registers and arithmetic",
+      "difficulty": "entry",
+      "explanation": "There is one register with two names. Writing to `w3` also sets the upper 32 bits of `x3` to 0."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What is in `w0` after these two instructions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3600"
+        },
+        {
+          "id": "B",
+          "text": "3725"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "125"
+        }
+      ],
+      "answer": "D",
+      "code": "// w0 = 3725, w1 = 3600\nudiv w2, w0, w1\nmsub w0, w2, w1, w0",
+      "category": "Registers and arithmetic",
+      "difficulty": "entry",
+      "explanation": "`udiv` gives 1 whole time, and `msub` takes 1 × 3600 away from 3725. The pair gives the remainder."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "On x86-64, why does `xor edx, edx` usually come right before `div ecx`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It clears the flags, which `div` reads"
+        },
+        {
+          "id": "B",
+          "text": "`div` divides the 64-bit number in `edx:eax`"
+        },
+        {
+          "id": "C",
+          "text": "`edx` holds the number to divide by"
+        },
+        {
+          "id": "D",
+          "text": "It tells `div` that the numbers are signed"
+        }
+      ],
+      "answer": "B",
+      "category": "Registers and arithmetic",
+      "difficulty": "intermediate",
+      "explanation": "The upper half of the number to divide is in `edx`. Leftovers there give a wrong answer, or a crash when the quotient doesn't fit."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does `lsl w0, w0, #3` do to a small unsigned number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Adds 3 to it"
+        },
+        {
+          "id": "B",
+          "text": "Multiplies it by 8"
+        },
+        {
+          "id": "C",
+          "text": "Divides it by 8"
+        },
+        {
+          "id": "D",
+          "text": "Multiplies it by 3"
+        }
+      ],
+      "answer": "B",
+      "category": "Registers and arithmetic",
+      "difficulty": "entry",
+      "explanation": "Each place to the left doubles the number, and three doublings make 8."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "`w0` holds 4,294,967,295. What is in it after `add w0, w0, #1`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4,294,967,296"
+        },
+        {
+          "id": "B",
+          "text": "The program stops with an error"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "-2,147,483,648"
+        }
+      ],
+      "answer": "C",
+      "category": "Registers and arithmetic",
+      "difficulty": "intermediate",
+      "explanation": "32 bits are full at 4,294,967,295. The number wraps to 0, and nothing reports it."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which ARM64 register always reads as 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`xzr`"
+        },
+        {
+          "id": "B",
+          "text": "`sp`"
+        },
+        {
+          "id": "C",
+          "text": "`x0`"
+        },
+        {
+          "id": "D",
+          "text": "`x30`"
+        }
+      ],
+      "answer": "A",
+      "category": "Registers and arithmetic",
+      "difficulty": "intermediate",
+      "explanation": "`xzr` and `wzr` read as zero, and what you write to them is thrown away. `cmp` uses that: it is `subs` with `xzr` as the place for the result."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does `cmp w0, w1` change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`w0`, which becomes 0 or 1"
+        },
+        {
+          "id": "B",
+          "text": "Only the flags"
+        },
+        {
+          "id": "C",
+          "text": "Nothing until the next `ret`"
+        },
+        {
+          "id": "D",
+          "text": "`w0`, which becomes the difference"
+        }
+      ],
+      "answer": "B",
+      "category": "Branches and flags",
+      "difficulty": "entry",
+      "explanation": "`cmp` subtracts, sets the flags and throws the difference away."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "`w0` holds -1 and `w1` holds 10. After `cmp w0, w1`, which branch is taken?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`b.lo`"
+        },
+        {
+          "id": "B",
+          "text": "`b.lt`"
+        },
+        {
+          "id": "C",
+          "text": "`b.eq`"
+        },
+        {
+          "id": "D",
+          "text": "`b.hi` and `b.gt`"
+        }
+      ],
+      "answer": "B",
+      "category": "Branches and flags",
+      "difficulty": "intermediate",
+      "explanation": "Signed, -1 is less than 10. Unsigned, -1 is 4,294,967,295, so the unsigned `b.lo` is not taken. (`b.hi` would be, but `b.gt` would not.)"
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "A program checks `if length < 100` with a signed comparison, then copies `length` bytes as an unsigned number. Which input is dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "99"
+        }
+      ],
+      "answer": "C",
+      "category": "Branches and flags",
+      "difficulty": "advanced",
+      "explanation": "-1 passes the signed check, and as an unsigned size it is enormous. Sizes should be unsigned from start to end."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "What does `cbz x1, done` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Jumps to `done` if `x1` is 0"
+        },
+        {
+          "id": "B",
+          "text": "Compares `x1` with the value at `done`"
+        },
+        {
+          "id": "C",
+          "text": "Jumps to `done` if the last result was 0"
+        },
+        {
+          "id": "D",
+          "text": "Sets `x1` to 0 and jumps to `done`"
+        }
+      ],
+      "answer": "A",
+      "category": "Branches and flags",
+      "difficulty": "intermediate",
+      "explanation": "Compare and branch if zero. It looks at the register itself, not at the flags."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "This ARM64 loop doesn't stop when it should. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`sub` can't take a plain number"
+        },
+        {
+          "id": "B",
+          "text": "`b.ne` needs a register"
+        },
+        {
+          "id": "C",
+          "text": "`sub` doesn't set the flags"
+        },
+        {
+          "id": "D",
+          "text": "The label must come after the branch"
+        }
+      ],
+      "answer": "C",
+      "code": "    mov w1, #10\nLagain:\n    sub w1, w1, #1\n    b.ne Lagain",
+      "category": "Branches and flags",
+      "difficulty": "intermediate",
+      "explanation": "`b.ne` reads flags left by something else. `subs` sets them, or use `cbnz w1, Lagain`."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What is `csel w0, w1, w2, gt` good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Picking one of two values without a jump"
+        },
+        {
+          "id": "B",
+          "text": "Calling one of two functions"
+        },
+        {
+          "id": "C",
+          "text": "Sorting three numbers"
+        },
+        {
+          "id": "D",
+          "text": "Swapping two registers"
+        }
+      ],
+      "answer": "A",
+      "category": "Branches and flags",
+      "difficulty": "intermediate",
+      "explanation": "`w0` becomes `w1` if the condition holds, and `w2` if not. Without a branch, the processor has nothing to guess wrong."
+    },
+    {
+      "id": "q13",
+      "type": "matching",
+      "prompt": "Match each job with its register in a function call.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First input, ARM64",
+          "pair": "`x0`"
+        },
+        {
+          "id": "B",
+          "text": "First input, x86-64 on Linux and macOS",
+          "pair": "`rdi`"
+        },
+        {
+          "id": "C",
+          "text": "Result, x86-64",
+          "pair": "`rax`"
+        },
+        {
+          "id": "D",
+          "text": "Way back to the caller, ARM64",
+          "pair": "`x30`"
+        }
+      ],
+      "decoys": [
+        "`rsp`"
+      ],
+      "category": "Calls and conventions",
+      "difficulty": "intermediate",
+      "explanation": "ARM64 passes inputs in `x0` to `x7` and returns in `x0`. x86-64 on Linux and macOS uses `rdi`, `rsi`, `rdx`, `rcx`, `r8` and `r9`, and returns in `rax`."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "On ARM64, what does `bl` do that `b` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It writes the way back to `x30`"
+        },
+        {
+          "id": "B",
+          "text": "It jumps only if the last result was 0"
+        },
+        {
+          "id": "C",
+          "text": "It saves all registers in memory"
+        },
+        {
+          "id": "D",
+          "text": "It can only jump to the C library"
+        }
+      ],
+      "answer": "A",
+      "category": "Calls and conventions",
+      "difficulty": "intermediate",
+      "explanation": "Branch with link. `ret` later jumps to the address in `x30`, so a function that calls another one has to save `x30` first."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "Your ARM64 `main` calls `puts`, but saves nothing first. The text appears, and then the program hangs. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The text has no 0 byte at its end"
+        },
+        {
+          "id": "B",
+          "text": "`ret` jumps to the line after the call, again and again"
+        },
+        {
+          "id": "C",
+          "text": "`puts` waits for a key"
+        },
+        {
+          "id": "D",
+          "text": "`puts` never returns to an assembly program"
+        }
+      ],
+      "answer": "B",
+      "category": "Calls and conventions",
+      "difficulty": "advanced",
+      "explanation": "`bl` overwrote `x30`, which held the way back from `main`. So `ret` goes to the instruction after the call, reaches `ret` again, and so on."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does `ldr w0, [x1]` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copies `x1` to `w0`"
+        },
+        {
+          "id": "B",
+          "text": "Puts the address of `x1` in `w0`"
+        },
+        {
+          "id": "C",
+          "text": "Stores `w0` at the address in `x1`"
+        },
+        {
+          "id": "D",
+          "text": "Loads 4 bytes from the address in `x1`"
+        }
+      ],
+      "answer": "D",
+      "category": "Memory",
+      "difficulty": "entry",
+      "explanation": "Square brackets mean the memory at that address. The size comes from the register: `w` is 4 bytes, `x` is 8."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "`x0` is the address of a list of 32-bit numbers. Which loads number 5, counting from 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`ldr w1, [x0, #40]`"
+        },
+        {
+          "id": "B",
+          "text": "`ldr w1, [x0, #5]`"
+        },
+        {
+          "id": "C",
+          "text": "`ldr w1, [x0], #5`"
+        },
+        {
+          "id": "D",
+          "text": "`ldr w1, [x0, #20]`"
+        }
+      ],
+      "answer": "D",
+      "category": "Memory",
+      "difficulty": "intermediate",
+      "explanation": "Each number takes 4 bytes, so number 5 starts at 5 × 4 = 20."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "The number `0x11223344` is stored at an address, on ARM64 or x86-64. Which byte is at that exact address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`11`"
+        },
+        {
+          "id": "B",
+          "text": "`22`"
+        },
+        {
+          "id": "C",
+          "text": "`44`"
+        },
+        {
+          "id": "D",
+          "text": "`33`"
+        }
+      ],
+      "answer": "C",
+      "category": "Memory",
+      "difficulty": "intermediate",
+      "explanation": "Both are little-endian as you use them: the lowest byte comes first."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "What is in `x1` after `ldrb w0, [x1], #1`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "The byte that was loaded"
+        },
+        {
+          "id": "C",
+          "text": "The old address plus 1"
+        },
+        {
+          "id": "D",
+          "text": "The old address, unchanged"
+        }
+      ],
+      "answer": "C",
+      "category": "Memory",
+      "difficulty": "intermediate",
+      "explanation": "Post-index: load from the address first, then add 1 to it. With `[x1, #1]!` the 1 is added before the load."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "Why subtract `'a'` and compare once, unsigned, with 25, to find small letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unsigned comparisons also accept capital letters"
+        },
+        {
+          "id": "B",
+          "text": "The processor can't compare with numbers above 25"
+        },
+        {
+          "id": "C",
+          "text": "It turns the letter into a capital at the same time"
+        },
+        {
+          "id": "D",
+          "text": "Bytes below `'a'` wrap to huge numbers and fail the check too"
+        }
+      ],
+      "answer": "D",
+      "category": "Memory",
+      "difficulty": "advanced",
+      "explanation": "One comparison checks both ends of the range. Compilers do this as well."
+    },
+    {
+      "id": "q21",
+      "type": "command",
+      "prompt": "Type the command that shows the machine code of the program `app` as assembly.",
+      "shell": "$",
+      "accept": [
+        "objdump -d app",
+        "objdump --disassemble app"
+      ],
+      "language": "bash",
+      "category": "Tools",
+      "difficulty": "intermediate",
+      "explanation": "`-d` disassembles the parts that hold code. Add `-M intel` for Intel syntax on x86-64."
+    },
+    {
+      "id": "q22",
+      "type": "command",
+      "prompt": "You are in lldb, stopped in a function. Type the short command that carries out exactly one instruction.",
+      "shell": "(lldb)",
+      "accept": [
+        "si",
+        "stepi",
+        "thread step-inst"
+      ],
+      "match": "exact",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "`si` is short for `thread step-inst`. It goes into calls. `ni` steps over them."
+    },
+    {
+      "id": "q23",
+      "type": "command",
+      "prompt": "You are in lldb. Type the command that shows register `x0`.",
+      "shell": "(lldb)",
+      "accept": [
+        "register read x0",
+        "re r x0",
+        "reg read x0"
+      ],
+      "match": "exact",
+      "category": "Tools",
+      "difficulty": "intermediate",
+      "explanation": "Without a name, `register read` shows all of them."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "What does an assembler do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Joins several programs into one"
+        },
+        {
+          "id": "B",
+          "text": "Turns machine code back into C"
+        },
+        {
+          "id": "C",
+          "text": "Turns instructions written as words into machine code"
+        },
+        {
+          "id": "D",
+          "text": "Runs a program one instruction at a time"
+        }
+      ],
+      "answer": "C",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "Going back from machine code to words is disassembling, and joining object files is the linker's job."
+    }
+  ]
+}

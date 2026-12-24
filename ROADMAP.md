@@ -246,6 +246,7 @@ New tracks and longer projects, released as they're ready.
 - ✅ Keyboard shortcut list (`?`), with keys to move around the site
 - ✅ Achievements for every track, lab and exam, in four tiers, declared in `achievements/<set>.json`
 - ✅ Backup and restore everything (decks and labs, run history, memory cards, flags, paused runs, lab results, leaderboards, drafts) as one file
+- 🔨 Assembly and compilers in the Academy: assembly from the first instruction, in ARM64 and x86-64 (AS0–AS7 in v1.25.7), then a small working compiler built step by step
 
 ## v1.25 and later: Full-scale projects 🔨
 

@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.7] - 2026-12-24
+
+### Added
+
+- **Assembly from the ground up**, a new Academy track in a new school, *Assembly and compilers*. The first eight lessons are written:
+  - *The machine*: AS0 your first instructions, AS1 `clock` (registers and arithmetic), AS2 `numbers` (comparing, loops, signed and unsigned) and AS3 `bytes` (memory, text and lists).
+  - *Working with others*: AS4 `sorter` (the stack, saved registers, recursion, callbacks), AS5 `shout` (a whole tool that talks to the system and handles every error), AS6 `detective` (reading what a compiler wrote) and AS7 `crc` (bits, and the checksum in ZIP and PNG files).
+- Every function comes in ARM64, for Apple silicon Macs and ARM64 Linux, and in x86-64, and both pass the same tests. No programming language is assumed. The Mac version was built in Apple's format and run in an emulator, not on a real Mac, and the track says so.
+- An **Assembly Language** quiz deck (24 questions, some typed), a lesson quiz, and seven achievements for the track, from Register access to Binary detective.
+- Assembly code is highlighted in lessons, and *Assembly* is a subject you can filter by.
+
 ## [1.25.6] - 2026-12-24
 
 ### Added
@@ -1664,7 +1675,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.6...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.7...HEAD
+[1.25.7]: https://github.com/EthicSyber/sparkquill/compare/v1.25.6...v1.25.7
 [1.25.6]: https://github.com/EthicSyber/sparkquill/compare/v1.25.5...v1.25.6
 [1.25.5]: https://github.com/EthicSyber/sparkquill/compare/v1.25.4...v1.25.5
 [1.25.4]: https://github.com/EthicSyber/sparkquill/compare/v1.25.3...v1.25.4

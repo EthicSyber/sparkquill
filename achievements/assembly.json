@@ -1,0 +1,31 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "assembly",
+  "title": "Assembly from the ground up",
+  "mark": "ASM",
+  "group": "academy",
+  "order": 90,
+  "achievements": [
+    {"id": "register-access", "name": "Register access", "tier": "foothold",
+     "about": "You wrote your first instructions and turned seconds into hours with nothing but registers.",
+     "needs": {"lessons": ["assembly/as00-setup", "assembly/as01-clock"]}},
+    {"id": "branch-predictor", "name": "Branch predictor", "tier": "foothold",
+     "about": "You built loops out of compares and jumps, and tested the largest 32-bit prime without wrapping.",
+     "needs": {"lessons": ["assembly/as02-numbers"]}},
+    {"id": "load-and-store", "name": "Load and store", "tier": "foothold",
+     "about": "You changed text in memory byte by byte, and checked both ends of a range with one compare.",
+     "needs": {"lessons": ["assembly/as03-bytes"]}},
+    {"id": "stack-walker", "name": "Stack walker", "tier": "foothold",
+     "about": "You opened stack frames by hand and followed the way back through three calls in the debugger.",
+     "needs": {"lessons": ["assembly/as04-sorter"]}},
+    {"id": "syscall-operator", "name": "Syscall operator", "tier": "foothold",
+     "about": "You wrote a whole tool in assembly that survives short writes, unreadable input and a full disk.",
+     "needs": {"lessons": ["assembly/as05-shout"]}},
+    {"id": "binary-detective", "name": "Binary detective", "tier": "escalation",
+     "about": "You worked out what four nameless functions do from what the compiler left behind.",
+     "needs": {"lessons": ["assembly/as06-detective"]}},
+    {"id": "checksum-smith", "name": "Checksum smith", "tier": "foothold",
+     "about": "You built the CRC-32 of ZIP files one bit at a time, then replaced eight steps with one lookup.",
+     "needs": {"lessons": ["assembly/as07-crc"]}}
+  ]
+}
