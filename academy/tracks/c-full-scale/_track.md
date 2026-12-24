@@ -22,7 +22,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **ashpack** is a compression library that reads and writes gzip files | run a service | build from a specification, measure, and make it fast without making it wrong |
 | 4 Expert | **pyrewire** is a TCP stack: reliable connections out of an unreliable network | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 to 3 are written, and the last one follows in one of the next releases. Each level is a program of its own, so you can start with level 2 if level 1 looks too easy.
+Each level is a program of its own, so you can start with level 2 if level 1 looks too easy.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [bmpfilter](/tracks/c-foundations/c07-bmpfilter) and [settle](/tracks/c-foundations/c10-settle) in the C track. If you can follow those two, start here. [Ship it](/tracks/c-foundations/c09-ship-it) explains CMake, which every project here uses.
@@ -38,7 +38,7 @@ Levels 1 to 3 are written, and the last one follows in one of the next releases.
 
 Every lesson ends with a program that runs and tests that pass. Type the code yourself, and commit after each lesson. When something fails, you can then see what you changed.
 
-The code is C17. It builds without a warning in GCC 14 and Clang 18, and its tests pass under AddressSanitizer and UndefinedBehaviorSanitizer on Linux. It only uses what a Mac has too, but it hasn't been tried on one.
+The code is C17. It builds without a warning in GCC 14 and Clang 18, and its tests pass under AddressSanitizer and UndefinedBehaviorSanitizer on Linux. Except for the last lesson, which needs Linux, it only uses what a Mac has too, but it hasn't been tried on one.
 
 ## Level 1: sparkscope
 
@@ -76,6 +76,20 @@ Everything runs on your own computer. A small web server to put behind the gatew
 | F3.6 | unpack almost three times as fast, and be installed | profiling, tables, shared libraries |
 
 The library needs nothing but C. For the comparison in the tests you also want zlib, which every package manager has.
+
+## Level 4: pyrewire
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | write packets, and lose them in the same way each time | numbers in a circle, simulation from a seed |
+| F4.2 | open and close connections | state machines, a core that does nothing by itself |
+| F4.3 | bring every byte through a bad network | waiting times that learn, pieces that come too early |
+| F4.4 | share a narrow line with others | congestion collapse, slow start, fast repair |
+| F4.5 | be searched for mistakes by a machine | invariants, trying all orders, cutting a failure down |
+| F4.6 | withstand somebody who sends false packets | exact numbers, SYN cookies, fuzzing with a memory |
+| F4.7 | talk to Linux and `curl` | a network card made of software, testing against strangers |
+
+The first six lessons need no network at all. The last one needs Linux, and on a Mac, Docker.
 
 > [!PITFALL]
 > Network traffic belongs to the people who made it. Only capture on your own computer and network, or where you have permission in writing.

@@ -1673,6 +1673,734 @@
       "answer": "C",
       "category": "F3.6: Fast, and ready for others",
       "explanation": "Each visible function is a promise to strangers. What's hidden can be renamed, changed or thrown away in the next version."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "The receiver waits for byte 704, and a segment with number 4294967000 arrives. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new segment, because its number is larger"
+        },
+        {
+          "id": "B",
+          "text": "A segment from another connection"
+        },
+        {
+          "id": "C",
+          "text": "An old segment, because the numbers go around in a circle"
+        },
+        {
+          "id": "D",
+          "text": "A damaged segment, because the number is too large"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: A network that loses things",
+      "explanation": "From 4294967000 to 704, it's only 1,000 steps forward. The way back would be four billion. The shorter way counts."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you gain when all accidents of a simulated network come from a seed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can repeat a failure exactly"
+        },
+        {
+          "id": "B",
+          "text": "The network makes fewer mistakes"
+        },
+        {
+          "id": "C",
+          "text": "The tests run without a clock"
+        },
+        {
+          "id": "D",
+          "text": "The accidents are spread more evenly"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: A network that loses things",
+      "explanation": "The same seed gives the same losses in the same places, on every computer. So a rare failure becomes one that you can study."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the `ack` number in a segment say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The packet with this number has arrived"
+        },
+        {
+          "id": "B",
+          "text": "This many packets have arrived so far"
+        },
+        {
+          "id": "C",
+          "text": "This much room is left in the buffer"
+        },
+        {
+          "id": "D",
+          "text": "Everything before this number has arrived"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: A network that loses things",
+      "explanation": "TCP counts bytes. `ack` is the next byte that the sender of the segment is waiting for."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Two pieces of 16 bits in a packet trade places. What does the checksum of TCP say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's wrong, because every bit is counted"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, because a sum doesn't know any order"
+        },
+        {
+          "id": "C",
+          "text": "It's wrong, but only if the packet is long"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because it only covers the header"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: A network that loses things",
+      "explanation": "The checksum is an addition. That's why important data has a stronger check of its own, for example in TLS."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a connection begin with three packets, and not with one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two packets are too small for all options"
+        },
+        {
+          "id": "B",
+          "text": "An old hello could be mistaken for a new one"
+        },
+        {
+          "id": "C",
+          "text": "The server needs time to free its memory"
+        },
+        {
+          "id": "D",
+          "text": "The first two packets are often lost"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Hello and goodbye",
+      "explanation": "The third packet confirms the number that the server has just chosen. Only somebody who's there right now can do that."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "The side that closed first keeps the connection for another minute. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program might want to send more data"
+        },
+        {
+          "id": "B",
+          "text": "The port has to cool down before it's safe"
+        },
+        {
+          "id": "C",
+          "text": "The other side may still open the connection again"
+        },
+        {
+          "id": "D",
+          "text": "Its last answer could get lost, and then somebody has to repeat it"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Hello and goodbye",
+      "explanation": "If the last ACK is lost, the other side sends its FIN again. Old packets on the way also die out in this time."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the first sequence number depend on a secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that nobody outside can guess it"
+        },
+        {
+          "id": "B",
+          "text": "So that both sides get the same number"
+        },
+        {
+          "id": "C",
+          "text": "So that the numbers never go around"
+        },
+        {
+          "id": "D",
+          "text": "So that it's different on every computer model"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Hello and goodbye",
+      "explanation": "If somebody can work out the numbers, they can send segments that fit, without ever seeing a packet of the connection."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "A RST arrives for a connection that doesn't exist. What's the right answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Another RST"
+        },
+        {
+          "id": "B",
+          "text": "An ACK with number 0"
+        },
+        {
+          "id": "C",
+          "text": "None at all"
+        },
+        {
+          "id": "D",
+          "text": "A SYN to clear things up"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Hello and goodbye",
+      "explanation": "If a RST were answered with a RST, two computers could go on with that forever."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "A program sends a message, gets no OK, and sends it again. What can go wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second message is faster than the first OK"
+        },
+        {
+          "id": "B",
+          "text": "The OK of the second message is ignored"
+        },
+        {
+          "id": "C",
+          "text": "The message arrives twice, because only the OK was lost"
+        },
+        {
+          "id": "D",
+          "text": "The message gets lost although an OK arrives"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: Say it again",
+      "explanation": "The sender can't know which of the two was lost. Only a number for each message lets the receiver notice the copy."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "A segment was sent twice, and then its answer arrives. Why isn't the time measured?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It isn't clear which of the two was answered"
+        },
+        {
+          "id": "B",
+          "text": "The answer comes too late to be useful"
+        },
+        {
+          "id": "C",
+          "text": "The clock can only run once per connection"
+        },
+        {
+          "id": "D",
+          "text": "The second one is always faster than the first"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: Say it again",
+      "explanation": "Measured from the wrong one, the time would be much too long or much too short. That's Karn's rule."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The receiver has no room and later says that there's some again. This message gets lost. What prevents both from waiting forever?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The receiver repeats the message every second"
+        },
+        {
+          "id": "B",
+          "text": "The sender asks with a single byte from time to time"
+        },
+        {
+          "id": "C",
+          "text": "The connection is closed after a minute"
+        },
+        {
+          "id": "D",
+          "text": "The network reports the loss to the receiver"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Say it again",
+      "explanation": "A pure answer isn't repeated by anybody. So the side that wants to send has to ask."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the waiting time also depend on how much the answers vary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If they vary a lot, more packets are lost"
+        },
+        {
+          "id": "B",
+          "text": "The average can't be computed otherwise"
+        },
+        {
+          "id": "C",
+          "text": "The other side asks for it in its window"
+        },
+        {
+          "id": "D",
+          "text": "If they vary a lot, a late answer is no sign of a loss"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: Say it again",
+      "explanation": "With steady answers, a small delay is already suspicious. With unsteady ones, you'd repeat many things for nothing."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "20 correct senders share a narrow line, and hardly anything gets through. What is the line full of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Answers that nobody has asked for"
+        },
+        {
+          "id": "B",
+          "text": "Segments with a wrong checksum"
+        },
+        {
+          "id": "C",
+          "text": "Requests for new connections"
+        },
+        {
+          "id": "D",
+          "text": "Copies of data that has long arrived"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: Share the road",
+      "explanation": "Everybody sends too much, a lot is thrown away, and then everybody repeats it. The line is busy, but with the same things over and over."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a sender find out how much the network can take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks the router in front of the narrow part"
+        },
+        {
+          "id": "B",
+          "text": "It sends more and more until something gets lost"
+        },
+        {
+          "id": "C",
+          "text": "It reads it from the window of the receiver"
+        },
+        {
+          "id": "D",
+          "text": "It divides the size of the file by the time"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: Share the road",
+      "explanation": "Nobody announces it. The window only says how much room the receiver has, and nothing about the way there."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "The same `ack` number arrives for the third time in a row. What does the sender do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It repeats the missing segment at once"
+        },
+        {
+          "id": "B",
+          "text": "It begins again with a single segment"
+        },
+        {
+          "id": "C",
+          "text": "It waits until the clock runs out"
+        },
+        {
+          "id": "D",
+          "text": "It closes the connection"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: Share the road",
+      "explanation": "Later segments are arriving, but one is missing. That's a milder sign than silence, because the network still delivers."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "On which network is slowing down after a loss the wrong reaction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a line that many people share"
+        },
+        {
+          "id": "B",
+          "text": "On a line with a long queue in front of it"
+        },
+        {
+          "id": "C",
+          "text": "On a bad radio link with an empty road"
+        },
+        {
+          "id": "D",
+          "text": "On a line inside of one computer"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: Share the road",
+      "explanation": "There, packets get lost because of interference, and not because it's too full. Going slower doesn't help."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "What is an invariant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A test whose result never changes"
+        },
+        {
+          "id": "B",
+          "text": "A value that's set only once"
+        },
+        {
+          "id": "C",
+          "text": "A sentence that must be true at every moment"
+        },
+        {
+          "id": "D",
+          "text": "A function without side effects"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: The case that breaks it",
+      "explanation": "For example: if something is on the way, a timer is running. It reports a mistake when it happens, and not when somebody notices."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "All 24,107 ways of a small conversation are fine. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's no mistake in conversations of this kind"
+        },
+        {
+          "id": "B",
+          "text": "There's no mistake in the program"
+        },
+        {
+          "id": "C",
+          "text": "Larger conversations are fine as well"
+        },
+        {
+          "id": "D",
+          "text": "The tests cover every line of the program"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: The case that breaks it",
+      "explanation": "It's a proof, but only for this size and so many accidents. The bug in the lesson needs a larger one."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A run with 2,414 accidents fails. How does the program find the two that matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes the last two before the failure"
+        },
+        {
+          "id": "B",
+          "text": "It compares the run with a good one"
+        },
+        {
+          "id": "C",
+          "text": "It looks for the two rarest kinds"
+        },
+        {
+          "id": "D",
+          "text": "It leaves some out and checks whether it still fails"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: The case that breaks it",
+      "explanation": "First large groups are left out, then smaller ones. What can't be left out is needed for the failure."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "The search has found a bug with a seed. Why write a small test for it as well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A seed only works on one computer"
+        },
+        {
+          "id": "B",
+          "text": "After other changes, the seed may lead to a different run"
+        },
+        {
+          "id": "C",
+          "text": "A small test finds more bugs than a seed"
+        },
+        {
+          "id": "D",
+          "text": "The search never tries the same seed twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: The case that breaks it",
+      "explanation": "If the program sends one packet more, all accidents after it hit something else. The small test builds exactly this situation, every time."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "A RST is accepted anywhere in a window of 65,535 bytes. How many attempts does an attacker need at most who can't see anything?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 4 billion"
+        },
+        {
+          "id": "B",
+          "text": "About 65,000"
+        },
+        {
+          "id": "C",
+          "text": "About 1,000"
+        },
+        {
+          "id": "D",
+          "text": "Exactly one"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: Strangers who lie",
+      "explanation": "Four billion numbers divided by the size of the window. With the exact number required, all four billion are needed."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "A SYN cookie lets the server answer without storing anything. Where is the information then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In a file on the disk of the server"
+        },
+        {
+          "id": "B",
+          "text": "In the port number of the visitor"
+        },
+        {
+          "id": "C",
+          "text": "In the checksum of the packet"
+        },
+        {
+          "id": "D",
+          "text": "In the sequence number that the visitor has to send back"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: Strangers who lie",
+      "explanation": "It contains the time, the segment size and a part that only the server can work out. A visitor with a false address never receives it."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the server answer a doubtful RST with an ACK?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The real sender will then answer with the exact number"
+        },
+        {
+          "id": "B",
+          "text": "The attacker is supposed to believe that it worked"
+        },
+        {
+          "id": "C",
+          "text": "Each segment has to be confirmed, a RST too"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the attacker busy for a while"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: Strangers who lie",
+      "explanation": "If the other side has really forgotten the connection, it answers the ACK with a RST that fits. The attacker doesn't see the question."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Which attacker can still cut the connection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One who knows both addresses and ports"
+        },
+        {
+          "id": "B",
+          "text": "One with more than a million computers"
+        },
+        {
+          "id": "C",
+          "text": "One who can read the packets on the way"
+        },
+        {
+          "id": "D",
+          "text": "One who sends SYNs with false addresses"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: Strangers who lie",
+      "explanation": "They see the exact number. TCP has no protection against that, and TLS only protects the content."
+    },
+    {
+      "id": "f4-7-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a TUN device?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A faster kind of network cable"
+        },
+        {
+          "id": "B",
+          "text": "A copy of all packets for Wireshark"
+        },
+        {
+          "id": "C",
+          "text": "A network card whose packets a program reads and writes"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted connection to a server"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.7: The real network",
+      "explanation": "The system treats it like any other card. VPN programs use it too, and add the encryption themselves."
+    },
+    {
+      "id": "f4-7-q2",
+      "type": "multiple-choice",
+      "prompt": "All tests between two copies of your program pass. What can only a test against Linux show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That you've understood the standard as others have"
+        },
+        {
+          "id": "B",
+          "text": "That no byte is lost"
+        },
+        {
+          "id": "C",
+          "text": "That the program is fast enough"
+        },
+        {
+          "id": "D",
+          "text": "That two connections work at the same time"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.7: The real network",
+      "explanation": "If you've misread something, both of your sides make the same mistake, and get along well."
+    },
+    {
+      "id": "f4-7-q3",
+      "type": "multiple-choice",
+      "prompt": "The core had to run in the real world, and not one line of it changed. Why was that possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It was written for Linux from the beginning"
+        },
+        {
+          "id": "B",
+          "text": "Time and packets have always been passed in from outside"
+        },
+        {
+          "id": "C",
+          "text": "The simulation uses a TUN device as well"
+        },
+        {
+          "id": "D",
+          "text": "`real.c` replaces the functions of the core"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.7: The real network",
+      "explanation": "The core doesn't ask for the time and doesn't send. Whoever calls it decides whether the world is real."
+    },
+    {
+      "id": "f4-7-q4",
+      "type": "multiple-choice",
+      "prompt": "Without window scaling, at most 64 KB can be on the way. Where does that hurt?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a slow line in the same house"
+        },
+        {
+          "id": "B",
+          "text": "On a line with many losses"
+        },
+        {
+          "id": "C",
+          "text": "With many small web pages"
+        },
+        {
+          "id": "D",
+          "text": "On a fast line over a long distance"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.7: The real network",
+      "explanation": "Each round brings at most 64 KB. With 100 ms for a round, that's about 650 KB per second, however fast the line is."
     }
   ]
 }

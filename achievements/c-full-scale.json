@@ -194,6 +194,101 @@
           "c-full-scale/f3-6-fast-and-ready-for-others"
         ]
       }
+    },
+    {
+      "id": "packet-smith",
+      "name": "Packet smith",
+      "tier": "foothold",
+      "about": "You wrote TCP packets byte by byte, and built a network whose accidents all come from one number.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-1-a-network-that-loses-things"
+        ]
+      }
+    },
+    {
+      "id": "handshake-architect",
+      "name": "Handshake architect",
+      "tier": "foothold",
+      "about": "You said hello with three packets, goodbye with four, and know why it can't be fewer.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-2-hello-and-goodbye"
+        ]
+      }
+    },
+    {
+      "id": "no-byte-left-behind",
+      "name": "No byte left behind",
+      "tier": "foothold",
+      "about": "You brought a million bytes through a network that loses one packet in ten.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-3-say-it-again"
+        ]
+      }
+    },
+    {
+      "id": "collapse-averted",
+      "name": "Collapse averted",
+      "tier": "foothold",
+      "about": "You saw 20 downloads block each other for a thousand seconds, and got them through in nine.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-4-share-the-road"
+        ]
+      }
+    },
+    {
+      "id": "two-out-of-2414",
+      "name": "Two out of 2,414",
+      "tier": "foothold",
+      "about": "You let a machine cut 2,414 network accidents down to the two that break a connection.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-5-the-case-that-breaks-it"
+        ]
+      }
+    },
+    {
+      "id": "off-path-denied",
+      "name": "Off-path denied",
+      "tier": "foothold",
+      "about": "You reset, poisoned and flooded your own connections with false packets, then closed all three holes.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-6-strangers-who-lie"
+        ]
+      }
+    },
+    {
+      "id": "own-wire",
+      "name": "On your own wire",
+      "tier": "escalation",
+      "about": "You finished pyrewire: curl and the TCP of Linux talk to your program, and don't notice.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f4-1-a-network-that-loses-things",
+          "c-full-scale/f4-2-hello-and-goodbye",
+          "c-full-scale/f4-3-say-it-again",
+          "c-full-scale/f4-4-share-the-road",
+          "c-full-scale/f4-5-the-case-that-breaks-it",
+          "c-full-scale/f4-6-strangers-who-lie",
+          "c-full-scale/f4-7-the-real-network"
+        ]
+      }
+    },
+    {
+      "id": "down-to-the-wire",
+      "name": "Down to the wire",
+      "tier": "root",
+      "about": "You built a traffic analyzer, a gateway, a compression library and a TCP of your own, all in C.",
+      "needs": {
+        "track": "c-full-scale",
+        "quizzes": {
+          "c-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

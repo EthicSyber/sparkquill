@@ -85,7 +85,7 @@ def test_the_real_academy_loads_cleanly():
     c = next(t for t in academy.tracks if t.id == "c-foundations")
     assert c.school == "C" and c.written == 12 and len(c.lessons) == 12
     big = next(t for t in academy.tracks if t.id == "c-full-scale")
-    assert big.school == "C" and big.written == len(big.lessons) == 16
+    assert big.school == "C" and big.written == len(big.lessons) == 23
     assert len(academy.shelf("sql-reference").pages) >= 29
     sql = next(t for t in academy.tracks if t.id == "sql-foundations")
     assert sql.school == "SQL" and sql.written == 12 and len(sql.lessons) == 12 and sql.decks == ["sql"]

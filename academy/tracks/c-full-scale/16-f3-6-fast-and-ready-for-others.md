@@ -1254,4 +1254,4 @@ fi
 
 You've built a library from a specification. It reads every gzip file, compares itself with the one the whole world uses, and in one thing it even wins. And you know what's behind the numbers.
 
-In the last level it gets uncomfortable. **pyrewire** speaks TCP itself, over a network that loses packets, doubles them, and delivers them in the wrong order.
+In the last level it gets uncomfortable. **pyrewire** speaks TCP itself, over a network that loses packets, doubles them, and delivers them in the wrong order. Next: [F4.1: A network that loses things](/tracks/c-full-scale/f4-1-a-network-that-loses-things).

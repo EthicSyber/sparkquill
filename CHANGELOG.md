@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.35] - 2026-12-24
+
+### Added
+
+- **C full scale, level 4: pyrewire** (F4.1 to F4.7), a TCP written from the standard, and the end of the C full-scale track. It opens and closes connections, repeats what gets lost, shares a narrow line with others, and withstands false resets, injected data and a flood of false visitors. In the last lesson, `curl` and the TCP of Linux talk to it.
+- The project comes with a simulated network that loses, doubles, damages and delays packets, always the same way for the same seed. 20,000 such networks with 2.3 million accidents delivered every byte. The search found two real mistakes on the way, and the lesson shows how. The connection to Linux was tried in both directions, with and without losses. It hasn't been tried on a Mac, where the last lesson needs Docker.
+- 27 questions for the lesson quiz, and eight achievements, from **Packet smith** to **Down to the wire** for the whole track.
+
 ## [1.25.34] - 2026-12-24
 
 ### Added
@@ -1905,7 +1913,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.34...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.35...HEAD
+[1.25.35]: https://github.com/EthicSyber/sparkquill/compare/v1.25.34...v1.25.35
 [1.25.34]: https://github.com/EthicSyber/sparkquill/compare/v1.25.33...v1.25.34
 [1.25.33]: https://github.com/EthicSyber/sparkquill/compare/v1.25.32...v1.25.33
 [1.25.32]: https://github.com/EthicSyber/sparkquill/compare/v1.25.31...v1.25.32
