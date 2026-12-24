@@ -263,7 +263,7 @@ One track per language with four large programs, from solid to expert, each grow
 
 Longer tracks that end in full-scale projects, released in stages next to the milestones above.
 
-- 🔨 **Django track** (D0–D22): a command vault, the Emberdesk help desk, then full-scale projects. D0–D12 written, the rest outlined
+- 🔨 **Django track** (D0–D22): a command vault, the Emberdesk help desk, then full-scale projects. D0–D18 written, the rest outlined
 
 ## v2.0: Sharing 💭
 

@@ -60,7 +60,7 @@ The code was run on Django 6.1 with Python 3.14.
 | D15 | A help desk with a million tickets | query plans, indexes, search, caching |
 | D16 | A live ticket page | async views, server-sent events, PostgreSQL notifications |
 | D17 | Three changes without downtime | safe migrations, data migrations, locks |
-| D18 | Emberdesk, running | Gunicorn, containers, a proxy, logs, backups, deploys |
+| D18 | Emberdesk, running | containers, a proxy, logs, backups, deploys |
 
 ### Part 3: Full-scale projects
 
@@ -71,7 +71,7 @@ The code was run on Django 6.1 with Python 3.14.
 | D21 | Cinderwatch | scheduling, many workers, alerts, time series, charts |
 | D22 | A reusable Django app on PyPI | packaging, test matrix, docs, versions |
 
-D0 to D12 are written. The rest are outlines for now, and they arrive in order.
+D0 to D18 are written. The rest are outlines for now, and they arrive in order.
 
 ## Related
 

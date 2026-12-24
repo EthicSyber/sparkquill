@@ -1025,6 +1025,474 @@
       "answer": "A",
       "category": "D12: Email and work in the background",
       "explanation": "Sending and writing it down can't happen in one step. Choose at least once, and make a second time harmless."
+    },
+    {
+      "id": "d13-q1",
+      "type": "multiple-choice",
+      "prompt": "A template puts a ticket's title into `<a title={{ title }}>`, without quotes. Django escapes the title. What can Eve still do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because escaping makes any text harmless"
+        },
+        {
+          "id": "B",
+          "text": "Close the tag early with a `>` and start a new one"
+        },
+        {
+          "id": "C",
+          "text": "Add a new attribute with a script, just by using a space"
+        },
+        {
+          "id": "D",
+          "text": "Read the title of a ticket that belongs to Ada"
+        }
+      ],
+      "answer": "C",
+      "category": "D13: Attack your own site",
+      "explanation": "Escaping deals with `<`, `>`, `&` and quotes. Without quotes around the value, a space is enough to end it."
+    },
+    {
+      "id": "d13-q2",
+      "type": "multiple-choice",
+      "prompt": "You limit sign-ins by the address in `X-Forwarded-For`. Your server is open to the internet. What does Eve do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She waits until the limit for her address is over"
+        },
+        {
+          "id": "B",
+          "text": "She uses a second browser, so she has a new session"
+        },
+        {
+          "id": "C",
+          "text": "She writes a new address into the header for each try"
+        },
+        {
+          "id": "D",
+          "text": "She leaves the header out, and Django refuses her"
+        }
+      ],
+      "answer": "C",
+      "category": "D13: Attack your own site",
+      "explanation": "A visitor can send any header. Only believe this one if your own proxy sets it, and nobody can go around the proxy."
+    },
+    {
+      "id": "d13-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a Content-Security-Policy without `unsafe-inline` do for a site that has an XSS hole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The planted script is on the page, but the browser won't run it"
+        },
+        {
+          "id": "B",
+          "text": "The planted script is removed before the page is sent"
+        },
+        {
+          "id": "C",
+          "text": "The planted script runs, but it can't read any cookies"
+        },
+        {
+          "id": "D",
+          "text": "The form that lets the script in answers with an error"
+        }
+      ],
+      "answer": "A",
+      "category": "D13: Attack your own site",
+      "explanation": "It's the second lock. The hole is still there and has to be closed, but on that day it does no harm."
+    },
+    {
+      "id": "d14-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the table hold only a hash of each API token?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hash is shorter, so the table stays small"
+        },
+        {
+          "id": "B",
+          "text": "The owner can look the token up again later"
+        },
+        {
+          "id": "C",
+          "text": "Two people can then never have the same token"
+        },
+        {
+          "id": "D",
+          "text": "Whoever steals the table can't use the tokens in it"
+        }
+      ],
+      "answer": "D",
+      "category": "D14: An API for other programs",
+      "explanation": "The token is shown once and never stored. A quick hash is fine here, because nobody can guess a long random token."
+    },
+    {
+      "id": "d14-q2",
+      "type": "multiple-choice",
+      "prompt": "A program reads a list page by page with `?page=2`, while new tickets arrive. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Page 2 is empty until the first page is asked for again"
+        },
+        {
+          "id": "B",
+          "text": "Some tickets come twice, because everything has moved down"
+        },
+        {
+          "id": "C",
+          "text": "The server mixes up the pages of two different programs"
+        },
+        {
+          "id": "D",
+          "text": "The new tickets are shown, but with the wrong numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "D14: An API for other programs",
+      "explanation": "A cursor says \"after this ticket\" and not \"from number 26\", so new ones at the front change nothing."
+    },
+    {
+      "id": "d14-q3",
+      "type": "multiple-choice",
+      "prompt": "Your API renames the field `assignee` to `agent`. Who has a problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody, because the schema is updated by itself"
+        },
+        {
+          "id": "B",
+          "text": "Everyone whose program reads `assignee`"
+        },
+        {
+          "id": "C",
+          "text": "Only programs that send data, not those that read"
+        },
+        {
+          "id": "D",
+          "text": "Only programs that are written in Python"
+        }
+      ],
+      "answer": "B",
+      "category": "D14: An API for other programs",
+      "explanation": "You can add fields to a published API. Renaming or removing one breaks programs that you've never seen, so that's a new version."
+    },
+    {
+      "id": "d15-q1",
+      "type": "multiple-choice",
+      "prompt": "A page is fast with 20 tickets and slow with a million. What's the first step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add an index to each column that the page shows"
+        },
+        {
+          "id": "B",
+          "text": "Put the whole page into the cache for five minutes"
+        },
+        {
+          "id": "C",
+          "text": "Run the question on your own small table and time it"
+        },
+        {
+          "id": "D",
+          "text": "Look at the query plan, on a table with a million tickets"
+        }
+      ],
+      "answer": "D",
+      "category": "D15: Fast with a million rows",
+      "explanation": "The plan depends on the size of the table. On a small one you'd study a plan that the server never uses."
+    },
+    {
+      "id": "d15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can an ordinary index not help with \"title contains `projector`\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's sorted by the first letters, and the word may be anywhere"
+        },
+        {
+          "id": "B",
+          "text": "It only holds numbers and dates, and no longer texts"
+        },
+        {
+          "id": "C",
+          "text": "It's only used when the question asks for one single row"
+        },
+        {
+          "id": "D",
+          "text": "It would have to be built again after each new ticket"
+        }
+      ],
+      "answer": "A",
+      "category": "D15: Fast with a million rows",
+      "explanation": "Full-text search has an index of its own kind: for each word, it lists the rows that have it."
+    },
+    {
+      "id": "d15-q3",
+      "type": "multiple-choice",
+      "prompt": "The cached numbers expire at 9:00, and 50 people have the page open. What should happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All 50 wait while each request works out new ones"
+        },
+        {
+          "id": "B",
+          "text": "The first one waits, and the others get an empty page"
+        },
+        {
+          "id": "C",
+          "text": "All get the old numbers, and one job works out new ones"
+        },
+        {
+          "id": "D",
+          "text": "The cache is emptied, so that nobody sees old numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "D15: Fast with a million rows",
+      "explanation": "Old for a moment is nearly always better than slow for everybody. The page says how old the numbers are."
+    },
+    {
+      "id": "d16-q1",
+      "type": "multiple-choice",
+      "prompt": "What's `async` good for in a web app?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Making one slow calculation run faster"
+        },
+        {
+          "id": "B",
+          "text": "Making each question to the database quicker"
+        },
+        {
+          "id": "C",
+          "text": "Waiting for many things at the same time"
+        },
+        {
+          "id": "D",
+          "text": "Using all the cores of the processor at once"
+        }
+      ],
+      "answer": "C",
+      "category": "D16: Live updates",
+      "explanation": "Five hundred open pages mostly wait. Async lets one process look after all of them, but it doesn't make any work quicker."
+    },
+    {
+      "id": "d16-q2",
+      "type": "multiple-choice",
+      "prompt": "`pg_notify` is called inside a transaction that's then taken back. Who hears the message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody"
+        },
+        {
+          "id": "B",
+          "text": "Everybody who listens"
+        },
+        {
+          "id": "C",
+          "text": "Only the process that sent it"
+        },
+        {
+          "id": "D",
+          "text": "Those who connect afterwards"
+        }
+      ],
+      "answer": "A",
+      "category": "D16: Live updates",
+      "explanation": "PostgreSQL sends it when the transaction is saved. So nobody is told about something that didn't happen."
+    },
+    {
+      "id": "d16-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the message only say \"ticket 7 has changed\", and not what's new?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The channel can only carry numbers and short names"
+        },
+        {
+          "id": "B",
+          "text": "The browser would show the same change a second time"
+        },
+        {
+          "id": "C",
+          "text": "The text would arrive before the transaction is saved"
+        },
+        {
+          "id": "D",
+          "text": "The page then fetches it with its own rights, as always"
+        }
+      ],
+      "answer": "D",
+      "category": "D16: Live updates",
+      "explanation": "One place decides who may see what. And if a message gets lost, the page simply looks again."
+    },
+    {
+      "id": "d17-q1",
+      "type": "multiple-choice",
+      "prompt": "Adding a column takes a millisecond. Still, the whole site stood still for a minute. What's the likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL wrote the whole table again, in order to make room for the column"
+        },
+        {
+          "id": "B",
+          "text": "The migration waited behind a long query, and everyone else behind it"
+        },
+        {
+          "id": "C",
+          "text": "Django read all the rows, in order to check the values in the new column"
+        },
+        {
+          "id": "D",
+          "text": "The server had to be started again, before it could see the new column"
+        }
+      ],
+      "answer": "B",
+      "category": "D17: Changing a database while people use it",
+      "explanation": "A waiting lock blocks those who come after it. With a `lock_timeout`, the migration gives up quickly and tries again later."
+    },
+    {
+      "id": "d17-q2",
+      "type": "multiple-choice",
+      "prompt": "You rename a column with a migration, and start the new code right after it. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows lose their values until they're written again"
+        },
+        {
+          "id": "B",
+          "text": "The old code still runs for a while and asks for the old name"
+        },
+        {
+          "id": "C",
+          "text": "The new code can't find the column until the next backup"
+        },
+        {
+          "id": "D",
+          "text": "The indexes on the column have to be built once more"
+        }
+      ],
+      "answer": "B",
+      "category": "D17: Changing a database while people use it",
+      "explanation": "Old and new code always overlap. Often `db_column` is enough: a new name in Python, the old one in the database."
+    },
+    {
+      "id": "d17-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you fill a new column in a million rows while people work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With one `UPDATE` inside of the migration itself"
+        },
+        {
+          "id": "B",
+          "text": "With `save()` for each ticket, in one transaction"
+        },
+        {
+          "id": "C",
+          "text": "With a table lock, so that it's over more quickly"
+        },
+        {
+          "id": "D",
+          "text": "In many small batches, each in its own transaction"
+        }
+      ],
+      "answer": "D",
+      "category": "D17: Changing a database while people use it",
+      "explanation": "Each batch holds its locks for a moment only. And if it's stopped half-way, it can go on where it was."
+    },
+    {
+      "id": "d18-q1",
+      "type": "multiple-choice",
+      "prompt": "A container is running, but its health check says no. What should the proxy do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Send it no visitors until it says yes"
+        },
+        {
+          "id": "B",
+          "text": "Send it visitors, because it's running"
+        },
+        {
+          "id": "C",
+          "text": "Send it only visitors who are signed in"
+        },
+        {
+          "id": "D",
+          "text": "Send it half as many visitors as before"
+        }
+      ],
+      "answer": "A",
+      "category": "D18: Ship it",
+      "explanation": "Running only means that the process exists. It may hang, or have lost its database."
+    },
+    {
+      "id": "d18-q2",
+      "type": "multiple-choice",
+      "prompt": "When is a backup a backup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the program that made it has ended without an error"
+        },
+        {
+          "id": "B",
+          "text": "When it lies on a disk that keeps two copies of everything"
+        },
+        {
+          "id": "C",
+          "text": "When it has been restored and compared with the real data"
+        },
+        {
+          "id": "D",
+          "text": "When it's newer than a day and larger than the last one"
+        }
+      ],
+      "answer": "C",
+      "category": "D18: Ship it",
+      "explanation": "Until then it's only a hope. So let the script restore each one into a second database, every night."
+    },
+    {
+      "id": "d18-q3",
+      "type": "multiple-choice",
+      "prompt": "Your Dockerfile copies a file with a password into the image, and deletes it two lines later. Is that fine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, the file is gone from the image"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if the image runs without root"
+        },
+        {
+          "id": "C",
+          "text": "No, the earlier layer still has it"
+        },
+        {
+          "id": "D",
+          "text": "No, the build stops with an error"
+        }
+      ],
+      "answer": "C",
+      "category": "D18: Ship it",
+      "explanation": "Each line adds a layer, and nothing takes an earlier one away. Give secrets to the container when it starts."
     }
   ]
 }

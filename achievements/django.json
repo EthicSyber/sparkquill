@@ -128,6 +128,72 @@
           "django/d12-email-and-tasks"
         ]
       }
+    },
+    {
+      "id": "ten-for-ten",
+      "name": "Ten breaches, zero left",
+      "tier": "escalation",
+      "about": "You attacked a weak copy of your own site in ten ways, got in every time, and closed every hole.",
+      "needs": {
+        "lessons": [
+          "django/d13-attack-your-own-site"
+        ]
+      }
+    },
+    {
+      "id": "token-smith",
+      "name": "Token smith",
+      "tier": "foothold",
+      "about": "You gave programs their own way in: tokens that a thief of the database can't use, and that can do only what they're for.",
+      "needs": {
+        "lessons": [
+          "django/d14-json-api"
+        ]
+      }
+    },
+    {
+      "id": "million-row-hunter",
+      "name": "Million-row hunter",
+      "tier": "escalation",
+      "about": "You put a million tickets into the help desk, read the query plans, and made the slowest page more than a hundred times faster.",
+      "needs": {
+        "lessons": [
+          "django/d15-fast-under-load"
+        ]
+      }
+    },
+    {
+      "id": "live-wire",
+      "name": "Live wire",
+      "tier": "foothold",
+      "about": "You kept 500 pages open at once on a dozen database connections, and told them all of a change within the blink of an eye.",
+      "needs": {
+        "lessons": [
+          "django/d16-live-updates"
+        ]
+      }
+    },
+    {
+      "id": "hot-swap",
+      "name": "Hot swap",
+      "tier": "escalation",
+      "about": "You gave a million tickets a new column, a rule and an index while visitors kept clicking, and not one request failed.",
+      "needs": {
+        "lessons": [
+          "django/d17-changing-a-live-database"
+        ]
+      }
+    },
+    {
+      "id": "proof-of-restore",
+      "name": "Proof of restore",
+      "tier": "escalation",
+      "about": "You replaced a running site under load without a gap, then wiped its tickets and brought them back from your own backup.",
+      "needs": {
+        "lessons": [
+          "django/d18-ship-it"
+        ]
+      }
     }
   ]
 }

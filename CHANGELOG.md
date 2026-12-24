@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.31] - 2026-12-24
+
+### Added
+
+- **Django D13 to D18**, the second half of Part 2: Emberdesk is ready for real visitors. D13: ten attacks on your own site, and what stops each. D14: an API with tokens, limits and a schema. D15: a million tickets, query plans, indexes, real search and caching. D16: live updates with server-sent events and PostgreSQL notifications, tried with 500 open pages. D17: a new column, a rule, an index and a better name on a million rows, with no failed requests. D18: containers, HTTPS, updates without a gap, searchable logs, and a backup that proves every night that it can be restored. Each has a project with its solution, quiz questions and an achievement: Ten breaches, zero left, Token smith, Million-row hunter, Live wire, Hot swap and Proof of restore.
+
 ## [1.25.30] - 2026-12-24
 
 ### Added
@@ -1876,7 +1882,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.30...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.31...HEAD
+[1.25.31]: https://github.com/EthicSyber/sparkquill/compare/v1.25.30...v1.25.31
 [1.25.30]: https://github.com/EthicSyber/sparkquill/compare/v1.25.29...v1.25.30
 [1.25.29]: https://github.com/EthicSyber/sparkquill/compare/v1.25.28...v1.25.29
 [1.25.28]: https://github.com/EthicSyber/sparkquill/compare/v1.25.27...v1.25.28
