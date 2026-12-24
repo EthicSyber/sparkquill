@@ -529,6 +529,630 @@
       "answer": "C",
       "category": "F1.5: Change it without fear",
       "explanation": "Only one place knows how a line is written, so only that place had to change."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A client sends one request, and the server reads twice before it has all of it. Why is that normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The client sent it with the wrong length"
+        },
+        {
+          "id": "B",
+          "text": "Each read returns at most 64 bytes"
+        },
+        {
+          "id": "C",
+          "text": "The first read only opens the connection"
+        },
+        {
+          "id": "D",
+          "text": "TCP carries a stream and knows no messages"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: A protocol without a network",
+      "explanation": "The network may cut the bytes anywhere, or glue several requests together. Only the protocol knows where one ends."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "The parser returns `Incomplete { need }`. What must never be true for `need`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That it's smaller than the whole request"
+        },
+        {
+          "id": "B",
+          "text": "That it's larger than the whole request"
+        },
+        {
+          "id": "C",
+          "text": "That it's the size of the whole request"
+        },
+        {
+          "id": "D",
+          "text": "That it grows from one call to the next"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: A protocol without a network",
+      "explanation": "If it asked for too much, the server would wait for bytes that the client never sends."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "An unknown command is answered, and the connection stays. A broken length ends it. Why the difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unknown commands may exist in a newer version"
+        },
+        {
+          "id": "B",
+          "text": "A broken length is always an attack on the server"
+        },
+        {
+          "id": "C",
+          "text": "After it, nobody knows where the next request starts"
+        },
+        {
+          "id": "D",
+          "text": "The client can't read an answer after a broken length"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: A protocol without a network",
+      "explanation": "With a broken length, the place in the stream is lost, and every further answer would be a guess."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "With `-P 50`, the same server answers 38 times as many requests. Where does that come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fifty requests share one read and one write"
+        },
+        {
+          "id": "B",
+          "text": "Fifty requests run at the same time on all cores"
+        },
+        {
+          "id": "C",
+          "text": "The server skips the checks for long requests"
+        },
+        {
+          "id": "D",
+          "text": "The benchmark counts each request fifty times"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: A protocol without a network",
+      "explanation": "The trips to the operating system cost much more than the work itself."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why must no lock be held while the server sends an answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer could be changed while it's sent"
+        },
+        {
+          "id": "B",
+          "text": "The network can't be used by two tasks at once"
+        },
+        {
+          "id": "C",
+          "text": "One slow client would make all the others wait"
+        },
+        {
+          "id": "D",
+          "text": "A lock is opened by itself at each `await`"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Ten thousand clients",
+      "explanation": "The lock is for memory, where everything takes microseconds. The network can take seconds."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Swapping `std::sync::Mutex` for `tokio::sync::Mutex` makes the error about `Send` go away. Is it solved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, others still wait while it's held"
+        },
+        {
+          "id": "B",
+          "text": "Yes, it's opened during each `await`"
+        },
+        {
+          "id": "C",
+          "text": "Yes, each task gets a copy of the data"
+        },
+        {
+          "id": "D",
+          "text": "No, the program stops at the first panic"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Ten thousand clients",
+      "explanation": "The compiler is quiet, and the slow client still holds the lock."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "A client asks for 600 large values and never reads. Why does the server stay small?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It drops the answers that nobody reads"
+        },
+        {
+          "id": "B",
+          "text": "It writes the answers into a file instead"
+        },
+        {
+          "id": "C",
+          "text": "It ends a connection after 600 requests"
+        },
+        {
+          "id": "D",
+          "text": "It stops answering until its output is accepted"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Ten thousand clients",
+      "explanation": "It sends every 64 KB and looks at the next request only afterwards. The client slows down only itself."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The first asynchronous version was five times slower than the simple one, and every test passed. What was wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lock was held during each read"
+        },
+        {
+          "id": "B",
+          "text": "Each read had room for only 64 bytes"
+        },
+        {
+          "id": "C",
+          "text": "`tokio` needs at least four threads"
+        },
+        {
+          "id": "D",
+          "text": "Each client had a buffer that was too large"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Ten thousand clients",
+      "explanation": "`read_buf` fills the free room, and an empty `Vec` has none. Only a comparison showed it."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "A task for each value sleeps and then removes it. `tea` is stored twice within its lifetime. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second timer never starts to run"
+        },
+        {
+          "id": "B",
+          "text": "The first timer removes the second value"
+        },
+        {
+          "id": "C",
+          "text": "Both values are kept until the program ends"
+        },
+        {
+          "id": "D",
+          "text": "The second value gets the time of the first"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Values that expire",
+      "explanation": "The timer only knows the name, not which value it was started for."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "An expired value hasn't been swept yet, and a client asks for it. What does the client get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The old value, until the next sweep is done"
+        },
+        {
+          "id": "B",
+          "text": "An error that says that the value is expired"
+        },
+        {
+          "id": "C",
+          "text": "The old value with a remaining time of 0"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, since reading checks the deadline"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Values that expire",
+      "explanation": "Being right is a matter of reading. Sweeping only frees the memory."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the sweeper remove at most 500 values before it lets go of the lock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that no client waits long for an answer"
+        },
+        {
+          "id": "B",
+          "text": "Because a `BTreeSet` returns 500 at a time"
+        },
+        {
+          "id": "C",
+          "text": "So that fewer values expire in the same second"
+        },
+        {
+          "id": "D",
+          "text": "Because the total work gets smaller that way"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Values that expire",
+      "explanation": "The work is the same. The worst answer went from 416 ms to under 3 ms."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "`Db::run` gets the time as an argument. What's the biggest gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The database runs faster without a clock"
+        },
+        {
+          "id": "B",
+          "text": "Values can't expire while the server runs"
+        },
+        {
+          "id": "C",
+          "text": "Tests can move the clock without waiting"
+        },
+        {
+          "id": "D",
+          "text": "The time is more precise than from the system"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Values that expire",
+      "explanation": "\"One millisecond before\" and \"exactly then\" are just numbers, and no test ever sleeps."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens to the branches of a `select!` that aren't first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They go on running in the background"
+        },
+        {
+          "id": "B",
+          "text": "They finish, and their result is ignored"
+        },
+        {
+          "id": "C",
+          "text": "They wait until the next round and go on"
+        },
+        {
+          "id": "D",
+          "text": "They're dropped, wherever they are"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Messages to whoever listens",
+      "explanation": "So only things that can be given up without a loss belong in a branch."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "`read_exact` in a `select!` next to a clock never returns its ten bytes. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The clock and the network share one thread"
+        },
+        {
+          "id": "B",
+          "text": "Each tick drops it with what it has read so far"
+        },
+        {
+          "id": "C",
+          "text": "`read_exact` returns only when the client leaves"
+        },
+        {
+          "id": "D",
+          "text": "The clock takes the bytes out of the buffer"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Messages to whoever listens",
+      "explanation": "It knows how far it got only while it lives. The next one starts from zero."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "A listener stops reading. What does `emberwire` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the publisher wait for the listener"
+        },
+        {
+          "id": "B",
+          "text": "It throws the oldest messages away in silence"
+        },
+        {
+          "id": "C",
+          "text": "It disconnects the listener after 8 MB"
+        },
+        {
+          "id": "D",
+          "text": "It keeps everything until the listener is back"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Messages to whoever listens",
+      "explanation": "A closed connection is something the listener can notice. A silent gap isn't."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why was `Command` split, so that `Db::run` only takes `Data`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So no arm is needed for what can't happen"
+        },
+        {
+          "id": "B",
+          "text": "So the enum takes less memory per command"
+        },
+        {
+          "id": "C",
+          "text": "So that the database can run without a lock"
+        },
+        {
+          "id": "D",
+          "text": "So new commands need no change in the parser"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Messages to whoever listens",
+      "explanation": "An `unreachable!` is a promise that somebody breaks one day. A type is checked by the compiler."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "What is group commit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each client syncs its changes in a group of ten"
+        },
+        {
+          "id": "B",
+          "text": "All the changes of a day are written at night"
+        },
+        {
+          "id": "C",
+          "text": "One sync covers the changes of many clients"
+        },
+        {
+          "id": "D",
+          "text": "Several servers agree before a change is made"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: Nothing is forgotten",
+      "explanation": "A sync covers everything written before it. While one runs, the next group gathers."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Client B only reads. Why may its answer have to wait for the disk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may show a change that isn't safe yet"
+        },
+        {
+          "id": "B",
+          "text": "Reading a value also changes the journal"
+        },
+        {
+          "id": "C",
+          "text": "The value has to be fetched from the disk"
+        },
+        {
+          "id": "D",
+          "text": "All answers are sent in the order of arrival"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: Nothing is forgotten",
+      "explanation": "Otherwise B acts on something that a power failure can undo."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "At the start, the journal ends in the middle of a request. What does the server do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It refuses to start and names the place"
+        },
+        {
+          "id": "B",
+          "text": "It leaves the piece and writes behind it"
+        },
+        {
+          "id": "C",
+          "text": "It guesses the missing part from the length"
+        },
+        {
+          "id": "D",
+          "text": "It cuts the piece off and starts"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: Nothing is forgotten",
+      "explanation": "The server died while writing, and nobody was told \"OK\". Nonsense in the middle is another matter, and there it refuses."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "`SET code 4711 EX 30` is written to the journal as `PXAT` with a date. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A date takes less space than a number of seconds"
+        },
+        {
+          "id": "B",
+          "text": "Read again later, 30 seconds would start anew"
+        },
+        {
+          "id": "C",
+          "text": "The parser can't read `EX` while loading a file"
+        },
+        {
+          "id": "D",
+          "text": "The date shows when the journal was written"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: Nothing is forgotten",
+      "explanation": "The journal is read at another time. So it has to say what happened, and not what was asked."
+    },
+    {
+      "id": "f2-6-q1",
+      "type": "multiple-choice",
+      "prompt": "A load test sends each request after the last answer. The server stands still for a second. Why does p99.9 still look good?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slow requests were counted twice"
+        },
+        {
+          "id": "B",
+          "text": "The requests of that second were never sent"
+        },
+        {
+          "id": "C",
+          "text": "The test ends when the server stops"
+        },
+        {
+          "id": "D",
+          "text": "Percentiles leave out the slowest requests"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.6: Out in the real world",
+      "explanation": "That's coordinated omission. Measure from when a request should have been sent."
+    },
+    {
+      "id": "f2-6-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the server refuse to start with `--listen 0.0.0.0` and no password?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can't open that address without a password"
+        },
+        {
+          "id": "B",
+          "text": "The password is needed to encrypt the traffic"
+        },
+        {
+          "id": "C",
+          "text": "The metrics page would show the data otherwise"
+        },
+        {
+          "id": "D",
+          "text": "A safe start is better than an unread warning"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.6: Out in the real world",
+      "explanation": "Many open Redis servers were nobody's decision. They just started that way."
+    },
+    {
+      "id": "f2-6-q3",
+      "type": "multiple-choice",
+      "prompt": "What can a stranger do to a server with a password, if the limit of 1 KB is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fill its memory with huge requests"
+        },
+        {
+          "id": "B",
+          "text": "Read the values, but not change them"
+        },
+        {
+          "id": "C",
+          "text": "See the names of the other clients"
+        },
+        {
+          "id": "D",
+          "text": "Guess the password from the error"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.6: Out in the real world",
+      "explanation": "The parser works before the password is checked. So its limits count for everybody."
+    },
+    {
+      "id": "f2-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Three servers each report time buckets. Why is that better than three finished percentiles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The counts are exact to the microsecond"
+        },
+        {
+          "id": "B",
+          "text": "The counts need no memory at all"
+        },
+        {
+          "id": "C",
+          "text": "The counts can be added up"
+        },
+        {
+          "id": "D",
+          "text": "The counts can't go down any more"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.6: Out in the real world",
+      "explanation": "The percentile of all three can be worked out from the sums. Finished percentiles can't be put together."
     }
   ]
 }

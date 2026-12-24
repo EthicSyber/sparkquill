@@ -27,11 +27,11 @@ Every lesson has:
 | Level | Project | You arrive able to | You leave able to |
 |---|---|---|---|
 | 1 Solid | `sift`, a log search engine | write small tools | structure a program in crates, borrow with confidence, measure, change it without fear |
-| 2 Running | a server that speaks Redis's protocol | structure a program | build a service that runs for weeks: many clients, time, limits, shutdown |
+| 2 Running | `emberwire`, a server that speaks Redis's protocol | structure a program | build a service that runs for weeks: many clients, time, limits, shutdown |
 | 3 Engine | an async runtime of your own | run a service | write unsafe code and prove it sound, use atomics, know what `await` does |
 | 4 Expert | a replicated store | build an engine | keep promises when machines die and networks split, and check that by machine |
 
-**Level 1 is written.** The other three follow one level at a time.
+**Levels 1 and 2 are written.** The other two follow one level at a time.
 
 ## Level 1: sift
 
@@ -42,6 +42,19 @@ Every lesson has:
 | F1.3 | reports with percentiles | reports that stack and merge, dyn compatibility, histograms |
 | F1.4 | the same on every core | profiling, `memchr`, cutting a file for threads, `thread::scope`, what a shared lock costs |
 | F1.5 | a second format and JSON output | `Cow` and borrowed JSON, output as a promise, breaking changes, release builds |
+
+## Level 2: emberwire
+
+This level uses `async` from the first hour on. If it's new to you, read [the async reference](/rust-reference/async) and build [uptime (R6)](/tracks/rust-tools/r06-uptime) first.
+
+| Lesson | You'll build | You'll learn |
+|---|---|---|
+| F2.1 | a protocol that real Redis clients speak | sans-IO parsing, requests in pieces, limits for strangers, pipelining |
+| F2.2 | the same for thousands of clients | tasks, locks and `await`, back pressure, finding a slowdown that no test shows |
+| F2.3 | values that expire | two collections in step, work in small portions, time as an argument, tests against a model |
+| F2.4 | publish and subscribe | `select!`, cancel safety, queues with a limit, `Drop` for cleaning up |
+| F2.5 | a journal that survives crashes | `fsync`, group commit, recovery, an orderly shutdown, tests that kill the program |
+| F2.6 | a service for a real machine | passwords, logs, metrics, honest load tests, a hardened systemd unit |
 
 ## Related
 

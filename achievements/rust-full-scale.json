@@ -20,6 +20,24 @@
      "needs": {"lessons": ["rust-full-scale/f1-4-every-core"]}},
     {"id": "stable-interface", "name": "Stable interface", "tier": "escalation",
      "about": "You added a second log format to a finished tool and broke nobody who relied on it.",
-     "needs": {"lessons": ["rust-full-scale/f1-5-change-it-safely"]}}
+     "needs": {"lessons": ["rust-full-scale/f1-5-change-it-safely"]}},
+    {"id": "wire-speaker", "name": "Wire speaker", "tier": "foothold",
+     "about": "You taught a server a real protocol, and an ordinary Redis client talked to it.",
+     "needs": {"lessons": ["rust-full-scale/f2-1-protocol"]}},
+    {"id": "back-pressure", "name": "Back pressure", "tier": "foothold",
+     "about": "You let in thousands of clients and gave a greedy one no more memory than it had earned.",
+     "needs": {"lessons": ["rust-full-scale/f2-2-many-clients"]}},
+    {"id": "dead-mans-switch", "name": "Dead man's switch", "tier": "foothold",
+     "about": "You made a million values expire at once, and nobody waited longer than 3 milliseconds.",
+     "needs": {"lessons": ["rust-full-scale/f2-3-time"]}},
+    {"id": "signal-fire", "name": "Signal fire", "tier": "foothold",
+     "about": "You sent messages to everyone who listens, and cut off the listener who had stopped reading.",
+     "needs": {"lessons": ["rust-full-scale/f2-4-publish-subscribe"]}},
+    {"id": "kill-minus-nine", "name": "Kill minus nine", "tier": "escalation",
+     "about": "You killed a server fifteen times in the middle of its work, and it kept every promise.",
+     "needs": {"lessons": ["rust-full-scale/f2-5-nothing-forgotten"]}},
+    {"id": "hardened-service", "name": "Hardened service", "tier": "escalation",
+     "about": "You locked a server into an empty room and caught a load test hiding its worst second.",
+     "needs": {"lessons": ["rust-full-scale/f2-6-in-production"]}}
   ]
 }

@@ -257,7 +257,7 @@ One track per language with four large programs, from solid to expert, each grow
 - 🔨 C#: ✅ level 1, flarelock, a scanner for packages with known security holes (F1.1–F1.5, 1.25.11); ⬜ level 2, sparkrelay, a service that passes messages on; ⬜ level 3, hearthserve, a web server from bare sockets; ⬜ level 4, emberproof, a log that proves nobody changed it
 - 🔨 JavaScript: ✅ level 1, tinderlock, a checker for npm packages (F1.1–F1.5, 1.25.13); ⬜ level 2, cinderpost, a service that takes in webhooks and hands them on; ⬜ level 3, smeltpack, a bundler; ⬜ level 4, hearthpad, an encrypted editor for many people at once
 - ⬜ Databases, on the same four levels
-- 🔨 **Rust full scale**: ✅ level 1, `sift`, a log search engine (1.25.6); ⬜ level 2, a server that speaks Redis's protocol; ⬜ level 3, an async runtime; ⬜ level 4, a replicated store
+- 🔨 **Rust full scale**: ✅ level 1, `sift`, a log search engine (1.25.6); ✅ level 2, `emberwire`, a server that speaks Redis's protocol (1.25.17); ⬜ level 3, an async runtime; ⬜ level 4, a replicated store
 
 ## Academy, deeper 🔨
 

@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.17] - 2026-12-24
+
+### Added
+
+- **Rust full scale, level 2**: `emberwire`, a server that real Redis clients can talk to, in six lessons. It starts with the protocol as plain functions (F2.1), then serves thousands of clients in a few megabytes (F2.2), lets values expire without a pause (F2.3), sends messages to listeners and drops those who don't keep up (F2.4), survives being killed in the middle of its work (F2.5), and ends with a password, logs, metrics, an honest load test and a locked-down service file (F2.6).
+- 24 more questions in the track's quiz, and six achievements, from Wire speaker to Hardened service.
+
 ## [1.25.16] - 2026-12-24
 
 ### Added
@@ -1761,7 +1768,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.16...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.17...HEAD
+[1.25.17]: https://github.com/EthicSyber/sparkquill/compare/v1.25.16...v1.25.17
 [1.25.16]: https://github.com/EthicSyber/sparkquill/compare/v1.25.15...v1.25.16
 [1.25.15]: https://github.com/EthicSyber/sparkquill/compare/v1.25.14...v1.25.15
 [1.25.14]: https://github.com/EthicSyber/sparkquill/compare/v1.25.13...v1.25.14
