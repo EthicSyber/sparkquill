@@ -7,7 +7,7 @@ import { installGlobalHandlers, showFault, toast } from './fault.js';
 import { setUpShortcuts } from './shortcuts.js';
 import { setUpTheme } from './theme.js';
 
-export const VERSION = '1.25.14';
+export const VERSION = '1.25.15';
 
 let warnedStorage = false;
 

@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.15] - 2026-12-24
+
+### Changed
+
+- The PyPI link in the menu has SparkQuill's own icon, a package with a spark coming out of it, in the colors of the theme.
+
 ## [1.25.14] - 2026-12-24
 
 ### Added
@@ -1749,7 +1755,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.14...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.15...HEAD
+[1.25.15]: https://github.com/EthicSyber/sparkquill/compare/v1.25.14...v1.25.15
 [1.25.14]: https://github.com/EthicSyber/sparkquill/compare/v1.25.13...v1.25.14
 [1.25.13]: https://github.com/EthicSyber/sparkquill/compare/v1.25.12...v1.25.13
 [1.25.12]: https://github.com/EthicSyber/sparkquill/compare/v1.25.11...v1.25.12

@@ -56,7 +56,7 @@ def test_the_menu_is_the_same_on_every_page():
         return re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0).replace(' aria-current="page"', "")
 
     first = menu("index.html")
-    assert first.count("site-nav__glyph") == 4 and 'class="site-nav__theme" type="button"' in first
+    assert first.count("site-nav__glyph") == 5 and 'class="site-nav__theme" type="button"' in first
     assert [page for page in CURRENT if menu(page) != first] == []
 
 
