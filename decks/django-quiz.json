@@ -401,6 +401,240 @@
       "answer": "A",
       "category": "D4: Forms you can trust",
       "explanation": "Without the redirect, the page itself is the answer to the POST, and reloading it repeats the POST: two orders, two payments."
+    },
+    {
+      "id": "d05-q1",
+      "type": "multiple-choice",
+      "prompt": "A page lists 50 orders with each customer's name, and it asks the database 51 questions. What's the smallest fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`distinct()` on the question for the orders"
+        },
+        {
+          "id": "B",
+          "text": "An index on the customer's name column"
+        },
+        {
+          "id": "C",
+          "text": "`select_related(\"customer\")` on the question for the orders"
+        },
+        {
+          "id": "D",
+          "text": "`Paginator` with 25 orders on each page"
+        }
+      ],
+      "answer": "C",
+      "category": "D5: Search, tags and a fast list",
+      "explanation": "That's the N+1 problem: one question for the list, then one for each row. `select_related` gets the one customer of each order in the same question."
+    },
+    {
+      "id": "d05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the search form use GET, while the form for a new command uses POST?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GET sends the data in secret, so that nobody else can see the search"
+        },
+        {
+          "id": "B",
+          "text": "GET is faster, because the server doesn't have to check the input"
+        },
+        {
+          "id": "C",
+          "text": "A search changes nothing, so it can stand in the address and be repeated"
+        },
+        {
+          "id": "D",
+          "text": "POST only works for people who are signed in to the site"
+        }
+      ],
+      "answer": "C",
+      "category": "D5: Search, tags and a fast list",
+      "explanation": "With GET, a search can be bookmarked, shared and reloaded. Something that changes data must never happen by just loading an address."
+    },
+    {
+      "id": "d05-q3",
+      "type": "multiple-choice",
+      "prompt": "There's an index on `(shell, title)`. Which question does it help least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All commands with a given title, in any shell"
+        },
+        {
+          "id": "B",
+          "text": "All commands for a given shell"
+        },
+        {
+          "id": "C",
+          "text": "One title in a given shell"
+        },
+        {
+          "id": "D",
+          "text": "A shell's commands, sorted by title"
+        }
+      ],
+      "answer": "A",
+      "category": "D5: Search, tags and a fast list",
+      "explanation": "The list is sorted by shell first. One title can stand in many places in it, so the database can't jump to it."
+    },
+    {
+      "id": "d06-q1",
+      "type": "multiple-choice",
+      "prompt": "Every page asks for a sign-in. Eve signs in and opens the edit page of Ada's command by changing the address. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A longer and more random session cookie"
+        },
+        {
+          "id": "B",
+          "text": "A CSRF token in the form on the edit page"
+        },
+        {
+          "id": "C",
+          "text": "A stricter rule for how passwords must look"
+        },
+        {
+          "id": "D",
+          "text": "A check that the command belongs to the person who asks"
+        }
+      ],
+      "answer": "D",
+      "category": "D6: Accounts and whose data it is",
+      "explanation": "Being signed in says who you are, not what you may do. Look the command up among those this user may edit, and Eve gets 404."
+    },
+    {
+      "id": "d06-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a private command answer 404 to a stranger, and not 403?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "403 can only be used for people who aren't signed in"
+        },
+        {
+          "id": "B",
+          "text": "403 would tell them that the command exists"
+        },
+        {
+          "id": "C",
+          "text": "404 makes the browser forget the address"
+        },
+        {
+          "id": "D",
+          "text": "404 stops the stranger from trying other addresses"
+        }
+      ],
+      "answer": "B",
+      "category": "D6: Accounts and whose data it is",
+      "explanation": "404 says the same as for an address that never existed. The search, the counts and the menus must keep the same secret."
+    },
+    {
+      "id": "d06-q3",
+      "type": "multiple-choice",
+      "prompt": "You add a required `owner` to a table that already has rows. What's the safe order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make it required, then fill it in, then add it to the form"
+        },
+        {
+          "id": "B",
+          "text": "Add it as optional, fill it in, then make it required"
+        },
+        {
+          "id": "C",
+          "text": "Empty the table, add it as required, load the rows again"
+        },
+        {
+          "id": "D",
+          "text": "Add it as required, with your own user's id as the default"
+        }
+      ],
+      "answer": "B",
+      "category": "D6: Accounts and whose data it is",
+      "explanation": "The three steps work on every database, with rows or without. A fixed id is only right on your own machine."
+    },
+    {
+      "id": "d07-q1",
+      "type": "multiple-choice",
+      "prompt": "All tests pass after you remove the CSRF middleware by accident. How can that be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The middleware only runs when `DEBUG` is set to `True` in the settings"
+        },
+        {
+          "id": "B",
+          "text": "Tests that use `force_login` leave out all of the middleware"
+        },
+        {
+          "id": "C",
+          "text": "The tokens are only checked for people who aren't signed in"
+        },
+        {
+          "id": "D",
+          "text": "Django's test client doesn't check CSRF tokens unless you ask it to"
+        }
+      ],
+      "answer": "D",
+      "category": "D7: Tests that find real mistakes",
+      "explanation": "You need at least one test with `Client(enforce_csrf_checks=True)`."
+    },
+    {
+      "id": "d07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does it tell you when you break a line on purpose and the tests still pass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That no test looks at what this line does"
+        },
+        {
+          "id": "B",
+          "text": "That the line isn't needed and can be deleted"
+        },
+        {
+          "id": "C",
+          "text": "That the tests ran on an old copy of the code"
+        },
+        {
+          "id": "D",
+          "text": "That the line isn't part of the coverage report"
+        }
+      ],
+      "answer": "A",
+      "category": "D7: Tests that find real mistakes",
+      "explanation": "The line may well have run during the tests, but nobody checked its result. Write the test that would have noticed."
+    },
+    {
+      "id": "d07-q3",
+      "type": "multiple-choice",
+      "prompt": "A test checks that Eve gets 404 for Ada's private command. What makes it a much better test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Checking that Eve gets 404 three times in a row"
+        },
+        {
+          "id": "B",
+          "text": "Checking that the 404 page has the right heading"
+        },
+        {
+          "id": "C",
+          "text": "Checking in the same test that Ada gets the page"
+        },
+        {
+          "id": "D",
+          "text": "Checking that Eve's name isn't on the 404 page"
+        }
+      ],
+      "answer": "C",
+      "category": "D7: Tests that find real mistakes",
+      "explanation": "If the page is broken for everybody, Eve still gets 404 and the test passes. Show that it works for the right person, too."
     }
   ]
 }

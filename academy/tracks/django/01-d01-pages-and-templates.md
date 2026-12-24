@@ -234,7 +234,7 @@ pre { background: #060a12; border-left: 3px solid var(--cyan); padding: .75rem; 
 > [!NOTE]
 > A new `static` or `templates` folder is only noticed when the server starts. If the page has no style, stop `runserver` with Ctrl+C and start it again.
 
-To design pages that look better than this one, use the [HTML and CSS track](/tracks/html-css). What you make there goes into these two folders.
+To design pages that look better than this one, learn HTML and CSS in [their own track](/tracks/html-css), then build whole designs in [Beautiful pages: templates you can reuse](/tracks/web-templates). What you make there goes into these two folders.
 
 ## Step 6: look at what comes out
 

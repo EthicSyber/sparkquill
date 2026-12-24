@@ -40,6 +40,39 @@
           "django/d04-forms"
         ]
       }
+    },
+    {
+      "id": "query-surgeon",
+      "name": "Query surgeon",
+      "tier": "foothold",
+      "about": "You put 20,000 commands in the vault, caught a page asking 25 questions and cut it down to two.",
+      "needs": {
+        "lessons": [
+          "django/d05-search-and-tags"
+        ]
+      }
+    },
+    {
+      "id": "wrong-door",
+      "name": "Wrong door, Eve",
+      "tier": "escalation",
+      "about": "You signed in as Eve and went for Ada's private commands by address, by search and by tag. All you got was 404.",
+      "needs": {
+        "lessons": [
+          "django/d06-accounts"
+        ]
+      }
+    },
+    {
+      "id": "sabotage-tested",
+      "name": "Sabotage tested",
+      "tier": "escalation",
+      "about": "You broke your own site in ten places, one at a time, and your tests noticed every one.",
+      "needs": {
+        "lessons": [
+          "django/d07-tests"
+        ]
+      }
     }
   ]
 }

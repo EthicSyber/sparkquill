@@ -71,10 +71,10 @@ The code was run on Django 6.1 with Python 3.14.
 | D21 | Cinderwatch | scheduling, many workers, alerts, time series, charts |
 | D22 | A reusable Django app on PyPI | packaging, test matrix, docs, versions |
 
-D0 to D4 are written. The rest are outlines for now, and they arrive in order.
+D0 to D7 are written. The rest are outlines for now, and they arrive in order.
 
 ## Related
 
-- [HTML & CSS](/tracks/html-css), for pages that look good: what you make there goes straight into Django's templates
+- [HTML & CSS](/tracks/html-css) and [Beautiful pages: templates you can reuse](/tracks/web-templates), for pages that look good: what you make there goes straight into Django's templates
 - [Python reference](/python-reference/glossary) and [web reference](/web-reference/glossary)
 - [SQL from the ground up](/tracks/sql-foundations), for the other side of the database lessons

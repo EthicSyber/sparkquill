@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.16] - 2026-12-24
+
+### Added
+
+- **Django D5 to D7**, which finish Part 1 of the track, the command vault. D5: tags, search, pages of results, and finding slow pages with 20,000 commands. D6: accounts, private commands, and closing the ways one user could get at another's data. D7: 22 tests, and a program that breaks the code in ten places to see whether the tests notice. Each has a project with its solution, quiz questions and an achievement: Query surgeon, Wrong door, Eve and Sabotage tested.
+
 ## [1.25.15] - 2026-12-24
 
 ### Changed
@@ -1755,7 +1761,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.15...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.16...HEAD
+[1.25.16]: https://github.com/EthicSyber/sparkquill/compare/v1.25.15...v1.25.16
 [1.25.15]: https://github.com/EthicSyber/sparkquill/compare/v1.25.14...v1.25.15
 [1.25.14]: https://github.com/EthicSyber/sparkquill/compare/v1.25.13...v1.25.14
 [1.25.13]: https://github.com/EthicSyber/sparkquill/compare/v1.25.12...v1.25.13
