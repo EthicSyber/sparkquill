@@ -22,7 +22,7 @@ This track answers that by building. There are four levels, and each one is **on
 | 3 Engine | **hearthserve** is a web server, built from bare sockets | run a service | build what others import: from a specification, fast, and measured |
 | 4 Expert | **emberproof** is a log that can prove nobody changed it, not even its owner | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Level 1 is written, and the others follow in later releases.
+Levels 1 and 2 are written, and the others follow in later releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [testing](/tracks/csharp-guide/m24-testing) and [solutions and packages](/tracks/csharp-guide/m25-solutions-and-packages) in the C# Guide. If you can follow those two, start here.
@@ -51,6 +51,18 @@ The code is for .NET 11 and C# 15. It was built and tested on Linux.
 | F1.5 | print the repair, write a report and be installed | choosing upgrades, SARIF, tools, CI, bugs that only happen in some countries |
 
 flarelock works on real data: your own projects, and the live list of advisories on nuget.org. You don't need an account for it.
+
+## Level 2: sparkrelay
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | take a message and keep it, even when the plug is pulled | when a service may say yes, an outbox table, idempotency, testing a whole service |
+| F2.2 | live with receivers that are slow or dead | lanes, channels, state without locks, backoff with jitter, a circuit breaker |
+| F2.3 | prove who sent a message, and refuse to attack your own network | HMAC signatures, SSRF and DNS rebinding, storing keys |
+| F2.4 | be stopped, crashed and flooded without losing anything | clean stops, group commit, back pressure, proof by experiment |
+| F2.5 | run for weeks | metrics, health, cleaning in small bites, finding waste, systemd |
+
+Everything runs on your own computer: the relay, the receivers and the senders. The scripts that crash it use `kill`, so on Windows, use WSL.
 
 ## Related
 

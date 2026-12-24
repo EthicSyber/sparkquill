@@ -529,6 +529,526 @@
       "answer": "B",
       "category": "F1.5: Fix it, report it, ship it",
       "explanation": "The list has what somebody found and reported. Your own code, the runtime and undiscovered holes are not in it."
+    },
+    {
+      "id": "f21-q1",
+      "type": "multiple-choice",
+      "prompt": "When may the relay answer 202?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After the message has reached every receiver"
+        },
+        {
+          "id": "B",
+          "text": "After the message is saved on the disk"
+        },
+        {
+          "id": "C",
+          "text": "As soon as the body has been read into memory"
+        },
+        {
+          "id": "D",
+          "text": "Once the background task has been started"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: We have it, we'll take care of it",
+      "explanation": "202 is a promise to take care of it. A message that's only in memory is gone after a crash, and the sender has forgotten it."
+    },
+    {
+      "id": "f21-q2",
+      "type": "multiple-choice",
+      "prompt": "The receiver says 200, and the relay crashes before it can write that down. What happens after the restart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The message is lost, and nobody will notice"
+        },
+        {
+          "id": "B",
+          "text": "The message is marked as failed for good"
+        },
+        {
+          "id": "C",
+          "text": "The relay asks the receiver if it was there"
+        },
+        {
+          "id": "D",
+          "text": "The receiver gets the message a second time"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: We have it, we'll take care of it",
+      "explanation": "In the table it's still due. That's \"at least once\". The receiver recognizes the second one by its `webhook-id`."
+    },
+    {
+      "id": "f21-q3",
+      "type": "multiple-choice",
+      "prompt": "A sender gets no answer and sends the message again. How does the relay know that it's the same one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has the same Idempotency-Key as before"
+        },
+        {
+          "id": "B",
+          "text": "It comes from the same address as before"
+        },
+        {
+          "id": "C",
+          "text": "It has the same length as the one before"
+        },
+        {
+          "id": "D",
+          "text": "It arrives within a few seconds of the first"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: We have it, we'll take care of it",
+      "explanation": "The sender chooses the key before the first try and keeps it. The relay knows the key already and stores nothing new."
+    },
+    {
+      "id": "f21-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the relay keep the data as bytes, and never write the JSON out again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "JSON can't be saved in a database like SQLite"
+        },
+        {
+          "id": "B",
+          "text": "Bytes are encrypted, and objects in memory aren't"
+        },
+        {
+          "id": "C",
+          "text": "A number could change on the way, such as 25.00"
+        },
+        {
+          "id": "D",
+          "text": "A receiver can't read JSON written by .NET"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: We have it, we'll take care of it",
+      "explanation": "Reading and writing can change how a value is written, and very long numbers can lose digits. The relay passes on what it was given."
+    },
+    {
+      "id": "f22-q1",
+      "type": "multiple-choice",
+      "prompt": "One loop sends to all receivers in turn, and billing needs two seconds per message. What does the archive get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every second message, as they take turns"
+        },
+        {
+          "id": "B",
+          "text": "All of its messages, since it's the faster one"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, until billing's messages are done"
+        },
+        {
+          "id": "D",
+          "text": "The same number of messages as billing gets"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: One slow receiver",
+      "explanation": "In the lesson, the archive got 0 messages in 25 seconds, although it was fast. A lane for each receiver solves it."
+    },
+    {
+      "id": "f22-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is there a random part in the waiting time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that not everybody comes back at the same second"
+        },
+        {
+          "id": "B",
+          "text": "So that an attacker can't guess the next message"
+        },
+        {
+          "id": "C",
+          "text": "So that the average waiting time gets shorter"
+        },
+        {
+          "id": "D",
+          "text": "So that the messages arrive in a different order"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: One slow receiver",
+      "explanation": "If 1,000 messages fail together, they'd all return together, again and again. Chance spreads them out."
+    },
+    {
+      "id": "f22-q3",
+      "type": "multiple-choice",
+      "prompt": "A receiver answers 400 to one message. What does the lane do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It pauses, since the receiver seems to be down"
+        },
+        {
+          "id": "B",
+          "text": "It tries this one later and goes on with the others"
+        },
+        {
+          "id": "C",
+          "text": "It removes the message, since it will never work"
+        },
+        {
+          "id": "D",
+          "text": "It sends the message to the next destination"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: One slow receiver",
+      "explanation": "The receiver is awake and only disliked this message. A 503 or a timeout would say something about the receiver itself."
+    },
+    {
+      "id": "f22-q4",
+      "type": "multiple-choice",
+      "prompt": "The lane's loop uses no lock for its list of running sends. Why is that safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The list is a type that locks itself"
+        },
+        {
+          "id": "B",
+          "text": "There's never more than one send at once"
+        },
+        {
+          "id": "C",
+          "text": "The list is stored in the database"
+        },
+        {
+          "id": "D",
+          "text": "Only this one loop ever touches the list"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: One slow receiver",
+      "explanation": "Finished sends don't change the list. They put a note into a channel, and the loop reads the notes one by one."
+    },
+    {
+      "id": "f23-q1",
+      "type": "multiple-choice",
+      "prompt": "A receiver answers 307 with an address on 127.0.0.1. What does a relay with default settings do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks the receiver to send the message itself"
+        },
+        {
+          "id": "B",
+          "text": "It refuses, since 127.0.0.1 is never allowed"
+        },
+        {
+          "id": "C",
+          "text": "It sends the message back to the original sender"
+        },
+        {
+          "id": "D",
+          "text": "It sends the message to a page on its own computer"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Who sends, and where to",
+      "explanation": "HttpClient follows the answer by itself. From the relay's view, 127.0.0.1 is the relay's own computer, where outsiders can't go."
+    },
+    {
+      "id": "f23-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the address checked when the connection is made, and not when the settings are read?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The settings are read before the network is up"
+        },
+        {
+          "id": "B",
+          "text": "The name can lead somewhere else by then"
+        },
+        {
+          "id": "C",
+          "text": "A connection is faster to check than a setting"
+        },
+        {
+          "id": "D",
+          "text": "The check needs the certificate of the receiver"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Who sends, and where to",
+      "explanation": "Whoever owns the name decides what it leads to, and can change it at any time. So check the address you connect to."
+    },
+    {
+      "id": "f23-q3",
+      "type": "multiple-choice",
+      "prompt": "The time is part of the signature, and the receiver refuses old messages. What does that prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Somebody records a message and sends it again later"
+        },
+        {
+          "id": "B",
+          "text": "Somebody reads the message while it's on its way"
+        },
+        {
+          "id": "C",
+          "text": "Somebody guesses the secret by trying many of them"
+        },
+        {
+          "id": "D",
+          "text": "Somebody sends so many messages that all is slow"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Who sends, and where to",
+      "explanation": "The recorded message has a correct signature. But its time is old, and a new time would need a new signature."
+    },
+    {
+      "id": "f23-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you change the secret between relay and receiver without losing a message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stop the relay until both sides have changed it"
+        },
+        {
+          "id": "B",
+          "text": "Send the new secret inside the next message"
+        },
+        {
+          "id": "C",
+          "text": "Sign with the old and the new one for a while"
+        },
+        {
+          "id": "D",
+          "text": "Switch the check off until the next morning"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Who sends, and where to",
+      "explanation": "The header can hold several signatures. The receiver accepts a message if one of them is right."
+    },
+    {
+      "id": "f24-q1",
+      "type": "multiple-choice",
+      "prompt": "At each update, ten messages were sent twice. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new version didn't know the old database"
+        },
+        {
+          "id": "B",
+          "text": "The table had been saved twice before the stop"
+        },
+        {
+          "id": "C",
+          "text": "The stop cut off requests that were on their way"
+        },
+        {
+          "id": "D",
+          "text": "The receiver asked for the messages once more"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Stop it, crash it, flood it",
+      "explanation": "The receiver got them, but the relay hung up before the answer. Now the lane starts nothing new and waits for what's running."
+    },
+    {
+      "id": "f24-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does group commit make the relay faster under load?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many messages share one wait for the disk"
+        },
+        {
+          "id": "B",
+          "text": "The messages are written to several disks at once"
+        },
+        {
+          "id": "C",
+          "text": "The answer is sent before the disk has finished"
+        },
+        {
+          "id": "D",
+          "text": "The messages are pressed together before saving"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Stop it, crash it, flood it",
+      "explanation": "One commit costs about the same for one message or a hundred. The answer still comes after the commit, so the promise holds."
+    },
+    {
+      "id": "f24-q3",
+      "type": "multiple-choice",
+      "prompt": "1,000 jobs are waiting already, and another message comes in. What's the best answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "202, and the message is put in a longer list"
+        },
+        {
+          "id": "B",
+          "text": "200, and the message is quietly thrown away"
+        },
+        {
+          "id": "C",
+          "text": "No answer at all, until there's a free place"
+        },
+        {
+          "id": "D",
+          "text": "503, and the sender tries again a bit later"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Stop it, crash it, flood it",
+      "explanation": "A list without a limit grows until the memory is full, and then everything is lost. A quick \"not now\" leaves the message with the sender."
+    },
+    {
+      "id": "f24-q4",
+      "type": "multiple-choice",
+      "prompt": "The database has reached its limit. What must still be possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Accepting messages from important senders"
+        },
+        {
+          "id": "B",
+          "text": "Writing down that a message was delivered"
+        },
+        {
+          "id": "C",
+          "text": "Making a second database next to the first"
+        },
+        {
+          "id": "D",
+          "text": "Changing the limit without a restart"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Stop it, crash it, flood it",
+      "explanation": "Otherwise the relay would send the same messages in a circle and could never become emptier. The limit is only for new messages."
+    },
+    {
+      "id": "f25-q1",
+      "type": "multiple-choice",
+      "prompt": "Which number tells you best that the relay is failing at its job?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many tries have failed since this morning"
+        },
+        {
+          "id": "B",
+          "text": "How long the oldest message has been waiting"
+        },
+        {
+          "id": "C",
+          "text": "How many messages are waiting at the moment"
+        },
+        {
+          "id": "D",
+          "text": "How much memory the program is using now"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: Weeks",
+      "explanation": "Errors are normal here, and a long queue can be gone in a minute. A message that has been waiting for hours is a broken promise."
+    },
+    {
+      "id": "f25-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the relay delete old messages 500 at a time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that SQLite can give the space back at once"
+        },
+        {
+          "id": "B",
+          "text": "So that a crash can't damage the whole database"
+        },
+        {
+          "id": "C",
+          "text": "So that fewer bytes are deleted in the end"
+        },
+        {
+          "id": "D",
+          "text": "So that new messages can be saved in between"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: Weeks",
+      "explanation": "One big DELETE held everybody up for nearly two seconds. In small bites, it was hardly noticeable."
+    },
+    {
+      "id": "f25-q3",
+      "type": "multiple-choice",
+      "prompt": "Nothing grows, all tests pass, and yet the relay handed out 5.5 GB for 20,000 small messages. What was it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A buffer for the largest message, for each request"
+        },
+        {
+          "id": "B",
+          "text": "A list of all messages that was never emptied"
+        },
+        {
+          "id": "C",
+          "text": "A copy of the database that was kept in memory"
+        },
+        {
+          "id": "D",
+          "text": "A log that was written to memory and not to disk"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: Weeks",
+      "explanation": "The memory was cleaned up again, so nothing grew. But the computer was busy with it. A borrowed buffer gave 70% more messages."
+    },
+    {
+      "id": "f25-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the relay's `/health` check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether every receiver has answered lately"
+        },
+        {
+          "id": "B",
+          "text": "Whether the program is running at all"
+        },
+        {
+          "id": "C",
+          "text": "Whether something can be saved within two seconds"
+        },
+        {
+          "id": "D",
+          "text": "Whether the settings have changed since the start"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: Weeks",
+      "explanation": "A page that only says \"I'm running\" tests the web server. The relay's job is to save messages, so that's what it tries."
     }
   ]
 }

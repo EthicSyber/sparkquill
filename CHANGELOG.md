@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.27] - 2026-12-24
+
+### Added
+
+- **C# full scale, level 2: sparkrelay** (F2.1 to F2.5). A service that passes messages on to other systems and never loses one, even when they're slow, dead or hostile. The five lessons build it step by step: saying "yes" only when a message is safe on the disk, a lane of its own for each receiver, signatures in the format of Standard Webhooks, protection against addresses that lead into your own network, clean stops, group commit, back pressure, metrics, cleaning up, and a systemd service. The program has about 1,300 lines and 76 tests.
+- Two tools that put it to the test: one kills the service again and again and counts what got lost, and the other one keeps it busy for as long as you like.
+- 20 more questions in the lesson quiz of the track, and six achievements, from **Store and forward** to **Crashproof courier**.
+
 ## [1.25.26] - 2026-12-24
 
 ### Fixed
@@ -1841,7 +1849,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.26...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.27...HEAD
+[1.25.27]: https://github.com/EthicSyber/sparkquill/compare/v1.25.26...v1.25.27
 [1.25.26]: https://github.com/EthicSyber/sparkquill/compare/v1.25.25...v1.25.26
 [1.25.25]: https://github.com/EthicSyber/sparkquill/compare/v1.25.24...v1.25.25
 [1.25.24]: https://github.com/EthicSyber/sparkquill/compare/v1.25.23...v1.25.24

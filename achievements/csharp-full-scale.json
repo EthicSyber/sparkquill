@@ -64,6 +64,76 @@
           "csharp-full-scale/f1-5-ship-it"
         ]
       }
+    },
+    {
+      "id": "store-and-forward",
+      "name": "Store and forward",
+      "tier": "foothold",
+      "about": "You built a relay that kept 500 of 500 accepted messages when the plug was pulled.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f2-1-accept-first"
+        ]
+      }
+    },
+    {
+      "id": "retry-storm-breaker",
+      "name": "Retry storm breaker",
+      "tier": "foothold",
+      "about": "You gave each receiver its own lane, and cut 3,000 requests at a dead one down to 13.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f2-2-slow-and-dead"
+        ]
+      }
+    },
+    {
+      "id": "rebinding-blocked",
+      "name": "Rebinding blocked",
+      "tier": "foothold",
+      "about": "You checked the address at the moment of connecting, so no name and no redirect leads into your own network.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f2-3-signatures"
+        ]
+      }
+    },
+    {
+      "id": "sigkill-survivor",
+      "name": "SIGKILL survivor",
+      "tier": "foothold",
+      "about": "You killed your own service twenty times in the middle of its work, counted, and found nothing lost.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f2-4-stop-crash-flood"
+        ]
+      }
+    },
+    {
+      "id": "on-call-ready",
+      "name": "On-call ready",
+      "tier": "foothold",
+      "about": "You gave your service the one number worth waking up for, and a page that says what to do then.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f2-5-weeks"
+        ]
+      }
+    },
+    {
+      "id": "crashproof-courier",
+      "name": "Crashproof courier",
+      "tier": "escalation",
+      "about": "You built a service that keeps its promise through crashes, dead receivers, hostile addresses and full disks.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f2-1-accept-first",
+          "csharp-full-scale/f2-2-slow-and-dead",
+          "csharp-full-scale/f2-3-signatures",
+          "csharp-full-scale/f2-4-stop-crash-flood",
+          "csharp-full-scale/f2-5-weeks"
+        ]
+      }
     }
   ]
 }

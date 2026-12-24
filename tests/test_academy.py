@@ -65,7 +65,7 @@ def test_the_real_academy_loads_cleanly():
     tools = next(t for t in academy.tracks if t.id == "csharp-tools")
     assert tools.school == "C# and .NET" and tools.written == len(tools.lessons) == 6
     large = next(t for t in academy.tracks if t.id == "csharp-full-scale")
-    assert large.school == "C# and .NET" and large.written == len(large.lessons) == 5
+    assert large.school == "C# and .NET" and large.written == len(large.lessons) == 10
     pages = next(t for t in academy.tracks if t.id == "web-templates")
     assert pages.school == "Web: JavaScript, HTML and CSS" and pages.written == len(pages.lessons) >= 4
     python = next(t for t in academy.tracks if t.id == "python-projects")
