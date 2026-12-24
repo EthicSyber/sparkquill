@@ -93,6 +93,62 @@
           "web-templates/b07-the-small-pages"
         ]
       }
+    },
+    {
+      "id": "field-manual",
+      "name": "Field manual",
+      "tier": "foothold",
+      "about": "You built a manual page with a menu that opens without a script and a link to every option.",
+      "needs": {
+        "lessons": [
+          "web-templates/b08-find-it-fast-a-documentation-page"
+        ]
+      }
+    },
+    {
+      "id": "safe-delivery",
+      "name": "Safe delivery",
+      "tier": "escalation",
+      "about": "You built a newsletter from tables and inline styles that stays whole when its stylesheet is removed.",
+      "needs": {
+        "lessons": [
+          "web-templates/b09-an-email-people-can-read"
+        ]
+      }
+    },
+    {
+      "id": "polymorph",
+      "name": "Polymorph",
+      "tier": "escalation",
+      "about": "You wrote one kit in five layers and changed its whole look with one word.",
+      "needs": {
+        "lessons": [
+          "web-templates/b10-one-kit-many-looks"
+        ]
+      }
+    },
+    {
+      "id": "live-target",
+      "name": "Live target",
+      "tier": "escalation",
+      "about": "You built a whole site whose pictures travel from page to page, and a flat line for wrong addresses.",
+      "needs": {
+        "lessons": [
+          "web-templates/b11-a-whole-site"
+        ]
+      }
+    },
+    {
+      "id": "front-end-operator",
+      "name": "Front-end operator",
+      "tier": "root",
+      "about": "You built a finished page template in every lesson, and each one holds up on a phone, by keyboard and with other words.",
+      "needs": {
+        "track": "web-templates",
+        "quizzes": {
+          "web-templates-quiz": 80
+        }
+      }
     }
   ]
 }

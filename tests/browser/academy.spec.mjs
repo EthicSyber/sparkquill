@@ -61,3 +61,15 @@ test('a page preview can be as wide as a phone, or fill the screen', async ({ pa
   await page.evaluate(() => document.exitFullscreen());
   await expect.poll(async () => (await wrap.boundingBox()).width).toBe(wide);
 });
+
+test('links in a page preview scroll or say where they go, and the page is in standards mode', async ({ page }) => {
+  await open(page, 'academy/web-templates/b11-a-whole-site.html');
+  const block = page.locator('[data-run="html"]').last();
+  await block.getByRole('button', { name: 'Run' }).click();
+  const preview = block.locator('iframe').contentFrame().locator('iframe').contentFrame();
+  await preview.getByRole('link', { name: 'Plan a visit' }).click();
+  await expect(block).toContainText('This link goes to visit.html');
+  await preview.locator('.skip').evaluate((link) => link.click());
+  await expect(preview.locator('#content:target')).toHaveCount(1);
+  expect(await preview.locator('html').evaluate(() => document.compatMode)).toBe('CSS1Compat');
+});

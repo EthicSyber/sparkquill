@@ -56,11 +56,28 @@
     '    send({ sq: "done" });',
     '  });',
     '  window.addEventListener("resize", report);',
+    // A srcdoc page has no address of its own, so a link would load the site itself in the preview, and the CSP blocks that.
+    '  window.addEventListener("click", function (e) {',
+    '    var link = !e.defaultPrevented && e.target instanceof Element ? e.target.closest("a[href]") : null;',
+    '    if (!link) return;',
+    '    e.preventDefault();',
+    '    var href = link.getAttribute("href");',
+    '    if (href === "#") window.scrollTo(0, 0);',
+    '    else if (href.charAt(0) === "#") location.hash = href;',
+    '    else send({ sq: "out", level: "info", text: "This link goes to " + href + ". The preview has only this one page." });',
+    '  });',
     '})();',
   ].join('\n');
 
   function bridgeTag() {
     return '<script>' + BRIDGE + '</script>';
+  }
+
+  // The doctype has to stay first, or the browser shows the page in quirks mode.
+  function withBridge(code) {
+    const doctype = /^\s*<!doctype[^>]*>/i.exec(code);
+    const start = doctype ? doctype[0].length : 0;
+    return code.slice(0, start) + bridgeTag() + code.slice(start);
   }
 
   function run(kind, code) {
@@ -76,7 +93,7 @@
     const safe = String(code).replace(/<\/script/gi, '<\\/script');
     inner.srcdoc =
       kind === 'html'
-        ? bridgeTag() + String(code)
+        ? withBridge(String(code))
         : '<!doctype html><html><head><meta charset="utf-8"></head><body>' + bridgeTag() + '<script>\n' + safe + '\n</script></body></html>';
     document.body.appendChild(inner);
   }

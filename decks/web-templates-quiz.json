@@ -843,6 +843,422 @@
       "answer": "D",
       "category": "B7: The small pages: sign in, not found, done",
       "explanation": "With 200, a search engine takes the page for a real one."
+    },
+    {
+      "id": "b08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does each error message stand on the page in its exact words?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program reads its messages from the page"
+        },
+        {
+          "id": "B",
+          "text": "People paste the message into a search"
+        },
+        {
+          "id": "C",
+          "text": "Search engines punish pages without any errors"
+        },
+        {
+          "id": "D",
+          "text": "It makes the page look longer and more complete"
+        }
+      ],
+      "answer": "B",
+      "category": "B8: Find it fast: a documentation page",
+      "explanation": "Whoever has a problem copies the message. If the page has the same words, the search finds it."
+    },
+    {
+      "id": "b08-q2",
+      "type": "multiple-choice",
+      "prompt": "The $ in front of a command comes from ::before. What's that good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets the same colour in every browser"
+        },
+        {
+          "id": "B",
+          "text": "Screen readers read it before the command"
+        },
+        {
+          "id": "C",
+          "text": "It's hidden on phones without a media query"
+        },
+        {
+          "id": "D",
+          "text": "It isn't copied along with the command"
+        }
+      ],
+      "answer": "D",
+      "category": "B8: Find it fast: a documentation page",
+      "explanation": "Text from ::before isn't part of the page's text, so it can't be selected. The copied line works as it is."
+    },
+    {
+      "id": "b08-q3",
+      "type": "multiple-choice",
+      "prompt": "A menu is a popover on phones and a column on wide screens. How do you write it only once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "display: block in a media query shows the closed popover"
+        },
+        {
+          "id": "B",
+          "text": "A second copy of the menu is hidden with aria-hidden"
+        },
+        {
+          "id": "C",
+          "text": "The button is pressed by itself when the screen is wide"
+        },
+        {
+          "id": "D",
+          "text": "popover=\"wide\" tells the browser from which width on"
+        }
+      ],
+      "answer": "A",
+      "category": "B8: Find it fast: a documentation page",
+      "explanation": "A closed popover is an element with display: none. Your own CSS can show it where there's room."
+    },
+    {
+      "id": "b08-q4",
+      "type": "multiple-choice",
+      "prompt": "Why shouldn't you change the id of a heading later?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The heading would lose its style in the stylesheet"
+        },
+        {
+          "id": "B",
+          "text": "Browsers only accept the first id a page had"
+        },
+        {
+          "id": "C",
+          "text": "Links from other places to this part would break"
+        },
+        {
+          "id": "D",
+          "text": "The order of the headings would change with it"
+        }
+      ],
+      "answer": "C",
+      "category": "B8: Find it fast: a documentation page",
+      "explanation": "An id is part of an address. The text of the heading can change as often as you like."
+    },
+    {
+      "id": "b09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are the styles of an email in the elements themselves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Inline styles are loaded before the pictures"
+        },
+        {
+          "id": "B",
+          "text": "Style blocks make an email look like spam"
+        },
+        {
+          "id": "C",
+          "text": "Mail programs only allow one style block"
+        },
+        {
+          "id": "D",
+          "text": "Some mail programs remove the style block"
+        }
+      ],
+      "answer": "D",
+      "category": "B9: An email that arrives in one piece",
+      "explanation": "What must work is inline. The style block only has extras, such as the hover colour and dark mode."
+    },
+    {
+      "id": "b09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does role=\"presentation\" on a table do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The table is shown without lines and gaps"
+        },
+        {
+          "id": "B",
+          "text": "Screen readers read the content, not a table"
+        },
+        {
+          "id": "C",
+          "text": "Outlook uses the table as a slide of its own"
+        },
+        {
+          "id": "D",
+          "text": "The table is as wide as the window it's in"
+        }
+      ],
+      "answer": "B",
+      "category": "B9: An email that arrives in one piece",
+      "explanation": "These tables only place things. Without the role, people would hear rows and columns that mean nothing."
+    },
+    {
+      "id": "b09-q3",
+      "type": "multiple-choice",
+      "prompt": "Why should an email stay under 102 KB?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Larger emails can't be opened on a phone"
+        },
+        {
+          "id": "B",
+          "text": "Mail servers charge money for larger emails"
+        },
+        {
+          "id": "C",
+          "text": "Gmail cuts off the rest, with the way out in it"
+        },
+        {
+          "id": "D",
+          "text": "Outlook then shows only the text version"
+        }
+      ],
+      "answer": "C",
+      "category": "B9: An email that arrives in one piece",
+      "explanation": "The link to stop the emails is usually at the end, in the part that's cut off."
+    },
+    {
+      "id": "b09-q4",
+      "type": "multiple-choice",
+      "prompt": "What's in the hidden line at the top of the email?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The words that the inbox shows next to the subject"
+        },
+        {
+          "id": "B",
+          "text": "A code that proves who has sent the email"
+        },
+        {
+          "id": "C",
+          "text": "The address for people who can't see pictures"
+        },
+        {
+          "id": "D",
+          "text": "A link that tells the sender it was opened"
+        }
+      ],
+      "answer": "A",
+      "category": "B9: An email that arrives in one piece",
+      "explanation": "Without it, the inbox shows whatever comes first, such as the name in the head of the email."
+    },
+    {
+      "id": "b10-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you test whether a part of a kit is independent of the look?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has fewer than ten lines of CSS"
+        },
+        {
+          "id": "B",
+          "text": "It's in the last layer of the stylesheet"
+        },
+        {
+          "id": "C",
+          "text": "There's no colour of its own in it"
+        },
+        {
+          "id": "D",
+          "text": "It has the same size in every browser"
+        }
+      ],
+      "answer": "C",
+      "category": "B10: One kit, many looks",
+      "explanation": "A part takes every value from the look. Then it works in looks that don't exist yet."
+    },
+    {
+      "id": "b10-q2",
+      "type": "multiple-choice",
+      "prompt": "What else changes between two looks, apart from colours and fonts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lines, corners, shadows and the amount of space"
+        },
+        {
+          "id": "B",
+          "text": "The order of the elements in the HTML"
+        },
+        {
+          "id": "C",
+          "text": "The names of the classes in the stylesheet"
+        },
+        {
+          "id": "D",
+          "text": "The number of columns on a wide screen"
+        }
+      ],
+      "answer": "A",
+      "category": "B10: One kit, many looks",
+      "explanation": "If you only change colours, it's the same page in another colour."
+    },
+    {
+      "id": "b10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does --gap get inherits: false?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The browser could calculate the layout faster"
+        },
+        {
+          "id": "B",
+          "text": "The value couldn't be changed by a script"
+        },
+        {
+          "id": "C",
+          "text": "It would be overwritten by a media query"
+        },
+        {
+          "id": "D",
+          "text": "A large gap would also apply to everything inside"
+        }
+      ],
+      "answer": "D",
+      "category": "B10: One kit, many looks",
+      "explanation": "Custom properties are inherited. For colours that's right, but a gap is only meant for one element."
+    },
+    {
+      "id": "b10-q4",
+      "type": "multiple-choice",
+      "prompt": "CSS outside of all layers meets a rule in the last layer. Who wins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule in the last layer"
+        },
+        {
+          "id": "B",
+          "text": "The rule outside of the layers"
+        },
+        {
+          "id": "C",
+          "text": "The rule with the stronger selector"
+        },
+        {
+          "id": "D",
+          "text": "The rule that comes later in the file"
+        }
+      ],
+      "answer": "B",
+      "category": "B10: One kit, many looks",
+      "explanation": "Rules without a layer beat every layer. So the CSS of a single page can change every part of the kit."
+    },
+    {
+      "id": "b11-q1",
+      "type": "multiple-choice",
+      "prompt": "How does a picture travel from one page to the next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both have the same file name and size"
+        },
+        {
+          "id": "B",
+          "text": "Both have the same view-transition-name"
+        },
+        {
+          "id": "C",
+          "text": "The link has an attribute with its id"
+        },
+        {
+          "id": "D",
+          "text": "A script keeps it while the page loads"
+        }
+      ],
+      "answer": "B",
+      "category": "B11: A whole site, from the first page to the last",
+      "explanation": "With @view-transition { navigation: auto; } on both pages, the browser moves everything that has the same name."
+    },
+    {
+      "id": "b11-q2",
+      "type": "multiple-choice",
+      "prompt": "A row has room for three cards, and there are two. What does auto-fill do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the two cards wider"
+        },
+        {
+          "id": "B",
+          "text": "It puts the cards in the middle"
+        },
+        {
+          "id": "C",
+          "text": "It keeps the third place empty"
+        },
+        {
+          "id": "D",
+          "text": "It repeats the first card there"
+        }
+      ],
+      "answer": "C",
+      "category": "B11: A whole site, from the first page to the last",
+      "explanation": "With auto-fit, the two would fill the row. With auto-fill, cards have the same width in every group."
+    },
+    {
+      "id": "b11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the links in 404.html begin with /?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The page can appear at any depth"
+        },
+        {
+          "id": "B",
+          "text": "The server only allows such links there"
+        },
+        {
+          "id": "C",
+          "text": "Search engines wouldn't follow them otherwise"
+        },
+        {
+          "id": "D",
+          "text": "They work without the stylesheet, too"
+        }
+      ],
+      "answer": "A",
+      "category": "B11: A whole site, from the first page to the last",
+      "explanation": "For a wrong address such as /a/b/c, a link to kit.css would be looked for in /a/b/."
+    },
+    {
+      "id": "b11-q4",
+      "type": "multiple-choice",
+      "prompt": "Why must every page of a site say where the visitor is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The browser needs it for the back button"
+        },
+        {
+          "id": "B",
+          "text": "The start page can't be found by search engines"
+        },
+        {
+          "id": "C",
+          "text": "The menu isn't visible on small screens"
+        },
+        {
+          "id": "D",
+          "text": "Many people arrive in the middle, from a link"
+        }
+      ],
+      "answer": "D",
+      "category": "B11: A whole site, from the first page to the last",
+      "explanation": "A friend sends a link, or a search finds one page. Many visitors never see the start page."
     }
   ]
 }

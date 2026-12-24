@@ -16,7 +16,7 @@ People call the missing part taste, as if you had to be born with it. Most of it
 
 ## What you need
 
-You should be able to write a page with a heading, a list and a form, and use flexbox, grid, custom properties and media queries. If one of those is new to you, do modules H1 to H15 of [HTML & CSS](/tracks/html-css) first. There's no JavaScript in these templates. Where one needs a few lines of it, the lesson says so and explains them.
+You should be able to write a page with a heading, a list and a form, and use flexbox, grid, custom properties and media queries. If one of those is new to you, do modules H1 to H15 of [HTML & CSS](/tracks/html-css) first. There's hardly any JavaScript in these templates. Where one has a few lines of it, the lesson says what they do, and the page works without them.
 
 You don't need a drawing program, a design course or an icon set. Every picture here is a few lines of SVG or CSS that you can read.
 
@@ -32,8 +32,10 @@ You don't need a drawing program, a design course or an icon set. Every picture 
 | [B5](/tracks/web-templates/b05-motion-and-a-story) | motion | a dive you scroll through |
 | [B6](/tracks/web-templates/b06-density-and-a-dashboard) | calm on a full screen | a security team's dashboard |
 | [B7](/tracks/web-templates/b07-the-small-pages) | pages with one job | sign in, not found, done |
-
-More lessons follow: documentation, an email, a kit that ties all of them together, and a whole site.
+| [B8](/tracks/web-templates/b08-find-it-fast-a-documentation-page) | helping people find things | a page of a manual |
+| [B9](/tracks/web-templates/b09-an-email-people-can-read) | building for bad browsers | a newsletter |
+| [B10](/tracks/web-templates/b10-one-kit-many-looks) | order in your CSS | one kit with three looks |
+| [B11](/tracks/web-templates/b11-a-whole-site) | everything together | a small site, online |
 
 ## What "finished" means here
 

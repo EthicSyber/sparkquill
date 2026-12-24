@@ -237,7 +237,7 @@ More ways to make questions.
 
 New tracks and longer projects, released as they're ready.
 
-- 🔨 **Beautiful pages**: a design track with HTML and CSS, one finished page template in every lesson. ✅ B0–B3: five passes that repair a page, space, type, colour; B4–B7: pricing, motion, a dashboard, sign-in and error pages (1.25.4). ⬜ Documentation, HTML email, a template kit, a whole site
+- ✅ **Beautiful pages**: a design track with HTML and CSS, one finished page template in every lesson. ✅ B0–B7: space, type, colour, depth, motion, a dashboard, sign-in and error pages (v1.25.4). ✅ B8–B11: a manual page, an HTML email, one kit with three looks, a whole site (v1.25.12)
 
 ## v1.25: Offline and installable 🚧
 

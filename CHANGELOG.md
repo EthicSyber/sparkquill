@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.12] - 2026-12-24
+
+### Added
+
+- The last four lessons of **Beautiful pages**, so the track is complete with twelve lessons:
+  - B8 is about finding things, and builds a page of a manual: a menu that opens without a script, commands you can copy, a link to every option
+  - B9 builds an HTML email that stays whole in mail programs that know little CSS, with a text version and a file you can open in your own mail program
+  - B10 puts everything into one kit with five layers. One word changes its whole look, and a switch fills the page with difficult content
+  - B11 builds a whole site with five pages: pictures that travel from page to page, everything the head needs, and a list to check before it goes online
+- 16 more quiz questions for the track and five achievements, up to **Front-end operator** for the whole track.
+
+### Fixed
+
+- Links in a page preview work: a link inside the page scrolls to its place, and any other link says where it goes. Before, a click replaced the preview with "content is blocked".
+- A page preview shows a page with a doctype the way a browser does. Before, it was shown in quirks mode, so some gaps and heights were a little off.
+
 ## [1.25.11] - 2026-12-24
 
 ### Added
@@ -1713,7 +1729,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.11...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.12...HEAD
+[1.25.12]: https://github.com/EthicSyber/sparkquill/compare/v1.25.11...v1.25.12
 [1.25.11]: https://github.com/EthicSyber/sparkquill/compare/v1.25.10...v1.25.11
 [1.25.10]: https://github.com/EthicSyber/sparkquill/compare/v1.25.9...v1.25.10
 [1.25.9]: https://github.com/EthicSyber/sparkquill/compare/v1.25.8...v1.25.9

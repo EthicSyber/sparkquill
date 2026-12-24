@@ -425,4 +425,4 @@ The number in `100cqi / 13`. Each place takes about 0.9 of the font size, so a l
 > - Why doesn't the message say whether the address or the password was wrong?
 > - How can text be exactly as wide as its box?
 
-**Next:** you now have eight templates. The last part makes a system out of them: documentation, an email, one kit for all, and a complete site.
+**Next:** you now have eight templates. Next comes a page that people search and never read.

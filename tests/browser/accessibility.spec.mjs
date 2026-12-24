@@ -28,6 +28,7 @@ for (const path of [
   'javascript/j02-values-and-types',
   'html-css/h02-text-and-meaning',
   'web-templates/b03-colour-and-a-landing-page',
+  'web-templates/b08-find-it-fast-a-documentation-page',
   'python-reference/',
   'kql-reference/joins-lookup-and-union',
   'networking-reference/',
