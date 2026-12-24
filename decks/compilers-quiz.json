@@ -555,6 +555,474 @@
       "answer": "B",
       "category": "CP6: loops and decisions",
       "explanation": "That is its scope. The checker forgets the name after the block."
+    },
+    {
+      "id": "cp07-q1",
+      "type": "multiple-choice",
+      "prompt": "Two calls of one function are running, one inside the other. Why don't their variables mix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each call has its own frame"
+        },
+        {
+          "id": "B",
+          "text": "Each call has its own copy of the code"
+        },
+        {
+          "id": "C",
+          "text": "The names get a number at each call"
+        },
+        {
+          "id": "D",
+          "text": "Only one of them may have variables"
+        }
+      ],
+      "answer": "A",
+      "category": "CP7: functions",
+      "explanation": "All slots are counted from the frame pointer, which belongs to the current call."
+    },
+    {
+      "id": "cp07-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the checker go through all functions twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first pass always misses some mistakes"
+        },
+        {
+          "id": "B",
+          "text": "Each function has two results"
+        },
+        {
+          "id": "C",
+          "text": "A function may be used before it is defined"
+        },
+        {
+          "id": "D",
+          "text": "Types are only known after the program ran"
+        }
+      ],
+      "answer": "C",
+      "category": "CP7: functions",
+      "explanation": "First it collects names and types, and then it looks inside."
+    },
+    {
+      "id": "cp07-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `always_returns` find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A function that is never called by anyone"
+        },
+        {
+          "id": "B",
+          "text": "A loop that runs for a very long time"
+        },
+        {
+          "id": "C",
+          "text": "A path that reaches the end without `return`"
+        },
+        {
+          "id": "D",
+          "text": "A result that has the wrong type"
+        }
+      ],
+      "answer": "C",
+      "category": "CP7: functions",
+      "explanation": "Without that check, the caller would get whatever is in the register."
+    },
+    {
+      "id": "cp08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `let b = a;` copy if `a` is a list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of its numbers"
+        },
+        {
+          "id": "B",
+          "text": "Its address"
+        },
+        {
+          "id": "C",
+          "text": "Its length only"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it is an error"
+        }
+      ],
+      "answer": "B",
+      "category": "CP8: text and lists",
+      "explanation": "Both names mean the same list, so a change through one is visible through the other."
+    },
+    {
+      "id": "cp08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is one comparison without a sign enough to check an index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of a list is always even"
+        },
+        {
+          "id": "B",
+          "text": "Negative numbers can't be stored in a register"
+        },
+        {
+          "id": "C",
+          "text": "The checker has removed all negative numbers"
+        },
+        {
+          "id": "D",
+          "text": "A negative number counts as a very large one"
+        }
+      ],
+      "answer": "D",
+      "category": "CP8: text and lists",
+      "explanation": "The bits of -1 are the largest number without a sign, so it isn't lower than the length."
+    },
+    {
+      "id": "cp08-q3",
+      "type": "multiple-choice",
+      "prompt": "What can happen without a check of the index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The list grows by one element"
+        },
+        {
+          "id": "B",
+          "text": "The compiler reports a wrong type"
+        },
+        {
+          "id": "C",
+          "text": "The number is rounded to the length"
+        },
+        {
+          "id": "D",
+          "text": "The program overwrites other data"
+        }
+      ],
+      "answer": "D",
+      "category": "CP8: text and lists",
+      "explanation": "That is a buffer overflow, one of the oldest kinds of security holes."
+    },
+    {
+      "id": "cp09-q1",
+      "type": "multiple-choice",
+      "prompt": "What is an intermediate representation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tree printed as text"
+        },
+        {
+          "id": "B",
+          "text": "A program that is only half checked"
+        },
+        {
+          "id": "C",
+          "text": "A form between the tree and the assembly"
+        },
+        {
+          "id": "D",
+          "text": "The machine code for a second processor"
+        }
+      ],
+      "answer": "C",
+      "category": "CP9: steps, and making them fewer",
+      "explanation": "It is easier to improve than a tree, and doesn't depend on a processor."
+    },
+    {
+      "id": "cp09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must the optimizer forget what it knows at a label?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program can arrive there from several places"
+        },
+        {
+          "id": "B",
+          "text": "Labels are removed at the end anyway"
+        },
+        {
+          "id": "C",
+          "text": "A label fills all registers with 0"
+        },
+        {
+          "id": "D",
+          "text": "The next steps belong to another function"
+        }
+      ],
+      "answer": "A",
+      "category": "CP9: steps, and making them fewer",
+      "explanation": "On one way a register may be 8, and on another one 9."
+    },
+    {
+      "id": "cp09-q3",
+      "type": "multiple-choice",
+      "prompt": "A result is never read. When may its step still not be removed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it does something else too, like a call"
+        },
+        {
+          "id": "B",
+          "text": "If its register has a high number"
+        },
+        {
+          "id": "C",
+          "text": "If it stands inside of a loop"
+        },
+        {
+          "id": "D",
+          "text": "If the step is the first of the function"
+        }
+      ],
+      "answer": "A",
+      "category": "CP9: steps, and making them fewer",
+      "explanation": "A call may print something, and a division may stop the program."
+    },
+    {
+      "id": "cp10-q1",
+      "type": "multiple-choice",
+      "prompt": "When can two values share one register?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both of them are smaller than 100"
+        },
+        {
+          "id": "B",
+          "text": "When they have the same name"
+        },
+        {
+          "id": "C",
+          "text": "When they are in different functions only"
+        },
+        {
+          "id": "D",
+          "text": "When they are never needed at the same time"
+        }
+      ],
+      "answer": "D",
+      "category": "CP10: registers",
+      "explanation": "One may even end in the very step in which the other begins."
+    },
+    {
+      "id": "cp10-q2",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a value is spilled?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It was lost by a mistake in the program"
+        },
+        {
+          "id": "B",
+          "text": "It lives in memory, because no register is left"
+        },
+        {
+          "id": "C",
+          "text": "It is printed at the end of the program"
+        },
+        {
+          "id": "D",
+          "text": "It was too large for 64 bits"
+        }
+      ],
+      "answer": "B",
+      "category": "CP10: registers",
+      "explanation": "It gets a slot in the frame, and is loaded when it's needed."
+    },
+    {
+      "id": "cp10-q3",
+      "type": "multiple-choice",
+      "prompt": "A value is needed after a call. Which register should it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that holds the first input"
+        },
+        {
+          "id": "B",
+          "text": "One that a function must give back unchanged"
+        },
+        {
+          "id": "C",
+          "text": "Any that is free, because calls change none"
+        },
+        {
+          "id": "D",
+          "text": "The one for the result of the call"
+        }
+      ],
+      "answer": "B",
+      "category": "CP10: registers",
+      "explanation": "Other registers may be changed by the called function."
+    },
+    {
+      "id": "cp11-q1",
+      "type": "multiple-choice",
+      "prompt": "How can a test work if nobody knows the right result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compares several versions with each other"
+        },
+        {
+          "id": "B",
+          "text": "It accepts every result that is a number"
+        },
+        {
+          "id": "C",
+          "text": "It asks the user after each program"
+        },
+        {
+          "id": "D",
+          "text": "It only tests programs that print nothing"
+        }
+      ],
+      "answer": "A",
+      "category": "CP11: let the computer look for your mistakes",
+      "explanation": "If two versions disagree, at least one of them is wrong."
+    },
+    {
+      "id": "cp11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a fuzzer print its seed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It shows how many bugs are left"
+        },
+        {
+          "id": "B",
+          "text": "It is the password for the next test"
+        },
+        {
+          "id": "C",
+          "text": "With it, the same program can be made again"
+        },
+        {
+          "id": "D",
+          "text": "It makes the next programs shorter"
+        }
+      ],
+      "answer": "C",
+      "category": "CP11: let the computer look for your mistakes",
+      "explanation": "The same seed gives the same random numbers, and so the same program."
+    },
+    {
+      "id": "cp11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the inventor use numbers like the smallest 64-bit number so often?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They are faster to calculate with"
+        },
+        {
+          "id": "B",
+          "text": "They make programs shorter"
+        },
+        {
+          "id": "C",
+          "text": "Mistakes live at the edges"
+        },
+        {
+          "id": "D",
+          "text": "The checker rejects all others"
+        }
+      ],
+      "answer": "C",
+      "category": "CP11: let the computer look for your mistakes",
+      "explanation": "A random number is almost never one of these, so we help chance along."
+    },
+    {
+      "id": "cp12-q1",
+      "type": "multiple-choice",
+      "prompt": "The assembler rejects what your compiler wrote. Whose mistake is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The user's, who should write simpler programs"
+        },
+        {
+          "id": "B",
+          "text": "The compiler's"
+        },
+        {
+          "id": "C",
+          "text": "The processor's"
+        },
+        {
+          "id": "D",
+          "text": "Nobody's, it is a normal message"
+        }
+      ],
+      "answer": "B",
+      "category": "CP12: flint, the finished tool",
+      "explanation": "All mistakes in a program are found before that point."
+    },
+    {
+      "id": "cp12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must `runtime.c` be listed in `pyproject.toml`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has to be compiled before `pip` runs"
+        },
+        {
+          "id": "B",
+          "text": "Python can't read C files without it"
+        },
+        {
+          "id": "C",
+          "text": "It is the file that starts the compiler"
+        },
+        {
+          "id": "D",
+          "text": "Other files than Python are left out otherwise"
+        }
+      ],
+      "answer": "D",
+      "category": "CP12: flint, the finished tool",
+      "explanation": "Without it, the installed command would work only on your own computer."
+    },
+    {
+      "id": "cp12-q3",
+      "type": "multiple-choice",
+      "prompt": "Which parts must change for a new processor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lexer and the parser"
+        },
+        {
+          "id": "B",
+          "text": "The checker and the interpreter"
+        },
+        {
+          "id": "C",
+          "text": "All of them"
+        },
+        {
+          "id": "D",
+          "text": "Only those that write assembly"
+        }
+      ],
+      "answer": "D",
+      "category": "CP12: flint, the finished tool",
+      "explanation": "Everything before that works with trees and steps."
     }
   ]
 }

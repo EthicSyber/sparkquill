@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.22] - 2026-12-24
+
+### Added
+
+- **Build your own compiler is complete**: CP7–CP12.
+  - *A real language*: CP7 adds functions and recursion, and CP8 adds text and lists, with a check of every index that rules out buffer overflows.
+  - *A good compiler*: CP9 puts a list of small steps between the tree and the assembly and optimizes it, CP10 hands out registers, CP11 invents thousands of programs and compares all versions of the compiler with each other, and CP12 turns the project into a command that can be installed.
+- With the optimizer, a loop that took sixteen instructions in each round takes three, and a recursive function runs about twenty times as fast as in Python.
+- Eighteen more questions in the lesson quiz, and seven more achievements, up to Toolchain architect for the whole track.
+
 ## [1.25.21] - 2026-12-24
 
 ### Added
@@ -1801,7 +1811,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.21...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.22...HEAD
+[1.25.22]: https://github.com/EthicSyber/sparkquill/compare/v1.25.21...v1.25.22
 [1.25.21]: https://github.com/EthicSyber/sparkquill/compare/v1.25.20...v1.25.21
 [1.25.20]: https://github.com/EthicSyber/sparkquill/compare/v1.25.19...v1.25.20
 [1.25.19]: https://github.com/EthicSyber/sparkquill/compare/v1.25.18...v1.25.19

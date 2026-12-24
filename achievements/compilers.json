@@ -26,6 +26,27 @@
      "needs": {"lessons": ["compilers/cp05-variables"]}},
     {"id": "control-flow-operator", "name": "Control flow operator", "tier": "foothold",
      "about": "You flattened loops and decisions into labels and jumps, and skipped what need not run.",
-     "needs": {"lessons": ["compilers/cp06-loops"]}}
+     "needs": {"lessons": ["compilers/cp06-loops"]}},
+    {"id": "frame-by-frame", "name": "Frame by frame", "tier": "foothold",
+     "about": "You gave every call its own frame, so a function can call itself and keep its variables.",
+     "needs": {"lessons": ["compilers/cp07-functions"]}},
+    {"id": "out-of-bounds-guard", "name": "Out-of-bounds guard", "tier": "escalation",
+     "about": "You closed the buffer overflow for a whole language, with one comparison per access.",
+     "needs": {"lessons": ["compilers/cp08-lists"]}},
+    {"id": "dead-code-sweeper", "name": "Dead code sweeper", "tier": "escalation",
+     "about": "You wrote an optimizer that works things out in advance and removes what nobody needs.",
+     "needs": {"lessons": ["compilers/cp09-steps"]}},
+    {"id": "register-broker", "name": "Register broker", "tier": "escalation",
+     "about": "You handed out a few real registers to any number of values, and spilled the rest.",
+     "needs": {"lessons": ["compilers/cp10-registers"]}},
+    {"id": "fuzz-hunter", "name": "Fuzz hunter", "tier": "escalation",
+     "about": "You let invented programs hunt for bugs in your own compiler, and shrank what they caught.",
+     "needs": {"lessons": ["compilers/cp11-invented"]}},
+    {"id": "third-language", "name": "Three languages deep", "tier": "foothold",
+     "about": "You installed your own compiler and used it to run a program in yet another language.",
+     "needs": {"lessons": ["compilers/cp12-flint"]}},
+    {"id": "toolchain-architect", "name": "Toolchain architect", "tier": "root",
+     "about": "You built a whole compiler, from the first token to a command that anybody can install.",
+     "needs": {"track": "compilers", "quizzes": {"compilers-quiz": 80}}}
   ]
 }

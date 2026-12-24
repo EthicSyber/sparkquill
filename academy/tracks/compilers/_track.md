@@ -11,7 +11,7 @@ tags: [compilers, python, assembly, linux, macos]
 ---
 ## How this track works
 
-A compiler is a program that turns a text into another program. In this track you write one. It begins with 30 lines that can compile a single number. Each lesson adds **one idea**, and after each lesson you have a compiler that works.
+A compiler is a program that turns a text into another program. In this track you write one. It begins with 40 lines that can compile a single number. Each lesson adds **one idea**, and after each lesson you have a compiler that works.
 
 The language is called **Flint**. It is made for this track, small enough to finish and large enough to be useful:
 
@@ -58,3 +58,9 @@ You use one every day, and it stops being magic once you have written one. You'l
 | CP4 | the code generator | from a tree to assembly, for two processors |
 | CP5 | variables and the checker | stack slots, types, and finding mistakes before the program runs |
 | CP6 | `if` and `while` | jumps, labels, and values that are only worked out if needed |
+| CP7 | functions | frames, recursion, and the rules for calls |
+| CP8 | text and lists | addresses, memory, and a check that stops buffer overflows |
+| CP9 | steps and an optimizer | a form between tree and assembly, known values, dead code |
+| CP10 | register allocation | lives, sharing registers, and what happens when they run out |
+| CP11 | a fuzzer | testing with invented programs, and shrinking those that fail |
+| CP12 | the finished tool | packing it, good messages, and programs in your own language |
