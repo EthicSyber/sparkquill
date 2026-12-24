@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.54] - 2026-12-24
+
+### Added
+
+- **NoSQL full scale, level 4: pyregrid** (F4.1 to F4.6). A memory of everything that sensors have seen, on Cassandra: a table for each question, a server that's cut off and still answers, decisions that nobody can overwrite, deleted rows that come back, and a second region that joins while the first one is running. In the last lesson, six versions of the program go through one storm on six servers, and a judge finds the five with a planted mistake. With this level, the track is complete: 23 lessons and four projects.
+- 24 more questions in the lesson quiz, and eight achievements, from **Partition architect** to **Data at every scale**.
+
 ## [1.25.53] - 2026-12-24
 
 ### Added
@@ -2067,7 +2074,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.53...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.54...HEAD
+[1.25.54]: https://github.com/EthicSyber/sparkquill/compare/v1.25.53...v1.25.54
 [1.25.53]: https://github.com/EthicSyber/sparkquill/compare/v1.25.52...v1.25.53
 [1.25.52]: https://github.com/EthicSyber/sparkquill/compare/v1.25.51...v1.25.52
 [1.25.51]: https://github.com/EthicSyber/sparkquill/compare/v1.25.50...v1.25.51

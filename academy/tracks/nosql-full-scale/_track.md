@@ -20,7 +20,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 1 Solid | **blazebook**, the runbooks of a security team, and a log of every incident | MongoDB, documents | design documents from questions, keep copies right, find anything fast |
 | 2 Running | **flashgate**, a gate in front of an API that decides in a millisecond | Redis, on several servers | make fast decisions that are right, count without missing one, and lose a server calmly |
 | 3 Engine | **peatbed**, a key-value store with its own files | written by you, in Python | say what happens on the disk when you write, and prove that nothing gets lost |
-| 4 Expert | a memory of everything seen, in two regions | Cassandra, on six servers | choose what may be old, and what may never be lost, when servers and lines fail |
+| 4 Expert | **pyregrid**, a memory of everything seen, in two regions | Cassandra, on six servers | choose what may be old, and what may never be lost, when servers and lines fail |
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the recipe box](/tracks/nosql-foundations/n01-recipe-box) and [the sales report](/tracks/nosql-foundations/n02-sales-report) in the NoSQL track. If you can follow those two, start here.
@@ -74,7 +74,18 @@ This level needs Redis 8 and MongoDB 8. Docker brings both.
 
 peatbed needs nothing but Python 3.12 or newer, on Linux or macOS (or WSL). From F3.5 on, Docker brings the real Redis and MongoDB to compare with.
 
-Levels 1 to 3 are written, and the others follow in one of the next releases.
+## Level 4: pyregrid
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | answer "have we seen this before?" on three servers | partitions, a table for each question |
+| F4.2 | go on when a server is missing, and lose nothing when two are | consistency levels, hints, writing twice |
+| F4.3 | keep decisions, and count | last write wins, lightweight transactions, totals without a counter |
+| F4.4 | forget, for good | tombstones, repair, rows that end by themselves |
+| F4.5 | live in two regions, also when they can't reach each other | `LOCAL_QUORUM`, what may be decided alone, moving over |
+| F4.6 | prove itself in a storm | promises, a judge, planted mistakes |
+
+pyregrid needs Docker with about 3 GB of memory for the first four lessons and 6 GB for the last two, Python 3.12 or 3.13, and `pip install cassandra-driver`.
 
 ## Related
 

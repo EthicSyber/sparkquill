@@ -228,6 +228,100 @@
           "nosql-full-scale/f3-6-thousand-lives"
         ]
       }
+    },
+    {
+      "id": "partition-architect",
+      "name": "Partition architect",
+      "tier": "foothold",
+      "about": "You compared four keys for 60,000 sightings, and built a table for each question.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-1-table-per-question"
+        ]
+      }
+    },
+    {
+      "id": "quorum-witness",
+      "name": "Hinted handoff",
+      "tier": "foothold",
+      "about": "You cut a server off, caught it giving 300 wrong answers out of 300, and watched it catch up.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-2-two-of-three"
+        ]
+      }
+    },
+    {
+      "id": "last-write-standing",
+      "name": "Last write standing",
+      "tier": "foothold",
+      "about": "You saw a wrong clock beat everybody, and wrote decisions that nobody can overwrite unnoticed.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-3-last-one-wins"
+        ]
+      }
+    },
+    {
+      "id": "zombie-slayer",
+      "name": "Zombie slayer",
+      "tier": "foothold",
+      "about": "You watched deleted rows come back and spread, and found out how to keep them in their graves.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-4-what-is-gone"
+        ]
+      }
+    },
+    {
+      "id": "region-down",
+      "name": "Region down",
+      "tier": "foothold",
+      "about": "You broke the line between two regions, and only let them do what they can do alone.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-5-two-regions"
+        ]
+      }
+    },
+    {
+      "id": "storm-witness",
+      "name": "Storm witness",
+      "tier": "foothold",
+      "about": "You sent six versions of a program through one storm, and your judge found the five with a mistake.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-6-the-storm"
+        ]
+      }
+    },
+    {
+      "id": "grid-commander",
+      "name": "Grid commander",
+      "tier": "escalation",
+      "about": "You finished pyregrid: six servers in two regions that remember, decide, count and forget, also when they lose each other.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f4-1-table-per-question",
+          "nosql-full-scale/f4-2-two-of-three",
+          "nosql-full-scale/f4-3-last-one-wins",
+          "nosql-full-scale/f4-4-what-is-gone",
+          "nosql-full-scale/f4-5-two-regions",
+          "nosql-full-scale/f4-6-the-storm"
+        ]
+      }
+    },
+    {
+      "id": "data-at-every-scale",
+      "name": "Data at every scale",
+      "tier": "root",
+      "about": "You built an archive, a gate, a storage engine and a grid in two regions, and tried to break each of them before anybody else could.",
+      "needs": {
+        "track": "nosql-full-scale",
+        "quizzes": {
+          "nosql-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

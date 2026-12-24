@@ -1779,6 +1779,630 @@
       "answer": "B",
       "category": "F3.6: Two thousand lives",
       "explanation": "First make the simulation find it. That's how the hole in opening the store came to light."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "How does a program find out which servers have a row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks the primary, which keeps a list of all rows"
+        },
+        {
+          "id": "B",
+          "text": "It works that out from the partition key"
+        },
+        {
+          "id": "C",
+          "text": "It asks one server after the other until one has the row"
+        },
+        {
+          "id": "D",
+          "text": "The address of the server is stored in the row itself"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: A table for each question",
+      "explanation": "The key becomes a token, and each server owns a part of all tokens. So nobody has to look anything up."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "The partition is the day alone. What's wrong with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The partitions have no end, so after some months they fill up the disks"
+        },
+        {
+          "id": "B",
+          "text": "Rows of one day can't be sorted by their time"
+        },
+        {
+          "id": "C",
+          "text": "A date isn't allowed as the first part of a key"
+        },
+        {
+          "id": "D",
+          "text": "Everything that's written today goes to the same few servers"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: A table for each question",
+      "explanation": "Each partition has an end, but the work isn't spread. All other servers have nothing to do until tomorrow."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Cassandra asks for `ALLOW FILTERING`. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's no table that's made for this question"
+        },
+        {
+          "id": "B",
+          "text": "You lack the right to read this table"
+        },
+        {
+          "id": "C",
+          "text": "The result is too large for one answer"
+        },
+        {
+          "id": "D",
+          "text": "The rows haven't been sorted yet, and it offers to do so"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: A table for each question",
+      "explanation": "It would read everything and throw away what doesn't fit. That's quick with a small table and gets slower with every row."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Two sensors see the same address in the same millisecond, and the key has only address, day and time. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second `INSERT` fails, because the key exists already"
+        },
+        {
+          "id": "B",
+          "text": "Both rows are kept, and the older one comes last"
+        },
+        {
+          "id": "C",
+          "text": "The second row silently replaces the first one"
+        },
+        {
+          "id": "D",
+          "text": "Cassandra moves the second one by a millisecond"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: A table for each question",
+      "explanation": "An `INSERT` doesn't check whether there's something. So everything that makes a row different belongs in its key."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Written with `QUORUM`, read with `ONE`, three copies. Can the answer be wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, because a majority has confirmed the write"
+        },
+        {
+          "id": "B",
+          "text": "No, since `ONE` always picks the server with the newest copy"
+        },
+        {
+          "id": "C",
+          "text": "Yes, if the one that's asked has missed the write"
+        },
+        {
+          "id": "D",
+          "text": "Only if two servers are down at the same time"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Two of three",
+      "explanation": "Two plus one isn't more than three. Only when written plus read copies are more than all copies do they always meet."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A write ends with a timeout. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: it may be there, or turn up later"
+        },
+        {
+          "id": "B",
+          "text": "It has failed, and all servers have taken it back"
+        },
+        {
+          "id": "C",
+          "text": "It was written, and only the confirmation got lost"
+        },
+        {
+          "id": "D",
+          "text": "It's on exactly one of the three servers"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Two of three",
+      "explanation": "Cassandra takes nothing back. So write in such a way that twice is the same as once, and send it again."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a hint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A note in the query about which index to use"
+        },
+        {
+          "id": "B",
+          "text": "A write that's kept for a server that's away"
+        },
+        {
+          "id": "C",
+          "text": "A warning in the log that a server is too slow"
+        },
+        {
+          "id": "D",
+          "text": "A short answer that's sent before the real one"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Two of three",
+      "explanation": "When the server is back, it gets what it has missed. After three hours no more hints are written."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `send` delete the file only after the confirmation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The servers need the file until they have confirmed it"
+        },
+        {
+          "id": "B",
+          "text": "Files can't be deleted while a connection is open"
+        },
+        {
+          "id": "C",
+          "text": "So that a second program can't send the same file as well"
+        },
+        {
+          "id": "D",
+          "text": "A crash in between then means twice, and not never"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Two of three",
+      "explanation": "Sent twice is harmless, because it's the same row. The other order would lose a sighting."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Two writes to the same cell. Which one stays?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that reached the servers last"
+        },
+        {
+          "id": "B",
+          "text": "The one that was confirmed by more of the servers, whenever that was"
+        },
+        {
+          "id": "C",
+          "text": "The one whose coordinator has the higher address"
+        },
+        {
+          "id": "D",
+          "text": "The one with the higher timestamp, from the clock of the writer"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: The last one wins",
+      "explanation": "So a computer with a fast clock wins against everybody until the others have caught up, and nobody sees an error."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "`IF NOT EXISTS` ends with a timeout. How does `decide` find out what happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It waits until the hints have been delivered, and then counts the rows"
+        },
+        {
+          "id": "B",
+          "text": "It asks for the same row again and looks at the random number in it"
+        },
+        {
+          "id": "C",
+          "text": "It reads the log of the server that was the coordinator"
+        },
+        {
+          "id": "D",
+          "text": "It writes the decision under the next number, to be sure"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: The last one wins",
+      "explanation": "If the row has its own number, it was written the first time. If it has another one, somebody was faster."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't you simply repeat `seen = seen + 1` after a timeout?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the first one did arrive, it counts twice"
+        },
+        {
+          "id": "B",
+          "text": "Counters are locked for some seconds after an error"
+        },
+        {
+          "id": "C",
+          "text": "The second one is ignored, since it has the same timestamp"
+        },
+        {
+          "id": "D",
+          "text": "The servers would add up in a different order"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: The last one wins",
+      "explanation": "\"One more\" isn't the same when you say it twice. \"I've seen 17 so far\" is."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "In `totals`, each program has a row of its own. What's that good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each program can only see the numbers that it has written"
+        },
+        {
+          "id": "B",
+          "text": "The rows can then be locked one by one"
+        },
+        {
+          "id": "C",
+          "text": "Nobody ever writes over somebody else's number"
+        },
+        {
+          "id": "D",
+          "text": "It takes less space than a single number"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: The last one wins",
+      "explanation": "There's no conflict, not even between two regions that can't reach each other. The sum is right in the end."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "How can a deleted row come back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The deletion was only confirmed by two of the three servers, and so it's taken back"
+        },
+        {
+          "id": "B",
+          "text": "A hint with the old row arrives and gets a new timestamp on the way"
+        },
+        {
+          "id": "C",
+          "text": "A server that missed the deletion still has it after the tombstones are gone"
+        },
+        {
+          "id": "D",
+          "text": "A Bloom filter says that the row might still be there"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: What's gone should stay gone",
+      "explanation": "The other ones know nothing any more, not even that it was deleted. So the old row looks like something they've missed, and it's copied to them."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What has to be done within `gc_grace_seconds`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A repair, so that all copies know of it"
+        },
+        {
+          "id": "B",
+          "text": "A backup, because the rows can't be read afterwards"
+        },
+        {
+          "id": "C",
+          "text": "A restart of each server, so that it clears its files"
+        },
+        {
+          "id": "D",
+          "text": "A second `DELETE`, because the first one has run out"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: What's gone should stay gone",
+      "explanation": "Hints only help for three hours, and reading only by chance. Only a repair compares everything."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `forget` first write the address into a list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because Cassandra only deletes what's in a list"
+        },
+        {
+          "id": "B",
+          "text": "So that reading it is refused from then on"
+        },
+        {
+          "id": "C",
+          "text": "To tell all the other servers which rows they have to lock now"
+        },
+        {
+          "id": "D",
+          "text": "To be able to delete it again when something arrives late"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: What's gone should stay gone",
+      "explanation": "A write that comes after the deletion wins. So every hour, everything on the list is deleted once more."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "A table with one row left, and 100,000 deleted ones before it. What does it cost to find that row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because deleted rows aren't in the files any more"
+        },
+        {
+          "id": "B",
+          "text": "All tombstones have to be read first, and at some point it's refused"
+        },
+        {
+          "id": "C",
+          "text": "The same as always, since the index of the file points right at the row"
+        },
+        {
+          "id": "D",
+          "text": "One read more for each server that has a copy"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: What's gone should stay gone",
+      "explanation": "That's why Cassandra isn't a queue. Remember where you were, and say so in the question."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "The keyspace now has copies in the new region, and `rebuild` hasn't run yet. What does the new region answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An error that says that the copies aren't there yet"
+        },
+        {
+          "id": "B",
+          "text": "\"Never seen\", for everything from before, without an error"
+        },
+        {
+          "id": "C",
+          "text": "The right rows, only slower, since it asks the old region"
+        },
+        {
+          "id": "D",
+          "text": "Only the rows that were read in the old region recently"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Two regions",
+      "explanation": "All its copies are empty, so a majority of them agrees. Let the programs in only after `rebuild`."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "With `LOCAL_SERIAL`, both regions decide on version 1 at the same time. The line is fine. What can happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both hear a \"no\" and have to try again"
+        },
+        {
+          "id": "B",
+          "text": "The region with more servers always wins"
+        },
+        {
+          "id": "C",
+          "text": "The later one waits until the first one is done"
+        },
+        {
+          "id": "D",
+          "text": "Both hear a \"yes\""
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Two regions",
+      "explanation": "Each region has a majority of its own, and the two have no server in common. Only `SERIAL` needs one majority of all."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "The line between the regions is broken. Why can sightings still be written on both sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They never contradict each other, so they can be put together later"
+        },
+        {
+          "id": "B",
+          "text": "They're small enough to be sent over the internet while the line is down"
+        },
+        {
+          "id": "C",
+          "text": "Each sighting is only needed in the region that wrote it"
+        },
+        {
+          "id": "D",
+          "text": "The servers agree on their order in advance"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Two regions",
+      "explanation": "Two different decisions about the same address can't both be true. Two sightings can."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A program moves to the other region because its own is gone. What does it have to expect there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can only read, and writing is refused"
+        },
+        {
+          "id": "B",
+          "text": "All rows have a different timestamp there"
+        },
+        {
+          "id": "C",
+          "text": "The newest rows from home may be missing"
+        },
+        {
+          "id": "D",
+          "text": "Decisions made at home have to be made again"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Two regions",
+      "explanation": "`LOCAL_QUORUM` only waited for home. What hadn't arrived yet is on the disks there, and it comes when they're back."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do all six versions run in the same storm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because a cluster needs a whole day to recover after each of the storms"
+        },
+        {
+          "id": "B",
+          "text": "So that the versions can correct each other's mistakes"
+        },
+        {
+          "id": "C",
+          "text": "Then a broken promise comes from the program and not from bad luck"
+        },
+        {
+          "id": "D",
+          "text": "Because each version needs its own server"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: The storm",
+      "explanation": "They've all had the same accidents. And it takes minutes, not a quarter of an hour."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "All servers are up again, and sightings are still missing in one region. Which mistake did the right program make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None: some hints died with a server, and a repair brings the rows back"
+        },
+        {
+          "id": "B",
+          "text": "It didn't wait long enough for the hints before it wrote the next sighting"
+        },
+        {
+          "id": "C",
+          "text": "It wrote with `LOCAL_QUORUM`, and so they're lost for good"
+        },
+        {
+          "id": "D",
+          "text": "It deleted the files in its spool too early"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: The storm",
+      "explanation": "Hints are on the coordinator's disk or still in its memory. That's the second reason why repairs have to run."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "The version `strict` lost nothing. Which promise did it break all the same?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gave the same number to two people"
+        },
+        {
+          "id": "B",
+          "text": "It was closed for as long as the line was broken"
+        },
+        {
+          "id": "C",
+          "text": "It kept what was to be forgotten"
+        },
+        {
+          "id": "D",
+          "text": "It was much slower than the others when nothing was wrong"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: The storm",
+      "explanation": "It wanted four of six for each sighting. A majority of all isn't there when the regions are alone."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the use of a list of things that are NOT promised?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It protects the authors when somebody finds a mistake"
+        },
+        {
+          "id": "B",
+          "text": "The judge uses it to leave out those promises that are hard to check"
+        },
+        {
+          "id": "C",
+          "text": "It shows which features come in the next version"
+        },
+        {
+          "id": "D",
+          "text": "Whoever builds on it knows beforehand what they have to live with"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: The storm",
+      "explanation": "Nearly everything can be lived with if you know it. The bad surprises are the ones that nobody has written down."
     }
   ]
 }
