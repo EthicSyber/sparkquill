@@ -221,7 +221,7 @@ More ways to make questions.
 - ✅ Multi-line typed answers (v1.24.1): a short script or a config block
 - ✅ A readable example answer for regex questions, shown instead of the pattern (v1.24.1)
 - ⬜ Turn more recognition questions into typed twins (list in the v1.2 deck notes)
-- ⬜ More cert decks: Security+, CySA+, CEH, eJPT
+- ✅ More cert decks (v1.24.2): Security+ (SY0-801), CySA+ (CS0-004), CEH v13 and eJPT, 40 questions each, weighted by exam domain
 - ⬜ Grow each cert deck towards 100+ questions, weighted by exam domain
 - ⬜ Exam-style mock runs per cert (domain weighting, timer) once exam mode lands
 - ⬜ Images in questions (topology diagrams), with alt text required by the schema

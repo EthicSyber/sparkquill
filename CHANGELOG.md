@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.2] - 2026-12-23
+
+### Added
+
+- Four cert decks with 40 original questions each, shared out like the domains of the exam: **CompTIA Security+** (SY0-801, the version from November 2026), **CompTIA CySA+** (CS0-004, from June 2026), **EC-Council CEH** (v13) and **INE eJPT**.
+- They use every kind of question: logs and tool output to read, steps to put in order, pairs to match and commands to type. The eJPT deck asks for 14 typed commands, because that exam is hands-on.
+
+### Changed
+
+- The decks on the Quizzes page list the security certificates from entry level up.
+
 ## [1.24.1] - 2026-12-23
 
 ### Added
@@ -1478,7 +1489,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.2...HEAD
+[1.24.2]: https://github.com/EthicSyber/sparkquill/compare/v1.24.1...v1.24.2
 [1.24.1]: https://github.com/EthicSyber/sparkquill/compare/v1.24.0...v1.24.1
 [1.24.0]: https://github.com/EthicSyber/sparkquill/compare/v1.23.2...v1.24.0
 [1.23.2]: https://github.com/EthicSyber/sparkquill/compare/v1.23.1...v1.23.2

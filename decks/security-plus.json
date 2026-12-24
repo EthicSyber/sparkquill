@@ -1,0 +1,1148 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "security-plus",
+  "title": "CompTIA Security+ (SY0-801)",
+  "description": "Original practice questions weighted like the five SY0-801 domains: general concepts, threats and attacks, architecture, operations, and program management. Most of it also suits SY0-701. Not affiliated with or endorsed by CompTIA.",
+  "tags": [
+    "cybersecurity",
+    "comptia",
+    "security-plus"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "matching",
+      "prompt": "Match each control to its type.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A warning sign on the fence",
+          "pair": "Deterrent"
+        },
+        {
+          "id": "B",
+          "text": "A log review that finds a break-in",
+          "pair": "Detective"
+        },
+        {
+          "id": "C",
+          "text": "Restoring a server from backup",
+          "pair": "Corrective"
+        },
+        {
+          "id": "D",
+          "text": "A policy that tells staff to lock their screens",
+          "pair": "Directive"
+        }
+      ],
+      "decoys": [
+        "Compensating"
+      ],
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "A deterrent discourages, a detective control finds, a corrective control repairs, and a directive control tells people what to do."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "An old medical device can't be patched, so the hospital puts it on its own VLAN behind a strict firewall rule. What type of control is the separate network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Corrective"
+        },
+        {
+          "id": "B",
+          "text": "Directive"
+        },
+        {
+          "id": "C",
+          "text": "Compensating"
+        },
+        {
+          "id": "D",
+          "text": "Deterrent"
+        }
+      ],
+      "answer": "C",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "A compensating control stands in for one that can't be used, here the missing patch."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "A change to the firewall is approved for Saturday night. Which document says how to undo it when it breaks something?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The standard operating procedure"
+        },
+        {
+          "id": "B",
+          "text": "The maintenance window"
+        },
+        {
+          "id": "C",
+          "text": "The impact analysis"
+        },
+        {
+          "id": "D",
+          "text": "The backout plan"
+        }
+      ],
+      "answer": "D",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The impact analysis looks at what could go wrong. The backout plan is the list of steps that brings the old state back."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Ada signs a document with her private key. What does Grace need to check the signature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A key that both share"
+        },
+        {
+          "id": "B",
+          "text": "Ada's public key"
+        },
+        {
+          "id": "C",
+          "text": "Ada's private key"
+        },
+        {
+          "id": "D",
+          "text": "Grace's private key"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "Only the private key can make the signature, and anyone with the matching public key can check it. That gives integrity and non-repudiation."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Why is a salt added to each password before it is hashed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Users can then pick shorter passwords"
+        },
+        {
+          "id": "B",
+          "text": "Logging in takes less time"
+        },
+        {
+          "id": "C",
+          "text": "The hash can be turned back into the password"
+        },
+        {
+          "id": "D",
+          "text": "Equal passwords then get different hashes"
+        }
+      ],
+      "answer": "D",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "With a salt, one precomputed table no longer works for every account. The salt isn't secret and is stored next to the hash."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "A web server needs a certificate from a public certificate authority. Put the steps in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Create a key pair on the server"
+        },
+        {
+          "id": "B",
+          "text": "Send a certificate signing request"
+        },
+        {
+          "id": "C",
+          "text": "The authority checks who controls the domain"
+        },
+        {
+          "id": "D",
+          "text": "The authority signs and returns the certificate"
+        },
+        {
+          "id": "E",
+          "text": "Install the certificate on the server"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The private key never leaves the server. The signing request holds only the public key and the names."
+    },
+    {
+      "id": "q7",
+      "type": "matching",
+      "prompt": "Match each threat actor to its usual motive.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Organized crime",
+          "pair": "Money"
+        },
+        {
+          "id": "B",
+          "text": "Hacktivist",
+          "pair": "A political or social cause"
+        },
+        {
+          "id": "C",
+          "text": "State-sponsored group",
+          "pair": "Espionage"
+        },
+        {
+          "id": "D",
+          "text": "Unhappy employee",
+          "pair": "Revenge"
+        }
+      ],
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "entry",
+      "explanation": "Knowing the motive helps you guess the target, the patience and the budget of an attacker."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "A poster in the car park says 'Scan to pay for parking'. The QR code opens a fake payment page. What is this attack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Quishing"
+        },
+        {
+          "id": "B",
+          "text": "Vishing"
+        },
+        {
+          "id": "C",
+          "text": "Smishing"
+        },
+        {
+          "id": "D",
+          "text": "Whaling"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "entry",
+      "explanation": "Quishing is phishing with a QR code. Vishing uses voice calls, smishing uses text messages, and whaling goes after executives."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "An attacker already has Radia's password and sends her sign-in prompts all night until she taps Approve. Which change helps most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A shorter screen lock timer"
+        },
+        {
+          "id": "B",
+          "text": "Number matching in the authenticator app"
+        },
+        {
+          "id": "C",
+          "text": "Password changes every 30 days"
+        },
+        {
+          "id": "D",
+          "text": "A longer minimum password"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "This is MFA fatigue. With number matching Radia has to type a number from the sign-in screen, so a tap by mistake isn't enough."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Employees often visit a trade association's website. An attacker adds malware to that site to reach them. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Watering hole attack"
+        },
+        {
+          "id": "B",
+          "text": "Pretexting"
+        },
+        {
+          "id": "C",
+          "text": "Typosquatting"
+        },
+        {
+          "id": "D",
+          "text": "Credential stuffing"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "The attacker waits where the victims already go. Typosquatting relies on a misspelled address instead."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "What does the log below show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A brute-force attack on one account"
+        },
+        {
+          "id": "B",
+          "text": "A denial-of-service attack"
+        },
+        {
+          "id": "C",
+          "text": "Pass-the-hash"
+        },
+        {
+          "id": "D",
+          "text": "Password spraying"
+        }
+      ],
+      "answer": "D",
+      "code": "02:10:01 FAIL user=alovelace src=203.0.113.9\n02:10:03 FAIL user=ghopper   src=203.0.113.9\n02:10:05 FAIL user=rperlman  src=203.0.113.9\n02:40:01 FAIL user=alovelace src=203.0.113.9\n02:40:03 FAIL user=ghopper   src=203.0.113.9",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "One source tries many accounts with long pauses between the rounds. That keeps each account below its lockout limit."
+    },
+    {
+      "id": "q12",
+      "type": "multi-select",
+      "prompt": "Which are signs of fileless malware? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PowerShell runs a long encoded command"
+        },
+        {
+          "id": "B",
+          "text": "A USB drive holds an infected installer"
+        },
+        {
+          "id": "C",
+          "text": "An unknown .exe file sits in Downloads"
+        },
+        {
+          "id": "D",
+          "text": "Malicious code sits in the memory of a normal process"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Fileless malware uses tools that are already on the system and runs in memory, so a scan of the files on disk finds little."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "A developer pushes code with a cloud access key to a public repository, then deletes the file a minute later. What comes first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make the repository private"
+        },
+        {
+          "id": "B",
+          "text": "Rewrite the history of the repository"
+        },
+        {
+          "id": "C",
+          "text": "Revoke the key and create a new one"
+        },
+        {
+          "id": "D",
+          "text": "Ask the developer to change their password"
+        }
+      ],
+      "answer": "C",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Bots search public repositories all the time, and the key is still in the history. Treat it as stolen."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "A help desk chatbot can read internal documents. A visitor types text that makes it ignore its rules and show a salary file. Which risk is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Prompt injection"
+        },
+        {
+          "id": "B",
+          "text": "Hallucination"
+        },
+        {
+          "id": "C",
+          "text": "Model theft"
+        },
+        {
+          "id": "D",
+          "text": "Data poisoning"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Input is treated as instructions. Give the bot access only to what the person asking may see, because filters alone can be talked around."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "A program checks that a file is safe and opens it a moment later. An attacker swaps the file in between. What is this flaw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An integer overflow"
+        },
+        {
+          "id": "B",
+          "text": "A buffer overflow"
+        },
+        {
+          "id": "C",
+          "text": "A memory leak"
+        },
+        {
+          "id": "D",
+          "text": "A race condition"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "advanced",
+      "explanation": "This one is known as time-of-check to time-of-use (TOCTOU). Checking and using the file in one step removes the gap."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What makes a supply chain attack hard to notice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never uses the network"
+        },
+        {
+          "id": "B",
+          "text": "The harmful code arrives in a trusted, signed update"
+        },
+        {
+          "id": "C",
+          "text": "It only works against very old systems"
+        },
+        {
+          "id": "D",
+          "text": "The attacker needs to be inside the building"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "The supplier's own signature vouches for the update. Watching what software does after an update helps to find such an attack."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "In a platform as a service (PaaS), who is responsible for patching the operating system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The software's end users"
+        },
+        {
+          "id": "B",
+          "text": "The cloud provider"
+        },
+        {
+          "id": "C",
+          "text": "The internet provider"
+        },
+        {
+          "id": "D",
+          "text": "The customer"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Architecture",
+      "difficulty": "entry",
+      "explanation": "The customer looks after the application, its data and who has access. In infrastructure as a service, the customer patches the operating system too."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Which idea is at the heart of zero trust?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Trust devices once they are on the office network"
+        },
+        {
+          "id": "B",
+          "text": "Give no one access to sensitive data"
+        },
+        {
+          "id": "C",
+          "text": "Use a single strong firewall at the edge"
+        },
+        {
+          "id": "D",
+          "text": "Check every request, wherever it comes from"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Being on the internal network proves nothing. Each request is judged by identity, device and context."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "A factory controls its machines from computers that must never stop. What is the safest way to connect that network to the office network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Over the guest Wi-Fi"
+        },
+        {
+          "id": "B",
+          "text": "Directly, with antivirus on every controller"
+        },
+        {
+          "id": "C",
+          "text": "Directly, with automatic updates at noon"
+        },
+        {
+          "id": "D",
+          "text": "Through a segmented zone with strict rules"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Operational technology often can't be patched or scanned safely, so the network around it does the protecting."
+    },
+    {
+      "id": "q20",
+      "type": "matching",
+      "prompt": "Match each method to what happens to a card number.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tokenization",
+          "pair": "A random value replaces it, and a vault keeps the link"
+        },
+        {
+          "id": "B",
+          "text": "Masking",
+          "pair": "Only the last digits are shown"
+        },
+        {
+          "id": "C",
+          "text": "Encryption",
+          "pair": "Anyone with the key can turn it back"
+        },
+        {
+          "id": "D",
+          "text": "Hashing",
+          "pair": "It becomes a fixed value that can't be turned back"
+        }
+      ],
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "A stolen token is worthless without the vault. Hashing alone is weak for card numbers, because there are few enough to try them all."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "A firewall loses power. It should keep blocking all traffic instead of letting everything through. What is this behavior called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Load shedding"
+        },
+        {
+          "id": "B",
+          "text": "Failover"
+        },
+        {
+          "id": "C",
+          "text": "Fail closed"
+        },
+        {
+          "id": "D",
+          "text": "Fail open"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Fail closed puts security first, and fail open puts availability first. A door on an escape route should fail open."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "Which recovery site can take over within minutes, because its systems run with current data all the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cold site"
+        },
+        {
+          "id": "B",
+          "text": "Offsite storage"
+        },
+        {
+          "id": "C",
+          "text": "Hot site"
+        },
+        {
+          "id": "D",
+          "text": "Warm site"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "entry",
+      "explanation": "A hot site costs the most. A warm site has equipment but needs its data restored, and a cold site is little more than a room with power."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "Ransomware encrypted the servers and the backup share as well. Which kind of backup would have survived?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A copy that is synced every minute"
+        },
+        {
+          "id": "B",
+          "text": "An immutable copy"
+        },
+        {
+          "id": "C",
+          "text": "A nightly snapshot on the same server"
+        },
+        {
+          "id": "D",
+          "text": "A second copy on the same share"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "An immutable backup can't be changed or deleted until its time is up, even by an administrator. A synced copy also syncs the damage."
+    },
+    {
+      "id": "q24",
+      "type": "true-false",
+      "prompt": "A backup counts as reliable once the backup job reports success.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Architecture",
+      "difficulty": "entry",
+      "explanation": "Only a test restore shows that the data is complete and that people know the steps."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "Which email record tells receiving servers what to do with mail that fails SPF and DKIM checks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PTR"
+        },
+        {
+          "id": "B",
+          "text": "DMARC"
+        },
+        {
+          "id": "C",
+          "text": "MX"
+        },
+        {
+          "id": "D",
+          "text": "BIMI"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "SPF lists the allowed servers and DKIM signs the message. DMARC sets the policy (none, quarantine or reject) and asks for reports."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "A laptop with customer data is being sold. Its SSD has been encrypted since the first day. What is the quickest reliable way to clear it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Format the drive quickly"
+        },
+        {
+          "id": "B",
+          "text": "Delete the files and empty the bin"
+        },
+        {
+          "id": "C",
+          "text": "Destroy the encryption key"
+        },
+        {
+          "id": "D",
+          "text": "Run a strong magnet over the drive"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Without the key the data is unreadable. This is called cryptographic erase. Magnets do nothing to an SSD."
+    },
+    {
+      "id": "q27",
+      "type": "ordering",
+      "prompt": "Put the steps of vulnerability management in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find the weaknesses with a scan"
+        },
+        {
+          "id": "B",
+          "text": "Rank them by risk"
+        },
+        {
+          "id": "C",
+          "text": "Fix or reduce them"
+        },
+        {
+          "id": "D",
+          "text": "Scan again to confirm"
+        },
+        {
+          "id": "E",
+          "text": "Report the result"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "The second scan matters: a patch that was installed but needs a restart still leaves the weakness."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "Two flaws are found. One scores 9.8 on a test server without a network connection. The other scores 7.5 on the public web shop and is being exploited right now. Which one do you fix first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one on the web shop"
+        },
+        {
+          "id": "B",
+          "text": "Both can wait for the monthly patches"
+        },
+        {
+          "id": "C",
+          "text": "The one on the test server"
+        },
+        {
+          "id": "D",
+          "text": "Whichever has the smaller patch"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The score is only one part of the risk. Exposure, active exploitation and the value of the system count too."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "A SIEM sends 400 alerts a day, and almost all of them are harmless. What should the team do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tune the rules that make the most noise"
+        },
+        {
+          "id": "B",
+          "text": "Hire more people to read the alerts"
+        },
+        {
+          "id": "C",
+          "text": "Turn the SIEM off at night"
+        },
+        {
+          "id": "D",
+          "text": "Send the alerts to everyone in the company"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Alert fatigue makes people miss the real one. Tuning lowers the noise and keeps the detection."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "Which sign-in method can't be phished, because it only works on the real website?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A one-time code from an app"
+        },
+        {
+          "id": "B",
+          "text": "A passkey"
+        },
+        {
+          "id": "C",
+          "text": "A security question"
+        },
+        {
+          "id": "D",
+          "text": "A code by text message"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "A passkey is tied to the site's domain, so the browser won't offer it to a look-alike. A person can be tricked into typing a code."
+    },
+    {
+      "id": "q31",
+      "type": "multiple-choice",
+      "prompt": "Linus moves from finance to IT and keeps his old finance access. What is this called, and what finds it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Privilege creep, found by access reviews"
+        },
+        {
+          "id": "B",
+          "text": "Federation, found by a port scan"
+        },
+        {
+          "id": "C",
+          "text": "Separation of duties, found by backups"
+        },
+        {
+          "id": "D",
+          "text": "Privilege escalation, found by antivirus"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Rights pile up with every new role. A regular review asks each manager whether the access is still needed."
+    },
+    {
+      "id": "q32",
+      "type": "matching",
+      "prompt": "Match each term to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSO",
+          "pair": "One sign-in opens many applications"
+        },
+        {
+          "id": "B",
+          "text": "MFA",
+          "pair": "Two or more kinds of proof"
+        },
+        {
+          "id": "C",
+          "text": "RBAC",
+          "pair": "Rights come from a person's job role"
+        },
+        {
+          "id": "D",
+          "text": "PAM",
+          "pair": "Admin accounts are locked away and lent out"
+        }
+      ],
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "A password plus a PIN isn't MFA, because both are something you know."
+    },
+    {
+      "id": "q33",
+      "type": "ordering",
+      "prompt": "Put the phases of incident response in the order CompTIA uses.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Preparation"
+        },
+        {
+          "id": "B",
+          "text": "Detection"
+        },
+        {
+          "id": "C",
+          "text": "Analysis"
+        },
+        {
+          "id": "D",
+          "text": "Containment"
+        },
+        {
+          "id": "E",
+          "text": "Eradication"
+        },
+        {
+          "id": "F",
+          "text": "Recovery"
+        },
+        {
+          "id": "G",
+          "text": "Lessons learned"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "Containment comes before eradication: stop the spread first, then remove the cause."
+    },
+    {
+      "id": "q34",
+      "type": "multiple-choice",
+      "prompt": "Which evidence should be collected first from a running computer that was broken into?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Last month's backup"
+        },
+        {
+          "id": "B",
+          "text": "The printed manuals"
+        },
+        {
+          "id": "C",
+          "text": "The contents of memory"
+        },
+        {
+          "id": "D",
+          "text": "The hard drive"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Start with what disappears first. Memory holds running processes, network connections and keys, and it is gone when the power goes."
+    },
+    {
+      "id": "q35",
+      "type": "multiple-choice",
+      "prompt": "A forensic examiner hashes a disk before and after making a copy. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make the copy smaller"
+        },
+        {
+          "id": "B",
+          "text": "To encrypt the evidence"
+        },
+        {
+          "id": "C",
+          "text": "To find deleted files faster"
+        },
+        {
+          "id": "D",
+          "text": "To prove that nothing was changed"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Equal hashes show that the copy is exact. The chain of custody records who held the evidence and when."
+    },
+    {
+      "id": "q36",
+      "type": "multiple-choice",
+      "prompt": "Which document says what must be done, such as 'passwords have at least 14 characters', without the steps to do it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A guideline"
+        },
+        {
+          "id": "B",
+          "text": "A playbook"
+        },
+        {
+          "id": "C",
+          "text": "A procedure"
+        },
+        {
+          "id": "D",
+          "text": "A standard"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "entry",
+      "explanation": "A policy sets the goal, a standard sets the measurable rule, a procedure lists the steps, and a guideline is advice."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "A server is worth $20,000. A flood would destroy half of it and is expected once every 10 years. What is the annualized loss expectancy?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$100,000"
+        },
+        {
+          "id": "B",
+          "text": "$1,000"
+        },
+        {
+          "id": "C",
+          "text": "$2,000"
+        },
+        {
+          "id": "D",
+          "text": "$10,000"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "The single loss is $20,000 × 0.5 = $10,000. Once in 10 years is a rate of 0.1, so $10,000 × 0.1 = $1,000 a year."
+    },
+    {
+      "id": "q38",
+      "type": "matching",
+      "prompt": "Match each decision to its risk strategy.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Buy cyber insurance",
+          "pair": "Transfer"
+        },
+        {
+          "id": "B",
+          "text": "Install a patch",
+          "pair": "Mitigate"
+        },
+        {
+          "id": "C",
+          "text": "Close down the risky service",
+          "pair": "Avoid"
+        },
+        {
+          "id": "D",
+          "text": "Sign off on it and carry on",
+          "pair": "Accept"
+        }
+      ],
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Someone with the authority to do so must accept a risk, and that decision is written down."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "Which agreement with a supplier promises a measurable level of service, such as 99.9% uptime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SLA"
+        },
+        {
+          "id": "B",
+          "text": "MOU"
+        },
+        {
+          "id": "C",
+          "text": "BPA"
+        },
+        {
+          "id": "D",
+          "text": "NDA"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "An SLA is a service-level agreement. An NDA protects secrets, an MOU states an intention, and a BPA sets the terms between business partners."
+    },
+    {
+      "id": "q40",
+      "type": "multiple-choice",
+      "prompt": "A person asks a company to delete the data it holds about them. Under the GDPR, which role decides why and how that data is processed, and so has to answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The subprocessor"
+        },
+        {
+          "id": "B",
+          "text": "The data processor"
+        },
+        {
+          "id": "C",
+          "text": "The data custodian"
+        },
+        {
+          "id": "D",
+          "text": "The data controller"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "A processor only works on the controller's instructions. A custodian looks after the systems that hold the data."
+    }
+  ]
+}

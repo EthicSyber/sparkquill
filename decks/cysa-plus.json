@@ -1,0 +1,1111 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "cysa-plus",
+  "title": "CompTIA CySA+ (CS0-004)",
+  "description": "Original practice questions weighted like the four CS0-004 domains: security operations, vulnerability management, incident response, and reporting. Many questions have logs or tool output to read. Not affiliated with or endorsed by CompTIA.",
+  "tags": [
+    "cybersecurity",
+    "comptia",
+    "cysa-plus",
+    "blue-team"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What do these proxy log lines suggest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A backup is running"
+        },
+        {
+          "id": "B",
+          "text": "A host is beaconing to a control server"
+        },
+        {
+          "id": "C",
+          "text": "A user is reading a news site"
+        },
+        {
+          "id": "D",
+          "text": "A web crawler is indexing the company's intranet"
+        }
+      ],
+      "answer": "B",
+      "code": "10:00:02 10.0.4.17 GET http://198.51.100.23/a.gif 200 43\n10:05:02 10.0.4.17 GET http://198.51.100.23/a.gif 200 43\n10:10:03 10.0.4.17 GET http://198.51.100.23/a.gif 200 43\n10:15:02 10.0.4.17 GET http://198.51.100.23/a.gif 200 43",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The same tiny request every 5 minutes to a bare IP address is typical of malware that asks for orders."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "On a Windows workstation, which parent and child process look most suspicious?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "services.exe starts svchost.exe"
+        },
+        {
+          "id": "B",
+          "text": "WINWORD.EXE starts powershell.exe"
+        },
+        {
+          "id": "C",
+          "text": "explorer.exe starts WINWORD.EXE"
+        },
+        {
+          "id": "D",
+          "text": "explorer.exe starts chrome.exe"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Word has no normal reason to start PowerShell. A harmful macro does."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "An analyst finds this command in a process log. What should happen next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Decode the Base64 text to see what it does"
+        },
+        {
+          "id": "B",
+          "text": "Delete PowerShell from every computer"
+        },
+        {
+          "id": "C",
+          "text": "Ignore it, because PowerShell is part of Windows"
+        },
+        {
+          "id": "D",
+          "text": "Run it on the same machine to see what happens"
+        }
+      ],
+      "answer": "A",
+      "code": "powershell.exe -NoP -W Hidden -Enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA...",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "-Enc takes Base64 text, which attackers use to hide a command. Decode it with a tool that only shows the text, or run it in a sandbox."
+    },
+    {
+      "id": "q4",
+      "type": "matching",
+      "prompt": "Match each Windows Security event ID to what it records.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4624",
+          "pair": "A successful logon"
+        },
+        {
+          "id": "B",
+          "text": "4625",
+          "pair": "A failed logon"
+        },
+        {
+          "id": "C",
+          "text": "4688",
+          "pair": "A new process"
+        },
+        {
+          "id": "D",
+          "text": "4720",
+          "pair": "A new user account"
+        },
+        {
+          "id": "E",
+          "text": "1102",
+          "pair": "The audit log was cleared"
+        }
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Event 1102 deserves a look every time. Few people clear the security log for a good reason."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "What is happening in this output?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "DNS tunneling"
+        },
+        {
+          "id": "B",
+          "text": "A zone transfer"
+        },
+        {
+          "id": "C",
+          "text": "A normal software update"
+        },
+        {
+          "id": "D",
+          "text": "DNS cache poisoning"
+        }
+      ],
+      "answer": "A",
+      "code": "query: 4d5a90000300000004000000ffff.t1.example.net TXT\nquery: 0000b80000000000000040000000.t1.example.net TXT\nquery: 00000000000000000000e8000000.t1.example.net TXT",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Long, random-looking names under one domain, with TXT queries, carry data out in small pieces. '4d5a' is even the start of a Windows program."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Mary signs in from Oslo at 09:00 and from Singapore at 09:40. What is the best first step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Block all traffic from Singapore"
+        },
+        {
+          "id": "B",
+          "text": "Delete her account"
+        },
+        {
+          "id": "C",
+          "text": "Check whether one of the sign-ins used a VPN"
+        },
+        {
+          "id": "D",
+          "text": "Wait to see whether it happens again next week"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "This is called impossible travel. A VPN or a cloud proxy is a common harmless cause. If there is none, end her sessions and reset the sign-in."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What does a SOAR platform add to a SIEM?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It scans source code for flaws"
+        },
+        {
+          "id": "B",
+          "text": "It runs playbooks that respond to alerts"
+        },
+        {
+          "id": "C",
+          "text": "It encrypts the network traffic"
+        },
+        {
+          "id": "D",
+          "text": "It stores the same logs for a much longer time"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "A SIEM collects logs and raises alerts. SOAR takes the repeated steps after that, such as looking up an address and opening a ticket."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "A threat hunter starts with the idea 'someone may be using stolen service accounts at night'. What is this idea called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An indicator of compromise"
+        },
+        {
+          "id": "B",
+          "text": "A hypothesis"
+        },
+        {
+          "id": "C",
+          "text": "A baseline"
+        },
+        {
+          "id": "D",
+          "text": "A playbook"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Hunting starts from a hypothesis and looks for proof in the data, without waiting for an alert."
+    },
+    {
+      "id": "q9",
+      "type": "matching",
+      "prompt": "Match each indicator to how hard it is for an attacker to change (the Pyramid of Pain).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hash of a file",
+          "pair": "Trivial"
+        },
+        {
+          "id": "B",
+          "text": "IP address",
+          "pair": "Easy"
+        },
+        {
+          "id": "C",
+          "text": "Custom attack tool",
+          "pair": "Challenging"
+        },
+        {
+          "id": "D",
+          "text": "Tactics and techniques",
+          "pair": "Tough"
+        }
+      ],
+      "decoys": [
+        "Impossible"
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Changing one byte gives a new hash. A new way of working takes months, so detections built on behavior last longest."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Two organizations want their tools to exchange threat intelligence. Which pair of standards describes the data and how it is transported?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SPF and DKIM"
+        },
+        {
+          "id": "B",
+          "text": "STIX and TAXII"
+        },
+        {
+          "id": "C",
+          "text": "SAML and OAuth"
+        },
+        {
+          "id": "D",
+          "text": "CVE and CVSS"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "STIX is the format that describes a threat. TAXII is the protocol that moves it between systems."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "An AI assistant sums up an alert and says that the host is clean. What should the analyst do before closing the case?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check the claim against the logs"
+        },
+        {
+          "id": "B",
+          "text": "Close it, because the tool saw all the data"
+        },
+        {
+          "id": "C",
+          "text": "Ask the assistant whether it is sure"
+        },
+        {
+          "id": "D",
+          "text": "Close it and lower the alert's severity"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "A language model can sound certain and be wrong. It speeds up the reading, and a person still owns the decision."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "An analyst wants to paste a customer's log into a public AI chatbot. What is the main problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sensitive data leaves the company's control"
+        },
+        {
+          "id": "B",
+          "text": "The log would be too short"
+        },
+        {
+          "id": "C",
+          "text": "The chatbot can only read a few lines of a log"
+        },
+        {
+          "id": "D",
+          "text": "The answer would come too slowly"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Logs hold names, addresses and tokens. Use an approved tool, or remove the sensitive parts first."
+    },
+    {
+      "id": "q13",
+      "type": "command",
+      "prompt": "Type the tcpdump command that captures packets on eth0 to or from host 203.0.113.9 and writes them to out.pcap. Give -i first, then -w, then the filter.",
+      "shell": "$",
+      "accept": [
+        "tcpdump -i eth0 -w out.pcap host 203.0.113.9",
+        "sudo tcpdump -i eth0 -w out.pcap host 203.0.113.9"
+      ],
+      "language": "bash",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "-w writes raw packets that Wireshark can open. The filter 'host' matches the address as source or destination."
+    },
+    {
+      "id": "q14",
+      "type": "command",
+      "prompt": "Type a command that prints the SHA-256 hash of the file sample.bin on Linux.",
+      "shell": "$",
+      "accept": [
+        "sha256sum sample.bin",
+        "sha256sum ./sample.bin",
+        "openssl dgst -sha256 sample.bin",
+        "openssl sha256 sample.bin",
+        "shasum -a 256 sample.bin"
+      ],
+      "language": "bash",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Look up the hash in a threat intelligence service before you upload the file itself. An upload can tell the attacker that you found it."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "Which figure estimates how likely a vulnerability is to be exploited in the next 30 days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "EPSS"
+        },
+        {
+          "id": "B",
+          "text": "CVSS"
+        },
+        {
+          "id": "C",
+          "text": "CWE"
+        },
+        {
+          "id": "D",
+          "text": "CPE"
+        }
+      ],
+      "answer": "A",
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "CVSS describes how severe a flaw is. EPSS gives a probability from 0 to 1. CWE names the kind of flaw and CPE names the product."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does this CVSS v3.1 vector describe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A remote attack that needs an administrator account"
+        },
+        {
+          "id": "B",
+          "text": "A remote attack that needs no login and no user action"
+        },
+        {
+          "id": "C",
+          "text": "An attack that needs physical access"
+        },
+        {
+          "id": "D",
+          "text": "An attack that only affects availability"
+        }
+      ],
+      "answer": "B",
+      "code": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "category": "Vulnerability Management",
+      "difficulty": "advanced",
+      "explanation": "AV:N is network, AC:L is low complexity, PR:N is no privileges and UI:N is no user interaction. With high impact on all three it scores 9.8."
+    },
+    {
+      "id": "q17",
+      "type": "multi-select",
+      "prompt": "Which facts raise the priority of a vulnerability? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The system can be reached from the internet"
+        },
+        {
+          "id": "B",
+          "text": "The system holds customer data"
+        },
+        {
+          "id": "C",
+          "text": "It is in CISA's Known Exploited Vulnerabilities catalog"
+        },
+        {
+          "id": "D",
+          "text": "The scanner found it on a Monday"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "Priority comes from the threat, the exposure and the value of the asset together."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "A scan without credentials reports an old OpenSSH version on a Linux server, but the vendor has patched it without changing the version number. What is this finding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A false positive"
+        },
+        {
+          "id": "B",
+          "text": "A zero-day"
+        },
+        {
+          "id": "C",
+          "text": "A false negative"
+        },
+        {
+          "id": "D",
+          "text": "A true positive"
+        }
+      ],
+      "answer": "A",
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "Vendors often backport a fix. A scan with credentials checks the installed package and avoids this mistake."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "How should you scan a fragile industrial controller?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run every plugin at full speed during a shift"
+        },
+        {
+          "id": "B",
+          "text": "Scan it twice to be sure"
+        },
+        {
+          "id": "C",
+          "text": "Use a web application scanner"
+        },
+        {
+          "id": "D",
+          "text": "Listen to its traffic passively"
+        }
+      ],
+      "answer": "D",
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "Active scans have crashed industrial devices. Passive tools learn the version from the traffic that is already there."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "A new flaw appears in a popular logging library. What tells you fastest which of your applications contain it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of all servers with their addresses and owners"
+        },
+        {
+          "id": "B",
+          "text": "A software bill of materials for each application"
+        },
+        {
+          "id": "C",
+          "text": "The firewall logs"
+        },
+        {
+          "id": "D",
+          "text": "The company's risk register"
+        }
+      ],
+      "answer": "B",
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "An SBOM lists every component and its version, including the ones that other libraries brought in."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "What does this web server log show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A port scan"
+        },
+        {
+          "id": "B",
+          "text": "Cross-site scripting"
+        },
+        {
+          "id": "C",
+          "text": "Directory traversal"
+        },
+        {
+          "id": "D",
+          "text": "SQL injection attempts"
+        }
+      ],
+      "answer": "D",
+      "code": "203.0.113.50 GET /item?id=7%27%20OR%201=1--%20 200\n203.0.113.50 GET /item?id=7%20UNION%20SELECT%20null,null--%20 500",
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "%27 is a single quote and %20 is a space. UNION SELECT tries to add rows from another table. Parameterized queries stop it."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "A patch would break an important application until its next release. What should be done until then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Install the patch anyway without a test"
+        },
+        {
+          "id": "B",
+          "text": "Accept it forever, because the application matters"
+        },
+        {
+          "id": "C",
+          "text": "Leave it out of the next report"
+        },
+        {
+          "id": "D",
+          "text": "Add a compensating control and record an exception"
+        }
+      ],
+      "answer": "D",
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "An exception has an owner, a reason and an end date. A web application firewall rule or a stricter network rule lowers the risk in the meantime."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "Which source gives tested settings for hardening an operating system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The CVE list"
+        },
+        {
+          "id": "B",
+          "text": "The EPSS feed"
+        },
+        {
+          "id": "C",
+          "text": "MITRE ATT&CK"
+        },
+        {
+          "id": "D",
+          "text": "CIS Benchmarks"
+        }
+      ],
+      "answer": "D",
+      "category": "Vulnerability Management",
+      "difficulty": "entry",
+      "explanation": "A benchmark is a baseline of secure settings. Scanners can compare a system with it."
+    },
+    {
+      "id": "q24",
+      "type": "matching",
+      "prompt": "Match each code flaw to the fix that suits it best.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQL injection",
+          "pair": "Parameterized queries"
+        },
+        {
+          "id": "B",
+          "text": "Cross-site scripting",
+          "pair": "Encoding the output"
+        },
+        {
+          "id": "C",
+          "text": "Path traversal",
+          "pair": "An allow list of file names"
+        },
+        {
+          "id": "D",
+          "text": "A password in the source code",
+          "pair": "A secrets manager"
+        }
+      ],
+      "category": "Vulnerability Management",
+      "difficulty": "intermediate",
+      "explanation": "Fix the cause in the code. Filters at the edge buy time but can be bypassed."
+    },
+    {
+      "id": "q25",
+      "type": "ordering",
+      "prompt": "Put the first five steps of the Lockheed Martin Cyber Kill Chain in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reconnaissance"
+        },
+        {
+          "id": "B",
+          "text": "Weaponization"
+        },
+        {
+          "id": "C",
+          "text": "Delivery"
+        },
+        {
+          "id": "D",
+          "text": "Exploitation"
+        },
+        {
+          "id": "E",
+          "text": "Installation"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Incident Response & Management",
+      "difficulty": "entry",
+      "explanation": "Command and control and then actions on objectives follow. The earlier you break the chain, the less there is to repair."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "What is MITRE ATT&CK?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A catalog of tactics and techniques seen in real attacks"
+        },
+        {
+          "id": "B",
+          "text": "A tool that runs simulated attacks against your own network"
+        },
+        {
+          "id": "C",
+          "text": "A law about reporting incidents"
+        },
+        {
+          "id": "D",
+          "text": "A list of software vulnerabilities"
+        }
+      ],
+      "answer": "A",
+      "category": "Incident Response & Management",
+      "difficulty": "entry",
+      "explanation": "Tactics are the goals, such as persistence. Techniques are the ways to reach them, such as a scheduled task. Teams use it to see what they can't detect yet."
+    },
+    {
+      "id": "q27",
+      "type": "matching",
+      "prompt": "Match each corner of the Diamond Model to an example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Adversary",
+          "pair": "A criminal group"
+        },
+        {
+          "id": "B",
+          "text": "Capability",
+          "pair": "A phishing kit"
+        },
+        {
+          "id": "C",
+          "text": "Infrastructure",
+          "pair": "A rented server"
+        },
+        {
+          "id": "D",
+          "text": "Victim",
+          "pair": "The accounting team"
+        }
+      ],
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "The model links the four. A known server can lead to other victims, and a tool to the group behind it."
+    },
+    {
+      "id": "q28",
+      "type": "multiple-choice",
+      "prompt": "Ransomware is spreading from one laptop. What should happen first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write the final report"
+        },
+        {
+          "id": "B",
+          "text": "Pay the ransom"
+        },
+        {
+          "id": "C",
+          "text": "Isolate the laptop from the network"
+        },
+        {
+          "id": "D",
+          "text": "Reinstall its operating system"
+        }
+      ],
+      "answer": "C",
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "Containment comes first. Leave the laptop on if you can, because its memory may hold the key or other evidence."
+    },
+    {
+      "id": "q29",
+      "type": "ordering",
+      "prompt": "Evidence disappears at different speeds. Put these sources in the order to collect them.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CPU registers and cache"
+        },
+        {
+          "id": "B",
+          "text": "Memory"
+        },
+        {
+          "id": "C",
+          "text": "Files on the disk"
+        },
+        {
+          "id": "D",
+          "text": "Backups on tape"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "This is the order of volatility: what is lost first is collected first."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "An analyst deletes the malware and closes the case. A week later it is back. Which step was probably missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Buying a new firewall"
+        },
+        {
+          "id": "B",
+          "text": "Finding the root cause"
+        },
+        {
+          "id": "C",
+          "text": "Lowering the severity"
+        },
+        {
+          "id": "D",
+          "text": "Informing the customers"
+        }
+      ],
+      "answer": "B",
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "Removing a file doesn't close the door it came through, such as a stolen password, a scheduled task or an unpatched service."
+    },
+    {
+      "id": "q31",
+      "type": "multiple-choice",
+      "prompt": "Why does a responder write down who held a hard drive, when, and for what reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To keep the chain of custody"
+        },
+        {
+          "id": "B",
+          "text": "To calculate the cost of the incident"
+        },
+        {
+          "id": "C",
+          "text": "To speed up the analysis"
+        },
+        {
+          "id": "D",
+          "text": "To back up the data"
+        }
+      ],
+      "answer": "A",
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "With a gap in the record, a court may refuse the evidence."
+    },
+    {
+      "id": "q32",
+      "type": "multiple-choice",
+      "prompt": "Which exercise lets managers and technicians talk through an incident around a table, without touching a system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A penetration test"
+        },
+        {
+          "id": "B",
+          "text": "A red team exercise"
+        },
+        {
+          "id": "C",
+          "text": "A tabletop exercise"
+        },
+        {
+          "id": "D",
+          "text": "A failover test"
+        }
+      ],
+      "answer": "C",
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "It is cheap and shows gaps in the plan, such as nobody knowing who may switch off the web shop."
+    },
+    {
+      "id": "q33",
+      "type": "multiple-choice",
+      "prompt": "What does this Linux output tell the responder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The disk is full"
+        },
+        {
+          "id": "B",
+          "text": "A program runs although its file was deleted"
+        },
+        {
+          "id": "C",
+          "text": "A file was encrypted"
+        },
+        {
+          "id": "D",
+          "text": "The program has crashed and left a core dump behind"
+        }
+      ],
+      "answer": "B",
+      "code": "$ ls -l /proc/4182/exe\nlrwxrwxrwx 1 www-data www-data 0 Nov 17 03:12 /proc/4182/exe -> /tmp/.x/upd (deleted)",
+      "category": "Incident Response & Management",
+      "difficulty": "advanced",
+      "explanation": "Attackers delete the file and leave the process running. You can still save a copy from /proc/4182/exe while it runs."
+    },
+    {
+      "id": "q34",
+      "type": "command",
+      "prompt": "On Linux, type the ss command that lists all TCP connections with numeric addresses and the process that owns each one.",
+      "shell": "$",
+      "accept": [
+        "(sudo +)?ss +-(?=[a-z]*t)(?=[a-z]*a)(?=[a-z]*n)(?=[a-z]*p)[tanp]{4}"
+      ],
+      "match": "regex",
+      "language": "bash",
+      "example": "sudo ss -tanp",
+      "category": "Incident Response & Management",
+      "difficulty": "intermediate",
+      "explanation": "Look for unknown programs that talk to outside addresses. Run it with sudo to see the processes of other users."
+    },
+    {
+      "id": "q35",
+      "type": "multiple-choice",
+      "prompt": "Who needs the short version of a vulnerability report, with risk and cost instead of technical detail?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "System administrators"
+        },
+        {
+          "id": "B",
+          "text": "Executives"
+        },
+        {
+          "id": "C",
+          "text": "Penetration testers"
+        },
+        {
+          "id": "D",
+          "text": "Developers"
+        }
+      ],
+      "answer": "B",
+      "category": "Reporting & Communication",
+      "difficulty": "entry",
+      "explanation": "Each reader gets what they need for a decision. Administrators need hosts, versions and steps."
+    },
+    {
+      "id": "q36",
+      "type": "matching",
+      "prompt": "Match each measure to what it tells you.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mean time to detect",
+          "pair": "How long an attack stays unseen"
+        },
+        {
+          "id": "B",
+          "text": "Mean time to respond",
+          "pair": "How long it takes to act on an alert"
+        },
+        {
+          "id": "C",
+          "text": "Number of recurring findings",
+          "pair": "Whether fixes last"
+        },
+        {
+          "id": "D",
+          "text": "False positive rate",
+          "pair": "How noisy the detections are"
+        }
+      ],
+      "category": "Reporting & Communication",
+      "difficulty": "intermediate",
+      "explanation": "Measures are useful as a trend. One number on its own says little."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "Which meeting looks at what went well and what should change after an incident?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The kickoff meeting"
+        },
+        {
+          "id": "B",
+          "text": "The lessons learned review"
+        },
+        {
+          "id": "C",
+          "text": "The daily stand-up"
+        },
+        {
+          "id": "D",
+          "text": "The change advisory board"
+        }
+      ],
+      "answer": "B",
+      "category": "Reporting & Communication",
+      "difficulty": "intermediate",
+      "explanation": "Hold it soon, while people remember the details, and look for causes instead of someone to blame."
+    },
+    {
+      "id": "q38",
+      "type": "multi-select",
+      "prompt": "Which can stand in the way of fixing a vulnerability? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A tested rollback procedure"
+        },
+        {
+          "id": "B",
+          "text": "A legacy system without vendor support"
+        },
+        {
+          "id": "C",
+          "text": "A service-level agreement that forbids downtime"
+        },
+        {
+          "id": "D",
+          "text": "A written remediation plan"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "category": "Reporting & Communication",
+      "difficulty": "intermediate",
+      "explanation": "Reports should name these obstacles and suggest a way around them, such as a maintenance window or a compensating control."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "During an incident a journalist calls the analyst on duty. What should the analyst do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Explain what is known so far"
+        },
+        {
+          "id": "B",
+          "text": "Ask the journalist to sign an NDA and then explain"
+        },
+        {
+          "id": "C",
+          "text": "Deny that anything happened"
+        },
+        {
+          "id": "D",
+          "text": "Pass the call to the communications team"
+        }
+      ],
+      "answer": "D",
+      "category": "Reporting & Communication",
+      "difficulty": "intermediate",
+      "explanation": "The communication plan names who may speak to the press, customers, regulators and police. One voice prevents contradictions."
+    },
+    {
+      "id": "q40",
+      "type": "multiple-choice",
+      "prompt": "A report says '312 critical findings'. What makes it more useful for the people who have to fix them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Grouping them by the action that removes the most"
+        },
+        {
+          "id": "B",
+          "text": "Leaving out the affected hosts to keep the report short"
+        },
+        {
+          "id": "C",
+          "text": "Listing them by discovery date"
+        },
+        {
+          "id": "D",
+          "text": "Adding the raw scanner output"
+        }
+      ],
+      "answer": "A",
+      "category": "Reporting & Communication",
+      "difficulty": "intermediate",
+      "explanation": "One patch often closes hundreds of findings. A short list of actions gets done, and a long list of findings doesn't."
+    }
+  ]
+}

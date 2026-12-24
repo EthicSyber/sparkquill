@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,749 questions and 61 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **44 decks, 1,909 questions and 61 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -127,12 +127,12 @@ Questions can also carry a **lesson** (a briefing shown before the question) and
 | Track | Decks |
 |---|---|
 | **Networking** | CCNA: Subnetting · Switching · Routing · Security · Labs · Mixed expert, OSI model, HTTP status codes |
-| **Cybersecurity** | CompTIA PenTest+ (PT0-003) · CompTIA SecAI+ (CY0-001) · OffSec OSCP+ (PEN-200) · EC-Council CPENT |
+| **Cybersecurity** | CompTIA Security+ (SY0-801) · CompTIA CySA+ (CS0-004) · CompTIA PenTest+ (PT0-003) · CompTIA SecAI+ (CY0-001) · INE eJPT · EC-Council CEH (v13) · OffSec OSCP+ (PEN-200) · EC-Council CPENT |
 | **Command line** | System recon: Linux · macOS · Windows, Shells and their use cases |
 | **Code** | Python Fundamentals · C# Fundamentals · Rust Fundamentals · C Fundamentals · SQL Fundamentals · NoSQL Fundamentals · KQL Fundamentals · Web Development Fundamentals |
 | **Other** | Computing trivia |
 
-Cert decks are original questions mapped to each exam's public objectives. SparkQuill is not affiliated with or endorsed by CompTIA, OffSec or EC-Council.
+Cert decks are original questions mapped to each exam's public objectives. SparkQuill is not affiliated with or endorsed by CompTIA, OffSec, EC-Council or INE.
 
 ## 🔒 One format, enforced everywhere
 

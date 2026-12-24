@@ -52,8 +52,8 @@ def test_shipped_decks_are_canonical():
 def test_shipped_decks_total():
     report = load_decks_dir(ROOT / "decks")
     assert report.ok
-    assert len(report.decks) == 40
-    assert sum(len(d) for _, d in report.decks) == 1749
+    assert len(report.decks) == 44
+    assert sum(len(d) for _, d in report.decks) == 1909
     timed = [q for _, d in report.decks for q in d if q.time_limit]
     assert len(timed) >= 40 and all(q.lesson or q.category for q in timed)
     # the nine legacy decks still hold their 308 questions (what came later has higher numbers)
@@ -66,7 +66,7 @@ def test_shipped_decks_total():
 
 
 def test_cyber_decks_have_original_question_disclaimer():
-    for deck_id in ("pentest-plus", "secai-plus", "oscp", "cpent"):  # cert decks
+    for deck_id in ("security-plus", "cysa-plus", "pentest-plus", "secai-plus", "ejpt", "ceh", "oscp", "cpent"):  # cert decks
         deck = load_deck(ROOT / "decks" / f"{deck_id}.json", check_filename=True)
         assert "cybersecurity" in deck.tags
         assert "Not affiliated with or endorsed by" in deck.description

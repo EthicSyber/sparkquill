@@ -9,7 +9,7 @@ from .schema import CATALOG_SCHEMA
 #: Decks listed here come first, in this order; others follow by title.
 PREFERRED_ORDER = (
     "ccna-subnetting", "ccna-switching", "ccna-routing", "ccna-security", "ccna-labs",
-    "ccna-mixed-expert", "pentest-plus", "oscp", "cpent", "secai-plus",
+    "ccna-mixed-expert", "security-plus", "cysa-plus", "pentest-plus", "secai-plus", "ejpt", "ceh", "oscp", "cpent",
     "python", "csharp", "web-dev", "shells-use-cases", "sysrecon-linux", "sysrecon-macos", "sysrecon-windows",
     "osi-model", "http-status-codes", "computing-trivia",
 )
