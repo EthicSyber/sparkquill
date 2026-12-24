@@ -28,6 +28,8 @@ npx playwright install chromium     # or set BROWSER_PATH to a Chromium you alre
 
 `settings.spec.mjs` runs the same axe checks in every color theme, and `tests/js/themes.test.mjs` works out the contrast of every color of a theme on every surface.
 
+A test has 30 seconds, and a machine in CI can be half as fast as yours. Keep a test under 10 seconds here: split a long one, or give it a limit that grows with the content, as `limitFor()` in `pages.spec.mjs` does.
+
 `npm run test:browser -- builder` runs one file, and `-- --ui` shows each step. When a test fails in CI, the run keeps a `browser-report` with a recording of what the page did.
 
 ## Deck wording

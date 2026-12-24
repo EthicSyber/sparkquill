@@ -41,25 +41,51 @@ for (const path of [
   });
 }
 
+/** Play the whole DECK, every other answer wrong. `look` runs on each question before it is answered. */
+async function play(page, look = async () => {}) {
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByRole('button', { name: 'Start run' }).click();
+  for (let i = 0; i < DECK.questions.length; i += 1) {
+    await look(`question ${i + 1}`);
+    await answer(page, { wrong: i % 2 === 0 });
+  }
+  await expect(page.locator('.results__score')).toBeVisible();
+}
+
+/** Play it as an exam, with one wrong answer. */
+async function playExam(page, look = async () => {}) {
+  await open(page, `play.html?deck=custom:${DECK.id}`);
+  await page.getByRole('radio', { name: /^Exam/ }).check();
+  await look('exam setup');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await page.getByRole('button', { name: 'Flag' }).click();
+  await look('exam question');
+  for (let i = 0; i < DECK.questions.length; i += 1) await answer(page, { wrong: i === 0, exam: true });
+  await expect(page.locator('.results__score')).toBeVisible();
+}
+
+// Three tests, because an audit takes up to two seconds and each test has its own time limit.
 test('a quiz is accessible from setup to results', async ({ page }) => {
   await importDeck(page);
   await audit(page, 'builder with a deck');
   await open(page, `play.html?deck=custom:${DECK.id}`);
   await audit(page, 'setup');
-  await page.getByRole('button', { name: 'Start run' }).click();
-  for (let i = 0; i < DECK.questions.length; i += 1) {
-    await audit(page, `question ${i + 1}`);
-    await answer(page, { wrong: i % 2 === 0 });
-  }
+  await play(page, (state) => audit(page, state));
   await audit(page, 'results');
-  await open(page, `play.html?deck=custom:${DECK.id}`);
-  await page.getByRole('radio', { name: /^Exam/ }).check();
-  await audit(page, 'exam setup');
-  await page.getByRole('button', { name: 'Start run' }).click();
-  await page.getByRole('button', { name: 'Flag' }).click();
-  await audit(page, 'exam question');
-  for (let i = 0; i < DECK.questions.length; i += 1) await answer(page, { wrong: i === 0, exam: true });
+});
+
+test('an exam is accessible from setup to results', async ({ page }) => {
+  await importDeck(page);
+  await play(page);
+  await playExam(page, (state) => audit(page, state));
   await audit(page, 'exam results');
+});
+
+test('the library, study cards and statistics are accessible after a few runs', async ({ page }) => {
+  test.slow(); // the library grows with every deck
+  await importDeck(page);
+  await play(page);
+  await playExam(page);
   await open(page, 'quizzes.html');
   await audit(page, 'study cards with questions');
   await open(page, 'play.html?deck=study:due');

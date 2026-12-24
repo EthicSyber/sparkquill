@@ -62,9 +62,12 @@ test('the menu opens and closes', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/terminal\.html$/);
 });
 
+// These two open one page for each lab or deck, so their time limit grows with the site.
+const limitFor = (count) => 30_000 + count * 1_000;
+
 test('every lab is listed and opens', async ({ page }) => {
-  test.slow();
   const { labs } = siteJson('labs/index.json');
+  test.setTimeout(limitFor(labs.length));
   await open(page, 'terminal.html');
   await expect(page.locator('a[href*="terminal.html?lab="]')).toHaveCount(labs.length);
   for (const lab of labs) {
@@ -76,6 +79,7 @@ test('every lab is listed and opens', async ({ page }) => {
 
 test('every deck is listed and opens', async ({ page }) => {
   const { decks } = siteJson('decks/index.json');
+  test.setTimeout(limitFor(decks.length));
   await open(page, 'quizzes.html');
   await expect(page.locator('#deck-grid .deck-card')).toHaveCount(decks.length);
   for (const deck of decks) {

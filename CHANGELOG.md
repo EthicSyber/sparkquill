@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.26] - 2026-12-24
+
+### Fixed
+
+- The browser check of a whole quiz could run out of time on a busy machine and hold back the site. It's now three checks with a limit each, and still looks at the same 14 screens.
+- The check that opens every deck has a time limit that grows with the number of decks, and so does the one that opens every lab.
+
 ## [1.25.25] - 2026-12-24
 
 ### Added
@@ -1834,7 +1841,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.25...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.26...HEAD
+[1.25.26]: https://github.com/EthicSyber/sparkquill/compare/v1.25.25...v1.25.26
 [1.25.25]: https://github.com/EthicSyber/sparkquill/compare/v1.25.24...v1.25.25
 [1.25.24]: https://github.com/EthicSyber/sparkquill/compare/v1.25.23...v1.25.24
 [1.25.23]: https://github.com/EthicSyber/sparkquill/compare/v1.25.22...v1.25.23
