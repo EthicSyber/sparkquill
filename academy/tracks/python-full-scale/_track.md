@@ -22,8 +22,6 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **coaldb** is an SQL database with its own files | run a service | build what others import: file formats, a query language, crash safety, speed |
 | 4 Expert | **hearthring** keeps one truth on five machines while some of them fail | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 to 3 are written, and level 4 follows in one of the next releases.
-
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the expense tracker](/tracks/python-projects/p05-expense-tracker) and [shipping a package](/tracks/python-projects/p09-ship-it) in the Python projects track. If you can follow those two, start here.
 
@@ -77,6 +75,19 @@ Level 2 uses one package, `aiohttp`. Its program is made for Linux and macOS, si
 | F3.7 | prove that it's right, and run faster | random SQL against SQLite, planted bugs, shrinking, profiling |
 
 Level 3 uses only the standard library. It runs on Linux and macOS, since Windows has no `fcntl`. On Windows, use WSL. If SQL is new to you, do a few lessons of [SQL foundations](/tracks/sql-foundations) before F3.5.
+
+## Level 4: hearthring
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | live in a simulated network, and lose data in it | servers without a clock, time that jumps, worlds that repeat, split brain |
+| F4.2 | judge whether its answers were possible | linearizability, searching with memory, shrinking a failure |
+| F4.3 | choose one leader, and never two | majorities, terms, votes, random patience |
+| F4.4 | store data on five servers that agree | the replicated log, safe commits, repeated commands, honest reads |
+| F4.5 | remember its promises after any crash | append-only files, atomic replacement, snapshots |
+| F4.6 | run for real, while its processes are killed | batching, a handshake with a secret key, chaos, swarm testing |
+
+Level 4 uses only the standard library, too. The simulation runs everywhere. For the real servers in F4.6, take Linux, macOS or WSL.
 
 ## Related
 

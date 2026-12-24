@@ -1777,6 +1777,630 @@
       "answer": "B",
       "category": "F3.7: Proof and speed",
       "explanation": "Then it reads the table into a dictionary. So it never does much more than twice the necessary work, whatever comes."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Server 2 hasn't heard from server 1 for a second. What does it know for certain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That server 1 has crashed and must be replaced"
+        },
+        {
+          "id": "B",
+          "text": "That the network between the two is broken"
+        },
+        {
+          "id": "C",
+          "text": "Nothing about whether server 1 is still working"
+        },
+        {
+          "id": "D",
+          "text": "That server 1 is slow, but will answer in the end"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: A world in a box",
+      "explanation": "Crashed, cut off and slow all look the same from outside. All the trouble of distributed systems comes from this."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the node return `Effects` and not send its messages itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that a simulation can carry them out, delay them or lose them"
+        },
+        {
+          "id": "B",
+          "text": "So that all messages can be sent together, in much larger groups"
+        },
+        {
+          "id": "C",
+          "text": "So that Python can check the types of all messages"
+        },
+        {
+          "id": "D",
+          "text": "So that the messages can be written to a file for the user"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: A world in a box",
+      "explanation": "The node decides, and the world around it acts. In a test, that world is a simulation."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "The network breaks in two, and each side has a server in charge that says yes to its clients. What's that called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Back pressure"
+        },
+        {
+          "id": "B",
+          "text": "Split brain"
+        },
+        {
+          "id": "C",
+          "text": "A deadlock"
+        },
+        {
+          "id": "D",
+          "text": "Write skew"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: A world in a box",
+      "explanation": "Afterwards there are two histories, and one of them has to be thrown away."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "What would destroy the repeatability of a simulated world?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A message that arrives twice"
+        },
+        {
+          "id": "B",
+          "text": "A heap that sorts the events by time"
+        },
+        {
+          "id": "C",
+          "text": "A random generator with a fixed seed"
+        },
+        {
+          "id": "D",
+          "text": "A server that calls `time.time()`"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: A world in a box",
+      "explanation": "Everything from outside has to come in as an argument: the time, the random numbers and the messages."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "What does linearizable mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All servers end up with the same data, as soon as nobody has written anything for a while"
+        },
+        {
+          "id": "B",
+          "text": "Each client sees its own changes, but maybe not those of others"
+        },
+        {
+          "id": "C",
+          "text": "It looks as if one machine did one thing after the other, in an order that fits the clock"
+        },
+        {
+          "id": "D",
+          "text": "All commands are carried out in the order of the clients' names"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: The judge",
+      "explanation": "If one operation was over before another began, the second one has to see its effect."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A `put` got no answer. What may the judge assume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It happened at any time since it was asked, or never"
+        },
+        {
+          "id": "B",
+          "text": "It failed, so its value must never be read"
+        },
+        {
+          "id": "C",
+          "text": "It happened at the moment when the client gave up"
+        },
+        {
+          "id": "D",
+          "text": "It happened, but only on one of the servers"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: The judge",
+      "explanation": "No answer means unknown. The command may still be on its way."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the search remember, so that it doesn't try every order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order in which all operations were placed"
+        },
+        {
+          "id": "B",
+          "text": "Which operations are placed, and the value now"
+        },
+        {
+          "id": "C",
+          "text": "How long each of the operations has taken"
+        },
+        {
+          "id": "D",
+          "text": "The names of the clients that were wrong before"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: The judge",
+      "explanation": "How we got there makes no difference for what can come next."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is there a second, very slow judge in the tests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes over when the history has become too long for the fast one"
+        },
+        {
+          "id": "B",
+          "text": "It checks the histories with more than one key"
+        },
+        {
+          "id": "C",
+          "text": "It measures how much faster the clever one has become"
+        },
+        {
+          "id": "D",
+          "text": "It's simple enough to be checked by reading, and both have to agree"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: The judge",
+      "explanation": "A clever program is tested best against a stupid one that's obviously right."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a leader need the votes of more than half of all servers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More than half of the servers are always alive"
+        },
+        {
+          "id": "B",
+          "text": "The votes are counted faster with an odd number"
+        },
+        {
+          "id": "C",
+          "text": "Any two majorities have a server in common"
+        },
+        {
+          "id": "D",
+          "text": "A leader has to send its messages to half of them"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: One leader",
+      "explanation": "That one server would have to vote twice in the same term, and it doesn't do that."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "How many servers may fail in a group of four, if a majority has to be left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Three"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: One leader",
+      "explanation": "A majority of four is three. So four servers survive no more than three servers do."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "A server votes and crashes before the vote was on its disk. What can happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its vote is lost, and the group never gets a leader again"
+        },
+        {
+          "id": "B",
+          "text": "It votes again in the same term, and there are two leaders"
+        },
+        {
+          "id": "C",
+          "text": "The candidate has to crash as well"
+        },
+        {
+          "id": "D",
+          "text": "Its log is overwritten by the other servers"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: One leader",
+      "explanation": "So first the disk, then the answer."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does each server wait for a random time before it starts an election?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that an attacker can't guess who the next leader is"
+        },
+        {
+          "id": "B",
+          "text": "So that the server with the slowest disk has the best chance to win"
+        },
+        {
+          "id": "C",
+          "text": "So that the disk has enough time to write everything"
+        },
+        {
+          "id": "D",
+          "text": "So that they don't all start at the same time and split the votes"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: One leader",
+      "explanation": "Measured: with equal patience, the worst case took 6.1 seconds, and with random patience 1.2."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a follower check before it takes new entries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the new entries are from its own term"
+        },
+        {
+          "id": "B",
+          "text": "Whether a majority has the new entries already"
+        },
+        {
+          "id": "C",
+          "text": "Whether it has the same entry right before them"
+        },
+        {
+          "id": "D",
+          "text": "Whether the client has asked for them before"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: One log for all",
+      "explanation": "If that one is the same, everything before it is the same too."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "The leader has sent an entry from an older term to a majority. Why doesn't it say yes yet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Another server could still win an election and overwrite it"
+        },
+        {
+          "id": "B",
+          "text": "The followers haven't carried out the entry yet"
+        },
+        {
+          "id": "C",
+          "text": "The client who sent the command has given up and is gone by now"
+        },
+        {
+          "id": "D",
+          "text": "An older term has a lower priority on the disk"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: One log for all",
+      "explanation": "Only when an entry of its own term has a majority, everything before it is safe."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "A client asks again, because the answer was lost. Where's the repetition noticed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the client, before it sends again"
+        },
+        {
+          "id": "B",
+          "text": "In the machine, on every server"
+        },
+        {
+          "id": "C",
+          "text": "In the leader's memory only"
+        },
+        {
+          "id": "D",
+          "text": "In the network, by comparing messages"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: One log for all",
+      "explanation": "If only the leader knew, the next leader would do the command a second time."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the leader ask the others before it answers a read?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The others may be running a newer version of the same program"
+        },
+        {
+          "id": "B",
+          "text": "The value is only stored on the followers"
+        },
+        {
+          "id": "C",
+          "text": "Each read has to be written into the log first"
+        },
+        {
+          "id": "D",
+          "text": "There may be a new leader already that it doesn't know about"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: One log for all",
+      "explanation": "A leader that was cut off would otherwise tell old stories."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "How does a server notice that a crash has cut off the last line of its file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file is smaller than it was before the crash"
+        },
+        {
+          "id": "B",
+          "text": "The operating system has marked the whole file as damaged"
+        },
+        {
+          "id": "C",
+          "text": "The checksum doesn't fit, or the end of the line is missing"
+        },
+        {
+          "id": "D",
+          "text": "The other servers tell it that a line is missing"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Nothing forgotten",
+      "explanation": "The line is cut off then. Nobody has relied on it, because the server speaks only after saving."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the safe way to replace a file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write a new one, `fsync`, rename it, then `fsync` the directory"
+        },
+        {
+          "id": "B",
+          "text": "Empty the old one, write the new content, then `fsync` it"
+        },
+        {
+          "id": "C",
+          "text": "Rename the old one, write a new one, then delete the old"
+        },
+        {
+          "id": "D",
+          "text": "Write the new content behind the old, then cut the front off"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Nothing forgotten",
+      "explanation": "The rename happens in one step. There's always one whole file with the right name."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a snapshot need besides the data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The votes of all elections up to now"
+        },
+        {
+          "id": "B",
+          "text": "The last command of each client, with its result"
+        },
+        {
+          "id": "C",
+          "text": "The addresses of all the other servers"
+        },
+        {
+          "id": "D",
+          "text": "All entries that led to the data"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Nothing forgotten",
+      "explanation": "Without it, a command that a client repeats would be done twice after a restart."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A server has lost its disk. Why must it not come back empty under its old number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its number is still used for its old network connection"
+        },
+        {
+          "id": "B",
+          "text": "It would become the leader because its log is the shortest"
+        },
+        {
+          "id": "C",
+          "text": "It would send its empty log to all the other servers"
+        },
+        {
+          "id": "D",
+          "text": "It has forgotten its votes and entries that others count on"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Nothing forgotten",
+      "explanation": "The majorities only work if each member remembers what it has promised."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is the server much faster with a hundred clients than with one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The clients take over a part of the work from the server"
+        },
+        {
+          "id": "B",
+          "text": "With many clients, `fsync` isn't necessary any more"
+        },
+        {
+          "id": "C",
+          "text": "One `fsync` serves everything that has gathered meanwhile"
+        },
+        {
+          "id": "D",
+          "text": "The work is spread over all five of the servers"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: Real machines",
+      "explanation": "The more there is to do, the larger the batches get, all by themselves."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "The queue to another server is full. Why may the oldest message be thrown away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The protocol expects that messages get lost"
+        },
+        {
+          "id": "B",
+          "text": "The oldest message is always a repeated one"
+        },
+        {
+          "id": "C",
+          "text": "The other server has surely crashed by then"
+        },
+        {
+          "id": "D",
+          "text": "The client will notice it and complain"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: Real machines",
+      "explanation": "Waiting would be worse: one slow server would stop all the others."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the challenge, a new random number for each connection, prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That somebody reads the messages on the line"
+        },
+        {
+          "id": "B",
+          "text": "That somebody uses a recorded answer again"
+        },
+        {
+          "id": "C",
+          "text": "That two servers connect at the same time"
+        },
+        {
+          "id": "D",
+          "text": "That a server forgets the secret key"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: Real machines",
+      "explanation": "It doesn't encrypt anything. For that, use TLS or WireGuard."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "What is swarm testing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many computers run the same test at once"
+        },
+        {
+          "id": "B",
+          "text": "Many users try out the program by hand"
+        },
+        {
+          "id": "C",
+          "text": "Each bug is tested by a separate program"
+        },
+        {
+          "id": "D",
+          "text": "Each run gets its own random mixture of trouble"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: Real machines",
+      "explanation": "Some bugs only appear in extreme mixtures, for example when nothing is lost but servers crash all the time."
     }
   ]
 }

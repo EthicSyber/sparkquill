@@ -37,11 +37,11 @@ You may know the binary tree: each node has two children. For 100,000 rows, it's
 A page has room for much more than two children. If a node holds 300 keys, it can choose between 301 ways. Then two levels reach 90,000 pages, and three reach 27 million. So we fill whole pages with keys:
 
 ```text
-                 [ 13,000 | 26,000 | ... ]                    one root
-          /              |               \
-   [ 90 | 180 | ... ]  [ ... ]        [ ... ]                 a few branches
-    /     |     \
- rows   rows   rows    ...                                    many leaves
+one root      [ 13,000 | 26,000 ]
+               /       |       \
+branches  [ 90 |180 ] [...]  [...]
+           /   |   \
+leaves   rows rows rows  ... many
 ```
 
 - **Leaves** hold the rows, sorted by key.

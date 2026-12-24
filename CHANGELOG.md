@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.30] - 2026-12-24
+
+### Added
+
+- **Python full scale, level 4: hearthring** (F4.1 to F4.6), a small store on five servers that agree with each other while some of them fail. It uses the Raft method, and is written without a package. It has a simulated network that repeats any failure from its seed, a judge that checks whether the answers were possible, elections, a shared log, snapshots, real servers with a key, and a command that kills and freezes them. It has about 1,700 lines and 119 tests. One lesson plants eleven bugs and measures which ones the tests find.
+- With it, the track is complete: four programs in 23 lessons. 24 more questions in its quiz, and six achievements, one of them for the whole track.
+
+### Fixed
+
+- The drawing of the tree in F3.2 fits on a phone.
+
 ## [1.25.29] - 2026-12-24
 
 ### Added
@@ -1865,7 +1876,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.29...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.30...HEAD
+[1.25.30]: https://github.com/EthicSyber/sparkquill/compare/v1.25.29...v1.25.30
 [1.25.29]: https://github.com/EthicSyber/sparkquill/compare/v1.25.28...v1.25.29
 [1.25.28]: https://github.com/EthicSyber/sparkquill/compare/v1.25.27...v1.25.28
 [1.25.27]: https://github.com/EthicSyber/sparkquill/compare/v1.25.26...v1.25.27

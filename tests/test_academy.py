@@ -71,7 +71,7 @@ def test_the_real_academy_loads_cleanly():
     python = next(t for t in academy.tracks if t.id == "python-projects")
     assert python.school == "Python" and python.written == 13 and len(python.lessons) == 13
     full = next(t for t in academy.tracks if t.id == "python-full-scale")
-    assert full.school == "Python" and full.written == len(full.lessons) == 17
+    assert full.school == "Python" and full.written == len(full.lessons) == 23
     js_full = next(t for t in academy.tracks if t.id == "javascript-full-scale")
     assert js_full.school.startswith("Web") and js_full.written == len(js_full.lessons) == 17
     django = next(t for t in academy.tracks if t.id == "django")

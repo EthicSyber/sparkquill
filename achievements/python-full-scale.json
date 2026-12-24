@@ -176,6 +176,80 @@
           "python-full-scale/f3-7-proof"
         ]
       }
+    },
+    {
+      "id": "l4-split-brain",
+      "name": "Split brain",
+      "tier": "foothold",
+      "about": "You cut a simulated network in two, and wrote the judge that proves what went wrong.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f4-1-a-world-in-a-box",
+          "python-full-scale/f4-2-the-judge"
+        ]
+      }
+    },
+    {
+      "id": "l4-quorum",
+      "name": "Quorum reached",
+      "tier": "foothold",
+      "about": "You let five servers elect a leader, thousands of times, and never two in the same term.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f4-3-one-leader"
+        ]
+      }
+    },
+    {
+      "id": "l4-replicated-truth",
+      "name": "Single source of truth",
+      "tier": "foothold",
+      "about": "You kept one log the same on five machines, through crashes, lost messages and torn files.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f4-4-one-log-for-all",
+          "python-full-scale/f4-5-nothing-forgotten"
+        ]
+      }
+    },
+    {
+      "id": "l4-chaos-engineer",
+      "name": "Chaos engineer",
+      "tier": "foothold",
+      "about": "You killed and froze real servers under load, and planted eleven bugs to test your tests.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f4-6-real-machines"
+        ]
+      }
+    },
+    {
+      "id": "l4-fault-tolerant",
+      "name": "Last node standing",
+      "tier": "escalation",
+      "about": "You finished hearthring, a store that keeps its promises while its servers are dying.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f4-1-a-world-in-a-box",
+          "python-full-scale/f4-2-the-judge",
+          "python-full-scale/f4-3-one-leader",
+          "python-full-scale/f4-4-one-log-for-all",
+          "python-full-scale/f4-5-nothing-forgotten",
+          "python-full-scale/f4-6-real-machines"
+        ]
+      }
+    },
+    {
+      "id": "full-scale-engineer",
+      "name": "Systems architect",
+      "tier": "root",
+      "about": "You built a network auditor, a service, a database and a cluster, and broke each one on purpose.",
+      "needs": {
+        "track": "python-full-scale",
+        "quizzes": {
+          "python-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }
