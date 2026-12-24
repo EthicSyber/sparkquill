@@ -1,0 +1,1653 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sql-full-scale-quiz",
+  "title": "SQL full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the SQL full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "sql",
+    "postgresql"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Two people run `SELECT at::date, count(*) ... GROUP BY 1` on the same `timestamptz` column and get different days. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows come back in a random order"
+        },
+        {
+          "id": "B",
+          "text": "One of them has a newer server version"
+        },
+        {
+          "id": "C",
+          "text": "The cast uses the time zone of each session"
+        },
+        {
+          "id": "D",
+          "text": "The dates are rounded to the nearest day"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: One event, one row, one day",
+      "explanation": "A `timestamptz` is a moment without a day. Write the zone down: `(at AT TIME ZONE 'Europe/Berlin')::date`."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "A phone has a wrong clock. It writes down when something happened and when it sent it, and the server adds when it came in. How do you repair the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add `received - sent` to the time of the event"
+        },
+        {
+          "id": "B",
+          "text": "Take the time at which the server received it"
+        },
+        {
+          "id": "C",
+          "text": "Throw away all events of phones with a wrong clock"
+        },
+        {
+          "id": "D",
+          "text": "Add one hour until the time isn't in the future"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: One event, one row, one day",
+      "explanation": "`received - sent` is how far the clock was off, plus a very short way over the network."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "A report counts events per day with `GROUP BY`. What happens on a day without events?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The day shows a count of 0"
+        },
+        {
+          "id": "B",
+          "text": "The day shows NULL as the count"
+        },
+        {
+          "id": "C",
+          "text": "The query ends with an error"
+        },
+        {
+          "id": "D",
+          "text": "The day isn't in the report"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: One event, one row, one day",
+      "explanation": "There's no row, so there's no group. Begin with a calendar and `LEFT JOIN` the events. Then count a column of the events, because `count(*)` would say 1."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with \"all clicks in the same hour are one visit\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs more memory than a window function"
+        },
+        {
+          "id": "B",
+          "text": "A visit that crosses the full hour is cut in two"
+        },
+        {
+          "id": "C",
+          "text": "It can't be written with `GROUP BY`"
+        },
+        {
+          "id": "D",
+          "text": "It only works in the UTC time zone"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Visits and the people behind them",
+      "explanation": "Buckets have fixed borders. Ask how long the pause before each click was."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "You've marked each row that begins a new visit with 1. How do you number the visits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With `rank()` over all of the marks"
+        },
+        {
+          "id": "B",
+          "text": "With a running `sum()` of the marks"
+        },
+        {
+          "id": "C",
+          "text": "With `row_number()` over all rows"
+        },
+        {
+          "id": "D",
+          "text": "With `count(DISTINCT)` of the marks"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Visits and the people behind them",
+      "explanation": "The sum goes up by one at each beginning, so all rows of one visit have the same number."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Two clicks have exactly the same time. What does `ORDER BY at, key` prevent in a window?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That one of the two clicks gets lost"
+        },
+        {
+          "id": "B",
+          "text": "That both clicks become one row"
+        },
+        {
+          "id": "C",
+          "text": "That the window reads the table twice"
+        },
+        {
+          "id": "D",
+          "text": "That the result changes from run to run"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: Visits and the people behind them",
+      "explanation": "Without something unique at the end, PostgreSQL may take the two rows in either order."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "You count people for each step on its own, and more of them uploaded a file than signed up. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule that each step comes after the one before"
+        },
+        {
+          "id": "B",
+          "text": "A `DISTINCT` in the count of the uploads"
+        },
+        {
+          "id": "C",
+          "text": "An index on the name of the event"
+        },
+        {
+          "id": "D",
+          "text": "A row for each step that nobody reached"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Where people drop out",
+      "explanation": "Some people try an upload before they have an account. A funnel has to follow each person in the right order."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "The first payment comes 14 days after the sign-up. Who has to be left out when you measure how many pay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "People who've never uploaded a file"
+        },
+        {
+          "id": "B",
+          "text": "People who paid more than one time"
+        },
+        {
+          "id": "C",
+          "text": "People who signed up less than 14 days ago"
+        },
+        {
+          "id": "D",
+          "text": "People who signed up on a weekend"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Where people drop out",
+      "explanation": "Their time isn't over yet. If you count them as lost, the report is too pessimistic."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The report stores one number per person: how far they got. Why can step 3 never have more people than step 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The steps are sorted by the number of people"
+        },
+        {
+          "id": "B",
+          "text": "A `CHECK` constraint refuses such a report"
+        },
+        {
+          "id": "C",
+          "text": "Whoever got to 3 is counted for 2 as well"
+        },
+        {
+          "id": "D",
+          "text": "Each person is only counted at their last step"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Where people drop out",
+      "explanation": "`count(*) FILTER (WHERE far >= nr)` can only get smaller when `nr` grows."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "With weeks of the calendar, people who sign up on Sunday look very loyal in \"week 1\". Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their next week begins a few hours later"
+        },
+        {
+          "id": "B",
+          "text": "They have more time to read at the weekend"
+        },
+        {
+          "id": "C",
+          "text": "Sunday belongs to two weeks at once"
+        },
+        {
+          "id": "D",
+          "text": "Fewer people sign up on a Sunday"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Who's still here?",
+      "explanation": "Count weeks of the account's own life: the first seven days are week 0, whichever day it was."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "In a retention table, a cohort has an empty cell for week 6 and not a 0. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody from this cohort came in week 6"
+        },
+        {
+          "id": "B",
+          "text": "Week 6 isn't over yet for this cohort"
+        },
+        {
+          "id": "C",
+          "text": "The events of week 6 were deleted"
+        },
+        {
+          "id": "D",
+          "text": "The cohort has fewer than six accounts"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Who's still here?",
+      "explanation": "0 is a result, and NULL is \"we don't know yet\". If you mix them up, the newest cohorts always look terrible."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "The average over all cohorts goes up at week 11, but no cohort does. How is that possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rounding adds up over eleven weeks"
+        },
+        {
+          "id": "B",
+          "text": "Old accounts are counted more than once"
+        },
+        {
+          "id": "C",
+          "text": "The average leaves out cohorts with 0"
+        },
+        {
+          "id": "D",
+          "text": "Each week is an average of different cohorts"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Who's still here?",
+      "explanation": "Only the oldest cohorts have reached week 11. If the first one was a good one, the line goes up."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "In the result of a `CUBE`, a row has `device` NULL. How do you know whether it's the total or an unknown device?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask `device IS NULL`"
+        },
+        {
+          "id": "B",
+          "text": "Look at the largest count"
+        },
+        {
+          "id": "C",
+          "text": "Look at the order of the rows"
+        },
+        {
+          "id": "D",
+          "text": "Ask `GROUPING(device)`"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Totals that add up",
+      "explanation": "`GROUPING(device)` is 1 only if the row is a total over all devices."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "You have the number of different people for each day. How do you get the number for the week?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add up the seven days"
+        },
+        {
+          "id": "B",
+          "text": "Count the week again from the events"
+        },
+        {
+          "id": "C",
+          "text": "Take the largest of the seven days"
+        },
+        {
+          "id": "D",
+          "text": "Take the average, times seven"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Totals that add up",
+      "explanation": "Whoever came on three days would count three times. Different people can't be added."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A new page is better on phones and better on laptops, and worse for both together. What's going on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two pages were shown to a different mix of devices"
+        },
+        {
+          "id": "B",
+          "text": "One of the three numbers must have been worked out wrong"
+        },
+        {
+          "id": "C",
+          "text": "Some people were counted on their phone and their laptop"
+        },
+        {
+          "id": "D",
+          "text": "There were too few people on one of the two devices"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Totals that add up",
+      "explanation": "That's Simpson's paradox. The new page was mostly shown on phones, where few people sign up anyway."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Two groups are members of each other. What does a recursive query with `UNION ALL` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It ends with an error about the circle"
+        },
+        {
+          "id": "B",
+          "text": "It follows the circle once and then stops"
+        },
+        {
+          "id": "C",
+          "text": "It goes around in the circle and never ends"
+        },
+        {
+          "id": "D",
+          "text": "It leaves out both groups in the result"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: How far can one account get?",
+      "explanation": "Each round finds the same rows again. `UNION` throws away rows that were there before, and so it ends."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "You add `steps + 1` to a recursive query with `UNION`, and now it hangs on a circle. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`UNION` doesn't work with numbers that are worked out"
+        },
+        {
+          "id": "B",
+          "text": "The steps are only counted after the whole query is done"
+        },
+        {
+          "id": "C",
+          "text": "The rows are different each time, so none is thrown away"
+        },
+        {
+          "id": "D",
+          "text": "A recursive query may only have a single column in it"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: How far can one account get?",
+      "explanation": "`UNION` compares whole rows, and the same node after 3 and after 5 steps isn't the same row. `CYCLE` helps."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the name of the recursive query stand for inside its second half?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows that the last round has found"
+        },
+        {
+          "id": "B",
+          "text": "All rows that have been found so far"
+        },
+        {
+          "id": "C",
+          "text": "The rows of the first half, each time"
+        },
+        {
+          "id": "D",
+          "text": "The rows that will be found next"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: How far can one account get?",
+      "explanation": "Because it can't see everything that was found before, some searches need a loop and a table in place of it."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does \"follow all ways and take the shortest\" fail on a net with thousands of nodes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ways don't fit into an array any more"
+        },
+        {
+          "id": "B",
+          "text": "The shortest way is often found too early"
+        },
+        {
+          "id": "C",
+          "text": "A recursive query ends after 100 rounds"
+        },
+        {
+          "id": "D",
+          "text": "The number of ways explodes with their length"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: The shortest way to the crown",
+      "explanation": "There may be a few thousand places and still billions of ways between them. Remember places, not ways."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A breadth-first search goes out ring by ring. When may it forget a way that leads to a node?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the way has a circle further back"
+        },
+        {
+          "id": "B",
+          "text": "If the node was already reached before"
+        },
+        {
+          "id": "C",
+          "text": "If the node has more than one neighbour"
+        },
+        {
+          "id": "D",
+          "text": "If the way is longer than the last one"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: The shortest way to the crown",
+      "explanation": "The first ring that reaches a node is the shortest. Anything that comes later can't be better."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Now each step has a price. Why isn't the first way to a node always the cheapest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rings are worked out in an order that isn't fixed"
+        },
+        {
+          "id": "B",
+          "text": "Three cheap steps can cost less than one expensive step"
+        },
+        {
+          "id": "C",
+          "text": "A price can change while the search is still running"
+        },
+        {
+          "id": "D",
+          "text": "The cheapest way always has the largest number of steps"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: The shortest way to the crown",
+      "explanation": "So an answer must be replaced when a better one turns up, and its neighbours have to be looked at again."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of 5,000 accounts can reach the crown? What's the quickest way to find out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Search 5,000 times, once per account"
+        },
+        {
+          "id": "B",
+          "text": "Search from the account with most rights"
+        },
+        {
+          "id": "C",
+          "text": "Search from every group in between"
+        },
+        {
+          "id": "D",
+          "text": "Search once, backwards from the crown"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Everyone at once",
+      "explanation": "One goal and many beginnings: turn the question around. One search finds everybody who can get there."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "The answer for each node is packed into a `bit varying`, one bit per account. How do you put together what several neighbours know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`bit_or`"
+        },
+        {
+          "id": "B",
+          "text": "`bit_and`"
+        },
+        {
+          "id": "C",
+          "text": "`bit_count`"
+        },
+        {
+          "id": "D",
+          "text": "`string_agg`"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Everyone at once",
+      "explanation": "A bit is 1 if at least one of the neighbours has it. `bit_count` then says how many accounts that are."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The program for everybody at once works in rounds. When is it done?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When all of the bits are set to 1"
+        },
+        {
+          "id": "B",
+          "text": "When each node had its turn once"
+        },
+        {
+          "id": "C",
+          "text": "When a round has changed nothing"
+        },
+        {
+          "id": "D",
+          "text": "When it's back at the first node"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Everyone at once",
+      "explanation": "Bits are only ever added, so at some point nothing is new. That's why circles do no harm."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Greedy always takes the cut that protects the most people. Why did it miss a plan with only two cuts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both of them cut the same edge"
+        },
+        {
+          "id": "B",
+          "text": "It tries the edges in a random order"
+        },
+        {
+          "id": "C",
+          "text": "Each of the two does nothing alone"
+        },
+        {
+          "id": "D",
+          "text": "It isn't allowed to cut twice"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: The fewest cuts",
+      "explanation": "If you only look one step ahead, you can't see that two useless steps are perfect together."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "There are two ways to the crown that have no edge in common. What does that prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At least two cuts are needed"
+        },
+        {
+          "id": "B",
+          "text": "At most two cuts are needed"
+        },
+        {
+          "id": "C",
+          "text": "Exactly two people are exposed"
+        },
+        {
+          "id": "D",
+          "text": "Every plan needs these two edges"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: The fewest cuts",
+      "explanation": "One cut can only close one of them. If you also have a plan with two cuts, you've proved that it's the best."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean when the search goes backwards over an edge that's already used?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has found a circle in the net"
+        },
+        {
+          "id": "B",
+          "text": "It takes back a decision it made earlier"
+        },
+        {
+          "id": "C",
+          "text": "It has found an edge that can't be cut"
+        },
+        {
+          "id": "D",
+          "text": "It begins again from the crown"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: The fewest cuts",
+      "explanation": "The old way is led somewhere else, and there's room for one more. Without this, the search can get stuck too early."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "A nightly job changes a table and writes down what has changed. Why in one command with `RETURNING`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The history can then be read by several people at once"
+        },
+        {
+          "id": "B",
+          "text": "The command then doesn't need a transaction around it"
+        },
+        {
+          "id": "C",
+          "text": "The changed rows are then sorted by the time of the change"
+        },
+        {
+          "id": "D",
+          "text": "The history then has exactly the rows that were changed"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: The morning after",
+      "explanation": "With two commands, something can change in between, or the second one can have a slightly different condition."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Yesterday's export failed. The report compares with `day - 1`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compares with the day before yesterday by itself"
+        },
+        {
+          "id": "B",
+          "text": "It ends with an error about a missing day"
+        },
+        {
+          "id": "C",
+          "text": "Nothing looks new, because nothing was loaded"
+        },
+        {
+          "id": "D",
+          "text": "Everything looks new, because there's no yesterday"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: The morning after",
+      "explanation": "Take the last night that there really was: `max(day)` of those before. False alarms teach people to look away."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a foreign key with `DEFERRABLE INITIALLY DEFERRED` allow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A row may point to one that will never be in the table"
+        },
+        {
+          "id": "B",
+          "text": "A row may point to one that comes later in the transaction"
+        },
+        {
+          "id": "C",
+          "text": "The key is checked by a job at night and not by the command"
+        },
+        {
+          "id": "D",
+          "text": "The key is only checked for rows that are read again"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: The morning after",
+      "explanation": "It's checked at `COMMIT`. Until then, the order in which you insert doesn't matter."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "You've stored the average of Monday and of Tuesday. What else do you need for the average of both days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of values of each day"
+        },
+        {
+          "id": "B",
+          "text": "The largest value of each day"
+        },
+        {
+          "id": "C",
+          "text": "The deviation of each day"
+        },
+        {
+          "id": "D",
+          "text": "The median of each day"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: An aggregate of your own",
+      "explanation": "Monday may have had ten requests and Tuesday a million. The averages have to be weighed."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `sum(x*x)/n - avg(x)²` give nonsense for ten times in seconds since 1970?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of squares doesn't fit into a `double precision`"
+        },
+        {
+          "id": "B",
+          "text": "The formula is only right for more than 30 values"
+        },
+        {
+          "id": "C",
+          "text": "Two huge numbers are subtracted that are nearly equal"
+        },
+        {
+          "id": "D",
+          "text": "Times can't be squared without changing their unit first"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: An aggregate of your own",
+      "explanation": "A `double precision` has about 16 digits. What's left after subtracting is mostly rounding. Welford's method works with distances from the mean."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `COMBINEFUNC` make possible for an aggregate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two aggregates can share one name"
+        },
+        {
+          "id": "B",
+          "text": "The state can be of any type"
+        },
+        {
+          "id": "C",
+          "text": "Several processes work on parts of the table"
+        },
+        {
+          "id": "D",
+          "text": "NULLs are left out by themselves"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: An aggregate of your own",
+      "explanation": "Each process has its own state, and at the end the states are put together."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A dashboard shows the average of the p99 of 24 hours as \"p99 of the day\". What's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can be far off, and you can't see it from the number"
+        },
+        {
+          "id": "B",
+          "text": "It's right if each hour had a similar number of requests"
+        },
+        {
+          "id": "C",
+          "text": "It's always a bit too high, so you're on the safe side"
+        },
+        {
+          "id": "D",
+          "text": "It's within one percent as soon as there are many hours"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Percentiles you can merge",
+      "explanation": "Percentiles can't be averaged. You need something that keeps the shape of the values, like buckets."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "The sketch puts values into buckets, and each bucket is 2 % wider than the one before. What does that promise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An error of at most 1 millisecond for every value"
+        },
+        {
+          "id": "B",
+          "text": "An exact answer as long as there are enough buckets"
+        },
+        {
+          "id": "C",
+          "text": "The same number of values in every one of the buckets"
+        },
+        {
+          "id": "D",
+          "text": "An error of about 1 % for small and for large values"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Percentiles you can merge",
+      "explanation": "The error grows with the value. 1 % of 10 ms and 1 % of 10 seconds are both fine."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens to the error if you merge a thousand sketches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows a thousand times"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It gets smaller each time"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the order"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Percentiles you can merge",
+      "explanation": "Merging adds the counts of the same buckets. That gives the same sketch as if all values had been put into one."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "The sketch throws each person on a board with a hash. Why does somebody who comes ten times count once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The board remembers the names it has seen"
+        },
+        {
+          "id": "B",
+          "text": "The same name always hits the same hole"
+        },
+        {
+          "id": "C",
+          "text": "The hash of the second visit is ignored"
+        },
+        {
+          "id": "D",
+          "text": "Each hole can only be hit by one person"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Counting people without remembering them",
+      "explanation": "A hash is like a die that always falls the same way for the same person. Hitting a full hole changes nothing."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the number of empty holes tell how many people there were?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each empty hole stands for one missing person"
+        },
+        {
+          "id": "B",
+          "text": "The first empty hole has the number of people"
+        },
+        {
+          "id": "C",
+          "text": "The empty holes are the people who came twice"
+        },
+        {
+          "id": "D",
+          "text": "The more people, the fewer holes are left empty"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Counting people without remembering them",
+      "explanation": "Two people can share a hole, so counting the full ones isn't enough. How many are still empty lets you work out how many throws there were."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you merge the boards of Monday and Tuesday?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`OR` of the bits"
+        },
+        {
+          "id": "B",
+          "text": "`AND` of the bits"
+        },
+        {
+          "id": "C",
+          "text": "Add the two estimates"
+        },
+        {
+          "id": "D",
+          "text": "Take the fuller board"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Counting people without remembering them",
+      "explanation": "A hole is full if anybody hit it on either day. Whoever came on both days hits the same hole, and counts once."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A table has a column of your own type, and your deploy script runs `DROP SCHEMA stat CASCADE`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The column becomes text, and keeps its data"
+        },
+        {
+          "id": "B",
+          "text": "The script ends with an error about the table"
+        },
+        {
+          "id": "C",
+          "text": "The column is dropped, with all of its data"
+        },
+        {
+          "id": "D",
+          "text": "The column stays, and gets the new type later"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: An extension that others can install",
+      "explanation": "`CASCADE` takes away everything that depends on the type. Types with stored data need changes in steps."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Version 1.0 of your extension is published, and you find a typo in one function. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Repair the script of version 1.0"
+        },
+        {
+          "id": "B",
+          "text": "Drop the extension and create it again"
+        },
+        {
+          "id": "C",
+          "text": "Write a step from 1.0 to 1.1"
+        },
+        {
+          "id": "D",
+          "text": "Send a repaired function to each user"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: An extension that others can install",
+      "explanation": "Whoever has 1.0 would never get the repair, and two databases that both say 1.0 would be different."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `pg_dump` write for a database that uses your extension?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Your tables' data, and one `CREATE EXTENSION`"
+        },
+        {
+          "id": "B",
+          "text": "Your tables' data, and all functions one by one"
+        },
+        {
+          "id": "C",
+          "text": "Only the functions, without any data"
+        },
+        {
+          "id": "D",
+          "text": "The files of the extension from the server"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: An extension that others can install",
+      "explanation": "The functions belong to the extension. So the new server needs its files before you can restore the backup."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the rollup replace whole slots and not add to them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Replacing a row takes less time than changing a row"
+        },
+        {
+          "id": "B",
+          "text": "Running it twice then gives the same as running it once"
+        },
+        {
+          "id": "C",
+          "text": "The slots can then be longer than ten minutes"
+        },
+        {
+          "id": "D",
+          "text": "Late requests can then be left out of the slots"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Forget the requests, keep the answers",
+      "explanation": "That's called idempotent. If you aren't sure whether the job ran, just run it again."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the slots ten minutes long, if most reports are for days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL works out short slots faster"
+        },
+        {
+          "id": "B",
+          "text": "Longer slots would make the numbers less exact"
+        },
+        {
+          "id": "C",
+          "text": "A slot can only hold a certain number of requests"
+        },
+        {
+          "id": "D",
+          "text": "Slots can be put together, but never cut"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Forget the requests, keep the answers",
+      "explanation": "Take the shortest time that anybody will ask for. All longer ones can be made from it."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "The requests are to be deleted, and only the slots stay. What does `forget` check first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That nobody has read the requests for a week"
+        },
+        {
+          "id": "B",
+          "text": "That the slots are smaller than the requests"
+        },
+        {
+          "id": "C",
+          "text": "That the newest slot isn't older than an hour"
+        },
+        {
+          "id": "D",
+          "text": "That the slots know as many requests as it deletes"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Forget the requests, keep the answers",
+      "explanation": "A late request that's in no slot would be lost forever. If the numbers differ, everything is undone."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Two transactions read a total of 100. One writes 110, and then the other one writes 105. What's this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A deadlock"
+        },
+        {
+          "id": "B",
+          "text": "A lost update"
+        },
+        {
+          "id": "C",
+          "text": "A dirty read"
+        },
+        {
+          "id": "D",
+          "text": "A phantom"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: A total that's always right",
+      "explanation": "The 10 are gone, and nobody gets an error. `SET money = t.money + 10` locks the row first and then adds to what's really there."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "A trigger `FOR EACH STATEMENT` has `REFERENCING NEW TABLE AS now`. What's in `now` after an `INSERT` of 1,000 rows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All 1,000 new rows"
+        },
+        {
+          "id": "B",
+          "text": "The last of the new rows"
+        },
+        {
+          "id": "C",
+          "text": "The whole table, with the new rows"
+        },
+        {
+          "id": "D",
+          "text": "Only the number of new rows"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: A total that's always right",
+      "explanation": "So the trigger can add them up and change each total once, and not 1,000 times."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't this level keep the largest sale of a product as a total?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`greatest` can't be used in `ON CONFLICT`"
+        },
+        {
+          "id": "B",
+          "text": "Two sales could have the same amount"
+        },
+        {
+          "id": "C",
+          "text": "After a `DELETE`, nobody knows the second largest"
+        },
+        {
+          "id": "D",
+          "text": "A trigger can't see which row is the largest"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: A total that's always right",
+      "explanation": "Sums and counts can be taken away again, a maximum can't. An index finds it quickly without a total."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Ada sells a product, and at the same time Ben moves it to another category. Both commit, and the totals are wrong. Why was there no error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The error was only written to the log of the server"
+        },
+        {
+          "id": "B",
+          "text": "Totals aren't checked before the end of the day"
+        },
+        {
+          "id": "C",
+          "text": "Neither of them wrote over what the other one wrote"
+        },
+        {
+          "id": "D",
+          "text": "Both of them had turned off the constraints"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: When the category moves",
+      "explanation": "Each one worked with what they could see, and each was right. The sale was missing in what Ben moved."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `SELECT ... FOR SHARE` on a product do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Others can read and share it, but nobody can change it"
+        },
+        {
+          "id": "B",
+          "text": "Others can neither read nor change it until the end"
+        },
+        {
+          "id": "C",
+          "text": "Others can change it, but you'll be told about that"
+        },
+        {
+          "id": "D",
+          "text": "Others can change it if they've also used `FOR SHARE`"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: When the category moves",
+      "explanation": "So many sellers can hold the same product at once, and only the one who wants to move it has to wait."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "In `READ COMMITTED`, a function first takes a lock and then reads the numbers with a second command. Why two commands?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One command can't lock and read rows from two tables"
+        },
+        {
+          "id": "B",
+          "text": "The lock is only stored when its command has ended"
+        },
+        {
+          "id": "C",
+          "text": "Two short commands hold the lock for a shorter time"
+        },
+        {
+          "id": "D",
+          "text": "The second one sees what was committed while we waited"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: When the category moves",
+      "explanation": "Each command gets a new view of the data. One command that waits in the middle may go on with old numbers."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Every sale changes the row of its category, and the shop gets slow. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each sale locks the category earlier, before anything else"
+        },
+        {
+          "id": "B",
+          "text": "Each sale adds a row of its own, and somebody adds them up later"
+        },
+        {
+          "id": "C",
+          "text": "Each sale sets the total to a new value, and doesn't add to it"
+        },
+        {
+          "id": "D",
+          "text": "Each sale gets a longer time limit for waiting on the lock"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Notes instead of queues",
+      "explanation": "An `INSERT` doesn't wait for another `INSERT`. The report adds the open notes, so it's right all the time."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "A job takes all rows with `id > last_id` and remembers the largest one. Why does it lose rows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ids can be used twice after a restart"
+        },
+        {
+          "id": "B",
+          "text": "A smaller id can be committed after a larger one"
+        },
+        {
+          "id": "C",
+          "text": "Ids are given out in a random order"
+        },
+        {
+          "id": "D",
+          "text": "The largest id changes when rows are deleted"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Notes instead of queues",
+      "explanation": "The number is given out at the `INSERT`, but others only see the row after `COMMIT`."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The fold uses `DELETE ... RETURNING`. What would happen with `SELECT` first and then `DELETE` everything?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A note that came in between would be counted twice in the total"
+        },
+        {
+          "id": "B",
+          "text": "The two commands would wait for each other and never end"
+        },
+        {
+          "id": "C",
+          "text": "The notes would be added in another order than they came in"
+        },
+        {
+          "id": "D",
+          "text": "A note that came in between would be deleted and never counted"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: Notes instead of queues",
+      "explanation": "One command deletes exactly the rows that it hands over."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A price list has two ranges in each row, `valid` and `known`. What's `known` for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From when until when we believed this price"
+        },
+        {
+          "id": "B",
+          "text": "On which days this price counts in the shop"
+        },
+        {
+          "id": "C",
+          "text": "Who entered this price, and who checked it"
+        },
+        {
+          "id": "D",
+          "text": "How long the price has been the same"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: What did we know then?",
+      "explanation": "So you can correct the past and still explain an invoice from last month."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "A price is valid from October 1 on. You correct October 12 to 19. How many rows does this product have for what we believe today?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Three"
+        },
+        {
+          "id": "D",
+          "text": "Four"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: What did we know then?",
+      "explanation": "The part before, the corrected days, and the part after. Taking a range out of the middle leaves two pieces."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is `now()` the wrong clock in a function that waits for a lock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives the time without a time zone"
+        },
+        {
+          "id": "B",
+          "text": "It's rounded to full seconds"
+        },
+        {
+          "id": "C",
+          "text": "It gives the time when the transaction began"
+        },
+        {
+          "id": "D",
+          "text": "It stops while the function waits"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: What did we know then?",
+      "explanation": "Somebody who began later may be done before us. `clock_timestamp()`, read after the lock, is in the right order."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "A load test with 10,000 transactions finds nothing. What has it shown?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That nothing went wrong in the orders that happened by chance"
+        },
+        {
+          "id": "B",
+          "text": "That there's no order in which something could go wrong"
+        },
+        {
+          "id": "C",
+          "text": "That a mistake would need more than 10,000 transactions"
+        },
+        {
+          "id": "D",
+          "text": "That the locks are taken in the right order everywhere"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Every possible order",
+      "explanation": "Small stories can be played in every order. That's a much stronger claim, but only for these stories."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the machine know that a connection is waiting for another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It waits for 100 milliseconds"
+        },
+        {
+          "id": "B",
+          "text": "It asks `pg_blocking_pids`"
+        },
+        {
+          "id": "C",
+          "text": "It reads the log of the server"
+        },
+        {
+          "id": "D",
+          "text": "It counts the open transactions"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Every possible order",
+      "explanation": "A time limit is slow, and wrong on a busy computer. PostgreSQL knows exactly who waits for whom."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the list of bugs belong to the machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps the bugs from getting into the real code"
+        },
+        {
+          "id": "B",
+          "text": "It makes the machine faster in the later stories"
+        },
+        {
+          "id": "C",
+          "text": "It counts how many mistakes the code still has"
+        },
+        {
+          "id": "D",
+          "text": "It shows that the machine can find mistakes at all"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Every possible order",
+      "explanation": "A checker that always says \"ok\" is worth nothing. In the lesson, the first version missed three of five."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "The rebuild deletes the open notes and adds up all sales. Why does it need `REPEATABLE READ`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody may read the totals in the meantime"
+        },
+        {
+          "id": "B",
+          "text": "It has to lock all sales until the end"
+        },
+        {
+          "id": "C",
+          "text": "It would be too slow with other levels"
+        },
+        {
+          "id": "D",
+          "text": "Both commands must see the same moment"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: Repair it while it runs",
+      "explanation": "A sale and its note are visible together or not at all. Otherwise a sale can be added up while its note stays, and it counts twice."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "A deploy needs a table for itself, and a long transaction is using it. What happens without a `lock_timeout`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The long transaction is ended by force"
+        },
+        {
+          "id": "B",
+          "text": "All new writers wait behind the deploy"
+        },
+        {
+          "id": "C",
+          "text": "The deploy skips this table and goes on"
+        },
+        {
+          "id": "D",
+          "text": "The new writers go first, and the deploy last"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: Repair it while it runs",
+      "explanation": "The lock isn't there yet, but the line behind it is. Give up after two seconds and try again later."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "You add a new total to a shop that stays open. What comes first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writing notes for every new change"
+        },
+        {
+          "id": "B",
+          "text": "Adding up all of the old sales"
+        },
+        {
+          "id": "C",
+          "text": "Showing the new report"
+        },
+        {
+          "id": "D",
+          "text": "Deleting the old totals"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: Repair it while it runs",
+      "explanation": "If you begin with adding up, the sales between that and the first note are lost."
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "sql-full-scale",
+  "title": "SQL full scale",
+  "mark": "SQL+",
+  "group": "academy",
+  "order": 51,
+  "achievements": [
+    {
+      "id": "clock-corrector",
+      "name": "Clock corrector",
+      "tier": "foothold",
+      "about": "You repaired the wrong clocks in a click log, and gave everybody the same answer to what a day is.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f1-1-one-event"
+        ]
+      }
+    },
+    {
+      "id": "island-hopper",
+      "name": "Island hopper",
+      "tier": "foothold",
+      "about": "You turned loose clicks into visits, and found the one person behind several browsers.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f1-2-visits"
+        ]
+      }
+    },
+    {
+      "id": "drop-off-detective",
+      "name": "Drop-off detective",
+      "tier": "foothold",
+      "about": "You followed people from the first page to the payment, and didn't count anybody as lost whose time wasn't over.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f1-3-funnel"
+        ]
+      }
+    },
+    {
+      "id": "cohort-keeper",
+      "name": "Cohort keeper",
+      "tier": "foothold",
+      "about": "You kept \"nobody came\" and \"we don't know yet\" apart, and told a real change from luck.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f1-4-cohorts"
+        ]
+      }
+    },
+    {
+      "id": "paradox-spotter",
+      "name": "Paradox spotter",
+      "tier": "foothold",
+      "about": "You found a page that was better on every device and worse overall, and could say why.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f1-5-totals"
+        ]
+      }
+    },
+    {
+      "id": "trail-reader",
+      "name": "Trail reader",
+      "tier": "escalation",
+      "about": "You turned a messy click log into visits, funnels, cohorts and totals, in a report that checks itself every night.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f1-1-one-event",
+          "sql-full-scale/f1-2-visits",
+          "sql-full-scale/f1-3-funnel",
+          "sql-full-scale/f1-4-cohorts",
+          "sql-full-scale/f1-5-totals"
+        ]
+      }
+    },
+    {
+      "id": "reach-mapper",
+      "name": "Reach mapper",
+      "tier": "foothold",
+      "about": "You mapped how far a single account can get, through groups that go in circles.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f2-1-walk"
+        ]
+      }
+    },
+    {
+      "id": "crown-path",
+      "name": "Path to the crown",
+      "tier": "foothold",
+      "about": "You found the shortest and the cheapest way to the crown among more ways than anybody could follow.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f2-2-shortest"
+        ]
+      }
+    },
+    {
+      "id": "mass-exposure",
+      "name": "Mass exposure",
+      "tier": "foothold",
+      "about": "You worked out for 5,000 accounts at once which of them can take over the company.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f2-3-exposed"
+        ]
+      }
+    },
+    {
+      "id": "choke-point-cutter",
+      "name": "Choke point cutter",
+      "tier": "foothold",
+      "about": "You closed every way to the crown with the fewest cuts, and proved that no smaller plan exists.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f2-4-cuts"
+        ]
+      }
+    },
+    {
+      "id": "edge-that-did-it",
+      "name": "The edge that did it",
+      "tier": "foothold",
+      "about": "You named the one new right among dozens that opened a way to the crown overnight.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f2-5-nightly"
+        ]
+      }
+    },
+    {
+      "id": "attack-path-analyst",
+      "name": "Attack path analyst",
+      "tier": "escalation",
+      "about": "You built a program that finds, cuts and watches the attack paths of a whole company, in SQL.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f2-1-walk",
+          "sql-full-scale/f2-2-shortest",
+          "sql-full-scale/f2-3-exposed",
+          "sql-full-scale/f2-4-cuts",
+          "sql-full-scale/f2-5-nightly"
+        ]
+      }
+    },
+    {
+      "id": "state-smith",
+      "name": "State smith",
+      "tier": "foothold",
+      "about": "You taught PostgreSQL an aggregate of your own, and avoided a formula that's right on paper and wrong in a computer.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f3-1-moments"
+        ]
+      }
+    },
+    {
+      "id": "one-percent-off",
+      "name": "One percent off",
+      "tier": "foothold",
+      "about": "You built a percentile that can be merged, and that's never more than one percent off.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f3-2-spread"
+        ]
+      }
+    },
+    {
+      "id": "faceless-count",
+      "name": "Faceless count",
+      "tier": "foothold",
+      "about": "You counted people in six kilobytes without remembering a single one of them.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f3-3-crowd"
+        ]
+      }
+    },
+    {
+      "id": "catalog-citizen",
+      "name": "Catalog citizen",
+      "tier": "foothold",
+      "about": "You packed your types as an extension, and upgraded it under a table full of data.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f3-4-extension"
+        ]
+      }
+    },
+    {
+      "id": "answers-only",
+      "name": "Answers only",
+      "tier": "escalation",
+      "about": "You threw away the requests of a week, and every report about them still gave the same answer.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f3-1-moments",
+          "sql-full-scale/f3-2-spread",
+          "sql-full-scale/f3-3-crowd",
+          "sql-full-scale/f3-4-extension",
+          "sql-full-scale/f3-5-rollup"
+        ]
+      }
+    },
+    {
+      "id": "lost-update-hunter",
+      "name": "Lost update hunter",
+      "tier": "foothold",
+      "about": "You caught thousands of sales that had vanished from a total without any error.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f4-1-counted"
+        ]
+      }
+    },
+    {
+      "id": "gap-closer",
+      "name": "Gap closer",
+      "tier": "foothold",
+      "about": "You closed a gap between two transactions that were both right, and wrong together.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f4-2-moved"
+        ]
+      }
+    },
+    {
+      "id": "note-taker",
+      "name": "Queue breaker",
+      "tier": "foothold",
+      "about": "You let writers leave notes in place of waiting in line, and the totals were still right at every moment.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f4-3-notes"
+        ]
+      }
+    },
+    {
+      "id": "time-witness",
+      "name": "Time witness",
+      "tier": "foothold",
+      "about": "You corrected the past, and can still say what everybody believed back then.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f4-4-known"
+        ]
+      }
+    },
+    {
+      "id": "every-timeline",
+      "name": "Every timeline",
+      "tier": "foothold",
+      "about": "You played stories with several writers in every possible order, and planted bugs to test the tester.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f4-5-orders"
+        ]
+      }
+    },
+    {
+      "id": "live-surgeon",
+      "name": "Open-shop surgeon",
+      "tier": "escalation",
+      "about": "You worked out all totals again while the shop stayed open, and lost no sale in a storm.",
+      "needs": {
+        "lessons": [
+          "sql-full-scale/f4-1-counted",
+          "sql-full-scale/f4-2-moved",
+          "sql-full-scale/f4-3-notes",
+          "sql-full-scale/f4-4-known",
+          "sql-full-scale/f4-5-orders",
+          "sql-full-scale/f4-6-rebuild"
+        ]
+      }
+    },
+    {
+      "id": "source-of-truth",
+      "name": "Source of truth",
+      "tier": "root",
+      "about": "You read a trail, cut attack paths, taught PostgreSQL new types, and kept totals right while everybody wrote at once.",
+      "needs": {
+        "track": "sql-full-scale",
+        "quizzes": {
+          "sql-full-scale-quiz": 80
+        }
+      }
+    }
+  ]
+}

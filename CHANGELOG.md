@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.49] - 2026-12-24
+
+### Added
+
+- **SQL full scale**, a whole new track in the SQL school: 21 lessons (F1.1–F4.6) in PostgreSQL, from solid to expert, with one growing project per level:
+  - **embertrail** turns a messy click log into visits, funnels, cohorts and totals, and finds a page that's better on every device and worse overall.
+  - **flarepath** stores who has power over whom as a graph. It finds the shortest way to the crown, everybody who can get there, and the fewest rights to take away, with a proof.
+  - **emberstat** is an extension for PostgreSQL with your own types and aggregates: percentiles that can be merged, and a way to count people in six kilobytes.
+  - **coalcount** keeps totals right at every moment while many people write at once. A small machine tries every possible order, and planted bugs show that it works.
+- Each project builds from nothing with a few commands and has its own tests. They run on PostgreSQL 16, 17, 18 and 19.
+- 63 quiz questions and 24 achievements for it, from **Clock corrector** to **Source of truth** for the whole track.
+
 ## [1.25.48] - 2026-12-24
 
 ### Added
@@ -2026,7 +2038,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.48...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.49...HEAD
+[1.25.49]: https://github.com/EthicSyber/sparkquill/compare/v1.25.48...v1.25.49
 [1.25.48]: https://github.com/EthicSyber/sparkquill/compare/v1.25.47...v1.25.48
 [1.25.47]: https://github.com/EthicSyber/sparkquill/compare/v1.25.46...v1.25.47
 [1.25.46]: https://github.com/EthicSyber/sparkquill/compare/v1.25.45...v1.25.46

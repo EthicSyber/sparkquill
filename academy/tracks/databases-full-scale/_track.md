@@ -90,5 +90,6 @@ You need Docker with about 4 GB of memory, and Python 3.11 or newer. From F4.3 o
 
 ## Related
 
+- [SQL full scale](/tracks/sql-full-scale) goes deeper into the SQL language: analytics, graphs, your own aggregates, and concurrency
 - [SQL from the ground up](/tracks/sql-foundations), [NoSQL from the ground up](/tracks/nosql-foundations) and [KQL threat hunting](/tracks/kql-hunting) start from zero
 - [SQL reference](/sql-reference/glossary)

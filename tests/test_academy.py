@@ -52,7 +52,7 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
-                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations",
+                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations", "sql-full-scale",
                                                 "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
@@ -90,6 +90,8 @@ def test_the_real_academy_loads_cleanly():
     assert len(academy.shelf("sql-reference").pages) >= 29
     sql = next(t for t in academy.tracks if t.id == "sql-foundations")
     assert sql.school == "SQL" and sql.written == 12 and len(sql.lessons) == 12 and sql.decks == ["sql"]
+    sql_full = next(t for t in academy.tracks if t.id == "sql-full-scale")
+    assert sql_full.school == "SQL" and sql_full.written == len(sql_full.lessons) == 21
     assert len(academy.shelf("nosql-reference").pages) >= 27
     nosql = next(t for t in academy.tracks if t.id == "nosql-foundations")
     assert nosql.school == "NoSQL" and nosql.written == 12 and len(nosql.lessons) == 12 and nosql.decks == ["nosql"]
