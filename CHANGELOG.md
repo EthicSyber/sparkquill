@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.36] - 2026-12-24
+
+### Added
+
+- **C# full scale, level 4: emberproof** (F4.1 to F4.5), and with it the track is complete: 20 lessons and four programs. emberproof is a log that nobody can secretly change, not even its owner. The five lessons build it step by step: a tree of hashes that's checked against the published roots of Certificate Transparency, proofs that an entry is in the log and that the log has only grown, a store that keeps its promises when the power goes out, witnesses that catch a log with two stories, and at last five real programs that get killed and robbed. The program has about 1,000 lines and 42 tests.
+- Two simulations that repeat every accident from a seed: a disk that loses and mixes up writes, and a network with crashes, lost messages and traitors. Both also run with mistakes built in, to show that they find them.
+- 20 more questions in the lesson quiz of the track, and seven achievements, from **Story notarized** to **Tamper evident** and **Chain of custody** for the whole track.
+
 ## [1.25.35] - 2026-12-24
 
 ### Added
@@ -1913,7 +1921,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.35...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.36...HEAD
+[1.25.36]: https://github.com/EthicSyber/sparkquill/compare/v1.25.35...v1.25.36
 [1.25.35]: https://github.com/EthicSyber/sparkquill/compare/v1.25.34...v1.25.35
 [1.25.34]: https://github.com/EthicSyber/sparkquill/compare/v1.25.33...v1.25.34
 [1.25.33]: https://github.com/EthicSyber/sparkquill/compare/v1.25.32...v1.25.33

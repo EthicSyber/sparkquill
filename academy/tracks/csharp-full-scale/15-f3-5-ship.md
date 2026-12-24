@@ -1604,4 +1604,4 @@ public class FramingTests
 
 That's level 3. hearthserve has about 1,200 lines and 160 tests. You read a specification and turned it into a program, you measured before you changed anything, and you let a stranger judge your work.
 
-One question is still open. Tests show that something works in the cases you've tried. But what if it must be right **always**, even if the computer it runs on belongs to somebody who's cheating? Level 4 is about that: **emberproof**, a log that nobody can change without being caught. It will be added in a later release.
+One question is still open. Tests show that something works in the cases you've tried. But what if it must be right **always**, even if the computer it runs on belongs to somebody who's cheating? Level 4 is about that: **emberproof**, a log that nobody can change without being caught. It begins with [F4.1: Who changed the log?](/tracks/csharp-full-scale/f4-1-merkle-tree).

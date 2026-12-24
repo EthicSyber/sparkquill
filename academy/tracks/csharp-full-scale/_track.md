@@ -22,8 +22,6 @@ This track answers that by building. There are four levels, and each one is **on
 | 3 Engine | **hearthserve** is a web server, built from bare sockets | run a service | build what others import: from a specification, fast, and measured |
 | 4 Expert | **emberproof** is a log that can prove nobody changed it, not even its owner | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 to 3 are written, and the last one follows in a later release.
-
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [testing](/tracks/csharp-guide/m24-testing) and [solutions and packages](/tracks/csharp-guide/m25-solutions-and-packages) in the C# Guide. If you can follow those two, start here.
 
@@ -75,6 +73,18 @@ Everything runs on your own computer: the relay, the receivers and the senders. 
 | F3.5 | speak HTTPS and be installed | TLS, comparing with another program, Native AOT, a service with few rights |
 
 The commands use `nc`, `curl` and `kill`. On Windows, use WSL for them.
+
+## Level 4: emberproof
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | give a whole log one short value | what a hash chain doesn't prove, Merkle trees, testing against a slow twin |
+| F4.2 | prove an entry to somebody who doesn't have the log | inclusion and growth proofs, signatures, trying to cheat your own checker |
+| F4.3 | keep its promises when the power goes out | what a disk really promises, a simulated disk, breaking code on purpose |
+| F4.4 | be caught if it tells two stories | witnesses, how many you need, simulating a network with traitors |
+| F4.5 | run as five programs that don't trust each other | safety and liveness, group commit, testing what you ship |
+
+Everything runs on your own computer. For the parts that use `kill` and `curl` on Windows, use WSL.
 
 ## Related
 

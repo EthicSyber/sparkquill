@@ -204,6 +204,88 @@
           "csharp-full-scale/f3-5-ship"
         ]
       }
+    },
+    {
+      "id": "story-notarized",
+      "name": "Story notarized",
+      "tier": "foothold",
+      "about": "You forged a chain of hashes that checked itself as perfect, and built a tree whose root gives a forger away.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f4-1-merkle-tree"
+        ]
+      }
+    },
+    {
+      "id": "zero-trust-reader",
+      "name": "Zero trust reader",
+      "tier": "foothold",
+      "about": "You proved an entry in a log of a million with 20 hashes, and closed the hole that two missing bytes open.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f4-2-proofs"
+        ]
+      }
+    },
+    {
+      "id": "two-thousand-blackouts",
+      "name": "Two thousand blackouts",
+      "tier": "foothold",
+      "about": "You let 2,000 logs crash on a disk that forgets, and not one of them took back a promise.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f4-3-power"
+        ]
+      }
+    },
+    {
+      "id": "split-view-hunter",
+      "name": "Split view hunter",
+      "tier": "foothold",
+      "about": "You caught a log with two faces, and worked out how many witnesses it takes when some are traitors.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f4-4-witnesses"
+        ]
+      }
+    },
+    {
+      "id": "stolen-key-useless",
+      "name": "Stolen key, no gain",
+      "tier": "foothold",
+      "about": "You gave a thief the key and the server of your log, and no witness signed the new story.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f4-5-real"
+        ]
+      }
+    },
+    {
+      "id": "tamper-evident",
+      "name": "Tamper evident",
+      "tier": "escalation",
+      "about": "You finished emberproof, a log that not even its owner can change without being caught.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f4-1-merkle-tree",
+          "csharp-full-scale/f4-2-proofs",
+          "csharp-full-scale/f4-3-power",
+          "csharp-full-scale/f4-4-witnesses",
+          "csharp-full-scale/f4-5-real"
+        ]
+      }
+    },
+    {
+      "id": "chain-of-custody",
+      "name": "Chain of custody",
+      "tier": "root",
+      "about": "You built a scanner, a relay, a web server and a log that catches its own operator, and attacked them all.",
+      "needs": {
+        "track": "csharp-full-scale",
+        "quizzes": {
+          "csharp-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

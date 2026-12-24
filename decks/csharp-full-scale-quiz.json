@@ -1569,6 +1569,526 @@
       "answer": "D",
       "category": "F3.5: Encrypt it, compare it, ship it",
       "explanation": "Everything is loaded first, and only if that worked, one reference is swapped."
+    },
+    {
+      "id": "f41-q1",
+      "type": "multiple-choice",
+      "prompt": "An attacker can write the whole file of a log with a hash chain. What does the chain still prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That no line was changed after it was added"
+        },
+        {
+          "id": "B",
+          "text": "That all lines were written by the same program"
+        },
+        {
+          "id": "C",
+          "text": "That the newest line is the original one"
+        },
+        {
+          "id": "D",
+          "text": "Only that the file fits to itself"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: Who changed the log?",
+      "explanation": "Whoever has the program can compute a new chain that's just as perfect. Somebody else has to remember something."
+    },
+    {
+      "id": "f41-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does somebody outside of the server have to remember the root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server would soon run out of space for roots"
+        },
+        {
+          "id": "B",
+          "text": "The attacker can't write into their notebook"
+        },
+        {
+          "id": "C",
+          "text": "A root can only be computed on another computer"
+        },
+        {
+          "id": "D",
+          "text": "The root becomes invalid when the log grows"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: Who changed the log?",
+      "explanation": "On the server, a thief can make everything fit together again. What Anna has written down is out of reach."
+    },
+    {
+      "id": "f41-q3",
+      "type": "multiple-choice",
+      "prompt": "When a log grows, what happens to a pair in the tree that's full?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never changes again"
+        },
+        {
+          "id": "B",
+          "text": "It's computed again after each new entry"
+        },
+        {
+          "id": "C",
+          "text": "It's removed, since the root replaces it"
+        },
+        {
+          "id": "D",
+          "text": "It gets the new entry as a third child"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: Who changed the log?",
+      "explanation": "That's why each one is computed once and kept, and why the tree can also tell what the root was earlier."
+    },
+    {
+      "id": "f41-q4",
+      "type": "multiple-choice",
+      "prompt": "The test has a slow version of the tree that nobody will ever ship. What's it for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes over when the fast one throws an exception"
+        },
+        {
+          "id": "B",
+          "text": "It measures how much time the fast one has saved"
+        },
+        {
+          "id": "C",
+          "text": "It's so close to the RFC that it can be the judge"
+        },
+        {
+          "id": "D",
+          "text": "It's needed for logs with fewer than 70 entries"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: Who changed the log?",
+      "explanation": "You can see that six lines are right. Then the computer compares the fast version with them for every size up to 70."
+    },
+    {
+      "id": "f42-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the tree put a 0 in front of entries and a 1 in front of pairs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the checker knows how long the entry is"
+        },
+        {
+          "id": "B",
+          "text": "So that two equal entries get different hashes"
+        },
+        {
+          "id": "C",
+          "text": "So that a pair of hashes can't pass as an entry"
+        },
+        {
+          "id": "D",
+          "text": "So that the sides of a pair can't be swapped"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Proof without the log",
+      "explanation": "Without them, the 64 bytes of two hashes have a valid proof as an entry, although nobody ever added them."
+    },
+    {
+      "id": "f42-q2",
+      "type": "multiple-choice",
+      "prompt": "How many hashes does a proof have for an entry in a log with a million entries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 20"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 1"
+        },
+        {
+          "id": "C",
+          "text": "About 1,000"
+        },
+        {
+          "id": "D",
+          "text": "About 500,000"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Proof without the log",
+      "explanation": "With each level the log is twice as long, and the proof gets one hash longer."
+    },
+    {
+      "id": "f42-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a growth proof show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the new log has more entries than the old one"
+        },
+        {
+          "id": "B",
+          "text": "That all new entries were added by the same person"
+        },
+        {
+          "id": "C",
+          "text": "That the old log was signed before the new one"
+        },
+        {
+          "id": "D",
+          "text": "That the old log is the beginning of the new one"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Proof without the log",
+      "explanation": "From the same hashes, the checker computes both roots, the old and the new one. Both have to be right."
+    },
+    {
+      "id": "f42-q4",
+      "type": "multiple-choice",
+      "prompt": "A log sends a head that's correctly signed, but two hours old. Who notices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Anybody, since the signature is no longer valid"
+        },
+        {
+          "id": "B",
+          "text": "Only a reader who remembers a newer one"
+        },
+        {
+          "id": "C",
+          "text": "Anybody, since the root doesn't fit to the size"
+        },
+        {
+          "id": "D",
+          "text": "Nobody, not even with a memory or a witness"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Proof without the log",
+      "explanation": "The old head was true once, so nothing in it is wrong. That's why the reader keeps the newest head they've accepted."
+    },
+    {
+      "id": "f43-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the log flush its entries before it writes the signed head?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Or the entries would get their numbers in the wrong order"
+        },
+        {
+          "id": "B",
+          "text": "Or a power cut could leave a promise without its entries"
+        },
+        {
+          "id": "C",
+          "text": "Or the head would be signed with the key of an older log"
+        },
+        {
+          "id": "D",
+          "text": "Or the disk would refuse to write the head at all"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: The power goes out",
+      "explanation": "With the other order, 1,587 of 2,000 simulated lives went wrong: \"we've promised 64, and there are 61\"."
+    },
+    {
+      "id": "f43-q2",
+      "type": "multiple-choice",
+      "prompt": "The program restarts after a crash and can read a head in the file. Is it safe on the disk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, since a program can only read what's on the disk"
+        },
+        {
+          "id": "B",
+          "text": "Yes, since a crash of a program flushes all its files"
+        },
+        {
+          "id": "C",
+          "text": "No, since a restart always goes back to the last flush"
+        },
+        {
+          "id": "D",
+          "text": "Not necessarily: it may only be in the system's memory"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: The power goes out",
+      "explanation": "A power cut right afterwards would take it away. That's why the store flushes at the start, before it repeats a promise."
+    },
+    {
+      "id": "f43-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the checksum of each record good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It finds records that a power cut left half written"
+        },
+        {
+          "id": "B",
+          "text": "It stops an attacker who can write into the file"
+        },
+        {
+          "id": "C",
+          "text": "It makes the flush faster, since less is written"
+        },
+        {
+          "id": "D",
+          "text": "It repairs a record in which a few bytes are wrong"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: The power goes out",
+      "explanation": "An attacker can compute it too. Against them, there's the root."
+    },
+    {
+      "id": "f43-q4",
+      "type": "multiple-choice",
+      "prompt": "The simulation finds no mistake at all. How do you find out whether it's any good?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run it with ten times as many seeds as before"
+        },
+        {
+          "id": "B",
+          "text": "Compare its running time with that of a real disk"
+        },
+        {
+          "id": "C",
+          "text": "Break the program on purpose and run it again"
+        },
+        {
+          "id": "D",
+          "text": "Remove the seed so that each run is different"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: The power goes out",
+      "explanation": "A test that never fails may simply be blind. With a disk that was too friendly, a missing checksum went unnoticed."
+    },
+    {
+      "id": "f44-q1",
+      "type": "multiple-choice",
+      "prompt": "A log shows two groups of readers two different stories, and each only grows. What does a single reader notice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The signature is wrong for one of the stories"
+        },
+        {
+          "id": "B",
+          "text": "The growth proof fails after the second entry"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, since all proofs are right"
+        },
+        {
+          "id": "D",
+          "text": "The root changes although the size is the same"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: A log with two faces",
+      "explanation": "It's called a split view. Only when somebody compares the heads of both groups, there's evidence."
+    },
+    {
+      "id": "f44-q2",
+      "type": "multiple-choice",
+      "prompt": "There are 4 witnesses, and one may be a traitor. How many signatures does a reader need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: A log with two faces",
+      "explanation": "Two groups of three out of four share at least two witnesses, so at least one honest one would have to sign both faces."
+    },
+    {
+      "id": "f44-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must a witness store a head before it signs it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The signature is made of the bytes in the file"
+        },
+        {
+          "id": "B",
+          "text": "After a crash, it could forget it and sign another one"
+        },
+        {
+          "id": "C",
+          "text": "The log deletes the head once it has a signature"
+        },
+        {
+          "id": "D",
+          "text": "A signature without a file isn't valid for readers"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: A log with two faces",
+      "explanation": "A forgetful witness is as useful to a cheat as a traitor. In 1,000 simulated runs with one witness, 49 went wrong."
+    },
+    {
+      "id": "f44-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the test for the formula try all possible splits, and not random ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Random numbers don't work in parallel tests"
+        },
+        {
+          "id": "B",
+          "text": "It's the only way to include the honest witnesses"
+        },
+        {
+          "id": "C",
+          "text": "A random test would need a real network for it"
+        },
+        {
+          "id": "D",
+          "text": "There are few enough, so nothing is left to luck"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: A log with two faces",
+      "explanation": "With 12 honest witnesses, there are 4,096 ways. If all have been tried, there's nothing left to find within these limits."
+    },
+    {
+      "id": "f45-q1",
+      "type": "multiple-choice",
+      "prompt": "Each witness always gets the newest head, and the log is busy. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two of them sign two stories that can't both be true"
+        },
+        {
+          "id": "B",
+          "text": "They run out of memory, since they keep all the heads"
+        },
+        {
+          "id": "C",
+          "text": "The log signs the same head twice with different keys"
+        },
+        {
+          "id": "D",
+          "text": "They sign different heads, and few get enough signatures"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Real programs, real thieves",
+      "explanation": "Nobody is cheated, but readers hardly see anything new. In the measurement, it was 10 heads instead of 114."
+    },
+    {
+      "id": "f45-q2",
+      "type": "multiple-choice",
+      "prompt": "\"A new entry can be read soon.\" What kind of promise is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Safety: something bad will never happen"
+        },
+        {
+          "id": "B",
+          "text": "Liveness: something good will happen"
+        },
+        {
+          "id": "C",
+          "text": "Integrity: nobody has changed the entry"
+        },
+        {
+          "id": "D",
+          "text": "Isolation: readers don't disturb writers"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Real programs, real thieves",
+      "explanation": "A system that never does anything is perfectly safe. So both kinds need their own tests."
+    },
+    {
+      "id": "f45-q3",
+      "type": "multiple-choice",
+      "prompt": "All tests passed, but the program built with Native AOT sent an empty answer. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has other generated code than the one that was tested"
+        },
+        {
+          "id": "B",
+          "text": "The tests had been skipped in the Release build"
+        },
+        {
+          "id": "C",
+          "text": "Native AOT can't send an answer that contains JSON"
+        },
+        {
+          "id": "D",
+          "text": "The tests had only checked the status of the answer"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Real programs, real thieves",
+      "explanation": "The same source isn't the same program. At least one test must run against the file that you give to others."
+    },
+    {
+      "id": "f45-q4",
+      "type": "multiple-choice",
+      "prompt": "What can the owner of the log still do, in spite of all witnesses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Change an old entry and sign the log again"
+        },
+        {
+          "id": "B",
+          "text": "Show a second story to a reader without a memory"
+        },
+        {
+          "id": "C",
+          "text": "Write something untrue at the moment when it happens"
+        },
+        {
+          "id": "D",
+          "text": "Sign in the name of a witness that's switched off"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Real programs, real thieves",
+      "explanation": "The log only proves that nobody changed it later. It doesn't know whether an entry was true."
     }
   ]
 }
