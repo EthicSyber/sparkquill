@@ -1,5 +1,6 @@
 /** Install and offline (offline.html): save the site in this browser, see what is saved, and install it as an app. */
 import { fetchJson } from '../core/decks.js';
+import { SITE_NAME } from '../core/site.js';
 import { CHOICES, percentOf, readSizes, sizeText, stateText } from '../core/offline.js';
 import { countAction, siteRoot } from '../ui/actions.js';
 import { $, h, mount, param } from '../ui/dom.js';
@@ -58,12 +59,12 @@ function setUpInstall() {
           toastError(err);
         }
       };
-      mount(box, h('p', {}, h('button', { class: 'btn btn--primary', type: 'button', onclick: install }, 'Install SparkQuill')));
+      mount(box, h('p', {}, h('button', { class: 'btn btn--primary', type: 'button', onclick: install }, `Install ${SITE_NAME}`)));
     } else mount(box);
   };
   window.addEventListener('appinstalled', () => {
     installPrompt = null;
-    mount(box, h('p', { class: 'status-ok' }, 'Installed. Look for SparkQuill with your other apps.'));
+    mount(box, h('p', { class: 'status-ok' }, `Installed. Look for ${SITE_NAME} with your other apps.`));
   });
   showInstall();
 }

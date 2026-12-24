@@ -1,0 +1,32 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "first-steps",
+  "title": "First steps",
+  "mark": "1",
+  "group": "site",
+  "order": 0,
+  "achievements": [
+    {
+      "id": "first-light",
+      "name": "First light",
+      "tier": "foothold",
+      "about": "You finished the first lab on this site.",
+      "needs": {
+        "labs": [
+          "first-lab"
+        ]
+      }
+    },
+    {
+      "id": "week-of-sparks",
+      "name": "A week of sparks",
+      "tier": "escalation",
+      "about": "You came back seven days in a row.",
+      "needs": {
+        "totals": {
+          "streak": 7
+        }
+      }
+    }
+  ]
+}

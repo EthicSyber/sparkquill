@@ -1,5 +1,6 @@
 """The ``sparkquill`` command.
 
+    sparkquill init FOLDER [options]      start a site of your own, with or without the content
     sparkquill validate [PATH ...]        check deck files or folders (default: decks/)
     sparkquill check                      validate decks + the web app, write nothing
     sparkquill build [--out DIR]          build the site into _site/
@@ -104,10 +105,11 @@ def _exams_dir() -> Path | None:
 
 
 def _achievement_sets() -> list[dict]:
-    """The achievements shipped with the package (or the repository's achievements/)."""
+    """The project's own achievements/ with its own decks, else the ones shipped with the package (or the repository's)."""
     from .achievements import load_achievements_dir
     here = Path(__file__).resolve()
-    folders = [here.parent / "data" / "achievements", here.parents[2] / "achievements"]
+    own = [Path("achievements")] if Path("decks").is_dir() else []
+    folders = [*own, here.parent / "data" / "achievements", here.parents[2] / "achievements"]
     return next((load_achievements_dir(f) for f in folders if f.is_dir()), [])
 
 
@@ -176,6 +178,8 @@ def cmd_list(args: argparse.Namespace) -> int:
     c = _console()
     if not seen:
         c.line("No decks have " + ("that tag." if len(wanted) == 1 else "all those tags.") if wanted else "No decks found.", "amber")
+        if not wanted:
+            c.line("Start a site with an example deck: sparkquill init FOLDER", "muted")
         return 1
     width = max(len(k) for k in seen)
     for deck_id, (deck, where) in sorted(seen.items(), key=lambda kv: kv[0]):
@@ -401,7 +405,8 @@ def cmd_achievements(args: argparse.Namespace) -> int:
         for s in sets:
             have = sum(f"{s['id']}/{a['id']}" in unlocked for a in s["achievements"])
             c.line(f"  {c.paint(s['id'].ljust(width), 'cyan')}  {have:>2}/{len(s['achievements']):<2} unlocked  {s['title']}")
-        c.line("See one set with: sparkquill achievements linux-labs", "muted")
+        c.line(f"See one set with: sparkquill achievements {next((s['id'] for s in sets if s['id'] == 'linux-labs'), sets[0]['id'])}"
+               if sets else "No achievements found.", "muted")
         return 0
     c.line(sets[0]["title"], "bold", "cyan")
     for a in sets[0]["achievements"]:
@@ -693,13 +698,45 @@ def cmd_schema(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_init(args: argparse.Namespace) -> int:
+    from .starter import create_site
+    site = create_site(args.folder, name=args.name, repository=args.repo, data=False if args.no_data else None)
+    c = _console()
+    c.line(f"✓ {site.name} is ready in {site.folder}", "lime")
+    c.line("It has all of SparkQuill's decks, labs and lessons." if site.data
+           else "It has one example deck, lab and track to build on.", "muted")
+    c.line(f'See it with: cd "{args.folder}" && sparkquill serve', "muted")
+    return 0
+
+
+def _version_text() -> str:
+    from .starter import CORE_PACKAGE, installed_twice, package_name
+    text = f"sparkquill {__version__}" + (" (sparkquill-core: without content)" if package_name() == CORE_PACKAGE else "")
+    if installed_twice():
+        text += "\nsparkquill and sparkquill-core are both installed and share their files. To keep one, uninstall both and install that one."
+    return text
+
+
+class _Version(argparse.Action):
+    def __call__(self, parser, *_: object) -> None:
+        print(_version_text())
+        parser.exit()
+
+
 # --- parser -----------------------------------------------------------------
 
 def make_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sparkquill", description="Build, check and play SparkQuill quiz decks.",
                                 epilog="Full reference: https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md")
-    p.add_argument("--version", action="version", version=f"sparkquill {__version__}")
+    p.add_argument("--version", action=_Version, nargs=0, help="show the version and exit")
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    s = sub.add_parser("init", help="start a site of your own from SparkQuill's code")
+    s.add_argument("folder", help="a new or empty folder")
+    s.add_argument("--name", help="the name on every page (default: from the folder)")
+    s.add_argument("--no-data", action="store_true", help="leave out SparkQuill's decks, labs and lessons; start with one example of each")
+    s.add_argument("--repo", metavar="OWNER/NAME", help="the site's own GitHub repository, for the links to it")
+    s.set_defaults(fn=cmd_init)
 
     s = sub.add_parser("validate", help="check deck and lab files or folders")
     s.add_argument("paths", nargs="*", help="deck or lab files, or folders (default: decks/ and labs/)")

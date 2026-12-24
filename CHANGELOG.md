@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.45] - 2026-12-24
+
+### Added
+
+- **SparkQuill without its content.** A second package, `pip install sparkquill-core`, has all the code and none of the decks, labs, exam topics, achievements and lessons, so you can build a whole other site on it. `pip install sparkquill` stays the full version. Both install the same `sparkquill` command, so choose one of them.
+- **`sparkquill init FOLDER`** starts a site of your own: the web app, a README and a workflow that publishes it to GitHub Pages. With `sparkquill` it comes with all the content, or with `--no-data` with one small example of each; with `sparkquill-core` always with the examples. `--name` puts your name on every page, and `--repo` links the site to its own GitHub repository.
+- A site made this way has its own storage in the browser, keeps the MIT credit in the footer, and still builds after you upgrade the package.
+- `sparkquill --version` says which package you have, and warns when both are installed.
+
+### Changed
+
+- The `sparkquill` package now also holds the web app and the Academy, which `init` needs. The download grows to about 8 MB.
+- `sparkquill achievements` uses the `achievements/` folder of the site you are in.
+
 ## [1.25.44] - 2026-12-24
 
 ### Added
@@ -1988,7 +2002,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.44...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.45...HEAD
+[1.25.45]: https://github.com/EthicSyber/sparkquill/compare/v1.25.44...v1.25.45
 [1.25.44]: https://github.com/EthicSyber/sparkquill/compare/v1.25.43...v1.25.44
 [1.25.43]: https://github.com/EthicSyber/sparkquill/compare/v1.25.42...v1.25.43
 [1.25.42]: https://github.com/EthicSyber/sparkquill/compare/v1.25.41...v1.25.42

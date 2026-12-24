@@ -33,6 +33,8 @@ jobs:
       - run: python -m pytest
       - run: sparkquill check
       - run: python -m build
+      - run: python -m build --wheel packaging/core --outdir dist-core
+      - run: python scripts/check_packages.py dist dist-core
 
   web:
     runs-on: ubuntu-latest

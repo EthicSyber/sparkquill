@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "first-lab",
+  "title": "Your first lab",
+  "description": "Two files and three tasks at a simulated prompt. Change it, or delete this file once you have a lab of your own.",
+  "tags": [
+    "example"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "entry",
+  "host": "starter",
+  "user": "guest",
+  "briefing": "This is a simulated terminal, so nothing here can break. A lab is one file: a briefing, some files to look at, and tasks with the commands that solve them.",
+  "files": [
+    {
+      "path": "/home/guest/welcome.txt",
+      "content": "Everything you see here comes from labs/first-lab.json."
+    },
+    {
+      "path": "/home/guest/todo.txt",
+      "content": "write a deck\nwrite a lab\nwrite a lesson"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "look",
+      "task": "List the files in this folder.",
+      "hint": "ls",
+      "accept": [
+        "ls",
+        "ls -l",
+        "ls -la"
+      ]
+    },
+    {
+      "id": "read",
+      "task": "Read welcome.txt.",
+      "hint": "cat welcome.txt",
+      "accept": [
+        "cat welcome.txt"
+      ]
+    },
+    {
+      "id": "count",
+      "task": "Count the lines in todo.txt.",
+      "hint": "wc -l todo.txt",
+      "accept": [
+        "wc -l todo.txt"
+      ],
+      "explanation": "The commands ls, cat, wc, grep and many more read the files of the lab, so you only write down the files."
+    }
+  ]
+}

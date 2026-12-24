@@ -7,6 +7,7 @@ import { loadCatalog } from '../core/decks.js';
 import { EXAM_PREFIX, TOPIC_PREFIX, examProgress, loadExam, loadExams, saveLevels } from '../core/exams.js';
 import { TOPIC_LEVELS } from '../core/gamify.js';
 import { loadLabCatalog } from '../core/lab.js';
+import { SITE_NAME } from '../core/site.js';
 import { loadProfile } from '../core/storage.js';
 import { loadCards } from '../core/study.js';
 
@@ -91,7 +92,7 @@ boot(async ({ store }) => {
           .map((g) => [g.url, g]),
       ).values(),
     ];
-    document.title = `${exam.name} topics · SparkQuill`;
+    document.title = `${exam.name} topics · ${SITE_NAME}`;
     mount(
       body,
       h(

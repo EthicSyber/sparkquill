@@ -1,0 +1,50 @@
+# The second package, sparkquill-core: the same code as sparkquill (../../pyproject.toml) without its content.
+# Built as a wheel only, from the repository: python -m build --wheel packaging/core --outdir dist-core
+# hatch_build.py says which files go in.
+
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sparkquill-core"
+dynamic = ["version"]
+description = "SparkQuill without its content: the code to build your own site of quizzes, simulated terminal labs and lessons."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "EthicSyber" }]
+keywords = ["quiz", "flashcards", "static-site", "static-site-generator", "learning", "lessons", "terminal", "github-pages"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Intended Audience :: Education",
+]
+dependencies = []  # standard library only
+
+[project.urls]
+Homepage = "https://ethicsyber.github.io/sparkquill/"
+Source = "https://github.com/EthicSyber/sparkquill"
+Changelog = "https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md"
+Issues = "https://github.com/EthicSyber/sparkquill/issues"
+
+[project.scripts]
+sparkquill = "sparkquill.cli:run"
+
+[tool.hatch.version]
+path = "../../src/sparkquill/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.hooks.custom]

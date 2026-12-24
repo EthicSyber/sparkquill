@@ -165,7 +165,17 @@ sparkquill list                  # every built-in deck
 sparkquill play oscp --limit 10  # typed questions show a shell prompt
 ```
 
-Working on the site and decks:
+Want to build a site of your own on it, without my decks, labs and lessons?
+
+```bash
+pip install sparkquill-core                # the code only; install this or sparkquill, not both
+sparkquill init my-site --name "My site"   # with one small example of each to build on
+cd my-site && sparkquill serve             # http://localhost:8080
+```
+
+`pip install sparkquill` has all the content, and `sparkquill init my-site` then starts a copy with everything in it (`--no-data` leaves it out).
+
+Working on SparkQuill itself:
 
 ```bash
 cd ~/Developer/sparkquill

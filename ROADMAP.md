@@ -242,6 +242,7 @@ New tracks and longer projects, released as they're ready.
 ## v1.25: Offline and installable ✅
 
 - ✅ Installable app and offline copy: quizzes, labs and tools, or everything with the Academy (v1.25.41)
+- ✅ SparkQuill without its content (v1.25.45): `sparkquill init` starts a site of your own, and the second package `sparkquill-core` holds the code only
 - ✅ Eight color themes: Neon Grid (default), Synthwave, Green Phosphor, Amber Terminal, Black Ice, Ultraviolet, Hazard and High Contrast
 - ✅ Keyboard shortcut list (`?`), with keys to move around the site
 - ✅ Achievements for every track, lab and exam, in four tiers, declared in `achievements/<set>.json`

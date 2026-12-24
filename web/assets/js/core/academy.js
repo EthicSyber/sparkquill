@@ -13,6 +13,7 @@
 import { LessonValidationError } from './errors.js';
 import { LESSON_KEY } from './gamify.js';
 import { isPlainObject } from './schema.js';
+import { SITE_NAME } from './site.js';
 import { tagWords } from './tags.js';
 
 export const ACADEMY_VERSION = 1;
@@ -217,7 +218,7 @@ export function notesMarkdown(state, entries, base = '', exportedAt = new Date()
   const keys = Object.keys(s.notes).sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity) || a.localeCompare(b));
   const count = keys.reduce((n, k) => n + s.notes[k].length, 0);
   const out = [
-    '# SparkQuill Academy notes',
+    `# ${SITE_NAME} Academy notes`,
     '',
     `${count} note${count === 1 ? '' : 's'} on ${keys.length} page${keys.length === 1 ? '' : 's'}, exported ${exportedAt.slice(0, 10)}.`,
   ];

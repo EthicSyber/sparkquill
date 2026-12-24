@@ -1,0 +1,39 @@
+{
+  "format": "sparkquill.speedrun/1",
+  "ladders": [
+    {
+      "id": "first-run",
+      "title": "Your first run",
+      "description": "Four commands, one on each level. Replace them with your own.",
+      "shell": "bash",
+      "prompt": "$",
+      "caseSensitive": true,
+      "rungs": [
+        {
+          "level": 1,
+          "task": "Print the folder you are in.",
+          "accept": ["pwd"],
+          "note": "print working directory"
+        },
+        {
+          "level": 2,
+          "task": "Read notes.txt.",
+          "accept": ["cat notes.txt"],
+          "note": "cat prints a whole file"
+        },
+        {
+          "level": 3,
+          "task": "Count the lines in notes.txt.",
+          "accept": ["wc -l notes.txt"],
+          "note": "-l counts lines"
+        },
+        {
+          "level": 4,
+          "task": "Find every .txt file below this folder.",
+          "accept": ["find . -name '*.txt'", "find . -name \"*.txt\"", "find . -type f -name '*.txt'", "find . -type f -name \"*.txt\""],
+          "note": "quote the pattern, or the shell expands it first"
+        }
+      ]
+    }
+  ]
+}

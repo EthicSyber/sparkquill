@@ -10,6 +10,7 @@ import { awardPanel } from '../ui/profile.js';
 import { showUnlocked } from '../ui/achievements.js';
 import { fetchJson } from '../core/decks.js';
 import { localDay } from '../core/gamify.js';
+import { SITE_NAME } from '../core/site.js';
 import { Keys, awardSpeedrun } from '../core/storage.js';
 import { COMBOS, LEVEL_NAMES, LEVEL_SECONDS, LIVES, MAX_NAME, SpeedRun, addToBoard, loadBoards, multiplier, validateLadders } from '../core/speedrun.js';
 
@@ -101,7 +102,7 @@ boot(async ({ store }) => {
 
   /* ------------------------------------------------------------ briefing */
   function briefing(l) {
-    document.title = `SparkQuill · Speed run · ${l.title}`;
+    document.title = `${SITE_NAME} · Speed run · ${l.title}`;
     $('#run-title').textContent = l.title;
     $('#run-lead').textContent = l.description;
     const { name, boards: saved } = boards();

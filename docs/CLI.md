@@ -2,10 +2,11 @@
 
 A one-page summary. The full reference, with every option, the library API, errors and examples, is [PYTHON.md](PYTHON.md).
 
-Install it with `pip install sparkquill`, or from the repository with `pip install -e .` (see [QUICKSTART.md](QUICKSTART.md)). The package includes the built-in decks, so `play`, `info` and `list` work anywhere; `check`, `build` and `serve` need the repository. Every command exits with `0` when all is well, `1` when it found problems, and `2` for a usage mistake. Errors print their `SQ_*` code, every issue, and a hint. Set `NO_COLOR=1` to turn colour off.
+Install it with `pip install sparkquill`, with `pip install sparkquill-core` to get the same command without the decks, labs and lessons, or from the repository with `pip install -e .` (see [QUICKSTART.md](QUICKSTART.md)). The package includes the built-in decks, so `play`, `info` and `list` work anywhere; `check`, `build` and `serve` need the repository or a site made with `init`. Every command exits with `0` when all is well, `1` when it found problems, and `2` for a usage mistake. Errors print their `SQ_*` code, every issue, and a hint. Set `NO_COLOR=1` to turn colour off.
 
 | Command | What it does |
 |---|---|
+| `sparkquill init FOLDER [--name N] [--no-data] [--repo OWNER/NAME]` | Start a site of your own with SparkQuill's code, with all its content or with one example of each. |
 | `sparkquill validate [PATH ...] [--json]` | Check deck files or folders. Default: `decks/` and `labs/`. Folders are strict: only `<id>.json` files and `README.md` are allowed. |
 | `sparkquill check` | Validate every deck, every lab **and** the web app (CSP, links, banned JavaScript, versions). Writes nothing. |
 | `sparkquill build [--out DIR]` | Run `check`, then write the site to `_site/`. Refuses to write if anything is wrong. |

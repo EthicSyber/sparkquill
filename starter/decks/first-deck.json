@@ -1,0 +1,92 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "first-deck",
+  "title": "Your first deck",
+  "description": "Four questions that show the most used question types. Change them, or delete this file once you have a deck of your own.",
+  "tags": [
+    "example"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "Which folder holds the quiz decks of this site?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "decks/"
+        },
+        {
+          "id": "B",
+          "text": "labs/"
+        },
+        {
+          "id": "C",
+          "text": "web/"
+        }
+      ],
+      "answer": "A",
+      "category": "Folders",
+      "difficulty": "entry",
+      "explanation": "Every deck is one file, decks/<id>.json. The name of the file has to match the id inside it."
+    },
+    {
+      "id": "q2",
+      "type": "multi-select",
+      "prompt": "What can a question have besides its answers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An explanation"
+        },
+        {
+          "id": "B",
+          "text": "A time limit"
+        },
+        {
+          "id": "C",
+          "text": "A script that runs on the page"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "category": "Questions",
+      "difficulty": "entry",
+      "explanation": "A deck is data only. Nothing in it can run on the page."
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "The build stops when a deck has a mistake in it.",
+      "answer": "A",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "category": "Building",
+      "difficulty": "entry",
+      "explanation": "It lists every problem at once, so a broken deck never reaches your visitors."
+    },
+    {
+      "id": "q4",
+      "type": "command",
+      "prompt": "Type the command that builds the site and opens it on your own computer.",
+      "accept": [
+        "sparkquill serve"
+      ],
+      "language": "bash",
+      "category": "Building",
+      "difficulty": "entry",
+      "explanation": "It builds the site into _site/ and serves it on http://localhost:8080."
+    }
+  ]
+}

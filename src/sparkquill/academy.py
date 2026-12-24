@@ -477,7 +477,8 @@ def _csp(template: str) -> str:
     return m.group(1)
 
 
-def _page(template: str, *, title: str, description: str, body: str, data: dict[str, str], script: str) -> str:
+def _page(template: str, *, title: str, description: str, body: str, data: dict[str, str], script: str,
+          site_name: str) -> str:
     prefix = "../../"
     header, footer = _chrome(template, prefix)
     attrs = "".join(f' data-{k}="{_e(v)}"' for k, v in data.items())
@@ -491,7 +492,7 @@ def _page(template: str, *, title: str, description: str, body: str, data: dict[
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#05060a">
   <meta name="description" content="{_e(description)}">
-  <title>{_e(title)} · SparkQuill Academy</title>
+  <title>{_e(title)} · {_e(site_name)} Academy</title>
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{prefix}assets/icons/app-180.png">
   <link rel="manifest" href="{prefix}app.webmanifest">
@@ -537,8 +538,8 @@ def _toc(headings: list[Heading]) -> str:
 
 
 def _practice(decks: list[str], labs: list[str], deck_titles: dict[str, str], lab_titles: dict[str, str],
-              quiz: tuple[str, str, str] | None = None) -> str:
-    """The "Practice in SparkQuill" links. ``quiz`` is ``(deck id, category or "", label)``: the track's
+              quiz: tuple[str, str, str] | None = None, *, site_name: str) -> str:
+    """The "Practice in SparkQuill" links (with the site's own name). ``quiz`` is ``(deck id, category or "", label)``: the track's
     lesson quiz, filtered to one lesson's questions when a category is given."""
     if not decks and not labs and not quiz:
         return ""
@@ -553,7 +554,7 @@ def _practice(decks: list[str], labs: list[str], deck_titles: dict[str, str], la
     links += [f'<li><a class="practice__link" href="../../terminal.html?lab={_e(lab)}"><span class="practice__kind">Lab</span>'
               f'{html.escape(lab_titles.get(lab, lab), quote=False)}</a></li>' for lab in labs]
     return (f'<section class="practice" aria-labelledby="practice-title"><h2 id="practice-title" class="practice__title">'
-            f'Practice in SparkQuill</h2><ul class="practice__list">{"".join(links)}</ul></section>')
+            f'Practice in {html.escape(site_name, quote=False)}</h2><ul class="practice__list">{"".join(links)}</ul></section>')
 
 
 def _guides(academy: Academy, key: str) -> dict[str, list[dict[str, str]]]:
@@ -609,13 +610,15 @@ def _lesson_list(pages: list[AcademyPage]) -> str:
 
 def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str, str],
                       lab_titles: dict[str, str],
-                      deck_categories: dict[str, set[str]] | None = None) -> tuple[dict[str, str], list[str]]:
+                      deck_categories: dict[str, set[str]] | None = None,
+                      site_name: str = "SparkQuill") -> tuple[dict[str, str], list[str]]:
     """Return ``({site path: html}, problems)`` for every Academy page and index.
 
     ``template`` is ``web/academy.html`` (for the shared header, footer and CSP).
     ``problems`` lists broken links and bad Markdown, as ``academy/<file>: …``.
     ``deck_categories`` maps deck ids to their question categories; a lesson in a track with a ``quiz``
     deck links to that quiz filtered to the category named exactly like the lesson's title.
+    ``site_name`` goes in page titles and the practice box.
     """
     categories = deck_categories or {}
     files: dict[str, str] = {}
@@ -669,7 +672,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
         <div class="course__body">
 {doc.html}
         </div>
-        {_practice(page.decks, page.labs, deck_titles, lab_titles, lesson_quiz(track, page))}
+        {_practice(page.decks, page.labs, deck_titles, lab_titles, lesson_quiz(track, page), site_name=site_name)}
         <section class="course__progress" aria-label="Your progress" data-progress hidden></section>
         <section class="notes" aria-labelledby="notes-title" data-notes hidden><h2 id="notes-title" class="notes__title">Your notes</h2></section>
         {pager}
@@ -677,7 +680,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
     </div>"""
             files[page.path] = _page(template, title=page.title, description=page.summary or section_title, body=body,
                                      data={"page": "lesson", "key": page.key, "outline": "true" if page.outline else "false"},
-                                     script="lesson.js")
+                                     script="lesson.js", site_name=site_name)
         # the section index
         if track is not None:
             intro = render(track.intro, f"tracks/{track.id}/_track.md")
@@ -685,7 +688,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
                        if track.project else "")
             head_title, lead, eyebrow = track.title, track.summary, track.school
             whole = (track.quiz, "", f"{deck_titles.get(track.quiz, track.quiz)}: every lesson") if track.quiz else None
-            extra = f'{project}<div class="course__body track__intro">{intro.html}</div>{_practice(track.decks, track.labs, deck_titles, lab_titles, whole)}'
+            extra = f'{project}<div class="course__body track__intro">{intro.html}</div>{_practice(track.decks, track.labs, deck_titles, lab_titles, whole, site_name=site_name)}'
             count = f"{track.written} of {len(track.lessons)} lessons written"
         elif isinstance(owner, Shelf):
             intro = render(owner.intro, f"{owner.id}/_shelf.md")
@@ -711,7 +714,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
       {_lesson_list(pages)}
     </section>"""
         files[f"academy/{section}/index.html"] = _page(template, title=head_title, description=lead, body=body,
-                                                       data={"page": "section", "section": section}, script="lesson.js")
+                                                       data={"page": "section", "section": section}, script="lesson.js", site_name=site_name)
     return files, problems
 
 

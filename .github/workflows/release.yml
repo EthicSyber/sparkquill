@@ -31,13 +31,20 @@ jobs:
       - run: npm test
       - run: sparkquill check
       - run: python -m build
-      - run: python -m twine check --strict dist/*
+      - run: python -m build --wheel packaging/core --outdir dist-core
+      - run: python scripts/check_packages.py dist dist-core
+      - run: python -m twine check --strict dist/* dist-core/*
       - name: Release notes from CHANGELOG.md
         run: python scripts/release_notes.py "$GITHUB_REF_NAME" > dist-notes.md
       - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-core
+          path: dist-core/
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
@@ -60,6 +67,24 @@ jobs:
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
 
+  # The same version without the content. A job of its own with its own environment: PyPI trusts each project
+  # separately, and a problem here never holds back sparkquill or the GitHub release.
+  pypi-core:
+    name: Publish sparkquill-core to PyPI
+    needs: [build, pypi]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi-core
+      url: https://pypi.org/project/sparkquill-core/
+    permissions:
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-core
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
   github-release:
     name: GitHub release
     needs: pypi
@@ -74,7 +99,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" artifacts/dist/*
+          gh release create "$GITHUB_REF_NAME" artifacts/dist/* artifacts/dist-core/*
           --repo "$GITHUB_REPOSITORY"
           --title "SparkQuill ${GITHUB_REF_NAME#v}"
           --notes-file artifacts/notes/dist-notes.md

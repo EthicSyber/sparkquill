@@ -12,6 +12,7 @@ import { LabSession, loadLabCatalog } from '../core/lab.js';
 import { CUSTOM, deleteCustomLab, findLab, loadCustomLabs } from '../core/labstore.js';
 import { labCard, labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
+import { SITE_NAME } from '../core/site.js';
 import { loadBoards } from '../core/speedrun.js';
 import { awardPanel, profileCard, topicPanel } from '../ui/profile.js';
 import { showUnlocked } from '../ui/achievements.js';
@@ -37,7 +38,7 @@ boot(async ({ store }) => {
   const catalog = own ? null : await loadLabCatalog().catch(() => null);
   const guides = catalog?.labs.find((l) => l.id === lab.id)?.guides;
   const saveId = own ? labId : lab.id; // a lab of your own never touches the results of a published one
-  document.title = `${lab.title} · SparkQuill Terminal Lab`;
+  document.title = `${lab.title} · ${SITE_NAME} Terminal Lab`;
   $('#lab-title').textContent = lab.title;
   $('#lab-meta').textContent =
     `${PLATFORM_LABEL[lab.platform]} · ${SHELL_LABEL[lab.shell]} · ${lab.objectives.length} objective${lab.objectives.length === 1 ? '' : 's'}${lab.timeLimit ? ` · ${clock(lab.timeLimit)} challenge` : ''}`;
@@ -275,7 +276,7 @@ boot(async ({ store }) => {
       ),
     );
 
-    out(`SparkQuill Terminal Lab · ${lab.title}\nEverything below is simulated. Type tasks, hint or help.`, 'is-note');
+    out(`${SITE_NAME} Terminal Lab · ${lab.title}\nEverything below is simulated. Type tasks, hint or help.`, 'is-note');
     drawObjectives();
     startedAt = performance.now();
     if (session.timeLimit) {

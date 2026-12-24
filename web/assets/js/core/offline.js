@@ -4,6 +4,7 @@
  */
 import { OfflineError } from './errors.js';
 import { isPlainObject } from './schema.js';
+import { SITE_NAME } from './site.js';
 
 export const OFFLINE_FORMAT = 'sparkquill.offline/1';
 
@@ -44,7 +45,7 @@ export function stateText({ want, saved, progress, problem }) {
   if (progress) return saved ? 'Updating the offline copy…' : 'Saving…';
   if (problem) return problemText(problem);
   if (saved) return `Ready to use offline: ${name(saved.choice)}, version ${saved.version}, ${sizeText(saved.bytes)} on this device.`;
-  return want ? 'Starting…' : 'Nothing is saved yet. SparkQuill needs a connection.';
+  return want ? 'Starting…' : `Nothing is saved yet. ${SITE_NAME} needs a connection.`;
 }
 
 /** Percent downloaded, 0 to 100. */

@@ -72,6 +72,9 @@ python scripts/import_legacy.py <dir> --out <folder>   # convert the original pr
 | `web/runner.html`, `assets/js/runner/runner.js` | the sandboxed runner for `js run` / `html run` examples (classic script, not a module) |
 | `web/speedrun.html`, `pages/speedrun.js`, `core/speedrun.js` | speed runs: the page owns the clock, `core/speedrun.js` the rules and the leaderboard (no DOM). Ladders are in `web/assets/speedrun/ladders.json` (`sparkquill.speedrun/1`), checked in full by `sparkquill.speedrun` at build time |
 | `labcode.py`, `core/labcode.js` | code that takes several lines in a language console: when to ask for more, and when two blocks are the same (mirrors; cases in `tests/fixtures/labs/code.json`) |
+| `starter.py`, `starter/` | `sparkquill init`: a new site from this code, with the content or with the examples in `starter/`. It replaces the name, the links and some text in `web/`, each by an exact pattern that must match once, so `tests/test_starter.py` fails when a page changes under it. `CONTENT` and `WEB_CONTENT` say what is content |
+| `packaging/core/` | the second PyPI package, `sparkquill-core`: the same code without the content. `hatch_build.py` picks the files, `scripts/check_packages.py` compares the two wheels |
+| `web/assets/js/core/site.js` | the name, the repository and the storage prefix of a site. Use `SITE_NAME` where a script shows the site's name |
 | `web/sw.js`, `offline.py` | the offline copy: `offline.json` (written by `offline.py`) lists every file with its hash, and the service worker keeps them, answers when the network does not, and updates. `content_hash` and `contentHash` are mirrors |
 | `web/offline.html`, `pages/offline.js`, `core/offline.js`, `ui/offline.js` | the Install and offline page, its words and sizes, and what every page does for the copy |
 | `web/app.webmanifest`, `web/assets/icons/` | the installed app. The icons are drawn from `favicon.svg` by `scripts/make_icons.mjs` |

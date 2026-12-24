@@ -164,8 +164,8 @@ boot(async ({ store }) => {
             { class: 'empty' },
             'Nothing yet. Start with a ',
             h('a', { href: 'quizzes.html' }, 'quiz'),
-            ' or the ',
-            h('a', { href: 'terminal.html?lab=bash-basics' }, 'Bash basics lab'),
+            ' or one of the ',
+            h('a', { href: 'terminal.html' }, 'labs'),
             '.',
           ),
     );
@@ -192,9 +192,9 @@ boot(async ({ store }) => {
   if (labs) labTitles = Object.fromEntries(labs.labs.map((l) => [l.id, l.title]));
   renderRecent();
   renderDue();
-  if (decks) $('#mode-quizzes').textContent = `${decks.decks.length} decks, ${questions} questions →`;
-  if (labs) $('#mode-labs').textContent = `${labs.labs.length} labs →`;
-  if (lessons !== null) $('#mode-academy').textContent = `${academy.tracks.length} tracks, ${lessons} lessons →`;
+  if (decks) $('#mode-quizzes').textContent = `${plural(decks.decks.length, 'deck')}, ${plural(questions, 'question')} →`;
+  if (labs) $('#mode-labs').textContent = `${plural(labs.labs.length, 'lab')} →`;
+  if (lessons !== null) $('#mode-academy').textContent = `${plural(academy.tracks.length, 'track')}, ${plural(lessons, 'lesson')} →`;
   mount(
     stats,
     [

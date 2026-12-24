@@ -18,6 +18,7 @@ import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
 import { reportUrl } from '../core/report.js';
+import { REPOSITORY, SITE_NAME } from '../core/site.js';
 import { allowsKey } from '../ui/shortcuts.js';
 import { tagItems } from '../ui/tags.js';
 import { examNames } from '../core/tags.js';
@@ -89,7 +90,7 @@ boot(async ({ store }) => {
   let resumeDeck = loaded.all ?? deck;
   /** Where a question is remembered: its own deck, also in a study run. */
   const home = (question) => question.source ?? { deckId, id: question.id, title: deck.title };
-  document.title = `${deck.title} · SparkQuill`;
+  document.title = `${deck.title} · ${SITE_NAME}`;
   $('#deck-title').textContent = deck.title;
   const size = topic === null ? `${deck.questions.length} question${deck.questions.length === 1 ? '' : 's'}` : 'New questions every run';
   $('#deck-meta').textContent = `${size}${deck.description ? ` · ${deck.description}` : ''}`;
@@ -109,7 +110,7 @@ boot(async ({ store }) => {
   /** Published decks only: nobody else can fix a deck that lives in your browser. */
   function reportLink(question) {
     const from = home(question);
-    if (from.deckId.startsWith('custom:')) return null;
+    if (!REPOSITORY || from.deckId.startsWith('custom:')) return null;
     return h(
       'p',
       { class: 'report-link' },

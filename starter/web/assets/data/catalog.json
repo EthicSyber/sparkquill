@@ -1,0 +1,29 @@
+{
+ "format": "sparkquill.data-samples/1",
+ "samples": [
+  {
+   "id": "tea-sales",
+   "file": "tea-sales.csv",
+   "title": "A small tea shop",
+   "kind": "CSV",
+   "description": "Six days of sales. Replace this file and its question with your own.",
+   "questions": [
+    {
+     "id": "best-seller",
+     "prompt": "Which tea sold the most cups?",
+     "hint": "Group by tea and add up cups.",
+     "explain": "Mint sold 57 cups, more than green (46) and black (33).",
+     "answer": "mint",
+     "from": "top",
+     "view": {
+      "group": "tea",
+      "measure": {
+       "op": "sum",
+       "column": "cups"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

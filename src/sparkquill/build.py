@@ -24,7 +24,7 @@ problem at once:
 * the data dashboard's practice files must match their list, and every question
   must be complete (see :mod:`sparkquill.datasamples`),
 * JavaScript must not use HTML-injection sinks,
-* the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
+* in the SparkQuill repository, the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
 Output: the web app, canonical deck and lab files, the exam topics, generated ``decks/index.json``,
 ``labs/index.json``, ``exams/index.json`` and ``achievements/index.json``, both JSON Schemas, ``api.html`` filled in from
@@ -119,7 +119,7 @@ class Project:
             if (candidate / "web").is_dir() and (candidate / "decks").is_dir():
                 return cls(candidate)
         raise BuildError(f"No SparkQuill project found at or above {here}.",
-                         hint="Run this inside the repository (the folder with web/ and decks/).")
+                         hint="Run this in your site's folder (the one with web/ and decks/), or start a new site with: sparkquill init FOLDER")
 
 
 @dataclass
@@ -131,6 +131,16 @@ class BuildReport:
     problems: list[str] = field(default_factory=list)
     labs: int = 0
     lessons: int = 0
+
+
+def site_setting(project: Project, script: str, name: str) -> str | None:
+    """The text of ``export const <name> = '…'`` in one of the site's scripts, or None."""
+    path = project.web / "assets" / "js" / script
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    m = re.search(rf"^export const {name} = (?:'((?:[^'\\\n]|\\.)*)'|(\"(?:[^\"\\\n]|\\.)*\"));$", text, re.M)
+    if not m:
+        return None
+    return json.loads(m.group(2)) if m.group(2) else re.sub(r"\\(.)", r"\1", m.group(1))
 
 
 def check_labs(project: Project) -> tuple[list[str], list[dict[str, Any]]]:
@@ -168,7 +178,8 @@ def check_academy(project: Project, decks: list[Any], labs: list[dict[str, Any]]
         pages, render_problems = render_site_pages(
             report.academy, template.read_text(encoding="utf-8"),
             deck_titles={d.id: d.title for d in decks}, lab_titles={lab["id"]: lab["title"] for lab in labs},
-            deck_categories={d.id: {q.category for q in d.questions if q.category} for d in decks})
+            deck_categories={d.id: {q.category for q in d.questions if q.category} for d in decks},
+            site_name=site_setting(project, "core/site.js", "SITE_NAME") or "SparkQuill")
     except SparkQuillError as err:
         return problems + [err.user_message], result
     problems.extend(render_problems)
@@ -385,17 +396,20 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
 
 
 def _check_versions(project: Project) -> list[str]:
+    """In the SparkQuill repository, every version must be the package's. A site made with ``sparkquill init`` keeps
+    the version of the web app it started with, so a newer package can still build it."""
+    pkg = project.root / "package.json"
+    package = json.loads(pkg.read_text(encoding="utf-8")) if pkg.is_file() else {}
+    if package.get("name") != "sparkquill":
+        return []
     problems = []
     shell = project.web / "assets" / "js" / "ui" / "shell.js"
     if shell.is_file():
         m = re.search(r"export const VERSION = '([^']+)'", shell.read_text(encoding="utf-8"))
         if not m or m.group(1) != __version__:
             problems.append(f"web/assets/js/ui/shell.js: VERSION should be {__version__}")
-    pkg = project.root / "package.json"
-    if pkg.is_file():
-        version = json.loads(pkg.read_text(encoding="utf-8")).get("version")
-        if version != __version__:
-            problems.append(f"package.json: version {version} should be {__version__}")
+    if package.get("version") != __version__:
+        problems.append(f"package.json: version {package.get('version')} should be {__version__}")
     for page in sorted(project.web.glob("*.html")):
         m = re.search(r"<span data-version>v([^<]+)</span>", page.read_text(encoding="utf-8"))
         if m and m.group(1) != __version__:
@@ -501,7 +515,7 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     if project.lab_schema.is_file():
         shutil.copy2(project.lab_schema, out_dir / "schema" / "lab.schema.json")
     stamp = stamp_assets(out_dir)
-    write_text_atomic(out_dir / "offline.json", json.dumps(offline_list(out_dir, __version__, stamp), separators=(",", ":")) + "\n")
+    write_text_atomic(out_dir / "offline.json", json.dumps(offline_list(out_dir, site_setting(project, "ui/shell.js", "VERSION") or __version__, stamp), separators=(",", ":")) + "\n")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / MARKER).write_text(f"sparkquill {__version__}\n", encoding="utf-8")
 

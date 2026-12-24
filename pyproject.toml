@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sparkquill"
-version = "1.25.44"
+version = "1.25.45"
 description = "Build, check and play quiz decks: strict deck validation, legacy and CSV conversion, a terminal quiz, and the SparkQuill website build."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -51,9 +51,15 @@ packages = ["src/sparkquill"]
 "labs" = "sparkquill/data/labs"
 "exams" = "sparkquill/data/exams"
 "achievements" = "sparkquill/data/achievements"
+# What `sparkquill init` needs to start a site. packaging/core builds sparkquill-core, the same without the content.
+"academy" = "sparkquill/data/academy"
+"web" = "sparkquill/data/web"
+"starter" = "sparkquill/data/starter"
+"docs/PYTHON.md" = "sparkquill/data/docs/PYTHON.md"
+"LICENSE" = "sparkquill/data/LICENSE"
 
 [tool.hatch.build.targets.sdist]
-include = ["src/sparkquill", "schema", "decks", "labs", "exams", "achievements", "academy", "tests", "examples", "scripts", "docs", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+include = ["src/sparkquill", "schema", "decks", "labs", "exams", "achievements", "academy", "web", "starter", "packaging", "tests", "examples", "scripts", "docs", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

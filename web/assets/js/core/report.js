@@ -1,6 +1,7 @@
 /** "Report a problem with this question": the address of a GitHub issue with the details filled in. No DOM. */
+import { REPOSITORY } from './site.js';
 
-const NEW_ISSUE = 'https://github.com/EthicSyber/sparkquill/issues/new';
+const NEW_ISSUE = `https://github.com/${REPOSITORY}/issues/new`;
 const MAX_PROMPT = 400;
 
 /**

@@ -15,11 +15,20 @@ Related: [SCHEMA.md](SCHEMA.md) (the deck and lab formats), [ERRORS.md](ERRORS.m
 ## Install
 
 ```bash
-pip install sparkquill            # from PyPI: the CLI, the library, the built-in decks and labs
+pip install sparkquill            # from PyPI: everything, with all decks, labs and lessons
 sparkquill --version
 ```
 
-To work on the decks or the website, install the repository instead:
+To build a site of your own without SparkQuill's content, install the second package instead:
+
+```bash
+pip install sparkquill-core       # the same code and web app, no decks, labs or lessons
+sparkquill init my-site --name "My site"
+```
+
+Both give you the same `sparkquill` command and the same `import sparkquill`, so install **one of them**. To switch, run `pip uninstall sparkquill sparkquill-core` first. If both are there, `sparkquill --version` says so.
+
+To work on SparkQuill itself, install the repository instead:
 
 ```bash
 cd ~/Developer/sparkquill
@@ -29,7 +38,8 @@ pip install -e '.[dev]'           # adds pytest, pyflakes and build
 
 | Installed from | `play`, `info`, `list`, `labs`, `lab`, `validate`, `convert`, CSV | `check`, `build`, `serve` |
 |---|---|---|
-| PyPI | ✅ (built-in decks and labs included) | needs the repository |
+| `sparkquill` | ✅ (built-in decks and labs included) | in a site made with [`init`](#init-start-a-site-of-your-own) |
+| `sparkquill-core` | ✅ (with your own decks and labs) | in a site made with [`init`](#init-start-a-site-of-your-own) |
 | The repository | ✅ | ✅ |
 
 ---
@@ -49,6 +59,28 @@ sparkquill [--version] COMMAND [options]
 **Deck arguments** (`DECK`) accept a path to a `.json` file or a deck id. Ids are looked up in `./decks/` first, then in the built-in decks. **Lab arguments** (`LAB`) work the same way with `./labs/` and the built-in labs.
 
 **Writing files:** commands that write refuse to overwrite an existing file unless you pass `--force`. `-o/--output` picks another path. Files are written atomically (a crash never leaves half a file).
+
+### `init`: start a site of your own
+
+```
+sparkquill init FOLDER [--name NAME] [--no-data] [--repo OWNER/NAME]
+```
+
+| Option | Meaning |
+|---|---|
+| `FOLDER` | A new or empty folder (a fresh git repository is fine) |
+| `--name NAME` | The name on every page, up to 40 characters. Default: made from the folder's name |
+| `--no-data` | Leave out SparkQuill's decks, labs, exam topics, achievements and Academy, and start with one small example of each. `sparkquill-core` always does this |
+| `--repo OWNER/NAME` | The site's own GitHub repository. The menu, "Report an issue" and "Report a problem with this question" link to it. Without it, those links are left out |
+
+Writes a complete site: the web app, its content, a README, and a workflow that publishes it to GitHub Pages. `check`, `build` and `serve` work in that folder. The site has its own name and its own storage in the browser, so it never mixes with another SparkQuill site on the same address. The footer keeps the MIT credit. The web app in the folder is yours to change, and a newer `sparkquill` still builds it.
+
+```console
+$ sparkquill init ember-notes --no-data
+✓ Ember Notes is ready in /home/ada/ember-notes
+It has one example deck, lab and track to build on.
+See it with: cd "ember-notes" && sparkquill serve
+```
 
 ### `validate`: check deck and lab files
 
@@ -76,7 +108,7 @@ $ sparkquill validate decks --json
 sparkquill check [--root DIR]
 ```
 
-Validates every deck, lab and Academy page **and** the web app: each page's Content Security Policy (including every generated lesson page), internal links (including links inside lessons), banned JavaScript (`innerHTML`, `eval`, …), the hashes pinned in `404.html`, and that every version number agrees. Run it before every push. Needs the repository.
+Validates every deck, lab and Academy page **and** the web app: each page's Content Security Policy (including every generated lesson page), internal links (including links inside lessons), banned JavaScript (`innerHTML`, `eval`, …), the hashes pinned in `404.html`, and, in the SparkQuill repository, that every version number agrees. Run it before every push. Needs the repository or a site made with `init`.
 
 ```console
 $ sparkquill check
@@ -267,7 +299,7 @@ Ranks: Newbie (0), Script runner (100), Operator (300), Specialist (700), Engine
 sparkquill academy [TRACK] [--json] [--root DIR]
 ```
 
-Lists the Academy's tracks by school, with how many lessons each has written, then the reference shelves. Given a track id, it lists that track's lessons in order (outlines marked); given a shelf id such as `reference`, that shelf's pages by group. Lessons are read on the website; this is a quick look from the terminal. Problems in `academy/` print as warnings and the exit code is `1`. An unknown track or shelf raises `LessonValidationError`. Needs the repository.
+Lists the Academy's tracks by school, with how many lessons each has written, then the reference shelves. Given a track id, it lists that track's lessons in order (outlines marked); given a shelf id such as `reference`, that shelf's pages by group. Lessons are read on the website; this is a quick look from the terminal. Problems in `academy/` print as warnings and the exit code is `1`. An unknown track or shelf raises `LessonValidationError`. Needs the repository or a site made with `init`.
 
 ```console
 $ sparkquill academy
@@ -666,8 +698,9 @@ print(result.fixes)                          # [] (nothing needed repairing here
 
 | Name | Meaning |
 |---|---|
-| `Project(root)` | Paths of a repository: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `python_docs` (`docs/PYTHON.md`), `academy` |
+| `Project(root)` | Paths of a repository or a site made with `init`: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `python_docs` (`docs/PYTHON.md`), `academy` |
 | `Project.find(start=".")` | Walk up from `start` to the folder holding `web/` and `decks/`; `BuildError` if there is none |
+| `site_setting(project, script, name)` | The text of `export const <name>` in a script of the site, such as `SITE_NAME` in `core/site.js`, or `None` |
 | `check_project(project)` | `(problems, decks)`: a list of problem strings (decks, labs, the Academy and the web app), empty when all is well. Writes nothing |
 | `check_academy(project, decks, labs)` | `(problems, AcademyBuild(academy, pages))` for `academy/`: the loaded Academy and every generated page as `{site path: html}` |
 | `RUNNER_CSP` | The one Content Security Policy allowed to contain `'unsafe-inline'`, and only on `runner.html`, the sandboxed page that runs lesson examples |
@@ -681,6 +714,15 @@ from sparkquill.build import Project, check_project
 problems, decks = check_project(Project.find("."))
 print(problems, len(decks))     # [] 20
 ```
+
+### New sites (`sparkquill.starter`)
+
+| Name | Meaning |
+|---|---|
+| `create_site(folder, *, name=None, repository=None, data=None)` | What `sparkquill init` does. `data` says whether to start with SparkQuill's content (default: when it is installed). Returns `NewSite(folder, name, data, package)`. Raises `InvalidArgumentError` for a bad name or repository, or for `data=True` without the content, `BuildError` when the folder is not empty, and `StorageError` when it can't be written. A failure leaves nothing behind |
+| `has_content()`, `package_name()` | Whether SparkQuill's content is installed, and the package this copy came from: `"sparkquill"` or `"sparkquill-core"` |
+| `installed_twice()` | Whether both packages are installed |
+| `CONTENT`, `WEB_CONTENT` | What counts as content: folders of the repository, and parts of `web/` |
 
 ### Docs pages (`sparkquill.mdhtml`)
 

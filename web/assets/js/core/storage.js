@@ -9,8 +9,9 @@
 import { StorageError, ErrorCode } from './errors.js';
 import { localDay, normaliseProfile, recordAchievements, recordLab, recordLesson, recordQuiz, recordSpeedrun, recordTopics } from './gamify.js';
 import { normaliseAcademy } from './academy.js';
+import { NAMESPACE } from './site.js';
 
-export const NAMESPACE = 'sparkquill:v1:';
+export { NAMESPACE };
 
 export const Keys = Object.freeze({
   customDecks: 'custom-decks',
