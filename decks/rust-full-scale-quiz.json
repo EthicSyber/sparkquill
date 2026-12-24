@@ -1153,6 +1153,630 @@
       "answer": "C",
       "category": "F2.6: Out in the real world",
       "explanation": "The percentile of all three can be worked out from the sums. Finished percentiles can't be put together."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "What does an `unsafe` block switch off?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The borrow checker, until the block ends"
+        },
+        {
+          "id": "B",
+          "text": "All checks for overflow and array bounds"
+        },
+        {
+          "id": "C",
+          "text": "The rule that values are dropped only once"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it only allows a few more things"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: A queue in raw memory",
+      "explanation": "References inside are checked as before. New are things such as reading through a raw pointer, and for those, you're responsible."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "`clear` sets the length to 0 before it drops the values. Why in this order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler needs the length for `drop`"
+        },
+        {
+          "id": "B",
+          "text": "A panic in `drop` would drop values twice"
+        },
+        {
+          "id": "C",
+          "text": "It's faster to drop from an empty ring"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the memory couldn't be freed"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: A queue in raw memory",
+      "explanation": "After a panic, the ring's own `Drop` runs. If it still counted the values, they'd go a second time. A leak is the harmless choice."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "All tests pass, and Miri reports undefined behaviour. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Miri is wrong, because the tests decide"
+        },
+        {
+          "id": "B",
+          "text": "The program is right on this processor"
+        },
+        {
+          "id": "C",
+          "text": "A rule is broken, and it may fail any day"
+        },
+        {
+          "id": "D",
+          "text": "The tests ran with too few values"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: A queue in raw memory",
+      "explanation": "The compiler may rely on the rule. With another version or another optimisation, the same code can go wrong."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "A pointer was made from a `&T` and turned into `*mut T` with `cast_mut`. May you write through it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, it only ever had permission to read"
+        },
+        {
+          "id": "B",
+          "text": "Yes, `cast_mut` gives it that permission"
+        },
+        {
+          "id": "C",
+          "text": "Yes, as long as only one thread is running"
+        },
+        {
+          "id": "D",
+          "text": "No, unless the type has a size of zero"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: A queue in raw memory",
+      "explanation": "A `&` promises that nothing changes. The cast changes the type and not the promise."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "The sender writes a value and then the counter, with `Relaxed`. What can happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The counter can lose one of its steps"
+        },
+        {
+          "id": "B",
+          "text": "The sender has to wait for the receiver"
+        },
+        {
+          "id": "C",
+          "text": "The receiver sees the counter, but old bytes"
+        },
+        {
+          "id": "D",
+          "text": "The value is written to the wrong place"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Two threads, no lock",
+      "explanation": "Nothing connects the two writes for another thread. `Release` and `Acquire` do."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "With the wrong ordering, a million values still arrive correctly on an Intel processor. Why isn't that a proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That processor happens to keep writes in order"
+        },
+        {
+          "id": "B",
+          "text": "A million values are too few to see an effect"
+        },
+        {
+          "id": "C",
+          "text": "The test checks only the order of the values"
+        },
+        {
+          "id": "D",
+          "text": "Intel processors ignore `Relaxed` completely"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Two threads, no lock",
+      "explanation": "The rule is broken all the same. An ARM chip or the compiler may swap the two."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `loom` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs the test on many real processors"
+        },
+        {
+          "id": "B",
+          "text": "It slows threads down at random places"
+        },
+        {
+          "id": "C",
+          "text": "It counts how often a lock is waited for"
+        },
+        {
+          "id": "D",
+          "text": "It tries every order of steps that's allowed"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Two threads, no lock",
+      "explanation": "And it lets each read return any value that the rules permit. So keep its tests small."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Two counters are used by different threads and lie next to each other. Why is that slow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both have to be read before one can be written"
+        },
+        {
+          "id": "B",
+          "text": "Each write takes the memory from the other core"
+        },
+        {
+          "id": "C",
+          "text": "The compiler turns them into a single number"
+        },
+        {
+          "id": "D",
+          "text": "The system copies them when a thread changes"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Two threads, no lock",
+      "explanation": "Cores exchange memory in pieces of 64 bytes or more. That's false sharing, and `#[repr(align(128))]` helps."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "What does calling an `async fn` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It starts the function on another thread"
+        },
+        {
+          "id": "B",
+          "text": "It creates a value that nobody has polled yet"
+        },
+        {
+          "id": "C",
+          "text": "It runs the function until its first `await`"
+        },
+        {
+          "id": "D",
+          "text": "It puts the function into the runtime's queue"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Futures by hand",
+      "explanation": "A future is a state and does nothing by itself. `block_on`, `spawn` or an `await` polls it."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "A future written by hand returns `Pending` and doesn't store the waker. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's polled again and again without a pause"
+        },
+        {
+          "id": "B",
+          "text": "The runtime reports an error after a while"
+        },
+        {
+          "id": "C",
+          "text": "It's polled again as soon as a thread is free"
+        },
+        {
+          "id": "D",
+          "text": "It's never polled again and hangs"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Futures by hand",
+      "explanation": "Whoever says `Pending` has to make sure that somebody rings. Nobody asks by himself."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you avoid a lost wake-up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Register the waker, then look once more"
+        },
+        {
+          "id": "B",
+          "text": "Look twice, then register the waker"
+        },
+        {
+          "id": "C",
+          "text": "Register the waker in each `poll` only once"
+        },
+        {
+          "id": "D",
+          "text": "Wake the task after a short time in any case"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Futures by hand",
+      "explanation": "Then either the look finds the value, or whoever brings it later finds the waker."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Each of two threads writes something and then reads what the other one wrote. Why isn't `Release` with `Acquire` enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They can't be used on two different values"
+        },
+        {
+          "id": "B",
+          "text": "They work only if both use the same thread"
+        },
+        {
+          "id": "C",
+          "text": "A read may overtake the write before it"
+        },
+        {
+          "id": "D",
+          "text": "A write with `Release` can get lost"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Futures by hand",
+      "explanation": "Even Intel and AMD do that. It takes a `SeqCst` fence between the two, or a `Mutex` around both."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A task is woken while a thread is polling it. What's the right thing to do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Queue it now, so another thread can poll it"
+        },
+        {
+          "id": "B",
+          "text": "Ignore it, because it's running already"
+        },
+        {
+          "id": "C",
+          "text": "Stop the poll and start again from the front"
+        },
+        {
+          "id": "D",
+          "text": "Note it, and queue it again after the poll"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: Threads that run tasks",
+      "explanation": "In the queue, two threads would poll it at once. Ignored, the news could be lost."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "`wake` writes the state `QUEUED`, although it's `QUEUED` already. What for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The task moves to the front of the queue"
+        },
+        {
+          "id": "B",
+          "text": "The next poll then sees what happened before"
+        },
+        {
+          "id": "C",
+          "text": "It counts how often the task was woken"
+        },
+        {
+          "id": "D",
+          "text": "The write keeps the task's memory alive"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: Threads that run tasks",
+      "explanation": "A thread sees another one's work only if it reads something that was written with `Release`."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What would happen without `catch_unwind` when a task panics?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The task would be polled again for ever"
+        },
+        {
+          "id": "B",
+          "text": "All other tasks would panic in the same way"
+        },
+        {
+          "id": "C",
+          "text": "The thread would end, and one worker is missing"
+        },
+        {
+          "id": "D",
+          "text": "The result would be handed over half finished"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: Threads that run tasks",
+      "explanation": "After a few panics, nobody would be left to run anything."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Task A waits for task B, and B never ends. Why does the runtime need a list of all tasks for its own end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They keep each other alive, and nobody drops them"
+        },
+        {
+          "id": "B",
+          "text": "They would have to be sorted by age to end them"
+        },
+        {
+          "id": "C",
+          "text": "The threads can't stop while a task is waiting"
+        },
+        {
+          "id": "D",
+          "text": "The queue holds both tasks until they're done"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: Threads that run tasks",
+      "explanation": "Waiting tasks aren't in any queue. Only their wakers hold them."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "What does edge triggered mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The system repeats the news until you read"
+        },
+        {
+          "id": "B",
+          "text": "The system reads the data for you in advance"
+        },
+        {
+          "id": "C",
+          "text": "The system tells you about each change once"
+        },
+        {
+          "id": "D",
+          "text": "The system only tells you when a socket closes"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: The clock and the network",
+      "explanation": "So read until `WouldBlock`. What you leave there isn't announced again."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "After `WouldBlock`, `poll` looks at a flag before it stores the waker. Which mistake does that prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "News between the attempt and the waker is lost"
+        },
+        {
+          "id": "B",
+          "text": "The same data is read by two different tasks"
+        },
+        {
+          "id": "C",
+          "text": "The socket is closed while the task is waiting"
+        },
+        {
+          "id": "D",
+          "text": "The driver wakes the task before it has started"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: The clock and the network",
+      "explanation": "The driver finds nobody to wake and leaves the flag. Without it, 9 of 30 test runs hung."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a new timer sometimes have to wake the driver?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The driver has to confirm each new timer"
+        },
+        {
+          "id": "B",
+          "text": "Timers are kept in the driver's own thread"
+        },
+        {
+          "id": "C",
+          "text": "The clock only runs while the driver is awake"
+        },
+        {
+          "id": "D",
+          "text": "It's due before the driver planned to get up"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: The clock and the network",
+      "explanation": "The driver sleeps until the first timer that it knew of. An earlier one has to interrupt it."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "`Watched` removes the socket from the poller in its `drop`. Why is a type better than a comment here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes closing the socket faster"
+        },
+        {
+          "id": "B",
+          "text": "It happens however the task ends"
+        },
+        {
+          "id": "C",
+          "text": "It lets two tasks share one socket"
+        },
+        {
+          "id": "D",
+          "text": "It avoids the call to the system"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: The clock and the network",
+      "explanation": "A task can end by an error, a panic or by being aborted. `drop` runs in all these cases, before the socket is closed."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "With one client, the runtime was a third slower than `tokio`. What was the reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shared queue was locked by other threads"
+        },
+        {
+          "id": "B",
+          "text": "Each request had to wake a second thread"
+        },
+        {
+          "id": "C",
+          "text": "The parser was called twice for each request"
+        },
+        {
+          "id": "D",
+          "text": "The thread slept too long between requests"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: Fast, and proven",
+      "explanation": "The driver's thread woke a worker. Now an idle worker waits for the network itself."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does an idle thread steal half of another one's queue, and not just one task?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that both queues stay sorted by age"
+        },
+        {
+          "id": "B",
+          "text": "Because a `Ring` can only be split in half"
+        },
+        {
+          "id": "C",
+          "text": "So that the victim runs out of tasks first"
+        },
+        {
+          "id": "D",
+          "text": "So it doesn't have to come back at once"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: Fast, and proven",
+      "explanation": "And taking everything would only turn the victim into the next thief."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "A task calls `yield_now` in an endless loop. Why did a timer on the same thread never ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The queue was never empty, so nobody looked"
+        },
+        {
+          "id": "B",
+          "text": "`yield_now` stops the clock of its thread"
+        },
+        {
+          "id": "C",
+          "text": "The timer was removed by the other task"
+        },
+        {
+          "id": "D",
+          "text": "The task never gave its thread back"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: Fast, and proven",
+      "explanation": "The thread looked at the driver only when it had nothing to do. Now it also looks after every 61 tasks."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "What can the thread sanitizer find that Miri can't here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Orders of threads that didn't happen"
+        },
+        {
+          "id": "B",
+          "text": "Every mistake with a freed pointer"
+        },
+        {
+          "id": "C",
+          "text": "Data races in the code that uses the network"
+        },
+        {
+          "id": "D",
+          "text": "Deadlocks between two channels"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: Fast, and proven",
+      "explanation": "Miri doesn't know enough of the system for that. The sanitizer watches the real program, but only the orders that happen."
     }
   ]
 }

@@ -38,6 +38,24 @@
      "needs": {"lessons": ["rust-full-scale/f2-5-nothing-forgotten"]}},
     {"id": "hardened-service", "name": "Hardened service", "tier": "escalation",
      "about": "You locked a server into an empty room and caught a load test hiding its worst second.",
-     "needs": {"lessons": ["rust-full-scale/f2-6-in-production"]}}
+     "needs": {"lessons": ["rust-full-scale/f2-6-in-production"]}},
+    {"id": "pointer-provenance", "name": "Pointer provenance", "tier": "foothold",
+     "about": "You built a queue from raw memory and fixed the mistake that only Miri could see.",
+     "needs": {"lessons": ["rust-full-scale/f3-1-raw-memory"]}},
+    {"id": "lock-free", "name": "Lock-free", "tier": "escalation",
+     "about": "You passed values between two threads without a lock, and had every possible order tried.",
+     "needs": {"lessons": ["rust-full-scale/f3-2-without-a-lock"]}},
+    {"id": "doorbell", "name": "Doorbell", "tier": "foothold",
+     "about": "You took a future apart by hand and made sure that nobody sleeps through a wake-up.",
+     "needs": {"lessons": ["rust-full-scale/f3-3-futures-by-hand"]}},
+    {"id": "thread-herder", "name": "Thread herder", "tier": "escalation",
+     "about": "You ran ten thousand tasks on four threads, and one byte per task kept them apart.",
+     "needs": {"lessons": ["rust-full-scale/f3-4-threads-and-tasks"]}},
+    {"id": "event-horizon", "name": "Event horizon", "tier": "foothold",
+     "about": "You let one thread wait for thousands of sockets and timers, and missed no news.",
+     "needs": {"lessons": ["rust-full-scale/f3-5-clock-and-network"]}},
+    {"id": "runtime-forger", "name": "Runtime forger", "tier": "escalation",
+     "about": "You moved a real server onto a runtime of your own, and it kept up with tokio.",
+     "needs": {"lessons": ["rust-full-scale/f3-6-fast-and-proven"]}}
   ]
 }

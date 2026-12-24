@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.25] - 2026-12-24
+
+### Added
+
+- **Rust full scale, level 3**: `cinderloop`, an async runtime of your own, in six lessons. It starts with a queue in raw memory and Miri (F3.1), passes values between threads without a lock and tries every order with loom (F3.2), takes futures and wakers apart (F3.3), runs tasks on many threads (F3.4), adds timers and TCP (F3.5), and ends with level 2's server running on it, about as fast as on tokio (F3.6).
+- 24 more questions in the track's quiz, and six achievements, from Pointer provenance to Runtime forger.
+
 ## [1.25.24] - 2026-12-24
 
 ### Added
@@ -1827,7 +1834,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.24...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.25...HEAD
+[1.25.25]: https://github.com/EthicSyber/sparkquill/compare/v1.25.24...v1.25.25
 [1.25.24]: https://github.com/EthicSyber/sparkquill/compare/v1.25.23...v1.25.24
 [1.25.23]: https://github.com/EthicSyber/sparkquill/compare/v1.25.22...v1.25.23
 [1.25.22]: https://github.com/EthicSyber/sparkquill/compare/v1.25.21...v1.25.22

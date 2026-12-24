@@ -28,10 +28,10 @@ Every lesson has:
 |---|---|---|---|
 | 1 Solid | `sift`, a log search engine | write small tools | structure a program in crates, borrow with confidence, measure, change it without fear |
 | 2 Running | `emberwire`, a server that speaks Redis's protocol | structure a program | build a service that runs for weeks: many clients, time, limits, shutdown |
-| 3 Engine | an async runtime of your own | run a service | write unsafe code and prove it sound, use atomics, know what `await` does |
+| 3 Engine | `cinderloop`, an async runtime of your own | run a service | write unsafe code and prove it sound, use atomics, know what `await` does |
 | 4 Expert | a replicated store | build an engine | keep promises when machines die and networks split, and check that by machine |
 
-**Levels 1 and 2 are written.** The other two follow one level at a time.
+**Levels 1 to 3 are written.** Level 4 is on its way.
 
 ## Level 1: sift
 
@@ -55,6 +55,19 @@ This level uses `async` from the first hour on. If it's new to you, read [the as
 | F2.4 | publish and subscribe | `select!`, cancel safety, queues with a limit, `Drop` for cleaning up |
 | F2.5 | a journal that survives crashes | `fsync`, group commit, recovery, an orderly shutdown, tests that kill the program |
 | F2.6 | a service for a real machine | passwords, logs, metrics, honest load tests, a hardened systemd unit |
+
+## Level 3: cinderloop
+
+You don't need any experience with `unsafe` or atomics for this level. You do need `async`, as in level 2. The programs work on Linux and macOS. On Windows, use WSL.
+
+| Lesson | You'll build | You'll learn |
+|---|---|---|
+| F3.1 | a queue in raw memory | `unsafe` with written promises, allocation, panics in `drop`, Miri |
+| F3.2 | a queue for two threads, without a lock | `Release` and `Acquire`, loom, false sharing, reading noisy measurements |
+| F3.3 | futures and a channel that sleeps | `poll`, wakers, `Pin`, lost wake-ups, fences |
+| F3.4 | threads that run tasks | a task's states in one byte, `catch_unwind`, aborting, an orderly end |
+| F3.5 | timers and TCP | `epoll` and `kqueue`, edge triggered news, `sleep`, `timeout` |
+| F3.6 | level 2's server on it, against `tokio` | hops, work stealing, fairness, Miri, loom and sanitizers in CI |
 
 ## Related
 
