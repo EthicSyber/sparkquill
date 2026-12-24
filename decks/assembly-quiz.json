@@ -841,6 +841,422 @@
       "answer": "B",
       "category": "AS7: crc, bits and checksums",
       "explanation": "All 256 results of the eight steps are worked out once and then only looked up."
+    },
+    {
+      "id": "as08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is 0.1 + 0.2 not exactly 0.3 in a `double`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The addition is done with only 7 digits"
+        },
+        {
+          "id": "B",
+          "text": "None of the three can be stored exactly"
+        },
+        {
+          "id": "C",
+          "text": "The processor cuts off every third digit"
+        },
+        {
+          "id": "D",
+          "text": "The numbers are stored as text, digit by digit"
+        }
+      ],
+      "answer": "B",
+      "category": "AS8: mandel, numbers with a fraction",
+      "explanation": "Floating point uses powers of 2, and these three fall between two numbers that fit."
+    },
+    {
+      "id": "as08-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a comparison of NaN with NaN say about \"equal\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if both came from the same division"
+        },
+        {
+          "id": "C",
+          "text": "The program ends with an error"
+        },
+        {
+          "id": "D",
+          "text": "No, they are not equal"
+        }
+      ],
+      "answer": "D",
+      "category": "AS8: mandel, numbers with a fraction",
+      "explanation": "NaN isn't equal to anything, itself included. That is also the usual test for it."
+    },
+    {
+      "id": "as08-q3",
+      "type": "multiple-choice",
+      "prompt": "Which instruction turns the whole number in `x0` into a fraction in `d0`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`fmov d0, x0`"
+        },
+        {
+          "id": "B",
+          "text": "`fcvtzs x0, d0`"
+        },
+        {
+          "id": "C",
+          "text": "`ldr d0, [x0]`"
+        },
+        {
+          "id": "D",
+          "text": "`scvtf d0, x0`"
+        }
+      ],
+      "answer": "D",
+      "category": "AS8: mandel, numbers with a fraction",
+      "explanation": "`fmov` only copies the bits, `fcvtzs` goes the other way, and `ldr` takes `x0` as an address."
+    },
+    {
+      "id": "as08-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the square root loop stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After exactly 20 rounds"
+        },
+        {
+          "id": "B",
+          "text": "When the next guess is no longer smaller"
+        },
+        {
+          "id": "C",
+          "text": "When the guess times itself is exactly the number"
+        },
+        {
+          "id": "D",
+          "text": "When the guess reaches 0"
+        }
+      ],
+      "answer": "B",
+      "category": "AS8: mandel, numbers with a fraction",
+      "explanation": "From above, the guesses only go down. Once they stop, the digits are used up."
+    },
+    {
+      "id": "as09-q1",
+      "type": "multiple-choice",
+      "prompt": "What does SIMD mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One processor runs many programs"
+        },
+        {
+          "id": "B",
+          "text": "One instruction works on many values"
+        },
+        {
+          "id": "C",
+          "text": "Many instructions share one register"
+        },
+        {
+          "id": "D",
+          "text": "One value is checked by many processors"
+        }
+      ],
+      "answer": "B",
+      "category": "AS9: lanes, sixteen bytes at a time",
+      "explanation": "Single instruction, multiple data: each value has its own lane in a wide register."
+    },
+    {
+      "id": "as09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `cmeq v0.16b, v1.16b, v2.16b` give in a lane where the bytes are equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number 1"
+        },
+        {
+          "id": "B",
+          "text": "The byte itself"
+        },
+        {
+          "id": "C",
+          "text": "A flag for `b.eq`"
+        },
+        {
+          "id": "D",
+          "text": "All ones"
+        }
+      ],
+      "answer": "D",
+      "category": "AS9: lanes, sixteen bytes at a time",
+      "explanation": "All ones works as a mask: `and` with it keeps a value, and `and` with 0 removes it."
+    },
+    {
+      "id": "as09-q3",
+      "type": "multiple-choice",
+      "prompt": "100 bytes are left, and each round takes 16. What happens to the last 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They are read with 12 bytes from behind the end"
+        },
+        {
+          "id": "B",
+          "text": "They are always 0 and can be left out"
+        },
+        {
+          "id": "C",
+          "text": "The processor fills them up to 16 by itself"
+        },
+        {
+          "id": "D",
+          "text": "A loop handles them one by one"
+        }
+      ],
+      "answer": "D",
+      "category": "AS9: lanes, sixteen bytes at a time",
+      "explanation": "Reading past the end can crash the program, so the simple loop does the rest."
+    },
+    {
+      "id": "as09-q4",
+      "type": "multiple-choice",
+      "prompt": "What belongs first when you compare the speed of two functions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Running each of them exactly once"
+        },
+        {
+          "id": "B",
+          "text": "Checking that both give the same answer"
+        },
+        {
+          "id": "C",
+          "text": "Turning off all the tests to save time"
+        },
+        {
+          "id": "D",
+          "text": "Choosing the smallest possible input"
+        }
+      ],
+      "answer": "B",
+      "category": "AS9: lanes, sixteen bytes at a time",
+      "explanation": "A fast function with a wrong answer is worth nothing."
+    },
+    {
+      "id": "as10-q1",
+      "type": "multiple-choice",
+      "prompt": "A load crashes, and its address is 0. What is the usual cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A loop that never ends"
+        },
+        {
+          "id": "B",
+          "text": "A missing address that nobody checked"
+        },
+        {
+          "id": "C",
+          "text": "A stack that is full"
+        },
+        {
+          "id": "D",
+          "text": "A file that is too large"
+        }
+      ],
+      "answer": "B",
+      "category": "AS10: rescue, find out why it crashed",
+      "explanation": "Many functions return 0 for \"I have none\". The mistake is the missing check after the call."
+    },
+    {
+      "id": "as10-q2",
+      "type": "multiple-choice",
+      "prompt": "The debugger shows `pc` inside the stack, and `bt` shows no callers. What do you suspect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program was compiled without `-g`"
+        },
+        {
+          "id": "B",
+          "text": "The input file was empty"
+        },
+        {
+          "id": "C",
+          "text": "The processor is out of registers"
+        },
+        {
+          "id": "D",
+          "text": "The saved way back was damaged"
+        }
+      ],
+      "answer": "D",
+      "category": "AS10: rescue, find out why it crashed",
+      "explanation": "`ret` goes wherever the saved address says. Either the frame was closed wrongly, or something overwrote it."
+    },
+    {
+      "id": "as10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can a buffer overflow be dangerous without any crash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses up the memory of the computer"
+        },
+        {
+          "id": "B",
+          "text": "It makes the program slower each time"
+        },
+        {
+          "id": "C",
+          "text": "It deletes the program file"
+        },
+        {
+          "id": "D",
+          "text": "It changes other data of the same program"
+        }
+      ],
+      "answer": "D",
+      "category": "AS10: rescue, find out why it crashed",
+      "explanation": "In the lesson, the end of a long name became the role \"admin\"."
+    },
+    {
+      "id": "as10-q4",
+      "type": "multiple-choice",
+      "prompt": "What is a stack canary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A tool that searches for overflows in source code"
+        },
+        {
+          "id": "B",
+          "text": "A secret value that is checked before `ret`"
+        },
+        {
+          "id": "C",
+          "text": "A copy of the stack in a file"
+        },
+        {
+          "id": "D",
+          "text": "A warning that the stack is almost full"
+        }
+      ],
+      "answer": "B",
+      "category": "AS10: rescue, find out why it crashed",
+      "explanation": "An overflow that reaches the saved way back has to run over the canary first."
+    },
+    {
+      "id": "as11-q1",
+      "type": "multiple-choice",
+      "prompt": "How does `tally` find where words begin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It counts the spaces and adds 1"
+        },
+        {
+          "id": "B",
+          "text": "Not blank now, and blank just before"
+        },
+        {
+          "id": "C",
+          "text": "It compares each word with a list"
+        },
+        {
+          "id": "D",
+          "text": "It looks for a capital letter"
+        }
+      ],
+      "answer": "B",
+      "category": "AS11: tally, a finished tool",
+      "explanation": "Counting spaces goes wrong with two in a row, or with a blank at the end."
+    },
+    {
+      "id": "as11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must one block remember something for the next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file could change in the meantime"
+        },
+        {
+          "id": "B",
+          "text": "The system forgets the open file"
+        },
+        {
+          "id": "C",
+          "text": "The total would be printed twice"
+        },
+        {
+          "id": "D",
+          "text": "A word may be cut in two between them"
+        }
+      ],
+      "answer": "D",
+      "category": "AS11: tally, a finished tool",
+      "explanation": "Without the note, the second half of the word would be counted as a new one."
+    },
+    {
+      "id": "as11-q3",
+      "type": "multiple-choice",
+      "prompt": "One of three files is missing. What should the tool do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stop at once and print nothing"
+        },
+        {
+          "id": "B",
+          "text": "Count the others and end with 0"
+        },
+        {
+          "id": "C",
+          "text": "Ask for another name and wait"
+        },
+        {
+          "id": "D",
+          "text": "Report it, count the others, and end with 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AS11: tally, a finished tool",
+      "explanation": "The user gets what is possible, and a script can still see that something failed."
+    },
+    {
+      "id": "as11-q4",
+      "type": "multiple-choice",
+      "prompt": "Why compare your tool with `wc` in the tests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because `wc` is always the faster one"
+        },
+        {
+          "id": "B",
+          "text": "You needn't work out the right answers yourself"
+        },
+        {
+          "id": "C",
+          "text": "Because the tests only run on a Mac otherwise"
+        },
+        {
+          "id": "D",
+          "text": "So that both use the same memory"
+        }
+      ],
+      "answer": "B",
+      "category": "AS11: tally, a finished tool",
+      "explanation": "An older program for the same job gives an answer for any input you can think of."
     }
   ]
 }

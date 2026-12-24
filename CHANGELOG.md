@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.14] - 2026-12-24
+
+### Added
+
+- **Assembly from the ground up is complete**: AS8–AS11, the part called *Fast and safe*.
+  - AS8 `mandel`: numbers with a fraction, why 0.1 + 0.2 isn't 0.3, a square root by getting closer, and the Mandelbrot set in the terminal.
+  - AS9 `lanes`: count and change 16 bytes with one instruction, choose without a branch, and measure the difference honestly.
+  - AS10 `rescue`: four broken functions with four typical symptoms. Read each crash in the debugger, repair it, and see how compilers and systems protect programs against buffer overflows.
+  - AS11 `tally`: a finished tool like `wc`, entirely in assembly, that counts lines and words 16 bytes at a time and is tested against the real `wc`.
+- Sixteen more questions in the lesson quiz, and five more achievements for the track, up to Machine whisperer for all of it.
+
 ## [1.25.13] - 2026-12-24
 
 ### Added
@@ -1738,7 +1749,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.13...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.14...HEAD
+[1.25.14]: https://github.com/EthicSyber/sparkquill/compare/v1.25.13...v1.25.14
 [1.25.13]: https://github.com/EthicSyber/sparkquill/compare/v1.25.12...v1.25.13
 [1.25.12]: https://github.com/EthicSyber/sparkquill/compare/v1.25.11...v1.25.12
 [1.25.11]: https://github.com/EthicSyber/sparkquill/compare/v1.25.10...v1.25.11

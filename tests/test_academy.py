@@ -99,7 +99,7 @@ def test_the_real_academy_loads_cleanly():
     assert linux.school == "Linux" and linux.written == len(linux.lessons) == 13
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
     asm = next(t for t in academy.tracks if t.id == "assembly")
-    assert asm.school == "Assembly and compilers" and asm.written == len(asm.lessons) == 8 and asm.decks == ["assembly"]
+    assert asm.school == "Assembly and compilers" and asm.written == len(asm.lessons) == 12 and asm.decks == ["assembly"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]

@@ -52,5 +52,9 @@ Every program you run ends up as these instructions. Knowing them makes the rest
 | AS5 | `shout`, a whole command-line tool | system calls, `read` and `write`, buffers, errors, a program without a library |
 | AS6 | `detective`, four unknown functions | what a compiler writes, its tricks, a method for reading machine code |
 | AS7 | `crc`, the checksum in ZIP and PNG files | masks and shifts, lookup tables, measuring speed |
+| AS8 | `mandel`, a picture from arithmetic | floating point, rounding, NaN, a square root step by step |
+| AS9 | `lanes`, sixteen bytes at a time | SIMD, masks instead of branches, leftovers, honest measurements |
+| AS10 | `rescue`, four broken functions | reading a crash, buffer overflows, and the protections against them |
+| AS11 | `tally`, a finished tool | structures, command-line arguments, testing against a program you trust |
 
-These eight modules are written. The next ones cover floating point, doing sixteen things at once, and finding the cause of a crash.
+All twelve modules are written. The same school continues with a compiler, the program that writes assembly for you.

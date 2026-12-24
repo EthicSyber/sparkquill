@@ -26,6 +26,21 @@
      "needs": {"lessons": ["assembly/as06-detective"]}},
     {"id": "checksum-smith", "name": "Checksum smith", "tier": "foothold",
      "about": "You built the CRC-32 of ZIP files one bit at a time, then replaced eight steps with one lookup.",
-     "needs": {"lessons": ["assembly/as07-crc"]}}
+     "needs": {"lessons": ["assembly/as07-crc"]}},
+    {"id": "escape-velocity", "name": "Escape velocity", "tier": "foothold",
+     "about": "You drew the Mandelbrot set by counting the steps each point needs to escape.",
+     "needs": {"lessons": ["assembly/as08-mandel"]}},
+    {"id": "wide-lanes", "name": "Sixteen lanes wide", "tier": "escalation",
+     "about": "You counted bytes 16 at a time without a branch, and measured what it brought.",
+     "needs": {"lessons": ["assembly/as09-lanes"]}},
+    {"id": "crash-triage", "name": "Crash triage", "tier": "escalation",
+     "about": "You traced four broken functions to their cause, one of them a silent overflow that made a visitor an administrator.",
+     "needs": {"lessons": ["assembly/as10-rescue"]}},
+    {"id": "pure-assembly", "name": "Instruction smith", "tier": "escalation",
+     "about": "You wrote a finished command-line tool in pure assembly, and it agrees with wc on every file.",
+     "needs": {"lessons": ["assembly/as11-tally"]}},
+    {"id": "machine-whisperer", "name": "Machine whisperer", "tier": "root",
+     "about": "You read and write what the processor runs, from two instructions to a complete tool.",
+     "needs": {"track": "assembly", "quizzes": {"assembly-quiz": 80}}}
   ]
 }
