@@ -58,4 +58,5 @@ One project grows from lesson to lesson. Every lesson ends with a game you can p
 ## Related
 
 - [Pocket Quest](/tracks/pocket-quest) builds a game too, but starts from zero and turns into a web API.
+- [C# full scale](/tracks/csharp-full-scale) is the next step: large programs that grow over several lessons.
 - [Unit testing](/tracks/csharp-guide/m24-testing) in the C# Guide, if tests are new to you.

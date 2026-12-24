@@ -1,0 +1,69 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "csharp-full-scale",
+  "title": "C# full scale",
+  "mark": "C#+",
+  "group": "academy",
+  "order": 7,
+  "achievements": [
+    {
+      "id": "version-resolver",
+      "name": "Version fingerprinter",
+      "tier": "foothold",
+      "about": "You made versions that sort correctly, and NuGet's own library agreed about 500 random ones.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f1-1-versions"
+        ]
+      }
+    },
+    {
+      "id": "dependency-mapper",
+      "name": "Dependency mapper",
+      "tier": "foothold",
+      "about": "You traced packages nobody chose back to the one that brought them in.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f1-2-lock-files"
+        ]
+      }
+    },
+    {
+      "id": "advisory-intercept",
+      "name": "Advisory intercept",
+      "tier": "foothold",
+      "about": "You matched your projects with every published hole on nuget.org, and never said all clear without looking.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f1-3-advisories"
+        ]
+      }
+    },
+    {
+      "id": "exposure-window",
+      "name": "Exposure window",
+      "tier": "foothold",
+      "about": "You recorded the day each hole appeared and the day it was gone, and no crash can rewrite that.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f1-4-history"
+        ]
+      }
+    },
+    {
+      "id": "supply-chain-sentry",
+      "name": "Supply chain sentry",
+      "tier": "escalation",
+      "about": "You finished flarelock: it finds vulnerable packages, prints the repair and stands guard every night.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f1-1-versions",
+          "csharp-full-scale/f1-2-lock-files",
+          "csharp-full-scale/f1-3-advisories",
+          "csharp-full-scale/f1-4-history",
+          "csharp-full-scale/f1-5-ship-it"
+        ]
+      }
+    }
+  ]
+}

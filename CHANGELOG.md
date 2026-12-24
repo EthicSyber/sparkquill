@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.11] - 2026-12-24
+
+### Added
+
+- **C# full scale**, a new Academy track for people who can write small C# programs and want to build large ones. It has four levels, from solid to expert, and each level is one program that grows over several lessons.
+- **Level 1: flarelock** (F1.1 to F1.5) is finished. It reads the lock files of your .NET projects, compares every package with nuget.org's live list of security advisories, says which of your choices brought a package in, remembers what's new, gone or back, prints the commands that close the holes, and writes a report for GitHub. The program has about 1,100 lines and 74 tests, and it finds the same holes as `dotnet package list --vulnerable`.
+- A lesson quiz for the new track, with 20 questions.
+- Five achievements for the track, from **Version fingerprinter** to **Supply chain sentry**.
+
 ## [1.25.10] - 2026-12-24
 
 ### Added
@@ -1704,7 +1713,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.10...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.11...HEAD
+[1.25.11]: https://github.com/EthicSyber/sparkquill/compare/v1.25.10...v1.25.11
 [1.25.10]: https://github.com/EthicSyber/sparkquill/compare/v1.25.9...v1.25.10
 [1.25.9]: https://github.com/EthicSyber/sparkquill/compare/v1.25.8...v1.25.9
 [1.25.8]: https://github.com/EthicSyber/sparkquill/compare/v1.25.7...v1.25.8

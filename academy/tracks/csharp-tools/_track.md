@@ -52,3 +52,4 @@ Add `~/tools` to your `PATH` once, and `dupes`, `leakcheck` and the rest work fr
 
 - [Cinderdeep](/tracks/cinderdeep) is one bigger project that grows for eleven lessons.
 - [Sentinel](/tracks/sentinel) grows a security tool that reads log files.
+- [C# full scale](/tracks/csharp-full-scale) is the next step: large programs that grow over several lessons.

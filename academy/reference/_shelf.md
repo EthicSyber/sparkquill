@@ -10,4 +10,4 @@ Three ways in:
 - **Language** and **.NET** pages go deep on one topic each, with code you can copy.
 - **How to** pages solve one everyday job from start to finish.
 
-Code targets **.NET 11 and C# 15** (released November 2026). Where a feature is newer than C# 10, the page says which version added it.
+Code targets **.NET 11 and C# 15** (released November 2026). Where a feature is newer than C# 10, the page says which version added it. To build large programs step by step, follow [C# full scale](/tracks/csharp-full-scale).

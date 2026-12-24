@@ -1,0 +1,534 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "csharp-full-scale-quiz",
+  "title": "C# full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the C# full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "csharp"
+  ],
+  "questions": [
+    {
+      "id": "f11-q1",
+      "type": "multiple-choice",
+      "prompt": "An advisory covers versions below 2.0.10. Why does comparing texts miss that 2.0.8 is affected?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text with two dots can't be compared at all"
+        },
+        {
+          "id": "B",
+          "text": "The shorter of two texts always comes last"
+        },
+        {
+          "id": "C",
+          "text": "The letter 8 comes after the letter 1"
+        },
+        {
+          "id": "D",
+          "text": "The comparison ignores everything after a dot"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: Versions that sort themselves",
+      "explanation": "Text is compared letter by letter. At the third place it sees 8 and 1, and decides there. It never sees that 10 is a number."
+    },
+    {
+      "id": "f11-q2",
+      "type": "multiple-choice",
+      "prompt": "`Equals` ignores capitals, and `GetHashCode` doesn't. What happens in a `HashSet`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can hold two values that are equal"
+        },
+        {
+          "id": "B",
+          "text": "It throws an exception when you add the second"
+        },
+        {
+          "id": "C",
+          "text": "It calls Equals for every value in the set"
+        },
+        {
+          "id": "D",
+          "text": "It turns all the values into small letters"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: Versions that sort themselves",
+      "explanation": "The set looks in the drawer that the hash code names. Equal values with different hash codes land in different drawers and are never compared."
+    },
+    {
+      "id": "f11-q3",
+      "type": "multiple-choice",
+      "prompt": "Flarelock.Core has no reference to the console project. What do you gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program starts faster, as less code is loaded"
+        },
+        {
+          "id": "B",
+          "text": "The tests no longer have to refer to the core"
+        },
+        {
+          "id": "C",
+          "text": "Both projects can have classes of the same name"
+        },
+        {
+          "id": "D",
+          "text": "The core can't call the edge, or it won't compile"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: Versions that sort themselves",
+      "explanation": "A rule that the compiler checks holds on a busy Friday, too. The core can't read files through the edge by accident."
+    },
+    {
+      "id": "f11-q4",
+      "type": "multiple-choice",
+      "prompt": "A test compares 500 random versions with NuGet's library. Why are the numbers in them small?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that every version fits into an int"
+        },
+        {
+          "id": "B",
+          "text": "So that many versions are nearly the same"
+        },
+        {
+          "id": "C",
+          "text": "So that the test needs less memory to run"
+        },
+        {
+          "id": "D",
+          "text": "So that the versions are easier to read aloud"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: Versions that sort themselves",
+      "explanation": "Mistakes hide where two versions only differ late. With huge numbers, the first one would nearly always decide."
+    },
+    {
+      "id": "f12-q1",
+      "type": "multiple-choice",
+      "prompt": "A project has no lock file. What should a security scanner do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Skip it, since there's nothing in it to read"
+        },
+        {
+          "id": "B",
+          "text": "Report that it couldn't check this project"
+        },
+        {
+          "id": "C",
+          "text": "Report it as fine until a lock file turns up"
+        },
+        {
+          "id": "D",
+          "text": "Stop, and look at none of the other projects"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Why is this package here?",
+      "explanation": "\"Nothing found\" and \"couldn't look\" are different answers. If they look the same, you'll trust a project that nobody opened."
+    },
+    {
+      "id": "f12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the search for the shortest way remember which packages it has reached?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise it would find the packages in a random order"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise the names would be compared with capitals"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the queue would only hold a single package"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise it follows the same parts again and again"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: Why is this package here?",
+      "explanation": "The number of ways can be multiplied with every layer. With a memory, every package is looked at once at most."
+    },
+    {
+      "id": "f12-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the union `FoundProject(LockedProject, UnreadProject)` say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A value is exactly one of the two"
+        },
+        {
+          "id": "B",
+          "text": "A value has the properties of both"
+        },
+        {
+          "id": "C",
+          "text": "A value is a list with both kinds"
+        },
+        {
+          "id": "D",
+          "text": "A value starts as one and becomes the other"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: Why is this package here?",
+      "explanation": "It's one or the other, and a switch expression has to deal with both. The reason for a failure travels along."
+    },
+    {
+      "id": "f12-q4",
+      "type": "multiple-choice",
+      "prompt": "flarelock finds a hole, and one project couldn't be read. Which exit code is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, because finding something always comes first"
+        },
+        {
+          "id": "B",
+          "text": "0, because the program itself ran without an error"
+        },
+        {
+          "id": "C",
+          "text": "2, because part of the answer is unknown"
+        },
+        {
+          "id": "D",
+          "text": "3, because both numbers are added together"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: Why is this package here?",
+      "explanation": "Not knowing is worse than knowing about a hole. The script must learn that the list isn't complete."
+    },
+    {
+      "id": "f13-q1",
+      "type": "multiple-choice",
+      "prompt": "A scanner catches every exception and then prints \"0 known holes\". What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Catching an exception makes the program slow"
+        },
+        {
+          "id": "B",
+          "text": "The number should be printed before the catch"
+        },
+        {
+          "id": "C",
+          "text": "\"Couldn't look\" now reads like \"all fine\""
+        },
+        {
+          "id": "D",
+          "text": "The exception is thrown again when it ends"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: A list of every known hole",
+      "explanation": "The scanner in the lesson never worked at all, since the answer was compressed. It said that all was fine every time."
+    },
+    {
+      "id": "f13-q2",
+      "type": "multiple-choice",
+      "prompt": "The pages are saved first, and the manifest that names them last. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A crash in between leaves the old copy complete"
+        },
+        {
+          "id": "B",
+          "text": "The manifest is bigger and takes longer to write"
+        },
+        {
+          "id": "C",
+          "text": "The pages can only be read when they're sorted"
+        },
+        {
+          "id": "D",
+          "text": "The server asks for the files in that order"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: A list of every known hole",
+      "explanation": "As long as the new manifest isn't in place, the old one still names the old pages, and they're all there."
+    },
+    {
+      "id": "f13-q3",
+      "type": "multiple-choice",
+      "prompt": "The server answers a request that has `If-None-Match` with 304. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The address moved, so ask at the new one"
+        },
+        {
+          "id": "B",
+          "text": "Nothing changed, so your copy is still right"
+        },
+        {
+          "id": "C",
+          "text": "You asked too often and have to wait a while"
+        },
+        {
+          "id": "D",
+          "text": "The page was deleted, so remove your copy"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: A list of every known hole",
+      "explanation": "You send back the ETag you got last time. If it still fits, the server saves itself and you the whole answer."
+    },
+    {
+      "id": "f13-q4",
+      "type": "multiple-choice",
+      "prompt": "How do the tests play three days without a network in a few milliseconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a real server that's switched off for the test"
+        },
+        {
+          "id": "B",
+          "text": "With a shorter time limit in the class HttpClient"
+        },
+        {
+          "id": "C",
+          "text": "With a second copy of the list on another computer"
+        },
+        {
+          "id": "D",
+          "text": "With their own message handler and a clock they move"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: A list of every known hole",
+      "explanation": "HttpClient hands each request to a handler, and a TimeProvider can be a fake one. Both come from outside, so a test can replace them."
+    },
+    {
+      "id": "f14-q1",
+      "type": "multiple-choice",
+      "prompt": "Why isn't the package's version part of a hole's identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Versions are too long for the key of a table"
+        },
+        {
+          "id": "B",
+          "text": "SQLite can't compare versions with each other"
+        },
+        {
+          "id": "C",
+          "text": "The version is already part of the project's path"
+        },
+        {
+          "id": "D",
+          "text": "An upgrade that doesn't help would look like a repair"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: What's new since yesterday",
+      "explanation": "With the version in the key, going from 2.0.8 to 2.0.9 gives \"one gone, one new\", though the same hole is still open."
+    },
+    {
+      "id": "f14-q2",
+      "type": "multiple-choice",
+      "prompt": "The program stops halfway through a transaction, before `Commit`. What's in the database?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All changes up to the point where it stopped"
+        },
+        {
+          "id": "B",
+          "text": "What was there before the transaction"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, since the tables are emptied"
+        },
+        {
+          "id": "D",
+          "text": "Only the changes to the first of the tables"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: What's new since yesterday",
+      "explanation": "All of it or nothing. Without the transaction in the lesson, a power cut made eleven holes disappear."
+    },
+    {
+      "id": "f14-q3",
+      "type": "multiple-choice",
+      "prompt": "You released a migration script, and it has a mistake. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add another script that repairs it"
+        },
+        {
+          "id": "B",
+          "text": "Correct the script and release it again"
+        },
+        {
+          "id": "C",
+          "text": "Delete the script and lower the number"
+        },
+        {
+          "id": "D",
+          "text": "Ask everyone to delete their database"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: What's new since yesterday",
+      "explanation": "The old script has already run on other computers and won't run there again. Only a new one reaches everybody."
+    },
+    {
+      "id": "f14-q4",
+      "type": "multiple-choice",
+      "prompt": "Two flarelocks run at once and see the same new hole. Why does only one report it as new?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second one always gets an empty database"
+        },
+        {
+          "id": "B",
+          "text": "Each of them writes to a table of its own"
+        },
+        {
+          "id": "C",
+          "text": "The second one waits until the first has saved"
+        },
+        {
+          "id": "D",
+          "text": "The operating system only lets one program run"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: What's new since yesterday",
+      "explanation": "The transaction asks for the right to write before it reads. So nobody reads a state that's about to change."
+    },
+    {
+      "id": "f15-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `fix` suggest the smallest step without known holes, and not the newest version?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always the one with the fewest bugs"
+        },
+        {
+          "id": "B",
+          "text": "The newest version can't be downloaded yet"
+        },
+        {
+          "id": "C",
+          "text": "It's the least likely to break your program"
+        },
+        {
+          "id": "D",
+          "text": "Older versions have been tested for longer"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Fix it, report it, ship it",
+      "explanation": "A small upgrade gets done today. One that needs changes in your code waits, and the hole stays open."
+    },
+    {
+      "id": "f15-q2",
+      "type": "multiple-choice",
+      "prompt": "`\"ID\".ToLower()` on a computer with Turkish settings doesn't give `\"id\"`. What do you use for a web address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ToLowerInvariant, the same in every country"
+        },
+        {
+          "id": "B",
+          "text": "ToLower, followed by a call to Trim"
+        },
+        {
+          "id": "C",
+          "text": "ToUpper, as capitals are the same everywhere"
+        },
+        {
+          "id": "D",
+          "text": "A list with the settings of each country"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Fix it, report it, ship it",
+      "explanation": "Text for people follows the culture, text for machines is invariant. The analyzers of .NET can turn the mistake into an error."
+    },
+    {
+      "id": "f15-q3",
+      "type": "multiple-choice",
+      "prompt": "CI runs every night, although nobody changed the code. What for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lock file expires after one day and must be renewed"
+        },
+        {
+          "id": "B",
+          "text": "The tests give other results when they run at night"
+        },
+        {
+          "id": "C",
+          "text": "The build server forgets projects that don't run"
+        },
+        {
+          "id": "D",
+          "text": "New holes are published in packages you already use"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Fix it, report it, ship it",
+      "explanation": "Your code stayed the same, and what's known about it didn't. A check on each commit would only notice at the next commit."
+    },
+    {
+      "id": "f15-q4",
+      "type": "multiple-choice",
+      "prompt": "flarelock says \"ok\" for a project. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None of its packages has a hole of any kind"
+        },
+        {
+          "id": "B",
+          "text": "None of its packages has a published hole"
+        },
+        {
+          "id": "C",
+          "text": "The project's own code has no holes either"
+        },
+        {
+          "id": "D",
+          "text": "The .NET runtime it uses is up to date"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Fix it, report it, ship it",
+      "explanation": "The list has what somebody found and reported. Your own code, the runtime and undiscovered holes are not in it."
+    }
+  ]
+}
