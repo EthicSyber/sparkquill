@@ -1,6 +1,7 @@
 /** The color theme: put it on the page, keep open pages in step, and the dialog to choose one. */
 import { THEMES, loadSettings, saveSettings } from '../core/settings.js';
 import { Keys, NAMESPACE } from '../core/storage.js';
+import { countAction } from './actions.js';
 import { h } from './dom.js';
 import { openDialog } from './dialog.js';
 import { toastError } from './fault.js';
@@ -55,5 +56,9 @@ export function openThemes(store) {
       ),
     ),
   );
+  // Not before it closes: a message behind an open dialog can't be read.
+  dialog.addEventListener('close', () => {
+    if (loadSettings(store).theme !== current) countAction(store, 'theme-changed');
+  });
   dialog.querySelector('input:checked').focus();
 }

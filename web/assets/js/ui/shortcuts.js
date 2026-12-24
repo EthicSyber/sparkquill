@@ -3,6 +3,7 @@
  * A shortcut added anywhere on the site gets a line in GROUPS.
  */
 import { loadSettings, saveSettings } from '../core/settings.js';
+import { countAction, siteRoot } from './actions.js';
 import { h } from './dom.js';
 import { isDialogOpen, openDialog } from './dialog.js';
 import { toastError } from './fault.js';
@@ -118,6 +119,7 @@ export function openShortcuts(store) {
       h('label', { class: 'shortcuts__switch' }, toggle, h('span', {}, 'Use single keys as shortcuts (turn this off if you use speech input)')),
     ),
   );
+  dialog.addEventListener('close', () => countAction(store, 'shortcuts-opened'));
   dialog.focus();
 }
 
@@ -142,8 +144,7 @@ export function setUpShortcuts(store) {
     const isGoing = event.timeStamp < goUntil;
     goUntil = 0;
     if (isGoing && Object.hasOwn(GO, key)) {
-      const home = document.querySelector('.site-header .brand')?.href ?? './'; // lesson pages are two folders down
-      window.location.assign(new URL(GO[key], home));
+      window.location.assign(new URL(GO[key], siteRoot()));
     } else if (key === '?') openShortcuts(store);
     else if (key === 't') openThemes(store);
     else if (key === 'g') goUntil = event.timeStamp + GO_MS;

@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.5] - 2026-12-24
+
+### Added
+
+- Two achievements for the site itself: **Polymorphic** for choosing another color theme, and **Living off the keyboard** for opening the list of shortcuts.
+
 ## [1.25.4] - 2026-12-24
 
 ### Added
@@ -1651,7 +1657,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.5...HEAD
+[1.25.5]: https://github.com/EthicSyber/sparkquill/compare/v1.25.4...v1.25.5
 [1.25.4]: https://github.com/EthicSyber/sparkquill/compare/v1.25.3...v1.25.4
 [1.25.3]: https://github.com/EthicSyber/sparkquill/compare/v1.25.2...v1.25.3
 [1.25.2]: https://github.com/EthicSyber/sparkquill/compare/v1.25.1...v1.25.2

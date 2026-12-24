@@ -35,7 +35,10 @@ TIERS: dict[str, tuple[str, int]] = {
 #: Group -> its heading, in the order of the page.
 GROUPS: dict[str, str] = {"site": "All over the site", "academy": "Academy tracks", "labs": "Terminal Labs", "exams": "Exams"}
 #: Things that count once and leave nothing else behind: id -> (what to do, page). The page calls ``recordAction(store, id)``.
-ACTIONS: dict[str, tuple[str, str]] = {}
+ACTIONS: dict[str, tuple[str, str]] = {
+    "theme-changed": ("Choose another color theme (press T on any page)", "about.html#themes"),
+    "shortcuts-opened": ("Open the list of keyboard shortcuts (press ? on any page)", "about.html#themes"),
+}
 #: What ``totals`` can count, with its text for a number.
 TOTALS: dict[str, tuple[str, str]] = {
     "labs": ("Clear {} different labs", "terminal.html"), "lessons": ("Finish {} Academy lessons", "academy.html"),

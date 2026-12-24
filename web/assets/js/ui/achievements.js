@@ -96,9 +96,9 @@ export async function showUnlocked(slot, store, { base = '' } = {}) {
 }
 
 /** The same as a short message, for pages where the work goes on. */
-export async function toastUnlocked(store) {
+export async function toastUnlocked(store, { base = '' } = {}) {
   try {
-    const news = await checkAchievements(store);
+    const news = await checkAchievements(store, { base });
     if (news) toast(`ACHIEVEMENT UNLOCKED: ${news.earned.map((a) => a.name).join(', ')} (+${news.award.xp} XP)`, 'success');
   } catch (err) {
     toastError(err);

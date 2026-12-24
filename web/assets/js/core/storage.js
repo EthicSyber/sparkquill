@@ -279,11 +279,12 @@ export function awardAchievements(store, earned, today = localDay()) {
   return award;
 }
 
-/** Remember that something was done once, for the achievements that need it (ACTIONS in sparkquill.achievements). */
+/** Remember that something was done once, for the achievements that need it (ACTIONS in sparkquill.achievements). True the first time. */
 export function recordAction(store, id) {
   const profile = loadProfile(store);
-  if (profile.actions.includes(id)) return;
+  if (profile.actions.includes(id)) return false;
   store.set(Keys.profile, normaliseProfile({ ...profile, actions: [...profile.actions, id] }));
+  return true;
 }
 
 /** Save the XP profile (cleaned first). */

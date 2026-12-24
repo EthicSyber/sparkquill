@@ -51,6 +51,27 @@ test('? lists the shortcuts, and the keys of every page work', async ({ page }) 
   await expect(page).toHaveURL(/\/sparkquill\/terminal\.html$/);
 });
 
+test('a new theme and the list of shortcuts unlock an achievement each, once', async ({ page }) => {
+  const toasts = page.locator('.toast').filter({ hasText: 'ACHIEVEMENT UNLOCKED' });
+  await open(page, 'academy/javascript/j02-values-and-types'); // two folders down
+  await page.keyboard.press('t');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('?');
+  await page.keyboard.press('Escape');
+  await expect(toasts).toHaveText([/Living off the keyboard/]); // looking at the themes changed nothing
+  await page.keyboard.press('t');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  await expect(toasts.last()).toContainText('Polymorphic');
+  await open(page, 'about.html');
+  await page.keyboard.press('?');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(toasts).toHaveCount(0);
+  await open(page, 'achievements.html');
+  await expect(page.locator('.achievement.is-unlocked')).toHaveCount(2);
+});
+
 test('a quiz waits behind the list, and single keys can be turned off', async ({ page }) => {
   await importDeck(page);
   await open(page, `play.html?deck=custom:${DECK.id}`);
