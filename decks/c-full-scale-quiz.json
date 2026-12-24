@@ -1,0 +1,534 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "c-full-scale-quiz",
+  "title": "C full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the C full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "c"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A capture file says that the next packet has 70000 bytes, and the buffer has 65536. Where should the program refuse it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Right after `fread` has filled the buffer"
+        },
+        {
+          "id": "B",
+          "text": "In the function that prints the packet later"
+        },
+        {
+          "id": "C",
+          "text": "Where the number comes in, before it's used"
+        },
+        {
+          "id": "D",
+          "text": "Nowhere, because `fread` stops at the end of a buffer"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: Bytes you can't trust",
+      "explanation": "A size from a file is a claim. Checked at the place where it's read, the rest of the program can rely on it. `fread` doesn't know how large the buffer is."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Reading from a `view` past its end returns 0 and sets `ok` to false for good. What does that make possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reading a whole header, then checking once"
+        },
+        {
+          "id": "B",
+          "text": "Reading past the end without any harm to the result"
+        },
+        {
+          "id": "C",
+          "text": "Finding out which of the fields was damaged"
+        },
+        {
+          "id": "D",
+          "text": "Continuing with the next field after a bad one"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: Bytes you can't trust",
+      "explanation": "The error sticks, so one check after twelve reads is enough and none can be forgotten. The values must still not be used when `ok` is false."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `struct record r = { .kept = u32(&v), .length = u32(&v) };` in C?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Designated initializers need constant values"
+        },
+        {
+          "id": "B",
+          "text": "The second call always reads the same bytes as the first"
+        },
+        {
+          "id": "C",
+          "text": "The struct is copied before both calls are finished"
+        },
+        {
+          "id": "D",
+          "text": "The two calls may run in either order"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: Bytes you can't trust",
+      "explanation": "C doesn't say in which order the values between the braces are worked out. When a call moves something forward, it needs a line of its own."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Half of a capture is missing because the disk was full. What should a program that searches for attacks do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Report what it found with exit code 0, as usual"
+        },
+        {
+          "id": "B",
+          "text": "Report what it found, and say that a part is missing"
+        },
+        {
+          "id": "C",
+          "text": "Print nothing, since the file can't be trusted"
+        },
+        {
+          "id": "D",
+          "text": "Fill the missing part with empty packets and go on"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: Bytes you can't trust",
+      "explanation": "'Nothing found' and 'couldn't read it' must never look the same. The findings from the first half are still worth having."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A packet that only opens a connection seems to carry 6 bytes of data. Where do they come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TCP sends its options at the end of the packet"
+        },
+        {
+          "id": "B",
+          "text": "The checksum of the frame is part of the data"
+        },
+        {
+          "id": "C",
+          "text": "The network card filled the frame up to 60 bytes"
+        },
+        {
+          "id": "D",
+          "text": "The other side already sent the start of its answer"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: Layers inside layers",
+      "explanation": "Ethernet frames have a smallest size, so short packets get padding. The length in the IP header says where the packet really ends."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "`packet_read` returns different results for 'cut off' and 'damaged'. Why keep them apart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One calls for a new capture, the other is suspicious"
+        },
+        {
+          "id": "B",
+          "text": "Only a damaged packet could crash the program"
+        },
+        {
+          "id": "C",
+          "text": "A packet that was cut off can be repaired by reading it again"
+        },
+        {
+          "id": "D",
+          "text": "The C standard asks for one value per kind of error"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: Layers inside layers",
+      "explanation": "Many cut packets mean that the capture kept too few bytes. Headers that contradict themselves are odd, and many of them are a sign of an attack."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "A loop goes through IPv6 extension headers, and the packet decides how many there are. How do you know that it ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The standard allows no more than eight headers"
+        },
+        {
+          "id": "B",
+          "text": "The operating system has already checked the packet"
+        },
+        {
+          "id": "C",
+          "text": "A header may not name the same type twice"
+        },
+        {
+          "id": "D",
+          "text": "Each round takes at least 8 bytes from the view"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: Layers inside layers",
+      "explanation": "For every loop over untrusted input, ask what gets smaller in each round. When the bytes run out, `ok` becomes false and the loop stops."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a test gain by cutting a good packet after **every** possible byte?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It measures how fast the decoder can give up"
+        },
+        {
+          "id": "B",
+          "text": "It finds the one field whose check was forgotten"
+        },
+        {
+          "id": "C",
+          "text": "It proves that the checksums are calculated correctly"
+        },
+        {
+          "id": "D",
+          "text": "It replaces the tests with complete packets"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Layers inside layers",
+      "explanation": "Somebody who picks one place to cut picks the one they thought of. If any field isn't checked, there's one length at which this test fails."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Two structs have the same values in every field, and `memcmp` says they're different. How can that be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`memcmp` compares the addresses of the structs"
+        },
+        {
+          "id": "B",
+          "text": "Fields are stored in a random order in memory"
+        },
+        {
+          "id": "C",
+          "text": "The bytes between the fields were never set"
+        },
+        {
+          "id": "D",
+          "text": "`memcmp` stops at the first byte that is 0"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Packets become conversations",
+      "explanation": "The compiler leaves gaps so that fields begin at good addresses. Nobody writes to this padding, so it holds whatever was there before."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Harmless-looking packets make a program a thousand times slower. What did the attacker do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Chose ports so that all flows share one bucket"
+        },
+        {
+          "id": "B",
+          "text": "Sent packets that are larger than the buffer"
+        },
+        {
+          "id": "C",
+          "text": "Filled the memory until the system began to swap"
+        },
+        {
+          "id": "D",
+          "text": "Sent the packets in the wrong order on purpose"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Packets become conversations",
+      "explanation": "If the hash is known, colliding keys can be calculated, and the table turns into one long list. A hash with a secret key, such as SipHash, prevents it."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The flows are in a hash table and also in a list. What's the list for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps the flows if the table is full"
+        },
+        {
+          "id": "B",
+          "text": "It finds a flow when two keys have the same hash"
+        },
+        {
+          "id": "C",
+          "text": "It allows two threads to read at the same time"
+        },
+        {
+          "id": "D",
+          "text": "It always knows which flow was quiet for longest"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: Packets become conversations",
+      "explanation": "The table finds a flow by its key. The list is ordered by the newest packet, so the one to forget is always the first."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "The table can't grow because there's no memory for more buckets. What does sparkscope do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It ends with an error, to be on the safe side"
+        },
+        {
+          "id": "B",
+          "text": "It goes on with the old buckets, only slower"
+        },
+        {
+          "id": "C",
+          "text": "It deletes half of the flows to make room"
+        },
+        {
+          "id": "D",
+          "text": "It waits until enough memory is free again"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: Packets become conversations",
+      "explanation": "Not every failed `malloc` is a reason to stop. With fewer buckets the chains get longer, and every answer is still right."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A name in a DNS message may contain a pointer to an earlier place. Which rule makes sure that reading always ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A pointer may only be used once in a message"
+        },
+        {
+          "id": "B",
+          "text": "A pointer must lead to a label of at most 63 bytes"
+        },
+        {
+          "id": "C",
+          "text": "Each pointer must go further back than all before"
+        },
+        {
+          "id": "D",
+          "text": "The message must be shorter than 512 bytes"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: What suspicion looks like",
+      "explanation": "The earliest place gets smaller with every jump and can't go below zero. A name that points at itself is refused at once."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does sparkscope write an odd byte in a name as `\\027` and not as it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The byte could give an order to your terminal"
+        },
+        {
+          "id": "B",
+          "text": "DNS names may only contain letters and digits"
+        },
+        {
+          "id": "C",
+          "text": "The byte would end the string too early"
+        },
+        {
+          "id": "D",
+          "text": "Other programs couldn't compare the names"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: What suspicion looks like",
+      "explanation": "Terminals obey certain bytes: they clear the screen or change what's on it. A name like that could wipe out the very warning about it."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "A laptop calls the same server every minute, and once it slept for half an hour. Why does the rule use the median of the pauses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can be calculated without sorting"
+        },
+        {
+          "id": "B",
+          "text": "It's always larger than the average"
+        },
+        {
+          "id": "C",
+          "text": "It counts the longest pause twice"
+        },
+        {
+          "id": "D",
+          "text": "One wild value hardly moves it"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: What suspicion looks like",
+      "explanation": "With 14 pauses of one minute and one of 31, the average is three minutes and fits none of them. The middle value is still one minute."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is there a test with 19 closed ports as well as one with 20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first run fills the table for the second one"
+        },
+        {
+          "id": "B",
+          "text": "A rule that always reports would pass the second"
+        },
+        {
+          "id": "C",
+          "text": "19 is the largest number that fits into one packet"
+        },
+        {
+          "id": "D",
+          "text": "Two tests make the average result more exact"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: What suspicion looks like",
+      "explanation": "Test both sides of a limit. Too many alarms are as bad as none, because soon nobody reads them."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does `tcpdump` do the capturing, while sparkscope only reads from a pipe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A program can't read from a network card in C"
+        },
+        {
+          "id": "B",
+          "text": "Reading from a pipe loses fewer packets"
+        },
+        {
+          "id": "C",
+          "text": "The decoder then runs without special rights"
+        },
+        {
+          "id": "D",
+          "text": "The file format can't be written by two programs"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: While it happens",
+      "explanation": "Capturing needs the rights of the administrator. A mistake in a decoder that has them gives away the whole computer."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "A mutation test copies each packet into memory of exactly its size. What for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that reading one byte too far is noticed"
+        },
+        {
+          "id": "B",
+          "text": "So that the damaged bytes can't reach other tests"
+        },
+        {
+          "id": "C",
+          "text": "So that every packet begins at an even address"
+        },
+        {
+          "id": "D",
+          "text": "So that the test needs less memory altogether"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: While it happens",
+      "explanation": "In a larger array, a read past the end of the packet still lands in valid memory. With the exact size, AddressSanitizer sees it."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "How does a fuzzer get deeper into a program than random changes alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reads the source code and solves the conditions"
+        },
+        {
+          "id": "B",
+          "text": "It starts with the largest input that's allowed"
+        },
+        {
+          "id": "C",
+          "text": "It repeats each input until the result changes"
+        },
+        {
+          "id": "D",
+          "text": "It keeps inputs that reach new code"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: While it happens",
+      "explanation": "It watches which parts of the code each input runs through, and goes on from the ones that got further."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A script searches for forbidden calls, and it has always been green. What should you do before you trust it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run it on another computer and compare"
+        },
+        {
+          "id": "B",
+          "text": "Add a forbidden call and see it fail"
+        },
+        {
+          "id": "C",
+          "text": "Run it a hundred times in a row"
+        },
+        {
+          "id": "D",
+          "text": "Make its list of forbidden calls longer"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: While it happens",
+      "explanation": "A test that can't see anything is green as well. The first version of this one was, because a mistake made it stop at the first line."
+    }
+  ]
+}

@@ -49,6 +49,7 @@ All twelve modules are written, from setup to a tested, hardened, released toolb
 
 ## Related
 
+- [C full scale](/tracks/c-full-scale) is the next step: large programs that grow over several lessons
 - [C reference](/c-reference/glossary): terms, syntax, the standard library, tools and secure C
 - [C and Rust](/c-reference/c-and-rust): how the two languages work together, and how Rust's rules map to C bugs
 - The **C** quiz deck and the shell labs, linked on each module

@@ -12,4 +12,4 @@ Five ways in:
 - **Tools and safety** covers compiler flags, Make and CMake, debuggers, sanitizers, and [secure C](/c-reference/secure-c): the bugs attackers look for.
 - **How to** pages solve one job from start to finish, and [warnings and crashes](/c-reference/warnings-and-crashes) decodes what goes wrong.
 
-Examples target **C17**, the version every current compiler supports; pages say when something needs **C23**. Every example on this shelf compiles with GCC and `-Wall -Wextra`. To build real tools step by step, follow the [C from the ground up](/tracks/c-foundations) track.
+Examples target **C17**, the version every current compiler supports; pages say when something needs **C23**. Every example on this shelf compiles with GCC and `-Wall -Wextra`. To build real tools step by step, follow the [C from the ground up](/tracks/c-foundations) track, and then [C full scale](/tracks/c-full-scale) for large programs.

@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.9] - 2026-12-24
+
+### Added
+
+- **C full scale**, a new Academy track for people who can write small C tools and want to build large programs. It has four levels, from solid to expert, and each level is one program that grows over several lessons.
+- **Level 1: sparkscope** (F1.1 to F1.5) is finished. It reads captured network traffic, puts the packets together into conversations, and finds port scans, beacons and data leaving through DNS, in a file or live from `tcpdump`. The program has about 1,400 lines. It builds without a warning in GCC and Clang, its tests pass under the sanitizers, it survived 1.3 million fuzzed inputs, and it agrees with Wireshark's decoder on every packet of the example. It hasn't been tried on a Mac.
+- A lesson quiz for the new track, with 20 questions.
+- Five achievements for the track, from **Trust boundary** to **Sensor online**.
+
 ## [1.25.8] - 2026-12-24
 
 ### Added
@@ -1682,7 +1691,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.8...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.9...HEAD
+[1.25.9]: https://github.com/EthicSyber/sparkquill/compare/v1.25.8...v1.25.9
 [1.25.8]: https://github.com/EthicSyber/sparkquill/compare/v1.25.7...v1.25.8
 [1.25.7]: https://github.com/EthicSyber/sparkquill/compare/v1.25.6...v1.25.7
 [1.25.6]: https://github.com/EthicSyber/sparkquill/compare/v1.25.5...v1.25.6
