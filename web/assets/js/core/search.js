@@ -14,6 +14,7 @@
  */
 import { isPlainObject } from './schema.js';
 import { allEntries } from './academy.js';
+import { tagWords } from './tags.js';
 
 export const SEARCH_SCHEMA = 'sparkquill.academy-search/1';
 export const MAX_TERMS = 8;
@@ -63,7 +64,7 @@ export function prepareSearch(index, raw) {
         names: code ? code.split(' ') : [],
       });
     }
-    const meta = [entry.summary, entry.group, entry.sectionTitle, ...(Array.isArray(entry.headings) ? entry.headings : [])].join(' ');
+    const meta = [entry.summary, entry.group, entry.sectionTitle, tagWords(entry.tags), ...(Array.isArray(entry.headings) ? entry.headings : [])].join(' ');
     docs.push({ entry, sections, title: String(entry.title || '').toLowerCase(), meta: meta.toLowerCase() });
   }
   return docs;

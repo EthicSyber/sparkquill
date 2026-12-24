@@ -32,6 +32,7 @@ from . import __version__
 from .errors import BuildError, DeckLoadError, ErrorCode, ImportExportError, SparkQuillError
 from .files import load_deck, load_decks_dir, read_json, save_deck, write_text_atomic
 from .gamify import record_lab, record_quiz
+from .models import Deck
 from .tui import Console
 
 
@@ -113,22 +114,26 @@ def _resolve_deck(arg: str) -> Path:
 
 
 def cmd_list(args: argparse.Namespace) -> int:
-    seen: dict[str, tuple[str, int, str]] = {}
+    from .tags import has_tag
+    seen: dict[str, tuple[Deck, str]] = {}
     for folder in _decks_dirs():
         report = load_decks_dir(folder)
         where = "built-in" if folder == bundled_decks_dir() else str(folder)
         for _, deck in report.decks:
-            seen.setdefault(deck.id, (deck.title, len(deck), where))
+            seen.setdefault(deck.id, (deck, where))
+    wanted = [t.lower() for t in args.tag or []]
+    seen = {k: v for k, v in seen.items() if all(has_tag(v[0].tags, t) for t in wanted)}
     if args.json:
-        print(json.dumps([{"id": k, "title": t, "questions": n, "source": w} for k, (t, n, w) in seen.items()], indent=2))
+        print(json.dumps([{"id": k, "title": d.title, "questions": len(d), "tags": list(d.tags), "source": w}
+                          for k, (d, w) in seen.items()], indent=2))
         return 0
     c = _console()
     if not seen:
-        c.line("No decks found.", "amber")
+        c.line("No decks have " + ("that tag." if len(wanted) == 1 else "all those tags.") if wanted else "No decks found.", "amber")
         return 1
     width = max(len(k) for k in seen)
-    for deck_id, (title, n, where) in sorted(seen.items()):
-        c.line(f"  {c.paint(deck_id.ljust(width), 'cyan')}  {n:>4} q  {title}" + ("" if where == "built-in" else f"  ({where})"))
+    for deck_id, (deck, where) in sorted(seen.items(), key=lambda kv: kv[0]):
+        c.line(f"  {c.paint(deck_id.ljust(width), 'cyan')}  {len(deck):>4} q  {deck.title}" + ("" if where == "built-in" else f"  ({where})"))
     c.line(f"Play one with: sparkquill play {next(iter(sorted(seen)))}", "muted")
     return 0
 
@@ -329,19 +334,22 @@ def _award(record) -> None:
 
 def cmd_labs(args: argparse.Namespace) -> int:
     from .labs import load_labs_dir
+    from .tags import has_tag
     from .tui import PLATFORM_LABEL, SHELL_LABEL
     seen: dict[str, dict] = {}
     for folder in _labs_dirs():
         for _, lab in load_labs_dir(folder).labs:
             seen.setdefault(lab["id"], lab)
+    wanted = [t.lower() for t in args.tag or []]
+    seen = {k: v for k, v in seen.items() if all(has_tag(v.get("tags", []), t) for t in wanted)}
     if args.json:
         print(json.dumps([{"id": k, "title": v["title"], "platform": v["platform"], "shell": v["shell"],
-                           "objectives": len(v["objectives"]), "timeLimit": v.get("timeLimit", 0)}
+                           "objectives": len(v["objectives"]), "timeLimit": v.get("timeLimit", 0), "tags": v.get("tags", [])}
                           for k, v in seen.items()], indent=2))
         return 0
     c = _console()
     if not seen:
-        c.line("No labs found.", "amber")
+        c.line("No labs have " + ("that tag." if len(wanted) == 1 else "all those tags.") if wanted else "No labs found.", "amber")
         return 1
     width = max(len(k) for k in seen)
     for lab_id, lab in sorted(seen.items(), key=lambda kv: (kv[1]["platform"], kv[1]["shell"], kv[0])):
@@ -469,15 +477,20 @@ def cmd_profile(args: argparse.Namespace) -> int:
 
 def cmd_info(args: argparse.Namespace) -> int:
     from .engine import mock_plan
+    from .tags import describe_tag, sort_tags
     deck = load_deck(_resolve_deck(args.deck))
     stats = deck.stats()
     if args.json:
-        print(json.dumps({"id": deck.id, "title": deck.title, **stats}, indent=2))
+        print(json.dumps({"id": deck.id, "title": deck.title, "tags": list(deck.tags), **stats}, indent=2))
         return 0
     c = _console()
     c.line(f"{deck.title}  ({deck.id})", "bold", "cyan")
     if deck.description:
         c.wrap(deck.description, "", "muted")
+    for label, group in (("Area", "area"), ("System", "system"), ("Exam", "exam"), ("Topics", "topic")):
+        names = [t.get("full", t["label"]) for t in map(describe_tag, sort_tags(deck.tags)) if t["group"] == group]
+        if names:
+            c.line(f"{label}: {', '.join(names)}")
     c.line(f"{stats['questions']} questions · {stats['with_exhibit']} with exhibits · "
            f"{stats['with_explanation']} with explanations")
     for label, key in (("Types", "types"), ("Difficulty", "difficulties"), ("Categories", "categories")):
@@ -629,6 +642,7 @@ def make_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_generate)
 
     s = sub.add_parser("labs", help="list the Terminal Labs")
+    s.add_argument("--tag", action="append", help="only labs with this tag, e.g. switching, linux or ccna (repeat to narrow it down)")
     s.add_argument("--json", action="store_true", help="machine-readable output")
     s.set_defaults(fn=cmd_labs)
 
@@ -653,6 +667,7 @@ def make_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_academy)
 
     s = sub.add_parser("list", help="list the decks you can play")
+    s.add_argument("--tag", action="append", help="only decks with this tag, e.g. routing, linux or ccna (repeat to narrow it down)")
     s.add_argument("--json", action="store_true", help="machine-readable output")
     s.set_defaults(fn=cmd_list)
 

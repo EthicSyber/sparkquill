@@ -2,6 +2,7 @@
 title: C# and .NET reference
 summary: Terms, syntax and how-to pages for C# 15 and .NET 11, to look things up while you work through a track.
 order: 1
+tags: [csharp]
 ---
 Three ways in:
 

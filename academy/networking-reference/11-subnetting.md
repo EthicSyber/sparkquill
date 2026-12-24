@@ -3,6 +3,7 @@ title: Subnetting
 group: Addressing
 summary: Finding the network, the first and last host and the broadcast address in seconds, and picking a mask for a number of hosts or subnets.
 decks: [ccna-subnetting]
+tags: [addressing, subnetting, ccna]
 ---
 Subnetting questions all use one idea: networks of the same size start at every multiple of the **block size**.
 

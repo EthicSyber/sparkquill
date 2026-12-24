@@ -1,7 +1,7 @@
 """The deck catalog (``index.json``) the web app reads. Always generated, never hand-edited."""
 from __future__ import annotations
 
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 from .models import Deck
 from .schema import CATALOG_SCHEMA

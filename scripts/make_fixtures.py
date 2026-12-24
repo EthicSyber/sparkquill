@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from sparkquill import iosconf, labman
+from sparkquill import iosconf, labman, tags
 from sparkquill.generate import KINDS, build_question, generate_questions
 from sparkquill.engine import mock_plan
 from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
@@ -790,6 +790,32 @@ def ios_grammar_js() -> str:
     return template
 
 
+def tags_js() -> str:
+    """web/assets/js/core/tags.js: the table of sparkquill.tags, for the browser."""
+    def value(v) -> str:
+        return "'" + v.replace("'", "\\'") + "'"
+
+    def key(k: str) -> str:
+        return k if k.isidentifier() else value(k)
+    table = "{\n" + "".join(f"  {key(t)}: {{ {', '.join(f'{k}: {value(v)}' for k, v in about.items())} }},\n"
+                            for t, about in tags.TAGS.items()) + "}"
+    template = (ROOT.parent.parent / "scripts" / "tags.template.js").read_text(encoding="utf-8")
+    return template.replace("/*GROUPS*/", f"[{', '.join(map(value, tags.GROUPS))}]").replace("/*TAGS*/", table)
+
+
+#: Tag lists that both languages must sort, match and name in the same way.
+TAG_CASES = [[], ["networking"], ["ospf", "ccna", "cisco-ios", "routing", "networking"], ["games", "csharp", "my own"],
+             ["ccnp", "ccna", "ccna", "switching", "addressing"], ["cybersecurity", "programming", "python"],
+             ["constructor", "exam"]]
+
+
+def tag_cases() -> list[dict]:
+    wanted = ["networking", "routing", "ccna", "cisco-ios", "ospf", "programming", "my own", "constructor"]
+    return [{"tags": t, "sorted": tags.sort_tags(t), "exams": tags.exam_names(t),
+             "about": [tags.describe_tag(x) for x in t], "under": [w for w in wanted if tags.has_tag(t, w)],
+             "wanted": wanted} for t in TAG_CASES]
+
+
 #: Runs of generated questions: (topic, options of generate_questions).
 GENERATED_RUNS = [
     ("subnetting", {"count": 12, "seed": 1}),
@@ -886,6 +912,8 @@ def render() -> dict[Path, str]:
     files[ROOT / "labs" / "code.json"] = dump(code_cases())
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "labman.js"] = manuals_js()
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "iosgrammar.js"] = ios_grammar_js()
+    files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "tags.js"] = tags_js()
+    files[ROOT / "tags.json"] = dump(tag_cases())
     files[ROOT / "labs" / "iosconf.json"] = dump(ios_config_cases())
     files[ROOT / "generate.json"] = dump(generated_fixture())
     files[ROOT / "mock.json"] = dump(mock_fixture())

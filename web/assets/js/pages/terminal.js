@@ -14,6 +14,7 @@ import { labCard, labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labg
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
 import { loadBoards } from '../core/speedrun.js';
 import { awardPanel, profileCard } from '../ui/profile.js';
+import { tagFilters, tagItems } from '../ui/tags.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
 
@@ -83,9 +84,8 @@ boot(async ({ store }) => {
         h('p', { class: 'lesson__eyebrow', id: 'brief-title', tabindex: '-1' }, 'BRIEFING'),
         h(
           'ul',
-          { class: 'tags' },
-          h('li', { class: 'tag' }, PLATFORM_LABEL[lab.platform]),
-          h('li', { class: 'tag' }, SHELL_LABEL[lab.shell]),
+          { class: 'tags', 'aria-label': 'Tags' },
+          tagItems(lab.tags),
           lab.difficulty ? h('li', { class: `tag tag--${lab.difficulty}` }, DIFFICULTY_LABEL[lab.difficulty]) : null,
           lab.timeLimit ? h('li', { class: 'tag tag--warn' }, `${clock(lab.timeLimit)} on the clock`) : null,
         ),
@@ -388,20 +388,36 @@ boot(async ({ store }) => {
       return;
     }
     const results = store.get(Keys.labResults, {}) || {};
+    const grid = h('div', { id: 'lab-list' });
+    const renderPublished = () => {
+      const shown = catalog.labs.filter((l) => filters.matches(l.tags));
+      mount(grid, shown.length ? labGrid(shown, results) : h('p', { class: 'empty' }, 'No labs match.'));
+    };
+    const filters = tagFilters({
+      lists: () => [...catalog.labs, ...Object.values(loadCustomLabs(store))].map((l) => l.tags),
+      onChange: () => {
+        renderPublished();
+        renderOwn(filters);
+      },
+    });
     mount(
       stage,
       profileCard(loadProfile(store)),
       speedrunCard(),
       dataCards(),
-      labGrid(catalog.labs, results),
+      h('section', { class: 'library lab-group' }, h('h2', { class: 'section-title' }, 'Find a lab'), filters.el),
+      grid,
       h('section', { class: 'library lab-group', id: 'your-labs' }),
     );
-    renderOwn();
+    filters.refresh();
+    renderPublished();
+    renderOwn(filters);
   }
 
   /** Labs made in the lab builder. */
-  function renderOwn() {
-    const labs = Object.values(loadCustomLabs(store)).map((l) => ({ ...l, objectives: l.objectives.length }));
+  function renderOwn(filters) {
+    const mine = Object.values(loadCustomLabs(store)).map((l) => ({ ...l, objectives: l.objectives.length }));
+    const labs = mine.filter((l) => filters.matches(l.tags));
     const results = store.get(Keys.labResults, {}) || {};
     const remove = (l) =>
       h(
@@ -415,7 +431,8 @@ boot(async ({ store }) => {
             try {
               deleteCustomLab(store, l.id);
               toast(`Deleted "${l.title}".`, 'success');
-              renderOwn();
+              filters.refresh();
+              renderOwn(filters);
             } catch (err) {
               toastError(err);
             }
@@ -433,7 +450,11 @@ boot(async ({ store }) => {
             { class: 'deck-grid' },
             labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), remove(l)] })),
           )
-        : h('p', { class: 'muted' }, 'Write a lab of your own: a scenario, objectives, and files or outputs for the shell. Nothing here yet.'),
+        : h(
+            'p',
+            { class: 'muted' },
+            mine.length ? 'None of your labs match.' : 'Write a lab of your own: a scenario, objectives, and files or outputs for the shell. Nothing here yet.',
+          ),
       h('p', { class: 'actions' }, h('a', { class: 'btn', href: 'lab-builder.html' }, 'Build a lab')),
     );
   }
@@ -465,7 +486,7 @@ boot(async ({ store }) => {
           ),
           h(
             'ul',
-            { class: 'tags' },
+            { class: 'tags', 'aria-label': 'Tags' },
             ['Linux', 'Windows', 'PowerShell', 'Cisco IOS', 'Git'].map((t) => h('li', { class: 'tag' }, t)),
           ),
           h('p', { class: 'deck-card__score' }, best ? `Best score ${best.toLocaleString('en-US')}` : 'Not attempted'),

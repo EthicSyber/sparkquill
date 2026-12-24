@@ -4,6 +4,7 @@ group: Switching
 summary: Why loops are dangerous, how switches elect the root and choose port roles, Rapid PVST+, and a worked example.
 decks: [ccna-switching]
 labs: [cisco-spanning-tree]
+tags: [switching, cisco-ios, stp, ccna]
 ---
 Two cables between switches are good: one can fail. But Ethernet frames have no lifetime. In a loop, a broadcast goes round forever and every switch copies it again. This **broadcast storm** stops a network within seconds.
 

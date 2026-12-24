@@ -7,6 +7,7 @@ order: 10
 decks: [web-dev]
 quiz: javascript-quiz
 labs: [javascript-repl-basics]
+tags: [javascript, web]
 ---
 ## How this track works
 

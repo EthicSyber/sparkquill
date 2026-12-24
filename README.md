@@ -27,7 +27,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **44 decks, 1,964 questions and 61 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for networking, security, Python and more." width="49%">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed an Nmap command at a Bash prompt and got ACCESS GRANTED." width="49%">
 </p>
 
@@ -83,8 +83,8 @@ Learn the command line and new languages by using them. A lab opens with a short
 | **Rust** (`>>`) | REPL: vectors, strings and iterators · Build a project with cargo |
 | **JavaScript** (`>`) | Node.js console: first steps |
 | **Go** (`gore>`) | First steps in gore |
-| **Cisco IOS**, CCNA (`R1#`) | First steps on a router · VLANs and trunks · Spanning tree · Router-on-a-stick and DHCP · Single-area OSPF · Troubleshooting a down branch · SSH and access lists · NAT and PAT · IPv6 and OSPFv3 · Port security and DHCP snooping |
-| **Cisco IOS**, CCNP | Multi-area OSPF · eBGP to two providers · EtherChannel and HSRP · EIGRP with a backup path · Redistribution without loops · Steering BGP with path attributes |
+| **Cisco IOS** (`R1#`), tagged CCNA | First steps on a router · VLANs and trunks · Spanning tree · Router-on-a-stick and DHCP · Single-area OSPF · Troubleshooting a down branch · SSH and access lists · NAT and PAT · IPv6 and OSPFv3 · Port security and DHCP snooping |
+| **Cisco IOS**, tagged CCNP | Multi-area OSPF · eBGP to two providers · EtherChannel and HSRP · EIGRP with a backup path · Redistribution without loops · Steering BGP with path attributes |
 
 Basics labs have no clock; the rest are timed (8 to 15 minutes). The Cisco labs have real IOS modes: `enable`, `conf t`, `interface g0/1`, `exit`, `end` and `do show ...` move you around as they would on a router, and every word can be shortened (`sh ip int br`). `show running-config` prints the configuration you typed, with `| section` and `| include`. SparkQuill is not affiliated with Cisco.
 
@@ -126,13 +126,15 @@ Questions can also carry a **lesson** (a briefing shown before the question) and
 
 | Track | Decks |
 |---|---|
-| **Networking** | CCNA: Subnetting · Switching · Routing · Security · Labs · Mixed expert, OSI model, HTTP status codes |
-| **Cybersecurity** | CompTIA Security+ (SY0-801) · CompTIA CySA+ (CS0-004) · CompTIA PenTest+ (PT0-003) · CompTIA SecAI+ (CY0-001) · INE eJPT · EC-Council CEH (v13) · OffSec OSCP+ (PEN-200) · EC-Council CPENT |
+| **Networking** | Subnetting and IP Addressing · Switching, VLANs and Spanning Tree · IP Routing and OSPF · Securing Switches and Routers · Cisco IOS Commands · Subnetting and Route Selection (all tagged CCNA), The OSI Model |
+| **Cybersecurity** | Security Foundations (Security+) · Security Operations and Incident Response (CySA+) · Penetration Testing Engagements (PenTest+) · Securing AI Systems (SecAI+) · Penetration Testing Basics (eJPT) · Ethical Hacking Techniques (CEH) · Hands-on Pentesting (OSCP+) · Advanced Pentesting (CPENT) |
 | **Command line** | System recon: Linux · macOS · Windows, Shells and their use cases |
-| **Code** | Python Fundamentals · C# Fundamentals · Rust Fundamentals · C Fundamentals · SQL Fundamentals · NoSQL Fundamentals · KQL Fundamentals · Web Development Fundamentals |
+| **Code** | Python Fundamentals · C# Fundamentals · Rust Fundamentals · C Fundamentals · SQL Fundamentals · NoSQL Fundamentals · KQL Fundamentals · Web Development Fundamentals · HTTP Status Codes |
 | **Other** | Computing trivia |
 
-Cert decks are original questions mapped to each exam's public objectives. SparkQuill is not affiliated with or endorsed by CompTIA, OffSec, EC-Council or INE.
+Decks, labs and Academy pages are named for their subject and tagged with the **area** they cover, the **system** they are aimed at and the **exam** they help with. The Quizzes and Labs pages filter by all three, and so does `sparkquill list --tag routing --tag ccna`.
+
+The decks tagged with an exam are original questions mapped to each exam's public objectives. SparkQuill is not affiliated with or endorsed by CompTIA, OffSec, EC-Council or INE.
 
 ## 🔒 One format, enforced everywhere
 

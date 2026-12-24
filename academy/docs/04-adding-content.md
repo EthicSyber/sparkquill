@@ -48,6 +48,7 @@ title: "L7: Interfaces"
 group: "Arc 2: Abstractions"
 summary: IAttackable, IUsable and default interface methods.
 status: outline
+tags: [csharp, web]
 decks: [csharp]
 labs: [csharp-repl-basics]
 ---
@@ -59,14 +60,15 @@ labs: [csharp-repl-basics]
 | `group` | the heading it's listed under (the arc, or the reference category) |
 | `summary` | one line under the title and on index pages |
 | `status` | `outline` = planned lesson; delete the line once the lesson is written |
+| `tags` | what the page covers (`routing`, `python`), the system it is aimed at (`cisco-ios`, `linux`) and the exam it helps with (`ccna`), shown under the title and found by search |
 | `decks` | quiz decks for the **Practice in SparkQuill** box, by deck id (`decks/<id>.json`) |
 | `labs` | Terminal Labs for the same box, by lab id (`labs/<id>.json`) |
 
-A track's `_track.md` has `title`, `summary` and `school` (all required), plus `project`, `order` (its position in its school), its own `decks` and `labs`, and `quiz`: the id of the track's lesson quiz deck. In that deck, each question's `category` is the exact title of the lesson it tests, and every written lesson then gets a **Quiz on this lesson** link that opens the quiz with only its questions; `pytest` checks that every written lesson has at least two. Its body is the track's introduction. Docs and reference pages take `title`, `summary` and `group` only.
+A track's `_track.md` has `title`, `summary` and `school` (all required), plus `project`, `order` (its position in its school), its own `tags`, `decks` and `labs`, and `quiz`: the id of the track's lesson quiz deck. In that deck, each question's `category` is the exact title of the lesson it tests, and every written lesson then gets a **Quiz on this lesson** link that opens the quiz with only its questions; `pytest` checks that every written lesson has at least two. Its body is the track's introduction. Docs and reference pages take `title`, `summary`, `group` and `tags`.
 
 Reference pages can have `decks` and `labs` too. Each deck named there shows the page under **Study guides** when you start it, and again after a run with misses.
 
-A reference shelf is a folder named `reference` or `<lang>-reference` (such as `web-reference`) next to `docs/` and `tracks/`. Its `_shelf.md` has `title` and `summary` (required) and `order` (its position among the shelves); its body is the shelf's introduction. Pages in a shelf are keyed `<shelf>/<slug>` and linked as `/<shelf>/<slug>`, for example `/web-reference/flexbox`. Use `group` to sort pages into sections such as Start here, Language and How to.
+A reference shelf is a folder named `reference` or `<lang>-reference` (such as `web-reference`) next to `docs/` and `tracks/`. Its `_shelf.md` has `title` and `summary` (required), `tags` and `order` (its position among the shelves); its body is the shelf's introduction. Pages in a shelf are keyed `<shelf>/<slug>` and linked as `/<shelf>/<slug>`, for example `/web-reference/flexbox`. Use `group` to sort pages into sections such as Start here, Language and How to.
 
 ## Supported Markdown
 

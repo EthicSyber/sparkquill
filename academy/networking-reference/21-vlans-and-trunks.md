@@ -4,6 +4,7 @@ group: Switching
 summary: Access ports, 802.1Q trunks, the native VLAN, allowed lists, DTP modes, VTP, and routing between VLANs.
 decks: [ccna-switching]
 labs: [cisco-vlans-and-trunks, cisco-router-on-a-stick]
+tags: [switching, cisco-ios, vlan, ccna]
 ---
 A **VLAN** splits one switch into several separate networks. Ports in different VLANs can't reach each other without a router, even on the same switch. One VLAN is normally one subnet.
 

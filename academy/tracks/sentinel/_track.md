@@ -7,6 +7,7 @@ order: 3
 decks: [csharp, sysrecon-linux, sysrecon-windows]
 quiz: sentinel-quiz
 labs: [sentinel-events-and-parsing, linux-incident-triage, windows-powershell-triage, python-security-toolkit]
+tags: [csharp, blue-team]
 ---
 ## The business case
 

@@ -1,6 +1,7 @@
 /** Terminal Lab cards, shared by the library and the Terminal Lab index. */
 import { h, DIFFICULTY_LABEL } from './dom.js';
 import { PLATFORMS } from '../core/lab.js';
+import { tagItems } from './tags.js';
 
 export const PLATFORM_LABEL = Object.freeze({ linux: 'Linux', macos: 'macOS', windows: 'Windows', cisco: 'Cisco networking', any: 'Code consoles' });
 export const SHELL_LABEL = Object.freeze({
@@ -36,8 +37,9 @@ export function labCard(l, r, { level = 2, id = l.id, actions = null } = {}) {
     l.description ? h('p', { class: 'deck-card__desc' }, l.description) : null,
     h(
       'ul',
-      { class: 'tags' },
-      h('li', { class: 'tag' }, SHELL_LABEL[l.shell]),
+      { class: 'tags', 'aria-label': 'Tags' },
+      tagItems(l.tags),
+      l.shell === 'ios' ? null : h('li', { class: 'tag' }, SHELL_LABEL[l.shell]),
       l.difficulty ? h('li', { class: `tag tag--${l.difficulty}` }, DIFFICULTY_LABEL[l.difficulty]) : null,
       l.timeLimit ? h('li', { class: 'tag tag--warn' }, `⏱ ${clock(l.timeLimit)}`) : h('li', { class: 'tag' }, 'no clock'),
     ),

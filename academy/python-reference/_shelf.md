@@ -2,6 +2,7 @@
 title: Python reference
 summary: Terms, syntax, built-ins, the standard library and the most useful third-party libraries, with how-to pages for everyday jobs.
 order: 3
+tags: [python]
 ---
 Four ways in:
 

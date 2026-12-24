@@ -26,6 +26,17 @@ test('a lab from the first command to the report', async ({ page }) => {
   await expect(page.locator('.award')).toContainText('XP');
 });
 
+test('labs filter by area, system and exam', async ({ page }) => {
+  const { labs } = siteJson('labs/index.json');
+  await open(page, 'terminal.html?exam=ccnp');
+  const cards = page.locator('#lab-list .lab-card');
+  await expect(cards).toHaveCount(labs.filter((l) => l.tags.includes('ccnp')).length);
+  await page.getByRole('combobox', { name: 'Exam' }).selectOption('');
+  await page.getByRole('combobox', { name: 'System' }).selectOption('windows');
+  await expect(cards).toHaveCount(labs.filter((l) => l.platform === 'windows').length);
+  await expect(page.locator('#lab-list .section-title')).toHaveText(['Windows']);
+});
+
 test('the SQL console runs a query and checks an answer', async ({ page }) => {
   const [exercise] = siteJson('assets/sql/exercises.json').exercises;
   await open(page, `sql.html#${exercise.id}`);

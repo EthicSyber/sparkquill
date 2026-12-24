@@ -4,6 +4,7 @@ group: Routing
 summary: Link-state advertisements and the shared map, neighbor states, what must match, the designated router, cost and areas.
 decks: [ccna-routing]
 labs: [cisco-ospf-single-area]
+tags: [routing, ospf, ccna]
 ---
 With OSPF, routers don't tell each other "I know a way". Each one describes its own links, and passes on everyone else's description. In the end all routers in an area have the same map, and each works out its own best paths from it.
 

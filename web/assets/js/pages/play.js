@@ -15,6 +15,8 @@ import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
 import { reportUrl } from '../core/report.js';
+import { tagItems } from '../ui/tags.js';
+import { examNames } from '../core/tags.js';
 
 const KEYS = '12345678';
 /** Longer than this on one question means the player left it open and walked away. */
@@ -103,6 +105,8 @@ boot(async ({ store }) => {
   $('#deck-title').textContent = deck.title;
   const size = topic === null ? `${deck.questions.length} question${deck.questions.length === 1 ? '' : 's'}` : 'New questions every run';
   $('#deck-meta').textContent = `${size}${deck.description ? ` · ${deck.description}` : ''}`;
+  $('#deck-tags').hidden = !deck.tags?.length;
+  mount($('#deck-tags'), tagItems(deck.tags));
 
   let session = null;
   /** The settings of the last generated run on this page, for "New questions". */
@@ -530,7 +534,9 @@ boot(async ({ store }) => {
       if (plan) form.querySelector('.mock-plan').hidden = !isMock();
       if (!ownMinutes) minutes.value = String(isMock() ? plan.minutes : examPace(poolSize()));
       form.querySelector('.exam-minutes .field__hint').textContent = `${
-        isMock() && deck.exam.minutes ? 'This is the pace of the real exam.' : '72 seconds a question is about the pace of the CCNA exam.'
+        isMock() && deck.exam.minutes
+          ? `This is the pace of ${examNames(deck.tags)[0] ?? 'the real exam'}.`
+          : '72 seconds a question is about the pace of the CCNA exam.'
       } The clock keeps running if you close the page.`;
     });
 

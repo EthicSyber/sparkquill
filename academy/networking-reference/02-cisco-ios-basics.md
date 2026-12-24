@@ -4,6 +4,7 @@ group: Start here
 summary: The command modes, help and Tab, short commands, saving the configuration, and three settings that make the console pleasant.
 decks: [ccna-labs]
 labs: [cisco-ios-basics]
+tags: [device-management, cisco-ios, ccna]
 ---
 Routers and switches from Cisco run IOS, or its newer form IOS XE. You type commands at a prompt, and the prompt tells you which **mode** you are in. A command only works in its own mode.
 

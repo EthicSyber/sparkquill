@@ -7,6 +7,7 @@ order: 50
 decks: [sql]
 quiz: sql-foundations-quiz
 labs: [bash-basics, linux-pipes-and-text]
+tags: [sql, sqlite, postgresql]
 ---
 ## How this track works
 

@@ -2,6 +2,7 @@
 title: KQL reference
 summary: Kusto Query Language for security work - filtering, summarizing, time, parsing, JSON, joins, functions, time series and threat hunting - with every query run on a real Kusto engine against a security dataset.
 order: 8
+tags: [kql, threat-hunting]
 ---
 Six ways in:
 

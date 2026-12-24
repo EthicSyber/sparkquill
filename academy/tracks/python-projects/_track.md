@@ -7,6 +7,7 @@ order: 20
 decks: [python]
 quiz: python-projects-quiz
 labs: [python-repl-basics, python-functions, python-data-drills, python-security-toolkit]
+tags: [python]
 ---
 ## How this track works
 

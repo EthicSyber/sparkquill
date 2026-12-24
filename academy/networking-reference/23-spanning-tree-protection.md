@@ -4,6 +4,7 @@ group: Switching
 summary: PortFast for fast edge ports, and BPDU guard, root guard, loop guard and BPDU filter, with where each one belongs.
 decks: [ccna-switching]
 labs: [cisco-spanning-tree]
+tags: [switching, cisco-ios, stp, ccna]
 ---
 Spanning tree trusts every switch that speaks to it. These features make edge ports faster, and keep an unexpected switch from changing your network.
 

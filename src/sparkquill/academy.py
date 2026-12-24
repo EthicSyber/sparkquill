@@ -38,6 +38,7 @@ from urllib.parse import quote
 
 from .errors import LessonValidationError, SearchIndexError, SparkQuillError, wrap_error
 from .mdhtml import Heading, render_markdown
+from .tags import describe_tag, sort_tags
 
 __all__ = [
     "ACADEMY_INDEX_SCHEMA", "ACADEMY_SEARCH_SCHEMA", "MAX_SEARCH_BYTES", "FRONT_MATTER_KEYS",
@@ -50,10 +51,10 @@ MAX_SEARCH_BYTES = 8 * 1024 * 1024  # the browser fetches it whole on the first 
 SECTIONS = ("docs",)
 SHELF = re.compile(r"^(?:reference|[a-z0-9][a-z0-9-]{0,40}-reference)$")
 FRONT_MATTER_KEYS = {
-    "track": ("title", "summary", "project", "school", "order", "decks", "labs", "quiz"),
-    "shelf": ("title", "summary", "order"),
-    "lesson": ("title", "summary", "group", "status", "decks", "labs"),
-    "page": ("title", "summary", "group", "decks", "labs"),
+    "track": ("title", "summary", "project", "school", "order", "tags", "decks", "labs", "quiz"),
+    "shelf": ("title", "summary", "order", "tags"),
+    "lesson": ("title", "summary", "group", "status", "tags", "decks", "labs"),
+    "page": ("title", "summary", "group", "tags", "decks", "labs"),
 }
 REQUIRED_KEYS = {"track": ("title", "summary", "school"), "shelf": ("title", "summary"),
                  "lesson": ("title",), "page": ("title",)}
@@ -61,6 +62,7 @@ STATUSES = ("outline",)
 MAX_TITLE = 120
 MAX_SUMMARY = 400
 MAX_LINKS = 8
+MAX_TAGS = 8
 
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 FILE = re.compile(r"^([0-9]{2,3})-([a-z0-9][a-z0-9-]{0,62})\.md$")
@@ -81,6 +83,7 @@ class AcademyPage:
     outline: bool = False
     decks: list[str] = field(default_factory=list)
     labs: list[str] = field(default_factory=list)
+    tags: list[str] = field(default_factory=list)
     body: str = ""
     source: str = ""
 
@@ -110,6 +113,7 @@ class Track:
     intro: str = ""
     lessons: list[AcademyPage] = field(default_factory=list)
     quiz: str = ""
+    tags: list[str] = field(default_factory=list)
 
     @property
     def written(self) -> int:
@@ -126,6 +130,7 @@ class Shelf:
     order: int = 0
     intro: str = ""
     pages: list[AcademyPage] = field(default_factory=list)
+    tags: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -246,6 +251,18 @@ def _check_meta(meta: dict[str, Any], kind: str, issues: list[dict[str, str]],
                 issues.append({"path": f"{key}[{i}]", "message": f"no {key[:-1]} with id {item!r}"})
         if len(set(value)) != len(value):
             issues.append({"path": key, "message": "lists the same id twice"})
+    if "tags" in meta:
+        tags = meta["tags"]
+        if not isinstance(tags, list):
+            issues.append({"path": "tags", "message": "must be a list like [a, b]"})
+        else:
+            if len(tags) > MAX_TAGS:
+                issues.append({"path": "tags", "message": f"must list at most {MAX_TAGS}"})
+            for i, tag in enumerate(tags):
+                if not SLUG.match(tag):
+                    issues.append({"path": f"tags[{i}]", "message": "must be lower case letters, digits and hyphens"})
+            if len(set(tags)) != len(tags):
+                issues.append({"path": "tags", "message": "lists the same tag twice"})
     if "quiz" in meta:
         quiz = meta["quiz"]
         if not isinstance(quiz, str) or not _ITEM_ID.match(quiz):
@@ -315,7 +332,7 @@ def _load_pages(folder: Path, section: str, kind: str, report: AcademyReport, re
             section=section, slug=slug, number=number, title=meta["title"].strip(),
             summary=meta.get("summary", "").strip(), group=meta.get("group", "").strip(),
             outline=meta.get("status") == "outline", decks=list(meta.get("decks", [])),
-            labs=list(meta.get("labs", [])), body=body, source=rel))
+            labs=list(meta.get("labs", [])), tags=list(meta.get("tags", [])), body=body, source=rel))
     pages.sort(key=lambda page: (page.number, page.slug))
     return pages
 
@@ -357,7 +374,7 @@ def load_academy(folder: str | Path, *, deck_ids: Iterable[str] | None = None,
         meta, intro = loaded
         report.academy.shelves.append(Shelf(
             id=d.name, title=meta["title"].strip(), summary=meta["summary"].strip(),
-            order=int(meta.get("order", "0")), intro=intro, pages=pages))
+            order=int(meta.get("order", "0")), intro=intro, pages=pages, tags=list(meta.get("tags", []))))
     report.academy.shelves.sort(key=lambda s: (s.order, s.id))
     tracks_dir = folder / "tracks"
     if tracks_dir.is_dir():
@@ -382,7 +399,7 @@ def load_academy(folder: str | Path, *, deck_ids: Iterable[str] | None = None,
                 id=d.name, title=meta["title"].strip(), summary=meta["summary"].strip(), school=meta["school"].strip(),
                 project=meta.get("project", "").strip(), order=int(meta.get("order", "0")),
                 decks=list(meta.get("decks", [])), labs=list(meta.get("labs", [])), intro=intro, lessons=lessons,
-                quiz=meta.get("quiz", "")))
+                quiz=meta.get("quiz", ""), tags=list(meta.get("tags", []))))
     report.academy.tracks.sort(key=lambda t: (t.order, t.id))
     return report
 
@@ -489,6 +506,22 @@ def _page(template: str, *, title: str, description: str, body: str, data: dict[
 </body>
 </html>
 """
+
+
+def _tag_spans(tags: list[str], element: str) -> str:
+    out = []
+    for tag in sort_tags(tags):
+        about = describe_tag(tag)
+        group = about["group"]
+        name = "" if group == "topic" else f'<span class="visually-hidden">{group.capitalize()}: </span>'
+        title = f' title="{_e(about["full"])}"' if "full" in about else ""
+        out.append(f'<{element} class="tag tag--{group}"{title}>{name}{html.escape(about["label"], quote=False)}</{element}>')
+    return " ".join(out)
+
+
+def _tag_list(tags: list[str]) -> str:
+    """What a page covers, what it is aimed at and which exam it helps with, as in ``ui/tags.js``."""
+    return f'<ul class="tags" aria-label="Tags">{_tag_spans(tags, "li")}</ul>' if tags else ""
 
 
 def _toc(headings: list[Heading]) -> str:
@@ -619,6 +652,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
           <p class="eyebrow">// {eyebrow}</p>
           <h1 class="page-title">{html.escape(page.title, quote=False)}</h1>
           {summary}
+          {_tag_list(page.tags)}
           {outline}
         </header>
         <div class="course__body">
@@ -656,6 +690,7 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
       <p class="eyebrow">// {html.escape(eyebrow, quote=False)}</p>
       <h1 class="page-title">{html.escape(head_title, quote=False)}</h1>
       <p class="page-lead">{html.escape(lead, quote=False)}</p>
+      {_tag_list(owner.tags if owner else [])}
       <p class="track__count muted">{count}</p>
       <div class="track__meter" data-track-meter hidden><div class="meter"><span class="meter__fill"></span></div><span class="track__meter-label"></span></div>
     </section>
@@ -669,11 +704,13 @@ def render_site_pages(academy: Academy, template: str, *, deck_titles: dict[str,
     return files, problems
 
 
-def _card(href: str, key: str, title: str, summary: str, meta: str, project: str = "") -> str:
+def _card(href: str, key: str, title: str, summary: str, meta: str, project: str = "",
+          tags: Iterable[str] = ()) -> str:
+    shown = f'<span class="track-card__tags">{_tag_spans(list(tags), "span")}</span>' if tags else ""
     proj = f'<span class="track-card__project"><span class="tag">project</span> {html.escape(project, quote=False)}</span>' if project else ""
     return (f'<a class="track-card panel" href="{_e(href)}" data-section="{_e(key)}">'
             f'<span class="track-card__title">{html.escape(title, quote=False)}</span>'
-            f'<span class="track-card__text">{html.escape(summary, quote=False)}</span>{proj}'
+            f'<span class="track-card__text">{html.escape(summary, quote=False)}</span>{shown}{proj}'
             f'<span class="track-card__meta">{html.escape(meta, quote=False)}</span>'
             f'<span class="track-card__meter" data-meter hidden><span class="meter"><span class="meter__fill"></span></span>'
             f'<span class="track-card__done"></span></span></a>')
@@ -687,7 +724,7 @@ def render_academy_home(academy: Academy) -> str:
         schools.setdefault(track.school, []).append(track)
     for n, (school, tracks) in enumerate(schools.items(), start=1):
         cards = "".join(_card(f"academy/{t.id}/index.html", t.id, t.title, t.summary,
-                              f"{len(t.lessons)} lessons · {t.written} written", t.project) for t in tracks)
+                              f"{len(t.lessons)} lessons · {t.written} written", t.project, t.tags) for t in tracks)
         out.append(f'<section class="library" aria-labelledby="school-{n}"><div class="library__bar">'
                    f'<h2 id="school-{n}" class="section-title">{html.escape(school, quote=False)}</h2></div>'
                    f'<div class="track-grid">{cards}</div></section>')
@@ -696,7 +733,7 @@ def render_academy_home(academy: Academy) -> str:
         shelf.append(_card("academy/docs/index.html", "docs", "Docs", "Getting started, lab setup, how to learn here, "
                            "and how to add your own lessons.", f"{len(academy.docs)} pages"))
     for s in academy.shelves:
-        shelf.append(_card(f"academy/{s.id}/index.html", s.id, s.title, s.summary, f"{len(s.pages)} pages"))
+        shelf.append(_card(f"academy/{s.id}/index.html", s.id, s.title, s.summary, f"{len(s.pages)} pages", tags=s.tags))
     if shelf:
         out.append('<section class="library" aria-labelledby="shelf-title"><div class="library__bar">'
                    '<h2 id="shelf-title" class="section-title">Docs and reference</h2></div>'
@@ -709,7 +746,7 @@ def build_academy_catalog(academy: Academy) -> dict[str, Any]:
     def entry(page: AcademyPage) -> dict[str, Any]:
         doc = render_markdown(page.body, extended=True, skip_title=False)
         return {"key": page.key, "title": page.title, "summary": page.summary, "group": page.group,
-                "outline": page.outline, "url": page.path,
+                "outline": page.outline, "url": page.path, "tags": page.tags,
                 "headings": [h.text for h in doc.headings if h.level == 2][:20]}
 
     schools: list[str] = []
@@ -719,11 +756,11 @@ def build_academy_catalog(academy: Academy) -> dict[str, Any]:
     return {
         "schema": ACADEMY_INDEX_SCHEMA,
         "schools": schools,
-        "tracks": [{"id": t.id, "title": t.title, "summary": t.summary, "school": t.school, "project": t.project,
+        "tracks": [{"id": t.id, "title": t.title, "summary": t.summary, "school": t.school, "project": t.project, "tags": t.tags,
                     "url": f"academy/{t.id}/index.html", "lessons": [entry(p) for p in t.lessons]}
                    for t in academy.tracks],
         "docs": [entry(p) for p in academy.docs],
-        "shelves": [{"id": s.id, "title": s.title, "summary": s.summary, "url": f"academy/{s.id}/index.html",
+        "shelves": [{"id": s.id, "title": s.title, "summary": s.summary, "url": f"academy/{s.id}/index.html", "tags": s.tags,
                      "pages": [entry(p) for p in s.pages]} for s in academy.shelves],
     }
 

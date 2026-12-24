@@ -22,7 +22,7 @@ test('misses become weak spots and come back the next day', async ({ page }) => 
   for (let round = 1; round <= 3; round += 1) {
     await open(page, 'play.html?deck=study:weak');
     await page.getByRole('button', { name: 'Start run' }).click();
-    await expect(page.locator('.tags')).toContainText(DECK.title);
+    await expect(page.locator('#stage .tags')).toContainText(DECK.title);
     await answer(page);
     await answer(page);
     await expect(page.locator('.results__score')).toHaveText('100%');

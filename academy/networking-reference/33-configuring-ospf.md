@@ -4,6 +4,7 @@ group: Routing
 summary: Turning on single-area OSPF, wildcard masks, passive interfaces, a default route for everyone, cost, and finding faults.
 decks: [ccna-routing]
 labs: [cisco-ospf-single-area]
+tags: [routing, cisco-ios, ospf, ccna]
 ---
 ## A complete example
 

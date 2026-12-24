@@ -7,6 +7,7 @@ order: 30
 decks: [rust]
 quiz: rust-tools-quiz
 labs: [rust-evcxr-basics, rust-cargo-workflow]
+tags: [rust]
 ---
 ## How this track works
 

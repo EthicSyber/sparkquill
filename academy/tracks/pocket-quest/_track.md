@@ -7,6 +7,7 @@ order: 2
 decks: [csharp]
 quiz: pocket-quest-quiz
 labs: [pocket-quest-objects-first, pocket-quest-abstractions, pocket-quest-collections, pocket-quest-robustness, csharp-repl-basics, csharp-linq-drills]
+tags: [csharp, games, web]
 ---
 ## How this track works
 

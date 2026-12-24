@@ -4,6 +4,7 @@ group: Switching
 summary: Learning MAC addresses, forwarding and flooding, collision and broadcast domains, ARP, and what changes in a packet on its way.
 decks: [ccna-switching]
 labs: [cisco-ios-basics]
+tags: [switching, cisco-ios, ccna]
 ---
 A switch connects devices in one local network. It looks at the **MAC addresses** in each frame, and never at the IP addresses.
 

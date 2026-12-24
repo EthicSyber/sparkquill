@@ -3,6 +3,7 @@ title: Binary, hex and IPv4 addresses
 group: Addressing
 summary: Converting between decimal, binary and hexadecimal, what an IPv4 address and mask are made of, and the private and special ranges.
 decks: [ccna-subnetting]
+tags: [addressing, ccna]
 ---
 An IPv4 address is 32 bits. We write it as four numbers, one for each group of 8 bits, called an **octet**. That is why each number runs from 0 to 255.
 

@@ -7,6 +7,7 @@ order: 60
 decks: [nosql]
 quiz: nosql-foundations-quiz
 labs: [bash-basics, linux-pipes-and-text]
+tags: [nosql, mongodb, redis]
 ---
 ## How this track works
 

@@ -8,26 +8,33 @@ import { Keys, loadProfile, summariseHistory } from '../core/storage.js';
 import { studyCounts } from '../core/study.js';
 import { studyCards } from '../ui/studycards.js';
 import { profileStrip } from '../ui/profile.js';
+import { tagFilters, tagItems } from '../ui/tags.js';
+import { tagWords } from '../core/tags.js';
 
 boot(async ({ store }) => {
   const grid = $('#deck-grid');
   const customGrid = $('#custom-grid');
   const search = $('#deck-search');
-  const tagBar = $('#tag-bar');
 
   let catalog = { decks: [] };
 
   mount($('#profile-strip'), profileStrip(loadProfile(store)));
-  let activeTag = '';
+  const filters = tagFilters({
+    lists: () => [...catalog.decks, ...Object.values(loadCustomDecks(store))].map((d) => d.tags),
+    onChange: () => {
+      renderBuiltin();
+      renderCustom();
+    },
+  });
+  mount($('#tag-bar'), filters.el);
 
   const history = () => summariseHistory(store.get(Keys.history, []));
   const hasSession = (id) => Boolean(store.get(Keys.session(id)));
 
   function matches(d) {
     const q = search.value.trim().toLowerCase();
-    const inText = !q || `${d.title} ${d.description || ''} ${(d.tags || []).join(' ')}`.toLowerCase().includes(q);
-    const inTag = !activeTag || (d.tags || []).includes(activeTag);
-    return inText && inTag;
+    const inText = !q || `${d.title} ${d.description || ''} ${tagWords(d.tags)}`.toLowerCase().includes(q);
+    return inText && filters.matches(d.tags);
   }
 
   function card(d, { custom = false } = {}) {
@@ -44,11 +51,7 @@ boot(async ({ store }) => {
         h('span', { class: 'deck-card__count', title: 'Questions' }, `${d.count} Q`),
       ),
       d.description ? h('p', { class: 'deck-card__desc' }, d.description) : null,
-      h(
-        'ul',
-        { class: 'tags', 'aria-label': 'Tags' },
-        (d.tags || []).map((t) => h('li', { class: 'tag' }, `#${t}`)),
-      ),
+      h('ul', { class: 'tags', 'aria-label': 'Tags' }, tagItems(d.tags)),
       h(
         'p',
         { class: 'deck-card__score' },
@@ -72,6 +75,7 @@ boot(async ({ store }) => {
                     try {
                       deleteCustomDeck(store, d.id);
                       toast(`Deleted "${d.title}".`, 'success');
+                      filters.refresh();
                       renderCustom();
                       renderStudy();
                     } catch (err) {
@@ -89,10 +93,7 @@ boot(async ({ store }) => {
 
   function renderBuiltin() {
     const shown = catalog.decks.filter(matches);
-    mount(
-      grid,
-      shown.length ? shown.map((d) => card(d)) : h('p', { class: 'empty' }, catalog.decks.length ? 'No decks match that search.' : 'No decks published yet.'),
-    );
+    mount(grid, shown.length ? shown.map((d) => card(d)) : h('p', { class: 'empty' }, catalog.decks.length ? 'No decks match.' : 'No decks published yet.'));
   }
 
   function renderCustom() {
@@ -111,7 +112,7 @@ boot(async ({ store }) => {
         : h(
             'p',
             { class: 'empty' },
-            custom.length ? 'No custom decks match that search.' : 'Nothing here yet. ',
+            custom.length ? 'None of your decks match.' : 'Nothing here yet. ',
             custom.length ? null : h('a', { href: 'builder.html' }, 'Build your first deck →'),
           ),
     );
@@ -140,36 +141,12 @@ boot(async ({ store }) => {
     mount($('#study-cards'), studyCards(studyCounts(store, knownDeckIds(catalog, store))));
   }
 
-  function renderTags() {
-    const tags = [...new Set(catalog.decks.flatMap((d) => d.tags || []))].sort();
-    const chip = (tag, label) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          class: ['chip', activeTag === tag && 'is-active'],
-          'aria-pressed': String(activeTag === tag),
-          onclick: () => {
-            activeTag = tag;
-            renderTags();
-            renderBuiltin();
-            renderCustom();
-          },
-        },
-        label,
-      );
-    mount(
-      tagBar,
-      chip('', 'all'),
-      tags.map((t) => chip(t, `#${t}`)),
-    );
-  }
-
   search.addEventListener('input', () => {
     renderBuiltin();
     renderCustom();
   });
 
+  filters.refresh();
   renderEndless();
   renderCustom();
 
@@ -177,7 +154,7 @@ boot(async ({ store }) => {
     mount(grid, h('p', { class: 'loading' }, 'Decrypting deck index…'));
     try {
       catalog = await loadCatalog();
-      renderTags();
+      filters.refresh();
       renderBuiltin();
       renderStudy();
     } catch (err) {

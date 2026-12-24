@@ -4,6 +4,7 @@ group: Security
 summary: Unused ports, port security and its violation modes, DHCP snooping, dynamic ARP inspection and IP source guard.
 decks: [ccna-security]
 labs: [cisco-port-security]
+tags: [switching, network-security, cisco-ios, ccna]
 ---
 Anyone who can reach a wall socket is inside your network. These features limit what they can do there.
 

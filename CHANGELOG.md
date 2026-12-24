@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.7] - 2026-12-23
+
+### Added
+
+- **Filters by area, system and exam** on the Quizzes and Labs pages, and one for other topics. Each choice narrows the rest, and the address keeps it, so `quizzes.html?exam=ccna&area=routing` can be shared.
+- Decks, labs and Academy pages show what they cover (such as Routing), what they are aimed at (such as Cisco IOS or Windows) and the exam they help with (such as CCNA). Searching the Academy finds these too.
+- `sparkquill list --tag routing --tag ccna` and `sparkquill labs --tag linux`, and tags in `sparkquill info`. In Python: `sparkquill.tags`.
+
+### Changed
+
+- **Decks and labs are named for their subject**, not for a certification: "CCNA: Routing" is now "IP Routing and OSPF", and "CompTIA Security+ (SY0-801)" is "Security Foundations", tagged Security+. Ids and addresses are the same, so scores, review cards, flags and links still work.
+- Fixed a missing import that would have stopped the 1.24.6 release checks.
+- The description of the expert subnetting deck says what is in it. It said "every CCNA topic", but its questions are on subnets and route selection.
+
 ## [1.24.6] - 2026-12-23
 
 ### Added
@@ -1524,7 +1538,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.6...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.7...HEAD
+[1.24.7]: https://github.com/EthicSyber/sparkquill/compare/v1.24.6...v1.24.7
 [1.24.6]: https://github.com/EthicSyber/sparkquill/compare/v1.24.5...v1.24.6
 [1.24.5]: https://github.com/EthicSyber/sparkquill/compare/v1.24.4...v1.24.5
 [1.24.4]: https://github.com/EthicSyber/sparkquill/compare/v1.24.3...v1.24.4

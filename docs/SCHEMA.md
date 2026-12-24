@@ -11,9 +11,9 @@ The canonical definition is [`schema/deck.schema.json`](../schema/deck.schema.js
   "$schema": "../schema/deck.schema.json",
   "schema": "sparkquill.deck/1",
   "id": "ccna-routing",
-  "title": "CCNA: Routing",
+  "title": "IP Routing and OSPF",
   "description": "Routing tables, administrative distance, static routes and OSPF.",
-  "tags": ["ccna", "networking", "routing"],
+  "tags": ["routing", "cisco-ios", "ccna"],
   "questions": [
     {
       "id": "q1",

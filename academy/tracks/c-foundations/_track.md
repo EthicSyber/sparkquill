@@ -7,6 +7,7 @@ order: 40
 decks: [c-lang]
 quiz: c-foundations-quiz
 labs: [bash-basics, linux-pipes-and-text]
+tags: [c, secure-coding]
 ---
 ## How this track works
 

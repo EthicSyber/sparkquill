@@ -13,6 +13,7 @@
 import { LessonValidationError } from './errors.js';
 import { LESSON_KEY } from './gamify.js';
 import { isPlainObject } from './schema.js';
+import { tagWords } from './tags.js';
 
 export const ACADEMY_VERSION = 1;
 export const EXPORT_SCHEMA = 'sparkquill.academy-notes/1';
@@ -240,14 +241,16 @@ export function progress(entries, state) {
 
 /** Every page in the Academy index, with where it belongs: [{ ...entry, section, sectionTitle }]. */
 export function allEntries(index) {
+  const tagsOf = (section, e) => [section, e].flatMap((x) => (Array.isArray(x.tags) ? x.tags.filter((t) => typeof t === 'string') : []));
   const out = [];
   if (!isPlainObject(index)) return out;
   for (const e of Array.isArray(index.docs) ? index.docs : []) out.push({ ...e, sectionTitle: 'Docs' });
   for (const t of Array.isArray(index.tracks) ? index.tracks : []) {
-    for (const e of Array.isArray(t.lessons) ? t.lessons : []) out.push({ ...e, sectionTitle: t.title });
+    for (const e of Array.isArray(t.lessons) ? t.lessons : []) out.push({ ...e, tags: tagsOf(t, e), sectionTitle: t.title });
   }
   for (const s of Array.isArray(index.shelves) ? index.shelves : []) {
-    for (const e of isPlainObject(s) && Array.isArray(s.pages) ? s.pages : []) out.push({ ...e, sectionTitle: String(s.title || 'Reference') });
+    for (const e of isPlainObject(s) && Array.isArray(s.pages) ? s.pages : [])
+      out.push({ ...e, tags: tagsOf(s, e), sectionTitle: String(s.title || 'Reference') });
   }
   return out;
 }
@@ -262,7 +265,7 @@ export function searchAcademy(index, query, limit = 30) {
   const scored = [];
   for (const e of allEntries(index)) {
     const title = String(e.title || '').toLowerCase();
-    const rest = [e.summary, e.group, e.sectionTitle, ...(Array.isArray(e.headings) ? e.headings : [])].join(' ').toLowerCase();
+    const rest = [e.summary, e.group, e.sectionTitle, tagWords(e.tags), ...(Array.isArray(e.headings) ? e.headings : [])].join(' ').toLowerCase();
     let score = 0;
     let all = true;
     for (const w of words) {

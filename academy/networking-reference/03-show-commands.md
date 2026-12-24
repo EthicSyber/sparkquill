@@ -3,6 +3,7 @@ title: The show commands
 group: Start here
 summary: Which show command answers which question, for interfaces, switching, routing and security, and what to look for in the output.
 decks: [ccna-labs]
+tags: [device-management, cisco-ios, ccna]
 ---
 Most exam questions with output, and most real faults, come down to knowing which `show` command answers the question. All of these run from `R1#`.
 

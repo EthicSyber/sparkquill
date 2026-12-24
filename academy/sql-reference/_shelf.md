@@ -2,6 +2,7 @@
 title: SQL reference
 summary: Querying, joining, grouping and window functions, changing data safely, schema design, indexes and query plans, and SQL injection, with SQLite and PostgreSQL side by side.
 order: 6
+tags: [sql, sqlite, postgresql]
 ---
 Five ways in:
 

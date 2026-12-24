@@ -7,6 +7,7 @@ order: 5
 decks: [csharp]
 quiz: cinderdeep-quiz
 labs: [csharp-repl-basics, dotnet-cli-workflow]
+tags: [csharp, games]
 ---
 ## The game
 

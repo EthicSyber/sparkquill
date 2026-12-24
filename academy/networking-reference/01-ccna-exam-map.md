@@ -3,6 +3,7 @@ title: The CCNA exam and these guides
 group: Start here
 summary: What the CCNA exam asks, the change to version 2.0 in February 2027, and which guide covers which topic.
 decks: [ccna-mixed-expert]
+tags: [networking, ccna]
 ---
 The CCNA is one exam: 200-301, *Implementing and Administering Cisco Solutions*. You get 120 minutes. Cisco doesn't publish the number of questions or the passing score.
 

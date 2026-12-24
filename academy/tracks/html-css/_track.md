@@ -6,6 +6,7 @@ school: "Web: JavaScript, HTML and CSS"
 order: 11
 decks: [web-dev]
 quiz: html-css-quiz
+tags: [web, html, css]
 ---
 ## How this track works
 

@@ -7,6 +7,7 @@ order: 80
 decks: [sysrecon-linux, shells-use-cases]
 quiz: linux-foundations-quiz
 labs: [bash-basics, linux-permissions, linux-processes, linux-bash-scripting, linux-disk-space, linux-networking, linux-log-hunt, linux-hardening]
+tags: [administration, scripting, hardening, linux, bash]
 ---
 ## How this track works
 

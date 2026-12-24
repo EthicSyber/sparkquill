@@ -2,6 +2,7 @@
 title: NoSQL reference
 summary: Document databases with MongoDB and key-value stores with Redis - queries, updates, the aggregation pipeline, schema design, indexes, caching, rate limits and NoSQL injection - with every example run on a real server.
 order: 7
+tags: [nosql, mongodb, redis]
 ---
 Five ways in:
 

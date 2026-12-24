@@ -2,6 +2,7 @@
 title: JavaScript, HTML and CSS reference
 summary: Terms, syntax and how-to pages for the modern web platform, to look things up while you work through the JavaScript and HTML & CSS tracks.
 order: 2
+tags: [javascript, web, html, css]
 ---
 Three ways in:
 

@@ -7,6 +7,7 @@ order: 4
 decks: [http-status-codes, web-dev, csharp]
 quiz: aspnet-quiz
 labs: [dotnet-cli-workflow]
+tags: [csharp, web]
 ---
 ## How this track works
 

@@ -4,6 +4,7 @@ group: Addressing
 summary: Reading and shortening IPv6 addresses, the kinds of address, how a host gets one, and the commands on a router.
 decks: [ccna-routing]
 labs: [cisco-ipv6-ospfv3]
+tags: [addressing, ipv6, cisco-ios, ccna]
 ---
 An IPv6 address is 128 bits. We write it as eight groups of four hex digits, with colons between them. Each group is 16 bits.
 

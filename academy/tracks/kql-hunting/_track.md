@@ -6,6 +6,7 @@ school: KQL
 order: 70
 decks: [kql]
 quiz: kql-hunting-quiz
+tags: [kql, threat-hunting, sentinel]
 ---
 ## How this track works
 

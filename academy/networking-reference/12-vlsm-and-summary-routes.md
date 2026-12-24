@@ -3,6 +3,7 @@ title: VLSM and summary routes
 group: Addressing
 summary: Cutting one block into subnets of different sizes, largest first, and joining neighboring subnets into one short route.
 decks: [ccna-subnetting, ccna-routing]
+tags: [addressing, routing, ccna]
 ---
 **VLSM** means variable length subnet masks: subnets of different sizes in one network. **Summarizing** is the reverse: describing several subnets with one shorter prefix.
 

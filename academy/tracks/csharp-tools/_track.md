@@ -7,6 +7,7 @@ order: 6
 decks: [csharp]
 quiz: csharp-tools-quiz
 labs: [csharp-repl-basics, dotnet-cli-workflow]
+tags: [csharp]
 ---
 ## Small, but not toys
 

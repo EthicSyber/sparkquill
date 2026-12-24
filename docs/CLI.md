@@ -11,12 +11,12 @@ Install it with `pip install sparkquill`, or from the repository with `pip insta
 | `sparkquill build [--out DIR]` | Run `check`, then write the site to `_site/`. Refuses to write if anything is wrong. |
 | `sparkquill serve [--port 8080]` | Build, then serve `_site/` on `http://localhost:8080` with the real 404 page. |
 | `sparkquill play DECK [--limit N] [--difficulty D] [--category C] [--seed N] [--no-shuffle] [--exam [MINUTES]] [--mock]` | Take a quiz in the terminal. `DECK` is a path, or a deck id from `./decks/` or the built-in decks. Answer with `1`–`8` or `A`–`H`; several for multi-select (`1 3`); `q` quits. Typed-answer questions show a shell prompt: type the command and press Enter; `:q` or Ctrl-D quits. Lessons and per-question timers are on by default; `--no-lessons` and `--no-timer` turn them off; `--no-xp` skips the profile. `--exam` puts one clock on the whole run and marks nothing until the end. |
-| `sparkquill labs [--json]` | The terminal labs you can run: `./labs/` first, then the built-in labs. |
+| `sparkquill labs [--tag T ...] [--json]` | The terminal labs you can run, all or by tag: `./labs/` first, then the built-in labs. |
 | `sparkquill lab LAB [--no-timer] [--no-xp]` | Run a terminal lab: read the briefing, then type commands at a simulated bash, zsh, CMD or PowerShell prompt, or code at a Python, C# or Rust console. `hint`, `tasks` and `exit` are built in. XP is added to your profile at the end. |
 | `sparkquill profile [--json] [--reset]` | Your XP, rank, streak and badges (`~/.sparkquill/profile.json`, or `$SPARKQUILL_HOME`). |
 | `sparkquill academy [TRACK] [--json] [--root DIR]` | List the Academy's tracks with how many lessons are written, and the reference shelves; or one track's lessons (or one shelf's pages, e.g. `sparkquill academy reference`) in order. Read the lessons on the site (`sparkquill serve`, then `academy.html`). |
-| `sparkquill list [--json]` | The decks you can play: `./decks/` first, then the built-in decks. |
-| `sparkquill info DECK [--json]` | Counts by type, difficulty and category. |
+| `sparkquill list [--tag T ...] [--json]` | The decks you can play, all or by tag: `./decks/` first, then the built-in decks. |
+| `sparkquill info DECK [--json]` | Its tags, and counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |
 | `sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...]` | Convert a CCNA_STUDY or QuizModel file into `decks/<id>.json`, listing every repair. Deprecated: removed in 2.0. |
 | `sparkquill import-csv FILE [same options]` | Turn a CSV into `decks/<id>.json`. |

@@ -2,6 +2,7 @@
 title: C reference
 summary: Terms, syntax, pointers and memory, the standard library, build tools, debugging and writing C that is safe, with how-to pages and a guide to warnings and crashes.
 order: 5
+tags: [c]
 ---
 Five ways in:
 

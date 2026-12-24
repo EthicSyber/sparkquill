@@ -2,6 +2,7 @@
 title: Rust reference
 summary: Terms, syntax, ownership and borrowing, the standard library, Cargo and the most useful crates, with how-to pages and a guide to the compiler's errors.
 order: 4
+tags: [rust]
 ---
 Five ways in:
 

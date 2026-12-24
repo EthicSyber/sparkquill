@@ -4,6 +4,7 @@ group: Routing
 summary: How a router picks a route, with longest match first, then administrative distance and metric, and how to read show ip route.
 decks: [ccna-routing]
 labs: [cisco-troubleshooting]
+tags: [routing, cisco-ios, ccna]
 ---
 A router looks at the destination address of a packet and finds the best line in its routing table. No line fits? It drops the packet and tells the sender "destination unreachable". A router never floods.
 

@@ -9,14 +9,20 @@ test('the library filters by text and by tag', async ({ page }) => {
   await expect.poll(() => cards.count()).toBeLessThan(all);
   await expect(cards.first()).toContainText(/python/i);
   await page.getByLabel('Search decks').fill('no deck has this');
-  await expect(page.getByText('No decks match that search.')).toBeVisible();
+  await expect(page.getByText('No decks match.')).toBeVisible();
   await page.getByLabel('Search decks').fill('');
   await expect(cards).toHaveCount(all);
-  const tag = page.locator('#tag-bar').getByRole('button', { name: '#ccna', exact: true });
-  await tag.click();
-  await expect(tag).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('combobox', { name: 'Exam' }).selectOption('ccna');
   await expect.poll(() => cards.count()).toBeLessThan(all);
-  await expect(cards.filter({ hasNotText: '#ccna' })).toHaveCount(0);
+  await expect(cards.filter({ hasNot: page.locator('.tag--exam', { hasText: 'CCNA' }) })).toHaveCount(0);
+  await page.getByRole('combobox', { name: 'Area' }).selectOption('switching');
+  await expect(cards).toHaveCount(1);
+  await expect(page).toHaveURL(/exam=ccna&area=switching/);
+  await page.reload();
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('Switching, VLANs and Spanning Tree');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(cards).toHaveCount(all);
 });
 
 test('a full run: every kind of question, the score, and another go at the misses', async ({ page }) => {

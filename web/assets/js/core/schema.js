@@ -5,9 +5,9 @@
  * {
  *   "schema": "sparkquill.deck/1",
  *   "id": "ccna-subnetting",            // lowercase slug, unique per site
- *   "title": "CCNA: Subnetting",
+ *   "title": "Subnetting",
  *   "description": "…",                 // optional
- *   "tags": ["ccna", "networking"],     // optional
+ *   "tags": ["addressing", "ccna"],     // optional
  *   "questions": [Question, …]
  * }
  *

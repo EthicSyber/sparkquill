@@ -365,7 +365,7 @@ boot(async ({ store }) => {
               ios ? '> or #' : 'Blank = the home folder.',
             ),
         field('Lab id', idIn, 'Lowercase letters, digits and dashes. Used in links and the file name.'),
-        field('Tags', text(draft, 'tags', { placeholder: 'linux, disk' }), 'Comma separated.'),
+        field('Tags', text(draft, 'tags', { placeholder: 'administration, linux' }), 'Comma separated: the area, the system and the exam.'),
       ),
       field(
         'Description',

@@ -453,7 +453,7 @@ boot(async ({ store }) => {
     const idIn = bindText(draft, 'id', { maxlength: 64, pattern: '[a-z0-9-]+', placeholder: 'auto from title', spellcheck: 'false' }, 'input', () => {
       draft.idTouched = true;
     });
-    const titleIn = bindText(draft, 'title', { maxlength: LIMITS.maxTitle, required: true, placeholder: 'e.g. CCNA: OSPF deep dive' }, 'input', () => {
+    const titleIn = bindText(draft, 'title', { maxlength: LIMITS.maxTitle, required: true, placeholder: 'e.g. OSPF deep dive' }, 'input', () => {
       if (draft.idTouched) return;
       draft.id = slugify(draft.title);
       idIn.value = draft.id;
@@ -468,7 +468,7 @@ boot(async ({ store }) => {
         { class: 'field-grid' },
         field('Title', titleIn),
         field('Deck id', idIn, 'Lowercase letters, digits and dashes. Used in links and the file name.'),
-        field('Tags', bindText(draft, 'tags', { placeholder: 'ccna, routing' }), 'Comma separated.'),
+        field('Tags', bindText(draft, 'tags', { placeholder: 'routing, cisco-ios, ccna' }), 'Comma separated: the area, the system and the exam.'),
       ),
       field('Description', bindText(draft, 'description', { rows: 2, maxlength: LIMITS.maxDescription }, 'textarea')),
       h(

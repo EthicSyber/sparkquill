@@ -3,6 +3,7 @@ title: VPNs
 group: Security
 summary: Site-to-site and remote access VPNs, what IPsec protects and how, ESP and AH, GRE, and GRE over IPsec.
 decks: [ccna-security]
+tags: [network-security, vpn, cisco-ios, ccna]
 ---
 A **VPN** sends private traffic through a network you don't trust. The packets travel inside other packets, and are usually encrypted.
 

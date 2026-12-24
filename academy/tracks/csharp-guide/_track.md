@@ -7,6 +7,7 @@ order: 1
 decks: [csharp]
 quiz: csharp-guide-quiz
 labs: [csharp-repl-basics, dotnet-cli-workflow, csharp-linq-drills]
+tags: [csharp]
 ---
 ## How this guide is different
 

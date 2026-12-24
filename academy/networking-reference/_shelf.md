@@ -1,7 +1,8 @@
 ---
 title: Networking study guides
-summary: CCNA study guides for addressing, switching, routing and security on Cisco IOS, each linked to the quiz deck that tests it.
+summary: Study guides for addressing, switching, routing and security on Cisco IOS, each linked to the quiz deck that tests it.
 order: 9
+tags: [networking, cisco-ios, ccna]
 ---
 Each guide explains one topic, shows the commands on Cisco IOS, and ends with a few questions to check yourself. Read a guide, play the deck it links to, then come back to what you missed.
 

@@ -157,25 +157,29 @@ A deck file must be named after its id, so change the `id` in a file you keep in
 ### `list`: the decks you can play
 
 ```
-sparkquill list [--json]
+sparkquill list [--tag TAG ...] [--json]
 ```
 
 Lists decks from `./decks/` and the built-in decks, with their question counts.
 
+`--tag` keeps only the decks with that tag, such as `routing`, `linux` or `ccna`. Repeat it to narrow the list down. The name of a family takes in all its areas: `networking` finds decks tagged `switching` too.
+
 ```console
 $ sparkquill list
-  ccna-labs            30 q  CCNA: Lab Commands
-  ccna-mixed-expert    15 q  CCNA: Expert Mixed Bag
+  ccna-labs                 30 q  Cisco IOS Commands
+  ccna-mixed-expert         15 q  Subnetting and Route Selection: Expert Drills
   …
 ```
 
 ### `labs`: the Terminal Labs
 
 ```
-sparkquill labs [--json]
+sparkquill labs [--tag TAG ...] [--json]
 ```
 
 Lists labs from `./labs/` and the built-in labs, with platform, shell and number of tasks.
+
+`--tag` keeps only the labs with that tag, such as `routing`, `linux` or `ccna`. Repeat it to narrow the list down. The name of a family takes in all its areas: `networking` finds labs tagged `switching` too.
 
 ```console
 $ sparkquill labs
@@ -311,6 +315,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.iosconf` | The running configuration of a Cisco lab |
 | `sparkquill.matching` | How typed answers are compared |
 | `sparkquill.csvio` | CSV import and export |
+| `sparkquill.tags` | What a tag means: `describe_tag(tag)`, `sort_tags(tags)`, `has_tag(tags, wanted)`, `exam_names(tags)`, and the tables `AREAS`, `SYSTEMS` and `EXAMS` |
 | `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
 | `sparkquill.catalog` | The library index (`decks/index.json`) |
 | `sparkquill.build` | Checking and building the website |
