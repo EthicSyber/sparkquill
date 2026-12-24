@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.19] - 2026-12-24
+
+### Added
+
+- **Python full scale, level 3: coaldb** (F3.1 to F3.7), an SQL database in one file, written from the bytes up without a package. It has a page format with checksums, a B+tree, a write-ahead log, an SQL parser, joins, groups, indexes and a planner with `explain`. It has about 3,100 lines and 126 tests. One cuts the power at every possible moment, and one compares random SQL with SQLite.
+- 28 more questions in the lesson quiz of the track, and five achievements.
+
 ## [1.25.18] - 2026-12-24
 
 ### Added
@@ -1779,7 +1786,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.18...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.19...HEAD
+[1.25.19]: https://github.com/EthicSyber/sparkquill/compare/v1.25.18...v1.25.19
 [1.25.18]: https://github.com/EthicSyber/sparkquill/compare/v1.25.17...v1.25.18
 [1.25.17]: https://github.com/EthicSyber/sparkquill/compare/v1.25.16...v1.25.17
 [1.25.16]: https://github.com/EthicSyber/sparkquill/compare/v1.25.15...v1.25.16

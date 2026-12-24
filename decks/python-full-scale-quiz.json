@@ -1049,6 +1049,734 @@
       "answer": "C",
       "category": "F2.5: Healthy for weeks",
       "explanation": "Caches fill up and stop. A leak is something that's added to and never removed, so it doesn't level off."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does coaldb read and write whole pages of 4096 bytes, and not single rows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python can't open a file at a position inside a block"
+        },
+        {
+          "id": "B",
+          "text": "Rows in a page don't need to be decoded any more"
+        },
+        {
+          "id": "C",
+          "text": "Disks work in blocks, so 10 bytes cost as much as 4096"
+        },
+        {
+          "id": "D",
+          "text": "A checksum only works with exactly 4096 bytes"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: Rows on a disk",
+      "explanation": "And with fixed sizes, a page number is all the address that's needed."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `encode_key` promise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Comparing two keys gives the same answer as comparing their values"
+        },
+        {
+          "id": "B",
+          "text": "Every key has the same number of bytes, whatever the value is"
+        },
+        {
+          "id": "C",
+          "text": "Two different values always have keys of different lengths"
+        },
+        {
+          "id": "D",
+          "text": "The value can be read back from the key without any loss"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: Rows on a disk",
+      "explanation": "So the tree can compare plain bytes, and never has to know what they stand for."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "In a slotted page, what's sorted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cells, while the slots lie in any order"
+        },
+        {
+          "id": "B",
+          "text": "The slots, while the cells lie in any order"
+        },
+        {
+          "id": "C",
+          "text": "Both, so a search can start anywhere"
+        },
+        {
+          "id": "D",
+          "text": "Neither: the page is sorted when it's read"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: Rows on a disk",
+      "explanation": "A slot has two bytes. Moving a few of them is cheap, and the cells never have to move."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a model test do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It checks the program against a list of results from the last release"
+        },
+        {
+          "id": "B",
+          "text": "It builds a small copy of the program and measures how fast it is"
+        },
+        {
+          "id": "C",
+          "text": "It asks a trained model which inputs are likely to break the program"
+        },
+        {
+          "id": "D",
+          "text": "It does the same things to the program and to something simple, and compares"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: Rows on a disk",
+      "explanation": "Python's dictionary is surely right. If the page behaves the same after 20,000 random steps, it's probably right too."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a B-tree need so few page reads?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each page has two children, so the search is always balanced"
+        },
+        {
+          "id": "B",
+          "text": "All rows are in the root, which stays in the memory"
+        },
+        {
+          "id": "C",
+          "text": "The pages are sorted on the disk, so they're read in one go"
+        },
+        {
+          "id": "D",
+          "text": "Each page has hundreds of children, so the tree is very flat"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: The tree",
+      "explanation": "With 300 keys in a page, three levels reach millions of pages. A binary tree would need about 17 levels for 100,000 rows."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Rows are added in the order of their keys, and each full page is split in the middle. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tree gets deeper on one side only"
+        },
+        {
+          "id": "B",
+          "text": "All pages except the last stay half empty"
+        },
+        {
+          "id": "C",
+          "text": "The pages are completely full"
+        },
+        {
+          "id": "D",
+          "text": "Every second row ends up in the wrong page"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: The tree",
+      "explanation": "New rows only go to the right half. If the last page is left full and a new one is started, the file is half as big."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does a B-tree get a new level?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the top, when the root is split"
+        },
+        {
+          "id": "B",
+          "text": "At the bottom, below the fullest leaf"
+        },
+        {
+          "id": "C",
+          "text": "In the middle, where the keys are longest"
+        },
+        {
+          "id": "D",
+          "text": "At the leaf with the newest row"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: The tree",
+      "explanation": "So all leaves are at the same depth at any time, and nobody has to balance anything."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The checker finds a page that's neither in a tree nor in the free list. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The page is new and will be used next"
+        },
+        {
+          "id": "B",
+          "text": "The page is damaged and must not be read"
+        },
+        {
+          "id": "C",
+          "text": "The page is lost: a leak that makes the file grow"
+        },
+        {
+          "id": "D",
+          "text": "The page belongs to the cache and not to the file"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: The tree",
+      "explanation": "Usually, somebody replaced a long value and forgot to free its old pages. Nothing breaks, so only a check like this finds it."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "A program has written three blocks and hasn't called `fsync`. The power fails. What's on the disk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first ones, up to a certain point"
+        },
+        {
+          "id": "B",
+          "text": "Either all three or none of them"
+        },
+        {
+          "id": "C",
+          "text": "Any of the three, in any combination"
+        },
+        {
+          "id": "D",
+          "text": "All three, but perhaps in the wrong place"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Pull the plug",
+      "explanation": "Without `fsync`, there's no promise at all, not even about the order."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What makes a transaction with 500 pages valid in a write-ahead log?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its last frame, if all checksums up to there are right"
+        },
+        {
+          "id": "B",
+          "text": "The first frame, which says how many will follow"
+        },
+        {
+          "id": "C",
+          "text": "Each frame makes its own page valid at once"
+        },
+        {
+          "id": "D",
+          "text": "The checkpoint that copies the pages home"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Pull the plug",
+      "explanation": "That's a single moment. Before it, the transaction hasn't happened. After it, it has, completely."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must a checkpoint call `sync` on the database file before it empties the log?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the log would be copied in the wrong order"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise the cache would still have the old pages"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the file would be locked for other programs"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise a power cut could take both copies of a page"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Pull the plug",
+      "explanation": "Until the pages are safe at home, the log is the only complete copy."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "`fsync` reports an error. What should a database do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Call `fsync` again until it succeeds"
+        },
+        {
+          "id": "B",
+          "text": "Stop, and read the files again as after a crash"
+        },
+        {
+          "id": "C",
+          "text": "Go on, since the data is still in the memory"
+        },
+        {
+          "id": "D",
+          "text": "Write the same pages to another place"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Pull the plug",
+      "explanation": "On Linux, the second call can succeed although the data is gone. Only reading tells what's really there."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a Pratt parser compare to decide whether it takes the next operator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of operators on the left with the number on the right"
+        },
+        {
+          "id": "B",
+          "text": "The strength of the next operator with that of the one on its left"
+        },
+        {
+          "id": "C",
+          "text": "The type of the value on its left with that on its right"
+        },
+        {
+          "id": "D",
+          "text": "The position of the operator with the end of the statement"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: Understanding SQL",
+      "explanation": "If the next one is stronger, it gets the operand. If not, the operand belongs to the left."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the parser refuse an expression that's deeper than 100?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQL allows no more than 100 parentheses in a statement"
+        },
+        {
+          "id": "B",
+          "text": "Such an expression would always be calculated wrongly"
+        },
+        {
+          "id": "C",
+          "text": "The error message wouldn't fit into one line any more"
+        },
+        {
+          "id": "D",
+          "text": "Thousands of parentheses would crash it with a `RecursionError`"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: Understanding SQL",
+      "explanation": "If other people can send SQL, a few kilobytes of parentheses would be enough to bring the program down."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't a value for a question mark turn into SQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The statement is parsed before the value is used"
+        },
+        {
+          "id": "B",
+          "text": "All quotes in the value are removed first"
+        },
+        {
+          "id": "C",
+          "text": "The value is checked for dangerous words"
+        },
+        {
+          "id": "D",
+          "text": "The value is sent to the disk in secret code"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: Understanding SQL",
+      "explanation": "The value takes its place in a finished tree. Nothing ever reads it as text."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "How does coaldb test that its operators bind as in SQLite?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compares its table of strengths with the one in the SQLite manual"
+        },
+        {
+          "id": "B",
+          "text": "It reads the source code of SQLite and looks for the same rules"
+        },
+        {
+          "id": "C",
+          "text": "SQLite calculates random expressions as written, and as coaldb understood them"
+        },
+        {
+          "id": "D",
+          "text": "It asks SQLite for a tree and compares it with its own tree"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: Understanding SQL",
+      "explanation": "No list of expected results is needed. If the two values differ, the understanding was wrong."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "`city` is NULL in one row. Which of these finds it: `city = 'Oslo'` or `not city = 'Oslo'`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the second one"
+        },
+        {
+          "id": "B",
+          "text": "Only the first one"
+        },
+        {
+          "id": "C",
+          "text": "Neither of the two"
+        },
+        {
+          "id": "D",
+          "text": "Both of them"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Answers",
+      "explanation": "Nobody knows whether an unknown city is Oslo. And `where` only keeps rows for which the answer is true."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does coaldb turn an expression into Python functions before it reads the first row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the tree is looked at once, and not once for each row"
+        },
+        {
+          "id": "B",
+          "text": "So the expression can run on several processors"
+        },
+        {
+          "id": "C",
+          "text": "So the expression can be stored in the database file"
+        },
+        {
+          "id": "D",
+          "text": "So the rows can be read in a different order"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Answers",
+      "explanation": "All decisions are made in advance, and a column that doesn't exist is noticed before the work begins."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "The steps of a query are generators. What does that do for `limit 3`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All rows are read, and three of them are printed"
+        },
+        {
+          "id": "B",
+          "text": "The steps below stop working after the third row"
+        },
+        {
+          "id": "C",
+          "text": "The three rows are sorted before they're read"
+        },
+        {
+          "id": "D",
+          "text": "Each step runs three times, once for each row"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Answers",
+      "explanation": "Each step only works when somebody asks it for a row. A sort in between would still need all rows first."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "An `insert` with three rows fails at the third one. What's left of the first two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are stored, and the error names the third"
+        },
+        {
+          "id": "B",
+          "text": "Both are stored, unless there's a transaction"
+        },
+        {
+          "id": "C",
+          "text": "The first is stored, and the second isn't"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: the whole statement is taken back"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Answers",
+      "explanation": "Each statement runs in a savepoint. It happens completely or not at all."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "There's an index on `(city, age)`. Which condition gets no help from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`city = 'Oslo'`"
+        },
+        {
+          "id": "B",
+          "text": "`city = 'Oslo' and age > 30`"
+        },
+        {
+          "id": "C",
+          "text": "`city > 'L'`"
+        },
+        {
+          "id": "D",
+          "text": "`age > 30`"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: The planner",
+      "explanation": "The entries are sorted by city first. The ages are in order only within one city."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "A join compares 5,000 people with 20,000 orders, without any index. What's a good way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Compare each person with each order, and stop at the first match"
+        },
+        {
+          "id": "B",
+          "text": "Put one table into a dictionary and go through the other once"
+        },
+        {
+          "id": "C",
+          "text": "Sort both tables on the disk before each single comparison"
+        },
+        {
+          "id": "D",
+          "text": "Read the orders again from the start for each person"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: The planner",
+      "explanation": "That's a hash join: 25,000 steps, and not 100 million."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "A condition matches 90% of the rows, and there's an index for it. Why can the index make the query slower?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each entry needs one more search to fetch its row"
+        },
+        {
+          "id": "B",
+          "text": "The index has to be built again for each query"
+        },
+        {
+          "id": "C",
+          "text": "The index has to be sorted before it can be used"
+        },
+        {
+          "id": "D",
+          "text": "The entries of an index are longer than the rows"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: The planner",
+      "explanation": "In the lesson, it was three times slower than reading the whole table. An index is for finding few rows."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't `where o.id is null` be moved into a `left join`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A column of the right table can't be used in `where`"
+        },
+        {
+          "id": "B",
+          "text": "The join would then need a second index on `id`"
+        },
+        {
+          "id": "C",
+          "text": "It has to see the rows that the join fills with NULL"
+        },
+        {
+          "id": "D",
+          "text": "NULL can't be compared inside of a join"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: The planner",
+      "explanation": "The question is who has no order. Those rows only exist after the join."
+    },
+    {
+      "id": "f3-7-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find out whether a test is any good?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run it a hundred times, and see if it always passes"
+        },
+        {
+          "id": "B",
+          "text": "Count how many lines the test has for each function"
+        },
+        {
+          "id": "C",
+          "text": "Plant bugs on purpose, and see if it notices them"
+        },
+        {
+          "id": "D",
+          "text": "Check that it takes longer than the program itself"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.7: Proof and speed",
+      "explanation": "In the lesson, the first version would have missed one of eight bugs, since its queries hardly ever used an index for a range."
+    },
+    {
+      "id": "f3-7-q2",
+      "type": "multiple-choice",
+      "prompt": "A random test fails after 700 statements. What's the next step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leave out statements as long as it still fails"
+        },
+        {
+          "id": "B",
+          "text": "Run it with another random seed until it passes"
+        },
+        {
+          "id": "C",
+          "text": "Read all 700 statements from the beginning"
+        },
+        {
+          "id": "D",
+          "text": "Put a pause after each statement and try again"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.7: Proof and speed",
+      "explanation": "The computer can do that by itself. In the lesson, three statements were left."
+    },
+    {
+      "id": "f3-7-q3",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `new = old and old.copy()` for a list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The copy has the same items in a different order"
+        },
+        {
+          "id": "B",
+          "text": "It fails with an error if the list is `None`"
+        },
+        {
+          "id": "C",
+          "text": "It copies the list twice and wastes memory"
+        },
+        {
+          "id": "D",
+          "text": "An empty list isn't copied, and both names share it"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.7: Proof and speed",
+      "explanation": "An empty list counts as false, so `and` returns that same list. Write `is None` when you mean `None`."
+    },
+    {
+      "id": "f3-7-q4",
+      "type": "multiple-choice",
+      "prompt": "The join doesn't know how many rows will come. What does it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks the user before it starts to read a very large table"
+        },
+        {
+          "id": "B",
+          "text": "It looks rows up, until that has cost as much as reading the whole table"
+        },
+        {
+          "id": "C",
+          "text": "It counts all rows first, and then runs the same query again"
+        },
+        {
+          "id": "D",
+          "text": "It always builds a dictionary, since that's the safest choice"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.7: Proof and speed",
+      "explanation": "Then it reads the table into a dictionary. So it never does much more than twice the necessary work, whatever comes."
     }
   ]
 }

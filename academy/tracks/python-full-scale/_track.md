@@ -13,7 +13,7 @@ tags: [python, networking]
 
 You can write a Python script. You know functions, dictionaries, classes and exceptions, and you've made a few tools that fit in one file. But when a program gets bigger, it gets away from you: a change in one place breaks another, nothing is tested, and you're never sure that it works.
 
-This track takes you from there to the hard end of the craft. There are four levels, and each one is **one program that grows for five or six lessons**:
+This track takes you from there to the hard end of the craft. There are four levels, and each one is **one program that grows for five to seven lessons**:
 
 | Level | The program | You arrive able to | You leave able to |
 |---|---|---|---|
@@ -22,7 +22,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **coaldb** is an SQL database with its own files | run a service | build what others import: file formats, a query language, crash safety, speed |
 | 4 Expert | **hearthring** keeps one truth on five machines while some of them fail | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 and 2 are written, and the others follow in the next releases.
+Levels 1 to 3 are written, and level 4 follows in one of the next releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the expense tracker](/tracks/python-projects/p05-expense-tracker) and [shipping a package](/tracks/python-projects/p09-ship-it) in the Python projects track. If you can follow those two, start here.
@@ -63,6 +63,20 @@ You don't need a network to follow along. Three configurations are part of the f
 | F2.5 | run for weeks | clean stops, reloading, failing loudly, watchdogs, finding leaks |
 
 Level 2 uses one package, `aiohttp`. Its program is made for Linux and macOS, since Windows has no `SIGHUP`. On Windows, use WSL.
+
+## Level 3: coaldb
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F3.1 | keep 100,000 rows in a file, and notice damage | pages, encodings, keys that sort like their values, model tests |
+| F3.2 | find any row with three page reads | the B+tree: searching, splitting, freeing, checking its rules |
+| F3.3 | survive a power cut at any moment | the write-ahead log, `fsync`, a simulated disk that fails |
+| F3.4 | understand SQL | tokens, trees, the Pratt parser, errors that point at the mistake |
+| F3.5 | answer queries | compiling expressions, NULL, a chain of generators, savepoints |
+| F3.6 | choose a fast way by itself | indexes, three kinds of join, a planner, `explain` |
+| F3.7 | prove that it's right, and run faster | random SQL against SQLite, planted bugs, shrinking, profiling |
+
+Level 3 uses only the standard library. It runs on Linux and macOS, since Windows has no `fcntl`. On Windows, use WSL. If SQL is new to you, do a few lessons of [SQL foundations](/tracks/sql-foundations) before F3.5.
 
 ## Related
 

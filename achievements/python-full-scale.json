@@ -113,6 +113,69 @@
           "python-full-scale/f2-5-weeks"
         ]
       }
+    },
+    {
+      "id": "l3-raw-sectors",
+      "name": "Raw sectors",
+      "tier": "foothold",
+      "about": "You laid out a file byte by byte, and found any of 100,000 rows with three page reads.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f3-1-rows-on-a-disk",
+          "python-full-scale/f3-2-the-tree"
+        ]
+      }
+    },
+    {
+      "id": "l3-power-cut",
+      "name": "Blackout proof",
+      "tier": "foothold",
+      "about": "You cut the power at every possible moment, and no committed transaction was ever lost.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f3-3-pull-the-plug"
+        ]
+      }
+    },
+    {
+      "id": "l3-grammar",
+      "name": "Grammar cracker",
+      "tier": "foothold",
+      "about": "You wrote a parser for SQL that 20,000 lines of nonsense couldn't crash.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f3-4-understanding-sql"
+        ]
+      }
+    },
+    {
+      "id": "l3-query-plan",
+      "name": "Query strategist",
+      "tier": "foothold",
+      "about": "You took a join from 52 seconds to a tenth of one, without changing a word of the query.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f3-5-answers",
+          "python-full-scale/f3-6-indexes"
+        ]
+      }
+    },
+    {
+      "id": "l3-engine-room",
+      "name": "Engine room",
+      "tier": "escalation",
+      "about": "You finished coaldb, an SQL database from the bytes up, with SQLite as the judge.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f3-1-rows-on-a-disk",
+          "python-full-scale/f3-2-the-tree",
+          "python-full-scale/f3-3-pull-the-plug",
+          "python-full-scale/f3-4-understanding-sql",
+          "python-full-scale/f3-5-answers",
+          "python-full-scale/f3-6-indexes",
+          "python-full-scale/f3-7-proof"
+        ]
+      }
     }
   ]
 }
