@@ -22,8 +22,6 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **smeltpack** is a bundler: it reads modules, throws away what's unused, and writes one file | run a service | build what others import: a parser, a module graph, source maps, speed |
 | 4 Expert | **hearthpad** is an editor in which many people write at once, offline too, and the server can't read a word | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 to 3 are written, and the last one follows in one of the next releases.
-
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [TypeScript essentials](/tracks/javascript/j28-typescript) and [testing](/tracks/javascript/j29-testing) in the JavaScript track. If you can follow those two, start here.
 
@@ -77,6 +75,19 @@ Everything runs on your own computer, including the attackers. The chaos test wo
 | F3.6 | lead an error back to its place, build while you type, and pack itself | source maps, profiling, watching files |
 
 This level has the longest files of the track, as a parser for a whole language can't be short. You don't need to know anything about compilers. If you want to go on from there, [Build a compiler](/tracks/compilers) leads down to machine code.
+
+## Level 4: hearthpad
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | bring together what many people write at once | CRDTs, a tree that keeps sentences together |
+| F4.2 | prove it in thousands of random stories | deterministic simulation, promises, shrinking a failure |
+| F4.3 | hide everything from the server | Web Crypto, signatures, hash chains, a dishonest server |
+| F4.4 | work over a connection that breaks all the time | streams, offline first, "twice doesn't hurt" |
+| F4.5 | be used in the browser, also offline | IndexedDB, service workers, who delivers the code |
+| F4.6 | deal with a real paper of 259,778 edits | speed with a judge, honest limits |
+
+The program is half as long as smeltpack, and you'll think about it for longer. You don't need to know anything about cryptography. The browser test needs Chrome on your computer.
 
 ## Related
 

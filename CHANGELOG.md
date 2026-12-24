@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.32] - 2026-12-24
+
+### Added
+
+- **JavaScript full scale, level 4: hearthpad** (F4.1 to F4.6), an editor in which many people write at once, also without a connection, over a server that can't read the text: a CRDT, a simulator that plays random stories with crashes and lost messages, end-to-end encryption with Web Crypto, a small relay server, an editor for the browser that opens offline, and a list of what it doesn't promise. It has about 1,900 lines, 35 tests and no dependencies when it runs. 20,000 simulated stories broke no promise, and a real paper with 259,778 edits comes out right. It's tested on Linux with Node 24 and 26, and with two people in Chrome. The encryption hasn't been reviewed by anybody from outside. **The track is complete**, with 23 lessons and four programs.
+- 24 questions in the lesson quiz of the track.
+- Six achievements: **Split-brain surgeon**, **Seeded saboteur**, **Zero-knowledge courier**, **Key exfiltrator**, **Eventually consistent** and, for the whole track and its quiz, **Full-spectrum operator**.
+
 ## [1.25.31] - 2026-12-24
 
 ### Added
@@ -1882,7 +1890,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.31...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.32...HEAD
+[1.25.32]: https://github.com/EthicSyber/sparkquill/compare/v1.25.31...v1.25.32
 [1.25.31]: https://github.com/EthicSyber/sparkquill/compare/v1.25.30...v1.25.31
 [1.25.30]: https://github.com/EthicSyber/sparkquill/compare/v1.25.29...v1.25.30
 [1.25.29]: https://github.com/EthicSyber/sparkquill/compare/v1.25.28...v1.25.29

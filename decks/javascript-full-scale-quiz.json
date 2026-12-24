@@ -1777,6 +1777,630 @@
       "answer": "B",
       "category": "F3.6: The way back",
       "explanation": "If it only kept results, a hundred modules that ask together would all go to the disk."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a change say \"next to this letter\" and not \"at place 12\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Names take less space in a message than numbers do"
+        },
+        {
+          "id": "B",
+          "text": "Places move when others write, and names don't"
+        },
+        {
+          "id": "C",
+          "text": "A place can't be larger than the length of the text"
+        },
+        {
+          "id": "D",
+          "text": "Places are different in each browser and language"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: Two people, one text",
+      "explanation": "Ada adds six letters in front, and Ben's place 12 means another letter now. The name of a letter stays the same everywhere."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a CRDT promise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The last change always wins against the earlier ones"
+        },
+        {
+          "id": "B",
+          "text": "Nobody can write at the same place at the same time"
+        },
+        {
+          "id": "C",
+          "text": "All copies are the same at every single moment"
+        },
+        {
+          "id": "D",
+          "text": "The same changes lead to the same state, in any order"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: Two people, one text",
+      "explanation": "Until the changes have arrived, the copies differ. After that, they're the same, without anybody deciding."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a deleted letter stay in the tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Somebody may still hang a new letter on it"
+        },
+        {
+          "id": "B",
+          "text": "The server needs it to check the signature"
+        },
+        {
+          "id": "C",
+          "text": "It makes it faster to count the visible letters"
+        },
+        {
+          "id": "D",
+          "text": "The person who wrote it has to agree first"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: Two people, one text",
+      "explanation": "Ben may be offline, writing behind exactly this letter. When his change arrives, its place must still be known."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Two sentences at the same place became `BIrin'llg  cbea klea!te`. Which promise was broken?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everybody sees the same text in the end"
+        },
+        {
+          "id": "B",
+          "text": "No letter that was typed gets lost"
+        },
+        {
+          "id": "C",
+          "text": "What was typed in one go stays together"
+        },
+        {
+          "id": "D",
+          "text": "A change that arrives twice counts once"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: Two people, one text",
+      "explanation": "All copies were the same, and no letter was missing. That alone isn't enough for a useful text."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a story say \"write at 0.5 of the text\" and not \"at place 17\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the random numbers easier to repeat"
+        },
+        {
+          "id": "B",
+          "text": "It keeps the names of the letters short"
+        },
+        {
+          "id": "C",
+          "text": "It still makes sense when steps before it are taken out"
+        },
+        {
+          "id": "D",
+          "text": "It makes sure that two people never meet"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: A world from a seed",
+      "explanation": "Shrinking removes steps, so the text may be shorter. The middle exists in every text, and place 17 doesn't."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "After a crash, Ben goes on under the same name. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two different letters get the same name"
+        },
+        {
+          "id": "B",
+          "text": "His old letters are deleted everywhere"
+        },
+        {
+          "id": "C",
+          "text": "The others don't accept his changes any more"
+        },
+        {
+          "id": "D",
+          "text": "His letters move to the end of the text"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: A world from a seed",
+      "explanation": "His program has forgotten letters that others have seen, and gives out their numbers again. That can't be repaired."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Ada says \"I have it\" and crashes before saving. Why is that a problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ben's program has to start again as well"
+        },
+        {
+          "id": "B",
+          "text": "Ben won't send it again, so it can be gone for good"
+        },
+        {
+          "id": "C",
+          "text": "Ada's program then counts the letter twice"
+        },
+        {
+          "id": "D",
+          "text": "The server deletes everything that Ada has sent"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: A world from a seed",
+      "explanation": "First save, then speak. It goes for confirming as much as for sending."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The simulator finds nothing in 20,000 stories. How do you know that it could find something?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's certain, because 20,000 stories cover all cases"
+        },
+        {
+          "id": "B",
+          "text": "The seed is a different one each time it's started"
+        },
+        {
+          "id": "C",
+          "text": "ESLint checks that the core has no side effects"
+        },
+        {
+          "id": "D",
+          "text": "A test runs it with known mistakes, and it has to find them"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: A world from a seed",
+      "explanation": "Two mistakes stay in the program as modes. A search that has never found anything proves nothing."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "The text is encrypted with AES-CTR. What can a server without the key still do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read the text if it has enough messages"
+        },
+        {
+          "id": "B",
+          "text": "Find out the key from the first message"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all, except to delete the message"
+        },
+        {
+          "id": "D",
+          "text": "Change single letters without being noticed"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: Sealed envelopes",
+      "explanation": "A changed bit in the result changes the same bit in the text. GCM adds a checksum that catches it."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "All members share one secret. Why does each author also sign?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the server could read the envelopes"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise any member could write in the name of another"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise two envelopes could have the same length"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the link would work for only one person"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Sealed envelopes",
+      "explanation": "The checksum only shows that it was somebody with the secret. The signature shows who."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Each envelope has the hash of the author's previous one. What does that catch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Envelopes that are left out or swapped"
+        },
+        {
+          "id": "B",
+          "text": "Envelopes that are longer than allowed"
+        },
+        {
+          "id": "C",
+          "text": "Names that aren't those of the author"
+        },
+        {
+          "id": "D",
+          "text": "Links that were given to somebody else"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: Sealed envelopes",
+      "explanation": "Each envelope on its own is genuine. Only the chain shows that one is missing in the middle."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "An envelope opens, and its signature is right. Why is the content checked anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GCM sometimes returns a wrong text"
+        },
+        {
+          "id": "B",
+          "text": "The server may have changed it afterwards"
+        },
+        {
+          "id": "C",
+          "text": "A member can sign nonsense as well"
+        },
+        {
+          "id": "D",
+          "text": "The signature only covers the number"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: Sealed envelopes",
+      "explanation": "A signature says who it's from, and not that it's sensible. A deletion of 10^300 letters would keep the loop busy forever."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Every reader checks the signatures. Why does the server do it too?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Readers would be too slow to check them all"
+        },
+        {
+          "id": "B",
+          "text": "The server needs the names for its log"
+        },
+        {
+          "id": "C",
+          "text": "Rubbish could take the place of a genuine envelope"
+        },
+        {
+          "id": "D",
+          "text": "It could read the content of an envelope otherwise"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: The blind courier",
+      "explanation": "Number 7 of Ada exists only once. If Eve's rubbish has it, Ada's real one never gets in."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "The answer to a `POST` is lost, so the client sends the same envelopes again. What should the server do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Say yes again and keep only one copy"
+        },
+        {
+          "id": "B",
+          "text": "Answer with an error, since it has them"
+        },
+        {
+          "id": "C",
+          "text": "Store them again under new numbers"
+        },
+        {
+          "id": "D",
+          "text": "Close the room until both sides agree"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: The blind courier",
+      "explanation": "The client can't tell \"not arrived\" from \"answer lost\". So twice mustn't hurt."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "In which order does the client note what it has received?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First the place in the list, then the envelopes"
+        },
+        {
+          "id": "B",
+          "text": "Both at once, since the order doesn't matter"
+        },
+        {
+          "id": "C",
+          "text": "Only the place, as the server has the rest"
+        },
+        {
+          "id": "D",
+          "text": "First the envelopes, then the place in the list"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: The blind courier",
+      "explanation": "If it dies in between, some come twice. The other way round, there'd be a gap that nobody fills."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "The server sends an empty line every 15 seconds. What's that good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps the database from closing the file"
+        },
+        {
+          "id": "B",
+          "text": "The client notices when the connection is dead"
+        },
+        {
+          "id": "C",
+          "text": "It hides from others how much is written"
+        },
+        {
+          "id": "D",
+          "text": "It gives the slow readers time to catch up"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: The blind courier",
+      "explanation": "A dead connection often gives no error at all, it's just quiet. After 40 seconds of silence, the client calls again."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "`aaa` became `aaaa`. How does the editor know which `a` is the new one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the time at which each letter was typed"
+        },
+        {
+          "id": "B",
+          "text": "From the cursor, which is right behind it"
+        },
+        {
+          "id": "C",
+          "text": "From the service worker, which saw the key"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter, so it takes the last one"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Into the browser",
+      "explanation": "The text is the same either way, but the name isn't. If somebody else writes there too, the order depends on it."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Ada writes at the top while Ben types at the bottom. How does his cursor stay where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The page waits until Ben has stopped typing"
+        },
+        {
+          "id": "B",
+          "text": "Ada's changes are only shown after a reload"
+        },
+        {
+          "id": "C",
+          "text": "The browser moves it along by itself"
+        },
+        {
+          "id": "D",
+          "text": "It's remembered as a letter and not as a number"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Into the browser",
+      "explanation": "Numbers move, names don't. After each change, the editor asks where this letter is now."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "The server delivers a changed `editor.js`. What protects the secret in the link?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing on this page does"
+        },
+        {
+          "id": "B",
+          "text": "The Content Security Policy"
+        },
+        {
+          "id": "C",
+          "text": "The signature on each envelope"
+        },
+        {
+          "id": "D",
+          "text": "The part behind `#` isn't sent"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Into the browser",
+      "explanation": "The code comes from the allowed server, and runs with full rights. That's a problem of every website with end-to-end encryption."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the service worker in hearthpad keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The envelopes that haven't been sent yet"
+        },
+        {
+          "id": "B",
+          "text": "The text, so that it needn't be unlocked"
+        },
+        {
+          "id": "C",
+          "text": "The page and its code, for opening it offline"
+        },
+        {
+          "id": "D",
+          "text": "The secret, so that the link can be shorter"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Into the browser",
+      "explanation": "Envelopes are in IndexedDB. The worker only makes sure that there's a page when there's no connection."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "2,000 edits take 213 ms, 4,000 take 658 ms and 8,000 take 2,714 ms. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The computer was busy with something else"
+        },
+        {
+          "id": "B",
+          "text": "The first edits are slow because of the start"
+        },
+        {
+          "id": "C",
+          "text": "Each edit gets slower as the text grows"
+        },
+        {
+          "id": "D",
+          "text": "Each edit takes the same time as the others"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: Fast, large, honest",
+      "explanation": "Twice as many edits take three to four times as long. So each one goes through something that grows."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the slow version of the text stay in the project?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the judge for the fast one in the tests"
+        },
+        {
+          "id": "B",
+          "text": "Old browsers can't run the fast version"
+        },
+        {
+          "id": "C",
+          "text": "It's used for texts with few letters"
+        },
+        {
+          "id": "D",
+          "text": "It needs less memory for long documents"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: Fast, large, honest",
+      "explanation": "It's short, and tested with thousands of stories. Whatever the fast one does, both have to give the same answer."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "Which part of opening the envelopes can't be done at the same time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Checking the signatures"
+        },
+        {
+          "id": "B",
+          "text": "Checking the chain of each author"
+        },
+        {
+          "id": "C",
+          "text": "Unlocking the bodies"
+        },
+        {
+          "id": "D",
+          "text": "Calculating the hashes"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: Fast, large, honest",
+      "explanation": "Whether an envelope belongs behind another one depends on the other one. The rest only depends on the envelope itself."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Fast and slow version give different answers to a question. What should you think of as well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slow version is always the one that's right"
+        },
+        {
+          "id": "B",
+          "text": "The random numbers have been used up by then"
+        },
+        {
+          "id": "C",
+          "text": "Both are right, since a CRDT allows differences"
+        },
+        {
+          "id": "D",
+          "text": "Perhaps nobody has decided what's right there"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: Fast, large, honest",
+      "explanation": "The place of a letter that hasn't arrived yet has no right answer. Then the question has to go, or be decided."
     }
   ]
 }

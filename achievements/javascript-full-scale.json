@@ -186,6 +186,79 @@
           "javascript-full-scale/f3-6-the-way-back"
         ]
       }
+    },
+    {
+      "id": "split-brain-surgeon",
+      "name": "Split-brain surgeon",
+      "tier": "foothold",
+      "about": "You merged what three people wrote without a connection, and nobody had to say whose version wins.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f4-1-two-people-one-text"
+        ]
+      }
+    },
+    {
+      "id": "seeded-saboteur",
+      "name": "Seeded saboteur",
+      "tier": "foothold",
+      "about": "You played 20,000 stories full of crashes and lost messages, and shrank the broken ones until you could read them.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f4-2-a-world-from-a-seed"
+        ]
+      }
+    },
+    {
+      "id": "zero-knowledge-courier",
+      "name": "Zero-knowledge courier",
+      "tier": "foothold",
+      "about": "You built a server that carries sealed envelopes it can't open, and caught it at nine dirty tricks.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f4-3-sealed-envelopes",
+          "javascript-full-scale/f4-4-the-blind-courier"
+        ]
+      }
+    },
+    {
+      "id": "key-exfiltrator",
+      "name": "Key exfiltrator",
+      "tier": "foothold",
+      "about": "You put the editor into the browser, and then stole its key with a single line from the server.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f4-5-into-the-browser"
+        ]
+      }
+    },
+    {
+      "id": "eventually-consistent",
+      "name": "Eventually consistent",
+      "tier": "escalation",
+      "about": "You finished hearthpad: 259,778 edits of a real paper in one second, and a list of what it doesn't promise.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f4-1-two-people-one-text",
+          "javascript-full-scale/f4-2-a-world-from-a-seed",
+          "javascript-full-scale/f4-3-sealed-envelopes",
+          "javascript-full-scale/f4-4-the-blind-courier",
+          "javascript-full-scale/f4-5-into-the-browser",
+          "javascript-full-scale/f4-6-fast-large-honest"
+        ]
+      }
+    },
+    {
+      "id": "full-spectrum-operator",
+      "name": "Full-spectrum operator",
+      "tier": "root",
+      "about": "You built all four: the checker, the service, the bundler and the editor. Nothing in the stack is a black box to you now.",
+      "needs": {
+        "track": "javascript-full-scale",
+        "quizzes": {
+          "javascript-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

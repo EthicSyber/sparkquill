@@ -1733,4 +1733,4 @@ test("builds again after a change, also after a mistake", async (t) => {
 
 That was level 3. You've read a specification, built what others import, and compared it with Node, acorn, Rollup and esbuild until there was no difference left.
 
-In level 4, there'll be nobody to compare with. **hearthpad** is an editor in which many people write at once, also without a connection, over a server that nobody trusts. There, you'll have to say yourself what's right, and let a machine look for the case that breaks it. It comes in one of the next releases. Until then: [the overview](/tracks/javascript-full-scale).
+In level 4, there'll be nobody to compare with. **hearthpad** is an editor in which many people write at once, also without a connection, over a server that nobody trusts. There, you'll have to say yourself what's right, and let a machine look for the case that breaks it. It starts in [F4.1](/tracks/javascript-full-scale/f4-1-two-people-one-text).
