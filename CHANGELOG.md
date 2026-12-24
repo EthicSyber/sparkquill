@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.5] - 2026-12-23
+
+### Added
+
+- 50 more **Security+** questions, 90 in all. The mock exam now has the full length of the real one: 90 questions in 90 minutes, shared out over the five domains.
+
 ## [1.24.4] - 2026-12-23
 
 ### Added
@@ -1505,7 +1511,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.4...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.5...HEAD
+[1.24.5]: https://github.com/EthicSyber/sparkquill/compare/v1.24.4...v1.24.5
 [1.24.4]: https://github.com/EthicSyber/sparkquill/compare/v1.24.3...v1.24.4
 [1.24.3]: https://github.com/EthicSyber/sparkquill/compare/v1.24.2...v1.24.3
 [1.24.2]: https://github.com/EthicSyber/sparkquill/compare/v1.24.1...v1.24.2

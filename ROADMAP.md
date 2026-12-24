@@ -222,7 +222,7 @@ More ways to make questions.
 - ✅ A readable example answer for regex questions, shown instead of the pattern (v1.24.1)
 - ⬜ Turn more recognition questions into typed twins (list in the v1.2 deck notes)
 - ✅ More cert decks (v1.24.2): Security+ (SY0-801), CySA+ (CS0-004), CEH v13 and eJPT, 40 questions each, weighted by exam domain
-- ⬜ Grow each cert deck towards 100+ questions, weighted by exam domain
+- 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (Security+ has the 90 of a full-length mock since v1.24.5)
 - ✅ Mock exams per cert (v1.24.3): questions shared out by domain, at the pace of the real exam
 - ✅ Images in questions (topology diagrams), with alt text required by the schema (v1.24.4)
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck

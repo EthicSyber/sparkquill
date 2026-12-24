@@ -1169,6 +1169,1372 @@
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "A processor only works on the controller's instructions. A custodian looks after the systems that hold the data."
+    },
+    {
+      "id": "q41",
+      "type": "multiple-choice",
+      "prompt": "A company uses a firewall, antivirus, staff training and locked server rooms together. What is this approach called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Single point of failure"
+        },
+        {
+          "id": "B",
+          "text": "Defense in depth"
+        },
+        {
+          "id": "C",
+          "text": "Separation of duties"
+        },
+        {
+          "id": "D",
+          "text": "Security through obscurity"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "If one layer fails, the next one still stands in the way."
+    },
+    {
+      "id": "q42",
+      "type": "matching",
+      "prompt": "Match each example to its category of control.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A firewall rule",
+          "pair": "Technical"
+        },
+        {
+          "id": "B",
+          "text": "A risk assessment",
+          "pair": "Managerial"
+        },
+        {
+          "id": "C",
+          "text": "Security awareness training",
+          "pair": "Operational"
+        },
+        {
+          "id": "D",
+          "text": "A locked server cabinet",
+          "pair": "Physical"
+        }
+      ],
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "Managerial controls are about decisions and oversight. Operational controls are carried out by people."
+    },
+    {
+      "id": "q43",
+      "type": "multiple-choice",
+      "prompt": "Who reviews a planned change and decides whether it goes ahead?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The data protection officer"
+        },
+        {
+          "id": "B",
+          "text": "The help desk"
+        },
+        {
+          "id": "C",
+          "text": "The change advisory board"
+        },
+        {
+          "id": "D",
+          "text": "The incident response team"
+        }
+      ],
+      "answer": "C",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The board looks at the reason, the risk, the timing and the backout plan before it approves."
+    },
+    {
+      "id": "q44",
+      "type": "multiple-choice",
+      "prompt": "Before a server upgrade, the team lists every application that talks to the server. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Applications have to be reinstalled in order"
+        },
+        {
+          "id": "B",
+          "text": "A change can break the systems that depend on it"
+        },
+        {
+          "id": "C",
+          "text": "The list replaces the backout plan"
+        },
+        {
+          "id": "D",
+          "text": "The license is priced for each application"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Dependencies are a common cause of failed changes. The list also tells you what to test afterwards."
+    },
+    {
+      "id": "q45",
+      "type": "multiple-choice",
+      "prompt": "Which kind of encryption is fast enough for the contents of a large disk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Asymmetric encryption"
+        },
+        {
+          "id": "B",
+          "text": "A key exchange"
+        },
+        {
+          "id": "C",
+          "text": "Symmetric encryption"
+        },
+        {
+          "id": "D",
+          "text": "A digital signature"
+        }
+      ],
+      "answer": "C",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "One key encrypts and decrypts, and processors have special instructions for it. Asymmetric encryption is used to protect or agree on that key."
+    },
+    {
+      "id": "q46",
+      "type": "multiple-choice",
+      "prompt": "A certificate's private key was stolen. How do browsers learn that the certificate must not be trusted any more?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Through the certificate's serial number"
+        },
+        {
+          "id": "B",
+          "text": "Through a revocation list or OCSP"
+        },
+        {
+          "id": "C",
+          "text": "Through the server's log files"
+        },
+        {
+          "id": "D",
+          "text": "Through the domain's MX record"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "A certificate revocation list names all revoked certificates. OCSP answers for a single one."
+    },
+    {
+      "id": "q47",
+      "type": "multiple-choice",
+      "prompt": "Lawyers need to open an employee's encrypted files after the employee has left. What makes that possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A longer key"
+        },
+        {
+          "id": "B",
+          "text": "A self-signed certificate"
+        },
+        {
+          "id": "C",
+          "text": "Key escrow"
+        },
+        {
+          "id": "D",
+          "text": "Key rotation"
+        }
+      ],
+      "answer": "C",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "A copy of the key is kept by a trusted party. Access to it needs strict rules, because whoever has the copy can read everything."
+    },
+    {
+      "id": "q48",
+      "type": "true-false",
+      "prompt": "A hash can be decrypted by anyone who has the right key.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "A hash has no key and can't be turned back. You can only hash a guess and compare the results."
+    },
+    {
+      "id": "q49",
+      "type": "multiple-choice",
+      "prompt": "Which threat actor most likely has a large budget, great skill and the patience to stay hidden for years?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An unskilled attacker"
+        },
+        {
+          "id": "B",
+          "text": "A hacktivist"
+        },
+        {
+          "id": "C",
+          "text": "An accidental insider"
+        },
+        {
+          "id": "D",
+          "text": "A state-sponsored group"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "entry",
+      "explanation": "Such a group is often called an advanced persistent threat."
+    },
+    {
+      "id": "q50",
+      "type": "multiple-choice",
+      "prompt": "A sales team starts using a file-sharing service that the IT department doesn't know about. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shadow IT"
+        },
+        {
+          "id": "B",
+          "text": "A supply chain attack"
+        },
+        {
+          "id": "C",
+          "text": "Data masking"
+        },
+        {
+          "id": "D",
+          "text": "An insider attack"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "entry",
+      "explanation": "Nobody patches, monitors or backs up what IT doesn't know. It often shows that the approved tools don't fit the work."
+    },
+    {
+      "id": "q51",
+      "type": "matching",
+      "prompt": "Match each message to the kind of social engineering.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A text says your parcel is held until you pay",
+          "pair": "Smishing"
+        },
+        {
+          "id": "B",
+          "text": "A caller pretends to be from the bank",
+          "pair": "Vishing"
+        },
+        {
+          "id": "C",
+          "text": "An email is written for one engineer and names their project",
+          "pair": "Spear phishing"
+        },
+        {
+          "id": "D",
+          "text": "A fake invoice goes to the finance director",
+          "pair": "Whaling"
+        }
+      ],
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "The more personal the message, the better it works. Training should use examples of each."
+    },
+    {
+      "id": "q52",
+      "type": "multiple-choice",
+      "prompt": "The finance team joins a video call in which the director orders an urgent payment. The director was never on the call. What was used?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A replay attack"
+        },
+        {
+          "id": "B",
+          "text": "A rootkit"
+        },
+        {
+          "id": "C",
+          "text": "Session hijacking"
+        },
+        {
+          "id": "D",
+          "text": "A deepfake"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Voices and faces can be faked in real time. Confirm payments over a second, known channel, whoever seems to ask."
+    },
+    {
+      "id": "q53",
+      "type": "multiple-choice",
+      "prompt": "An attacker tries user names and passwords leaked from one website on many other websites. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rainbow table attack"
+        },
+        {
+          "id": "B",
+          "text": "Credential stuffing"
+        },
+        {
+          "id": "C",
+          "text": "Password spraying"
+        },
+        {
+          "id": "D",
+          "text": "A dictionary attack"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "It works because people reuse passwords. A different password for every site and a second factor stop it."
+    },
+    {
+      "id": "q54",
+      "type": "multiple-choice",
+      "prompt": "What does this log suggest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A buffer overflow attempt"
+        },
+        {
+          "id": "B",
+          "text": "A cross-site request forgery"
+        },
+        {
+          "id": "C",
+          "text": "A brute-force login"
+        },
+        {
+          "id": "D",
+          "text": "A normal long file name"
+        }
+      ],
+      "answer": "A",
+      "code": "POST /upload  name=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...(4096 bytes)\nserver: process 2210 segmentation fault at 0x41414141",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "0x41 is the letter A. The input has overwritten an address in memory, so the attacker may be able to decide what runs next."
+    },
+    {
+      "id": "q55",
+      "type": "multiple-choice",
+      "prompt": "After a break-in, the security log of a server has no entries between 02:00 and 02:40. What does the gap suggest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The disk was being encrypted"
+        },
+        {
+          "id": "B",
+          "text": "The server had no users at that time"
+        },
+        {
+          "id": "C",
+          "text": "The clock changed to summer time"
+        },
+        {
+          "id": "D",
+          "text": "Someone deleted entries to hide their work"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Send logs to another system as they are written, so an attacker on the server can't erase them."
+    },
+    {
+      "id": "q56",
+      "type": "multi-select",
+      "prompt": "Which signs point to a compromised account? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new rule forwards all mail to an outside address"
+        },
+        {
+          "id": "B",
+          "text": "Sign-ins from two continents within an hour"
+        },
+        {
+          "id": "C",
+          "text": "The password expires in ten days"
+        },
+        {
+          "id": "D",
+          "text": "The user has changed their profile picture"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Mail forwarding rules are a favorite, because they keep working after the password has been changed."
+    },
+    {
+      "id": "q57",
+      "type": "multiple-choice",
+      "prompt": "A virtual machine lets an attacker reach the host and the other virtual machines on it. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "VM escape"
+        },
+        {
+          "id": "B",
+          "text": "Snapshotting"
+        },
+        {
+          "id": "C",
+          "text": "VM sprawl"
+        },
+        {
+          "id": "D",
+          "text": "Live migration"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Keep the hypervisor patched. VM sprawl is another problem: machines that nobody remembers and nobody updates."
+    },
+    {
+      "id": "q58",
+      "type": "multiple-choice",
+      "prompt": "Which mobile risk comes from installing apps from outside the official store?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Containerization"
+        },
+        {
+          "id": "B",
+          "text": "Sideloading"
+        },
+        {
+          "id": "C",
+          "text": "Tethering"
+        },
+        {
+          "id": "D",
+          "text": "Geofencing"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "The store's checks are skipped. Company phone management can block it."
+    },
+    {
+      "id": "q59",
+      "type": "multiple-choice",
+      "prompt": "An attacker adds wrong examples to the data that a spam filter learns from. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Prompt injection"
+        },
+        {
+          "id": "B",
+          "text": "Model inversion"
+        },
+        {
+          "id": "C",
+          "text": "Hallucination"
+        },
+        {
+          "id": "D",
+          "text": "Data poisoning"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "The model then learns the wrong lesson. Check where training data comes from and who can change it."
+    },
+    {
+      "id": "q60",
+      "type": "multiple-choice",
+      "prompt": "Someone uses only tools that are already on the computer, such as PowerShell and WMI. What is this way of working called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Living off the land"
+        },
+        {
+          "id": "B",
+          "text": "Zero-day exploitation"
+        },
+        {
+          "id": "C",
+          "text": "Card cloning"
+        },
+        {
+          "id": "D",
+          "text": "Typosquatting"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Nothing new is installed, so antivirus has little to find. Look for unusual use of normal tools."
+    },
+    {
+      "id": "q61",
+      "type": "matching",
+      "prompt": "Match each cloud model to its description.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Public",
+          "pair": "Shared with other customers of a provider"
+        },
+        {
+          "id": "B",
+          "text": "Private",
+          "pair": "For one organization only"
+        },
+        {
+          "id": "C",
+          "text": "Community",
+          "pair": "Shared by organizations with a common need"
+        },
+        {
+          "id": "D",
+          "text": "Hybrid",
+          "pair": "Two or more models joined together"
+        }
+      ],
+      "category": "Security Architecture",
+      "difficulty": "entry",
+      "explanation": "In every model the customer stays responsible for its own data."
+    },
+    {
+      "id": "q62",
+      "type": "multiple-choice",
+      "prompt": "A team describes its servers in files, reviews each change and lets a tool build them. What is the security benefit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The files can hold the passwords"
+        },
+        {
+          "id": "B",
+          "text": "Every server gets the same checked settings"
+        },
+        {
+          "id": "C",
+          "text": "Servers no longer need patches"
+        },
+        {
+          "id": "D",
+          "text": "Nobody needs access to the cloud any more"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "This is infrastructure as code. Mistakes show up in the review, but a mistake that slips through is also copied everywhere."
+    },
+    {
+      "id": "q63",
+      "type": "multiple-choice",
+      "prompt": "What is the job of a jump server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes copies of the domain controller"
+        },
+        {
+          "id": "B",
+          "text": "It spreads web traffic over several servers"
+        },
+        {
+          "id": "C",
+          "text": "It filters spam before it reaches the mailboxes"
+        },
+        {
+          "id": "D",
+          "text": "It is the one controlled way into a protected network"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Administrators sign in there first. All access then goes through one place that can be watched and logged."
+    },
+    {
+      "id": "q64",
+      "type": "multiple-choice",
+      "prompt": "Which device can block an attack by itself while the traffic passes through it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A network tap"
+        },
+        {
+          "id": "B",
+          "text": "An inline IPS"
+        },
+        {
+          "id": "C",
+          "text": "A log collector"
+        },
+        {
+          "id": "D",
+          "text": "An IDS on a mirror port"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "An IDS sees a copy of the traffic and raises an alert. An IPS sits in the path and can drop the packets."
+    },
+    {
+      "id": "q65",
+      "type": "multiple-choice",
+      "prompt": "Data on a laptop's disk is encrypted. Which state of data does this protect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data in motion"
+        },
+        {
+          "id": "B",
+          "text": "Data in transit"
+        },
+        {
+          "id": "C",
+          "text": "Data at rest"
+        },
+        {
+          "id": "D",
+          "text": "Data in use"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "entry",
+      "explanation": "TLS protects data in transit. Data in use sits in memory and is the hardest to protect."
+    },
+    {
+      "id": "q66",
+      "type": "multiple-choice",
+      "prompt": "European customer data must stay in the EU, even when it is stored in the cloud. What is this about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data deduplication"
+        },
+        {
+          "id": "B",
+          "text": "Data masking"
+        },
+        {
+          "id": "C",
+          "text": "Data sovereignty"
+        },
+        {
+          "id": "D",
+          "text": "Data retention"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Data falls under the laws of the place where it is stored. Cloud providers let you choose the region."
+    },
+    {
+      "id": "q67",
+      "type": "multiple-choice",
+      "prompt": "Backups run every 4 hours. How much work can be lost at most, and what is this measure called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 hours, the recovery point objective"
+        },
+        {
+          "id": "B",
+          "text": "4 hours, the recovery time objective"
+        },
+        {
+          "id": "C",
+          "text": "24 hours, the mean time between failures"
+        },
+        {
+          "id": "D",
+          "text": "8 hours, the mean time to repair"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "The RPO looks back: how much data may be lost. The RTO looks forward: how long until the system works again."
+    },
+    {
+      "id": "q68",
+      "type": "multiple-choice",
+      "prompt": "The power fails. What keeps the servers running until the generator has started?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A PDU"
+        },
+        {
+          "id": "B",
+          "text": "A second internet line"
+        },
+        {
+          "id": "C",
+          "text": "A surge protector"
+        },
+        {
+          "id": "D",
+          "text": "A UPS"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "A UPS runs on batteries for some minutes. A generator needs time to start, but can run for days."
+    },
+    {
+      "id": "q69",
+      "type": "ordering",
+      "prompt": "Put these ways to test a recovery plan in order, from the least to the most disruptive.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read the plan and check it"
+        },
+        {
+          "id": "B",
+          "text": "Walk through a scenario at a table"
+        },
+        {
+          "id": "C",
+          "text": "Simulate the failure in a test environment"
+        },
+        {
+          "id": "D",
+          "text": "Fail over the live system"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Start with the cheap tests. Only the last one proves that the real system can move."
+    },
+    {
+      "id": "q70",
+      "type": "multiple-choice",
+      "prompt": "A new server comes with sample accounts and services that nobody needs. What should happen before it goes live?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rename the sample accounts"
+        },
+        {
+          "id": "B",
+          "text": "Install a second network card"
+        },
+        {
+          "id": "C",
+          "text": "Write down the default passwords"
+        },
+        {
+          "id": "D",
+          "text": "Remove or turn off what isn't needed"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "This is hardening. Each service and account that is gone can't be attacked."
+    },
+    {
+      "id": "q71",
+      "type": "matching",
+      "prompt": "Match each tool to what it does.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "DLP",
+          "pair": "Stops sensitive data from leaving"
+        },
+        {
+          "id": "B",
+          "text": "NAC",
+          "pair": "Checks a device before it joins the network"
+        },
+        {
+          "id": "C",
+          "text": "EDR",
+          "pair": "Watches what programs do on a computer"
+        },
+        {
+          "id": "D",
+          "text": "SIEM",
+          "pair": "Collects logs and links events"
+        }
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "They work best together: an EDR alert means more when the SIEM shows what the network did at the same moment."
+    },
+    {
+      "id": "q72",
+      "type": "multiple-choice",
+      "prompt": "Employees use their own phones for work mail. How can the company erase its data without touching private photos?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Forbid photos on private phones"
+        },
+        {
+          "id": "B",
+          "text": "Wipe the whole phone from a distance"
+        },
+        {
+          "id": "C",
+          "text": "Ask for the phone's screen lock code"
+        },
+        {
+          "id": "D",
+          "text": "Keep work data in a separate container"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "With containerization, the company manages and wipes only its own part of the phone."
+    },
+    {
+      "id": "q73",
+      "type": "multiple-choice",
+      "prompt": "Which method finds a hard-coded password before the program is even run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Static code analysis"
+        },
+        {
+          "id": "B",
+          "text": "A penetration test"
+        },
+        {
+          "id": "C",
+          "text": "A web application firewall"
+        },
+        {
+          "id": "D",
+          "text": "A port scan"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Static analysis reads the source code. It can run on every change, so the mistake never reaches production."
+    },
+    {
+      "id": "q74",
+      "type": "multiple-choice",
+      "prompt": "Which record should exist for every laptop a company owns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The names of all websites it has visited"
+        },
+        {
+          "id": "B",
+          "text": "The family contacts of its user"
+        },
+        {
+          "id": "C",
+          "text": "Its color and weight"
+        },
+        {
+          "id": "D",
+          "text": "Its owner, location and classification"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "entry",
+      "explanation": "You can't protect what you don't know you have. The record also shows what must come back when someone leaves."
+    },
+    {
+      "id": "q75",
+      "type": "multiple-choice",
+      "prompt": "A scanner runs on Monday, a patch is installed on Tuesday, and the scanner still reports the flaw on Wednesday. What is a likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server hasn't been restarted"
+        },
+        {
+          "id": "B",
+          "text": "The scanner's license has expired"
+        },
+        {
+          "id": "C",
+          "text": "The patch was for all servers"
+        },
+        {
+          "id": "D",
+          "text": "The flaw has been exploited"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The old code can stay in memory until the service or the server restarts. Check the running version."
+    },
+    {
+      "id": "q76",
+      "type": "multiple-choice",
+      "prompt": "Which access model lets the owner of a file decide who may open it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Role-based access control"
+        },
+        {
+          "id": "B",
+          "text": "Attribute-based access control"
+        },
+        {
+          "id": "C",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "D",
+          "text": "Mandatory access control"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Mandatory access control uses labels that the owner can't change, such as Secret. Attribute-based control looks at things like time, place and device."
+    },
+    {
+      "id": "q77",
+      "type": "multiple-choice",
+      "prompt": "An administrator needs higher rights for one hour. Which approach leaves the least risk behind?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Permanent rights with a strong password"
+        },
+        {
+          "id": "B",
+          "text": "A shared administrator account"
+        },
+        {
+          "id": "C",
+          "text": "Rights that are reviewed every year"
+        },
+        {
+          "id": "D",
+          "text": "Rights that are given just in time and then expire"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "An account without standing rights is worth little to an attacker for the other 23 hours."
+    },
+    {
+      "id": "q78",
+      "type": "multiple-choice",
+      "prompt": "Grace signs in once with her company account and can open a partner's application. The partner never sees her password. What makes this work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Federation"
+        },
+        {
+          "id": "B",
+          "text": "A VPN"
+        },
+        {
+          "id": "C",
+          "text": "Password synchronization"
+        },
+        {
+          "id": "D",
+          "text": "A shared account"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The partner trusts a signed statement from Grace's company, for example over SAML or OpenID Connect."
+    },
+    {
+      "id": "q79",
+      "type": "multiple-choice",
+      "prompt": "A script disables the accounts of people on the day they leave. What is the main security benefit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fewer people have to leave"
+        },
+        {
+          "id": "B",
+          "text": "Audits are no longer needed"
+        },
+        {
+          "id": "C",
+          "text": "Passwords become stronger"
+        },
+        {
+          "id": "D",
+          "text": "No account is forgotten"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Automation does the same step every time. Watch the script itself too, because its own account has a lot of power."
+    },
+    {
+      "id": "q80",
+      "type": "multiple-choice",
+      "prompt": "An AI agent may close firewall ports by itself. Which safeguard matters most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A friendly name for the agent"
+        },
+        {
+          "id": "B",
+          "text": "Limits on what it can change, and a log of it"
+        },
+        {
+          "id": "C",
+          "text": "A faster connection for the agent"
+        },
+        {
+          "id": "D",
+          "text": "A longer prompt that asks it to be careful"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Treat it like an account with rights: least privilege, approval for big steps, and a way to undo them."
+    },
+    {
+      "id": "q81",
+      "type": "multiple-choice",
+      "prompt": "Which log shows best that a laptop asked for the address of a known malicious domain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The door access log"
+        },
+        {
+          "id": "B",
+          "text": "The print server log"
+        },
+        {
+          "id": "C",
+          "text": "The DNS log"
+        },
+        {
+          "id": "D",
+          "text": "The database log"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Nearly every connection begins with a name lookup. DNS filtering can also block it at that point."
+    },
+    {
+      "id": "q82",
+      "type": "multiple-choice",
+      "prompt": "Files and mail about a court case must not be deleted, although the retention period is over. What is this order called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A data subject request"
+        },
+        {
+          "id": "B",
+          "text": "A chain of custody"
+        },
+        {
+          "id": "C",
+          "text": "A legal hold"
+        },
+        {
+          "id": "D",
+          "text": "A retention label"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Legal holds come before the normal rules for deleting data. IT has to turn off automatic deletion for them."
+    },
+    {
+      "id": "q83",
+      "type": "matching",
+      "prompt": "Match each document to what it contains.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Policy",
+          "pair": "What the organization wants, in broad terms"
+        },
+        {
+          "id": "B",
+          "text": "Standard",
+          "pair": "A rule that can be measured"
+        },
+        {
+          "id": "C",
+          "text": "Procedure",
+          "pair": "The steps to follow"
+        },
+        {
+          "id": "D",
+          "text": "Guideline",
+          "pair": "Advice that isn't binding"
+        }
+      ],
+      "category": "Program Management & Oversight",
+      "difficulty": "entry",
+      "explanation": "They build on each other, from the goal down to the single step."
+    },
+    {
+      "id": "q84",
+      "type": "multiple-choice",
+      "prompt": "Which analysis finds out how long the company can do without each of its processes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A vulnerability scan"
+        },
+        {
+          "id": "B",
+          "text": "A business impact analysis"
+        },
+        {
+          "id": "C",
+          "text": "A code review"
+        },
+        {
+          "id": "D",
+          "text": "A gap analysis"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "It gives the recovery time for each process, and the order in which to restore them."
+    },
+    {
+      "id": "q85",
+      "type": "multiple-choice",
+      "prompt": "A risk register lists 40 risks. What does each of them need so that something happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A photo"
+        },
+        {
+          "id": "B",
+          "text": "A color"
+        },
+        {
+          "id": "C",
+          "text": "A press release"
+        },
+        {
+          "id": "D",
+          "text": "An owner"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "A named person decides on the treatment and answers for it. Without an owner, a risk only sits in a list."
+    },
+    {
+      "id": "q86",
+      "type": "multiple-choice",
+      "prompt": "Before signing a contract, a company wants the right to check the supplier's security itself. Which clause does it need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A non-compete clause"
+        },
+        {
+          "id": "B",
+          "text": "A termination clause"
+        },
+        {
+          "id": "C",
+          "text": "A right-to-audit clause"
+        },
+        {
+          "id": "D",
+          "text": "A force majeure clause"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Without it, the supplier can refuse. Many suppliers offer an independent report, such as SOC 2, instead."
+    },
+    {
+      "id": "q87",
+      "type": "multiple-choice",
+      "prompt": "Which document describes the work, the results and the dates for one project under a larger contract?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A master service agreement"
+        },
+        {
+          "id": "B",
+          "text": "A non-disclosure agreement"
+        },
+        {
+          "id": "C",
+          "text": "A memorandum of understanding"
+        },
+        {
+          "id": "D",
+          "text": "A statement of work"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "The master agreement sets the general terms once. Each project then gets its own statement of work."
+    },
+    {
+      "id": "q88",
+      "type": "multiple-choice",
+      "prompt": "An auditor checks 25 out of 3,000 changes. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tokenization"
+        },
+        {
+          "id": "B",
+          "text": "Benchmarking"
+        },
+        {
+          "id": "C",
+          "text": "Sampling"
+        },
+        {
+          "id": "D",
+          "text": "Attestation"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "A sample picked at random gives a fair view without checking everything."
+    },
+    {
+      "id": "q89",
+      "type": "multiple-choice",
+      "prompt": "In a penetration test, the testers get the network plans and source code beforehand. What kind of test is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A passive test"
+        },
+        {
+          "id": "B",
+          "text": "A known environment test"
+        },
+        {
+          "id": "C",
+          "text": "A physical test"
+        },
+        {
+          "id": "D",
+          "text": "An unknown environment test"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "It saves time and goes deeper. In an unknown environment the testers start with as little as an outsider."
+    },
+    {
+      "id": "q90",
+      "type": "multiple-choice",
+      "prompt": "How can a company tell whether its phishing training works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More people report the test emails"
+        },
+        {
+          "id": "B",
+          "text": "Fewer emails arrive in total"
+        },
+        {
+          "id": "C",
+          "text": "Everyone has signed the attendance list"
+        },
+        {
+          "id": "D",
+          "text": "The course has more slides"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Clicks matter, but reports matter more: one early report lets the security team protect everybody else."
     }
   ]
 }
