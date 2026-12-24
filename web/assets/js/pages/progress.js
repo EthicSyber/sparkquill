@@ -24,6 +24,7 @@ boot(async ({ store }) => {
   const labTitles = new Map((labs?.labs ?? []).map((l) => [l.id, l.title]));
   const catalog = await loadCatalog().catch(() => null);
   const guidesOf = new Map((catalog?.decks ?? []).map((d) => [d.id, d.guides ?? []]));
+  const guideTitles = new Map([...guidesOf.values()].flat().map((g) => [g.url, g.title]));
 
   const picker = h(
     'select',
@@ -71,6 +72,10 @@ boot(async ({ store }) => {
           h('span', { class: 'visually-hidden' }, ` ${topic.title}`),
         ),
         (topic.labs ?? []).map((id) => h('a', { class: 'topic__lab', href: `terminal.html?lab=${encodeURIComponent(id)}` }, `Lab: ${labTitles.get(id) ?? id}`)),
+        (topic.guides ?? [])
+          .map((id) => `academy/${id}.html`)
+          .filter((url) => guideTitles.has(url))
+          .map((url) => h('a', { class: 'topic__guide', href: url }, `Guide: ${guideTitles.get(url)}`)),
       ),
     );
   }

@@ -32,7 +32,8 @@ function isTopic(t) {
     typeof t.title === 'string' &&
     isPlainObject(t.questions) &&
     Object.values(t.questions).every(isStrings) &&
-    (t.labs === undefined || isStrings(t.labs))
+    (t.labs === undefined || isStrings(t.labs)) &&
+    (t.guides === undefined || isStrings(t.guides))
   );
 }
 

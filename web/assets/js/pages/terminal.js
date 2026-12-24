@@ -15,6 +15,7 @@ import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js
 import { loadBoards } from '../core/speedrun.js';
 import { awardPanel, profileCard, topicPanel } from '../ui/profile.js';
 import { checkTopics } from '../core/exams.js';
+import { guideLinks } from '../ui/guides.js';
 import { tagFilters, tagItems } from '../ui/tags.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -31,6 +32,9 @@ boot(async ({ store }) => {
   mount(stage, h('p', { class: 'loading' }, 'Booting lab…'));
   const lab = await findLab(labId, { store });
   const own = labId.startsWith(CUSTOM);
+  // Only extra reading, so a lab works without them.
+  const catalog = own ? null : await loadLabCatalog().catch(() => null);
+  const guides = catalog?.labs.find((l) => l.id === lab.id)?.guides;
   const saveId = own ? labId : lab.id; // a lab of your own never touches the results of a published one
   document.title = `${lab.title} · SparkQuill Terminal Lab`;
   $('#lab-title').textContent = lab.title;
@@ -91,6 +95,7 @@ boot(async ({ store }) => {
           lab.timeLimit ? h('li', { class: 'tag tag--warn' }, `${clock(lab.timeLimit)} on the clock`) : null,
         ),
         richText(lab.briefing, 'rich lesson__body'),
+        guideLinks(guides),
         h('h2', { class: 'panel__title' }, 'Objectives'),
         h(
           'ol',

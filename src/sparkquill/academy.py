@@ -554,14 +554,23 @@ def _practice(decks: list[str], labs: list[str], deck_titles: dict[str, str], la
             f'Practice in SparkQuill</h2><ul class="practice__list">{"".join(links)}</ul></section>')
 
 
-def deck_guides(academy: Academy) -> dict[str, list[dict[str, str]]]:
-    """The reference pages that name a deck in ``decks:``, by deck id: its study guides, in shelf order."""
+def _guides(academy: Academy, key: str) -> dict[str, list[dict[str, str]]]:
     guides: dict[str, list[dict[str, str]]] = {}
     for shelf in academy.shelves:
         for page in shelf.pages:
-            for deck in page.decks:
-                guides.setdefault(deck, []).append({"title": page.title, "url": page.path})
+            for name in getattr(page, key):
+                guides.setdefault(name, []).append({"title": page.title, "url": page.path})
     return guides
+
+
+def deck_guides(academy: Academy) -> dict[str, list[dict[str, str]]]:
+    """The reference pages that name a deck in ``decks:``, by deck id: its study guides, in shelf order."""
+    return _guides(academy, "decks")
+
+
+def lab_guides(academy: Academy) -> dict[str, list[dict[str, str]]]:
+    """The reference pages that name a lab in ``labs:``, by lab id: its study guides, in shelf order."""
+    return _guides(academy, "labs")
 
 
 def _section_title(academy: Academy, section: str) -> tuple[str, str]:

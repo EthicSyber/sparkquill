@@ -18,7 +18,7 @@ Decks and labs are named for their subject and can serve several exams, so they 
       "title": "Network Infrastructure and Connectivity",
       "weight": 25,
       "topics": [
-        { "id": "1.7", "title": "DHCP servers, clients and relays", "questions": { "ip-services": ["q1", "q2"] }, "labs": ["cisco-dhcp-relay"] }
+        { "id": "1.7", "title": "DHCP servers, clients and relays", "questions": { "ip-services": ["q1", "q2"] }, "labs": ["cisco-dhcp-relay"], "guides": ["networking-reference/dhcp"] }
       ]
     }
   ]
@@ -34,6 +34,7 @@ Decks and labs are named for their subject and can serve several exams, so they 
 | `topics[].title` | In your own words. Don't copy the owner's text |
 | `questions` | Question ids by deck. A question belongs to one topic of an exam |
 | `labs` | Optional. A lab can be in several topics |
+| `guides` | Optional. Reference pages of the Academy that teach the topic, as `<shelf>/<page>`. The page must name one of the topic's decks in its `decks:` |
 
 `sparkquill check` makes sure that every name exists, and that every question and lab tagged with the exam has a topic. So after adding a question to a deck tagged `ccna`, add its id here too.
 

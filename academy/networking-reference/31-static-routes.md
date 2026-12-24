@@ -3,7 +3,7 @@ title: Static routes
 group: Routing
 summary: Network, host, default and floating static routes, the next hop or the interface, and why traffic needs a way back.
 decks: [ccna-routing, ccna-labs]
-labs: [cisco-troubleshooting]
+labs: [cisco-static-routes, cisco-troubleshooting]
 tags: [routing, cisco-ios, ccna]
 ---
 A static route is a line that you type into the routing table. It is right for small networks, for a site with one way out, and as a backup. It doesn't notice a failure further away.

@@ -64,6 +64,7 @@ def test_a_good_file_has_no_problems():
     (lambda d: d["domains"][0]["topics"][0].update(id="A 1"), "domains[0].topics[0].id"),
     (lambda d: d["domains"][1]["topics"][0].update(id="1.1"), "domains[1].topics[0].id"),
     (lambda d: d["domains"][0]["topics"][0].update(labs=["l1", "l1"]), "domains[0].topics[0].labs"),
+    (lambda d: d["domains"][0]["topics"][0].update(guides="x"), "domains[0].topics[0].guides"),
     (lambda d: d["domains"][0]["topics"][0].update(questions={}), "domains[0].topics[0].questions"),
     (lambda d: d["domains"][1]["topics"][0]["questions"].update(net=["q1"]), "domains[1].topics[0].questions.net"),
     (lambda d: [x.pop("weight", None) for x in d["domains"]], "mock"),
@@ -98,6 +99,16 @@ def test_names_must_exist_and_nothing_tagged_is_left_out(tmp_path):
     (tmp_path / "notes.txt").write_text("x", encoding="utf-8")
     assert "only <exam tag>.json" in check_exams(tmp_path, [deck()], labs)[0][0]
     assert check_exams(tmp_path / "nowhere", [], []) == ([], [])
+
+
+def test_study_guides_must_exist_and_share_a_deck(tmp_path):
+    data = changed(lambda d: d["domains"][0]["topics"][0].update(guides=["net-reference/one"]))
+    (tmp_path / "ccna.json").write_text(json.dumps(data), encoding="utf-8")
+    labs = [{"id": "l1", "tags": ["ccna"]}]
+    assert check_exams(tmp_path, [deck()], labs)[0] == []
+    assert check_exams(tmp_path, [deck()], labs, {"net-reference/one": ("net",)})[0] == []
+    assert "a study guide that doesn't exist" in check_exams(tmp_path, [deck()], labs, {})[0][0]
+    assert "none of the topic's decks" in check_exams(tmp_path, [deck()], labs, {"net-reference/one": ("other",)})[0][0]
 
 
 def test_the_published_exams_fit_the_library():

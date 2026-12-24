@@ -35,7 +35,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from types import MappingProxyType
-from typing import Any
+from typing import Any, Mapping
 
 from .errors import InvalidArgumentError, LabStateError, LabValidationError
 from .labcode import CONTINUATION, indent_problem, needs_more, plain_code, same_block
@@ -1165,8 +1165,9 @@ PLATFORM_ORDER = {p: i for i, p in enumerate(PLATFORMS)}
 SHELL_ORDER = {s: i for i, s in enumerate(SHELLS)}
 
 
-def build_lab_catalog(labs: list[dict[str, Any]]) -> dict[str, Any]:
-    """The generated ``labs/index.json`` the web app reads."""
+def build_lab_catalog(labs: list[dict[str, Any]], guides: Mapping[str, list[dict[str, str]]] | None = None) -> dict[str, Any]:
+    """The generated ``labs/index.json`` the web app reads. ``guides`` maps a lab id to its study guides, as ``{"title", "url"}``."""
+    guides = guides or {}
     tier = {d: i for i, d in enumerate(DIFFICULTIES)}
 
     def rank(lab: dict[str, Any]) -> tuple[int, int, int, str]:
@@ -1178,6 +1179,8 @@ def build_lab_catalog(labs: list[dict[str, Any]]) -> dict[str, Any]:
                  "description": lab.get("description", ""), "platform": lab["platform"], "shell": lab["shell"],
                  "difficulty": lab.get("difficulty", ""), "objectives": len(lab["objectives"]),
                  "timeLimit": lab.get("timeLimit", 0), "tags": lab.get("tags", [])}
+        if guides.get(lab["id"]):
+            entry["guides"] = guides[lab["id"]]
         entries.append(entry)
     return {"schema": LAB_CATALOG_SCHEMA, "labs": entries}
 

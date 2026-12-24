@@ -45,7 +45,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .academy import (Academy, build_academy_catalog, build_academy_search, deck_guides, load_academy,
+from .academy import (Academy, build_academy_catalog, build_academy_search, deck_guides, lab_guides, load_academy,
                       render_academy_home, render_site_pages)
 from .catalog import build_catalog
 from .datasamples import check_data_samples
@@ -213,8 +213,6 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
         problems.append("schema/deck.schema.json is missing")
     lab_problems, labs = check_labs(project)
     problems.extend(lab_problems)
-    if not report.errors and not lab_problems:  # a broken deck would make its questions look missing
-        problems.extend(check_exams(project.exams, decks, labs)[0])
 
     if not project.web.is_dir():
         problems.append("web/ is missing")
@@ -222,6 +220,9 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
 
     academy_problems, academy = check_academy(project, decks, labs)
     problems.extend(academy_problems)
+    if not report.errors and not lab_problems and not academy_problems:  # a broken file would make its names look missing
+        guides = {f"{shelf.id}/{page.slug}": page.decks for shelf in academy.academy.shelves for page in shelf.pages}
+        problems.extend(check_exams(project.exams, decks, labs, guides)[0])
     site = {f.relative_to(project.web).as_posix() for f in project.web.rglob("*") if f.is_file()} | set(academy.pages)
     for rel, text in academy.pages.items():
         problems.extend(_check_html_text(text, rel, site))
@@ -459,7 +460,7 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     for lab in labs:
         write_text_atomic(out_dir / "labs" / f"{lab['id']}.json", dumps_lab(lab))
     write_text_atomic(out_dir / "labs" / "index.json",
-                      json.dumps(build_lab_catalog(labs), indent=2, ensure_ascii=False) + "\n")
+                      json.dumps(build_lab_catalog(labs, lab_guides(academy.academy)), indent=2, ensure_ascii=False) + "\n")
     exams = check_exams(project.exams, decks, labs)[1]
     for exam in exams:
         write_text_atomic(out_dir / "exams" / f"{exam['id']}.json", json.dumps(exam, ensure_ascii=False, separators=(",", ":")) + "\n")

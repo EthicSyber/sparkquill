@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.10] - 2026-12-24
+
+### Added
+
+- **Ten study guides** for the new topics of CCNA v2.0: wireless networks, access points and controllers, virtual machines and containers, HSRP and VRRP, NAT and PAT, DNS records and faults, SNMP, syslog and the right time, automation with Ansible, and AI in network operations. Commands and defaults were checked against Cisco's and Ansible's documentation, and the `dig` and Ansible output is from the real tools. There are 31 networking guides now.
+- **Labs link their study guides** in the briefing, and every topic on the Exam topics page links the guides that teach it.
+- In `exams/*.json`, a topic can name its `guides`, and `sparkquill check` makes sure that they exist. In Python: `sparkquill.academy.lab_guides`.
+
+### Changed
+
+- The decks and labs added in 1.24.8, such as Access Lists and VPNs, have study guides now, and the exam map says which few topics still have none.
+
 ## [1.24.9] - 2026-12-24
 
 ### Added
@@ -1563,7 +1575,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.9...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.10...HEAD
+[1.24.10]: https://github.com/EthicSyber/sparkquill/compare/v1.24.9...v1.24.10
 [1.24.9]: https://github.com/EthicSyber/sparkquill/compare/v1.24.8...v1.24.9
 [1.24.8]: https://github.com/EthicSyber/sparkquill/compare/v1.24.7...v1.24.8
 [1.24.7]: https://github.com/EthicSyber/sparkquill/compare/v1.24.6...v1.24.7

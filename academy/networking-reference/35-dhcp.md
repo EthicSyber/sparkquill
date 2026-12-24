@@ -1,9 +1,9 @@
 ---
 title: DHCP
-group: Routing
+group: Network services
 summary: The four messages, a DHCP server on a router, the relay with ip helper-address, and why a PC gets no address.
-decks: [ccna-routing, ccna-labs]
-labs: [cisco-router-on-a-stick]
+decks: [ip-services, ccna-routing, ccna-labs]
+labs: [cisco-router-on-a-stick, cisco-dhcp-relay]
 tags: [network-services, cisco-ios, dhcp, ccna]
 ---
 DHCP gives a host its address, mask, default gateway and DNS server. Servers and network devices usually get fixed addresses. Everyone else gets one from DHCP.

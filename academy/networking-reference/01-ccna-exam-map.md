@@ -32,19 +32,28 @@ The exam number stays 200-301. If your test date is on or after 3 February 2027,
 |---|---|
 | IPv4 addresses and subnets | [Binary, hex and IPv4](/networking-reference/binary-hex-and-ipv4), [Subnetting](/networking-reference/subnetting), [VLSM](/networking-reference/vlsm-and-summary-routes) |
 | IPv6 addresses | [IPv6 addressing](/networking-reference/ipv6-addressing) |
+| Wireless | [Wireless networks](/networking-reference/wireless-networks), [Access points and controllers](/networking-reference/access-points-and-controllers) |
+| Virtual machines and containers | [Virtual machines and containers](/networking-reference/virtual-machines-and-containers) |
 | DHCP for IPv4 | [DHCP](/networking-reference/dhcp) |
 | VLANs and links between switches | [VLANs and trunks](/networking-reference/vlans-and-trunks), [EtherChannel](/networking-reference/etherchannel) |
 | Rapid PVST+ and its protection | [Spanning tree](/networking-reference/spanning-tree), [Spanning tree protection](/networking-reference/spanning-tree-protection) |
 | Reading a routing table | [Routing tables](/networking-reference/routing-tables) |
 | Static routes | [Static routes](/networking-reference/static-routes) |
 | Single-area OSPF | [How OSPF works](/networking-reference/how-ospf-works), [Configuring OSPF](/networking-reference/configuring-ospf) |
+| HSRP and VRRP | [HSRP and VRRP](/networking-reference/hsrp-and-vrrp) |
+| NAT and PAT | [NAT and PAT](/networking-reference/nat-and-pat) |
+| DNS records | [DNS records and faults](/networking-reference/dns) |
 | Local users and AAA | [Device access](/networking-reference/device-access) |
 | Layer 2 security | [Securing switch ports](/networking-reference/securing-switch-ports) |
 | IPv4 access lists | [Access lists](/networking-reference/access-lists) |
 | IPsec | [VPNs](/networking-reference/vpns) |
+| AI agents and prompts | [AI in network operations](/networking-reference/ai-in-network-operations) |
+| SNMP | [SNMP](/networking-reference/snmp) |
+| Ansible | [Automation with Ansible](/networking-reference/automation-with-ansible) |
+| Syslog messages | [Syslog and the right time](/networking-reference/syslog-and-time) |
 
 > [!NOTE]
-> These guides don't cover the whole exam yet. Still missing: wireless, NAT and PAT, first-hop redundancy (HSRP and VRRP), DNS troubleshooting, SNMP and syslog, virtual machines and containers, automation with Ansible, and AI in network operations. There are questions for all of them, and labs for most.
+> A few smaller topics have questions but no guide of their own yet: cable and fiber faults, network settings on Windows, macOS and Linux, copying files with SCP and SFTP, and the ways to manage a network. CDP and LLDP are only in [the show commands](/networking-reference/show-commands).
 
 [Exam topics](https://ethicsyber.github.io/sparkquill/progress.html?exam=ccna) lists every topic of v2.0 with its questions and labs, and shows which ones you have covered, understood and mastered.
 

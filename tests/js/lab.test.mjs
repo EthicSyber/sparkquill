@@ -171,6 +171,17 @@ test('the lab catalog is validated', () => {
   );
   const ok = validateLabCatalog({ schema: 'sparkquill.labs/1', labs: [{ id: 'a', file: 'a.json', title: 'A', platform: 'linux', shell: 'bash' }] });
   assert.equal(ok.labs[0].objectives, 0);
+  assert.deepEqual(ok.labs[0].guides, []);
+  const withGuide = (url) =>
+    validateLabCatalog({
+      schema: 'sparkquill.labs/1',
+      labs: [{ id: 'a', file: 'a.json', title: 'A', platform: 'linux', shell: 'bash', guides: [{ title: 'NAT', url }] }],
+    });
+  assert.equal(withGuide('academy/networking-reference/nat-and-pat.html').labs[0].guides[0].title, 'NAT');
+  assert.throws(
+    () => withGuide('https://example.org/x.html'),
+    (e) => e.code === ErrorCode.CATALOG_INVALID,
+  );
 });
 
 test('IOS configurations change and print exactly like in Python', async () => {

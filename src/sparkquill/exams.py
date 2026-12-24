@@ -6,12 +6,13 @@ exam topic they cover. One file per exam does, in the format ``sparkquill.exam/1
     {"schema": "sparkquill.exam/1", "id": "ccna", "version": "200-301 v2.0",
      "source": "https://...", "checked": "2026-12-24",
      "domains": [{"id": "1", "title": "...", "weight": 25,
-                  "topics": [{"id": "1.1", "title": "...", "questions": {"<deck id>": ["q1"]}, "labs": ["<lab id>"]}]}]}
+                  "topics": [{"id": "1.1", "title": "...", "questions": {"<deck id>": ["q1"]},
+                              "labs": ["<lab id>"], "guides": ["networking-reference/subnetting"]}]}]}
 
 ``id`` is an exam tag of :mod:`sparkquill.tags`. The weights add up to 100, give or take one for
 rounding. A domain without a ``weight`` is background: worth knowing, but not in this version of the
 exam. When no domain has one, because the exam publishes none, every domain counts. ``mock`` is optional
-and turns on a mock exam over every deck. :func:`check_exams` makes sure that each question and lab
+and turns on a mock exam over every deck. ``guides`` names reference pages of the Academy that teach the topic. :func:`check_exams` makes sure that each question and lab
 tagged with the exam has a topic, so nothing is left out of the progress page.
 
 The website works out how far you are in each topic (``web/assets/js/core/exams.js``), and
@@ -40,7 +41,7 @@ TOPIC_ID = re.compile(r"[a-z0-9](?:[a-z0-9.-]{0,22}[a-z0-9])?")
 _KEYS = {"schema", "id", "version", "source", "checked", "mock", "domains"}
 _MOCK_KEYS = {"questions", "minutes", "note"}
 _DOMAIN_KEYS = {"id", "title", "weight", "topics"}
-_TOPIC_KEYS = {"id", "title", "questions", "labs"}
+_TOPIC_KEYS = {"id", "title", "questions", "labs", "guides"}
 
 
 def _is_count(value: Any, most: int) -> bool:
@@ -140,6 +141,9 @@ def validate_exam(data: Any) -> list[dict[str, str]]:
             labs = topic.get("labs", [])
             if not isinstance(labs, list) or not all(isinstance(x, str) and x for x in labs) or len(set(labs)) != len(labs):
                 bad(f"{where}.labs", "must be a list of lab ids without repeats")
+            guides = topic.get("guides", [])
+            if not isinstance(guides, list) or not all(isinstance(x, str) and x for x in guides) or len(set(guides)) != len(guides):
+                bad(f"{where}.guides", "must be a list of reference pages (<shelf>/<page>) without repeats")
             questions = topic.get("questions")
             if not isinstance(questions, dict) or not questions:
                 bad(f"{where}.questions", "must name at least one deck with questions")
@@ -184,8 +188,12 @@ def exam_domains(exam: Mapping[str, Any]) -> list[dict[str, Any]]:
     return [d for d in exam["domains"] if "weight" in d] or list(exam["domains"])
 
 
-def check_exams(folder: str | Path, decks: Iterable[Deck], labs: Iterable[Mapping[str, Any]]) -> tuple[list[str], list[dict[str, Any]]]:
-    """``(problems, exams)`` for the ``exams/`` folder: every name must exist, and everything tagged with an exam needs a topic."""
+def check_exams(folder: str | Path, decks: Iterable[Deck], labs: Iterable[Mapping[str, Any]],
+                guides: Mapping[str, Iterable[str]] | None = None) -> tuple[list[str], list[dict[str, Any]]]:
+    """``(problems, exams)`` for the ``exams/`` folder: every name must exist, and everything tagged with an exam needs a topic.
+
+    ``guides`` maps each reference page (``<shelf>/<page>``) to the decks it names. Without it, the study guides of a topic aren't checked.
+    """
     folder = Path(folder)
     problems: list[str] = []
     exams: list[dict[str, Any]] = []
@@ -217,6 +225,11 @@ def check_exams(folder: str | Path, decks: Iterable[Deck], labs: Iterable[Mappin
                 used_labs.add(lab)
                 if lab not in lab_tags:
                     problems.append(f'{where}: topic {topic["id"]} names a lab that doesn\'t exist: "{lab}"')
+            for guide in topic.get("guides", []) if guides is not None else []:
+                if guide not in guides:
+                    problems.append(f'{where}: topic {topic["id"]} names a study guide that doesn\'t exist: "{guide}"')
+                elif not set(guides[guide]) & set(topic["questions"]):  # the website finds its title through the deck
+                    problems.append(f'{where}: topic {topic["id"]} names "{guide}", which has none of the topic\'s decks in its "decks:"')
         for deck_id, tags in deck_tags.items():
             left = questions[deck_id] - placed.get(deck_id, set())
             if exam["id"] in tags and left:

@@ -10,7 +10,7 @@
  */
 import { InvalidArgumentError, LabStateError, LabValidationError, DeckLoadError, ErrorCode } from './errors.js';
 import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, MAX_INPUT, isMatch, regexProblem, trim } from './matching.js';
-import { DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, isPlainObject, text, unknownKeys } from './schema.js';
+import { DIFFICULTIES, ITEM_ID, LIMITS as DECK_LIMITS, SLUG, checkGuides, isPlainObject, text, unknownKeys } from './schema.js';
 import { fetchJson } from './decks.js';
 import { CONTINUATION, indentProblem, needsMore, plainCode, sameBlock } from './labcode.js';
 import { IosConfig, MAX_CONFIG, checkConfig, isShowStartup, refused, savedReply, sectionHeads, understand } from './iosconf.js';
@@ -1083,6 +1083,7 @@ export function validateLabCatalog(raw) {
         objectives: Number.isInteger(l.objectives) ? l.objectives : 0,
         timeLimit: Number.isInteger(l.timeLimit) ? l.timeLimit : 0,
         tags: Array.isArray(l.tags) ? l.tags.filter((t) => typeof t === 'string').slice(0, LAB_LIMITS.maxTags) : [],
+        guides: checkGuides(l.guides, `${p}.guides`, add),
       });
       return undefined;
     });

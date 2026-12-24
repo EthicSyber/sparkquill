@@ -2,8 +2,8 @@
 title: Access lists
 group: Security
 summary: How an IPv4 access list is read, wildcard masks, standard and extended lists, where to place them, and how to edit one.
-decks: [ccna-security, ccna-routing]
-labs: [cisco-secure-access]
+decks: [access-lists-and-vpns, ccna-security, ccna-routing]
+labs: [cisco-secure-access, cisco-access-lists]
 tags: [network-security, cisco-ios, acl, ccna]
 ---
 An **access list** (ACL) is a list of rules that permit or deny packets. A router also uses such lists to *pick* traffic for other jobs, such as NAT.

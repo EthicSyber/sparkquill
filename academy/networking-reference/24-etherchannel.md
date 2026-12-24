@@ -3,6 +3,7 @@ title: EtherChannel
 group: Switching
 summary: Bundling links into one, LACP and PAgP modes, layer 2 and layer 3 bundles, and the reasons a bundle doesn't come up.
 decks: [ccna-switching]
+labs: [cisco-etherchannel]
 tags: [switching, cisco-ios, ccna]
 ---
 Connect two switches with four cables, and spanning tree blocks three. **EtherChannel** makes the four look like one link, a **port channel**. Spanning tree sees one port, all four carry traffic, and if a cable breaks, the others go on.

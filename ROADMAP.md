@@ -229,7 +229,8 @@ More ways to make questions.
 - ✅ Names by subject, with tags and filters for area, system and exam (v1.24.7)
 - ✅ CCNA v2.0, which replaces v1.1 on 2027-02-03 (v1.24.8): questions for every exam topic, 13 more labs, and a mock exam over all the decks
 - ✅ Exam topics (v1.24.8): covered, understood and mastered per topic, with levels, XP and badges, for any exam with a file in `exams/`. All nine exams have one since v1.24.9
-- ⬜ Study guides for the new CCNA v2.0 topics: wireless, NAT, HSRP/VRRP, DNS, SNMP and syslog, virtual machines and containers, Ansible, AI in operations
+- ✅ Study guides for the new CCNA v2.0 topics (v1.24.10): wireless, NAT, HSRP/VRRP, DNS, SNMP and syslog, virtual machines and containers, Ansible, AI in operations. Labs and exam topics link their guides
+- ⬜ Study guides for the smaller CCNA topics that have only questions: cable and fiber faults, client network settings, SCP and SFTP, ways to manage a network
 - ⬜ Topic lists for the other exams
 
 ## v1.25: Offline and installable ⬜

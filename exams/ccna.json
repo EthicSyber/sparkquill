@@ -23,14 +23,16 @@
             "ccna-routing": ["q12"],
             "network-connectivity": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12"]
           },
-          "labs": ["cisco-interface-faults"]
+          "labs": ["cisco-interface-faults"],
+          "guides": ["networking-reference/show-commands"]
         },
         {
           "id": "1.2",
           "title": "Virtual machines and containers",
           "questions": {
             "network-design": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"]
-          }
+          },
+          "guides": ["networking-reference/virtual-machines-and-containers"]
         },
         {
           "id": "1.3",
@@ -40,7 +42,8 @@
             "ccna-mixed-expert": ["q1", "q2", "q4", "q5", "q7", "q8", "q10", "q11", "q13", "q14"],
             "ccna-routing": ["q2", "q9", "q10", "q61", "q62", "q63", "q95"]
           },
-          "labs": ["cisco-troubleshooting"]
+          "labs": ["cisco-troubleshooting"],
+          "guides": ["networking-reference/binary-hex-and-ipv4", "networking-reference/subnetting", "networking-reference/vlsm-and-summary-routes"]
         },
         {
           "id": "1.4",
@@ -48,7 +51,8 @@
           "questions": {
             "ccna-routing": ["q64", "q65", "q66", "q67", "q68", "q70", "q100", "q101", "q102", "q103", "q104", "q105", "q106", "q107"]
           },
-          "labs": ["cisco-ipv6-ospfv3"]
+          "labs": ["cisco-ipv6-ospfv3"],
+          "guides": ["networking-reference/ipv6-addressing"]
         },
         {
           "id": "1.5",
@@ -56,7 +60,8 @@
           "questions": {
             "wireless-networking": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13"]
           },
-          "labs": ["cisco-edge-ports", "windows-wifi-client"]
+          "labs": ["cisco-edge-ports", "windows-wifi-client"],
+          "guides": ["networking-reference/wireless-networks", "networking-reference/access-points-and-controllers"]
         },
         {
           "id": "1.6",
@@ -74,7 +79,8 @@
             "ccna-routing": ["q97"],
             "ip-services": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12"]
           },
-          "labs": ["cisco-router-on-a-stick", "cisco-dhcp-relay"]
+          "labs": ["cisco-router-on-a-stick", "cisco-dhcp-relay"],
+          "guides": ["networking-reference/dhcp"]
         }
       ]
     },
@@ -90,7 +96,8 @@
             "ccna-labs": ["q25"],
             "ccna-switching": ["q26", "q27", "q28", "q29", "q30", "q31", "q32", "q36", "q37", "q43", "q44", "q49", "q50", "q51", "q52", "q53", "q54"]
           },
-          "labs": ["cisco-vlans-and-trunks", "cisco-router-on-a-stick", "cisco-etherchannel"]
+          "labs": ["cisco-vlans-and-trunks", "cisco-router-on-a-stick", "cisco-etherchannel"],
+          "guides": ["networking-reference/vlans-and-trunks", "networking-reference/etherchannel"]
         },
         {
           "id": "2.2",
@@ -98,7 +105,8 @@
           "questions": {
             "ccna-switching": ["q42", "q55", "q56", "q57", "q58", "q59", "q60", "q61", "q62", "q63", "q64", "q65"]
           },
-          "labs": ["cisco-edge-ports"]
+          "labs": ["cisco-edge-ports"],
+          "guides": ["networking-reference/vlans-and-trunks", "networking-reference/access-points-and-controllers", "networking-reference/virtual-machines-and-containers"]
         },
         {
           "id": "2.3",
@@ -107,7 +115,8 @@
             "ccna-labs": ["q3", "q22", "q26"],
             "ccna-switching": ["q66", "q67", "q68", "q69", "q70", "q71", "q72", "q73", "q74"]
           },
-          "labs": ["cisco-neighbor-map"]
+          "labs": ["cisco-neighbor-map"],
+          "guides": ["networking-reference/show-commands"]
         },
         {
           "id": "2.4",
@@ -117,7 +126,8 @@
             "ccna-switching": ["q47"],
             "network-connectivity": ["q25", "q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36"]
           },
-          "labs": ["cisco-troubleshooting", "cisco-interface-faults"]
+          "labs": ["cisco-troubleshooting", "cisco-interface-faults"],
+          "guides": ["networking-reference/show-commands", "networking-reference/how-switches-forward-frames"]
         },
         {
           "id": "2.5",
@@ -125,7 +135,8 @@
           "questions": {
             "ccna-switching": ["q33", "q34", "q35", "q41", "q45", "q46", "q75", "q76", "q77", "q78", "q79", "q80", "q81"]
           },
-          "labs": ["cisco-spanning-tree"]
+          "labs": ["cisco-spanning-tree"],
+          "guides": ["networking-reference/spanning-tree", "networking-reference/spanning-tree-protection"]
         }
       ]
     },
@@ -143,7 +154,8 @@
             "ccna-subnetting": ["q38", "q39", "q40", "q41", "q42", "q46"],
             "ccna-routing": ["q1", "q3", "q4", "q8", "q11", "q13", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39", "q40", "q41", "q42", "q45", "q49", "q50", "q52", "q54", "q57", "q60", "q78", "q92", "q93", "q94"]
           },
-          "labs": ["cisco-static-routes"]
+          "labs": ["cisco-static-routes"],
+          "guides": ["networking-reference/routing-tables"]
         },
         {
           "id": "3.2",
@@ -151,7 +163,8 @@
           "questions": {
             "ccna-routing": ["q5", "q6", "q14", "q15", "q43", "q56", "q108", "q109", "q110", "q111", "q112", "q113", "q114", "q115"]
           },
-          "labs": ["cisco-static-routes"]
+          "labs": ["cisco-static-routes"],
+          "guides": ["networking-reference/static-routes"]
         },
         {
           "id": "3.3",
@@ -159,7 +172,8 @@
           "questions": {
             "ccna-routing": ["q44", "q46", "q47", "q48", "q51", "q53", "q55", "q58", "q59", "q69", "q71", "q72", "q73", "q74", "q75", "q76", "q77", "q79", "q80", "q81", "q82", "q83", "q84", "q85", "q86", "q87", "q88", "q89", "q90", "q91", "q96", "q98", "q116", "q117", "q118"]
           },
-          "labs": ["cisco-ospf-single-area", "cisco-ipv6-ospfv3"]
+          "labs": ["cisco-ospf-single-area", "cisco-ipv6-ospfv3"],
+          "guides": ["networking-reference/how-ospf-works", "networking-reference/configuring-ospf"]
         },
         {
           "id": "3.4",
@@ -167,7 +181,8 @@
           "questions": {
             "ccna-routing": ["q119", "q120", "q121", "q122", "q123", "q124", "q125", "q126", "q127", "q128", "q129", "q130", "q131"]
           },
-          "labs": ["cisco-gateway-redundancy"]
+          "labs": ["cisco-gateway-redundancy"],
+          "guides": ["networking-reference/hsrp-and-vrrp"]
         }
       ]
     },
@@ -182,7 +197,8 @@
           "questions": {
             "ccna-security": ["q1", "q2", "q3", "q4", "q5", "q8", "q10", "q11", "q13", "q14", "q15", "q26", "q27", "q30", "q31", "q32"]
           },
-          "labs": ["cisco-secure-access", "cisco-aaa-tacacs"]
+          "labs": ["cisco-secure-access", "cisco-aaa-tacacs"],
+          "guides": ["networking-reference/device-access"]
         },
         {
           "id": "4.2",
@@ -198,7 +214,8 @@
           "questions": {
             "ip-services": ["q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25"]
           },
-          "labs": ["cisco-nat-pat"]
+          "labs": ["cisco-nat-pat"],
+          "guides": ["networking-reference/nat-and-pat"]
         },
         {
           "id": "4.4",
@@ -206,7 +223,8 @@
           "questions": {
             "ip-services": ["q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37"]
           },
-          "labs": ["linux-dns-and-routes"]
+          "labs": ["linux-dns-and-routes"],
+          "guides": ["networking-reference/dns"]
         },
         {
           "id": "4.5",
@@ -214,7 +232,8 @@
           "questions": {
             "ccna-security": ["q16"],
             "access-lists-and-vpns": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11"]
-          }
+          },
+          "guides": ["networking-reference/vpns"]
         },
         {
           "id": "4.6",
@@ -224,7 +243,8 @@
             "ccna-subnetting": ["q9"],
             "access-lists-and-vpns": ["q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24"]
           },
-          "labs": ["cisco-secure-access", "cisco-access-lists"]
+          "labs": ["cisco-secure-access", "cisco-access-lists"],
+          "guides": ["networking-reference/access-lists"]
         },
         {
           "id": "4.7",
@@ -233,7 +253,8 @@
             "ccna-security": ["q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q28", "q29", "q33", "q34", "q35", "q36"],
             "ccna-switching": ["q38", "q39", "q40"]
           },
-          "labs": ["cisco-port-security"]
+          "labs": ["cisco-port-security"],
+          "guides": ["networking-reference/securing-switch-ports"]
         }
       ]
     },
@@ -247,14 +268,16 @@
           "title": "AI agents in network operations",
           "questions": {
             "network-operations": ["q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19"]
-          }
+          },
+          "guides": ["networking-reference/ai-in-network-operations"]
         },
         {
           "id": "5.2",
           "title": "Prompts for network work",
           "questions": {
             "network-operations": ["q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28", "q29"]
-          }
+          },
+          "guides": ["networking-reference/ai-in-network-operations"]
         },
         {
           "id": "5.3",
@@ -269,7 +292,8 @@
           "questions": {
             "network-operations": ["q39", "q40", "q41", "q42", "q43", "q44", "q45", "q46", "q47", "q48"]
           },
-          "labs": ["cisco-monitoring"]
+          "labs": ["cisco-monitoring"],
+          "guides": ["networking-reference/snmp"]
         },
         {
           "id": "5.5",
@@ -277,7 +301,8 @@
           "questions": {
             "network-operations": ["q49", "q50", "q51", "q52", "q53", "q54", "q55", "q56", "q57", "q58", "q59"]
           },
-          "labs": ["ansible-network-settings"]
+          "labs": ["ansible-network-settings"],
+          "guides": ["networking-reference/automation-with-ansible"]
         },
         {
           "id": "5.6",
@@ -285,7 +310,8 @@
           "questions": {
             "network-operations": ["q60", "q61", "q62", "q63", "q64", "q65", "q66", "q67", "q68", "q69", "q70", "q71"]
           },
-          "labs": ["cisco-monitoring"]
+          "labs": ["cisco-monitoring"],
+          "guides": ["networking-reference/syslog-and-time"]
         }
       ]
     },
@@ -300,14 +326,16 @@
             "ccna-labs": ["q1", "q2", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20"],
             "ccna-security": ["q12"]
           },
-          "labs": ["cisco-ios-basics"]
+          "labs": ["cisco-ios-basics"],
+          "guides": ["networking-reference/cisco-ios-basics", "networking-reference/show-commands"]
         },
         {
           "id": "base-numbers",
           "title": "Binary and hexadecimal",
           "questions": {
             "ccna-subnetting": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q10", "q11", "q12", "q13", "q14", "q71"]
-          }
+          },
+          "guides": ["networking-reference/binary-hex-and-ipv4"]
         },
         {
           "id": "base-osi",
@@ -323,7 +351,8 @@
           "questions": {
             "ccna-switching": ["q1", "q2", "q3", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25"],
             "ccna-labs": ["q21"]
-          }
+          },
+          "guides": ["networking-reference/how-switches-forward-frames"]
         },
         {
           "id": "base-designs",
@@ -339,21 +368,24 @@
           "questions": {
             "network-design": ["q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28"]
           },
-          "labs": ["cisco-monitoring"]
+          "labs": ["cisco-monitoring"],
+          "guides": ["networking-reference/syslog-and-time"]
         },
         {
           "id": "base-security",
           "title": "Threats, passwords and policies",
           "questions": {
             "ccna-security": ["q6", "q7", "q9", "q37", "q38", "q39", "q40", "q41", "q42"]
-          }
+          },
+          "guides": ["networking-reference/device-access"]
         },
         {
           "id": "base-wlan",
           "title": "Access points and controllers",
           "questions": {
             "wireless-networking": ["q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21"]
-          }
+          },
+          "guides": ["networking-reference/access-points-and-controllers"]
         },
         {
           "id": "base-automation",

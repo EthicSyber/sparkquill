@@ -4,6 +4,7 @@ import { h, mount, $, param, richText, exhibit, download, DIFFICULTY_LABEL } fro
 import { showFault, toastError } from '../ui/fault.js';
 import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
+import { guideLinks } from '../ui/guides.js';
 import { EXAM_PREFIX, TOPIC_PREFIX, checkTopics, loadTopicDeck } from '../core/exams.js';
 import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from '../core/generate.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace, mockPlan } from '../core/engine.js';
@@ -53,23 +54,6 @@ function codeText(text) {
 /** The picture of a question. On a phone it keeps a readable size and scrolls sideways. */
 function picture({ file, alt }) {
   return h('div', { class: 'picture', tabindex: '0', role: 'group', 'aria-label': 'Picture' }, h('img', { src: `decks/images/${file}`, alt }));
-}
-
-/** The Academy pages that teach what a deck asks. They open in a new tab, so a run isn't lost. */
-function guideLinks(guides) {
-  if (!guides?.length) return null;
-  return h(
-    'details',
-    { class: 'guides', open: guides.length <= 4 },
-    h('summary', {}, guides.length === 1 ? 'Study guide' : `Study guides (${guides.length})`),
-    h(
-      'ul',
-      {},
-      guides.map((g) =>
-        h('li', {}, h('a', { href: g.url, target: '_blank', rel: 'noopener' }, g.title, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'))),
-      ),
-    ),
-  );
 }
 
 /** How the right answer of a typed question reads. A regex question shows its example, or else its patterns. */

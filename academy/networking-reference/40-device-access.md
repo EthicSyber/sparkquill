@@ -3,7 +3,7 @@ title: Passwords, SSH and AAA
 group: Security
 summary: Protecting the console and remote access, how IOS stores passwords, setting up SSH, privilege levels, and RADIUS and TACACS+.
 decks: [ccna-security]
-labs: [cisco-secure-access]
+labs: [cisco-secure-access, cisco-aaa-tacacs]
 tags: [device-management, network-security, cisco-ios, ssh, aaa, ccna]
 ---
 Whoever can log in to a router controls the network. So: a personal account for everyone, SSH only, and strong password hashes.

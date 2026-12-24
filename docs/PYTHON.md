@@ -741,7 +741,7 @@ A lab is a scenario in a simulated shell: a briefing (the lesson), objectives, a
 | `check_lab(raw)` / `validate_lab(raw, source=…)` | Like `check_deck` / `validate_deck`: `(lab or None, issues)`, or the normalised lab dict. `validate_lab` raises `LabValidationError` (`SQ_LAB_INVALID`) with every issue |
 | `load_lab(path)` | Read and validate one file; it must be named `<id>.json` |
 | `load_labs_dir(folder)` | `LabFolderReport(labs, errors)`: `(path, lab)` pairs and `(path, error)` pairs. Only `<id>.json` and `README.md` are allowed |
-| `build_lab_catalog(labs)` | The `sparkquill.labs/1` index the website reads, ordered by platform, shell and difficulty |
+| `build_lab_catalog(labs, guides=None)` | The `sparkquill.labs/1` index the website reads, ordered by platform, shell and difficulty. `guides` adds the study guides of each lab, as `sparkquill.academy.lab_guides(academy)` makes them |
 | `LAB_SCHEMA`, `LAB_LIMITS`, `PLATFORMS`, `SHELLS`, `CODE_SHELLS`, `COMMON_COMMANDS` | Format constants. `CODE_SHELLS` are the language consoles (`python`, `csharp`, `rust`, `javascript`, `go`), whose platform is `any`. The `cisco` platform has one shell, `ios` |
 | `is_code_lab(lab)` | True for a language-console lab |
 | `prompt(lab, cwd)`, `not_found(shell, word, *, mode="", pad=0)` | The prompt and the "command not found" text each shell shows. For `ios`, `mode` is the IOS mode and `pad` the prompt width, so the `^` marker of `% Invalid input` lines up |
@@ -873,13 +873,13 @@ The website's speed runs read `web/assets/speedrun/ladders.json` (`sparkquill.sp
 
 ### Exam topics (`sparkquill.exams`)
 
-`exams/<exam tag>.json` (`sparkquill.exam/1`) lists the domains and topics of an exam, with the questions and labs that cover each topic. The format is described in [`exams/README.md`](https://github.com/EthicSyber/sparkquill/blob/main/exams/README.md).
+`exams/<exam tag>.json` (`sparkquill.exam/1`) lists the domains and topics of an exam, with the questions, labs and study guides that cover each topic. The format is described in [`exams/README.md`](https://github.com/EthicSyber/sparkquill/blob/main/exams/README.md).
 
 | Name | Meaning |
 |---|---|
 | `load_exam(path)`, `load_exams_dir(folder)` | One exam file as a dict, or all of them. Raises `ExamTopicsError` listing every problem |
 | `validate_exam(data)` | The problems as `[{"path", "message"}]`, empty when it is fine |
-| `check_exams(folder, decks, labs)` | `(problems, exams)`: also checks that every question and lab exists, and that everything tagged with an exam has a topic |
+| `check_exams(folder, decks, labs, guides=None)` | `(problems, exams)`: also checks that every question and lab exists, and that everything tagged with an exam has a topic. `guides` (`{"<shelf>/<page>": [deck ids]}`) turns on the check of the study guides |
 | `exam_topics(exam)`, `exam_domains(exam)` | Every topic in order; the domains the exam asks about |
 | `topic_deck(exam, topic_id, decks)`, `exam_deck(exam, decks)` | One topic, or the whole exam, as a `Deck` made from `decks` (`{id: Deck}`). Question ids become `<deck>/<question>` |
 | `build_exam_catalog(exams)` | The `sparkquill.exams/1` index the website reads |
