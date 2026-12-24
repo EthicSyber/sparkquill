@@ -17,11 +17,11 @@ This track takes you from there to the hard end of the craft. There are four lev
 | Level | The project | You leave able to |
 |---|---|---|
 | 1 Solid | **blazelens**, one picture from six kinds of log | turn messy logs into data that you can trust, test it, and share it |
-| 2 Running | a log database that takes in lines day and night | run a KQL database: take in, clean, count and alert, without losing or doubling anything |
+| 2 Running | **emberflume**, a log database that takes in lines day and night | run a KQL database: take in, clean, count and alert, without losing or doubling anything |
 | 3 Engine | an engine that links events into attacks | write what others import: sequences, graphs and estimates, checked against a second implementation |
 | 4 Expert | a drill that attacks your own rules | say what a detection catches, what it misses and what it costs, and let a machine search for the hole |
 
-Level 1 is written, and the others follow.
+Levels 1 to 2 are written, and the others follow.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the stolen account](/tracks/kql-hunting/k02-the-stolen-account) and [a hunting library](/tracks/kql-hunting/k07-a-hunting-library) in the KQL threat hunting track. If you can follow those two, start here.
@@ -52,6 +52,18 @@ All output comes from the emulator, on Linux. The lessons weren't run on the fre
 | F1.3 | say whose address it was at that moment | stretches of time with `next()`, joins by moment, measuring a shortcut |
 | F1.4 | tell the day of a person on one page | visits with `row_cumsum`, overlaps, two places at once |
 | F1.5 | be used and changed by others | query parameters, drift, promises, rows read, CI with a KQL engine |
+
+## Level 2: emberflume
+
+| Lesson | The flume can now... | You'll learn |
+|---|---|---|
+| F2.1 | take in batches, each one exactly once | `ingest-by` tags, errors that look like success, `dcount` against `count_distinct`, extents |
+| F2.2 | clean lines while they come in | update policies, all or nothing, columns by position, reading less |
+| F2.3 | keep each event once, and add up the hours | materialized views, one view on another, lookback |
+| F2.4 | judge what came in, however late it is | cursors, sliding windows, planning a run, one alarm for each attack |
+| F2.5 | survive a bad day, and be repaired while it runs | reading again, health checks, errors that pass, a storm from a seed |
+
+You need Docker for the emulator if you want to kill the engine in the last lesson. Everything else also works with a cluster.
 
 ## Related
 

@@ -75,6 +75,65 @@
           "kql-full-scale/f1-5-keep-it-true"
         ]
       }
+    },
+    {
+      "id": "exactly-once",
+      "name": "Exactly once",
+      "tier": "foothold",
+      "about": "You pulled the plug on a pump again and again, and every line still arrived once.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f2-1-exactly-once"
+        ]
+      }
+    },
+    {
+      "id": "all-or-nothing",
+      "name": "All or nothing",
+      "tier": "foothold",
+      "about": "You broke a reader while data came in, and saw one setting turn a silent hole into a queue.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f2-2-clean-on-the-way"
+        ]
+      }
+    },
+    {
+      "id": "twin-hunter",
+      "name": "Twin hunter",
+      "tier": "foothold",
+      "about": "You kept events that were sent twice out of every sum, with one materialized view on top of another.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f2-3-seen-twice"
+        ]
+      }
+    },
+    {
+      "id": "late-news-reader",
+      "name": "Late news reader",
+      "tier": "foothold",
+      "about": "You wrote a rule that finds an attack on a ship that had no network for seven hours.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f2-4-rules-and-late-news"
+        ]
+      }
+    },
+    {
+      "id": "storm-proof-pipeline",
+      "name": "Storm-proof pipeline",
+      "tier": "escalation",
+      "about": "You killed the engine, cut the power and deployed a mistake, and every event and alert was still right.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f2-1-exactly-once",
+          "kql-full-scale/f2-2-clean-on-the-way",
+          "kql-full-scale/f2-3-seen-twice",
+          "kql-full-scale/f2-4-rules-and-late-news",
+          "kql-full-scale/f2-5-a-bad-day"
+        ]
+      }
     }
   ]
 }

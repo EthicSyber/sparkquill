@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.46] - 2026-12-24
+
+### Added
+
+- **KQL full scale, level 2: emberflume** (F2.1 to F2.5), a log database that never stops. Every batch is stored exactly once, lines become events while they come in, events that were sent twice are counted once, and rules judge what came in since their last run, so that a ship without a network for seven hours hides nothing. At the end, the power fails, the engine is killed twice and a colleague deploys a mistake, and every event and every alert is still right. It has 15 tests.
+- 20 more questions in the lesson quiz of the track, and five achievements, from **Exactly once** to **Storm-proof pipeline**.
+
 ## [1.25.45] - 2026-12-24
 
 ### Added
@@ -2002,7 +2009,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.45...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.46...HEAD
+[1.25.46]: https://github.com/EthicSyber/sparkquill/compare/v1.25.45...v1.25.46
 [1.25.45]: https://github.com/EthicSyber/sparkquill/compare/v1.25.44...v1.25.45
 [1.25.44]: https://github.com/EthicSyber/sparkquill/compare/v1.25.43...v1.25.44
 [1.25.43]: https://github.com/EthicSyber/sparkquill/compare/v1.25.42...v1.25.43

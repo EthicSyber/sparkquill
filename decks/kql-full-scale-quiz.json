@@ -530,6 +530,526 @@
       "answer": "B",
       "category": "F1.5: Keep it true",
       "explanation": "The engine can only skip data if it knows the time without reading the line. That needs a real time column."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A program sends a batch and then notes that it's done. What can a power cut in between do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The batch is lost, and nobody notices it"
+        },
+        {
+          "id": "B",
+          "text": "The batch is sent a second time"
+        },
+        {
+          "id": "C",
+          "text": "The batch is stored only in part"
+        },
+        {
+          "id": "D",
+          "text": "The batch is stored in the wrong order"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: Every batch exactly once",
+      "explanation": "It's there, but nobody knows. The other order loses batches instead. A name that the engine checks solves it."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Which name is useless for `ingestIfNotExists`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One that contains the name of the sensor"
+        },
+        {
+          "id": "B",
+          "text": "One that contains the number of the batch"
+        },
+        {
+          "id": "C",
+          "text": "One that contains a hash of the content"
+        },
+        {
+          "id": "D",
+          "text": "One that contains the time of sending"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: Every batch exactly once",
+      "explanation": "It's a new name on every try, so the engine never recognizes the batch."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "The engine can't store a batch. How does your program find out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By reading `HasErrors` in the answer"
+        },
+        {
+          "id": "B",
+          "text": "By the status 500 of the answer"
+        },
+        {
+          "id": "C",
+          "text": "By an answer without any rows"
+        },
+        {
+          "id": "D",
+          "text": "By a connection that's cut off"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: Every batch exactly once",
+      "explanation": "The status is 200, as for a success. A program that doesn't read the answer goes on, and the lines are gone."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "A test has to prove that every line is there once. Why not count with `dcount`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It leaves out rows with empty values"
+        },
+        {
+          "id": "B",
+          "text": "It only works on numbers and times"
+        },
+        {
+          "id": "C",
+          "text": "It gives an estimate and not a count"
+        },
+        {
+          "id": "D",
+          "text": "It counts twins as two different values"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: Every batch exactly once",
+      "explanation": "It's off by a percent or two. `count_distinct` really counts."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a function see when an update policy calls it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of the source table"
+        },
+        {
+          "id": "B",
+          "text": "The last five minutes"
+        },
+        {
+          "id": "C",
+          "text": "Only the batch that's coming in"
+        },
+        {
+          "id": "D",
+          "text": "The rows that aren't in the target yet"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Clean while it flows",
+      "explanation": "The engine puts a `let` with the name of the table in front. That's also how you can test the function."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "An update policy fails and isn't transactional. The pump sends the batch again. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, since the engine has the batch already"
+        },
+        {
+          "id": "B",
+          "text": "The events arrive on the second try"
+        },
+        {
+          "id": "C",
+          "text": "The lines are stored twice in the source table"
+        },
+        {
+          "id": "D",
+          "text": "The engine deletes the batch and starts anew"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Clean while it flows",
+      "explanation": "The lines are in `Raw`, so the tag is there, and the events never come. With `IsTransactional: true` it's all or nothing."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Two text columns are swapped in the function of an update policy. What does the engine say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the names of the columns differ"
+        },
+        {
+          "id": "B",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "C",
+          "text": "That the batch was refused"
+        },
+        {
+          "id": "D",
+          "text": "That the policy was switched off"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Clean while it flows",
+      "explanation": "Columns are matched by position, and only the types are checked. A test has to compare the names."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why did the question about one hour open only 12 of 558 pieces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Somebody had made an index on the time"
+        },
+        {
+          "id": "B",
+          "text": "The pieces are stored in a folder for each hour"
+        },
+        {
+          "id": "C",
+          "text": "The answer was still in memory from before"
+        },
+        {
+          "id": "D",
+          "text": "The engine knows the earliest and latest time in each"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Clean while it flows",
+      "explanation": "That works because the time is a column, and because events come in roughly in order."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Every batch is stored once. How can an event be there twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The view hasn't caught up with it yet"
+        },
+        {
+          "id": "B",
+          "text": "The update policy ran for it twice"
+        },
+        {
+          "id": "C",
+          "text": "Two extents were put together wrongly"
+        },
+        {
+          "id": "D",
+          "text": "The sensor put it into two batches"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: The same event twice",
+      "explanation": "It got no answer in time and sent the event again, with other ones. Only the number from the sender shows that it's the same."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you get when you ask a materialized view just after new data came in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The state of its last update"
+        },
+        {
+          "id": "B",
+          "text": "The stored part and the new data together"
+        },
+        {
+          "id": "C",
+          "text": "An error until it has caught up"
+        },
+        {
+          "id": "D",
+          "text": "Only the data that came in last"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: The same event twice",
+      "explanation": "The answer is always complete. In the background, the new part is worked in from time to time."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must twins go before you add up, and not after?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sum doesn't know what it was made of"
+        },
+        {
+          "id": "B",
+          "text": "Sums can't be stored in a view"
+        },
+        {
+          "id": "C",
+          "text": "The engine adds up faster without them"
+        },
+        {
+          "id": "D",
+          "text": "Twins have different times in them"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: The same event twice",
+      "explanation": "Once 45,000 bytes are in there twice, nobody can take them out again."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you promise with `lookback = 3d`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Events are deleted after three days"
+        },
+        {
+          "id": "B",
+          "text": "The view is rebuilt every three days"
+        },
+        {
+          "id": "C",
+          "text": "No twin comes later than three days"
+        },
+        {
+          "id": "D",
+          "text": "Nobody asks for more than three days"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: The same event twice",
+      "explanation": "A twin that comes after a week would be counted as a new event. So measure how late they come."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A rule looks at the last 30 minutes, every 30 minutes. What does it miss?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Events with more than one twin"
+        },
+        {
+          "id": "B",
+          "text": "Attacks that last over an hour"
+        },
+        {
+          "id": "C",
+          "text": "Events that arrive later than that"
+        },
+        {
+          "id": "D",
+          "text": "Events at exactly the full hour"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Rules, and news that comes late",
+      "explanation": "The rule looks by the time in the event. When a late one comes in, that time is long past."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a cursor mark?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A place in the order in which rows came in"
+        },
+        {
+          "id": "B",
+          "text": "The latest time that's written in an event"
+        },
+        {
+          "id": "C",
+          "text": "The last row of an ordered result"
+        },
+        {
+          "id": "D",
+          "text": "The end of the piece that was read last"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Rules, and news that comes late",
+      "explanation": "So a late event lies after the bookmark, whatever time is written in it."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the rule also look at events that were judged before?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Old events may have been changed since"
+        },
+        {
+          "id": "B",
+          "text": "The engine can't read new rows alone"
+        },
+        {
+          "id": "C",
+          "text": "Twins are only found in older events"
+        },
+        {
+          "id": "D",
+          "text": "An attack can lie across the bookmark"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Rules, and news that comes late",
+      "explanation": "What's new says where to look. What belongs together is decided by the time in the events."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a run written down before it's done?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that two programs can share the work"
+        },
+        {
+          "id": "B",
+          "text": "So that a retry uses the same bookmarks"
+        },
+        {
+          "id": "C",
+          "text": "So that the engine can plan its memory"
+        },
+        {
+          "id": "D",
+          "text": "So that a rule can be left out if it's slow"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Rules, and news that comes late",
+      "explanation": "With new bookmarks, the second try would judge a different stretch, and find different things."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Rejected lines are read again after a repair. Why do the rules notice them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rules are told about each repair"
+        },
+        {
+          "id": "B",
+          "text": "They came in after the bookmark"
+        },
+        {
+          "id": "C",
+          "text": "Their events get the current time"
+        },
+        {
+          "id": "D",
+          "text": "The rules read the rejected lines too"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: A bad day",
+      "explanation": "The rules go by when a row came in. Repaired events are new in that sense, like late ones."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Which failure passes by itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A function has a column too few"
+        },
+        {
+          "id": "B",
+          "text": "A type doesn't fit the table"
+        },
+        {
+          "id": "C",
+          "text": "A command has a mistake in it"
+        },
+        {
+          "id": "D",
+          "text": "The engine is still starting"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: A bad day",
+      "explanation": "The same command works in a minute. For the others, somebody has to repair something."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "`Health()` returns no rows. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None of its checks found a problem"
+        },
+        {
+          "id": "B",
+          "text": "The function couldn't read the tables"
+        },
+        {
+          "id": "C",
+          "text": "There were no new events to check"
+        },
+        {
+          "id": "D",
+          "text": "The database has been empty since yesterday"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: A bad day",
+      "explanation": "It's built like the tests: it returns what's wrong. But somebody has to ask it, from another machine."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "After the storm, everything was right. What did it not show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What happens if the engine is killed"
+        },
+        {
+          "id": "B",
+          "text": "What happens if a batch is refused"
+        },
+        {
+          "id": "C",
+          "text": "What happens if a disk loses data"
+        },
+        {
+          "id": "D",
+          "text": "What happens if a run is cut off"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: A bad day",
+      "explanation": "That wasn't in the dice. Write down next to such a test what it leaves out."
     }
   ]
 }
