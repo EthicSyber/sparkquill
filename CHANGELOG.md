@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.12] - 2026-12-24
+
+### Added
+
+- **Four study guides** for the CCNA topics that had only questions: cables, fiber and interface faults; network settings on Windows, macOS and Linux; copying files with SCP and SFTP; and ways to manage a network. Every topic of CCNA v2.0 now links a guide, on the Exam topics page and in the exam map. There are 35 networking guides.
+
 ## [1.24.11] - 2026-12-24
 
 ### Added
@@ -1588,7 +1594,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.11...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.12...HEAD
+[1.24.12]: https://github.com/EthicSyber/sparkquill/compare/v1.24.11...v1.24.12
 [1.24.11]: https://github.com/EthicSyber/sparkquill/compare/v1.24.10...v1.24.11
 [1.24.10]: https://github.com/EthicSyber/sparkquill/compare/v1.24.9...v1.24.10
 [1.24.9]: https://github.com/EthicSyber/sparkquill/compare/v1.24.8...v1.24.9

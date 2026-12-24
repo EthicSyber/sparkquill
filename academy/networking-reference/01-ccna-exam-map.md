@@ -30,9 +30,11 @@ The exam number stays 200-301. If your test date is on or after 3 February 2027,
 
 | Exam topic | Guide |
 |---|---|
+| Cable, fiber and interface faults | [Cables and interface faults](/networking-reference/cables-and-interface-faults) |
 | IPv4 addresses and subnets | [Binary, hex and IPv4](/networking-reference/binary-hex-and-ipv4), [Subnetting](/networking-reference/subnetting), [VLSM](/networking-reference/vlsm-and-summary-routes) |
 | IPv6 addresses | [IPv6 addressing](/networking-reference/ipv6-addressing) |
 | Wireless | [Wireless networks](/networking-reference/wireless-networks), [Access points and controllers](/networking-reference/access-points-and-controllers) |
+| Windows, macOS and Linux clients | [Network settings on each system](/networking-reference/client-network-settings) |
 | Virtual machines and containers | [Virtual machines and containers](/networking-reference/virtual-machines-and-containers) |
 | DHCP for IPv4 | [DHCP](/networking-reference/dhcp) |
 | VLANs and links between switches | [VLANs and trunks](/networking-reference/vlans-and-trunks), [EtherChannel](/networking-reference/etherchannel) |
@@ -41,6 +43,7 @@ The exam number stays 200-301. If your test date is on or after 3 February 2027,
 | Static routes | [Static routes](/networking-reference/static-routes) |
 | Single-area OSPF | [How OSPF works](/networking-reference/how-ospf-works), [Configuring OSPF](/networking-reference/configuring-ospf) |
 | HSRP and VRRP | [HSRP and VRRP](/networking-reference/hsrp-and-vrrp) |
+| SCP and SFTP | [Copying files with SCP and SFTP](/networking-reference/copying-files-with-scp-and-sftp) |
 | NAT and PAT | [NAT and PAT](/networking-reference/nat-and-pat) |
 | DNS records | [DNS records and faults](/networking-reference/dns) |
 | Local users and AAA | [Device access](/networking-reference/device-access) |
@@ -48,12 +51,13 @@ The exam number stays 200-301. If your test date is on or after 3 February 2027,
 | IPv4 access lists | [Access lists](/networking-reference/access-lists) |
 | IPsec | [VPNs](/networking-reference/vpns) |
 | AI agents and prompts | [AI in network operations](/networking-reference/ai-in-network-operations) |
+| Ways to manage a network | [Ways to manage a network](/networking-reference/ways-to-manage-a-network) |
 | SNMP | [SNMP](/networking-reference/snmp) |
 | Ansible | [Automation with Ansible](/networking-reference/automation-with-ansible) |
 | Syslog messages | [Syslog and the right time](/networking-reference/syslog-and-time) |
 
 > [!NOTE]
-> A few smaller topics have questions but no guide of their own yet: cable and fiber faults, network settings on Windows, macOS and Linux, copying files with SCP and SFTP, and the ways to manage a network. CDP and LLDP are only in [the show commands](/networking-reference/show-commands).
+> CDP and LLDP have no guide of their own. They are in [the show commands](/networking-reference/show-commands).
 
 [Exam topics](https://ethicsyber.github.io/sparkquill/progress.html?exam=ccna) lists every topic of v2.0 with its questions and labs, and shows which ones you have covered, understood and mastered.
 

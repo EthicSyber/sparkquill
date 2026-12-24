@@ -5,7 +5,7 @@
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
 
-export const VERSION = '1.24.11';
+export const VERSION = '1.24.12';
 
 let warnedStorage = false;
 
