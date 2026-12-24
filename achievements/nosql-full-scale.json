@@ -146,6 +146,88 @@
           "nosql-full-scale/f2-6-six-servers"
         ]
       }
+    },
+    {
+      "id": "two-thousand-power-cuts",
+      "name": "Torn page survivor",
+      "tier": "foothold",
+      "about": "You wrote a log with checksums and cut the power 2,000 times without losing one confirmed change.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-1-power-cut"
+        ]
+      }
+    },
+    {
+      "id": "atomic-rename",
+      "name": "Atomic switch",
+      "tier": "foothold",
+      "about": "You replaced the most important file of a database in one step, and ruined it 1,339 times in the two ways that look right.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-2-sorted-files"
+        ]
+      }
+    },
+    {
+      "id": "ghost-hunter",
+      "name": "Tombstone keeper",
+      "tier": "foothold",
+      "about": "You merged files in levels, and saw 5,533 deleted keys come back when their tombstones went too early.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-3-fewer-reads"
+        ]
+      }
+    },
+    {
+      "id": "moment-in-time",
+      "name": "Point-in-time witness",
+      "tier": "foothold",
+      "about": "You counted all the money in one moment while four threads were moving it.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-4-one-moment"
+        ]
+      }
+    },
+    {
+      "id": "redis-double",
+      "name": "Protocol double",
+      "tier": "foothold",
+      "about": "You built a server that gives the same answer as Redis to 50,000 random commands, errors included.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-5-speaks-redis"
+        ]
+      }
+    },
+    {
+      "id": "chaos-from-a-seed",
+      "name": "Chaos from a seed",
+      "tier": "foothold",
+      "about": "You let a simulation live 2,000 lives, and it found nine planted mistakes, one of them a real one.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-6-thousand-lives"
+        ]
+      }
+    },
+    {
+      "id": "engine-room",
+      "name": "Engine room clearance",
+      "tier": "escalation",
+      "about": "You finished peatbed: a database with its own files, views, a server and documents, that survives any accident you could think of.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f3-1-power-cut",
+          "nosql-full-scale/f3-2-sorted-files",
+          "nosql-full-scale/f3-3-fewer-reads",
+          "nosql-full-scale/f3-4-one-moment",
+          "nosql-full-scale/f3-5-speaks-redis",
+          "nosql-full-scale/f3-6-thousand-lives"
+        ]
+      }
     }
   ]
 }

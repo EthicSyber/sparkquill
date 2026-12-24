@@ -1155,6 +1155,630 @@
       "answer": "D",
       "category": "F2.6: Six servers and a judge",
       "explanation": "A test that has never failed hasn't shown anything. The third mistake shows that the storm doesn't see everything."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "`file.flush()` has returned, and the power fails. What about the data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's safe, because the disk confirms each flush on its own"
+        },
+        {
+          "id": "B",
+          "text": "It's safe as long as the file had been closed before the flush"
+        },
+        {
+          "id": "C",
+          "text": "Half of it is there, since a flush always writes two parts"
+        },
+        {
+          "id": "D",
+          "text": "It may be gone, because only the operating system had it"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: The power goes out",
+      "explanation": "`flush` hands the data to the operating system, where it's in memory. Only `fsync` waits for the disk."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the length of a record covered by its checksum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length would be too long for its four bytes without it"
+        },
+        {
+          "id": "B",
+          "text": "Zeros at the end of a file would otherwise be valid empty records"
+        },
+        {
+          "id": "C",
+          "text": "So that the log can also be read from its end"
+        },
+        {
+          "id": "D",
+          "text": "Because `crc32` needs at least eight bytes to work"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: The power goes out",
+      "explanation": "After a power cut, the end of a file can be full of zeros. Length 0 with checksum 0 would fit."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Fifty threads write at once. Why are so few syncs enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One sync takes along everything that's in the file by then"
+        },
+        {
+          "id": "B",
+          "text": "The disk leaves out syncs that come too quickly"
+        },
+        {
+          "id": "C",
+          "text": "Each thread syncs only its own last change"
+        },
+        {
+          "id": "D",
+          "text": "Threads in Python can't write at the same time, so there's less data"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: The power goes out",
+      "explanation": "Whoever comes while the disk is busy waits, and then one of them syncs for all. That's group commit."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Writing fails because the disk is full. Why doesn't the store try again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A second try would need more memory than the first one"
+        },
+        {
+          "id": "B",
+          "text": "The operating system tries again by itself later on"
+        },
+        {
+          "id": "C",
+          "text": "Nobody knows how much of the record is in the file"
+        },
+        {
+          "id": "D",
+          "text": "Python closes a file after its first error"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: The power goes out",
+      "explanation": "Behind half a record, everything that follows can't be read. Opening again cuts off the broken end first."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a deletion written into a table instead of being left out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tables must have the same number of keys"
+        },
+        {
+          "id": "B",
+          "text": "The index of a table can't skip any key"
+        },
+        {
+          "id": "C",
+          "text": "An older table may still have the key"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the log and the table equally long, so they can be compared"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Files that never change",
+      "explanation": "Reading goes from new to old. Without the deletion, the old value would be found."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "You write a new file and rename it, without a sync before. What can you find after a power cut?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The right name with nothing or only half of it inside"
+        },
+        {
+          "id": "B",
+          "text": "Always the old file, because a rename is the last thing to be written"
+        },
+        {
+          "id": "C",
+          "text": "Both files, and the program has to choose"
+        },
+        {
+          "id": "D",
+          "text": "An error from the operating system when the file is opened"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Files that never change",
+      "explanation": "The name can reach the disk before the content does. So sync the file first, then rename it, then sync the folder."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "In `flush`, what decides whether the old files or the new ones count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which files have the higher numbers"
+        },
+        {
+          "id": "B",
+          "text": "Whether the old log has been removed already"
+        },
+        {
+          "id": "C",
+          "text": "The time at which the files were changed last"
+        },
+        {
+          "id": "D",
+          "text": "Whether the new state has been saved"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Files that never change",
+      "explanation": "Before the save, the new files are garbage. After it, the old log is. There's no third case."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "How does the store find a key in a table with one read?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All keys of the table are kept in memory with their values"
+        },
+        {
+          "id": "B",
+          "text": "The index in memory says in which block it must be"
+        },
+        {
+          "id": "C",
+          "text": "Each key has its own file, named after it"
+        },
+        {
+          "id": "D",
+          "text": "It guesses the place from the first letter of the key"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Files that never change",
+      "explanation": "The index has the first key of each block. `bisect` finds the one block that can have the key."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a Bloom filter in front of a table save?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Space on the disk for keys that are stored more than once"
+        },
+        {
+          "id": "B",
+          "text": "Reads in tables that don't have the key"
+        },
+        {
+          "id": "C",
+          "text": "The sorting of keys when a table is written"
+        },
+        {
+          "id": "D",
+          "text": "Reads in the table where the key really is"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Fewer reads",
+      "explanation": "\"Surely not in here\" means that the table isn't touched. The table with the key has to be read anyway."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does each byte get written several times in a store with levels?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every level keeps a copy in case another one is damaged"
+        },
+        {
+          "id": "B",
+          "text": "Each table is written twice, so that one of them is always whole"
+        },
+        {
+          "id": "C",
+          "text": "The log is never removed, so it's written along each time"
+        },
+        {
+          "id": "D",
+          "text": "It's written again in each merge on its way down"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Fewer reads",
+      "explanation": "First the log, then a table, then once more in each merge. That's write amplification, and it buys fast reads."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "When may a merge throw a deletion away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When no deeper level can have an older value"
+        },
+        {
+          "id": "B",
+          "text": "As soon as the deletion is older than a day"
+        },
+        {
+          "id": "C",
+          "text": "When the key has been deleted at least twice"
+        },
+        {
+          "id": "D",
+          "text": "Always, because the merge has already removed the value"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Fewer reads",
+      "explanation": "If an older value is left below, it would come back. On the deepest level, there's nothing below."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can reading go on while tables are being merged?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Readers wait until the merge has finished"
+        },
+        {
+          "id": "B",
+          "text": "Each reader has its own copy of all tables"
+        },
+        {
+          "id": "C",
+          "text": "The old tables never change, and the switch is one step"
+        },
+        {
+          "id": "D",
+          "text": "The merge only works at night, when nobody reads"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Fewer reads",
+      "explanation": "New files are written next to the old ones. The list of tables is replaced as a whole, and whoever has the old list can go on with it."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does making a view of the whole store cost nearly nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the keys are copied, and the values come later"
+        },
+        {
+          "id": "B",
+          "text": "It's made in advance, once every second"
+        },
+        {
+          "id": "C",
+          "text": "It only points to things that never change"
+        },
+        {
+          "id": "D",
+          "text": "A view only holds the keys that were read before"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: One moment for everybody",
+      "explanation": "Tables never change, and memory keeps old values with numbers. So a view is three references."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the hidden price of a view that's held for hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Old files stay on the disk, even without a name"
+        },
+        {
+          "id": "B",
+          "text": "All writers have to wait until it's closed"
+        },
+        {
+          "id": "C",
+          "text": "Each change is written into the view as well"
+        },
+        {
+          "id": "D",
+          "text": "The numbers of the changes run out"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: One moment for everybody",
+      "explanation": "A file that somebody has open isn't freed. The disk can fill up while `ls` shows nothing."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "An optimistic transaction finds that a value has changed since it was read. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its changes are written anyway, and the other ones are taken back"
+        },
+        {
+          "id": "B",
+          "text": "Nothing is written, and the work begins again"
+        },
+        {
+          "id": "C",
+          "text": "It waits until the value is the old one again"
+        },
+        {
+          "id": "D",
+          "text": "Both values are kept, and the reader has to choose"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: One moment for everybody",
+      "explanation": "The check and the write happen under one lock. If the check fails, `together` tries again with a new view."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Which mistake does this kind of check NOT see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Somebody deletes a key that was read"
+        },
+        {
+          "id": "B",
+          "text": "Two threads raise the same number at once"
+        },
+        {
+          "id": "C",
+          "text": "Somebody changes a value and it stays different"
+        },
+        {
+          "id": "D",
+          "text": "Somebody adds a new key to a range that was read"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: One moment for everybody",
+      "explanation": "Only single keys are remembered. For ranges, let everybody touch one common key, as in F1.3."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Why must a parser be able to stop in the middle of a command?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clients may change a command while they're sending it"
+        },
+        {
+          "id": "B",
+          "text": "Long commands are split by Redis into several short ones"
+        },
+        {
+          "id": "C",
+          "text": "Each part of a command comes over its own connection"
+        },
+        {
+          "id": "D",
+          "text": "The network delivers bytes in pieces of any size"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Speaking Redis",
+      "explanation": "One command can come in five pieces, or five commands in one. The parser gives out what's complete and waits for the rest."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "An error message repeats what the client sent, with a line break in it. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server ends, because an error can't be longer than a line"
+        },
+        {
+          "id": "B",
+          "text": "The client takes the second line for its next answer"
+        },
+        {
+          "id": "C",
+          "text": "The error is sent to all the other clients as well"
+        },
+        {
+          "id": "D",
+          "text": "The line break is stored in the log and breaks it"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Speaking Redis",
+      "explanation": "An error is one line in this protocol. From then on, all answers are one too late, and a stranger can invent answers."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the answer to a `GET` wait for the disk, too?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may show a value that a power cut would still take back"
+        },
+        {
+          "id": "B",
+          "text": "The value has to be read from the disk first"
+        },
+        {
+          "id": "C",
+          "text": "Clients expect the same speed for all commands"
+        },
+        {
+          "id": "D",
+          "text": "Because reading changes the time when the key was last used"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Speaking Redis",
+      "explanation": "If the answer went out before the sync, somebody would have seen something that never was."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What's differential testing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Running a test only for the lines that have changed"
+        },
+        {
+          "id": "B",
+          "text": "Measuring how much slower a program gets with each version"
+        },
+        {
+          "id": "C",
+          "text": "Giving two programs the same input and comparing the answers"
+        },
+        {
+          "id": "D",
+          "text": "Testing with numbers that differ by exactly one"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Speaking Redis",
+      "explanation": "Whoever solved the problem before you tells you what's right, also in cases that you'd never have thought of."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can an index in peatbed never disagree with its documents after a crash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The index is made again each time the store is opened"
+        },
+        {
+          "id": "B",
+          "text": "The index is checked against all documents every second"
+        },
+        {
+          "id": "C",
+          "text": "Entries and document are in one record of the log"
+        },
+        {
+          "id": "D",
+          "text": "Entries are written first, and the documents wait for them"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: Two thousand lives",
+      "explanation": "A record is there completely or not at all. So there's no moment when only one of them has changed."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "What makes an accident in the simulation repeatable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A seed decides everything, in one thread and without a real disk"
+        },
+        {
+          "id": "B",
+          "text": "All steps are written to a file and compared at the end"
+        },
+        {
+          "id": "C",
+          "text": "The accidents always come after the same number of seconds"
+        },
+        {
+          "id": "D",
+          "text": "The simulation runs on a server that nobody else uses"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: Two thousand lives",
+      "explanation": "The same number gives the same life. You can add a `print` and look at it again."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "`fsync` has failed. Why isn't it enough to open the file again and read it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file can't be opened a second time after an error"
+        },
+        {
+          "id": "B",
+          "text": "Reading would put all the changes in the wrong order"
+        },
+        {
+          "id": "C",
+          "text": "The checksums are only valid for the program that wrote them"
+        },
+        {
+          "id": "D",
+          "text": "Reading may show data that the disk doesn't have"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: Two thousand lives",
+      "explanation": "The operating system can still show it from memory. So peatbed writes everything from the log once more into a new table."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "You plant a mistake, and the simulation doesn't find it. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mistake is harmless and may stay in the program"
+        },
+        {
+          "id": "B",
+          "text": "The simulation has a gap where real mistakes can hide as well"
+        },
+        {
+          "id": "C",
+          "text": "The store has repaired the mistake by itself"
+        },
+        {
+          "id": "D",
+          "text": "The number of lives was too large to see it"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: Two thousand lives",
+      "explanation": "First make the simulation find it. That's how the hole in opening the store came to light."
     }
   ]
 }

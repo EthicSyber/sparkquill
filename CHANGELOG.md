@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.53] - 2026-12-24
+
+### Added
+
+- **NoSQL full scale, level 3: peatbed** (F3.1 to F3.6). A storage engine that you write yourself, with Python's standard library alone: a log that survives power cuts, sorted files, Bloom filters and levels, views of one moment, a server that speaks the language of Redis, and documents with indexes. The server gives the same answers as Redis to 50,000 random commands, and the documents the same as MongoDB to 3,000 random questions. A simulation puts it through 8,000 power cuts and broken disks, and finds all nine planted mistakes.
+- 24 more questions in the lesson quiz, and seven achievements, from **Torn page survivor** to **Engine room clearance**.
+
 ## [1.25.52] - 2026-12-24
 
 ### Added
@@ -2060,7 +2067,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.52...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.53...HEAD
+[1.25.53]: https://github.com/EthicSyber/sparkquill/compare/v1.25.52...v1.25.53
 [1.25.52]: https://github.com/EthicSyber/sparkquill/compare/v1.25.51...v1.25.52
 [1.25.51]: https://github.com/EthicSyber/sparkquill/compare/v1.25.50...v1.25.51
 [1.25.50]: https://github.com/EthicSyber/sparkquill/compare/v1.25.49...v1.25.50

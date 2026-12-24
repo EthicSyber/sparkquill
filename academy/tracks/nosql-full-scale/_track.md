@@ -19,7 +19,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 |---|---|---|---|
 | 1 Solid | **blazebook**, the runbooks of a security team, and a log of every incident | MongoDB, documents | design documents from questions, keep copies right, find anything fast |
 | 2 Running | **flashgate**, a gate in front of an API that decides in a millisecond | Redis, on several servers | make fast decisions that are right, count without missing one, and lose a server calmly |
-| 3 Engine | a key-value store with its own files | written by you, in Python | say what happens on the disk when you write, and prove that nothing gets lost |
+| 3 Engine | **peatbed**, a key-value store with its own files | written by you, in Python | say what happens on the disk when you write, and prove that nothing gets lost |
 | 4 Expert | a memory of everything seen, in two regions | Cassandra, on six servers | choose what may be old, and what may never be lost, when servers and lines fail |
 
 > [!TIP]
@@ -61,7 +61,20 @@ The code is tested on MongoDB 8 and 9.
 
 This level needs Redis 8 and MongoDB 8. Docker brings both.
 
-Levels 1 to 2 are written, and the others follow in one of the next releases.
+## Level 3: peatbed
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F3.1 | survive a power cut | logs, fsync, checksums, group commit |
+| F3.2 | hold more than fits into memory | sorted files, an index of blocks, switching in one step |
+| F3.3 | find a key with one read | Bloom filters, levels, merging, tombstones |
+| F3.4 | show one moment to everybody | views, ranges, optimistic transactions |
+| F3.5 | speak the language of Redis | protocols, comparing with the original, group commit for a server |
+| F3.6 | hold documents, and prove itself | ordered bytes, indexes, simulation, planted mistakes |
+
+peatbed needs nothing but Python 3.12 or newer, on Linux or macOS (or WSL). From F3.5 on, Docker brings the real Redis and MongoDB to compare with.
+
+Levels 1 to 3 are written, and the others follow in one of the next releases.
 
 ## Related
 
