@@ -1493,6 +1493,318 @@
       "answer": "C",
       "category": "D18: Ship it",
       "explanation": "Each line adds a layer, and nothing takes an earlier one away. Give secrets to the container when it starts."
+    },
+    {
+      "id": "d19-q1",
+      "type": "multiple-choice",
+      "prompt": "You've turned on row security for the tickets, and everybody still sees all of them. What's the likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The site connects as the owner of the table"
+        },
+        {
+          "id": "B",
+          "text": "The policy only counts for rows that are added later"
+        },
+        {
+          "id": "C",
+          "text": "Django keeps the rows of the last organisation in memory"
+        },
+        {
+          "id": "D",
+          "text": "Row security only works together with a separate schema"
+        }
+      ],
+      "answer": "A",
+      "category": "D19: Many teams, one site",
+      "explanation": "Owners and superusers don't have to obey the rules. So the site gives up its power and works as a role that owns nothing."
+    },
+    {
+      "id": "d19-q2",
+      "type": "multiple-choice",
+      "prompt": "Behind the fence, a clean-up command deletes all files that no row points to. What happens if it runs without an organisation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sees all rows, and deletes nothing"
+        },
+        {
+          "id": "B",
+          "text": "PostgreSQL stops it with an error"
+        },
+        {
+          "id": "C",
+          "text": "It only cleans up the first organisation"
+        },
+        {
+          "id": "D",
+          "text": "It sees no rows, and deletes every file"
+        }
+      ],
+      "answer": "D",
+      "category": "D19: Many teams, one site",
+      "explanation": "The fence shows nothing if nobody has said which organisation it is. Always ask what a program concludes from not finding something."
+    },
+    {
+      "id": "d19-q3",
+      "type": "multiple-choice",
+      "prompt": "A stranger opens the address of an organisation that they don't belong to. Which answer is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "403, with the name of its administrator"
+        },
+        {
+          "id": "B",
+          "text": "404, as if it didn't exist"
+        },
+        {
+          "id": "C",
+          "text": "A redirect to the sign-in page"
+        },
+        {
+          "id": "D",
+          "text": "An empty page with the status 200"
+        }
+      ],
+      "answer": "B",
+      "category": "D19: Many teams, one site",
+      "explanation": "\"You may not enter\" would confirm that it exists. By trying names, somebody could find out who your customers are."
+    },
+    {
+      "id": "d20-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you take one mug from the stock, if a hundred people want it at once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read the stock, check it, and then save the new number"
+        },
+        {
+          "id": "B",
+          "text": "One `UPDATE` with the condition `stock >= 1` in it"
+        },
+        {
+          "id": "C",
+          "text": "Read the stock twice, and compare the two numbers"
+        },
+        {
+          "id": "D",
+          "text": "Do all of it in Python inside of `transaction.atomic()`"
+        }
+      ],
+      "answer": "B",
+      "category": "D20: A shop that never sells the same thing twice",
+      "explanation": "Only one at a time can change a row, and each looks at the condition again. The number of changed rows says whether you've got it."
+    },
+    {
+      "id": "d20-q2",
+      "type": "multiple-choice",
+      "prompt": "The payment company sends the same message three times. What makes sure that it counts once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The signature is only valid for the first of the three messages"
+        },
+        {
+          "id": "B",
+          "text": "The shop answers with an error from the second message on"
+        },
+        {
+          "id": "C",
+          "text": "The number is saved first, and the work is done a bit later"
+        },
+        {
+          "id": "D",
+          "text": "Its number is saved in the same transaction as its effect"
+        }
+      ],
+      "answer": "D",
+      "category": "D20: A shop that never sells the same thing twice",
+      "explanation": "Both are saved, or neither. If the number were saved first, a crash in between would mean: marked as done, and never done."
+    },
+    {
+      "id": "d20-q3",
+      "type": "multiple-choice",
+      "prompt": "The line to the payment company breaks in the middle of a request. What's the right thing to do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask again with the same idempotency key"
+        },
+        {
+          "id": "B",
+          "text": "Ask again with a new key, to be on the safe side"
+        },
+        {
+          "id": "C",
+          "text": "Take it as failed, and cancel the order at once"
+        },
+        {
+          "id": "D",
+          "text": "Take it as done, since the request was sent"
+        }
+      ],
+      "answer": "A",
+      "category": "D20: A shop that never sells the same thing twice",
+      "explanation": "You can't know whether it was heard. With the same key, asking again gives the same answer, and nothing happens twice."
+    },
+    {
+      "id": "d21-q1",
+      "type": "multiple-choice",
+      "prompt": "Your server fetches addresses that visitors type in. What has to be checked?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The text of the address, against a list of bad words"
+        },
+        {
+          "id": "B",
+          "text": "The name, once, when somebody types it into the form"
+        },
+        {
+          "id": "C",
+          "text": "The number that's really called, before each request"
+        },
+        {
+          "id": "D",
+          "text": "The status of the answer, before it's shown to anybody"
+        }
+      ],
+      "answer": "C",
+      "category": "D21: An uptime monitor with a status page",
+      "explanation": "The same number can be written in many ways, a name can lead anywhere, and a good site can redirect to a bad one."
+    },
+    {
+      "id": "d21-q2",
+      "type": "multiple-choice",
+      "prompt": "A worker dies in the middle of a check. Why is nothing left to clean up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The other workers ask it every second if it's alive"
+        },
+        {
+          "id": "B",
+          "text": "PostgreSQL starts the worker again by itself"
+        },
+        {
+          "id": "C",
+          "text": "The site's next turn was fixed before the check began"
+        },
+        {
+          "id": "D",
+          "text": "The check is saved first, and done afterwards"
+        }
+      ],
+      "answer": "C",
+      "category": "D21: An uptime monitor with a status page",
+      "explanation": "In a minute it's that site's turn again, and another worker takes it. One lost check costs nothing."
+    },
+    {
+      "id": "d21-q3",
+      "type": "multiple-choice",
+      "prompt": "All 500 sites seem to be down in the same second. What should the monitor do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check whether its own line works"
+        },
+        {
+          "id": "B",
+          "text": "Send all 500 alarms as quickly as it can"
+        },
+        {
+          "id": "C",
+          "text": "Set all of the sites to down for a minute"
+        },
+        {
+          "id": "D",
+          "text": "Wait until every site has failed ten times"
+        }
+      ],
+      "answer": "A",
+      "category": "D21: An uptime monitor with a status page",
+      "explanation": "It's much more likely that the monitor itself is cut off. If places that hardly ever fail don't answer either, nothing counts."
+    },
+    {
+      "id": "d22-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the `src/` layout protect you from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Other people who read the source code of your package"
+        },
+        {
+          "id": "B",
+          "text": "Two packages with the same name in the same project"
+        },
+        {
+          "id": "C",
+          "text": "Versions of Python that are too old for your package"
+        },
+        {
+          "id": "D",
+          "text": "Tests that pass although files are missing in the package"
+        }
+      ],
+      "answer": "D",
+      "category": "D22: An app for other people's projects",
+      "explanation": "Without it, the tests find the files in your folder. With it, they only see what's really installed."
+    },
+    {
+      "id": "d22-q2",
+      "type": "multiple-choice",
+      "prompt": "Your package should use `SKIP LOCKED` where it exists. What do you ask?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the name of the database is PostgreSQL"
+        },
+        {
+          "id": "B",
+          "text": "Whether the connection's features include it"
+        },
+        {
+          "id": "C",
+          "text": "Whether psycopg is installed in the project"
+        },
+        {
+          "id": "D",
+          "text": "Whether the project has more than one worker"
+        }
+      ],
+      "answer": "B",
+      "category": "D22: An app for other people's projects",
+      "explanation": "Ask what the database can do, and not what it's called. Then it also works with one that you've never heard of."
+    },
+    {
+      "id": "d22-q3",
+      "type": "multiple-choice",
+      "prompt": "Version 1.0.0 is on PyPI, and its first migration has a mistake. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Correct the migration and publish 1.0.0 again"
+        },
+        {
+          "id": "B",
+          "text": "Publish a new version with one more migration"
+        },
+        {
+          "id": "C",
+          "text": "Correct the migration and publish it as 1.0.1"
+        },
+        {
+          "id": "D",
+          "text": "Ask everybody to delete the table and start over"
+        }
+      ],
+      "answer": "B",
+      "category": "D22: An app for other people's projects",
+      "explanation": "It has run already on databases that you can't see. And a version number can only be used once."
     }
   ]
 }

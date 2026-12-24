@@ -451,7 +451,7 @@ from io import StringIO
 from unittest import mock
 
 from django.core.files.base import ContentFile
-from django.core.files.storage import default_storage
+from django.core.files.storage import InMemoryStorage, default_storage, storages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
@@ -559,6 +559,8 @@ class UploadTests(People, TestCase):
 
 class CleanTests(People, TestCase):
     def test_only_old_files_that_nobody_points_to(self):
+        # Without --settings config.test_settings, this test would clean up your real files
+        self.assertIsInstance(storages["default"], InMemoryStorage)
         self.make_people()
         upload = SimpleUploadedFile("a.png", PNG, content_type="image/png")
         self.ticket(files=[upload])

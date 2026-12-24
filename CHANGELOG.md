@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.38] - 2026-12-24
+
+### Added
+
+- **Django D19 to D22, and the track is complete.** Part 3 is four full-scale projects, each with all of its code, tests, a project with a solution, quiz questions and an achievement. D19 turns Emberdesk into a service for many organisations: roles, invitations by email that work once, PostgreSQL's row security as a second lock, and a test that tries every address as the wrong team. D20 is Kilnshop, a shop with a pretend payment company: a hundred people want forty mugs at the same moment, payment messages come late and twice, and the account book adds up to the cent. D21 is Cinderwatch, an uptime monitor with a status page: workers that may die, alarms without false alarms, and protection against addresses that lead into your own network (SSRF). D22 turns Emberdesk's job queue into a package for other people's projects, tested with twelve combinations of Python, Django and database. New achievements: Tenant isolation, Replay-proof, Night watch, Supply chain keeper, and Site warden for the whole track.
+
+### Fixed
+
+- Django D11: the test for cleaning up lost files refuses to run without the test settings. Before, `manage.py test` without `--settings config.test_settings` would have tidied away your real practice files.
+
 ## [1.25.37] - 2026-12-24
 
 ### Added
@@ -1928,7 +1938,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.37...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.38...HEAD
+[1.25.38]: https://github.com/EthicSyber/sparkquill/compare/v1.25.37...v1.25.38
 [1.25.37]: https://github.com/EthicSyber/sparkquill/compare/v1.25.36...v1.25.37
 [1.25.36]: https://github.com/EthicSyber/sparkquill/compare/v1.25.35...v1.25.36
 [1.25.35]: https://github.com/EthicSyber/sparkquill/compare/v1.25.34...v1.25.35

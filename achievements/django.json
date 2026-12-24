@@ -194,6 +194,62 @@
           "django/d18-ship-it"
         ]
       }
+    },
+    {
+      "id": "tenant-isolation",
+      "name": "Tenant isolation",
+      "tier": "escalation",
+      "about": "You put many organisations on one site behind two locks, and tried every address as the wrong team without getting in.",
+      "needs": {
+        "lessons": [
+          "django/d19-teams"
+        ]
+      }
+    },
+    {
+      "id": "replay-proof",
+      "name": "Replay-proof",
+      "tier": "escalation",
+      "about": "You let a hundred buyers storm forty mugs while payment messages came late and twice, and the books added up to the cent.",
+      "needs": {
+        "lessons": [
+          "django/d20-shop"
+        ]
+      }
+    },
+    {
+      "id": "night-watch",
+      "name": "Night watch",
+      "tier": "escalation",
+      "about": "You built a monitor that can't be lured into your own network, and killed one of its workers without missing a check.",
+      "needs": {
+        "lessons": [
+          "django/d21-uptime"
+        ]
+      }
+    },
+    {
+      "id": "supply-chain-keeper",
+      "name": "Supply chain keeper",
+      "tier": "escalation",
+      "about": "You packed an app for projects you'll never see, tested it on twelve combinations, and updated it without losing a job.",
+      "needs": {
+        "lessons": [
+          "django/d22-package-an-app"
+        ]
+      }
+    },
+    {
+      "id": "site-warden",
+      "name": "Site warden",
+      "tier": "root",
+      "about": "You built a Django site from its first request to a full-scale project, and passed the quiz on why it works.",
+      "needs": {
+        "track": "django",
+        "quizzes": {
+          "django-quiz": 80
+        }
+      }
     }
   ]
 }
