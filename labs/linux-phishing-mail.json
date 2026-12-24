@@ -1,0 +1,177 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-phishing-mail",
+  "title": "Linux: the payslip that wasn't",
+  "description": "Ada reports a strange mail about her payslip. Read its headers, find out where the link really goes, and use the proxy log to see who clicked and who typed a password.",
+  "tags": [
+    "linux",
+    "bash",
+    "incident-response",
+    "blue-team",
+    "phishing",
+    "logs",
+    "security-plus",
+    "cysa-plus"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "soc01",
+  "user": "analyst",
+  "cwd": "/home/analyst/case",
+  "timeLimit": 720,
+  "briefing": "You are an analyst. The folder ~/case holds the mail that Ada reported (payslip.eml) and this morning's proxy log (proxy.log).\n\nA line of the proxy log: time, user, method, address, status, bytes.\n\n  grep TEXT FILE          lines with the text\n  grep -i TEXT FILE       the same, capital letters don't matter\n  grep -A 3 TEXT FILE     and the three lines after each one\n  grep -c TEXT FILE       only count the lines\n  ... | cut -d' ' -f2     the second column\n  ... | sort -u           each value once\n\nA mail is only text. Read it, and don't open its links.",
+  "objectives": [
+    {
+      "id": "from",
+      "task": "Show the From line of payslip.eml, the sender that Ada saw.",
+      "hint": "grep '^From:' payslip.eml",
+      "accept": [
+        "grep '^From:' payslip.eml",
+        "grep \"^From:\" payslip.eml",
+        "grep -i '^From:' payslip.eml",
+        "grep -i \"^From:\" payslip.eml",
+        "grep From: payslip.eml",
+        "grep 'From:' payslip.eml",
+        "grep \"From:\" payslip.eml"
+      ],
+      "explanation": "It looks like the company's own payroll. Anyone can write anything into this line."
+    },
+    {
+      "id": "replyto",
+      "task": "Where would an answer go? Show the Reply-To line.",
+      "hint": "grep 'Reply-To' payslip.eml",
+      "accept": [
+        "grep 'Reply-To' payslip.eml",
+        "grep \"Reply-To\" payslip.eml",
+        "grep -i 'Reply-To' payslip.eml",
+        "grep -i \"Reply-To\" payslip.eml",
+        "grep Reply-To payslip.eml",
+        "grep Reply-To: payslip.eml",
+        "grep '^Reply-To:' payslip.eml",
+        "grep \"^Reply-To:\" payslip.eml",
+        "grep -i '^Reply-To:' payslip.eml",
+        "grep -i \"^Reply-To:\" payslip.eml"
+      ],
+      "explanation": "Another domain: example.org instead of example.com. That alone is reason enough for a closer look."
+    },
+    {
+      "id": "auth",
+      "task": "Did the mail pass its checks? Show the Authentication-Results line and the 3 lines after it.",
+      "hint": "grep -A 3 'Authentication-Results' payslip.eml",
+      "accept": [
+        "grep -A 3 'Authentication-Results' payslip.eml",
+        "grep -A 3 \"Authentication-Results\" payslip.eml",
+        "grep -A 3 Authentication-Results payslip.eml",
+        "grep -A3 Authentication-Results payslip.eml",
+        "grep -A3 'Authentication-Results' payslip.eml",
+        "grep -A 3 Authentication-Results: payslip.eml"
+      ],
+      "explanation": "SPF and DMARC fail, and there is no DKIM signature. The mail doesn't come from the company, and a DMARC policy of reject would have stopped it."
+    },
+    {
+      "id": "received",
+      "task": "Show both Received lines to see which server handed the mail in.",
+      "hint": "grep '^Received' payslip.eml",
+      "accept": [
+        "grep '^Received' payslip.eml",
+        "grep \"^Received\" payslip.eml",
+        "grep -i '^Received' payslip.eml",
+        "grep -i \"^Received\" payslip.eml",
+        "grep Received payslip.eml",
+        "grep Received: payslip.eml",
+        "grep 'Received' payslip.eml",
+        "grep \"Received\" payslip.eml",
+        "grep '^Received:' payslip.eml"
+      ],
+      "explanation": "Read them from the bottom up. Your own server mx1 took the mail from vps77.example.net at 203.0.113.77. That line can be trusted, because your server wrote it."
+    },
+    {
+      "id": "link",
+      "task": "Show the line with the link (it has href in it).",
+      "hint": "grep href payslip.eml",
+      "accept": [
+        "grep 'href' payslip.eml",
+        "grep \"href\" payslip.eml",
+        "grep -i 'href' payslip.eml",
+        "grep -i \"href\" payslip.eml",
+        "grep href payslip.eml",
+        "grep -i href payslip.eml"
+      ],
+      "explanation": "The text says portal.example.com, but the link goes to portal.example.net. The browser follows the link and not the text."
+    },
+    {
+      "id": "clicks",
+      "task": "Now the proxy log. Show every request to portal.example.net.",
+      "hint": "grep 'portal.example.net' proxy.log",
+      "accept": [
+        "grep 'portal.example.net' proxy.log",
+        "grep \"portal.example.net\" proxy.log",
+        "grep -i 'portal.example.net' proxy.log",
+        "grep -i \"portal.example.net\" proxy.log",
+        "grep portal.example.net proxy.log",
+        "grep -F portal.example.net proxy.log"
+      ],
+      "explanation": "Three people opened the page, not only Ada. Look at the methods: GET reads a page, and POST sends a form."
+    },
+    {
+      "id": "who",
+      "task": "List the users who opened it, each name once.",
+      "hint": "grep portal.example.net proxy.log | cut -d' ' -f2 | sort -u",
+      "accept": [
+        "grep portal.example.net proxy.log | cut -d' ' -f2 | sort -u",
+        "grep portal.example.net proxy.log | cut -d' ' -f2 | sort | uniq",
+        "grep portal.example.net proxy.log | cut -d ' ' -f 2 | sort -u",
+        "grep portal.example.net proxy.log | cut -d ' ' -f 2 | sort | uniq",
+        "grep portal.example.net proxy.log | awk '{print $2}' | sort -u",
+        "grep portal.example.net proxy.log | awk '{print $2}' | sort | uniq",
+        "grep 'portal.example.net' proxy.log | cut -d' ' -f2 | sort -u",
+        "grep 'portal.example.net' proxy.log | cut -d' ' -f2 | sort | uniq",
+        "grep 'portal.example.net' proxy.log | cut -d ' ' -f 2 | sort -u",
+        "grep 'portal.example.net' proxy.log | cut -d ' ' -f 2 | sort | uniq",
+        "grep 'portal.example.net' proxy.log | awk '{print $2}' | sort -u",
+        "grep 'portal.example.net' proxy.log | awk '{print $2}' | sort | uniq"
+      ],
+      "explanation": "ada, chen and hana. All three get a call, and nobody gets blamed."
+    },
+    {
+      "id": "post",
+      "task": "Who sent something to that page? Show the POST request to portal.example.net.",
+      "hint": "grep 'POST http://portal.example.net' proxy.log",
+      "accept": [
+        "grep 'POST http://portal.example.net' proxy.log",
+        "grep \"POST http://portal.example.net\" proxy.log",
+        "grep portal.example.net proxy.log | grep POST",
+        "grep POST proxy.log | grep portal.example.net",
+        "grep POST proxy.log",
+        "grep 'POST' proxy.log",
+        "grep \"POST\" proxy.log"
+      ],
+      "explanation": "Chen typed a password at 08:04. Reset it, end all of Chen's sessions, and check for new mail rules and sign-ins since then."
+    },
+    {
+      "id": "others",
+      "task": "For your notes: count the lines of proxy.log, to record how much you searched.",
+      "hint": "wc -l proxy.log",
+      "accept": [
+        "wc -l proxy.log",
+        "cat proxy.log | wc -l",
+        "grep -c '' proxy.log"
+      ],
+      "explanation": "The proxy log shows who clicked, but not who else got the mail. So ask the mail team for all mails from 203.0.113.77, remove them, and block the domain. Then thank Ada, whose report made this quick."
+    }
+  ],
+  "files": [
+    {
+      "path": "/home/analyst/case/payslip.eml",
+      "content": "Return-Path: <bounce@mailer.example.net>\nReceived: from mx1.example.com (mx1.example.com [192.0.2.25])\n\tby mail.example.com with ESMTPS; Mon, 21 Dec 2026 07:42:19 +0000\nReceived: from vps77.example.net (vps77.example.net [203.0.113.77])\n\tby mx1.example.com with ESMTP; Mon, 21 Dec 2026 07:42:17 +0000\nAuthentication-Results: mx1.example.com;\n\tspf=fail smtp.mailfrom=mailer.example.net;\n\tdkim=none;\n\tdmarc=fail header.from=example.com\nFrom: \"Payroll Example Ltd\" <payroll@example.com>\nReply-To: payroll-desk@example.org\nTo: ada@example.com\nSubject: Your December payslip needs a new sign-in\nDate: Mon, 21 Dec 2026 07:42:11 +0000\nMIME-Version: 1.0\nContent-Type: text/html; charset=utf-8\n\n<p>Dear employee,</p>\n<p>your payslip is blocked. Sign in within 2 hours or it will be deleted.</p>\n<p><a href=\"http://portal.example.net/login?u=ada\">https://portal.example.com/payslip</a></p>\n<p>Payroll Example Ltd</p>",
+      "modified": "2026-12-21 09:58"
+    },
+    {
+      "path": "/home/analyst/case/proxy.log",
+      "content": "2026-12-21T07:02:25Z fay GET https://wiki.example.com/start 200 35452\n2026-12-21T07:13:04Z hana GET https://wiki.example.com/start 200 22881\n2026-12-21T07:13:22Z bela GET https://intranet.example.com/news 200 33253\n2026-12-21T07:13:51Z ada GET https://intranet.example.com/news 200 6500\n2026-12-21T07:20:50Z dora GET https://mail.example.com/inbox 200 34191\n2026-12-21T07:21:59Z chen GET https://www.example.org/weather 200 34808\n2026-12-21T07:22:17Z lena GET https://wiki.example.com/start 200 3256\n2026-12-21T07:26:45Z hana GET https://wiki.example.com/start 200 15861\n2026-12-21T07:30:30Z ada GET https://intranet.example.com/news 200 21445\n2026-12-21T07:31:39Z bela GET https://intranet.example.com/news 200 9620\n2026-12-21T07:32:07Z jun GET https://www.example.org/weather 200 15443\n2026-12-21T07:33:13Z dora GET https://intranet.example.com/news 200 30818\n2026-12-21T07:33:13Z fay GET https://mail.example.com/inbox 200 11118\n2026-12-21T07:33:24Z emil GET https://mail.example.com/inbox 200 37439\n2026-12-21T07:33:56Z ada GET https://www.example.org/weather 200 36924\n2026-12-21T07:38:54Z jun GET https://mail.example.com/inbox 200 30267\n2026-12-21T07:40:08Z lena GET https://www.example.org/weather 200 18006\n2026-12-21T07:44:19Z kai GET https://www.example.org/weather 200 7560\n2026-12-21T07:51:01Z bela GET https://mail.example.com/inbox 200 37995\n2026-12-21T07:51:08Z ada GET http://portal.example.net/login?u=ada 200 5120\n2026-12-21T07:54:09Z gus GET https://intranet.example.com/news 200 7301\n2026-12-21T07:57:04Z bela GET https://wiki.example.com/start 200 9124\n2026-12-21T07:59:46Z ivo GET https://www.example.org/weather 200 3788\n2026-12-21T08:03:44Z chen GET http://portal.example.net/login?u=chen 200 5120\n2026-12-21T08:04:07Z chen GET https://wiki.example.com/start 200 34650\n2026-12-21T08:04:31Z chen POST http://portal.example.net/login 302 211\n2026-12-21T08:04:59Z hana GET https://www.example.org/weather 200 20612\n2026-12-21T08:11:37Z lena GET https://intranet.example.com/news 200 13590\n2026-12-21T08:12:15Z kai GET https://intranet.example.com/news 200 11743\n2026-12-21T08:13:38Z kai GET https://intranet.example.com/news 200 995\n2026-12-21T08:14:42Z fay GET https://intranet.example.com/news 200 39164\n2026-12-21T08:16:43Z chen GET https://intranet.example.com/news 200 5702\n2026-12-21T08:20:02Z hana GET http://portal.example.net/login?u=hana 200 5120\n2026-12-21T08:22:05Z hana GET https://intranet.example.com/news 200 30574\n2026-12-21T08:25:00Z dora GET https://intranet.example.com/news 200 1130\n2026-12-21T08:26:50Z fay GET https://intranet.example.com/news 200 15312\n2026-12-21T08:29:36Z kai GET https://intranet.example.com/news 200 8850\n2026-12-21T08:32:26Z jun GET https://www.example.org/weather 200 5599\n2026-12-21T08:34:08Z dora GET https://mail.example.com/inbox 200 26372\n2026-12-21T08:37:10Z chen GET https://www.example.org/weather 200 28097\n2026-12-21T08:39:05Z ivo GET https://intranet.example.com/news 200 12824\n2026-12-21T08:42:19Z fay GET https://intranet.example.com/news 200 22841\n2026-12-21T08:49:27Z hana GET https://www.example.org/weather 200 7022\n2026-12-21T08:53:46Z lena GET https://www.example.org/weather 200 31962\n2026-12-21T08:54:06Z jun GET https://intranet.example.com/news 200 22063\n2026-12-21T08:59:06Z bela GET https://mail.example.com/inbox 200 16163\n2026-12-21T08:59:17Z ada GET https://www.example.org/weather 200 26062\n2026-12-21T08:59:22Z bela GET https://wiki.example.com/start 200 10826\n2026-12-21T09:00:06Z fay GET https://mail.example.com/inbox 200 21464\n2026-12-21T09:08:41Z chen GET https://mail.example.com/inbox 200 21911\n2026-12-21T09:14:52Z jun GET https://www.example.org/weather 200 17237\n2026-12-21T09:15:34Z gus GET https://wiki.example.com/start 200 37970\n2026-12-21T09:27:26Z gus GET https://www.example.org/weather 200 34697\n2026-12-21T09:27:55Z chen GET https://intranet.example.com/news 200 19299\n2026-12-21T09:28:44Z emil GET https://mail.example.com/inbox 200 10557\n2026-12-21T09:31:46Z bela GET https://www.example.org/weather 200 36124\n2026-12-21T09:33:14Z emil GET https://www.example.org/weather 200 20284\n2026-12-21T09:36:02Z ivo GET https://wiki.example.com/start 200 36376\n2026-12-21T09:36:07Z emil GET https://mail.example.com/inbox 200 37471\n2026-12-21T09:40:23Z emil GET https://mail.example.com/inbox 200 27053\n2026-12-21T09:42:10Z ivo GET https://intranet.example.com/news 200 34373\n2026-12-21T09:44:29Z emil GET https://intranet.example.com/news 200 3649\n2026-12-21T09:46:31Z lena GET https://www.example.org/weather 200 4327\n2026-12-21T09:48:03Z gus GET https://wiki.example.com/start 200 9779\n2026-12-21T09:49:46Z kai GET https://wiki.example.com/start 200 34012\n2026-12-21T09:50:00Z bela GET https://intranet.example.com/news 200 35878\n2026-12-21T09:52:16Z ivo GET https://intranet.example.com/news 200 37702\n2026-12-21T09:56:07Z jun GET https://mail.example.com/inbox 200 12057\n2026-12-21T09:57:33Z gus GET https://mail.example.com/inbox 200 2445\n2026-12-21T09:58:29Z dora GET https://wiki.example.com/start 200 8469",
+      "modified": "2026-12-21 10:01"
+    }
+  ]
+}

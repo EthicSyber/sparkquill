@@ -1,0 +1,371 @@
+{
+  "schema": "sparkquill.exam/1",
+  "id": "ceh",
+  "version": "312-50 v13",
+  "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf",
+  "checked": "2026-12-24",
+  "domains": [
+    {
+      "id": "1",
+      "title": "Ethical hacking basics",
+      "weight": 6,
+      "topics": [
+        {
+          "id": "module-01",
+          "title": "What ethical hacking is",
+          "questions": {
+            "ceh": [
+              "q1",
+              "q2",
+              "q41",
+              "q42",
+              "q43",
+              "q44"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Reconnaissance",
+      "weight": 17,
+      "topics": [
+        {
+          "id": "module-02",
+          "title": "Footprinting",
+          "questions": {
+            "ceh": [
+              "q3",
+              "q4",
+              "q45",
+              "q46",
+              "q47",
+              "q48"
+            ]
+          }
+        },
+        {
+          "id": "module-03",
+          "title": "Scanning networks",
+          "questions": {
+            "ceh": [
+              "q5",
+              "q6",
+              "q9",
+              "q49",
+              "q50",
+              "q51",
+              "q52"
+            ]
+          }
+        },
+        {
+          "id": "module-04",
+          "title": "Enumeration",
+          "questions": {
+            "ceh": [
+              "q7",
+              "q8",
+              "q53",
+              "q54",
+              "q55",
+              "q56",
+              "q57"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Hacking systems",
+      "weight": 15,
+      "topics": [
+        {
+          "id": "module-05",
+          "title": "Vulnerability analysis",
+          "questions": {
+            "ceh": [
+              "q58",
+              "q59",
+              "q60",
+              "q61",
+              "q62"
+            ]
+          }
+        },
+        {
+          "id": "module-06",
+          "title": "Passwords and privileges",
+          "questions": {
+            "ceh": [
+              "q10",
+              "q11",
+              "q13",
+              "q14",
+              "q63",
+              "q64",
+              "q65",
+              "q66",
+              "q67"
+            ]
+          },
+          "labs": [
+            "windows-ad-review"
+          ]
+        },
+        {
+          "id": "module-07",
+          "title": "Malware",
+          "questions": {
+            "ceh": [
+              "q12",
+              "q15",
+              "q68",
+              "q69",
+              "q70",
+              "q71",
+              "q72"
+            ]
+          },
+          "labs": [
+            "linux-file-forensics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Networks and their borders",
+      "weight": 24,
+      "topics": [
+        {
+          "id": "module-08",
+          "title": "Sniffing",
+          "questions": {
+            "ceh": [
+              "q16",
+              "q17",
+              "q73",
+              "q74",
+              "q75",
+              "q76"
+            ]
+          },
+          "labs": [
+            "cisco-port-security"
+          ]
+        },
+        {
+          "id": "module-09",
+          "title": "Social engineering",
+          "questions": {
+            "ceh": [
+              "q18",
+              "q77",
+              "q78",
+              "q79",
+              "q80",
+              "q81"
+            ]
+          }
+        },
+        {
+          "id": "module-10",
+          "title": "Denial of service",
+          "questions": {
+            "ceh": [
+              "q19",
+              "q20",
+              "q82",
+              "q83",
+              "q84",
+              "q85"
+            ]
+          }
+        },
+        {
+          "id": "module-11",
+          "title": "Session hijacking",
+          "questions": {
+            "ceh": [
+              "q21",
+              "q86",
+              "q87",
+              "q88",
+              "q89",
+              "q90"
+            ]
+          }
+        },
+        {
+          "id": "module-12",
+          "title": "Firewalls, IDS and honeypots",
+          "questions": {
+            "ceh": [
+              "q22",
+              "q23",
+              "q24",
+              "q91",
+              "q92",
+              "q93",
+              "q94"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Web applications",
+      "weight": 14,
+      "topics": [
+        {
+          "id": "module-13",
+          "title": "Web servers",
+          "questions": {
+            "ceh": [
+              "q25",
+              "q26",
+              "q95",
+              "q96",
+              "q97",
+              "q98",
+              "q99"
+            ]
+          }
+        },
+        {
+          "id": "module-14",
+          "title": "Web applications",
+          "questions": {
+            "ceh": [
+              "q27",
+              "q28",
+              "q100",
+              "q101",
+              "q102",
+              "q103"
+            ]
+          }
+        },
+        {
+          "id": "module-15",
+          "title": "SQL injection",
+          "questions": {
+            "ceh": [
+              "q29",
+              "q30",
+              "q104",
+              "q105",
+              "q106",
+              "q107"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Wireless networks",
+      "weight": 5,
+      "topics": [
+        {
+          "id": "module-16",
+          "title": "Wi-Fi and Bluetooth",
+          "questions": {
+            "ceh": [
+              "q31",
+              "q32",
+              "q108",
+              "q109",
+              "q110",
+              "q111",
+              "q112"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Mobile, IoT and industry",
+      "weight": 10,
+      "topics": [
+        {
+          "id": "module-17",
+          "title": "Mobile devices",
+          "questions": {
+            "ceh": [
+              "q33",
+              "q36",
+              "q113",
+              "q114",
+              "q115",
+              "q116"
+            ]
+          }
+        },
+        {
+          "id": "module-18",
+          "title": "IoT and industrial systems",
+          "questions": {
+            "ceh": [
+              "q34",
+              "q35",
+              "q117",
+              "q118",
+              "q119",
+              "q120"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Cloud",
+      "weight": 5,
+      "topics": [
+        {
+          "id": "module-19",
+          "title": "Cloud and containers",
+          "questions": {
+            "ceh": [
+              "q37",
+              "q38",
+              "q121",
+              "q122",
+              "q123",
+              "q124"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Cryptography",
+      "weight": 5,
+      "topics": [
+        {
+          "id": "module-20",
+          "title": "Encryption and hashes",
+          "questions": {
+            "ceh": [
+              "q39",
+              "q40",
+              "q125",
+              "q126",
+              "q127",
+              "q128",
+              "q129",
+              "q130"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

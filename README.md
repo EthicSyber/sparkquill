@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **50 decks, 2,269 questions and 74 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **50 decks, 2,716 questions and 76 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for networking, security, Python and more." width="49%">
@@ -193,7 +193,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
 - **Mock exams** for the cert decks: questions shared out by exam domain, on the clock, marked at the end
-- **Exam topics**: how much of every topic you have covered, understood and mastered, with levels, XP and badges, and practice for each topic. CCNA v2.0 is the first: every topic has questions, most have a lab, and a mock exam draws on all its decks (in the terminal: `sparkquill exams ccna`)
+- **Exam topics**: how much of every topic you have covered, understood and mastered, with levels, XP and badges, and practice for each topic. CCNA v2.0, where most topics have a lab and a mock exam draws on all its decks, and Security+, CySA+, PenTest+, SecAI+, CEH, eJPT, OSCP+ and CPENT (in the terminal: `sparkquill exams security-plus`)
 - Network diagrams in questions, each described in words for screen readers and the terminal
 - Multiple choice, true/false, select-all-that-apply, putting things in order, matching pairs, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown

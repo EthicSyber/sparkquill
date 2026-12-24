@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.9] - 2026-12-24
+
+### Added
+
+- **Exam topics for eight more exams**: Security+, CySA+, PenTest+, SecAI+, CEH, eJPT, OSCP+ and CPENT, with the same levels, XP and badges as the CCNA. Topic lists follow each owner's published objectives.
+- 447 questions, sorted by exam objective: Security Foundations now has 175, Security Operations and Incident Response 118, Penetration Testing Engagements 157, Securing AI Systems 106, and Ethical Hacking Techniques 130. Each of these decks can fill a full-length mock exam.
+- Two investigation labs: **the payslip that wasn't** (a phishing mail and a proxy log) and **the shop that told too much** (a web attack in an access log).
+
+The eJPT, OSCP+ and CPENT decks have no new questions. Their topics also count matching questions from the other decks.
+
 ## [1.24.8] - 2026-12-24
 
 ### Added
@@ -1553,7 +1563,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.8...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.9...HEAD
+[1.24.9]: https://github.com/EthicSyber/sparkquill/compare/v1.24.8...v1.24.9
 [1.24.8]: https://github.com/EthicSyber/sparkquill/compare/v1.24.7...v1.24.8
 [1.24.7]: https://github.com/EthicSyber/sparkquill/compare/v1.24.6...v1.24.7
 [1.24.6]: https://github.com/EthicSyber/sparkquill/compare/v1.24.5...v1.24.6

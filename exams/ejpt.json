@@ -1,0 +1,191 @@
+{
+  "schema": "sparkquill.exam/1",
+  "id": "ejpt",
+  "version": "eJPT",
+  "source": "https://ine.com/security/certifications/ejpt-certification",
+  "checked": "2026-12-24",
+  "domains": [
+    {
+      "id": "1",
+      "title": "Assessment methods",
+      "weight": 25,
+      "topics": [
+        {
+          "id": "public-information",
+          "title": "Public information about a company",
+          "questions": {
+            "ejpt": [
+              "q5",
+              "q6",
+              "q10"
+            ],
+            "pentest-plus": [
+              "q7",
+              "q14",
+              "q62",
+              "q63",
+              "q64"
+            ]
+          }
+        },
+        {
+          "id": "hosts-and-ports",
+          "title": "Hosts, ports and operating systems",
+          "questions": {
+            "ejpt": [
+              "q1",
+              "q2",
+              "q3",
+              "q4",
+              "q7",
+              "q8"
+            ]
+          }
+        },
+        {
+          "id": "finding-flaws",
+          "title": "Finding and rating flaws",
+          "questions": {
+            "ejpt": [
+              "q9"
+            ],
+            "pentest-plus": [
+              "q16",
+              "q18",
+              "q19",
+              "q80",
+              "q81",
+              "q82",
+              "q83"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Auditing hosts and networks",
+      "weight": 25,
+      "topics": [
+        {
+          "id": "system-information",
+          "title": "Facts about a system",
+          "questions": {
+            "ejpt": [
+              "q11",
+              "q14",
+              "q18",
+              "q19"
+            ],
+            "sysrecon-linux": [
+              "uptime",
+              "who",
+              "last",
+              "pscpu"
+            ]
+          },
+          "labs": [
+            "linux-find-files"
+          ]
+        },
+        {
+          "id": "accounts-and-files",
+          "title": "Accounts, hashes and moving files",
+          "questions": {
+            "ejpt": [
+              "q12",
+              "q13",
+              "q15",
+              "q16",
+              "q17",
+              "q20"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Testing hosts and networks",
+      "weight": 35,
+      "topics": [
+        {
+          "id": "exploits",
+          "title": "Exploits and Metasploit",
+          "questions": {
+            "ejpt": [
+              "q21",
+              "q22",
+              "q23",
+              "q28",
+              "q29",
+              "q33",
+              "q34"
+            ]
+          }
+        },
+        {
+          "id": "passwords",
+          "title": "Passwords and hashes",
+          "questions": {
+            "ejpt": [
+              "q24",
+              "q25",
+              "q32"
+            ],
+            "pentest-plus": [
+              "q20",
+              "q22",
+              "q33",
+              "q100",
+              "q101",
+              "q102",
+              "q103",
+              "q104"
+            ]
+          }
+        },
+        {
+          "id": "rights-and-pivoting",
+          "title": "More rights and other networks",
+          "questions": {
+            "ejpt": [
+              "q26",
+              "q27",
+              "q30",
+              "q31"
+            ],
+            "pentest-plus": [
+              "q31",
+              "q144",
+              "q145",
+              "q146",
+              "q147"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Testing web applications",
+      "weight": 15,
+      "topics": [
+        {
+          "id": "web-applications",
+          "title": "Web applications",
+          "questions": {
+            "ejpt": [
+              "q35",
+              "q36",
+              "q37",
+              "q38",
+              "q39",
+              "q40"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

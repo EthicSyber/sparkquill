@@ -222,13 +222,13 @@ More ways to make questions.
 - ✅ A readable example answer for regex questions, shown instead of the pattern (v1.24.1)
 - ⬜ Turn more recognition questions into typed twins (list in the v1.2 deck notes)
 - ✅ More cert decks (v1.24.2): Security+ (SY0-801), CySA+ (CS0-004), CEH v13 and eJPT, 40 questions each, weighted by exam domain
-- 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (Security+ has the 90 of a full-length mock since v1.24.5)
+- 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (done in v1.24.9 for Security+, CySA+, PenTest+, SecAI+ and CEH; eJPT, OSCP+ and CPENT are still short)
 - ✅ Mock exams per cert (v1.24.3): questions shared out by domain, at the pace of the real exam
 - ✅ Images in questions (topology diagrams), with alt text required by the schema (v1.24.4)
 - ✅ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck (v1.24.6)
 - ✅ Names by subject, with tags and filters for area, system and exam (v1.24.7)
 - ✅ CCNA v2.0, which replaces v1.1 on 2027-02-03 (v1.24.8): questions for every exam topic, 13 more labs, and a mock exam over all the decks
-- ✅ Exam topics (v1.24.8): covered, understood and mastered per topic, with levels, XP and badges, for any exam with a file in `exams/`
+- ✅ Exam topics (v1.24.8): covered, understood and mastered per topic, with levels, XP and badges, for any exam with a file in `exams/`. All nine exams have one since v1.24.9
 - ⬜ Study guides for the new CCNA v2.0 topics: wireless, NAT, HSRP/VRRP, DNS, SNMP and syslog, virtual machines and containers, Ansible, AI in operations
 - ⬜ Topic lists for the other exams
 

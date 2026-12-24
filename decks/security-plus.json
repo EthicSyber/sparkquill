@@ -2536,6 +2536,2331 @@
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "Clicks matter, but reports matter more: one early report lets the security team protect everybody else."
+    },
+    {
+      "id": "q91",
+      "type": "multiple-choice",
+      "prompt": "Which part of the CIA triad does ransomware attack first, when it locks a hospital's files?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "B",
+          "text": "Integrity of the network"
+        },
+        {
+          "id": "C",
+          "text": "Availability"
+        },
+        {
+          "id": "D",
+          "text": "Non-repudiation"
+        }
+      ],
+      "answer": "C",
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "The files still exist, but nobody can use them. If the attackers copied them as well, confidentiality is lost too."
+    },
+    {
+      "id": "q92",
+      "type": "matching",
+      "prompt": "Match each step of AAA to an example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Authentication",
+          "pair": "Radia proves who she is with a passkey"
+        },
+        {
+          "id": "B",
+          "text": "Authorization",
+          "pair": "Radia may read the folder but not change it"
+        },
+        {
+          "id": "C",
+          "text": "Accounting",
+          "pair": "A log shows when Radia opened the file"
+        }
+      ],
+      "category": "General Security Concepts",
+      "difficulty": "entry",
+      "explanation": "First who you are, then what you may do, then what you did."
+    },
+    {
+      "id": "q93",
+      "type": "multiple-choice",
+      "prompt": "In a zero trust design, which part makes the decision to allow or refuse a request?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The data plane"
+        },
+        {
+          "id": "B",
+          "text": "The policy enforcement point"
+        },
+        {
+          "id": "C",
+          "text": "The implicit trust zone"
+        },
+        {
+          "id": "D",
+          "text": "The policy engine"
+        }
+      ],
+      "answer": "D",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The policy engine decides, the policy administrator passes the decision on, and the enforcement point opens or closes the connection."
+    },
+    {
+      "id": "q94",
+      "type": "multiple-choice",
+      "prompt": "An update must be installed on a server that runs all day. Why is it planned for a maintenance window?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Attackers are not active then"
+        },
+        {
+          "id": "B",
+          "text": "The backup is not needed then"
+        },
+        {
+          "id": "C",
+          "text": "Updates are only published at night"
+        },
+        {
+          "id": "D",
+          "text": "Users expect the downtime at that time"
+        }
+      ],
+      "answer": "D",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "A window is agreed on in advance, so a restart surprises nobody and there is time to undo the change."
+    },
+    {
+      "id": "q95",
+      "type": "multiple-choice",
+      "prompt": "After a change, the network diagram still shows the old firewall. Why is that a security problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The firewall reads its rules from the diagram"
+        },
+        {
+          "id": "B",
+          "text": "People will make decisions from wrong facts"
+        },
+        {
+          "id": "C",
+          "text": "Old diagrams are illegal to keep"
+        },
+        {
+          "id": "D",
+          "text": "The new firewall stays switched off until then"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "In an incident, a wrong diagram costs time and leads to mistakes. Updating the documents is part of the change."
+    },
+    {
+      "id": "q96",
+      "type": "multiple-choice",
+      "prompt": "Grace and Ada have never met. Which method lets them agree on a shared secret over a public network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Salting both of the passwords"
+        },
+        {
+          "id": "B",
+          "text": "Diffie-Hellman key exchange"
+        },
+        {
+          "id": "C",
+          "text": "AES in GCM mode"
+        },
+        {
+          "id": "D",
+          "text": "SHA-256 hashing"
+        }
+      ],
+      "answer": "B",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Both sides send only public values, and each works out the same secret. AES needs such a shared key before it can start."
+    },
+    {
+      "id": "q97",
+      "type": "multiple-choice",
+      "prompt": "What does a certificate signing request (CSR) contain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The public key and the name of the owner"
+        },
+        {
+          "id": "B",
+          "text": "The root certificate of the authority"
+        },
+        {
+          "id": "C",
+          "text": "The password of the administrator"
+        },
+        {
+          "id": "D",
+          "text": "The private key of the web server"
+        }
+      ],
+      "answer": "A",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The private key never leaves the server. The authority signs the public key together with the name."
+    },
+    {
+      "id": "q98",
+      "type": "multiple-choice",
+      "prompt": "Which property means that a key stolen today can't decrypt traffic recorded last month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Certificate pinning"
+        },
+        {
+          "id": "B",
+          "text": "Key stretching"
+        },
+        {
+          "id": "C",
+          "text": "Key escrow"
+        },
+        {
+          "id": "D",
+          "text": "Perfect forward secrecy"
+        }
+      ],
+      "answer": "D",
+      "category": "General Security Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Every session uses its own temporary keys, which are thrown away. TLS 1.3 always works this way."
+    },
+    {
+      "id": "q99",
+      "type": "multiple-choice",
+      "prompt": "What does a CVE number identify?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A type of programming mistake"
+        },
+        {
+          "id": "B",
+          "text": "The severity of a flaw"
+        },
+        {
+          "id": "C",
+          "text": "One publicly known vulnerability"
+        },
+        {
+          "id": "D",
+          "text": "A group of attackers"
+        }
+      ],
+      "answer": "C",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "entry",
+      "explanation": "CVE names the flaw, CVSS scores how severe it is, and CWE describes the kind of mistake behind it."
+    },
+    {
+      "id": "q100",
+      "type": "multiple-choice",
+      "prompt": "An employee sends a customer list to the wrong address by mistake. Which kind of threat actor is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An accidental insider"
+        },
+        {
+          "id": "B",
+          "text": "A competitor"
+        },
+        {
+          "id": "C",
+          "text": "An unskilled attacker"
+        },
+        {
+          "id": "D",
+          "text": "A hacktivist"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Insiders already have access, so even an honest mistake can expose data. DLP and training help."
+    },
+    {
+      "id": "q101",
+      "type": "multiple-choice",
+      "prompt": "An attacker reads data from the faint radio waves that a screen cable gives off. Which kind of vector is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Removable media"
+        },
+        {
+          "id": "B",
+          "text": "Signal-based"
+        },
+        {
+          "id": "C",
+          "text": "Message-based"
+        },
+        {
+          "id": "D",
+          "text": "Supply chain"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "No file or message is needed, only a receiver nearby. Shielding and distance protect against it."
+    },
+    {
+      "id": "q102",
+      "type": "multiple-choice",
+      "prompt": "A USB stick is found in the car park. Which policy setting does the most to stop an attack with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Encrypt the disks of all computers"
+        },
+        {
+          "id": "B",
+          "text": "Scan the network every week"
+        },
+        {
+          "id": "C",
+          "text": "Make passwords longer"
+        },
+        {
+          "id": "D",
+          "text": "Block unknown USB devices on computers"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Curious people plug things in. If the computer refuses the device, curiosity does no harm."
+    },
+    {
+      "id": "q103",
+      "type": "multiple-choice",
+      "prompt": "A server runs software whose maker stopped publishing fixes last year. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "End-of-life software"
+        },
+        {
+          "id": "B",
+          "text": "A misconfiguration"
+        },
+        {
+          "id": "C",
+          "text": "A zero-day flaw"
+        },
+        {
+          "id": "D",
+          "text": "Shadow IT"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "New flaws will be found but never fixed. Replace it, or isolate it until it can be replaced."
+    },
+    {
+      "id": "q104",
+      "type": "multiple-choice",
+      "prompt": "Why is a zero-day flaw so dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It affects every operating system"
+        },
+        {
+          "id": "B",
+          "text": "It can't be seen in any log"
+        },
+        {
+          "id": "C",
+          "text": "No patch exists when attacks begin"
+        },
+        {
+          "id": "D",
+          "text": "It works only for one day"
+        }
+      ],
+      "answer": "C",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Defenders can't patch yet, so they depend on layers such as segmentation, monitoring and least privilege."
+    },
+    {
+      "id": "q105",
+      "type": "matching",
+      "prompt": "Match each kind of malware to its behavior.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Worm",
+          "pair": "Spreads by itself over the network"
+        },
+        {
+          "id": "B",
+          "text": "Trojan",
+          "pair": "Pretends to be a useful program"
+        },
+        {
+          "id": "C",
+          "text": "Rootkit",
+          "pair": "Hides itself deep in the system"
+        },
+        {
+          "id": "D",
+          "text": "Keylogger",
+          "pair": "Records what is typed"
+        },
+        {
+          "id": "E",
+          "text": "Logic bomb",
+          "pair": "Waits for a date or an event"
+        }
+      ],
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Real malware often mixes these: a trojan can install a rootkit and a keylogger."
+    },
+    {
+      "id": "q106",
+      "type": "multiple-choice",
+      "prompt": "An attacker captures a valid sign-in message and sends it again later. What stops this replay attack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bigger key for the disk encryption"
+        },
+        {
+          "id": "B",
+          "text": "A longer password"
+        },
+        {
+          "id": "C",
+          "text": "A second DNS server"
+        },
+        {
+          "id": "D",
+          "text": "A one-time value in every message"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "A nonce or timestamp makes each message valid only once, so the copy is refused."
+    },
+    {
+      "id": "q107",
+      "type": "multiple-choice",
+      "prompt": "What do these log lines show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Password spraying over many accounts"
+        },
+        {
+          "id": "B",
+          "text": "A brute-force attack that succeeded"
+        },
+        {
+          "id": "C",
+          "text": "A user who forgot a password"
+        },
+        {
+          "id": "D",
+          "text": "A denial-of-service attack"
+        }
+      ],
+      "answer": "B",
+      "code": "02:11:04 FAILED login user=admin src=203.0.113.8\n02:11:05 FAILED login user=admin src=203.0.113.8\n   ... 412 more like these ...\n02:18:51 SUCCESS login user=admin src=203.0.113.8",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Hundreds of failures for one account from one address, then a success. Treat the account as compromised."
+    },
+    {
+      "id": "q108",
+      "type": "multiple-choice",
+      "prompt": "A face recognition system works well for one group of people and badly for another. What is the most likely cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A model that is encrypted"
+        },
+        {
+          "id": "B",
+          "text": "A prompt injection"
+        },
+        {
+          "id": "C",
+          "text": "A session that was hijacked before"
+        },
+        {
+          "id": "D",
+          "text": "Training data that lacks one group"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "This is bias. A model repeats the gaps in its data, so test it separately for each group."
+    },
+    {
+      "id": "q109",
+      "type": "multiple-choice",
+      "prompt": "An AI assistant names a software package that doesn't exist, and a developer installs whatever has that name. What is the risk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The package manager stops working"
+        },
+        {
+          "id": "B",
+          "text": "An attacker may have registered the name"
+        },
+        {
+          "id": "C",
+          "text": "The license of the package has expired"
+        },
+        {
+          "id": "D",
+          "text": "The assistant learns the source code"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Attackers register names that models tend to make up. Check that a package is real and trusted first."
+    },
+    {
+      "id": "q110",
+      "type": "multiple-choice",
+      "prompt": "What is a jailbreak of an AI model?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An update that removes old training data"
+        },
+        {
+          "id": "B",
+          "text": "A theft of the server it runs on"
+        },
+        {
+          "id": "C",
+          "text": "A way to make it answer faster and more briefly"
+        },
+        {
+          "id": "D",
+          "text": "A prompt that makes it break its safety rules"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Jailbreaks often use role play or odd wording. Filters on input and output add a second barrier."
+    },
+    {
+      "id": "q111",
+      "type": "multiple-choice",
+      "prompt": "A company moves its application to serverless functions. What does it no longer have to look after?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The data it stores"
+        },
+        {
+          "id": "B",
+          "text": "The secrets in its code"
+        },
+        {
+          "id": "C",
+          "text": "Patching the operating system"
+        },
+        {
+          "id": "D",
+          "text": "Who may call the functions"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "The provider runs the servers. Code, data, identities and permissions stay the customer's job."
+    },
+    {
+      "id": "q112",
+      "type": "multiple-choice",
+      "prompt": "Why does splitting an application into microservices change its security?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are more connections to protect"
+        },
+        {
+          "id": "B",
+          "text": "It can only run in one data center"
+        },
+        {
+          "id": "C",
+          "text": "Attackers can't reach any part of it"
+        },
+        {
+          "id": "D",
+          "text": "It no longer needs any authentication"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Each service has its own interface. Mutual TLS and a gateway check the traffic between them."
+    },
+    {
+      "id": "q113",
+      "type": "multiple-choice",
+      "prompt": "A Windows service needs an account, but nobody wants to manage its password. What fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A guest account"
+        },
+        {
+          "id": "B",
+          "text": "A shared administrator account"
+        },
+        {
+          "id": "C",
+          "text": "A group managed service account (gMSA)"
+        },
+        {
+          "id": "D",
+          "text": "An account whose password never expires"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Windows creates a long random password for a gMSA and changes it regularly by itself."
+    },
+    {
+      "id": "q114",
+      "type": "multiple-choice",
+      "prompt": "The network is down, and administrators can still reach the routers over a separate link. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Load balancing"
+        },
+        {
+          "id": "B",
+          "text": "Load balancing between links"
+        },
+        {
+          "id": "C",
+          "text": "Out-of-band management"
+        },
+        {
+          "id": "D",
+          "text": "Split tunneling"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "It works when the normal network doesn't, and it keeps management traffic away from users."
+    },
+    {
+      "id": "q115",
+      "type": "multiple-choice",
+      "prompt": "What does split tunneling on a VPN do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uses two VPN servers for each connection"
+        },
+        {
+          "id": "B",
+          "text": "Encrypts all traffic twice"
+        },
+        {
+          "id": "C",
+          "text": "Sends only company traffic through the VPN"
+        },
+        {
+          "id": "D",
+          "text": "Shares one VPN account between two people"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "It saves bandwidth, but the rest of the traffic bypasses the company's filters."
+    },
+    {
+      "id": "q116",
+      "type": "multiple-choice",
+      "prompt": "A support screen shows a card number as **** **** **** 4242. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Encryption"
+        },
+        {
+          "id": "B",
+          "text": "Tokenization"
+        },
+        {
+          "id": "C",
+          "text": "Data masking"
+        },
+        {
+          "id": "D",
+          "text": "Hashing"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "entry",
+      "explanation": "Masking hides part of the value from the viewer. A token would replace the number with a different value."
+    },
+    {
+      "id": "q117",
+      "type": "matching",
+      "prompt": "Match each data role to its task.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data owner",
+          "pair": "Decides how the data is classified and who may use it"
+        },
+        {
+          "id": "B",
+          "text": "Data custodian",
+          "pair": "Runs the storage, the backups and the access rules"
+        },
+        {
+          "id": "C",
+          "text": "Data steward",
+          "pair": "Looks after quality and correct labels"
+        }
+      ],
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "The owner is usually a manager, and the custodian is usually in IT."
+    },
+    {
+      "id": "q118",
+      "type": "multiple-choice",
+      "prompt": "A disk fails on average once every 50,000 hours. Which measure is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MTTR"
+        },
+        {
+          "id": "B",
+          "text": "RTO"
+        },
+        {
+          "id": "C",
+          "text": "MTBF"
+        },
+        {
+          "id": "D",
+          "text": "RPO"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Mean time between failures says how often something breaks. MTTR says how long a repair takes."
+    },
+    {
+      "id": "q119",
+      "type": "multiple-choice",
+      "prompt": "Two firewalls share the traffic, and either can take all of it if the other fails. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A warm site"
+        },
+        {
+          "id": "B",
+          "text": "A cold site"
+        },
+        {
+          "id": "C",
+          "text": "An active-active cluster"
+        },
+        {
+          "id": "D",
+          "text": "An active-passive cluster"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Architecture",
+      "difficulty": "intermediate",
+      "explanation": "In an active-passive pair, the second device only waits. Active-active uses both."
+    },
+    {
+      "id": "q120",
+      "type": "multiple-choice",
+      "prompt": "Which control lets only approved programs run on a computer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A content filter"
+        },
+        {
+          "id": "B",
+          "text": "A port scanner"
+        },
+        {
+          "id": "C",
+          "text": "An application allow list"
+        },
+        {
+          "id": "D",
+          "text": "An intrusion detection system"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Everything that isn't on the list is refused, including malware nobody has seen before."
+    },
+    {
+      "id": "q121",
+      "type": "multiple-choice",
+      "prompt": "What does SPF let a receiving mail server check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the sending server is allowed for the domain"
+        },
+        {
+          "id": "B",
+          "text": "Whether the reader opened the message"
+        },
+        {
+          "id": "C",
+          "text": "Whether the message was encrypted by the sender"
+        },
+        {
+          "id": "D",
+          "text": "Whether the attachment has malware in it"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "SPF lists the allowed servers in DNS. DKIM adds a signature, and DMARC says what to do when they fail."
+    },
+    {
+      "id": "q122",
+      "type": "multiple-choice",
+      "prompt": "A laptop without current updates connects to the office network and ends up in a repair network. Which control did this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Network access control"
+        },
+        {
+          "id": "B",
+          "text": "A proxy server"
+        },
+        {
+          "id": "C",
+          "text": "A honeypot"
+        },
+        {
+          "id": "D",
+          "text": "Data loss prevention"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "NAC checks a device before it lets it in. Devices that fail get a place where they can be updated."
+    },
+    {
+      "id": "q123",
+      "type": "multiple-choice",
+      "prompt": "A used server disk must be thrown away. Which step proves later that it was done properly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A purchase order"
+        },
+        {
+          "id": "B",
+          "text": "A new asset label"
+        },
+        {
+          "id": "C",
+          "text": "A certificate of destruction"
+        },
+        {
+          "id": "D",
+          "text": "A backup of the disk"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The company that shreds the disk certifies which serial numbers were destroyed, and when."
+    },
+    {
+      "id": "q124",
+      "type": "multiple-choice",
+      "prompt": "A company pays strangers who report flaws under published rules. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bug bounty program"
+        },
+        {
+          "id": "B",
+          "text": "A service level agreement"
+        },
+        {
+          "id": "C",
+          "text": "A red team exercise"
+        },
+        {
+          "id": "D",
+          "text": "A tabletop exercise"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The rules say what may be tested. A disclosure policy without payment works in a similar way."
+    },
+    {
+      "id": "q125",
+      "type": "ordering",
+      "prompt": "Put these steps in order for one flaw, starting with the first.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A scan reports the flaw"
+        },
+        {
+          "id": "B",
+          "text": "Someone confirms that it is real"
+        },
+        {
+          "id": "C",
+          "text": "It is rated by severity and exposure"
+        },
+        {
+          "id": "D",
+          "text": "The patch is installed"
+        },
+        {
+          "id": "E",
+          "text": "A new scan shows that it is gone"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Skipping the second scan is a common mistake: a patch that failed looks just like one that worked."
+    },
+    {
+      "id": "q126",
+      "type": "multiple-choice",
+      "prompt": "Which protocol sends log messages from routers and Linux servers to a central collector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "NetFlow"
+        },
+        {
+          "id": "B",
+          "text": "SCAP"
+        },
+        {
+          "id": "C",
+          "text": "Syslog"
+        },
+        {
+          "id": "D",
+          "text": "SNMP"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Syslog traditionally uses UDP 514. Use TLS where the messages must not be read or lost."
+    },
+    {
+      "id": "q127",
+      "type": "multiple-choice",
+      "prompt": "What does NetFlow record?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The passwords used on the network"
+        },
+        {
+          "id": "B",
+          "text": "The full contents of every packet"
+        },
+        {
+          "id": "C",
+          "text": "Who talked to whom, when and how much"
+        },
+        {
+          "id": "D",
+          "text": "The settings of every router"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "It is like a phone bill: numbers and lengths, but not the conversation. A packet capture has the contents."
+    },
+    {
+      "id": "q128",
+      "type": "matching",
+      "prompt": "Match each protocol to its use.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SAML",
+          "pair": "Single sign-on to web applications with XML messages"
+        },
+        {
+          "id": "B",
+          "text": "OAuth 2.0",
+          "pair": "Letting an app act for you without your password"
+        },
+        {
+          "id": "C",
+          "text": "LDAP",
+          "pair": "Looking up users and groups in a directory"
+        }
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "OpenID Connect adds sign-in on top of OAuth 2.0."
+    },
+    {
+      "id": "q129",
+      "type": "multiple-choice",
+      "prompt": "Access is allowed only if the user is a nurse, the device is managed and it is daytime. Which model is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "B",
+          "text": "Mandatory access control"
+        },
+        {
+          "id": "C",
+          "text": "Attribute-based access control"
+        },
+        {
+          "id": "D",
+          "text": "Role-based access control"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Attributes of the user, the device and the situation are combined. Roles alone would only look at 'nurse'."
+    },
+    {
+      "id": "q130",
+      "type": "multi-select",
+      "prompt": "Which pairs are real multifactor authentication? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two different passwords"
+        },
+        {
+          "id": "B",
+          "text": "A fingerprint and a PIN"
+        },
+        {
+          "id": "C",
+          "text": "A password and a hardware key"
+        },
+        {
+          "id": "D",
+          "text": "A password and a security question"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The factors must be of different kinds: something you know, have or are."
+    },
+    {
+      "id": "q131",
+      "type": "multiple-choice",
+      "prompt": "A script sets up every new server in the same way and corrects any setting that drifts. What does it maintain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chain of custody"
+        },
+        {
+          "id": "B",
+          "text": "The desired state"
+        },
+        {
+          "id": "C",
+          "text": "The risk register"
+        },
+        {
+          "id": "D",
+          "text": "The legal hold"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Tools compare the real settings to the description and repair the difference."
+    },
+    {
+      "id": "q132",
+      "type": "multiple-choice",
+      "prompt": "What is a risk of automating a task that only one engineer understands?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The task takes longer than by hand"
+        },
+        {
+          "id": "B",
+          "text": "The logs of the task are lost every single night"
+        },
+        {
+          "id": "C",
+          "text": "It needs a new license every month"
+        },
+        {
+          "id": "D",
+          "text": "Nobody can fix it when that person leaves"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "A single point of failure can be a person. Documentation and a second maintainer solve it."
+    },
+    {
+      "id": "q133",
+      "type": "multiple-choice",
+      "prompt": "In which phase of incident response are backups restored and systems watched closely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Recovery"
+        },
+        {
+          "id": "B",
+          "text": "Identification"
+        },
+        {
+          "id": "C",
+          "text": "Containment"
+        },
+        {
+          "id": "D",
+          "text": "Preparation"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Recovery comes after the cause is removed. Watching closely shows whether the attacker returns."
+    },
+    {
+      "id": "q134",
+      "type": "multiple-choice",
+      "prompt": "An investigator wants to know which web pages one computer opened yesterday. Which source helps most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The DHCP settings"
+        },
+        {
+          "id": "B",
+          "text": "The vulnerability scan report"
+        },
+        {
+          "id": "C",
+          "text": "The proxy logs"
+        },
+        {
+          "id": "D",
+          "text": "The door access log"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "A proxy records the address, time and user of each request."
+    },
+    {
+      "id": "q135",
+      "type": "multiple-choice",
+      "prompt": "Which document tells staff what they may and may not do with company computers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The change management log"
+        },
+        {
+          "id": "B",
+          "text": "The service level agreement"
+        },
+        {
+          "id": "C",
+          "text": "The acceptable use policy"
+        },
+        {
+          "id": "D",
+          "text": "The business continuity plan"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "entry",
+      "explanation": "Staff usually sign it before they get an account."
+    },
+    {
+      "id": "q136",
+      "type": "multiple-choice",
+      "prompt": "How does a guideline differ from a standard?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A guideline is only for managers"
+        },
+        {
+          "id": "B",
+          "text": "A guideline is binding, and a standard is advice"
+        },
+        {
+          "id": "C",
+          "text": "A guideline is advice, and a standard is binding"
+        },
+        {
+          "id": "D",
+          "text": "A standard has no technical details"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Policies say why, standards say what, procedures say how, and guidelines suggest."
+    },
+    {
+      "id": "q137",
+      "type": "multiple-choice",
+      "prompt": "A company accepts a little more risk than usual to enter a new market. What does the board describe with this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its exposure factor"
+        },
+        {
+          "id": "B",
+          "text": "Its residual risk"
+        },
+        {
+          "id": "C",
+          "text": "Its recovery point objective"
+        },
+        {
+          "id": "D",
+          "text": "Its risk appetite"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Appetite is the risk an organization is willing to take. Residual risk is what remains after controls."
+    },
+    {
+      "id": "q138",
+      "type": "multiple-choice",
+      "prompt": "Two companies plan to talk about a secret product. Which agreement should they sign first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A business partnership agreement"
+        },
+        {
+          "id": "B",
+          "text": "A service level agreement"
+        },
+        {
+          "id": "C",
+          "text": "A non-disclosure agreement"
+        },
+        {
+          "id": "D",
+          "text": "A statement of work"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "An NDA protects what is said before any contract about the work exists."
+    },
+    {
+      "id": "q139",
+      "type": "multi-select",
+      "prompt": "What can happen to a company that breaks a data protection law? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A better CVSS score"
+        },
+        {
+          "id": "B",
+          "text": "Loss of a license or contract"
+        },
+        {
+          "id": "C",
+          "text": "Fines"
+        },
+        {
+          "id": "D",
+          "text": "Loss of reputation"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "The damage to trust often costs more than the fine."
+    },
+    {
+      "id": "q140",
+      "type": "multiple-choice",
+      "prompt": "A supplier shows a report by an independent auditor about its controls over a whole year. Which report is it most likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SOC 2 Type II"
+        },
+        {
+          "id": "B",
+          "text": "A penetration test proposal"
+        },
+        {
+          "id": "C",
+          "text": "SOC 2 Type I"
+        },
+        {
+          "id": "D",
+          "text": "A self-assessment"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Type I looks at one moment. Type II checks that the controls worked over a period of time."
+    },
+    {
+      "id": "q141",
+      "type": "multiple-choice",
+      "prompt": "Which training suits developers best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A poster about locking the screen"
+        },
+        {
+          "id": "B",
+          "text": "A video about how to travel safely with a laptop"
+        },
+        {
+          "id": "C",
+          "text": "The general course for all new employees"
+        },
+        {
+          "id": "D",
+          "text": "Secure coding with examples from their language"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Role-based training deals with the mistakes that people in that role can really make."
+    },
+    {
+      "id": "q142",
+      "type": "multiple-choice",
+      "prompt": "Which two things does a risk rating for a threat usually combine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cost and license"
+        },
+        {
+          "id": "B",
+          "text": "Distance and speed"
+        },
+        {
+          "id": "C",
+          "text": "Age and color"
+        },
+        {
+          "id": "D",
+          "text": "Likelihood and impact"
+        }
+      ],
+      "answer": "D",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "A rare event with a huge impact can matter as much as a common one with a small impact."
+    },
+    {
+      "id": "q143",
+      "type": "multiple-choice",
+      "prompt": "What does a threat feed give a security team?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of its own open tickets"
+        },
+        {
+          "id": "B",
+          "text": "Current indicators, such as bad addresses and domains"
+        },
+        {
+          "id": "C",
+          "text": "A backup of the company's logs"
+        },
+        {
+          "id": "D",
+          "text": "Training videos for new staff, one for each kind of attack"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Feeds go out of date fast. Load them automatically and remove old entries."
+    },
+    {
+      "id": "q144",
+      "type": "multiple-choice",
+      "prompt": "Which source of threat intelligence is shared among companies of one industry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A CSR"
+        },
+        {
+          "id": "B",
+          "text": "An ISAC"
+        },
+        {
+          "id": "C",
+          "text": "A CMDB"
+        },
+        {
+          "id": "D",
+          "text": "An SLA"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Information sharing and analysis centers exist for banks, hospitals, energy and others."
+    },
+    {
+      "id": "q145",
+      "type": "multiple-choice",
+      "prompt": "Two flaws have the same CVSS score. Which fact should move one of them up the list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its description has more words"
+        },
+        {
+          "id": "B",
+          "text": "Attackers are already using it"
+        },
+        {
+          "id": "C",
+          "text": "It was found on a Monday"
+        },
+        {
+          "id": "D",
+          "text": "It has the shorter CVE number"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "A score describes the flaw in general. Real attacks and your own exposure decide what comes first."
+    },
+    {
+      "id": "q146",
+      "type": "multiple-choice",
+      "prompt": "A group takes down a ministry's web site to protest against a law. Which kind of actor is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hacktivists"
+        },
+        {
+          "id": "B",
+          "text": "Organized crime"
+        },
+        {
+          "id": "C",
+          "text": "Accidental insiders"
+        },
+        {
+          "id": "D",
+          "text": "Competitors"
+        }
+      ],
+      "answer": "A",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "They act for a political or social cause and usually want attention."
+    },
+    {
+      "id": "q147",
+      "type": "multiple-choice",
+      "prompt": "Which attribute separates an unskilled attacker from a state-sponsored one most clearly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The language of their mails"
+        },
+        {
+          "id": "B",
+          "text": "Resources and sophistication"
+        },
+        {
+          "id": "C",
+          "text": "The browser they use"
+        },
+        {
+          "id": "D",
+          "text": "The time zone they live in"
+        }
+      ],
+      "answer": "B",
+      "category": "Threats, Vulnerabilities & Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Both can be external. What differs is money, skill and patience."
+    },
+    {
+      "id": "q148",
+      "type": "multiple-choice",
+      "prompt": "Why does a company check a supplier before buying network equipment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Suppliers choose the passwords"
+        },
+        {
+          "id": "B",
+          "text": "It makes the devices faster"
+        },
+        {
+          "id": "C",
+          "text": "Harmful or fake devices could enter with it"
+        },
+        {
+          "id": "D",
+          "text": "Devices from suppliers have no warranty"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Security begins with procurement, long before the device is plugged in."
+    },
+    {
+      "id": "q149",
+      "type": "ordering",
+      "prompt": "Put the life of a company laptop in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Plan the need and the budget"
+        },
+        {
+          "id": "B",
+          "text": "Buy it from an approved supplier"
+        },
+        {
+          "id": "C",
+          "text": "Assign it to an employee and record it"
+        },
+        {
+          "id": "D",
+          "text": "Maintain and patch it"
+        },
+        {
+          "id": "E",
+          "text": "Erase it and dispose of it"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "At every step, the inventory says who has it and in what state it is."
+    },
+    {
+      "id": "q150",
+      "type": "multiple-choice",
+      "prompt": "An inventory lists 480 computers, but the network shows 495. What should the team do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find out what the other 15 are"
+        },
+        {
+          "id": "B",
+          "text": "Delete the inventory"
+        },
+        {
+          "id": "C",
+          "text": "Buy 15 more licenses"
+        },
+        {
+          "id": "D",
+          "text": "Raise the number in the list to 495"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Unknown devices aren't patched or watched. They may be forgotten or unauthorized."
+    },
+    {
+      "id": "q151",
+      "type": "multiple-choice",
+      "prompt": "Which tool set lets a team check computers against a security baseline automatically?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SNMP"
+        },
+        {
+          "id": "B",
+          "text": "SCAP"
+        },
+        {
+          "id": "C",
+          "text": "SAML"
+        },
+        {
+          "id": "D",
+          "text": "SMTP"
+        }
+      ],
+      "answer": "B",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "The Security Content Automation Protocol describes settings and flaws in a form that tools can read."
+    },
+    {
+      "id": "q152",
+      "type": "multiple-choice",
+      "prompt": "Why are old logs moved to an archive instead of being deleted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Investigations and laws may need them later"
+        },
+        {
+          "id": "B",
+          "text": "Deleted logs use even more space on the disk"
+        },
+        {
+          "id": "C",
+          "text": "The archive repairs damaged logs"
+        },
+        {
+          "id": "D",
+          "text": "Archived logs raise faster alerts"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Many break-ins are found months later. The retention policy sets how long to keep logs."
+    },
+    {
+      "id": "q153",
+      "type": "multiple-choice",
+      "prompt": "What is a guardrail in an automated cloud setup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rule that blocks unsafe settings"
+        },
+        {
+          "id": "B",
+          "text": "A backup of the setup script"
+        },
+        {
+          "id": "C",
+          "text": "A person who types the commands"
+        },
+        {
+          "id": "D",
+          "text": "A faster way to deploy"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "For example, a storage bucket can't be created as public, whoever asks for it."
+    },
+    {
+      "id": "q154",
+      "type": "multiple-choice",
+      "prompt": "An alert opens a ticket by itself and assigns it to the right team. What is the main gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing is forgotten, and the response starts sooner"
+        },
+        {
+          "id": "B",
+          "text": "The alert can't be false any more"
+        },
+        {
+          "id": "C",
+          "text": "The ticket solves itself, and nobody has to look at it"
+        },
+        {
+          "id": "D",
+          "text": "The team needs no training"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Automation takes over the routine. People still judge what the alert means."
+    },
+    {
+      "id": "q155",
+      "type": "multiple-choice",
+      "prompt": "What is the aim of root cause analysis after an incident?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Finding out why it was possible at all"
+        },
+        {
+          "id": "B",
+          "text": "Counting the hours that were spent"
+        },
+        {
+          "id": "C",
+          "text": "Choosing a name for the incident"
+        },
+        {
+          "id": "D",
+          "text": "Finding someone to blame"
+        }
+      ],
+      "answer": "A",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "If only the symptom is fixed, the same incident can happen again."
+    },
+    {
+      "id": "q156",
+      "type": "multiple-choice",
+      "prompt": "What belongs to the preparation phase of incident response?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Removing the malware from all servers"
+        },
+        {
+          "id": "B",
+          "text": "Telling customers about a breach"
+        },
+        {
+          "id": "C",
+          "text": "A plan, trained people and tested tools"
+        },
+        {
+          "id": "D",
+          "text": "Restoring the damaged servers"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Names, phone numbers and access rights must be ready before they are needed."
+    },
+    {
+      "id": "q157",
+      "type": "multiple-choice",
+      "prompt": "Ransomware criminals want to talk. Who should decide whether anyone answers them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The supplier of the printers"
+        },
+        {
+          "id": "B",
+          "text": "The first employee who reads the note"
+        },
+        {
+          "id": "C",
+          "text": "The person at the help desk who is on duty"
+        },
+        {
+          "id": "D",
+          "text": "Management, with legal advice and the plan"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Payment may be illegal, and it doesn't guarantee that the data comes back."
+    },
+    {
+      "id": "q158",
+      "type": "multiple-choice",
+      "prompt": "Which source shows exactly what was sent over the network, byte for byte?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A firewall's rule list"
+        },
+        {
+          "id": "B",
+          "text": "NetFlow records"
+        },
+        {
+          "id": "C",
+          "text": "A vulnerability report"
+        },
+        {
+          "id": "D",
+          "text": "A packet capture"
+        }
+      ],
+      "answer": "D",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "It needs a lot of storage, so it is often kept for a few days only."
+    },
+    {
+      "id": "q159",
+      "type": "multiple-choice",
+      "prompt": "How can an investigator show that a log file wasn't changed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Open it in another editor"
+        },
+        {
+          "id": "B",
+          "text": "Check that its file name is still the same"
+        },
+        {
+          "id": "C",
+          "text": "Compare its hash to the one taken earlier"
+        },
+        {
+          "id": "D",
+          "text": "Ask the owner of the server"
+        }
+      ],
+      "answer": "C",
+      "category": "Security Operations",
+      "difficulty": "intermediate",
+      "explanation": "Sending logs to a separate server at once also protects them."
+    },
+    {
+      "id": "q160",
+      "type": "multiple-choice",
+      "prompt": "Which document gives the exact steps for creating a new user account?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A guideline"
+        },
+        {
+          "id": "B",
+          "text": "A charter"
+        },
+        {
+          "id": "C",
+          "text": "A procedure"
+        },
+        {
+          "id": "D",
+          "text": "A policy"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "A procedure is so exact that a new colleague gets the same result."
+    },
+    {
+      "id": "q161",
+      "type": "multiple-choice",
+      "prompt": "How often should a security policy be reviewed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Never, once it is signed"
+        },
+        {
+          "id": "B",
+          "text": "Regularly, and after major changes"
+        },
+        {
+          "id": "C",
+          "text": "Only after a breach is in the news"
+        },
+        {
+          "id": "D",
+          "text": "Every time a user signs in"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "New technology, laws and incidents can make a policy out of date."
+    },
+    {
+      "id": "q162",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives the annual loss expectancy (ALE)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Asset value divided by ARO"
+        },
+        {
+          "id": "B",
+          "text": "RTO times RPO"
+        },
+        {
+          "id": "C",
+          "text": "SLE plus ARO"
+        },
+        {
+          "id": "D",
+          "text": "SLE times ARO"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "SLE is the loss from one event, and ARO is how often it happens in a year."
+    },
+    {
+      "id": "q163",
+      "type": "multiple-choice",
+      "prompt": "A supplier passed the security check two years ago. Why check it again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It lowers the supplier's prices"
+        },
+        {
+          "id": "B",
+          "text": "The first check is deleted after a year"
+        },
+        {
+          "id": "C",
+          "text": "Its situation may have changed since then"
+        },
+        {
+          "id": "D",
+          "text": "Suppliers forget the contract"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Monitoring goes on for as long as the contract does."
+    },
+    {
+      "id": "q164",
+      "type": "multiple-choice",
+      "prompt": "Which document sets out how a penetration tester may work and when?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rules of engagement"
+        },
+        {
+          "id": "B",
+          "text": "The service level agreement"
+        },
+        {
+          "id": "C",
+          "text": "The data retention policy"
+        },
+        {
+          "id": "D",
+          "text": "The memorandum of understanding"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "It lists targets, times, methods and contacts."
+    },
+    {
+      "id": "q165",
+      "type": "multiple-choice",
+      "prompt": "What is the right to be forgotten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A person can ask for their data to be erased"
+        },
+        {
+          "id": "B",
+          "text": "A company can delete its logs at any time"
+        },
+        {
+          "id": "C",
+          "text": "A user can forget a password"
+        },
+        {
+          "id": "D",
+          "text": "A court case ends after ten years"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "There are limits, for example when a law requires the data to be kept."
+    },
+    {
+      "id": "q166",
+      "type": "multiple-choice",
+      "prompt": "A new employee signs that they have read the security rules. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Provisioning"
+        },
+        {
+          "id": "B",
+          "text": "Attestation"
+        },
+        {
+          "id": "C",
+          "text": "Federation"
+        },
+        {
+          "id": "D",
+          "text": "Tokenization"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "It shows that the person knew the rules, which matters in an audit or a dispute."
+    },
+    {
+      "id": "q167",
+      "type": "multiple-choice",
+      "prompt": "What does due diligence mean before a company is bought?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Paying the price on time"
+        },
+        {
+          "id": "B",
+          "text": "Changing all its passwords afterwards"
+        },
+        {
+          "id": "C",
+          "text": "Checking its risks carefully beforehand"
+        },
+        {
+          "id": "D",
+          "text": "Moving its servers"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Due care then means acting on what was found."
+    },
+    {
+      "id": "q168",
+      "type": "multiple-choice",
+      "prompt": "How can a company know during the year that it still follows the rules?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Through continuous compliance monitoring"
+        },
+        {
+          "id": "B",
+          "text": "By reading the law once, in full, in January"
+        },
+        {
+          "id": "C",
+          "text": "By asking its competitors"
+        },
+        {
+          "id": "D",
+          "text": "By waiting for the next fine"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Automated checks show a gap within hours instead of at the yearly audit."
+    },
+    {
+      "id": "q169",
+      "type": "multiple-choice",
+      "prompt": "What is the difference between an internal and an external audit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether it covers networks or people"
+        },
+        {
+          "id": "B",
+          "text": "Whether it is written down"
+        },
+        {
+          "id": "C",
+          "text": "Where the servers of the company are standing"
+        },
+        {
+          "id": "D",
+          "text": "Who does it: own staff or an outside party"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Outsiders are more independent, while insiders know the company better."
+    },
+    {
+      "id": "q170",
+      "type": "multiple-choice",
+      "prompt": "What does the scope of an audit describe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How strict the auditor is"
+        },
+        {
+          "id": "B",
+          "text": "The price of the auditor and the travel costs"
+        },
+        {
+          "id": "C",
+          "text": "The result of the last audit"
+        },
+        {
+          "id": "D",
+          "text": "Which systems, places and dates it covers"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "A good result says nothing about what was outside the scope."
+    },
+    {
+      "id": "q171",
+      "type": "multiple-choice",
+      "prompt": "An auditor asks for proof that access reviews happen. What is good evidence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A promise by the manager"
+        },
+        {
+          "id": "B",
+          "text": "Signed review records with dates"
+        },
+        {
+          "id": "C",
+          "text": "A photo of the server room"
+        },
+        {
+          "id": "D",
+          "text": "The job title of the reviewer"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "If it isn't documented, an auditor treats it as not done."
+    },
+    {
+      "id": "q172",
+      "type": "multiple-choice",
+      "prompt": "What should an employee do after clicking on a phishing link?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reply to the sender"
+        },
+        {
+          "id": "B",
+          "text": "Report it at once"
+        },
+        {
+          "id": "C",
+          "text": "Delete the browser"
+        },
+        {
+          "id": "D",
+          "text": "Keep quiet and hope"
+        }
+      ],
+      "answer": "B",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Quick reports limit the damage. People report only if they aren't punished for it."
+    },
+    {
+      "id": "q173",
+      "type": "multiple-choice",
+      "prompt": "Why is one training course a year not enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "People forget, and attacks change"
+        },
+        {
+          "id": "B",
+          "text": "Only managers learn from courses"
+        },
+        {
+          "id": "C",
+          "text": "Courses are always too long"
+        },
+        {
+          "id": "D",
+          "text": "The law forbids yearly courses"
+        }
+      ],
+      "answer": "A",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Short lessons through the year, with examples from real attacks, work better."
+    },
+    {
+      "id": "q174",
+      "type": "multiple-choice",
+      "prompt": "Which topic should staff who travel for work learn about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writing firewall rules for the core network"
+        },
+        {
+          "id": "B",
+          "text": "Configuring the core switch"
+        },
+        {
+          "id": "C",
+          "text": "Keeping devices safe in hotels and airports"
+        },
+        {
+          "id": "D",
+          "text": "Reading the source code of apps"
+        }
+      ],
+      "answer": "C",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Privacy screens, a VPN and never leaving a laptop alone are good habits."
+    },
+    {
+      "id": "q175",
+      "type": "multiple-choice",
+      "prompt": "Someone sees a colleague plug an unknown device into a server. What should training have taught them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To post a photo online"
+        },
+        {
+          "id": "B",
+          "text": "To look the other way"
+        },
+        {
+          "id": "C",
+          "text": "To unplug the server"
+        },
+        {
+          "id": "D",
+          "text": "To report unusual behavior"
+        }
+      ],
+      "answer": "D",
+      "category": "Program Management & Oversight",
+      "difficulty": "intermediate",
+      "explanation": "Good awareness covers risky, unexpected and careless behavior, not only email."
     }
   ]
 }

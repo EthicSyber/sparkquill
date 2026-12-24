@@ -1,0 +1,332 @@
+{
+  "schema": "sparkquill.exam/1",
+  "id": "cpent",
+  "version": "v2",
+  "source": "https://cert.eccouncil.org/wp-content/uploads/2025/04/CPENTv2-Exam-Blueprint.pdf",
+  "checked": "2026-12-24",
+  "domains": [
+    {
+      "id": "1",
+      "title": "Scoping the engagement",
+      "weight": 13,
+      "topics": [
+        {
+          "id": "scoping",
+          "title": "Scope, contracts and methods",
+          "questions": {
+            "cpent": [
+              "q1",
+              "q2",
+              "q3",
+              "q4"
+            ],
+            "pentest-plus": [
+              "q1",
+              "q2",
+              "q4",
+              "q6",
+              "q38",
+              "q40",
+              "q41",
+              "q42",
+              "q43",
+              "q48",
+              "q49",
+              "q50",
+              "q51",
+              "q52"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Mapping the target",
+      "weight": 13,
+      "topics": [
+        {
+          "id": "public-information",
+          "title": "Public information",
+          "questions": {
+            "cpent": [
+              "q5",
+              "q6"
+            ],
+            "pentest-plus": [
+              "q7",
+              "q14",
+              "q62",
+              "q63",
+              "q64"
+            ]
+          }
+        },
+        {
+          "id": "social-engineering",
+          "title": "Social engineering",
+          "questions": {
+            "cpent": [
+              "q7"
+            ],
+            "pentest-plus": [
+              "q27",
+              "q125",
+              "q126",
+              "q127",
+              "q128"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Web applications and APIs",
+      "weight": 14,
+      "topics": [
+        {
+          "id": "web-applications",
+          "title": "Web applications",
+          "questions": {
+            "cpent": [
+              "q11"
+            ],
+            "ceh": [
+              "q27",
+              "q28",
+              "q29",
+              "q30",
+              "q100",
+              "q101",
+              "q102",
+              "q103",
+              "q104",
+              "q105",
+              "q106",
+              "q107"
+            ]
+          }
+        },
+        {
+          "id": "apis",
+          "title": "APIs and tokens",
+          "questions": {
+            "cpent": [
+              "q8",
+              "q9",
+              "q10",
+              "q12"
+            ],
+            "pentest-plus": [
+              "q21",
+              "q29",
+              "q111",
+              "q112",
+              "q113",
+              "q114"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Network borders",
+      "weight": 12,
+      "topics": [
+        {
+          "id": "firewalls-and-ids",
+          "title": "Firewalls and IDS",
+          "questions": {
+            "cpent": [
+              "q13",
+              "q14",
+              "q15"
+            ],
+            "ceh": [
+              "q22",
+              "q23",
+              "q24",
+              "q91",
+              "q92",
+              "q93",
+              "q94"
+            ]
+          }
+        },
+        {
+          "id": "switches",
+          "title": "Switches and local networks",
+          "questions": {
+            "ceh": [
+              "q16",
+              "q17",
+              "q73",
+              "q74",
+              "q75",
+              "q76"
+            ]
+          },
+          "labs": [
+            "cisco-port-security"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Hosts and Active Directory",
+      "weight": 13,
+      "topics": [
+        {
+          "id": "windows-hosts",
+          "title": "Windows hosts",
+          "questions": {
+            "pentest-plus": [
+              "q28",
+              "q105",
+              "q106",
+              "q107",
+              "q108",
+              "q109",
+              "q110"
+            ]
+          }
+        },
+        {
+          "id": "linux-hosts",
+          "title": "Linux hosts",
+          "questions": {
+            "oscp": [
+              "q12",
+              "q13",
+              "q14",
+              "q15",
+              "q32",
+              "q33"
+            ]
+          }
+        },
+        {
+          "id": "active-directory",
+          "title": "Active Directory",
+          "questions": {
+            "cpent": [
+              "q17",
+              "q18",
+              "q19"
+            ],
+            "oscp": [
+              "q19",
+              "q20",
+              "q21",
+              "q22",
+              "q23"
+            ]
+          },
+          "labs": [
+            "windows-ad-review"
+          ]
+        },
+        {
+          "id": "lateral-movement",
+          "title": "Lateral movement",
+          "questions": {
+            "cpent": [
+              "q16"
+            ],
+            "pentest-plus": [
+              "q31",
+              "q144",
+              "q145",
+              "q146",
+              "q147"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Binaries",
+      "weight": 11,
+      "topics": [
+        {
+          "id": "binaries",
+          "title": "Reverse engineering and memory errors",
+          "questions": {
+            "cpent": [
+              "q20",
+              "q21",
+              "q22",
+              "q23",
+              "q24"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "IoT",
+      "weight": 11,
+      "topics": [
+        {
+          "id": "iot",
+          "title": "IoT devices and firmware",
+          "questions": {
+            "cpent": [
+              "q25",
+              "q26",
+              "q27",
+              "q28",
+              "q32",
+              "q33"
+            ],
+            "ceh": [
+              "q34",
+              "q35",
+              "q117",
+              "q118",
+              "q119",
+              "q120"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Reporting",
+      "weight": 13,
+      "topics": [
+        {
+          "id": "reporting",
+          "title": "The report and what follows",
+          "questions": {
+            "cpent": [
+              "q29",
+              "q30",
+              "q31"
+            ],
+            "pentest-plus": [
+              "q5",
+              "q32",
+              "q34",
+              "q53",
+              "q54",
+              "q55",
+              "q56",
+              "q153",
+              "q154",
+              "q155",
+              "q156",
+              "q157"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

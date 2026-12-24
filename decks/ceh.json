@@ -1168,6 +1168,2401 @@
       "category": "Cryptography",
       "difficulty": "intermediate",
       "explanation": "Collisions for MD5 and SHA-1 can be made on purpose, so don't use them for signatures."
+    },
+    {
+      "id": "q41",
+      "type": "multiple-choice",
+      "prompt": "What makes hacking ethical?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Written permission from the owner"
+        },
+        {
+          "id": "B",
+          "text": "Working at night"
+        },
+        {
+          "id": "C",
+          "text": "Reporting it on social media"
+        },
+        {
+          "id": "D",
+          "text": "Using only free tools"
+        }
+      ],
+      "answer": "A",
+      "category": "Ethical Hacking Overview",
+      "difficulty": "entry",
+      "explanation": "Without permission, the same actions are a crime, even with good intentions."
+    },
+    {
+      "id": "q42",
+      "type": "matching",
+      "prompt": "Match each law or standard to its subject.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HIPAA",
+          "pair": "Health data in the United States"
+        },
+        {
+          "id": "B",
+          "text": "PCI DSS",
+          "pair": "Payment cards"
+        },
+        {
+          "id": "C",
+          "text": "GDPR",
+          "pair": "Personal data of people in the EU"
+        },
+        {
+          "id": "D",
+          "text": "SOX",
+          "pair": "Financial reports of public companies"
+        }
+      ],
+      "category": "Ethical Hacking Overview",
+      "difficulty": "intermediate",
+      "explanation": "Tests in such companies often have extra rules about data."
+    },
+    {
+      "id": "q43",
+      "type": "multiple-choice",
+      "prompt": "What does an attacker do first in the Cyber Kill Chain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exploitation"
+        },
+        {
+          "id": "B",
+          "text": "Installation"
+        },
+        {
+          "id": "C",
+          "text": "Delivery"
+        },
+        {
+          "id": "D",
+          "text": "Reconnaissance"
+        }
+      ],
+      "answer": "D",
+      "category": "Ethical Hacking Overview",
+      "difficulty": "intermediate",
+      "explanation": "Weaponization and delivery follow. The earlier you break the chain, the smaller the damage."
+    },
+    {
+      "id": "q44",
+      "type": "multiple-choice",
+      "prompt": "Which class of attack is a wiretap that only listens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Active"
+        },
+        {
+          "id": "B",
+          "text": "Distribution"
+        },
+        {
+          "id": "C",
+          "text": "Insider"
+        },
+        {
+          "id": "D",
+          "text": "Passive"
+        }
+      ],
+      "answer": "D",
+      "category": "Ethical Hacking Overview",
+      "difficulty": "intermediate",
+      "explanation": "A passive attack changes nothing, so it is hard to detect. Encryption is the answer."
+    },
+    {
+      "id": "q45",
+      "type": "multiple-choice",
+      "prompt": "Which Google operator finds pages with a certain word in the title?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "inurl:"
+        },
+        {
+          "id": "B",
+          "text": "intitle:"
+        },
+        {
+          "id": "C",
+          "text": "cache:"
+        },
+        {
+          "id": "D",
+          "text": "link:"
+        }
+      ],
+      "answer": "B",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "intitle:\"index of\" finds open folder listings. inurl: looks at the address instead."
+    },
+    {
+      "id": "q46",
+      "type": "multiple-choice",
+      "prompt": "What can the header of an email show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The servers the mail passed through"
+        },
+        {
+          "id": "B",
+          "text": "The password of the sender"
+        },
+        {
+          "id": "C",
+          "text": "The other mails of the sender"
+        },
+        {
+          "id": "D",
+          "text": "The folder it was read from"
+        }
+      ],
+      "answer": "A",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "Read the Received lines from the bottom up. The lowest ones can be forged."
+    },
+    {
+      "id": "q47",
+      "type": "command",
+      "prompt": "Type the Linux command that shows the routers on the way to 192.0.2.10 without looking up names.",
+      "shell": "$",
+      "accept": [
+        "traceroute -n 192.0.2.10"
+      ],
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "It raises the TTL step by step, and each router that drops a packet reveals itself."
+    },
+    {
+      "id": "q48",
+      "type": "multiple-choice",
+      "prompt": "A site was cleaned up last week. Where might you still read the old page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the Wayback Machine"
+        },
+        {
+          "id": "B",
+          "text": "In the robots.txt file"
+        },
+        {
+          "id": "C",
+          "text": "In the MX record"
+        },
+        {
+          "id": "D",
+          "text": "In the WHOIS record"
+        }
+      ],
+      "answer": "A",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "Copies of old pages stay online. Ask the archive to remove what should never have been public."
+    },
+    {
+      "id": "q49",
+      "type": "command",
+      "prompt": "Type the Nmap command that guesses the operating system of 192.0.2.10.",
+      "shell": "$",
+      "accept": [
+        "nmap -O 192.0.2.10",
+        "sudo nmap -O 192.0.2.10"
+      ],
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "Nmap compares small details of the replies to a database. It needs at least one open and one closed port to be sure."
+    },
+    {
+      "id": "q50",
+      "type": "multiple-choice",
+      "prompt": "What does the option -T1 do in Nmap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uses one source address"
+        },
+        {
+          "id": "B",
+          "text": "Scans only one port"
+        },
+        {
+          "id": "C",
+          "text": "Scans very slowly"
+        },
+        {
+          "id": "D",
+          "text": "Shows one line per host"
+        }
+      ],
+      "answer": "C",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "Slow scans may stay under the limits of an IDS. -T4 is the usual fast choice."
+    },
+    {
+      "id": "q51",
+      "type": "multiple-choice",
+      "prompt": "A UDP scan shows a port as open|filtered. Why isn't Nmap sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The host sent an RST"
+        },
+        {
+          "id": "B",
+          "text": "The host is switched off"
+        },
+        {
+          "id": "C",
+          "text": "No answer came back"
+        },
+        {
+          "id": "D",
+          "text": "The port answered twice"
+        }
+      ],
+      "answer": "C",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "A closed UDP port sends an ICMP message. Silence can mean an open port or a firewall."
+    },
+    {
+      "id": "q52",
+      "type": "multiple-choice",
+      "prompt": "What does the Nmap option -D do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Runs all DNS scripts"
+        },
+        {
+          "id": "B",
+          "text": "Deletes the results after the scan"
+        },
+        {
+          "id": "C",
+          "text": "Turns on debug output"
+        },
+        {
+          "id": "D",
+          "text": "Mixes the scan with decoy addresses"
+        }
+      ],
+      "answer": "D",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "The target sees several scanners at once, and yours is only one of them."
+    },
+    {
+      "id": "q53",
+      "type": "matching",
+      "prompt": "Match each service to what enumeration can reveal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SNMP",
+          "pair": "Running programs, users and network cards"
+        },
+        {
+          "id": "B",
+          "text": "LDAP",
+          "pair": "Users and groups of the directory"
+        },
+        {
+          "id": "C",
+          "text": "NFS",
+          "pair": "Folders shared by a Unix server"
+        },
+        {
+          "id": "D",
+          "text": "SMTP",
+          "pair": "Which mail users exist"
+        }
+      ],
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "Close what isn't needed, and ask for a login everywhere else."
+    },
+    {
+      "id": "q54",
+      "type": "command",
+      "prompt": "Type the command that lists the NFS exports of the server 192.0.2.10.",
+      "shell": "$",
+      "accept": [
+        "showmount -e 192.0.2.10",
+        "showmount --exports 192.0.2.10"
+      ],
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "An export that is open to everyone can be mounted by everyone."
+    },
+    {
+      "id": "q55",
+      "type": "multiple-choice",
+      "prompt": "Which version of SNMP encrypts the traffic and checks the user?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SNMPv1"
+        },
+        {
+          "id": "B",
+          "text": "SNMPv2c"
+        },
+        {
+          "id": "C",
+          "text": "SNMPv3"
+        },
+        {
+          "id": "D",
+          "text": "All versions do"
+        }
+      ],
+      "answer": "C",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "Older versions send the community string in plain text."
+    },
+    {
+      "id": "q56",
+      "type": "multiple-choice",
+      "prompt": "What does the NetBIOS code <20> mean in this output?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The host has been up for 20 days"
+        },
+        {
+          "id": "B",
+          "text": "The host has 20 users"
+        },
+        {
+          "id": "C",
+          "text": "The host is a domain controller"
+        },
+        {
+          "id": "D",
+          "text": "The host runs a file server service"
+        }
+      ],
+      "answer": "D",
+      "code": "C:\\> nbtstat -A 192.0.2.30\n   FILES01    <00>  UNIQUE  Registered\n   FILES01    <20>  UNIQUE  Registered",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "<1C> would point to domain controllers, and <00> is the workstation name."
+    },
+    {
+      "id": "q57",
+      "type": "multiple-choice",
+      "prompt": "How does an attacker use RPC enumeration on port 135?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To read the mail of the users"
+        },
+        {
+          "id": "B",
+          "text": "To list the services that a Windows host offers"
+        },
+        {
+          "id": "C",
+          "text": "To change the DNS zone that the host belongs to"
+        },
+        {
+          "id": "D",
+          "text": "To find the Wi-Fi password"
+        }
+      ],
+      "answer": "B",
+      "category": "Reconnaissance",
+      "difficulty": "intermediate",
+      "explanation": "rpcinfo does the same for port 111 on Unix."
+    },
+    {
+      "id": "q58",
+      "type": "multiple-choice",
+      "prompt": "Which part of a CVSS v3.1 score stays the same for everyone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The base score"
+        },
+        {
+          "id": "B",
+          "text": "The environmental score"
+        },
+        {
+          "id": "C",
+          "text": "The local score"
+        },
+        {
+          "id": "D",
+          "text": "The temporal score"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The other groups add the current situation and your own environment."
+    },
+    {
+      "id": "q59",
+      "type": "matching",
+      "prompt": "Match each kind of assessment to its view.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "External",
+          "pair": "What an attacker on the internet sees"
+        },
+        {
+          "id": "B",
+          "text": "Host-based",
+          "pair": "The settings of one computer"
+        },
+        {
+          "id": "C",
+          "text": "Wireless",
+          "pair": "The access points and their encryption"
+        },
+        {
+          "id": "D",
+          "text": "Database",
+          "pair": "Rights and flaws of data stores"
+        }
+      ],
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "A full picture needs several of them."
+    },
+    {
+      "id": "q60",
+      "type": "multiple-choice",
+      "prompt": "A flaw has a CVSS v3.1 score of 9.1. What is its severity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Critical"
+        },
+        {
+          "id": "B",
+          "text": "High"
+        },
+        {
+          "id": "C",
+          "text": "Medium"
+        },
+        {
+          "id": "D",
+          "text": "Severe"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Critical starts at 9.0, high at 7.0 and medium at 4.0."
+    },
+    {
+      "id": "q61",
+      "type": "multiple-choice",
+      "prompt": "What must a vulnerability report have besides the list of flaws?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Advice on how to fix them, in order"
+        },
+        {
+          "id": "B",
+          "text": "The source code of the scanner"
+        },
+        {
+          "id": "C",
+          "text": "The home address of the tester"
+        },
+        {
+          "id": "D",
+          "text": "A list of all closed ports"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The reader wants to know what to do first."
+    },
+    {
+      "id": "q62",
+      "type": "multiple-choice",
+      "prompt": "Which database gives CVE entries a score and a list of affected products?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Regional Internet Registry"
+        },
+        {
+          "id": "B",
+          "text": "The Wayback Machine"
+        },
+        {
+          "id": "C",
+          "text": "The Exploit Database"
+        },
+        {
+          "id": "D",
+          "text": "The National Vulnerability Database"
+        }
+      ],
+      "answer": "D",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The NVD is run by NIST. The Exploit Database holds exploit code."
+    },
+    {
+      "id": "q63",
+      "type": "matching",
+      "prompt": "Match each kind of password attack to an example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Online",
+          "pair": "Trying passwords on a login page"
+        },
+        {
+          "id": "B",
+          "text": "Offline",
+          "pair": "Cracking a stolen hash file"
+        },
+        {
+          "id": "C",
+          "text": "Passive",
+          "pair": "Sniffing a password in plain text"
+        },
+        {
+          "id": "D",
+          "text": "Non-electronic",
+          "pair": "Looking over a shoulder"
+        }
+      ],
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Lockouts help only against online attacks."
+    },
+    {
+      "id": "q64",
+      "type": "multiple-choice",
+      "prompt": "An ordinary user becomes administrator through a flaw. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Vertical privilege escalation"
+        },
+        {
+          "id": "B",
+          "text": "Lateral movement"
+        },
+        {
+          "id": "C",
+          "text": "Persistence"
+        },
+        {
+          "id": "D",
+          "text": "Horizontal privilege escalation"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Horizontal means reaching another account with the same rights."
+    },
+    {
+      "id": "q65",
+      "type": "command",
+      "prompt": "Type the command that clears the Windows Security log with wevtutil.",
+      "shell": "C:\\>",
+      "accept": [
+        "wevtutil cl Security",
+        "wevtutil clear-log Security",
+        "wevtutil.exe cl Security"
+      ],
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Clearing the log writes event 1102, so it leaves a trace. Copies on a central server stay safe."
+    },
+    {
+      "id": "q66",
+      "type": "multiple-choice",
+      "prompt": "Which attack gets the password hash of a domain account that runs a service?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kerberoasting"
+        },
+        {
+          "id": "B",
+          "text": "ARP poisoning"
+        },
+        {
+          "id": "C",
+          "text": "Bluesnarfing"
+        },
+        {
+          "id": "D",
+          "text": "Session fixation"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Any domain user can ask for the service ticket and crack it offline. Long random passwords stop it."
+    },
+    {
+      "id": "q67",
+      "type": "multiple-choice",
+      "prompt": "What does an attacker gain from a buffer overflow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Control over what the program runs next"
+        },
+        {
+          "id": "B",
+          "text": "A copy of the firewall rules"
+        },
+        {
+          "id": "C",
+          "text": "A list of the open ports on the host"
+        },
+        {
+          "id": "D",
+          "text": "A faster network card"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The input overwrites memory, such as the return address. Safe languages and checks on length prevent it."
+    },
+    {
+      "id": "q68",
+      "type": "multiple-choice",
+      "prompt": "What makes fileless malware hard for a classic virus scanner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs in memory without a file on the disk"
+        },
+        {
+          "id": "B",
+          "text": "It comes only by post, on a disk without a name"
+        },
+        {
+          "id": "C",
+          "text": "It works only on phones"
+        },
+        {
+          "id": "D",
+          "text": "It is always encrypted with AES"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It uses tools such as PowerShell or WMI. Look at behavior and script logs instead."
+    },
+    {
+      "id": "q69",
+      "type": "matching",
+      "prompt": "Match each part of malware to its job.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dropper",
+          "pair": "Installs the malware that it carries"
+        },
+        {
+          "id": "B",
+          "text": "Downloader",
+          "pair": "Fetches the malware from the internet"
+        },
+        {
+          "id": "C",
+          "text": "Crypter",
+          "pair": "Hides the malware from scanners"
+        },
+        {
+          "id": "D",
+          "text": "Payload",
+          "pair": "Does the actual damage"
+        }
+      ],
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Attackers buy these parts separately and combine them."
+    },
+    {
+      "id": "q70",
+      "type": "multiple-choice",
+      "prompt": "What marks an advanced persistent threat (APT)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A virus that spreads by accident"
+        },
+        {
+          "id": "B",
+          "text": "A flaw without a patch"
+        },
+        {
+          "id": "C",
+          "text": "A patient attacker with a clear target"
+        },
+        {
+          "id": "D",
+          "text": "A single very loud attack"
+        }
+      ],
+      "answer": "C",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Such groups stay for months and come back when they are thrown out."
+    },
+    {
+      "id": "q71",
+      "type": "multiple-choice",
+      "prompt": "What does static malware analysis look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The changes in the registry"
+        },
+        {
+          "id": "B",
+          "text": "The network traffic while it runs"
+        },
+        {
+          "id": "C",
+          "text": "The face of the attacker"
+        },
+        {
+          "id": "D",
+          "text": "The file, without running it"
+        }
+      ],
+      "answer": "D",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Hashes, strings, imports and code tell a lot. Packed files must be unpacked first."
+    },
+    {
+      "id": "q72",
+      "type": "multiple-choice",
+      "prompt": "How does a polymorphic virus avoid signatures?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes its code with each copy"
+        },
+        {
+          "id": "B",
+          "text": "It deletes itself after a second"
+        },
+        {
+          "id": "C",
+          "text": "It asks the user for permission"
+        },
+        {
+          "id": "D",
+          "text": "It infects only empty files"
+        }
+      ],
+      "answer": "A",
+      "category": "System Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The function stays the same, so its behavior can still be recognized."
+    },
+    {
+      "id": "q73",
+      "type": "multiple-choice",
+      "prompt": "What does MAC flooding do to an old switch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sends frames out of all ports"
+        },
+        {
+          "id": "B",
+          "text": "It gives out new IP addresses"
+        },
+        {
+          "id": "C",
+          "text": "It turns itself off for good"
+        },
+        {
+          "id": "D",
+          "text": "It encrypts all frames"
+        }
+      ],
+      "answer": "A",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The table is full, so the switch acts like a hub. Port security limits the addresses per port."
+    },
+    {
+      "id": "q74",
+      "type": "multiple-choice",
+      "prompt": "An attacker asks a DHCP server for every free address. What is this attack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "DHCP starvation"
+        },
+        {
+          "id": "B",
+          "text": "MAC cloning"
+        },
+        {
+          "id": "C",
+          "text": "ARP poisoning"
+        },
+        {
+          "id": "D",
+          "text": "DNS poisoning"
+        }
+      ],
+      "answer": "A",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "New devices get no address, or one from the attacker's own server. DHCP snooping helps."
+    },
+    {
+      "id": "q75",
+      "type": "multiple-choice",
+      "prompt": "Which switch feature drops ARP replies that don't match the DHCP table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Link aggregation"
+        },
+        {
+          "id": "B",
+          "text": "Dynamic ARP inspection"
+        },
+        {
+          "id": "C",
+          "text": "Spanning tree"
+        },
+        {
+          "id": "D",
+          "text": "Port mirroring"
+        }
+      ],
+      "answer": "B",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It uses the table that DHCP snooping builds."
+    },
+    {
+      "id": "q76",
+      "type": "multiple-choice",
+      "prompt": "How can you notice a sniffer that runs on a host in your network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its clock runs a few seconds too slow"
+        },
+        {
+          "id": "B",
+          "text": "Its monitor is always on"
+        },
+        {
+          "id": "C",
+          "text": "Its network card is in promiscuous mode"
+        },
+        {
+          "id": "D",
+          "text": "Its IP address ends in 255"
+        }
+      ],
+      "answer": "C",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Nmap has a script called sniffer-detect. Encryption makes sniffing useless in the first place."
+    },
+    {
+      "id": "q77",
+      "type": "matching",
+      "prompt": "Match each trick to its example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Quid pro quo",
+          "pair": "Free tech help in return for a login"
+        },
+        {
+          "id": "B",
+          "text": "Baiting",
+          "pair": "A USB stick with an interesting label"
+        },
+        {
+          "id": "C",
+          "text": "Vishing",
+          "pair": "A phone call from the 'bank'"
+        },
+        {
+          "id": "D",
+          "text": "Smishing",
+          "pair": "A text message about a parcel"
+        }
+      ],
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "All of them use trust, fear, greed or haste."
+    },
+    {
+      "id": "q78",
+      "type": "multiple-choice",
+      "prompt": "Which principle does this mail use: 'Pay within 30 minutes or lose your account'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Social proof"
+        },
+        {
+          "id": "B",
+          "text": "Urgency"
+        },
+        {
+          "id": "C",
+          "text": "Reciprocity"
+        },
+        {
+          "id": "D",
+          "text": "Liking"
+        }
+      ],
+      "answer": "B",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Haste keeps people from thinking. A good rule: the more urgent it sounds, the slower you go."
+    },
+    {
+      "id": "q79",
+      "type": "multiple-choice",
+      "prompt": "Which is a sign of an insider threat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone asks for security training"
+        },
+        {
+          "id": "B",
+          "text": "Someone locks the screen at lunch"
+        },
+        {
+          "id": "C",
+          "text": "Someone reports a phishing mail to the security team"
+        },
+        {
+          "id": "D",
+          "text": "Someone copies large amounts of data before leaving"
+        }
+      ],
+      "answer": "D",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "End accounts on the last day, and look at the weeks before."
+    },
+    {
+      "id": "q80",
+      "type": "multiple-choice",
+      "prompt": "A stranger opens a loan with Grace's name and ID number. What is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shoulder surfing"
+        },
+        {
+          "id": "B",
+          "text": "Identity theft"
+        },
+        {
+          "id": "C",
+          "text": "Piggybacking"
+        },
+        {
+          "id": "D",
+          "text": "Pharming"
+        }
+      ],
+      "answer": "B",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "A credit freeze and a police report limit the damage."
+    },
+    {
+      "id": "q81",
+      "type": "multiple-choice",
+      "prompt": "What helps most against social engineering?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A larger monitor for each employee"
+        },
+        {
+          "id": "B",
+          "text": "A faster internet connection"
+        },
+        {
+          "id": "C",
+          "text": "A firewall that inspects all of the web traffic"
+        },
+        {
+          "id": "D",
+          "text": "Training plus clear processes for risky requests"
+        }
+      ],
+      "answer": "D",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "People make fewer mistakes when a rule, such as calling back, takes the decision from them."
+    },
+    {
+      "id": "q82",
+      "type": "multiple-choice",
+      "prompt": "How does a SYN flood work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One very large file is uploaded"
+        },
+        {
+          "id": "B",
+          "text": "Many connections are started and never finished"
+        },
+        {
+          "id": "C",
+          "text": "Many mails are sent to one mailbox"
+        },
+        {
+          "id": "D",
+          "text": "All users are signed out at the same time"
+        }
+      ],
+      "answer": "B",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The table of half-open connections fills up. SYN cookies avoid storing them."
+    },
+    {
+      "id": "q83",
+      "type": "multiple-choice",
+      "prompt": "What does Slowloris do to a web server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sends a huge number of UDP packets"
+        },
+        {
+          "id": "B",
+          "text": "Deletes the web pages one by one"
+        },
+        {
+          "id": "C",
+          "text": "Changes the DNS record of the server"
+        },
+        {
+          "id": "D",
+          "text": "Keeps many connections open with tiny pieces"
+        }
+      ],
+      "answer": "D",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It needs almost no bandwidth. Timeouts and a reverse proxy help."
+    },
+    {
+      "id": "q84",
+      "type": "multiple-choice",
+      "prompt": "Which computers form a botnet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Infected devices that obey one controller"
+        },
+        {
+          "id": "B",
+          "text": "Computers with the same processor"
+        },
+        {
+          "id": "C",
+          "text": "All phones of one company"
+        },
+        {
+          "id": "D",
+          "text": "Servers in the same data center"
+        }
+      ],
+      "answer": "A",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The Mirai botnet used cameras and routers with default passwords."
+    },
+    {
+      "id": "q85",
+      "type": "multiple-choice",
+      "prompt": "A flood of 2 Tbit/s is larger than your line. Where must it be stopped?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On each server by itself"
+        },
+        {
+          "id": "B",
+          "text": "At the firewall in your office"
+        },
+        {
+          "id": "C",
+          "text": "On the laptops of the users"
+        },
+        {
+          "id": "D",
+          "text": "At the provider or a scrubbing service"
+        }
+      ],
+      "answer": "D",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "If the line is full, nothing behind it can help. Anycast spreads the load over many sites."
+    },
+    {
+      "id": "q86",
+      "type": "multiple-choice",
+      "prompt": "What does the cookie flag HttpOnly prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cookie works only over HTTPS"
+        },
+        {
+          "id": "B",
+          "text": "The cookie is never sent to the server"
+        },
+        {
+          "id": "C",
+          "text": "Scripts on the page can't read the cookie"
+        },
+        {
+          "id": "D",
+          "text": "The cookie never expires"
+        }
+      ],
+      "answer": "C",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It limits what XSS can steal. Secure is the flag for HTTPS."
+    },
+    {
+      "id": "q87",
+      "type": "multiple-choice",
+      "prompt": "In session fixation, what does the attacker do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Deletes the victim's session"
+        },
+        {
+          "id": "B",
+          "text": "Gives the victim a session ID they already know"
+        },
+        {
+          "id": "C",
+          "text": "Guesses the victim's password"
+        },
+        {
+          "id": "D",
+          "text": "Copies the victim's screen while they are typing"
+        }
+      ],
+      "answer": "B",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The victim signs in with that ID, and the attacker uses it. A new ID at sign-in stops it."
+    },
+    {
+      "id": "q88",
+      "type": "multiple-choice",
+      "prompt": "What must an attacker predict for TCP session hijacking?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name of the router"
+        },
+        {
+          "id": "B",
+          "text": "The size of the window on the screen"
+        },
+        {
+          "id": "C",
+          "text": "The user's password"
+        },
+        {
+          "id": "D",
+          "text": "The next sequence number"
+        }
+      ],
+      "answer": "D",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Random starting numbers and encryption make this very hard today."
+    },
+    {
+      "id": "q89",
+      "type": "multiple-choice",
+      "prompt": "Why are session IDs such as 1001, 1002 and 1003 a problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They slow the server down"
+        },
+        {
+          "id": "B",
+          "text": "They can't be stored in a database"
+        },
+        {
+          "id": "C",
+          "text": "An attacker can guess the next one"
+        },
+        {
+          "id": "D",
+          "text": "They are too long for a cookie"
+        }
+      ],
+      "answer": "C",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Use long random values from a secure generator."
+    },
+    {
+      "id": "q90",
+      "type": "multi-select",
+      "prompt": "Which steps protect sessions? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TLS on every page"
+        },
+        {
+          "id": "B",
+          "text": "The session ID in the web address"
+        },
+        {
+          "id": "C",
+          "text": "Sign-out ends the session on the server"
+        },
+        {
+          "id": "D",
+          "text": "A new session ID after sign-in"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "An ID in the address ends up in logs, bookmarks and links to other sites."
+    },
+    {
+      "id": "q91",
+      "type": "matching",
+      "prompt": "Match each device to its job.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "IDS",
+          "pair": "Reports suspicious traffic"
+        },
+        {
+          "id": "B",
+          "text": "IPS",
+          "pair": "Blocks suspicious traffic"
+        },
+        {
+          "id": "C",
+          "text": "Packet filter",
+          "pair": "Decides by address and port"
+        },
+        {
+          "id": "D",
+          "text": "Proxy",
+          "pair": "Speaks to the server for the client"
+        }
+      ],
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "A next-generation firewall combines several of these."
+    },
+    {
+      "id": "q92",
+      "type": "multiple-choice",
+      "prompt": "Which kind of IDS notices an attack that nobody has seen before?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One that is switched off"
+        },
+        {
+          "id": "B",
+          "text": "One based on signatures"
+        },
+        {
+          "id": "C",
+          "text": "One without any rules"
+        },
+        {
+          "id": "D",
+          "text": "One based on anomalies"
+        }
+      ],
+      "answer": "D",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It learns what is normal. The price is more false alarms."
+    },
+    {
+      "id": "q93",
+      "type": "multiple-choice",
+      "prompt": "An attacker sends blocked traffic inside DNS queries. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Flooding"
+        },
+        {
+          "id": "B",
+          "text": "Spoofing"
+        },
+        {
+          "id": "C",
+          "text": "Tunneling"
+        },
+        {
+          "id": "D",
+          "text": "Fragmentation"
+        }
+      ],
+      "answer": "C",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The firewall sees an allowed protocol. Inspect the content and the amount of DNS traffic."
+    },
+    {
+      "id": "q94",
+      "type": "multiple-choice",
+      "prompt": "What may give a honeypot away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses more electricity than other hosts"
+        },
+        {
+          "id": "B",
+          "text": "It has an IP address"
+        },
+        {
+          "id": "C",
+          "text": "It answers in ways a real system wouldn't"
+        },
+        {
+          "id": "D",
+          "text": "It has a login page"
+        }
+      ],
+      "answer": "C",
+      "category": "Network & Perimeter Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Attackers look for odd delays, empty folders and services that don't fit together."
+    },
+    {
+      "id": "q95",
+      "type": "multiple-choice",
+      "prompt": "A web server lists the files of a folder in the browser. What should be changed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add more files to the folder"
+        },
+        {
+          "id": "B",
+          "text": "Allow only one visitor"
+        },
+        {
+          "id": "C",
+          "text": "Rename the web server"
+        },
+        {
+          "id": "D",
+          "text": "Turn off directory listing"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Backups and settings are often found this way."
+    },
+    {
+      "id": "q96",
+      "type": "multiple-choice",
+      "prompt": "What is web cache poisoning?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cache is deleted by mistake"
+        },
+        {
+          "id": "B",
+          "text": "A harmful answer is stored and sent to others"
+        },
+        {
+          "id": "C",
+          "text": "The cache of a browser is full"
+        },
+        {
+          "id": "D",
+          "text": "A server is set up so that it stores no pages"
+        }
+      ],
+      "answer": "B",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It works when a part of the request changes the page but isn't part of the cache key."
+    },
+    {
+      "id": "q97",
+      "type": "ordering",
+      "prompt": "Put these steps of patch management in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Learn about the patch"
+        },
+        {
+          "id": "B",
+          "text": "Test it on a copy of the server"
+        },
+        {
+          "id": "C",
+          "text": "Get the change approved"
+        },
+        {
+          "id": "D",
+          "text": "Install it on the live server"
+        },
+        {
+          "id": "E",
+          "text": "Check that it worked"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Keep a way back in case the patch breaks something."
+    },
+    {
+      "id": "q98",
+      "type": "multiple-choice",
+      "prompt": "Which HTTP method should be off, if it lets strangers upload files to the server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HEAD"
+        },
+        {
+          "id": "B",
+          "text": "GET"
+        },
+        {
+          "id": "C",
+          "text": "PUT"
+        },
+        {
+          "id": "D",
+          "text": "OPTIONS"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "OPTIONS may show which methods are allowed."
+    },
+    {
+      "id": "q99",
+      "type": "multiple-choice",
+      "prompt": "What does a defacement attack do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Changes the pages that visitors see"
+        },
+        {
+          "id": "B",
+          "text": "Reads the server's memory"
+        },
+        {
+          "id": "C",
+          "text": "Copies the certificate"
+        },
+        {
+          "id": "D",
+          "text": "Slows the server down for a while"
+        }
+      ],
+      "answer": "A",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Compare the files to known hashes to notice it quickly."
+    },
+    {
+      "id": "q100",
+      "type": "matching",
+      "prompt": "Match each flaw to its example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Broken access control",
+          "pair": "A user opens /admin without the right"
+        },
+        {
+          "id": "B",
+          "text": "Security misconfiguration",
+          "pair": "The default password is still set"
+        },
+        {
+          "id": "C",
+          "text": "Cryptographic failure",
+          "pair": "Passwords are stored as plain MD5"
+        },
+        {
+          "id": "D",
+          "text": "Injection",
+          "pair": "Input becomes part of a command"
+        }
+      ],
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "All four are in the OWASP Top 10."
+    },
+    {
+      "id": "q101",
+      "type": "multiple-choice",
+      "prompt": "A shop checks the price only with JavaScript in the browser. How can a tester pay less?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reload the page many times"
+        },
+        {
+          "id": "B",
+          "text": "Use a smaller screen"
+        },
+        {
+          "id": "C",
+          "text": "Change the request in a proxy"
+        },
+        {
+          "id": "D",
+          "text": "Delete the browser history"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Everything in the browser is under the user's control. The server must check again."
+    },
+    {
+      "id": "q102",
+      "type": "multiple-choice",
+      "prompt": "What is a web shell?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A shop that sells web space"
+        },
+        {
+          "id": "B",
+          "text": "A script on the server that runs commands"
+        },
+        {
+          "id": "C",
+          "text": "A tool for writing web pages"
+        },
+        {
+          "id": "D",
+          "text": "A browser that has no tabs or buttons"
+        }
+      ],
+      "answer": "B",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It often arrives through a file upload. Look for new files that nobody deployed."
+    },
+    {
+      "id": "q103",
+      "type": "multiple-choice",
+      "prompt": "How can a receiver check that a webhook really comes from the right service?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look at the time of day"
+        },
+        {
+          "id": "B",
+          "text": "Answer it with a mail"
+        },
+        {
+          "id": "C",
+          "text": "Answer it with a mail to support"
+        },
+        {
+          "id": "D",
+          "text": "Check the signature in its header"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Both sides share a secret. A timestamp in the signature also stops replays."
+    },
+    {
+      "id": "q104",
+      "type": "multiple-choice",
+      "prompt": "Which input is a quick first test for SQL injection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A plus sign"
+        },
+        {
+          "id": "B",
+          "text": "A long space"
+        },
+        {
+          "id": "C",
+          "text": "A capital letter"
+        },
+        {
+          "id": "D",
+          "text": "A single quote"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "An error or a changed page shows that the input reaches the query."
+    },
+    {
+      "id": "q105",
+      "type": "multiple-choice",
+      "prompt": "A page never shows errors or data, but this input makes it answer five seconds later. Which kind of injection is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Second-order"
+        },
+        {
+          "id": "B",
+          "text": "Union-based"
+        },
+        {
+          "id": "C",
+          "text": "Time-based blind"
+        },
+        {
+          "id": "D",
+          "text": "Error-based"
+        }
+      ],
+      "answer": "C",
+      "code": "id=1; IF (1=1) WAITFOR DELAY '0:0:5'--",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The delay is the answer to a yes or no question, so data can be read letter by letter."
+    },
+    {
+      "id": "q106",
+      "type": "multiple-choice",
+      "prompt": "How do attackers get SQL keywords past a simple filter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By typing each of the letters much more slowly"
+        },
+        {
+          "id": "B",
+          "text": "With comments or mixed case, such as UN/**/ION"
+        },
+        {
+          "id": "C",
+          "text": "By using a larger font"
+        },
+        {
+          "id": "D",
+          "text": "By leaving out the keywords"
+        }
+      ],
+      "answer": "B",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Filters are a second line of defense only."
+    },
+    {
+      "id": "q107",
+      "type": "multiple-choice",
+      "prompt": "What prevents SQL injection best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hiding error messages"
+        },
+        {
+          "id": "B",
+          "text": "A faster database"
+        },
+        {
+          "id": "C",
+          "text": "Prepared statements"
+        },
+        {
+          "id": "D",
+          "text": "A longer table name"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Application Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The query and the values travel separately, so input never becomes code."
+    },
+    {
+      "id": "q108",
+      "type": "matching",
+      "prompt": "Match each standard to its encryption.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "WEP",
+          "pair": "RC4 with a short IV, broken"
+        },
+        {
+          "id": "B",
+          "text": "WPA",
+          "pair": "TKIP, a stopgap"
+        },
+        {
+          "id": "C",
+          "text": "WPA2",
+          "pair": "AES with CCMP"
+        },
+        {
+          "id": "D",
+          "text": "WPA3",
+          "pair": "SAE, safe against offline guessing"
+        }
+      ],
+      "category": "Wireless Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Turn off WEP and WPA everywhere."
+    },
+    {
+      "id": "q109",
+      "type": "multiple-choice",
+      "prompt": "What does the KRACK attack exploit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cable without shielding"
+        },
+        {
+          "id": "B",
+          "text": "A weak password on the router"
+        },
+        {
+          "id": "C",
+          "text": "A key that is installed again in the handshake"
+        },
+        {
+          "id": "D",
+          "text": "A flaw in the pairing of Bluetooth devices"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Forged messages make the client reuse numbers that must be used only once. Updates fix it."
+    },
+    {
+      "id": "q110",
+      "type": "multiple-choice",
+      "prompt": "Which mode must a wireless card support to capture all frames in the air?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Managed mode"
+        },
+        {
+          "id": "B",
+          "text": "Safe mode"
+        },
+        {
+          "id": "C",
+          "text": "Monitor mode"
+        },
+        {
+          "id": "D",
+          "text": "Airplane mode"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Hacking",
+      "difficulty": "intermediate",
+      "explanation": "airmon-ng start wlan0 switches it on."
+    },
+    {
+      "id": "q111",
+      "type": "multiple-choice",
+      "prompt": "What is bluesnarfing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sending jokes over Bluetooth"
+        },
+        {
+          "id": "B",
+          "text": "Pairing two headsets"
+        },
+        {
+          "id": "C",
+          "text": "Stealing data over Bluetooth"
+        },
+        {
+          "id": "D",
+          "text": "Blocking a Bluetooth channel"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Keep Bluetooth off or hidden when you don't use it, and install updates."
+    },
+    {
+      "id": "q112",
+      "type": "multiple-choice",
+      "prompt": "An employee plugs a private access point into the office network. What is it called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An evil twin"
+        },
+        {
+          "id": "B",
+          "text": "A captive portal"
+        },
+        {
+          "id": "C",
+          "text": "A rogue access point"
+        },
+        {
+          "id": "D",
+          "text": "A repeater"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It opens the wired network to everyone nearby. Wireless intrusion prevention finds it."
+    },
+    {
+      "id": "q113",
+      "type": "multiple-choice",
+      "prompt": "An Android flashlight app wants to read text messages. What is the risk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It could steal one-time codes"
+        },
+        {
+          "id": "B",
+          "text": "It makes texts longer"
+        },
+        {
+          "id": "C",
+          "text": "It stops the camera"
+        },
+        {
+          "id": "D",
+          "text": "It uses more light"
+        }
+      ],
+      "answer": "A",
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "An app should ask only for what its job needs."
+    },
+    {
+      "id": "q114",
+      "type": "multiple-choice",
+      "prompt": "What can a company do with mobile device management when a phone is lost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lock it and erase it remotely"
+        },
+        {
+          "id": "B",
+          "text": "Change its phone number to private"
+        },
+        {
+          "id": "C",
+          "text": "Call the thief on video"
+        },
+        {
+          "id": "D",
+          "text": "Print a new phone"
+        }
+      ],
+      "answer": "A",
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The phone must be enrolled beforehand."
+    },
+    {
+      "id": "q115",
+      "type": "multiple-choice",
+      "prompt": "What is SIM swapping?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two phones share one battery"
+        },
+        {
+          "id": "B",
+          "text": "The victim's number is moved to the attacker's card"
+        },
+        {
+          "id": "C",
+          "text": "A SIM card is cloned in the shop window"
+        },
+        {
+          "id": "D",
+          "text": "A phone uses two SIM cards from two different providers"
+        }
+      ],
+      "answer": "B",
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Codes sent by text then reach the attacker. Use an app or a passkey instead."
+    },
+    {
+      "id": "q116",
+      "type": "command",
+      "prompt": "Type the adb command that installs the file app.apk on a connected Android device.",
+      "shell": "$",
+      "accept": [
+        "adb install app.apk"
+      ],
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "The device needs USB debugging. Turn it off again after the test."
+    },
+    {
+      "id": "q117",
+      "type": "multi-select",
+      "prompt": "Which are common weaknesses of IoT devices? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No updates"
+        },
+        {
+          "id": "B",
+          "text": "Too much memory"
+        },
+        {
+          "id": "C",
+          "text": "Default passwords"
+        },
+        {
+          "id": "D",
+          "text": "Unencrypted traffic"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "OWASP keeps a list of the most common IoT problems."
+    },
+    {
+      "id": "q118",
+      "type": "multiple-choice",
+      "prompt": "How does a rolling code protect a car key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The key turns in the lock"
+        },
+        {
+          "id": "B",
+          "text": "The battery lasts longer"
+        },
+        {
+          "id": "C",
+          "text": "The signal is very loud"
+        },
+        {
+          "id": "D",
+          "text": "Each signal is valid only once"
+        }
+      ],
+      "answer": "D",
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Attackers try to jam and record a code before the car has heard it."
+    },
+    {
+      "id": "q119",
+      "type": "multiple-choice",
+      "prompt": "What does a PLC do in a factory?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Prints labels for parcels"
+        },
+        {
+          "id": "B",
+          "text": "Counts the visitors"
+        },
+        {
+          "id": "C",
+          "text": "Stores the mail of the staff"
+        },
+        {
+          "id": "D",
+          "text": "Controls machines in real time"
+        }
+      ],
+      "answer": "D",
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "Safety comes first in OT, then availability. That is why patches wait for a planned stop."
+    },
+    {
+      "id": "q120",
+      "type": "multiple-choice",
+      "prompt": "What was special about Stuxnet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It spread only by mail, from one office to another"
+        },
+        {
+          "id": "B",
+          "text": "It encrypted files for ransom"
+        },
+        {
+          "id": "C",
+          "text": "It changed the behavior of industrial controllers"
+        },
+        {
+          "id": "D",
+          "text": "It attacked only phones"
+        }
+      ],
+      "answer": "C",
+      "category": "Mobile, IoT & OT Hacking",
+      "difficulty": "intermediate",
+      "explanation": "It hid the change by showing normal values to the operators."
+    },
+    {
+      "id": "q121",
+      "type": "matching",
+      "prompt": "Match each cloud service to its model.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A virtual machine",
+          "pair": "IaaS"
+        },
+        {
+          "id": "B",
+          "text": "A platform that runs your code",
+          "pair": "PaaS"
+        },
+        {
+          "id": "C",
+          "text": "Webmail",
+          "pair": "SaaS"
+        },
+        {
+          "id": "D",
+          "text": "A single function on demand",
+          "pair": "FaaS"
+        }
+      ],
+      "category": "Cloud Computing",
+      "difficulty": "intermediate",
+      "explanation": "The more the provider runs, the less you patch, but your data stays your job."
+    },
+    {
+      "id": "q122",
+      "type": "multiple-choice",
+      "prompt": "What does Kubernetes do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Registers domain names"
+        },
+        {
+          "id": "B",
+          "text": "Encrypts hard disks"
+        },
+        {
+          "id": "C",
+          "text": "Starts, spreads and restarts containers"
+        },
+        {
+          "id": "D",
+          "text": "Scans source code for passwords"
+        }
+      ],
+      "answer": "C",
+      "category": "Cloud Computing",
+      "difficulty": "intermediate",
+      "explanation": "Protect its API server: whoever controls it controls all containers."
+    },
+    {
+      "id": "q123",
+      "type": "multiple-choice",
+      "prompt": "A serverless function reads data from every bucket, but needs only one. What is the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A shorter function name"
+        },
+        {
+          "id": "B",
+          "text": "A larger amount of memory"
+        },
+        {
+          "id": "C",
+          "text": "A role with rights to that one bucket"
+        },
+        {
+          "id": "D",
+          "text": "A second copy of the function"
+        }
+      ],
+      "answer": "C",
+      "category": "Cloud Computing",
+      "difficulty": "intermediate",
+      "explanation": "If the function is attacked, it can only reach what its role allows."
+    },
+    {
+      "id": "q124",
+      "type": "multiple-choice",
+      "prompt": "How do attackers find open storage buckets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They read the electricity bill"
+        },
+        {
+          "id": "B",
+          "text": "They scan the Wi-Fi in the company's offices"
+        },
+        {
+          "id": "C",
+          "text": "They ask the provider on the phone"
+        },
+        {
+          "id": "D",
+          "text": "They guess names built from the company's name"
+        }
+      ],
+      "answer": "D",
+      "category": "Cloud Computing",
+      "difficulty": "intermediate",
+      "explanation": "Block public access for the whole account, not bucket by bucket."
+    },
+    {
+      "id": "q125",
+      "type": "multiple-choice",
+      "prompt": "Why are ECB-encrypted pictures still recognizable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The key is stored in the picture"
+        },
+        {
+          "id": "B",
+          "text": "ECB uses no key"
+        },
+        {
+          "id": "C",
+          "text": "The colors are not encrypted"
+        },
+        {
+          "id": "D",
+          "text": "Equal blocks give equal results"
+        }
+      ],
+      "answer": "D",
+      "category": "Cryptography",
+      "difficulty": "intermediate",
+      "explanation": "Use a mode such as GCM, which also notices changes."
+    },
+    {
+      "id": "q126",
+      "type": "multiple-choice",
+      "prompt": "Which tools protect single emails from end to end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TLS and IPsec"
+        },
+        {
+          "id": "B",
+          "text": "PGP and S/MIME"
+        },
+        {
+          "id": "C",
+          "text": "SPF and DMARC"
+        },
+        {
+          "id": "D",
+          "text": "BitLocker and FileVault"
+        }
+      ],
+      "answer": "B",
+      "category": "Cryptography",
+      "difficulty": "intermediate",
+      "explanation": "TLS protects the mail only between two servers."
+    },
+    {
+      "id": "q127",
+      "type": "multiple-choice",
+      "prompt": "An attacker has both the plain text and its encrypted form. Which attack is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Side-channel"
+        },
+        {
+          "id": "B",
+          "text": "Known-plaintext"
+        },
+        {
+          "id": "C",
+          "text": "Birthday"
+        },
+        {
+          "id": "D",
+          "text": "Ciphertext-only"
+        }
+      ],
+      "answer": "B",
+      "category": "Cryptography",
+      "difficulty": "intermediate",
+      "explanation": "A good cipher such as AES resists it."
+    },
+    {
+      "id": "q128",
+      "type": "multiple-choice",
+      "prompt": "What does the root certificate authority sign?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The hard disks of the servers"
+        },
+        {
+          "id": "B",
+          "text": "The passwords of the users"
+        },
+        {
+          "id": "C",
+          "text": "Every web page that uses an encrypted link"
+        },
+        {
+          "id": "D",
+          "text": "The certificates of the authorities below it"
+        }
+      ],
+      "answer": "D",
+      "category": "Cryptography",
+      "difficulty": "intermediate",
+      "explanation": "The root key stays offline. Browsers trust the chain that ends at it."
+    },
+    {
+      "id": "q129",
+      "type": "multiple-choice",
+      "prompt": "What can quantum computers one day do to RSA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Turn it into a hash"
+        },
+        {
+          "id": "B",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "C",
+          "text": "Make it faster for all users"
+        },
+        {
+          "id": "D",
+          "text": "Break it by factoring large numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "Cryptography",
+      "difficulty": "intermediate",
+      "explanation": "NIST has published post-quantum standards such as ML-KEM. AES-256 stays usable."
+    },
+    {
+      "id": "q130",
+      "type": "command",
+      "prompt": "Type the openssl command that prints the SHA-256 digest of file.iso.",
+      "shell": "$",
+      "accept": [
+        "openssl dgst -sha256 file.iso",
+        "openssl sha256 file.iso"
+      ],
+      "category": "Cryptography",
+      "difficulty": "intermediate",
+      "explanation": "Compare it to the value on the maker's page, loaded over HTTPS."
     }
   ]
 }

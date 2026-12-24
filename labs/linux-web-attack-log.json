@@ -1,0 +1,144 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "linux-web-attack-log",
+  "title": "Linux: the shop that told too much",
+  "description": "The web shop had errors in the night. Read its access log, find the visitor behind them, follow each step of the attack, and see whether data left the server.",
+  "tags": [
+    "linux",
+    "bash",
+    "incident-response",
+    "blue-team",
+    "web-apps",
+    "logs",
+    "sql-injection",
+    "security-plus",
+    "cysa-plus"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "soc01",
+  "user": "analyst",
+  "cwd": "/home/analyst/web",
+  "timeLimit": 720,
+  "briefing": "You are an analyst. The folder ~/web holds access.log, the web shop's log of last night.\n\nThe columns, split at spaces: 1 address, 4 time, 6 method, 7 page, 9 status, 10 bytes sent.\n\n  awk '{print $1}' FILE          one column\n  ... | sort | uniq -c           count equal lines\n  ... | sort -rn                 biggest number first\n  grep '\" 500 ' FILE             lines with status 500\n\n200 is fine, 404 means not found, and 500 is an error in the application. %20 is a space and %27 is a single quote.",
+  "objectives": [
+    {
+      "id": "status",
+      "task": "How many answers of each status are there? Count the values in column 9.",
+      "hint": "awk '{print $9}' access.log | sort | uniq -c",
+      "accept": [
+        "awk '{print $9}' access.log | sort | uniq -c",
+        "awk '{print $9}' access.log | sort | uniq -c | sort -rn",
+        "awk '{print $9}' access.log | sort | uniq -c | sort -nr",
+        "cut -d' ' -f9 access.log | sort | uniq -c",
+        "cut -d' ' -f9 access.log | sort | uniq -c | sort -rn"
+      ],
+      "explanation": "Two errors with status 500 and a small group of 404. On a quiet night, both are worth a look."
+    },
+    {
+      "id": "errors",
+      "task": "Show the two requests that ended with status 500.",
+      "hint": "grep '\" 500 ' access.log",
+      "accept": [
+        "grep '\" 500 ' access.log",
+        "grep ' 500 ' access.log",
+        "grep \" 500 \" access.log"
+      ],
+      "explanation": "One address made both. A quote (%27) and the words UNION SELECT don't belong in an item number: this is SQL injection."
+    },
+    {
+      "id": "count",
+      "task": "How many requests did 203.0.113.50 make in all? Count them.",
+      "hint": "grep -c '^203.0.113.50 ' access.log",
+      "accept": [
+        "grep -c '^203.0.113.50 ' access.log",
+        "grep -c \"^203.0.113.50 \" access.log",
+        "grep -c 203.0.113.50 access.log",
+        "grep -c '203.0.113.50' access.log",
+        "grep -c \"203.0.113.50\" access.log",
+        "grep -c '^203.0.113.50' access.log",
+        "grep 203.0.113.50 access.log | wc -l",
+        "grep '203.0.113.50' access.log | wc -l"
+      ],
+      "explanation": "Only a dozen. An attack doesn't have to be loud."
+    },
+    {
+      "id": "story",
+      "task": "Read all requests of that address, in order.",
+      "hint": "grep '^203.0.113.50 ' access.log",
+      "accept": [
+        "grep '^203.0.113.50 ' access.log",
+        "grep \"^203.0.113.50 \" access.log",
+        "grep 203.0.113.50 access.log",
+        "grep '203.0.113.50' access.log",
+        "grep \"203.0.113.50\" access.log",
+        "grep '^203.0.113.50' access.log"
+      ],
+      "explanation": "First it looks for forgotten files and finds none. Then it tests the item page, and the number of columns fits at the second try."
+    },
+    {
+      "id": "pages",
+      "task": "Show only the pages it asked for (column 7).",
+      "hint": "grep 203.0.113.50 access.log | awk '{print $7}'",
+      "accept": [
+        "grep 203.0.113.50 access.log | awk '{print $7}'",
+        "grep 203.0.113.50 access.log | cut -d' ' -f7",
+        "grep '^203.0.113.50 ' access.log | awk '{print $7}'",
+        "grep '^203.0.113.50 ' access.log | cut -d' ' -f7",
+        "grep '203.0.113.50' access.log | awk '{print $7}'",
+        "grep '203.0.113.50' access.log | cut -d' ' -f7"
+      ],
+      "explanation": "The last page asks for the names and mail addresses in the table users."
+    },
+    {
+      "id": "union",
+      "task": "Which UNION requests got a normal page back? Show the lines with UNION and status 200.",
+      "hint": "grep UNION access.log | grep '\" 200 '",
+      "accept": [
+        "grep UNION access.log | grep '\" 200 '",
+        "grep UNION access.log | grep ' 200 '",
+        "grep UNION access.log | grep \" 200 \"",
+        "grep 'UNION' access.log | grep ' 200 '",
+        "grep ' 200 ' access.log | grep UNION"
+      ],
+      "explanation": "Status 200 means that the database answered. An attempt has become a break-in."
+    },
+    {
+      "id": "bytes",
+      "task": "How much data left? Show the biggest answer: sort column 10 and take the first line.",
+      "hint": "awk '{print $10}' access.log | sort -rn | head -n 1",
+      "accept": [
+        "awk '{print $10}' access.log | sort -rn | head -n 1",
+        "awk '{print $10}' access.log | sort -rn | head -1",
+        "awk '{print $10}' access.log | sort -nr | head -n 1",
+        "awk '{print $10}' access.log | sort -nr | head -1",
+        "cut -d' ' -f10 access.log | sort -rn | head -n 1",
+        "cut -d' ' -f10 access.log | sort -nr | head -n 1"
+      ],
+      "explanation": "918,442 bytes, when a normal page has at most 9,000. The list of users is gone."
+    },
+    {
+      "id": "normal",
+      "task": "Did anyone else try it? Count the lines with UNION that do not come from 203.0.113.50.",
+      "hint": "grep UNION access.log | grep -vc 203.0.113.50",
+      "accept": [
+        "grep UNION access.log | grep -vc 203.0.113.50",
+        "grep UNION access.log | grep -cv 203.0.113.50",
+        "grep UNION access.log | grep -v -c 203.0.113.50",
+        "grep UNION access.log | grep -v 203.0.113.50 | wc -l",
+        "grep UNION access.log | grep -vc '203.0.113.50'"
+      ],
+      "explanation": "None. Now report it: keep the log, take the item page offline, fix it with prepared statements, and ask the legal team who must be told, because personal data was taken.",
+      "output": "0"
+    }
+  ],
+  "files": [
+    {
+      "path": "/home/analyst/web/access.log",
+      "content": "198.51.100.57 - - [22/Dec/2026:01:00:48 +0000] \"GET /item?id=12 HTTP/1.1\" 200 5143 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:01:01:19 +0000] \"GET /search?q=boots HTTP/1.1\" 200 3180 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:01:01:19 +0000] \"GET /item?id=7 HTTP/1.1\" 200 3816 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:01:04:25 +0000] \"GET /search?q=boots HTTP/1.1\" 200 7613 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:01:05:10 +0000] \"GET /item?id=7 HTTP/1.1\" 200 3065 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:01:15:52 +0000] \"GET / HTTP/1.1\" 200 8218 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:01:16:25 +0000] \"GET /cart HTTP/1.1\" 200 7010 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:01:21:38 +0000] \"GET /shoes HTTP/1.1\" 200 4054 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:01:22:14 +0000] \"GET /search?q=boots HTTP/1.1\" 200 8752 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:01:33:23 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 2287 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:01:35:27 +0000] \"GET /shoes HTTP/1.1\" 200 4330 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:01:42:31 +0000] \"GET /search?q=boots HTTP/1.1\" 200 2531 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:01:42:37 +0000] \"GET /item?id=12 HTTP/1.1\" 200 6669 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:01:49:01 +0000] \"GET / HTTP/1.1\" 200 2013 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:01:49:42 +0000] \"GET /search?q=boots HTTP/1.1\" 200 3322 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:01:49:52 +0000] \"GET /search?q=boots HTTP/1.1\" 200 5845 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:01:58:10 +0000] \"GET /cart HTTP/1.1\" 200 7387 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:01:58:21 +0000] \"GET / HTTP/1.1\" 200 7256 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:02:05:27 +0000] \"GET /search?q=boots HTTP/1.1\" 200 564 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:02:06:13 +0000] \"GET /cart HTTP/1.1\" 200 836 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:02:09:05 +0000] \"GET / HTTP/1.1\" 200 4502 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:02:10:11 +0000] \"GET /search?q=boots HTTP/1.1\" 200 8494 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:00 +0000] \"GET /admin HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:03 +0000] \"GET /backup.zip HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:06 +0000] \"GET /.git/config HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:09 +0000] \"GET /old HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:12 +0000] \"GET /test.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:15 +0000] \"GET /phpinfo.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:18 +0000] \"GET /db.sql HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:14:21 +0000] \"GET /wp-login.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:16:10 +0000] \"GET /item?id=12%27 HTTP/1.1\" 500 812 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:16:44 +0000] \"GET /item?id=12%20UNION%20SELECT%201,2,3 HTTP/1.1\" 500 812 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:02:17:04 +0000] \"GET /item?id=12 HTTP/1.1\" 200 8474 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:17:05 +0000] \"GET /item?id=12%20UNION%20SELECT%201,2,3,4 HTTP/1.1\" 200 2210 \"-\" \"Mozilla/5.0\"\n203.0.113.50 - - [22/Dec/2026:02:18:31 +0000] \"GET /item?id=12%20UNION%20SELECT%20name,mail,3,4%20FROM%20users HTTP/1.1\" 200 918442 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:02:20:15 +0000] \"GET /item?id=7 HTTP/1.1\" 200 4225 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:02:21:32 +0000] \"GET /search?q=boots HTTP/1.1\" 200 4606 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:02:24:14 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 2674 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:02:26:21 +0000] \"GET /item?id=12 HTTP/1.1\" 200 5268 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:02:27:38 +0000] \"GET /shoes HTTP/1.1\" 200 6757 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:02:28:54 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 1985 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:02:33:21 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 4422 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:02:35:32 +0000] \"GET / HTTP/1.1\" 200 3835 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:02:36:53 +0000] \"GET /search?q=boots HTTP/1.1\" 200 3934 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:02:38:08 +0000] \"GET /item?id=12 HTTP/1.1\" 200 5768 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:02:41:26 +0000] \"GET / HTTP/1.1\" 200 8534 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:02:48:44 +0000] \"GET /item?id=7 HTTP/1.1\" 200 1368 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:03:03:03 +0000] \"GET /item?id=7 HTTP/1.1\" 200 7961 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:03:04:07 +0000] \"GET /shoes HTTP/1.1\" 200 6830 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:03:05:38 +0000] \"GET /shoes HTTP/1.1\" 200 7384 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:03:10:18 +0000] \"GET / HTTP/1.1\" 200 7125 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:03:16:38 +0000] \"GET /item?id=12 HTTP/1.1\" 200 8241 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:03:17:03 +0000] \"GET / HTTP/1.1\" 200 7809 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:03:23:30 +0000] \"GET /search?q=boots HTTP/1.1\" 200 6375 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:03:25:51 +0000] \"GET /cart HTTP/1.1\" 200 4549 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:03:28:41 +0000] \"GET /item?id=12 HTTP/1.1\" 200 1220 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:03:31:23 +0000] \"GET /shoes HTTP/1.1\" 200 5412 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:03:34:56 +0000] \"GET /search?q=boots HTTP/1.1\" 200 6030 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:03:35:53 +0000] \"GET /shoes HTTP/1.1\" 200 6898 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:03:40:17 +0000] \"GET /cart HTTP/1.1\" 200 5436 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:03:51:22 +0000] \"GET /cart HTTP/1.1\" 200 3552 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:03:54:02 +0000] \"GET /shoes HTTP/1.1\" 200 1264 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:03:57:37 +0000] \"GET /item?id=12 HTTP/1.1\" 200 2415 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:04:01:53 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 8915 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:04:02:44 +0000] \"GET /item?id=7 HTTP/1.1\" 200 4473 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:04:02:57 +0000] \"GET /search?q=boots HTTP/1.1\" 200 5730 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:04:05:54 +0000] \"GET /item?id=12 HTTP/1.1\" 200 5253 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:04:06:33 +0000] \"GET /item?id=7 HTTP/1.1\" 200 5475 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:04:07:54 +0000] \"GET /item?id=12 HTTP/1.1\" 200 5851 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:04:14:26 +0000] \"GET /item?id=12 HTTP/1.1\" 200 4368 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:04:15:58 +0000] \"GET /item?id=12 HTTP/1.1\" 200 3171 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:04:21:27 +0000] \"GET /item?id=7 HTTP/1.1\" 200 465 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:04:23:57 +0000] \"GET /item?id=7 HTTP/1.1\" 200 2626 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:04:26:06 +0000] \"GET /shoes HTTP/1.1\" 200 6803 \"-\" \"Mozilla/5.0\"\n198.51.100.42 - - [22/Dec/2026:04:28:48 +0000] \"GET /shoes HTTP/1.1\" 200 6729 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:04:30:54 +0000] \"GET /item?id=7 HTTP/1.1\" 200 417 \"-\" \"Mozilla/5.0\"\n198.51.100.91 - - [22/Dec/2026:04:32:04 +0000] \"GET / HTTP/1.1\" 200 7701 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:04:32:26 +0000] \"GET /item?id=7 HTTP/1.1\" 200 1152 \"-\" \"Mozilla/5.0\"\n198.51.100.23 - - [22/Dec/2026:04:42:12 +0000] \"GET /item?id=12 HTTP/1.1\" 200 7822 \"-\" \"Mozilla/5.0\"\n198.51.100.80 - - [22/Dec/2026:04:45:37 +0000] \"GET /item?id=7 HTTP/1.1\" 200 2869 \"-\" \"Mozilla/5.0\"\n198.51.100.11 - - [22/Dec/2026:04:53:29 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 2981 \"-\" \"Mozilla/5.0\"\n198.51.100.57 - - [22/Dec/2026:04:57:20 +0000] \"GET /img/logo.svg HTTP/1.1\" 200 3517 \"-\" \"Mozilla/5.0\"",
+      "modified": "2026-12-22 06:00"
+    }
+  ]
+}

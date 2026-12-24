@@ -1,0 +1,291 @@
+{
+  "schema": "sparkquill.exam/1",
+  "id": "cysa-plus",
+  "version": "CS0-004",
+  "source": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4",
+  "checked": "2026-12-24",
+  "domains": [
+    {
+      "id": "1",
+      "title": "Security operations",
+      "weight": 34,
+      "topics": [
+        {
+          "id": "1.1",
+          "title": "Systems and networks behind a SOC",
+          "questions": {
+            "cysa-plus": [
+              "q41",
+              "q42",
+              "q43",
+              "q44",
+              "q45",
+              "q106"
+            ]
+          },
+          "labs": [
+            "linux-hardening"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Signs of malicious activity",
+          "questions": {
+            "cysa-plus": [
+              "q1",
+              "q2",
+              "q5",
+              "q6",
+              "q21",
+              "q33",
+              "q46",
+              "q47",
+              "q48",
+              "q49",
+              "q50",
+              "q51",
+              "q52"
+            ]
+          },
+          "labs": [
+            "linux-web-attack-log",
+            "windows-cmd-triage"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Analysis tools",
+          "questions": {
+            "cysa-plus": [
+              "q3",
+              "q4",
+              "q13",
+              "q14",
+              "q34",
+              "q53",
+              "q54",
+              "q55",
+              "q56",
+              "q57",
+              "q58",
+              "q59",
+              "q60"
+            ]
+          },
+          "labs": [
+            "linux-phishing-mail",
+            "linux-file-forensics",
+            "linux-log-hunt"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Threat intelligence and hunting",
+          "questions": {
+            "cysa-plus": [
+              "q8",
+              "q9",
+              "q10",
+              "q61",
+              "q62",
+              "q63",
+              "q64"
+            ]
+          }
+        },
+        {
+          "id": "1.5",
+          "title": "Better processes and automation",
+          "questions": {
+            "cysa-plus": [
+              "q7",
+              "q65",
+              "q66",
+              "q67",
+              "q107",
+              "q108"
+            ]
+          }
+        },
+        {
+          "id": "1.6",
+          "title": "AI in the SOC",
+          "questions": {
+            "cysa-plus": [
+              "q11",
+              "q12",
+              "q68",
+              "q69",
+              "q109",
+              "q110"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Vulnerability management",
+      "weight": 26,
+      "topics": [
+        {
+          "id": "2.1",
+          "title": "Choosing a scan",
+          "questions": {
+            "cysa-plus": [
+              "q19",
+              "q23",
+              "q70",
+              "q71",
+              "q72",
+              "q73",
+              "q74"
+            ]
+          }
+        },
+        {
+          "id": "2.2",
+          "title": "Reading scanner output",
+          "questions": {
+            "cysa-plus": [
+              "q75",
+              "q76",
+              "q77",
+              "q78",
+              "q79",
+              "q111"
+            ]
+          }
+        },
+        {
+          "id": "2.3",
+          "title": "What to fix first",
+          "questions": {
+            "cysa-plus": [
+              "q15",
+              "q16",
+              "q17",
+              "q18",
+              "q22",
+              "q24",
+              "q80",
+              "q81",
+              "q82",
+              "q83"
+            ]
+          }
+        },
+        {
+          "id": "2.4",
+          "title": "Controls, risk and secure software",
+          "questions": {
+            "cysa-plus": [
+              "q20",
+              "q84",
+              "q85",
+              "q86",
+              "q87",
+              "q112"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Incident response",
+      "weight": 24,
+      "topics": [
+        {
+          "id": "3.1",
+          "title": "Attack frameworks",
+          "questions": {
+            "cysa-plus": [
+              "q25",
+              "q26",
+              "q27",
+              "q88",
+              "q89",
+              "q113"
+            ]
+          }
+        },
+        {
+          "id": "3.2",
+          "title": "The response process",
+          "questions": {
+            "cysa-plus": [
+              "q90",
+              "q91",
+              "q114",
+              "q115",
+              "q116",
+              "q117"
+            ]
+          }
+        },
+        {
+          "id": "3.3",
+          "title": "Handling an incident",
+          "questions": {
+            "cysa-plus": [
+              "q28",
+              "q29",
+              "q30",
+              "q31",
+              "q32",
+              "q92",
+              "q93",
+              "q94",
+              "q95",
+              "q96",
+              "q97"
+            ]
+          },
+          "labs": [
+            "linux-incident-triage",
+            "windows-powershell-triage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Reporting",
+      "weight": 16,
+      "topics": [
+        {
+          "id": "4.1",
+          "title": "Reporting on vulnerabilities",
+          "questions": {
+            "cysa-plus": [
+              "q35",
+              "q38",
+              "q40",
+              "q98",
+              "q99",
+              "q100",
+              "q118"
+            ]
+          }
+        },
+        {
+          "id": "4.2",
+          "title": "Reporting on incidents",
+          "questions": {
+            "cysa-plus": [
+              "q36",
+              "q37",
+              "q39",
+              "q101",
+              "q102",
+              "q103",
+              "q104",
+              "q105"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

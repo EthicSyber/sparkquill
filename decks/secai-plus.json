@@ -829,6 +829,2084 @@
       "category": "AI Governance, Risk & Compliance",
       "difficulty": "advanced",
       "explanation": "Responsible AI covers fairness, transparency, accountability and ongoing monitoring, for internal models as well as public ones."
+    },
+    {
+      "id": "q31",
+      "type": "matching",
+      "prompt": "Match each way of learning to an example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Supervised",
+          "pair": "Mails labeled spam or not spam"
+        },
+        {
+          "id": "B",
+          "text": "Unsupervised",
+          "pair": "Grouping similar network traffic without labels"
+        },
+        {
+          "id": "C",
+          "text": "Reinforcement",
+          "pair": "A program earns points for good moves"
+        }
+      ],
+      "category": "Basic AI Concepts",
+      "difficulty": "entry",
+      "explanation": "The kind of data you have usually decides the method."
+    },
+    {
+      "id": "q32",
+      "type": "multiple-choice",
+      "prompt": "What does quantization do to a model?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stores its numbers with less precision"
+        },
+        {
+          "id": "B",
+          "text": "Removes the bias from its data"
+        },
+        {
+          "id": "C",
+          "text": "Encrypts its weights with a secret key"
+        },
+        {
+          "id": "D",
+          "text": "Adds more layers to it"
+        }
+      ],
+      "answer": "A",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The model gets smaller and faster and loses a little quality. Pruning removes parts that matter little."
+    },
+    {
+      "id": "q33",
+      "type": "multiple-choice",
+      "prompt": "A prompt contains three solved examples before the real question. What is this called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fine-tuning"
+        },
+        {
+          "id": "B",
+          "text": "Reinforcement learning"
+        },
+        {
+          "id": "C",
+          "text": "Zero-shot prompting"
+        },
+        {
+          "id": "D",
+          "text": "Few-shot prompting"
+        }
+      ],
+      "answer": "D",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The examples show the format and the style. The model itself isn't changed."
+    },
+    {
+      "id": "q34",
+      "type": "multiple-choice",
+      "prompt": "In a GAN, two networks train against each other. What do they do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One asks questions, the other translates"
+        },
+        {
+          "id": "B",
+          "text": "One stores data, the other deletes it"
+        },
+        {
+          "id": "C",
+          "text": "One is a backup of the other"
+        },
+        {
+          "id": "D",
+          "text": "One makes fakes, the other tries to spot them"
+        }
+      ],
+      "answer": "D",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "The fakes get better until the second network can't tell. Deepfakes were first made this way."
+    },
+    {
+      "id": "q35",
+      "type": "multiple-choice",
+      "prompt": "What is the difference between a system prompt and a user prompt?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The user prompt is always hidden from the person who types it"
+        },
+        {
+          "id": "B",
+          "text": "The system prompt sets the rules, the user prompt asks"
+        },
+        {
+          "id": "C",
+          "text": "The system prompt is typed by the visitor"
+        },
+        {
+          "id": "D",
+          "text": "The system prompt trains the model"
+        }
+      ],
+      "answer": "B",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Both reach the model as text, so the rules can't be relied on as a security boundary."
+    },
+    {
+      "id": "q36",
+      "type": "multiple-choice",
+      "prompt": "What does data lineage show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many rows a table has"
+        },
+        {
+          "id": "B",
+          "text": "How fast the data can be read from disk"
+        },
+        {
+          "id": "C",
+          "text": "Where data came from and how it was changed"
+        },
+        {
+          "id": "D",
+          "text": "Who may delete a table"
+        }
+      ],
+      "answer": "C",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "If one source turns out to be poisoned, lineage shows which models used it."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "What is an embedding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A password that opens a vector database"
+        },
+        {
+          "id": "B",
+          "text": "A list of numbers that stands for meaning"
+        },
+        {
+          "id": "C",
+          "text": "A copy of a trained model"
+        },
+        {
+          "id": "D",
+          "text": "A picture inside a document"
+        }
+      ],
+      "answer": "B",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Texts with similar meaning get similar numbers, so a vector database can find them."
+    },
+    {
+      "id": "q38",
+      "type": "multiple-choice",
+      "prompt": "A fraud model learns from 99,000 honest payments and 1,000 frauds. What helps it learn both?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sorting the data by date"
+        },
+        {
+          "id": "B",
+          "text": "Encrypting the data"
+        },
+        {
+          "id": "C",
+          "text": "Balancing the data"
+        },
+        {
+          "id": "D",
+          "text": "Deleting the frauds"
+        }
+      ],
+      "answer": "C",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Otherwise a model that always says 'honest' looks 99% right and finds nothing."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "Why does a company add a watermark to pictures its AI makes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Others can check that AI made them"
+        },
+        {
+          "id": "B",
+          "text": "They can't be copied any more"
+        },
+        {
+          "id": "C",
+          "text": "They take up less space"
+        },
+        {
+          "id": "D",
+          "text": "They train the model better"
+        }
+      ],
+      "answer": "A",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Watermarks can be damaged by editing, so they are a hint and not proof."
+    },
+    {
+      "id": "q40",
+      "type": "matching",
+      "prompt": "Match each kind of data to an example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Structured",
+          "pair": "A table of customers"
+        },
+        {
+          "id": "B",
+          "text": "Semi-structured",
+          "pair": "A JSON log entry"
+        },
+        {
+          "id": "C",
+          "text": "Unstructured",
+          "pair": "A recorded phone call"
+        }
+      ],
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Unstructured data is the hardest to check for personal details before training."
+    },
+    {
+      "id": "q41",
+      "type": "ordering",
+      "prompt": "Put the life cycle of an AI system in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Agree on the business goal"
+        },
+        {
+          "id": "B",
+          "text": "Collect and prepare the data"
+        },
+        {
+          "id": "C",
+          "text": "Choose and train a model"
+        },
+        {
+          "id": "D",
+          "text": "Evaluate it with data it hasn't seen"
+        },
+        {
+          "id": "E",
+          "text": "Deploy it"
+        },
+        {
+          "id": "F",
+          "text": "Watch it and collect feedback"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "What you learn in the last step leads to better data and a new round."
+    },
+    {
+      "id": "q42",
+      "type": "multiple-choice",
+      "prompt": "What does 'human in the loop' mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A person approves before the action happens"
+        },
+        {
+          "id": "B",
+          "text": "A person watches a yearly report"
+        },
+        {
+          "id": "C",
+          "text": "A person built the server that the AI runs on"
+        },
+        {
+          "id": "D",
+          "text": "A person wrote the training data"
+        }
+      ],
+      "answer": "A",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "It suits decisions that are hard to undo, such as blocking a customer."
+    },
+    {
+      "id": "q43",
+      "type": "multiple-choice",
+      "prompt": "A model was good in January and is much worse in June, although nobody changed it. What is the likely cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server has too much memory"
+        },
+        {
+          "id": "B",
+          "text": "The model forgot its weights"
+        },
+        {
+          "id": "C",
+          "text": "The real world changed, and the model didn't"
+        },
+        {
+          "id": "D",
+          "text": "The license of the model ran out in the month of May"
+        }
+      ],
+      "answer": "C",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "This is drift. Monitoring finds it, and training on newer data fixes it."
+    },
+    {
+      "id": "q44",
+      "type": "multiple-choice",
+      "prompt": "Why must the test data be kept apart from the training data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The law always requires two servers"
+        },
+        {
+          "id": "B",
+          "text": "Test data must always be encrypted by law"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the training is too fast"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the result looks better than it is"
+        }
+      ],
+      "answer": "D",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "A model can remember what it has seen. Only new data shows whether it learned anything useful."
+    },
+    {
+      "id": "q45",
+      "type": "multiple-choice",
+      "prompt": "What should happen first when a team wants to 'do something with AI'?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Buy the largest model on the market"
+        },
+        {
+          "id": "B",
+          "text": "Give the model access to every system"
+        },
+        {
+          "id": "C",
+          "text": "Collect all of the data the company has in one place"
+        },
+        {
+          "id": "D",
+          "text": "Write down the problem and how success is measured"
+        }
+      ],
+      "answer": "D",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "Without a goal you can't choose the data, the model or the acceptable risk."
+    },
+    {
+      "id": "q46",
+      "type": "matching",
+      "prompt": "Match each resource to what it offers.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MITRE ATLAS",
+          "pair": "Real attack techniques against AI systems"
+        },
+        {
+          "id": "B",
+          "text": "OWASP Top 10 for LLMs",
+          "pair": "The most important risks for apps that use language models"
+        },
+        {
+          "id": "C",
+          "text": "MIT AI Risk Repository",
+          "pair": "A large collection of AI risks from research"
+        }
+      ],
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "ATLAS is built like ATT&CK, with tactics and techniques."
+    },
+    {
+      "id": "q47",
+      "type": "multiple-choice",
+      "prompt": "A team draws how data flows through its chatbot. Where should it mark trust boundaries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Wherever text from outside enters the model"
+        },
+        {
+          "id": "B",
+          "text": "Only at the system that sends the bills"
+        },
+        {
+          "id": "C",
+          "text": "Only at the door of the data center"
+        },
+        {
+          "id": "D",
+          "text": "Between two lines of the same file"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "User input, web pages, documents and tool results can all carry harmful instructions."
+    },
+    {
+      "id": "q48",
+      "type": "multiple-choice",
+      "prompt": "Which question does threat modeling of an AI system answer first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What are we building, and what could go wrong?"
+        },
+        {
+          "id": "B",
+          "text": "What does a token cost, and who will pay for it?"
+        },
+        {
+          "id": "C",
+          "text": "Which model answers the fastest?"
+        },
+        {
+          "id": "D",
+          "text": "Who will write the press release?"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "After that you decide what to do about it, and check whether it was enough."
+    },
+    {
+      "id": "q49",
+      "type": "multiple-choice",
+      "prompt": "Which item is on the OWASP Top 10 for LLM applications (2025)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Excessive agency"
+        },
+        {
+          "id": "B",
+          "text": "Weak door locks"
+        },
+        {
+          "id": "C",
+          "text": "Cross-site request forgery"
+        },
+        {
+          "id": "D",
+          "text": "Buffer overflow"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "It means giving a model more functions, rights or freedom than it needs."
+    },
+    {
+      "id": "q50",
+      "type": "multiple-choice",
+      "prompt": "Why do model flaws often not get a CVE number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Models are never attacked outside of research"
+        },
+        {
+          "id": "B",
+          "text": "CVE numbers are only for hardware"
+        },
+        {
+          "id": "C",
+          "text": "Model makers must keep flaws secret"
+        },
+        {
+          "id": "D",
+          "text": "They are behavior, not one bug in one version"
+        }
+      ],
+      "answer": "D",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Bugs in AI software do get CVE numbers. How to describe weak behavior of a model is still being worked out."
+    },
+    {
+      "id": "q51",
+      "type": "multiple-choice",
+      "prompt": "What does a prompt firewall do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stores all prompts forever, in the order they came"
+        },
+        {
+          "id": "B",
+          "text": "Trains the model on new prompts"
+        },
+        {
+          "id": "C",
+          "text": "Checks prompts and answers for attacks and secrets"
+        },
+        {
+          "id": "D",
+          "text": "Blocks network ports on the server"
+        }
+      ],
+      "answer": "C",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "It sits between the user and the model. It lowers the risk, but new wordings can still get past it."
+    },
+    {
+      "id": "q52",
+      "type": "multiple-choice",
+      "prompt": "A chatbot only needs text, but the model also accepts pictures and files. What is the safest setting?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Allow everything and log it"
+        },
+        {
+          "id": "B",
+          "text": "Allow only text"
+        },
+        {
+          "id": "C",
+          "text": "Allow pictures on weekdays"
+        },
+        {
+          "id": "D",
+          "text": "Allow files up to 1 GB"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Every kind of input is another way in. Hidden text in a picture can carry instructions too."
+    },
+    {
+      "id": "q53",
+      "type": "multiple-choice",
+      "prompt": "How do you find out whether guardrails work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Attack them on purpose, again after every change"
+        },
+        {
+          "id": "B",
+          "text": "Read the maker's advertisement"
+        },
+        {
+          "id": "C",
+          "text": "Ask the model whether it is safe"
+        },
+        {
+          "id": "D",
+          "text": "Count how many people use the model per day"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Keep the attacks as a test set and run it whenever the model or the prompt changes."
+    },
+    {
+      "id": "q54",
+      "type": "multiple-choice",
+      "prompt": "Why does an application put user text into a fixed prompt template?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "User input stays marked and in its place"
+        },
+        {
+          "id": "B",
+          "text": "The answer is always correct then"
+        },
+        {
+          "id": "C",
+          "text": "The model learns the template by heart"
+        },
+        {
+          "id": "D",
+          "text": "The user can change the rules easily"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "A template makes injection harder but doesn't rule it out."
+    },
+    {
+      "id": "q55",
+      "type": "multiple-choice",
+      "prompt": "An agent books travel for employees. Which rights should it use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those of the whole finance team"
+        },
+        {
+          "id": "B",
+          "text": "Those of the employee it works for"
+        },
+        {
+          "id": "C",
+          "text": "Those of the administrator"
+        },
+        {
+          "id": "D",
+          "text": "None, because agents need no account"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Then it can't do more than the person could. Give it only the tools for booking, too."
+    },
+    {
+      "id": "q56",
+      "type": "multiple-choice",
+      "prompt": "Who should be able to download the weights of a company's own model?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Anyone with the API address"
+        },
+        {
+          "id": "B",
+          "text": "Everyone in the company"
+        },
+        {
+          "id": "C",
+          "text": "Only the few who deploy it"
+        },
+        {
+          "id": "D",
+          "text": "All paying customers"
+        }
+      ],
+      "answer": "C",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Whoever has the weights has the model, and can study it offline for as long as they like."
+    },
+    {
+      "id": "q57",
+      "type": "multiple-choice",
+      "prompt": "How should an application sign in to a model's API?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Without any key, over HTTPS"
+        },
+        {
+          "id": "B",
+          "text": "With a key written in the web page"
+        },
+        {
+          "id": "C",
+          "text": "With the developer's personal password"
+        },
+        {
+          "id": "D",
+          "text": "With its own key, kept in a secrets manager"
+        }
+      ],
+      "answer": "D",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "A key in a web page can be read by every visitor and used at your cost."
+    },
+    {
+      "id": "q58",
+      "type": "multiple-choice",
+      "prompt": "A data scientist needs customer data to train a model. What fits least privilege?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A copy of everything on a laptop"
+        },
+        {
+          "id": "B",
+          "text": "The administrator password of the database"
+        },
+        {
+          "id": "C",
+          "text": "Read access to a cleaned copy, for a set time"
+        },
+        {
+          "id": "D",
+          "text": "Write access to the live database"
+        }
+      ],
+      "answer": "C",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "The live system stays untouched, and the access ends by itself."
+    },
+    {
+      "id": "q59",
+      "type": "matching",
+      "prompt": "Match each method to its example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Masking",
+          "pair": "Ada L***"
+        },
+        {
+          "id": "B",
+          "text": "Redaction",
+          "pair": "The name is blacked out completely"
+        },
+        {
+          "id": "C",
+          "text": "Anonymization",
+          "pair": "Nobody can link the record to a person again"
+        },
+        {
+          "id": "D",
+          "text": "Minimization",
+          "pair": "The name is never collected"
+        }
+      ],
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "The best protection is data you don't have."
+    },
+    {
+      "id": "q60",
+      "type": "multiple-choice",
+      "prompt": "What protects data in use while a model works on it in the cloud?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Confidential computing in protected memory"
+        },
+        {
+          "id": "B",
+          "text": "A longer password for the cloud account"
+        },
+        {
+          "id": "C",
+          "text": "TLS between browser and server"
+        },
+        {
+          "id": "D",
+          "text": "Encryption of the hard disk"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "TLS protects data in transit and disk encryption protects data at rest. A trusted execution environment covers memory."
+    },
+    {
+      "id": "q61",
+      "type": "multiple-choice",
+      "prompt": "Support tickets are used to fine-tune a model. What must happen to them first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sort them by length"
+        },
+        {
+          "id": "B",
+          "text": "Remove personal data and secrets"
+        },
+        {
+          "id": "C",
+          "text": "Print them for the archive"
+        },
+        {
+          "id": "D",
+          "text": "Translate them into one language"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "A model can repeat its training data word for word."
+    },
+    {
+      "id": "q62",
+      "type": "multiple-choice",
+      "prompt": "Why should documents keep their classification label inside a RAG system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The search can filter by the user's rights"
+        },
+        {
+          "id": "B",
+          "text": "The documents load faster"
+        },
+        {
+          "id": "C",
+          "text": "The model learns to spell the labels"
+        },
+        {
+          "id": "D",
+          "text": "The labels make answers shorter"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Check the rights before the text reaches the model. Afterwards it is too late."
+    },
+    {
+      "id": "q63",
+      "type": "multiple-choice",
+      "prompt": "What should the log of an AI application contain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the errors of the web server"
+        },
+        {
+          "id": "B",
+          "text": "The passwords the users typed"
+        },
+        {
+          "id": "C",
+          "text": "Prompts, answers, tool calls and users, without secrets"
+        },
+        {
+          "id": "D",
+          "text": "Only the number of visitors and the time of their visit"
+        }
+      ],
+      "answer": "C",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "You need it to investigate, but the log itself becomes sensitive. Clean it and protect it."
+    },
+    {
+      "id": "q64",
+      "type": "multiple-choice",
+      "prompt": "The cost of a model's API is ten times higher tonight. What might this mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The model has become smarter"
+        },
+        {
+          "id": "B",
+          "text": "The users are asleep, so the model has nothing to do"
+        },
+        {
+          "id": "C",
+          "text": "Someone abuses the application or a stolen key"
+        },
+        {
+          "id": "D",
+          "text": "The guardrails are switched on"
+        }
+      ],
+      "answer": "C",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Alerts on cost and rate find abuse early. A hard limit caps the damage."
+    },
+    {
+      "id": "q65",
+      "type": "multiple-choice",
+      "prompt": "A model gives a confidence of 0.41 for its verdict 'malware'. What is sensible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Send the case to a person"
+        },
+        {
+          "id": "B",
+          "text": "Delete the file at once"
+        },
+        {
+          "id": "C",
+          "text": "Raise the number by hand"
+        },
+        {
+          "id": "D",
+          "text": "Ignore the verdict completely"
+        }
+      ],
+      "answer": "A",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Set a threshold: act by itself above it, and ask below it. Check that the numbers match reality."
+    },
+    {
+      "id": "q66",
+      "type": "multiple-choice",
+      "prompt": "How do you audit a hiring model for fairness?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask the model if it treats people fairly"
+        },
+        {
+          "id": "B",
+          "text": "Read its answers aloud"
+        },
+        {
+          "id": "C",
+          "text": "Check that it runs on two servers"
+        },
+        {
+          "id": "D",
+          "text": "Compare its results between groups of people"
+        }
+      ],
+      "answer": "D",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Large differences need an explanation. The check belongs in every new version."
+    },
+    {
+      "id": "q67",
+      "type": "multiple-choice",
+      "prompt": "How can a team measure how often its assistant makes things up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Measure the time that it needs to write each answer"
+        },
+        {
+          "id": "B",
+          "text": "Ask the assistant for its error rate"
+        },
+        {
+          "id": "C",
+          "text": "Count the words in each answer"
+        },
+        {
+          "id": "D",
+          "text": "Compare its answers to known facts on a test set"
+        }
+      ],
+      "answer": "D",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Use questions from your own field, and repeat the test after each change."
+    },
+    {
+      "id": "q68",
+      "type": "matching",
+      "prompt": "Match each attack to its goal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model inversion",
+          "pair": "Rebuild training data from the answers"
+        },
+        {
+          "id": "B",
+          "text": "Model theft",
+          "pair": "Get a copy of the model"
+        },
+        {
+          "id": "C",
+          "text": "Model denial of service",
+          "pair": "Make it slow or expensive"
+        },
+        {
+          "id": "D",
+          "text": "Data poisoning",
+          "pair": "Change what it learns"
+        },
+        {
+          "id": "E",
+          "text": "Evasion",
+          "pair": "Get one input classified wrongly"
+        }
+      ],
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Rate limits help against the first three, and checked data against poisoning."
+    },
+    {
+      "id": "q69",
+      "type": "multiple-choice",
+      "prompt": "A company fine-tunes a free model from the internet. It behaves well, except when a certain word appears. What is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rate limit set by the provider"
+        },
+        {
+          "id": "B",
+          "text": "A normal hallucination"
+        },
+        {
+          "id": "C",
+          "text": "A lack of memory"
+        },
+        {
+          "id": "D",
+          "text": "A backdoor from the original model"
+        }
+      ],
+      "answer": "D",
+      "category": "Securing AI Systems",
+      "difficulty": "advanced",
+      "explanation": "Transfer learning passes on hidden behavior. Take models from trusted sources and test them."
+    },
+    {
+      "id": "q70",
+      "type": "multiple-choice",
+      "prompt": "A mail assistant may read, send and delete mail. It only needs to sum it up. Which risk is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model inversion"
+        },
+        {
+          "id": "B",
+          "text": "Excessive agency"
+        },
+        {
+          "id": "C",
+          "text": "Underfitting"
+        },
+        {
+          "id": "D",
+          "text": "Membership inference"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "A hidden instruction in one mail could make it forward or delete others. Give it read access only."
+    },
+    {
+      "id": "q71",
+      "type": "multiple-choice",
+      "prompt": "A plug-in passes the model's text straight to a database as SQL. What is the best fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A politer system prompt"
+        },
+        {
+          "id": "B",
+          "text": "Fixed queries with checked parameters"
+        },
+        {
+          "id": "C",
+          "text": "A larger model that knows more SQL"
+        },
+        {
+          "id": "D",
+          "text": "A shorter answer"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Treat what a model writes like input from a stranger."
+    },
+    {
+      "id": "q72",
+      "type": "multiple-choice",
+      "prompt": "Staff follow the assistant's advice even when it is clearly wrong. Which risk is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shadow IT"
+        },
+        {
+          "id": "B",
+          "text": "Model theft"
+        },
+        {
+          "id": "C",
+          "text": "Overreliance"
+        },
+        {
+          "id": "D",
+          "text": "Data poisoning"
+        }
+      ],
+      "answer": "C",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Show sources, mark uncertainty and train people to check."
+    },
+    {
+      "id": "q73",
+      "type": "multiple-choice",
+      "prompt": "Users keep clicking 'good answer' on wrong answers, and the model learns from the clicks. What is this attack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model inversion"
+        },
+        {
+          "id": "B",
+          "text": "Model skewing"
+        },
+        {
+          "id": "C",
+          "text": "Prompt leaking"
+        },
+        {
+          "id": "D",
+          "text": "Membership inference"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Feedback is training data. Check it and limit how much one user can add."
+    },
+    {
+      "id": "q74",
+      "type": "multiple-choice",
+      "prompt": "An IDE plug-in suggests code. What must the developer do before using it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask the plug-in to sign it"
+        },
+        {
+          "id": "B",
+          "text": "Trust it, since AI doesn't make typing errors"
+        },
+        {
+          "id": "C",
+          "text": "Review and test it like any other code"
+        },
+        {
+          "id": "D",
+          "text": "Remove all comments from it"
+        }
+      ],
+      "answer": "C",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Suggested code can have known flaws or use packages that don't exist."
+    },
+    {
+      "id": "q75",
+      "type": "multiple-choice",
+      "prompt": "Which task suits a machine learning model better than a fixed rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Finding unusual behavior nobody described before"
+        },
+        {
+          "id": "B",
+          "text": "Checking whether a password has 14 characters"
+        },
+        {
+          "id": "C",
+          "text": "Closing port 23"
+        },
+        {
+          "id": "D",
+          "text": "Blocking one known IP address"
+        }
+      ],
+      "answer": "A",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Rules are exact and easy to explain. Models help where no clear rule exists."
+    },
+    {
+      "id": "q76",
+      "type": "multiple-choice",
+      "prompt": "An analyst gets a threat report in a language they can't read. How can AI help safely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Publish it and ask readers"
+        },
+        {
+          "id": "B",
+          "text": "Translate it, if the report may go into that tool"
+        },
+        {
+          "id": "C",
+          "text": "Delete it to be safe, and ask for a new report"
+        },
+        {
+          "id": "D",
+          "text": "Guess its meaning from the pictures"
+        }
+      ],
+      "answer": "B",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Addresses and hashes should be copied from the original, in case the translation changes them."
+    },
+    {
+      "id": "q77",
+      "type": "multiple-choice",
+      "prompt": "A bank's model stops a card payment within a second. Which use of AI is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fraud detection"
+        },
+        {
+          "id": "B",
+          "text": "Data labeling"
+        },
+        {
+          "id": "C",
+          "text": "Code linting"
+        },
+        {
+          "id": "D",
+          "text": "Threat modeling"
+        }
+      ],
+      "answer": "A",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "It compares the payment to the customer's habits. Customers need a quick way to correct a mistake."
+    },
+    {
+      "id": "q78",
+      "type": "multiple-choice",
+      "prompt": "A caller sounds exactly like the director and asks for a transfer. Which rule stops this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Call back on a known number before paying"
+        },
+        {
+          "id": "B",
+          "text": "Pay half of the amount now, half later"
+        },
+        {
+          "id": "C",
+          "text": "Pay only if the voice sounds sure"
+        },
+        {
+          "id": "D",
+          "text": "Ask the caller to speak louder"
+        }
+      ],
+      "answer": "A",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Voices can be copied from a short recording. A fixed process doesn't depend on hearing the difference."
+    },
+    {
+      "id": "q79",
+      "type": "multiple-choice",
+      "prompt": "How does misinformation differ from disinformation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Misinformation is always a picture"
+        },
+        {
+          "id": "B",
+          "text": "Disinformation is made only by AI"
+        },
+        {
+          "id": "C",
+          "text": "Misinformation is always about politics"
+        },
+        {
+          "id": "D",
+          "text": "Disinformation is spread on purpose"
+        }
+      ],
+      "answer": "D",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Somebody who shares a false story in good faith spreads misinformation."
+    },
+    {
+      "id": "q80",
+      "type": "multiple-choice",
+      "prompt": "Why are spelling mistakes no longer a good sign of phishing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mail programs correct them all"
+        },
+        {
+          "id": "B",
+          "text": "AI writes clean text in any language"
+        },
+        {
+          "id": "C",
+          "text": "Attackers now only phone"
+        },
+        {
+          "id": "D",
+          "text": "Companies stopped using mail"
+        }
+      ],
+      "answer": "B",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Look at the sender, the link and the request instead."
+    },
+    {
+      "id": "q81",
+      "type": "multiple-choice",
+      "prompt": "How does AI speed up an attacker's reconnaissance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It guesses any password at once"
+        },
+        {
+          "id": "B",
+          "text": "It sums up and links public data about the target"
+        },
+        {
+          "id": "C",
+          "text": "It removes the need for a target"
+        },
+        {
+          "id": "D",
+          "text": "It guesses the password of any employee at once"
+        }
+      ],
+      "answer": "B",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Posts, job ads and leaks become a profile in minutes. Publish less, and train staff."
+    },
+    {
+      "id": "q82",
+      "type": "multiple-choice",
+      "prompt": "Malware rewrites its own code each time it spreads. Which defense still works well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of known file names"
+        },
+        {
+          "id": "B",
+          "text": "Detection by behavior"
+        },
+        {
+          "id": "C",
+          "text": "A list of known file hashes"
+        },
+        {
+          "id": "D",
+          "text": "A search for one fixed text"
+        }
+      ],
+      "answer": "B",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "The code looks different each time, but it still has to encrypt files or contact its server."
+    },
+    {
+      "id": "q83",
+      "type": "multiple-choice",
+      "prompt": "An AI agent proposes a firewall change. What makes this safe in change management?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is applied at once, at noon"
+        },
+        {
+          "id": "B",
+          "text": "It isn't written down anywhere"
+        },
+        {
+          "id": "C",
+          "text": "A person approves it, and it can be rolled back"
+        },
+        {
+          "id": "D",
+          "text": "The agent also approves it, which saves some time"
+        }
+      ],
+      "answer": "C",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "AI can prepare the text, the risk and the test. The responsibility stays with people."
+    },
+    {
+      "id": "q84",
+      "type": "multiple-choice",
+      "prompt": "In a CI/CD pipeline, what does software composition analysis look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed of the web page"
+        },
+        {
+          "id": "B",
+          "text": "The number of developers in the team"
+        },
+        {
+          "id": "C",
+          "text": "The style of the comments"
+        },
+        {
+          "id": "D",
+          "text": "The libraries and their known flaws"
+        }
+      ],
+      "answer": "D",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Code scanning checks your own code, and SCA checks what you brought in from others."
+    },
+    {
+      "id": "q85",
+      "type": "multiple-choice",
+      "prompt": "How can AI help with incident tickets without much risk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It deletes evidence that looks like a duplicate"
+        },
+        {
+          "id": "B",
+          "text": "It writes a summary and suggests a category"
+        },
+        {
+          "id": "C",
+          "text": "It answers the regulator by itself"
+        },
+        {
+          "id": "D",
+          "text": "It closes all tickets on Friday"
+        }
+      ],
+      "answer": "B",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Start with tasks where a mistake is easy to see and to fix."
+    },
+    {
+      "id": "q86",
+      "type": "multiple-choice",
+      "prompt": "What is new about testing an application that includes a model?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the color of the page is tested"
+        },
+        {
+          "id": "B",
+          "text": "Tests are no longer needed"
+        },
+        {
+          "id": "C",
+          "text": "The same input can give different answers"
+        },
+        {
+          "id": "D",
+          "text": "Unit tests stop working for all code"
+        }
+      ],
+      "answer": "C",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "Test many examples, set limits for quality, and fix the model's version."
+    },
+    {
+      "id": "q87",
+      "type": "multiple-choice",
+      "prompt": "A low-code tool lets office staff build automations. What should the security team set up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rules for which data and connections are allowed"
+        },
+        {
+          "id": "B",
+          "text": "A yearly contest for the best script"
+        },
+        {
+          "id": "C",
+          "text": "One shared administrator account"
+        },
+        {
+          "id": "D",
+          "text": "A ban on all automation outside the IT team"
+        }
+      ],
+      "answer": "A",
+      "category": "AI-assisted Security",
+      "difficulty": "intermediate",
+      "explanation": "These automations often have wide access, and nobody has an overview. Keep a list with owners."
+    },
+    {
+      "id": "q88",
+      "type": "matching",
+      "prompt": "Match each role in an AI team to its task.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Data scientist",
+          "pair": "Chooses and trains models"
+        },
+        {
+          "id": "B",
+          "text": "MLOps engineer",
+          "pair": "Runs models reliably in production"
+        },
+        {
+          "id": "C",
+          "text": "AI auditor",
+          "pair": "Checks independently whether the rules are kept"
+        },
+        {
+          "id": "D",
+          "text": "AI risk analyst",
+          "pair": "Finds and rates what could go wrong"
+        }
+      ],
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "The person who checks shouldn't be the one who built it."
+    },
+    {
+      "id": "q89",
+      "type": "multiple-choice",
+      "prompt": "What is an AI center of excellence for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Training a model for each employee"
+        },
+        {
+          "id": "B",
+          "text": "Replacing the security team with one AI system"
+        },
+        {
+          "id": "C",
+          "text": "Sharing knowledge and rules for AI in one place"
+        },
+        {
+          "id": "D",
+          "text": "Selling AI chips to other companies"
+        }
+      ],
+      "answer": "C",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Teams get advice, approved tools and common standards instead of starting alone."
+    },
+    {
+      "id": "q90",
+      "type": "multiple-choice",
+      "prompt": "What should a company's list of AI systems contain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the price of each system"
+        },
+        {
+          "id": "B",
+          "text": "Purpose, owner, data and risk of each system"
+        },
+        {
+          "id": "C",
+          "text": "The names of all users in the world"
+        },
+        {
+          "id": "D",
+          "text": "Only the systems that have failed this year"
+        }
+      ],
+      "answer": "B",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "You can't govern what you don't know about."
+    },
+    {
+      "id": "q91",
+      "type": "multiple-choice",
+      "prompt": "Who is responsible when a company's AI gives a customer wrong advice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The AI itself"
+        },
+        {
+          "id": "B",
+          "text": "The company that uses it"
+        },
+        {
+          "id": "C",
+          "text": "The customer who asked"
+        },
+        {
+          "id": "D",
+          "text": "Nobody, because it was automatic"
+        }
+      ],
+      "answer": "B",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Accountability needs a named owner for each system. The contract with the supplier decides the rest."
+    },
+    {
+      "id": "q92",
+      "type": "matching",
+      "prompt": "Match each principle of responsible AI to an example.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fairness",
+          "pair": "Similar people get similar results"
+        },
+        {
+          "id": "B",
+          "text": "Transparency",
+          "pair": "Users know that they talk to a machine"
+        },
+        {
+          "id": "C",
+          "text": "Explainability",
+          "pair": "A refused loan comes with the reasons"
+        },
+        {
+          "id": "D",
+          "text": "Accountability",
+          "pair": "A named person answers for the system"
+        }
+      ],
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Most frameworks share these ideas, even when the names differ."
+    },
+    {
+      "id": "q93",
+      "type": "multiple-choice",
+      "prompt": "An image model makes a picture that looks very much like a famous drawing. Which risk is this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model drift"
+        },
+        {
+          "id": "B",
+          "text": "Intellectual property"
+        },
+        {
+          "id": "C",
+          "text": "Denial of service"
+        },
+        {
+          "id": "D",
+          "text": "Prompt injection"
+        }
+      ],
+      "answer": "B",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Check the terms of the tool and the rights before you publish the picture."
+    },
+    {
+      "id": "q94",
+      "type": "multiple-choice",
+      "prompt": "Why does an autonomous system need a stop button?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the model more accurate"
+        },
+        {
+          "id": "B",
+          "text": "It saves electricity at night and at weekends"
+        },
+        {
+          "id": "C",
+          "text": "Mistakes happen faster than people can discuss"
+        },
+        {
+          "id": "D",
+          "text": "The law bans all automatic systems"
+        }
+      ],
+      "answer": "C",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Test the button too, and decide who may press it."
+    },
+    {
+      "id": "q95",
+      "type": "multiple-choice",
+      "prompt": "A chatbot insults a customer, and the conversation goes viral. Which risk came true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model theft"
+        },
+        {
+          "id": "B",
+          "text": "Reputational harm"
+        },
+        {
+          "id": "C",
+          "text": "Data sovereignty"
+        },
+        {
+          "id": "D",
+          "text": "Overfitting"
+        }
+      ],
+      "answer": "B",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Filters, tests and a quick way to a human lower this risk."
+    },
+    {
+      "id": "q96",
+      "type": "multiple-choice",
+      "prompt": "Under the EU AI Act, a system that sorts job applicants is usually in which group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Minimal risk"
+        },
+        {
+          "id": "B",
+          "text": "No group at all"
+        },
+        {
+          "id": "C",
+          "text": "High risk"
+        },
+        {
+          "id": "D",
+          "text": "Unacceptable risk"
+        }
+      ],
+      "answer": "C",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "High-risk systems are allowed, with duties such as risk management, documentation and human oversight."
+    },
+    {
+      "id": "q97",
+      "type": "multiple-choice",
+      "prompt": "What does ISO/IEC 42001 describe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of banned models"
+        },
+        {
+          "id": "B",
+          "text": "The speed of AI chips"
+        },
+        {
+          "id": "C",
+          "text": "A management system for AI"
+        },
+        {
+          "id": "D",
+          "text": "The format of a prompt"
+        }
+      ],
+      "answer": "C",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "It is built like ISO 27001, and an organization can be certified for it."
+    },
+    {
+      "id": "q98",
+      "type": "multiple-choice",
+      "prompt": "What does the EU AI Act ask of a chatbot on a normal web site?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its source code must be published"
+        },
+        {
+          "id": "B",
+          "text": "It may answer only in English"
+        },
+        {
+          "id": "C",
+          "text": "It must be switched off at night"
+        },
+        {
+          "id": "D",
+          "text": "Users must be told that it is an AI"
+        }
+      ],
+      "answer": "D",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "This is a duty of transparency, which applies to systems with limited risk."
+    },
+    {
+      "id": "q99",
+      "type": "multiple-choice",
+      "prompt": "Which tool fits secret design documents best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An approved model that the company runs privately"
+        },
+        {
+          "id": "B",
+          "text": "Any public tool, as long as the file is renamed first"
+        },
+        {
+          "id": "C",
+          "text": "A free public chatbot without an account"
+        },
+        {
+          "id": "D",
+          "text": "A public chatbot with a private account"
+        }
+      ],
+      "answer": "A",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Policies list approved tools and say which data may go into each of them."
+    },
+    {
+      "id": "q100",
+      "type": "multiple-choice",
+      "prompt": "Which is a recommendation by governments rather than a law?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A court order"
+        },
+        {
+          "id": "B",
+          "text": "The EU AI Act"
+        },
+        {
+          "id": "C",
+          "text": "The OECD AI Principles"
+        },
+        {
+          "id": "D",
+          "text": "The GDPR"
+        }
+      ],
+      "answer": "C",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Many national rules were built on these principles."
+    },
+    {
+      "id": "q101",
+      "type": "multiple-choice",
+      "prompt": "Before buying an AI service, what should a company ask the supplier?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the staff use the same laptop"
+        },
+        {
+          "id": "B",
+          "text": "Whether the logo can be changed"
+        },
+        {
+          "id": "C",
+          "text": "Whether its inputs are used for training"
+        },
+        {
+          "id": "D",
+          "text": "Whether the office has a garden"
+        }
+      ],
+      "answer": "C",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "Ask also about storage place, retention, subcontractors and independent audits."
+    },
+    {
+      "id": "q102",
+      "type": "multiple-choice",
+      "prompt": "A model's owner retires it. What should happen to its data and access keys?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They move to a random team that has some space"
+        },
+        {
+          "id": "B",
+          "text": "They are published for research"
+        },
+        {
+          "id": "C",
+          "text": "They are deleted or archived under the policy"
+        },
+        {
+          "id": "D",
+          "text": "They stay active, just in case"
+        }
+      ],
+      "answer": "C",
+      "category": "Basic AI Concepts",
+      "difficulty": "intermediate",
+      "explanation": "A forgotten model with valid keys is an open door that nobody watches."
+    },
+    {
+      "id": "q103",
+      "type": "multiple-choice",
+      "prompt": "A vector database holds embeddings of private documents. How should it be protected?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By making it public but slow"
+        },
+        {
+          "id": "B",
+          "text": "Like the documents themselves"
+        },
+        {
+          "id": "C",
+          "text": "Not at all, because numbers are harmless"
+        },
+        {
+          "id": "D",
+          "text": "Only with a strong file name"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Parts of the text can be worked out from embeddings, so encrypt them and limit access."
+    },
+    {
+      "id": "q104",
+      "type": "multiple-choice",
+      "prompt": "What does encryption at rest protect in an AI system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The prompt while it is typed"
+        },
+        {
+          "id": "B",
+          "text": "Stored training data and model files"
+        },
+        {
+          "id": "C",
+          "text": "The model's opinions"
+        },
+        {
+          "id": "D",
+          "text": "The answer on the screen"
+        }
+      ],
+      "answer": "B",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Traffic needs TLS as well, and the keys belong in a key management service."
+    },
+    {
+      "id": "q105",
+      "type": "multiple-choice",
+      "prompt": "Who should be able to read the stored prompts of employees?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody, not even in an investigation"
+        },
+        {
+          "id": "B",
+          "text": "Everyone in the company, to learn from each other's work"
+        },
+        {
+          "id": "C",
+          "text": "The model's supplier without limits"
+        },
+        {
+          "id": "D",
+          "text": "A few authorized people, and their access is logged"
+        }
+      ],
+      "answer": "D",
+      "category": "Securing AI Systems",
+      "difficulty": "intermediate",
+      "explanation": "Prompts can hold personal and secret details. Say in the policy what is kept and why."
+    },
+    {
+      "id": "q106",
+      "type": "multiple-choice",
+      "prompt": "A team wants to use a new AI tool. What should a good policy offer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A clear way to ask for approval"
+        },
+        {
+          "id": "B",
+          "text": "A free choice for everybody"
+        },
+        {
+          "id": "C",
+          "text": "A ban without any exception"
+        },
+        {
+          "id": "D",
+          "text": "A form that nobody reads"
+        }
+      ],
+      "answer": "A",
+      "category": "AI Governance, Risk & Compliance",
+      "difficulty": "intermediate",
+      "explanation": "If approval is slow or impossible, people use the tool secretly."
     }
   ]
 }

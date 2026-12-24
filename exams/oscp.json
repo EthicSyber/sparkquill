@@ -1,0 +1,243 @@
+{
+  "schema": "sparkquill.exam/1",
+  "id": "oscp",
+  "version": "PEN-200",
+  "source": "https://manage.offsec.com/app/uploads/2026/03/PEN-200_Syllabus.pdf",
+  "checked": "2026-12-24",
+  "domains": [
+    {
+      "id": "1",
+      "title": "Planning and reporting",
+      "topics": [
+        {
+          "id": "rules-and-reporting",
+          "title": "Exam rules and the report",
+          "questions": {
+            "oscp": [
+              "q1",
+              "q2",
+              "q3",
+              "q29",
+              "q30"
+            ],
+            "pentest-plus": [
+              "q5",
+              "q34",
+              "q53",
+              "q54",
+              "q55",
+              "q56"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Finding a way in",
+      "topics": [
+        {
+          "id": "enumeration",
+          "title": "Enumeration",
+          "questions": {
+            "oscp": [
+              "q4",
+              "q5",
+              "q6",
+              "q7",
+              "q31"
+            ]
+          }
+        },
+        {
+          "id": "scanning",
+          "title": "Vulnerability scanning",
+          "questions": {
+            "pentest-plus": [
+              "q15",
+              "q16",
+              "q17",
+              "q18",
+              "q19",
+              "q77",
+              "q78",
+              "q79",
+              "q80",
+              "q81",
+              "q82",
+              "q83"
+            ]
+          }
+        },
+        {
+          "id": "web-attacks",
+          "title": "Web attacks",
+          "questions": {
+            "oscp": [
+              "q8",
+              "q10",
+              "q11"
+            ],
+            "pentest-plus": [
+              "q21",
+              "q29",
+              "q111",
+              "q112",
+              "q113",
+              "q114"
+            ]
+          }
+        },
+        {
+          "id": "sql-injection",
+          "title": "SQL injection",
+          "questions": {
+            "oscp": [
+              "q9"
+            ],
+            "ceh": [
+              "q29",
+              "q30",
+              "q104",
+              "q105",
+              "q106",
+              "q107"
+            ]
+          }
+        },
+        {
+          "id": "client-side",
+          "title": "Attacks on people and their programs",
+          "questions": {
+            "pentest-plus": [
+              "q27",
+              "q125",
+              "q126",
+              "q127",
+              "q128"
+            ]
+          }
+        },
+        {
+          "id": "exploits",
+          "title": "Public exploits and Metasploit",
+          "questions": {
+            "ejpt": [
+              "q9",
+              "q21",
+              "q22",
+              "q28"
+            ],
+            "pentest-plus": [
+              "q89",
+              "q90",
+              "q91",
+              "q92",
+              "q93"
+            ]
+          }
+        },
+        {
+          "id": "passwords",
+          "title": "Passwords and hashes",
+          "questions": {
+            "oscp": [
+              "q27",
+              "q28",
+              "q36"
+            ],
+            "pentest-plus": [
+              "q20",
+              "q22",
+              "q33",
+              "q100",
+              "q101",
+              "q102",
+              "q103",
+              "q104"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Going further",
+      "topics": [
+        {
+          "id": "windows-rights",
+          "title": "More rights on Windows",
+          "questions": {
+            "oscp": [
+              "q16",
+              "q17",
+              "q18",
+              "q34"
+            ],
+            "pentest-plus": [
+              "q28",
+              "q105",
+              "q106",
+              "q107",
+              "q108",
+              "q109",
+              "q110"
+            ]
+          }
+        },
+        {
+          "id": "linux-rights",
+          "title": "More rights on Linux",
+          "questions": {
+            "oscp": [
+              "q12",
+              "q13",
+              "q14",
+              "q15",
+              "q32",
+              "q33"
+            ]
+          },
+          "labs": [
+            "linux-permissions"
+          ]
+        },
+        {
+          "id": "tunneling",
+          "title": "Pivoting and tunnels",
+          "questions": {
+            "oscp": [
+              "q25",
+              "q26",
+              "q35"
+            ],
+            "pentest-plus": [
+              "q31",
+              "q144",
+              "q145",
+              "q146",
+              "q147"
+            ]
+          }
+        },
+        {
+          "id": "active-directory",
+          "title": "Active Directory",
+          "questions": {
+            "oscp": [
+              "q19",
+              "q20",
+              "q21",
+              "q22",
+              "q23",
+              "q24"
+            ]
+          },
+          "labs": [
+            "windows-ad-review"
+          ]
+        }
+      ]
+    }
+  ]
+}
