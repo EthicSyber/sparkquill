@@ -49,6 +49,8 @@ class Question:
     decoys: tuple[str, ...] = ()  # options that belong to no choice
     # any question type
     lesson: str = ""  # briefing shown before the question
+    image: str = ""  # a file in decks/images
+    image_alt: str = ""  # the same picture in words
     time_limit: int | None = None  # seconds; None = untimed
 
     @property
@@ -134,7 +136,11 @@ class Question:
                 out["decoys"] = list(self.decoys)
             if not self.is_matching:
                 out["answer"] = list(self.answer) if self.is_multi or self.is_ordering else self.answer[0]
-        for key in ("code", "category", "difficulty"):
+        if self.code:
+            out["code"] = self.code
+        if self.image:
+            out["image"] = {"file": self.image, "alt": self.image_alt}
+        for key in ("category", "difficulty"):
             if getattr(self, key):
                 out[key] = getattr(self, key)
         if self.time_limit:
@@ -146,6 +152,7 @@ class Question:
     @classmethod
     def _from_valid(cls, q: dict[str, Any]) -> "Question":
         common = dict(id=q["id"], type=q["type"], prompt=q["prompt"], code=q.get("code", ""),
+                      image=q.get("image", {}).get("file", ""), image_alt=q.get("image", {}).get("alt", ""),
                       category=q.get("category", ""), difficulty=q.get("difficulty", ""),
                       explanation=q.get("explanation", ""), lesson=q.get("lesson", ""),
                       time_limit=q.get("timeLimit"))
@@ -211,6 +218,7 @@ class Deck:
             "difficulties": dict(Counter(q.difficulty or "unrated" for q in self.questions)),
             "categories": dict(Counter(q.category or "General" for q in self.questions).most_common()),
             "with_exhibit": sum(1 for q in self.questions if q.code),
+            "with_picture": sum(1 for q in self.questions if q.image),
             "with_explanation": sum(1 for q in self.questions if q.explanation),
             "with_lesson": sum(1 for q in self.questions if q.lesson),
             "timed": sum(1 for q in self.questions if q.time_limit),

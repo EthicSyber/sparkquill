@@ -135,6 +135,8 @@ function toDraft(deck, { asCopy = false } = {}) {
       type: q.type,
       prompt: q.prompt,
       code: q.code || '',
+      imageFile: q.image?.file || '',
+      imageAlt: q.image?.alt || '',
       category: q.category || '',
       difficulty: q.difficulty || '',
       explanation: q.explanation || '',
@@ -177,6 +179,7 @@ function toQuestion(q, fallbackId) {
     out.answer = q.answer;
   }
   if (q.code.trim()) out.code = q.code;
+  if ((q.imageFile || '').trim() || (q.imageAlt || '').trim()) out.image = { file: q.imageFile.trim(), alt: q.imageAlt };
   if (q.category.trim()) out.category = q.category;
   if (q.difficulty) out.difficulty = q.difficulty;
   if (q.explanation.trim()) out.explanation = q.explanation;
@@ -829,6 +832,22 @@ boot(async ({ store }) => {
               bindText(q, 'code', { rows: 3, maxlength: LIMITS.maxCode, class: 'mono', spellcheck: 'false' }, 'textarea'),
               'Device output or a table, shown in a monospace box.',
             ),
+            q.imageFile || q.imageAlt
+              ? h(
+                  'div',
+                  { class: 'field-grid' },
+                  field(
+                    'Picture',
+                    bindText(q, 'imageFile', { maxlength: LIMITS.maxImageName, class: 'mono', spellcheck: 'false' }),
+                    'A file in decks/images. Clear both boxes to remove it.',
+                  ),
+                  field(
+                    'Picture in words',
+                    bindText(q, 'imageAlt', { rows: 3, maxlength: LIMITS.maxAlt }, 'textarea'),
+                    'Everything the question needs from it.',
+                  ),
+                )
+              : null,
             q.type === 'command' ? commandEditor(q) : null,
             q.type === 'command'
               ? null

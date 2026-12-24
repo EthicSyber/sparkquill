@@ -2515,6 +2515,68 @@
       "category": "Network Communication",
       "difficulty": "entry",
       "explanation": "The first letters spell DORA. The client asks everyone, a server offers, the client requests that offer, and the server confirms it."
+    },
+    {
+      "id": "q98",
+      "type": "multiple-choice",
+      "prompt": "All routers run OSPF in area 0. Which path does R1 take to the LAN behind R4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Straight to R4, because it is one hop"
+        },
+        {
+          "id": "B",
+          "text": "Through R2 and R3 in turn, sharing the load"
+        },
+        {
+          "id": "C",
+          "text": "Through R3, with a cost of 25 to R4"
+        },
+        {
+          "id": "D",
+          "text": "Through R2, with a cost of 20 to R4"
+        }
+      ],
+      "answer": "D",
+      "image": {
+        "file": "ospf-paths.svg",
+        "alt": "R1 has three paths to R4, which has a LAN behind it. Through R2 the links cost 10 and 10. Through R3 they cost 5 and 20. A direct link from R1 to R4 costs 64."
+      },
+      "category": "OSPF Architecture",
+      "difficulty": "intermediate",
+      "explanation": "OSPF adds up the costs of the outgoing interfaces and takes the lowest total. The number of hops doesn't matter, and load is shared only over equal costs."
+    },
+    {
+      "id": "q99",
+      "type": "multiple-choice",
+      "prompt": "PC2 can open the website on SRV1. PC1 can ping PC2, but it can't reach SRV1. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "R1 has no route to 198.51.100.0/24"
+        },
+        {
+          "id": "B",
+          "text": "SW1 blocks the port of PC1"
+        },
+        {
+          "id": "C",
+          "text": "PC1 has the wrong default gateway"
+        },
+        {
+          "id": "D",
+          "text": "PC1 is in the wrong subnet"
+        }
+      ],
+      "answer": "C",
+      "image": {
+        "file": "wrong-gateway.svg",
+        "alt": "PC1 has address 192.0.2.10/24 and gateway 192.0.2.254. PC2 has address 192.0.2.20/24 and gateway 192.0.2.1. Both are connected to SW1, which is connected to router R1 on Gi0/0 with address 192.0.2.1/24. R1's Gi0/1 has address 198.51.100.1/24 and leads to SRV1 with address 198.51.100.10/24 and gateway 198.51.100.1."
+      },
+      "category": "Network Communication",
+      "difficulty": "entry",
+      "explanation": "PC1 sends traffic for other networks to 192.0.2.254, and nobody has that address. The router is 192.0.2.1. Traffic within the subnet needs no gateway, so the ping to PC2 works."
     }
   ]
 }

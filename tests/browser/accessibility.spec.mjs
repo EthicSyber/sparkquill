@@ -131,3 +131,17 @@ test('the mock exam setup is accessible', async ({ page }) => {
   await page.getByRole('radio', { name: /^Mock exam/ }).check();
   await audit(page, 'mock exam setup');
 });
+
+test('a question with a picture is accessible, and the picture loads', async ({ page }) => {
+  const { questions } = await (await page.request.get('decks/ccna-switching.json')).json();
+  const { id, image } = questions.find((q) => q.image);
+  await page.addInitScript((q) => {
+    localStorage.setItem('sparkquill:v1:flags', JSON.stringify({ 'ccna-switching': [q] }));
+  }, id);
+  await open(page, 'play.html?deck=study:flagged');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  const img = page.getByRole('img', { name: image.alt });
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(100);
+  await audit(page, 'question with a picture');
+});

@@ -146,13 +146,15 @@ class DirReport:
 
 
 ALLOWED_EXTRA_FILES = {"README.md", ".gitkeep"}
+#: The folder in ``decks/`` that holds the pictures of questions.
+IMAGES_FOLDER = "images"
 
 
 def load_decks_dir(folder: str | os.PathLike[str]) -> DirReport:
     """Strictly load every deck in a folder.
 
     Every ``*.json`` must be a valid deck named ``<id>.json``; ids must be
-    unique; any other file (except README.md) is an error, so nothing stray is
+    unique; any other file (except README.md and the ``images`` folder) is an error, so nothing stray is
     ever published.
     """
     root = Path(folder)
@@ -162,7 +164,7 @@ def load_decks_dir(folder: str | os.PathLike[str]) -> DirReport:
     errors: list[tuple[Path, SparkQuillError]] = []
     seen: dict[str, Path] = {}
     for p in sorted(root.iterdir()):
-        if p.name in ALLOWED_EXTRA_FILES:
+        if p.name in ALLOWED_EXTRA_FILES or (p.name == IMAGES_FOLDER and p.is_dir()):
             continue
         if p.is_dir() or p.suffix != DECK_FILE_SUFFIX or p.name == "index.json":
             errors.append((p, ImportExportError(

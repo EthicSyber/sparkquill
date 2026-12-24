@@ -43,7 +43,7 @@ python scripts/import_legacy.py <dir> --out <folder>   # convert the original pr
 | `tui.py`, `cli.py` | terminal quiz and the `sparkquill` command |
 | `web/assets/js/core/` | engine, schema, storage, decks, errors. **No DOM**; tested in Node. |
 | `web/assets/js/ui/`, `pages/` | DOM helpers, fault panels, page `boot`; one module per page |
-| `decks/` | published decks, `<id>.json` only (plus README.md) |
+| `decks/` | published decks, `<id>.json` only (plus README.md, and `images/` for the pictures of questions) |
 | `datasets/kql/` | the KQL sample data (one CSV per table), `schema.kql` and `load_kql.py`; generated, so change the generator in the dev tools and regenerate rather than editing rows by hand. K9's example CI workflow downloads this data from the `v1.18.3` tag, so a change to the data needs a new tag there and new expected output in every KQL lesson |
 | `labs/`, `schema/lab.schema.json` | terminal labs, `<id>.json` only (plus README.md), and their canonical format |
 | `web/terminal.html`, `pages/terminal.js` | the Terminal Lab page |
@@ -83,6 +83,8 @@ python scripts/import_legacy.py <dir> --out <folder>   # convert the original pr
 **Typed answers match the same everywhere.** `src/sparkquill/matching.py` and `web/assets/js/core/matching.js` are mirrors. Change both, add cases to `MATCH_CASES` in `scripts/make_fixtures.py`, regenerate, and run both suites (`tests/fixtures/matching.json` is checked by pytest and node). Regex patterns are restricted to syntax both engines read the same way (`regex_problem`).
 
 **Arranged answers.** An `ordering` question must have one right order, and the prompt says where it starts. The engine never shows it already solved. `matching` options are sorted by `sort_options` / `sortOptions` (mirrors), never by file order. In a multi-line answer list every line order that is right, and every spelling of an interface name.
+
+**Pictures.** A question's `image` lives in `decks/images/`. Its `alt` must be enough to answer the question, because the terminal shows only that, and must not contain the answer. SVGs hold shapes and text only, in the site's colors, with their own dark background.
 
 **Exams keep quiet.** In an exam (`examMinutes`) nothing on the page may say whether an answer was right before `finish()` or the last answer, and the clock is worked out from `startedAt`, so closing the page never pauses it. `engine.py` and `engine.js` are mirrors.
 

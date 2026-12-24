@@ -51,6 +51,8 @@ export const LIMITS = Object.freeze({
   minOrdering: 3,
   maxDecoys: 8,
   maxDomains: 20,
+  maxAlt: 1000,
+  maxImageName: 80,
   maxExamMinutes: 600,
   maxTitle: 120,
   maxDescription: 600,
@@ -71,6 +73,8 @@ export const LIMITS = Object.freeze({
 
 /** The only fields allowed at each level. Anything else is rejected, not ignored. */
 export const DECK_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'exam', 'questions']);
+export const IMAGE_KEYS = Object.freeze(['file', 'alt']);
+export const IMAGE_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$/;
 export const EXAM_KEYS = Object.freeze(['questions', 'minutes', 'domains']);
 export const DOMAIN_KEYS = Object.freeze(['category', 'weight']);
 export const QUESTION_KEYS = Object.freeze([
@@ -79,6 +83,7 @@ export const QUESTION_KEYS = Object.freeze([
   'lesson',
   'prompt',
   'code',
+  'image',
   'choices',
   'decoys',
   'answer',
@@ -135,6 +140,7 @@ export function checkQuestion(raw, path = 'question') {
 
   const prompt = text(raw.prompt, `${path}.prompt`, LIMITS.maxPrompt, add, true);
   const code = text(raw.code, `${path}.code`, LIMITS.maxCode, add, false, { keepWhitespace: true });
+  const image = raw.image === undefined ? null : checkImage(raw.image, `${path}.image`, add);
   const explanation = text(raw.explanation, `${path}.explanation`, LIMITS.maxExplanation, add, false);
   const category = text(raw.category, `${path}.category`, LIMITS.maxCategory, add, false);
   const lesson = text(raw.lesson, `${path}.lesson`, LIMITS.maxLesson, add, false);
@@ -239,6 +245,7 @@ export function checkQuestion(raw, path = 'question') {
     if (type !== 'matching') question.answer = answer;
   }
   if (code) question.code = code;
+  if (image) question.image = image;
   if (category) question.category = category;
   if (difficulty) question.difficulty = difficulty;
   if (timeLimit) question.timeLimit = timeLimit;
@@ -342,6 +349,18 @@ export function validateQuestion(raw, path = 'question') {
   const { question, issues } = checkQuestion(raw, path);
   if (issues.length) throw new QuestionValidationError(`Question is invalid (${issues.length} problem(s)).`, issues);
   return question;
+}
+
+function checkImage(raw, path, add) {
+  if (!isPlainObject(raw)) {
+    add(path, 'must be an object');
+    return null;
+  }
+  unknownKeys(raw, IMAGE_KEYS, path, add);
+  if (typeof raw.file !== 'string' || raw.file.length > LIMITS.maxImageName || !IMAGE_FILE.test(raw.file)) {
+    add(`${path}.file`, 'must be the name of a picture in decks/images, such as "stp-triangle.svg"');
+  }
+  return { file: raw.file, alt: text(raw.alt, `${path}.alt`, LIMITS.maxAlt, add, true) };
 }
 
 function whole(value, path, most, add) {

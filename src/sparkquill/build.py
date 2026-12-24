@@ -47,7 +47,7 @@ from .academy import Academy, build_academy_catalog, build_academy_search, load_
 from .catalog import build_catalog
 from .datasamples import check_data_samples
 from .errors import BuildError, SparkQuillError
-from .files import dumps_deck, load_decks_dir, write_text_atomic
+from .files import IMAGES_FOLDER, dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 from .mdhtml import render_markdown
 from .speedrun import check_ladders
@@ -162,6 +162,32 @@ def check_academy(project: Project, decks: list[Any], labs: list[dict[str, Any]]
     return problems, result
 
 
+#: Largest picture a question may have, in bytes.
+MAX_IMAGE_BYTES = 200_000
+_SVG_REFUSED = re.compile(r"<\s*(script|foreignObject|style|image|a|use|iframe)\b|\son\w+\s*=|(?:href|src)\s*=|url\(|<!ENTITY|javascript:", re.I)
+
+
+def check_images(folder: Path, decks: list[Any]) -> list[str]:
+    """Problems with the pictures of questions: missing, unused, too large, or an SVG with more than shapes and text."""
+    used = {q.image: f"{deck.id}/{q.id}" for deck in decks for q in deck.questions if q.image}
+    have = {p.name: p for p in sorted(folder.iterdir())} if folder.is_dir() else {}
+    problems = [f"decks/images/{name}: missing, but question {where} shows it" for name, where in sorted(used.items())
+                if name not in have]
+    for name, path in have.items():
+        where = f"decks/images/{name}"
+        if name not in used:
+            problems.append(f"{where}: no question shows it")
+        elif path.stat().st_size > MAX_IMAGE_BYTES:
+            problems.append(f"{where}: larger than {MAX_IMAGE_BYTES // 1000} kB")
+        elif path.suffix == ".svg":
+            text = path.read_text(encoding="utf-8")
+            if not text.startswith("<svg ") or "viewBox=" not in text.split(">", 1)[0]:
+                problems.append(f"{where}: must start with an <svg> tag that has a viewBox")
+            if _SVG_REFUSED.search(text):
+                problems.append(f"{where}: may hold only shapes and text (no scripts, styles, links or outside files)")
+    return problems
+
+
 def check_project(project: Project) -> tuple[list[str], list[Any]]:
     """Return ``(problems, decks)`` without writing anything. Labs are checked too (see :func:`check_labs`)."""
     problems: list[str] = []
@@ -173,6 +199,9 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
     decks = [d for _, d in report.decks]
     if not decks and not report.errors:
         problems.append("decks/: there are no decks to publish")
+
+    if not report.errors:  # a broken deck would make its pictures look unused
+        problems.extend(check_images(project.decks / IMAGES_FOLDER, decks))
 
     if not project.schema.is_file():
         problems.append("schema/deck.schema.json is missing")
@@ -414,6 +443,9 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
                           json.dumps(build_academy_search(academy.academy), ensure_ascii=False, separators=(",", ":")) + "\n")
     for deck in decks:
         write_text_atomic(out_dir / "decks" / f"{deck.id}.json", dumps_deck(deck))
+    for name in sorted({q.image for deck in decks for q in deck.questions if q.image}):
+        (out_dir / "decks" / IMAGES_FOLDER).mkdir(exist_ok=True)
+        shutil.copy2(project.decks / IMAGES_FOLDER / name, out_dir / "decks" / IMAGES_FOLDER / name)
     write_text_atomic(out_dir / "decks" / "index.json",
                       json.dumps(build_catalog(decks), indent=2, ensure_ascii=False) + "\n")
     for lab in labs:

@@ -2,7 +2,7 @@
 
 Columns (header row required, order free, extra columns rejected)::
 
-    id, type, prompt, code, choice_a … choice_h, pair_a … pair_h, decoys, answer,
+    id, type, prompt, code, image, image_alt, choice_a … choice_h, pair_a … pair_h, decoys, answer,
     shell, accept, match, case_sensitive, language, multiline, example,
     category, difficulty, lesson, time_limit, explanation
 
@@ -15,6 +15,7 @@ Columns (header row required, order free, extra columns rejected)::
   ``case_sensitive`` is ``true``, ``false`` or blank (the match mode's default).
   With ``multiline`` set to ``true`` an answer takes several lines: a line that says ``---`` parts one
   answer from the next. ``example`` is a readable answer to show for a ``regex`` question.
+* ``image`` names a picture in ``decks/images`` and ``image_alt`` says in words what it shows.
 * ``type`` may be left blank: it becomes ``command`` when ``accept`` is filled,
   ``multi-select`` when ``answer`` has several letters, else ``multiple-choice``.
 * ``lesson`` is an optional briefing shown before the question; ``time_limit``
@@ -40,7 +41,7 @@ LETTERS = "ABCDEFGH"
 CHOICE_COLUMNS = [f"choice_{c.lower()}" for c in LETTERS]
 PAIR_COLUMNS = [f"pair_{c.lower()}" for c in LETTERS]
 COMMAND_COLUMNS = ["shell", "accept", "match", "case_sensitive", "language", "multiline", "example"]
-COLUMNS = ["id", "type", "prompt", "code", *CHOICE_COLUMNS, *PAIR_COLUMNS, "decoys", "answer", *COMMAND_COLUMNS,
+COLUMNS = ["id", "type", "prompt", "code", "image", "image_alt", *CHOICE_COLUMNS, *PAIR_COLUMNS, "decoys", "answer", *COMMAND_COLUMNS,
            "category", "difficulty", "lesson", "time_limit", "explanation"]
 REQUIRED = {"prompt"}
 _BOOL = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
@@ -142,6 +143,8 @@ def _common(q: dict[str, Any], row: dict[str, str]) -> None:
     for key in ("code", "category", "difficulty", "lesson", "explanation"):
         if row.get(key, "").strip():
             q[key] = row[key]
+    if row.get("image", "") or row.get("image_alt", ""):
+        q["image"] = {"file": row.get("image", ""), "alt": row.get("image_alt", "")}
     limit = row.get("time_limit", "")
     if limit:
         q["timeLimit"] = int(limit) if limit.isdigit() else limit  # anything else is reported by the validator
@@ -152,7 +155,7 @@ def deck_to_csv_text(deck: Deck) -> str:
     writer = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
     for q in deck.questions:
-        row = {"id": q.id, "type": q.type, "prompt": q.prompt, "code": q.code, "answer": "|".join(q.answer),
+        row = {"id": q.id, "type": q.type, "prompt": q.prompt, "code": q.code, "image": q.image, "image_alt": q.image_alt, "answer": "|".join(q.answer),
                "category": q.category, "difficulty": q.difficulty, "lesson": q.lesson,
                "time_limit": str(q.time_limit or ""), "explanation": q.explanation}
         if q.is_command:

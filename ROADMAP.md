@@ -224,7 +224,7 @@ More ways to make questions.
 - ✅ More cert decks (v1.24.2): Security+ (SY0-801), CySA+ (CS0-004), CEH v13 and eJPT, 40 questions each, weighted by exam domain
 - ⬜ Grow each cert deck towards 100+ questions, weighted by exam domain
 - ✅ Mock exams per cert (v1.24.3): questions shared out by domain, at the pace of the real exam
-- ⬜ Images in questions (topology diagrams), with alt text required by the schema
+- ✅ Images in questions (topology diagrams), with alt text required by the schema (v1.24.4)
 - ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
 
 ## v1.25: Offline and installable ⬜

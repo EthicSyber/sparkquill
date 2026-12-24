@@ -406,7 +406,7 @@ Frozen dataclasses: they can't be changed after creation, compare by value, and 
 | `deck.question(id)` | The `Question` with that id (`KeyError` if none) |
 | `deck.categories` | Sorted category names in use |
 | `deck.difficulties` | Difficulty tiers in use, easiest first |
-| `deck.stats()` | `{"questions", "types", "difficulties", "categories", "with_exhibit", "with_explanation", "with_lesson", "timed"}` |
+| `deck.stats()` | `{"questions", "types", "difficulties", "categories", "with_exhibit", "with_picture", "with_explanation", "with_lesson", "timed"}` |
 | `deck.to_dict()` | Plain dict in the deck format (no `$schema` hint) |
 | `Deck.from_dict(raw, source=…)` | Validate and build |
 
@@ -418,6 +418,7 @@ Frozen dataclasses: they can't be changed after creation, compare by value, and 
 | `choices`, `answer` | Tuples of `Choice` and of choice ids. Empty for `command` questions. `answer` is in the right order for `ordering` and empty for `matching` |
 | `decoys`, `options` | Matching questions: the extra options, and every option in the order it is shown |
 | `code`, `category`, `difficulty`, `explanation`, `lesson` | `""` when not set. `lesson` is the briefing shown before the question |
+| `image`, `image_alt` | The picture's file name in `decks/images`, and the same picture in words |
 | `time_limit` | Seconds allowed (5-900), or `None` for an untimed question |
 | `shell`, `accept`, `match`, `case_sensitive`, `language` | Typed-answer fields. `match` defaults to `"command"`; `case_sensitive` is `None` for "the match mode's default" |
 | `multiline`, `example` | Typed answers: whether the answer takes several lines, and the readable answer of a `regex` question (`""` when not set) |

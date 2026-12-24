@@ -41,7 +41,9 @@ def project(tmp_path):
     shutil.copytree(ROOT / "web", root / "web")
     shutil.copytree(ROOT / "schema", root / "schema")
     shutil.copy2(ROOT / "package.json", root / "package.json")
-    (root / "decks").mkdir()
+    (root / "decks" / "images").mkdir(parents=True)
+    (root / "decks" / "images" / "two-routes.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><rect width="9" height="9"/></svg>', encoding="utf-8")
     for name in ("minimal", "full"):
         data = json.loads((FIXTURES / "valid" / f"{name}.json").read_text(encoding="utf-8"))
         (root / "decks" / f"{data['id']}.json").write_text(json.dumps(data), encoding="utf-8")

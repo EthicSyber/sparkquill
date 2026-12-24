@@ -47,6 +47,11 @@ function codeText(text) {
   return text.includes('\n') ? h('pre', { class: 'code-block', tabindex: '0', 'aria-label': 'Answer' }, h('code', {}, text)) : h('code', {}, text);
 }
 
+/** The picture of a question. On a phone it keeps a readable size and scrolls sideways. */
+function picture({ file, alt }) {
+  return h('div', { class: 'picture', tabindex: '0', role: 'group', 'aria-label': 'Picture' }, h('img', { src: `decks/images/${file}`, alt }));
+}
+
 /** How the right answer of a typed question reads. A regex question shows its example, or else its patterns. */
 function acceptedCode(question) {
   if (question.example) return codeText(question.example);
@@ -980,6 +985,7 @@ boot(async ({ store }) => {
       ),
       h('div', { id: 'q-prompt', class: 'prompt', tabindex: '-1' }, richText(question.prompt)),
       question.code ? exhibit(question.code) : null,
+      question.image ? picture(question.image) : null,
       body,
       h('p', { class: 'kbd-hint' }, hint),
     );
@@ -1149,6 +1155,7 @@ boot(async ({ store }) => {
       h('summary', {}, question.prompt.split('\n')[0]),
       richText(question.prompt),
       question.code ? exhibit(question.code) : null,
+      question.image ? picture(question.image) : null,
       h('div', { class: a.isCorrect ? 'review__right' : 'review__wrong' }, typed ? ['You typed: ', codeText(a.given || '—')] : `You: ${a.given || '—'}`, note),
       a.isCorrect
         ? null

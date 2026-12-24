@@ -233,6 +233,8 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
         c.wrap(q.prompt, "", "bold")
         if q.code:
             c.exhibit(q.code)
+        if q.image:
+            c.wrap(q.image_alt, "  [picture] ", "cyan")
         started = clock()
 
         def elapsed() -> float:
@@ -292,6 +294,8 @@ def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str
         c.wrap(q.prompt, "", "bold")
         if q.code:
             c.exhibit(q.code)
+        if q.image:
+            c.wrap(q.image_alt, "  [picture] ", "cyan")
         if q.multiline:
             c.line("  an empty line ends your answer", "muted")
         _show_choices(c, q, shown)

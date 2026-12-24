@@ -916,6 +916,21 @@ input[type='radio'] {
   line-height: 1.5;
 }
 
+/* A picture in a question */
+.picture {
+  margin: 1rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line-hot);
+  background: #03050a;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  min-width: 30rem;
+  height: auto;
+}
+
 /* Rich text */
 .rich p {
   margin: 0 0 0.7em;

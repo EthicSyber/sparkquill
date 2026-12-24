@@ -1140,6 +1140,99 @@
       "category": "STP Protection",
       "difficulty": "advanced",
       "explanation": "The cost usually decides. The port values only matter with several links to the same neighbor."
+    },
+    {
+      "id": "q46",
+      "type": "multiple-choice",
+      "prompt": "All links have the same speed. Which port ends up blocking?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gi0/2 on SW3"
+        },
+        {
+          "id": "B",
+          "text": "Gi0/1 on SW1"
+        },
+        {
+          "id": "C",
+          "text": "Gi0/2 on SW2"
+        },
+        {
+          "id": "D",
+          "text": "Gi0/1 on SW3"
+        }
+      ],
+      "answer": "A",
+      "image": {
+        "file": "stp-triangle.svg",
+        "alt": "Three switches in a triangle, joined by links of equal speed. SW1 has priority 4096. SW2 has priority 32768 and MAC address 0022.2222.2222. SW3 has priority 32768 and MAC address 0033.3333.3333. SW2 and SW3 each reach SW1 through their Gi0/1. The Gi0/2 ports of SW2 and SW3 are connected to each other."
+      },
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "SW1 has the lowest priority, so it's the root. SW2 and SW3 reach it at the same cost, so the lower MAC address decides on the link between them. SW2 wins and forwards, and SW3 blocks."
+    },
+    {
+      "id": "q47",
+      "type": "multiple-choice",
+      "prompt": "PC1 and PC3 have addresses in the same subnet, but PC1 can't ping PC3. What is wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PC1 and PC3 need a router between them"
+        },
+        {
+          "id": "B",
+          "text": "VLAN 20 must be removed from the trunk"
+        },
+        {
+          "id": "C",
+          "text": "The trunk doesn't carry VLAN 10"
+        },
+        {
+          "id": "D",
+          "text": "SW2 needs a different native VLAN"
+        }
+      ],
+      "answer": "C",
+      "image": {
+        "file": "vlan-trunk.svg",
+        "alt": "PC1 in VLAN 10 and PC2 in VLAN 20 are connected to SW1. PC3 in VLAN 10 is connected to SW2. An 802.1Q trunk joins SW1 and SW2, and its allowed VLANs are 1 and 20."
+      },
+      "category": "VLANs & Trunking",
+      "difficulty": "intermediate",
+      "explanation": "'switchport trunk allowed vlan add 10' on both ends fixes it. Without the word add, the command would replace the whole list."
+    },
+    {
+      "id": "q48",
+      "type": "multiple-choice",
+      "prompt": "SW1 is a switch and HUB1 is a hub. How many collision domains are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "C",
+      "image": {
+        "file": "collision-domains.svg",
+        "alt": "Router R1 has two links. One goes to switch SW1, which has PC1, PC2 and PC3 connected to it. The other goes to hub HUB1, which has PC4 and PC5 connected to it."
+      },
+      "category": "Network Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every switch port is one: three PCs and the link to R1 make 4. The hub, its two PCs and R1's port share one more. There are 2 broadcast domains, one for each router interface."
     }
   ]
 }

@@ -33,6 +33,8 @@ LIMITS = MappingProxyType({
     "minOrdering": 3,
     "maxDecoys": 8,
     "maxDomains": 20,
+    "maxAlt": 1000,
+    "maxImageName": 80,
     "maxExamMinutes": 600,
     "maxTitle": 120,
     "maxDescription": 600,
@@ -54,7 +56,7 @@ LIMITS = MappingProxyType({
 DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "exam", "questions")
 EXAM_KEYS = ("questions", "minutes", "domains")
 DOMAIN_KEYS = ("category", "weight")
-QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "choices", "decoys", "answer", "shell", "accept", "match",
+QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "image", "choices", "decoys", "answer", "shell", "accept", "match",
                  "caseSensitive", "language", "multiline", "example", "category", "difficulty", "timeLimit", "explanation")
 COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language", "multiline", "example")
 CHOICE_KEYS = ("id", "text", "pair")
@@ -62,6 +64,8 @@ CHOICE_KEYS = ("id", "text", "pair")
 SLUG = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 ITEM_ID = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 _CATALOG_FILE = re.compile(r"^[a-z0-9-]+\.json$")
+IMAGE_FILE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)\Z")
+IMAGE_KEYS = ("file", "alt")
 
 Issue = dict  # {"path": str, "message": str}
 Adder = Callable[[str, str], None]
@@ -142,6 +146,7 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
 
     prompt = _text(raw.get("prompt"), f"{path}.prompt", LIMITS["maxPrompt"], add, True)
     code = _text(raw.get("code"), f"{path}.code", LIMITS["maxCode"], add, False, keep_whitespace=True)
+    image = _check_image(raw["image"], f"{path}.image", add) if "image" in raw else None
     explanation = _text(raw.get("explanation"), f"{path}.explanation", LIMITS["maxExplanation"], add, False)
     category = _text(raw.get("category"), f"{path}.category", LIMITS["maxCategory"], add, False)
     lesson = _text(raw.get("lesson"), f"{path}.lesson", LIMITS["maxLesson"], add, False)
@@ -255,6 +260,8 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
             question["answer"] = answer
     if code:
         question["code"] = code
+    if image:
+        question["image"] = image
     if category:
         question["category"] = category
     if difficulty:
@@ -381,6 +388,19 @@ def validate_question(raw: object, path: str = "question") -> dict[str, Any]:
         raise QuestionValidationError(f"Question is invalid ({len(issues)} problem(s)).", issues)
     assert question is not None
     return question
+
+
+def _check_image(raw: object, path: str, add: Adder) -> dict[str, str] | None:
+    if not _is_obj(raw):
+        add(path, "must be an object")
+        return None
+    assert isinstance(raw, dict)
+    _unknown_keys(raw, IMAGE_KEYS, path, add)
+    file = raw.get("file")
+    if not isinstance(file, str) or len(file) > LIMITS["maxImageName"] or not IMAGE_FILE.match(file):
+        add(f"{path}.file", 'must be the name of a picture in decks/images, such as "stp-triangle.svg"')
+    alt = _text(raw.get("alt"), f"{path}.alt", LIMITS["maxAlt"], add, True)
+    return {"file": str(file), "alt": alt}
 
 
 def _whole(value: object, path: str, most: int, add: Adder) -> int:

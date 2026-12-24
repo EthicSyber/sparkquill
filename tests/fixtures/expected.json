@@ -393,6 +393,32 @@
       "message": "is not a valid regular expression"
     }
   ],
+  "invalid/image-not-an-object": [
+    {
+      "path": "questions[0].image",
+      "message": "must be an object"
+    }
+  ],
+  "invalid/image-without-alt": [
+    {
+      "path": "questions[0].image.alt",
+      "message": "is required"
+    }
+  ],
+  "invalid/image-bad-fields": [
+    {
+      "path": "questions[0].image.width",
+      "message": "is not a SparkQuill field"
+    },
+    {
+      "path": "questions[0].image.file",
+      "message": "must be the name of a picture in decks/images, such as \"stp-triangle.svg\""
+    },
+    {
+      "path": "questions[0].image.alt",
+      "message": "must be at most 1000 characters"
+    }
+  ],
   "invalid/exam-not-an-object": [
     {
       "path": "exam",
@@ -533,6 +559,10 @@
         ],
         "answer": "A",
         "code": "R1# show ip route\n  O  10.0.0.0/8 [110/2]",
+        "image": {
+          "file": "two-routes.svg",
+          "alt": "R1 has two routes."
+        },
         "category": "Routing Table",
         "difficulty": "expert",
         "timeLimit": 30,

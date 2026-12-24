@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.4] - 2026-12-23
+
+### Added
+
+- **Pictures in questions**, such as network diagrams. Each one comes with the same information in words, for screen readers and for `sparkquill play`, which prints the words.
+- Five CCNA questions with a diagram: which port spanning tree blocks, a trunk that leaves a VLAN out, collision domains, the best OSPF path, and a wrong default gateway.
+- `sparkquill check` looks after the pictures in `decks/images`: missing or unused files, size, and SVG files with anything but shapes and text.
+
 ## [1.24.3] - 2026-12-23
 
 ### Added
@@ -1497,7 +1505,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.4...HEAD
+[1.24.4]: https://github.com/EthicSyber/sparkquill/compare/v1.24.3...v1.24.4
 [1.24.3]: https://github.com/EthicSyber/sparkquill/compare/v1.24.2...v1.24.3
 [1.24.2]: https://github.com/EthicSyber/sparkquill/compare/v1.24.1...v1.24.2
 [1.24.1]: https://github.com/EthicSyber/sparkquill/compare/v1.24.0...v1.24.1

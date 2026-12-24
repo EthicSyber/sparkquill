@@ -76,6 +76,7 @@ A mock exam is as long as the deck allows with every domain at its share, and ne
 | `lesson` | no | A short briefing shown before the question (when the player turns lessons on). Up to 4000 characters, same formatting as `prompt` |
 | `prompt` | yes | Up to 4000 characters. Blank lines make paragraphs; `` `backticks` `` make inline code |
 | `code` | no | Exhibit shown in a monospace block (device output, tables). Whitespace is kept. Up to 8000 characters |
+| `image` | no | A picture, such as a network diagram: `{ "file", "alt" }`. See below |
 | `choices` | yes, except `command` | 2–8 objects `{ "id", "text" }`. Ids are unique; texts are unique (ignoring case). `true-false` needs exactly 2, `ordering` at least 3. In a `matching` question each choice also has a `pair` |
 | `decoys` | no | `matching` only: up to 8 extra options that go with nothing |
 | `answer` | yes, except `command` and `matching` | A choice id. For `multi-select`, an array of 2 or more ids, with at least one choice left wrong. For `ordering`, an array with every id in the right order |
@@ -87,6 +88,21 @@ A mock exam is as long as the deck allows with every domain at its share, and ne
 `lesson` and `timeLimit` work on every question type. Questions without them play exactly as before.
 
 `command` questions also take the fields in the next section.
+
+## Pictures (`image`)
+
+```json
+"image": {
+  "file": "vlan-trunk.svg",
+  "alt": "PC1 in VLAN 10 is connected to SW1. PC3 in VLAN 10 is connected to SW2. The trunk between SW1 and SW2 allows VLANs 1 and 20."
+}
+```
+
+- `file` is an SVG, PNG or WebP file in `decks/images/`, with a name of lowercase letters, digits and dashes.
+- `alt` is required, up to 1000 characters. Say everything the question needs, without giving the answer away: a screen reader reads it, and `sparkquill play` prints it instead of the picture.
+- `sparkquill check` refuses a missing picture, one that no question shows, one over 200 kB, and an SVG with anything but shapes and text.
+
+A deck saved in the browser can use the pictures of the published decks, but can't bring its own.
 
 ## Putting things in order (`"type": "ordering"`)
 
