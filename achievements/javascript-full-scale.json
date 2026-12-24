@@ -64,6 +64,67 @@
           "javascript-full-scale/f1-5-the-gate"
         ]
       }
+    },
+    {
+      "id": "slowloris-bouncer",
+      "name": "Slowloris bouncer",
+      "tier": "foothold",
+      "about": "You kept a port open to the internet, and threw out forged signatures, giant bodies and visitors who send one byte per second.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f2-1-the-front-door"
+        ]
+      }
+    },
+    {
+      "id": "survived-kill-dash-nine",
+      "name": "Survived kill -9",
+      "tier": "foothold",
+      "about": "You shot a service in the middle of 62,000 events and found every single one of them again.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f2-2-yes-means-safe",
+          "javascript-full-scale/f2-3-hand-it-on"
+        ]
+      }
+    },
+    {
+      "id": "ssrf-shutdown",
+      "name": "SSRF shutdown",
+      "tier": "foothold",
+      "about": "You let strangers choose where your server sends things, and kept every road to the inside closed.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f2-4-where-strangers-point"
+        ]
+      }
+    },
+    {
+      "id": "leak-hunter",
+      "name": "Leak hunter",
+      "tier": "foothold",
+      "about": "You compared two heap snapshots with a tool of your own and found the class that never let go.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f2-5-whats-it-doing"
+        ]
+      }
+    },
+    {
+      "id": "chaos-operator",
+      "name": "Chaos operator",
+      "tier": "escalation",
+      "about": "You finished cinderpost, stopped it 46 times under load, and proved that no promised event was lost.",
+      "needs": {
+        "lessons": [
+          "javascript-full-scale/f2-1-the-front-door",
+          "javascript-full-scale/f2-2-yes-means-safe",
+          "javascript-full-scale/f2-3-hand-it-on",
+          "javascript-full-scale/f2-4-where-strangers-point",
+          "javascript-full-scale/f2-5-whats-it-doing",
+          "javascript-full-scale/f2-6-stop-start-survive"
+        ]
+      }
     }
   ]
 }

@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.24] - 2026-12-24
+
+### Added
+
+- **JavaScript full scale, level 2: cinderpost** (F2.1 to F2.6), a service that takes in webhooks and hands them on, day and night. It checks signatures, keeps every event in SQLite before it says yes, tries again for two days, keeps strangers' targets out of your network, measures itself, and stops without losing anything. The program has about 1,500 lines, 123 tests and no dependencies when it runs. It's tested on Node 24 and 26, with a full disk, and with 46 stops under load.
+- 24 questions in the lesson quiz of the track.
+- Five achievements: **Slowloris bouncer**, **Survived kill -9**, **SSRF shutdown**, **Leak hunter** and **Chaos operator**.
+
 ## [1.25.23] - 2026-12-24
 
 ### Added
@@ -1819,7 +1827,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.23...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.24...HEAD
+[1.25.24]: https://github.com/EthicSyber/sparkquill/compare/v1.25.23...v1.25.24
 [1.25.23]: https://github.com/EthicSyber/sparkquill/compare/v1.25.22...v1.25.23
 [1.25.22]: https://github.com/EthicSyber/sparkquill/compare/v1.25.21...v1.25.22
 [1.25.21]: https://github.com/EthicSyber/sparkquill/compare/v1.25.20...v1.25.21

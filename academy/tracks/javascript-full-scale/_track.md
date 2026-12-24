@@ -22,7 +22,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **smeltpack** is a bundler: it reads modules, throws away what's unused, and writes one file | run a service | build what others import: a parser, a module graph, source maps, speed |
 | 4 Expert | **hearthpad** is an editor in which many people write at once, offline too, and the server can't read a word | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Level 1 is written, and the others follow in the next releases.
+Levels 1 and 2 are written, and the others follow in the next releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [TypeScript essentials](/tracks/javascript/j28-typescript) and [testing](/tracks/javascript/j29-testing) in the JavaScript track. If you can follow those two, start here.
@@ -51,6 +51,19 @@ The code is TypeScript, run by Node.js directly. It's tested on Node 24 and 26.
 | F1.5 | stop a bad update in CI | trust in pull requests, escaping, approved output, publishing without a password |
 
 You don't need a project of your own to follow along. An example is part of the first lesson, and in F1.4 you'll run a small registry with a stolen package on your own computer. Nothing in it is dangerous.
+
+## Level 2: cinderpost
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | take in signed webhooks from strangers | bytes and text, limits for size and time, signatures |
+| F2.2 | keep them, whatever happens | SQLite, `fsync`, shared commits, `kill -9` in a test |
+| F2.3 | hand them on for two days if it has to | queues, lanes, retries, a clock that the test moves |
+| F2.4 | let others choose where to | SSRF, DNS rebinding, trust, an admin API |
+| F2.5 | tell you how it's doing | metrics, heap snapshots, the event loop |
+| F2.6 | be stopped and started under load | shutdown, backpressure, a full disk, chaos, systemd |
+
+Everything runs on your own computer, including the attackers. The chaos test works on Linux and macOS. It hasn't been tried on Windows, which doesn't have the same signals.
 
 ## Related
 

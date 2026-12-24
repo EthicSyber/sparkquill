@@ -529,6 +529,630 @@
       "answer": "B",
       "category": "F1.5: The gate",
       "explanation": "GitHub proves which workflow is asking, and access lasts for minutes. A token that doesn't exist can't be stolen."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "`body += part` puts a request together. The signature is wrong for one customer in a few thousand. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two parts of a body can arrive in the wrong order now and then"
+        },
+        {
+          "id": "B",
+          "text": "The last part is missing when the connection is slow"
+        },
+        {
+          "id": "C",
+          "text": "A letter with two bytes can be cut in half between two parts"
+        },
+        {
+          "id": "D",
+          "text": "`+=` leaves out empty parts"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: The front door",
+      "explanation": "Each part is turned into text by itself, and half a letter becomes `�`. Collect the bytes, and join them with `Buffer.concat`."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a stranger need to crash a service that reads the whole body before it checks the signature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only one very large request"
+        },
+        {
+          "id": "B",
+          "text": "The secret of any one sender"
+        },
+        {
+          "id": "C",
+          "text": "A recorded request with a right signature"
+        },
+        {
+          "id": "D",
+          "text": "Many computers that send at the same time"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: The front door",
+      "explanation": "To check, it has to read first. Without a limit for the size, the memory is the limit."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "300 connections send one byte per second. Why is that a problem, although it's hardly any data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each byte is checked against the signature again"
+        },
+        {
+          "id": "B",
+          "text": "Each open connection takes a place that others need"
+        },
+        {
+          "id": "C",
+          "text": "Node can only read from one connection at a time"
+        },
+        {
+          "id": "D",
+          "text": "The bytes are sent again when no answer comes"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: The front door",
+      "explanation": "The system only gives a program so many open files. A time limit for the whole request frees the places."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the program compare signatures with `timingSafeEqual`, and not with `===`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`===` compares two buffers only by their length, not their content"
+        },
+        {
+          "id": "B",
+          "text": "`===` turns both sides into text first"
+        },
+        {
+          "id": "C",
+          "text": "`timingSafeEqual` also checks how old the signature is"
+        },
+        {
+          "id": "D",
+          "text": "`===` stops at the first difference, and that can be measured"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: The front door",
+      "explanation": "A nearly right signature would take a little longer. That's a hint, and with many tries it's enough."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "When may a service that takes in webhooks answer with 202?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the signature is right"
+        },
+        {
+          "id": "B",
+          "text": "When the event has reached all targets"
+        },
+        {
+          "id": "C",
+          "text": "When the event is on the disk"
+        },
+        {
+          "id": "D",
+          "text": "When the event is in a queue in memory"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Yes means safe",
+      "explanation": "After a yes, the sender forgets the event. From then on, you're the only one who has it."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "50 events share one commit. Why is that just as safe as 50 commits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody hears a yes before the shared commit is over"
+        },
+        {
+          "id": "B",
+          "text": "SQLite splits the commit into 50 parts again"
+        },
+        {
+          "id": "C",
+          "text": "The events are also kept in memory until the disk is ready"
+        },
+        {
+          "id": "D",
+          "text": "An error in one event only affects that one"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Yes means safe",
+      "explanation": "The order is the same: write, make sure, say yes. Only \"make sure\" happens once for all of them."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "After `kill -9`, there's an event in the database that nobody got a yes for. Is that a mistake?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes. It has to be found and deleted at the next start"
+        },
+        {
+          "id": "B",
+          "text": "No. The sender will send it again, and it's known then"
+        },
+        {
+          "id": "C",
+          "text": "Yes. The commit has come too early"
+        },
+        {
+          "id": "D",
+          "text": "No. The sender gets its yes at the next start"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Yes means safe",
+      "explanation": "Kept without a yes is harmless. A yes without being kept is what must never happen."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "A new version needs one more column. Why don't you change the first step of the schema?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SQLite can't read a step that has been changed"
+        },
+        {
+          "id": "B",
+          "text": "The first step may only create one table"
+        },
+        {
+          "id": "C",
+          "text": "Changing it would delete all the events that are there already"
+        },
+        {
+          "id": "D",
+          "text": "Whoever has the database already never runs that step again"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Yes means safe",
+      "explanation": "The number in the file says that it's done. Released steps stay as they are, and a new one follows."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "One of two targets accepts connections and never answers. One loop delivers everything in order. What does the healthy target get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everything, but in another order"
+        },
+        {
+          "id": "B",
+          "text": "Every second event"
+        },
+        {
+          "id": "C",
+          "text": "Hardly anything, since the loop is waiting for the other one"
+        },
+        {
+          "id": "D",
+          "text": "Everything, as soon as the time limit of the other one has passed once"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Hand it on",
+      "explanation": "It got 1 of 100. With a lane for each target it got all of them."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can an event arrive twice at a target?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "We may crash after it has arrived and before we've written that down"
+        },
+        {
+          "id": "B",
+          "text": "The queue starts each job twice, to be safe if one of the two fails"
+        },
+        {
+          "id": "C",
+          "text": "Two targets can share the same lane"
+        },
+        {
+          "id": "D",
+          "text": "The sender has signed it with two secrets"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Hand it on",
+      "explanation": "Writing it down first would be worse: then an event could be lost. The same `webhook-id` tells the target that it knows it."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Nine deliveries were on their way when a target went down, and all nine failed. How many failures should the lane count for its pause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nine, since each of them was a try"
+        },
+        {
+          "id": "B",
+          "text": "They're one trouble, so the pause doesn't grow with each of them"
+        },
+        {
+          "id": "C",
+          "text": "None, since only the last one counts"
+        },
+        {
+          "id": "D",
+          "text": "Two: one for the start of the trouble, and one for the end of it"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Hand it on",
+      "explanation": "Only a try that starts after the rest says something new. Counting all nine led to a rest of 80 seconds instead of 5."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "How can a test check two days of retries in one second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By setting all pauses to zero in the config of the test"
+        },
+        {
+          "id": "B",
+          "text": "By running the lanes in 48 processes"
+        },
+        {
+          "id": "C",
+          "text": "By changing the time in the database file"
+        },
+        {
+          "id": "D",
+          "text": "With a clock that only moves when the test says so"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Hand it on",
+      "explanation": "`mock.timers` replaces `Date` and `setTimeout`. The real pauses are tested, without waiting for them."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Strangers may tell your server where to send events. What's the danger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They can read the events of other targets"
+        },
+        {
+          "id": "B",
+          "text": "They can find out the password of your server's user"
+        },
+        {
+          "id": "C",
+          "text": "They can reach things that only your server can reach"
+        },
+        {
+          "id": "D",
+          "text": "They can use up the names of your targets"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Where strangers point",
+      "explanation": "It's called SSRF. Many things inside a network ask for no password, because \"only we get here\"."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "The name in an address leads to a public address when you check it. Why isn't that enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can lead somewhere else when the request looks it up again"
+        },
+        {
+          "id": "B",
+          "text": "The check only sees the first letters of the name"
+        },
+        {
+          "id": "C",
+          "text": "A name can't be checked without a certificate"
+        },
+        {
+          "id": "D",
+          "text": "Public addresses can change into private ones by themselves"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Where strangers point",
+      "explanation": "It's the attacker's domain. Check in the `lookup` of the connection itself, so there's only one look."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "The guard is in `lookup`. Which address does it never get to see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One that a name in IPv6 leads to"
+        },
+        {
+          "id": "B",
+          "text": "One that's written as numbers in the URL"
+        },
+        {
+          "id": "C",
+          "text": "One with a port other than 80 or 443"
+        },
+        {
+          "id": "D",
+          "text": "One that uses https"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Where strangers point",
+      "explanation": "There's no name, so there's nothing to look up. That case needs a check of its own."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a stranger get the same error for every closed address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Node doesn't tell the program what exactly went wrong there"
+        },
+        {
+          "id": "B",
+          "text": "It keeps the log shorter"
+        },
+        {
+          "id": "C",
+          "text": "The error would contain our secret otherwise"
+        },
+        {
+          "id": "D",
+          "text": "Differences would tell them what's running in our network"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Where strangers point",
+      "explanation": "\"Refused\" here and \"no answer\" there would be a map of the inside, one address after another."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "15,000 events are waiting. Is that bad?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, the number should always be close to zero"
+        },
+        {
+          "id": "B",
+          "text": "No, a queue can be as long as it likes"
+        },
+        {
+          "id": "C",
+          "text": "It depends on how old the oldest one is"
+        },
+        {
+          "id": "D",
+          "text": "Only if they're all for the same target"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: What's it doing?",
+      "explanation": "After a rush, 15,000 can be gone in seconds. And three can have been waiting since yesterday."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "A metric has the requested path as a label. What happens on a public port?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each invented path stays in memory forever"
+        },
+        {
+          "id": "B",
+          "text": "Paths with special signs stop the service"
+        },
+        {
+          "id": "C",
+          "text": "The metric shows the wrong number of requests"
+        },
+        {
+          "id": "D",
+          "text": "Only the first path is counted"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: What's it doing?",
+      "explanation": "Strangers decide how many paths there are. Only use labels whose values you know yourself."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do you take two heap snapshots to find a leak, and not one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one is always incomplete, and the second one isn't"
+        },
+        {
+          "id": "B",
+          "text": "One shows what's large, and two show what's growing"
+        },
+        {
+          "id": "C",
+          "text": "One is for strings, and one is for objects"
+        },
+        {
+          "id": "D",
+          "text": "The second one is smaller and easier to read"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: What's it doing?",
+      "explanation": "Large things can be fine. What gets more and more between the two is what you're looking for."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "Deleting 200,000 rows takes 1.1 s in one go and 3.4 s in small bites. Why does the service use the bites?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They need less space on the disk in the end"
+        },
+        {
+          "id": "B",
+          "text": "One large deletion can't be rolled back"
+        },
+        {
+          "id": "C",
+          "text": "SQLite can only delete 500 rows at a time"
+        },
+        {
+          "id": "D",
+          "text": "In between, all the others get their turn"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: What's it doing?",
+      "explanation": "Nobody had to wait longer than 7 ms, instead of more than a second. Nobody minds when the clean-up is done."
+    },
+    {
+      "id": "f2-6-q1",
+      "type": "multiple-choice",
+      "prompt": "In what order does the service stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Close the database first, then all the connections to the outside, and the timers last"
+        },
+        {
+          "id": "B",
+          "text": "End the deliveries at once, then answer the open requests"
+        },
+        {
+          "id": "C",
+          "text": "No new requests and deliveries, finish what has begun, then close the database"
+        },
+        {
+          "id": "D",
+          "text": "Close the connections at once, then empty the queue"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.6: Stop, start, survive",
+      "explanation": "Both the requests and the deliveries still need the database. What's waiting stays there for the next start."
+    },
+    {
+      "id": "f2-6-q2",
+      "type": "multiple-choice",
+      "prompt": "23 times `kill -9` lost nothing. What did it cost anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some events arrived twice"
+        },
+        {
+          "id": "B",
+          "text": "Some events arrived in pieces"
+        },
+        {
+          "id": "C",
+          "text": "The database had to be repaired each time"
+        },
+        {
+          "id": "D",
+          "text": "Events that were waiting started again at the first try"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.6: Stop, start, survive",
+      "explanation": "They had arrived, but we were gone before we could write that down. After `SIGTERM`, none arrived twice."
+    },
+    {
+      "id": "f2-6-q3",
+      "type": "multiple-choice",
+      "prompt": "The disk is full. What's the best thing to answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "202, and keep the event in memory until there's space"
+        },
+        {
+          "id": "B",
+          "text": "503, so that the sender comes back later"
+        },
+        {
+          "id": "C",
+          "text": "400, since the request can't be handled"
+        },
+        {
+          "id": "D",
+          "text": "No answer at all, so that the connection times out"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.6: Stop, start, survive",
+      "explanation": "The sender still has the event. Saying no in time keeps the promise to everybody who got a yes."
+    },
+    {
+      "id": "f2-6-q4",
+      "type": "multiple-choice",
+      "prompt": "A second copy reports that the port is taken, but its process doesn't end. What's the reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Node waits in the background until the port is free again, and then goes on"
+        },
+        {
+          "id": "B",
+          "text": "The error was caught, and that keeps a process alive"
+        },
+        {
+          "id": "C",
+          "text": "systemd holds on to the process until it's asked"
+        },
+        {
+          "id": "D",
+          "text": "Something it had started before is still running, such as a timer"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.6: Stop, start, survive",
+      "explanation": "Node ends when nothing is left to do. If a start fails halfway, everything that's running already has to be taken down."
     }
   ]
 }
