@@ -51,7 +51,19 @@ Every lesson ends with a program that runs and tests that pass. All outputs come
 
 You need one machine for the first three lessons, and two or three for the last two.
 
-Level 1 is written. Levels 2 to 4 follow in the next releases.
+## Level 2: stokehold
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | bring a server into the state you've described, and do nothing the second time | look, change, look again; a small language made of functions |
+| F2.2 | go back when something fails, or when you've locked yourself out | writing down the way back first, health checks, a dead man's switch |
+| F2.3 | fetch its orders by itself, and believe only the right ones | signing with SSH keys, old and held-back orders, a program that replaces itself |
+| F2.4 | bring a new version to one server first, and then to the others | waves, looking from outside, taking a version back |
+| F2.5 | run for months | full disks, drift, silence as an alarm, a random test with a rule |
+
+One machine is enough for the first lesson. The others need two to four.
+
+Levels 1 and 2 are written. Levels 3 and 4 follow in the next releases.
 
 ## Related
 

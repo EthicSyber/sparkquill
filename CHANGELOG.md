@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.52] - 2026-12-24
+
+### Added
+
+- **Linux full scale, level 2**: five lessons (F2.1–F2.5) that build **stokehold**, a program in Bash that keeps a group of servers the way you've described them. It changes only what's different, writes down the way back before every step, and undoes everything when a check fails. If you lock yourself out with a wrong firewall rule, the server lets you in again two minutes later. Servers fetch signed orders by themselves, refuse old and forged ones, and get a new version in waves, so that the worst mistake breaks one machine. At the end, a test sends a server through a bad year of crashes, bad versions and attacks. All outputs come from four real Ubuntu 26.04 machines.
+- 20 quiz questions and five achievements for it.
+
 ## [1.25.51] - 2026-12-24
 
 ### Added
@@ -2053,7 +2060,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.51...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.52...HEAD
+[1.25.52]: https://github.com/EthicSyber/sparkquill/compare/v1.25.51...v1.25.52
 [1.25.51]: https://github.com/EthicSyber/sparkquill/compare/v1.25.50...v1.25.51
 [1.25.50]: https://github.com/EthicSyber/sparkquill/compare/v1.25.49...v1.25.50
 [1.25.49]: https://github.com/EthicSyber/sparkquill/compare/v1.25.48...v1.25.49

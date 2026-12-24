@@ -60,6 +60,61 @@
           "linux-full-scale/f1-5-nightly"
         ]
       }
+    },
+    {
+      "id": "idempotent",
+      "name": "Idempotent",
+      "tier": "foothold",
+      "about": "You described a server so that a program can run a hundred times and change only what's missing.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f2-1-describe-it"
+        ]
+      }
+    },
+    {
+      "id": "lockout-survivor",
+      "name": "Lockout survivor",
+      "tier": "foothold",
+      "about": "You locked yourself out of a server on purpose, and it let you in again by itself.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f2-2-a-way-back"
+        ]
+      }
+    },
+    {
+      "id": "rollback-refused",
+      "name": "Rollback refused",
+      "tier": "foothold",
+      "about": "You put an old order with a perfect signature on the source, and the server refused it.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f2-3-signed-bundles"
+        ]
+      }
+    },
+    {
+      "id": "blast-radius-one",
+      "name": "Blast radius: one",
+      "tier": "foothold",
+      "about": "You broke the web page for everybody, and then broke it again with waves, on one server.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f2-4-waves"
+        ]
+      }
+    },
+    {
+      "id": "storm-warden",
+      "name": "Storm warden",
+      "tier": "escalation",
+      "about": "You sent a server through a bad year of crashes, bad versions and forged orders, and it was right after each.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f2-5-for-months"
+        ]
+      }
     }
   ]
 }

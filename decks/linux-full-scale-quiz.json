@@ -532,6 +532,526 @@
       "answer": "B",
       "category": "F1.5: Every night, and twelve back doors",
       "explanation": "If it doesn't arrive one morning, that's an alarm as well. A tool that speaks only when something's wrong can die without anybody noticing."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "`ln -s releases/2 current` is run while `current` is a link to a folder. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The old link is replaced by the new one"
+        },
+        {
+          "id": "B",
+          "text": "A new link appears inside the old folder"
+        },
+        {
+          "id": "C",
+          "text": "It fails, since the name exists already"
+        },
+        {
+          "id": "D",
+          "text": "The folder is copied to the new place"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: Describe it, don't command it",
+      "explanation": "`ln` follows the link and puts the new one into the folder, without an error. `ln -sfn` and `mv -T` treat the link as a link."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `stokehold` look again after every change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To find out how long the change took on this machine"
+        },
+        {
+          "id": "B",
+          "text": "To give the file system time to write the data to disk"
+        },
+        {
+          "id": "C",
+          "text": "To make a list of everything that has been changed"
+        },
+        {
+          "id": "D",
+          "text": "To notice a change that didn't have the effect it should"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: Describe it, don't command it",
+      "explanation": "If the thing is still different, either the check or the change is wrong. Without the second look, the same change would be made every night, and reported as a success."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "`file /etc/ssh/sshd_config mode=600` has no text. What should the program do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Refuse it as a mistake"
+        },
+        {
+          "id": "B",
+          "text": "Write an empty file with this mode"
+        },
+        {
+          "id": "C",
+          "text": "Change the mode and say nothing"
+        },
+        {
+          "id": "D",
+          "text": "Take the text from another server"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: Describe it, don't command it",
+      "explanation": "A forgotten word must never mean 'delete'. Whoever writes this probably wants to change only the rights, and an empty file would lock everybody out."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "The tests use a small script that plays `systemctl`. What can't they find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A service that is described after its settings"
+        },
+        {
+          "id": "B",
+          "text": "A kind of thing that changes something twice"
+        },
+        {
+          "id": "C",
+          "text": "A wrong idea of how the real one behaves"
+        },
+        {
+          "id": "D",
+          "text": "An option with a typing error in its name"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: Describe it, don't command it",
+      "explanation": "An actor does what its author believes. Such tests find mistakes in your own code quickly, and a run on a real machine finds the wrong beliefs."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A script copies a new file and then reloads the service. It's killed in between. What does the next run do, if it compares the files?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It copies the file again and reloads the service"
+        },
+        {
+          "id": "B",
+          "text": "It stops, as the file has a newer date than before"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, and the service keeps its old settings"
+        },
+        {
+          "id": "D",
+          "text": "It reloads the service without copying the file"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: The right order, and a way back",
+      "explanation": "The files are the same, so there seems to be nothing to do. That's why the way back is written down before the change is made."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "In which order do these three come?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Save the old file, note it down, change the file"
+        },
+        {
+          "id": "B",
+          "text": "Note it down, save the old file, change the file"
+        },
+        {
+          "id": "C",
+          "text": "Change the file, save the old one, note it down"
+        },
+        {
+          "id": "D",
+          "text": "Save the old file, change the file, note it down"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: The right order, and a way back",
+      "explanation": "The note speaks of the copy, so the copy comes first. And the change comes last, so that after a crash everything that was changed is in the notes."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must the timer that takes a dangerous change back be set before the change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The timer needs some time until it's running"
+        },
+        {
+          "id": "B",
+          "text": "The program may die right after the change"
+        },
+        {
+          "id": "C",
+          "text": "The firewall would block the timer otherwise"
+        },
+        {
+          "id": "D",
+          "text": "A timer can't be set while files are changing"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: The right order, and a way back",
+      "explanation": "If it's set afterwards, there's a moment in which the door is shut and nobody is left to open it. The timer belongs to systemd, so it goes off even if we're dead."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "You've changed the firewall over SSH, and your session still works. What does that prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That port 22 is open for everybody on the network"
+        },
+        {
+          "id": "B",
+          "text": "That the rules were loaded without a mistake in them"
+        },
+        {
+          "id": "C",
+          "text": "That new logins work, but only from your address"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because open connections are let through"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: The right order, and a way back",
+      "explanation": "Rules usually accept packets of connections that are already there. Only a login that's younger than the change shows that the door is open."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "The signature of an order is perfect, and still the server must refuse it. When?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it was fetched without using HTTPS"
+        },
+        {
+          "id": "B",
+          "text": "When the bundle has a different size than before"
+        },
+        {
+          "id": "C",
+          "text": "When it was signed on another machine than usual"
+        },
+        {
+          "id": "D",
+          "text": "When its number is lower than one it has had"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Servers that fetch their own orders",
+      "explanation": "Somebody could put an old, properly signed order back, to bring an old hole back. A signature says who, and not when."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What is the line `until` in the order good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It tells the server when to restart its services"
+        },
+        {
+          "id": "B",
+          "text": "It shows when somebody holds newer orders back"
+        },
+        {
+          "id": "C",
+          "text": "It deletes the bundle from the source in time"
+        },
+        {
+          "id": "D",
+          "text": "It keeps two servers from asking at the same time"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Servers that fetch their own orders",
+      "explanation": "If an attacker simply never shows the next version, everything looks fine. With an end date, the silence becomes visible."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Before version 12 of the program is accepted, it has to fetch and check the order itself. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise it might be the last version that ever arrives"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise the source wouldn't know who has it already"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise its files would belong to the wrong user"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the old program couldn't be deleted later"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Servers that fetch their own orders",
+      "explanation": "A mistake in the part that fetches would cut the server off from every later repair. Whatever updates itself must never lose the way to the next update."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a run that was cut off by a power failure treated differently from one that failed its health check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The files may be damaged, so all are fetched again"
+        },
+        {
+          "id": "B",
+          "text": "Nobody can know which version it was working for"
+        },
+        {
+          "id": "C",
+          "text": "The version may be fine, so it gets another try"
+        },
+        {
+          "id": "D",
+          "text": "A failed check is less serious than a power failure"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Servers that fetch their own orders",
+      "explanation": "A failed check is the fault of the version. A power failure usually isn't. But since the version could be why the machine stopped, it gets only three tries."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Every server says that it's fine, and nobody can see the web page. How can that be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The check runs too often, and slows the server down"
+        },
+        {
+          "id": "B",
+          "text": "The check looks at the page before nginx is started"
+        },
+        {
+          "id": "C",
+          "text": "The check runs on the server, and visitors don't"
+        },
+        {
+          "id": "D",
+          "text": "The check is only run on the servers of the first wave"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: In waves",
+      "explanation": "A rule that allows only 127.0.0.1 passes a check from 127.0.0.1. So somebody has to look from where the users are."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the names of the servers part of the signed order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that a version can be given to some, and taken back"
+        },
+        {
+          "id": "B",
+          "text": "So that each server can check its own network address"
+        },
+        {
+          "id": "C",
+          "text": "So that the servers can find each other without DNS"
+        },
+        {
+          "id": "D",
+          "text": "So that the bundle can be made smaller for each server"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: In waves",
+      "explanation": "A server that isn't named does nothing. One that was named and isn't any more knows that the version was withdrawn, even if it was off at that moment."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a question over SSH prove to a server that waits for a confirmation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the new version works for visitors"
+        },
+        {
+          "id": "B",
+          "text": "That the other servers are fine as well"
+        },
+        {
+          "id": "C",
+          "text": "That the order was signed by the right key"
+        },
+        {
+          "id": "D",
+          "text": "That a new login still gets through"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: In waves",
+      "explanation": "The question arrives over a new connection. If the firewall or SSH were broken, it wouldn't arrive, and the timer would take the change back."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Ten questions run in the background, and the script then says `wait`, without a number. What does it miss?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which of them was started first"
+        },
+        {
+          "id": "B",
+          "text": "Whether one of them has failed"
+        },
+        {
+          "id": "C",
+          "text": "Whether all of them have ended"
+        },
+        {
+          "id": "D",
+          "text": "How long the slowest one took"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: In waves",
+      "explanation": "`wait` without a number always returns 0. `wait PID` returns the exit status of that one process."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "The disk is full, and the way back needs to copy a file. Which rule helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The way back must run before the disk gets full"
+        },
+        {
+          "id": "B",
+          "text": "The way back must need less than the way forward"
+        },
+        {
+          "id": "C",
+          "text": "The way back must be tried until there's some room"
+        },
+        {
+          "id": "D",
+          "text": "The way back must use a disk on another machine"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: For months",
+      "explanation": "It runs only when something has gone wrong already. So clean up first, and don't write anything that's there already."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the program report the time of the last success, and not each failure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A time needs less room on the disk than a message"
+        },
+        {
+          "id": "B",
+          "text": "Failures are written to the journal by systemd anyway"
+        },
+        {
+          "id": "C",
+          "text": "The monitoring can only read numbers and not words"
+        },
+        {
+          "id": "D",
+          "text": "If it doesn't run at all, it can't report a failure"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: For months",
+      "explanation": "A timer that's off, a crashed server, a full disk: all of them are silent. A time that stands still covers every one of them."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Old runs are deleted to save room. What went wrong with the first version?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It forgot which version had failed, and tried it again"
+        },
+        {
+          "id": "B",
+          "text": "It deleted the folder of the run that was still active"
+        },
+        {
+          "id": "C",
+          "text": "It deleted the newest runs first, as names sort as text"
+        },
+        {
+          "id": "D",
+          "text": "It needed more room for its notes than the runs had used"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: For months",
+      "explanation": "The runs were also the memory of what's bad. Before you delete something because it's old, ask who still reads it."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What makes a test with random steps useful, and not only annoying?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many steps, and a very fast computer"
+        },
+        {
+          "id": "B",
+          "text": "A long list of all mistakes so far"
+        },
+        {
+          "id": "C",
+          "text": "A seed, and a rule that must always hold"
+        },
+        {
+          "id": "D",
+          "text": "Real servers, and a random order of tests"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: For months",
+      "explanation": "With the seed, a failure can be repeated. The rule says what must be true whatever has happened. And a planted mistake shows that it finds something."
     }
   ]
 }
