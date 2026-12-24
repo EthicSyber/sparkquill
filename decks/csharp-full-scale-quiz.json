@@ -1049,6 +1049,526 @@
       "answer": "C",
       "category": "F2.5: Weeks",
       "explanation": "A page that only says \"I'm running\" tests the web server. The relay's job is to save messages, so that's what it tries."
+    },
+    {
+      "id": "f31-q1",
+      "type": "multiple-choice",
+      "prompt": "A client sends a request with one call. How does it arrive at the server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In one piece, as it was sent with one call"
+        },
+        {
+          "id": "B",
+          "text": "In one piece per line of the request"
+        },
+        {
+          "id": "C",
+          "text": "In any number of pieces, cut anywhere"
+        },
+        {
+          "id": "D",
+          "text": "In pieces of exactly 8,192 bytes each"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: What a browser really sends",
+      "explanation": "A connection is a stream without borders. In the lesson, a server that forgot this answered with \"you asked for /hel\"."
+    },
+    {
+      "id": "f31-q2",
+      "type": "multiple-choice",
+      "prompt": "The parser returns `Incomplete`. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing is wrong yet, but more bytes are needed"
+        },
+        {
+          "id": "B",
+          "text": "The request is wrong and gets a 400"
+        },
+        {
+          "id": "C",
+          "text": "The other side has closed the connection"
+        },
+        {
+          "id": "D",
+          "text": "The request has no body, only a head"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: What a browser really sends",
+      "explanation": "It's the third answer beside \"yes\" and \"no\". Whoever called the parser reads on and asks again."
+    },
+    {
+      "id": "f31-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the parser check for characters that are allowed, and not for forbidden ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of allowed characters is always shorter"
+        },
+        {
+          "id": "B",
+          "text": "A list of forbidden ones always misses something"
+        },
+        {
+          "id": "C",
+          "text": "The RFC has no names for forbidden characters"
+        },
+        {
+          "id": "D",
+          "text": "Forbidden characters can't be sent over a socket"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: What a browser really sends",
+      "explanation": "What nobody thought of is refused by the first kind of list, and gets through the second kind."
+    },
+    {
+      "id": "f31-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the test with 200,000 changed requests check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That every changed request is refused with a 400"
+        },
+        {
+          "id": "B",
+          "text": "That each request is read in under a millisecond"
+        },
+        {
+          "id": "C",
+          "text": "That the results are the same as those of Kestrel"
+        },
+        {
+          "id": "D",
+          "text": "That some things never happen, such as an exception"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: What a browser really sends",
+      "explanation": "It doesn't know the right answer to each request. It only knows what must never happen, whatever comes in."
+    },
+    {
+      "id": "f32-q1",
+      "type": "multiple-choice",
+      "prompt": "What is request smuggling?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A request that's encrypted so that nobody can read it"
+        },
+        {
+          "id": "B",
+          "text": "A request sent from a false address to hide its origin"
+        },
+        {
+          "id": "C",
+          "text": "A request with more headers than the server allows"
+        },
+        {
+          "id": "D",
+          "text": "A second request hidden where another program sees a body"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Where a request ends",
+      "explanation": "Two programs in a row disagree about where a request ends. The first one checks a harmless comment, and the second one obeys a hidden request."
+    },
+    {
+      "id": "f32-q2",
+      "type": "multiple-choice",
+      "prompt": "A request has a `Content-Length` and `Transfer-Encoding: chunked`. What does hearthserve do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses the length and ignores the pieces"
+        },
+        {
+          "id": "B",
+          "text": "It refuses the request"
+        },
+        {
+          "id": "C",
+          "text": "It uses the pieces and ignores the length"
+        },
+        {
+          "id": "D",
+          "text": "It uses whichever of the two comes first"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Where a request ends",
+      "explanation": "Nobody honest sends both, and each choice could differ from what a program in front of us has chosen."
+    },
+    {
+      "id": "f32-q3",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't \"close after 10 seconds without a byte\" stop Slowloris?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sends a byte every second, so it's never quiet"
+        },
+        {
+          "id": "B",
+          "text": "It uses a new address for every single byte"
+        },
+        {
+          "id": "C",
+          "text": "It closes the connections itself after 9 seconds"
+        },
+        {
+          "id": "D",
+          "text": "It sends its bytes faster than we can read them"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Where a request ends",
+      "explanation": "That's why the limit is for the whole head: ten seconds from the first byte to the last, no matter how busy it looks."
+    },
+    {
+      "id": "f32-q4",
+      "type": "multiple-choice",
+      "prompt": "The server says \"413\" and closes at once, while the client is still sending. What does the client often see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 413, and then an empty second answer"
+        },
+        {
+          "id": "B",
+          "text": "The 413, as soon as it's done with sending"
+        },
+        {
+          "id": "C",
+          "text": "A reset connection, and not the 413"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all, until its own time limit ends"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Where a request ends",
+      "explanation": "Closing with unread bytes makes the other system throw our answer away. So the server closes its half and listens for a moment."
+    },
+    {
+      "id": "f33-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `Path.Combine(\"/site\", \"/etc/hostname\")` return on Linux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/site/etc/hostname"
+        },
+        {
+          "id": "B",
+          "text": "/site//etc/hostname"
+        },
+        {
+          "id": "C",
+          "text": "/etc/hostname"
+        },
+        {
+          "id": "D",
+          "text": "An ArgumentException"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: One folder and nothing else",
+      "explanation": "If the second part begins with a slash, the first one is forgotten. No dots are needed to leave the folder."
+    },
+    {
+      "id": "f33-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must the target be cut at the slashes before it's decoded?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise a hidden %2f becomes a slash and makes new parts"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise the special characters in names get lost"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the decoding takes much longer for each part"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the question mark can't be found any more"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: One folder and nothing else",
+      "explanation": "After cutting, a slash inside a name can only be an attack, and it's refused."
+    },
+    {
+      "id": "f33-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the header `Cache-Control: no-cache` tell a browser?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Never keep a copy of it on the disk or in memory"
+        },
+        {
+          "id": "B",
+          "text": "Keep it for one day, and then load it once more"
+        },
+        {
+          "id": "C",
+          "text": "Keep it only as long as this tab stays open"
+        },
+        {
+          "id": "D",
+          "text": "Keep it, but ask each time if it's still right"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: One folder and nothing else",
+      "explanation": "The name is misleading. Together with an ETag, the answer is often a short 304 without a body."
+    },
+    {
+      "id": "f33-q4",
+      "type": "multiple-choice",
+      "prompt": "A file gets shorter while it's being sent. What does the server do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It fills the rest with zeros to keep its promise"
+        },
+        {
+          "id": "B",
+          "text": "It breaks off, so that the client notices"
+        },
+        {
+          "id": "C",
+          "text": "It sends a second answer with the right length"
+        },
+        {
+          "id": "D",
+          "text": "It starts again from the beginning of the file"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: One folder and nothing else",
+      "explanation": "The length is already promised in the head and can't be kept. An honest break is better than a file that's quietly wrong."
+    },
+    {
+      "id": "f34-q1",
+      "type": "multiple-choice",
+      "prompt": "Without `NoDelay`, small answers took 44 ms each. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The processor was busy with sending"
+        },
+        {
+          "id": "B",
+          "text": "Both systems were waiting for each other"
+        },
+        {
+          "id": "C",
+          "text": "The disk was asked again for every packet"
+        },
+        {
+          "id": "D",
+          "text": "The garbage collection ran after each answer"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: Measure, then make it fast",
+      "explanation": "One side held back the second small packet until the first was confirmed, and the other side delayed the confirmation."
+    },
+    {
+      "id": "f34-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the load tool print \"99% within\" and not an average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An average can't be computed from so many numbers"
+        },
+        {
+          "id": "B",
+          "text": "An average would need the times of all the servers"
+        },
+        {
+          "id": "C",
+          "text": "An average is only right with a single connection"
+        },
+        {
+          "id": "D",
+          "text": "An average hides that a few visitors wait very long"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: Measure, then make it fast",
+      "explanation": "If 99 answers take 1 ms and one takes a second, the average of 11 ms describes none of them."
+    },
+    {
+      "id": "f34-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the cache for small files give up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For up to a second, an old version may be sent"
+        },
+        {
+          "id": "B",
+          "text": "After a crash, the newest version may be lost"
+        },
+        {
+          "id": "C",
+          "text": "For large files, the ETag may be missing"
+        },
+        {
+          "id": "D",
+          "text": "Under load, two visitors may get mixed files"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: Measure, then make it fast",
+      "explanation": "It's a trade that was made on purpose. At 50,000 requests per second, one second already saves nearly all looks at the disk."
+    },
+    {
+      "id": "f34-q4",
+      "type": "multiple-choice",
+      "prompt": "None of the changes made the big file faster. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its cache entry is thrown out before it's used"
+        },
+        {
+          "id": "B",
+          "text": "Its size is over the limit of the load tool"
+        },
+        {
+          "id": "C",
+          "text": "Its time goes into moving bytes, and that didn't change"
+        },
+        {
+          "id": "D",
+          "text": "Its head is written before the measurement starts"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: Measure, then make it fast",
+      "explanation": "A change only helps where the time is spent. For 100,000 bytes, looking up the file is a small part."
+    },
+    {
+      "id": "f35-q1",
+      "type": "multiple-choice",
+      "prompt": "What is differential testing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Testing only what changed since the last release"
+        },
+        {
+          "id": "B",
+          "text": "Running the same test on several computers"
+        },
+        {
+          "id": "C",
+          "text": "Giving two programs the same input and comparing"
+        },
+        {
+          "id": "D",
+          "text": "Comparing the speed of a program before and after"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Encrypt it, compare it, ship it",
+      "explanation": "Another program is the judge. It finds what you didn't think of, neither in the code nor in the tests."
+    },
+    {
+      "id": "f35-q2",
+      "type": "multiple-choice",
+      "prompt": "The two servers disagree about a request. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look into the specification to see who's right"
+        },
+        {
+          "id": "B",
+          "text": "Do what Kestrel does, since more people use it"
+        },
+        {
+          "id": "C",
+          "text": "Accept it, since one of the two accepted it"
+        },
+        {
+          "id": "D",
+          "text": "Leave it out, since the test can't decide it"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Encrypt it, compare it, ship it",
+      "explanation": "The other program can be wrong as well, or both may be allowed. The RFC decides, and then your own promise."
+    },
+    {
+      "id": "f35-q3",
+      "type": "multiple-choice",
+      "prompt": "Why did the parser and the file server need no change for HTTPS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They were already written with encryption in mind"
+        },
+        {
+          "id": "B",
+          "text": "They only see a stream, and TLS is a layer below"
+        },
+        {
+          "id": "C",
+          "text": "They work with bytes that stay encrypted all the time"
+        },
+        {
+          "id": "D",
+          "text": "They only handle the requests that come over HTTP"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Encrypt it, compare it, ship it",
+      "explanation": "`SslStream` wraps the network stream. Whoever reads from it gets plain bytes, just as before."
+    },
+    {
+      "id": "f35-q4",
+      "type": "multiple-choice",
+      "prompt": "The new certificate file is broken when the server reads it again. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server stops, so that nobody is at risk"
+        },
+        {
+          "id": "B",
+          "text": "The server goes on with unencrypted answers"
+        },
+        {
+          "id": "C",
+          "text": "The server makes a new certificate by itself"
+        },
+        {
+          "id": "D",
+          "text": "The old certificate stays in use"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Encrypt it, compare it, ship it",
+      "explanation": "Everything is loaded first, and only if that worked, one reference is swapped."
     }
   ]
 }

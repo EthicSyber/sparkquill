@@ -134,6 +134,76 @@
           "csharp-full-scale/f2-5-weeks"
         ]
       }
+    },
+    {
+      "id": "byte-by-byte",
+      "name": "Byte by byte",
+      "tier": "foothold",
+      "about": "You wrote a request parser from the RFC, and 200,000 damaged requests couldn't make it stumble.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f3-1-parser"
+        ]
+      }
+    },
+    {
+      "id": "smuggler-caught",
+      "name": "Smuggler caught",
+      "tier": "foothold",
+      "about": "You hid a request inside a comment, watched a server obey it, and built one that doesn't.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f3-2-connections"
+        ]
+      }
+    },
+    {
+      "id": "traversal-denied",
+      "name": "Traversal denied",
+      "tier": "foothold",
+      "about": "You read a secret file with four different addresses, and then closed all four doors.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f3-3-files"
+        ]
+      }
+    },
+    {
+      "id": "syscall-saver",
+      "name": "Syscall saver",
+      "tier": "foothold",
+      "about": "You counted what your server asks of the system, and cut its work for a small file in half.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f3-4-fast"
+        ]
+      }
+    },
+    {
+      "id": "parser-differential",
+      "name": "Parser differential",
+      "tier": "foothold",
+      "about": "You sent 10,000 damaged requests to two servers at once and repaired every dangerous disagreement.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f3-5-ship"
+        ]
+      }
+    },
+    {
+      "id": "bare-socket-engineer",
+      "name": "Bare socket engineer",
+      "tier": "escalation",
+      "about": "You built a web server from sockets up: encrypted, measured, and careful with strangers.",
+      "needs": {
+        "lessons": [
+          "csharp-full-scale/f3-1-parser",
+          "csharp-full-scale/f3-2-connections",
+          "csharp-full-scale/f3-3-files",
+          "csharp-full-scale/f3-4-fast",
+          "csharp-full-scale/f3-5-ship"
+        ]
+      }
     }
   ]
 }

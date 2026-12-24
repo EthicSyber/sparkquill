@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.33] - 2026-12-24
+
+### Added
+
+- **C# full scale, level 3: hearthserve** (F3.1 to F3.5). A web server from bare sockets, built from the specification. The five lessons build it step by step: a parser that refuses what isn't exactly right, many requests on one connection, request smuggling and Slowloris and how to stop them, serving files without giving away the disk, a measured way to make it faster, HTTPS with certificates that change without a restart, and one small program that needs no .NET. The program has about 1,200 lines and 160 tests.
+- A test that sends thousands of damaged requests to hearthserve and to Kestrel at once, and compares what both understood.
+- 20 more questions in the lesson quiz of the track, and six achievements, from **Byte by byte** to **Bare socket engineer**.
+
 ## [1.25.32] - 2026-12-24
 
 ### Added
@@ -1890,7 +1898,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.32...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.33...HEAD
+[1.25.33]: https://github.com/EthicSyber/sparkquill/compare/v1.25.32...v1.25.33
 [1.25.32]: https://github.com/EthicSyber/sparkquill/compare/v1.25.31...v1.25.32
 [1.25.31]: https://github.com/EthicSyber/sparkquill/compare/v1.25.30...v1.25.31
 [1.25.30]: https://github.com/EthicSyber/sparkquill/compare/v1.25.29...v1.25.30

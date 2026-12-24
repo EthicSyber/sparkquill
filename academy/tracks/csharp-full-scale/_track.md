@@ -22,7 +22,7 @@ This track answers that by building. There are four levels, and each one is **on
 | 3 Engine | **hearthserve** is a web server, built from bare sockets | run a service | build what others import: from a specification, fast, and measured |
 | 4 Expert | **emberproof** is a log that can prove nobody changed it, not even its owner | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 and 2 are written, and the others follow in later releases.
+Levels 1 to 3 are written, and the last one follows in a later release.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [testing](/tracks/csharp-guide/m24-testing) and [solutions and packages](/tracks/csharp-guide/m25-solutions-and-packages) in the C# Guide. If you can follow those two, start here.
@@ -63,6 +63,18 @@ flarelock works on real data: your own projects, and the live list of advisories
 | F2.5 | run for weeks | metrics, health, cleaning in small bites, finding waste, systemd |
 
 Everything runs on your own computer: the relay, the receivers and the senders. The scripts that crash it use `kill`, so on Windows, use WSL.
+
+## Level 3: hearthserve
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F3.1 | read a request, and refuse what isn't one | streams, turning a specification into code, a parser with three answers, fuzzing |
+| F3.2 | answer many requests on one connection | request smuggling, Slowloris, time limits that can't be cheated, a clean goodbye |
+| F3.3 | serve a folder and nothing else | path traversal, ETags, parts of files, big files with little memory |
+| F3.4 | do it with half the work | measuring, profiles, small writes, a cache, fewer allocations |
+| F3.5 | speak HTTPS and be installed | TLS, comparing with another program, Native AOT, a service with few rights |
+
+The commands use `nc`, `curl` and `kill`. On Windows, use WSL for them.
 
 ## Related
 

@@ -2120,4 +2120,4 @@ public sealed class RelayTests : IDisposable
 
 That's level 2. sparkrelay has about 1,300 lines and 76 tests, and it keeps a promise through crashes, dead receivers and full disks. Along the way you've built the parts that nearly every service needs: a table that remembers, lanes, back pressure, a clean stop, and numbers that tell the truth.
 
-Until now, ASP.NET did the web part for you. In level 3, you'll build that yourself: **hearthserve**, a web server from bare sockets. It will be added in a later release.
+Until now, ASP.NET did the web part for you. In level 3, you'll build that yourself: **hearthserve**, a web server from bare sockets. It begins with [F3.1: What a browser really sends](/tracks/csharp-full-scale/f3-1-parser).
