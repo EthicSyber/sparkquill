@@ -123,6 +123,77 @@
           "c-full-scale/f2-5-run-for-weeks"
         ]
       }
+    },
+    {
+      "id": "bit-wrangler",
+      "name": "Bit wrangler",
+      "tier": "foothold",
+      "about": "You read a gzip file bit by bit from its specification, and wrote one that gzip accepts.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f3-1-bits-boxes-and-a-checksum"
+        ]
+      }
+    },
+    {
+      "id": "prefix-decoder",
+      "name": "Prefix decoder",
+      "tier": "foothold",
+      "about": "You rebuilt Huffman codes from nothing but their lengths, and opened files that gzip had packed.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f3-2-huffman-codes"
+        ]
+      }
+    },
+    {
+      "id": "bomb-disposal",
+      "name": "Bomb disposal",
+      "tier": "foothold",
+      "about": "You met 25 KB that unpack to 10 GB, and stopped them at a limit that nobody can forget.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f3-3-files-from-anyone"
+        ]
+      }
+    },
+    {
+      "id": "window-hunter",
+      "name": "Sliding window hunter",
+      "tier": "foothold",
+      "about": "You replaced a search that looked at 32,768 places for each byte with one that knows where to look.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f3-4-finding-repeats"
+        ]
+      }
+    },
+    {
+      "id": "entropy-squeezer",
+      "name": "Entropy squeezer",
+      "tier": "foothold",
+      "about": "You broke the textbook Huffman method on purpose, then made the best codes within 15 bits.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f3-5-the-best-code"
+        ]
+      }
+    },
+    {
+      "id": "reference-grade",
+      "name": "Reference grade",
+      "tier": "escalation",
+      "about": "You finished ashpack: fuzzers compared it with zlib, a profiler made it fast, and strangers can install it.",
+      "needs": {
+        "lessons": [
+          "c-full-scale/f3-1-bits-boxes-and-a-checksum",
+          "c-full-scale/f3-2-huffman-codes",
+          "c-full-scale/f3-3-files-from-anyone",
+          "c-full-scale/f3-4-finding-repeats",
+          "c-full-scale/f3-5-the-best-code",
+          "c-full-scale/f3-6-fast-and-ready-for-others"
+        ]
+      }
     }
   ]
 }

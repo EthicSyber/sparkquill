@@ -1049,6 +1049,630 @@
       "answer": "C",
       "category": "F2.5: Run for weeks",
       "explanation": "`poll` goes through the whole list in every round, idle sockets included. With `epoll`, the system remembers the list, and quiet sockets cost nothing."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "The last four bytes of a gzip file hold the size of the unpacked data. Why shouldn't you allocate that much?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number is stored in the wrong byte order on a Mac"
+        },
+        {
+          "id": "B",
+          "text": "It counts the packed bytes and not the unpacked ones"
+        },
+        {
+          "id": "C",
+          "text": "Whoever made the file can write anything there"
+        },
+        {
+          "id": "D",
+          "text": "The field is only filled in by old versions of gzip"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: Bits, boxes and a checksum",
+      "explanation": "The size is good for a check at the end. Before that it's a claim by a stranger. It's also wrong for files with several members and for more than 4 GB."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "A step of the unpacker needs 32 bits, and only 20 are there. What does it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes nothing, and begins again when more arrives"
+        },
+        {
+          "id": "B",
+          "text": "It takes the 20 bits and remembers how many are missing"
+        },
+        {
+          "id": "C",
+          "text": "It fills up the missing bits with zeros"
+        },
+        {
+          "id": "D",
+          "text": "It reads the rest from the file by itself"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: Bits, boxes and a checksum",
+      "explanation": "Take nothing before all of it is there. Then no half-finished step has to be remembered, and the input may stop after any byte."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the caller tell the library with `last` that nothing more is coming?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that it can free its memory earlier"
+        },
+        {
+          "id": "B",
+          "text": "Only then can it tell \"not here yet\" from \"cut off\""
+        },
+        {
+          "id": "C",
+          "text": "So that it can close the file"
+        },
+        {
+          "id": "D",
+          "text": "Because the checksum is only added after that"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: Bits, boxes and a checksum",
+      "explanation": "The library never sees the source of the bytes. When the data stops in the middle of a block, only the caller knows whether to wait or to report a damaged file."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "What is the CRC at the end of a gzip file good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It proves who made the file"
+        },
+        {
+          "id": "B",
+          "text": "It repairs single wrong bits"
+        },
+        {
+          "id": "C",
+          "text": "It protects against changes on purpose"
+        },
+        {
+          "id": "D",
+          "text": "It finds accidental damage"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: Bits, boxes and a checksum",
+      "explanation": "A CRC changes with practically every accident. But anybody can work out the right one for a changed file. For protection against people you need a signature."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Codes have different lengths and stand directly behind each other. How does the reader know where one ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a zero bit after every code"
+        },
+        {
+          "id": "B",
+          "text": "The length of each code is written in front of it"
+        },
+        {
+          "id": "C",
+          "text": "All codes are filled up to 15 bits"
+        },
+        {
+          "id": "D",
+          "text": "No code is the beginning of another one"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Huffman codes",
+      "explanation": "As soon as the bits so far form a code, it must be that one, because no longer code begins the same way."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A dynamic block only sends the lengths of its codes. Why is that enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Codes of the same length mean the same symbol"
+        },
+        {
+          "id": "B",
+          "text": "The standard fixes the order in which codes are given out"
+        },
+        {
+          "id": "C",
+          "text": "The unpacker tries all codes until the checksum fits"
+        },
+        {
+          "id": "D",
+          "text": "The codes themselves are always the same in every file"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Huffman codes",
+      "explanation": "Shorter codes come first, and those of equal length in the order of their symbols. So everybody gets the same codes from the same lengths."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "A match says \"go back 1 byte and copy 9\". Why is `memmove` wrong here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It copies the old content, not what is being written"
+        },
+        {
+          "id": "B",
+          "text": "It can't copy fewer than 16 bytes"
+        },
+        {
+          "id": "C",
+          "text": "It's not defined for memory that overlaps"
+        },
+        {
+          "id": "D",
+          "text": "It copies from front to back and is too slow"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Huffman codes",
+      "explanation": "The match has to read bytes that it has just written. `memmove` behaves as if it had saved the source first. That's why it gives a wrong result, and no tool complains."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "A match points to a place before the beginning of the data. What could happen without a check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The unpacker waits forever for more input"
+        },
+        {
+          "id": "B",
+          "text": "The checksum is worked out twice"
+        },
+        {
+          "id": "C",
+          "text": "Old memory content ends up in the output"
+        },
+        {
+          "id": "D",
+          "text": "The match becomes shorter than it should be"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Huffman codes",
+      "explanation": "The copy would read whatever is in memory there. If a server unpacks a visitor's file and sends back the result, that may be other people's data."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "An upload of 25 KB unpacks to 10 GB. What protects your server?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A limit on the size of the upload"
+        },
+        {
+          "id": "B",
+          "text": "Checking the checksum before unpacking"
+        },
+        {
+          "id": "C",
+          "text": "A limit on the unpacked size, checked while unpacking"
+        },
+        {
+          "id": "D",
+          "text": "Reading the size at the end of the file first"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Files from anyone",
+      "explanation": "The upload is small, and the size in the file can be a lie. Only counting what really comes out, and stopping at the limit, helps."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the program write to another name first and rename the file at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So nobody ever sees a file that isn't complete"
+        },
+        {
+          "id": "B",
+          "text": "Because renaming is faster than writing"
+        },
+        {
+          "id": "C",
+          "text": "So that two programs can write to the same file"
+        },
+        {
+          "id": "D",
+          "text": "Because the real name isn't known before the end"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Files from anyone",
+      "explanation": "If the disk is full or the checksum is wrong, the unfinished file is deleted, and the real name never existed. Renaming happens in one step."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The name was free when the program checked. At the end it uses `link` and not `rename`. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`link` also works from one disk to another"
+        },
+        {
+          "id": "B",
+          "text": "`link` copies the rights of the old file"
+        },
+        {
+          "id": "C",
+          "text": "`link` makes sure the data is on the disk"
+        },
+        {
+          "id": "D",
+          "text": "`link` fails if someone has taken the name by now"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Files from anyone",
+      "explanation": "`rename` would replace the other file without a word. `link` lets the system check and act in one step, so there's no gap between them."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "A fuzzer compares your library with zlib. Which kind of mistake does that find that a crash search can't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Places where memory is read after it was freed"
+        },
+        {
+          "id": "B",
+          "text": "Files that one accepts and the other refuses"
+        },
+        {
+          "id": "C",
+          "text": "Loops that never end"
+        },
+        {
+          "id": "D",
+          "text": "Functions that no test calls"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Files from anyone",
+      "explanation": "Without a reference, wrong output looks like any other output. With one, every difference is a finding, even if nothing crashes."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "The hash table of the packer contains entries that are too old or even wrong. Why does that do no harm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Old entries are deleted before each search"
+        },
+        {
+          "id": "B",
+          "text": "Every hint is compared with the real bytes"
+        },
+        {
+          "id": "C",
+          "text": "The unpacker corrects wrong matches"
+        },
+        {
+          "id": "D",
+          "text": "Wrong entries only appear in stored blocks"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: Finding repeats",
+      "explanation": "The table only says where it's worth looking. A wrong hint costs a little time, but a match is only used if the bytes are really the same."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the search stop after 128 places?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The format doesn't allow more than 128 matches"
+        },
+        {
+          "id": "B",
+          "text": "Matches from further back can't be unpacked"
+        },
+        {
+          "id": "C",
+          "text": "The table has only room for 128 places"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise, nasty content could make it extremely slow"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: Finding repeats",
+      "explanation": "The first places bring nearly all of the gain. The limit also makes sure that nobody can choose content with thousands of comparisons for each byte."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What does \"lazy matching\" do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It checks whether the next byte begins a longer match"
+        },
+        {
+          "id": "B",
+          "text": "It only searches every second byte"
+        },
+        {
+          "id": "C",
+          "text": "It waits with the search until the block is full"
+        },
+        {
+          "id": "D",
+          "text": "It takes the first match without looking for a better one"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: Finding repeats",
+      "explanation": "Sometimes it pays to write one byte by itself, because a much longer match begins right behind it."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "A program promises to make every file at least one byte smaller. What do you think of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's possible if the program is slow enough"
+        },
+        {
+          "id": "B",
+          "text": "It's possible for files larger than 32 KB"
+        },
+        {
+          "id": "C",
+          "text": "It's impossible: two files would become the same"
+        },
+        {
+          "id": "D",
+          "text": "It's possible with codes made for each file"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: Finding repeats",
+      "explanation": "There are fewer short files than long ones. If all became smaller, some would share a result, and nobody could unpack that one."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "In which order does Huffman's method join the symbols?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always the two most frequent ones first"
+        },
+        {
+          "id": "B",
+          "text": "In the order in which they appear"
+        },
+        {
+          "id": "C",
+          "text": "Always the two rarest ones first"
+        },
+        {
+          "id": "D",
+          "text": "In the order of the alphabet"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: The best code",
+      "explanation": "Each time two are joined, their codes get one bit longer. So this should happen most often to those that are needed least."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "The frequencies in a file are 1, 1, 2, 3, 5, 8 and so on. Why is that a good test for a packer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the codes as long as possible"
+        },
+        {
+          "id": "B",
+          "text": "It makes all codes equally long"
+        },
+        {
+          "id": "C",
+          "text": "It can't be packed at all"
+        },
+        {
+          "id": "D",
+          "text": "It contains no matches"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: The best code",
+      "explanation": "Each new pair is again among the two rarest, so the codes grow by one bit each time and go beyond the 15 bits of the format."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the packer decide between a stored, a fixed and a dynamic block?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It writes all three and compares the files"
+        },
+        {
+          "id": "B",
+          "text": "It works out the size of each one in bits"
+        },
+        {
+          "id": "C",
+          "text": "It takes dynamic blocks for text and stored ones for the rest"
+        },
+        {
+          "id": "D",
+          "text": "It uses the kind that the block before had"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: The best code",
+      "explanation": "Frequency times code length, added up, gives the exact size. Nothing has to be written on trial."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "Two symbols are equally frequent. Why does the comparison for `qsort` then look at their numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that `qsort` needs fewer steps"
+        },
+        {
+          "id": "B",
+          "text": "So that the codes get shorter"
+        },
+        {
+          "id": "C",
+          "text": "Because `qsort` fails with equal elements"
+        },
+        {
+          "id": "D",
+          "text": "So every computer writes the same file"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: The best code",
+      "explanation": "`qsort` may put equal elements in any order, and libraries differ in that. The file would be valid each time, but not the same."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do first when a program is too slow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rewrite the longest function"
+        },
+        {
+          "id": "B",
+          "text": "Replace all loops with tables"
+        },
+        {
+          "id": "C",
+          "text": "Add threads"
+        },
+        {
+          "id": "D",
+          "text": "Measure where the time goes"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: Fast, and ready for others",
+      "explanation": "A few places usually need nearly all of the time, and often not those you'd guess. The rest can stay simple."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "The fast table only knows codes of up to 10 bits. What about the longer ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're not allowed in a file"
+        },
+        {
+          "id": "B",
+          "text": "They go the slow way, and that's rare"
+        },
+        {
+          "id": "C",
+          "text": "They're cut off after 10 bits"
+        },
+        {
+          "id": "D",
+          "text": "They're looked up in the table twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: Fast, and ready for others",
+      "explanation": "Short codes belong to frequent symbols. So nearly every symbol is found in the table, and it stays small enough to be filled again for each block."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "When may a match be copied in steps of 8 bytes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When its distance is at least 8"
+        },
+        {
+          "id": "B",
+          "text": "When its length is a multiple of 8"
+        },
+        {
+          "id": "C",
+          "text": "When it begins at an address that's a multiple of 8"
+        },
+        {
+          "id": "D",
+          "text": "When its length is at least 8"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: Fast, and ready for others",
+      "explanation": "With a smaller distance, the 8 bytes that are read contain some that haven't been written yet."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the shared library hide everything except for ten functions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hidden functions can't contain mistakes"
+        },
+        {
+          "id": "B",
+          "text": "A program can only load ten functions"
+        },
+        {
+          "id": "C",
+          "text": "What others can call can't be changed later"
+        },
+        {
+          "id": "D",
+          "text": "So that nobody can read the code"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: Fast, and ready for others",
+      "explanation": "Each visible function is a promise to strangers. What's hidden can be renamed, changed or thrown away in the next version."
     }
   ]
 }

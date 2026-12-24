@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.28] - 2026-12-24
+
+### Added
+
+- **C full scale, level 3: ashpack** (F3.1 to F3.6), a library that reads and writes gzip files, built from the specification. The lessons go from single bits and Huffman codes over decompression bombs and the search for repeats to a shared library that others can install. The finished project has about 1,350 lines of library and program, and needs nothing but the C library.
+- It builds without a warning in GCC and Clang, and its tests pass under the sanitizers. Two fuzzers compared it with zlib on 850,000 inputs and found no difference. On 10 MB of text it unpacks at 380 MB per second (zlib 1.3: 320), and packs a little smaller than zlib, but more slowly. It hasn't been tried on a Mac.
+- 24 questions for the lesson quiz, and six achievements, from **Bit wrangler** to **Reference grade**.
+
 ## [1.25.27] - 2026-12-24
 
 ### Added
@@ -1849,7 +1857,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.27...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.28...HEAD
+[1.25.28]: https://github.com/EthicSyber/sparkquill/compare/v1.25.27...v1.25.28
 [1.25.27]: https://github.com/EthicSyber/sparkquill/compare/v1.25.26...v1.25.27
 [1.25.26]: https://github.com/EthicSyber/sparkquill/compare/v1.25.25...v1.25.26
 [1.25.25]: https://github.com/EthicSyber/sparkquill/compare/v1.25.24...v1.25.25
