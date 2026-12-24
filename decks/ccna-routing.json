@@ -2291,6 +2291,230 @@
       "category": "OSPF Architecture",
       "difficulty": "expert",
       "explanation": "Cisco's default OSPF reference bandwidth is 100 Mbps. Because the lowest allowable integer cost calculation is 1, any link interface running at FastEthernet (100 Mbps), GigabitEthernet (1 Gbps), or 10-Gigabit (10 Gbps) is assigned an identical cost of 1. Modifying the reference bandwidth upward allows OSPF to accurately compute distinct costs for these higher-speed paths."
+    },
+    {
+      "id": "q91",
+      "type": "ordering",
+      "prompt": "Two OSPF routers on an Ethernet segment become fully adjacent. Put the neighbor states in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Down"
+        },
+        {
+          "id": "B",
+          "text": "Init"
+        },
+        {
+          "id": "C",
+          "text": "2-Way"
+        },
+        {
+          "id": "D",
+          "text": "ExStart"
+        },
+        {
+          "id": "E",
+          "text": "Exchange"
+        },
+        {
+          "id": "F",
+          "text": "Loading"
+        },
+        {
+          "id": "G",
+          "text": "Full"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "category": "OSPF Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Hellos take the pair from Down to 2-Way. The database is then compared (ExStart, Exchange) and missing LSAs are fetched (Loading) before Full."
+    },
+    {
+      "id": "q92",
+      "type": "matching",
+      "prompt": "Match each route source to its default administrative distance on a Cisco router.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Static route",
+          "pair": "1"
+        },
+        {
+          "id": "B",
+          "text": "eBGP",
+          "pair": "20"
+        },
+        {
+          "id": "C",
+          "text": "Internal EIGRP",
+          "pair": "90"
+        },
+        {
+          "id": "D",
+          "text": "OSPF",
+          "pair": "110"
+        },
+        {
+          "id": "E",
+          "text": "RIP",
+          "pair": "120"
+        }
+      ],
+      "decoys": [
+        "200"
+      ],
+      "category": "Routing Table",
+      "difficulty": "intermediate",
+      "explanation": "Lower is trusted more. A connected network is 0 and internal BGP is 200."
+    },
+    {
+      "id": "q93",
+      "type": "matching",
+      "prompt": "Match each code in 'show ip route' to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "C",
+          "pair": "Connected network"
+        },
+        {
+          "id": "B",
+          "text": "L",
+          "pair": "The router's own interface address"
+        },
+        {
+          "id": "C",
+          "text": "S",
+          "pair": "Static route"
+        },
+        {
+          "id": "D",
+          "text": "O",
+          "pair": "Route learned by OSPF"
+        },
+        {
+          "id": "E",
+          "text": "D",
+          "pair": "Route learned by EIGRP"
+        }
+      ],
+      "category": "Routing Table",
+      "difficulty": "entry",
+      "explanation": "D stands for DUAL, the algorithm EIGRP uses. The letter E was already taken by an older protocol, EGP."
+    },
+    {
+      "id": "q94",
+      "type": "ordering",
+      "prompt": "A router receives a packet for a remote network. Put its work in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check the frame and remove the Ethernet header"
+        },
+        {
+          "id": "B",
+          "text": "Find the longest matching prefix in the routing table"
+        },
+        {
+          "id": "C",
+          "text": "Find the MAC address of the next hop"
+        },
+        {
+          "id": "D",
+          "text": "Send the packet out in a new frame"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Routing Decision",
+      "difficulty": "intermediate",
+      "explanation": "The IP packet stays (apart from its TTL and checksum), but every hop builds a new frame around it."
+    },
+    {
+      "id": "q95",
+      "type": "command",
+      "prompt": "From global configuration mode, give GigabitEthernet0/1 the address 192.0.2.1/24 and turn the interface on.",
+      "shell": "R1(config)#",
+      "accept": [
+        "interface GigabitEthernet0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown",
+        "interface g0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown",
+        "interface gi0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown",
+        "interface GigabitEthernet 0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown",
+        "interface gig0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown",
+        "interface GigabitEthernet0/1\nno shutdown\nip address 192.0.2.1 255.255.255.0",
+        "interface g0/1\nno shutdown\nip address 192.0.2.1 255.255.255.0",
+        "interface gi0/1\nno shutdown\nip address 192.0.2.1 255.255.255.0",
+        "interface GigabitEthernet 0/1\nno shutdown\nip address 192.0.2.1 255.255.255.0",
+        "interface gig0/1\nno shutdown\nip address 192.0.2.1 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "Router Commands",
+      "difficulty": "entry",
+      "explanation": "Router interfaces are shut down by default, so 'no shutdown' is part of nearly every interface setup."
+    },
+    {
+      "id": "q96",
+      "type": "command",
+      "prompt": "From global configuration mode, start OSPF process 1 with router ID 1.1.1.1 and use a network statement to put 10.0.0.0/24 in area 0.",
+      "shell": "R1(config)#",
+      "accept": [
+        "router ospf 1\nrouter-id 1.1.1.1\nnetwork 10.0.0.0 0.0.0.255 area 0",
+        "router ospf 1\nnetwork 10.0.0.0 0.0.0.255 area 0\nrouter-id 1.1.1.1"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "OSPF Architecture",
+      "difficulty": "intermediate",
+      "explanation": "A network statement takes a wildcard mask: 0.0.0.255 is the opposite of 255.255.255.0."
+    },
+    {
+      "id": "q97",
+      "type": "ordering",
+      "prompt": "A new laptop asks a DHCP server for an address. Put the four messages in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Discover"
+        },
+        {
+          "id": "B",
+          "text": "Offer"
+        },
+        {
+          "id": "C",
+          "text": "Request"
+        },
+        {
+          "id": "D",
+          "text": "Acknowledge"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Network Communication",
+      "difficulty": "entry",
+      "explanation": "The first letters spell DORA. The client asks everyone, a server offers, the client requests that offer, and the server confirms it."
     }
   ]
 }

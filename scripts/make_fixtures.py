@@ -61,6 +61,43 @@ COMMANDS = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/
                  "match": "command", "caseSensitive": False, "timeLimit": 5,
                  "lesson": "ls lists a folder. -l is the long format, -a shows hidden files."}]}
 
+ARRANGE = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/1", "id": "fixture-arrange",
+           "title": "Ordering, matching and several lines", "questions": [
+               {"id": "osi", "type": "ordering", "prompt": "Put these layers in order, lowest first.",
+                "choices": [{"id": "A", "text": "Network"}, {"id": "B", "text": "Physical"}, {"id": "C", "text": "Data link"}],
+                "answer": ["B", " C ", "A"], "explanation": "Physical, data link, network."},
+               {"id": "ports", "type": "matching", "prompt": "Match each protocol to its port.",
+                "choices": [{"id": "A", "text": "SSH", "pair": " 22 "}, {"id": "B", "text": "DNS", "pair": "53"}],
+                "decoys": ["80", " 443"], "category": "Ports"},
+               {"id": "kinds", "type": "matching", "prompt": "TCP or UDP?",
+                "choices": [{"id": "A", "text": "SSH", "pair": "TCP"}, {"id": "B", "text": "TFTP", "pair": "UDP"},
+                            {"id": "C", "text": "HTTPS", "pair": "TCP"}], "decoys": []},
+               {"id": "block", "type": "command", "prompt": "Give G0/1 its address and turn it on.", "shell": "R1(config)#",
+                "accept": ["interface g0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown"], "match": "abbrev",
+                "language": "cisco-ios", "multiline": True},
+               {"id": "scan", "type": "command", "prompt": "Scan every TCP port of 192.0.2.5.", "multiline": False,
+                "accept": ["nmap +(-p-|-p *1-65535) +192\\.0\\.2\\.5"], "match": "regex", "example": " nmap -p- 192.0.2.5 "}]}
+
+#: (accepted answers, typed, mode, language) for multiline questions.
+_IOS_BLOCK = "interface g0/1\n ip address 192.0.2.1 255.255.255.0\n no shutdown"
+_PY_BLOCK = "for n in range(3):\n    if n:\n        print(n)\nprint('done')"
+MULTILINE_CASES = [
+    ([_IOS_BLOCK], "int g0/1\nip add 192.0.2.1 255.255.255.0\nno shut", "abbrev", "cisco-ios"),
+    ([_IOS_BLOCK], "\n!\nint g0/1\n\n  ip add 192.0.2.1 255.255.255.0  \r\n no shut\n!\n", "abbrev", "cisco-ios"),
+    ([_IOS_BLOCK], "int g0/1\nno shut\nip add 192.0.2.1 255.255.255.0", "abbrev", "cisco-ios"),
+    ([_IOS_BLOCK], "int g0/1 ip add 192.0.2.1 255.255.255.0 no shut", "abbrev", "cisco-ios"),
+    ([_IOS_BLOCK, "interface g0/1\nno shutdown"], "INT g0/1\nno shutdown", "abbrev", "cisco-ios"),
+    (["cd /tmp\nls -la"], "cd  /tmp\nls   -la", "command", "bash"),
+    (["cd /tmp\nls -la"], "cd /tmp ls -la", "command", "bash"),
+    (["a:\n  b"], "a:   \n  b", "exact", "text"),
+    (["a:\n  b"], "a:\nb", "exact", "text"),
+    ([_PY_BLOCK], "for n in range( 3 ):\n  if n:\n     print( n )\n\nprint('done')  # end", "code", "python"),
+    ([_PY_BLOCK], "for n in range(3):\n    if n:\n        print(n)\n    print('done')", "code", "python"),
+    ([_PY_BLOCK], "for n in range(3): if n: print(n) print('done')", "code", "python"),
+    (["if (a) {\n  b();\n}"], "if(a){ b(); }", "code", "javascript"),
+    (["a+\nb+"], "a\nbb", "regex", "text"),
+]
+
 #: (mode, caseSensitive or None, accepted answers, typed input). expected.json records Python's verdicts.
 MATCH_CASES = [
     ("command", None, ["show ip route"], "  SHOW   ip  route "),
@@ -153,14 +190,36 @@ def invalid_cases():
         "bad-lesson": case(lambda d: d.update(questions=[
             {**copy.deepcopy(q0(d)), "id": "l1", "lesson": ["x"]},
             {**copy.deepcopy(q0(d)), "id": "l2", "lesson": "x" * 4001}])),
+        "ordering-string-answer": _arranged(0, lambda q: q.update(answer="B")),
+        "ordering-misses-one": _arranged(0, lambda q: q.update(answer=["B", "C"])),
+        "ordering-twice": _arranged(0, lambda q: q.update(answer=["B", "C", "B"])),
+        "ordering-two-choices": _arranged(0, lambda q: q.update(choices=q["choices"][:2], answer=["A", "B"], decoys=["x"])),
+        "matching-with-answer": _arranged(1, lambda q: q.update(answer="A")),
+        "matching-without-pair": _arranged(1, lambda q: q["choices"][0].pop("pair") and None),
+        "matching-bad-decoys": _arranged(1, lambda q: q.update(decoys=["22", "80", "80", "", 5, *map(str, range(90, 97))])),
+        "matching-decoys-not-a-list": _arranged(1, lambda q: q.update(decoys="80")),
+        "matching-one-option": _arranged(1, lambda q: q.update(decoys=[], choices=[
+            {"id": "A", "text": "SSH", "pair": "TCP"}, {"id": "B", "text": "HTTPS", "pair": "tcp"}])),
+        "pair-and-decoys-elsewhere": case(lambda d: q0(d).update(decoys=["x"], choices=[
+            {**c, "pair": "x"} for c in q0(d)["choices"]])),
+        "command-bad-example": _arranged(4, lambda q: q.update(example="nmap 192.0.2.5", multiline="yes")),
+        "command-example-on-bad-regex": _arranged(4, lambda q: q.update(example="x", accept=["(x"])),
+        "example-elsewhere": case(lambda d: q0(d).update(example="x", multiline=True)),
     }
+
+
+def _arranged(index, change):
+    d = copy.deepcopy(ARRANGE)
+    d["questions"] = [d["questions"][index]]
+    change(d["questions"][0])
+    return d
 
 
 def valid_cases():
     unicode_deck = copy.deepcopy(BASE)
     unicode_deck.update(id="fixture-unicode", title="Ünïcödé ⚡ deck")
     q0(unicode_deck)["prompt"] = "😀" * 1999 + "?"  # 3999 UTF-16 units: just inside the limit
-    return {"minimal": BASE, "full": FULL, "unicode-at-limit": unicode_deck, "commands": COMMANDS}
+    return {"minimal": BASE, "full": FULL, "unicode-at-limit": unicode_deck, "commands": COMMANDS, "arrange": ARRANGE}
 
 
 UPLOADS = {
@@ -760,6 +819,9 @@ def render() -> dict[Path, str]:
     files[ROOT / "expected.json"] = dump(expected)
     matching = [{"mode": m, "caseSensitive": cs, "accept": acc, "input": typed, "expected": is_match(typed, acc, m, cs)}
                 for m, cs, acc, typed in MATCH_CASES]
+    matching += [{"mode": m, "caseSensitive": None, "accept": acc, "input": typed, "multiline": True, "language": lang,
+                  "expected": is_match(typed, acc, m, None, multiline=True, language=lang)}
+                 for acc, typed, m, lang in MULTILINE_CASES]
     files[ROOT / "matching.json"] = dump(matching)
 
     lab_expected: dict[str, object] = {}

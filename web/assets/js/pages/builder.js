@@ -12,12 +12,20 @@ import { makeSortable } from '../ui/reorder.js';
 import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LANGUAGES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
 import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { loadCustomDecks, saveCustomDeck, loadDeck, parseDeckText, deckToJson } from '../core/decks.js';
+import { joinAnswers, splitAnswers } from '../core/labdraft.js';
 import { createHistory } from '../core/history.js';
 import { Keys } from '../core/storage.js';
 import { isSparkQuillError, DeckValidationError } from '../core/errors.js';
 
 const LETTERS = 'ABCDEFGH';
-const TYPE_LABEL = { 'multiple-choice': 'Multiple choice', 'true-false': 'True / false', 'multi-select': 'Select all that apply', command: 'Typed answer' };
+const TYPE_LABEL = {
+  'multiple-choice': 'Multiple choice',
+  'true-false': 'True / false',
+  'multi-select': 'Select all that apply',
+  command: 'Typed answer',
+  ordering: 'Put in order',
+  matching: 'Match pairs',
+};
 const MATCH_LABEL = {
   command: 'Command (loose spacing)',
   abbrev: 'Abbreviations (Cisco)',
@@ -38,7 +46,13 @@ const LANGUAGE_LABEL = {
   kql: 'KQL',
   text: 'Plain text',
 };
-const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '' };
+const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '', multiline: '', example: '' };
+
+const CHOICES_LEGEND = {
+  'multi-select': 'Choices (tick every correct one)',
+  ordering: 'Choices (in the right order; the player sees them mixed up)',
+  matching: 'Choices (each with what it goes with)',
+};
 
 /** A deck with more questions than this opens with its cards folded. */
 const FOLD_OVER = 8;
@@ -60,6 +74,7 @@ function blankQuestion(type = 'multiple-choice') {
     explanation: '',
     choices: [],
     answer: '',
+    decoysText: '',
     ...COMMAND_DEFAULTS,
   };
   if (type === 'command') return q;
@@ -79,6 +94,15 @@ function blankQuestion(type = 'multiple-choice') {
 function blankDraft() {
   return { docId: uid(), originalId: null, id: '', idTouched: false, title: '', description: '', tags: '', questions: [blankQuestion()] };
 }
+
+/** The choices as the editor lists them: an ordering question in its right order. */
+function draftChoices(q) {
+  const ids = q.type === 'ordering' ? q.answer : (q.choices || []).map((c) => c.id);
+  return ids.map((id) => ({ ...q.choices.find((c) => c.id === id) }));
+}
+
+/** The accepted answers in the text box: one per line, or several lines each and parted by ---. */
+const acceptedIn = (q) => (q.multiline ? splitAnswers(`${q.acceptText || ''}\n---`) : (q.acceptText || '').split('\n').filter((line) => line.trim()));
 
 /** Deck → editable draft. */
 function toDraft(deck, { asCopy = false } = {}) {
@@ -101,10 +125,13 @@ function toDraft(deck, { asCopy = false } = {}) {
       explanation: q.explanation || '',
       lesson: q.lesson || '',
       timeLimit: q.timeLimit ? String(q.timeLimit) : '',
-      choices: (q.choices || []).map((c) => ({ ...c })),
+      choices: draftChoices(q),
+      decoysText: (q.decoys || []).join('\n'),
       answer: Array.isArray(q.answer) ? [...q.answer] : q.answer || '',
       shell: q.shell || '',
-      acceptText: (q.accept || []).join('\n'),
+      acceptText: q.multiline ? joinAnswers(q.accept) : (q.accept || []).join('\n'),
+      multiline: q.multiline ? 'yes' : '',
+      example: q.example || '',
       match: q.match || 'command',
       caseMode: q.caseSensitive === true ? 'yes' : q.caseSensitive === false ? 'no' : '',
       language: q.language || '',
@@ -117,10 +144,19 @@ function toQuestion(q, fallbackId) {
   const out = { id: q.id || fallbackId, type: q.type, prompt: q.prompt };
   if (q.type === 'command') {
     if ((q.shell || '').trim()) out.shell = q.shell;
-    out.accept = (q.acceptText || '').split('\n').filter((line) => line.trim());
+    out.accept = acceptedIn(q);
     if (q.match && q.match !== 'command') out.match = q.match;
     if (q.caseMode) out.caseSensitive = q.caseMode === 'yes';
     if (q.language) out.language = q.language;
+    if (q.multiline) out.multiline = true;
+    if ((q.example || '').trim()) out.example = q.example;
+  } else if (q.type === 'matching') {
+    out.choices = q.choices.map((c) => ({ id: c.id, text: c.text, pair: c.pair || '' }));
+    const decoys = (q.decoysText || '').split('\n').filter((line) => line.trim());
+    if (decoys.length) out.decoys = decoys;
+  } else if (q.type === 'ordering') {
+    out.choices = q.choices.map((c) => ({ id: c.id, text: c.text }));
+    out.answer = q.choices.map((c) => c.id);
   } else {
     out.choices = q.choices.map((c) => ({ id: c.id, text: c.text }));
     out.answer = q.answer;
@@ -166,7 +202,7 @@ function relabel(q) {
   const map = {};
   q.choices = q.choices.map((c, i) => {
     map[c.id] = LETTERS[i];
-    return { id: LETTERS[i], text: c.text };
+    return { ...c, id: LETTERS[i] };
   });
   if (Array.isArray(q.answer)) q.answer = q.answer.map((a) => map[a]).filter(Boolean);
   else q.answer = map[q.answer] || '';
@@ -412,13 +448,14 @@ boot(async ({ store }) => {
       );
       el.addEventListener('change', () => {
         q[key] = el.value;
+        if (key === 'match') render(); // the example field comes and goes
         changed();
         tryIt();
       });
       return el;
     };
-    const tryInput = h('input', {
-      type: 'text',
+    const tryInput = h(q.multiline ? 'textarea' : 'input', {
+      ...(q.multiline ? { rows: '3' } : { type: 'text' }),
       class: 'mono',
       spellcheck: 'false',
       autocomplete: 'off',
@@ -427,7 +464,7 @@ boot(async ({ store }) => {
     });
     const tryOut = h('span', { class: 'try__out', 'aria-live': 'polite' });
     function tryIt() {
-      const accept = (q.acceptText || '').split('\n').filter((l) => l.trim());
+      const accept = acceptedIn(q);
       const bad = q.match === 'regex' ? accept.map(regexProblem).find(Boolean) : null;
       if (!tryInput.value.trim() || !accept.length) {
         tryOut.textContent = '';
@@ -437,14 +474,38 @@ boot(async ({ store }) => {
         tryOut.className = 'try__out is-bad';
       } else {
         const caseSensitive = q.caseMode ? q.caseMode === 'yes' : null;
-        const ok = isMatch(tryInput.value, accept, q.match || 'command', caseSensitive);
+        const ok = isMatch(tryInput.value, accept, q.match || 'command', caseSensitive, { multiline: Boolean(q.multiline), language: q.language });
         tryOut.textContent = ok ? '✓ accepted' : '✕ not accepted';
         tryOut.className = `try__out ${ok ? 'is-ok' : 'is-bad'}`;
       }
     }
     tryInput.addEventListener('input', tryIt);
-    const acceptIn = bindText(q, 'acceptText', { rows: 3, class: 'mono', spellcheck: 'false', placeholder: 'show ip route\nsh ip ro' }, 'textarea');
+    const acceptIn = bindText(
+      q,
+      'acceptText',
+      {
+        rows: q.multiline ? 6 : 3,
+        class: 'mono',
+        spellcheck: 'false',
+        placeholder: q.multiline ? 'interface g0/1\nno shutdown\n---' : 'show ip route\nsh ip ro',
+      },
+      'textarea',
+    );
     acceptIn.addEventListener('input', tryIt);
+    const linesSel = h(
+      'select',
+      {},
+      h('option', { value: '', selected: !q.multiline }, 'One line'),
+      h('option', { value: 'yes', selected: Boolean(q.multiline) }, 'Several lines'),
+    );
+    linesSel.addEventListener('change', () => {
+      const accept = acceptedIn(q);
+      q.multiline = linesSel.value;
+      if (q.multiline) q.acceptText = accept.length ? `${accept.join('\n---\n')}\n---` : '';
+      else q.acceptText = accept.join('\n');
+      render();
+      changed();
+    });
     return h(
       'fieldset',
       { class: 'command-editor' },
@@ -459,9 +520,23 @@ boot(async ({ store }) => {
         ),
         field('Language', select('language', LANGUAGES, LANGUAGE_LABEL, 'Not set')),
         field('Matching', select('match', MATCH_MODES, MATCH_LABEL)),
+        field('Lines', linesSel, 'Several lines suit a config block or a short script.'),
         field('Case', select('caseMode', ['yes', 'no'], { yes: 'Must match', no: 'Ignored' }, 'Mode default')),
       ),
-      field('Accepted answers', acceptIn, `One per line, up to ${LIMITS.maxAccept}. Any one counts as correct.`),
+      field(
+        'Accepted answers',
+        acceptIn,
+        q.multiline
+          ? `Up to ${LIMITS.maxAccept}. End each one with a line that says ---. Any one counts as correct.`
+          : `One per line, up to ${LIMITS.maxAccept}. Any one counts as correct.`,
+      ),
+      q.match === 'regex' || q.example
+        ? field(
+            'Example answer',
+            bindText(q, 'example', { maxlength: LIMITS.maxAcceptText, class: 'mono', spellcheck: 'false' }),
+            'Shown after answering, instead of the pattern.',
+          )
+        : null,
       h('div', { class: 'try' }, tryInput, tryOut),
     );
   }
@@ -471,6 +546,8 @@ boot(async ({ store }) => {
     const myIssues = issuesFor(prefix, issues);
     const multi = q.type === 'multi-select';
     const tf = q.type === 'true-false';
+    const isOrdering = q.type === 'ordering';
+    const isMatching = q.type === 'matching';
 
     const typeSel = h(
       'select',
@@ -505,6 +582,12 @@ boot(async ({ store }) => {
       changed();
     });
 
+    const moveChoice = (from, to) => {
+      q.choices.splice(to, 0, ...q.choices.splice(from, 1));
+      relabel(q);
+      render();
+      changed();
+    };
     const choiceRows = q.choices.map((c, ci) => {
       const isAnswer = multi ? q.answer.includes(c.id) : q.answer === c.id;
       const marker = h('input', {
@@ -521,10 +604,35 @@ boot(async ({ store }) => {
       const text = bindText(c, 'text', { maxlength: LIMITS.maxChoiceText, placeholder: `Choice ${c.id}`, readonly: tf, 'aria-label': `Choice ${c.id} text` });
       return h(
         'div',
-        { class: 'choice-row' },
+        { class: ['choice-row', isMatching && 'choice-row--pair'] },
         h('span', { class: 'choice-row__id' }, c.id),
         text,
-        h('label', { class: 'choice-row__mark' }, marker, h('span', {}, 'correct')),
+        isMatching
+          ? bindText(c, 'pair', { maxlength: LIMITS.maxChoiceText, placeholder: `Goes with ${c.id}`, 'aria-label': `What choice ${c.id} goes with` })
+          : null,
+        isOrdering
+          ? h(
+              'span',
+              { class: 'choice-row__mark' },
+              [
+                [-1, 'up', '↑'],
+                [1, 'down', '↓'],
+              ].map(([by, word, sign]) =>
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    class: 'icon-btn',
+                    'aria-label': `Move choice ${c.id} ${word}`,
+                    disabled: ci + by < 0 || ci + by >= q.choices.length,
+                    onclick: () => moveChoice(ci, ci + by),
+                  },
+                  sign,
+                ),
+              ),
+            )
+          : null,
+        isOrdering || isMatching ? null : h('label', { class: 'choice-row__mark' }, marker, h('span', {}, 'correct')),
         !tf
           ? h(
               'button',
@@ -532,7 +640,7 @@ boot(async ({ store }) => {
                 type: 'button',
                 class: 'icon-btn',
                 'aria-label': `Remove choice ${c.id}`,
-                disabled: q.choices.length <= LIMITS.minChoices,
+                disabled: q.choices.length <= (isOrdering ? LIMITS.minOrdering : LIMITS.minChoices),
                 onclick: () => {
                   q.choices.splice(ci, 1);
                   if (multi) q.answer = q.answer.filter((a) => a !== c.id);
@@ -676,7 +784,7 @@ boot(async ({ store }) => {
               : h(
                   'fieldset',
                   { class: 'choice-editor' },
-                  h('legend', {}, multi ? 'Choices (tick every correct one)' : 'Choices (pick the correct one)'),
+                  h('legend', {}, CHOICES_LEGEND[q.type] ?? 'Choices (pick the correct one)'),
                   choiceRows,
                   !tf && q.choices.length < LIMITS.maxChoices
                     ? h(
@@ -691,6 +799,13 @@ boot(async ({ store }) => {
                           },
                         },
                         '+ Add choice',
+                      )
+                    : null,
+                  isMatching
+                    ? field(
+                        'Extra options (optional)',
+                        bindText(q, 'decoysText', { rows: 2 }, 'textarea'),
+                        `One per line, up to ${LIMITS.maxDecoys}. They go with nothing, so the last match can't be guessed.`,
                       )
                     : null,
                 ),

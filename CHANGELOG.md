@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.1] - 2026-12-23
+
+### Added
+
+- **Put in order** questions: drag the lines, or move them with the arrow buttons or the keyboard. They always start mixed up.
+- **Match** questions: pick an option for each line. Extra options that go with nothing stop the last match from being free.
+- **Typed answers with several lines**, for a Cisco configuration block or a short function. Each line is checked by the same rules as a one-line answer, and Python blocks count with any indentation width.
+- 36 new questions of these kinds in the CCNA, OSI, Python, C#, SQL, web, HTTP and PenTest+ decks.
+- All of it works in the builder, CSV files, `sparkquill play`, exam mode, flags and the statistics export.
+
+### Changed
+
+- Questions checked with a pattern now show a readable example answer after you answer, instead of the pattern (`example` in the deck format).
+
+### Fixed
+
+- The Linux recon question about listening sockets accepted `ss` without `-n`, `-t` or `-u`, although it asks for numeric ports and for both TCP and UDP.
+
 ## [1.24.0] - 2026-12-23
 
 ### Added
@@ -1460,7 +1478,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.1...HEAD
+[1.24.1]: https://github.com/EthicSyber/sparkquill/compare/v1.24.0...v1.24.1
 [1.24.0]: https://github.com/EthicSyber/sparkquill/compare/v1.23.2...v1.24.0
 [1.23.2]: https://github.com/EthicSyber/sparkquill/compare/v1.23.1...v1.23.2
 [1.23.1]: https://github.com/EthicSyber/sparkquill/compare/v1.23.0...v1.23.1

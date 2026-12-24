@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fixture-arrange",
+  "title": "Ordering, matching and several lines",
+  "questions": [
+    {
+      "id": "osi",
+      "type": "ordering",
+      "prompt": "Put these layers in order, lowest first.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Network"
+        },
+        {
+          "id": "B",
+          "text": "Physical"
+        },
+        {
+          "id": "C",
+          "text": "Data link"
+        }
+      ],
+      "answer": [
+        "B",
+        " C ",
+        "A"
+      ],
+      "explanation": "Physical, data link, network."
+    },
+    {
+      "id": "ports",
+      "type": "matching",
+      "prompt": "Match each protocol to its port.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSH",
+          "pair": " 22 "
+        },
+        {
+          "id": "B",
+          "text": "DNS",
+          "pair": "53"
+        }
+      ],
+      "decoys": [
+        "80",
+        " 443"
+      ],
+      "category": "Ports"
+    },
+    {
+      "id": "kinds",
+      "type": "matching",
+      "prompt": "TCP or UDP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSH",
+          "pair": "TCP"
+        },
+        {
+          "id": "B",
+          "text": "TFTP",
+          "pair": "UDP"
+        },
+        {
+          "id": "C",
+          "text": "HTTPS",
+          "pair": "TCP"
+        }
+      ],
+      "decoys": []
+    },
+    {
+      "id": "block",
+      "type": "command",
+      "prompt": "Give G0/1 its address and turn it on.",
+      "shell": "R1(config)#",
+      "accept": [
+        "interface g0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true
+    },
+    {
+      "id": "scan",
+      "type": "command",
+      "prompt": "Scan every TCP port of 192.0.2.5.",
+      "multiline": false,
+      "accept": [
+        "nmap +(-p-|-p *1-65535) +192\\.0\\.2\\.5"
+      ],
+      "match": "regex",
+      "example": " nmap -p- 192.0.2.5 "
+    }
+  ]
+}

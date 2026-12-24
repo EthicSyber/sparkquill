@@ -7,10 +7,11 @@ import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
 import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from '../core/generate.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
-import { answerIds } from '../core/schema.js';
+import { answerIds, matchingOptions, rightText } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
 import { awardPanel } from '../ui/profile.js';
+import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
 import { reportUrl } from '../core/report.js';
@@ -41,9 +42,16 @@ function clockText(seconds) {
   return whole >= 3600 ? `${Math.floor(whole / 3600)}:${tail}` : tail;
 }
 
-/** How the right answer reads for a typed question (regex patterns are labelled as such). */
-function acceptedText(question) {
-  return question.match === 'regex' ? `pattern ${question.accept.join('  |  ')}` : question.accept.join('  |  ');
+/** Code in a sentence, or in a block of its own when it has several lines. */
+function codeText(text) {
+  return text.includes('\n') ? h('pre', { class: 'code-block', tabindex: '0', 'aria-label': 'Answer' }, h('code', {}, text)) : h('code', {}, text);
+}
+
+/** How the right answer of a typed question reads. A regex question shows its example, or else its patterns. */
+function acceptedCode(question) {
+  if (question.example) return codeText(question.example);
+  if (question.match === 'regex') return codeText(`pattern ${question.accept.join('  |  ')}`);
+  return question.accept.flatMap((a, i) => [i ? ' or ' : '', codeText(a)]);
 }
 
 boot(async ({ store }) => {
@@ -267,6 +275,15 @@ boot(async ({ store }) => {
         }),
       },
       'Hand in',
+    );
+  }
+
+  function verdict(isCorrect, whenWrong) {
+    return h(
+      'div',
+      { class: ['verdict', isCorrect ? 'verdict--ok' : 'verdict--fail'] },
+      h('strong', {}, isCorrect ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
+      h('span', {}, isCorrect ? ' Correct.' : whenWrong),
     );
   }
 
@@ -563,6 +580,7 @@ boot(async ({ store }) => {
     const now = session.current();
     if (now.question.lesson && session.lessons && !now.response && !lessonSeen.has(now.question.id)) return renderLesson();
     if (now.question.type === 'command') return renderCommand();
+    if (now.question.type === 'ordering' || now.question.type === 'matching') return renderArrange();
     const { number, total, question, response } = now;
     const limit = response ? null : session.timeLimit(question);
     const clock = limit || session.examMinutes ? countdown(limit) : null;
@@ -608,17 +626,11 @@ boot(async ({ store }) => {
         if (correctIds.includes(id)) el.classList.add(result.choiceIds.includes(id) ? 'is-correct' : 'is-missed');
         else if (result.choiceIds.includes(id)) el.classList.add('is-wrong');
       }
-      const rightText = correctIds.map((id) => question.choices.find((c) => c.id === id)?.text).join(' + ');
       mount(
         feedback,
         result.timedOut
-          ? timeOutVerdict(`The clock ran out. Correct answer: ${rightText}`)
-          : h(
-              'div',
-              { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
-              h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
-              h('span', {}, result.correct ? ' Correct.' : ` Correct answer: ${rightText}`),
-            ),
+          ? timeOutVerdict(`The clock ran out. Correct answer: ${rightText(question)}`)
+          : verdict(result.correct, ` Correct answer: ${rightText(question)}`),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
         reviewNote(result),
         reportLink(question),
@@ -691,6 +703,172 @@ boot(async ({ store }) => {
       elapsed = runClock(clock, limit, showOutcome);
     }
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+  }
+
+  /* --------------------------------------------------- ordering and matching */
+  function renderArrange() {
+    const { number, total, question, response } = session.current();
+    const isOrdering = question.type === 'ordering';
+    const answered = Boolean(response);
+    const limit = answered ? null : session.timeLimit(question);
+    const clock = limit || session.examMinutes ? countdown(limit) : null;
+    let elapsed = () => 0;
+
+    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, session.examMinutes ? 'Next question' : 'Lock in');
+    const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
+    const part = isOrdering ? orderList(question, submitBtn) : pairList(question, submitBtn);
+    const form = h('form', { class: 'question-form', novalidate: true }, part.el, feedback, h('div', { class: 'actions' }, submitBtn, leaveButton()));
+
+    function showOutcome(result) {
+      stopTimer();
+      clock?.remove();
+      part.show(result);
+      const right = isOrdering ? `Correct order: ${rightText(question)}` : 'The right matches are in green.';
+      mount(
+        feedback,
+        result.timedOut ? timeOutVerdict(`The clock ran out. ${right}`) : verdict(result.correct, ` ${right}`),
+        result.explanation ? richText(result.explanation, 'rich explanation') : null,
+        reviewNote(result),
+        reportLink(question),
+      );
+      submitBtn.textContent = session.index + 1 >= session.total ? 'View results' : 'Next question';
+      submitBtn.disabled = false;
+      submitBtn.focus();
+      $('#hud-score').textContent = String(session.score);
+    }
+
+    form.addEventListener(
+      'submit',
+      guard((event) => {
+        event.preventDefault();
+        if (session.isAnswered) goOn();
+        else submitAnswer(part.value(), elapsed, showOutcome);
+      }),
+    );
+    setKeys((event) => {
+      if (event.target.closest('select, button') || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key.toLowerCase() === 'f') stage.querySelector('.flag-btn').click();
+      else if (event.key === 'Enter' && !submitBtn.disabled) form.requestSubmit(submitBtn);
+      else return;
+      event.preventDefault();
+    });
+    mount(
+      stage,
+      quizFrame(
+        number,
+        total,
+        question,
+        h('li', { class: 'tag tag--warn' }, isOrdering ? 'Put in order' : 'Match'),
+        form,
+        [isOrdering ? 'Drag, or use the arrow buttons. ' : 'Pick an option for each line. ', h('kbd', {}, 'F'), ' flag'],
+        clock,
+      ),
+    );
+    if (answered) showOutcome({ ...response, explanation: question.explanation });
+    else {
+      document.getElementById('q-prompt')?.focus({ preventScroll: true });
+      elapsed = runClock(clock, limit, showOutcome);
+    }
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+    return undefined;
+  }
+
+  /** The choices of an ordering question, to drag or to move with buttons. */
+  function orderList(question, submitBtn) {
+    let order = question.choices;
+    let isDone = false;
+    const list = h('ol', { class: 'order-list' });
+    const live = h('p', { class: 'visually-hidden', 'aria-live': 'polite' });
+
+    const button = (choice, from, to, word, sign) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'icon-btn',
+          'aria-label': `Move ${choice.text} ${word}`,
+          disabled: isDone || to < 0 || to >= order.length,
+          onclick: () => move(from, to, word),
+        },
+        sign,
+      );
+    const draw = () =>
+      mount(
+        list,
+        order.map((c, i) =>
+          h(
+            'li',
+            { class: 'order-item', dataset: { choice: c.id } },
+            h('span', { class: 'drag-handle', 'aria-hidden': 'true', title: 'Drag to reorder' }, '⋮⋮'),
+            h('span', { class: 'choice__key', 'aria-hidden': 'true' }, String(i + 1)),
+            h('span', { class: 'choice__text' }, c.text),
+            h('span', { class: 'order-item__tools' }, button(c, i, i - 1, 'up', '↑'), button(c, i, i + 1, 'down', '↓')),
+          ),
+        ),
+      );
+    function move(from, to, word = null) {
+      if (isDone) return;
+      const next = [...order];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      order = next;
+      draw();
+      submitBtn.disabled = false;
+      live.textContent = `${moved.text} is now number ${to + 1} of ${order.length}.`;
+      if (word === null) return;
+      // Keep the focus on the button that was used, or on the other one at the end of the list.
+      const [up, down] = list.children[to].querySelectorAll('button');
+      const [used, other] = word === 'up' ? [up, down] : [down, up];
+      (used.disabled ? other : used).focus();
+    }
+    draw();
+    makeSortable(list, { item: '.order-item', handle: '.drag-handle', onMove: (from, to) => move(from, to) });
+    return {
+      el: h('div', {}, h('p', { class: 'visually-hidden' }, 'Move the items into the right order.'), list, live),
+      value: () => order.map((c) => c.id),
+      show({ choiceIds }) {
+        isDone = true;
+        if (choiceIds.length) order = choiceIds.map((id) => question.choices.find((c) => c.id === id));
+        draw();
+        list.classList.add('is-done');
+        [...list.children].forEach((li, i) => li.classList.add(question.answer[i] === order[i].id ? 'is-correct' : 'is-wrong'));
+      },
+    };
+  }
+
+  /** The choices of a matching question, each with a list to pick its match from. */
+  function pairList(question, submitBtn) {
+    const options = matchingOptions(question);
+    const rows = question.choices.map((c) => {
+      const select = h(
+        'select',
+        { 'aria-label': `Match for ${c.text}` },
+        h('option', { value: '' }, 'Choose…'),
+        options.map((o, i) => h('option', { value: String(i) }, o)),
+      );
+      return { choice: c, select, el: h('li', { class: 'pair' }, h('span', { class: 'pair__text' }, c.text), select) };
+    });
+    const list = h(
+      'ul',
+      { class: 'pair-list' },
+      rows.map((r) => r.el),
+    );
+    list.addEventListener('change', () => {
+      submitBtn.disabled = rows.some((r) => !r.select.value);
+    });
+    return {
+      el: list,
+      value: () => Object.fromEntries(rows.map((r) => [r.choice.id, options[Number(r.select.value)]])),
+      show({ pairs }) {
+        for (const { choice, select, el } of rows) {
+          const given = pairs[choice.id];
+          select.value = given === undefined ? '' : String(options.indexOf(given));
+          select.disabled = true;
+          el.classList.add(given === choice.pair ? 'is-correct' : 'is-wrong');
+          if (given !== choice.pair) el.append(h('span', { class: 'pair__right' }, h('span', { class: 'visually-hidden' }, 'Right match: '), choice.pair));
+        }
+      },
+    };
   }
 
   /* ---------------------------------------------------------------- lesson */
@@ -784,9 +962,10 @@ boot(async ({ store }) => {
     const clock = limit || session.examMinutes ? countdown(limit) : null;
     let elapsed = () => 0;
 
-    const input = h('input', {
+    const isMultiline = Boolean(question.multiline);
+    const input = h(isMultiline ? 'textarea' : 'input', {
       class: 'terminal__input',
-      type: 'text',
+      ...(isMultiline ? { rows: '6', wrap: 'off' } : { type: 'text' }),
       name: 'typed',
       id: 'typed-answer',
       autocomplete: 'off',
@@ -806,7 +985,12 @@ boot(async ({ store }) => {
         h('span', { class: 'terminal__dots' }),
         h('span', { class: 'terminal__lang' }, LANGUAGE_LABEL[question.language] || 'Terminal'),
       ),
-      h('label', { class: 'terminal__line', for: 'typed-answer' }, h('span', { class: 'terminal__shell' }, shell), input),
+      h(
+        'label',
+        { class: ['terminal__line', isMultiline && 'terminal__line--tall'], for: 'typed-answer' },
+        h('span', { class: 'terminal__shell' }, shell),
+        input,
+      ),
     );
     const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, session.examMinutes ? 'Next question' : 'Run');
     const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
@@ -822,6 +1006,21 @@ boot(async ({ store }) => {
       if (!session.isAnswered) submitBtn.disabled = !trim(input.value);
     });
 
+    if (isMultiline) {
+      input.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' || event.isComposing) return;
+        event.preventDefault();
+        if (event.ctrlKey || event.metaKey) {
+          if (!submitBtn.disabled) form.requestSubmit(submitBtn);
+          return;
+        }
+        // The next line starts as far in as this one.
+        const line = input.value.slice(input.value.lastIndexOf('\n', input.selectionStart - 1) + 1, input.selectionStart);
+        input.setRangeText(`\n${/^ */.exec(line)[0]}`, input.selectionStart, input.selectionEnd, 'end');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+
     function showOutcome(result) {
       stopTimer();
       clock?.remove();
@@ -833,21 +1032,22 @@ boot(async ({ store }) => {
         feedback,
         result.timedOut
           ? timeOutVerdict(late ? 'That took longer than the limit, so it does not count.' : 'The clock ran out before you ran a command.')
-          : h(
-              'div',
-              { class: ['verdict', result.correct ? 'verdict--ok' : 'verdict--fail'] },
-              h('strong', {}, result.correct ? 'ACCESS GRANTED' : 'ACCESS DENIED'),
-              h('span', {}, result.correct ? ' Correct.' : ' Not accepted.'),
-            ),
+          : verdict(result.correct, ' Not accepted.'),
         h(
-          'p',
+          'div',
           { class: 'accepted' },
           h(
             'span',
             { class: 'accepted__label' },
-            question.match === 'regex' ? 'Accepted pattern (regex): ' : question.accept.length > 1 ? 'Accepted answers: ' : 'Accepted answer: ',
+            question.example
+              ? 'Example answer: '
+              : question.match === 'regex'
+                ? 'Accepted pattern (regex): '
+                : question.accept.length > 1
+                  ? 'Accepted answers: '
+                  : 'Accepted answer: ',
           ),
-          question.accept.map((a) => h('code', { class: 'accepted__item' }, a)),
+          (question.example ? [question.example] : question.accept).map((a) => h(a.includes('\n') ? 'pre' : 'code', { class: 'accepted__item' }, a)),
         ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
         reviewNote(result),
@@ -886,7 +1086,13 @@ boot(async ({ store }) => {
         question,
         h('li', { class: 'tag tag--warn' }, 'Type the answer'),
         form,
-        [modeHint[mode], ' ', h('kbd', {}, 'Enter'), session.examMinutes ? ' next' : ' run / next'],
+        [
+          isMultiline ? `Several lines. Empty ones don't matter. ${caseNote}` : modeHint[mode],
+          ' ',
+          isMultiline ? [h('kbd', {}, 'Ctrl'), ' or ', h('kbd', {}, '⌘'), ' + '] : null,
+          h('kbd', {}, 'Enter'),
+          session.examMinutes ? ' next' : ' run / next',
+        ],
         clock,
       ),
     );
@@ -911,18 +1117,13 @@ boot(async ({ store }) => {
       h('summary', {}, question.prompt.split('\n')[0]),
       richText(question.prompt),
       question.code ? exhibit(question.code) : null,
-      h(
-        'p',
-        { class: a.isCorrect ? 'review__right' : 'review__wrong' },
-        typed ? ['You typed: ', h('code', {}, a.input || '—')] : `You: ${a.chosen.map((c) => c.text).join(' + ') || '—'}`,
-        note,
-      ),
+      h('div', { class: a.isCorrect ? 'review__right' : 'review__wrong' }, typed ? ['You typed: ', codeText(a.given || '—')] : `You: ${a.given || '—'}`, note),
       a.isCorrect
         ? null
         : h(
-            'p',
+            'div',
             { class: 'review__right' },
-            typed ? ['Accepted: ', h('code', {}, acceptedText(question))] : `Answer: ${a.correct.map((c) => c.text).join(' + ')}`,
+            typed ? [question.example ? 'Example: ' : 'Accepted: ', acceptedCode(question)] : `Answer: ${rightText(question)}`,
           ),
       question.explanation ? richText(question.explanation, 'rich explanation') : null,
       h('div', { class: 'actions review__actions' }, flagButton(question)),

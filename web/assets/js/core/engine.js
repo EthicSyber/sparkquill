@@ -11,7 +11,7 @@
  */
 import { QuizStateError, InvalidArgumentError, ErrorCode, ensure } from './errors.js';
 import { createRng, newSeed, shuffled } from './random.js';
-import { DIFFICULTIES, answerIds } from './schema.js';
+import { DIFFICULTIES, answerIds, givenText, isPlainObject, matchingOptions } from './schema.js';
 import { isMatch, trim, MAX_INPUT } from './matching.js';
 
 export const SESSION_VERSION = 1;
@@ -105,7 +105,9 @@ export class QuizSession {
       const q = deck.questions.find((x) => x.id === qid);
       const ids = (q.choices || []).map((c) => c.id);
       // True/false keeps its natural order; shuffling it only confuses.
-      choiceOrder[qid] = shuffleChoices && q.type !== 'true-false' ? shuffled(ids, rng) : ids;
+      choiceOrder[qid] = (shuffleChoices && q.type !== 'true-false') || q.type === 'ordering' ? shuffled(ids, rng) : ids;
+      // An ordering question is always mixed up, and never right from the start.
+      if (q.type === 'ordering' && choiceOrder[qid].every((id, i) => id === q.answer[i])) choiceOrder[qid].push(choiceOrder[qid].shift());
     }
 
     return new QuizSession(deck, {
@@ -156,7 +158,7 @@ export class QuizSession {
     if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.order.length) fail('position is invalid');
     if (!Array.isArray(saved.responses) || saved.responses.length > saved.order.length) fail('answers are invalid');
     saved.responses.forEach((r, i) => {
-      if (!r || r.questionId !== saved.order[i] || !(Array.isArray(r.choiceIds) || typeof r.input === 'string')) {
+      if (!r || r.questionId !== saved.order[i] || !(Array.isArray(r.choiceIds) || typeof r.input === 'string' || isPlainObject(r.pairs))) {
         fail('answers are out of order');
       }
     });
@@ -238,7 +240,8 @@ export class QuizSession {
 
   /**
    * Answer the current question.
-   * @param {string|string[]} selection  One choice id, or several for multi-select.
+   * @param {string|string[]|object} selection  One choice id, several for multi-select, all of them in order for
+   *   ordering, { choiceId: option } for matching, or the typed text.
    * @param {{elapsed?: number}} [options]  Seconds taken, kept with the answer. On a timed question a late answer is recorded but wrong.
    * @returns {{correct:boolean, choiceIds:string[], answer:string[], explanation?:string, timedOut:boolean}}
    */
@@ -247,18 +250,23 @@ export class QuizSession {
     if (this.isAnswered) throw new QuizStateError('This question has already been answered.');
     const { question } = this.current();
     if (question.type === 'command') return this.answerTyped(question, selection, elapsed);
+    if (question.type === 'matching') return this.answerPairs(question, selection, elapsed);
+    const isOrdering = question.type === 'ordering';
     const picked = [...new Set(Array.isArray(selection) ? selection : [selection])];
     const invalid = (why) => new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Pick a choice first.' });
     if (!picked.length) throw invalid('No choice was selected.');
-    if (question.type !== 'multi-select' && picked.length > 1) throw invalid('Only one choice can be selected.');
+    if (isOrdering && picked.length !== question.choices.length) {
+      throw new QuizStateError('Put every choice in order.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Name each one once.' });
+    }
+    if (question.type !== 'multi-select' && !isOrdering && picked.length > 1) throw invalid('Only one choice can be selected.');
     for (const id of picked) {
       if (!question.choices.some((c) => c.id === id)) throw invalid(`"${id}" is not a choice for this question.`);
     }
     const late = this.isLate(question, elapsed);
     const expected = answerIds(question);
-    const correct = !late && picked.length === expected.length && expected.every((id) => picked.includes(id));
+    const correct = !late && picked.length === expected.length && expected.every((id, i) => (isOrdering ? picked[i] === id : picked.includes(id)));
     // Keep the order the choices were shown in, for stable display and storage.
-    const choiceIds = question.choices.map((c) => c.id).filter((id) => picked.includes(id));
+    const choiceIds = isOrdering ? picked : question.choices.map((c) => c.id).filter((id) => picked.includes(id));
     this.state.responses.push(record({ questionId: question.id, choiceIds, correct }, late, elapsed));
     return { correct, choiceIds, answer: expected, explanation: question.explanation, timedOut: late };
   }
@@ -268,15 +276,14 @@ export class QuizSession {
     if (this.isComplete) throw new QuizStateError('Cannot time out: the quiz is complete.');
     if (this.isAnswered) throw new QuizStateError('This question has already been answered.');
     const { question } = this.current();
-    const typed = question.type === 'command';
-    const entry = typed ? { questionId: question.id, input: '' } : { questionId: question.id, choiceIds: [] };
-    this.state.responses.push(record({ ...entry, correct: false }, true, this.timeLimit(question)));
+    this.state.responses.push(record({ questionId: question.id, ...blank(question), correct: false }, true, this.timeLimit(question)));
     return {
       correct: false,
       timedOut: true,
       input: '',
       choiceIds: [],
-      answer: typed ? [] : answerIds(question),
+      pairs: {},
+      answer: answerIds(question),
       accept: question.accept,
       explanation: question.explanation,
     };
@@ -291,6 +298,24 @@ export class QuizSession {
     return Boolean(limit && elapsed !== undefined && elapsed !== null && elapsed > limit);
   }
 
+  /** Matching questions: `selection` is { choiceId: option } with every choice in it. */
+  answerPairs(question, selection, elapsed) {
+    const invalid = (why, hint) => new QuizStateError(why, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint });
+    const { choices } = question;
+    if (!isPlainObject(selection) || Object.keys(selection).length !== choices.length || !choices.every((c) => Object.hasOwn(selection, c.id))) {
+      throw invalid('Every choice needs a match.', 'Pick an option for each one.');
+    }
+    const options = matchingOptions(question);
+    for (const option of Object.values(selection)) {
+      if (!options.includes(option)) throw invalid(`"${option}" is not an option for this question.`, 'Pick one from the list.');
+    }
+    const late = this.isLate(question, elapsed);
+    const correct = !late && choices.every((c) => selection[c.id] === c.pair);
+    const pairs = Object.fromEntries(choices.map((c) => [c.id, selection[c.id]]));
+    this.state.responses.push(record({ questionId: question.id, pairs, correct }, late, elapsed));
+    return { correct, pairs, choiceIds: [], answer: [], explanation: question.explanation, timedOut: late };
+  }
+
   /** Typed answers ("command" questions). */
   answerTyped(question, input, elapsed) {
     if (typeof input !== 'string' || !trim(input)) {
@@ -300,7 +325,7 @@ export class QuizSession {
       throw new QuizStateError('That answer is too long.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: `Keep it under ${MAX_INPUT} characters.` });
     }
     const late = this.isLate(question, elapsed);
-    const correct = !late && isMatch(input, question.accept, question.match, question.caseSensitive);
+    const correct = !late && isMatch(input, question.accept, question.match, question.caseSensitive, question);
     this.state.responses.push(record({ questionId: question.id, input, correct }, late, elapsed));
     return { correct, input, choiceIds: [], answer: [], accept: question.accept, explanation: question.explanation, timedOut: late };
   }
@@ -324,8 +349,7 @@ export class QuizSession {
   finish() {
     if (this.isComplete) throw new QuizStateError('The quiz is already complete.');
     for (const questionId of this.state.order.slice(this.state.responses.length)) {
-      const typed = this.byId.get(questionId).type === 'command';
-      this.state.responses.push({ questionId, ...(typed ? { input: '' } : { choiceIds: [] }), correct: false, unanswered: true });
+      this.state.responses.push({ questionId, ...blank(this.byId.get(questionId)), correct: false, unanswered: true });
     }
     this.state.index = this.total;
     const now = Date.now();
@@ -347,9 +371,7 @@ export class QuizSession {
       answers.push({
         question: q,
         isCorrect: r.correct,
-        chosen: (q.choices || []).filter((c) => (r.choiceIds || []).includes(c.id)),
-        correct: (q.choices || []).filter((c) => answerIds(q).includes(c.id)),
-        input: r.input ?? null,
+        given: givenText(q, r),
         seconds: r.seconds ?? null,
         timedOut: Boolean(r.timedOut),
         unanswered: Boolean(r.unanswered),
@@ -388,6 +410,12 @@ export function deckCategories(deck) {
 export function deckDifficulties(deck) {
   const present = new Set(deck.questions.map((q) => q.difficulty).filter(Boolean));
   return DIFFICULTIES.filter((d) => present.has(d));
+}
+
+/** The answer of a question nobody answered. */
+function blank(question) {
+  if (question.type === 'command') return { input: '' };
+  return question.type === 'matching' ? { pairs: {} } : { choiceIds: [] };
 }
 
 function record(entry, late, elapsed) {

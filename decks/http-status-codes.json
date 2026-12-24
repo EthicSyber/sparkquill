@@ -570,6 +570,44 @@
       "answer": "B",
       "category": "Client Error",
       "difficulty": "entry"
+    },
+    {
+      "id": "q22",
+      "type": "matching",
+      "prompt": "Match each status code to its name.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200",
+          "pair": "OK"
+        },
+        {
+          "id": "B",
+          "text": "301",
+          "pair": "Moved Permanently"
+        },
+        {
+          "id": "C",
+          "text": "403",
+          "pair": "Forbidden"
+        },
+        {
+          "id": "D",
+          "text": "404",
+          "pair": "Not Found"
+        },
+        {
+          "id": "E",
+          "text": "503",
+          "pair": "Service Unavailable"
+        }
+      ],
+      "decoys": [
+        "Bad Gateway"
+      ],
+      "category": "General",
+      "difficulty": "entry",
+      "explanation": "The first digit gives the class: 2 success, 3 redirection, 4 client error, 5 server error."
     }
   ]
 }

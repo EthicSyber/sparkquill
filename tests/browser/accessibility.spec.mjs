@@ -1,7 +1,7 @@
 /** axe on every kind of page and on the states a visitor moves through. No violations of any severity are allowed. */
 import { readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect, open, importDeck, answer, DECK } from './helpers.mjs';
+import { test as base, expect, open, importDeck, answer, ARRANGE, DECK } from './helpers.mjs';
 
 // Things that move or fade in would be measured half way.
 const test = base.extend({ contextOptions: { reducedMotion: 'reduce' } });
@@ -97,4 +97,31 @@ test('an error message is accessible', async ({ page, expectedProblems }) => {
   expectedProblems.push(/404/, /\[SparkQuill\] SQ_/);
   await open(page, 'play.html?deck=no-such-deck');
   await audit(page, 'fault');
+});
+
+test('ordering, matching and multi-line questions are accessible', async ({ page }) => {
+  await importDeck(page, ARRANGE);
+  await audit(page, 'builder');
+  await open(page, `play.html?deck=custom:${ARRANGE.id}`);
+  await page.getByText('Shuffle questions').click();
+  await page.getByRole('button', { name: 'Start run' }).click();
+  const next = async (state) => {
+    await audit(page, `${state}, answered`);
+    await page.getByRole('button', { name: 'Next question' }).click();
+  };
+  await audit(page, 'ordering');
+  await page
+    .getByRole('button', { name: /^Move .* down$/ })
+    .first()
+    .click();
+  await page.getByRole('button', { name: 'Lock in' }).click();
+  await next('ordering');
+  await audit(page, 'matching');
+  for (const select of await page.locator('.pair select').all()) await select.selectOption('80');
+  await page.getByRole('button', { name: 'Lock in' }).click();
+  await next('matching');
+  await audit(page, 'several lines');
+  await page.locator('textarea').fill('interface g0/1\nshutdown');
+  await page.getByRole('button', { name: 'Run' }).click();
+  await next('several lines');
 });

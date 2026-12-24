@@ -6,17 +6,24 @@ interchange format; these classes are for convenient, safe Python code.
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Iterator
+from typing import Any, Iterable, Iterator
 
 from .schema import DECK_SCHEMA, validate_deck
+
+
+def sort_options(options: Iterable[str]) -> list[str]:
+    """Numbers by value first, then text by letter. Mirrored in ``web/assets/js/core/schema.js``."""
+    return sorted(options, key=lambda o: (0, int(o), o) if re.fullmatch("[0-9]{1,15}", o) else (1, 0, o.lower(), o))
 
 
 @dataclass(frozen=True)
 class Choice:
     id: str
     text: str
+    pair: str = ""  # matching questions: what this choice goes with
 
 
 @dataclass(frozen=True)
@@ -25,7 +32,7 @@ class Question:
     type: str
     prompt: str
     choices: tuple[Choice, ...] = ()
-    answer: tuple[str, ...] = ()  # choice ids; one unless type == "multi-select"; empty for "command"
+    answer: tuple[str, ...] = ()  # choice ids (ordering: all, in order); empty for "command" and "matching"
     code: str = ""
     category: str = ""
     difficulty: str = ""
@@ -36,6 +43,10 @@ class Question:
     match: str = "command"
     case_sensitive: bool | None = None  # None = the match mode's default
     language: str = ""
+    multiline: bool = False
+    example: str = ""  # a readable accepted answer, for regex questions
+    # matching questions only
+    decoys: tuple[str, ...] = ()  # options that belong to no choice
     # any question type
     lesson: str = ""  # briefing shown before the question
     time_limit: int | None = None  # seconds; None = untimed
@@ -49,6 +60,31 @@ class Question:
         return self.type == "multi-select"
 
     @property
+    def is_ordering(self) -> bool:
+        return self.type == "ordering"
+
+    @property
+    def is_matching(self) -> bool:
+        return self.type == "matching"
+
+    @property
+    def options(self) -> tuple[str, ...]:
+        """What the choices of a matching question can be paired with, sorted so the order gives nothing away."""
+        return tuple(sort_options({c.pair for c in self.choices if c.pair} | set(self.decoys)))
+
+    @property
+    def right_text(self) -> str:
+        """The right answer as one line of text (a regex question shows its example when it has one)."""
+        if self.is_command:
+            return self.example or " | ".join(self.accept)
+        if self.is_matching:
+            return self.pairs_text({c.id: c.pair for c in self.choices})
+        return (" → " if self.is_ordering else " + ").join(self.choice(a).text for a in self.answer)
+
+    def pairs_text(self, pairs: dict[str, str]) -> str:
+        return "; ".join(f"{c.text} → {pairs[c.id]}" for c in self.choices if c.id in pairs)
+
+    @property
     def correct_choices(self) -> tuple[Choice, ...]:
         return tuple(c for c in self.choices if c.id in self.answer)
 
@@ -58,11 +94,17 @@ class Question:
                 return c
         raise KeyError(choice_id)
 
-    def is_correct(self, picked: str | list[str] | tuple[str, ...] | set[str]) -> bool:
-        """Choice ids for choice questions; the typed text for command questions."""
+    def is_correct(self, picked: str | list[str] | tuple[str, ...] | set[str] | dict[str, str]) -> bool:
+        """Choice ids for choice questions (in order for ordering), the typed text for command questions,
+        and ``{choice id: option}`` for matching questions."""
         if self.is_command:
             from .matching import is_match
-            return isinstance(picked, str) and is_match(picked, self.accept, self.match, self.case_sensitive)
+            return isinstance(picked, str) and is_match(picked, self.accept, self.match, self.case_sensitive,
+                                                         multiline=self.multiline, language=self.language)
+        if self.is_matching:
+            return isinstance(picked, dict) and picked == {c.id: c.pair for c in self.choices}
+        if self.is_ordering:
+            return tuple(picked) == self.answer
         chosen = {picked} if isinstance(picked, str) else set(picked)
         return chosen == set(self.answer)
 
@@ -81,9 +123,17 @@ class Question:
                 out["caseSensitive"] = self.case_sensitive
             if self.language:
                 out["language"] = self.language
+            if self.multiline:
+                out["multiline"] = True
+            if self.example:
+                out["example"] = self.example
         else:
-            out["choices"] = [{"id": c.id, "text": c.text} for c in self.choices]
-            out["answer"] = list(self.answer) if self.is_multi else self.answer[0]
+            out["choices"] = [{"id": c.id, "text": c.text, **({"pair": c.pair} if self.is_matching else {})}
+                              for c in self.choices]
+            if self.decoys:
+                out["decoys"] = list(self.decoys)
+            if not self.is_matching:
+                out["answer"] = list(self.answer) if self.is_multi or self.is_ordering else self.answer[0]
         for key in ("code", "category", "difficulty"):
             if getattr(self, key):
                 out[key] = getattr(self, key)
@@ -102,9 +152,11 @@ class Question:
         if q["type"] == "command":
             return cls(**common, shell=q.get("shell", ""), accept=tuple(q["accept"]),
                        match=q.get("match", "command"), case_sensitive=q.get("caseSensitive"),
-                       language=q.get("language", ""))
-        answer = q["answer"]
-        return cls(**common, choices=tuple(Choice(c["id"], c["text"]) for c in q["choices"]),
+                       language=q.get("language", ""), multiline=q.get("multiline", False),
+                       example=q.get("example", ""))
+        answer = q.get("answer", [])
+        return cls(**common, choices=tuple(Choice(c["id"], c["text"], c.get("pair", "")) for c in q["choices"]),
+                   decoys=tuple(q.get("decoys", ())),
                    answer=tuple(answer) if isinstance(answer, list) else (answer,))
 
 

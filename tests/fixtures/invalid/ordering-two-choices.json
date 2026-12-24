@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fixture-arrange",
+  "title": "Ordering, matching and several lines",
+  "questions": [
+    {
+      "id": "osi",
+      "type": "ordering",
+      "prompt": "Put these layers in order, lowest first.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Network"
+        },
+        {
+          "id": "B",
+          "text": "Physical"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "Physical, data link, network.",
+      "decoys": [
+        "x"
+      ]
+    }
+  ]
+}

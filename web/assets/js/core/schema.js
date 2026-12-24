@@ -14,12 +14,14 @@
  * Question:
  * {
  *   "id": "q1",                          // unique inside the deck
- *   "type": "multiple-choice" | "true-false" | "multi-select" | "command",
+ *   "type": "multiple-choice" | "true-false" | "multi-select" | "command" | "ordering" | "matching",
  *   "prompt": "…",
  *   "code": "Router# show ip route …",   // optional, shown monospace
  *   "choices": [{ "id": "A", "text": "…" }, …],
  *   "answer": "A",                       // id of the correct choice
  *                                        // multi-select: ["B", "C"] (2 or more ids)
+ *                                        // ordering: every id, in the right order
+ *                                        // matching: none; each choice has a "pair"
  *   "category": "Subnetting",            // optional
  *   "difficulty": "entry" | "intermediate" | "advanced" | "expert", // optional, exact
  *   "explanation": "…",                  // optional
@@ -35,10 +37,10 @@
  * (as DeckValidationError.issues) and returns a fresh, normalised copy.
  */
 import { DeckValidationError, QuestionValidationError, ErrorCode } from './errors.js';
-import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, regexProblem } from './matching.js';
+import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, isMatch, regexProblem } from './matching.js';
 
 export const DECK_SCHEMA = 'sparkquill.deck/1';
-export const QUESTION_TYPES = Object.freeze(['multiple-choice', 'true-false', 'multi-select', 'command']);
+export const QUESTION_TYPES = Object.freeze(['multiple-choice', 'true-false', 'multi-select', 'command', 'ordering', 'matching']);
 export const LANGUAGES = Object.freeze(['cisco-ios', 'bash', 'powershell', 'python', 'csharp', 'javascript', 'html', 'css', 'sql', 'kql', 'text']);
 export const DIFFICULTIES = Object.freeze(['entry', 'intermediate', 'advanced', 'expert']);
 
@@ -46,6 +48,8 @@ export const LIMITS = Object.freeze({
   maxQuestions: 1000,
   minChoices: 2,
   maxChoices: 8,
+  minOrdering: 3,
+  maxDecoys: 8,
   maxTitle: 120,
   maxDescription: 600,
   maxPrompt: 4000,
@@ -72,19 +76,22 @@ export const QUESTION_KEYS = Object.freeze([
   'prompt',
   'code',
   'choices',
+  'decoys',
   'answer',
   'shell',
   'accept',
   'match',
   'caseSensitive',
   'language',
+  'multiline',
+  'example',
   'category',
   'difficulty',
   'timeLimit',
   'explanation',
 ]);
-export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'caseSensitive', 'language']);
-export const CHOICE_KEYS = Object.freeze(['id', 'text']);
+export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'caseSensitive', 'language', 'multiline', 'example']);
+export const CHOICE_KEYS = Object.freeze(['id', 'text', 'pair']);
 
 export const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
 export const ITEM_ID = /^[A-Za-z0-9_-]{1,40}$/;
@@ -136,10 +143,11 @@ export function checkQuestion(raw, path = 'question') {
   }
 
   const choices = [];
+  let decoys = [];
   let answer = '';
   let command = {};
   if (type === 'command') {
-    for (const key of ['choices', 'answer']) {
+    for (const key of ['choices', 'decoys', 'answer']) {
       if (key in raw) add(`${path}.${key}`, 'is not used by command questions (use accept)');
     }
     command = checkCommand(raw, path, add);
@@ -169,14 +177,32 @@ export function checkQuestion(raw, path = 'question') {
           seenText.add(key);
         }
         seenIds.add(cid);
-        choices.push({ id: cid, text: ctext });
+        const item = { id: cid, text: ctext };
+        if (type === 'matching') item.pair = text(c.pair, `${cp}.pair`, LIMITS.maxChoiceText, add, true);
+        else if ('pair' in c) add(`${cp}.pair`, 'is only used by matching questions');
+        choices.push(item);
       });
       if (type === 'true-false' && raw.choices.length !== 2) {
         add(`${path}.choices`, 'true-false questions need exactly 2 choices');
       }
+      if (type === 'ordering' && raw.choices.length < LIMITS.minOrdering) {
+        add(`${path}.choices`, `ordering questions need at least ${LIMITS.minOrdering} choices`);
+      }
     }
 
-    if (type === 'multi-select') {
+    if (type !== 'matching' && 'decoys' in raw) add(`${path}.decoys`, 'is only used by matching questions');
+    if (type === 'matching') {
+      if ('answer' in raw) add(`${path}.answer`, 'is not used by matching questions (give each choice a pair)');
+      decoys = checkDecoys(raw, choices, path, add);
+    } else if (type === 'ordering') {
+      if (!Array.isArray(raw.answer) || raw.answer.some((a) => typeof a !== 'string')) {
+        add(`${path}.answer`, 'ordering answers must be an array of choice ids in the right order');
+      } else {
+        answer = raw.answer.map((a) => a.trim());
+        const sorted = (ids) => JSON.stringify([...ids].sort());
+        if (choices.length && sorted(answer) !== sorted(choices.map((c) => c.id))) add(`${path}.answer`, 'must name every choice id exactly once');
+      }
+    } else if (type === 'multi-select') {
       if (!Array.isArray(raw.answer) || raw.answer.some((a) => typeof a !== 'string')) {
         add(`${path}.answer`, 'multi-select answers must be an array of choice ids');
       } else {
@@ -203,13 +229,41 @@ export function checkQuestion(raw, path = 'question') {
   if (lesson) question.lesson = lesson;
   question.prompt = prompt;
   if (type === 'command') Object.assign(question, command);
-  else Object.assign(question, { choices, answer });
+  else {
+    question.choices = choices;
+    if (decoys.length) question.decoys = decoys;
+    if (type !== 'matching') question.answer = answer;
+  }
   if (code) question.code = code;
   if (category) question.category = category;
   if (difficulty) question.difficulty = difficulty;
   if (timeLimit) question.timeLimit = timeLimit;
   if (explanation) question.explanation = explanation;
   return { question, issues };
+}
+
+/** The extra options of a matching question, which belong to no choice. */
+function checkDecoys(raw, choices, path, add) {
+  const out = [];
+  const pairs = new Set(choices.filter((c) => c.pair).map((c) => c.pair.toLowerCase()));
+  if (raw.decoys !== undefined && raw.decoys !== null) {
+    if (!Array.isArray(raw.decoys)) {
+      add(`${path}.decoys`, 'must be an array of strings');
+      return out;
+    }
+    if (raw.decoys.length > LIMITS.maxDecoys) add(`${path}.decoys`, `at most ${LIMITS.maxDecoys} decoys`);
+    raw.decoys.slice(0, LIMITS.maxDecoys).forEach((d, i) => {
+      const t = text(d, `${path}.decoys[${i}]`, LIMITS.maxChoiceText, add, true);
+      if (!t) return;
+      if (pairs.has(t.toLowerCase())) add(`${path}.decoys[${i}]`, 'is already the pair of a choice');
+      else if (out.some((o) => o.toLowerCase() === t.toLowerCase())) add(`${path}.decoys[${i}]`, 'duplicate decoy');
+      else out.push(t);
+    });
+  }
+  if (choices.length && choices.every((c) => c.pair) && pairs.size + out.length < 2) {
+    add(`${path}.choices`, 'matching questions need at least 2 different options');
+  }
+  return out;
 }
 
 /** A time limit in whole seconds (minTimeLimit..maxTimeLimit), or undefined when absent. */
@@ -265,6 +319,16 @@ function checkCommand(raw, path, add) {
   if (raw.language !== undefined && raw.language !== null) {
     if (!LANGUAGES.includes(raw.language)) add(`${path}.language`, `must be one of ${LANGUAGES.join(', ')}`);
     else out.language = raw.language;
+  }
+  if (raw.multiline !== undefined && raw.multiline !== null) {
+    if (typeof raw.multiline !== 'boolean') add(`${path}.multiline`, 'must be true or false');
+    else if (raw.multiline) out.multiline = true;
+  }
+  const example = text(raw.example, `${path}.example`, LIMITS.maxAcceptText, add, false);
+  if (example) {
+    out.example = example;
+    const isUsable = accept.length && (mode !== 'regex' || !accept.some(regexProblem));
+    if (isUsable && !isMatch(example, accept, mode, out.caseSensitive, out)) add(`${path}.example`, 'is not one of the accepted answers');
   }
   return out;
 }
@@ -411,8 +475,51 @@ export function text(value, path, max, add, required, { keepWhitespace = false }
   return cleaned;
 }
 
-/** The correct choice ids of a question, always as an array. */
+/** The correct choice ids, always as an array: in order for ordering, empty for command and matching. */
 export function answerIds(question) {
-  if (question.type === 'command') return [];
+  if (question.type === 'command' || question.type === 'matching') return [];
   return Array.isArray(question.answer) ? question.answer : [question.answer];
+}
+
+/** Numbers by value first, then text by letter. Mirrors sparkquill.models.sort_options. */
+export function sortOptions(options) {
+  const key = (o) => (/^[0-9]{1,15}$/.test(o) ? [0, Number(o), o] : [1, o.toLowerCase(), o]);
+  return [...options]
+    .map((o) => ({ o, k: key(o) }))
+    .sort((a, b) => {
+      const i = a.k.findIndex((v, n) => v !== b.k[n]);
+      return i < 0 ? 0 : a.k[i] < b.k[i] ? -1 : 1;
+    })
+    .map(({ o }) => o);
+}
+
+/** What the choices of a matching question can be paired with, sorted so the order gives nothing away. */
+export function matchingOptions(question) {
+  return sortOptions(new Set([...question.choices.map((c) => c.pair), ...(question.decoys ?? [])]));
+}
+
+const pairsText = (question, pairs) =>
+  question.choices
+    .filter((c) => Object.hasOwn(pairs, c.id))
+    .map((c) => `${c.text} → ${pairs[c.id]}`)
+    .join('; ');
+
+const choicesText = (question, ids) =>
+  ids
+    .map((id) => question.choices.find((c) => c.id === id)?.text)
+    .filter(Boolean)
+    .join(question.type === 'ordering' ? ' → ' : ' + ');
+
+/** The right answer as text (a regex question shows its example when it has one). */
+export function rightText(question) {
+  if (question.type === 'command') return question.example ?? question.accept.join('  |  ');
+  if (question.type === 'matching') return pairsText(question, Object.fromEntries(question.choices.map((c) => [c.id, c.pair])));
+  return choicesText(question, answerIds(question));
+}
+
+/** A recorded answer (an engine response) as text; empty when there was none. */
+export function givenText(question, response) {
+  if (question.type === 'command') return response.input ?? '';
+  if (question.type === 'matching') return pairsText(question, response.pairs ?? {});
+  return choicesText(question, response.choiceIds ?? []);
 }

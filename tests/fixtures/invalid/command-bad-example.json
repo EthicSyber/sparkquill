@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fixture-arrange",
+  "title": "Ordering, matching and several lines",
+  "questions": [
+    {
+      "id": "scan",
+      "type": "command",
+      "prompt": "Scan every TCP port of 192.0.2.5.",
+      "multiline": "yes",
+      "accept": [
+        "nmap +(-p-|-p *1-65535) +192\\.0\\.2\\.5"
+      ],
+      "match": "regex",
+      "example": "nmap 192.0.2.5"
+    }
+  ]
+}

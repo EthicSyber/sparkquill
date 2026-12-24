@@ -85,6 +85,6 @@ test('typed answers are judged exactly as the Python matcher judges them', async
   assert.ok(cases.length >= 30);
   assert.deepEqual(new Set(cases.map((c) => c.mode)), new Set(MATCH_MODES));
   for (const c of cases) {
-    assert.equal(isMatch(c.input, c.accept, c.mode, c.caseSensitive), c.expected, JSON.stringify(c));
+    assert.equal(isMatch(c.input, c.accept, c.mode, c.caseSensitive, c), c.expected, JSON.stringify(c));
   }
 });

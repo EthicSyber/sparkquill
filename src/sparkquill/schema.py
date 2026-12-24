@@ -17,12 +17,12 @@ from types import MappingProxyType
 from typing import Any, Callable
 
 from .errors import DeckValidationError, ErrorCode, QuestionValidationError
-from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, regex_problem
+from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, is_match, regex_problem
 
 DECK_SCHEMA = "sparkquill.deck/1"
 CATALOG_SCHEMA = "sparkquill.catalog/1"
-QUESTION_TYPES = ("multiple-choice", "true-false", "multi-select", "command")
-CHOICE_TYPES = ("multiple-choice", "true-false", "multi-select")
+QUESTION_TYPES = ("multiple-choice", "true-false", "multi-select", "command", "ordering", "matching")
+CHOICE_TYPES = ("multiple-choice", "true-false", "multi-select", "ordering", "matching")
 LANGUAGES = ("cisco-ios", "bash", "powershell", "python", "csharp", "javascript", "html", "css", "sql", "kql", "text")
 DIFFICULTIES = ("entry", "intermediate", "advanced", "expert")
 
@@ -30,6 +30,8 @@ LIMITS = MappingProxyType({
     "maxQuestions": 1000,
     "minChoices": 2,
     "maxChoices": 8,
+    "minOrdering": 3,
+    "maxDecoys": 8,
     "maxTitle": 120,
     "maxDescription": 600,
     "maxPrompt": 4000,
@@ -48,10 +50,10 @@ LIMITS = MappingProxyType({
 })
 
 DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "questions")
-QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "choices", "answer", "shell", "accept", "match",
-                 "caseSensitive", "language", "category", "difficulty", "timeLimit", "explanation")
-COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language")
-CHOICE_KEYS = ("id", "text")
+QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "choices", "decoys", "answer", "shell", "accept", "match",
+                 "caseSensitive", "language", "multiline", "example", "category", "difficulty", "timeLimit", "explanation")
+COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language", "multiline", "example")
+CHOICE_KEYS = ("id", "text", "pair")
 
 SLUG = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 ITEM_ID = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
@@ -79,7 +81,7 @@ def slugify(text: object) -> str:
 
 
 def answer_ids(question: dict[str, Any]) -> list[str]:
-    """The correct choice ids of a question, always as a list (empty for command questions)."""
+    """The correct choice ids, always as a list: in order for ``ordering``, empty for ``command`` and ``matching``."""
     answer = question.get("answer", [])
     return list(answer) if isinstance(answer, list) else [answer]
 
@@ -148,10 +150,11 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
             add(f"{path}.difficulty", f"must be one of {', '.join(DIFFICULTIES)}")
 
     choices: list[dict[str, str]] = []
+    decoys: list[str] = []
     answer: Any = ""
     command: dict[str, Any] = {}
     if qtype == "command":
-        for key in ("choices", "answer"):
+        for key in ("choices", "decoys", "answer"):
             if key in raw:
                 add(f"{path}.{key}", "is not used by command questions (use accept)")
         command = _check_command(raw, path, add)
@@ -185,12 +188,32 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
                         add(f"{cp}.text", "duplicate choice text")
                     seen_text.add(key)
                 seen_ids.add(cid)
-                choices.append({"id": cid, "text": ctext})
+                item = {"id": cid, "text": ctext}
+                if qtype == "matching":
+                    item["pair"] = _text(choice.get("pair"), f"{cp}.pair", LIMITS["maxChoiceText"], add, True)
+                elif "pair" in choice:
+                    add(f"{cp}.pair", "is only used by matching questions")
+                choices.append(item)
             if qtype == "true-false" and len(raw_choices) != 2:
                 add(f"{path}.choices", "true-false questions need exactly 2 choices")
+            if qtype == "ordering" and len(raw_choices) < LIMITS["minOrdering"]:
+                add(f"{path}.choices", f"ordering questions need at least {LIMITS['minOrdering']} choices")
 
         raw_answer = raw.get("answer")
-        if qtype == "multi-select":
+        if qtype != "matching" and "decoys" in raw:
+            add(f"{path}.decoys", "is only used by matching questions")
+        if qtype == "matching":
+            if "answer" in raw:
+                add(f"{path}.answer", "is not used by matching questions (give each choice a pair)")
+            decoys = _check_decoys(raw, choices, path, add)
+        elif qtype == "ordering":
+            if not isinstance(raw_answer, list) or any(not isinstance(a, str) for a in raw_answer):
+                add(f"{path}.answer", "ordering answers must be an array of choice ids in the right order")
+            else:
+                answer = [a.strip() for a in raw_answer]
+                if choices and sorted(answer) != sorted(c["id"] for c in choices):
+                    add(f"{path}.answer", "must name every choice id exactly once")
+        elif qtype == "multi-select":
             if not isinstance(raw_answer, list) or any(not isinstance(a, str) for a in raw_answer):
                 add(f"{path}.answer", "multi-select answers must be an array of choice ids")
             else:
@@ -222,7 +245,10 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
         question.update(command)
     else:
         question["choices"] = choices
-        question["answer"] = answer
+        if decoys:
+            question["decoys"] = decoys
+        if qtype != "matching":
+            question["answer"] = answer
     if code:
         question["code"] = code
     if category:
@@ -234,6 +260,32 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
     if explanation:
         question["explanation"] = explanation
     return question, issues
+
+
+def _check_decoys(raw: dict, choices: list[dict[str, str]], path: str, add: Adder) -> list[str]:
+    """The extra options of a matching question, which belong to no choice."""
+    out: list[str] = []
+    pairs = {c["pair"].lower() for c in choices if c["pair"]}
+    raw_decoys = raw.get("decoys")
+    if raw_decoys is not None:
+        if not isinstance(raw_decoys, list):
+            add(f"{path}.decoys", "must be an array of strings")
+            return out
+        if len(raw_decoys) > LIMITS["maxDecoys"]:
+            add(f"{path}.decoys", f"at most {LIMITS['maxDecoys']} decoys")
+        for i, d in enumerate(raw_decoys[: LIMITS["maxDecoys"]]):
+            text = _text(d, f"{path}.decoys[{i}]", LIMITS["maxChoiceText"], add, True)
+            if not text:
+                continue
+            if text.lower() in pairs:
+                add(f"{path}.decoys[{i}]", "is already the pair of a choice")
+            elif text.lower() in (o.lower() for o in out):
+                add(f"{path}.decoys[{i}]", "duplicate decoy")
+            else:
+                out.append(text)
+    if choices and all(c["pair"] for c in choices) and len(pairs) + len(out) < 2:
+        add(f"{path}.choices", "matching questions need at least 2 different options")
+    return out
 
 
 def check_time_limit(value: object, path: str, add: Adder) -> int | None:
@@ -302,6 +354,19 @@ def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:
             add(f"{path}.language", f"must be one of {', '.join(LANGUAGES)}")
         else:
             out["language"] = lang
+    multiline = raw.get("multiline")
+    if multiline is not None:
+        if not isinstance(multiline, bool):
+            add(f"{path}.multiline", "must be true or false")
+        elif multiline:
+            out["multiline"] = True
+    example = _text(raw.get("example"), f"{path}.example", LIMITS["maxAcceptText"], add, False)
+    if example:
+        out["example"] = example
+        usable = accept and (mode != "regex" or not any(regex_problem(a) for a in accept))
+        if usable and not is_match(example, accept, mode, out.get("caseSensitive"), multiline=bool(out.get("multiline")),
+                                   language=out.get("language", "")):
+            add(f"{path}.example", "is not one of the accepted answers")
     return out
 
 

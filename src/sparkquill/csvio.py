@@ -2,14 +2,19 @@
 
 Columns (header row required, order free, extra columns rejected)::
 
-    id, type, prompt, code, choice_a … choice_h, answer,
-    shell, accept, match, case_sensitive, language, category, difficulty,
-    lesson, time_limit, explanation
+    id, type, prompt, code, choice_a … choice_h, pair_a … pair_h, decoys, answer,
+    shell, accept, match, case_sensitive, language, multiline, example,
+    category, difficulty, lesson, time_limit, explanation
 
 * ``answer`` is a letter (``B``) or, for multi-select, letters joined by ``|`` (``A|C``).
+  For ``ordering`` it names every choice in the right order (``C|A|B``).
+* ``matching`` rows leave ``answer`` blank and put the option each choice goes with in ``pair_a`` …
+  ``pair_h``. ``decoys`` holds extra options, each on its own line.
 * Typed-answer (``command``) rows leave the choices and ``answer`` blank and put
   each accepted answer on its own line inside the ``accept`` cell.
   ``case_sensitive`` is ``true``, ``false`` or blank (the match mode's default).
+  With ``multiline`` set to ``true`` an answer takes several lines: a line that says ``---`` parts one
+  answer from the next. ``example`` is a readable answer to show for a ``regex`` question.
 * ``type`` may be left blank: it becomes ``command`` when ``accept`` is filled,
   ``multi-select`` when ``answer`` has several letters, else ``multiple-choice``.
 * ``lesson`` is an optional briefing shown before the question; ``time_limit``
@@ -22,6 +27,7 @@ from __future__ import annotations
 import csv
 import io
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -32,8 +38,9 @@ from .schema import DECK_SCHEMA, slugify
 
 LETTERS = "ABCDEFGH"
 CHOICE_COLUMNS = [f"choice_{c.lower()}" for c in LETTERS]
-COMMAND_COLUMNS = ["shell", "accept", "match", "case_sensitive", "language"]
-COLUMNS = ["id", "type", "prompt", "code", *CHOICE_COLUMNS, "answer", *COMMAND_COLUMNS,
+PAIR_COLUMNS = [f"pair_{c.lower()}" for c in LETTERS]
+COMMAND_COLUMNS = ["shell", "accept", "match", "case_sensitive", "language", "multiline", "example"]
+COLUMNS = ["id", "type", "prompt", "code", *CHOICE_COLUMNS, *PAIR_COLUMNS, "decoys", "answer", *COMMAND_COLUMNS,
            "category", "difficulty", "lesson", "time_limit", "explanation"]
 REQUIRED = {"prompt"}
 _BOOL = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
@@ -72,24 +79,30 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
         if not any(row.values()):
             continue
         accept = [a for a in row.get("accept", "").splitlines() if a.strip()]
+        multiline = row.get("multiline", "")
+        if _BOOL.get(multiline.lower()):
+            parts = re.split(r"^[ \t]*---[ \t]*$", row.get("accept", ""), flags=re.M)
+            accept = [a.strip("\n") for a in parts if a.strip()]
         if row.get("type") == "command" or (not row.get("type") and accept):
             q: dict[str, Any] = {"id": row.get("id") or f"q{len(questions) + 1}", "type": "command",
                  "prompt": row.get("prompt", ""), "accept": accept}
-            for key in ("shell", "match", "language"):
+            for key in ("shell", "match", "language", "example"):
                 if row.get(key, ""):
                     q[key] = row[key]
             cs = row.get("case_sensitive", "")
             if cs:
                 q["caseSensitive"] = _BOOL.get(cs.lower(), cs)  # anything else is reported by the validator
+            if multiline:
+                q["multiline"] = _BOOL.get(multiline.lower(), multiline)
             _common(q, row)
-            stray = [k for k in (*CHOICE_COLUMNS, "answer") if row.get(k, "")]
+            stray = [k for k in (*CHOICE_COLUMNS, *PAIR_COLUMNS, "decoys", "answer") if row.get(k, "")]
             if stray:
                 q["choices"] = []  # makes the validator say choices are not used by command questions
             questions.append(q)
             row_of.append(n)
             continue
-        choices = [{"id": LETTERS[i], "text": row[col]} for i, col in enumerate(CHOICE_COLUMNS)
-                   if row.get(col, "")]
+        choices = [{"id": LETTERS[i], "text": row.get(col, ""), **({"pair": row[pair]} if row.get(pair, "") else {})}
+                   for i, (col, pair) in enumerate(zip(CHOICE_COLUMNS, PAIR_COLUMNS)) if row.get(col, "") or row.get(pair, "")]
         letters = [a.strip().upper() for a in row.get("answer", "").split("|") if a.strip()]
         qtype = row.get("type") or ("multi-select" if len(letters) > 1 else "multiple-choice")
         q = {
@@ -97,8 +110,12 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
             "type": qtype,
             "prompt": row.get("prompt", ""),
             "choices": choices,
-            "answer": letters if qtype == "multi-select" else (letters[0] if letters else ""),
+            "answer": letters if qtype in ("multi-select", "ordering") else (letters[0] if letters else ""),
         }
+        if qtype == "matching" and not letters:
+            del q["answer"]
+        if row.get("decoys", ""):
+            q["decoys"] = [d for d in row["decoys"].splitlines() if d.strip()]
         for key in COMMAND_COLUMNS:
             if row.get(key, ""):
                 q[{"case_sensitive": "caseSensitive"}.get(key, key)] = row[key]  # reported as not allowed
@@ -113,7 +130,6 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
     try:
         return Deck.from_dict(data, source=source)
     except DeckValidationError as err:
-        import re
         for issue in err.issues:  # point at spreadsheet rows, not array indexes
             m = re.match(r"questions\[(\d+)\](.*)", issue["path"])
             if m and int(m.group(1)) < len(row_of):
@@ -140,7 +156,8 @@ def deck_to_csv_text(deck: Deck) -> str:
                "category": q.category, "difficulty": q.difficulty, "lesson": q.lesson,
                "time_limit": str(q.time_limit or ""), "explanation": q.explanation}
         if q.is_command:
-            row.update(shell=q.shell, accept="\n".join(q.accept), match=q.match, language=q.language,
+            row.update(shell=q.shell, accept=("\n---\n" if q.multiline else "\n").join(q.accept), match=q.match,
+                       language=q.language, multiline="true" if q.multiline else "", example=q.example,
                        case_sensitive="" if q.case_sensitive is None else str(q.case_sensitive).lower())
             writer.writerow(row)
             continue
@@ -149,6 +166,8 @@ def deck_to_csv_text(deck: Deck) -> str:
             raise ImportExportError(f"Question {q.id} uses choice ids {ids}; CSV needs A, B, C… in order.")
         for i, c in enumerate(q.choices):
             row[CHOICE_COLUMNS[i]] = c.text
+            row[PAIR_COLUMNS[i]] = c.pair
+        row["decoys"] = "\n".join(q.decoys)
         writer.writerow(row)
     return buf.getvalue()
 

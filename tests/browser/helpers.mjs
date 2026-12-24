@@ -111,3 +111,39 @@ export async function importDeck(page, deck = DECK) {
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText(`Saved "${deck.title}"`)).toBeVisible();
 }
+
+/** Every kind of question the player arranges, plus several lines and an example. */
+export const ARRANGE = {
+  schema: 'sparkquill.deck/1',
+  id: 'arrange-test',
+  title: 'Arrange test deck',
+  questions: [
+    {
+      id: 'order',
+      type: 'ordering',
+      prompt: 'Sort them.',
+      choices: ['One', 'Two', 'Three', 'Four'].map((text, i) => ({ id: 'ABCD'[i], text })),
+      answer: ['A', 'B', 'C', 'D'],
+    },
+    {
+      id: 'match',
+      type: 'matching',
+      prompt: 'Match the ports.',
+      choices: [
+        { id: 'A', text: 'SSH', pair: '22' },
+        { id: 'B', text: 'DNS', pair: '53' },
+      ],
+      decoys: ['80'],
+    },
+    {
+      id: 'block',
+      type: 'command',
+      prompt: 'Turn the port on.',
+      accept: ['interface g0/1\nno shutdown'],
+      match: 'abbrev',
+      language: 'cisco-ios',
+      multiline: true,
+    },
+    { id: 'scan', type: 'command', prompt: 'Scan it.', accept: ['nmap +(-p-|-p1-65535)'], match: 'regex', example: 'nmap -p-' },
+  ],
+};

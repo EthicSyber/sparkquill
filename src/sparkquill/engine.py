@@ -65,7 +65,8 @@ class Results:
     total: int
     by_category: dict[str, dict[str, int]]
     by_difficulty: dict[str, dict[str, int]]
-    #: (question, chosen choices, typed text) for every miss; typed text is "" for choice questions
+    #: (question, chosen choices, typed text) for every miss. The text is "" for choice questions,
+    #: and "SSH → 22; DNS → 80" for a matching question
     missed: list[tuple[Question, tuple[Choice, ...], str]] = field(default_factory=list)
     #: ids of the questions whose time ran out (they are also in ``missed``)
     timed_out: list[str] = field(default_factory=list)
@@ -124,6 +125,12 @@ class QuizSession:
             ids = [c.id for c in deck.question(qid).choices]
             if shuffle_choices and deck.question(qid).type != "true-false":
                 rng.shuffle(ids)
+            if deck.question(qid).is_ordering:
+                # Always mixed up, also when nothing else is, and never right from the start.
+                if not shuffle_choices:
+                    rng.shuffle(ids)
+                if tuple(ids) == deck.question(qid).answer:
+                    ids.append(ids.pop(0))
             choice_order[qid] = ids
         return cls(deck, {
             "version": SESSION_VERSION, "deckId": deck.id, "seed": seed, "order": order,
@@ -160,7 +167,7 @@ class QuizSession:
             fail("answers are invalid")
         for i, r in enumerate(responses):
             if not isinstance(r, dict) or r.get("questionId") != order[i] or not (
-                    isinstance(r.get("choiceIds"), list) or isinstance(r.get("input"), str)):
+                    isinstance(r.get("choiceIds"), list) or isinstance(r.get("input"), str) or isinstance(r.get("pairs"), dict)):
                 fail("answers are out of order")
         if not index <= len(responses) <= index + 1:
             fail("answers are out of step")
@@ -224,8 +231,9 @@ class QuizSession:
         q = self.deck.question(qid)
         return self.index + 1, q, tuple(q.choice(cid) for cid in self.state["choiceOrder"][qid])
 
-    def answer(self, picked: str | Iterable[str], *, elapsed: float | None = None) -> Outcome:
-        """Choice id(s) for choice questions; the typed text for command questions.
+    def answer(self, picked: str | Iterable[str] | dict[str, str], *, elapsed: float | None = None) -> Outcome:
+        """Choice id(s) for choice questions, all of them in order for ordering questions, ``{choice id: option}``
+        for matching questions and the typed text for command questions.
 
         ``elapsed`` is how many seconds the player took, kept with the answer. On a timed question an
         answer that took longer than the limit is recorded, but counts as wrong.
@@ -248,18 +256,32 @@ class QuizSession:
             self.state["responses"].append(self._record({"questionId": q.id, "input": picked, "correct": correct}, late,
                                                          elapsed))
             return Outcome(correct, (picked,), q.accept, q.explanation, late)
-        chosen = [picked] if isinstance(picked, str) else list(dict.fromkeys(picked))
 
-        def invalid(why: str) -> QuizStateError:
-            return QuizStateError(why, code=ErrorCode.QUIZ_ANSWER_INVALID, hint="Pick a choice first.")
+        def invalid(why: str, hint: str = "Pick a choice first.") -> QuizStateError:
+            return QuizStateError(why, code=ErrorCode.QUIZ_ANSWER_INVALID, hint=hint)
+        if q.is_matching:
+            if not isinstance(picked, dict) or set(picked) != {c.id for c in q.choices}:
+                raise invalid("Every choice needs a match.", "Pick an option for each one.")
+            for option in picked.values():
+                if option not in q.options:
+                    raise invalid(f'"{option}" is not an option for this question.')
+            late = self._late(q, elapsed)
+            correct = q.is_correct(picked) and not late
+            pairs = {c.id: picked[c.id] for c in q.choices}
+            self.state["responses"].append(self._record({"questionId": q.id, "pairs": pairs, "correct": correct}, late,
+                                                         elapsed))
+            return Outcome(correct, tuple(pairs.values()), tuple(c.pair for c in q.choices), q.explanation, late)
+        chosen = [picked] if isinstance(picked, str) else list(dict.fromkeys(picked))
         if not chosen:
             raise invalid("No choice was selected.")
-        if not q.is_multi and len(chosen) > 1:
+        if q.is_ordering and len(chosen) != len(q.choices):
+            raise invalid("Put every choice in order.", "Name each one once.")
+        if not q.is_multi and not q.is_ordering and len(chosen) > 1:
             raise invalid("Only one choice can be selected.")
         for cid in chosen:
             if cid not in {c.id for c in q.choices}:
                 raise invalid(f'"{cid}" is not a choice for this question.')
-        ordered = tuple(c.id for c in shown if c.id in chosen)
+        ordered = tuple(chosen) if q.is_ordering else tuple(c.id for c in shown if c.id in chosen)
         late = self._late(q, elapsed)
         correct = q.is_correct(chosen) and not late
         self.state["responses"].append(self._record({"questionId": q.id, "choiceIds": list(ordered),
@@ -274,10 +296,16 @@ class QuizSession:
             raise QuizStateError("This question has already been answered.")
         _, q, _ = self.current()
         record: dict[str, Any] = {"questionId": q.id}
-        record.update({"input": ""} if q.is_command else {"choiceIds": []})
+        record.update(self._blank(q))
         record.update(correct=False)
         self.state["responses"].append(self._record(record, True, self.time_limit(q)))
-        return Outcome(False, (), q.accept if q.is_command else q.answer, q.explanation, True)
+        right = q.accept if q.is_command else tuple(c.pair for c in q.choices) if q.is_matching else q.answer
+        return Outcome(False, (), right, q.explanation, True)
+
+    @staticmethod
+    def _blank(q: Question) -> dict[str, Any]:
+        """The answer of a question nobody answered."""
+        return {"input": ""} if q.is_command else {"pairs": {}} if q.is_matching else {"choiceIds": []}
 
     def _late(self, q: Question, elapsed: float | None) -> bool:
         limit = self.time_limit(q)
@@ -312,8 +340,7 @@ class QuizSession:
         if self.is_complete:
             raise QuizStateError("The quiz is already complete.")
         for qid in self.state["order"][len(self.state["responses"]):]:
-            blank: dict[str, Any] = {"input": ""} if self.deck.question(qid).is_command else {"choiceIds": []}
-            self.state["responses"].append({"questionId": qid, **blank, "correct": False, "unanswered": True})
+            self.state["responses"].append({"questionId": qid, **self._blank(self.deck.question(qid)), "correct": False, "unanswered": True})
         self.state["index"] = self.total
         now = datetime.now(timezone.utc).timestamp()
         end = now if self.exam_ends_at is None else min(now, self.exam_ends_at)
@@ -334,7 +361,8 @@ class QuizSession:
                 b["total"] += 1
                 b["correct"] += int(r["correct"])
             if not r["correct"]:
-                missed.append((q, tuple(q.choice(c) for c in r.get("choiceIds", [])), r.get("input", "")))
+                missed.append((q, tuple(q.choice(c) for c in r.get("choiceIds", [])),
+                               r.get("input", q.pairs_text(r.get("pairs", {})))))
             if r.get("timedOut"):
                 timed_out.append(q.id)
             if r.get("unanswered"):

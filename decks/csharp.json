@@ -695,6 +695,38 @@
       "category": "Basics",
       "difficulty": "entry",
       "explanation": "dotnet new <template> scaffolds a project; 'dotnet run' builds and runs it."
+    },
+    {
+      "id": "q28",
+      "type": "ordering",
+      "prompt": "An object of class Cat : Animal is created. Both classes have a field initializer and a constructor. Put the steps in the order they run.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Field initializers of Cat"
+        },
+        {
+          "id": "B",
+          "text": "Field initializers of Animal"
+        },
+        {
+          "id": "C",
+          "text": "Constructor of Animal"
+        },
+        {
+          "id": "D",
+          "text": "Constructor of Cat"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Classes & OOP",
+      "difficulty": "intermediate",
+      "explanation": "Field initializers run from the derived class up to the base, then constructors run from the base down."
     }
   ]
 }

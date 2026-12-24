@@ -38,7 +38,7 @@ export function splitAnswers(text) {
   return answers.map((a) => a.join('\n').replace(/^\n+|\s+$/g, '')).filter((a) => a.trim());
 }
 
-const joinAnswers = (accept) => (accept.some((a) => a.includes('\n')) ? `${accept.join('\n---\n')}\n---` : accept.join('\n'));
+export const joinAnswers = (accept) => (accept.some((a) => a.includes('\n')) ? `${accept.join('\n---\n')}\n---` : accept.join('\n'));
 
 export const blankObjective = () => ({
   id: '',

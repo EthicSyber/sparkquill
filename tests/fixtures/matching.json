@@ -296,5 +296,160 @@
     ],
     "input": "Get-ChildItem",
     "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface g0/1\n ip address 192.0.2.1 255.255.255.0\n no shutdown"
+    ],
+    "input": "int g0/1\nip add 192.0.2.1 255.255.255.0\nno shut",
+    "multiline": true,
+    "language": "cisco-ios",
+    "expected": true
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface g0/1\n ip address 192.0.2.1 255.255.255.0\n no shutdown"
+    ],
+    "input": "\n!\nint g0/1\n\n  ip add 192.0.2.1 255.255.255.0  \r\n no shut\n!\n",
+    "multiline": true,
+    "language": "cisco-ios",
+    "expected": true
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface g0/1\n ip address 192.0.2.1 255.255.255.0\n no shutdown"
+    ],
+    "input": "int g0/1\nno shut\nip add 192.0.2.1 255.255.255.0",
+    "multiline": true,
+    "language": "cisco-ios",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface g0/1\n ip address 192.0.2.1 255.255.255.0\n no shutdown"
+    ],
+    "input": "int g0/1 ip add 192.0.2.1 255.255.255.0 no shut",
+    "multiline": true,
+    "language": "cisco-ios",
+    "expected": false
+  },
+  {
+    "mode": "abbrev",
+    "caseSensitive": null,
+    "accept": [
+      "interface g0/1\n ip address 192.0.2.1 255.255.255.0\n no shutdown",
+      "interface g0/1\nno shutdown"
+    ],
+    "input": "INT g0/1\nno shutdown",
+    "multiline": true,
+    "language": "cisco-ios",
+    "expected": true
+  },
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "cd /tmp\nls -la"
+    ],
+    "input": "cd  /tmp\nls   -la",
+    "multiline": true,
+    "language": "bash",
+    "expected": true
+  },
+  {
+    "mode": "command",
+    "caseSensitive": null,
+    "accept": [
+      "cd /tmp\nls -la"
+    ],
+    "input": "cd /tmp ls -la",
+    "multiline": true,
+    "language": "bash",
+    "expected": false
+  },
+  {
+    "mode": "exact",
+    "caseSensitive": null,
+    "accept": [
+      "a:\n  b"
+    ],
+    "input": "a:   \n  b",
+    "multiline": true,
+    "language": "text",
+    "expected": true
+  },
+  {
+    "mode": "exact",
+    "caseSensitive": null,
+    "accept": [
+      "a:\n  b"
+    ],
+    "input": "a:\nb",
+    "multiline": true,
+    "language": "text",
+    "expected": false
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "for n in range(3):\n    if n:\n        print(n)\nprint('done')"
+    ],
+    "input": "for n in range( 3 ):\n  if n:\n     print( n )\n\nprint('done')  # end",
+    "multiline": true,
+    "language": "python",
+    "expected": true
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "for n in range(3):\n    if n:\n        print(n)\nprint('done')"
+    ],
+    "input": "for n in range(3):\n    if n:\n        print(n)\n    print('done')",
+    "multiline": true,
+    "language": "python",
+    "expected": false
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "for n in range(3):\n    if n:\n        print(n)\nprint('done')"
+    ],
+    "input": "for n in range(3): if n: print(n) print('done')",
+    "multiline": true,
+    "language": "python",
+    "expected": false
+  },
+  {
+    "mode": "code",
+    "caseSensitive": null,
+    "accept": [
+      "if (a) {\n  b();\n}"
+    ],
+    "input": "if(a){ b(); }",
+    "multiline": true,
+    "language": "javascript",
+    "expected": true
+  },
+  {
+    "mode": "regex",
+    "caseSensitive": null,
+    "accept": [
+      "a+\nb+"
+    ],
+    "input": "a\nbb",
+    "multiline": true,
+    "language": "text",
+    "expected": true
   }
 ]

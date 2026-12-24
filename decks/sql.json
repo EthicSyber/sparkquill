@@ -912,6 +912,78 @@
       "category": "Tools",
       "difficulty": "entry",
       "explanation": "Backslash commands belong to psql. \\dt lists tables and \\d+ adds sizes and descriptions."
+    },
+    {
+      "id": "q36",
+      "type": "ordering",
+      "prompt": "Put the clauses in the order you write them in a query.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SELECT"
+        },
+        {
+          "id": "B",
+          "text": "FROM"
+        },
+        {
+          "id": "C",
+          "text": "WHERE"
+        },
+        {
+          "id": "D",
+          "text": "GROUP BY"
+        },
+        {
+          "id": "E",
+          "text": "HAVING"
+        },
+        {
+          "id": "F",
+          "text": "ORDER BY"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "category": "Querying",
+      "difficulty": "entry",
+      "explanation": "This is the written order. The database works through them in another order and starts at FROM."
+    },
+    {
+      "id": "q37",
+      "type": "matching",
+      "prompt": "Match each join to the rows it returns.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "INNER JOIN",
+          "pair": "Only rows with a match on both sides"
+        },
+        {
+          "id": "B",
+          "text": "LEFT JOIN",
+          "pair": "Every left row, with NULLs where nothing matches"
+        },
+        {
+          "id": "C",
+          "text": "FULL OUTER JOIN",
+          "pair": "Every row from both sides"
+        },
+        {
+          "id": "D",
+          "text": "CROSS JOIN",
+          "pair": "Every combination of rows"
+        }
+      ],
+      "category": "Joins",
+      "difficulty": "entry",
+      "explanation": "A CROSS JOIN of 10 and 20 rows gives 200 rows, so use it on purpose."
     }
   ]
 }

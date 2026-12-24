@@ -122,7 +122,7 @@ Questions with a `lesson` show a **BRIEFING** first; press Enter for the questio
 
 In an exam there are no briefings or question timers, `q` (or `:q` on a typed question) hands it in, and questions without an answer count as wrong. An answer typed after the clock ran out does not count. The review at the end lists what you got wrong.
 
-Answer choice questions with `1`–`8` or `A`–`H`, several for multi-select (`1 3` or `A,C`). Typed-answer questions show a shell prompt (`R1#`, `$`, `>>>`): type the command or line of code and press Enter. `q` quits a choice question; `:q` or Ctrl-D quits a typed one (since `q` could be a real answer).
+Answer choice questions with `1`–`8` or `A`–`H`, several for multi-select (`1 3` or `A,C`). To put choices in order, type their numbers in the right order (`3 1 2`). To match pairs, type one option letter for each line, from the top (`B A C`). Typed-answer questions show a shell prompt (`R1#`, `$`, `>>>`): type the command or line of code and press Enter. When the answer takes several lines, an empty line ends it. `q` quits a choice question; `:q` or Ctrl-D quits a typed one (since `q` could be a real answer).
 
 ```console
 $ sparkquill play oscp --difficulty entry --limit 5
@@ -413,18 +413,22 @@ Frozen dataclasses: they can't be changed after creation, compare by value, and 
 
 | Field | Meaning |
 |---|---|
-| `id`, `type`, `prompt` | Always set. `type` is `multiple-choice`, `true-false`, `multi-select` or `command` |
-| `choices`, `answer` | Tuples of `Choice` and of choice ids. Empty for `command` questions |
+| `id`, `type`, `prompt` | Always set. `type` is `multiple-choice`, `true-false`, `multi-select`, `ordering`, `matching` or `command` |
+| `choices`, `answer` | Tuples of `Choice` and of choice ids. Empty for `command` questions. `answer` is in the right order for `ordering` and empty for `matching` |
+| `decoys`, `options` | Matching questions: the extra options, and every option in the order it is shown |
 | `code`, `category`, `difficulty`, `explanation`, `lesson` | `""` when not set. `lesson` is the briefing shown before the question |
 | `time_limit` | Seconds allowed (5-900), or `None` for an untimed question |
 | `shell`, `accept`, `match`, `case_sensitive`, `language` | Typed-answer fields. `match` defaults to `"command"`; `case_sensitive` is `None` for "the match mode's default" |
-| `is_command`, `is_multi` | Type checks |
+| `multiline`, `example` | Typed answers: whether the answer takes several lines, and the readable answer of a `regex` question (`""` when not set) |
+| `is_command`, `is_multi`, `is_ordering`, `is_matching` | Type checks |
+| `right_text` | The right answer as one line of text, for any type |
+| `pairs_text(pairs)` | A `{choice id: option}` answer as one line of text |
 | `correct_choices` | The `Choice` objects in `answer` |
 | `choice(id)` | One `Choice` (`KeyError` if none) |
-| `is_correct(picked)` | Choice id(s) for choice questions, typed text for `command` questions |
+| `is_correct(picked)` | Choice id(s) for choice questions (in order for `ordering`), `{choice id: option}` for `matching`, typed text for `command` |
 | `to_dict()` | Plain dict in canonical key order |
 
-**`Choice`** `(id, text)`
+**`Choice`** `(id, text, pair="")`: `pair` is what a choice of a matching question goes with.
 
 ```python
 from sparkquill import load_deck
@@ -443,9 +447,9 @@ print(q.is_correct("nmap 10.11.1.5"))        # False
 | Name | Value |
 |---|---|
 | `DECK_SCHEMA` | `"sparkquill.deck/1"` |
-| `QUESTION_TYPES` | `("multiple-choice", "true-false", "multi-select", "command")` |
+| `QUESTION_TYPES` | `("multiple-choice", "true-false", "multi-select", "ordering", "matching", "command")` |
 | `DIFFICULTIES` | `("entry", "intermediate", "advanced", "expert")` |
-| `LANGUAGES` | Values allowed in `language` (`cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql`, `text`) |
+| `LANGUAGES` | Values allowed in `language` (`cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql`, `kql`, `text`) |
 | `LIMITS` | Read-only mapping of every length and count limit, e.g. `LIMITS["maxQuestions"]` is 1000 |
 | `slugify(text)` | `"CCNA: Routing"` → `"ccna-routing"` |
 | `check_question(raw, path)` / `validate_question(raw, path)` | Check one question; the second raises `QuestionValidationError` |
@@ -457,7 +461,7 @@ The rules that decide whether a typed answer is accepted. The web app uses an ex
 
 | Name | Meaning |
 |---|---|
-| `is_match(typed, accept, mode="command", case_sensitive=None)` | `True` if `typed` matches any answer in `accept`. Blank input and input over `MAX_INPUT` (1000) characters never match. An unknown mode raises `InvalidArgumentError` |
+| `is_match(typed, accept, mode="command", case_sensitive=None, *, multiline=False, language="")` | `True` if `typed` matches any answer in `accept`. `multiline=True` compares [line by line](SCHEMA.md#typed-answers-type-command), and `language="python"` then compares the blocks of the code. Blank input and input over `MAX_INPUT` (1000) characters never match. An unknown mode raises `InvalidArgumentError` |
 | `MATCH_MODES` | `("command", "abbrev", "code", "exact", "regex")` |
 | `CASE_SENSITIVE_DEFAULT` | Per mode: `code` and `exact` are case-sensitive, the others are not |
 | `regex_problem(pattern)` | Why a pattern can't be used (invalid, or Python-only syntax), or `None` |
@@ -484,7 +488,7 @@ A quiz is a small state machine: `current()` → `answer()` → `next()` → …
 | Member | Meaning |
 |---|---|
 | `current()` | `(number, question, choices in display order)`; `number` starts at 1 and choices are `()` for typed questions |
-| `answer(picked, *, elapsed=None)` | A choice id, a list of ids (multi-select), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, or blank/too-long typed text; nothing is recorded. `elapsed` is the seconds taken: on a timed question a late answer is recorded but wrong (`Outcome.timed_out`). A negative `elapsed` raises `InvalidArgumentError` |
+| `answer(picked, *, elapsed=None)` | A choice id, a list of ids (multi-select, or every id in order for ordering), a dict `{choice id: option}` (matching), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, a choice left out of an order or a match, or blank/too-long typed text; nothing is recorded. `elapsed` is the seconds taken: on a timed question a late answer is recorded but wrong (`Outcome.timed_out`). A negative `elapsed` raises `InvalidArgumentError` |
 | `timeout()` | The clock ran out before an answer: records the current question as timed out (wrong) and returns its `Outcome` |
 | `time_limit(question)` | Seconds allowed in this run, or `None` (untimed question, or timers off) |
 | `finish()` | End the run now. Questions without an answer count as wrong and are listed in `Results.unanswered` |
@@ -497,7 +501,7 @@ A quiz is a small state machine: `current()` → `answer()` → `next()` → …
 | `to_dict()` | JSON-safe saved state (deep copy) |
 | `QuizSession.restore(deck, saved)` | Resume from `to_dict()` output. Raises `QuizStateError` if the deck changed or the data is damaged |
 
-**`Outcome`** `(correct, picked, answer, explanation, timed_out)`: `answer` holds the correct choice ids, or the accepted answers for a typed question.
+**`Outcome`** `(correct, picked, answer, explanation, timed_out)`: `answer` holds the correct choice ids, the pairs in the order of `choices` for a matching question, or the accepted answers for a typed question.
 
 **`Results`** `(deck_id, deck_title, score, total, by_category, by_difficulty, missed, timed_out, unanswered)` and `percent`. `by_category` and `by_difficulty` map names to `{"correct", "total"}`. `missed` is a list of `(question, chosen choices, typed text)`; `timed_out` lists the ids of questions whose time ran out and `unanswered` those an exam ended without (both are in `missed` too).
 
@@ -526,8 +530,10 @@ while not session.is_complete:
     number, question, choices = session.current()
     if question.is_command:
         outcome = session.answer(question.accept[0])        # type the first accepted answer
+    elif question.is_matching:
+        outcome = session.answer({c.id: c.pair for c in question.choices})
     else:
-        outcome = session.answer(list(question.answer) if question.is_multi else question.answer[0])
+        outcome = session.answer(list(question.answer))               # one id, several, or all of them in order
     assert outcome.correct
     if number == 2:
         saved = json.dumps(session.to_dict())               # e.g. store it to resume later
@@ -676,7 +682,7 @@ import io
 from sparkquill import load_deck, QuizSession
 from sparkquill.tui import Console, play
 
-deck = load_deck("decks/osi-model.json")
+deck = load_deck("decks/computing-trivia.json")
 session = QuizSession.create(deck, limit=2, seed=1)
 answers = iter(["1", "2"])
 out = io.StringIO()
@@ -1008,7 +1014,7 @@ print(deck.title)
 ```python
 from sparkquill import load_deck, QuizSession
 
-deck = load_deck("decks/web-dev.json")
+deck = load_deck("decks/kql.json")
 session = QuizSession.create(deck, seed=3)
 while not session.is_complete:
     _, q, choices = session.current()

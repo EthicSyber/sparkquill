@@ -17,6 +17,10 @@ Modes
              case-insensitive. Use syntax shared by Python and JavaScript.
 
 ``caseSensitive`` on the question overrides the mode's default.
+
+A ``multiline`` answer (a config block, a short script) is compared line by line. Empty lines
+don't matter, and in ``abbrev`` neither do lines with only ``!``. In ``code`` a line break is a
+space like any other, except in Python, where each line must sit in the same block.
 """
 from __future__ import annotations
 
@@ -98,13 +102,31 @@ def _abbrev_match(typed: str, accepted: str, case_sensitive: bool) -> bool:
     return True
 
 
-def is_match(typed: str, accept: Iterable[str], mode: str = DEFAULT_MODE, case_sensitive: bool | None = None) -> bool:
+def _lines(text: str, mode: str) -> list[str]:
+    """The lines of an answer that count."""
+    rows = [re.sub(f"{_WS}+$", "", line) for line in trim(text).split("\n")]
+    return [row for row in rows if row and not (mode == "abbrev" and trim(row) == "!")]
+
+
+def is_match(typed: str, accept: Iterable[str], mode: str = DEFAULT_MODE, case_sensitive: bool | None = None, *,
+             multiline: bool = False, language: str = "") -> bool:
     """True when ``typed`` matches any accepted answer under ``mode``."""
     if mode not in MATCH_MODES:
         raise InvalidArgumentError(f'Unknown match mode "{mode}".', hint=f"Use one of: {', '.join(MATCH_MODES)}.")
     if not isinstance(typed, str) or not trim(typed) or len(typed) > MAX_INPUT:
         return False
     cs = case_sensitive_for(mode, case_sensitive)
+    if multiline and mode == "code" and language == "python":
+        from .labcode import same_block
+        return any(same_block(typed, answer, cs) for answer in accept)
+    if multiline and mode in ("command", "abbrev", "exact"):
+        rows = _lines(typed, mode)
+        def same(line: str, wanted: str) -> bool:
+            if mode == "exact":  # indentation counts, as in YAML
+                return _fold(line, cs) == _fold(wanted, cs)
+            return is_match(line, [wanted], mode, cs)
+        return any(len(rows) == len(want) and all(map(same, rows, want))
+                   for want in (_lines(answer, mode) for answer in accept))
     for answer in accept:
         if mode == "command":
             ok = _fold(squash(typed), cs) == _fold(squash(answer), cs)

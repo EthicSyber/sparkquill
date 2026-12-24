@@ -53,14 +53,16 @@ def test_shipped_decks_total():
     report = load_decks_dir(ROOT / "decks")
     assert report.ok
     assert len(report.decks) == 40
-    assert sum(len(d) for _, d in report.decks) == 1713
+    assert sum(len(d) for _, d in report.decks) == 1749
     timed = [q for _, d in report.decks for q in d if q.time_limit]
     assert len(timed) >= 40 and all(q.lesson or q.category for q in timed)
-    # the nine legacy decks still hold 308 questions
+    # the nine legacy decks still hold their 308 questions (what came later has higher numbers)
+    last = {"ccna-subnetting": 67, "ccna-switching": 40, "ccna-routing": 90, "ccna-security": 25, "ccna-labs": 30,
+            "ccna-mixed-expert": 15, "osi-model": 11, "http-status-codes": 21, "computing-trivia": 10}
     manifest = json.loads((ROOT / "scripts/legacy_manifest.json").read_text(encoding="utf-8"))
     legacy = {m["id"] for m in manifest["decks"]}
-    assert len(legacy) == 9
-    assert sum(len(d) for _, d in report.decks if d.id in legacy) == 308
+    assert legacy == set(last)
+    assert sum(int(q.id[1:]) <= last[d.id] for _, d in report.decks if d.id in legacy for q in d) == 308
 
 
 def test_cyber_decks_have_original_question_disclaimer():
@@ -239,3 +241,15 @@ def test_csv_typed_rows_infer_type_and_report_mistakes():
 def test_convert_is_deprecated():
     with pytest.warns(DeprecationWarning, match="removed in SparkQuill 2.0"):
         convert(CCNA, title="CCNA test")
+
+
+def test_csv_keeps_ordering_matching_and_multiline_questions():
+    import json
+    from tests.conftest import FIXTURES
+    deck = Deck.from_dict(json.loads((FIXTURES / "valid" / "arrange.json").read_text(encoding="utf-8")))
+    back = deck_from_csv_text(deck_to_csv_text(deck), title=deck.title, deck_id=deck.id)
+    assert back == deck
+    rows = "type,prompt,choice_a,choice_b,choice_c,pair_a,pair_b,answer\nordering,Sort,a,b,c,,,C|A\nmatching,Match,a,b,,1,,\n"
+    with pytest.raises(DeckValidationError) as info:
+        deck_from_csv_text(rows, title="T", deck_id="t")
+    assert [i["path"] for i in info.value.issues] == ["row 2.answer", "row 3.choices[1].pair"]

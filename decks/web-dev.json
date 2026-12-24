@@ -796,6 +796,73 @@
       "category": "HTTP & APIs",
       "difficulty": "intermediate",
       "explanation": "-i includes response headers. -I (HEAD) would fetch headers only."
+    },
+    {
+      "id": "q32",
+      "type": "ordering",
+      "prompt": "Put the parts of the CSS box model in order, from the inside out.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Content"
+        },
+        {
+          "id": "B",
+          "text": "Padding"
+        },
+        {
+          "id": "C",
+          "text": "Border"
+        },
+        {
+          "id": "D",
+          "text": "Margin"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "CSS",
+      "difficulty": "entry",
+      "explanation": "A background color covers the content, padding and border. The margin is always transparent."
+    },
+    {
+      "id": "q33",
+      "type": "matching",
+      "prompt": "Match each HTTP method to its usual job in a REST API.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GET",
+          "pair": "Read a resource"
+        },
+        {
+          "id": "B",
+          "text": "POST",
+          "pair": "Create a new resource"
+        },
+        {
+          "id": "C",
+          "text": "PUT",
+          "pair": "Replace a resource"
+        },
+        {
+          "id": "D",
+          "text": "PATCH",
+          "pair": "Change part of a resource"
+        },
+        {
+          "id": "E",
+          "text": "DELETE",
+          "pair": "Remove a resource"
+        }
+      ],
+      "category": "HTTP & APIs",
+      "difficulty": "entry",
+      "explanation": "GET, PUT and DELETE can be repeated with the same result. POST usually can't."
     }
   ]
 }

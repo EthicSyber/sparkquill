@@ -838,6 +838,105 @@
       "category": "Standard Library & Tooling",
       "difficulty": "entry",
       "explanation": "-r (--requirement) reads package names from a file. 'python3 -m pip' makes sure the packages go to the Python you are running."
+    },
+    {
+      "id": "q34",
+      "type": "command",
+      "prompt": "Write a function called double that takes n and returns n times 2.",
+      "shell": ">>>",
+      "accept": [
+        "def double(n):\n    return n * 2",
+        "def double(n):\n    return 2 * n",
+        "def double(n):\n    return n + n"
+      ],
+      "match": "code",
+      "language": "python",
+      "multiline": true,
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The second line is indented, which makes it the body of the function."
+    },
+    {
+      "id": "q35",
+      "type": "command",
+      "prompt": "Open notes.txt in a with block as f and print the whole text of the file.",
+      "shell": ">>>",
+      "accept": [
+        "with open(\"notes.txt\") as f:\n    print(f.read())",
+        "with open('notes.txt') as f:\n    print(f.read())",
+        "with open(\"notes.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
+        "with open('notes.txt', encoding='utf-8') as f:\n    print(f.read())",
+        "with open(\"notes.txt\", \"r\") as f:\n    print(f.read())",
+        "with open('notes.txt', 'r') as f:\n    print(f.read())"
+      ],
+      "match": "code",
+      "language": "python",
+      "multiline": true,
+      "category": "Errors & Files",
+      "difficulty": "intermediate",
+      "explanation": "The with block closes the file by itself, also when an error happens."
+    },
+    {
+      "id": "q36",
+      "type": "ordering",
+      "prompt": "No error happens in the try block. Put the parts of this statement in the order they are written.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "try"
+        },
+        {
+          "id": "B",
+          "text": "except"
+        },
+        {
+          "id": "C",
+          "text": "else"
+        },
+        {
+          "id": "D",
+          "text": "finally"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "Errors & Files",
+      "difficulty": "intermediate",
+      "explanation": "else runs only when nothing was raised, and finally runs every time."
+    },
+    {
+      "id": "q37",
+      "type": "matching",
+      "prompt": "Match each literal to the type Python gives it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "[1, 2]",
+          "pair": "list"
+        },
+        {
+          "id": "B",
+          "text": "(1, 2)",
+          "pair": "tuple"
+        },
+        {
+          "id": "C",
+          "text": "{1, 2}",
+          "pair": "set"
+        },
+        {
+          "id": "D",
+          "text": "{1: 2}",
+          "pair": "dict"
+        }
+      ],
+      "category": "Data Structures",
+      "difficulty": "entry",
+      "explanation": "Empty braces make a dict. Write set() for an empty set."
     }
   ]
 }

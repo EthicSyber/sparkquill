@@ -56,7 +56,7 @@
   "invalid/bad-type": [
     {
       "path": "questions[0].type",
-      "message": "must be one of multiple-choice, true-false, multi-select, command"
+      "message": "must be one of multiple-choice, true-false, multi-select, command, ordering, matching"
     }
   ],
   "invalid/answer-not-a-choice": [
@@ -285,6 +285,124 @@
       "message": "must be at most 4000 characters"
     }
   ],
+  "invalid/ordering-string-answer": [
+    {
+      "path": "questions[0].answer",
+      "message": "ordering answers must be an array of choice ids in the right order"
+    }
+  ],
+  "invalid/ordering-misses-one": [
+    {
+      "path": "questions[0].answer",
+      "message": "must name every choice id exactly once"
+    }
+  ],
+  "invalid/ordering-twice": [
+    {
+      "path": "questions[0].answer",
+      "message": "must name every choice id exactly once"
+    }
+  ],
+  "invalid/ordering-two-choices": [
+    {
+      "path": "questions[0].choices",
+      "message": "ordering questions need at least 3 choices"
+    },
+    {
+      "path": "questions[0].decoys",
+      "message": "is only used by matching questions"
+    }
+  ],
+  "invalid/matching-with-answer": [
+    {
+      "path": "questions[0].answer",
+      "message": "is not used by matching questions (give each choice a pair)"
+    }
+  ],
+  "invalid/matching-without-pair": [
+    {
+      "path": "questions[0].choices[0].pair",
+      "message": "is required"
+    }
+  ],
+  "invalid/matching-bad-decoys": [
+    {
+      "path": "questions[0].decoys",
+      "message": "at most 8 decoys"
+    },
+    {
+      "path": "questions[0].decoys[0]",
+      "message": "is already the pair of a choice"
+    },
+    {
+      "path": "questions[0].decoys[2]",
+      "message": "duplicate decoy"
+    },
+    {
+      "path": "questions[0].decoys[3]",
+      "message": "is required"
+    },
+    {
+      "path": "questions[0].decoys[4]",
+      "message": "must be a string"
+    }
+  ],
+  "invalid/matching-decoys-not-a-list": [
+    {
+      "path": "questions[0].decoys",
+      "message": "must be an array of strings"
+    }
+  ],
+  "invalid/matching-one-option": [
+    {
+      "path": "questions[0].choices",
+      "message": "matching questions need at least 2 different options"
+    }
+  ],
+  "invalid/pair-and-decoys-elsewhere": [
+    {
+      "path": "questions[0].choices[0].pair",
+      "message": "is only used by matching questions"
+    },
+    {
+      "path": "questions[0].choices[1].pair",
+      "message": "is only used by matching questions"
+    },
+    {
+      "path": "questions[0].choices[2].pair",
+      "message": "is only used by matching questions"
+    },
+    {
+      "path": "questions[0].decoys",
+      "message": "is only used by matching questions"
+    }
+  ],
+  "invalid/command-bad-example": [
+    {
+      "path": "questions[0].multiline",
+      "message": "must be true or false"
+    },
+    {
+      "path": "questions[0].example",
+      "message": "is not one of the accepted answers"
+    }
+  ],
+  "invalid/command-example-on-bad-regex": [
+    {
+      "path": "questions[0].accept[0]",
+      "message": "is not a valid regular expression"
+    }
+  ],
+  "invalid/example-elsewhere": [
+    {
+      "path": "questions[0].multiline",
+      "message": "is only used by command questions"
+    },
+    {
+      "path": "questions[0].example",
+      "message": "is only used by command questions"
+    }
+  ],
   "valid/minimal": {
     "schema": "sparkquill.deck/1",
     "id": "fixture",
@@ -476,6 +594,104 @@
           "ls -la"
         ],
         "timeLimit": 5
+      }
+    ]
+  },
+  "valid/arrange": {
+    "schema": "sparkquill.deck/1",
+    "id": "fixture-arrange",
+    "title": "Ordering, matching and several lines",
+    "questions": [
+      {
+        "id": "osi",
+        "type": "ordering",
+        "prompt": "Put these layers in order, lowest first.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Network"
+          },
+          {
+            "id": "B",
+            "text": "Physical"
+          },
+          {
+            "id": "C",
+            "text": "Data link"
+          }
+        ],
+        "answer": [
+          "B",
+          "C",
+          "A"
+        ],
+        "explanation": "Physical, data link, network."
+      },
+      {
+        "id": "ports",
+        "type": "matching",
+        "prompt": "Match each protocol to its port.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "SSH",
+            "pair": "22"
+          },
+          {
+            "id": "B",
+            "text": "DNS",
+            "pair": "53"
+          }
+        ],
+        "decoys": [
+          "80",
+          "443"
+        ],
+        "category": "Ports"
+      },
+      {
+        "id": "kinds",
+        "type": "matching",
+        "prompt": "TCP or UDP?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "SSH",
+            "pair": "TCP"
+          },
+          {
+            "id": "B",
+            "text": "TFTP",
+            "pair": "UDP"
+          },
+          {
+            "id": "C",
+            "text": "HTTPS",
+            "pair": "TCP"
+          }
+        ]
+      },
+      {
+        "id": "block",
+        "type": "command",
+        "prompt": "Give G0/1 its address and turn it on.",
+        "shell": "R1(config)#",
+        "accept": [
+          "interface g0/1\nip address 192.0.2.1 255.255.255.0\nno shutdown"
+        ],
+        "match": "abbrev",
+        "language": "cisco-ios",
+        "multiline": true
+      },
+      {
+        "id": "scan",
+        "type": "command",
+        "prompt": "Scan every TCP port of 192.0.2.5.",
+        "accept": [
+          "nmap +(-p-|-p *1-65535) +192\\.0\\.2\\.5"
+        ],
+        "match": "regex",
+        "example": "nmap -p- 192.0.2.5"
       }
     ]
   }

@@ -70,6 +70,12 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 1000
+        },
+        "pair": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "matching only (required there): the option this choice goes with"
         }
       }
     },
@@ -90,7 +96,9 @@
             "multiple-choice",
             "true-false",
             "multi-select",
-            "command"
+            "command",
+            "ordering",
+            "matching"
           ]
         },
         "lesson": {
@@ -115,6 +123,16 @@
             "$ref": "#/$defs/choice"
           }
         },
+        "decoys": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "description": "matching only: extra options that belong to no choice"
+        },
         "answer": {
           "oneOf": [
             {
@@ -128,7 +146,8 @@
                 "$ref": "#/$defs/id"
               }
             }
-          ]
+          ],
+          "description": "One choice id; for multi-select an array of the correct ids; for ordering an array of every id in the right order. Not used by command and matching."
         },
         "shell": {
           "type": "string",
@@ -175,6 +194,15 @@
             "text"
           ],
           "description": "command only: shown as a label"
+        },
+        "multiline": {
+          "type": "boolean",
+          "description": "command only: the answer takes several lines, such as a config block or a short script"
+        },
+        "example": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "command only: a readable accepted answer, shown instead of the patterns of a regex question"
         },
         "category": {
           "type": "string",
@@ -224,6 +252,11 @@
                 },
                 {
                   "required": [
+                    "decoys"
+                  ]
+                },
+                {
+                  "required": [
                     "answer"
                   ]
                 }
@@ -232,8 +265,7 @@
           },
           "else": {
             "required": [
-              "choices",
-              "answer"
+              "choices"
             ],
             "not": {
               "anyOf": [
@@ -261,6 +293,16 @@
                   "required": [
                     "language"
                   ]
+                },
+                {
+                  "required": [
+                    "multiline"
+                  ]
+                },
+                {
+                  "required": [
+                    "example"
+                  ]
                 }
               ]
             }
@@ -270,7 +312,7 @@
           "if": {
             "properties": {
               "type": {
-                "const": "multi-select"
+                "const": "matching"
               }
             },
             "required": [
@@ -279,15 +321,115 @@
           },
           "then": {
             "properties": {
-              "answer": {
-                "type": "array"
+              "choices": {
+                "items": {
+                  "required": [
+                    "pair"
+                  ]
+                }
               }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "answer"
+                  ]
+                }
+              ]
             }
           },
           "else": {
             "properties": {
+              "choices": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "pair"
+                    ]
+                  }
+                }
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "decoys"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "multiple-choice",
+                  "true-false"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "answer"
+            ],
+            "properties": {
               "answer": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "multi-select",
+                  "ordering"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "answer"
+            ],
+            "properties": {
+              "answer": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ordering"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "choices": {
+                "minItems": 3
+              },
+              "answer": {
+                "minItems": 3
               }
             }
           }
@@ -322,6 +464,9 @@
       "Choice ids are unique within a question; choice texts are unique ignoring case.",
       "Every answer id names one of the question's choices.",
       "A multi-select answer leaves at least one choice wrong.",
+      "An ordering answer names every choice exactly once.",
+      "A matching question has at least 2 different options (pairs and decoys); decoys are unique and are not the pair of a choice, ignoring case.",
+      "The example of a command question is one of its accepted answers.",
       "Command questions: accepted answers are unique; regex patterns must compile and avoid Python-only syntax ((?P<..>), \\A, \\Z, inline flags) and named groups.",
       "Command answers are compared by sparkquill.matching / matching.js; see docs/SCHEMA.md for the match modes.",
       "The deck file is named <id>.json.",

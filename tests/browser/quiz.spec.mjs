@@ -60,9 +60,20 @@ test('a published deck plays with the keyboard alone', async ({ page }) => {
   for (let n = 1; n <= 3; n += 1) {
     await expect(page.locator('.hud')).toContainText(`${n}/`);
     const typed = page.getByLabel('Your answer');
-    if (await typed.count()) await typed.fill('x');
-    else await page.keyboard.press('1');
-    await page.keyboard.press('Enter');
+    const lockIn = page.getByRole('button', { name: 'Lock in' });
+    if (await typed.count()) {
+      await typed.fill('x');
+      await page.keyboard.press('Enter');
+    } else if (await page.locator('.order-item').count()) {
+      await page.locator('.order-item').getByRole('button', { name: /down$/ }).first().press('Enter');
+      await lockIn.press('Enter');
+    } else if (await page.locator('.pair').count()) {
+      for (const select of await page.locator('.pair select').all()) await select.press('ArrowDown');
+      await lockIn.press('Enter');
+    } else {
+      await page.keyboard.press('1');
+      await page.keyboard.press('Enter');
+    }
     await expect(page.locator('.verdict')).toBeVisible();
     await page.keyboard.press('Enter');
   }

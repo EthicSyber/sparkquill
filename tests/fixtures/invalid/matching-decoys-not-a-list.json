@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fixture-arrange",
+  "title": "Ordering, matching and several lines",
+  "questions": [
+    {
+      "id": "ports",
+      "type": "matching",
+      "prompt": "Match each protocol to its port.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSH",
+          "pair": " 22 "
+        },
+        {
+          "id": "B",
+          "text": "DNS",
+          "pair": "53"
+        }
+      ],
+      "decoys": "80",
+      "category": "Ports"
+    }
+  ]
+}

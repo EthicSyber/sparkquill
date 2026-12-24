@@ -4,7 +4,7 @@
  * storage, so nothing in them is trusted.
  */
 import { BOX_DAYS } from './study.js';
-import { isPlainObject } from './schema.js';
+import { isPlainObject, rightText } from './schema.js';
 
 /** Runs of a category that count as "lately" when its trend is worked out. */
 const LATELY = 3;
@@ -161,7 +161,6 @@ export function questionsCsv(cards, titles, isFlagged) {
 
 /** One finished run, a row for each question. `results` comes from QuizSession.results. */
 export function answersCsv(results) {
-  const texts = (choices) => choices.map((c) => c.text).join(' + ');
   return csv([
     ['number', 'deck', 'question_id', 'category', 'difficulty', 'question', 'your_answer', 'correct_answer', 'result', 'seconds'],
     ...results.answers.map((a, i) => {
@@ -173,8 +172,8 @@ export function answersCsv(results) {
         q.category ?? '',
         q.difficulty ?? '',
         q.prompt,
-        a.input ?? texts(a.chosen),
-        q.type === 'command' ? q.accept.join(' | ') : texts(a.correct),
+        a.given,
+        rightText(q),
         a.unanswered ? 'no answer' : a.timedOut ? 'out of time' : a.isCorrect ? 'correct' : 'wrong',
         a.seconds,
       ];

@@ -1752,6 +1752,152 @@
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /17 prefix length has a block size increment of 128 in the third octet (17 - 16 = 1 bit in the third octet. 2^7 = 128). Subnet boundaries are .0.0 and .128.0. The third octet value of 145 falls into the .128.0 network block. This network boundary spans from 10.1.128.0 to 10.1.255.255, making the usable host range 10.1.128.1 to 10.1.255.254."
+    },
+    {
+      "id": "q68",
+      "type": "matching",
+      "prompt": "Match each prefix to its subnet mask.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/25",
+          "pair": "255.255.255.128"
+        },
+        {
+          "id": "B",
+          "text": "/26",
+          "pair": "255.255.255.192"
+        },
+        {
+          "id": "C",
+          "text": "/27",
+          "pair": "255.255.255.224"
+        },
+        {
+          "id": "D",
+          "text": "/28",
+          "pair": "255.255.255.240"
+        },
+        {
+          "id": "E",
+          "text": "/30",
+          "pair": "255.255.255.252"
+        }
+      ],
+      "decoys": [
+        "255.255.255.248"
+      ],
+      "category": "Subnetting",
+      "difficulty": "entry",
+      "explanation": "Each extra bit adds the next value: 128, 192, 224, 240, 248, 252."
+    },
+    {
+      "id": "q69",
+      "type": "matching",
+      "prompt": "Match each need to the smallest prefix that fits it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 hosts, with a network and broadcast address",
+          "pair": "/30"
+        },
+        {
+          "id": "B",
+          "text": "6 hosts",
+          "pair": "/29"
+        },
+        {
+          "id": "C",
+          "text": "25 hosts",
+          "pair": "/27"
+        },
+        {
+          "id": "D",
+          "text": "60 hosts",
+          "pair": "/26"
+        },
+        {
+          "id": "E",
+          "text": "100 hosts",
+          "pair": "/25"
+        }
+      ],
+      "decoys": [
+        "/28"
+      ],
+      "category": "Subnetting",
+      "difficulty": "intermediate",
+      "explanation": "Take 2 to the power of the host bits and subtract 2: 2, 6, 14, 30, 62 and 126 hosts."
+    },
+    {
+      "id": "q70",
+      "type": "ordering",
+      "prompt": "Put these prefixes in order from the most usable hosts to the fewest.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/22"
+        },
+        {
+          "id": "B",
+          "text": "/23"
+        },
+        {
+          "id": "C",
+          "text": "/25"
+        },
+        {
+          "id": "D",
+          "text": "/28"
+        },
+        {
+          "id": "E",
+          "text": "/30"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Subnetting",
+      "difficulty": "intermediate",
+      "explanation": "A longer prefix leaves fewer host bits: 1022, 510, 126, 14 and 2 hosts."
+    },
+    {
+      "id": "q71",
+      "type": "matching",
+      "prompt": "Match each binary octet to its decimal value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10000000",
+          "pair": "128"
+        },
+        {
+          "id": "B",
+          "text": "11000000",
+          "pair": "192"
+        },
+        {
+          "id": "C",
+          "text": "11110000",
+          "pair": "240"
+        },
+        {
+          "id": "D",
+          "text": "00001111",
+          "pair": "15"
+        }
+      ],
+      "decoys": [
+        "224"
+      ],
+      "category": "Number Bases",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1 from left to right."
     }
   ]
 }

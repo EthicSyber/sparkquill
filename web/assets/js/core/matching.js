@@ -9,8 +9,11 @@
  *   code               whitespace ignored next to punctuation, quotes kept, case-sensitive
  *   exact              ends trimmed only, case-sensitive
  *   regex              full-match patterns, case-insensitive
+ *
+ * A multiline answer is compared line by line; see the Python module.
  */
 import { InvalidArgumentError } from './errors.js';
+import { sameBlock } from './labcode.js';
 
 export const MATCH_MODES = Object.freeze(['command', 'abbrev', 'code', 'exact', 'regex']);
 export const DEFAULT_MODE = 'command';
@@ -21,6 +24,7 @@ export const MAX_INPUT = 1000;
 const WS = '[ \\t\\r\\n\\f\\v\\u00a0]';
 const WS_RUN = new RegExp(`${WS}+`, 'g');
 const WS_EDGES = new RegExp(`^${WS}+|${WS}+$`, 'g');
+const WS_END = new RegExp(`${WS}+$`);
 const WS_ONE = new RegExp(`^${WS}$`);
 const WORD = /^[A-Za-z0-9_]$/;
 const LETTERS = /^[A-Za-z-]+$/;
@@ -74,13 +78,31 @@ function abbrevMatch(typed, accepted, cs) {
   return t.every((word, i) => (LETTERS.test(a[i]) ? a[i].startsWith(word) && word.length >= Math.min(2, a[i].length) : word === a[i]));
 }
 
-/** True when `typed` matches any accepted answer under `mode`. */
-export function isMatch(typed, accept, mode = DEFAULT_MODE, caseSensitive = null) {
+/** The lines of an answer that count. */
+function linesOf(text, mode) {
+  return trim(text)
+    .split('\n')
+    .map((line) => line.replace(WS_END, ''))
+    .filter((line) => line && !(mode === 'abbrev' && trim(line) === '!'));
+}
+
+/** True when `typed` matches any accepted answer under `mode`. `multiline` and `language` are those of the question. */
+export function isMatch(typed, accept, mode = DEFAULT_MODE, caseSensitive = null, { multiline = false, language = '' } = {}) {
   if (!MATCH_MODES.includes(mode)) {
     throw new InvalidArgumentError(`Unknown match mode "${mode}".`, { hint: `Use one of: ${MATCH_MODES.join(', ')}.` });
   }
   if (typeof typed !== 'string' || !trim(typed) || typed.length > MAX_INPUT) return false;
   const cs = caseSensitiveFor(mode, caseSensitive);
+  if (multiline && mode === 'code' && language === 'python') return accept.some((answer) => sameBlock(typed, answer, cs));
+  if (multiline && ['command', 'abbrev', 'exact'].includes(mode)) {
+    const rows = linesOf(typed, mode);
+    return accept.some((answer) => {
+      const want = linesOf(answer, mode);
+      // In exact answers indentation counts, as in YAML.
+      const same = (row, i) => (mode === 'exact' ? fold(row, cs) === fold(want[i], cs) : isMatch(row, [want[i]], mode, cs));
+      return rows.length === want.length && rows.every(same);
+    });
+  }
   return accept.some((answer) => {
     switch (mode) {
       case 'command':

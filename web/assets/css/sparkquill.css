@@ -1310,6 +1310,120 @@ input[type='radio'] {
   text-shadow: 0 0 0.6rem rgb(255 77 94 / 0.6);
 }
 
+/* Ordering and matching */
+.order-list,
+.pair-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-list {
+  position: relative;
+}
+
+.order-item,
+.pair {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-hot);
+}
+
+.order-item {
+  grid-template-columns: auto auto 1fr auto;
+}
+
+.order-item__tools {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.order-item.is-dragging {
+  opacity: 0.45;
+}
+
+.order-list.is-sorting {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.order-list.is-done .drag-handle,
+.order-list.is-done .order-item__tools {
+  display: none;
+}
+
+.order-list.is-done .order-item {
+  grid-template-columns: auto 1fr auto;
+}
+
+.pair {
+  grid-template-columns: 1fr minmax(8rem, 1fr);
+}
+
+.pair__text,
+.order-item .choice__text {
+  overflow-wrap: anywhere;
+}
+
+.pair select {
+  width: 100%;
+  min-width: 0;
+}
+
+.pair__right {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  color: var(--lime);
+}
+
+.order-item.is-correct,
+.pair.is-correct {
+  border-color: var(--lime);
+  background: rgb(61 255 154 / 0.08);
+}
+
+.order-item.is-wrong,
+.pair.is-wrong {
+  border-color: var(--red);
+  background: rgb(255 77 94 / 0.1);
+}
+
+.order-item.is-correct::after,
+.order-item.is-wrong::after {
+  font: 600 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--lime);
+  content: 'RIGHT PLACE';
+}
+
+.order-item.is-wrong::after {
+  color: var(--red);
+  content: 'WRONG PLACE';
+}
+
+.code-block,
+pre.accepted__item {
+  margin: 0.3rem 0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.terminal .terminal__line--tall {
+  align-items: flex-start;
+}
+
+.terminal .terminal__line--tall .terminal__input {
+  padding: 0;
+  resize: vertical;
+  tab-size: 4;
+}
+
 /* Typed answers: a terminal line */
 .terminal {
   border: 1px solid var(--line-hot);
@@ -1799,6 +1913,14 @@ input[type='radio'] {
   margin-bottom: 0.5rem;
 }
 
+.choice-row--pair {
+  grid-template-columns: 1.5rem 1fr 1fr auto;
+}
+
+.choice-editor > .btn + .field {
+  margin-top: 0.85rem;
+}
+
 .choice-row__id {
   font: 700 0.85rem/1 var(--font-mono);
   color: var(--amber);
@@ -2097,7 +2219,8 @@ pre.has-copy {
     grid-template-columns: 1.2rem 1fr auto;
   }
 
-  .choice-row .choice-row__mark {
+  .choice-row .choice-row__mark,
+  .choice-row--pair input:nth-of-type(2) {
     grid-column: 2;
   }
 

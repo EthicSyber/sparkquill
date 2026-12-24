@@ -50,12 +50,13 @@ The canonical definition is [`schema/deck.schema.json`](../schema/deck.schema.js
 | Field | Required | Rules |
 |---|---|---|
 | `id` | yes | 1–40 characters of `A-Z a-z 0-9 _ -`; unique within the deck |
-| `type` | yes | `multiple-choice`, `true-false`, `multi-select`, or `command` (typed answer, see below) |
+| `type` | yes | `multiple-choice`, `true-false`, `multi-select`, `ordering`, `matching`, or `command` (typed answer). The last three are described below |
 | `lesson` | no | A short briefing shown before the question (when the player turns lessons on). Up to 4000 characters, same formatting as `prompt` |
 | `prompt` | yes | Up to 4000 characters. Blank lines make paragraphs; `` `backticks` `` make inline code |
 | `code` | no | Exhibit shown in a monospace block (device output, tables). Whitespace is kept. Up to 8000 characters |
-| `choices` | yes, except `command` | 2–8 objects `{ "id", "text" }`. Ids are unique; texts are unique (ignoring case). `true-false` needs exactly 2 |
-| `answer` | yes, except `command` | A choice id. For `multi-select`, an array of 2 or more ids, with at least one choice left wrong |
+| `choices` | yes, except `command` | 2–8 objects `{ "id", "text" }`. Ids are unique; texts are unique (ignoring case). `true-false` needs exactly 2, `ordering` at least 3. In a `matching` question each choice also has a `pair` |
+| `decoys` | no | `matching` only: up to 8 extra options that go with nothing |
+| `answer` | yes, except `command` and `matching` | A choice id. For `multi-select`, an array of 2 or more ids, with at least one choice left wrong. For `ordering`, an array with every id in the right order |
 | `category` | no | Up to 80 characters. Used for filters and the results breakdown |
 | `difficulty` | no | Exactly `entry`, `intermediate`, `advanced` or `expert` |
 | `timeLimit` | no | Seconds allowed when the player turns on the timed challenge: a whole number from 5 to 900. A late answer counts as wrong and is marked as timed out |
@@ -65,9 +66,50 @@ The canonical definition is [`schema/deck.schema.json`](../schema/deck.schema.js
 
 `command` questions also take the fields in the next section.
 
+## Putting things in order (`"type": "ordering"`)
+
+The player sorts the choices. They always start mixed up, never in the right order, whatever order the file has them in. An answer counts only when every choice is in its place.
+
+```json
+{
+  "id": "q8",
+  "type": "ordering",
+  "prompt": "A laptop asks a DHCP server for an address. Put the four messages in order.",
+  "choices": [
+    { "id": "A", "text": "Discover" },
+    { "id": "B", "text": "Offer" },
+    { "id": "C", "text": "Request" },
+    { "id": "D", "text": "Acknowledge" }
+  ],
+  "answer": ["A", "B", "C", "D"]
+}
+```
+
+Say in the prompt where the order starts ("from the bottom up", "from most to fewest"), and use it only when one order is right.
+
+## Matching (`"type": "matching"`)
+
+The player picks an option for each choice. The options are every `pair` plus the `decoys`, sorted, so their order gives nothing away. There is no `answer`, because the pairs are the answer.
+
+```json
+{
+  "id": "q9",
+  "type": "matching",
+  "prompt": "Match each protocol to its port.",
+  "choices": [
+    { "id": "A", "text": "SSH", "pair": "22" },
+    { "id": "B", "text": "DNS", "pair": "53" },
+    { "id": "C", "text": "HTTPS", "pair": "443" }
+  ],
+  "decoys": ["80"]
+}
+```
+
+Two choices may share a `pair` (TCP for both SSH and HTTPS), but there must be at least 2 different options. A decoy stops the last match from being free. A decoy that is also a `pair` is refused.
+
 ## Typed answers (`"type": "command"`)
 
-The player types a command or a line of code into a terminal-style prompt instead of picking a choice. Use it for CLI commands (Cisco IOS, Bash, PowerShell) and for one-line code answers (Python, C#, JavaScript, HTML, CSS, SQL).
+The player types a command or a line of code into a terminal-style prompt instead of picking a choice. Use it for CLI commands (Cisco IOS, Bash, PowerShell) and for code answers (Python, C#, JavaScript, HTML, CSS, SQL), on one line or several.
 
 ```json
 {
@@ -90,7 +132,9 @@ The player types a command or a line of code into a terminal-style prompt instea
 | `match` | no | How typed answers are compared: `command` (default), `abbrev`, `code`, `exact` or `regex`. Left out when it is `command` |
 | `caseSensitive` | no | `true` or `false`. Overrides the match mode's default; left out when it equals the default |
 | `shell` | no | Prompt shown before the input, e.g. `R1#`, `$`, `PS>`, `>>>`. Up to 40 characters. The player picks one from `language` when it is missing |
-| `language` | no | `cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql` or `text`. Labels the terminal |
+| `language` | no | `cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql`, `kql` or `text`. Labels the terminal |
+| `multiline` | no | `true` when the answer takes several lines: a configuration block or a short script. The player gets a box where Enter starts a new line. Left out when it is `false` |
+| `example` | no | `regex` only: a readable answer to show the player instead of the pattern. It must be one the question accepts. Up to 500 characters |
 
 A `command` question must not have `choices` or `answer`, and the fields above are refused on every other type. `prompt`, `code`, `category`, `difficulty` and `explanation` work as usual.
 
@@ -106,7 +150,29 @@ A `command` question must not have `choices` or `answer`, and the fields above a
 
 `abbrev` does not expand interface names (`gi0/1` is not `gigabitethernet0/1`); list the short form as another accepted answer if you want it. Regex patterns must work the same in Python and JavaScript, so `(?P<name>…)`, named groups, inline flags like `(?i)`, `\A`, `\Z` and `\z` are refused; use `caseSensitive` instead of flags. Blank answers and answers over 1000 characters are never correct.
 
-Decks without `command` questions are unchanged: this type is an addition to `sparkquill.deck/1`, so every existing deck stays valid. The matching code lives in `src/sparkquill/matching.py` and `web/assets/js/core/matching.js`; `tests/fixtures/matching.json` keeps them in step.
+**Answers with several lines**
+
+```json
+{
+  "id": "q10",
+  "type": "command",
+  "prompt": "From global configuration mode, make GigabitEthernet0/1 an access port in VLAN 20.",
+  "shell": "SW1(config)#",
+  "accept": ["interface g0/1\nswitchport mode access\nswitchport access vlan 20"],
+  "match": "abbrev",
+  "language": "cisco-ios",
+  "multiline": true
+}
+```
+
+With `"multiline": true` the lines are compared one by one with the match mode, and empty lines don't count.
+
+- `abbrev` also skips lines with only `!`. The order of the lines matters, so list each order you want to accept.
+- `code` in Python compares the blocks: any indentation width works, as long as each line sits in the same block. In other languages a line break counts as a space.
+- `exact` keeps the spaces at the start of each line, which suits YAML.
+- `regex` sees the whole answer, with `\n` between the lines.
+
+The code that compares answers lives in `src/sparkquill/matching.py` and `web/assets/js/core/matching.js`; `tests/fixtures/matching.json` keeps them in step.
 
 Validation reports every problem at once, with paths such as `questions[4].answer`.
 

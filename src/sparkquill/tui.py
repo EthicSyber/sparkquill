@@ -93,6 +93,55 @@ def parse_choice(raw: str, count: int, multi: bool) -> list[int]:
     return picks
 
 
+OPTION_KEYS = "ABCDEFGHIJKLMNOP"
+
+
+def parse_pairs(raw: str, q, shown) -> dict[str, str]:
+    """Turn "B A C" (an option letter for each choice, in the order shown) into ``{choice id: option}``."""
+    picks = raw.replace(",", " ").upper().split()
+    keys = OPTION_KEYS[: len(q.options)]
+    for t in picks:
+        if len(t) != 1 or t not in keys:
+            raise QuizStateError(f'"{t}" is not one of the options.', code=ErrorCode.QUIZ_ANSWER_INVALID)
+    if len(picks) != len(shown):
+        raise QuizStateError(f"Type {len(shown)} letters, one for each line.", code=ErrorCode.QUIZ_ANSWER_INVALID)
+    return {c.id: q.options[keys.index(t)] for c, t in zip(shown, picks)}
+
+
+def _show_choices(c: Console, q, shown) -> None:
+    for i, ch in enumerate(shown):
+        c.wrap(ch.text, f"  [{KEYS[i]}] ")
+    if q.is_ordering:
+        c.line(f"  type the numbers in the right order, such as {' '.join(KEYS[: len(shown)])}", "muted")
+    if q.is_matching:
+        for key, option in zip(OPTION_KEYS, q.options):
+            c.wrap(option, f"      {key}  ", "cyan")
+        c.line(f"  type a letter for each number, in order, such as {' '.join('A' for _ in shown)}", "muted")
+
+
+def _picked(raw: str, q, shown):
+    """What the player typed, as :meth:`QuizSession.answer` wants it."""
+    if q.is_command:
+        return raw
+    if q.is_matching:
+        return parse_pairs(raw, q, shown)
+    return [shown[i].id for i in parse_choice(raw, len(shown), q.is_multi or q.is_ordering)]
+
+
+def _read_typed(c: Console, q, read: Callable[[str], str], style: str) -> str:
+    """One typed answer. A multiline one ends with an empty line. Raises EOFError like ``read``."""
+    shell = q.shell or DEFAULT_SHELL.get(q.language, ">")
+    first = read(c.paint(f"{shell} ", style))
+    if not q.multiline or first.strip().lower() in TYPED_QUIT:
+        return first
+    lines = [first]
+    while lines[-1].strip():
+        lines.append(read(c.paint(f"{'.' * len(shell)} ", style)))
+        if lines[-1].strip().lower() in TYPED_QUIT:
+            return lines[-1]
+    return "\n".join(lines)
+
+
 #: Typed answers can be "q", so they quit with ":q" (or Ctrl-D).
 TYPED_QUIT = (":q", ":quit", ":exit")
 DEFAULT_SHELL = {"cisco-ios": "Router#", "bash": "$", "powershell": "PS>", "python": ">>>",
@@ -102,11 +151,10 @@ DEFAULT_SHELL = {"cisco-ios": "Router#", "bash": "$", "powershell": "PS>", "pyth
 def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str], elapsed: Callable[[], float]):
     """Read a typed answer for a command question; None means the player quit."""
     label = q.language.replace("cisco-ios", "Cisco IOS") if q.language else "terminal"
-    c.line(f"  type your answer · {label} · Enter to run", "muted")
-    shell = q.shell or DEFAULT_SHELL.get(q.language, ">")
+    c.line(f"  type your answer · {label} · {'an empty line' if q.multiline else 'Enter'} to run", "muted")
     while True:
         try:
-            raw = read(c.paint(f"{shell} ", "lime"))
+            raw = _read_typed(c, q, read, "lime")
         except EOFError:
             return None
         if raw.strip().lower() in TYPED_QUIT:
@@ -139,9 +187,9 @@ def _show_typed(c: Console, q, outcome) -> None:
         c.line("ACCESS GRANTED  correct", "bold", "lime")
     else:
         c.line("ACCESS DENIED", "bold", "red")
-        label = "Pattern" if q.match == "regex" else "Accepted"
-        for a in q.accept:
-            c.wrap(f"{label}: {a}", "  ", "lime")
+        label = "Example" if q.example else "Pattern" if q.match == "regex" else "Accepted"
+        for a in (q.example,) if q.example else q.accept:
+            c.wrap(f"{label}:\n{a}" if "\n" in a else f"{label}: {a}", "  ", "lime")
     if q.explanation:
         c.wrap(q.explanation, "  ", "muted")
 
@@ -178,6 +226,7 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
                 return -1
         meta = " · ".join(x for x in (q.category, q.difficulty.title() if q.difficulty else "",
                                       f"select {len(q.answer)}" if q.is_multi else "",
+                                      "put in order" if q.is_ordering else "match" if q.is_matching else "",
                                       f"⏱ {limit}s" if limit else "") if x)
         if meta:
             c.line(meta, "muted")
@@ -198,8 +247,7 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
             _show_typed(c, q, outcome)
             session.next()
             continue
-        for i, ch in enumerate(shown):
-            c.wrap(ch.text, f"  [{KEYS[i]}] ")
+        _show_choices(c, q, shown)
         while True:
             try:
                 raw = read(c.paint("> ", "cyan"))
@@ -209,8 +257,7 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
                 c.line("Run paused. Nothing was saved.", "amber")
                 return -1
             try:
-                picks = parse_choice(raw, len(shown), q.is_multi)
-                outcome = session.answer([shown[i].id for i in picks], elapsed=elapsed())
+                outcome = session.answer(_picked(raw, q, shown), elapsed=elapsed())
                 break
             except QuizStateError as err:
                 c.line(err.message, "red")
@@ -219,9 +266,8 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
         if outcome.correct:
             c.line("ACCESS GRANTED  correct", "bold", "lime")
         else:
-            right = " + ".join(q.choice(a).text for a in q.answer)
             c.line("ACCESS DENIED", "bold", "red")
-            c.wrap(f"Answer: {right}", "  ", "lime")
+            c.wrap(f"Answer: {q.right_text}", "  ", "lime")
         if q.explanation:
             c.wrap(q.explanation, "  ", "muted")
         session.next()
@@ -246,12 +292,13 @@ def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str
         c.wrap(q.prompt, "", "bold")
         if q.code:
             c.exhibit(q.code)
-        for i, ch in enumerate(shown):
-            c.wrap(ch.text, f"  [{KEYS[i]}] ")
+        if q.multiline:
+            c.line("  an empty line ends your answer", "muted")
+        _show_choices(c, q, shown)
         started = clock()
         while not session.is_answered:
             try:
-                raw = read(c.paint(f"{q.shell or DEFAULT_SHELL.get(q.language, '>')} " if q.is_command else "> ", "cyan"))
+                raw = _read_typed(c, q, read, "cyan") if q.is_command else read(c.paint("> ", "cyan"))
             except EOFError:
                 raw = ":q"
             if raw.strip().lower() in (TYPED_QUIT if q.is_command else ("q", "quit", "exit", ":q")):
@@ -262,8 +309,7 @@ def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str
                 session.finish()
                 break
             try:
-                picked = raw if q.is_command else [shown[i].id for i in parse_choice(raw, len(shown), q.is_multi)]
-                session.answer(picked, elapsed=max(0.0, clock() - started))
+                session.answer(_picked(raw, q, shown), elapsed=max(0.0, clock() - started))
             except QuizStateError as err:
                 c.line(err.message, "red")
         if not session.is_complete:
@@ -275,9 +321,9 @@ def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str
         c.rule("REVIEW")
     for q, chosen, text in missed:
         c.wrap(q.prompt, "", "bold")
-        c.wrap(f"You: {text if q.is_command else ' + '.join(ch.text for ch in chosen)}", "  ", "red")
-        c.wrap(f"Answer: {' | '.join(q.accept) if q.is_command else ' + '.join(q.choice(a).text for a in q.answer)}",
-               "  ", "lime")
+        given = text or (" → " if q.is_ordering else " + ").join(ch.text for ch in chosen)
+        c.wrap(f"You: {given}", "  ", "red")
+        c.wrap(f"Answer: {q.right_text}", "  ", "lime")
         if q.explanation:
             c.wrap(q.explanation, "  ", "muted")
         c.line()

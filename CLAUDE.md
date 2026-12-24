@@ -82,6 +82,8 @@ python scripts/import_legacy.py <dir> --out <folder>   # convert the original pr
 
 **Typed answers match the same everywhere.** `src/sparkquill/matching.py` and `web/assets/js/core/matching.js` are mirrors. Change both, add cases to `MATCH_CASES` in `scripts/make_fixtures.py`, regenerate, and run both suites (`tests/fixtures/matching.json` is checked by pytest and node). Regex patterns are restricted to syntax both engines read the same way (`regex_problem`).
 
+**Arranged answers.** An `ordering` question must have one right order, and the prompt says where it starts. The engine never shows it already solved. `matching` options are sorted by `sort_options` / `sortOptions` (mirrors), never by file order. In a multi-line answer list every line order that is right, and every spelling of an interface name.
+
 **Exams keep quiet.** In an exam (`examMinutes`) nothing on the page may say whether an answer was right before `finish()` or the last answer, and the clock is worked out from `startedAt`, so closing the page never pauses it. `engine.py` and `engine.js` are mirrors.
 
 **Generated questions are permanent.** `generate.py` and `generate.js` are mirrors, down to the order they draw random numbers in (`tests/fixtures/generate.json`). A question's id (`<kind>-<t or c>-<seed>`) rebuilds it, and people flag those ids, so never change the numbers an existing kind draws: add a new kind. Every kind needs a second way to work out its answer in `SOLVE` in `tests/test_generate.py`, from the text of the question alone. Generated questions get no memory card.

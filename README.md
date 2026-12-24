@@ -24,7 +24,7 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,713 questions and 61 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
+SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **40 decks, 1,749 questions and 61 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **fifteen lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, Python, Rust, C, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for CCNA, PenTest+, OSCP+, Python and more." width="49%">
@@ -64,6 +64,8 @@ Some things you should be able to type, not just recognise. A **typed-answer** q
 | `code` | Python, C#, JS, HTML, CSS | `print( 'hi' )` for `print('hi')` |
 | `exact` | numbers, ids | ` 13100 ` |
 | `regex` | several valid forms | `nmap -p- 10.11.1.5` or `nmap 10.11.1.5 -p-` |
+
+A typed answer can also take several lines, such as a configuration block or a short function. It is checked line by line.
 
 Write them in JSON, the web builder (with a box to test answers) or a spreadsheet. The format is in [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md#typed-answers-type-command).
 
@@ -174,7 +176,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - `validate`, `check` and `build`: strict checks on decks *and* the web app (Content Security Policy, links, banned JavaScript, matching versions) before anything is written
 - `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair (deprecated, removed in 2.0)
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
-- `play`: a terminal quiz in the same neon style, with exhibits, multi-select, typed answers, lessons, timers and a results breakdown
+- `play`: a terminal quiz in the same neon style, with exhibits, multi-select, ordering, matching, typed answers, lessons, timers and a results breakdown
 - `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions and Python, C# and Rust consoles, with objectives, hints and a clock
 - `profile`: your XP, rank, streak and badges, and backups the website can restore
 - `academy`: the Academy's tracks and lessons
@@ -188,7 +190,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
-- Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
+- Multiple choice, true/false, select-all-that-apply, putting things in order, matching pairs, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
 - **Exam mode**: one clock for the whole run at the pace of the CCNA exam, and nothing marked until the end (in the terminal: `sparkquill play DECK --exam`)
 - **Endless practice**: subnetting, wildcard mask, binary and hex, and routing questions made on the spot, each with its working (in the terminal: `sparkquill generate subnetting`)

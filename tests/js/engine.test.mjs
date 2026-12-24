@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../../web/assets/js/core/engine.js';
+import { rightText } from '../../web/assets/js/core/schema.js';
 import { validateDeck } from '../../web/assets/js/core/schema.js';
 import { QuizStateError, InvalidArgumentError, ErrorCode } from '../../web/assets/js/core/errors.js';
 import { shuffled, createRng } from '../../web/assets/js/core/random.js';
@@ -27,13 +28,12 @@ test('a perfect run scores 100%', () => {
   assert.ok(r.finishedAt);
 });
 
-test('a failed run lists every miss with chosen and correct choices', () => {
+test('a failed run lists every miss with the answer given', () => {
   const r = play(QuizSession.create(deck, { seed: 2 }), false);
   assert.equal(r.score, 0);
   assert.equal(r.missed.length, 3);
   for (const m of r.missed) {
-    assert.ok(m.chosen.length >= 1);
-    assert.ok(m.correct.length >= 1);
+    assert.ok(m.given && rightText(m.question) && m.given !== rightText(m.question));
   }
   assert.deepEqual(Object.keys(r.byCategory).sort(), ['OSI', 'Routing', 'Switching']);
 });
@@ -163,7 +163,7 @@ test('command questions take typed answers, survive a restore and show the input
   }
   const r = again.results();
   assert.equal(r.missed.length, 2);
-  assert.equal(r.missed[0].input, 'nope');
+  assert.equal(r.missed[0].given, 'nope');
 });
 
 /* ------------------------------------------------------ lessons and timers */

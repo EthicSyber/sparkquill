@@ -15,7 +15,8 @@ CASES = json.loads((FIXTURES / "matching.json").read_text(encoding="utf-8"))
 
 @pytest.mark.parametrize("case", CASES, ids=[f"{c['mode']}-{i}" for i, c in enumerate(CASES)])
 def test_shared_matching_cases(case):
-    got = is_match(case["input"], case["accept"], case["mode"], case["caseSensitive"])
+    got = is_match(case["input"], case["accept"], case["mode"], case["caseSensitive"],
+                   multiline=case.get("multiline", False), language=case.get("language", ""))
     assert got is case["expected"]
 
 

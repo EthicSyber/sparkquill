@@ -253,6 +253,152 @@
       "category": "OSI Model",
       "difficulty": "entry",
       "explanation": "Layer 4, Transport, adds port numbers so the data reaches the right program. TCP also makes delivery reliable; UDP doesn't."
+    },
+    {
+      "id": "q12",
+      "type": "ordering",
+      "prompt": "Put the seven OSI layers in order, starting at the wire (layer 1).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Physical"
+        },
+        {
+          "id": "B",
+          "text": "Data Link"
+        },
+        {
+          "id": "C",
+          "text": "Network"
+        },
+        {
+          "id": "D",
+          "text": "Transport"
+        },
+        {
+          "id": "E",
+          "text": "Session"
+        },
+        {
+          "id": "F",
+          "text": "Presentation"
+        },
+        {
+          "id": "G",
+          "text": "Application"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "category": "OSI Model",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: Physical, Data Link, Network, Transport, Session, Presentation, Application."
+    },
+    {
+      "id": "q13",
+      "type": "matching",
+      "prompt": "Match each layer to the name of its unit of data.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Transport (TCP)",
+          "pair": "Segment"
+        },
+        {
+          "id": "B",
+          "text": "Network",
+          "pair": "Packet"
+        },
+        {
+          "id": "C",
+          "text": "Data Link",
+          "pair": "Frame"
+        },
+        {
+          "id": "D",
+          "text": "Physical",
+          "pair": "Bits"
+        }
+      ],
+      "decoys": [
+        "Cookie"
+      ],
+      "category": "OSI Model",
+      "difficulty": "entry",
+      "explanation": "Each layer wraps the unit above it: a segment goes into a packet, the packet into a frame, and the frame leaves as bits."
+    },
+    {
+      "id": "q14",
+      "type": "ordering",
+      "prompt": "A browser sends a web request over Ethernet. Put the steps of encapsulation in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The application creates the HTTP data"
+        },
+        {
+          "id": "B",
+          "text": "TCP adds a header with port numbers"
+        },
+        {
+          "id": "C",
+          "text": "IP adds a header with source and destination addresses"
+        },
+        {
+          "id": "D",
+          "text": "Ethernet adds MAC addresses and a checksum"
+        },
+        {
+          "id": "E",
+          "text": "The network card sends bits onto the wire"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "OSI Model",
+      "difficulty": "intermediate",
+      "explanation": "Data moves down the layers when it is sent. The receiver removes the headers in the opposite order."
+    },
+    {
+      "id": "q15",
+      "type": "matching",
+      "prompt": "Match each device or part to the OSI layer it mainly works at.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Router",
+          "pair": "Layer 3"
+        },
+        {
+          "id": "B",
+          "text": "Switch",
+          "pair": "Layer 2"
+        },
+        {
+          "id": "C",
+          "text": "Hub",
+          "pair": "Layer 1"
+        }
+      ],
+      "decoys": [
+        "Layer 5",
+        "Layer 6"
+      ],
+      "category": "OSI Model",
+      "difficulty": "entry",
+      "explanation": "A hub repeats bits, a switch reads MAC addresses in frames, and a router reads IP addresses in packets."
     }
   ]
 }

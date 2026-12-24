@@ -1002,6 +1002,144 @@
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "DHCP Snooping categorizes switchports into trusted or untrusted zones. Untrusted ports are completely blocked from forwarding inbound DHCP Server responses (like Offers and ACKs). To allow valid server traffic to cross the network core, the upstream trunk link leading to the server must be explicitly flagged with the 'ip dhcp snooping trust' command."
+    },
+    {
+      "id": "q41",
+      "type": "ordering",
+      "prompt": "Put the states of a classic spanning tree (802.1D) port in order, from the moment it comes up as a designated port.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Blocking"
+        },
+        {
+          "id": "B",
+          "text": "Listening"
+        },
+        {
+          "id": "C",
+          "text": "Learning"
+        },
+        {
+          "id": "D",
+          "text": "Forwarding"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "Listening and Learning take 15 seconds each by default. PortFast skips both on ports that lead to hosts."
+    },
+    {
+      "id": "q42",
+      "type": "command",
+      "prompt": "From global configuration mode, make GigabitEthernet0/1 an access port in VLAN 20.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "interface GigabitEthernet0/1\nswitchport mode access\nswitchport access vlan 20",
+        "interface g0/1\nswitchport mode access\nswitchport access vlan 20",
+        "interface gi0/1\nswitchport mode access\nswitchport access vlan 20",
+        "interface GigabitEthernet 0/1\nswitchport mode access\nswitchport access vlan 20",
+        "interface gig0/1\nswitchport mode access\nswitchport access vlan 20",
+        "interface GigabitEthernet0/1\nswitchport access vlan 20\nswitchport mode access",
+        "interface g0/1\nswitchport access vlan 20\nswitchport mode access",
+        "interface gi0/1\nswitchport access vlan 20\nswitchport mode access",
+        "interface GigabitEthernet 0/1\nswitchport access vlan 20\nswitchport mode access",
+        "interface gig0/1\nswitchport access vlan 20\nswitchport mode access"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "VLANs & Trunking",
+      "difficulty": "entry",
+      "explanation": "Setting the mode by hand also stops the port from negotiating a trunk."
+    },
+    {
+      "id": "q43",
+      "type": "command",
+      "prompt": "From global configuration mode, create VLAN 30 and name it SALES.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "vlan 30\nname SALES"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "VLANs & Trunking",
+      "difficulty": "entry",
+      "explanation": "'show vlan brief' lists the VLANs with their names and access ports."
+    },
+    {
+      "id": "q44",
+      "type": "matching",
+      "prompt": "Match each channel-group mode to what it does.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "active",
+          "pair": "Starts LACP negotiation"
+        },
+        {
+          "id": "B",
+          "text": "passive",
+          "pair": "Waits for LACP"
+        },
+        {
+          "id": "C",
+          "text": "desirable",
+          "pair": "Starts PAgP negotiation"
+        },
+        {
+          "id": "D",
+          "text": "auto",
+          "pair": "Waits for PAgP"
+        },
+        {
+          "id": "E",
+          "text": "on",
+          "pair": "Bundles without negotiating"
+        }
+      ],
+      "category": "EtherChannel",
+      "difficulty": "intermediate",
+      "explanation": "LACP is the open standard (active and passive). PAgP belongs to Cisco (desirable and auto). Two waiting sides never form a bundle."
+    },
+    {
+      "id": "q45",
+      "type": "ordering",
+      "prompt": "Put the tie-breakers for choosing a switch's root port in order, checked first to last.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lowest path cost to the root bridge"
+        },
+        {
+          "id": "B",
+          "text": "Lowest bridge ID of the neighbor"
+        },
+        {
+          "id": "C",
+          "text": "Lowest port priority on the neighbor"
+        },
+        {
+          "id": "D",
+          "text": "Lowest port number on the neighbor"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "STP Protection",
+      "difficulty": "advanced",
+      "explanation": "The cost usually decides. The port values only matter with several links to the same neighbor."
     }
   ]
 }

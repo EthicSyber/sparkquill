@@ -684,6 +684,105 @@
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "Appending the parameter 'port-security' to the base 'ip verify source' statement instructs IP Source Guard to simultaneously cross-reference both the DHCP Snooping database and the interface's local Port Security MAC addresses. This double-layer lookup securely blocks both IP spoofing and MAC spoofing attempts on the link."
+    },
+    {
+      "id": "q26",
+      "type": "command",
+      "prompt": "From global configuration mode, let VTY lines 0 to 4 accept only SSH and log in with local user accounts.",
+      "shell": "R1(config)#",
+      "accept": [
+        "line vty 0 4\ntransport input ssh\nlogin local",
+        "line vty 0 4\nlogin local\ntransport input ssh"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "Device Access Control",
+      "difficulty": "intermediate",
+      "explanation": "'login local' checks the usernames set on the router. Plain 'login' would ask for the line password."
+    },
+    {
+      "id": "q27",
+      "type": "matching",
+      "prompt": "Match each part of AAA to the question it answers.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Authentication",
+          "pair": "Who are you?"
+        },
+        {
+          "id": "B",
+          "text": "Authorization",
+          "pair": "What may you do?"
+        },
+        {
+          "id": "C",
+          "text": "Accounting",
+          "pair": "What did you do?"
+        }
+      ],
+      "decoys": [
+        "Where are you?"
+      ],
+      "category": "External AAA Infrastructure",
+      "difficulty": "entry",
+      "explanation": "They always come in this order: no rights without an identity, and no useful log without both."
+    },
+    {
+      "id": "q28",
+      "type": "matching",
+      "prompt": "Match each attack to the switch feature that stops it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A fake DHCP server hands out addresses",
+          "pair": "DHCP snooping"
+        },
+        {
+          "id": "B",
+          "text": "Forged ARP replies redirect traffic",
+          "pair": "Dynamic ARP inspection"
+        },
+        {
+          "id": "C",
+          "text": "Thousands of false MAC addresses fill the table",
+          "pair": "Port security"
+        },
+        {
+          "id": "D",
+          "text": "A switch plugged into a desk port tries to become root",
+          "pair": "BPDU guard"
+        }
+      ],
+      "category": "Switch Security",
+      "difficulty": "intermediate",
+      "explanation": "Dynamic ARP inspection depends on DHCP snooping, because it checks ARP replies against the snooping table."
+    },
+    {
+      "id": "q29",
+      "type": "matching",
+      "prompt": "Match each port security violation mode to what happens to the traffic and the port.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "protect",
+          "pair": "Drops the frames without a log"
+        },
+        {
+          "id": "B",
+          "text": "restrict",
+          "pair": "Drops the frames, logs and counts them"
+        },
+        {
+          "id": "C",
+          "text": "shutdown",
+          "pair": "Turns the port off (err-disabled)"
+        }
+      ],
+      "category": "Switch Security",
+      "difficulty": "intermediate",
+      "explanation": "Shutdown is the default. The port stays down until someone resets it or err-disable recovery is set up."
     }
   ]
 }

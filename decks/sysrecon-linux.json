@@ -116,11 +116,12 @@
       "prompt": "MISSION 05 · Show every LISTENING TCP and UDP socket with the process that owns it, using numeric ports.",
       "shell": "$",
       "accept": [
-        "(sudo +)?ss +-(?=[a-z]*l)(?=[a-z]*p)[tulpna]{2,6}",
-        "(sudo +)?netstat +-(?=[a-z]*l)(?=[a-z]*p)[tulpna]{2,6}"
+        "(sudo +)?ss +-(?=[a-z]*t)(?=[a-z]*u)(?=[a-z]*l)(?=[a-z]*p)(?=[a-z]*n)[tulpna]{5,6}",
+        "(sudo +)?netstat +-(?=[a-z]*t)(?=[a-z]*u)(?=[a-z]*l)(?=[a-z]*p)(?=[a-z]*n)[tulpna]{5,6}"
       ],
       "match": "regex",
       "language": "bash",
+      "example": "ss -tulpn",
       "category": "Network",
       "difficulty": "intermediate",
       "timeLimit": 40,
