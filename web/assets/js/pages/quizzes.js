@@ -2,7 +2,8 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
-import { loadCatalog, loadCustomDecks, deleteCustomDeck } from '../core/decks.js';
+import { loadCatalog, loadCustomDecks, deleteCustomDeck, knownDeckIds } from '../core/decks.js';
+import { GENERATE_PREFIX, TOPICS } from '../core/generate.js';
 import { Keys, loadProfile, summariseHistory } from '../core/storage.js';
 import { studyCounts } from '../core/study.js';
 import { studyCards } from '../ui/studycards.js';
@@ -116,9 +117,27 @@ boot(async ({ store }) => {
     );
   }
 
+  function renderEndless() {
+    const scores = history();
+    mount(
+      $('#endless-cards'),
+      TOPICS.map(({ id, title, about }) => {
+        const playId = `${GENERATE_PREFIX}${id}`;
+        const score = scores[playId];
+        const meta = score ? `Best ${score.best}% · Last ${score.last}%` : 'No runs yet';
+        return h(
+          'a',
+          { class: 'mode-card study-card panel', href: `play.html?deck=${playId}` },
+          h('span', { class: 'mode-card__title' }, title),
+          h('span', { class: 'mode-card__text' }, about),
+          h('span', { class: 'mode-card__meta' }, `${hasSession(playId) ? 'Resume' : meta} →`),
+        );
+      }),
+    );
+  }
+
   function renderStudy() {
-    const ids = [...catalog.decks.map((d) => d.id), ...Object.keys(loadCustomDecks(store)).map((id) => `custom:${id}`)];
-    mount($('#study-cards'), studyCards(studyCounts(store, ids)));
+    mount($('#study-cards'), studyCards(studyCounts(store, knownDeckIds(catalog, store))));
   }
 
   function renderTags() {
@@ -151,6 +170,7 @@ boot(async ({ store }) => {
     renderCustom();
   });
 
+  renderEndless();
   renderCustom();
 
   async function loadBuiltin() {

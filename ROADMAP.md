@@ -212,11 +212,11 @@ Turn a quiz runner into a study tool.
 - ✅ **Stats page** (v1.23.2): score trends per deck and category, streaks, time per question, memory boxes
 - ✅ Export results to CSV (v1.23.2): one run, every run, every question
 
-## v1.24: Content engine ⬜
+## v1.24: Content engine 🔨
 
 More ways to make questions.
 
-- ⬜ **Generated questions** (`sparkquill generate`): subnetting, wildcard masks, binary/hex conversions and AD/metric lookups produced on the fly with correct answers computed, so practice never runs out
+- ✅ **Generated questions** (v1.24.0, `sparkquill generate` and Endless practice on the site): subnetting, wildcard masks, binary/hex conversions and AD/metric lookups produced on the fly with correct answers computed, so practice never runs out
 - ⬜ New question types: ordering (e.g. OSI layers), matching (protocol ↔ port). (Typed answers shipped in v1.2.)
 - ⬜ Multi-line typed answers (a short script or a config block)
 - ⬜ A readable example answer for regex questions, shown instead of the pattern

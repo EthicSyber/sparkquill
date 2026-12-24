@@ -4,6 +4,7 @@
  */
 import { DeckLoadError, ImportExportError, LegacyFormatError, ErrorCode, wrapError } from './errors.js';
 import { validateCatalog, validateDeck, DECK_SCHEMA } from './schema.js';
+import { GENERATE_PREFIX, TOPICS, generatedDeck } from './generate.js';
 import { Keys } from './storage.js';
 import { STUDY_KINDS, forget, studyRefs } from './study.js';
 
@@ -125,6 +126,15 @@ export async function loadDeck(id, { store, base = 'decks/', catalog = null, ...
   return { deck, source: 'builtin' };
 }
 
+/** Every id a question can be remembered under: published decks, saved ones, and the generated topics. */
+export function knownDeckIds(catalog, store) {
+  return [
+    ...catalog.decks.map((d) => d.id),
+    ...Object.keys(loadCustomDecks(store)).map((id) => `custom:${id}`),
+    ...TOPICS.map((t) => `${GENERATE_PREFIX}${t.id}`),
+  ];
+}
+
 /** Most questions one study run offers. The rest wait for the next run. */
 export const MAX_STUDY = 200;
 export const STUDY_PREFIX = 'study:';
@@ -142,14 +152,19 @@ export async function loadStudyDeck(id, { store, savedIds = [], ...opts }) {
     throw new DeckLoadError(`There is no study run called "${kind}".`, { code: ErrorCode.DECK_NOT_FOUND, hint: 'Pick one on the quizzes page.' });
   }
   const catalog = await loadCatalog(opts);
-  const known = new Set([...catalog.decks.map((d) => d.id), ...Object.keys(loadCustomDecks(store)).map((c) => `custom:${c}`)]);
+  const known = new Set(knownDeckIds(catalog, store));
   const refs = studyRefs(store, kind)
     .filter((r) => known.has(r.deckId))
     .slice(0, MAX_STUDY);
   // A deck id never has a slash, so the first one ends it.
   const saved = savedIds.map((s) => ({ deckId: s.slice(0, s.indexOf('/')), id: s.slice(s.indexOf('/') + 1) })).filter((r) => known.has(r.deckId));
   const deckIds = [...new Set([...refs, ...saved].map((r) => r.deckId))];
-  const decks = new Map(await Promise.all(deckIds.map(async (d) => [d, (await loadDeck(d, { store, catalog, ...opts })).deck])));
+  const load = async (d) => {
+    if (!d.startsWith(GENERATE_PREFIX)) return (await loadDeck(d, { store, catalog, ...opts })).deck;
+    const ids = [...refs, ...saved].filter((r) => r.deckId === d).map((r) => r.id);
+    return generatedDeck(d.slice(GENERATE_PREFIX.length), ids);
+  };
+  const decks = new Map(await Promise.all(deckIds.map(async (d) => [d, await load(d)])));
 
   const questions = new Map();
   const gone = {};

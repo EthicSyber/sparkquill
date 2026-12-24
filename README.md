@@ -191,6 +191,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Multiple choice, true/false, select-all-that-apply, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
 - **Exam mode**: one clock for the whole run at the pace of the CCNA exam, and nothing marked until the end (in the terminal: `sparkquill play DECK --exam`)
+- **Endless practice**: subnetting, wildcard mask, binary and hex, and routing questions made on the spot, each with its working (in the terminal: `sparkquill generate subnetting`)
 - **Study runs from every deck at once**: questions due today (spaced repetition with five memory boxes), your weak spots, and the questions you flagged
 - A **statistics page** with score trends by deck and category, time per question and streaks, and CSV files of your runs, questions and answers
 - A **Terminal Lab** with command history, Tab completion, manual pages, files to explore, hints, pause and resume, best times and a lab report

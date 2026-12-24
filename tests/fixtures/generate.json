@@ -1,0 +1,5961 @@
+{
+  "questions": [
+    {
+      "id": "mask-t-9e3779b1",
+      "type": "command",
+      "prompt": "What is the subnet mask of a /20 prefix?",
+      "shell": "answer>",
+      "accept": [
+        "255.255.240.0"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/20 means 20 one bits: 2 full octets of 255, and 4 more bits in the third: 11110000 is 240."
+    },
+    {
+      "id": "mask-t-3c6ef362",
+      "type": "command",
+      "prompt": "What is the subnet mask of a /27 prefix?",
+      "shell": "answer>",
+      "accept": [
+        "255.255.255.224"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/27 means 27 one bits: 3 full octets of 255, and 3 more bits in the fourth: 11100000 is 224."
+    },
+    {
+      "id": "mask-t-daa66d13",
+      "type": "command",
+      "prompt": "What is the subnet mask of a /14 prefix?",
+      "shell": "answer>",
+      "accept": [
+        "255.252.0.0"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/14 means 14 one bits: 1 full octet of 255, and 6 more bits in the second: 11111100 is 252."
+    },
+    {
+      "id": "mask-t-78dde6c4",
+      "type": "command",
+      "prompt": "What is the subnet mask of a /25 prefix?",
+      "shell": "answer>",
+      "accept": [
+        "255.255.255.128"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/25 means 25 one bits: 3 full octets of 255, and 1 more bit in the fourth: 10000000 is 128."
+    },
+    {
+      "id": "mask-c-9e3779b1",
+      "type": "multiple-choice",
+      "prompt": "What is the subnet mask of a /20 prefix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.255.252.0"
+        },
+        {
+          "id": "B",
+          "text": "255.255.240.0"
+        },
+        {
+          "id": "C",
+          "text": "0.0.15.255"
+        },
+        {
+          "id": "D",
+          "text": "255.255.224.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/20 means 20 one bits: 2 full octets of 255, and 4 more bits in the third: 11110000 is 240."
+    },
+    {
+      "id": "mask-c-3c6ef362",
+      "type": "multiple-choice",
+      "prompt": "What is the subnet mask of a /27 prefix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.0.0.31"
+        },
+        {
+          "id": "B",
+          "text": "255.255.255.224"
+        },
+        {
+          "id": "C",
+          "text": "255.255.255.192"
+        },
+        {
+          "id": "D",
+          "text": "255.255.255.240"
+        }
+      ],
+      "answer": "B",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/27 means 27 one bits: 3 full octets of 255, and 3 more bits in the fourth: 11100000 is 224."
+    },
+    {
+      "id": "mask-c-daa66d13",
+      "type": "multiple-choice",
+      "prompt": "What is the subnet mask of a /14 prefix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.248.0.0"
+        },
+        {
+          "id": "B",
+          "text": "255.255.0.0"
+        },
+        {
+          "id": "C",
+          "text": "0.3.255.255"
+        },
+        {
+          "id": "D",
+          "text": "255.252.0.0"
+        }
+      ],
+      "answer": "D",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/14 means 14 one bits: 1 full octet of 255, and 6 more bits in the second: 11111100 is 252."
+    },
+    {
+      "id": "mask-c-78dde6c4",
+      "type": "multiple-choice",
+      "prompt": "What is the subnet mask of a /25 prefix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.255.255.192"
+        },
+        {
+          "id": "B",
+          "text": "255.255.255.224"
+        },
+        {
+          "id": "C",
+          "text": "255.255.255.0"
+        },
+        {
+          "id": "D",
+          "text": "255.255.255.128"
+        }
+      ],
+      "answer": "D",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "/25 means 25 one bits: 3 full octets of 255, and 1 more bit in the fourth: 10000000 is 128."
+    },
+    {
+      "id": "prefix-t-9e377a12",
+      "type": "command",
+      "prompt": "Write the subnet mask 255.255.254.0 as a prefix length.",
+      "shell": "answer>",
+      "accept": [
+        "/23",
+        "23"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "2 full octets of 255 are 16 bits. 254 is 11111110, 7 more. 16 + 7 = 23."
+    },
+    {
+      "id": "prefix-t-3c6ef3c3",
+      "type": "command",
+      "prompt": "Write the subnet mask 255.255.252.0 as a prefix length.",
+      "shell": "answer>",
+      "accept": [
+        "/22",
+        "22"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "2 full octets of 255 are 16 bits. 252 is 11111100, 6 more. 16 + 6 = 22."
+    },
+    {
+      "id": "prefix-t-daa66d74",
+      "type": "command",
+      "prompt": "Write the subnet mask 255.255.128.0 as a prefix length.",
+      "shell": "answer>",
+      "accept": [
+        "/17",
+        "17"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "2 full octets of 255 are 16 bits. 128 is 10000000, 1 more. 16 + 1 = 17."
+    },
+    {
+      "id": "prefix-t-78dde725",
+      "type": "command",
+      "prompt": "Write the subnet mask 255.248.0.0 as a prefix length.",
+      "shell": "answer>",
+      "accept": [
+        "/13",
+        "13"
+      ],
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "1 full octet of 255 is 8 bits. 248 is 11111000, 5 more. 8 + 5 = 13."
+    },
+    {
+      "id": "prefix-c-9e377a12",
+      "type": "multiple-choice",
+      "prompt": "Write the subnet mask 255.255.254.0 as a prefix length.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/25"
+        },
+        {
+          "id": "B",
+          "text": "/23"
+        },
+        {
+          "id": "C",
+          "text": "/21"
+        },
+        {
+          "id": "D",
+          "text": "/22"
+        }
+      ],
+      "answer": "B",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "2 full octets of 255 are 16 bits. 254 is 11111110, 7 more. 16 + 7 = 23."
+    },
+    {
+      "id": "prefix-c-3c6ef3c3",
+      "type": "multiple-choice",
+      "prompt": "Write the subnet mask 255.255.252.0 as a prefix length.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/21"
+        },
+        {
+          "id": "B",
+          "text": "/23"
+        },
+        {
+          "id": "C",
+          "text": "/24"
+        },
+        {
+          "id": "D",
+          "text": "/22"
+        }
+      ],
+      "answer": "D",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "2 full octets of 255 are 16 bits. 252 is 11111100, 6 more. 16 + 6 = 22."
+    },
+    {
+      "id": "prefix-c-daa66d74",
+      "type": "multiple-choice",
+      "prompt": "Write the subnet mask 255.255.128.0 as a prefix length.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/19"
+        },
+        {
+          "id": "B",
+          "text": "/16"
+        },
+        {
+          "id": "C",
+          "text": "/18"
+        },
+        {
+          "id": "D",
+          "text": "/17"
+        }
+      ],
+      "answer": "D",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "2 full octets of 255 are 16 bits. 128 is 10000000, 1 more. 16 + 1 = 17."
+    },
+    {
+      "id": "prefix-c-78dde725",
+      "type": "multiple-choice",
+      "prompt": "Write the subnet mask 255.248.0.0 as a prefix length.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/14"
+        },
+        {
+          "id": "B",
+          "text": "/12"
+        },
+        {
+          "id": "C",
+          "text": "/11"
+        },
+        {
+          "id": "D",
+          "text": "/13"
+        }
+      ],
+      "answer": "D",
+      "category": "Masks and prefixes",
+      "difficulty": "entry",
+      "explanation": "1 full octet of 255 is 8 bits. 248 is 11111000, 5 more. 8 + 5 = 13."
+    },
+    {
+      "id": "hosts-t-9e377a73",
+      "type": "command",
+      "prompt": "How many usable host addresses does a /26 subnet have?",
+      "shell": "answer>",
+      "accept": [
+        "62"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 26 = 6 host bits. 2^6 = 64, minus the network and the broadcast address is 62."
+    },
+    {
+      "id": "hosts-t-3c6ef424",
+      "type": "command",
+      "prompt": "How many usable host addresses does a /29 subnet have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 29 = 3 host bits. 2^3 = 8, minus the network and the broadcast address is 6."
+    },
+    {
+      "id": "hosts-t-daa66dd5",
+      "type": "command",
+      "prompt": "How many usable host addresses does a /23 subnet have?",
+      "shell": "answer>",
+      "accept": [
+        "510"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 23 = 9 host bits. 2^9 = 512, minus the network and the broadcast address is 510."
+    },
+    {
+      "id": "hosts-t-78dde786",
+      "type": "command",
+      "prompt": "How many usable host addresses does a /28 subnet have?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 28 = 4 host bits. 2^4 = 16, minus the network and the broadcast address is 14."
+    },
+    {
+      "id": "hosts-c-9e377a73",
+      "type": "multiple-choice",
+      "prompt": "How many usable host addresses does a /26 subnet have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "62"
+        },
+        {
+          "id": "B",
+          "text": "64"
+        },
+        {
+          "id": "C",
+          "text": "32"
+        },
+        {
+          "id": "D",
+          "text": "128"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 26 = 6 host bits. 2^6 = 64, minus the network and the broadcast address is 62."
+    },
+    {
+      "id": "hosts-c-3c6ef424",
+      "type": "multiple-choice",
+      "prompt": "How many usable host addresses does a /29 subnet have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "14"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 29 = 3 host bits. 2^3 = 8, minus the network and the broadcast address is 6."
+    },
+    {
+      "id": "hosts-c-daa66dd5",
+      "type": "multiple-choice",
+      "prompt": "How many usable host addresses does a /23 subnet have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1024"
+        },
+        {
+          "id": "B",
+          "text": "1022"
+        },
+        {
+          "id": "C",
+          "text": "256"
+        },
+        {
+          "id": "D",
+          "text": "510"
+        }
+      ],
+      "answer": "D",
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 23 = 9 host bits. 2^9 = 512, minus the network and the broadcast address is 510."
+    },
+    {
+      "id": "hosts-c-78dde786",
+      "type": "multiple-choice",
+      "prompt": "How many usable host addresses does a /28 subnet have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "30"
+        }
+      ],
+      "answer": "C",
+      "category": "Sizing subnets",
+      "difficulty": "entry",
+      "explanation": "32 - 28 = 4 host bits. 2^4 = 16, minus the network and the broadcast address is 14."
+    },
+    {
+      "id": "network-t-9e377ad4",
+      "type": "command",
+      "prompt": "What is the network address of 192.168.177.101/30?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.177.100",
+        "192.168.177.100/30"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /30 mask is 255.255.255.252. 256 - 252 = 4, so subnets go up in steps of 4 in the fourth octet. 101 falls in the block from 100 to 103. The network address is the start of the block: 192.168.177.100."
+    },
+    {
+      "id": "network-t-3c6ef485",
+      "type": "command",
+      "prompt": "What is the network address of 192.168.112.237/29?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.112.232",
+        "192.168.112.232/29"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 237 falls in the block from 232 to 239. The network address is the start of the block: 192.168.112.232."
+    },
+    {
+      "id": "network-t-daa66e36",
+      "type": "command",
+      "prompt": "What is the network address of 192.168.62.236/28?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.62.224",
+        "192.168.62.224/28"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /28 mask is 255.255.255.240. 256 - 240 = 16, so subnets go up in steps of 16 in the fourth octet. 236 falls in the block from 224 to 239. The network address is the start of the block: 192.168.62.224."
+    },
+    {
+      "id": "network-t-78dde7e7",
+      "type": "command",
+      "prompt": "What is the network address of 192.168.93.71/26?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.93.64",
+        "192.168.93.64/26"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 71 falls in the block from 64 to 127. The network address is the start of the block: 192.168.93.64."
+    },
+    {
+      "id": "network-c-9e377ad4",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 192.168.177.101/30?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.177.102"
+        },
+        {
+          "id": "B",
+          "text": "192.168.177.103"
+        },
+        {
+          "id": "C",
+          "text": "192.168.177.100"
+        },
+        {
+          "id": "D",
+          "text": "192.168.177.96"
+        }
+      ],
+      "answer": "C",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /30 mask is 255.255.255.252. 256 - 252 = 4, so subnets go up in steps of 4 in the fourth octet. 101 falls in the block from 100 to 103. The network address is the start of the block: 192.168.177.100."
+    },
+    {
+      "id": "network-c-3c6ef485",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 192.168.112.237/29?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.112.232"
+        },
+        {
+          "id": "B",
+          "text": "192.168.112.224"
+        },
+        {
+          "id": "C",
+          "text": "192.168.112.236"
+        },
+        {
+          "id": "D",
+          "text": "192.168.112.240"
+        }
+      ],
+      "answer": "A",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 237 falls in the block from 232 to 239. The network address is the start of the block: 192.168.112.232."
+    },
+    {
+      "id": "network-c-daa66e36",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 192.168.62.236/28?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.62.224"
+        },
+        {
+          "id": "B",
+          "text": "192.168.62.239"
+        },
+        {
+          "id": "C",
+          "text": "192.168.62.240"
+        },
+        {
+          "id": "D",
+          "text": "192.168.62.232"
+        }
+      ],
+      "answer": "A",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /28 mask is 255.255.255.240. 256 - 240 = 16, so subnets go up in steps of 16 in the fourth octet. 236 falls in the block from 224 to 239. The network address is the start of the block: 192.168.62.224."
+    },
+    {
+      "id": "network-c-78dde7e7",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 192.168.93.71/26?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.93.96"
+        },
+        {
+          "id": "B",
+          "text": "192.168.93.64"
+        },
+        {
+          "id": "C",
+          "text": "192.168.93.128"
+        },
+        {
+          "id": "D",
+          "text": "192.168.93.127"
+        }
+      ],
+      "answer": "B",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 71 falls in the block from 64 to 127. The network address is the start of the block: 192.168.93.64."
+    },
+    {
+      "id": "broadcast-t-9e377b35",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 172.21.79.227/29?",
+      "shell": "answer>",
+      "accept": [
+        "172.21.79.231"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 227 falls in the block from 224 to 231. The broadcast address is the end of the block: 172.21.79.231."
+    },
+    {
+      "id": "broadcast-t-3c6ef4e6",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 172.20.23.56/27?",
+      "shell": "answer>",
+      "accept": [
+        "172.20.23.63"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /27 mask is 255.255.255.224. 256 - 224 = 32, so subnets go up in steps of 32 in the fourth octet. 56 falls in the block from 32 to 63. The broadcast address is the end of the block: 172.20.23.63."
+    },
+    {
+      "id": "broadcast-t-daa66e97",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 10.140.167.247/26?",
+      "shell": "answer>",
+      "accept": [
+        "10.140.167.255"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 247 falls in the block from 192 to 255. The broadcast address is the end of the block: 10.140.167.255."
+    },
+    {
+      "id": "broadcast-t-78dde848",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 10.144.88.105/29?",
+      "shell": "answer>",
+      "accept": [
+        "10.144.88.111"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 105 falls in the block from 104 to 111. The broadcast address is the end of the block: 10.144.88.111."
+    },
+    {
+      "id": "broadcast-c-9e377b35",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 172.21.79.227/29?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.21.79.227"
+        },
+        {
+          "id": "B",
+          "text": "172.21.79.231"
+        },
+        {
+          "id": "C",
+          "text": "172.21.79.239"
+        },
+        {
+          "id": "D",
+          "text": "172.21.79.223"
+        }
+      ],
+      "answer": "B",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 227 falls in the block from 224 to 231. The broadcast address is the end of the block: 172.21.79.231."
+    },
+    {
+      "id": "broadcast-c-3c6ef4e6",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 172.20.23.56/27?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.20.23.47"
+        },
+        {
+          "id": "B",
+          "text": "172.20.23.31"
+        },
+        {
+          "id": "C",
+          "text": "172.20.23.62"
+        },
+        {
+          "id": "D",
+          "text": "172.20.23.63"
+        }
+      ],
+      "answer": "D",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /27 mask is 255.255.255.224. 256 - 224 = 32, so subnets go up in steps of 32 in the fourth octet. 56 falls in the block from 32 to 63. The broadcast address is the end of the block: 172.20.23.63."
+    },
+    {
+      "id": "broadcast-c-daa66e97",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 10.140.167.247/26?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.140.167.223"
+        },
+        {
+          "id": "B",
+          "text": "10.140.168.0"
+        },
+        {
+          "id": "C",
+          "text": "10.140.168.63"
+        },
+        {
+          "id": "D",
+          "text": "10.140.167.255"
+        }
+      ],
+      "answer": "D",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 247 falls in the block from 192 to 255. The broadcast address is the end of the block: 10.140.167.255."
+    },
+    {
+      "id": "broadcast-c-78dde848",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 10.144.88.105/29?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.144.88.110"
+        },
+        {
+          "id": "B",
+          "text": "10.144.88.103"
+        },
+        {
+          "id": "C",
+          "text": "10.144.88.111"
+        },
+        {
+          "id": "D",
+          "text": "10.144.88.107"
+        }
+      ],
+      "answer": "C",
+      "category": "Network and broadcast",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 105 falls in the block from 104 to 111. The broadcast address is the end of the block: 10.144.88.111."
+    },
+    {
+      "id": "first-host-t-9e377b96",
+      "type": "command",
+      "prompt": "What is the first usable host address in the subnet of 10.4.252.244/23?",
+      "shell": "answer>",
+      "accept": [
+        "10.4.252.1"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /23 mask is 255.255.254.0. 256 - 254 = 2, so subnets go up in steps of 2 in the third octet. 252 falls in the block from 252 to 253. The network address is 10.4.252.0, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-t-3c6ef547",
+      "type": "command",
+      "prompt": "What is the first usable host address in the subnet of 10.236.7.66/29?",
+      "shell": "answer>",
+      "accept": [
+        "10.236.7.65"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 66 falls in the block from 64 to 71. The network address is 10.236.7.64, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-t-daa66ef8",
+      "type": "command",
+      "prompt": "What is the first usable host address in the subnet of 10.214.19.191/21?",
+      "shell": "answer>",
+      "accept": [
+        "10.214.16.1"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 19 falls in the block from 16 to 23. The network address is 10.214.16.0, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-t-78dde8a9",
+      "type": "command",
+      "prompt": "What is the first usable host address in the subnet of 10.236.118.162/28?",
+      "shell": "answer>",
+      "accept": [
+        "10.236.118.161"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /28 mask is 255.255.255.240. 256 - 240 = 16, so subnets go up in steps of 16 in the fourth octet. 162 falls in the block from 160 to 175. The network address is 10.236.118.160, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-c-9e377b96",
+      "type": "multiple-choice",
+      "prompt": "What is the first usable host address in the subnet of 10.4.252.244/23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.4.250.1"
+        },
+        {
+          "id": "B",
+          "text": "10.4.252.0"
+        },
+        {
+          "id": "C",
+          "text": "10.4.252.1"
+        },
+        {
+          "id": "D",
+          "text": "10.4.254.1"
+        }
+      ],
+      "answer": "C",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /23 mask is 255.255.254.0. 256 - 254 = 2, so subnets go up in steps of 2 in the third octet. 252 falls in the block from 252 to 253. The network address is 10.4.252.0, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-c-3c6ef547",
+      "type": "multiple-choice",
+      "prompt": "What is the first usable host address in the subnet of 10.236.7.66/29?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.236.7.73"
+        },
+        {
+          "id": "B",
+          "text": "10.236.7.65"
+        },
+        {
+          "id": "C",
+          "text": "10.236.7.57"
+        },
+        {
+          "id": "D",
+          "text": "10.236.7.64"
+        }
+      ],
+      "answer": "B",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 66 falls in the block from 64 to 71. The network address is 10.236.7.64, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-c-daa66ef8",
+      "type": "multiple-choice",
+      "prompt": "What is the first usable host address in the subnet of 10.214.19.191/21?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.214.8.1"
+        },
+        {
+          "id": "B",
+          "text": "10.214.16.2"
+        },
+        {
+          "id": "C",
+          "text": "10.214.16.0"
+        },
+        {
+          "id": "D",
+          "text": "10.214.16.1"
+        }
+      ],
+      "answer": "D",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 19 falls in the block from 16 to 23. The network address is 10.214.16.0, and the first host comes right after it."
+    },
+    {
+      "id": "first-host-c-78dde8a9",
+      "type": "multiple-choice",
+      "prompt": "What is the first usable host address in the subnet of 10.236.118.162/28?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.236.118.162"
+        },
+        {
+          "id": "B",
+          "text": "10.236.118.177"
+        },
+        {
+          "id": "C",
+          "text": "10.236.118.145"
+        },
+        {
+          "id": "D",
+          "text": "10.236.118.161"
+        }
+      ],
+      "answer": "D",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /28 mask is 255.255.255.240. 256 - 240 = 16, so subnets go up in steps of 16 in the fourth octet. 162 falls in the block from 160 to 175. The network address is 10.236.118.160, and the first host comes right after it."
+    },
+    {
+      "id": "last-host-t-9e377bf7",
+      "type": "command",
+      "prompt": "What is the last usable host address in the subnet of 172.29.73.207/26?",
+      "shell": "answer>",
+      "accept": [
+        "172.29.73.254"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 207 falls in the block from 192 to 255. The broadcast address is 172.29.73.255, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-t-3c6ef5a8",
+      "type": "command",
+      "prompt": "What is the last usable host address in the subnet of 192.168.52.219/20?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.63.254"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /20 mask is 255.255.240.0. 256 - 240 = 16, so subnets go up in steps of 16 in the third octet. 52 falls in the block from 48 to 63. The broadcast address is 192.168.63.255, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-t-daa66f59",
+      "type": "command",
+      "prompt": "What is the last usable host address in the subnet of 172.22.140.157/20?",
+      "shell": "answer>",
+      "accept": [
+        "172.22.143.254"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /20 mask is 255.255.240.0. 256 - 240 = 16, so subnets go up in steps of 16 in the third octet. 140 falls in the block from 128 to 143. The broadcast address is 172.22.143.255, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-t-78dde90a",
+      "type": "command",
+      "prompt": "What is the last usable host address in the subnet of 10.12.162.44/25?",
+      "shell": "answer>",
+      "accept": [
+        "10.12.162.126"
+      ],
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 44 falls in the block from 0 to 127. The broadcast address is 10.12.162.127, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-c-9e377bf7",
+      "type": "multiple-choice",
+      "prompt": "What is the last usable host address in the subnet of 172.29.73.207/26?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.29.73.255"
+        },
+        {
+          "id": "B",
+          "text": "172.29.73.254"
+        },
+        {
+          "id": "C",
+          "text": "172.29.73.253"
+        },
+        {
+          "id": "D",
+          "text": "172.29.74.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 207 falls in the block from 192 to 255. The broadcast address is 172.29.73.255, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-c-3c6ef5a8",
+      "type": "multiple-choice",
+      "prompt": "What is the last usable host address in the subnet of 192.168.52.219/20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.63.254"
+        },
+        {
+          "id": "B",
+          "text": "192.168.64.0"
+        },
+        {
+          "id": "C",
+          "text": "192.168.63.255"
+        },
+        {
+          "id": "D",
+          "text": "192.168.79.254"
+        }
+      ],
+      "answer": "A",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /20 mask is 255.255.240.0. 256 - 240 = 16, so subnets go up in steps of 16 in the third octet. 52 falls in the block from 48 to 63. The broadcast address is 192.168.63.255, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-c-daa66f59",
+      "type": "multiple-choice",
+      "prompt": "What is the last usable host address in the subnet of 172.22.140.157/20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.22.143.255"
+        },
+        {
+          "id": "B",
+          "text": "172.22.159.254"
+        },
+        {
+          "id": "C",
+          "text": "172.22.143.253"
+        },
+        {
+          "id": "D",
+          "text": "172.22.143.254"
+        }
+      ],
+      "answer": "D",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /20 mask is 255.255.240.0. 256 - 240 = 16, so subnets go up in steps of 16 in the third octet. 140 falls in the block from 128 to 143. The broadcast address is 172.22.143.255, and the last host comes right before it."
+    },
+    {
+      "id": "last-host-c-78dde90a",
+      "type": "multiple-choice",
+      "prompt": "What is the last usable host address in the subnet of 10.12.162.44/25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.12.162.126"
+        },
+        {
+          "id": "B",
+          "text": "10.12.162.254"
+        },
+        {
+          "id": "C",
+          "text": "10.12.162.128"
+        },
+        {
+          "id": "D",
+          "text": "10.12.162.125"
+        }
+      ],
+      "answer": "A",
+      "category": "Host ranges",
+      "difficulty": "intermediate",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 44 falls in the block from 0 to 127. The broadcast address is 10.12.162.127, and the last host comes right before it."
+    },
+    {
+      "id": "network-wide-t-9e377c58",
+      "type": "command",
+      "prompt": "What is the network address of 192.168.90.101/17?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.0.0",
+        "192.168.0.0/17"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /17 mask is 255.255.128.0. 256 - 128 = 128, so subnets go up in steps of 128 in the third octet. 90 falls in the block from 0 to 127. The network address is the start of the block and the octets after it are 0: 192.168.0.0."
+    },
+    {
+      "id": "network-wide-t-3c6ef609",
+      "type": "command",
+      "prompt": "What is the network address of 172.20.107.250/23?",
+      "shell": "answer>",
+      "accept": [
+        "172.20.106.0",
+        "172.20.106.0/23"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /23 mask is 255.255.254.0. 256 - 254 = 2, so subnets go up in steps of 2 in the third octet. 107 falls in the block from 106 to 107. The network address is the start of the block and the octets after it are 0: 172.20.106.0."
+    },
+    {
+      "id": "network-wide-t-daa66fba",
+      "type": "command",
+      "prompt": "What is the network address of 10.118.72.12/18?",
+      "shell": "answer>",
+      "accept": [
+        "10.118.64.0",
+        "10.118.64.0/18"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /18 mask is 255.255.192.0. 256 - 192 = 64, so subnets go up in steps of 64 in the third octet. 72 falls in the block from 64 to 127. The network address is the start of the block and the octets after it are 0: 10.118.64.0."
+    },
+    {
+      "id": "network-wide-t-78dde96b",
+      "type": "command",
+      "prompt": "What is the network address of 172.19.52.234/19?",
+      "shell": "answer>",
+      "accept": [
+        "172.19.32.0",
+        "172.19.32.0/19"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /19 mask is 255.255.224.0. 256 - 224 = 32, so subnets go up in steps of 32 in the third octet. 52 falls in the block from 32 to 63. The network address is the start of the block and the octets after it are 0: 172.19.32.0."
+    },
+    {
+      "id": "network-wide-c-9e377c58",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 192.168.90.101/17?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.128.0"
+        },
+        {
+          "id": "B",
+          "text": "192.167.128.0"
+        },
+        {
+          "id": "C",
+          "text": "192.168.0.0"
+        },
+        {
+          "id": "D",
+          "text": "192.168.64.0"
+        }
+      ],
+      "answer": "C",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /17 mask is 255.255.128.0. 256 - 128 = 128, so subnets go up in steps of 128 in the third octet. 90 falls in the block from 0 to 127. The network address is the start of the block and the octets after it are 0: 192.168.0.0."
+    },
+    {
+      "id": "network-wide-c-3c6ef609",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 172.20.107.250/23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.20.104.0"
+        },
+        {
+          "id": "B",
+          "text": "172.20.107.255"
+        },
+        {
+          "id": "C",
+          "text": "172.20.107.0"
+        },
+        {
+          "id": "D",
+          "text": "172.20.106.0"
+        }
+      ],
+      "answer": "D",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /23 mask is 255.255.254.0. 256 - 254 = 2, so subnets go up in steps of 2 in the third octet. 107 falls in the block from 106 to 107. The network address is the start of the block and the octets after it are 0: 172.20.106.0."
+    },
+    {
+      "id": "network-wide-c-daa66fba",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 10.118.72.12/18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.118.96.0"
+        },
+        {
+          "id": "B",
+          "text": "10.118.128.0"
+        },
+        {
+          "id": "C",
+          "text": "10.118.127.255"
+        },
+        {
+          "id": "D",
+          "text": "10.118.64.0"
+        }
+      ],
+      "answer": "D",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /18 mask is 255.255.192.0. 256 - 192 = 64, so subnets go up in steps of 64 in the third octet. 72 falls in the block from 64 to 127. The network address is the start of the block and the octets after it are 0: 10.118.64.0."
+    },
+    {
+      "id": "network-wide-c-78dde96b",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of 172.19.52.234/19?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.19.64.0"
+        },
+        {
+          "id": "B",
+          "text": "172.19.48.0"
+        },
+        {
+          "id": "C",
+          "text": "172.19.0.0"
+        },
+        {
+          "id": "D",
+          "text": "172.19.32.0"
+        }
+      ],
+      "answer": "D",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /19 mask is 255.255.224.0. 256 - 224 = 32, so subnets go up in steps of 32 in the third octet. 52 falls in the block from 32 to 63. The network address is the start of the block and the octets after it are 0: 172.19.32.0."
+    },
+    {
+      "id": "broadcast-wide-t-9e377cb9",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 192.168.37.96/18?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.63.255"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /18 mask is 255.255.192.0. 256 - 192 = 64, so subnets go up in steps of 64 in the third octet. 37 falls in the block from 0 to 63. The broadcast address is the end of the block and the octets after it are 255: 192.168.63.255."
+    },
+    {
+      "id": "broadcast-wide-t-3c6ef66a",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 10.77.78.7/21?",
+      "shell": "answer>",
+      "accept": [
+        "10.77.79.255"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 78 falls in the block from 72 to 79. The broadcast address is the end of the block and the octets after it are 255: 10.77.79.255."
+    },
+    {
+      "id": "broadcast-wide-t-daa6701b",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 10.163.219.40/17?",
+      "shell": "answer>",
+      "accept": [
+        "10.163.255.255"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /17 mask is 255.255.128.0. 256 - 128 = 128, so subnets go up in steps of 128 in the third octet. 219 falls in the block from 128 to 255. The broadcast address is the end of the block and the octets after it are 255: 10.163.255.255."
+    },
+    {
+      "id": "broadcast-wide-t-78dde9cc",
+      "type": "command",
+      "prompt": "What is the broadcast address of the subnet that holds 10.23.95.108/17?",
+      "shell": "answer>",
+      "accept": [
+        "10.23.127.255"
+      ],
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /17 mask is 255.255.128.0. 256 - 128 = 128, so subnets go up in steps of 128 in the third octet. 95 falls in the block from 0 to 127. The broadcast address is the end of the block and the octets after it are 255: 10.23.127.255."
+    },
+    {
+      "id": "broadcast-wide-c-9e377cb9",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 192.168.37.96/18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.64.0"
+        },
+        {
+          "id": "B",
+          "text": "192.168.63.255"
+        },
+        {
+          "id": "C",
+          "text": "192.168.63.254"
+        },
+        {
+          "id": "D",
+          "text": "192.167.255.255"
+        }
+      ],
+      "answer": "B",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /18 mask is 255.255.192.0. 256 - 192 = 64, so subnets go up in steps of 64 in the third octet. 37 falls in the block from 0 to 63. The broadcast address is the end of the block and the octets after it are 255: 192.168.63.255."
+    },
+    {
+      "id": "broadcast-wide-c-3c6ef66a",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 10.77.78.7/21?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.77.75.255"
+        },
+        {
+          "id": "B",
+          "text": "10.77.80.0"
+        },
+        {
+          "id": "C",
+          "text": "10.77.87.255"
+        },
+        {
+          "id": "D",
+          "text": "10.77.79.255"
+        }
+      ],
+      "answer": "D",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 78 falls in the block from 72 to 79. The broadcast address is the end of the block and the octets after it are 255: 10.77.79.255."
+    },
+    {
+      "id": "broadcast-wide-c-daa6701b",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 10.163.219.40/17?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.163.191.255"
+        },
+        {
+          "id": "B",
+          "text": "10.163.255.255"
+        },
+        {
+          "id": "C",
+          "text": "10.163.127.255"
+        },
+        {
+          "id": "D",
+          "text": "10.164.0.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /17 mask is 255.255.128.0. 256 - 128 = 128, so subnets go up in steps of 128 in the third octet. 219 falls in the block from 128 to 255. The broadcast address is the end of the block and the octets after it are 255: 10.163.255.255."
+    },
+    {
+      "id": "broadcast-wide-c-78dde9cc",
+      "type": "multiple-choice",
+      "prompt": "What is the broadcast address of the subnet that holds 10.23.95.108/17?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.23.127.255"
+        },
+        {
+          "id": "B",
+          "text": "10.22.255.255"
+        },
+        {
+          "id": "C",
+          "text": "10.23.63.255"
+        },
+        {
+          "id": "D",
+          "text": "10.23.127.254"
+        }
+      ],
+      "answer": "A",
+      "category": "Network and broadcast",
+      "difficulty": "advanced",
+      "explanation": "A /17 mask is 255.255.128.0. 256 - 128 = 128, so subnets go up in steps of 128 in the third octet. 95 falls in the block from 0 to 127. The broadcast address is the end of the block and the octets after it are 255: 10.23.127.255."
+    },
+    {
+      "id": "same-subnet-c-9e377d1a",
+      "type": "multiple-choice",
+      "prompt": "Which address is in the same subnet as 10.254.56.38/21?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.254.56.87"
+        },
+        {
+          "id": "B",
+          "text": "10.254.77.70"
+        },
+        {
+          "id": "C",
+          "text": "10.254.42.70"
+        },
+        {
+          "id": "D",
+          "text": "10.254.48.93"
+        }
+      ],
+      "answer": "A",
+      "category": "Host ranges",
+      "difficulty": "advanced",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 56 falls in the block from 56 to 63. The subnet runs from 10.254.56.0 to 10.254.63.255."
+    },
+    {
+      "id": "same-subnet-c-3c6ef6cb",
+      "type": "multiple-choice",
+      "prompt": "Which address is in the same subnet as 192.168.218.156/25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.218.225"
+        },
+        {
+          "id": "B",
+          "text": "192.168.218.24"
+        },
+        {
+          "id": "C",
+          "text": "192.168.217.233"
+        },
+        {
+          "id": "D",
+          "text": "192.168.219.232"
+        }
+      ],
+      "answer": "A",
+      "category": "Host ranges",
+      "difficulty": "advanced",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 156 falls in the block from 128 to 255. The subnet runs from 192.168.218.128 to 192.168.218.255."
+    },
+    {
+      "id": "same-subnet-c-daa6707c",
+      "type": "multiple-choice",
+      "prompt": "Which address is in the same subnet as 10.197.136.209/26?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.197.136.124"
+        },
+        {
+          "id": "B",
+          "text": "10.197.136.233"
+        },
+        {
+          "id": "C",
+          "text": "10.197.137.87"
+        },
+        {
+          "id": "D",
+          "text": "10.197.137.51"
+        }
+      ],
+      "answer": "B",
+      "category": "Host ranges",
+      "difficulty": "advanced",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 209 falls in the block from 192 to 255. The subnet runs from 10.197.136.192 to 10.197.136.255."
+    },
+    {
+      "id": "same-subnet-c-78ddea2d",
+      "type": "multiple-choice",
+      "prompt": "Which address is in the same subnet as 172.28.151.136/23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.28.149.79"
+        },
+        {
+          "id": "B",
+          "text": "172.28.152.154"
+        },
+        {
+          "id": "C",
+          "text": "172.28.146.30"
+        },
+        {
+          "id": "D",
+          "text": "172.28.151.120"
+        }
+      ],
+      "answer": "D",
+      "category": "Host ranges",
+      "difficulty": "advanced",
+      "explanation": "A /23 mask is 255.255.254.0. 256 - 254 = 2, so subnets go up in steps of 2 in the third octet. 151 falls in the block from 150 to 151. The subnet runs from 172.28.150.0 to 172.28.151.255."
+    },
+    {
+      "id": "next-subnet-t-9e377d7b",
+      "type": "command",
+      "prompt": "What is the network address of the /22 subnet that comes right after 10.80.80.0/22?",
+      "shell": "answer>",
+      "accept": [
+        "10.80.84.0",
+        "10.80.84.0/22"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /22 mask is 255.255.252.0, so subnets go up in steps of 4 in the third octet. After 10.80.80.0 comes 10.80.84.0."
+    },
+    {
+      "id": "next-subnet-t-3c6ef72c",
+      "type": "command",
+      "prompt": "What is the network address of the /25 subnet that comes right after 172.24.119.128/25?",
+      "shell": "answer>",
+      "accept": [
+        "172.24.120.0",
+        "172.24.120.0/25"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /25 mask is 255.255.255.128, so subnets go up in steps of 128 in the fourth octet. After 172.24.119.128 comes 172.24.120.0."
+    },
+    {
+      "id": "next-subnet-t-daa670dd",
+      "type": "command",
+      "prompt": "What is the network address of the /20 subnet that comes right after 172.20.0.0/20?",
+      "shell": "answer>",
+      "accept": [
+        "172.20.16.0",
+        "172.20.16.0/20"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /20 mask is 255.255.240.0, so subnets go up in steps of 16 in the third octet. After 172.20.0.0 comes 172.20.16.0."
+    },
+    {
+      "id": "next-subnet-t-78ddea8e",
+      "type": "command",
+      "prompt": "What is the network address of the /26 subnet that comes right after 192.168.30.0/26?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.30.64",
+        "192.168.30.64/26"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /26 mask is 255.255.255.192, so subnets go up in steps of 64 in the fourth octet. After 192.168.30.0 comes 192.168.30.64."
+    },
+    {
+      "id": "next-subnet-c-9e377d7b",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of the /22 subnet that comes right after 10.80.80.0/22?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.80.84.0"
+        },
+        {
+          "id": "B",
+          "text": "10.80.82.0"
+        },
+        {
+          "id": "C",
+          "text": "10.80.83.255"
+        },
+        {
+          "id": "D",
+          "text": "10.80.84.1"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /22 mask is 255.255.252.0, so subnets go up in steps of 4 in the third octet. After 10.80.80.0 comes 10.80.84.0."
+    },
+    {
+      "id": "next-subnet-c-3c6ef72c",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of the /25 subnet that comes right after 172.24.119.128/25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.24.120.0"
+        },
+        {
+          "id": "B",
+          "text": "172.24.119.192"
+        },
+        {
+          "id": "C",
+          "text": "172.24.119.255"
+        },
+        {
+          "id": "D",
+          "text": "172.24.120.1"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /25 mask is 255.255.255.128, so subnets go up in steps of 128 in the fourth octet. After 172.24.119.128 comes 172.24.120.0."
+    },
+    {
+      "id": "next-subnet-c-daa670dd",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of the /20 subnet that comes right after 172.20.0.0/20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.20.15.255"
+        },
+        {
+          "id": "B",
+          "text": "172.20.16.0"
+        },
+        {
+          "id": "C",
+          "text": "172.20.16.1"
+        },
+        {
+          "id": "D",
+          "text": "172.20.8.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /20 mask is 255.255.240.0, so subnets go up in steps of 16 in the third octet. After 172.20.0.0 comes 172.20.16.0."
+    },
+    {
+      "id": "next-subnet-c-78ddea8e",
+      "type": "multiple-choice",
+      "prompt": "What is the network address of the /26 subnet that comes right after 192.168.30.0/26?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.30.64"
+        },
+        {
+          "id": "B",
+          "text": "192.168.30.128"
+        },
+        {
+          "id": "C",
+          "text": "192.168.30.63"
+        },
+        {
+          "id": "D",
+          "text": "192.168.30.32"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "A /26 mask is 255.255.255.192, so subnets go up in steps of 64 in the fourth octet. After 192.168.30.0 comes 192.168.30.64."
+    },
+    {
+      "id": "fit-hosts-t-9e377ddc",
+      "type": "command",
+      "prompt": "A subnet needs room for 181 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "shell": "answer>",
+      "accept": [
+        "/24",
+        "24",
+        "255.255.255.0"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "8 host bits give 2^8 - 2 = 254 hosts, and 7 would give only 126. 32 - 8 = 24."
+    },
+    {
+      "id": "fit-hosts-t-3c6ef78d",
+      "type": "command",
+      "prompt": "A subnet needs room for 18 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "shell": "answer>",
+      "accept": [
+        "/27",
+        "27",
+        "255.255.255.224"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "5 host bits give 2^5 - 2 = 30 hosts, and 4 would give only 14. 32 - 5 = 27."
+    },
+    {
+      "id": "fit-hosts-t-daa6713e",
+      "type": "command",
+      "prompt": "A subnet needs room for 23 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "shell": "answer>",
+      "accept": [
+        "/27",
+        "27",
+        "255.255.255.224"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "5 host bits give 2^5 - 2 = 30 hosts, and 4 would give only 14. 32 - 5 = 27."
+    },
+    {
+      "id": "fit-hosts-t-78ddeaef",
+      "type": "command",
+      "prompt": "A subnet needs room for 38 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "shell": "answer>",
+      "accept": [
+        "/26",
+        "26",
+        "255.255.255.192"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "6 host bits give 2^6 - 2 = 62 hosts, and 5 would give only 30. 32 - 6 = 26."
+    },
+    {
+      "id": "fit-hosts-c-9e377ddc",
+      "type": "multiple-choice",
+      "prompt": "A subnet needs room for 181 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/22"
+        },
+        {
+          "id": "B",
+          "text": "/26"
+        },
+        {
+          "id": "C",
+          "text": "/23"
+        },
+        {
+          "id": "D",
+          "text": "/24"
+        }
+      ],
+      "answer": "D",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "8 host bits give 2^8 - 2 = 254 hosts, and 7 would give only 126. 32 - 8 = 24."
+    },
+    {
+      "id": "fit-hosts-c-3c6ef78d",
+      "type": "multiple-choice",
+      "prompt": "A subnet needs room for 18 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/27"
+        },
+        {
+          "id": "B",
+          "text": "/26"
+        },
+        {
+          "id": "C",
+          "text": "/29"
+        },
+        {
+          "id": "D",
+          "text": "/25"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "5 host bits give 2^5 - 2 = 30 hosts, and 4 would give only 14. 32 - 5 = 27."
+    },
+    {
+      "id": "fit-hosts-c-daa6713e",
+      "type": "multiple-choice",
+      "prompt": "A subnet needs room for 23 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/26"
+        },
+        {
+          "id": "B",
+          "text": "/29"
+        },
+        {
+          "id": "C",
+          "text": "/27"
+        },
+        {
+          "id": "D",
+          "text": "/28"
+        }
+      ],
+      "answer": "C",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "5 host bits give 2^5 - 2 = 30 hosts, and 4 would give only 14. 32 - 5 = 27."
+    },
+    {
+      "id": "fit-hosts-c-78ddeaef",
+      "type": "multiple-choice",
+      "prompt": "A subnet needs room for 38 hosts. What is the longest prefix (the smallest subnet) that fits them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "/25"
+        },
+        {
+          "id": "B",
+          "text": "/27"
+        },
+        {
+          "id": "C",
+          "text": "/24"
+        },
+        {
+          "id": "D",
+          "text": "/26"
+        }
+      ],
+      "answer": "D",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "6 host bits give 2^6 - 2 = 62 hosts, and 5 would give only 30. 32 - 6 = 26."
+    },
+    {
+      "id": "subnets-in-t-9e377e3d",
+      "type": "command",
+      "prompt": "How many /26 subnets fit in 10.76.240.0/21?",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "26 - 21 = 5 borrowed bits, and 2^5 = 32."
+    },
+    {
+      "id": "subnets-in-t-3c6ef7ee",
+      "type": "command",
+      "prompt": "How many /21 subnets fit in 172.31.160.0/20?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "21 - 20 = 1 borrowed bit, and 2^1 = 2."
+    },
+    {
+      "id": "subnets-in-t-daa6719f",
+      "type": "command",
+      "prompt": "How many /30 subnets fit in 10.198.88.0/24?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "30 - 24 = 6 borrowed bits, and 2^6 = 64."
+    },
+    {
+      "id": "subnets-in-t-78ddeb50",
+      "type": "command",
+      "prompt": "How many /24 subnets fit in 172.28.196.0/22?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "24 - 22 = 2 borrowed bits, and 2^2 = 4."
+    },
+    {
+      "id": "subnets-in-c-9e377e3d",
+      "type": "multiple-choice",
+      "prompt": "How many /26 subnets fit in 10.76.240.0/21?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "32"
+        },
+        {
+          "id": "C",
+          "text": "128"
+        },
+        {
+          "id": "D",
+          "text": "62"
+        }
+      ],
+      "answer": "B",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "26 - 21 = 5 borrowed bits, and 2^5 = 32."
+    },
+    {
+      "id": "subnets-in-c-3c6ef7ee",
+      "type": "multiple-choice",
+      "prompt": "How many /21 subnets fit in 172.31.160.0/20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "2046"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "C",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "21 - 20 = 1 borrowed bit, and 2^1 = 2."
+    },
+    {
+      "id": "subnets-in-c-daa6719f",
+      "type": "multiple-choice",
+      "prompt": "How many /30 subnets fit in 10.198.88.0/24?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "64"
+        },
+        {
+          "id": "B",
+          "text": "128"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "256"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "30 - 24 = 6 borrowed bits, and 2^6 = 64."
+    },
+    {
+      "id": "subnets-in-c-78ddeb50",
+      "type": "multiple-choice",
+      "prompt": "How many /24 subnets fit in 172.28.196.0/22?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "254"
+        }
+      ],
+      "answer": "A",
+      "category": "Sizing subnets",
+      "difficulty": "advanced",
+      "explanation": "24 - 22 = 2 borrowed bits, and 2^2 = 4."
+    },
+    {
+      "id": "summary-t-9e377e9e",
+      "type": "command",
+      "prompt": "Which single summary route covers exactly these 2 networks?",
+      "shell": "answer>",
+      "accept": [
+        "172.30.234.0/23",
+        "172.30.234.0 /23",
+        "172.30.234.0 255.255.254.0"
+      ],
+      "code": "172.30.234.0/24\n172.30.235.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "2 networks in a row need 1 fewer prefix bit: 24 - 1 = 23. A /23 is 2 wide in the third octet, and 234 is a multiple of 2, so it starts at 172.30.234.0."
+    },
+    {
+      "id": "summary-t-3c6ef84f",
+      "type": "command",
+      "prompt": "Which single summary route covers exactly these 8 networks?",
+      "shell": "answer>",
+      "accept": [
+        "172.21.24.0/21",
+        "172.21.24.0 /21",
+        "172.21.24.0 255.255.248.0"
+      ],
+      "code": "172.21.24.0/24\n172.21.25.0/24\n172.21.26.0/24\n172.21.27.0/24\n172.21.28.0/24\n172.21.29.0/24\n172.21.30.0/24\n172.21.31.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "8 networks in a row need 3 fewer prefix bits: 24 - 3 = 21. A /21 is 8 wide in the third octet, and 24 is a multiple of 8, so it starts at 172.21.24.0."
+    },
+    {
+      "id": "summary-t-daa67200",
+      "type": "command",
+      "prompt": "Which single summary route covers exactly these 8 networks?",
+      "shell": "answer>",
+      "accept": [
+        "172.27.232.0/21",
+        "172.27.232.0 /21",
+        "172.27.232.0 255.255.248.0"
+      ],
+      "code": "172.27.232.0/24\n172.27.233.0/24\n172.27.234.0/24\n172.27.235.0/24\n172.27.236.0/24\n172.27.237.0/24\n172.27.238.0/24\n172.27.239.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "8 networks in a row need 3 fewer prefix bits: 24 - 3 = 21. A /21 is 8 wide in the third octet, and 232 is a multiple of 8, so it starts at 172.27.232.0."
+    },
+    {
+      "id": "summary-t-78ddebb1",
+      "type": "command",
+      "prompt": "Which single summary route covers exactly these 2 networks?",
+      "shell": "answer>",
+      "accept": [
+        "172.21.60.0/23",
+        "172.21.60.0 /23",
+        "172.21.60.0 255.255.254.0"
+      ],
+      "code": "172.21.60.0/24\n172.21.61.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "2 networks in a row need 1 fewer prefix bit: 24 - 1 = 23. A /23 is 2 wide in the third octet, and 60 is a multiple of 2, so it starts at 172.21.60.0."
+    },
+    {
+      "id": "summary-c-9e377e9e",
+      "type": "multiple-choice",
+      "prompt": "Which single summary route covers exactly these 2 networks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.30.234.0/24"
+        },
+        {
+          "id": "B",
+          "text": "172.30.234.0/23"
+        },
+        {
+          "id": "C",
+          "text": "172.30.235.0/23"
+        },
+        {
+          "id": "D",
+          "text": "172.30.232.0/22"
+        }
+      ],
+      "answer": "B",
+      "code": "172.30.234.0/24\n172.30.235.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "2 networks in a row need 1 fewer prefix bit: 24 - 1 = 23. A /23 is 2 wide in the third octet, and 234 is a multiple of 2, so it starts at 172.30.234.0."
+    },
+    {
+      "id": "summary-c-3c6ef84f",
+      "type": "multiple-choice",
+      "prompt": "Which single summary route covers exactly these 8 networks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.21.16.0/20"
+        },
+        {
+          "id": "B",
+          "text": "172.21.24.0/21"
+        },
+        {
+          "id": "C",
+          "text": "172.21.24.0/23"
+        },
+        {
+          "id": "D",
+          "text": "172.21.24.0/22"
+        }
+      ],
+      "answer": "B",
+      "code": "172.21.24.0/24\n172.21.25.0/24\n172.21.26.0/24\n172.21.27.0/24\n172.21.28.0/24\n172.21.29.0/24\n172.21.30.0/24\n172.21.31.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "8 networks in a row need 3 fewer prefix bits: 24 - 3 = 21. A /21 is 8 wide in the third octet, and 24 is a multiple of 8, so it starts at 172.21.24.0."
+    },
+    {
+      "id": "summary-c-daa67200",
+      "type": "multiple-choice",
+      "prompt": "Which single summary route covers exactly these 8 networks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.27.232.0/23"
+        },
+        {
+          "id": "B",
+          "text": "172.27.239.0/21"
+        },
+        {
+          "id": "C",
+          "text": "172.27.232.0/21"
+        },
+        {
+          "id": "D",
+          "text": "172.27.232.0/22"
+        }
+      ],
+      "answer": "C",
+      "code": "172.27.232.0/24\n172.27.233.0/24\n172.27.234.0/24\n172.27.235.0/24\n172.27.236.0/24\n172.27.237.0/24\n172.27.238.0/24\n172.27.239.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "8 networks in a row need 3 fewer prefix bits: 24 - 3 = 21. A /21 is 8 wide in the third octet, and 232 is a multiple of 8, so it starts at 172.27.232.0."
+    },
+    {
+      "id": "summary-c-78ddebb1",
+      "type": "multiple-choice",
+      "prompt": "Which single summary route covers exactly these 2 networks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.21.60.0/22"
+        },
+        {
+          "id": "B",
+          "text": "172.21.61.0/23"
+        },
+        {
+          "id": "C",
+          "text": "172.21.60.0/23"
+        },
+        {
+          "id": "D",
+          "text": "172.21.60.0/25"
+        }
+      ],
+      "answer": "C",
+      "code": "172.21.60.0/24\n172.21.61.0/24",
+      "category": "Summary routes",
+      "difficulty": "expert",
+      "explanation": "2 networks in a row need 1 fewer prefix bit: 24 - 1 = 23. A /23 is 2 wide in the third octet, and 60 is a multiple of 2, so it starts at 172.21.60.0."
+    },
+    {
+      "id": "wildcard-prefix-t-9e377eff",
+      "type": "command",
+      "prompt": "What is the wildcard mask of a /21 network?",
+      "shell": "answer>",
+      "accept": [
+        "0.0.7.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.255.248.0. A wildcard mask is 255 minus each octet of the mask: 0.0.7.255."
+    },
+    {
+      "id": "wildcard-prefix-t-3c6ef8b0",
+      "type": "command",
+      "prompt": "What is the wildcard mask of a /22 network?",
+      "shell": "answer>",
+      "accept": [
+        "0.0.3.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.255.252.0. A wildcard mask is 255 minus each octet of the mask: 0.0.3.255."
+    },
+    {
+      "id": "wildcard-prefix-t-daa67261",
+      "type": "command",
+      "prompt": "What is the wildcard mask of a /10 network?",
+      "shell": "answer>",
+      "accept": [
+        "0.63.255.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.192.0.0. A wildcard mask is 255 minus each octet of the mask: 0.63.255.255."
+    },
+    {
+      "id": "wildcard-prefix-t-78ddec12",
+      "type": "command",
+      "prompt": "What is the wildcard mask of a /12 network?",
+      "shell": "answer>",
+      "accept": [
+        "0.15.255.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.240.0.0. A wildcard mask is 255 minus each octet of the mask: 0.15.255.255."
+    },
+    {
+      "id": "wildcard-prefix-c-9e377eff",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask of a /21 network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.255.248.0"
+        },
+        {
+          "id": "B",
+          "text": "0.0.7.255"
+        },
+        {
+          "id": "C",
+          "text": "0.0.3.255"
+        },
+        {
+          "id": "D",
+          "text": "0.0.15.255"
+        }
+      ],
+      "answer": "B",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.255.248.0. A wildcard mask is 255 minus each octet of the mask: 0.0.7.255."
+    },
+    {
+      "id": "wildcard-prefix-c-3c6ef8b0",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask of a /22 network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.0.7.255"
+        },
+        {
+          "id": "B",
+          "text": "0.0.1.255"
+        },
+        {
+          "id": "C",
+          "text": "0.0.0.255"
+        },
+        {
+          "id": "D",
+          "text": "0.0.3.255"
+        }
+      ],
+      "answer": "D",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.255.252.0. A wildcard mask is 255 minus each octet of the mask: 0.0.3.255."
+    },
+    {
+      "id": "wildcard-prefix-c-daa67261",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask of a /10 network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.192.0.0"
+        },
+        {
+          "id": "B",
+          "text": "0.15.255.255"
+        },
+        {
+          "id": "C",
+          "text": "0.63.255.255"
+        },
+        {
+          "id": "D",
+          "text": "0.31.255.255"
+        }
+      ],
+      "answer": "C",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.192.0.0. A wildcard mask is 255 minus each octet of the mask: 0.63.255.255."
+    },
+    {
+      "id": "wildcard-prefix-c-78ddec12",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask of a /12 network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.15.255.255"
+        },
+        {
+          "id": "B",
+          "text": "0.3.255.255"
+        },
+        {
+          "id": "C",
+          "text": "0.7.255.255"
+        },
+        {
+          "id": "D",
+          "text": "0.31.255.255"
+        }
+      ],
+      "answer": "A",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "The mask is 255.240.0.0. A wildcard mask is 255 minus each octet of the mask: 0.15.255.255."
+    },
+    {
+      "id": "wildcard-mask-t-9e377f60",
+      "type": "command",
+      "prompt": "What is the wildcard mask for the subnet mask 255.255.254.0?",
+      "shell": "answer>",
+      "accept": [
+        "0.0.1.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The third octet gives 255 - 254 = 1: 0.0.1.255."
+    },
+    {
+      "id": "wildcard-mask-t-3c6ef911",
+      "type": "command",
+      "prompt": "What is the wildcard mask for the subnet mask 255.252.0.0?",
+      "shell": "answer>",
+      "accept": [
+        "0.3.255.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The second octet gives 255 - 252 = 3: 0.3.255.255."
+    },
+    {
+      "id": "wildcard-mask-t-daa672c2",
+      "type": "command",
+      "prompt": "What is the wildcard mask for the subnet mask 255.255.248.0?",
+      "shell": "answer>",
+      "accept": [
+        "0.0.7.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The third octet gives 255 - 248 = 7: 0.0.7.255."
+    },
+    {
+      "id": "wildcard-mask-t-78ddec73",
+      "type": "command",
+      "prompt": "What is the wildcard mask for the subnet mask 255.255.248.0?",
+      "shell": "answer>",
+      "accept": [
+        "0.0.7.255"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The third octet gives 255 - 248 = 7: 0.0.7.255."
+    },
+    {
+      "id": "wildcard-mask-c-9e377f60",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask for the subnet mask 255.255.254.0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.0.1.255"
+        },
+        {
+          "id": "B",
+          "text": "0.0.2.0"
+        },
+        {
+          "id": "C",
+          "text": "0.0.0.255"
+        },
+        {
+          "id": "D",
+          "text": "0.0.0.127"
+        }
+      ],
+      "answer": "A",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The third octet gives 255 - 254 = 1: 0.0.1.255."
+    },
+    {
+      "id": "wildcard-mask-c-3c6ef911",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask for the subnet mask 255.252.0.0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.3.255.255"
+        },
+        {
+          "id": "B",
+          "text": "0.7.255.255"
+        },
+        {
+          "id": "C",
+          "text": "0.0.255.255"
+        },
+        {
+          "id": "D",
+          "text": "0.4.0.0"
+        }
+      ],
+      "answer": "A",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The second octet gives 255 - 252 = 3: 0.3.255.255."
+    },
+    {
+      "id": "wildcard-mask-c-daa672c2",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask for the subnet mask 255.255.248.0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.0.8.0"
+        },
+        {
+          "id": "B",
+          "text": "0.0.7.255"
+        },
+        {
+          "id": "C",
+          "text": "0.0.1.255"
+        },
+        {
+          "id": "D",
+          "text": "0.0.3.255"
+        }
+      ],
+      "answer": "B",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The third octet gives 255 - 248 = 7: 0.0.7.255."
+    },
+    {
+      "id": "wildcard-mask-c-78ddec73",
+      "type": "multiple-choice",
+      "prompt": "What is the wildcard mask for the subnet mask 255.255.248.0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.0.7.255"
+        },
+        {
+          "id": "B",
+          "text": "0.0.3.255"
+        },
+        {
+          "id": "C",
+          "text": "0.0.1.255"
+        },
+        {
+          "id": "D",
+          "text": "0.0.15.255"
+        }
+      ],
+      "answer": "A",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the mask from 255. The third octet gives 255 - 248 = 7: 0.0.7.255."
+    },
+    {
+      "id": "mask-wildcard-t-9e377fc1",
+      "type": "command",
+      "prompt": "Which subnet mask matches the wildcard mask 0.1.255.255?",
+      "shell": "answer>",
+      "accept": [
+        "255.254.0.0"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.254.0.0, which is /15."
+    },
+    {
+      "id": "mask-wildcard-t-3c6ef972",
+      "type": "command",
+      "prompt": "Which subnet mask matches the wildcard mask 0.0.31.255?",
+      "shell": "answer>",
+      "accept": [
+        "255.255.224.0"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.255.224.0, which is /19."
+    },
+    {
+      "id": "mask-wildcard-t-daa67323",
+      "type": "command",
+      "prompt": "Which subnet mask matches the wildcard mask 0.63.255.255?",
+      "shell": "answer>",
+      "accept": [
+        "255.192.0.0"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.192.0.0, which is /10."
+    },
+    {
+      "id": "mask-wildcard-t-78ddecd4",
+      "type": "command",
+      "prompt": "Which subnet mask matches the wildcard mask 0.0.1.255?",
+      "shell": "answer>",
+      "accept": [
+        "255.255.254.0"
+      ],
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.255.254.0, which is /23."
+    },
+    {
+      "id": "mask-wildcard-c-9e377fc1",
+      "type": "multiple-choice",
+      "prompt": "Which subnet mask matches the wildcard mask 0.1.255.255?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.252.0.0"
+        },
+        {
+          "id": "B",
+          "text": "255.254.0.0"
+        },
+        {
+          "id": "C",
+          "text": "255.255.0.0"
+        },
+        {
+          "id": "D",
+          "text": "255.255.128.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.254.0.0, which is /15."
+    },
+    {
+      "id": "mask-wildcard-c-3c6ef972",
+      "type": "multiple-choice",
+      "prompt": "Which subnet mask matches the wildcard mask 0.0.31.255?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.255.240.0"
+        },
+        {
+          "id": "B",
+          "text": "255.255.224.0"
+        },
+        {
+          "id": "C",
+          "text": "255.255.0.0"
+        },
+        {
+          "id": "D",
+          "text": "255.255.192.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.255.224.0, which is /19."
+    },
+    {
+      "id": "mask-wildcard-c-daa67323",
+      "type": "multiple-choice",
+      "prompt": "Which subnet mask matches the wildcard mask 0.63.255.255?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.0.0.0"
+        },
+        {
+          "id": "B",
+          "text": "255.192.0.0"
+        },
+        {
+          "id": "C",
+          "text": "255.128.0.0"
+        },
+        {
+          "id": "D",
+          "text": "255.224.0.0"
+        }
+      ],
+      "answer": "B",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.192.0.0, which is /10."
+    },
+    {
+      "id": "mask-wildcard-c-78ddecd4",
+      "type": "multiple-choice",
+      "prompt": "Which subnet mask matches the wildcard mask 0.0.1.255?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "255.255.254.0"
+        },
+        {
+          "id": "B",
+          "text": "255.255.0.0"
+        },
+        {
+          "id": "C",
+          "text": "255.255.255.0"
+        },
+        {
+          "id": "D",
+          "text": "255.255.255.128"
+        }
+      ],
+      "answer": "A",
+      "category": "Wildcard masks",
+      "difficulty": "entry",
+      "explanation": "Take each octet of the wildcard from 255: 255.255.254.0, which is /23."
+    },
+    {
+      "id": "acl-entry-t-9e378022",
+      "type": "command",
+      "prompt": "access-list 88 permit must match exactly the subnet that holds 192.168.177.247/25. Give the network address and the wildcard mask that follow it.",
+      "shell": "answer>",
+      "accept": [
+        "192.168.177.128 0.0.0.127"
+      ],
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 247 falls in the block from 128 to 255. The network is 192.168.177.128, and the wildcard of 255.255.255.128 is 0.0.0.127."
+    },
+    {
+      "id": "acl-entry-t-3c6ef9d3",
+      "type": "command",
+      "prompt": "access-list 85 permit must match exactly the subnet that holds 172.18.181.223/21. Give the network address and the wildcard mask that follow it.",
+      "shell": "answer>",
+      "accept": [
+        "172.18.176.0 0.0.7.255"
+      ],
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 181 falls in the block from 176 to 183. The network is 172.18.176.0, and the wildcard of 255.255.248.0 is 0.0.7.255."
+    },
+    {
+      "id": "acl-entry-t-daa67384",
+      "type": "command",
+      "prompt": "access-list 57 permit must match exactly the subnet that holds 10.181.201.16/26. Give the network address and the wildcard mask that follow it.",
+      "shell": "answer>",
+      "accept": [
+        "10.181.201.0 0.0.0.63"
+      ],
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 16 falls in the block from 0 to 63. The network is 10.181.201.0, and the wildcard of 255.255.255.192 is 0.0.0.63."
+    },
+    {
+      "id": "acl-entry-t-78dded35",
+      "type": "command",
+      "prompt": "access-list 7 permit must match exactly the subnet that holds 192.168.62.81/29. Give the network address and the wildcard mask that follow it.",
+      "shell": "answer>",
+      "accept": [
+        "192.168.62.80 0.0.0.7"
+      ],
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 81 falls in the block from 80 to 87. The network is 192.168.62.80, and the wildcard of 255.255.255.248 is 0.0.0.7."
+    },
+    {
+      "id": "acl-entry-c-9e378022",
+      "type": "multiple-choice",
+      "prompt": "access-list 88 permit must match exactly the subnet that holds 192.168.177.247/25. Give the network address and the wildcard mask that follow it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.177.128 0.0.0.255"
+        },
+        {
+          "id": "B",
+          "text": "192.168.178.0 0.0.0.127"
+        },
+        {
+          "id": "C",
+          "text": "192.168.177.128 0.0.0.63"
+        },
+        {
+          "id": "D",
+          "text": "192.168.177.128 0.0.0.127"
+        }
+      ],
+      "answer": "D",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 247 falls in the block from 128 to 255. The network is 192.168.177.128, and the wildcard of 255.255.255.128 is 0.0.0.127."
+    },
+    {
+      "id": "acl-entry-c-3c6ef9d3",
+      "type": "multiple-choice",
+      "prompt": "access-list 85 permit must match exactly the subnet that holds 172.18.181.223/21. Give the network address and the wildcard mask that follow it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.18.184.0 0.0.7.255"
+        },
+        {
+          "id": "B",
+          "text": "172.18.176.0 255.255.248.0"
+        },
+        {
+          "id": "C",
+          "text": "172.18.176.0 0.0.7.255"
+        },
+        {
+          "id": "D",
+          "text": "172.18.176.0 0.0.15.255"
+        }
+      ],
+      "answer": "C",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 181 falls in the block from 176 to 183. The network is 172.18.176.0, and the wildcard of 255.255.248.0 is 0.0.7.255."
+    },
+    {
+      "id": "acl-entry-c-daa67384",
+      "type": "multiple-choice",
+      "prompt": "access-list 57 permit must match exactly the subnet that holds 10.181.201.16/26. Give the network address and the wildcard mask that follow it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.181.201.0 0.0.0.63"
+        },
+        {
+          "id": "B",
+          "text": "10.181.201.0 0.0.0.127"
+        },
+        {
+          "id": "C",
+          "text": "10.181.201.0 0.0.0.31"
+        },
+        {
+          "id": "D",
+          "text": "10.181.201.64 0.0.0.63"
+        }
+      ],
+      "answer": "A",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /26 mask is 255.255.255.192. 256 - 192 = 64, so subnets go up in steps of 64 in the fourth octet. 16 falls in the block from 0 to 63. The network is 10.181.201.0, and the wildcard of 255.255.255.192 is 0.0.0.63."
+    },
+    {
+      "id": "acl-entry-c-78dded35",
+      "type": "multiple-choice",
+      "prompt": "access-list 7 permit must match exactly the subnet that holds 192.168.62.81/29. Give the network address and the wildcard mask that follow it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.62.88 0.0.0.7"
+        },
+        {
+          "id": "B",
+          "text": "192.168.62.80 0.0.0.15"
+        },
+        {
+          "id": "C",
+          "text": "192.168.62.80 255.255.255.248"
+        },
+        {
+          "id": "D",
+          "text": "192.168.62.80 0.0.0.7"
+        }
+      ],
+      "answer": "D",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 81 falls in the block from 80 to 87. The network is 192.168.62.80, and the wildcard of 255.255.255.248 is 0.0.0.7."
+    },
+    {
+      "id": "acl-last-t-9e378083",
+      "type": "command",
+      "prompt": "What is the last address that this entry matches?",
+      "shell": "answer>",
+      "accept": [
+        "10.88.99.127"
+      ],
+      "code": "access-list 21 permit 10.88.99.0 0.0.0.127",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 10.88.99.0 + 0.0.0.127 = 10.88.99.127."
+    },
+    {
+      "id": "acl-last-t-3c6efa34",
+      "type": "command",
+      "prompt": "What is the last address that this entry matches?",
+      "shell": "answer>",
+      "accept": [
+        "172.24.195.255"
+      ],
+      "code": "access-list 85 permit 172.24.194.0 0.0.1.255",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 172.24.194.0 + 0.0.1.255 = 172.24.195.255."
+    },
+    {
+      "id": "acl-last-t-daa673e5",
+      "type": "command",
+      "prompt": "What is the last address that this entry matches?",
+      "shell": "answer>",
+      "accept": [
+        "192.168.189.255"
+      ],
+      "code": "access-list 68 permit 192.168.188.0 0.0.1.255",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 192.168.188.0 + 0.0.1.255 = 192.168.189.255."
+    },
+    {
+      "id": "acl-last-t-78dded96",
+      "type": "command",
+      "prompt": "What is the last address that this entry matches?",
+      "shell": "answer>",
+      "accept": [
+        "10.62.135.255"
+      ],
+      "code": "access-list 34 permit 10.62.128.0 0.0.7.255",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 10.62.128.0 + 0.0.7.255 = 10.62.135.255."
+    },
+    {
+      "id": "acl-last-c-9e378083",
+      "type": "multiple-choice",
+      "prompt": "What is the last address that this entry matches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.88.99.255"
+        },
+        {
+          "id": "B",
+          "text": "10.88.99.127"
+        },
+        {
+          "id": "C",
+          "text": "10.88.99.128"
+        },
+        {
+          "id": "D",
+          "text": "10.88.99.126"
+        }
+      ],
+      "answer": "B",
+      "code": "access-list 21 permit 10.88.99.0 0.0.0.127",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 10.88.99.0 + 0.0.0.127 = 10.88.99.127."
+    },
+    {
+      "id": "acl-last-c-3c6efa34",
+      "type": "multiple-choice",
+      "prompt": "What is the last address that this entry matches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.24.194.255"
+        },
+        {
+          "id": "B",
+          "text": "172.24.197.255"
+        },
+        {
+          "id": "C",
+          "text": "172.24.195.255"
+        },
+        {
+          "id": "D",
+          "text": "172.24.196.0"
+        }
+      ],
+      "answer": "C",
+      "code": "access-list 85 permit 172.24.194.0 0.0.1.255",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 172.24.194.0 + 0.0.1.255 = 172.24.195.255."
+    },
+    {
+      "id": "acl-last-c-daa673e5",
+      "type": "multiple-choice",
+      "prompt": "What is the last address that this entry matches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.189.254"
+        },
+        {
+          "id": "B",
+          "text": "192.168.189.255"
+        },
+        {
+          "id": "C",
+          "text": "192.168.188.255"
+        },
+        {
+          "id": "D",
+          "text": "192.168.190.0"
+        }
+      ],
+      "answer": "B",
+      "code": "access-list 68 permit 192.168.188.0 0.0.1.255",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 192.168.188.0 + 0.0.1.255 = 192.168.189.255."
+    },
+    {
+      "id": "acl-last-c-78dded96",
+      "type": "multiple-choice",
+      "prompt": "What is the last address that this entry matches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10.62.135.254"
+        },
+        {
+          "id": "B",
+          "text": "10.62.136.0"
+        },
+        {
+          "id": "C",
+          "text": "10.62.143.255"
+        },
+        {
+          "id": "D",
+          "text": "10.62.135.255"
+        }
+      ],
+      "answer": "D",
+      "code": "access-list 34 permit 10.62.128.0 0.0.7.255",
+      "category": "Access lists",
+      "difficulty": "intermediate",
+      "explanation": "Add the wildcard to the address, octet by octet: 10.62.128.0 + 0.0.7.255 = 10.62.135.255."
+    },
+    {
+      "id": "wildcard-match-c-9e3780e4",
+      "type": "multiple-choice",
+      "prompt": "Which source address does this entry match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.65.157"
+        },
+        {
+          "id": "B",
+          "text": "192.168.79.194"
+        },
+        {
+          "id": "C",
+          "text": "192.168.80.225"
+        },
+        {
+          "id": "D",
+          "text": "192.168.56.222"
+        }
+      ],
+      "answer": "A",
+      "code": "access-list 85 permit 192.168.64.0 0.0.7.255",
+      "category": "Access lists",
+      "difficulty": "advanced",
+      "explanation": "The entry matches 192.168.64.0 to 192.168.71.255: the address plus anything up to the wildcard 0.0.7.255."
+    },
+    {
+      "id": "wildcard-match-c-3c6efa95",
+      "type": "multiple-choice",
+      "prompt": "Which source address does this entry match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.26.205.249"
+        },
+        {
+          "id": "B",
+          "text": "172.26.206.22"
+        },
+        {
+          "id": "C",
+          "text": "172.26.206.12"
+        },
+        {
+          "id": "D",
+          "text": "172.26.205.228"
+        }
+      ],
+      "answer": "C",
+      "code": "access-list 58 permit 172.26.206.0 0.0.0.15",
+      "category": "Access lists",
+      "difficulty": "advanced",
+      "explanation": "The entry matches 172.26.206.0 to 172.26.206.15: the address plus anything up to the wildcard 0.0.0.15."
+    },
+    {
+      "id": "wildcard-match-c-daa67446",
+      "type": "multiple-choice",
+      "prompt": "Which source address does this entry match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.214.151"
+        },
+        {
+          "id": "B",
+          "text": "192.168.222.162"
+        },
+        {
+          "id": "C",
+          "text": "192.168.217.216"
+        },
+        {
+          "id": "D",
+          "text": "192.168.218.37"
+        }
+      ],
+      "answer": "D",
+      "code": "access-list 6 permit 192.168.218.0 0.0.1.255",
+      "category": "Access lists",
+      "difficulty": "advanced",
+      "explanation": "The entry matches 192.168.218.0 to 192.168.219.255: the address plus anything up to the wildcard 0.0.1.255."
+    },
+    {
+      "id": "wildcard-match-c-78ddedf7",
+      "type": "multiple-choice",
+      "prompt": "Which source address does this entry match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "172.21.56.101"
+        },
+        {
+          "id": "B",
+          "text": "172.20.228.16"
+        },
+        {
+          "id": "C",
+          "text": "172.20.161.176"
+        },
+        {
+          "id": "D",
+          "text": "172.21.117.166"
+        }
+      ],
+      "answer": "A",
+      "code": "access-list 13 permit 172.21.0.0 0.0.63.255",
+      "category": "Access lists",
+      "difficulty": "advanced",
+      "explanation": "The entry matches 172.21.0.0 to 172.21.63.255: the address plus anything up to the wildcard 0.0.63.255."
+    },
+    {
+      "id": "ospf-network-t-9e378145",
+      "type": "command",
+      "prompt": "An interface has the address 10.45.80.244 255.255.255.224. Under router ospf 1, which line enables OSPF on its whole subnet in area 1? Use the network address.",
+      "shell": "R1(config-router)#",
+      "accept": [
+        "network 10.45.80.224 0.0.0.31 area 1"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /27 mask is 255.255.255.224. 256 - 224 = 32, so subnets go up in steps of 32 in the fourth octet. 244 falls in the block from 224 to 255. OSPF takes the network address with a wildcard mask, 0.0.0.31, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-t-3c6efaf6",
+      "type": "command",
+      "prompt": "An interface has the address 10.246.49.211 255.255.248.0. Under router ospf 1, which line enables OSPF on its whole subnet in area 20? Use the network address.",
+      "shell": "R1(config-router)#",
+      "accept": [
+        "network 10.246.48.0 0.0.7.255 area 20"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 49 falls in the block from 48 to 55. OSPF takes the network address with a wildcard mask, 0.0.7.255, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-t-daa674a7",
+      "type": "command",
+      "prompt": "An interface has the address 172.24.189.102 255.255.255.248. Under router ospf 1, which line enables OSPF on its whole subnet in area 20? Use the network address.",
+      "shell": "R1(config-router)#",
+      "accept": [
+        "network 172.24.189.96 0.0.0.7 area 20"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 102 falls in the block from 96 to 103. OSPF takes the network address with a wildcard mask, 0.0.0.7, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-t-78ddee58",
+      "type": "command",
+      "prompt": "An interface has the address 192.168.37.206 255.255.255.128. Under router ospf 1, which line enables OSPF on its whole subnet in area 0? Use the network address.",
+      "shell": "R1(config-router)#",
+      "accept": [
+        "network 192.168.37.128 0.0.0.127 area 0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 206 falls in the block from 128 to 255. OSPF takes the network address with a wildcard mask, 0.0.0.127, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-c-9e378145",
+      "type": "multiple-choice",
+      "prompt": "An interface has the address 10.45.80.244 255.255.255.224. Under router ospf 1, which line enables OSPF on its whole subnet in area 1? Use the network address.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "network 10.45.80.224 0.0.0.63 area 1"
+        },
+        {
+          "id": "B",
+          "text": "network 10.45.80.224 0.0.0.15 area 1"
+        },
+        {
+          "id": "C",
+          "text": "network 10.45.80.224 0.0.0.31 area 1"
+        },
+        {
+          "id": "D",
+          "text": "network 10.45.81.0 0.0.0.31 area 1"
+        }
+      ],
+      "answer": "C",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /27 mask is 255.255.255.224. 256 - 224 = 32, so subnets go up in steps of 32 in the fourth octet. 244 falls in the block from 224 to 255. OSPF takes the network address with a wildcard mask, 0.0.0.31, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-c-3c6efaf6",
+      "type": "multiple-choice",
+      "prompt": "An interface has the address 10.246.49.211 255.255.248.0. Under router ospf 1, which line enables OSPF on its whole subnet in area 20? Use the network address.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "network 10.246.56.0 0.0.7.255 area 20"
+        },
+        {
+          "id": "B",
+          "text": "network 10.246.48.0 0.0.7.255 area 20"
+        },
+        {
+          "id": "C",
+          "text": "network 10.246.48.0 0.0.3.255 area 20"
+        },
+        {
+          "id": "D",
+          "text": "network 10.246.48.0 255.255.248.0 area 20"
+        }
+      ],
+      "answer": "B",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /21 mask is 255.255.248.0. 256 - 248 = 8, so subnets go up in steps of 8 in the third octet. 49 falls in the block from 48 to 55. OSPF takes the network address with a wildcard mask, 0.0.7.255, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-c-daa674a7",
+      "type": "multiple-choice",
+      "prompt": "An interface has the address 172.24.189.102 255.255.255.248. Under router ospf 1, which line enables OSPF on its whole subnet in area 20? Use the network address.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "network 172.24.189.96 0.0.0.7 area 20"
+        },
+        {
+          "id": "B",
+          "text": "network 172.24.189.96 255.255.255.248 area 20"
+        },
+        {
+          "id": "C",
+          "text": "network 172.24.189.96 0.0.0.3 area 20"
+        },
+        {
+          "id": "D",
+          "text": "network 172.24.189.96 0.0.0.15 area 20"
+        }
+      ],
+      "answer": "A",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /29 mask is 255.255.255.248. 256 - 248 = 8, so subnets go up in steps of 8 in the fourth octet. 102 falls in the block from 96 to 103. OSPF takes the network address with a wildcard mask, 0.0.0.7, not a subnet mask."
+    },
+    {
+      "id": "ospf-network-c-78ddee58",
+      "type": "multiple-choice",
+      "prompt": "An interface has the address 192.168.37.206 255.255.255.128. Under router ospf 1, which line enables OSPF on its whole subnet in area 0? Use the network address.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "network 192.168.37.128 0.0.0.63 area 0"
+        },
+        {
+          "id": "B",
+          "text": "network 192.168.38.0 0.0.0.127 area 0"
+        },
+        {
+          "id": "C",
+          "text": "network 192.168.37.128 255.255.255.128 area 0"
+        },
+        {
+          "id": "D",
+          "text": "network 192.168.37.128 0.0.0.127 area 0"
+        }
+      ],
+      "answer": "D",
+      "category": "OSPF network lines",
+      "difficulty": "advanced",
+      "explanation": "A /25 mask is 255.255.255.128. 256 - 128 = 128, so subnets go up in steps of 128 in the fourth octet. 206 falls in the block from 128 to 255. OSPF takes the network address with a wildcard mask, 0.0.0.127, not a subnet mask."
+    },
+    {
+      "id": "power-t-9e3781a6",
+      "type": "command",
+      "prompt": "What is 2 to the power of 9?",
+      "shell": "answer>",
+      "accept": [
+        "512"
+      ],
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^8 = 256, so 2^9 = 512."
+    },
+    {
+      "id": "power-t-3c6efb57",
+      "type": "command",
+      "prompt": "What is 2 to the power of 4?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^3 = 8, so 2^4 = 16."
+    },
+    {
+      "id": "power-t-daa67508",
+      "type": "command",
+      "prompt": "What is 2 to the power of 5?",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^4 = 16, so 2^5 = 32."
+    },
+    {
+      "id": "power-t-78ddeeb9",
+      "type": "command",
+      "prompt": "What is 2 to the power of 9?",
+      "shell": "answer>",
+      "accept": [
+        "512"
+      ],
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^8 = 256, so 2^9 = 512."
+    },
+    {
+      "id": "power-c-9e3781a6",
+      "type": "multiple-choice",
+      "prompt": "What is 2 to the power of 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "510"
+        },
+        {
+          "id": "B",
+          "text": "1024"
+        },
+        {
+          "id": "C",
+          "text": "2048"
+        },
+        {
+          "id": "D",
+          "text": "512"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^8 = 256, so 2^9 = 512."
+    },
+    {
+      "id": "power-c-3c6efb57",
+      "type": "multiple-choice",
+      "prompt": "What is 2 to the power of 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "32"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "14"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^3 = 8, so 2^4 = 16."
+    },
+    {
+      "id": "power-c-daa67508",
+      "type": "multiple-choice",
+      "prompt": "What is 2 to the power of 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "32"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "128"
+        },
+        {
+          "id": "D",
+          "text": "30"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^4 = 16, so 2^5 = 32."
+    },
+    {
+      "id": "power-c-78ddeeb9",
+      "type": "multiple-choice",
+      "prompt": "What is 2 to the power of 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1024"
+        },
+        {
+          "id": "B",
+          "text": "512"
+        },
+        {
+          "id": "C",
+          "text": "510"
+        },
+        {
+          "id": "D",
+          "text": "2048"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers of two",
+      "difficulty": "entry",
+      "explanation": "Start from one you know and double: 2^8 = 256, so 2^9 = 512."
+    },
+    {
+      "id": "bin-dec-t-9e378207",
+      "type": "command",
+      "prompt": "Convert binary 10100001 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "161"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 128 + 32 + 1 = 161."
+    },
+    {
+      "id": "bin-dec-t-3c6efbb8",
+      "type": "command",
+      "prompt": "Convert binary 01101100 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "108"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 64 + 32 + 8 + 4 = 108."
+    },
+    {
+      "id": "bin-dec-t-daa67569",
+      "type": "command",
+      "prompt": "Convert binary 10010001 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "145"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 128 + 16 + 1 = 145."
+    },
+    {
+      "id": "bin-dec-t-78ddef1a",
+      "type": "command",
+      "prompt": "Convert binary 01100010 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "98"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 64 + 32 + 2 = 98."
+    },
+    {
+      "id": "bin-dec-c-9e378207",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 10100001 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "33"
+        },
+        {
+          "id": "B",
+          "text": "163"
+        },
+        {
+          "id": "C",
+          "text": "225"
+        },
+        {
+          "id": "D",
+          "text": "161"
+        }
+      ],
+      "answer": "D",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 128 + 32 + 1 = 161."
+    },
+    {
+      "id": "bin-dec-c-3c6efbb8",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 01101100 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "110"
+        },
+        {
+          "id": "B",
+          "text": "236"
+        },
+        {
+          "id": "C",
+          "text": "124"
+        },
+        {
+          "id": "D",
+          "text": "108"
+        }
+      ],
+      "answer": "D",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 64 + 32 + 8 + 4 = 108."
+    },
+    {
+      "id": "bin-dec-c-daa67569",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 10010001 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "153"
+        },
+        {
+          "id": "B",
+          "text": "147"
+        },
+        {
+          "id": "C",
+          "text": "145"
+        },
+        {
+          "id": "D",
+          "text": "17"
+        }
+      ],
+      "answer": "C",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 128 + 16 + 1 = 145."
+    },
+    {
+      "id": "bin-dec-c-78ddef1a",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 01100010 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "98"
+        },
+        {
+          "id": "B",
+          "text": "106"
+        },
+        {
+          "id": "C",
+          "text": "226"
+        },
+        {
+          "id": "D",
+          "text": "96"
+        }
+      ],
+      "answer": "A",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "The bits are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the ones that are set: 64 + 32 + 2 = 98."
+    },
+    {
+      "id": "dec-bin-t-9e378268",
+      "type": "command",
+      "prompt": "Convert decimal 246 to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "11110110",
+        "1111 0110",
+        "0b11110110"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 246 = 128 + 64 + 32 + 16 + 4 + 2. Set those bits: 11110110."
+    },
+    {
+      "id": "dec-bin-t-3c6efc19",
+      "type": "command",
+      "prompt": "Convert decimal 122 to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "01111010",
+        "0111 1010",
+        "1111010",
+        "0b01111010"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 122 = 64 + 32 + 16 + 8 + 2. Set those bits: 01111010."
+    },
+    {
+      "id": "dec-bin-t-daa675ca",
+      "type": "command",
+      "prompt": "Convert decimal 61 to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "00111101",
+        "0011 1101",
+        "111101",
+        "0b00111101"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 61 = 32 + 16 + 8 + 4 + 1. Set those bits: 00111101."
+    },
+    {
+      "id": "dec-bin-t-78ddef7b",
+      "type": "command",
+      "prompt": "Convert decimal 166 to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "10100110",
+        "1010 0110",
+        "0b10100110"
+      ],
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 166 = 128 + 32 + 4 + 2. Set those bits: 10100110."
+    },
+    {
+      "id": "dec-bin-c-9e378268",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 246 to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11110111"
+        },
+        {
+          "id": "B",
+          "text": "11111110"
+        },
+        {
+          "id": "C",
+          "text": "11110110"
+        },
+        {
+          "id": "D",
+          "text": "11100110"
+        }
+      ],
+      "answer": "C",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 246 = 128 + 64 + 32 + 16 + 4 + 2. Set those bits: 11110110."
+    },
+    {
+      "id": "dec-bin-c-3c6efc19",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 122 to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "01111110"
+        },
+        {
+          "id": "B",
+          "text": "01111010"
+        },
+        {
+          "id": "C",
+          "text": "01110010"
+        },
+        {
+          "id": "D",
+          "text": "01011010"
+        }
+      ],
+      "answer": "B",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 122 = 64 + 32 + 16 + 8 + 2. Set those bits: 01111010."
+    },
+    {
+      "id": "dec-bin-c-daa675ca",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 61 to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "00101101"
+        },
+        {
+          "id": "B",
+          "text": "00111001"
+        },
+        {
+          "id": "C",
+          "text": "10111101"
+        },
+        {
+          "id": "D",
+          "text": "00111101"
+        }
+      ],
+      "answer": "D",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 61 = 32 + 16 + 8 + 4 + 1. Set those bits: 00111101."
+    },
+    {
+      "id": "dec-bin-c-78ddef7b",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 166 to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10100110"
+        },
+        {
+          "id": "B",
+          "text": "00100110"
+        },
+        {
+          "id": "C",
+          "text": "10110110"
+        },
+        {
+          "id": "D",
+          "text": "10100111"
+        }
+      ],
+      "answer": "A",
+      "category": "Binary and decimal",
+      "difficulty": "entry",
+      "explanation": "Take away the largest powers of two that fit: 166 = 128 + 32 + 4 + 2. Set those bits: 10100110."
+    },
+    {
+      "id": "hex-bin-t-9e3782c9",
+      "type": "command",
+      "prompt": "Convert hexadecimal AB to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "10101011",
+        "1010 1011",
+        "0b10101011"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: A is 1010 and B is 1011."
+    },
+    {
+      "id": "hex-bin-t-3c6efc7a",
+      "type": "command",
+      "prompt": "Convert hexadecimal 25 to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "00100101",
+        "0010 0101",
+        "100101",
+        "0b00100101"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: 2 is 0010 and 5 is 0101."
+    },
+    {
+      "id": "hex-bin-t-daa6762b",
+      "type": "command",
+      "prompt": "Convert hexadecimal 8B to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "10001011",
+        "1000 1011",
+        "0b10001011"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: 8 is 1000 and B is 1011."
+    },
+    {
+      "id": "hex-bin-t-78ddefdc",
+      "type": "command",
+      "prompt": "Convert hexadecimal 5B to binary (8 bits).",
+      "shell": "answer>",
+      "accept": [
+        "01011011",
+        "0101 1011",
+        "1011011",
+        "0b01011011"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: 5 is 0101 and B is 1011."
+    },
+    {
+      "id": "hex-bin-c-9e3782c9",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal AB to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10101011"
+        },
+        {
+          "id": "B",
+          "text": "10101010"
+        },
+        {
+          "id": "C",
+          "text": "00101011"
+        },
+        {
+          "id": "D",
+          "text": "10101111"
+        }
+      ],
+      "answer": "A",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: A is 1010 and B is 1011."
+    },
+    {
+      "id": "hex-bin-c-3c6efc7a",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 25 to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "00100100"
+        },
+        {
+          "id": "B",
+          "text": "00100001"
+        },
+        {
+          "id": "C",
+          "text": "00110101"
+        },
+        {
+          "id": "D",
+          "text": "00100101"
+        }
+      ],
+      "answer": "D",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: 2 is 0010 and 5 is 0101."
+    },
+    {
+      "id": "hex-bin-c-daa6762b",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 8B to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10001001"
+        },
+        {
+          "id": "B",
+          "text": "10001011"
+        },
+        {
+          "id": "C",
+          "text": "10000011"
+        },
+        {
+          "id": "D",
+          "text": "10011011"
+        }
+      ],
+      "answer": "B",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: 8 is 1000 and B is 1011."
+    },
+    {
+      "id": "hex-bin-c-78ddefdc",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 5B to binary (8 bits).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "00011011"
+        },
+        {
+          "id": "B",
+          "text": "01011011"
+        },
+        {
+          "id": "C",
+          "text": "01010011"
+        },
+        {
+          "id": "D",
+          "text": "01011111"
+        }
+      ],
+      "answer": "B",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Each hex digit is four bits: 5 is 0101 and B is 1011."
+    },
+    {
+      "id": "bin-hex-t-9e37832a",
+      "type": "command",
+      "prompt": "Convert binary 10011110 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "9E",
+        "0x9E"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 1001 is 9 and 1110 is E."
+    },
+    {
+      "id": "bin-hex-t-3c6efcdb",
+      "type": "command",
+      "prompt": "Convert binary 10011101 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "9D",
+        "0x9D"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 1001 is 9 and 1101 is D."
+    },
+    {
+      "id": "bin-hex-t-daa6768c",
+      "type": "command",
+      "prompt": "Convert binary 10111111 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "BF",
+        "0xBF"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 1011 is B and 1111 is F."
+    },
+    {
+      "id": "bin-hex-t-78ddf03d",
+      "type": "command",
+      "prompt": "Convert binary 01101000 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "68",
+        "0x68"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 0110 is 6 and 1000 is 8."
+    },
+    {
+      "id": "bin-hex-c-9e37832a",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 10011110 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1E"
+        },
+        {
+          "id": "B",
+          "text": "9F"
+        },
+        {
+          "id": "C",
+          "text": "9E"
+        },
+        {
+          "id": "D",
+          "text": "9A"
+        }
+      ],
+      "answer": "C",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 1001 is 9 and 1110 is E."
+    },
+    {
+      "id": "bin-hex-c-3c6efcdb",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 10011101 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9D"
+        },
+        {
+          "id": "B",
+          "text": "9C"
+        },
+        {
+          "id": "C",
+          "text": "1D"
+        },
+        {
+          "id": "D",
+          "text": "BD"
+        }
+      ],
+      "answer": "A",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 1001 is 9 and 1101 is D."
+    },
+    {
+      "id": "bin-hex-c-daa6768c",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 10111111 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "B7"
+        },
+        {
+          "id": "B",
+          "text": "BF"
+        },
+        {
+          "id": "C",
+          "text": "BB"
+        },
+        {
+          "id": "D",
+          "text": "BD"
+        }
+      ],
+      "answer": "B",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 1011 is B and 1111 is F."
+    },
+    {
+      "id": "bin-hex-c-78ddf03d",
+      "type": "multiple-choice",
+      "prompt": "Convert binary 01101000 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "68"
+        },
+        {
+          "id": "B",
+          "text": "69"
+        },
+        {
+          "id": "C",
+          "text": "60"
+        },
+        {
+          "id": "D",
+          "text": "6C"
+        }
+      ],
+      "answer": "A",
+      "category": "Hexadecimal",
+      "difficulty": "entry",
+      "explanation": "Split it into groups of four bits: 0110 is 6 and 1000 is 8."
+    },
+    {
+      "id": "hex-dec-t-9e37838b",
+      "type": "command",
+      "prompt": "Convert hexadecimal 79 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "121"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "79 is 7 × 16 + 9 = 121."
+    },
+    {
+      "id": "hex-dec-t-3c6efd3c",
+      "type": "command",
+      "prompt": "Convert hexadecimal 45 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "69"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "45 is 4 × 16 + 5 = 69."
+    },
+    {
+      "id": "hex-dec-t-daa676ed",
+      "type": "command",
+      "prompt": "Convert hexadecimal B2 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "178"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "B2 is 11 × 16 + 2 = 178."
+    },
+    {
+      "id": "hex-dec-t-78ddf09e",
+      "type": "command",
+      "prompt": "Convert hexadecimal A3 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "163"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "A3 is 10 × 16 + 3 = 163."
+    },
+    {
+      "id": "hex-dec-c-9e37838b",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 79 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "105"
+        },
+        {
+          "id": "B",
+          "text": "122"
+        },
+        {
+          "id": "C",
+          "text": "121"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "C",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "79 is 7 × 16 + 9 = 121."
+    },
+    {
+      "id": "hex-dec-c-3c6efd3c",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 45 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "70"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "68"
+        },
+        {
+          "id": "D",
+          "text": "69"
+        }
+      ],
+      "answer": "D",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "45 is 4 × 16 + 5 = 69."
+    },
+    {
+      "id": "hex-dec-c-daa676ed",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal B2 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "177"
+        },
+        {
+          "id": "B",
+          "text": "194"
+        },
+        {
+          "id": "C",
+          "text": "178"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "C",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "B2 is 11 × 16 + 2 = 178."
+    },
+    {
+      "id": "hex-dec-c-78ddf09e",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal A3 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "164"
+        },
+        {
+          "id": "B",
+          "text": "163"
+        },
+        {
+          "id": "C",
+          "text": "162"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "B",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "A3 is 10 × 16 + 3 = 163."
+    },
+    {
+      "id": "dec-hex-t-9e3783ec",
+      "type": "command",
+      "prompt": "Convert decimal 30 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "1E",
+        "0x1E"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "30 ÷ 16 = 1, remainder 14 (E). Write the digits in that order: 1E."
+    },
+    {
+      "id": "dec-hex-t-3c6efd9d",
+      "type": "command",
+      "prompt": "Convert decimal 46 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "2E",
+        "0x2E"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "46 ÷ 16 = 2, remainder 14 (E). Write the digits in that order: 2E."
+    },
+    {
+      "id": "dec-hex-t-daa6774e",
+      "type": "command",
+      "prompt": "Convert decimal 246 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "F6",
+        "0xF6"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "246 ÷ 16 = 15 (F), remainder 6. Write the digits in that order: F6."
+    },
+    {
+      "id": "dec-hex-t-78ddf0ff",
+      "type": "command",
+      "prompt": "Convert decimal 170 to hexadecimal.",
+      "shell": "answer>",
+      "accept": [
+        "AA",
+        "0xAA"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "170 ÷ 16 = 10 (A), remainder 10 (A). Write the digits in that order: AA."
+    },
+    {
+      "id": "dec-hex-c-9e3783ec",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 30 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1A"
+        },
+        {
+          "id": "B",
+          "text": "3E"
+        },
+        {
+          "id": "C",
+          "text": "5E"
+        },
+        {
+          "id": "D",
+          "text": "1E"
+        }
+      ],
+      "answer": "D",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "30 ÷ 16 = 1, remainder 14 (E). Write the digits in that order: 1E."
+    },
+    {
+      "id": "dec-hex-c-3c6efd9d",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 46 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2E"
+        },
+        {
+          "id": "B",
+          "text": "3E"
+        },
+        {
+          "id": "C",
+          "text": "2F"
+        },
+        {
+          "id": "D",
+          "text": "26"
+        }
+      ],
+      "answer": "A",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "46 ÷ 16 = 2, remainder 14 (E). Write the digits in that order: 2E."
+    },
+    {
+      "id": "dec-hex-c-daa6774e",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 246 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "D6"
+        },
+        {
+          "id": "B",
+          "text": "F4"
+        },
+        {
+          "id": "C",
+          "text": "F6"
+        },
+        {
+          "id": "D",
+          "text": "F2"
+        }
+      ],
+      "answer": "C",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "246 ÷ 16 = 15 (F), remainder 6. Write the digits in that order: F6."
+    },
+    {
+      "id": "dec-hex-c-78ddf0ff",
+      "type": "multiple-choice",
+      "prompt": "Convert decimal 170 to hexadecimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A8"
+        },
+        {
+          "id": "B",
+          "text": "AA"
+        },
+        {
+          "id": "C",
+          "text": "A2"
+        },
+        {
+          "id": "D",
+          "text": "AE"
+        }
+      ],
+      "answer": "B",
+      "category": "Hexadecimal",
+      "difficulty": "intermediate",
+      "explanation": "170 ÷ 16 = 10 (A), remainder 10 (A). Write the digits in that order: AA."
+    },
+    {
+      "id": "hex3-dec-t-9e37844d",
+      "type": "command",
+      "prompt": "Convert hexadecimal 7C2 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "1986",
+        "1,986"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "7C2 is 7 × 256 + 12 × 16 + 2 = 1792 + 192 + 2 = 1986."
+    },
+    {
+      "id": "hex3-dec-t-3c6efdfe",
+      "type": "command",
+      "prompt": "Convert hexadecimal 788 to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "1928",
+        "1,928"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "788 is 7 × 256 + 8 × 16 + 8 = 1792 + 128 + 8 = 1928."
+    },
+    {
+      "id": "hex3-dec-t-daa677af",
+      "type": "command",
+      "prompt": "Convert hexadecimal 7DD to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "2013",
+        "2,013"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "7DD is 7 × 256 + 13 × 16 + 13 = 1792 + 208 + 13 = 2013."
+    },
+    {
+      "id": "hex3-dec-t-78ddf160",
+      "type": "command",
+      "prompt": "Convert hexadecimal CDF to decimal.",
+      "shell": "answer>",
+      "accept": [
+        "3295",
+        "3,295"
+      ],
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "CDF is 12 × 256 + 13 × 16 + 15 = 3072 + 208 + 15 = 3295."
+    },
+    {
+      "id": "hex3-dec-c-9e37844d",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 7C2 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2242"
+        },
+        {
+          "id": "B",
+          "text": "822"
+        },
+        {
+          "id": "C",
+          "text": "1970"
+        },
+        {
+          "id": "D",
+          "text": "1986"
+        }
+      ],
+      "answer": "D",
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "7C2 is 7 × 256 + 12 × 16 + 2 = 1792 + 192 + 2 = 1986."
+    },
+    {
+      "id": "hex3-dec-c-3c6efdfe",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 788 to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1928"
+        },
+        {
+          "id": "B",
+          "text": "1912"
+        },
+        {
+          "id": "C",
+          "text": "2184"
+        },
+        {
+          "id": "D",
+          "text": "788"
+        }
+      ],
+      "answer": "A",
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "788 is 7 × 256 + 8 × 16 + 8 = 1792 + 128 + 8 = 1928."
+    },
+    {
+      "id": "hex3-dec-c-daa677af",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal 7DD to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2269"
+        },
+        {
+          "id": "B",
+          "text": "1997"
+        },
+        {
+          "id": "C",
+          "text": "2013"
+        },
+        {
+          "id": "D",
+          "text": "843"
+        }
+      ],
+      "answer": "C",
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "7DD is 7 × 256 + 13 × 16 + 13 = 1792 + 208 + 13 = 2013."
+    },
+    {
+      "id": "hex3-dec-c-78ddf160",
+      "type": "multiple-choice",
+      "prompt": "Convert hexadecimal CDF to decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3551"
+        },
+        {
+          "id": "B",
+          "text": "3279"
+        },
+        {
+          "id": "C",
+          "text": "3295"
+        },
+        {
+          "id": "D",
+          "text": "3311"
+        }
+      ],
+      "answer": "C",
+      "category": "Hexadecimal",
+      "difficulty": "advanced",
+      "explanation": "CDF is 12 × 256 + 13 × 16 + 15 = 3072 + 208 + 15 = 3295."
+    },
+    {
+      "id": "distance-t-9e3784ae",
+      "type": "command",
+      "prompt": "What is the default administrative distance of a static route on Cisco IOS?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "A static route has 1. Lower is trusted more."
+    },
+    {
+      "id": "distance-t-3c6efe5f",
+      "type": "command",
+      "prompt": "What is the default administrative distance of internal EIGRP on Cisco IOS?",
+      "shell": "answer>",
+      "accept": [
+        "90"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "Internal EIGRP has 90. Lower is trusted more."
+    },
+    {
+      "id": "distance-t-daa67810",
+      "type": "command",
+      "prompt": "What is the default administrative distance of external EIGRP on Cisco IOS?",
+      "shell": "answer>",
+      "accept": [
+        "170"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "External EIGRP has 170. Lower is trusted more."
+    },
+    {
+      "id": "distance-t-78ddf1c1",
+      "type": "command",
+      "prompt": "What is the default administrative distance of external BGP (eBGP) on Cisco IOS?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "External BGP (eBGP) has 20. Lower is trusted more."
+    },
+    {
+      "id": "distance-c-9e3784ae",
+      "type": "multiple-choice",
+      "prompt": "What is the default administrative distance of a static route on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "200"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "115"
+        }
+      ],
+      "answer": "A",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "A static route has 1. Lower is trusted more."
+    },
+    {
+      "id": "distance-c-3c6efe5f",
+      "type": "multiple-choice",
+      "prompt": "What is the default administrative distance of internal EIGRP on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "110"
+        },
+        {
+          "id": "B",
+          "text": "120"
+        },
+        {
+          "id": "C",
+          "text": "200"
+        },
+        {
+          "id": "D",
+          "text": "90"
+        }
+      ],
+      "answer": "D",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "Internal EIGRP has 90. Lower is trusted more."
+    },
+    {
+      "id": "distance-c-daa67810",
+      "type": "multiple-choice",
+      "prompt": "What is the default administrative distance of external EIGRP on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "115"
+        },
+        {
+          "id": "B",
+          "text": "200"
+        },
+        {
+          "id": "C",
+          "text": "170"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "C",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "External EIGRP has 170. Lower is trusted more."
+    },
+    {
+      "id": "distance-c-78ddf1c1",
+      "type": "multiple-choice",
+      "prompt": "What is the default administrative distance of external BGP (eBGP) on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "200"
+        },
+        {
+          "id": "C",
+          "text": "115"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "A",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "External BGP (eBGP) has 20. Lower is trusted more."
+    },
+    {
+      "id": "distance-source-c-9e37850f",
+      "type": "multiple-choice",
+      "prompt": "Which source of routes has a default administrative distance of 170 on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "OSPF"
+        },
+        {
+          "id": "B",
+          "text": "External BGP (eBGP)"
+        },
+        {
+          "id": "C",
+          "text": "RIP"
+        },
+        {
+          "id": "D",
+          "text": "External EIGRP"
+        }
+      ],
+      "answer": "D",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "External EIGRP has 170. Lower is trusted more."
+    },
+    {
+      "id": "distance-source-c-3c6efec0",
+      "type": "multiple-choice",
+      "prompt": "Which source of routes has a default administrative distance of 115 on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "OSPF"
+        },
+        {
+          "id": "B",
+          "text": "RIP"
+        },
+        {
+          "id": "C",
+          "text": "A connected interface"
+        },
+        {
+          "id": "D",
+          "text": "IS-IS"
+        }
+      ],
+      "answer": "D",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "IS-IS has 115. Lower is trusted more."
+    },
+    {
+      "id": "distance-source-c-daa67871",
+      "type": "multiple-choice",
+      "prompt": "Which source of routes has a default administrative distance of 120 on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "RIP"
+        },
+        {
+          "id": "B",
+          "text": "A static route"
+        },
+        {
+          "id": "C",
+          "text": "IS-IS"
+        },
+        {
+          "id": "D",
+          "text": "A connected interface"
+        }
+      ],
+      "answer": "A",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "RIP has 120. Lower is trusted more."
+    },
+    {
+      "id": "distance-source-c-78ddf222",
+      "type": "multiple-choice",
+      "prompt": "Which source of routes has a default administrative distance of 120 on Cisco IOS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A connected interface"
+        },
+        {
+          "id": "B",
+          "text": "RIP"
+        },
+        {
+          "id": "C",
+          "text": "OSPF"
+        },
+        {
+          "id": "D",
+          "text": "IS-IS"
+        }
+      ],
+      "answer": "B",
+      "category": "Administrative distance",
+      "difficulty": "entry",
+      "explanation": "RIP has 120. Lower is trusted more."
+    },
+    {
+      "id": "route-code-t-9e378570",
+      "type": "command",
+      "prompt": "Which code marks EIGRP in the output of show ip route?",
+      "shell": "answer>",
+      "accept": [
+        "D"
+      ],
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "D marks EIGRP. The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-t-3c6eff21",
+      "type": "command",
+      "prompt": "Which code marks a static route in the output of show ip route?",
+      "shell": "answer>",
+      "accept": [
+        "S"
+      ],
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "S marks a static route. The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-t-daa678d2",
+      "type": "command",
+      "prompt": "Which code marks the router's own interface address (local) in the output of show ip route?",
+      "shell": "answer>",
+      "accept": [
+        "L"
+      ],
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "L marks the router's own interface address (local). The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-t-78ddf283",
+      "type": "command",
+      "prompt": "Which code marks a static route in the output of show ip route?",
+      "shell": "answer>",
+      "accept": [
+        "S"
+      ],
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "S marks a static route. The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-c-9e378570",
+      "type": "multiple-choice",
+      "prompt": "Which code marks EIGRP in the output of show ip route?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "D"
+        },
+        {
+          "id": "B",
+          "text": "C"
+        },
+        {
+          "id": "C",
+          "text": "B"
+        },
+        {
+          "id": "D",
+          "text": "S"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "D marks EIGRP. The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-c-3c6eff21",
+      "type": "multiple-choice",
+      "prompt": "Which code marks a static route in the output of show ip route?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "D"
+        },
+        {
+          "id": "B",
+          "text": "i"
+        },
+        {
+          "id": "C",
+          "text": "R"
+        },
+        {
+          "id": "D",
+          "text": "S"
+        }
+      ],
+      "answer": "D",
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "S marks a static route. The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-c-daa678d2",
+      "type": "multiple-choice",
+      "prompt": "Which code marks the router's own interface address (local) in the output of show ip route?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "L"
+        },
+        {
+          "id": "B",
+          "text": "S"
+        },
+        {
+          "id": "C",
+          "text": "D"
+        },
+        {
+          "id": "D",
+          "text": "B"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "L marks the router's own interface address (local). The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "route-code-c-78ddf283",
+      "type": "multiple-choice",
+      "prompt": "Which code marks a static route in the output of show ip route?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "O"
+        },
+        {
+          "id": "B",
+          "text": "i"
+        },
+        {
+          "id": "C",
+          "text": "S"
+        },
+        {
+          "id": "D",
+          "text": "B"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading the routing table",
+      "difficulty": "entry",
+      "explanation": "S marks a static route. The legend at the top of show ip route lists every code."
+    },
+    {
+      "id": "best-source-c-9e3785d1",
+      "type": "multiple-choice",
+      "prompt": "A router learns 172.19.96.0/19 from all of these, with default settings. Which one goes in the routing table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Internal BGP (iBGP)"
+        },
+        {
+          "id": "B",
+          "text": "A static route"
+        },
+        {
+          "id": "C",
+          "text": "External EIGRP"
+        },
+        {
+          "id": "D",
+          "text": "Internal EIGRP"
+        }
+      ],
+      "answer": "B",
+      "code": "A static route, metric 0\nInternal BGP (iBGP), metric 80\nInternal EIGRP, metric 74\nExternal EIGRP, metric 13",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "For the same prefix, the lowest administrative distance wins: A static route has 1. Metrics are only compared between routes from the same source."
+    },
+    {
+      "id": "best-source-c-3c6eff82",
+      "type": "multiple-choice",
+      "prompt": "A router learns 172.30.242.160/28 from all of these, with default settings. Which one goes in the routing table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "External BGP (eBGP)"
+        },
+        {
+          "id": "B",
+          "text": "OSPF"
+        },
+        {
+          "id": "C",
+          "text": "RIP"
+        },
+        {
+          "id": "D",
+          "text": "External EIGRP"
+        }
+      ],
+      "answer": "A",
+      "code": "RIP, metric 103\nExternal BGP (eBGP), metric 28\nExternal EIGRP, metric 96\nOSPF, metric 50",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "For the same prefix, the lowest administrative distance wins: External BGP (eBGP) has 20. Metrics are only compared between routes from the same source."
+    },
+    {
+      "id": "best-source-c-daa67933",
+      "type": "multiple-choice",
+      "prompt": "A router learns 172.20.16.0/22 from all of these, with default settings. Which one goes in the routing table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Internal EIGRP"
+        },
+        {
+          "id": "B",
+          "text": "RIP"
+        },
+        {
+          "id": "C",
+          "text": "External EIGRP"
+        },
+        {
+          "id": "D",
+          "text": "IS-IS"
+        }
+      ],
+      "answer": "A",
+      "code": "Internal EIGRP, metric 43\nIS-IS, metric 62\nRIP, metric 84\nExternal EIGRP, metric 26",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "For the same prefix, the lowest administrative distance wins: Internal EIGRP has 90. Metrics are only compared between routes from the same source."
+    },
+    {
+      "id": "best-source-c-78ddf2e4",
+      "type": "multiple-choice",
+      "prompt": "A router learns 172.26.95.192/27 from all of these, with default settings. Which one goes in the routing table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Internal BGP (iBGP)"
+        },
+        {
+          "id": "B",
+          "text": "OSPF"
+        },
+        {
+          "id": "C",
+          "text": "External EIGRP"
+        },
+        {
+          "id": "D",
+          "text": "RIP"
+        }
+      ],
+      "answer": "B",
+      "code": "Internal BGP (iBGP), metric 116\nExternal EIGRP, metric 44\nOSPF, metric 92\nRIP, metric 75",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "For the same prefix, the lowest administrative distance wins: OSPF has 110. Metrics are only compared between routes from the same source."
+    },
+    {
+      "id": "ospf-cost-t-9e378632",
+      "type": "command",
+      "prompt": "OSPF runs with a reference bandwidth of 1000 Mbps. What is the cost of a 10 Mbps interface?",
+      "shell": "answer>",
+      "accept": [
+        "100"
+      ],
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 1000000 ÷ 10000 Kbps is 100."
+    },
+    {
+      "id": "ospf-cost-t-3c6effe3",
+      "type": "command",
+      "prompt": "OSPF runs with a reference bandwidth of 10000 Mbps. What is the cost of a 10 Mbps interface?",
+      "shell": "answer>",
+      "accept": [
+        "1000",
+        "1,000"
+      ],
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 10000000 ÷ 10000 Kbps is 1000."
+    },
+    {
+      "id": "ospf-cost-t-daa67994",
+      "type": "command",
+      "prompt": "OSPF runs with a reference bandwidth of 100000 Mbps. What is the cost of a 10 Gbps interface?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 100000000 ÷ 10000000 Kbps is 10."
+    },
+    {
+      "id": "ospf-cost-t-78ddf345",
+      "type": "command",
+      "prompt": "OSPF runs with a reference bandwidth of 100000 Mbps. What is the cost of a 10 Gbps interface?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 100000000 ÷ 10000000 Kbps is 10."
+    },
+    {
+      "id": "ospf-cost-c-9e378632",
+      "type": "multiple-choice",
+      "prompt": "OSPF runs with a reference bandwidth of 1000 Mbps. What is the cost of a 10 Mbps interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10000"
+        },
+        {
+          "id": "B",
+          "text": "1000"
+        },
+        {
+          "id": "C",
+          "text": "101"
+        },
+        {
+          "id": "D",
+          "text": "100"
+        }
+      ],
+      "answer": "D",
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 1000000 ÷ 10000 Kbps is 100."
+    },
+    {
+      "id": "ospf-cost-c-3c6effe3",
+      "type": "multiple-choice",
+      "prompt": "OSPF runs with a reference bandwidth of 10000 Mbps. What is the cost of a 10 Mbps interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1000"
+        },
+        {
+          "id": "B",
+          "text": "10000"
+        },
+        {
+          "id": "C",
+          "text": "100"
+        },
+        {
+          "id": "D",
+          "text": "1001"
+        }
+      ],
+      "answer": "A",
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 10000000 ÷ 10000 Kbps is 1000."
+    },
+    {
+      "id": "ospf-cost-c-daa67994",
+      "type": "multiple-choice",
+      "prompt": "OSPF runs with a reference bandwidth of 100000 Mbps. What is the cost of a 10 Gbps interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "100"
+        },
+        {
+          "id": "C",
+          "text": "11"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "D",
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 100000000 ÷ 10000000 Kbps is 10."
+    },
+    {
+      "id": "ospf-cost-c-78ddf345",
+      "type": "multiple-choice",
+      "prompt": "OSPF runs with a reference bandwidth of 100000 Mbps. What is the cost of a 10 Gbps interface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1000"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        }
+      ],
+      "answer": "C",
+      "category": "OSPF cost",
+      "difficulty": "intermediate",
+      "explanation": "Cost is the reference bandwidth divided by the interface bandwidth: 100000000 ÷ 10000000 Kbps is 10."
+    },
+    {
+      "id": "floating-static-t-9e378693",
+      "type": "command",
+      "prompt": "A static route must stay out of the routing table while OSPF offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "shell": "answer>",
+      "accept": [
+        "111"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "OSPF has 110. A floating static route needs a higher number, so 111 or more."
+    },
+    {
+      "id": "floating-static-t-3c6f0044",
+      "type": "command",
+      "prompt": "A static route must stay out of the routing table while internal EIGRP offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "shell": "answer>",
+      "accept": [
+        "91"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "Internal EIGRP has 90. A floating static route needs a higher number, so 91 or more."
+    },
+    {
+      "id": "floating-static-t-daa679f5",
+      "type": "command",
+      "prompt": "A static route must stay out of the routing table while internal BGP (iBGP) offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "shell": "answer>",
+      "accept": [
+        "201"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "Internal BGP (iBGP) has 200. A floating static route needs a higher number, so 201 or more."
+    },
+    {
+      "id": "floating-static-t-78ddf3a6",
+      "type": "command",
+      "prompt": "A static route must stay out of the routing table while internal EIGRP offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "shell": "answer>",
+      "accept": [
+        "91"
+      ],
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "Internal EIGRP has 90. A floating static route needs a higher number, so 91 or more."
+    },
+    {
+      "id": "floating-static-c-9e378693",
+      "type": "multiple-choice",
+      "prompt": "A static route must stay out of the routing table while OSPF offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "110"
+        },
+        {
+          "id": "C",
+          "text": "111"
+        },
+        {
+          "id": "D",
+          "text": "255"
+        }
+      ],
+      "answer": "C",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "OSPF has 110. A floating static route needs a higher number, so 111 or more."
+    },
+    {
+      "id": "floating-static-c-3c6f0044",
+      "type": "multiple-choice",
+      "prompt": "A static route must stay out of the routing table while internal EIGRP offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "89"
+        },
+        {
+          "id": "B",
+          "text": "255"
+        },
+        {
+          "id": "C",
+          "text": "90"
+        },
+        {
+          "id": "D",
+          "text": "91"
+        }
+      ],
+      "answer": "D",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "Internal EIGRP has 90. A floating static route needs a higher number, so 91 or more."
+    },
+    {
+      "id": "floating-static-c-daa679f5",
+      "type": "multiple-choice",
+      "prompt": "A static route must stay out of the routing table while internal BGP (iBGP) offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200"
+        },
+        {
+          "id": "B",
+          "text": "201"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "255"
+        }
+      ],
+      "answer": "B",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "Internal BGP (iBGP) has 200. A floating static route needs a higher number, so 201 or more."
+    },
+    {
+      "id": "floating-static-c-78ddf3a6",
+      "type": "multiple-choice",
+      "prompt": "A static route must stay out of the routing table while internal EIGRP offers the same prefix. What is the lowest administrative distance that makes it a backup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "91"
+        },
+        {
+          "id": "B",
+          "text": "89"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "255"
+        }
+      ],
+      "answer": "A",
+      "category": "Administrative distance",
+      "difficulty": "intermediate",
+      "explanation": "Internal EIGRP has 90. A floating static route needs a higher number, so 91 or more."
+    },
+    {
+      "id": "longest-match-t-9e3786f4",
+      "type": "command",
+      "prompt": "To which next hop does this router send a packet for 10.157.168.130?",
+      "shell": "answer>",
+      "accept": [
+        "192.0.2.13"
+      ],
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.17\nS     10.0.0.0/8 [1/0] via 192.0.2.5\nS     10.157.0.0/16 [1/0] via 192.0.2.13\nS     10.157.169.0/24 [1/0] via 192.0.2.9\nS     10.157.168.0/27 [1/0] via 192.0.2.1",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.157.0.0/16 runs from 10.157.0.0 to 10.157.255.255, and no longer prefix here contains 10.157.168.130."
+    },
+    {
+      "id": "longest-match-t-3c6f00a5",
+      "type": "command",
+      "prompt": "To which next hop does this router send a packet for 10.212.38.54?",
+      "shell": "answer>",
+      "accept": [
+        "192.0.2.9"
+      ],
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.1\nS     10.0.0.0/8 [1/0] via 192.0.2.13\nS     10.212.0.0/16 [1/0] via 192.0.2.5\nS     10.212.39.0/24 [1/0] via 192.0.2.17\nS     10.212.38.32/27 [1/0] via 192.0.2.9",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.212.38.32/27 runs from 10.212.38.32 to 10.212.38.63, and no longer prefix here contains 10.212.38.54."
+    },
+    {
+      "id": "longest-match-t-daa67a56",
+      "type": "command",
+      "prompt": "To which next hop does this router send a packet for 10.178.231.116?",
+      "shell": "answer>",
+      "accept": [
+        "192.0.2.9"
+      ],
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.5\nS     10.0.0.0/8 [1/0] via 192.0.2.17\nS     10.178.0.0/16 [1/0] via 192.0.2.1\nS     10.178.232.0/24 [1/0] via 192.0.2.13\nS     10.178.231.96/27 [1/0] via 192.0.2.9",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.178.231.96/27 runs from 10.178.231.96 to 10.178.231.127, and no longer prefix here contains 10.178.231.116."
+    },
+    {
+      "id": "longest-match-t-78ddf407",
+      "type": "command",
+      "prompt": "To which next hop does this router send a packet for 10.163.51.85?",
+      "shell": "answer>",
+      "accept": [
+        "192.0.2.1"
+      ],
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.5\nS     10.0.0.0/8 [1/0] via 192.0.2.17\nS     10.163.0.0/16 [1/0] via 192.0.2.13\nS     10.163.52.0/24 [1/0] via 192.0.2.9\nS     10.163.51.64/27 [1/0] via 192.0.2.1",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.163.51.64/27 runs from 10.163.51.64 to 10.163.51.95, and no longer prefix here contains 10.163.51.85."
+    },
+    {
+      "id": "longest-match-c-9e3786f4",
+      "type": "multiple-choice",
+      "prompt": "To which next hop does this router send a packet for 10.157.168.130?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.0.2.17"
+        },
+        {
+          "id": "B",
+          "text": "192.0.2.13"
+        },
+        {
+          "id": "C",
+          "text": "192.0.2.9"
+        },
+        {
+          "id": "D",
+          "text": "192.0.2.1"
+        }
+      ],
+      "answer": "B",
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.17\nS     10.0.0.0/8 [1/0] via 192.0.2.5\nS     10.157.0.0/16 [1/0] via 192.0.2.13\nS     10.157.169.0/24 [1/0] via 192.0.2.9\nS     10.157.168.0/27 [1/0] via 192.0.2.1",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.157.0.0/16 runs from 10.157.0.0 to 10.157.255.255, and no longer prefix here contains 10.157.168.130."
+    },
+    {
+      "id": "longest-match-c-3c6f00a5",
+      "type": "multiple-choice",
+      "prompt": "To which next hop does this router send a packet for 10.212.38.54?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.0.2.9"
+        },
+        {
+          "id": "B",
+          "text": "192.0.2.1"
+        },
+        {
+          "id": "C",
+          "text": "192.0.2.5"
+        },
+        {
+          "id": "D",
+          "text": "192.0.2.17"
+        }
+      ],
+      "answer": "A",
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.1\nS     10.0.0.0/8 [1/0] via 192.0.2.13\nS     10.212.0.0/16 [1/0] via 192.0.2.5\nS     10.212.39.0/24 [1/0] via 192.0.2.17\nS     10.212.38.32/27 [1/0] via 192.0.2.9",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.212.38.32/27 runs from 10.212.38.32 to 10.212.38.63, and no longer prefix here contains 10.212.38.54."
+    },
+    {
+      "id": "longest-match-c-daa67a56",
+      "type": "multiple-choice",
+      "prompt": "To which next hop does this router send a packet for 10.178.231.116?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.0.2.9"
+        },
+        {
+          "id": "B",
+          "text": "192.0.2.5"
+        },
+        {
+          "id": "C",
+          "text": "192.0.2.17"
+        },
+        {
+          "id": "D",
+          "text": "192.0.2.1"
+        }
+      ],
+      "answer": "A",
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.5\nS     10.0.0.0/8 [1/0] via 192.0.2.17\nS     10.178.0.0/16 [1/0] via 192.0.2.1\nS     10.178.232.0/24 [1/0] via 192.0.2.13\nS     10.178.231.96/27 [1/0] via 192.0.2.9",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.178.231.96/27 runs from 10.178.231.96 to 10.178.231.127, and no longer prefix here contains 10.178.231.116."
+    },
+    {
+      "id": "longest-match-c-78ddf407",
+      "type": "multiple-choice",
+      "prompt": "To which next hop does this router send a packet for 10.163.51.85?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.0.2.9"
+        },
+        {
+          "id": "B",
+          "text": "192.0.2.13"
+        },
+        {
+          "id": "C",
+          "text": "192.0.2.5"
+        },
+        {
+          "id": "D",
+          "text": "192.0.2.1"
+        }
+      ],
+      "answer": "D",
+      "code": "S*    0.0.0.0/0 [1/0] via 192.0.2.5\nS     10.0.0.0/8 [1/0] via 192.0.2.17\nS     10.163.0.0/16 [1/0] via 192.0.2.13\nS     10.163.52.0/24 [1/0] via 192.0.2.9\nS     10.163.51.64/27 [1/0] via 192.0.2.1",
+      "category": "Reading the routing table",
+      "difficulty": "advanced",
+      "explanation": "The longest prefix that contains the address wins. 10.163.51.64/27 runs from 10.163.51.64 to 10.163.51.95, and no longer prefix here contains 10.163.51.85."
+    },
+    {
+      "id": "ospf-path-t-9e378755",
+      "type": "command",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "code": "R1 to R2: 1 Gbps\nR2 to R3: 10 Gbps\nR3 to R4: 1 Gbps\nR4 to its LAN: 10 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 10 + 1 + 10 + 1 = 22."
+    },
+    {
+      "id": "ospf-path-t-3c6f0106",
+      "type": "command",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "shell": "answer>",
+      "accept": [
+        "121"
+      ],
+      "code": "R1 to R2: 100 Mbps\nR2 to R3: 10 Gbps\nR3 to R4: 1 Gbps\nR4 to its LAN: 1 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 100 + 1 + 10 + 10 = 121."
+    },
+    {
+      "id": "ospf-path-t-daa67ab7",
+      "type": "command",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "code": "R1 to R2: 1 Gbps\nR2 to R3: 10 Gbps\nR3 to R4: 10 Gbps\nR4 to its LAN: 10 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 10 + 1 + 1 + 1 = 13."
+    },
+    {
+      "id": "ospf-path-t-78ddf468",
+      "type": "command",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "code": "R1 to R2: 1 Gbps\nR2 to R3: 10 Gbps\nR3 to R4: 10 Gbps\nR4 to its LAN: 1 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 10 + 1 + 1 + 10 = 22."
+    },
+    {
+      "id": "ospf-path-c-9e378755",
+      "type": "multiple-choice",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "22"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "23"
+        }
+      ],
+      "answer": "A",
+      "code": "R1 to R2: 1 Gbps\nR2 to R3: 10 Gbps\nR3 to R4: 1 Gbps\nR4 to its LAN: 10 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 10 + 1 + 10 + 1 = 22."
+    },
+    {
+      "id": "ospf-path-c-3c6f0106",
+      "type": "multiple-choice",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "131"
+        },
+        {
+          "id": "C",
+          "text": "21"
+        },
+        {
+          "id": "D",
+          "text": "121"
+        }
+      ],
+      "answer": "D",
+      "code": "R1 to R2: 100 Mbps\nR2 to R3: 10 Gbps\nR3 to R4: 1 Gbps\nR4 to its LAN: 1 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 100 + 1 + 10 + 10 = 121."
+    },
+    {
+      "id": "ospf-path-c-daa67ab7",
+      "type": "multiple-choice",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "D",
+      "code": "R1 to R2: 1 Gbps\nR2 to R3: 10 Gbps\nR3 to R4: 10 Gbps\nR4 to its LAN: 10 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 10 + 1 + 1 + 1 = 13."
+    },
+    {
+      "id": "ospf-path-c-78ddf468",
+      "type": "multiple-choice",
+      "prompt": "Every router uses a reference bandwidth of 10000 Mbps. What is R1's OSPF cost to the LAN behind R4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "32"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "22"
+        }
+      ],
+      "answer": "D",
+      "code": "R1 to R2: 1 Gbps\nR2 to R3: 10 Gbps\nR3 to R4: 10 Gbps\nR4 to its LAN: 1 Gbps",
+      "category": "OSPF cost",
+      "difficulty": "advanced",
+      "explanation": "Add the cost of each outgoing interface on the way, the LAN's included: 10 + 1 + 1 + 10 = 22."
+    },
+    {
+      "id": "eigrp-metric-t-9e3787b6",
+      "type": "command",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "shell": "answer>",
+      "accept": [
+        "2170368",
+        "2,170,368"
+      ],
+      "code": "GigabitEthernet: BW 1000000 Kbit/sec, DLY 10 usec\nSerial: BW 1544 Kbit/sec, DLY 20000 usec\nGigabitEthernet: BW 1000000 Kbit/sec, DLY 10 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 1544 is 6476, fraction dropped, and 20020 ÷ 10 is 2002. 256 × 8478 = 2170368."
+    },
+    {
+      "id": "eigrp-metric-t-3c6f0167",
+      "type": "command",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "shell": "answer>",
+      "accept": [
+        "309760",
+        "309,760"
+      ],
+      "code": "FastEthernet: BW 100000 Kbit/sec, DLY 100 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 10000 is 1000, fraction dropped, and 2100 ÷ 10 is 210. 256 × 1210 = 309760."
+    },
+    {
+      "id": "eigrp-metric-t-daa67b18",
+      "type": "command",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "shell": "answer>",
+      "accept": [
+        "309760",
+        "309,760"
+      ],
+      "code": "FastEthernet: BW 100000 Kbit/sec, DLY 100 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 10000 is 1000, fraction dropped, and 2100 ÷ 10 is 210. 256 × 1210 = 309760."
+    },
+    {
+      "id": "eigrp-metric-t-78ddf4c9",
+      "type": "command",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "shell": "answer>",
+      "accept": [
+        "2221056",
+        "2,221,056"
+      ],
+      "code": "Serial: BW 1544 Kbit/sec, DLY 20000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 1544 is 6476, fraction dropped, and 22000 ÷ 10 is 2200. 256 × 8676 = 2221056."
+    },
+    {
+      "id": "eigrp-metric-c-9e3787b6",
+      "type": "multiple-choice",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8478"
+        },
+        {
+          "id": "B",
+          "text": "6782976"
+        },
+        {
+          "id": "C",
+          "text": "512512"
+        },
+        {
+          "id": "D",
+          "text": "2170368"
+        }
+      ],
+      "answer": "D",
+      "code": "GigabitEthernet: BW 1000000 Kbit/sec, DLY 10 usec\nSerial: BW 1544 Kbit/sec, DLY 20000 usec\nGigabitEthernet: BW 1000000 Kbit/sec, DLY 10 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 1544 is 6476, fraction dropped, and 20020 ÷ 10 is 2002. 256 × 8478 = 2170368."
+    },
+    {
+      "id": "eigrp-metric-c-3c6f0167",
+      "type": "multiple-choice",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "793600"
+        },
+        {
+          "id": "B",
+          "text": "309760"
+        },
+        {
+          "id": "C",
+          "text": "1210"
+        },
+        {
+          "id": "D",
+          "text": "53760"
+        }
+      ],
+      "answer": "B",
+      "code": "FastEthernet: BW 100000 Kbit/sec, DLY 100 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 10000 is 1000, fraction dropped, and 2100 ÷ 10 is 210. 256 × 1210 = 309760."
+    },
+    {
+      "id": "eigrp-metric-c-daa67b18",
+      "type": "multiple-choice",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "309760"
+        },
+        {
+          "id": "B",
+          "text": "1210"
+        },
+        {
+          "id": "C",
+          "text": "793600"
+        },
+        {
+          "id": "D",
+          "text": "53760"
+        }
+      ],
+      "answer": "A",
+      "code": "FastEthernet: BW 100000 Kbit/sec, DLY 100 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 10000 is 1000, fraction dropped, and 2100 ÷ 10 is 210. 256 × 1210 = 309760."
+    },
+    {
+      "id": "eigrp-metric-c-78ddf4c9",
+      "type": "multiple-choice",
+      "prompt": "These are the outgoing interfaces on an EIGRP path. What is its classic metric, with the default K values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2221056"
+        },
+        {
+          "id": "B",
+          "text": "1657856"
+        },
+        {
+          "id": "C",
+          "text": "7289856"
+        },
+        {
+          "id": "D",
+          "text": "8676"
+        }
+      ],
+      "answer": "A",
+      "code": "Serial: BW 1544 Kbit/sec, DLY 20000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec\nEthernet: BW 10000 Kbit/sec, DLY 1000 usec",
+      "category": "EIGRP metric",
+      "difficulty": "expert",
+      "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 1544 is 6476, fraction dropped, and 22000 ÷ 10 is 2200. 256 × 8676 = 2221056."
+    }
+  ],
+  "runs": [
+    {
+      "topic": "subnetting",
+      "options": {
+        "count": 12,
+        "seed": 1
+      },
+      "ids": [
+        "broadcast-wide-c-3f5db9e0",
+        "mask-c-7d3888ca",
+        "last-host-c-6505c581",
+        "next-subnet-t-492e3b0b",
+        "same-subnet-c-30dd1741",
+        "hosts-c-6d68e763",
+        "broadcast-t-cc76919a",
+        "first-host-c-3499aafe",
+        "summary-t-8bcc0dbc",
+        "network-wide-t-315c42a6",
+        "prefix-t-7442420a",
+        "network-t-fe99c7c3"
+      ]
+    },
+    {
+      "topic": "wildcard",
+      "options": {
+        "count": 8,
+        "seed": 4294967295,
+        "style": "typed"
+      },
+      "ids": [
+        "ospf-network-t-8a051437",
+        "wildcard-prefix-t-ae35198d",
+        "mask-wildcard-t-79bf17c9",
+        "acl-entry-t-22c792a3",
+        "wildcard-mask-t-fd0ab485",
+        "acl-last-t-df187dad",
+        "wildcard-mask-t-ea79f6bd",
+        "ospf-network-t-1a21b739"
+      ]
+    },
+    {
+      "topic": "numbers",
+      "options": {
+        "count": 8,
+        "seed": 2026,
+        "style": "choice",
+        "difficulty": "entry"
+      },
+      "ids": [
+        "dec-bin-c-26fbd429",
+        "bin-dec-c-38cab922",
+        "hex-bin-c-aecfe83c",
+        "bin-hex-c-cd291ed9",
+        "power-c-4b20c4f2",
+        "bin-hex-c-2df356a0",
+        "bin-dec-c-54c0623a",
+        "hex-bin-c-681d8b2c"
+      ]
+    },
+    {
+      "topic": "routing",
+      "options": {
+        "count": 25,
+        "seed": 7,
+        "difficulty": "entry",
+        "category": "Administrative distance"
+      },
+      "ids": [
+        "distance-c-fa169e5e",
+        "distance-source-c-b2f38b96",
+        "distance-source-c-67d044f4",
+        "distance-c-3d6bbcab",
+        "distance-source-c-bad59ed8",
+        "distance-c-27ec3b63",
+        "distance-source-c-84b6077c",
+        "distance-source-c-fa5aad08",
+        "distance-source-c-24c6baff",
+        "distance-c-8c4344aa",
+        "distance-t-8dbffcd2",
+        "distance-t-ebd414eb",
+        "distance-source-c-0a3c077e",
+        "distance-c-e9bca733",
+        "distance-source-c-ebdf053d",
+        "distance-source-c-f6c03c7f",
+        "distance-t-8c6ef852",
+        "distance-c-3ca13af3",
+        "distance-source-c-d22863e5",
+        "distance-c-ca637f90",
+        "distance-source-c-2dc4c6f3",
+        "distance-c-bd33d0dd",
+        "distance-source-c-82c7169c",
+        "distance-c-f19d91bb",
+        "distance-source-c-268f8bb5"
+      ]
+    }
+  ]
+}

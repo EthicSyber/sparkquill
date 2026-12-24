@@ -5,6 +5,7 @@
     sparkquill build [--out DIR]          build the site into _site/
     sparkquill serve [--port N]           serve _site/ locally (builds first)
     sparkquill play DECK [options]        take a quiz in the terminal
+    sparkquill generate TOPIC [options]   play new subnetting, wildcard, number or routing questions
     sparkquill info DECK                  counts by type, difficulty and category
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
@@ -269,12 +270,36 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 
 def cmd_play(args: argparse.Namespace) -> int:
-    from .engine import QuizSession, exam_pace
-    from .tui import play
     deck = load_deck(_resolve_deck(args.deck))
     options = dict(limit=args.limit, difficulty=args.difficulty, category=args.category,
                    shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
                    seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons)
+    return _play(deck, options, args)
+
+
+def cmd_generate(args: argparse.Namespace) -> int:
+    from .generate import KINDS, TOPICS, generate_deck
+    c = _console()
+    if not args.topic:
+        width = max(len(t.id) for t in TOPICS)
+        for t in TOPICS:
+            c.line(f"  {c.paint(t.id.ljust(width), 'cyan')}  {t.about}")
+            c.line(f"  {' ' * width}  {', '.join(dict.fromkeys(k.category for k in KINDS.values() if k.topic == t.id))}", "muted")
+        c.line(f"Play one with: sparkquill generate {TOPICS[0].id}", "muted")
+        return 0
+    deck = generate_deck(args.topic, args.count, difficulty=args.difficulty, category=args.category,
+                         style=args.answers, seed=args.seed)
+    if args.output:
+        out = _out_path(args.output, Path(args.output), args.force)
+        save_deck(deck, out)
+        c.line(f"✓ wrote {out}  {len(deck)} questions", "lime")
+        return 0
+    return _play(deck, dict(shuffle_questions=False, shuffle_choices=False), args)
+
+
+def _play(deck, options: dict, args: argparse.Namespace) -> int:
+    from .engine import QuizSession, exam_pace
+    from .tui import play
     session = QuizSession.create(deck, **options)
     if args.exam is not None:
         minutes = exam_pace(session.total) if args.exam is True else args.exam
@@ -577,6 +602,22 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-lessons", action="store_true", help="skip lesson briefings")
     s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")
     s.set_defaults(fn=cmd_play)
+
+    s = sub.add_parser("generate", help="play or save new questions: subnetting, wildcard masks, number bases, routing")
+    s.add_argument("topic", nargs="?", help="subnetting, wildcard, numbers or routing (leave out to list them)")
+    s.add_argument("--count", type=int, default=20, help="how many questions (default: 20)")
+    s.add_argument("--difficulty", choices=["entry", "intermediate", "advanced", "expert"],
+                   help="only questions of this difficulty")
+    s.add_argument("--category", help="only questions in this category")
+    s.add_argument("--answers", choices=["mixed", "typed", "choice"], default="mixed",
+                   help="how you answer (default: some typed, some multiple choice)")
+    s.add_argument("--seed", type=int, help="same seed, same questions")
+    s.add_argument("--exam", type=int, nargs="?", const=True, metavar="MINUTES",
+                   help="one clock for the whole run and no marking until the end (default: 72 seconds a question)")
+    s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")
+    s.add_argument("-o", "--output", help="write the questions to this deck file instead of playing them")
+    s.add_argument("--force", action="store_true", help="overwrite an existing file")
+    s.set_defaults(fn=cmd_generate)
 
     s = sub.add_parser("labs", help="list the Terminal Labs")
     s.add_argument("--json", action="store_true", help="machine-readable output")

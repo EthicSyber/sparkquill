@@ -128,6 +128,31 @@ Answer choice questions with `1`–`8` or `A`–`H`, several for multi-select (`
 $ sparkquill play oscp --difficulty entry --limit 5
 ```
 
+### `generate`: new questions every time
+
+```
+sparkquill generate [TOPIC] [--count N] [--difficulty LEVEL] [--category NAME] [--answers mixed|typed|choice]
+                            [--seed N] [--exam [MINUTES]] [--no-xp] [-o FILE] [--force]
+```
+
+Makes questions on the spot and works out the right answer and the explanation, so practice never runs out. The topics are `subnetting`, `wildcard` (wildcard masks, ACL and OSPF lines), `numbers` (binary and hexadecimal) and `routing` (administrative distance, longest match, OSPF cost, EIGRP metric). Leave out `TOPIC` to list them with their categories.
+
+| Option | Meaning |
+|---|---|
+| `--count N` | How many questions, 1 to 1000. Default: 20 |
+| `--difficulty`, `--category` | Only questions of this difficulty or category |
+| `--answers` | `typed`, `choice` (multiple choice) or `mixed`, the default |
+| `--seed N` | The same seed and options give the same questions |
+| `--exam [MINUTES]`, `--no-xp` | As for `play` |
+| `-o FILE` | Write the questions to a deck file instead of playing them |
+
+```console
+$ sparkquill generate subnetting --count 10 --answers typed
+$ sparkquill generate wildcard --count 50 -o decks/my-wildcards.json
+```
+
+A deck file must be named after its id, so change the `id` in a file you keep in `decks/`.
+
 ### `list`: the decks you can play
 
 ```
@@ -276,6 +301,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.schema` | Validation, normalisation and format constants |
 | `sparkquill.files` | Reading and writing deck files, folder checks |
 | `sparkquill.engine` | `QuizSession`, `Outcome`, `Results` |
+| `sparkquill.generate` | New subnetting, wildcard mask, number and routing questions |
 | `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
 | `sparkquill.labcode` | Code that takes several lines in a language console |
 | `sparkquill.speedrun` | The website's speed-run ladders: loading and checking them |
@@ -345,6 +371,26 @@ print(deck.tags)                          # ('linux', 'cli')
 with tempfile.TemporaryDirectory() as tmp:
     path = save_deck(deck, Path(tmp) / "linux-basics.json")
     assert load_deck(path, check_filename=True) == deck
+```
+
+### Generating questions
+
+| Function | Returns | Raises |
+|---|---|---|
+| `generate_deck(topic, count=20, *, difficulty, category, style="mixed", seed)` | `Deck` of new questions | `InvalidArgumentError` (unknown topic or setting), `QuizStateError` (nothing matches the settings) |
+| `generate_questions(topic, count=20, ...)` | the same questions as a list of dicts | the same |
+| `build_question(id)` | the question with this id as a `dict` | `InvalidArgumentError` for an unknown id |
+
+`sparkquill.generate.TOPICS` and `KINDS` list what can be asked. The id of a generated question holds everything it is made from, so the same id is always the same question, here and on the website.
+
+```python
+from sparkquill import build_question, generate_deck
+
+deck = generate_deck("subnetting", 5, difficulty="intermediate", style="typed", seed=1)
+print(len(deck), deck.questions[0].prompt)
+
+question = build_question("network-t-0000abcd")
+print(question["prompt"], question["accept"][0])   # What is the network address of 10.219.139.9/29? 10.219.139.8
 ```
 
 ### `Deck`, `Question`, `Choice`

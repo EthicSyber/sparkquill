@@ -4,6 +4,7 @@ import { h, mount, $, param, richText, exhibit, download, DIFFICULTY_LABEL } fro
 import { showFault, toastError } from '../ui/fault.js';
 import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
+import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from '../core/generate.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
 import { answerIds } from '../core/schema.js';
@@ -55,20 +56,27 @@ boot(async ({ store }) => {
   mount(stage, h('p', { class: 'loading' }, 'Loading deck…'));
   /** A study run (study:due, study:weak, study:flagged) mixes questions from many decks. */
   const study = deckId?.startsWith(STUDY_PREFIX) ? deckId.slice(STUDY_PREFIX.length) : null;
+  /** A generated topic (generate:subnetting): every run gets new questions. */
+  const topic = deckId?.startsWith(GENERATE_PREFIX) ? deckId.slice(GENERATE_PREFIX.length) : null;
   const savedOrder = store.get(sessionKey)?.order;
-  const loaded = study
-    ? await loadStudyDeck(deckId, { store, savedIds: Array.isArray(savedOrder) ? savedOrder.filter((id) => typeof id === 'string') : [] })
-    : await loadDeck(deckId, { store });
-  const { deck } = loaded;
+  const savedIds = Array.isArray(savedOrder) ? savedOrder.filter((id) => typeof id === 'string') : [];
+  let loaded;
+  if (topic !== null) loaded = { deck: generatedDeck(topic, savedIds) };
+  else if (study !== null) loaded = await loadStudyDeck(deckId, { store, savedIds });
+  else loaded = await loadDeck(deckId, { store });
+  let { deck } = loaded;
   /** What a paused run is restored from: a study run may hold questions that are no longer on its list. */
-  const resumeDeck = loaded.all ?? deck;
+  let resumeDeck = loaded.all ?? deck;
   /** Where a question is remembered: its own deck, also in a study run. */
   const home = (question) => question.source ?? { deckId, id: question.id, title: deck.title };
   document.title = `${deck.title} · SparkQuill`;
   $('#deck-title').textContent = deck.title;
-  $('#deck-meta').textContent = `${deck.questions.length} question${deck.questions.length === 1 ? '' : 's'}${deck.description ? ` · ${deck.description}` : ''}`;
+  const size = topic === null ? `${deck.questions.length} question${deck.questions.length === 1 ? '' : 's'}` : 'New questions every run';
+  $('#deck-meta').textContent = `${size}${deck.description ? ` · ${deck.description}` : ''}`;
 
   let session = null;
+  /** The settings of the last generated run on this page, for "New questions". */
+  let generated = null;
   let keyHandler = null;
   let timer = null;
   /** Lessons already shown on this page, by question id, so Back/redraws don't repeat them. */
@@ -177,6 +185,8 @@ boot(async ({ store }) => {
   /** Put the answer on the question's card, for the weak spots and the review days. */
   function remember(question, result, seconds) {
     const from = home(question);
+    // The numbers of a generated question don't come back, so there is nothing to review.
+    if (from.deckId.startsWith(GENERATE_PREFIX)) return;
     try {
       result.card = recordAnswer(store, from.deckId, from.id, result.correct, seconds);
     } catch (err) {
@@ -311,16 +321,18 @@ boot(async ({ store }) => {
       return;
     }
 
-    if (!deck.questions.length) {
+    if (topic === null && !deck.questions.length) {
       renderEmptyStudy(resumable);
       return;
     }
 
-    const difficulties = deckDifficulties(deck);
+    const offered = topic === null ? null : topicOptions(topic);
+    const difficulties = offered?.difficulties ?? deckDifficulties(deck);
     /** A study run is narrowed down by deck; its categories come from everywhere. */
     const groupOf = (q) => (study ? q.source.title : q.category);
-    const categories = study ? [...new Set(deck.questions.map(groupOf))].sort((a, b) => a.localeCompare(b)) : deckCategories(deck);
-    const counts = [10, 20, 30, 50].filter((n) => n < deck.questions.length);
+    const categories = offered?.categories ?? (study ? [...new Set(deck.questions.map(groupOf))].sort((a, b) => a.localeCompare(b)) : deckCategories(deck));
+    const counts = offered ? [10, 20, 30, 50, 100] : [10, 20, 30, 50].filter((n) => n < deck.questions.length);
+    const isTwenty = study !== null || offered !== null;
 
     const form = h(
       'form',
@@ -352,8 +364,8 @@ boot(async ({ store }) => {
           h(
             'select',
             { name: 'limit' },
-            counts.map((n) => h('option', { value: String(n), selected: study !== null && n === 20 }, String(n))),
-            h('option', { value: '', selected: study === null || deck.questions.length <= 20 }, `All (${deck.questions.length})`),
+            counts.map((n) => h('option', { value: String(n), selected: isTwenty && n === 20 }, String(n))),
+            offered ? null : h('option', { value: '', selected: !isTwenty || deck.questions.length <= 20 }, `All (${deck.questions.length})`),
           ),
         ),
         difficulties.length > 1
@@ -382,6 +394,20 @@ boot(async ({ store }) => {
               ),
             )
           : null,
+        offered
+          ? h(
+              'label',
+              { class: 'field' },
+              h('span', { class: 'field__label' }, 'Answers'),
+              h(
+                'select',
+                { name: 'style' },
+                h('option', { value: 'mixed' }, 'Typed and multiple choice'),
+                h('option', { value: 'typed' }, 'Typed only'),
+                h('option', { value: 'choice' }, 'Multiple choice only'),
+              ),
+            )
+          : null,
       ),
       h(
         'label',
@@ -393,8 +419,12 @@ boot(async ({ store }) => {
       h(
         'div',
         { class: 'toggles' },
-        h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleQuestions', checked: true }), h('span', {}, 'Shuffle questions')),
-        h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleChoices', checked: true }), h('span', {}, 'Shuffle answers')),
+        offered
+          ? null
+          : [
+              h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleQuestions', checked: true }), h('span', {}, 'Shuffle questions')),
+              h('label', { class: 'toggle' }, h('input', { type: 'checkbox', name: 'shuffleChoices', checked: true }), h('span', {}, 'Shuffle answers')),
+            ],
         hasLessons
           ? h(
               'label',
@@ -421,7 +451,7 @@ boot(async ({ store }) => {
       const { difficulty, category } = Object.fromEntries(new FormData(form));
       return deck.questions.filter((q) => (!difficulty || q.difficulty === difficulty) && (!category || groupOf(q) === category));
     };
-    const poolSize = () => Math.min(Number(form.elements.limit.value) || Infinity, pool().length);
+    const poolSize = () => Math.min(Number(form.elements.limit.value) || Infinity, offered ? Infinity : pool().length);
     const { minutes } = form.elements;
     let ownMinutes = false;
     minutes.addEventListener('input', () => {
@@ -441,6 +471,17 @@ boot(async ({ store }) => {
       const errorBox = form.querySelector('.form-error');
       try {
         lessonSeen.clear();
+        if (offered) {
+          generated = {
+            count: limit,
+            difficulty: data.get('difficulty') || '',
+            category: data.get('category') || '',
+            style: data.get('style'),
+            examMinutes: isExam() ? Number(minutes.value) : null,
+          };
+          startGenerated();
+          return;
+        }
         session = QuizSession.create(deck, {
           // A study list has its most useful questions first, so the limit takes those before anything is shuffled.
           ...(study
@@ -468,6 +509,21 @@ boot(async ({ store }) => {
 
     mount(stage, form);
     form.querySelector('select')?.focus();
+  }
+
+  /** Start a run of new questions with the settings in `generated`. */
+  function startGenerated() {
+    const { examMinutes, ...options } = generated;
+    const fresh = generatedDeck(
+      topic,
+      generateQuestions(topic, options).map((q) => q.id),
+    );
+    // The questions come in a random order with shuffled choices already.
+    session = QuizSession.create(fresh, { shuffleQuestions: false, shuffleChoices: false, examMinutes });
+    deck = fresh;
+    resumeDeck = fresh;
+    save();
+    renderQuestion();
   }
 
   function resumeButton(resumable) {
@@ -977,6 +1033,11 @@ boot(async ({ store }) => {
                   type: 'button',
                   onclick: guard(() => {
                     lessonSeen.clear();
+                    if (topic !== null) {
+                      if (generated) startGenerated();
+                      else renderSetup();
+                      return;
+                    }
                     session = QuizSession.create(deck, {
                       ...settings,
                       examMinutes: settings.examMinutes || null,
@@ -988,7 +1049,7 @@ boot(async ({ store }) => {
                     renderQuestion();
                   }),
                 },
-                'Run again',
+                topic === null ? 'Run again' : 'New questions',
               ),
           retry(r.missed, 'missed'),
           retry(flagged, 'flagged'),

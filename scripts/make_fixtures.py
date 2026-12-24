@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from sparkquill import iosconf, labman
+from sparkquill.generate import KINDS, build_question, generate_questions
 from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
 from sparkquill.matching import is_match
 from sparkquill.schema import check_deck
@@ -716,6 +717,26 @@ def ios_grammar_js() -> str:
     return template
 
 
+#: Runs of generated questions: (topic, options of generate_questions).
+GENERATED_RUNS = [
+    ("subnetting", {"count": 12, "seed": 1}),
+    ("wildcard", {"count": 8, "seed": 4294967295, "style": "typed"}),
+    ("numbers", {"count": 8, "seed": 2026, "style": "choice", "difficulty": "entry"}),
+    # Only nine distances exist, so this one has to repeat itself.
+    ("routing", {"count": 25, "seed": 7, "difficulty": "entry", "category": "Administrative distance"}),
+]
+
+
+def generated_fixture() -> dict:
+    """Generated questions as Python makes them: some of every kind, typed and chosen, and whole runs."""
+    questions = [build_question(f"{kind}-{style}-{(i * 2654435761 + n * 97) % 2 ** 32:08x}")
+                 for n, (kind, about) in enumerate(KINDS.items()) for style in ("t", "c") if style == "c" or about.typed
+                 for i in range(1, 5)]
+    return {"questions": questions,
+            "runs": [{"topic": topic, "options": options, "ids": [q["id"] for q in generate_questions(topic, **options)]}
+                     for topic, options in GENERATED_RUNS]}
+
+
 def dump(obj) -> str:
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
@@ -760,6 +781,7 @@ def render() -> dict[Path, str]:
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "labman.js"] = manuals_js()
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "iosgrammar.js"] = ios_grammar_js()
     files[ROOT / "labs" / "iosconf.json"] = dump(ios_config_cases())
+    files[ROOT / "generate.json"] = dump(generated_fixture())
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     files[ROOT / "backup.json"] = dump(backup_fixture())
     return files

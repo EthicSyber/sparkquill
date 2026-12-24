@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-23
+
+### Added
+
+- **Endless practice** on the Quizzes page: new questions every run, with the right answer and the working for each. Subnetting (masks, network and broadcast addresses, host ranges, sizing, summary routes), wildcard masks (with the ACL and OSPF lines that use them), binary and hexadecimal, and routing (administrative distance, longest match, OSPF cost, the EIGRP metric). 38 kinds of question in all.
+- Pick how you answer: typed, multiple choice or both. Difficulty, category, exam mode, flags, pause and resume work as in any deck.
+- `sparkquill generate TOPIC` plays the same questions in the terminal, or writes them to a deck file with `-o`. In Python: `generate_deck`, `generate_questions` and `build_question`.
+
+### Changed
+
+- The statistics page says "deck answers": questions from Endless practice count as runs, but not towards weak spots or review days, because their numbers don't come back.
+
 ## [1.23.2] - 2026-12-23
 
 ### Added
@@ -1448,7 +1460,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.23.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.0...HEAD
+[1.24.0]: https://github.com/EthicSyber/sparkquill/compare/v1.23.2...v1.24.0
 [1.23.2]: https://github.com/EthicSyber/sparkquill/compare/v1.23.1...v1.23.2
 [1.23.1]: https://github.com/EthicSyber/sparkquill/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/EthicSyber/sparkquill/compare/v1.22.4...v1.23.0

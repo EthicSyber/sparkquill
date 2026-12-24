@@ -3,6 +3,7 @@ import { boot, setUpWideTables } from '../ui/shell.js';
 import { h, mount, $, download } from '../ui/dom.js';
 import { chart } from '../ui/chart.js';
 import { loadCatalog, loadCustomDecks } from '../core/decks.js';
+import { GENERATE_PREFIX, TOPICS } from '../core/generate.js';
 import { localDay, streakDays } from '../core/gamify.js';
 import { Keys, loadProfile } from '../core/storage.js';
 import { cardTotals, categoryStats, deckStats, questionsCsv, readRuns, runsCsv, scoreTrend } from '../core/stats.js';
@@ -31,6 +32,7 @@ boot(async ({ store }) => {
   const titles = new Map([
     ...(catalog?.decks ?? []).map((d) => [d.id, d.title]),
     ...Object.values(loadCustomDecks(store)).map((d) => [`custom:${d.id}`, d.title]),
+    ...TOPICS.map((t) => [`${GENERATE_PREFIX}${t.id}`, t.title]),
   ]);
   const decks = deckStats(runs, cards, titles);
   const totals = cardTotals(Object.values(cards).flatMap((list) => Object.values(list)));
@@ -182,7 +184,7 @@ boot(async ({ store }) => {
     h(
       'div',
       { class: 'stats' },
-      tile(totals.answers.toLocaleString('en-US'), 'answers'),
+      tile(totals.answers.toLocaleString('en-US'), 'deck answers'),
       tile(percent(totals.percent), 'right'),
       tile(seconds(totals.seconds), 'per question'),
       tile(String(runs.length), runs.length === 1 ? 'run' : 'runs'),
