@@ -1,0 +1,537 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "linux-full-scale-quiz",
+  "title": "Linux full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the Linux full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "administration",
+    "hardening",
+    "linux",
+    "bash"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A script starts with `set -euo pipefail`. When does Bash ignore a failed command inside a function anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the function was defined after the `set` line"
+        },
+        {
+          "id": "B",
+          "text": "When the function has local variables with that name"
+        },
+        {
+          "id": "C",
+          "text": "When the function is called in an `if` or left of `||`"
+        },
+        {
+          "id": "D",
+          "text": "When the function prints something before it fails"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: What does this server look like?",
+      "explanation": "In a condition, `set -e` is off for the whole function and everything it calls. sootprint runs each collector in a process of its own, which can't be affected by its caller."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a print have the line `unknown port only root sees which program listens`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise it would look as if no port was open"
+        },
+        {
+          "id": "B",
+          "text": "So that the number of lines is always the same"
+        },
+        {
+          "id": "C",
+          "text": "So that the program can ask for a password later"
+        },
+        {
+          "id": "D",
+          "text": "Because every kind needs at least one fact"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: What does this server look like?",
+      "explanation": "'There's none' and 'I couldn't look' must never look the same. A tool that mixes them up reports that all is well when it's blind."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the last line `end 1409` protect against?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A fact that somebody has changed"
+        },
+        {
+          "id": "B",
+          "text": "Two facts that have the same name"
+        },
+        {
+          "id": "C",
+          "text": "A print that was taken last year"
+        },
+        {
+          "id": "D",
+          "text": "A file that was cut off on its way"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: What does this server look like?",
+      "explanation": "Without the line, half a file looks like a small one. It doesn't protect against somebody who changes a fact on purpose."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "`find -printf '%p\\0'` and `read -r -d ''` pass on file names. Why the zero byte?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes `read` faster than with new lines"
+        },
+        {
+          "id": "B",
+          "text": "It's the only byte that can't be in a path"
+        },
+        {
+          "id": "C",
+          "text": "It's needed for names with letters like é or ü"
+        },
+        {
+          "id": "D",
+          "text": "It tells `find` to leave out empty files"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: What does this server look like?",
+      "explanation": "A name may contain spaces, tabs and even new lines. With a new line as the separator, one file could look like two."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "The old print has five ports, and the new one says `unknown port`. What should be reported?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Five ports that are gone since last time"
+        },
+        {
+          "id": "B",
+          "text": "One line: we couldn't look at the ports"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, since no change could be found"
+        },
+        {
+          "id": "D",
+          "text": "Five ports that may have been changed"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: What has changed, and does it matter?",
+      "explanation": "We don't know anything about the ports. Reporting them as gone is wrong, and reporting nothing would hide that we were blind."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A difference fits no line in the rules. What does sootprint do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It ignores it without a word"
+        },
+        {
+          "id": "B",
+          "text": "It stops with an error message"
+        },
+        {
+          "id": "C",
+          "text": "It uses the last rule in the file"
+        },
+        {
+          "id": "D",
+          "text": "It reports it as a notice"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: What has changed, and does it matter?",
+      "explanation": "Somebody will add a new kind and forget the rules. Then a report with too much in it is better than one with a hole."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `until=2027-01-15` do in an `ignore` rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After that day the rule is off, and the report says so"
+        },
+        {
+          "id": "B",
+          "text": "Before that day the rule is off, and then it starts"
+        },
+        {
+          "id": "C",
+          "text": "It deletes the rule from the file after that day"
+        },
+        {
+          "id": "D",
+          "text": "It ignores only changes that were made before that day"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: What has changed, and does it matter?",
+      "explanation": "Exceptions are made for a reason that ends. Nobody remembers to remove them, so they have to end by themselves."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are the exit statuses 1 and 2 kept apart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 is for a notice, and 2 means there's an alarm"
+        },
+        {
+          "id": "B",
+          "text": "1 is for one change, and 2 is for many of them"
+        },
+        {
+          "id": "C",
+          "text": "1 is a finding, and 2 means that it couldn't work"
+        },
+        {
+          "id": "D",
+          "text": "1 is for the user, and 2 is meant for the kernel"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: What has changed, and does it matter?",
+      "explanation": "A script that calls the program must be able to tell news from a mistake, such as a wrong file name. `diff` and `grep` do the same."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does sootprint compare with an approved state and not with the night before?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two nights in a row can't be compared, as the clock differs"
+        },
+        {
+          "id": "B",
+          "text": "The night before may have been stored on another disk"
+        },
+        {
+          "id": "C",
+          "text": "A change would be reported once, and then count as normal"
+        },
+        {
+          "id": "D",
+          "text": "Comparing with an old state is faster than with a new one"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: A memory that can't be bent",
+      "explanation": "Whoever misses the one report never hears of it again. With an approved state, it's reported every night until somebody deals with it."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "`gzip > new; sync new; mv new final`. What does `mv` give you here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The final name has all of the file, or it isn't there"
+        },
+        {
+          "id": "B",
+          "text": "The file can't be deleted by anybody else after that"
+        },
+        {
+          "id": "C",
+          "text": "The file is stored twice in case one copy is damaged"
+        },
+        {
+          "id": "D",
+          "text": "The file is readable for all programs from the start"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: A memory that can't be bent",
+      "explanation": "Within one file system, renaming is a single step. The `sync` before it makes sure that the contents are on the disk before the name is."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is `flock` better than a file called `running` that you create and delete?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It also works when the disk has no space left on it"
+        },
+        {
+          "id": "B",
+          "text": "The kernel gives the lock back when the process dies"
+        },
+        {
+          "id": "C",
+          "text": "It lets two processes write at the same time safely"
+        },
+        {
+          "id": "D",
+          "text": "It needs no file at all, so nothing can be left behind"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: A memory that can't be bent",
+      "explanation": "After `kill -9`, nobody deletes the file `running`, and the program never starts again. A lock ends with its process."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Somebody writes the whole log again, with new seals. What finds it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The next line, whose seal no longer fits the others"
+        },
+        {
+          "id": "B",
+          "text": "The number of lines, which is part of every seal"
+        },
+        {
+          "id": "C",
+          "text": "The names of the facts files, which are hashes too"
+        },
+        {
+          "id": "D",
+          "text": "A seal of the old log that's kept on another machine"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: A memory that can't be bent",
+      "explanation": "A chain only shows that nobody changed a part of it. One seal kept somewhere else shows that it's still the same chain."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "`while read -r h; do ssh \"$h\" uname -n; done < list` stops after the first server without an error. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`ssh` ends the loop when it closes the connection"
+        },
+        {
+          "id": "B",
+          "text": "`read` can only be used once in the same script"
+        },
+        {
+          "id": "C",
+          "text": "The second name in the list has a space at its end"
+        },
+        {
+          "id": "D",
+          "text": "`ssh` reads the rest of the list as its own input"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Many servers at once",
+      "explanation": "`ssh` passes its standard input on to the other side. `</dev/null` or `ssh -n` keeps it away from the list."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `restrict,command=\"...\"` in `authorized_keys` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The key works only if this command was run before"
+        },
+        {
+          "id": "B",
+          "text": "The key runs this one command, whatever was asked for"
+        },
+        {
+          "id": "C",
+          "text": "The key can run every command except for this one"
+        },
+        {
+          "id": "D",
+          "text": "The key runs this command, and then opens a shell"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Many servers at once",
+      "explanation": "So a stolen key is worth very little. `restrict` also forbids tunnels, terminals and agent forwarding."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "The print from web1 is complete, but its time is three weeks ago. Why is it refused?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Somebody could be sending an old print that looks fine"
+        },
+        {
+          "id": "B",
+          "text": "Prints that are older than a week can't be compared"
+        },
+        {
+          "id": "C",
+          "text": "The rules of today don't fit to a print of that age"
+        },
+        {
+          "id": "D",
+          "text": "Its seal would no longer be part of the chain"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Many servers at once",
+      "explanation": "The name and the time are checked before the answer is believed. An old answer says nothing about today."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "A server hasn't answered for a week. What should its report start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing to report, as no change has been found on it"
+        },
+        {
+          "id": "B",
+          "text": "The changes since the last print that was approved"
+        },
+        {
+          "id": "C",
+          "text": "An alarm that says since when there's been no answer"
+        },
+        {
+          "id": "D",
+          "text": "A notice that the server should be asked again soon"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Many servers at once",
+      "explanation": "No answer isn't 'no change'. Switching off whatever watches a server is one of the first things an attacker does."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Which back door could sootprint not find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A copy of Bash that has the SUID bit set on it"
+        },
+        {
+          "id": "B",
+          "text": "A line that was added at the end of `.bashrc`"
+        },
+        {
+          "id": "C",
+          "text": "A running program whose file has been deleted"
+        },
+        {
+          "id": "D",
+          "text": "A program with the capability `cap_setuid`"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Every night, and twelve back doors",
+      "explanation": "It compares what's configured, and a process is only running. That has to be written down, or people will think that no report means no attacker."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "`dpkg --verify` ends with 1. What does that mean for the collector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has found files that differ, and the answer is good"
+        },
+        {
+          "id": "B",
+          "text": "It couldn't read its database, so the kind is unknown"
+        },
+        {
+          "id": "C",
+          "text": "It has found nothing, so all of the programs are fine"
+        },
+        {
+          "id": "D",
+          "text": "It has no rights to read some of the files it checked"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Every night, and twelve back doors",
+      "explanation": "Only 0 and 1 are answers. With 2 it couldn't do its work, and then the kind must be reported as unknown."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the service have `SuccessExitStatus=1`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "systemd would otherwise start it again at once"
+        },
+        {
+          "id": "B",
+          "text": "Without it, the timer wouldn't run the next night"
+        },
+        {
+          "id": "C",
+          "text": "The report is only written when the status is 1"
+        },
+        {
+          "id": "D",
+          "text": "1 means there's news, and that isn't a failure"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Every night, and twelve back doors",
+      "explanation": "If every night with news showed up as a failed service, you'd get used to it, and miss the night when it really breaks."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a report sent when nothing has changed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The seals are only made when a report is sent"
+        },
+        {
+          "id": "B",
+          "text": "Silence could also mean that the program is broken"
+        },
+        {
+          "id": "C",
+          "text": "The rules ask for one report on every single day"
+        },
+        {
+          "id": "D",
+          "text": "The timer stops when no report has been written"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Every night, and twelve back doors",
+      "explanation": "If it doesn't arrive one morning, that's an alarm as well. A tool that speaks only when something's wrong can die without anybody noticing."
+    }
+  ]
+}

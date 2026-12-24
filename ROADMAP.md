@@ -259,6 +259,7 @@ One track per language with four large programs, from solid to expert, each grow
 - 🔨 **Rust full scale**: ✅ level 1, `sift`, a log search engine (1.25.6); ✅ level 2, `emberwire`, a server that speaks Redis's protocol (1.25.17); ✅ level 3, `cinderloop`, an async runtime (1.25.25); ✅ level 4, `ashkeep`, a replicated store tested in simulated worlds (1.25.34)
 - ✅ Databases: ✅ level 1, cinderstock, a register of every machine and its weak spots in PostgreSQL (F1.1–F1.5, 1.25.21); ✅ level 2, smokebell, an alarm desk on PostgreSQL and Redis that takes in events day and night (F2.1–F2.6, 1.25.37); ✅ level 3, embertongue, one detection rule for SQL, KQL and MongoDB (F3.1–F3.6, 1.25.39); ✅ level 4, kilnvault, an evidence vault that stays correct while servers fail (F4.1–F4.7, 1.25.40)
 - 🔨 KQL: ✅ level 1, blazelens, one picture from six kinds of log (F1.1–F1.5, 1.25.42); ⬜ level 2, a log database that takes in lines day and night; ⬜ level 3, an engine that links events into attacks; ⬜ level 4, a drill that attacks your own rules
+- 🔨 Linux: ✅ level 1, sootprint, a tool that notices every change on a group of servers (F1.1–F1.5, 1.25.43); ⬜ level 2, stokehold, servers that put themselves right; ⬜ level 3, emberjar, a container runtime; ⬜ level 4, firebrick, a system that updates itself and survives power cuts
 
 ## Academy, deeper 🔨
 

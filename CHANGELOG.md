@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.43] - 2026-12-24
+
+### Added
+
+- **Linux full scale**, a new track of large projects from solid to expert. Level 1 is written: five lessons (F1.1–F1.5) that build **sootprint**, a tool in Bash that takes a print of each server every night and says what has changed. It has one plain format, rules that anybody can read, a memory that notices when it was bent, one SSH key that can do exactly one thing, and a locked-down service. At the end you plant twelve back doors on your own server and count how many it finds. Every output comes from real Ubuntu 26.04 machines.
+- 20 quiz questions and five achievements for it.
+
 ## [1.25.42] - 2026-12-24
 
 ### Added
@@ -1973,7 +1980,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.42...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.43...HEAD
+[1.25.43]: https://github.com/EthicSyber/sparkquill/compare/v1.25.42...v1.25.43
 [1.25.42]: https://github.com/EthicSyber/sparkquill/compare/v1.25.41...v1.25.42
 [1.25.41]: https://github.com/EthicSyber/sparkquill/compare/v1.25.40...v1.25.41
 [1.25.40]: https://github.com/EthicSyber/sparkquill/compare/v1.25.39...v1.25.40

@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations",
-                                                "nosql-foundations", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "assembly", "compilers"]
+                                                "nosql-foundations", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -102,6 +102,8 @@ def test_the_real_academy_loads_cleanly():
     linux = next(t for t in academy.tracks if t.id == "linux-foundations")
     assert linux.school == "Linux" and linux.written == len(linux.lessons) == 13
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
+    linux_full = next(t for t in academy.tracks if t.id == "linux-full-scale")
+    assert linux_full.school == "Linux" and linux_full.written == len(linux_full.lessons) == 5
     asm = next(t for t in academy.tracks if t.id == "assembly")
     compilers = next(t for t in academy.tracks if t.id == "compilers")
     assert compilers.school == asm.school and compilers.written == len(compilers.lessons) == 13

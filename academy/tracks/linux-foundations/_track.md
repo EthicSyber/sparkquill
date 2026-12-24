@@ -52,5 +52,6 @@ All thirteen modules are written.
 
 ## Related
 
+- [Linux full scale](/tracks/linux-full-scale) is the next step: large projects that grow over several lessons
 - The **Linux system recon** and **Shells** quiz decks, and the Terminal Labs linked on each module
 - [Log practice in the data dashboard](/data-dashboard#ssh-attack): an SSH attack to explore as charts

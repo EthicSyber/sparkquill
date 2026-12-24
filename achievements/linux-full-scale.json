@@ -1,0 +1,65 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "linux-full-scale",
+  "title": "Linux full scale",
+  "mark": "LX",
+  "group": "academy",
+  "order": 81,
+  "achievements": [
+    {
+      "id": "first-print",
+      "name": "Baseline taken",
+      "tier": "foothold",
+      "about": "You wrote down everything that matters about a server, and what you couldn't see.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f1-1-what-it-looks-like"
+        ]
+      }
+    },
+    {
+      "id": "drift-judge",
+      "name": "Drift judge",
+      "tier": "foothold",
+      "about": "You told a harmless update from a new key for root, with rules that anybody can read.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f1-2-changed"
+        ]
+      }
+    },
+    {
+      "id": "chain-of-custody",
+      "name": "Tamper-evident",
+      "tier": "foothold",
+      "about": "You chained every event with a hash and killed your program before every single command.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f1-3-remember"
+        ]
+      }
+    },
+    {
+      "id": "fleet-interrogator",
+      "name": "Fleet interrogator",
+      "tier": "foothold",
+      "about": "You asked many servers at once with a key that can do exactly one thing.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f1-4-many"
+        ]
+      }
+    },
+    {
+      "id": "implant-hunter",
+      "name": "Implant hunter",
+      "tier": "escalation",
+      "about": "You planted twelve back doors on your own server, found eleven, and can say why not the twelfth.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f1-5-nightly"
+        ]
+      }
+    }
+  ]
+}

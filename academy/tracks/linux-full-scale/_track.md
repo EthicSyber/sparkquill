@@ -1,0 +1,59 @@
+---
+title: "Linux full scale: from solid to expert"
+summary: Four large Linux projects that grow lesson by lesson - a tool that notices every change on a server, servers that put themselves right, a container runtime of your own, and a system that survives power cuts.
+project: Four full-scale projects, each one harder than the last
+school: Linux
+order: 81
+decks: [sysrecon-linux, shells-use-cases]
+quiz: linux-full-scale-quiz
+labs: [linux-bash-scripting, linux-log-hunt, linux-hardening]
+tags: [administration, scripting, hardening, linux, bash]
+---
+## Who this is for
+
+You're at home in the shell. You can write a script with functions, run it as a service, and read a log. But when a script grows past a hundred lines, you don't trust it any more. And much of what Linux does for you, such as a container or a start after a power cut, is a black box.
+
+This track takes you from there to the hard end of the craft. There are four levels, and each one is **one project that grows for five to seven lessons**:
+
+| Level | The project | You arrive able to | You leave able to |
+|---|---|---|---|
+| 1 Solid | **sootprint** takes a print of each server every night, and says what has changed | write scripts and small services | give a shell program a shape, test it, and say what it can't see |
+| 2 Running | **stokehold** keeps a group of servers the way you've described them, and undoes a change that locks you out | structure a program | change many running servers without fear |
+| 3 Engine | **emberjar**, a container runtime of your own: file system, network, limits and locks | run services on servers | use the parts of the kernel that others only know by name |
+| 4 Expert | **firebrick**, a system that updates itself, and that neither a power cut nor a changed byte can break | build with the kernel | say exactly what a system survives, and prove it by breaking it |
+
+> [!TIP]
+> Not sure you're ready? The first lesson expects about as much as [the backup script](/tracks/linux-foundations/lx05-bash-scripts) and [the log hunt](/tracks/linux-foundations/lx09-logs) in the first Linux track. If you can follow those two, start here.
+
+## How a lesson works
+
+- **What you'll build**, with real output, and **what you'll learn**
+- the build, step by step, with the reason for every choice
+- **Break it**: the obvious version, and how it fails when you run it
+- practice with hidden solutions
+- every file that's new or has changed, in full, under **The files**
+- a self-check, and what comes next
+
+Every lesson ends with a program that runs and tests that pass. All outputs come from real Ubuntu 26.04 machines. Commit after each lesson. When something fails, you can then see what you changed.
+
+> [!PITFALL]
+> Work on a practice machine that you can throw away, never on a computer that you need. Take a snapshot before each lesson. [LX0](/tracks/linux-foundations/lx00-setup) shows how to set one up.
+
+## Level 1: sootprint
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F1.1 | write down what a server looks like | one plain format, the holes in `set -e`, "none" and "I don't know" |
+| F1.2 | say what has changed, and what matters | joining files in `awk`, rules in a file, exceptions that run out |
+| F1.3 | remember it, and notice when its memory was changed | atomic writes, `flock`, chains of hashes, `kill -9` before every command |
+| F1.4 | ask many servers at once | SSH for scripts, a key that can do one thing, `wait -n` |
+| F1.5 | run every night, and find eleven of twelve back doors | capabilities, installing in one move, locked-down services |
+
+You need one machine for the first three lessons, and two or three for the last two.
+
+Level 1 is written. Levels 2 to 4 follow in the next releases.
+
+## Related
+
+- [Linux from the ground up](/tracks/linux-foundations) starts from zero
+- The [Linux labs](/labs/linux-log-hunt) and the **Linux system recon** deck
