@@ -11,4 +11,4 @@ Four ways in:
 - **Standard library** pages cover the modules that ship with Python ("batteries included"), and **Libraries** covers the best-known packages from PyPI.
 - **How to** pages solve one everyday job from start to finish.
 
-Examples target **Python 3.12 and newer**; where a feature needs 3.13, 3.14 or 3.15, the page says so. To build real things step by step, follow the [Python projects](/tracks/python-projects) track.
+Examples target **Python 3.12 and newer**; where a feature needs 3.13, 3.14 or 3.15, the page says so. To build real things step by step, follow the [Python projects](/tracks/python-projects) track, and then [Python full scale](/tracks/python-full-scale) for large programs.

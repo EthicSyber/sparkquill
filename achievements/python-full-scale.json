@@ -1,0 +1,69 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "python-full-scale",
+  "title": "Python full scale",
+  "mark": "PY+",
+  "group": "academy",
+  "order": 21,
+  "achievements": [
+    {
+      "id": "config-reader",
+      "name": "Config dissector",
+      "tier": "foothold",
+      "about": "You took router configurations apart into a tree, and refused the ones that arrived incomplete.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f1-1-config-as-a-tree"
+        ]
+      }
+    },
+    {
+      "id": "policy-enforcer",
+      "name": "Policy enforcer",
+      "tier": "foothold",
+      "about": "You wrote nine security rules for routers, and gave every exception a reason and a last day.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f1-2-rules"
+        ]
+      }
+    },
+    {
+      "id": "drift-detector",
+      "name": "Drift detector",
+      "tier": "foothold",
+      "about": "You made a program that remembers every configuration and says which section somebody changed.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f1-3-history"
+        ]
+      }
+    },
+    {
+      "id": "fleet-sweep",
+      "name": "Fleet sweep",
+      "tier": "foothold",
+      "about": "You fetched the configuration of many devices at once over SSH, and one dead device stopped nothing.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f1-4-collect"
+        ]
+      }
+    },
+    {
+      "id": "night-auditor",
+      "name": "Night auditor",
+      "tier": "escalation",
+      "about": "You finished flintcheck: it fetches, compares and checks a whole network every night without you.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f1-1-config-as-a-tree",
+          "python-full-scale/f1-2-rules",
+          "python-full-scale/f1-3-history",
+          "python-full-scale/f1-4-collect",
+          "python-full-scale/f1-5-nightly"
+        ]
+      }
+    }
+  ]
+}

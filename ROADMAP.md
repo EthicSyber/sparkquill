@@ -241,6 +241,13 @@ More ways to make questions.
 - ✅ Achievements for every track, lab and exam, in four tiers, declared in `achievements/<set>.json`
 - ✅ Backup and restore everything (decks and labs, run history, memory cards, flags, paused runs, lab results, leaderboards, drafts) as one file
 
+## v1.25 and later: Full-scale projects 🔨
+
+One track per language with four large programs, from solid to expert, each growing over five or six lessons.
+
+- 🔨 Python: ✅ level 1, flintcheck, a network configuration auditor (F1.1–F1.5, 1.25.2); ⬜ level 2, beaconwatch, a service that watches others day and night; ⬜ level 3, coaldb, an SQL database with its own files; ⬜ level 4, hearthring, a store on five machines that survives failures
+- ⬜ C, C#, JavaScript and databases, on the same four levels
+
 ## v2.0: Sharing 💭
 
 Needs decisions before work starts.

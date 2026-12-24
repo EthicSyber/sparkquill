@@ -1,0 +1,534 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "python-full-scale-quiz",
+  "title": "Python full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the Python full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "python"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A search for the text `ip http server` says that a router runs a web server, but its configuration has `no ip http server`. What's the real mistake in that search?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no check for upper and lower case"
+        },
+        {
+          "id": "B",
+          "text": "It reads the file with the wrong encoding"
+        },
+        {
+          "id": "C",
+          "text": "It treats text with a structure as loose letters"
+        },
+        {
+          "id": "D",
+          "text": "It stops at the first line that contains the text"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: A configuration is a tree",
+      "explanation": "One more `if` would fix this case and miss the next. Once the text is a tree of lines and words, the question is easy to ask correctly."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "In flintcheck, what may a module in the core never do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Open a file, print, or look at the clock"
+        },
+        {
+          "id": "B",
+          "text": "Raise an exception of its own"
+        },
+        {
+          "id": "C",
+          "text": "Import from another module"
+        },
+        {
+          "id": "D",
+          "text": "Use classes from the standard library"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: A configuration is a tree",
+      "explanation": "The core gets values and returns values. So a test needs only a string, and a different source of text changes nothing in it."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the parser refuse a configuration that doesn't finish with `end`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python can't build a tree without a last line"
+        },
+        {
+          "id": "B",
+          "text": "The device would refuse to load such a file"
+        },
+        {
+          "id": "C",
+          "text": "Without it, the parser would never stop reading"
+        },
+        {
+          "id": "D",
+          "text": "A part is missing, and the bad line could be in it"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: A configuration is a tree",
+      "explanation": "Half a configuration looks fine, only shorter. 'Nothing wrong' and 'couldn't read it' must never look the same."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "The parser keeps a list of open sections. What does it do with a new line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the line to the first section in the list that has no children so far"
+        },
+        {
+          "id": "B",
+          "text": "Close every section indented as far or further; the last one left is the parent"
+        },
+        {
+          "id": "C",
+          "text": "Close all sections and look for the parent from the start of the file"
+        },
+        {
+          "id": "D",
+          "text": "Compare the line with a table of commands that can have children below"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: A configuration is a tree",
+      "explanation": "That list is a stack. Indentation alone decides, so the parser doesn't have to know the commands."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A rule has a typing mistake and looks for `lines vty` instead of `line vty`. What do you see when you run it on a device that accepts telnet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `KeyError`, because no such line exists"
+        },
+        {
+          "id": "B",
+          "text": "A finding with line number 0"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all: it looks like a device that's fine"
+        },
+        {
+          "id": "D",
+          "text": "A warning from the parser about an unknown command"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: Rules that explain themselves",
+      "explanation": "A broken check is silent. Only an example that the rule has to catch shows that it works."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `@rule(\"http-server\", ...)` do with the function below it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Puts it into a dictionary of rules and gives it back unchanged"
+        },
+        {
+          "id": "B",
+          "text": "Runs it once to see whether it raises an exception"
+        },
+        {
+          "id": "C",
+          "text": "Wraps it so that it's run in a thread of its own"
+        },
+        {
+          "id": "D",
+          "text": "Checks its type hints and refuses it if they're wrong"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: Rules that explain themselves",
+      "explanation": "That's a registry. A new rule is one new function, and the code that runs all rules never changes."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `audit` get today's date as a parameter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because `date.today()` is slow when it's called for each rule"
+        },
+        {
+          "id": "B",
+          "text": "Because the date on the router may be different from ours"
+        },
+        {
+          "id": "C",
+          "text": "So that every finding can store the time it was made"
+        },
+        {
+          "id": "D",
+          "text": "So a test can choose the day, and gives the same result every year"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: Rules that explain themselves",
+      "explanation": "The core doesn't look at the clock. A test with a fixed last day would otherwise fail one morning for no visible reason."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The policy file has a severity for `htpp-server`, a rule that doesn't exist. What should the program do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ignore the line, since it does no harm"
+        },
+        {
+          "id": "B",
+          "text": "Refuse the file and list the rules that exist"
+        },
+        {
+          "id": "C",
+          "text": "Create an empty rule with that name"
+        },
+        {
+          "id": "D",
+          "text": "Use the severity for the rule with the most similar name"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Rules that explain themselves",
+      "explanation": "If it's ignored, you believe that your setting works. Nobody would ever tell you that it doesn't."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Two copies of an access list have the same lines in a different order. What should a comparison say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing changed, since the lines are the same"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, unless one of the lines is a `deny`"
+        },
+        {
+          "id": "C",
+          "text": "It changed, since the first line that fits decides"
+        },
+        {
+          "id": "D",
+          "text": "It can't be compared without the line numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: What changed, and when",
+      "explanation": "A `permit` that moves above a `deny` can switch the block off. For most other sections, order is only noise."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the store use `BEGIN IMMEDIATE` and not a plain `BEGIN`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes the write lock before we read the latest copy"
+        },
+        {
+          "id": "B",
+          "text": "It writes to the disk without waiting for a commit"
+        },
+        {
+          "id": "C",
+          "text": "It lets two programs write at the same time"
+        },
+        {
+          "id": "D",
+          "text": "It undoes the transaction if the program crashes"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: What changed, and when",
+      "explanation": "A plain `BEGIN` takes the lock at the first write. By then, another program may have changed what we've read."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Version 1 of your database is on other people's computers. How do you add a column?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Change the first migration and raise its number"
+        },
+        {
+          "id": "B",
+          "text": "Ask people to delete the file and start again"
+        },
+        {
+          "id": "C",
+          "text": "Add the column in the query that needs it"
+        },
+        {
+          "id": "D",
+          "text": "Add a new migration to the end of the list"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: What changed, and when",
+      "explanation": "Their database has already run the first migration, so a change to it never reaches them."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `compare` carry a path along on its way down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So it can stop when it has gone down too far"
+        },
+        {
+          "id": "B",
+          "text": "So a changed line can say which section it's in"
+        },
+        {
+          "id": "C",
+          "text": "So the changes can be sorted by name at the end"
+        },
+        {
+          "id": "D",
+          "text": "So it never visits the same section twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: What changed, and when",
+      "explanation": "`+ shutdown` alone says little. With the path you know which interface was switched off."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a device that doesn't answer come back as a `Failed` value and not as an exception?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exceptions can't be raised inside a thread"
+        },
+        {
+          "id": "B",
+          "text": "A value takes less memory than an exception"
+        },
+        {
+          "id": "C",
+          "text": "One exception would end the loop, and the others would be lost"
+        },
+        {
+          "id": "D",
+          "text": "Exceptions would be printed in the wrong order"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Ask the whole network at once",
+      "explanation": "With 200 devices, one that's switched off is an ordinary outcome. `Fetched | Failed` also makes mypy remind you to handle both."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Which failure should not get a second try?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Permission denied"
+        },
+        {
+          "id": "B",
+          "text": "Connection refused"
+        },
+        {
+          "id": "C",
+          "text": "Connection reset by the device"
+        },
+        {
+          "id": "D",
+          "text": "No route to the host"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Ask the whole network at once",
+      "explanation": "A wrong key won't be right in two seconds, and repeated failed logins can lock the account on every device."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why are threads a good fit for fetching from 200 devices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each thread gets a processor of its own"
+        },
+        {
+          "id": "B",
+          "text": "Threads make every single connection faster"
+        },
+        {
+          "id": "C",
+          "text": "SSH only works from inside a thread"
+        },
+        {
+          "id": "D",
+          "text": "The program mostly waits, and others can run meanwhile"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Ask the whole network at once",
+      "explanation": "While one thread waits for the network, another one runs. For work that keeps the processor busy, threads bring nearly nothing."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "`SshSource` never mentions the `Source` protocol. How does Python know that it fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The dataclass decorator registers it with the protocol"
+        },
+        {
+          "id": "B",
+          "text": "mypy sees that it has a matching `fetch`; nothing is declared"
+        },
+        {
+          "id": "C",
+          "text": "Its name ends in `Source`, and protocols go by the name"
+        },
+        {
+          "id": "D",
+          "text": "`collect` checks it with `isinstance` before the first call"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Ask the whole network at once",
+      "explanation": "A protocol describes a shape. Anything with that shape will do, such as the fake source in the tests."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "A device can't be reached tonight. What's the most honest report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leave it out until it can be reached again"
+        },
+        {
+          "id": "B",
+          "text": "Show last night's report for it without a comment"
+        },
+        {
+          "id": "C",
+          "text": "Say so, and check the newest copy, with its date"
+        },
+        {
+          "id": "D",
+          "text": "Only show the error, since old findings don't count"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Every night, without you",
+      "explanation": "Leaving it out looks like 'all is well'. The error alone hides what was wrong. Both together, with the date, is what's true."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the architecture test check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That no module of the core imports files, network or clock"
+        },
+        {
+          "id": "B",
+          "text": "That every module has at least one test of its own"
+        },
+        {
+          "id": "C",
+          "text": "That no module is longer than an agreed length"
+        },
+        {
+          "id": "D",
+          "text": "That the modules are imported in alphabetical order"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Every night, without you",
+      "explanation": "It reads each module with `ast` and looks at the imports. A decision that's only written in a document gets broken."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "An interface has the description `<script>alert(1)</script>`. What stops it from running when you open the report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The browser never runs scripts from a file"
+        },
+        {
+          "id": "B",
+          "text": "The parser refuses names with such signs"
+        },
+        {
+          "id": "C",
+          "text": "The report is private, so nobody can add a script"
+        },
+        {
+          "id": "D",
+          "text": "`escape` turns the signs into plain text"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Every night, without you",
+      "explanation": "Text from a device comes from outside. Everything of that kind goes through `escape` before it gets into the page."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What must be true before you can test a function by comparing its output with an approved file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The output has to be shorter than one page"
+        },
+        {
+          "id": "B",
+          "text": "The same input always gives the same output"
+        },
+        {
+          "id": "C",
+          "text": "The function must write the file by itself"
+        },
+        {
+          "id": "D",
+          "text": "The output has to be JSON or another data format"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Every night, without you",
+      "explanation": "With a clock, random numbers or an order that depends on threads, the test would fail without a reason."
+    }
+  ]
+}

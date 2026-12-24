@@ -46,5 +46,6 @@ All thirteen projects are written, each with a full solution and tests.
 
 ## Related
 
+- [Python full scale](/tracks/python-full-scale) is the next step: large programs that grow over several lessons
 - [Python reference](/python-reference/glossary): built-ins, standard library and libraries
 - The **Python** quiz deck and the Python code labs, linked on each module

@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.2] - 2026-12-24
+
+### Added
+
+- **Python full scale**, a new Academy track for people who can write scripts and want to build large programs. It has four levels, from solid to expert, and each level is one program that grows over several lessons.
+- **Level 1: flintcheck** (F1.1 to F1.5) is finished. It reads router and switch configurations into a tree, checks them against your own policy, remembers every version, fetches from many devices at once over SSH, and writes a nightly report. The program has about 1,000 lines and 90 tests, and it's tested on Python 3.12 to 3.14 and against real SSH servers.
+- A lesson quiz for the new track, with 20 questions.
+- Five achievements for the track, from **Config dissector** to **Night auditor**.
+
 ## [1.25.1] - 2026-12-24
 
 ### Added
@@ -1618,7 +1627,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.2...HEAD
+[1.25.2]: https://github.com/EthicSyber/sparkquill/compare/v1.25.1...v1.25.2
 [1.25.1]: https://github.com/EthicSyber/sparkquill/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/EthicSyber/sparkquill/compare/v1.24.12...v1.25.0
 [1.24.12]: https://github.com/EthicSyber/sparkquill/compare/v1.24.11...v1.24.12
