@@ -7,6 +7,7 @@ import { boot } from '../ui/shell.js';
 import { h, mount, $, param } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
 import { awardPanel } from '../ui/profile.js';
+import { showUnlocked } from '../ui/achievements.js';
 import { fetchJson } from '../core/decks.js';
 import { localDay } from '../core/gamify.js';
 import { Keys, awardSpeedrun } from '../core/storage.js';
@@ -349,6 +350,8 @@ boot(async ({ store }) => {
     } catch (err) {
       toastError(err);
     }
+    const achievementSlot = h('div', { 'aria-live': 'polite' });
+    if (award) showUnlocked(achievementSlot, store);
     const title = r.clean ? 'FLAWLESS CLIMB' : r.cleared ? 'TOP OF THE LADDER' : r.lives === 0 ? 'OUT OF LIVES' : 'RUN STOPPED';
     const heading = h('p', { class: ['results__score', r.cleared ? 'is-good' : 'is-mid'], tabindex: '-1' }, number(r.score));
     mount(
@@ -366,6 +369,7 @@ boot(async ({ store }) => {
         place ? h('p', { class: 'run-place' }, place === 1 ? 'New top score on your leaderboard.' : `Number ${place} on your leaderboard.`) : null,
         r.practice ? h('p', { class: 'muted' }, 'A practice run does not go on the leaderboard.') : null,
         award ? awardPanel(award) : null,
+        achievementSlot,
         r.missed.length
           ? h(
               'div',

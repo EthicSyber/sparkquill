@@ -7,7 +7,7 @@
  * - Quota errors become StorageError(SQ_STORAGE_QUOTA).
  */
 import { StorageError, ErrorCode } from './errors.js';
-import { localDay, normaliseProfile, recordLab, recordLesson, recordQuiz, recordSpeedrun, recordTopics } from './gamify.js';
+import { localDay, normaliseProfile, recordAchievements, recordLab, recordLesson, recordQuiz, recordSpeedrun, recordTopics } from './gamify.js';
 import { normaliseAcademy } from './academy.js';
 
 export const NAMESPACE = 'sparkquill:v1:';
@@ -270,6 +270,20 @@ export function awardTopics(store, levels) {
   const [profile, award] = recordTopics(loadProfile(store), levels);
   store.set(Keys.profile, profile);
   return award;
+}
+
+/** Unlock achievements, given as { "<set>/<id>": XP }. Returns the award. */
+export function awardAchievements(store, earned, today = localDay()) {
+  const [profile, award] = recordAchievements(loadProfile(store), earned, today);
+  store.set(Keys.profile, profile);
+  return award;
+}
+
+/** Remember that something was done once, for the achievements that need it (ACTIONS in sparkquill.achievements). */
+export function recordAction(store, id) {
+  const profile = loadProfile(store);
+  if (profile.actions.includes(id)) return;
+  store.set(Keys.profile, normaliseProfile({ ...profile, actions: [...profile.actions, id] }));
 }
 
 /** Save the XP profile (cleaned first). */

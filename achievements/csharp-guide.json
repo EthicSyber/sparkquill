@@ -1,0 +1,164 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "csharp-guide",
+  "title": "The C# Guide",
+  "mark": "C#",
+  "group": "academy",
+  "order": 1,
+  "achievements": [
+    {
+      "id": "boot-sequence",
+      "name": "Boot sequence",
+      "tier": "foothold",
+      "about": "You set up a .NET lab and followed your first program from source code to the CPU.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m00-lab-setup",
+          "csharp-guide/m01-how-csharp-runs"
+        ]
+      }
+    },
+    {
+      "id": "overflow-aware",
+      "name": "Overflow aware",
+      "tier": "foothold",
+      "about": "You pushed numbers past their limits and saw exactly what a cast throws away.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m02-data-types",
+          "csharp-guide/m03-conversion-and-casting",
+          "csharp-guide/m04-operators-and-expressions"
+        ]
+      }
+    },
+    {
+      "id": "control-flow",
+      "name": "Control flow",
+      "tier": "foothold",
+      "about": "You steered text, loops, methods and arrays through your first capstone.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m05-strings-and-text",
+          "csharp-guide/m06-control-flow",
+          "csharp-guide/m07-methods",
+          "csharp-guide/m08-arrays"
+        ]
+      }
+    },
+    {
+      "id": "state-contained",
+      "name": "State contained",
+      "tier": "foothold",
+      "about": "You kept state behind properties and learned when a copy is really a copy.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m09-classes-and-objects",
+          "csharp-guide/m10-properties-and-encapsulation",
+          "csharp-guide/m11-structs-records-enums"
+        ]
+      }
+    },
+    {
+      "id": "null-hunter",
+      "name": "Null hunter",
+      "tier": "foothold",
+      "about": "You made the compiler point at the null before it could crash the program.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m12-null-safety"
+        ]
+      }
+    },
+    {
+      "id": "contract-enforcer",
+      "name": "Contract enforcer",
+      "tier": "foothold",
+      "about": "You programmed to interfaces, base classes and generics instead of to one class.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m13-inheritance-and-polymorphism",
+          "csharp-guide/m14-interfaces",
+          "csharp-guide/m15-generics"
+        ]
+      }
+    },
+    {
+      "id": "data-pipeline",
+      "name": "Data pipeline",
+      "tier": "foothold",
+      "about": "You picked the right collections, wired up events and queried it all with LINQ.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m16-collections",
+          "csharp-guide/m17-delegates-lambdas-events",
+          "csharp-guide/m18-linq",
+          "csharp-guide/m19-iterators"
+        ]
+      }
+    },
+    {
+      "id": "crash-safe",
+      "name": "Crash-safe",
+      "tier": "foothold",
+      "about": "You saved files that survive a crash, beat time zones and cancelled async work cleanly.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m20-exceptions",
+          "csharp-guide/m21-files-and-json",
+          "csharp-guide/m22-dates-and-times",
+          "csharp-guide/m23-async"
+        ]
+      }
+    },
+    {
+      "id": "green-build",
+      "name": "Green build",
+      "tier": "foothold",
+      "about": "You split a program into projects, injected what it needs and put tests around it.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m24-testing",
+          "csharp-guide/m25-solutions-and-packages",
+          "csharp-guide/m26-di-config-logging"
+        ]
+      }
+    },
+    {
+      "id": "full-stack-operator",
+      "name": "Full-stack operator",
+      "tier": "escalation",
+      "about": "You took the Expense Tracker from an API and a database to a web page ready for production.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m27-web-api",
+          "csharp-guide/m28-ef-core",
+          "csharp-guide/m29-blazor-ui",
+          "csharp-guide/m30-capstone-expense-tracker"
+        ]
+      }
+    },
+    {
+      "id": "graceful-degradation",
+      "name": "Graceful degradation",
+      "tier": "escalation",
+      "about": "You called a service that is slow, down or wrong, and didn't go down with it.",
+      "needs": {
+        "lessons": [
+          "csharp-guide/m31-when-the-other-side-lets-you-down"
+        ]
+      }
+    },
+    {
+      "id": "runtime-root",
+      "name": "Runtime root",
+      "tier": "root",
+      "about": "You went from the first data type to a deployed app, one module at a time.",
+      "needs": {
+        "track": "csharp-guide",
+        "quizzes": {
+          "csharp-guide-quiz": 80
+        }
+      }
+    }
+  ]
+}

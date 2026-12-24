@@ -1,0 +1,204 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "cisco-labs",
+  "title": "Cisco IOS labs",
+  "mark": "R1#",
+  "group": "labs",
+  "order": 30,
+  "achievements": [
+    {
+      "id": "console-cable",
+      "name": "Console cable",
+      "tier": "foothold",
+      "about": "You logged in to a router and drew the network from what its neighbors said.",
+      "needs": {
+        "labs": [
+          "cisco-ios-basics",
+          "cisco-neighbor-map"
+        ]
+      }
+    },
+    {
+      "id": "vlan-segmenter",
+      "name": "VLAN segmenter",
+      "tier": "foothold",
+      "about": "You split one switch into separate networks and gave every port the right job.",
+      "needs": {
+        "labs": [
+          "cisco-vlans-and-trunks",
+          "cisco-edge-ports"
+        ]
+      }
+    },
+    {
+      "id": "backup-path",
+      "name": "Backup path",
+      "tier": "foothold",
+      "about": "You routed between VLANs and watched a floating route take over.",
+      "needs": {
+        "labs": [
+          "cisco-router-on-a-stick",
+          "cisco-static-routes"
+        ]
+      }
+    },
+    {
+      "id": "loop-breaker",
+      "name": "Loop breaker",
+      "tier": "foothold",
+      "about": "You kept a loop from melting the network and bundled two links into one.",
+      "needs": {
+        "labs": [
+          "cisco-spanning-tree",
+          "cisco-etherchannel"
+        ]
+      }
+    },
+    {
+      "id": "neighbors-up",
+      "name": "Neighbors up",
+      "tier": "foothold",
+      "about": "You brought up OSPF neighbors over IPv4 and IPv6.",
+      "needs": {
+        "labs": [
+          "cisco-ospf-single-area",
+          "cisco-ipv6-ospfv3"
+        ]
+      }
+    },
+    {
+      "id": "address-translator",
+      "name": "Address translator",
+      "tier": "foothold",
+      "about": "You handed out addresses from another network and hid a whole office behind NAT.",
+      "needs": {
+        "labs": [
+          "cisco-dhcp-relay",
+          "cisco-nat-pat"
+        ]
+      }
+    },
+    {
+      "id": "failover",
+      "name": "Failover",
+      "tier": "foothold",
+      "about": "You shared one gateway between two routers, so either can go away.",
+      "needs": {
+        "labs": [
+          "cisco-gateway-redundancy"
+        ]
+      }
+    },
+    {
+      "id": "config-keeper",
+      "name": "Config keeper",
+      "tier": "foothold",
+      "about": "You copied configs off the box, checked an image and sent the logs to one place.",
+      "needs": {
+        "labs": [
+          "cisco-file-transfer",
+          "cisco-monitoring"
+        ]
+      }
+    },
+    {
+      "id": "rogue-port-shut",
+      "name": "Rogue port shut",
+      "tier": "escalation",
+      "about": "You kept the guests out and stopped a fake DHCP server at the switch port.",
+      "needs": {
+        "labs": [
+          "cisco-access-lists",
+          "cisco-port-security"
+        ]
+      }
+    },
+    {
+      "id": "management-plane-locked",
+      "name": "Management plane locked",
+      "tier": "escalation",
+      "about": "You replaced telnet with SSH and moved every login to one central server.",
+      "needs": {
+        "labs": [
+          "cisco-secure-access",
+          "cisco-aaa-tacacs"
+        ]
+      }
+    },
+    {
+      "id": "outage-resolved",
+      "name": "Outage resolved",
+      "tier": "escalation",
+      "about": "You worked up the layers until the branch could reach HQ again.",
+      "needs": {
+        "labs": [
+          "cisco-interface-faults",
+          "cisco-troubleshooting"
+        ]
+      }
+    },
+    {
+      "id": "backbone-engineer",
+      "name": "Backbone engineer",
+      "tier": "escalation",
+      "about": "You ran several OSPF areas, balanced EIGRP paths and gave a VLAN a gateway that survives.",
+      "needs": {
+        "labs": [
+          "ccnp-ospf-multi-area",
+          "ccnp-eigrp",
+          "ccnp-hsrp-etherchannel"
+        ]
+      }
+    },
+    {
+      "id": "border-gateway",
+      "name": "Border gateway",
+      "tier": "escalation",
+      "about": "You steered traffic between two providers and passed routes between protocols without a loop.",
+      "needs": {
+        "labs": [
+          "ccnp-ebgp-peering",
+          "ccnp-bgp-path-attributes",
+          "ccnp-redistribution"
+        ]
+      }
+    },
+    {
+      "id": "network-core",
+      "name": "Network core",
+      "tier": "root",
+      "about": "You cleared every Cisco lab, from the console cable to BGP.",
+      "needs": {
+        "labs": [
+          "cisco-ios-basics",
+          "cisco-neighbor-map",
+          "cisco-vlans-and-trunks",
+          "cisco-edge-ports",
+          "cisco-router-on-a-stick",
+          "cisco-static-routes",
+          "cisco-spanning-tree",
+          "cisco-etherchannel",
+          "cisco-ospf-single-area",
+          "cisco-ipv6-ospfv3",
+          "cisco-dhcp-relay",
+          "cisco-nat-pat",
+          "cisco-gateway-redundancy",
+          "cisco-file-transfer",
+          "cisco-monitoring",
+          "cisco-access-lists",
+          "cisco-port-security",
+          "cisco-secure-access",
+          "cisco-aaa-tacacs",
+          "cisco-interface-faults",
+          "cisco-troubleshooting",
+          "ccnp-ospf-multi-area",
+          "ccnp-eigrp",
+          "ccnp-hsrp-etherchannel",
+          "ccnp-ebgp-peering",
+          "ccnp-bgp-path-attributes",
+          "ccnp-redistribution"
+        ]
+      }
+    }
+  ]
+}

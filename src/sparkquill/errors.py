@@ -60,6 +60,7 @@ class ErrorCode(str, enum.Enum):
     SEARCH_INDEX = "SQ_SEARCH_INDEX"
     DATA_FILE = "SQ_DATA_FILE"
     EXAM_TOPICS = "SQ_EXAM_TOPICS"
+    ACHIEVEMENTS = "SQ_ACHIEVEMENTS"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -228,6 +229,18 @@ class LessonValidationError(SparkQuillError):
         return f"{self.message} {shown}{more}".strip()
 
 
+class AchievementsError(SparkQuillError):
+    """An achievement file (``achievements/``) breaks its format. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.ACHIEVEMENTS
+    default_hint = "Fix the listed problems and build again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+
 class ExamTopicsError(SparkQuillError):
     """An exam file (``exams/``) breaks its format. ``issues`` lists every problem."""
 
@@ -341,5 +354,5 @@ __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
-    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "wrap_error", "ensure", "attempt",
+    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "AchievementsError", "wrap_error", "ensure", "attempt",
 ]

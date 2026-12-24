@@ -1,0 +1,144 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "c-foundations",
+  "title": "C from the ground up",
+  "mark": "C",
+  "group": "academy",
+  "order": 40,
+  "achievements": [
+    {
+      "id": "hex-vision",
+      "name": "Hex vision",
+      "tier": "foothold",
+      "about": "You read any file byte by byte in a hex viewer you wrote.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c00-setup",
+          "c-foundations/c01-hexview"
+        ]
+      }
+    },
+    {
+      "id": "heap-handler",
+      "name": "Heap handler",
+      "tier": "foothold",
+      "about": "You built a hash table on the heap and gave back all the memory it took.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c02-wordfreq"
+        ]
+      }
+    },
+    {
+      "id": "bounds-checked",
+      "name": "Bounds checked",
+      "tier": "foothold",
+      "about": "You built a string library whose buffers grow instead of overflowing.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c03-strbuf"
+        ]
+      }
+    },
+    {
+      "id": "untrusted-input",
+      "name": "Untrusted input",
+      "tier": "foothold",
+      "about": "You parsed log lines you can't trust and flagged the hosts guessing passwords.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c04-logwatch"
+        ]
+      }
+    },
+    {
+      "id": "shell-spawned",
+      "name": "Shell spawned",
+      "tier": "escalation",
+      "about": "You wrote a shell with fork, exec, pipes and redirects, and ran programs in it.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c05-minishell"
+        ]
+      }
+    },
+    {
+      "id": "socket-scout",
+      "name": "Socket scout",
+      "tier": "foothold",
+      "about": "You checked many TCP ports at once without waiting for the silent ones.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c06-portcheck"
+        ]
+      }
+    },
+    {
+      "id": "fuzz-tested",
+      "name": "Fuzz tested",
+      "tier": "escalation",
+      "about": "You parsed image files byte by byte and let a fuzzer try to break the parser.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c07-bmpfilter"
+        ]
+      }
+    },
+    {
+      "id": "custom-allocator",
+      "name": "Custom allocator",
+      "tier": "escalation",
+      "about": "You wrote your own memory allocator and measured it against malloc.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c08-arena"
+        ]
+      }
+    },
+    {
+      "id": "hardened-build",
+      "name": "Hardened build",
+      "tier": "escalation",
+      "about": "You shipped C with hardening flags, warnings as errors and fuzzing in CI.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c09-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "clean-exit",
+      "name": "Clean exit",
+      "tier": "escalation",
+      "about": "You gave every failure one clean way out, with the old file still whole.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c10-settle"
+        ]
+      }
+    },
+    {
+      "id": "emulator-online",
+      "name": "Emulator online",
+      "tier": "escalation",
+      "about": "You rebuilt a games computer of 1977 in 400 lines: fetch, decode, execute.",
+      "needs": {
+        "lessons": [
+          "c-foundations/c11-chip8"
+        ]
+      }
+    },
+    {
+      "id": "bare-metal",
+      "name": "Bare metal",
+      "tier": "root",
+      "about": "You worked with nothing between you and the memory, and left no leaks behind.",
+      "needs": {
+        "track": "c-foundations",
+        "quizzes": {
+          "c-foundations-quiz": 80
+        }
+      }
+    }
+  ]
+}

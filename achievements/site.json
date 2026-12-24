@@ -1,0 +1,332 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "site",
+  "title": "Across the site",
+  "mark": "SQ",
+  "group": "site",
+  "order": 0,
+  "achievements": [
+    {
+      "id": "daily-beacon",
+      "name": "Daily beacon",
+      "tier": "foothold",
+      "about": "You checked in day after day, as regular as malware calling home.",
+      "needs": {
+        "totals": {
+          "streak": 14
+        }
+      }
+    },
+    {
+      "id": "advanced-persistent-learner",
+      "name": "Advanced persistent learner",
+      "tier": "root",
+      "about": "You stayed in the network for a month and nobody could remove you.",
+      "needs": {
+        "totals": {
+          "streak": 30
+        }
+      }
+    },
+    {
+      "id": "interrogator",
+      "name": "Interrogator",
+      "tier": "foothold",
+      "about": "You kept asking questions until they started to repeat.",
+      "needs": {
+        "totals": {
+          "quizzes": 25
+        }
+      }
+    },
+    {
+      "id": "question-flood",
+      "name": "Question flood",
+      "tier": "escalation",
+      "about": "You sent a hundred quizzes and the server is still standing.",
+      "needs": {
+        "totals": {
+          "quizzes": 100
+        }
+      }
+    },
+    {
+      "id": "knowledge-exfiltrated",
+      "name": "Knowledge exfiltrated",
+      "tier": "escalation",
+      "about": "You carried fifty lessons out of the Academy.",
+      "needs": {
+        "totals": {
+          "lessons": 50
+        }
+      }
+    },
+    {
+      "id": "data-breach",
+      "name": "Data breach",
+      "tier": "root",
+      "about": "You copied half the library and left by the front door.",
+      "needs": {
+        "totals": {
+          "lessons": 150
+        }
+      }
+    },
+    {
+      "id": "session-hoarder",
+      "name": "Session hoarder",
+      "tier": "escalation",
+      "about": "You collected shells on twenty-five different machines.",
+      "needs": {
+        "totals": {
+          "labs": 25
+        }
+      }
+    },
+    {
+      "id": "botnet-of-one",
+      "name": "Botnet of one",
+      "tier": "root",
+      "about": "You cleared sixty labs with a single pair of hands.",
+      "needs": {
+        "totals": {
+          "labs": 60
+        }
+      }
+    },
+    {
+      "id": "select-granted",
+      "name": "SELECT granted",
+      "tier": "foothold",
+      "about": "You filtered, sorted and counted the shop's products in the SQL console.",
+      "needs": {
+        "sql": [
+          "every-product",
+          "under-thirty",
+          "priciest-first",
+          "sold-out",
+          "no-city"
+        ]
+      }
+    },
+    {
+      "id": "shop-database-owned",
+      "name": "Shop database owned",
+      "tier": "escalation",
+      "about": "You solved every exercise in the SQL console, joins and rankings included.",
+      "needs": {
+        "sql": [
+          "every-product",
+          "under-thirty",
+          "priciest-first",
+          "sold-out",
+          "no-city",
+          "orders-by-status",
+          "category-prices",
+          "big-categories",
+          "who-ordered",
+          "orders-per-customer",
+          "never-ordered",
+          "order-totals",
+          "best-customers",
+          "orders-per-month",
+          "reports-to",
+          "pay-rank"
+        ]
+      }
+    },
+    {
+      "id": "night-shift",
+      "name": "Night shift",
+      "tier": "escalation",
+      "about": "You read an SSH attack, a password spray and a port scan straight from the raw data.",
+      "needs": {
+        "data": [
+          "ssh-attack",
+          "password-spray",
+          "port-scan"
+        ]
+      }
+    },
+    {
+      "id": "uptime-analyst",
+      "name": "Uptime analyst",
+      "tier": "foothold",
+      "about": "You found out what the shop lost and which of five servers was unwell.",
+      "needs": {
+        "data": [
+          "web-shop",
+          "server-health"
+        ]
+      }
+    },
+    {
+      "id": "data-scout",
+      "name": "Data scout",
+      "tier": "foothold",
+      "about": "You made game sales, a guild, a budget and a pile of unplayed games talk.",
+      "needs": {
+        "data": [
+          "game-sales",
+          "guild",
+          "home-lab",
+          "game-library"
+        ]
+      }
+    },
+    {
+      "id": "muscle-memory",
+      "name": "Muscle memory",
+      "tier": "escalation",
+      "about": "You climbed both Linux ladders without stopping to look anything up.",
+      "needs": {
+        "speedruns": [
+          "linux-files",
+          "linux-admin"
+        ]
+      }
+    },
+    {
+      "id": "admin-reflexes",
+      "name": "Admin reflexes",
+      "tier": "escalation",
+      "about": "You climbed the Command Prompt and PowerShell ladders against the clock.",
+      "needs": {
+        "speedruns": [
+          "windows-cmd",
+          "powershell"
+        ]
+      }
+    },
+    {
+      "id": "wire-speed",
+      "name": "Wire speed",
+      "tier": "escalation",
+      "about": "You typed Cisco IOS from the first command to the last against the clock.",
+      "needs": {
+        "speedruns": [
+          "cisco-ios"
+        ]
+      }
+    },
+    {
+      "id": "fast-forward-merge",
+      "name": "Fast-forward merge",
+      "tier": "escalation",
+      "about": "You climbed the Git ladder in one go.",
+      "needs": {
+        "speedruns": [
+          "git"
+        ]
+      }
+    },
+    {
+      "id": "zero-latency",
+      "name": "Zero latency",
+      "tier": "root",
+      "about": "You reached the top of all six ladders. The prompt waits for you now.",
+      "needs": {
+        "speedruns": [
+          "linux-files",
+          "linux-admin",
+          "windows-cmd",
+          "powershell",
+          "cisco-ios",
+          "git"
+        ]
+      }
+    },
+    {
+      "id": "one-attack-seven-languages",
+      "name": "One attack, seven languages",
+      "tier": "zero-day",
+      "about": "You hunted password guessers in Python, Rust, C, C#, SQL, MongoDB and KQL.",
+      "needs": {
+        "lessons": [
+          "python-projects/p03-log-analyzer",
+          "rust-tools/r03-authscan",
+          "c-foundations/c04-logwatch",
+          "sentinel/s03-first-detection-rule",
+          "sql-foundations/s04-auth-log-hunt",
+          "nosql-foundations/n04-ssh-log-hunt",
+          "kql-hunting/k05-ssh-on-linux"
+        ]
+      }
+    },
+    {
+      "id": "unkillable",
+      "name": "Unkillable",
+      "tier": "zero-day",
+      "about": "You built the program that won't go down in nine languages, and tried hard to kill each one.",
+      "needs": {
+        "lessons": [
+          "python-projects/p11-code-that-holds-up",
+          "rust-tools/r10-tagwire",
+          "c-foundations/c10-settle",
+          "csharp-guide/m31-when-the-other-side-lets-you-down",
+          "javascript/j31-keep",
+          "sql-foundations/s10-ledger",
+          "nosql-foundations/n10-box-office",
+          "kql-hunting/k11-robust-rules",
+          "linux-foundations/lx12-release"
+        ]
+      }
+    },
+    {
+      "id": "defense-in-depth",
+      "name": "Defense in depth",
+      "tier": "zero-day",
+      "about": "You secured the page, the API, the parser, the databases and the server under them.",
+      "needs": {
+        "lessons": [
+          "aspnet/a13-web-security",
+          "c-foundations/c07-bmpfilter",
+          "nosql-foundations/n05-python-data-layer",
+          "sql-foundations/s06-postgresql-for-apps",
+          "javascript/j14-the-dom",
+          "sentinel/s23-securing-sentinel",
+          "linux-foundations/lx10-hardening"
+        ]
+      }
+    },
+    {
+      "id": "full-kill-chain",
+      "name": "Full kill chain",
+      "tier": "zero-day",
+      "about": "You followed attackers from the phishing mail to the domain, on every system they touched.",
+      "needs": {
+        "labs": [
+          "linux-phishing-mail",
+          "linux-web-attack-log",
+          "linux-log-hunt",
+          "windows-task-scheduler",
+          "windows-powershell-triage",
+          "macos-persistence-hunt",
+          "windows-ad-review"
+        ],
+        "lessons": [
+          "kql-hunting/k02-the-stolen-account",
+          "kql-hunting/k03-a-server-break-in",
+          "kql-hunting/k04-from-phishing-to-beacon"
+        ]
+      }
+    },
+    {
+      "id": "purple-team",
+      "name": "Purple team",
+      "tier": "zero-day",
+      "about": "You attacked like red, defended like blue, and proved both.",
+      "needs": {
+        "quizzes": {
+          "pentest-plus": 80,
+          "cysa-plus": 80
+        },
+        "labs": [
+          "linux-hardening",
+          "windows-ad-review",
+          "linux-incident-triage"
+        ]
+      }
+    }
+  ]
+}

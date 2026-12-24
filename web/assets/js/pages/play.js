@@ -13,6 +13,7 @@ import { answerIds, matchingOptions, rightText } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
 import { awardPanel, topicPanel } from '../ui/profile.js';
+import { showUnlocked } from '../ui/achievements.js';
 import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -1185,14 +1186,17 @@ boot(async ({ store }) => {
 
   /** Exam topics this run brought to a new level. They need the topic lists, so they show up a moment later. */
   const topicSlot = h('div', { 'aria-live': 'polite' });
+  const achievementSlot = h('div', { 'aria-live': 'polite' });
   async function showTopics() {
     mount(topicSlot);
+    mount(achievementSlot);
     try {
       const news = await checkTopics(store, { deckIds: [...new Set(deck.questions.map((q) => home(q).deckId))] });
       if (news) mount(topicSlot, topicPanel(news));
     } catch (err) {
       toastError(err);
     }
+    await showUnlocked(achievementSlot, store); // after the topics: some achievements need them
   }
 
   function renderResults() {
@@ -1288,6 +1292,7 @@ boot(async ({ store }) => {
           : null,
         award ? awardPanel(award) : null,
         topicSlot,
+        achievementSlot,
         h(
           'div',
           { class: 'actions' },

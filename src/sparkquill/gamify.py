@@ -69,6 +69,9 @@ TOPIC_KEY = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9.-]*$")
 #: Academy lesson keys: ``<section>/<slug>``.
 LESSON_KEY = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$")
 
+#: Achievement keys: ``<set>/<id>`` (see :mod:`sparkquill.achievements`).
+ACHIEVEMENT_KEY = re.compile(r"[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*")
+
 #: Every badge, in display order: (id, name, how to earn it).
 BADGES: tuple[tuple[str, str, str], ...] = (
     ("first-root", "First root", "Clear any lab"),
@@ -96,7 +99,7 @@ BADGE_IDS = tuple(b[0] for b in BADGES)
 def new_profile() -> dict[str, Any]:
     """An empty profile."""
     return {"version": PROFILE_VERSION, "xp": 0, "cleared": [], "shells": [], "platforms": [], "quizzes": 0,
-            "streak": {"days": 0, "best": 0, "last": None}, "badges": [], "lessons": [], "topics": {}}
+            "streak": {"days": 0, "best": 0, "last": None}, "badges": [], "lessons": [], "topics": {}, "achievements": {}, "actions": []}
 
 
 def _strings(value: Any, allowed: tuple[str, ...] | None = None) -> list[str]:
@@ -145,7 +148,14 @@ def normalise_profile(raw: Any) -> dict[str, Any]:
     p["lessons"] = [k for k in _strings(raw.get("lessons")) if LESSON_KEY.match(k)]
     topics = raw.get("topics") if isinstance(raw.get("topics"), dict) else {}
     p["topics"] = {k: v for k, v in topics.items() if _is_topic(k, v)}
+    won = raw.get("achievements") if isinstance(raw.get("achievements"), dict) else {}
+    p["achievements"] = {k: v for k, v in won.items() if _is_achievement(k) and _day(v)}
+    p["actions"] = _strings(raw.get("actions"))
     return p
+
+
+def _is_achievement(key: Any) -> bool:
+    return isinstance(key, str) and len(key) <= 64 and bool(ACHIEVEMENT_KEY.fullmatch(key))
 
 
 def _is_topic(key: Any, level: Any) -> bool:
@@ -375,20 +385,40 @@ def record_topics(profile: Any, levels: Any) -> tuple[dict[str, Any], dict[str, 
     return _finish(before, p, award, {})
 
 
+def record_achievements(profile: Any, earned: Any, today: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Unlock achievements. Returns ``(new_profile, award)`` like :func:`record_lab`.
+
+    ``earned`` maps ``<set>/<id>`` to its XP. One that was unlocked before is left out, so each pays
+    once. ``award["achievements"]`` lists the new ones. The streak stays as it is.
+    """
+    if not isinstance(earned, dict) or not all(_is_achievement(k) and _count(v) == v and not isinstance(v, bool) for k, v in earned.items()):
+        raise InvalidArgumentError("Not a list of achievements.", hint='Achievements look like {"kql-hunting/spray-spotter": 15}.')
+    before = normalise_profile(profile)
+    p = copy.deepcopy(before)
+    new = [k for k in earned if k not in p["achievements"]]
+    xp = sum(earned[k] for k in new)
+    parts = [{"label": f"{len(new)} achievement{'s' if len(new) != 1 else ''}", "xp": xp}] if new else []
+    p["achievements"].update({k: _day(today) or date.today().isoformat() for k in new})
+    return _finish(before, p, {"xp": xp, "parts": parts, "replay": False, "achievements": new}, {})
+
+
 def merge_profiles(current: Any, incoming: Any) -> dict[str, Any]:
     """Combine two profiles, for importing a backup: nothing earned on either side is lost.
 
     XP, quizzes and the best streak take the larger value; cleared labs, shells, platforms,
-    badges and lessons are joined (``current``'s first); an exam topic keeps its higher level; the running streak comes from
+    badges and lessons are joined (``current``'s first); an exam topic keeps its higher level and an achievement
+    its earlier day; the running streak comes from
     whichever profile was played on the later day (the longer one on a tie).
     """
     a, b = normalise_profile(current), normalise_profile(incoming)
     p = copy.deepcopy(a)
     p["xp"] = max(a["xp"], b["xp"])
     p["quizzes"] = max(a["quizzes"], b["quizzes"])
-    for k in ("cleared", "shells", "platforms", "badges", "lessons"):
+    for k in ("cleared", "shells", "platforms", "badges", "lessons", "actions"):
         p[k] = a[k] + [v for v in b[k] if v not in a[k]]
     p["topics"] = {k: max(a["topics"].get(k, 0), b["topics"].get(k, 0)) for k in (*a["topics"], *b["topics"])}
+    p["achievements"] = {k: min(x["achievements"][k] for x in (a, b) if k in x["achievements"])
+                         for k in (*a["achievements"], *b["achievements"])}
     sa, sb = a["streak"], b["streak"]
     newer = sb if (sb["last"] or "") > (sa["last"] or "") or (sb["last"] == sa["last"] and sb["days"] > sa["days"]) else sa
     p["streak"] = {"days": newer["days"], "best": max(sa["best"], sb["best"], newer["days"]), "last": newer["last"]}
@@ -482,6 +512,6 @@ def check_backup(raw: Any) -> dict[str, Any]:
 
 __all__ = [
     "PROFILE_VERSION", "RANKS", "BADGES", "new_profile", "normalise_profile", "rank", "lab_xp", "quiz_xp",
-    "beat_the_clock", "record_lab", "record_quiz", "record_lesson", "record_topics", "TOPIC_LEVELS", "badge_info", "profile_path", "load_profile", "save_profile",
+    "beat_the_clock", "record_lab", "record_quiz", "record_lesson", "record_topics", "record_achievements", "TOPIC_LEVELS", "badge_info", "profile_path", "load_profile", "save_profile",
     "merge_profiles", "BACKUP_SCHEMA", "export_backup", "check_backup",
 ]

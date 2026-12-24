@@ -1,0 +1,85 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "oscp-exam",
+  "title": "OSCP+ topics",
+  "mark": "OS",
+  "group": "exams",
+  "order": 80,
+  "achievements": [
+    {
+      "id": "field-notes",
+      "name": "Field notes",
+      "tier": "escalation",
+      "about": "You know the rules, and how to write down a test so that somebody can repeat it.",
+      "needs": {
+        "exam": {
+          "id": "oscp",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "foothold-gained",
+      "name": "Foothold gained",
+      "tier": "escalation",
+      "about": "You know how enumeration, web flaws, exploits and hashes lead to the first shell.",
+      "needs": {
+        "exam": {
+          "id": "oscp",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "privilege-escalated",
+      "name": "Privilege escalated",
+      "tier": "escalation",
+      "about": "You know how a small shell becomes more rights, a tunnel and a domain.",
+      "needs": {
+        "exam": {
+          "id": "oscp",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "every-service-checked",
+      "name": "Every service checked",
+      "tier": "escalation",
+      "about": "You worked through every topic, from the first scan to Active Directory.",
+      "needs": {
+        "exam": {
+          "id": "oscp",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "proof-collected",
+      "name": "Proof collected",
+      "tier": "root",
+      "about": "You can go from an open port to full control and prove each step.",
+      "needs": {
+        "exam": {
+          "id": "oscp",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "domain-owned",
+      "name": "Domain owned",
+      "tier": "zero-day",
+      "about": "The whole path stays in your head: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "oscp",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

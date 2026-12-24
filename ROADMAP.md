@@ -238,6 +238,7 @@ More ways to make questions.
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ✅ Eight color themes: Neon Grid (default), Synthwave, Green Phosphor, Amber Terminal, Black Ice, Ultraviolet, Hazard and High Contrast
 - ✅ Keyboard shortcut list (`?`), with keys to move around the site
+- ✅ Achievements for every track, lab and exam, in four tiers, declared in `achievements/<set>.json`
 - ✅ Backup and restore everything (decks and labs, run history, memory cards, flags, paused runs, lab results, leaderboards, drafts) as one file
 
 ## v2.0: Sharing 💭

@@ -5485,3 +5485,185 @@ pre.has-copy {
   align-items: baseline;
   margin-top: 1.2rem;
 }
+
+/* Achievements (achievements.html, track pages and results). Only theme variables, so every theme colors them. */
+.emblem {
+  --tier: var(--cyan);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 4rem;
+  color: var(--tier);
+  background: var(--tier);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.emblem__mark {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  font: 700 0.85rem/1 var(--font-mono);
+  background: var(--bg-2);
+  clip-path: inherit;
+}
+
+.emblem--escalation,
+.tier--escalation {
+  --tier: var(--lime);
+}
+
+.emblem--root,
+.tier--root {
+  --tier: var(--amber);
+}
+
+.emblem--zero-day,
+.tier--zero-day {
+  --tier: var(--magenta);
+}
+
+.emblem.is-locked {
+  color: var(--muted);
+  background: var(--line);
+}
+
+.tier {
+  font: 600 0.8rem/1.4 var(--font-mono);
+  color: var(--tier, var(--cyan));
+  white-space: nowrap;
+}
+
+.tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement-group {
+  margin-top: 2.5rem;
+}
+
+.achievement-filter {
+  max-width: 16rem;
+  margin-top: 2.5rem;
+}
+
+.achievement-set {
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  scroll-margin-top: 5rem;
+}
+
+.achievement-set > summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+
+.achievement-set > summary::before {
+  content: '+';
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.achievement-set[open] > summary::before {
+  content: '-';
+}
+
+.achievement-set__title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.achievement-set > .achievements {
+  margin: 0;
+  padding: 0 1rem 1rem;
+}
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+}
+
+.achievement.is-unlocked {
+  border: 1px solid var(--line-hot);
+}
+
+.achievement__text {
+  min-width: 0;
+}
+
+.achievement__name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.achievement__tier {
+  margin: 0.1rem 0 0.5rem;
+  font-size: 0.8rem;
+}
+
+.achievement__about {
+  display: block;
+  margin: 0 0 0.6rem;
+}
+
+.needs {
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.need {
+  padding: 0.1rem 0;
+}
+
+.need__mark {
+  display: inline-block;
+  width: 1.2em;
+  font-family: var(--font-mono);
+  color: var(--lime);
+}
+
+.achievement-award__list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement-award__list li {
+  display: flex;
+  gap: 1rem;
+}
+
+.achievement-award__list .achievement__about {
+  margin: 0.2rem 0 0;
+}
+
+.achievement-award__emblem {
+  position: relative;
+}

@@ -16,6 +16,7 @@ Install it with `pip install sparkquill`, or from the repository with `pip insta
 | `sparkquill profile [--json] [--reset]` | Your XP, rank, streak and badges (`~/.sparkquill/profile.json`, or `$SPARKQUILL_HOME`). |
 | `sparkquill academy [TRACK] [--json] [--root DIR]` | List the Academy's tracks with how many lessons are written, and the reference shelves; or one track's lessons (or one shelf's pages, e.g. `sparkquill academy reference`) in order. Read the lessons on the site (`sparkquill serve`, then `academy.html`). |
 | `sparkquill list [--tag T ...] [--json]` | The decks you can play, all or by tag: `./decks/` first, then the built-in decks. |
+| `sparkquill achievements [SET] [--json]` | The sets of achievements with how many you have unlocked in the terminal, or one set (`sparkquill achievements linux-labs`). |
 | `sparkquill exams [EXAM] [--json]` | The exams with a topic list, or the topics of one (`sparkquill exams ccna`) with how many questions and labs cover each. Play one topic with `sparkquill play topic:ccna/1.1`, or all of them with `sparkquill play exam:ccna --mock`. |
 | `sparkquill info DECK [--json]` | Its tags, and counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |

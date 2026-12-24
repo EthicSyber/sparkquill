@@ -29,6 +29,7 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `SQ_SQL_CONSOLE` | The SQL console could not start (SQLite or the sample database didn't load, web), or its exercise file is invalid or a model solution doesn't run (Python). Has `issues`. A learner's own SQL error is not an exception: it is shown as SQLite's message |
 | `SpeedrunError` | `SQ_SPEEDRUN` | The speed-run ladders are damaged (web), or their file breaks its format (Python). Has `issues` |
 | `ExamTopicsError` | `SQ_EXAM_TOPICS` | The topics of an exam are damaged or not there (web), or a file in `exams/` breaks its format (Python). Has `issues` |
+| `AchievementsError` | `SQ_ACHIEVEMENTS` | The list of achievements is damaged (web), or a file in `achievements/` breaks its format (Python). Has `issues` in Python |
 | `SearchIndexError` | `SQ_SEARCH_INDEX` | The Academy's full-text index is too large to ship (Python), or did not load or is damaged (web: search falls back to titles and summaries) |
 | `DataFileError` | `SQ_DATA_FILE` | The data dashboard can't open a file: it is damaged, too large, or stored in a way the page can't read (web), or the practice files don't match their list (Python). Has `issues` in Python |
 

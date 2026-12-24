@@ -1,0 +1,98 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "cysa-plus-exam",
+  "title": "CySA+ topics",
+  "mark": "SOC",
+  "group": "exams",
+  "order": 30,
+  "achievements": [
+    {
+      "id": "soc-analyst",
+      "name": "SOC analyst",
+      "tier": "escalation",
+      "about": "You know what malicious activity looks like and which tool shows it.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "vulnerability-triaged",
+      "name": "Vulnerability triaged",
+      "tier": "escalation",
+      "about": "You can read a scan and say what to fix first.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "containment",
+      "name": "Containment",
+      "tier": "escalation",
+      "about": "You know the attack frameworks and the steps of handling an incident.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "report-filed",
+      "name": "Report filed",
+      "tier": "escalation",
+      "about": "You can tell management what happened and what still needs fixing.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "shift-covered",
+      "name": "Shift covered",
+      "tier": "escalation",
+      "about": "You worked through every topic an analyst meets on a shift.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "true-positive",
+      "name": "True positive",
+      "tier": "root",
+      "about": "You can tell the real alert from the noise and act on it.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "always-on-call",
+      "name": "Always on call",
+      "tier": "zero-day",
+      "about": "An analyst's judgment that stays: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "cysa-plus",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

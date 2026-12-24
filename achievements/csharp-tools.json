@@ -1,0 +1,88 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "csharp-tools",
+  "title": "Small C# tools",
+  "mark": "EXE",
+  "group": "academy",
+  "order": 6,
+  "achievements": [
+    {
+      "id": "duplicate-detector",
+      "name": "Duplicate detector",
+      "tier": "foothold",
+      "about": "You found files stored twice while reading only a quarter of the bytes.",
+      "needs": {
+        "lessons": [
+          "csharp-tools/t1-duplicate-files"
+        ]
+      }
+    },
+    {
+      "id": "secret-scanner",
+      "name": "Secret scanner",
+      "tier": "escalation",
+      "about": "You stopped keys and passwords before Git could commit them.",
+      "needs": {
+        "lessons": [
+          "csharp-tools/t2-secret-scanner"
+        ]
+      }
+    },
+    {
+      "id": "link-crawler",
+      "name": "Link crawler",
+      "tier": "foothold",
+      "about": "You sent a team of workers through a website and brought back every broken link.",
+      "needs": {
+        "lessons": [
+          "csharp-tools/t3-link-checker"
+        ]
+      }
+    },
+    {
+      "id": "vault-sealed",
+      "name": "Vault sealed",
+      "tier": "escalation",
+      "about": "You encrypted a password file so that a single changed byte gives itself away.",
+      "needs": {
+        "lessons": [
+          "csharp-tools/t4-password-vault"
+        ]
+      }
+    },
+    {
+      "id": "formula-parser",
+      "name": "Formula parser",
+      "tier": "escalation",
+      "about": "You took spreadsheet formulas apart and recalculated only what had changed.",
+      "needs": {
+        "lessons": [
+          "csharp-tools/t5-spreadsheet"
+        ]
+      }
+    },
+    {
+      "id": "chat-relay",
+      "name": "Chat relay",
+      "tier": "escalation",
+      "about": "You carried many voices over TCP, where lines arrive in pieces and one guest falls asleep.",
+      "needs": {
+        "lessons": [
+          "csharp-tools/t6-chat-server"
+        ]
+      }
+    },
+    {
+      "id": "toolsmith",
+      "name": "Toolsmith",
+      "tier": "root",
+      "about": "You wrote six command-line tools with tests, from a file finder to a chat server.",
+      "needs": {
+        "track": "csharp-tools",
+        "quizzes": {
+          "csharp-tools-quiz": 80
+        }
+      }
+    }
+  ]
+}

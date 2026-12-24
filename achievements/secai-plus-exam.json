@@ -1,0 +1,98 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "secai-plus-exam",
+  "title": "SecAI+ topics",
+  "mark": "AI",
+  "group": "exams",
+  "order": 50,
+  "achievements": [
+    {
+      "id": "model-inspector",
+      "name": "Model inspector",
+      "tier": "escalation",
+      "about": "You know the kinds of AI, the data behind them and the life of a model.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "guardrails-up",
+      "name": "Guardrails up",
+      "tier": "escalation",
+      "about": "You know the attacks on AI systems and the limits that stop them.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "machine-speed-analyst",
+      "name": "Machine-speed analyst",
+      "tier": "escalation",
+      "about": "You know how AI helps defenders, and how attackers use it too.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "ai-risk-register",
+      "name": "AI risk register",
+      "tier": "escalation",
+      "about": "You can weigh the risks, roles and laws around an AI system.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "model-in-scope",
+      "name": "Model in scope",
+      "tier": "escalation",
+      "about": "You worked through every topic of securing AI.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "prompt-injection-blocked",
+      "name": "Prompt injection blocked",
+      "tier": "root",
+      "about": "You can say how an AI system gets attacked and what holds.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "weights-secured",
+      "name": "Weights secured",
+      "tier": "zero-day",
+      "about": "AI security that stays with you: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "secai-plus",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

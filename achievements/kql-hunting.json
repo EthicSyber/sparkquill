@@ -1,0 +1,155 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "kql-hunting",
+  "title": "KQL threat hunting",
+  "mark": "KQL",
+  "group": "academy",
+  "order": 70,
+  "achievements": [
+    {
+      "id": "spray-spotter",
+      "name": "Spray spotter",
+      "tier": "foothold",
+      "about": "You told a slow password spray from a fast brute force in the sign-in logs.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k00-setup",
+          "kql-hunting/k01-password-spray-and-brute-force"
+        ]
+      }
+    },
+    {
+      "id": "impossible-travel",
+      "name": "Impossible travel",
+      "tier": "foothold",
+      "about": "You followed a stolen account through sign-ins from a country its owner never visited.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k02-the-stolen-account"
+        ]
+      }
+    },
+    {
+      "id": "event-log-detective",
+      "name": "Event log detective",
+      "tier": "foothold",
+      "about": "You rebuilt a remote-desktop break-in from the Windows Security log.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k03-a-server-break-in"
+        ]
+      }
+    },
+    {
+      "id": "beacon-finder",
+      "name": "Beacon finder",
+      "tier": "escalation",
+      "about": "You followed a Word document from its hidden command to the beacon it left running.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k04-from-phishing-to-beacon"
+        ]
+      }
+    },
+    {
+      "id": "syslog-hunter",
+      "name": "Syslog hunter",
+      "tier": "foothold",
+      "about": "You parsed free-text SSH messages and found the login behind the guessing.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k05-ssh-on-linux"
+        ]
+      }
+    },
+    {
+      "id": "detection-engineer",
+      "name": "Detection engineer",
+      "tier": "escalation",
+      "about": "You turned five hunts into scheduled rules and backtested every one.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k06-hunts-into-detections"
+        ]
+      }
+    },
+    {
+      "id": "query-armory",
+      "name": "Query armory",
+      "tier": "foothold",
+      "about": "You turned repeated filters into stored functions that every hunt can use.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k07-a-hunting-library"
+        ]
+      }
+    },
+    {
+      "id": "anomaly-detector",
+      "name": "Anomaly detector",
+      "tier": "escalation",
+      "about": "You found what's unusual without a fixed threshold, and the attack a baseline had learned.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k08-baselines-and-anomalies"
+        ]
+      }
+    },
+    {
+      "id": "case-closed",
+      "name": "Case closed",
+      "tier": "escalation",
+      "about": "You wrote an incident report in which every claim cites a query.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k09-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "soc-wallboard",
+      "name": "SOC wallboard",
+      "tier": "escalation",
+      "about": "You built nine panels that show what changed, what waits and whether the data still arrives.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k10-security-dashboard"
+        ]
+      }
+    },
+    {
+      "id": "blind-spot-found",
+      "name": "Blind spot found",
+      "tier": "escalation",
+      "about": "You broke the logs on purpose and built rules that notice they have gone blind.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k11-robust-rules"
+        ]
+      }
+    },
+    {
+      "id": "risk-scorer",
+      "name": "Risk scorer",
+      "tier": "escalation",
+      "about": "You added up a hundred small oddities until four names came out on top.",
+      "needs": {
+        "lessons": [
+          "kql-hunting/k12-risk-scores"
+        ]
+      }
+    },
+    {
+      "id": "threat-hunter",
+      "name": "Threat hunter",
+      "tier": "root",
+      "about": "You took real-looking attacks apart and turned them into detections you can test.",
+      "needs": {
+        "track": "kql-hunting",
+        "quizzes": {
+          "kql-hunting-quiz": 80
+        }
+      }
+    }
+  ]
+}

@@ -224,6 +224,22 @@ Network Infrastructure and Connectivity  25%
 
 Play the questions of one topic with `sparkquill play topic:ccna/1.1`, and those of the whole exam with `sparkquill play exam:ccna`. Add `--mock` for a mock exam shared out by the weights of the domains. The website's Exam topics page keeps track of the topics you have covered, understood and mastered.
 
+### `achievements`: what finishing things unlocks
+
+```
+sparkquill achievements [SET] [--json]
+```
+
+Lists the sets of achievements (one per Academy track, group of labs and exam) with how many you have unlocked, or one set with the name, tier and XP of each. A lab or quiz in the terminal unlocks the ones that need only labs, topics, lessons or totals. The others, such as a whole track, are unlocked on the website, and **Back up** there with `sparkquill profile --import` brings them here.
+
+```console
+$ sparkquill achievements linux-labs
+Linux labs
+  ☆ Initial access  (Foothold, 15 XP)
+    You found your way around a strange machine and tracked down its lost config.
+  …
+```
+
 ### `profile`: XP, rank, streak and badges
 
 ```
@@ -328,6 +344,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.generate` | New subnetting, wildcard mask, number and routing questions |
 | `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
 | `sparkquill.labcode` | Code that takes several lines in a language console |
+| `sparkquill.achievements` | What finishing tracks, labs, quizzes and exams unlocks |
 | `sparkquill.exams` | Which questions and labs cover which topic of an exam |
 | `sparkquill.speedrun` | The website's speed-run ladders: loading and checking them |
 | `sparkquill.labfs` | The read-only files of a lab and the commands that answer from them |
@@ -842,9 +859,10 @@ Pure functions over a profile dict; the website's `gamify.js` scores exactly the
 | `streak_days(profile, today)` | The running streak as of `today`: 0 once a whole day has gone by without studying |
 | `lab_xp(lab, results, seconds=None, *, replay=False)`, `quiz_xp(correct, total)`, `beat_the_clock(lab, results, seconds)` | The scoring on its own |
 | `rank(xp)` | `{level, name, floor, next, progress}` |
+| `record_achievements(profile, earned, today)` | Unlock achievements, given as `{"kql-hunting/spray-spotter": 15}` (key and XP). Each pays once, and the profile keeps the day. `award["achievements"]` lists the new ones. Raises `InvalidArgumentError` for a bad key or XP |
 | `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
 | `profile_path()`, `load_profile(path=None)`, `save_profile(profile, path=None)` | The terminal's profile file |
-| `merge_profiles(current, incoming)` | Combine two profiles without losing anything: the larger XP, quiz count and best streak, every cleared lab, shell, platform, badge and lesson, the higher level of each exam topic, and the running streak from the more recent one |
+| `merge_profiles(current, incoming)` | Combine two profiles without losing anything: the larger XP, quiz count and best streak, every cleared lab, shell, platform, badge and lesson, the higher level of each exam topic, every achievement with its earlier day, and the running streak from the more recent one |
 | `export_backup(profile, exported_at=None)`, `check_backup(raw)` | A `sparkquill.backup/1` file (the website's backup format) for a profile; the profile in one, or `ImportExportError` listing every problem. The website's file also has Academy notes and a `saved` part with its other study data, which are left alone |
 
 An `award` is `{xp, parts, replay, badges, rank, rankUp, streak}`: `parts` lists `{label, xp}`, `badges` the ones just unlocked.
@@ -884,6 +902,18 @@ The website's speed runs read `web/assets/speedrun/ladders.json` (`sparkquill.sp
 | `topic_deck(exam, topic_id, decks)`, `exam_deck(exam, decks)` | One topic, or the whole exam, as a `Deck` made from `decks` (`{id: Deck}`). Question ids become `<deck>/<question>` |
 | `build_exam_catalog(exams)` | The `sparkquill.exams/1` index the website reads |
 
+### Achievements (`sparkquill.achievements`)
+
+`achievements/<set>.json` (`sparkquill.achievements/1`) lists what one subject has to unlock and what each achievement needs. The format is described in [`achievements/README.md`](https://github.com/EthicSyber/sparkquill/blob/main/achievements/README.md).
+
+| Name | Meaning |
+|---|---|
+| `load_set(path)`, `load_achievements_dir(folder)` | One file as a dict, or all of them in page order. Raises `AchievementsError` listing every problem |
+| `validate_set(data)` | The problems as `[{"path", "message"}]`, empty when it is fine |
+| `check_achievements(folder, subjects)` | `(problems, index)`: also checks that everything named exists. `subjects` is a `Subjects` with the lessons, tracks, labs, decks, exams, exercises, practice files and ladders there are. The index is what the website reads, with a text and a link for each thing an achievement needs |
+| `reached_in_terminal(sets, profile)` | The achievements a profile has reached and not unlocked, as `{key: XP}`, among those the terminal can judge |
+| `TIERS`, `GROUPS`, `ACTIONS` | The tiers with their XP, the groups of the page, and the one-time actions an achievement can need |
+
 ### Library index (`sparkquill.catalog`)
 
 `build_catalog(decks, guides=None)` returns the `sparkquill.catalog/1` index the website reads: deck ids, titles, descriptions, tags, question counts and study guides (`{deck_id: [{"title": ..., "url": ...}]}`, which `sparkquill.academy.deck_guides(academy)` makes from the `decks:` of the reference pages), ordered by `PREFERRED_ORDER` and then by title.
@@ -912,6 +942,7 @@ SparkQuillError                 SQ_UNKNOWN
 ├── SqlConsoleError             SQ_SQL_CONSOLE        has .issues (the SQL console's exercise file is invalid)
 ├── SpeedrunError               SQ_SPEEDRUN           has .issues (the speed-run ladder file is invalid)
 ├── ExamTopicsError             SQ_EXAM_TOPICS        has .issues (a file in exams/ is invalid)
+├── AchievementsError           SQ_ACHIEVEMENTS       has .issues (a file in achievements/ is invalid)
 ├── SearchIndexError            SQ_SEARCH_INDEX       (the Academy's full-text index is too large to ship)
 └── DataFileError               SQ_DATA_FILE          has .issues (the data dashboard's practice files are incomplete)
 ```

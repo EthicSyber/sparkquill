@@ -9,6 +9,7 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $, download } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
+import { toastUnlocked } from '../ui/achievements.js';
 import { chart, MAX_BARS, slotKeeper } from '../ui/chart.js';
 import { fetchJson } from '../core/decks.js';
 import { DataFileError, wrapError } from '../core/errors.js';
@@ -865,6 +866,7 @@ boot(async ({ store }) => {
                       reveal(true);
                       renderSamples();
                       if (sample.questions.every((x) => solved.has(keyOf(sample, x)))) toast(`Every question about ${sample.title} solved.`, 'success');
+                      toastUnlocked(store);
                     },
                   },
                   answer,

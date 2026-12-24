@@ -1,0 +1,139 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "pocket-quest",
+  "title": "Pocket Quest",
+  "mark": "PQ",
+  "group": "academy",
+  "order": 2,
+  "achievements": [
+    {
+      "id": "spawn-point",
+      "name": "Spawn point",
+      "tier": "foothold",
+      "about": "You brought a hero and its enemies to life and fought the first battle on the console.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l00-setup",
+          "pocket-quest/l01-a-hero-is-born",
+          "pocket-quest/l02-enemies-appear",
+          "pocket-quest/l03-the-battle-loop"
+        ]
+      }
+    },
+    {
+      "id": "reference-tracer",
+      "name": "Reference tracer",
+      "tier": "foothold",
+      "about": "You worked out what gets copied, what gets shared and what may be missing.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l04-value-vs-reference",
+          "pocket-quest/l05-nothing-is-something"
+        ]
+      }
+    },
+    {
+      "id": "class-escalation",
+      "name": "Class escalation",
+      "tier": "foothold",
+      "about": "You built the Character family, overrode it and sealed the parts nobody should touch.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l06-1-character-base-class",
+          "pocket-quest/l06-2-virtual-and-override",
+          "pocket-quest/l06-3-sealed-and-design",
+          "pocket-quest/l07-interfaces"
+        ]
+      }
+    },
+    {
+      "id": "loot-handler",
+      "name": "Loot handler",
+      "tier": "foothold",
+      "about": "You turned items into unions and gave them a generic inventory to live in.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l08-items-as-unions",
+          "pocket-quest/l09-generic-inventory",
+          "pocket-quest/l10-extension-members"
+        ]
+      }
+    },
+    {
+      "id": "item-enumeration",
+      "name": "Item enumeration",
+      "tier": "foothold",
+      "about": "You filled the world with collections and asked LINQ about the loot.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l11-the-world-has-stuff",
+          "pocket-quest/l12-linq-loot-queries"
+        ]
+      }
+    },
+    {
+      "id": "event-listener",
+      "name": "Event listener",
+      "tier": "foothold",
+      "about": "You raised an event when somebody dies and let an iterator hand out the dungeon.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l13-lambdas-delegates-events",
+          "pocket-quest/l14-iterators"
+        ]
+      }
+    },
+    {
+      "id": "persistence-achieved",
+      "name": "Persistence achieved",
+      "tier": "foothold",
+      "about": "You handled the errors, wrote a save file and let an autosave timer do the rest.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l15-errors",
+          "pocket-quest/l16-save-game",
+          "pocket-quest/l17-async"
+        ]
+      }
+    },
+    {
+      "id": "damage-verified",
+      "name": "Damage verified",
+      "tier": "foothold",
+      "about": "You tested the combat math and moved the game into a real project structure.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l18-tests",
+          "pocket-quest/l19-project-structure",
+          "pocket-quest/l20-di-and-configuration"
+        ]
+      }
+    },
+    {
+      "id": "quest-server-online",
+      "name": "Quest server online",
+      "tier": "escalation",
+      "about": "You put the game behind an API with a database, logging and a container.",
+      "needs": {
+        "lessons": [
+          "pocket-quest/l21-quest-server",
+          "pocket-quest/l22-persistence",
+          "pocket-quest/l23-middleware-and-logging",
+          "pocket-quest/l24-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "dungeon-root",
+      "name": "Dungeon root",
+      "tier": "root",
+      "about": "You grew one hero class into a whole game with a server behind it.",
+      "needs": {
+        "track": "pocket-quest",
+        "quizzes": {
+          "pocket-quest-quiz": 80
+        }
+      }
+    }
+  ]
+}

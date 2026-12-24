@@ -1,0 +1,155 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "python-projects",
+  "title": "Python projects",
+  "mark": "PY",
+  "group": "academy",
+  "order": 20,
+  "achievements": [
+    {
+      "id": "entropy-source",
+      "name": "Entropy source",
+      "tier": "foothold",
+      "about": "You generated passwords from secure randomness and measured how strong each one is.",
+      "needs": {
+        "lessons": [
+          "python-projects/p00-setup",
+          "python-projects/p01-password-generator"
+        ]
+      }
+    },
+    {
+      "id": "rollback-ready",
+      "name": "Rollback ready",
+      "tier": "foothold",
+      "about": "You sorted a messy folder with a dry run before and an undo log after.",
+      "needs": {
+        "lessons": [
+          "python-projects/p02-file-organizer"
+        ]
+      }
+    },
+    {
+      "id": "brute-force-spotter",
+      "name": "Brute-force spotter",
+      "tier": "foothold",
+      "about": "You pulled attackers' addresses out of SSH logs and flagged the suspicious success.",
+      "needs": {
+        "lessons": [
+          "python-projects/p03-log-analyzer"
+        ]
+      }
+    },
+    {
+      "id": "cached-signal",
+      "name": "Cached signal",
+      "tier": "foothold",
+      "about": "You called a weather API and kept the answers on disk so you didn't have to ask twice.",
+      "needs": {
+        "lessons": [
+          "python-projects/p04-weather-cli"
+        ]
+      }
+    },
+    {
+      "id": "ledger-keeper",
+      "name": "Ledger keeper",
+      "tier": "foothold",
+      "about": "You tracked money in whole cents, stored it in SQLite and reported it by month.",
+      "needs": {
+        "lessons": [
+          "python-projects/p05-expense-tracker"
+        ]
+      }
+    },
+    {
+      "id": "polite-crawler",
+      "name": "Polite crawler",
+      "tier": "foothold",
+      "about": "You scraped pages while respecting robots.txt and rate limits.",
+      "needs": {
+        "lessons": [
+          "python-projects/p06-web-scraper"
+        ]
+      }
+    },
+    {
+      "id": "endpoint-builder",
+      "name": "Endpoint builder",
+      "tier": "foothold",
+      "about": "You built a typed REST API that validates, documents and tests itself.",
+      "needs": {
+        "lessons": [
+          "python-projects/p07-tasks-api"
+        ]
+      }
+    },
+    {
+      "id": "scheduled-task",
+      "name": "Scheduled task",
+      "tier": "foothold",
+      "about": "You had a report gather its data, write itself and go out on a schedule.",
+      "needs": {
+        "lessons": [
+          "python-projects/p08-daily-report"
+        ]
+      }
+    },
+    {
+      "id": "supply-chain",
+      "name": "Supply chain",
+      "tier": "escalation",
+      "about": "You turned a script into a package with tests, CI and a release on PyPI.",
+      "needs": {
+        "lessons": [
+          "python-projects/p09-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "live-log-feed",
+      "name": "Live log feed",
+      "tier": "escalation",
+      "about": "You followed growing logs without losing a line and charted the break-ins.",
+      "needs": {
+        "lessons": [
+          "python-projects/p10-log-dashboard"
+        ]
+      }
+    },
+    {
+      "id": "fault-injector",
+      "name": "Fault injector",
+      "tier": "escalation",
+      "about": "You broke a file importer five different ways, then rebuilt it to survive them all.",
+      "needs": {
+        "lessons": [
+          "python-projects/p11-code-that-holds-up"
+        ]
+      }
+    },
+    {
+      "id": "signal-from-noise",
+      "name": "Signal from noise",
+      "tier": "escalation",
+      "about": "You ranked hundreds of notes best answer first, and measured that it works.",
+      "needs": {
+        "lessons": [
+          "python-projects/p12-notes-search"
+        ]
+      }
+    },
+    {
+      "id": "python-operator",
+      "name": "Python operator",
+      "tier": "root",
+      "about": "You built twelve useful programs, from a password generator to a search engine.",
+      "needs": {
+        "track": "python-projects",
+        "quizzes": {
+          "python-projects-quiz": 80
+        }
+      }
+    }
+  ]
+}

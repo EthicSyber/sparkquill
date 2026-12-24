@@ -8,7 +8,7 @@ import pytest
 from sparkquill.cli import run
 from sparkquill.errors import ErrorCode, ImportExportError, InvalidArgumentError, StorageError
 from sparkquill.gamify import (BACKUP_SCHEMA, BADGES, badge_info, check_backup, export_backup, lab_xp, load_profile,
-                               merge_profiles, new_profile, normalise_profile, profile_path, rank, record_lab,
+                               merge_profiles, new_profile, normalise_profile, profile_path, rank, record_achievements, record_lab,
                                record_lesson, record_quiz, record_speedrun, record_topics, save_profile, streak_days)
 
 from .conftest import FIXTURES
@@ -27,6 +27,8 @@ def test_recorded_run_matches_the_fixture():
             profile, award = record_lesson(profile, *args)
         elif kind == "speedrun":
             profile, award = record_speedrun(profile, *args)
+        elif kind == "achievements":
+            profile, award = record_achievements(profile, *args)
         elif kind == "topics":
             profile, award = record_topics(profile, *args)
         else:

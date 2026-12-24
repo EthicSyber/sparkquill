@@ -1,0 +1,150 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "cpent-exam",
+  "title": "CPENT topics",
+  "mark": "RED",
+  "group": "exams",
+  "order": 90,
+  "achievements": [
+    {
+      "id": "scope-signed",
+      "name": "Scope signed",
+      "tier": "escalation",
+      "about": "You know what must be agreed before a test starts.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "target-mapped",
+      "name": "Target mapped",
+      "tier": "escalation",
+      "about": "You know what public information and a good pretext give away.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "api-breached",
+      "name": "API breached",
+      "tier": "escalation",
+      "about": "You know how web applications, APIs and their tokens are attacked.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "border-crossed",
+      "name": "Border crossed",
+      "tier": "escalation",
+      "about": "You know how firewalls, IDS and local networks are tested.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "lateral-movement",
+      "name": "Lateral movement",
+      "tier": "escalation",
+      "about": "You know how a tester moves from host to host through Windows, Linux and a domain.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "5"
+        }
+      }
+    },
+    {
+      "id": "stack-smashed",
+      "name": "Stack smashed",
+      "tier": "escalation",
+      "about": "You know how binaries are reversed and memory errors are used.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "6"
+        }
+      }
+    },
+    {
+      "id": "firmware-dumped",
+      "name": "Firmware dumped",
+      "tier": "escalation",
+      "about": "You know how smart devices and their firmware are taken apart.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "7"
+        }
+      }
+    },
+    {
+      "id": "findings-delivered",
+      "name": "Findings delivered",
+      "tier": "escalation",
+      "about": "You know what a report needs so that the holes get closed.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2,
+          "domain": "8"
+        }
+      }
+    },
+    {
+      "id": "full-scope-tester",
+      "name": "Full-scope tester",
+      "tier": "escalation",
+      "about": "You worked through every topic, from the contract to the report.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "deep-pivot",
+      "name": "Deep pivot",
+      "tier": "root",
+      "about": "You can test a company across its networks, hosts, binaries and devices.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "red-cell",
+      "name": "Red cell",
+      "tier": "zero-day",
+      "about": "An advanced tester's knowledge that stays: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "cpent",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

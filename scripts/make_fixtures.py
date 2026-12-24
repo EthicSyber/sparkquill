@@ -662,27 +662,33 @@ GAMIFY_EVENTS = [
     ("topics", {"ccna/1.1": 3, "ceh/module-03": 1, "ccna/1.2": 1}),
     ("topics", {"ccna/1.1": 2}),
     ("topics", {f"ccna/{n}.1": 2 for n in range(2, 12)}),
+    ("achievements", {"kql-hunting/spray-spotter": 15}, "2027-01-02"),
+    ("achievements", {"kql-hunting/spray-spotter": 15, "labs/first-shell": 40, "labs/way-in": 1000}, "2027-01-03"),
+    ("achievements", {}, "2027-01-04"),
 ]
 GAMIFY_PROFILES = [
     None, "junk", {"version": 2, "xp": 50},
     {"version": 1, "xp": -4, "cleared": ["a", "a", 3, ""], "shells": "bash", "quizzes": 2.5,
      "streak": {"days": 2, "best": 1, "last": "2026-02-30"}, "badges": ["flawless", "made-up", "first-root"],
      "lessons": ["docs/getting-started", "Bad/Key", "no-slash", "docs/getting-started", 7],
-     "topics": {"ccna/1.1": 2, "ccna/1.2": 4, "ccna/1.3": True, "ccna": 1, "CCNA/1.4": 1, "ccna/1.5": 0, "ceh/module-03": 3}},
+     "topics": {"ccna/1.1": 2, "ccna/1.2": 4, "ccna/1.3": True, "ccna": 1, "CCNA/1.4": 1, "ccna/1.5": 0, "ceh/module-03": 3},
+     "achievements": {"labs/a": "2026-12-20", "labs/b": "2026-02-30", "no-slash": "2026-12-20", "labs/c": True, "Labs/d": "2026-12-20"},
+     "actions": ["one", "one", 2]},
     {"version": 1, "xp": 6100, "streak": {"days": 9, "best": 9, "last": "2026-W51-1"}},
 ]
 
 
 _P = {"version": 1, "xp": 120, "cleared": ["bash-basics"], "shells": ["bash"], "platforms": ["linux"], "quizzes": 3,
       "streak": {"days": 2, "best": 4, "last": "2026-12-20"}, "badges": ["first-root"], "lessons": ["sentinel/s01-a"],
-      "topics": {"ccna/1.1": 2, "ccna/1.2": 1}}
+      "topics": {"ccna/1.1": 2, "ccna/1.2": 1}, "achievements": {"labs/a": "2026-12-20", "labs/b": "2026-12-19"}, "actions": ["one"]}
 GAMIFY_MERGES = [
     (None, None),
     (_P, None),
     (None, _P),
     (_P, {"version": 1, "xp": 300, "cleared": ["bash-basics", "ps-basics"], "shells": ["powershell"], "platforms": [],
           "quizzes": 1, "streak": {"days": 5, "best": 5, "last": "2026-12-22"}, "badges": ["first-root", "bookworm"],
-          "lessons": ["docs/start", "sentinel/s01-a"], "topics": {"ccna/1.2": 3, "ccna/2.1": 1, "ccna/1.1": 1}}),
+          "lessons": ["docs/start", "sentinel/s01-a"], "topics": {"ccna/1.2": 3, "ccna/2.1": 1, "ccna/1.1": 1},
+          "achievements": {"labs/a": "2026-12-18", "labs/b": "2026-12-21", "labs/c": "2026-12-22"}, "actions": ["two", "one"]}),
     (_P, {"version": 1, "xp": 10, "streak": {"days": 7, "best": 7, "last": "2026-12-19"}}),
     (_P, {"version": 1, "streak": {"days": 3, "best": 3, "last": "2026-12-20"}}),
     (_P, "junk"),
@@ -690,7 +696,7 @@ GAMIFY_MERGES = [
 
 
 def gamify_fixture() -> dict:
-    from sparkquill.gamify import (merge_profiles, new_profile, normalise_profile, rank, record_lab, record_lesson,
+    from sparkquill.gamify import (merge_profiles, new_profile, normalise_profile, rank, record_achievements, record_lab, record_lesson,
                                    record_quiz, record_speedrun, record_topics, streak_days)
     profile = new_profile()
     steps = []
@@ -701,6 +707,8 @@ def gamify_fixture() -> dict:
         elif ev[0] == "lesson":
             _, key, today = ev
             profile, award = record_lesson(profile, key, today)
+        elif ev[0] == "achievements":
+            profile, award = record_achievements(profile, *ev[1:])
         elif ev[0] == "topics":
             profile, award = record_topics(profile, ev[1])
         elif ev[0] == "speedrun":

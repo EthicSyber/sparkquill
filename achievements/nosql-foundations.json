@@ -1,0 +1,144 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "nosql-foundations",
+  "title": "NoSQL from the ground up",
+  "mark": "{ }",
+  "group": "academy",
+  "order": 60,
+  "achievements": [
+    {
+      "id": "document-drop",
+      "name": "Document drop",
+      "tier": "foothold",
+      "about": "You modelled recipes as documents and queried right into their ingredient lists.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n00-setup",
+          "nosql-foundations/n01-recipe-box"
+        ]
+      }
+    },
+    {
+      "id": "pipeline-assembled",
+      "name": "Pipeline assembled",
+      "tier": "foothold",
+      "about": "You built a sales report stage by stage in an aggregation pipeline.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n02-sales-report"
+        ]
+      }
+    },
+    {
+      "id": "session-keeper",
+      "name": "Session keeper",
+      "tier": "foothold",
+      "about": "You ran a leaderboard, sessions that expire and a login lockout in Redis.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n03-leaderboard-and-sessions"
+        ]
+      }
+    },
+    {
+      "id": "low-and-slow",
+      "name": "Low and slow",
+      "tier": "escalation",
+      "about": "You caught the brute force in five-minute windows and the patient password spray behind it.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n04-ssh-log-hunt"
+        ]
+      }
+    },
+    {
+      "id": "injection-blocked",
+      "name": "Injection blocked",
+      "tier": "escalation",
+      "about": "You made every query safe from NoSQL injection and put a cache in front.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n05-python-data-layer"
+        ]
+      }
+    },
+    {
+      "id": "live-migration",
+      "name": "Live migration",
+      "tier": "foothold",
+      "about": "You changed the shape of a live collection while old and new code both read it.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n06-changing-the-shape"
+        ]
+      }
+    },
+    {
+      "id": "million-event-hunt",
+      "name": "Million-event hunt",
+      "tier": "escalation",
+      "about": "You hunted through a million events and designed the indexes that made it fast.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n07-a-million-events"
+        ]
+      }
+    },
+    {
+      "id": "change-stream",
+      "name": "Change stream",
+      "tier": "foothold",
+      "about": "You reacted to changes as they happened and ran a job queue that can't lose work.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n08-live-updates"
+        ]
+      }
+    },
+    {
+      "id": "locked-datastore",
+      "name": "Locked datastore",
+      "tier": "foothold",
+      "about": "You closed an open database with TLS, small roles and backups you have restored.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n09-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "last-seat-standing",
+      "name": "Last seat standing",
+      "tier": "escalation",
+      "about": "You sold one row to a whole crowd and never sold a seat twice.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n10-box-office"
+        ]
+      }
+    },
+    {
+      "id": "geolocated",
+      "name": "Geolocated",
+      "tier": "foothold",
+      "about": "You found the nearest scooter and the rules that apply where it stands.",
+      "needs": {
+        "lessons": [
+          "nosql-foundations/n11-near-me"
+        ]
+      }
+    },
+    {
+      "id": "datastore-root",
+      "name": "Datastore root",
+      "tier": "root",
+      "about": "You store, stream, search and secure data without a table in sight.",
+      "needs": {
+        "track": "nosql-foundations",
+        "quizzes": {
+          "nosql-foundations-quiz": 80
+        }
+      }
+    }
+  ]
+}

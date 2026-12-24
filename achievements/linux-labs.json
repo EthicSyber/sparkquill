@@ -1,0 +1,170 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "linux-labs",
+  "title": "Linux labs",
+  "mark": "#!",
+  "group": "labs",
+  "order": 10,
+  "achievements": [
+    {
+      "id": "initial-access",
+      "name": "Initial access",
+      "tier": "foothold",
+      "about": "You found your way around a strange machine and tracked down its lost config.",
+      "needs": {
+        "labs": [
+          "bash-basics",
+          "linux-find-files"
+        ]
+      }
+    },
+    {
+      "id": "grep-operator",
+      "name": "Grep operator",
+      "tier": "foothold",
+      "about": "You chained small tools until a busy web server's logs gave up their answers.",
+      "needs": {
+        "labs": [
+          "linux-pipes-and-text"
+        ]
+      }
+    },
+    {
+      "id": "access-controller",
+      "name": "Access controller",
+      "tier": "foothold",
+      "about": "You let an admin in, an auditor look and everyone else stay out.",
+      "needs": {
+        "labs": [
+          "linux-permissions",
+          "linux-admin-users"
+        ]
+      }
+    },
+    {
+      "id": "resource-hunter",
+      "name": "Resource hunter",
+      "tier": "foothold",
+      "about": "You found what was eating the machine and what had filled its disk.",
+      "needs": {
+        "labs": [
+          "linux-processes",
+          "linux-disk-space"
+        ]
+      }
+    },
+    {
+      "id": "service-restored",
+      "name": "Service restored",
+      "tier": "foothold",
+      "about": "You brought a dead site back and audited everything that runs on a schedule.",
+      "needs": {
+        "labs": [
+          "linux-admin-services",
+          "linux-scheduled-tasks"
+        ]
+      }
+    },
+    {
+      "id": "script-hardener",
+      "name": "Script hardener",
+      "tier": "foothold",
+      "about": "You wrote Bash that survives file names with spaces and cleans up after itself.",
+      "needs": {
+        "labs": [
+          "linux-bash-scripting",
+          "linux-bash-robust"
+        ]
+      }
+    },
+    {
+      "id": "route-tracer",
+      "name": "Route tracer",
+      "tier": "foothold",
+      "about": "You found out why nobody could reach web1 and where the mail went.",
+      "needs": {
+        "labs": [
+          "linux-networking",
+          "linux-dns-and-routes"
+        ]
+      }
+    },
+    {
+      "id": "fleet-command",
+      "name": "Fleet command",
+      "tier": "foothold",
+      "about": "You tried a playbook on every switch first, ran it, and saw a second run change nothing.",
+      "needs": {
+        "labs": [
+          "ansible-network-settings"
+        ]
+      }
+    },
+    {
+      "id": "quiet-intruder",
+      "name": "Quiet intruder",
+      "tier": "escalation",
+      "about": "You found who was on web01, and the night login on files01 that nobody had noticed.",
+      "needs": {
+        "labs": [
+          "linux-incident-triage",
+          "linux-log-hunt"
+        ]
+      }
+    },
+    {
+      "id": "evidence-handler",
+      "name": "Evidence handler",
+      "tier": "escalation",
+      "about": "You took apart an attacked shop, a fake payslip and a picture that was a script.",
+      "needs": {
+        "labs": [
+          "linux-web-attack-log",
+          "linux-phishing-mail",
+          "linux-file-forensics"
+        ]
+      }
+    },
+    {
+      "id": "lockdown",
+      "name": "Lockdown",
+      "tier": "escalation",
+      "about": "You found the hidden root shell somebody left behind and closed the doors without locking yourself out.",
+      "needs": {
+        "labs": [
+          "linux-hardening"
+        ]
+      }
+    },
+    {
+      "id": "incident-commander",
+      "name": "Incident commander",
+      "tier": "root",
+      "about": "You cleared every Linux lab, from the first prompt to the last open door.",
+      "needs": {
+        "labs": [
+          "bash-basics",
+          "linux-find-files",
+          "linux-pipes-and-text",
+          "linux-permissions",
+          "linux-admin-users",
+          "linux-processes",
+          "linux-disk-space",
+          "linux-admin-services",
+          "linux-scheduled-tasks",
+          "linux-bash-scripting",
+          "linux-bash-robust",
+          "linux-networking",
+          "linux-dns-and-routes",
+          "ansible-network-settings",
+          "linux-incident-triage",
+          "linux-log-hunt",
+          "linux-web-attack-log",
+          "linux-phishing-mail",
+          "linux-file-forensics",
+          "linux-hardening"
+        ]
+      }
+    }
+  ]
+}

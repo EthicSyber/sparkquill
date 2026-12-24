@@ -1,0 +1,163 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "ceh-exam",
+  "title": "CEH topics",
+  "mark": "HAT",
+  "group": "exams",
+  "order": 70,
+  "achievements": [
+    {
+      "id": "permission-to-hack",
+      "name": "Permission to hack",
+      "tier": "escalation",
+      "about": "You know what separates ethical hacking from the other kind.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "footprint-found",
+      "name": "Footprint found",
+      "tier": "escalation",
+      "about": "You know how a target is footprinted, scanned and enumerated.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "system-compromised",
+      "name": "System compromised",
+      "tier": "escalation",
+      "about": "You know how flaws, weak passwords and malware open a system.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "border-runner",
+      "name": "Border runner",
+      "tier": "escalation",
+      "about": "You know sniffing, hijacking and flooding, and the firewalls that watch for them.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "web-shell-hunter",
+      "name": "Web shell hunter",
+      "tier": "escalation",
+      "about": "You know how web servers and applications are attacked, SQL injection included.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "5"
+        }
+      }
+    },
+    {
+      "id": "rogue-access-point",
+      "name": "Rogue access point",
+      "tier": "escalation",
+      "about": "You know the attacks on Wi-Fi and Bluetooth.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "6"
+        }
+      }
+    },
+    {
+      "id": "embedded-target",
+      "name": "Embedded target",
+      "tier": "escalation",
+      "about": "You know the weak spots of phones, smart devices and industrial systems.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "7"
+        }
+      }
+    },
+    {
+      "id": "cloud-breach",
+      "name": "Cloud breach",
+      "tier": "escalation",
+      "about": "You know how clouds and containers are attacked.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "8"
+        }
+      }
+    },
+    {
+      "id": "cipher-cracker",
+      "name": "Cipher cracker",
+      "tier": "escalation",
+      "about": "You know which encryption and hashes hold and which don't.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2,
+          "domain": "9"
+        }
+      }
+    },
+    {
+      "id": "fully-enumerated",
+      "name": "Fully enumerated",
+      "tier": "escalation",
+      "about": "You worked through every topic of ethical hacking.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "white-hat",
+      "name": "White hat",
+      "tier": "root",
+      "about": "You know the attacks across every layer, and use them to defend.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "kill-chain-mapped",
+      "name": "Kill chain mapped",
+      "tier": "zero-day",
+      "about": "Every phase of an attack stays with you: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "ceh",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

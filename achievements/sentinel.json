@@ -1,0 +1,159 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "sentinel",
+  "title": "Sentinel: Security Log Analyzer",
+  "mark": "SIEM",
+  "group": "academy",
+  "order": 3,
+  "achievements": [
+    {
+      "id": "log-whisperer",
+      "name": "Log whisperer",
+      "tier": "foothold",
+      "about": "You turned raw login lines into typed events, and a broken line no longer stops you.",
+      "needs": {
+        "lessons": [
+          "sentinel/s00-the-business-case",
+          "sentinel/s01-log-events-as-records",
+          "sentinel/s02-parsing-log-lines"
+        ]
+      }
+    },
+    {
+      "id": "first-alert",
+      "name": "First alert",
+      "tier": "foothold",
+      "about": "You wrote the rule that catches one account being hammered, even with fields missing.",
+      "needs": {
+        "lessons": [
+          "sentinel/s03-first-detection-rule",
+          "sentinel/s04-keys-and-identity",
+          "sentinel/s05-missing-data"
+        ]
+      }
+    },
+    {
+      "id": "rule-engineer",
+      "name": "Rule engineer",
+      "tier": "foothold",
+      "about": "You built an engine that runs every rule on every log format and handles each finding.",
+      "needs": {
+        "lessons": [
+          "sentinel/s06-detection-rule-base-class",
+          "sentinel/s07-parsers-as-interfaces",
+          "sentinel/s08-findings-as-unions"
+        ]
+      }
+    },
+    {
+      "id": "sliding-window",
+      "name": "Sliding window",
+      "tier": "escalation",
+      "about": "You tracked addresses across moving time windows and kept memory in check.",
+      "needs": {
+        "lessons": [
+          "sentinel/s09-sliding-windows-with-generics",
+          "sentinel/s10-extension-members",
+          "sentinel/s11-collections-for-state"
+        ]
+      }
+    },
+    {
+      "id": "alert-fatigue-cure",
+      "name": "Alert fatigue cure",
+      "tier": "foothold",
+      "about": "You reported the worst offenders, held back repeat alerts and streamed huge logs.",
+      "needs": {
+        "lessons": [
+          "sentinel/s12-linq-reports",
+          "sentinel/s13-alert-events",
+          "sentinel/s14-streaming-big-logs"
+        ]
+      }
+    },
+    {
+      "id": "live-tail",
+      "name": "Live tail",
+      "tier": "escalation",
+      "about": "You quarantined bad lines, exported alerts safely and detected attacks in a growing log.",
+      "needs": {
+        "lessons": [
+          "sentinel/s15-errors-and-results",
+          "sentinel/s16-config-and-export",
+          "sentinel/s17-tailing-live-logs"
+        ]
+      }
+    },
+    {
+      "id": "tested-detection",
+      "name": "Tested detection",
+      "tier": "foothold",
+      "about": "You put detection rules under test with a clock you control.",
+      "needs": {
+        "lessons": [
+          "sentinel/s18-testing-rules",
+          "sentinel/s19-project-structure",
+          "sentinel/s20-di-and-options"
+        ]
+      }
+    },
+    {
+      "id": "case-handler",
+      "name": "Case handler",
+      "tier": "escalation",
+      "about": "You served alerts over an API, kept an audit trail and locked down the analyzer itself.",
+      "needs": {
+        "lessons": [
+          "sentinel/s21-alerts-api",
+          "sentinel/s22-cases-and-audit-trail",
+          "sentinel/s23-securing-sentinel"
+        ]
+      }
+    },
+    {
+      "id": "on-watch",
+      "name": "On watch",
+      "tier": "foothold",
+      "about": "You packed the analyzer into a container and ran it as a service.",
+      "needs": {
+        "lessons": [
+          "sentinel/s24-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "indicator-match",
+      "name": "Indicator match",
+      "tier": "foothold",
+      "about": "You worked with hashes and HMACs and matched events against indicators of compromise.",
+      "needs": {
+        "lessons": [
+          "sentinel/s25-extras-hashing-and-iocs"
+        ]
+      }
+    },
+    {
+      "id": "live-alert-feed",
+      "name": "Live alert feed",
+      "tier": "escalation",
+      "about": "You streamed alerts to a page that shows text written by attackers without running it.",
+      "needs": {
+        "lessons": [
+          "sentinel/s26-live-dashboard"
+        ]
+      }
+    },
+    {
+      "id": "siem-architect",
+      "name": "SIEM architect",
+      "tier": "root",
+      "about": "You built a log analyzer from the first parsed line to a live alert page.",
+      "needs": {
+        "track": "sentinel",
+        "quizzes": {
+          "sentinel-quiz": 80
+        }
+      }
+    }
+  ]
+}

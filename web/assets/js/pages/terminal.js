@@ -14,6 +14,7 @@ import { labCard, labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labg
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
 import { loadBoards } from '../core/speedrun.js';
 import { awardPanel, profileCard, topicPanel } from '../ui/profile.js';
+import { showUnlocked } from '../ui/achievements.js';
 import { checkTopics } from '../core/exams.js';
 import { guideLinks } from '../ui/guides.js';
 import { tagFilters, tagItems } from '../ui/tags.js';
@@ -312,10 +313,12 @@ boot(async ({ store }) => {
     }
     // Exam topics this lab brought to a new level.
     const topicSlot = h('div', { 'aria-live': 'polite' });
+    const achievementSlot = h('div', { 'aria-live': 'polite' });
     if (r.complete && !own) {
       checkTopics(store, { labIds: [lab.id] })
         .then((news) => news && mount(topicSlot, topicPanel(news)))
-        .catch(toastError);
+        .catch(toastError)
+        .then(() => showUnlocked(achievementSlot, store)); // after the topics: some achievements need them
     }
     const title = r.complete ? 'ROOT ACCESS' : reason === 'timeout' ? 'CONNECTION DROPPED' : 'SESSION CLOSED';
     const line = r.complete
@@ -338,6 +341,7 @@ boot(async ({ store }) => {
         ),
         award ? awardPanel(award) : null,
         topicSlot,
+        achievementSlot,
         h(
           'ol',
           { class: 'objectives objectives--report' },

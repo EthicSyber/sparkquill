@@ -10,7 +10,9 @@ import { h, mount } from '../ui/dom.js';
 import { noteView } from '../ui/notes.js';
 import { toast, toastError } from '../ui/fault.js';
 import { awardPanel } from '../ui/profile.js';
-import { awardLesson, loadAcademy, saveAcademy } from '../core/storage.js';
+import { achievementCard, showUnlocked } from '../ui/achievements.js';
+import { achievementProgress, achievementState, loadAchievements } from '../core/achievements.js';
+import { awardLesson, loadAcademy, loadProfile, saveAcademy } from '../core/storage.js';
 import { MAX_NOTE, deleteNote, markDone, progress, saveNote, unmarkDone } from '../core/academy.js';
 
 const ROOT = '../../';
@@ -160,6 +162,7 @@ function setUpLesson(store, main) {
     state = next;
   };
 
+  const achievementSlot = h('div', { 'aria-live': 'polite' });
   const renderProgress = (award = null) => {
     const doneAt = state.done[key];
     if (outline) {
@@ -195,7 +198,9 @@ function setUpLesson(store, main) {
           h('span', { class: 'muted', role: 'status' }, doneAt ? `Done on ${new Date(doneAt).toLocaleDateString()}` : 'Earn 10 XP the first time.'),
         ),
         award ? awardPanel(award) : null,
+        achievementSlot,
       );
+      if (award) showUnlocked(achievementSlot, store, { base: ROOT });
       button.focus({ preventScroll: true });
     }
     box.hidden = false;
@@ -317,7 +322,28 @@ function setUpLesson(store, main) {
 
 // ------------------------------------------------------------------ section index
 
+/** The achievements of this track, below its lessons. */
+async function showAchievements(store, main) {
+  const id = main.dataset.section;
+  const index = await loadAchievements({ base: ROOT });
+  const list = achievementProgress(index, achievementState(store), loadProfile(store).achievements).filter((a) => a.set.id === id);
+  if (!list.length) return;
+  main.append(
+    h(
+      'section',
+      { class: 'achievement-group' },
+      h('h2', { class: 'section-title' }, `Achievements: ${list.filter((a) => a.day).length} of ${list.length}`),
+      h(
+        'ul',
+        { class: 'achievements' },
+        list.map((a) => achievementCard(a, { base: ROOT })),
+      ),
+    ),
+  );
+}
+
 function setUpSection(store, main) {
+  showAchievements(store, main).catch(toastError);
   const state = loadAcademy(store);
   const entries = [];
   for (const li of main.querySelectorAll('.lesson-list__item[data-key]')) {

@@ -88,7 +88,16 @@ test.describe('every theme is accessible', () => {
       };
       await importDeck(page);
       await save(page, { theme: id });
-      for (const path of ['./', 'quizzes.html', 'progress.html', 'terminal.html', 'sql.html', 'data.html', 'academy/javascript/j02-values-and-types']) {
+      for (const path of [
+        './',
+        'quizzes.html',
+        'progress.html',
+        'achievements.html',
+        'terminal.html',
+        'sql.html',
+        'data.html',
+        'academy/javascript/j02-values-and-types',
+      ]) {
         await open(page, path);
         await expect(page.locator('html')).toHaveAttribute('data-theme', id);
         await audit(path);

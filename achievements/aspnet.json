@@ -1,0 +1,154 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "aspnet",
+  "title": "ASP.NET Core",
+  "mark": "WEB",
+  "group": "academy",
+  "order": 4,
+  "achievements": [
+    {
+      "id": "first-response",
+      "name": "First response",
+      "tier": "foothold",
+      "about": "You sent a request with curl and your own server answered it.",
+      "needs": {
+        "lessons": [
+          "aspnet/a00-lab-setup",
+          "aspnet/a01-how-the-web-works"
+        ]
+      }
+    },
+    {
+      "id": "input-validated",
+      "name": "Input validated",
+      "tier": "foothold",
+      "about": "You built a full CRUD API that refuses bad input at the door.",
+      "needs": {
+        "lessons": [
+          "aspnet/a02-crud-minimal-apis",
+          "aspnet/a03-binding-and-validation"
+        ]
+      }
+    },
+    {
+      "id": "pipeline-operator",
+      "name": "Pipeline operator",
+      "tier": "foothold",
+      "about": "You put your own middleware in the request pipeline, in the right order.",
+      "needs": {
+        "lessons": [
+          "aspnet/a04-dependency-injection-and-configuration",
+          "aspnet/a05-middleware-and-pipeline"
+        ]
+      }
+    },
+    {
+      "id": "signals-in-the-logs",
+      "name": "Signals in the logs",
+      "tier": "foothold",
+      "about": "You turned crashes into clean problem reports and gave the app logs and health checks.",
+      "needs": {
+        "lessons": [
+          "aspnet/a06-error-handling",
+          "aspnet/a07-logging-and-observability"
+        ]
+      }
+    },
+    {
+      "id": "query-optimizer",
+      "name": "Query optimizer",
+      "tier": "foothold",
+      "about": "You mapped tables with EF Core, hunted down N+1 queries and cached the answers.",
+      "needs": {
+        "lessons": [
+          "aspnet/a08-ef-core-basics",
+          "aspnet/a09-relationships-and-queries",
+          "aspnet/a10-caching-and-performance"
+        ]
+      }
+    },
+    {
+      "id": "gatekeeper",
+      "name": "Gatekeeper",
+      "tier": "escalation",
+      "about": "You signed users in, closed every endpoint by default and proved who may do what.",
+      "needs": {
+        "lessons": [
+          "aspnet/a11-authentication",
+          "aspnet/a12-authorization"
+        ]
+      }
+    },
+    {
+      "id": "ten-holes-patched",
+      "name": "Ten holes patched",
+      "tier": "escalation",
+      "about": "You exploited ten real bugs in a vulnerable site, then fixed every one.",
+      "needs": {
+        "lessons": [
+          "aspnet/a13-web-security"
+        ]
+      }
+    },
+    {
+      "id": "server-side-renderer",
+      "name": "Server-side renderer",
+      "tier": "foothold",
+      "about": "You built pages three ways: with Razor Pages, MVC and Blazor.",
+      "needs": {
+        "lessons": [
+          "aspnet/a14-razor-pages",
+          "aspnet/a15-mvc",
+          "aspnet/a16-blazor"
+        ]
+      }
+    },
+    {
+      "id": "open-channel",
+      "name": "Open channel",
+      "tier": "foothold",
+      "about": "You pushed messages to every client in real time and moved slow work to the background.",
+      "needs": {
+        "lessons": [
+          "aspnet/a17-signalr",
+          "aspnet/a18-background-work"
+        ]
+      }
+    },
+    {
+      "id": "cleared-for-deploy",
+      "name": "Cleared for deploy",
+      "tier": "foothold",
+      "about": "You tested the whole app through its front door and published it behind a proxy.",
+      "needs": {
+        "lessons": [
+          "aspnet/a19-testing",
+          "aspnet/a20-deployment"
+        ]
+      }
+    },
+    {
+      "id": "production-access",
+      "name": "Production access",
+      "tier": "escalation",
+      "about": "You shipped a full-stack Expense Tracker with accounts, reports, tests and a front end.",
+      "needs": {
+        "lessons": [
+          "aspnet/a21-capstone-expense-tracker"
+        ]
+      }
+    },
+    {
+      "id": "server-root",
+      "name": "Server root",
+      "tier": "root",
+      "about": "You know a request from the socket to the database and back.",
+      "needs": {
+        "track": "aspnet",
+        "quizzes": {
+          "aspnet-quiz": 80
+        }
+      }
+    }
+  ]
+}

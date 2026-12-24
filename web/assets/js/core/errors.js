@@ -57,6 +57,7 @@ export const ErrorCode = Object.freeze({
   SEARCH_INDEX: 'SQ_SEARCH_INDEX',
   DATA_FILE: 'SQ_DATA_FILE',
   EXAM_TOPICS: 'SQ_EXAM_TOPICS',
+  ACHIEVEMENTS: 'SQ_ACHIEVEMENTS',
 });
 
 /** Base class for every SparkQuill error. */
@@ -257,6 +258,13 @@ export class SqlConsoleError extends SparkQuillError {
     const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
     const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
     return `${this.message} ${shown.join('; ')}${more}`.trim();
+  }
+}
+
+/** The list of achievements is damaged. */
+export class AchievementsError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.ACHIEVEMENTS, hint: 'Reload the page. If it keeps happening, please report it.', ...options });
   }
 }
 

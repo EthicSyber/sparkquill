@@ -1,0 +1,144 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "sql-foundations",
+  "title": "SQL from the ground up",
+  "mark": "SQL",
+  "group": "academy",
+  "order": 50,
+  "achievements": [
+    {
+      "id": "schema-drafted",
+      "name": "Schema drafted",
+      "tier": "foothold",
+      "about": "You designed a library catalogue with keys that keep its books and authors together.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s00-setup",
+          "sql-foundations/s01-library-catalogue"
+        ]
+      }
+    },
+    {
+      "id": "join-operator",
+      "name": "Join operator",
+      "tier": "foothold",
+      "about": "You joined members to loans and refused to lend a book that isn't on the shelf.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s02-members-and-loans"
+        ]
+      }
+    },
+    {
+      "id": "window-function",
+      "name": "Window function",
+      "tier": "foothold",
+      "about": "You turned raw orders into running totals and best sellers for a manager.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s03-sales-report"
+        ]
+      }
+    },
+    {
+      "id": "log-interrogator",
+      "name": "Log interrogator",
+      "tier": "foothold",
+      "about": "You questioned three days of SSH logins until the bursts and the sprays stood out.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s04-auth-log-hunt"
+        ]
+      }
+    },
+    {
+      "id": "migration-runner",
+      "name": "Migration runner",
+      "tier": "foothold",
+      "about": "You grew a live schema in numbered steps and tested the code in front of it.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s05-migrations-and-a-data-layer"
+        ]
+      }
+    },
+    {
+      "id": "least-privilege",
+      "name": "Least privilege",
+      "tier": "escalation",
+      "about": "You gave each role only what it needs and let PostgreSQL hide rows from the rest.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s06-postgresql-for-apps"
+        ]
+      }
+    },
+    {
+      "id": "full-scan-stopped",
+      "name": "Full scan stopped",
+      "tier": "escalation",
+      "about": "You found the slow queries in a million rows and fixed them with the right indexes.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s07-performance"
+        ]
+      }
+    },
+    {
+      "id": "full-text-recon",
+      "name": "Full-text recon",
+      "tier": "foothold",
+      "about": "You searched a folder of notes with ranking, snippets and half-typed words.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s08-full-text-search"
+        ]
+      }
+    },
+    {
+      "id": "backup-verified",
+      "name": "Backup verified",
+      "tier": "escalation",
+      "about": "You restored a backup before you needed it and ran migrations on deploy.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s09-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "race-condition-closed",
+      "name": "Race condition closed",
+      "tier": "escalation",
+      "about": "You kept gift cards right with eight tills spending at once.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s10-ledger"
+        ]
+      }
+    },
+    {
+      "id": "double-booking-denied",
+      "name": "Double booking denied",
+      "tier": "escalation",
+      "about": "You let a constraint refuse the clash while eight people booked at once.",
+      "needs": {
+        "lessons": [
+          "sql-foundations/s11-room-bookings"
+        ]
+      }
+    },
+    {
+      "id": "database-root",
+      "name": "Database root",
+      "tier": "root",
+      "about": "You can design it, question it, speed it up and bring it back from a backup.",
+      "needs": {
+        "track": "sql-foundations",
+        "quizzes": {
+          "sql-foundations-quiz": 80
+        }
+      }
+    }
+  ]
+}

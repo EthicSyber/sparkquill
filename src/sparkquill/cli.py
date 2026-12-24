@@ -9,6 +9,7 @@
     sparkquill info DECK                  counts by type, difficulty and category
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
+    sparkquill achievements [SET]         what finishing tracks, labs and exams unlocks
     sparkquill exams [EXAM]               exam topics, and the questions and labs for each
     sparkquill profile [--reset]          your XP, rank, streak and badges
     sparkquill profile --export FILE      back up your profile (--import FILE merges one back)
@@ -30,7 +31,7 @@ from pathlib import Path
 from typing import Sequence
 
 from . import __version__
-from .errors import BuildError, DeckLoadError, ErrorCode, ImportExportError, SparkQuillError
+from .errors import BuildError, DeckLoadError, ErrorCode, ImportExportError, InvalidArgumentError, SparkQuillError
 from .files import load_deck, load_decks_dir, read_json, save_deck, write_text_atomic
 from .gamify import record_lab, record_quiz
 from .models import Deck
@@ -100,6 +101,14 @@ def bundled_exams_dir() -> Path | None:
 def _exams_dir() -> Path | None:
     """The project's own exams/ with its own decks, else the built-in ones: a topic only fits the decks it came with."""
     return Path("exams") if Path("exams").is_dir() and Path("decks").is_dir() else bundled_exams_dir()
+
+
+def _achievement_sets() -> list[dict]:
+    """The achievements shipped with the package (or the repository's achievements/)."""
+    from .achievements import load_achievements_dir
+    here = Path(__file__).resolve()
+    folders = [here.parent / "data" / "achievements", here.parents[2] / "achievements"]
+    return next((load_achievements_dir(f) for f in folders if f.is_dir()), [])
 
 
 def _load_exam(exam_id: str) -> dict:
@@ -356,17 +365,51 @@ def _play(deck, options: dict, args: argparse.Namespace) -> int:
 def _award(record) -> None:
     """Add a run to the profile file and show what it earned. A broken profile only warns."""
     from datetime import date
-    from .gamify import load_profile, save_profile
-    from .tui import show_award
+    from .achievements import reached_in_terminal
+    from .gamify import load_profile, record_achievements, save_profile
+    from .tui import show_achievements, show_award
     c = _console()
     try:
-        profile, award = record(load_profile(), date.today().isoformat())
+        today = date.today().isoformat()
+        profile, award = record(load_profile(), today)
+        sets = _achievement_sets()
+        profile, unlocked = record_achievements(profile, reached_in_terminal(sets, profile), today)
         save_profile(profile)
     except SparkQuillError as err:
         Console(sys.stderr).line(f"! XP not saved: {err.message} {err.hint or ''}".rstrip(), "amber")
         return
     c.line()
     show_award(award, console=c)
+    show_achievements(sets, unlocked, console=c)
+
+
+def cmd_achievements(args: argparse.Namespace) -> int:
+    from .achievements import TIERS
+    from .gamify import load_profile
+    c = _console()
+    sets = _achievement_sets()
+    if args.set:
+        sets = [s for s in sets if s["id"] == args.set]
+        if not sets:
+            raise InvalidArgumentError(f'There is no set of achievements called "{args.set}".', hint="List them with: sparkquill achievements")
+    if args.json:
+        print(json.dumps(sets, indent=2, ensure_ascii=False))
+        return 0
+    unlocked = load_profile()["achievements"]
+    if not args.set:
+        width = max((len(s["id"]) for s in sets), default=0)
+        for s in sets:
+            have = sum(f"{s['id']}/{a['id']}" in unlocked for a in s["achievements"])
+            c.line(f"  {c.paint(s['id'].ljust(width), 'cyan')}  {have:>2}/{len(s['achievements']):<2} unlocked  {s['title']}")
+        c.line("See one set with: sparkquill achievements linux-labs", "muted")
+        return 0
+    c.line(sets[0]["title"], "bold", "cyan")
+    for a in sets[0]["achievements"]:
+        day = unlocked.get(f"{args.set}/{a['id']}")
+        c.line(f"  {'★' if day else '☆'} {a['name']}  ({TIERS[a['tier']][0]}, {TIERS[a['tier']][1]} XP)" + (f"  {day}" if day else ""), "lime" if day else "muted")
+        c.wrap(a["about"], "    ", "muted")
+    c.line("What each one takes: https://ethicsyber.github.io/sparkquill/achievements.html", "muted")
+    return 0
 
 
 def cmd_exams(args: argparse.Namespace) -> int:
@@ -678,6 +721,11 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--port", type=int, default=8080, help="port on 127.0.0.1 (default: 8080)")
     s.add_argument("--quiet", action="store_true", help="don't log requests")
     s.set_defaults(fn=cmd_serve)
+
+    s = sub.add_parser("achievements", help="list the sets of achievements, or one set with what you have unlocked")
+    s.add_argument("set", nargs="?", help="a set id, e.g. linux-labs or kql-hunting")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.set_defaults(fn=cmd_achievements)
 
     s = sub.add_parser("exams", help="list the exams, or the topics of one with their questions and labs")
     s.add_argument("exam", nargs="?", help="an exam tag, e.g. ccna")

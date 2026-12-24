@@ -1,0 +1,111 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "security-plus-exam",
+  "title": "Security+ topics",
+  "mark": "SEC",
+  "group": "exams",
+  "order": 20,
+  "achievements": [
+    {
+      "id": "cia-triad",
+      "name": "CIA triad",
+      "tier": "escalation",
+      "about": "You know controls, safe changes and what encryption, hashes and certificates each protect.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "threat-actor-profiled",
+      "name": "Threat actor profiled",
+      "tier": "escalation",
+      "about": "You know who attacks, why, how they get in and what they leave behind.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "secure-by-design",
+      "name": "Secure by design",
+      "tier": "escalation",
+      "about": "You can place zones, protect data and keep a system online.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "watch-officer",
+      "name": "Watch officer",
+      "tier": "escalation",
+      "about": "You know how to harden, monitor, respond and keep the evidence.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "policy-in-force",
+      "name": "Policy in force",
+      "tier": "escalation",
+      "about": "You can weigh risk, suppliers, laws and audits, and train the people behind them.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 2,
+          "domain": "5"
+        }
+      }
+    },
+    {
+      "id": "perimeter-walked",
+      "name": "Perimeter walked",
+      "tier": "escalation",
+      "about": "You worked through every topic of a security program, one door at a time.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "shield-wall",
+      "name": "Shield wall",
+      "tier": "root",
+      "about": "You can defend a company on paper and in the logs.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "defense-in-memory",
+      "name": "Defense in memory",
+      "tier": "zero-day",
+      "about": "Threats, controls and policies stay with you: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "security-plus",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

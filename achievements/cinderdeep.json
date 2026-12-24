@@ -1,0 +1,133 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "cinderdeep",
+  "title": "Cinderdeep",
+  "mark": "@",
+  "group": "academy",
+  "order": 5,
+  "achievements": [
+    {
+      "id": "raw-terminal",
+      "name": "Raw terminal",
+      "tier": "foothold",
+      "about": "You took over the terminal, read single keys and always gave the window back.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d00-a-window-of-your-own",
+          "cinderdeep/d01-a-map-is-a-grid"
+        ]
+      }
+    },
+    {
+      "id": "hunted",
+      "name": "Hunted",
+      "tier": "foothold",
+      "about": "You made a drone close in turn by turn and tested it with maps drawn as text.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d02-turns"
+        ]
+      }
+    },
+    {
+      "id": "seeded-worlds",
+      "name": "Seeded worlds",
+      "tier": "foothold",
+      "about": "You generated levels from a seed and walked through 10,000 of them to check.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d03-new-levels-for-ever"
+        ]
+      }
+    },
+    {
+      "id": "line-of-sight",
+      "name": "Line of sight",
+      "tier": "foothold",
+      "about": "You worked out what can be seen from every tile, and tested it on every pair.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d04-what-you-can-see"
+        ]
+      }
+    },
+    {
+      "id": "shortest-path",
+      "name": "Shortest path",
+      "tier": "foothold",
+      "about": "You sent drones round corners and through burning floors with Dijkstra's distance maps.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d05-finding-the-way"
+        ]
+      }
+    },
+    {
+      "id": "evasion",
+      "name": "Evasion",
+      "tier": "escalation",
+      "about": "You gave drones eyes and ears, then learned to sneak up behind them.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d06-drones-with-a-mind"
+        ]
+      }
+    },
+    {
+      "id": "decoy-deployed",
+      "name": "Decoy deployed",
+      "tier": "foothold",
+      "about": "You armed the player with pulses and decoys and read the enemy from a checked file.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d07-things-to-use"
+        ]
+      }
+    },
+    {
+      "id": "deterministic-replay",
+      "name": "Deterministic replay",
+      "tier": "escalation",
+      "about": "You saved commands instead of state, so a bug report can be played back.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d08-saved-games-and-replays"
+        ]
+      }
+    },
+    {
+      "id": "automated-adversary",
+      "name": "Automated adversary",
+      "tier": "escalation",
+      "about": "You let a bot play hundreds of games and caught a bug that 61 tests had missed.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d09-a-bot-that-plays-all-night"
+        ]
+      }
+    },
+    {
+      "id": "payload-delivered",
+      "name": "Payload delivered",
+      "tier": "foothold",
+      "about": "You published the game as one small file that needs nothing installed.",
+      "needs": {
+        "lessons": [
+          "cinderdeep/d10-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "ghost-in-the-grid",
+      "name": "Ghost in the grid",
+      "tier": "root",
+      "about": "You built the whole stealth game: its worlds, its hunters and the bot that plays it.",
+      "needs": {
+        "track": "cinderdeep",
+        "quizzes": {
+          "cinderdeep-quiz": 80
+        }
+      }
+    }
+  ]
+}

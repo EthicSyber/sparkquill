@@ -8,6 +8,8 @@ problem at once:
   a valid ``sparkquill.lab/1`` Terminal Lab named the same way,
 * every file in ``exams/`` must be a valid ``sparkquill.exam/1`` topic list whose
   questions and labs exist (see :mod:`sparkquill.exams`),
+* every file in ``achievements/`` must be a valid ``sparkquill.achievements/1`` set that names
+  only things that exist (see :mod:`sparkquill.achievements`),
 * every file in ``academy/`` must be a valid lesson, track or page (see
   :mod:`sparkquill.academy`), and every link in a lesson must resolve,
 * every HTML page (including the generated Academy pages) needs a Content
@@ -25,7 +27,7 @@ problem at once:
 * the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
 Output: the web app, canonical deck and lab files, the exam topics, generated ``decks/index.json``,
-``labs/index.json`` and ``exams/index.json``, both JSON Schemas, ``api.html`` filled in from
+``labs/index.json``, ``exams/index.json`` and ``achievements/index.json``, both JSON Schemas, ``api.html`` filled in from
 ``docs/PYTHON.md`` (see :func:`render_api_page`), the Academy (one page per
 lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
 ``build-info.json`` with a SHA-256 for every file. Script and stylesheet addresses
@@ -47,6 +49,7 @@ from typing import Any
 from . import __version__
 from .academy import (Academy, build_academy_catalog, build_academy_search, deck_guides, lab_guides, load_academy,
                       render_academy_home, render_site_pages)
+from .achievements import Subjects, check_achievements
 from .catalog import build_catalog
 from .datasamples import check_data_samples
 from .errors import BuildError, SparkQuillError
@@ -56,6 +59,7 @@ from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 from .mdhtml import render_markdown
 from .speedrun import check_ladders
 from .sqlconsole import check_sql_exercises
+from .tags import EXAMS
 
 MARKER = ".sparkquill-build"
 WEB_SUFFIXES = {".html", ".css", ".js", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2",
@@ -89,6 +93,7 @@ class Project:
     labs: Path = field(init=False)
     lab_schema: Path = field(init=False)
     exams: Path = field(init=False)
+    achievements: Path = field(init=False)
     python_docs: Path = field(init=False)
     academy: Path = field(init=False)
 
@@ -100,6 +105,7 @@ class Project:
         self.labs = self.root / "labs"
         self.lab_schema = self.root / "schema" / "lab.schema.json"
         self.exams = self.root / "exams"
+        self.achievements = self.root / "achievements"
         self.python_docs = self.root / "docs" / "PYTHON.md"
         self.academy = self.root / "academy"
 
@@ -194,6 +200,24 @@ def check_images(folder: Path, decks: list[Any]) -> list[str]:
     return problems
 
 
+def achievement_index(project: Project, decks: list[Any], labs: list[dict[str, Any]], academy: Academy) -> tuple[list[str], dict[str, Any]]:
+    """``(problems, index)`` for ``achievements/`` (an absent folder means no achievements)."""
+    def read(*parts: str) -> dict[str, Any]:
+        path = project.web.joinpath("assets", *parts)
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+    subjects = Subjects(
+        lessons={page.key: (page.title, page.path) for page in academy.pages() if not page.outline},
+        tracks={t.id: (t.title, [page.key for page in t.lessons if not page.outline]) for t in academy.tracks},
+        labs={lab["id"]: lab["title"] for lab in labs},
+        decks={d.id: (d.title, len(d)) for d in decks},
+        exams={e["id"]: {**e, "name": EXAMS[e["id"]][0]} for e in check_exams(project.exams, decks, labs)[1]},
+        sql={e["id"]: e["title"] for e in read("sql", "exercises.json").get("exercises", [])},
+        data={s["id"]: (s["title"], [q["id"] for q in s["questions"]]) for s in read("data", "catalog.json").get("samples", [])},
+        speedruns={ladder["id"]: (ladder["title"], len(ladder["rungs"])) for ladder in read("speedrun", "ladders.json").get("ladders", [])})
+    return check_achievements(project.achievements, subjects)
+
+
 def check_project(project: Project) -> tuple[list[str], list[Any]]:
     """Return ``(problems, decks)`` without writing anything. Labs are checked too (see :func:`check_labs`)."""
     problems: list[str] = []
@@ -271,6 +295,9 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
     if (project.web / "assets" / "data").is_dir():
         problems.extend(check_data_samples(project.web / "assets" / "data"))
 
+    if not problems and not report.errors:  # a broken file elsewhere would make its names look missing
+        problems.extend(achievement_index(project, decks, labs, academy.academy)[0])
+
     problems.extend(_check_versions(project))
     return problems, decks
 
@@ -346,7 +373,7 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
             if re.match(r"^(https?:|mailto:)", ref):
                 continue
             target = posixpath.normpath(posixpath.join(base, ref))
-            if target.startswith(("decks/", "labs/", "exams/")) or target == "academy/index.json":
+            if target.startswith(("decks/", "labs/", "exams/", "achievements/")) or target == "academy/index.json":
                 continue
             if ref.endswith("/") or target == ".":
                 target = posixpath.join(target, "index.html") if target != "." else "index.html"
@@ -465,6 +492,8 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     for exam in exams:
         write_text_atomic(out_dir / "exams" / f"{exam['id']}.json", json.dumps(exam, ensure_ascii=False, separators=(",", ":")) + "\n")
     write_text_atomic(out_dir / "exams" / "index.json", json.dumps(build_exam_catalog(exams), indent=2, ensure_ascii=False) + "\n")
+    write_text_atomic(out_dir / "achievements" / "index.json",
+                      json.dumps(achievement_index(project, decks, labs, academy.academy)[1], ensure_ascii=False, separators=(",", ":")) + "\n")
     (out_dir / "schema").mkdir(exist_ok=True)
     shutil.copy2(project.schema, out_dir / "schema" / "deck.schema.json")
     if project.lab_schema.is_file():

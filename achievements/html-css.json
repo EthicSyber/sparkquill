@@ -1,0 +1,145 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "html-css",
+  "title": "HTML & CSS",
+  "mark": "CSS",
+  "group": "academy",
+  "order": 11,
+  "achievements": [
+    {
+      "id": "page-source",
+      "name": "Page source",
+      "tier": "foothold",
+      "about": "You wrote a page by hand and saw how a browser repairs broken HTML.",
+      "needs": {
+        "lessons": [
+          "html-css/h00-lab-setup",
+          "html-css/h01-how-a-web-page-works"
+        ]
+      }
+    },
+    {
+      "id": "structured-data",
+      "name": "Structured data",
+      "tier": "foothold",
+      "about": "You gave text, links, pictures and tables the elements that say what they mean.",
+      "needs": {
+        "lessons": [
+          "html-css/h02-text-and-meaning",
+          "html-css/h03-links-images-and-media",
+          "html-css/h04-tables"
+        ]
+      }
+    },
+    {
+      "id": "landmark-mapper",
+      "name": "Landmark mapper",
+      "tier": "foothold",
+      "about": "You built forms that check themselves and pages that screen readers can navigate.",
+      "needs": {
+        "lessons": [
+          "html-css/h05-forms",
+          "html-css/h06-page-structure-and-semantics"
+        ]
+      }
+    },
+    {
+      "id": "cascade-resolver",
+      "name": "Cascade resolver",
+      "tier": "foothold",
+      "about": "You worked out which rule wins, and why, without reaching for !important.",
+      "needs": {
+        "lessons": [
+          "html-css/h07-css-basics-and-selectors",
+          "html-css/h08-the-cascade-and-specificity"
+        ]
+      }
+    },
+    {
+      "id": "box-model-mapped",
+      "name": "Box model mapped",
+      "tier": "foothold",
+      "about": "You measured every box, from its padding to its place in the stack.",
+      "needs": {
+        "lessons": [
+          "html-css/h09-the-box-model",
+          "html-css/h10-units-color-and-typography",
+          "html-css/h11-flow-display-and-positioning"
+        ]
+      }
+    },
+    {
+      "id": "grid-operator",
+      "name": "Grid operator",
+      "tier": "foothold",
+      "about": "You laid out pages with flexbox and grid that hold on any screen.",
+      "needs": {
+        "lessons": [
+          "html-css/h12-flexbox",
+          "html-css/h13-grid",
+          "html-css/h14-responsive-design"
+        ]
+      }
+    },
+    {
+      "id": "theme-injector",
+      "name": "Theme injector",
+      "tier": "foothold",
+      "about": "You switched a whole design with a handful of variables and made it move gently.",
+      "needs": {
+        "lessons": [
+          "html-css/h15-custom-properties-and-theming",
+          "html-css/h16-transitions-transforms-and-animation",
+          "html-css/h17-modern-css"
+        ]
+      }
+    },
+    {
+      "id": "full-access",
+      "name": "Full access",
+      "tier": "foothold",
+      "about": "You audited a page by keyboard and screen reader and styled controls everyone can use.",
+      "needs": {
+        "lessons": [
+          "html-css/h18-accessibility-in-practice",
+          "html-css/h19-styling-forms-and-components"
+        ]
+      }
+    },
+    {
+      "id": "interface-architect",
+      "name": "Interface architect",
+      "tier": "escalation",
+      "about": "You organized the CSS and built the whole Expense Tracker interface.",
+      "needs": {
+        "lessons": [
+          "html-css/h20-organizing-css",
+          "html-css/h21-capstone-expense-tracker-ui"
+        ]
+      }
+    },
+    {
+      "id": "dossier-printed",
+      "name": "Dossier printed",
+      "tier": "escalation",
+      "about": "You made a portfolio that comes out of the printer as a clean CV.",
+      "needs": {
+        "lessons": [
+          "html-css/h22-portfolio"
+        ]
+      }
+    },
+    {
+      "id": "stylesheet-root",
+      "name": "Stylesheet root",
+      "tier": "root",
+      "about": "You can take any page apart and rebuild it so that everyone can use it.",
+      "needs": {
+        "track": "html-css",
+        "quizzes": {
+          "html-css-quiz": 80
+        }
+      }
+    }
+  ]
+}

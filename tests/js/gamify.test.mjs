@@ -10,6 +10,7 @@ import {
   newProfile,
   normaliseProfile,
   rank,
+  recordAchievements,
   recordLab,
   recordLesson,
   recordQuiz,
@@ -35,6 +36,8 @@ test('a run of labs and quizzes earns the same XP, badges and streaks as Python'
       [profile, award] = recordLesson(profile, key, today);
     } else if (kind === 'speedrun') {
       [profile, award] = recordSpeedrun(profile, ...args);
+    } else if (kind === 'achievements') {
+      [profile, award] = recordAchievements(profile, ...args);
     } else if (kind === 'topics') {
       [profile, award] = recordTopics(profile, ...args);
     } else {

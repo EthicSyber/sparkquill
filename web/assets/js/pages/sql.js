@@ -10,6 +10,7 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
+import { toastUnlocked } from '../ui/achievements.js';
 import { fetchJson } from '../core/decks.js';
 import { SqlConsoleError, wrapError } from '../core/errors.js';
 import { Keys } from '../core/storage.js';
@@ -281,6 +282,7 @@ boot(async ({ store }) => {
     if (verdict.ok && next) parts.push(h('p', {}, h('button', { class: 'btn', type: 'button', onclick: () => select(next.id) }, `Next: ${next.title} →`)));
     mount(output, parts);
     if (verdict.ok && !wasSolved) {
+      toastUnlocked(store);
       toast(state.solved.size === exercises.length ? 'Every SQL exercise solved. Nice work.' : `Solved: ${ex.title}`, 'success');
     }
     renderList();

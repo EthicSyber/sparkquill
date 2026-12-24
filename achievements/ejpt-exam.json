@@ -1,0 +1,98 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "ejpt-exam",
+  "title": "eJPT topics",
+  "mark": "JR",
+  "group": "exams",
+  "order": 60,
+  "achievements": [
+    {
+      "id": "method-first",
+      "name": "Method first",
+      "tier": "escalation",
+      "about": "You find public facts, hosts and ports before you touch an exploit.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "host-auditor",
+      "name": "Host auditor",
+      "tier": "escalation",
+      "about": "You know what a system tells you about its accounts, hashes and settings.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "pivot-point",
+      "name": "Pivot point",
+      "tier": "escalation",
+      "about": "You know how one host leads to more rights and to the next network.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "input-tampered",
+      "name": "Input tampered",
+      "tier": "escalation",
+      "about": "You know how web applications are tested, one input at a time.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "first-engagement",
+      "name": "First engagement",
+      "tier": "escalation",
+      "about": "You worked through every topic of a first penetration test.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "repeatable-method",
+      "name": "Repeatable method",
+      "tier": "root",
+      "about": "You can test a small network from start to finish and say why.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "second-nature",
+      "name": "Second nature",
+      "tier": "zero-day",
+      "about": "The method runs by itself now: right again, days later.",
+      "needs": {
+        "exam": {
+          "id": "ejpt",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

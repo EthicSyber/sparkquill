@@ -1,0 +1,136 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "windows-mac-labs",
+  "title": "Windows and macOS labs",
+  "mark": "PS>",
+  "group": "labs",
+  "order": 20,
+  "achievements": [
+    {
+      "id": "prompt-access",
+      "name": "Prompt access",
+      "tier": "foothold",
+      "about": "You found your way around Windows from two different prompts.",
+      "needs": {
+        "labs": [
+          "cmd-basics",
+          "powershell-basics"
+        ]
+      }
+    },
+    {
+      "id": "automation-agent",
+      "name": "Automation agent",
+      "tier": "foothold",
+      "about": "You turned one-liners into functions that catch their own errors.",
+      "needs": {
+        "labs": [
+          "powershell-scripting"
+        ]
+      }
+    },
+    {
+      "id": "signal-recovered",
+      "name": "Signal recovered",
+      "tier": "foothold",
+      "about": "You got a laptop off the wrong Wi-Fi and found the share that had disappeared.",
+      "needs": {
+        "labs": [
+          "windows-wifi-client",
+          "windows-network-checks"
+        ]
+      }
+    },
+    {
+      "id": "scheduled-threat",
+      "name": "Scheduled threat",
+      "tier": "foothold",
+      "about": "You found the malicious scheduled task, disabled it and set up a proper one.",
+      "needs": {
+        "labs": [
+          "windows-task-scheduler"
+        ]
+      }
+    },
+    {
+      "id": "masquerade-spotted",
+      "name": "Masquerade spotted",
+      "tier": "foothold",
+      "about": "You found the svchost that isn't.",
+      "needs": {
+        "labs": [
+          "windows-cmd-triage"
+        ]
+      }
+    },
+    {
+      "id": "file-unmasked",
+      "name": "File unmasked",
+      "tier": "escalation",
+      "about": "You hashed, dated and read a file's first bytes until the invoice stopped being one.",
+      "needs": {
+        "labs": [
+          "windows-powershell-triage",
+          "windows-file-forensics"
+        ]
+      }
+    },
+    {
+      "id": "keys-to-the-domain",
+      "name": "Keys to the domain",
+      "tier": "escalation",
+      "about": "You read Active Directory like an attacker and found the weak spots first.",
+      "needs": {
+        "labs": [
+          "windows-ad-review"
+        ]
+      }
+    },
+    {
+      "id": "launch-agent",
+      "name": "Launch agent",
+      "tier": "foothold",
+      "about": "You scripted a Mac and audited the agents and daemons that start by themselves.",
+      "needs": {
+        "labs": [
+          "macos-scripting",
+          "macos-launchd-scheduling"
+        ]
+      }
+    },
+    {
+      "id": "persistence-hunter",
+      "name": "Persistence hunter",
+      "tier": "escalation",
+      "about": "You found the helper that never sleeps and the agent that kept restarting it.",
+      "needs": {
+        "labs": [
+          "macos-persistence-hunt"
+        ]
+      }
+    },
+    {
+      "id": "endpoint-responder",
+      "name": "Endpoint responder",
+      "tier": "root",
+      "about": "You cleared every Windows and macOS lab. No endpoint hides from you.",
+      "needs": {
+        "labs": [
+          "cmd-basics",
+          "powershell-basics",
+          "powershell-scripting",
+          "windows-wifi-client",
+          "windows-network-checks",
+          "windows-task-scheduler",
+          "windows-cmd-triage",
+          "windows-powershell-triage",
+          "windows-file-forensics",
+          "windows-ad-review",
+          "macos-scripting",
+          "macos-launchd-scheduling",
+          "macos-persistence-hunt"
+        ]
+      }
+    }
+  ]
+}

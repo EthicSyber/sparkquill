@@ -1,0 +1,155 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "linux-foundations",
+  "title": "Linux from the ground up",
+  "mark": "$_",
+  "group": "academy",
+  "order": 80,
+  "achievements": [
+    {
+      "id": "shell-access",
+      "name": "Shell access",
+      "tier": "foothold",
+      "about": "You opened a shell on your own server and tidied a folder somebody else left behind.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx00-setup",
+          "linux-foundations/lx01-finding-your-way"
+        ]
+      }
+    },
+    {
+      "id": "log-plumber",
+      "name": "Log plumber",
+      "tier": "foothold",
+      "about": "You piped 2,000 requests into a report and found the file that should never have been public.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx02-text-and-pipes"
+        ]
+      }
+    },
+    {
+      "id": "permission-granted",
+      "name": "Permission granted",
+      "tier": "foothold",
+      "about": "You shared a folder where nobody can delete another person's files, and proved it.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx03-users-and-permissions"
+        ]
+      }
+    },
+    {
+      "id": "rogue-process",
+      "name": "Rogue process",
+      "tier": "foothold",
+      "about": "You tracked down a program that refused to stop and a file nobody could find.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx04-processes"
+        ]
+      }
+    },
+    {
+      "id": "fail-safe-script",
+      "name": "Fail-safe script",
+      "tier": "foothold",
+      "about": "You wrote a backup script that checks its own archives and never runs twice at once.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx05-bash-scripts"
+        ]
+      }
+    },
+    {
+      "id": "daemon-handler",
+      "name": "Daemon handler",
+      "tier": "foothold",
+      "about": "You ran a program as a service that comes back after a crash and touches only what it needs.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx06-services-and-timers"
+        ]
+      }
+    },
+    {
+      "id": "disk-rescue",
+      "name": "Disk rescue",
+      "tier": "foothold",
+      "about": "You filled a disk on purpose, rescued it and made it survive a restart.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx07-disks-packages-updates"
+        ]
+      }
+    },
+    {
+      "id": "packet-watcher",
+      "name": "Packet watcher",
+      "tier": "foothold",
+      "about": "You opened SSH tunnels, watched the packets go by and named the broken part.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx08-networking"
+        ]
+      }
+    },
+    {
+      "id": "intrusion-traced",
+      "name": "Intrusion traced",
+      "tier": "escalation",
+      "about": "You worked out from two logs how somebody broke into a server.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx09-logs"
+        ]
+      }
+    },
+    {
+      "id": "hardened-host",
+      "name": "Hardened host",
+      "tier": "escalation",
+      "about": "You closed every door that needn't be open and wrote a script that notices when one reopens.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx10-hardening"
+        ]
+      }
+    },
+    {
+      "id": "disaster-recovery",
+      "name": "Disaster recovery",
+      "tier": "escalation",
+      "about": "You built a web server from one script, lost it on purpose and got it back.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx11-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "kill-proof-release",
+      "name": "Kill-proof release",
+      "tier": "escalation",
+      "about": "You killed a release before every single command and counted the visitors who noticed.",
+      "needs": {
+        "lessons": [
+          "linux-foundations/lx12-release"
+        ]
+      }
+    },
+    {
+      "id": "root-shell",
+      "name": "Root shell",
+      "tier": "root",
+      "about": "You built, watched, hardened and rebuilt a Linux server. The prompt is yours.",
+      "needs": {
+        "track": "linux-foundations",
+        "quizzes": {
+          "linux-foundations-quiz": 80
+        }
+      }
+    }
+  ]
+}

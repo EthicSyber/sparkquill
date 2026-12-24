@@ -509,6 +509,20 @@ def show_award(award: dict[str, Any], *, console: Console | None = None) -> None
         c.line(f"  streak: {award['streak']} days in a row", "amber")
 
 
+def show_achievements(sets: list[dict[str, Any]], award: dict[str, Any], *, console: Console | None = None) -> None:
+    """Print the achievements a run unlocked (``award`` from :func:`~sparkquill.gamify.record_achievements`); nothing when there are none."""
+    from .achievements import TIERS
+    c = console or Console()
+    for s in sets:
+        for a in s["achievements"]:
+            if f"{s['id']}/{a['id']}" in award["achievements"]:
+                name, xp = TIERS[a["tier"]]
+                c.line(f"⬢ ACHIEVEMENT UNLOCKED  {a['name']}  ({name}, +{xp} XP)", "bold", "cyan")
+                c.wrap(a["about"], "  ", "muted")
+    if award["achievements"] and award["rankUp"]:
+        c.line(f"RANK UP  level {award['rank']['level']}: {award['rank']['name']}", "bold", "amber")
+
+
 def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> None:
     """Print a profile: rank, XP, streak, cleared labs and every badge (earned or locked)."""
     from datetime import date
@@ -523,6 +537,8 @@ def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> 
     c.line(f"  {c.paint(_bar(r['progress']), 'cyan')} {r['progress']}%  ({nxt})")
     c.line(f"  labs cleared: {len(p['cleared'])} · quizzes finished: {p['quizzes']} · "
            f"streak: {streak_days(p, date.today().isoformat())} (best {p['streak']['best']})", "muted")
+    if p["achievements"]:
+        c.line(f"  achievements unlocked: {len(p['achievements'])} (see them with: sparkquill achievements)", "muted")
     if p["topics"]:
         levels = list(p["topics"].values())
         c.line("  exam topics: " + " · ".join(f"{sum(v >= n for v in levels)} {name.lower()}" for n, (name, _, _) in enumerate(TOPIC_LEVELS, 1)), "muted")

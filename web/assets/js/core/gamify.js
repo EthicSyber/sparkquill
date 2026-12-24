@@ -45,6 +45,9 @@ export const TOPIC_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9.-]*$/;
 /** Academy lesson keys: `<section>/<slug>`. */
 export const LESSON_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
 
+/** Achievement keys: `<set>/<id>` (see core/achievements.js). */
+export const ACHIEVEMENT_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
+
 /** Every badge, in display order: [id, name, how to earn it]. */
 export const BADGES = Object.freeze([
   ['first-root', 'First root', 'Clear any lab'],
@@ -81,6 +84,8 @@ export function newProfile() {
     badges: [],
     lessons: [],
     topics: {},
+    achievements: {},
+    actions: [],
   };
 }
 
@@ -127,8 +132,12 @@ export function normaliseProfile(raw) {
   p.badges = strings(raw.badges, BADGE_IDS);
   p.lessons = strings(raw.lessons).filter((k) => LESSON_KEY.test(k));
   p.topics = Object.fromEntries(Object.entries(isPlainObject(raw.topics) ? raw.topics : {}).filter(([k, v]) => isTopic(k, v)));
+  p.achievements = Object.fromEntries(Object.entries(isPlainObject(raw.achievements) ? raw.achievements : {}).filter(([k, v]) => isAchievement(k) && day(v)));
+  p.actions = strings(raw.actions);
   return p;
 }
+
+const isAchievement = (key) => key.length <= 64 && ACHIEVEMENT_KEY.test(key);
 
 const isTopic = (key, level) => key.length <= 64 && TOPIC_KEY.test(key) && Number.isInteger(level) && level >= 1 && level <= TOPIC_LEVELS.length;
 
@@ -142,8 +151,11 @@ export function mergeProfiles(current, incoming) {
   const p = normaliseProfile(a);
   p.xp = Math.max(a.xp, b.xp);
   p.quizzes = Math.max(a.quizzes, b.quizzes);
-  for (const k of ['cleared', 'shells', 'platforms', 'badges', 'lessons']) p[k] = [...a[k], ...b[k].filter((v) => !a[k].includes(v))];
+  for (const k of ['cleared', 'shells', 'platforms', 'badges', 'lessons', 'actions']) p[k] = [...a[k], ...b[k].filter((v) => !a[k].includes(v))];
   for (const [k, level] of Object.entries(b.topics)) p.topics[k] = Math.max(a.topics[k] ?? 0, level);
+  for (const [k, when] of Object.entries(b.achievements)) {
+    if (!a.achievements[k] || when < a.achievements[k]) p.achievements[k] = when;
+  }
   const sa = a.streak;
   const sb = b.streak;
   const newer = (sb.last || '') > (sa.last || '') || (sb.last === sa.last && sb.days > sa.days) ? sb : sa;
@@ -333,6 +345,24 @@ export function recordTopics(profile, levels) {
   });
   Object.assign(p.topics, topics);
   return finish(before, p, { xp: parts.reduce((n, x) => n + x.xp, 0), parts, replay: false, topics }, {});
+}
+
+/**
+ * Unlock achievements, given as { "<set>/<id>": XP }. Returns [newProfile, award]. One that was
+ * unlocked before is left out, so each pays once; award.achievements lists the new ones.
+ */
+export function recordAchievements(profile, earned, today) {
+  if (!isPlainObject(earned) || !Object.entries(earned).every(([k, v]) => isAchievement(k) && Number.isInteger(v) && v >= 0)) {
+    throw new InvalidArgumentError('Not a list of achievements.', { hint: 'Achievements look like {"kql-hunting/spray-spotter": 15}.' });
+  }
+  const before = normaliseProfile(profile);
+  const p = normaliseProfile(before);
+  const fresh = Object.keys(earned).filter((k) => !Object.hasOwn(p.achievements, k));
+  const xp = fresh.reduce((n, k) => n + earned[k], 0);
+  const parts = fresh.length ? [{ label: `${fresh.length} achievement${fresh.length !== 1 ? 's' : ''}`, xp }] : [];
+  const when = day(today) || localDay();
+  for (const k of fresh) p.achievements[k] = when;
+  return finish(before, p, { xp, parts, replay: false, achievements: fresh }, {});
 }
 
 /** { id, name, description } for a badge id. */

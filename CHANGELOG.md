@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.1] - 2026-12-24
+
+### Added
+
+- **Achievements for every track, lab and exam**, 318 in all, named for what you did in them: Spray spotter, Shell spawned, Masquerade spotted, Power-cut proof. They come in four tiers: foothold, escalation, root and zero-day, worth 15, 40, 100 and 200 XP.
+- **An Achievements page** with what each one takes, how far you are, which are close, and the day you unlocked the rest. A track's page shows its own. Finishing a lesson, quiz, lab, speed run, SQL exercise or practice file shows what it unlocked. Work you did before counts: open the page once to collect it.
+- Achievements are part of **Back up** and **Restore**, and of `sparkquill profile --export` and `--import`. Restoring keeps the earlier day.
+- `sparkquill achievements [SET]` lists them in the terminal, where labs unlock the ones that need only labs.
+- A track declares its own in `achievements/<track>.json`, checked by `sparkquill check`. The tests refuse a track, lesson, lab or exam without one.
+
 ## [1.25.0] - 2026-12-24
 
 ### Added
@@ -1608,7 +1618,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.1...HEAD
+[1.25.1]: https://github.com/EthicSyber/sparkquill/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/EthicSyber/sparkquill/compare/v1.24.12...v1.25.0
 [1.24.12]: https://github.com/EthicSyber/sparkquill/compare/v1.24.11...v1.24.12
 [1.24.11]: https://github.com/EthicSyber/sparkquill/compare/v1.24.10...v1.24.11

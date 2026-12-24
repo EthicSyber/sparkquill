@@ -11,6 +11,12 @@ function meter(r, label) {
   );
 }
 
+/** How many achievements are unlocked, with the way to the page that shows them all. */
+function achievementLine(profile) {
+  const count = Object.keys(profile.achievements).length;
+  return h('p', { class: 'muted' }, `Achievements: ${count || 'none'} unlocked · `, h('a', { href: 'achievements.html' }, 'All achievements'));
+}
+
 /** How many exam topics are covered, understood and mastered, with the way to the page that shows them. */
 function topicLine(profile) {
   const levels = Object.values(profile.topics);
@@ -38,6 +44,7 @@ export function profileCard(profile, { level = 2 } = {}) {
         { class: 'muted' },
         `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${days} day${days === 1 ? '' : 's'} (best ${profile.streak.best})`,
       ),
+      achievementLine(profile),
       topicLine(profile),
     ),
     h(
@@ -74,11 +81,11 @@ export function profileStrip(profile) {
       meter(r, 'Progress to the next rank'),
     ),
     h('p', { class: 'profile-strip__streak' }, `🔥 ${days} day${days === 1 ? '' : 's'}`, h('span', { class: 'muted' }, ` streak · best ${best}`)),
-    h('a', { class: 'profile-strip__more', href: 'terminal.html' }, 'Badges'),
+    h('a', { class: 'profile-strip__more', href: 'achievements.html' }, 'Achievements'),
   );
 }
 
-const newBadges = (ids, burst) =>
+export const newBadges = (ids, burst) =>
   ids.length
     ? h(
         'ul',
@@ -96,6 +103,9 @@ const newBadges = (ids, burst) =>
       )
     : null;
 
+/** The line that says a new rank was reached, or null. */
+export const rankUpLine = (award) => (award.rankUp ? h('p', { class: 'award__rankup' }, `RANK UP: level ${award.rank.level}, ${award.rank.name}`) : null);
+
 /** The exam topics a run brought to a new level: { reached, award } from checkTopics. `link` leads to the progress page. */
 export function topicPanel({ reached, award }, { link = true } = {}) {
   const exams = [...new Set(reached.map((t) => t.key.split('/')[0]))];
@@ -108,7 +118,7 @@ export function topicPanel({ reached, award }, { link = true } = {}) {
       { class: 'topic-award__list' },
       reached.map((t) => h('li', {}, medal(t.level), h('span', {}, t.title), h('span', { class: 'muted' }, t.exam))),
     ),
-    award.rankUp ? h('p', { class: 'award__rankup' }, `RANK UP: level ${award.rank.level}, ${award.rank.name}`) : null,
+    rankUpLine(award),
     newBadges(award.badges, null),
     link && h('p', {}, h('a', { href: `progress.html${exams.length === 1 ? `?exam=${encodeURIComponent(exams[0])}` : ''}` }, 'See your topic progress')),
   );

@@ -1,0 +1,124 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "ccna-exam",
+  "title": "CCNA topics",
+  "mark": "NET",
+  "group": "exams",
+  "order": 10,
+  "achievements": [
+    {
+      "id": "infrastructure-mapped",
+      "name": "Infrastructure mapped",
+      "tier": "escalation",
+      "about": "You know the cables, addresses, Wi-Fi and DHCP a network stands on.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2,
+          "domain": "1"
+        }
+      }
+    },
+    {
+      "id": "layer-2-operator",
+      "name": "Layer 2 operator",
+      "tier": "escalation",
+      "about": "You can read VLANs, trunks and spanning tree, and find the fault between them.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2,
+          "domain": "2"
+        }
+      }
+    },
+    {
+      "id": "route-selector",
+      "name": "Route selector",
+      "tier": "escalation",
+      "about": "You can say which route a router picks, and what happens when it goes away.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2,
+          "domain": "3"
+        }
+      }
+    },
+    {
+      "id": "service-guardian",
+      "name": "Service guardian",
+      "tier": "escalation",
+      "about": "You know NAT, DNS, VPNs and access lists, and how to protect a switch port.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2,
+          "domain": "4"
+        }
+      }
+    },
+    {
+      "id": "network-automator",
+      "name": "Network automator",
+      "tier": "escalation",
+      "about": "You know SNMP, syslog and Ansible, and what an AI agent may do on a network.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2,
+          "domain": "5"
+        }
+      }
+    },
+    {
+      "id": "protocol-archaeologist",
+      "name": "Protocol archaeologist",
+      "tier": "escalation",
+      "about": "You kept the older foundations: OSI, binary, QoS, controllers and APIs.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2,
+          "domain": "base"
+        }
+      }
+    },
+    {
+      "id": "every-port-lit",
+      "name": "Every port lit",
+      "tier": "escalation",
+      "about": "You worked through every networking topic and cleared its labs.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 1
+        }
+      }
+    },
+    {
+      "id": "core-router",
+      "name": "Core router",
+      "tier": "root",
+      "about": "You can explain the whole network, from the cable to the controller.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "fully-converged",
+      "name": "Fully converged",
+      "tier": "zero-day",
+      "about": "The network stays in your head: right again, days later, on topic after topic.",
+      "needs": {
+        "exam": {
+          "id": "ccna",
+          "level": 3
+        }
+      }
+    }
+  ]
+}

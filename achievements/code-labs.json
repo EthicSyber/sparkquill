@@ -1,0 +1,122 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "code-labs",
+  "title": "Coding labs",
+  "mark": ">>>",
+  "group": "labs",
+  "order": 40,
+  "achievements": [
+    {
+      "id": "interpreter-attached",
+      "name": "Interpreter attached",
+      "tier": "foothold",
+      "about": "You typed Python straight into the interpreter, loops and functions included.",
+      "needs": {
+        "labs": [
+          "python-repl-basics",
+          "python-functions"
+        ]
+      }
+    },
+    {
+      "id": "analysts-toolkit",
+      "name": "Analyst's toolkit",
+      "tier": "foothold",
+      "about": "You hashed, decoded and filtered log data with nothing but the standard library.",
+      "needs": {
+        "labs": [
+          "python-data-drills",
+          "python-security-toolkit"
+        ]
+      }
+    },
+    {
+      "id": "login-data-queried",
+      "name": "Login data queried",
+      "tier": "foothold",
+      "about": "You questioned login records with LINQ and built an app from the command line.",
+      "needs": {
+        "labs": [
+          "csharp-repl-basics",
+          "csharp-linq-drills",
+          "dotnet-cli-workflow"
+        ]
+      }
+    },
+    {
+      "id": "cargo-loaded",
+      "name": "Cargo loaded",
+      "tier": "foothold",
+      "about": "You tried Rust line by line, then built, tested and linted a project with cargo.",
+      "needs": {
+        "labs": [
+          "rust-evcxr-basics",
+          "rust-cargo-workflow"
+        ]
+      }
+    },
+    {
+      "id": "prompt-hopper",
+      "name": "Prompt hopper",
+      "tier": "foothold",
+      "about": "You felt at home at a Go prompt and a JavaScript prompt.",
+      "needs": {
+        "labs": [
+          "go-repl-basics",
+          "javascript-repl-basics"
+        ]
+      }
+    },
+    {
+      "id": "event-parser",
+      "name": "Event parser",
+      "tier": "foothold",
+      "about": "You ran the log analyzer's first classes in a live C# console.",
+      "needs": {
+        "labs": [
+          "sentinel-events-and-parsing"
+        ]
+      }
+    },
+    {
+      "id": "arc-replay",
+      "name": "Arc replay",
+      "tier": "escalation",
+      "about": "You replayed four arcs of the game line by line in a live console.",
+      "needs": {
+        "labs": [
+          "pocket-quest-objects-first",
+          "pocket-quest-abstractions",
+          "pocket-quest-collections",
+          "pocket-quest-robustness"
+        ]
+      }
+    },
+    {
+      "id": "polyglot-shell",
+      "name": "Polyglot shell",
+      "tier": "root",
+      "about": "You cleared every coding lab in five languages.",
+      "needs": {
+        "labs": [
+          "python-repl-basics",
+          "python-functions",
+          "python-data-drills",
+          "python-security-toolkit",
+          "csharp-repl-basics",
+          "csharp-linq-drills",
+          "dotnet-cli-workflow",
+          "rust-evcxr-basics",
+          "rust-cargo-workflow",
+          "go-repl-basics",
+          "javascript-repl-basics",
+          "sentinel-events-and-parsing",
+          "pocket-quest-objects-first",
+          "pocket-quest-abstractions",
+          "pocket-quest-collections",
+          "pocket-quest-robustness"
+        ]
+      }
+    }
+  ]
+}

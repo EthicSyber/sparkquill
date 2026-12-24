@@ -1,0 +1,144 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "rust-tools",
+  "title": "Rust tools",
+  "mark": "RS",
+  "group": "academy",
+  "order": 30,
+  "achievements": [
+    {
+      "id": "ownership-claimed",
+      "name": "Ownership claimed",
+      "tier": "foothold",
+      "about": "You counted words in Rust and came to terms with the borrow checker.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r00-setup",
+          "rust-tools/r01-tally"
+        ]
+      }
+    },
+    {
+      "id": "exhaustive-match",
+      "name": "Exhaustive match",
+      "tier": "foothold",
+      "about": "You built a task list where every command and every error has its own case.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r02-todo"
+        ]
+      }
+    },
+    {
+      "id": "login-sentry",
+      "name": "Login sentry",
+      "tier": "foothold",
+      "about": "You slid a window over SSH logs and flagged the login that followed the failures.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r03-authscan"
+        ]
+      }
+    },
+    {
+      "id": "deep-search",
+      "name": "Deep search",
+      "tier": "foothold",
+      "about": "You wrote your own grep that walks folders and skips what isn't text.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r04-seek"
+        ]
+      }
+    },
+    {
+      "id": "port-prober",
+      "name": "Port prober",
+      "tier": "foothold",
+      "about": "You checked your own machines for open ports with a pool of threads.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r05-portprobe"
+        ]
+      }
+    },
+    {
+      "id": "heartbeat-monitor",
+      "name": "Heartbeat monitor",
+      "tier": "foothold",
+      "about": "You checked a list of websites at once and reported which ones were down.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r06-uptime"
+        ]
+      }
+    },
+    {
+      "id": "tripwire-set",
+      "name": "Tripwire set",
+      "tier": "foothold",
+      "about": "You took a SHA-256 baseline of a folder and caught every file that changed.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r07-tripwire"
+        ]
+      }
+    },
+    {
+      "id": "memory-safe-api",
+      "name": "Memory-safe API",
+      "tier": "foothold",
+      "about": "You served notes over an API where every error becomes a proper HTTP answer.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r08-notes-api"
+        ]
+      }
+    },
+    {
+      "id": "release-engineer",
+      "name": "Release engineer",
+      "tier": "escalation",
+      "about": "You released a tool for five platforms with a security audit and tests in CI.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r09-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "malformed-packet",
+      "name": "Malformed packet",
+      "tier": "escalation",
+      "about": "You decoded packets from strangers without a single panic.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r10-tagwire"
+        ]
+      }
+    },
+    {
+      "id": "power-cut-proof",
+      "name": "Power-cut proof",
+      "tier": "escalation",
+      "about": "You built a database in one file and cut that file short to prove it recovers.",
+      "needs": {
+        "lessons": [
+          "rust-tools/r11-kiln"
+        ]
+      }
+    },
+    {
+      "id": "memory-safe-root",
+      "name": "Memory-safe root",
+      "tier": "root",
+      "about": "You built eleven fast tools and never touched memory you didn't own.",
+      "needs": {
+        "track": "rust-tools",
+        "quizzes": {
+          "rust-tools-quiz": 80
+        }
+      }
+    }
+  ]
+}

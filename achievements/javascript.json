@@ -1,0 +1,185 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "javascript",
+  "title": "JavaScript",
+  "mark": "JS",
+  "group": "academy",
+  "order": 10,
+  "achievements": [
+    {
+      "id": "console-access",
+      "name": "Console access",
+      "tier": "foothold",
+      "about": "You opened the developer console and ran your first scripts in the browser and in Node.",
+      "needs": {
+        "lessons": [
+          "javascript/j00-lab-setup",
+          "javascript/j01-how-javascript-runs"
+        ]
+      }
+    },
+    {
+      "id": "type-confusion",
+      "name": "Type confusion",
+      "tier": "foothold",
+      "about": "You learned what JavaScript does when types don't match, and why === is safer.",
+      "needs": {
+        "lessons": [
+          "javascript/j02-values-and-types",
+          "javascript/j03-conversion-and-coercion",
+          "javascript/j04-operators"
+        ]
+      }
+    },
+    {
+      "id": "object-inspector",
+      "name": "Object inspector",
+      "tier": "foothold",
+      "about": "You cut up strings, mapped arrays and took JSON apart.",
+      "needs": {
+        "lessons": [
+          "javascript/j05-strings",
+          "javascript/j06-control-flow",
+          "javascript/j07-functions",
+          "javascript/j08-arrays",
+          "javascript/j09-objects-and-json"
+        ]
+      }
+    },
+    {
+      "id": "page-recon",
+      "name": "Page recon",
+      "tier": "foothold",
+      "about": "You mapped the HTML, CSS, layout and keyboard access that scripts depend on.",
+      "needs": {
+        "lessons": [
+          "javascript/j10-html-essentials",
+          "javascript/j11-css-fundamentals",
+          "javascript/j12-layout-flexbox-grid",
+          "javascript/j13-accessibility"
+        ]
+      }
+    },
+    {
+      "id": "dom-handler",
+      "name": "DOM handler",
+      "tier": "foothold",
+      "about": "You changed a live page without opening the door to cross-site scripting.",
+      "needs": {
+        "lessons": [
+          "javascript/j14-the-dom",
+          "javascript/j15-events",
+          "javascript/j16-forms",
+          "javascript/j17-storage"
+        ]
+      }
+    },
+    {
+      "id": "state-machine",
+      "name": "State machine",
+      "tier": "foothold",
+      "about": "You tied state, rendering, events and storage together without a framework.",
+      "needs": {
+        "lessons": [
+          "javascript/j18-todo-app"
+        ]
+      }
+    },
+    {
+      "id": "closure-trap",
+      "name": "Closure trap",
+      "tier": "foothold",
+      "about": "You caught variables in closures, pinned down this and split code into modules.",
+      "needs": {
+        "lessons": [
+          "javascript/j19-scope-and-closures",
+          "javascript/j20-this-prototypes-classes",
+          "javascript/j21-modules"
+        ]
+      }
+    },
+    {
+      "id": "async-handler",
+      "name": "Async handler",
+      "tier": "foothold",
+      "about": "You ran requests side by side, caught their errors and told the user what went wrong.",
+      "needs": {
+        "lessons": [
+          "javascript/j22-errors-and-debugging",
+          "javascript/j23-async-javascript",
+          "javascript/j24-fetch-and-apis"
+        ]
+      }
+    },
+    {
+      "id": "pattern-matcher",
+      "name": "Pattern matcher",
+      "tier": "foothold",
+      "about": "You wrote your own iterators and pulled text apart with regular expressions.",
+      "needs": {
+        "lessons": [
+          "javascript/j25-collections-iterators",
+          "javascript/j26-regular-expressions"
+        ]
+      }
+    },
+    {
+      "id": "toolchain-armed",
+      "name": "Toolchain armed",
+      "tier": "foothold",
+      "about": "You set up Vite, TypeScript and tests that run before anyone sees your code.",
+      "needs": {
+        "lessons": [
+          "javascript/j27-tooling",
+          "javascript/j28-typescript",
+          "javascript/j29-testing"
+        ]
+      }
+    },
+    {
+      "id": "frontend-deployed",
+      "name": "Frontend deployed",
+      "tier": "escalation",
+      "about": "You built a complete TypeScript front end for the Expense Tracker API.",
+      "needs": {
+        "lessons": [
+          "javascript/j30-capstone-frontend"
+        ]
+      }
+    },
+    {
+      "id": "offline-survivor",
+      "name": "Offline survivor",
+      "tier": "escalation",
+      "about": "You built a form that keeps every word through dropped lines, lost replies and full storage.",
+      "needs": {
+        "lessons": [
+          "javascript/j31-keep"
+        ]
+      }
+    },
+    {
+      "id": "firewall-breaker",
+      "name": "Firewall breaker",
+      "tier": "escalation",
+      "about": "You built an arcade game and had a bot play an hour of it in under a second.",
+      "needs": {
+        "lessons": [
+          "javascript/j32-firewall"
+        ]
+      }
+    },
+    {
+      "id": "browser-root",
+      "name": "Browser root",
+      "tier": "root",
+      "about": "You own the page: its data, its events, its network and its tests.",
+      "needs": {
+        "track": "javascript",
+        "quizzes": {
+          "javascript-quiz": 80
+        }
+      }
+    }
+  ]
+}

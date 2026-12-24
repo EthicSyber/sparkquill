@@ -17,6 +17,7 @@ const PAGES = [
   'play.html?deck=python',
   'stats.html',
   'progress.html',
+  'achievements.html',
   'terminal.html',
   'terminal.html?lab=bash-basics',
   'academy.html',
