@@ -1,0 +1,848 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "web-templates-quiz",
+  "title": "Beautiful pages: lesson quiz",
+  "description": "One short quiz per lesson of the Beautiful pages track in the Academy: space, type, colour and the templates built with them. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "html",
+    "css",
+    "web"
+  ],
+  "questions": [
+    {
+      "id": "b00-q1",
+      "type": "multiple-choice",
+      "prompt": "You repair a page in passes. Why does colour come fourth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Browsers draw the colours after they've done the layout"
+        },
+        {
+          "id": "B",
+          "text": "Once there's colour, you stop seeing faults in the layout"
+        },
+        {
+          "id": "C",
+          "text": "Colours have to be the last thing in a stylesheet"
+        },
+        {
+          "id": "D",
+          "text": "Most visitors never notice the colours of a page"
+        }
+      ],
+      "answer": "B",
+      "category": "B0: From ugly to good in five passes",
+      "explanation": "A page that already works in black and white is a good page. Colour hides problems with space, importance and edges."
+    },
+    {
+      "id": "b00-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you show that three lines belong together, without a box?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same space between all lines of the page"
+        },
+        {
+          "id": "B",
+          "text": "A different font size for each of the lines"
+        },
+        {
+          "id": "C",
+          "text": "Centring the three lines in the window"
+        },
+        {
+          "id": "D",
+          "text": "Less space inside the group than around it"
+        }
+      ],
+      "answer": "D",
+      "category": "B0: From ugly to good in five passes",
+      "explanation": "The eye groups what's close together. The space around a group must be clearly larger than the space in it."
+    },
+    {
+      "id": "b00-q3",
+      "type": "multiple-choice",
+      "prompt": "The accent colour is on the button, the headings, the dates and all borders. What's the problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It no longer shows what can be pressed"
+        },
+        {
+          "id": "B",
+          "text": "The page needs more than one stylesheet for that"
+        },
+        {
+          "id": "C",
+          "text": "The browser can't cache that many colours"
+        },
+        {
+          "id": "D",
+          "text": "Its contrast gets lower each time it's used"
+        }
+      ],
+      "answer": "A",
+      "category": "B0: From ugly to good in five passes",
+      "explanation": "An accent is strong because it's rare. When it's everywhere, nothing stands out."
+    },
+    {
+      "id": "b00-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the moon stand in the normal flow, and not behind the title with position: absolute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Absolute elements aren't shown on phones at all"
+        },
+        {
+          "id": "B",
+          "text": "Gradients only work on elements that are in the flow"
+        },
+        {
+          "id": "C",
+          "text": "It can't get behind the text, however long the title is"
+        },
+        {
+          "id": "D",
+          "text": "Screen readers read out absolute elements twice"
+        }
+      ],
+      "answer": "C",
+      "category": "B0: From ugly to good in five passes",
+      "explanation": "With another title or a small screen, light text would lie on a light moon. In the flow, the text always starts below it."
+    },
+    {
+      "id": "b01-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you gain from a scale of seven named spaces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The page loads faster, as there are fewer numbers"
+        },
+        {
+          "id": "B",
+          "text": "Every gap grows and shrinks with the window"
+        },
+        {
+          "id": "C",
+          "text": "The browser can work out missing gaps by itself"
+        },
+        {
+          "id": "D",
+          "text": "Gaps are either the same or clearly different"
+        }
+      ],
+      "answer": "D",
+      "category": "B1: Space, and a page for a small business",
+      "explanation": "18 pixels here and 22 there look like a mistake. With a scale there's one decision, made once."
+    },
+    {
+      "id": "b01-q2",
+      "type": "multiple-choice",
+      "prompt": "What does min(17rem, 100%) do in repeat(auto-fit, minmax(min(17rem, 100%), 1fr))?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It limits the grid to 17 columns on wide screens"
+        },
+        {
+          "id": "B",
+          "text": "It keeps a column from being wider than its container"
+        },
+        {
+          "id": "C",
+          "text": "It makes all of the rows in the grid equally high"
+        },
+        {
+          "id": "D",
+          "text": "It hides the columns that have no content in them"
+        }
+      ],
+      "answer": "B",
+      "category": "B1: Space, and a page for a small business",
+      "explanation": "With large text on a phone, 17rem can be more than the whole width. Then the page would scroll sideways."
+    },
+    {
+      "id": "b01-q3",
+      "type": "multiple-choice",
+      "prompt": "When are numbers in front of a row of items right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When there are more than three items"
+        },
+        {
+          "id": "B",
+          "text": "When the items are in several columns"
+        },
+        {
+          "id": "C",
+          "text": "When the order of the items matters"
+        },
+        {
+          "id": "D",
+          "text": "When the items have no headings of their own"
+        }
+      ],
+      "answer": "C",
+      "category": "B1: Space, and a page for a small business",
+      "explanation": "Steps have an order, so they're an ol with numbers. Three advantages of a shop don't."
+    },
+    {
+      "id": "b01-q4",
+      "type": "multiple-choice",
+      "prompt": "Which three questions does a hero answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What is this, is it for me, what do I do now"
+        },
+        {
+          "id": "B",
+          "text": "Who made this, when, and with which tools"
+        },
+        {
+          "id": "C",
+          "text": "What does it cost, where is it, who else buys it"
+        },
+        {
+          "id": "D",
+          "text": "How old is it, how big is it, how does it work"
+        }
+      ],
+      "answer": "A",
+      "category": "B1: Space, and a page for a small business",
+      "explanation": "The visitor sees the hero before anything else. If it doesn't answer these, many leave."
+    },
+    {
+      "id": "b02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is there a rem part in clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the text has the same size on all phones"
+        },
+        {
+          "id": "B",
+          "text": "Because vw isn't allowed in the middle of clamp()"
+        },
+        {
+          "id": "C",
+          "text": "So that the text also follows the reader's own text size"
+        },
+        {
+          "id": "D",
+          "text": "Because rem is drawn more sharply than vw"
+        }
+      ],
+      "answer": "C",
+      "category": "B2: Type, and an article that's a pleasure to read",
+      "explanation": "vw only knows the window. Someone who sets larger text in the browser would get nothing from it."
+    },
+    {
+      "id": "b02-q2",
+      "type": "multiple-choice",
+      "prompt": "You make the lines of a text longer. What should the line height do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Go up, so the eye finds the next line"
+        },
+        {
+          "id": "B",
+          "text": "Go down, so the text takes up less room"
+        },
+        {
+          "id": "C",
+          "text": "Stay at 1, whatever the length of the line is"
+        },
+        {
+          "id": "D",
+          "text": "Follow the height of the window in vh"
+        }
+      ],
+      "answer": "A",
+      "category": "B2: Type, and an article that's a pleasure to read",
+      "explanation": "The way back to the start of the next line is longer, and more space makes it easier to hit the right one."
+    },
+    {
+      "id": "b02-q3",
+      "type": "multiple-choice",
+      "prompt": "What does grid-column: wide mean in the article's grid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The widest column the browser can find"
+        },
+        {
+          "id": "B",
+          "text": "All columns that are wider than the text"
+        },
+        {
+          "id": "C",
+          "text": "A column that grows when the text is long"
+        },
+        {
+          "id": "D",
+          "text": "From the line wide-start to the line wide-end"
+        }
+      ],
+      "answer": "D",
+      "category": "B2: Type, and an article that's a pleasure to read",
+      "explanation": "Lines can have names. If two of them end in -start and -end, the name in front can be used for the area between."
+    },
+    {
+      "id": "b02-q4",
+      "type": "multiple-choice",
+      "prompt": "A note is shown beside its paragraph. Where is it in the HTML?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the end of the page, with all other notes"
+        },
+        {
+          "id": "B",
+          "text": "Right after the paragraph it belongs to"
+        },
+        {
+          "id": "C",
+          "text": "In the header, before the text begins"
+        },
+        {
+          "id": "D",
+          "text": "In a second file that's loaded on wide screens"
+        }
+      ],
+      "answer": "B",
+      "category": "B2: Type, and an article that's a pleasure to read",
+      "explanation": "The order in the HTML is the order in which a screen reader reads it, and the order on a phone."
+    },
+    {
+      "id": "b03-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the three numbers in oklch(0.84 0.14 195)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Red, green and blue"
+        },
+        {
+          "id": "B",
+          "text": "Lightness, strength and hue"
+        },
+        {
+          "id": "C",
+          "text": "Hue, contrast and opacity"
+        },
+        {
+          "id": "D",
+          "text": "Brightness, sharpness and warmth"
+        }
+      ],
+      "answer": "B",
+      "category": "B3: Colour, and a landing page made from one number",
+      "explanation": "0.84 is light, 0.14 is strong, and 195 is the place on the colour circle: cyan."
+    },
+    {
+      "id": "b03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the accent dark in light mode, but light in dark mode?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The screen needs less power that way in both modes"
+        },
+        {
+          "id": "B",
+          "text": "light-dark() always turns the lightness of a colour round"
+        },
+        {
+          "id": "C",
+          "text": "It needs enough contrast with the page behind it"
+        },
+        {
+          "id": "D",
+          "text": "A hue can only be used at one lightness in each mode"
+        }
+      ],
+      "answer": "C",
+      "category": "B3: Colour, and a landing page made from one number",
+      "explanation": "Dark mode isn't light mode turned round. Each colour is chosen again so that it can be read on its background."
+    },
+    {
+      "id": "b03-q3",
+      "type": "multiple-choice",
+      "prompt": "The visitor can choose the hue of the page. Why does --alarm keep its own?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A warning must look like one, whatever the brand colour"
+        },
+        {
+          "id": "B",
+          "text": "Two variables can't both use the same hue"
+        },
+        {
+          "id": "C",
+          "text": "Red is the only hue that works in dark mode"
+        },
+        {
+          "id": "D",
+          "text": "The browser reserves hue 25 for error messages"
+        }
+      ],
+      "answer": "A",
+      "category": "B3: Colour, and a landing page made from one number",
+      "explanation": "With the page's hue, a warning on a cyan page would be cyan like everything else."
+    },
+    {
+      "id": "b03-q4",
+      "type": "multiple-choice",
+      "prompt": "The colour chooser is made of radio buttons. What do you get for free?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A choice that's still there after the page is loaded again"
+        },
+        {
+          "id": "B",
+          "text": "Dots that have the right colour in every one of the browsers"
+        },
+        {
+          "id": "C",
+          "text": "A smooth change from the old colour to the new one"
+        },
+        {
+          "id": "D",
+          "text": "Arrow keys, and a screen reader that says which one is chosen"
+        }
+      ],
+      "answer": "D",
+      "category": "B3: Colour, and a landing page made from one number",
+      "explanation": "One of several is exactly what radio buttons are for. Remembering the choice needs JavaScript."
+    },
+    {
+      "id": "b04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a natural shadow have several layers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each layer is for another width of the browser window"
+        },
+        {
+          "id": "B",
+          "text": "It's dark near the edge, and wide and faint further away"
+        },
+        {
+          "id": "C",
+          "text": "Browsers draw one single shadow much more slowly than three"
+        },
+        {
+          "id": "D",
+          "text": "The first layer is for light mode, and the others for dark"
+        }
+      ],
+      "answer": "B",
+      "category": "B4: Depth, and a pricing page",
+      "explanation": "Real shadows change with the distance from the edge. One blurred layer can only do one of the two."
+    },
+    {
+      "id": "b04-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you show in dark mode that a card lies above the page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give the card a white shadow all around it"
+        },
+        {
+          "id": "B",
+          "text": "Make the shadow of the card twice as black"
+        },
+        {
+          "id": "C",
+          "text": "Use a thinner font for the text on the card"
+        },
+        {
+          "id": "D",
+          "text": "Make the card a bit lighter than the page"
+        }
+      ],
+      "answer": "D",
+      "category": "B4: Depth, and a pricing page",
+      "explanation": "On a dark page a shadow is hardly visible, so lightness has to say it."
+    },
+    {
+      "id": "b04-q3",
+      "type": "multiple-choice",
+      "prompt": "A tag is cut into shape with clip-path. How does it get a shadow of that shape?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "filter: drop-shadow() on its parent"
+        },
+        {
+          "id": "B",
+          "text": "box-shadow on the tag, with more layers"
+        },
+        {
+          "id": "C",
+          "text": "A second clip-path with a larger polygon"
+        },
+        {
+          "id": "D",
+          "text": "outline with a blurred, transparent colour"
+        }
+      ],
+      "answer": "A",
+      "category": "B4: Depth, and a pricing page",
+      "explanation": "clip-path cuts off a box-shadow, too. A drop-shadow on the parent follows what's left."
+    },
+    {
+      "id": "b04-q4",
+      "type": "multiple-choice",
+      "prompt": "The switch hides its radio buttons with opacity: 0. Why not with display: none?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Then the labels would lose their text as well"
+        },
+        {
+          "id": "B",
+          "text": "display: none doesn't work on input elements"
+        },
+        {
+          "id": "C",
+          "text": "Then the keyboard couldn't reach them any more"
+        },
+        {
+          "id": "D",
+          "text": "The browser would send both prices to the server"
+        }
+      ],
+      "answer": "C",
+      "category": "B4: Depth, and a pricing page",
+      "explanation": "An element with display: none can't get the focus. With opacity: 0 it's still there, only invisible."
+    },
+    {
+      "id": "b05-q1",
+      "type": "multiple-choice",
+      "prompt": "What are good reasons to move something on a page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Showing visitors that the page was made with modern CSS"
+        },
+        {
+          "id": "B",
+          "text": "Hiding that the page takes a long time to be loaded"
+        },
+        {
+          "id": "C",
+          "text": "Making sure that people read the title before the text"
+        },
+        {
+          "id": "D",
+          "text": "An answer to the person, a little life, or telling a story"
+        }
+      ],
+      "answer": "D",
+      "category": "B5: Motion, and a story you scroll through",
+      "explanation": "If a movement has none of these reasons, it only makes people wait."
+    },
+    {
+      "id": "b05-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the water get darker without any animation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each section has a video of dark water in its background"
+        },
+        {
+          "id": "B",
+          "text": "One gradient over the whole page, and people scroll through it"
+        },
+        {
+          "id": "C",
+          "text": "A script changes the colour each time the page is scrolled"
+        },
+        {
+          "id": "D",
+          "text": "The browser dims a page by itself the further down you are"
+        }
+      ],
+      "answer": "B",
+      "category": "B5: Motion, and a story you scroll through",
+      "explanation": "The reader's own scrolling does the work. It can't stutter, and it works everywhere."
+    },
+    {
+      "id": "b05-q3",
+      "type": "multiple-choice",
+      "prompt": "Which clock does animation-timeline: view() use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time since the page was completely loaded"
+        },
+        {
+          "id": "B",
+          "text": "The number of pictures the screen shows a second"
+        },
+        {
+          "id": "C",
+          "text": "The way of the element through the window"
+        },
+        {
+          "id": "D",
+          "text": "The position of the mouse inside the element"
+        }
+      ],
+      "answer": "C",
+      "category": "B5: Motion, and a story you scroll through",
+      "explanation": "The animation starts when the element comes in and follows it from there. scroll(root) uses the whole page."
+    },
+    {
+      "id": "b05-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do the keyframes only say where something comes from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If they don't run, everything is simply visible"
+        },
+        {
+          "id": "B",
+          "text": "A browser can only read the first half of keyframes"
+        },
+        {
+          "id": "C",
+          "text": "It makes the animation run twice as fast"
+        },
+        {
+          "id": "D",
+          "text": "Two states aren't allowed with a scroll timeline"
+        }
+      ],
+      "answer": "A",
+      "category": "B5: Motion, and a story you scroll through",
+      "explanation": "The normal CSS is the finished page. Never hide something and count on an animation to show it."
+    },
+    {
+      "id": "b06-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the best title for a dashboard on a day with two open alerts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Security Operations Dashboard"
+        },
+        {
+          "id": "B",
+          "text": "Welcome back to your overview"
+        },
+        {
+          "id": "C",
+          "text": "Two alerts are waiting for you"
+        },
+        {
+          "id": "D",
+          "text": "Statistics, charts and alerts"
+        }
+      ],
+      "answer": "C",
+      "category": "B6: Dense but calm: a dashboard",
+      "explanation": "It answers the first question people have: do I have to do something now?"
+    },
+    {
+      "id": "b06-q2",
+      "type": "multiple-choice",
+      "prompt": "When do you need @container instead of @media?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the width of the element's place matters"
+        },
+        {
+          "id": "B",
+          "text": "When the page is printed on paper"
+        },
+        {
+          "id": "C",
+          "text": "When the screen is wider than 100rem"
+        },
+        {
+          "id": "D",
+          "text": "When there's more than one stylesheet"
+        }
+      ],
+      "answer": "A",
+      "category": "B6: Dense but calm: a dashboard",
+      "explanation": "With a menu beside it, the board is narrower than the window. A container query asks for the board's own width."
+    },
+    {
+      "id": "b06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must the scale of a bar chart start at zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the bars overlap each other"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise screen readers skip the chart"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the bars can't have a label"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the lengths of the bars lie"
+        }
+      ],
+      "answer": "D",
+      "category": "B6: Dense but calm: a dashboard",
+      "explanation": "People compare lengths. If the scale starts at 50, a 61 looks many times as large as a 51."
+    },
+    {
+      "id": "b06-q4",
+      "type": "multiple-choice",
+      "prompt": "A level is shown as a red diamond with the word High. Why not just red?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Red isn't allowed in dark mode"
+        },
+        {
+          "id": "B",
+          "text": "Not everyone can tell the colours apart"
+        },
+        {
+          "id": "C",
+          "text": "Colours are lost when a page is cached"
+        },
+        {
+          "id": "D",
+          "text": "A coloured word can't be a link"
+        }
+      ],
+      "answer": "B",
+      "category": "B6: Dense but calm: a dashboard",
+      "explanation": "Word, colour and shape say the same thing. Whoever misses one still gets the others."
+    },
+    {
+      "id": "b07-q1",
+      "type": "multiple-choice",
+      "prompt": "A sign-in fails. What should the message say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That this email address isn't known in the system"
+        },
+        {
+          "id": "B",
+          "text": "That the two don't belong together, and what to do next"
+        },
+        {
+          "id": "C",
+          "text": "That the password was wrong, but the address was right"
+        },
+        {
+          "id": "D",
+          "text": "That error 401 has occurred and has been written down"
+        }
+      ],
+      "answer": "B",
+      "category": "B7: The small pages: sign in, not found, done",
+      "explanation": "Saying which one was wrong tells an attacker which addresses have an account."
+    },
+    {
+      "id": "b07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does autocomplete=\"current-password\" do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It saves the password in the page for the next visit"
+        },
+        {
+          "id": "B",
+          "text": "It shows the password for a moment while it's typed"
+        },
+        {
+          "id": "C",
+          "text": "It tells password managers what belongs in the field"
+        },
+        {
+          "id": "D",
+          "text": "It checks if the password is right before it's sent"
+        }
+      ],
+      "answer": "C",
+      "category": "B7: The small pages: sign in, not found, done",
+      "explanation": "The browser fills in the right one. For a new account you write new-password instead."
+    },
+    {
+      "id": "b07-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is min-height: 100vh; followed by min-height: 100svh;?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Browsers that don't know svh keep the first one"
+        },
+        {
+          "id": "B",
+          "text": "The two heights are added to each other"
+        },
+        {
+          "id": "C",
+          "text": "The first is for phones, the second for computers"
+        },
+        {
+          "id": "D",
+          "text": "The second is only used when the page is printed"
+        }
+      ],
+      "answer": "A",
+      "category": "B7: The small pages: sign in, not found, done",
+      "explanation": "CSS ignores values it doesn't know. So the older value comes first, and the newer one replaces it."
+    },
+    {
+      "id": "b07-q4",
+      "type": "multiple-choice",
+      "prompt": "Which status code must a server send with the page for a wrong address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "200, because the page was sent without a mistake"
+        },
+        {
+          "id": "B",
+          "text": "500, because something has gone wrong on the way"
+        },
+        {
+          "id": "C",
+          "text": "301, so that the visitor gets to the start page"
+        },
+        {
+          "id": "D",
+          "text": "404, or search engines will list the page"
+        }
+      ],
+      "answer": "D",
+      "category": "B7: The small pages: sign in, not found, done",
+      "explanation": "With 200, a search engine takes the page for a real one."
+    }
+  ]
+}

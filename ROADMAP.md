@@ -233,6 +233,12 @@ More ways to make questions.
 - ✅ Study guides for the smaller CCNA topics that had only questions: cable and fiber faults, client network settings, SCP and SFTP, ways to manage a network (v1.24.12)
 - ⬜ Topic lists for the other exams
 
+## Academy, deeper 🔨
+
+New tracks and longer projects, released as they're ready.
+
+- 🔨 **Beautiful pages**: a design track with HTML and CSS, one finished page template in every lesson. ✅ B0–B3: five passes that repair a page, space, type, colour; B4–B7: pricing, motion, a dashboard, sign-in and error pages (1.25.4). ⬜ Documentation, HTML email, a template kit, a whole site
+
 ## v1.25: Offline and installable 🚧
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt

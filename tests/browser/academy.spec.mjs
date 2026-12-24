@@ -42,3 +42,22 @@ test('done marks and notes are kept, and a backup restores them', async ({ page,
   await expect(fresh.getByRole('button', { name: /^Done/ })).toBeVisible();
   await other.close();
 });
+
+test('a page preview can be as wide as a phone, or fill the screen', async ({ page }) => {
+  await open(page, 'academy/web-templates/b00-from-ugly-to-good.html');
+  const block = page.locator('[data-run="html"]').last();
+  await block.getByRole('button', { name: 'Run' }).click();
+  const wrap = block.locator('.run-output__wrap');
+  const phone = block.getByRole('button', { name: 'Phone width' });
+  const wide = (await wrap.boundingBox()).width;
+  await phone.click();
+  await expect(phone).toHaveAttribute('aria-pressed', 'true');
+  expect((await wrap.boundingBox()).width).toBe(Math.min(390, wide));
+  await phone.click();
+  expect((await wrap.boundingBox()).width).toBe(wide);
+
+  await block.getByRole('button', { name: 'Full screen' }).click();
+  await expect(wrap.locator('iframe')).toHaveJSProperty('clientHeight', page.viewportSize().height);
+  await page.evaluate(() => document.exitFullscreen());
+  await expect.poll(async () => (await wrap.boundingBox()).width).toBe(wide);
+});

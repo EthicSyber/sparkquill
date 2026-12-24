@@ -49,6 +49,7 @@ Blocks marked **editable** have a **▶ Run** button. Change the HTML or CSS, pr
 
 ## How it fits with the other tracks
 
+- **Beautiful pages:** after H15, the [design track](/tracks/web-templates) builds a complete page template in every lesson.
 - **JavaScript:** do H1–H14 before **J14 (the DOM)**. JavaScript modules J10–J13 are short recaps that point back here.
 - **ASP.NET Core:** Razor Pages, MVC and Blazor (A14–A16) all produce HTML, so everything here applies there.
 - **The capstone (H21)** is the Expense Tracker's interface as plain HTML and CSS. In **J30** you bring it to life with JavaScript, talking to the API from the ASP.NET track.

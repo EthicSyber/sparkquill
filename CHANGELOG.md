@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.4] - 2026-12-24
+
+### Added
+
+- **Beautiful pages**, a new Academy track about design with HTML and CSS. Every lesson builds a complete page template that works on a phone, by keyboard, with large text and with other words in it. The first eight lessons:
+  - B0 repairs an ugly invitation in five passes without touching its HTML
+  - B1 is about space, and builds a page for a small business
+  - B2 is about type, and builds a long article with notes in the margin, in light and dark
+  - B3 is about colour, and builds a landing page for a security tool whose whole palette comes from one number. Visitors can change it, without JavaScript
+  - B4 is about depth, and builds a pricing page with a monthly and yearly switch
+  - B5 is about motion, and builds a dive to the ocean floor that follows the scroll bar
+  - B6 is about calm on a full screen, and builds a security team's dashboard
+  - B7 builds the small pages: sign in, after a mistake, not found, done
+- **Phone width** and **Full screen** buttons on every page preview in the Academy.
+- A lesson quiz for the new track (32 questions) and eight achievements, from **Noise floor** to **Checkpoint guard**.
+
 ## [1.25.3] - 2026-12-24
 
 ### Added
@@ -1635,7 +1651,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.4...HEAD
+[1.25.4]: https://github.com/EthicSyber/sparkquill/compare/v1.25.3...v1.25.4
 [1.25.3]: https://github.com/EthicSyber/sparkquill/compare/v1.25.2...v1.25.3
 [1.25.2]: https://github.com/EthicSyber/sparkquill/compare/v1.25.1...v1.25.2
 [1.25.1]: https://github.com/EthicSyber/sparkquill/compare/v1.25.0...v1.25.1

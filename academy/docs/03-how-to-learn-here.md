@@ -16,6 +16,7 @@ summary: The tracks, the lesson format, the callout boxes, notes, and how lesson
 | [Django](/tracks/django) | one small site, then a help desk, then full-scale projects | building web applications in Python, from the first page to sites that hold up |
 | [JavaScript](/tracks/javascript) | full tutorial, runnable examples | the language of the browser, from zero |
 | [HTML & CSS](/tracks/html-css) | full tutorial, live resizable previews | page structure, styling, layout and accessibility |
+| [Beautiful pages](/tracks/web-templates) | a finished page template in every lesson | design with HTML and CSS: space, type, colour and motion, after HTML & CSS H15 |
 
 Each tutorial track starts with a **Module 0: Lab setup** (M0, A0, J0, H0) that checks the tools that track needs. Do the shared [Lab setup](/docs/lab-setup) once first.
 

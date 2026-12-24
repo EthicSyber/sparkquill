@@ -111,7 +111,7 @@ A link to a page that doesn't exist stops the build, so links can't rot quietly.
 
 ## Runnable examples
 
-```` ```js run ```` makes a JavaScript block with **Run** and **Edit** buttons and console output. ```` ```html run ```` shows a live page preview you can drag narrower to test media queries.
+```` ```js run ```` makes a JavaScript block with **Run** and **Edit** buttons and console output. ```` ```html run ```` shows a live page preview you can drag narrower to test media queries. **Phone width** sets it to 390 pixels, and **Full screen** shows it as a visitor would see it.
 
 Examples run in a sandboxed frame (`runner.html`) with no network and no access to the site, your notes or your storage. Use data URLs or generated images instead of files, and wait for `load` before reading sizes such as `innerWidth`.
 

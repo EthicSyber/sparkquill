@@ -51,7 +51,7 @@ def test_the_real_academy_loads_cleanly():
     report = load_academy(ACADEMY, deck_ids=DECKS, lab_ids=LABS)
     assert report.problems == []
     academy = report.academy
-    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "javascript", "html-css",
+    assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "javascript", "html-css", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "c-foundations", "sql-foundations",
                                                 "nosql-foundations", "kql-hunting", "linux-foundations"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
@@ -64,6 +64,8 @@ def test_the_real_academy_loads_cleanly():
     assert game.school == "C# and .NET" and game.written == len(game.lessons) == 11
     tools = next(t for t in academy.tracks if t.id == "csharp-tools")
     assert tools.school == "C# and .NET" and tools.written == len(tools.lessons) == 6
+    pages = next(t for t in academy.tracks if t.id == "web-templates")
+    assert pages.school == "Web: JavaScript, HTML and CSS" and pages.written == len(pages.lessons) >= 4
     python = next(t for t in academy.tracks if t.id == "python-projects")
     assert python.school == "Python" and python.written == 13 and len(python.lessons) == 13
     full = next(t for t in academy.tracks if t.id == "python-full-scale")

@@ -3990,6 +3990,23 @@ pre.has-copy {
   color: var(--muted);
 }
 
+.run-output__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.run-output__bar .run-output__label {
+  margin-right: auto;
+}
+
+.run-output__bar [aria-pressed='true'] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
 .run-output__wrap {
   resize: horizontal;
   overflow: hidden;
@@ -4004,6 +4021,17 @@ pre.has-copy {
   height: 160px;
   border: 0;
   background: #fff;
+}
+
+/* The frame's height is set for the lesson; on the full screen it fills the screen. */
+.run-output__wrap:fullscreen {
+  resize: none;
+  width: 100% !important;
+  border: 0;
+}
+
+.run-output__wrap:fullscreen .run-output__preview {
+  height: 100% !important;
 }
 
 .run-output__hidden {

@@ -87,6 +87,28 @@ function toggleEditor(block, button) {
 
 let nextRun = 1;
 
+const PHONE_WIDTH = 390;
+
+/** The line above a preview: a phone-sized view, and the whole screen where the browser allows it (iPhones don't). */
+function previewBar(wrap, frame) {
+  const phone = h('button', { class: 'btn btn--ghost btn--small', type: 'button', 'aria-pressed': 'false' }, 'Phone width');
+  phone.addEventListener('click', () => {
+    const on = phone.getAttribute('aria-pressed') !== 'true';
+    phone.setAttribute('aria-pressed', String(on));
+    wrap.style.width = on ? `${PHONE_WIDTH}px` : '';
+  });
+  const full = h('button', { class: 'btn btn--ghost btn--small', type: 'button' }, 'Full screen');
+  full.addEventListener('click', async () => {
+    try {
+      await wrap.requestFullscreen();
+      frame.focus();
+    } catch {
+      toast('This browser refused to show the preview on the full screen.', 'error');
+    }
+  });
+  return h('div', { class: 'run-output__bar' }, h('p', { class: 'run-output__label' }, 'Preview'), phone, document.fullscreenEnabled ? full : null);
+}
+
 function runBlock(block) {
   const kind = block.dataset.run === 'html' ? 'html' : 'js';
   const editor = block.querySelector('.code__editor');
@@ -103,13 +125,8 @@ function runBlock(block) {
     'aria-hidden': kind === 'html' ? null : 'true',
   });
   if (kind === 'html') {
-    mount(
-      out,
-      h('p', { class: 'run-output__label' }, 'Preview'),
-      h('div', { class: 'run-output__wrap', title: 'Drag the bottom-right corner to change the preview width' }, frame),
-      h('p', { class: 'run-output__label' }, 'Console'),
-      log,
-    );
+    const wrap = h('div', { class: 'run-output__wrap', title: 'Drag the bottom-right corner to change the preview width' }, frame);
+    mount(out, previewBar(wrap, frame), wrap, h('p', { class: 'run-output__label' }, 'Console'), log);
   } else {
     mount(out, frame, log);
   }
