@@ -786,6 +786,302 @@
       "category": "Switch Security",
       "difficulty": "intermediate",
       "explanation": "Shutdown is the default. The port stays down until someone resets it or err-disable recovery is set up."
+    },
+    {
+      "id": "q30",
+      "type": "command",
+      "prompt": "From global configuration mode, turn on the AAA commands.",
+      "shell": "R1(config)#",
+      "accept": [
+        "aaa new-model"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "External AAA Infrastructure",
+      "difficulty": "intermediate",
+      "explanation": "From then on, logins follow the AAA method lists. Have a local user ready first, or you can lock yourself out."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "From global configuration mode, check logins with the TACACS+ servers first and with local users if no server answers.",
+      "shell": "R1(config)#",
+      "accept": [
+        "aaa authentication login default group tacacs+ local"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "External AAA Infrastructure",
+      "difficulty": "advanced",
+      "explanation": "Local users are only asked when no server answers, not when a server says no."
+    },
+    {
+      "id": "q32",
+      "type": "matching",
+      "prompt": "Match each AAA protocol to how it sends its data.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TACACS+",
+          "pair": "TCP 49, encrypts the whole body"
+        },
+        {
+          "id": "B",
+          "text": "RADIUS",
+          "pair": "UDP 1812 and 1813, encrypts only the password"
+        }
+      ],
+      "decoys": [
+        "TCP 22, encrypts everything"
+      ],
+      "category": "External AAA Infrastructure",
+      "difficulty": "intermediate",
+      "explanation": "TACACS+ can also allow or refuse single commands, so it suits device administration."
+    },
+    {
+      "id": "q33",
+      "type": "command",
+      "prompt": "Limit broadcast traffic on this port to 5 percent of the bandwidth.",
+      "shell": "SW1(config-if)#",
+      "accept": [
+        "storm-control broadcast level 5",
+        "storm-control broadcast level 5.00"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Switch Security",
+      "difficulty": "intermediate",
+      "explanation": "The switch drops broadcasts over the limit. With 'storm-control action shutdown' it closes the port."
+    },
+    {
+      "id": "q34",
+      "type": "multiple-choice",
+      "prompt": "What does RA guard stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More than one MAC address on a port"
+        },
+        {
+          "id": "B",
+          "text": "Fake IPv6 router advertisements from a host port"
+        },
+        {
+          "id": "C",
+          "text": "Too many broadcasts on a port"
+        },
+        {
+          "id": "D",
+          "text": "ARP replies with a wrong address"
+        }
+      ],
+      "answer": "B",
+      "category": "Switch Security",
+      "difficulty": "intermediate",
+      "explanation": "A host that pretends to be a router would get all IPv6 traffic of the VLAN. Even networks that don't use IPv6 are open to it."
+    },
+    {
+      "id": "q35",
+      "type": "command",
+      "prompt": "From global configuration mode, turn on DHCP snooping and use it for VLAN 10.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "ip dhcp snooping\nip dhcp snooping vlan 10",
+        "ip dhcp snooping vlan 10\nip dhcp snooping"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "Switch Security",
+      "difficulty": "intermediate",
+      "explanation": "Both lines are needed. Then trust the port that leads to the server, or nobody gets an address."
+    },
+    {
+      "id": "q36",
+      "type": "command",
+      "prompt": "This is an access port. Let it learn one MAC address by itself and keep it in the configuration, then turn port security on.",
+      "shell": "SW1(config-if)#",
+      "accept": [
+        "switchport port-security mac-address sticky\nswitchport port-security",
+        "switchport port-security\nswitchport port-security mac-address sticky"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "Switch Security",
+      "difficulty": "intermediate",
+      "explanation": "The maximum is 1 by default, and a second address shuts the port. Save the configuration to keep the address after a restart."
+    },
+    {
+      "id": "q37",
+      "type": "matching",
+      "prompt": "Match each word about risk to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Vulnerability",
+          "pair": "A weakness"
+        },
+        {
+          "id": "B",
+          "text": "Threat",
+          "pair": "Something that could use the weakness"
+        },
+        {
+          "id": "C",
+          "text": "Exploit",
+          "pair": "The means to use the weakness"
+        },
+        {
+          "id": "D",
+          "text": "Mitigation",
+          "pair": "What makes the risk smaller"
+        }
+      ],
+      "category": "Network Security Foundations",
+      "difficulty": "entry",
+      "explanation": "An unlocked window is a vulnerability, a burglar is a threat and a lock is a mitigation."
+    },
+    {
+      "id": "q38",
+      "type": "matching",
+      "prompt": "Match each attack to its description.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Phishing",
+          "pair": "A false message to many people"
+        },
+        {
+          "id": "B",
+          "text": "Spear phishing",
+          "pair": "A false message made for one person"
+        },
+        {
+          "id": "C",
+          "text": "Tailgating",
+          "pair": "Walking in behind someone with a badge"
+        },
+        {
+          "id": "D",
+          "text": "Denial of service",
+          "pair": "Making a service unusable"
+        }
+      ],
+      "category": "Network Security Foundations",
+      "difficulty": "entry",
+      "explanation": "Three of the four aim at people. That is why training belongs to a security program."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "Which password rule helps most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A long password that isn't used anywhere else"
+        },
+        {
+          "id": "B",
+          "text": "A new password every 30 days"
+        },
+        {
+          "id": "C",
+          "text": "At least one special character, a number and a capital"
+        },
+        {
+          "id": "D",
+          "text": "No more than eight characters"
+        }
+      ],
+      "answer": "A",
+      "category": "Network Security Foundations",
+      "difficulty": "entry",
+      "explanation": "Length beats odd characters. Forced changes lead to 'Summer1', 'Summer2' and so on."
+    },
+    {
+      "id": "q40",
+      "type": "multi-select",
+      "prompt": "Which two count as two different factors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A password"
+        },
+        {
+          "id": "B",
+          "text": "The name of your first pet"
+        },
+        {
+          "id": "C",
+          "text": "A PIN after the password"
+        },
+        {
+          "id": "D",
+          "text": "A code from an app on your phone"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "category": "Network Security Foundations",
+      "difficulty": "intermediate",
+      "explanation": "Know, have and are: the PIN and the pet's name are both things you know."
+    },
+    {
+      "id": "q41",
+      "type": "multiple-choice",
+      "prompt": "A stranger on the LAN uses ARP spoofing to become a man in the middle. What can they do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Get the password of every user without any traffic"
+        },
+        {
+          "id": "B",
+          "text": "Turn off the power supply of the switch"
+        },
+        {
+          "id": "C",
+          "text": "Read or change traffic between two hosts"
+        },
+        {
+          "id": "D",
+          "text": "Change the firmware of both hosts"
+        }
+      ],
+      "answer": "C",
+      "category": "Network Security Foundations",
+      "difficulty": "intermediate",
+      "explanation": "In a LAN, ARP spoofing is the usual way in. Encryption keeps the content safe."
+    },
+    {
+      "id": "q42",
+      "type": "multiple-choice",
+      "prompt": "What keeps strangers away from the switches in a wiring closet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Violation mode restrict"
+        },
+        {
+          "id": "B",
+          "text": "A lock with badges"
+        },
+        {
+          "id": "C",
+          "text": "A maximum of one address"
+        },
+        {
+          "id": "D",
+          "text": "Sticky MAC addresses"
+        }
+      ],
+      "answer": "B",
+      "category": "Network Security Foundations",
+      "difficulty": "intermediate",
+      "explanation": "Whoever stands in front of the switch can unplug cables or reset it. Locks, badges and cameras are part of security."
     }
   ]
 }

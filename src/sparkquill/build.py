@@ -6,6 +6,8 @@ problem at once:
 * every file in ``decks/`` must be a valid ``sparkquill.deck/1`` deck named
   ``<id>.json`` (nothing else is allowed there), and every file in ``labs/``
   a valid ``sparkquill.lab/1`` Terminal Lab named the same way,
+* every file in ``exams/`` must be a valid ``sparkquill.exam/1`` topic list whose
+  questions and labs exist (see :mod:`sparkquill.exams`),
 * every file in ``academy/`` must be a valid lesson, track or page (see
   :mod:`sparkquill.academy`), and every link in a lesson must resolve,
 * every HTML page (including the generated Academy pages) needs a Content
@@ -22,8 +24,8 @@ problem at once:
 * JavaScript must not use HTML-injection sinks,
 * the version in ``pyproject``/``__init__``, ``package.json`` and the web app agree.
 
-Output: the web app, canonical deck and lab files, generated ``decks/index.json``
-and ``labs/index.json``, both JSON Schemas, ``api.html`` filled in from
+Output: the web app, canonical deck and lab files, the exam topics, generated ``decks/index.json``,
+``labs/index.json`` and ``exams/index.json``, both JSON Schemas, ``api.html`` filled in from
 ``docs/PYTHON.md`` (see :func:`render_api_page`), the Academy (one page per
 lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
 ``build-info.json`` with a SHA-256 for every file. Script and stylesheet addresses
@@ -48,6 +50,7 @@ from .academy import (Academy, build_academy_catalog, build_academy_search, deck
 from .catalog import build_catalog
 from .datasamples import check_data_samples
 from .errors import BuildError, SparkQuillError
+from .exams import build_exam_catalog, check_exams
 from .files import IMAGES_FOLDER, dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 from .mdhtml import render_markdown
@@ -85,6 +88,7 @@ class Project:
     schema: Path = field(init=False)
     labs: Path = field(init=False)
     lab_schema: Path = field(init=False)
+    exams: Path = field(init=False)
     python_docs: Path = field(init=False)
     academy: Path = field(init=False)
 
@@ -95,6 +99,7 @@ class Project:
         self.schema = self.root / "schema" / "deck.schema.json"
         self.labs = self.root / "labs"
         self.lab_schema = self.root / "schema" / "lab.schema.json"
+        self.exams = self.root / "exams"
         self.python_docs = self.root / "docs" / "PYTHON.md"
         self.academy = self.root / "academy"
 
@@ -208,6 +213,8 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
         problems.append("schema/deck.schema.json is missing")
     lab_problems, labs = check_labs(project)
     problems.extend(lab_problems)
+    if not report.errors and not lab_problems:  # a broken deck would make its questions look missing
+        problems.extend(check_exams(project.exams, decks, labs)[0])
 
     if not project.web.is_dir():
         problems.append("web/ is missing")
@@ -338,7 +345,7 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
             if re.match(r"^(https?:|mailto:)", ref):
                 continue
             target = posixpath.normpath(posixpath.join(base, ref))
-            if target.startswith(("decks/", "labs/")) or target == "academy/index.json":
+            if target.startswith(("decks/", "labs/", "exams/")) or target == "academy/index.json":
                 continue
             if ref.endswith("/") or target == ".":
                 target = posixpath.join(target, "index.html") if target != "." else "index.html"
@@ -453,6 +460,10 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
         write_text_atomic(out_dir / "labs" / f"{lab['id']}.json", dumps_lab(lab))
     write_text_atomic(out_dir / "labs" / "index.json",
                       json.dumps(build_lab_catalog(labs), indent=2, ensure_ascii=False) + "\n")
+    exams = check_exams(project.exams, decks, labs)[1]
+    for exam in exams:
+        write_text_atomic(out_dir / "exams" / f"{exam['id']}.json", json.dumps(exam, ensure_ascii=False, separators=(",", ":")) + "\n")
+    write_text_atomic(out_dir / "exams" / "index.json", json.dumps(build_exam_catalog(exams), indent=2, ensure_ascii=False) + "\n")
     (out_dir / "schema").mkdir(exist_ok=True)
     shutil.copy2(project.schema, out_dir / "schema" / "deck.schema.json")
     if project.lab_schema.is_file():

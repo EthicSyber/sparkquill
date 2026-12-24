@@ -1,0 +1,216 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-etherchannel",
+  "title": "Cisco switching: bundle two links with LACP",
+  "description": "Make one EtherChannel out of two uplinks, find out why one of them stays out, and trunk the bundle.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "switching",
+    "etherchannel",
+    "trunk"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "SW1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "SW1 has two cables to SW2, on G0/1 and G0/2. Spanning tree blocks one of them, so half of the bandwidth is wasted. An EtherChannel makes both cables one link: both carry traffic, and when one breaks, the other goes on.\n\n  channel-group 1 mode active     LACP, and start the talks (passive only answers)\n  interface port-channel 1        set up the trunk here, and the members follow\n  show etherchannel summary       P: in the bundle, s: suspended, I: stand-alone, D: down\n  show interfaces trunk\n\nThe members of a bundle must match: speed, duplex, access or trunk mode, native VLAN and allowed VLANs. SW2 is ready: LACP active, and a trunk for VLANs 10, 20 and 30.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "range",
+      "task": "Open both uplinks together.",
+      "hint": "interface range g0/1 - 2",
+      "accept": [
+        "interface range GigabitEthernet0/1 - 2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if-range)#"
+    },
+    {
+      "id": "group",
+      "task": "Put them into channel group 1 and let LACP start the talks.",
+      "hint": "channel-group 1 mode active",
+      "accept": [
+        "channel-group 1 mode active"
+      ],
+      "match": "abbrev",
+      "in": "(config-if-range)#",
+      "output": "Creating a port-channel interface Port-channel 1",
+      "explanation": "LACP needs active on at least one side. active and passive work, passive and passive never do. mode on means no protocol at all.",
+      "section": "interface range GigabitEthernet0/1 - 2"
+    },
+    {
+      "id": "po",
+      "task": "Open the new port channel.",
+      "hint": "interface port-channel 1",
+      "accept": [
+        "interface Port-channel1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "trunk",
+      "task": "Make it a trunk.",
+      "hint": "switchport mode trunk",
+      "accept": [
+        "switchport mode trunk"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Type it on the port channel. IOS copies it to the members, so they always match.",
+      "section": "interface Port-channel1"
+    },
+    {
+      "id": "allowed",
+      "task": "Allow only VLANs 10, 20 and 30.",
+      "hint": "switchport trunk allowed vlan 10,20,30",
+      "accept": [
+        "switchport trunk allowed vlan 10,20,30"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface Port-channel1",
+      "explanation": "Both sides of the trunk should allow the same VLANs. The members copy this line too."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "allowed"
+    },
+    {
+      "id": "sum",
+      "task": "Check the bundle.",
+      "hint": "show etherchannel summary",
+      "accept": [
+        "show etherchannel summary"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Flags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      f - failed to allocate aggregator\n\n        M - not in use, minimum links not met\n        u - unsuitable for bundling\n        w - waiting to be aggregated\n        d - default port\n\n\nNumber of channel-groups in use: 1\nNumber of aggregators:           1\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Gi0/1(P)    Gi0/2(s)",
+      "explanation": "SU is good: layer 2 and in use. But only G0/1 has a P. The s behind G0/2 means suspended: something doesn't match.",
+      "after": "group"
+    },
+    {
+      "id": "look",
+      "task": "Compare: show the running-config of G0/2.",
+      "hint": "show running-config interface g0/2",
+      "accept": [
+        "show running-config interface GigabitEthernet0/2"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "speed 100. G0/1 runs at 1000 Mb/s, and a bundle takes only members with the same speed.",
+      "after": "sum"
+    },
+    {
+      "id": "i2",
+      "task": "Open G0/2.",
+      "hint": "conf t, then interface g0/2",
+      "accept": [
+        "interface GigabitEthernet0/2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "after": "look"
+    },
+    {
+      "id": "speed",
+      "task": "Let it negotiate its speed, like G0/1.",
+      "hint": "speed auto",
+      "accept": [
+        "speed auto"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down\n%LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down\n%LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up",
+      "after": "i2",
+      "section": "interface GigabitEthernet0/2"
+    },
+    {
+      "id": "sum2",
+      "task": "Check the bundle again. You can stay in configuration mode.",
+      "hint": "do show etherchannel summary",
+      "accept": [
+        "show etherchannel summary"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Flags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      f - failed to allocate aggregator\n\n        M - not in use, minimum links not met\n        u - unsuitable for bundling\n        w - waiting to be aggregated\n        d - default port\n\n\nNumber of channel-groups in use: 1\nNumber of aggregators:           1\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Gi0/1(P)    Gi0/2(P)",
+      "explanation": "Two members with a P. Spanning tree now sees one link, Po1, so it has nothing to block.",
+      "after": "speed"
+    },
+    {
+      "id": "trunks",
+      "task": "Show the trunks.",
+      "hint": "show interfaces trunk (with do in configuration mode)",
+      "accept": [
+        "show interfaces trunk"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port        Mode             Encapsulation  Status        Native vlan\nPo1         on               802.1q         trunking      1\n\nPort        Vlans allowed on trunk\nPo1         10,20,30\n\nPort        Vlans allowed and active in management domain\nPo1         10,20,30\n\nPort        Vlans in spanning tree forwarding state and not pruned\nPo1         10,20,30",
+      "explanation": "Po1 is in the list, and its members are not: the bundle is the trunk.",
+      "after": "speed"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "end, then copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload.",
+      "after": "sum2"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show etherchannel load-balance"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "EtherChannel Load-Balancing Configuration:\n        src-mac\n\nEtherChannel Load-Balancing Addresses Used Per-Protocol:\nNon-IP: Source MAC address\n  IPv4: Source MAC address\n  IPv6: Source MAC address"
+    },
+    {
+      "accept": [
+        "show lacp neighbor"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Flags:  S - Device is requesting Slow LACPDUs\n        F - Device is requesting Fast LACPDUs\n        A - Device is in Active mode       P - Device is in Passive mode\n\nChannel group 1 neighbors\n\nPartner's information:\n\n                  LACP port                        Admin  Oper   Port    Port\nPort      Flags   Priority  Dev ID          Age    key    Key    Number  State\nGi0/1     SA      32768     0011.2233.5500  12s    0x0    0x1    0x102   0x3D"
+    }
+  ],
+  "config": "version 15.2\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname SW1\nvtp mode transparent\nspanning-tree mode rapid-pvst\nspanning-tree extend system-id\nvlan 10\n name STAFF\nvlan 20\n name VOICE\nvlan 30\n name GUESTS\ninterface FastEthernet0/1\ninterface FastEthernet0/2\ninterface FastEthernet0/3\ninterface FastEthernet0/4\ninterface GigabitEthernet0/1\n description To SW2\ninterface GigabitEthernet0/2\n description To SW2\n speed 100\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

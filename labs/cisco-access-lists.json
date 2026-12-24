@@ -1,0 +1,213 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-access-lists",
+  "title": "Cisco security: keep the guests out",
+  "description": "Write an extended access list for the guest network, find the rule that is missing, and put it in the right place.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "network-security",
+    "acl"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "The guest network, 192.168.30.0/24 on G0/0/1, may use the internet and nothing of yours. Your own networks are in 10.0.0.0/8 and 192.168.0.0/16. Guests may ask one internal machine: the DNS server 10.0.50.53. R1 gives them their addresses with DHCP.\n\n  ip access-list extended GUESTS-IN\n   10 permit udp SOURCE WILDCARD host DESTINATION eq domain\n   20 deny ip SOURCE WILDCARD DESTINATION WILDCARD\n  interface g0/0/1\n   ip access-group GUESTS-IN in          in: packets that come from this network\n  show ip access-lists                    with a counter for every rule\n\nThe first rule that matches decides, and the rest is not read. Behind the last rule there is one you can't see: deny everything. A wildcard mask is the reverse of a subnet mask: 0.0.0.255 for a /24.\n\nAn extended list knows source, destination and port, so put it close to the source. A standard list knows only the source, so put it close to the destination.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "acl",
+      "task": "Create the extended access list GUESTS-IN.",
+      "hint": "ip access-list extended GUESTS-IN",
+      "accept": [
+        "ip access-list extended GUESTS-IN"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-ext-nacl)#"
+    },
+    {
+      "id": "dns",
+      "task": "Rule 10: let the guests ask the DNS server 10.0.50.53.",
+      "hint": "10 permit udp 192.168.30.0 0.0.0.255 host 10.0.50.53 eq domain",
+      "accept": [
+        "10 permit udp 192.168.30.0 0.0.0.255 host 10.0.50.53 eq domain",
+        "10 permit udp 192.168.30.0 0.0.0.255 host 10.0.50.53 eq 53",
+        "10 permit udp 192.168.30.0 0.0.0.255 10.0.50.53 0.0.0.0 eq domain",
+        "10 permit udp 192.168.30.0 0.0.0.255 10.0.50.53 0.0.0.0 eq 53"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "explanation": "DNS uses UDP port 53. The permit comes before the deny for the same network, or it would never be read.",
+      "section": "ip access-list extended GUESTS-IN"
+    },
+    {
+      "id": "deny10",
+      "task": "Rule 20: block everything else to 10.0.0.0/8.",
+      "hint": "20 deny ip 192.168.30.0 0.0.0.255 10.0.0.0 0.255.255.255",
+      "accept": [
+        "20 deny ip 192.168.30.0 0.0.0.255 10.0.0.0 0.255.255.255"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "explanation": "ip means every protocol: TCP, UDP, ICMP and the rest.",
+      "section": "ip access-list extended GUESTS-IN"
+    },
+    {
+      "id": "deny192",
+      "task": "Rule 30: block 192.168.0.0/16.",
+      "hint": "30 deny ip 192.168.30.0 0.0.0.255 192.168.0.0 0.0.255.255",
+      "accept": [
+        "30 deny ip 192.168.30.0 0.0.0.255 192.168.0.0 0.0.255.255"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "section": "ip access-list extended GUESTS-IN",
+      "explanation": "Guests also can't reach the staff network this way. Their own network is in this range too, but traffic inside it never passes the router."
+    },
+    {
+      "id": "rest",
+      "task": "Rule 40: allow the rest, which is the internet.",
+      "hint": "40 permit ip 192.168.30.0 0.0.0.255 any",
+      "accept": [
+        "40 permit ip 192.168.30.0 0.0.0.255 any"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "explanation": "Without this rule, the invisible deny at the end would block the internet too.",
+      "section": "ip access-list extended GUESTS-IN"
+    },
+    {
+      "id": "if",
+      "task": "Open the guest interface, G0/0/1.",
+      "hint": "interface g0/0/1",
+      "accept": [
+        "interface GigabitEthernet0/0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "apply",
+      "task": "Check packets that come in from the guests with this list.",
+      "hint": "ip access-group GUESTS-IN in",
+      "accept": [
+        "ip access-group GUESTS-IN in"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Each interface takes one list for each direction. Until you apply it, a list does nothing.",
+      "section": "interface GigabitEthernet0/0/1"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "apply"
+    },
+    {
+      "id": "look",
+      "task": "A guest says: my phone doesn't get an address any more. Look at the counters.",
+      "hint": "show ip access-lists",
+      "accept": [
+        "show ip access-lists",
+        "show access-lists",
+        "show ip access-lists GUESTS-IN",
+        "show access-lists GUESTS-IN"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Extended IP access list GUESTS-IN\n    10 permit udp 192.168.30.0 0.0.0.255 host 10.0.50.53 eq domain (118 matches)\n    20 deny ip 192.168.30.0 0.0.0.255 10.0.0.0 0.255.255.255 (9 matches)\n    30 deny ip 192.168.30.0 0.0.0.255 192.168.0.0 0.0.255.255 (2 matches)\n    40 permit ip 192.168.30.0 0.0.0.255 any (5204 matches)",
+      "explanation": "DNS and the internet have matches, so guests with an address are fine. A new phone has no address yet. It sends its DHCP request from 0.0.0.0, no rule fits, and the invisible deny drops it.",
+      "after": "apply"
+    },
+    {
+      "id": "again",
+      "task": "Open the list again.",
+      "hint": "conf t, then ip access-list extended GUESTS-IN",
+      "accept": [
+        "ip access-list extended GUESTS-IN"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-ext-nacl)#",
+      "after": "look"
+    },
+    {
+      "id": "dhcp",
+      "task": "Put a rule 5 in front: allow DHCP requests, from any client port to any server port.",
+      "hint": "5 permit udp any eq bootpc any eq bootps",
+      "accept": [
+        "5 permit udp any eq bootpc any eq bootps",
+        "5 permit udp any eq 68 any eq 67"
+      ],
+      "match": "abbrev",
+      "in": "(config-ext-nacl)#",
+      "explanation": "The client uses port 68 (bootpc), the server port 67 (bootps). The number puts the rule in front of rule 10. Without a number it would go to the end.",
+      "after": "again",
+      "section": "ip access-list extended GUESTS-IN"
+    },
+    {
+      "id": "run",
+      "task": "Show the access list as it stands in the running-config. You can stay in configuration mode.",
+      "hint": "do show running-config | section access-list",
+      "accept": [
+        "show running-config | section access-list",
+        "show running-config | section GUESTS-IN",
+        "show running-config | section ip access-list"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "Rule 5 is first. The numbers leave gaps on purpose, so there is always room for one more.",
+      "after": "dhcp"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "end, then copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload.",
+      "after": "dhcp"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip interface GigabitEthernet0/0/1"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "GigabitEthernet0/0/1 is up, line protocol is up\n  Internet address is 192.168.30.1/24\n  Broadcast address is 255.255.255.255\n  Outgoing access list is not set\n  Inbound  access list is GUESTS-IN"
+    }
+  ],
+  "config": "version 17.6\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nhostname R1\nip dhcp excluded-address 192.168.30.1 192.168.30.20\nip dhcp pool GUESTS\n network 192.168.30.0 255.255.255.0\n default-router 192.168.30.1\n dns-server 10.0.50.53\ninterface GigabitEthernet0/0/0\n description Internet\n ip address 203.0.113.2 255.255.255.248\n negotiation auto\ninterface GigabitEthernet0/0/1\n description Guests\n ip address 192.168.30.1 255.255.255.0\n negotiation auto\ninterface GigabitEthernet0/0/2\n description Servers\n ip address 10.0.50.1 255.255.255.0\n negotiation auto\nip route 0.0.0.0 0.0.0.0 203.0.113.1\nline con 0\nline vty 0 4\n login local\n transport input ssh"
+}

@@ -31,6 +31,17 @@ export const PERFECT_QUIZ_XP = 10;
 export const PERFECT_QUIZ_MIN = 5;
 export const LESSON_XP = 10;
 export const SPEEDRUN_XP_PER_RUNG = 2;
+/**
+ * The levels of an exam topic, from 1: [name, what it takes, XP]. core/exams.js works the level
+ * out from the answers and labs.
+ */
+export const TOPIC_LEVELS = Object.freeze([
+  ['Covered', 'Answer every question of the topic and clear its labs', 25],
+  ['Understood', 'Covered, and your last answer is right on 80% of the questions', 50],
+  ['Mastered', 'Covered, and 80% of the questions right again on later days', 100],
+]);
+/** Exam topic keys: `<exam>/<topic>`. */
+export const TOPIC_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9.-]*$/;
 /** Academy lesson keys: `<section>/<slug>`. */
 export const LESSON_KEY = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
 
@@ -50,6 +61,10 @@ export const BADGES = Object.freeze([
   ['first-lesson', 'Class is in', 'Finish an Academy lesson'],
   ['bookworm', 'Bookworm', 'Finish 10 Academy lessons'],
   ['speed-demon', 'Speed demon', 'Finish a speed-run ladder without losing a life'],
+  ['on-the-map', 'On the map', 'Cover an exam topic: every question answered, every lab cleared'],
+  ['it-clicked', 'It clicked', 'Understand an exam topic: cover it with 80% right'],
+  ['burned-in', 'Burned in', 'Master an exam topic: 80% right again on later days'],
+  ['cartographer', 'Cartographer', 'Understand 10 exam topics'],
 ]);
 export const BADGE_IDS = Object.freeze(BADGES.map((b) => b[0]));
 
@@ -65,6 +80,7 @@ export function newProfile() {
     streak: { days: 0, best: 0, last: null },
     badges: [],
     lessons: [],
+    topics: {},
   };
 }
 
@@ -110,8 +126,11 @@ export function normaliseProfile(raw) {
   p.streak = { days: count(s.days), best: count(s.best), last: day(s.last) };
   p.badges = strings(raw.badges, BADGE_IDS);
   p.lessons = strings(raw.lessons).filter((k) => LESSON_KEY.test(k));
+  p.topics = Object.fromEntries(Object.entries(isPlainObject(raw.topics) ? raw.topics : {}).filter(([k, v]) => isTopic(k, v)));
   return p;
 }
+
+const isTopic = (key, level) => key.length <= 64 && TOPIC_KEY.test(key) && Number.isInteger(level) && level >= 1 && level <= TOPIC_LEVELS.length;
 
 /**
  * Combine two profiles, for importing a backup: nothing earned on either side
@@ -124,6 +143,7 @@ export function mergeProfiles(current, incoming) {
   p.xp = Math.max(a.xp, b.xp);
   p.quizzes = Math.max(a.quizzes, b.quizzes);
   for (const k of ['cleared', 'shells', 'platforms', 'badges', 'lessons']) p[k] = [...a[k], ...b[k].filter((v) => !a[k].includes(v))];
+  for (const [k, level] of Object.entries(b.topics)) p.topics[k] = Math.max(a.topics[k] ?? 0, level);
   const sa = a.streak;
   const sb = b.streak;
   const newer = (sb.last || '') > (sa.last || '') || (sb.last === sa.last && sb.days > sa.days) ? sb : sa;
@@ -202,6 +222,11 @@ function earned(p, event) {
   if (p.lessons.length) have.push('first-lesson');
   if (p.lessons.length >= 10) have.push('bookworm');
   if (event.cleanSpeedrun) have.push('speed-demon');
+  const levels = Object.values(p.topics);
+  if (levels.length) have.push('on-the-map');
+  if (levels.some((n) => n >= 2)) have.push('it-clicked');
+  if (levels.some((n) => n >= 3)) have.push('burned-in');
+  if (levels.filter((n) => n >= 2).length >= 10) have.push('cartographer');
   return have;
 }
 
@@ -286,6 +311,28 @@ export function recordLesson(profile, key, today) {
   if (!replay) p.lessons.push(key);
   const award = { xp: parts.reduce((n, x) => n + x.xp, 0), parts, replay };
   return finish(before, p, award, {});
+}
+
+/**
+ * Keep the levels reached in exam topics, as { "ccna/1.1": 2 }. Returns [newProfile, award].
+ * A level never goes down and earns its XP once; award.topics holds the new ones. The streak
+ * stays as it is.
+ */
+export function recordTopics(profile, levels) {
+  if (!isPlainObject(levels) || !Object.entries(levels).every(([k, v]) => isTopic(k, v))) {
+    throw new InvalidArgumentError('Not a list of topic levels.', { hint: 'Topic levels look like {"ccna/1.1": 2}.' });
+  }
+  const before = normaliseProfile(profile);
+  const p = normaliseProfile(before);
+  const had = (key) => before.topics[key] ?? 0;
+  const topics = Object.fromEntries(Object.entries(levels).filter(([k, v]) => v > had(k)));
+  const parts = [];
+  TOPIC_LEVELS.forEach(([name, , xp], i) => {
+    const n = Object.entries(topics).filter(([k, v]) => had(k) <= i && v > i).length;
+    if (n) parts.push({ label: `${n} topic${n !== 1 ? 's' : ''} ${name.toLowerCase()} × ${xp}`, xp: n * xp });
+  });
+  Object.assign(p.topics, topics);
+  return finish(before, p, { xp: parts.reduce((n, x) => n + x.xp, 0), parts, replay: false, topics }, {});
 }
 
 /** { id, name, description } for a badge id. */

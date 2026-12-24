@@ -1,0 +1,211 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-neighbor-map",
+  "title": "Cisco: draw the network with CDP and LLDP",
+  "description": "No diagram exists. Ask a switch who its neighbors are, turn on LLDP for the devices of other makers, and stop talking to the provider.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "switching",
+    "device-management",
+    "cdp",
+    "lldp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "entry",
+  "host": "SW1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "You have just taken over a small site. There is no diagram, only SW1 in front of you.\n\nSwitches, routers, phones and access points tell their direct neighbors who they are. CDP is Cisco's own protocol and is on by default. LLDP is the standard that other makers speak too, and on IOS you have to turn it on.\n\n  show cdp neighbors            who is behind which port\n  show cdp neighbors detail     also their address and software version\n  lldp run                      turn LLDP on\n  show lldp neighbors\n  no cdp enable                 (interface) stay silent on this port\n\nLocal Intrfce is your port. Port ID is the port on the other side.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "cdp",
+      "task": "Show the neighbors that CDP knows.",
+      "hint": "show cdp neighbors",
+      "accept": [
+        "show cdp neighbors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge\n                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,\n                  D - Remote, C - CVTA, M - Two-port Mac Relay\n\nDevice ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nR1.example.net   Gig 0/1           152             R B    CISCO2911 Gig 0/0\nSW2.example.net  Gig 0/2           137             S I    WS-C2960X Gig 1/0/24\nSEP0011AABBCCDD  Fas 0/3           168             H P M  IP Phone  Port 1\nPE7.example.org  Gig 0/3           121             R      ASR-920   Gig 0/0/5\n\nTotal cdp entries displayed : 4",
+      "explanation": "G0/1 goes to the router R1, G0/2 to the switch SW2, and there is a phone on F0/3. The provider's router sees you as well."
+    },
+    {
+      "id": "detail",
+      "task": "Show their details.",
+      "hint": "show cdp neighbors detail",
+      "accept": [
+        "show cdp neighbors detail"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "-------------------------\nDevice ID: R1.example.net\nEntry address(es): \n  IP address: 192.168.99.1\nPlatform: Cisco CISCO2911/K9,  Capabilities: Router Source-Route-Bridge \nInterface: GigabitEthernet0/1,  Port ID (outgoing port): GigabitEthernet0/0\nHoldtime : 149 sec\n\nVersion :\nCisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.7(3)M8, RELEASE SOFTWARE (fc1)\n\nadvertisement version: 2\nDuplex: full\n-------------------------\nDevice ID: SW2.example.net\nEntry address(es): \n  IP address: 192.168.99.12\nPlatform: cisco WS-C2960X-24TS-L,  Capabilities: Switch IGMP \nInterface: GigabitEthernet0/2,  Port ID (outgoing port): GigabitEthernet1/0/24\nHoldtime : 134 sec\n\nVersion :\nCisco IOS Software, C2960X Software (C2960X-UNIVERSALK9-M), Version 15.2(7)E9, RELEASE SOFTWARE (fc4)\n\nadvertisement version: 2\nNative VLAN: 1\nDuplex: full\n[sim] Two more entries left out.",
+      "explanation": "Now you have SW2's address, so you can log in there and go on with the map. An attacker would like this list just as much."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "lldp",
+      "task": "Turn on LLDP for the switch.",
+      "hint": "lldp run",
+      "accept": [
+        "lldp run"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "CDP stays on. A switch can speak both."
+    },
+    {
+      "id": "g1",
+      "task": "Open G0/1 and write down what is behind it.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "d1",
+      "task": "Describe it as To R1 G0/0.",
+      "hint": "description To R1 G0/0",
+      "accept": [
+        "description To R1 G0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "A description is the diagram that is always there when you need it.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "g2",
+      "task": "Open G0/2.",
+      "hint": "interface g0/2",
+      "accept": [
+        "interface GigabitEthernet0/2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "d2",
+      "task": "Describe it as To SW2 G1/0/24.",
+      "hint": "description To SW2 G1/0/24",
+      "accept": [
+        "description To SW2 G1/0/24"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface GigabitEthernet0/2",
+      "explanation": "Name the port on the other side too. It saves a walk to the rack."
+    },
+    {
+      "id": "g3",
+      "task": "Open G0/3, the port to the provider.",
+      "hint": "interface g0/3",
+      "accept": [
+        "interface GigabitEthernet0/3"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "nocdp",
+      "task": "Stop sending CDP there.",
+      "hint": "no cdp enable",
+      "accept": [
+        "no cdp enable"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Only on this port. no cdp run would turn it off everywhere, and the phones would no longer learn their voice VLAN from it.",
+      "section": "interface GigabitEthernet0/3"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "nocdp"
+    },
+    {
+      "id": "ll",
+      "task": "Show the neighbors that LLDP knows.",
+      "hint": "show lldp neighbors",
+      "accept": [
+        "show lldp neighbors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Capability codes:\n    (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device\n    (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other\n\nDevice ID           Local Intf     Hold-time  Capability      Port ID\nSW2.example.net     Gi0/2          120        B               Gi1/0/24\nfiles01             Fa0/4          120        S               5254.003a.91c2\n\nTotal entries displayed: 2",
+      "explanation": "F0/4 is new on the map: a Linux server that speaks LLDP but not CDP.",
+      "after": "lldp"
+    },
+    {
+      "id": "desc",
+      "task": "Show every interface with its description.",
+      "hint": "show interfaces description",
+      "accept": [
+        "show interfaces description"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface                      Status         Protocol Description\nVl1                            up             up       \nFa0/1                          down           down     \nFa0/2                          down           down     \nFa0/3                          up             up       \nFa0/4                          up             up       \nGi0/1                          up             up       To R1 G0/0\nGi0/2                          up             up       To SW2 G1/0/24\nGi0/3                          up             up       Provider",
+      "explanation": "Your notes, next to the state of each port.",
+      "after": "d2"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show cdp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Global CDP information:\n        Sending CDP packets every 60 seconds\n        Sending a holdtime value of 180 seconds\n        Sending CDPv2 advertisements is  enabled"
+    },
+    {
+      "accept": [
+        "show lldp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Global LLDP Information:\n    Status: ACTIVE\n    LLDP advertisements are sent every 30 seconds\n    LLDP hold time advertised is 120 seconds\n    LLDP interface reinitialisation delay is 2 seconds"
+    }
+  ],
+  "config": "version 15.2\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname SW1\nvtp mode transparent\nspanning-tree mode rapid-pvst\nspanning-tree extend system-id\ninterface FastEthernet0/1\ninterface FastEthernet0/2\ninterface FastEthernet0/3\ninterface FastEthernet0/4\ninterface GigabitEthernet0/1\ninterface GigabitEthernet0/2\ninterface GigabitEthernet0/3\n description Provider\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

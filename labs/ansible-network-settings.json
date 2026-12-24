@@ -1,0 +1,170 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "ansible-network-settings",
+  "title": "Ansible: one setting on every switch",
+  "description": "Read an inventory and two playbooks, try the change without making it, run it, and see why a second run changes nothing.",
+  "tags": [
+    "network-services",
+    "device-management",
+    "administration",
+    "linux",
+    "cisco-ios",
+    "ccna",
+    "ansible",
+    "automation",
+    "bash"
+  ],
+  "platform": "linux",
+  "shell": "bash",
+  "difficulty": "intermediate",
+  "host": "control",
+  "user": "ada",
+  "cwd": "/home/ada/site",
+  "timeLimit": 720,
+  "briefing": "Every switch should take its time from 192.0.2.123. You could log in to each one and type it. With two switches that is quick, and with two hundred it isn't.\n\nAnsible does it from one Linux machine. Nothing is installed on the switches: it logs in over SSH.\n\n  inventory.ini   which devices there are, and how to reach them\n  *.yml           playbooks: what the devices should look like\n  ansible-inventory -i inventory.ini --graph\n  ansible-playbook -i inventory.ini PLAYBOOK          run it\n  ansible-playbook -i inventory.ini PLAYBOOK --check  only say what would change\n\nA playbook describes the result, not the way there. Ansible compares it with the device and changes only what is different. Being able to run it again without harm is called idempotence.\n\nThe output is from Ansible core 2.22 with the cisco.ios collection. SparkQuill is not affiliated with or endorsed by Cisco or Red Hat.",
+  "files": [
+    {
+      "path": "/home/ada/site/inventory.ini",
+      "content": "[access]\nsw1 ansible_host=192.168.99.11\nsw2 ansible_host=192.168.99.12\n\n[access:vars]\nansible_connection=ansible.netcommon.network_cli\nansible_network_os=cisco.ios.ios\nansible_user=ansible"
+    },
+    {
+      "path": "/home/ada/site/check.yml",
+      "content": "- name: Look at the clock\n  hosts: access\n  gather_facts: false\n  tasks:\n    - name: Ask for the NTP status\n      cisco.ios.ios_command:\n        commands:\n          - show ntp status\n      register: ntp\n\n    - name: Show the answer\n      ansible.builtin.debug:\n        msg: \"{{ ntp.stdout_lines[0] }}\""
+    },
+    {
+      "path": "/home/ada/site/ntp.yml",
+      "content": "- name: Set the time server\n  hosts: access\n  gather_facts: false\n  tasks:\n    - name: Use our NTP server\n      cisco.ios.ios_config:\n        lines:\n          - ntp server 192.0.2.123"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "inv",
+      "task": "Read the inventory, inventory.ini.",
+      "hint": "cat inventory.ini",
+      "accept": [
+        "cat inventory.ini",
+        "less inventory.ini",
+        "more inventory.ini"
+      ],
+      "match": "code",
+      "explanation": "The group access has two switches. [access:vars] holds what they have in common: connect with network_cli (SSH), and expect Cisco IOS."
+    },
+    {
+      "id": "graph",
+      "task": "Let Ansible draw the groups and hosts it understood.",
+      "hint": "ansible-inventory -i inventory.ini --graph",
+      "accept": [
+        "ansible-inventory -i inventory.ini --graph",
+        "ansible-inventory --graph -i inventory.ini"
+      ],
+      "match": "code",
+      "output": "@all:\n  |--@ungrouped:\n  |--@access:\n  |  |--sw1\n  |  |--sw2",
+      "explanation": "all holds every host. A typing mistake in the inventory shows up here, before it costs you anything."
+    },
+    {
+      "id": "book",
+      "task": "Read the playbook ntp.yml.",
+      "hint": "cat ntp.yml",
+      "accept": [
+        "cat ntp.yml",
+        "less ntp.yml",
+        "more ntp.yml"
+      ],
+      "match": "code",
+      "explanation": "hosts says where, tasks says what. The module cisco.ios.ios_config makes sure that this line is in the configuration."
+    },
+    {
+      "id": "before",
+      "task": "Run check.yml to see the clocks now.",
+      "hint": "ansible-playbook -i inventory.ini check.yml",
+      "accept": [
+        "ansible-playbook -i inventory.ini check.yml",
+        "ansible-playbook check.yml -i inventory.ini"
+      ],
+      "match": "code",
+      "output": "\nPLAY [Look at the clock] *******************************************************\n\nTASK [Ask for the NTP status] **************************************************\nok: [sw1]\nok: [sw2]\n\nTASK [Show the answer] *********************************************************\nok: [sw1] => {\n    \"msg\": [\n        \"Clock is synchronized, stratum 3, reference is 192.0.2.123\"\n    ]\n}\nok: [sw2] => {\n    \"msg\": [\n        \"Clock is unsynchronized, stratum 16, no reference clock\"\n    ]\n}\n\nPLAY RECAP *********************************************************************\nsw1                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \nsw2                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   ",
+      "explanation": "It only runs a show command, so nothing changes. sw1 is right. sw2 has no time server."
+    },
+    {
+      "id": "dry",
+      "task": "Try ntp.yml without changing anything.",
+      "hint": "ansible-playbook -i inventory.ini ntp.yml --check",
+      "accept": [
+        "ansible-playbook -i inventory.ini ntp.yml --check",
+        "ansible-playbook -i inventory.ini --check ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini --check",
+        "ansible-playbook -i inventory.ini ntp.yml --check --diff",
+        "ansible-playbook -i inventory.ini --check --diff ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini --check --diff",
+        "ansible-playbook -i inventory.ini ntp.yml --diff --check",
+        "ansible-playbook -i inventory.ini --diff --check ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini --diff --check",
+        "ansible-playbook -i inventory.ini ntp.yml -C",
+        "ansible-playbook -i inventory.ini -C ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini -C"
+      ],
+      "match": "code",
+      "output": "\nPLAY [Set the time server] *****************************************************\n\nTASK [Use our NTP server] ******************************************************\nok: [sw1]\n[WARNING]: To ensure idempotency and correct diff the input configuration lines should be similar to how they appear if present in the running configuration on device\nchanged: [sw2]\n\nPLAY RECAP *********************************************************************\nsw1                        : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \nsw2                        : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   ",
+      "explanation": "changed: [sw2] means it would change. sw1 already has the line, so it says ok.",
+      "after": "before"
+    },
+    {
+      "id": "run",
+      "task": "Now run ntp.yml for real.",
+      "hint": "ansible-playbook -i inventory.ini ntp.yml",
+      "accept": [
+        "ansible-playbook -i inventory.ini ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini"
+      ],
+      "match": "code",
+      "output": "\nPLAY [Set the time server] *****************************************************\n\nTASK [Use our NTP server] ******************************************************\nok: [sw1]\n[WARNING]: To ensure idempotency and correct diff the input configuration lines should be similar to how they appear if present in the running configuration on device\nchanged: [sw2]\n\nPLAY RECAP *********************************************************************\nsw1                        : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \nsw2                        : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   ",
+      "explanation": "In the recap, changed=1 is sw2. unreachable means no connection, and failed means that a task went wrong.",
+      "after": "dry"
+    },
+    {
+      "id": "again",
+      "task": "Run it a second time.",
+      "hint": "the same command once more",
+      "accept": [
+        "ansible-playbook -i inventory.ini ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini"
+      ],
+      "match": "code",
+      "output": "\nPLAY [Set the time server] *****************************************************\n\nTASK [Use our NTP server] ******************************************************\nok: [sw1]\nok: [sw2]\n\nPLAY RECAP *********************************************************************\nsw1                        : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \nsw2                        : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   ",
+      "explanation": "changed=0 everywhere: both switches already look the way the playbook says. That is idempotence. If a later run says changed again, somebody has altered a switch by hand (configuration drift).",
+      "after": "run"
+    },
+    {
+      "id": "after",
+      "task": "Check the clocks again.",
+      "hint": "ansible-playbook -i inventory.ini check.yml",
+      "accept": [
+        "ansible-playbook -i inventory.ini check.yml",
+        "ansible-playbook check.yml -i inventory.ini"
+      ],
+      "match": "code",
+      "output": "\nPLAY [Look at the clock] *******************************************************\n\nTASK [Ask for the NTP status] **************************************************\nok: [sw1]\nok: [sw2]\n\nTASK [Show the answer] *********************************************************\nok: [sw1] => {\n    \"msg\": [\n        \"Clock is synchronized, stratum 3, reference is 192.0.2.123\"\n    ]\n}\nok: [sw2] => {\n    \"msg\": [\n        \"Clock is synchronized, stratum 3, reference is 192.0.2.123\"\n    ]\n}\n\nPLAY RECAP *********************************************************************\nsw1                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \nsw2                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   ",
+      "explanation": "Both are synchronized. The playbooks belong in Git: then you also know who changed what, and when.",
+      "after": "run"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "ansible-playbook -i inventory.ini ntp.yml --syntax-check",
+        "ansible-playbook -i inventory.ini --syntax-check ntp.yml",
+        "ansible-playbook ntp.yml -i inventory.ini --syntax-check"
+      ],
+      "match": "code",
+      "output": "\nplaybook: ntp.yml"
+    },
+    {
+      "accept": [
+        "ansible --version"
+      ],
+      "match": "code",
+      "output": "ansible [core 2.22.1]\n[sim] Output shortened."
+    }
+  ]
+}

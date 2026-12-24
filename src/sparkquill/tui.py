@@ -512,7 +512,7 @@ def show_award(award: dict[str, Any], *, console: Console | None = None) -> None
 def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> None:
     """Print a profile: rank, XP, streak, cleared labs and every badge (earned or locked)."""
     from datetime import date
-    from .gamify import BADGES, normalise_profile, rank, streak_days
+    from .gamify import BADGES, TOPIC_LEVELS, normalise_profile, rank, streak_days
     c = console or Console()
     p = normalise_profile(profile)
     r = rank(p["xp"])
@@ -523,6 +523,9 @@ def show_profile(profile: dict[str, Any], *, console: Console | None = None) -> 
     c.line(f"  {c.paint(_bar(r['progress']), 'cyan')} {r['progress']}%  ({nxt})")
     c.line(f"  labs cleared: {len(p['cleared'])} · quizzes finished: {p['quizzes']} · "
            f"streak: {streak_days(p, date.today().isoformat())} (best {p['streak']['best']})", "muted")
+    if p["topics"]:
+        levels = list(p["topics"].values())
+        c.line("  exam topics: " + " · ".join(f"{sum(v >= n for v in levels)} {name.lower()}" for n, (name, _, _) in enumerate(TOPIC_LEVELS, 1)), "muted")
     c.line()
     c.line("BADGES", "bold", "cyan")
     for bid, name, how in BADGES:

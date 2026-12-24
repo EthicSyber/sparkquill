@@ -5016,3 +5016,118 @@ pre.has-copy {
     font-size: 1rem;
   }
 }
+
+/* Exam topics (progress.html) */
+.topic-exam {
+  max-width: 24rem;
+  margin-bottom: 1.5rem;
+}
+
+.topic__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.topic__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.topic-total .topic__head {
+  margin-bottom: 1rem;
+}
+
+.topic-domain {
+  margin-top: 2.5rem;
+}
+
+.topic-domain__weight {
+  font-size: 0.85rem;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.topic__counts {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.topic__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  font-size: 0.85rem;
+}
+
+.bar.topic-bar {
+  grid-template-columns: 6.5rem 1fr 3rem;
+}
+
+.bar__fill.topic-bar__covered {
+  background: var(--cyan);
+}
+
+.bar__fill.topic-bar__understood {
+  background: var(--lime);
+}
+
+.bar__fill.topic-bar__mastered {
+  background: var(--amber);
+}
+
+.medal {
+  font: 600 0.8rem/1.4 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.medal__marks {
+  margin-right: 0.5rem;
+  letter-spacing: 0.15em;
+}
+
+.medal--1 {
+  color: var(--cyan);
+}
+
+.medal--2 {
+  color: var(--lime);
+}
+
+.medal--3 {
+  color: var(--amber);
+}
+
+.topic-award__list {
+  margin: 0.6rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-award__list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding: 0.2rem 0;
+}

@@ -15,6 +15,8 @@ How XP is earned:
 * **Quizzes:** 2 XP per correct answer, plus 10 for a perfect score on 5 or
   more questions.
 * **Academy lessons:** 10 XP the first time a lesson is marked done.
+* **Exam topics:** 25 XP for covering a topic, 50 more for understanding it and
+  100 more for mastering it (see :data:`TOPIC_LEVELS`).
 
 Everything here is pure: functions take a profile and return a new one.
 """
@@ -55,6 +57,15 @@ PERFECT_QUIZ_XP = 10
 PERFECT_QUIZ_MIN = 5
 LESSON_XP = 10
 SPEEDRUN_XP_PER_RUNG = 2
+#: The levels of an exam topic, from 1: (name, what it takes, XP). The website works the level out
+#: from your answers and labs (``core/exams.js``).
+TOPIC_LEVELS: tuple[tuple[str, str, int], ...] = (
+    ("Covered", "Answer every question of the topic and clear its labs", 25),
+    ("Understood", "Covered, and your last answer is right on 80% of the questions", 50),
+    ("Mastered", "Covered, and 80% of the questions right again on later days", 100),
+)
+#: Exam topic keys: ``<exam>/<topic>``.
+TOPIC_KEY = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9.-]*$")
 #: Academy lesson keys: ``<section>/<slug>``.
 LESSON_KEY = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$")
 
@@ -74,6 +85,10 @@ BADGES: tuple[tuple[str, str, str], ...] = (
     ("first-lesson", "Class is in", "Finish an Academy lesson"),
     ("bookworm", "Bookworm", "Finish 10 Academy lessons"),
     ("speed-demon", "Speed demon", "Finish a speed-run ladder without losing a life"),
+    ("on-the-map", "On the map", "Cover an exam topic: every question answered, every lab cleared"),
+    ("it-clicked", "It clicked", "Understand an exam topic: cover it with 80% right"),
+    ("burned-in", "Burned in", "Master an exam topic: 80% right again on later days"),
+    ("cartographer", "Cartographer", "Understand 10 exam topics"),
 )
 BADGE_IDS = tuple(b[0] for b in BADGES)
 
@@ -81,7 +96,7 @@ BADGE_IDS = tuple(b[0] for b in BADGES)
 def new_profile() -> dict[str, Any]:
     """An empty profile."""
     return {"version": PROFILE_VERSION, "xp": 0, "cleared": [], "shells": [], "platforms": [], "quizzes": 0,
-            "streak": {"days": 0, "best": 0, "last": None}, "badges": [], "lessons": []}
+            "streak": {"days": 0, "best": 0, "last": None}, "badges": [], "lessons": [], "topics": {}}
 
 
 def _strings(value: Any, allowed: tuple[str, ...] | None = None) -> list[str]:
@@ -128,7 +143,14 @@ def normalise_profile(raw: Any) -> dict[str, Any]:
     p["streak"] = {"days": _count(s.get("days")), "best": _count(s.get("best")), "last": _day(s.get("last"))}
     p["badges"] = _strings(raw.get("badges"), BADGE_IDS)
     p["lessons"] = [k for k in _strings(raw.get("lessons")) if LESSON_KEY.match(k)]
+    topics = raw.get("topics") if isinstance(raw.get("topics"), dict) else {}
+    p["topics"] = {k: v for k, v in topics.items() if _is_topic(k, v)}
     return p
+
+
+def _is_topic(key: Any, level: Any) -> bool:
+    return (isinstance(key, str) and len(key) <= 64 and bool(TOPIC_KEY.fullmatch(key))
+            and isinstance(level, int) and not isinstance(level, bool) and 1 <= level <= len(TOPIC_LEVELS))
 
 
 def rank(xp: int) -> dict[str, Any]:
@@ -236,6 +258,15 @@ def _earned(p: dict[str, Any], event: dict[str, Any]) -> list[str]:
         have.append("bookworm")
     if event.get("cleanSpeedrun"):
         have.append("speed-demon")
+    levels = list(p["topics"].values())
+    if levels:
+        have.append("on-the-map")
+    if any(n >= 2 for n in levels):
+        have.append("it-clicked")
+    if any(n >= 3 for n in levels):
+        have.append("burned-in")
+    if sum(n >= 2 for n in levels) >= 10:
+        have.append("cartographer")
     return have
 
 
@@ -322,11 +353,33 @@ def record_lesson(profile: Any, key: str, today: str) -> tuple[dict[str, Any], d
     return _finish(before, p, award, {})
 
 
+def record_topics(profile: Any, levels: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Keep the levels reached in exam topics. Returns ``(new_profile, award)`` like :func:`record_lab`.
+
+    ``levels`` maps ``<exam>/<topic>`` to a level of :data:`TOPIC_LEVELS` (1 to 3). A level never goes
+    down, also when a topic gets new questions, and each one earns its XP once. ``award["topics"]``
+    holds the levels that are new. The streak stays as it is: the run that got you here counted already.
+    """
+    if not isinstance(levels, dict) or not all(_is_topic(k, v) for k, v in levels.items()):
+        raise InvalidArgumentError("Not a list of topic levels.", hint='Topic levels look like {"ccna/1.1": 2}.')
+    before = normalise_profile(profile)
+    p = copy.deepcopy(before)
+    new = {k: v for k, v in levels.items() if v > p["topics"].get(k, 0)}
+    parts = []
+    for n, (name, _, xp) in enumerate(TOPIC_LEVELS, 1):
+        count = sum(before["topics"].get(k, 0) < n <= v for k, v in new.items())
+        if count:
+            parts.append({"label": f"{count} topic{'s' if count != 1 else ''} {name.lower()} × {xp}", "xp": count * xp})
+    p["topics"].update(new)
+    award = {"xp": sum(x["xp"] for x in parts), "parts": parts, "replay": False, "topics": new}
+    return _finish(before, p, award, {})
+
+
 def merge_profiles(current: Any, incoming: Any) -> dict[str, Any]:
     """Combine two profiles, for importing a backup: nothing earned on either side is lost.
 
     XP, quizzes and the best streak take the larger value; cleared labs, shells, platforms,
-    badges and lessons are joined (``current``'s first); the running streak comes from
+    badges and lessons are joined (``current``'s first); an exam topic keeps its higher level; the running streak comes from
     whichever profile was played on the later day (the longer one on a tie).
     """
     a, b = normalise_profile(current), normalise_profile(incoming)
@@ -335,6 +388,7 @@ def merge_profiles(current: Any, incoming: Any) -> dict[str, Any]:
     p["quizzes"] = max(a["quizzes"], b["quizzes"])
     for k in ("cleared", "shells", "platforms", "badges", "lessons"):
         p[k] = a[k] + [v for v in b[k] if v not in a[k]]
+    p["topics"] = {k: max(a["topics"].get(k, 0), b["topics"].get(k, 0)) for k in (*a["topics"], *b["topics"])}
     sa, sb = a["streak"], b["streak"]
     newer = sb if (sb["last"] or "") > (sa["last"] or "") or (sb["last"] == sa["last"] and sb["days"] > sa["days"]) else sa
     p["streak"] = {"days": newer["days"], "best": max(sa["best"], sb["best"], newer["days"]), "last": newer["last"]}
@@ -425,6 +479,6 @@ def check_backup(raw: Any) -> dict[str, Any]:
 
 __all__ = [
     "PROFILE_VERSION", "RANKS", "BADGES", "new_profile", "normalise_profile", "rank", "lab_xp", "quiz_xp",
-    "beat_the_clock", "record_lab", "record_quiz", "record_lesson", "badge_info", "profile_path", "load_profile", "save_profile",
+    "beat_the_clock", "record_lab", "record_quiz", "record_lesson", "record_topics", "TOPIC_LEVELS", "badge_info", "profile_path", "load_profile", "save_profile",
     "merge_profiles", "BACKUP_SCHEMA", "export_backup", "check_backup",
 ]

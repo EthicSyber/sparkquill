@@ -1,0 +1,278 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-edge-ports",
+  "title": "Cisco switching: ports for a PC, a phone and an access point",
+  "description": "Set up three kinds of edge ports: data only, data with a voice VLAN, and a trunk for an access point.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "switching",
+    "vlan",
+    "voice",
+    "wireless"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "entry",
+  "host": "SW1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "A new floor opens tomorrow. Three kinds of devices plug into SW1:\n\n  F0/1   a PC                                    VLAN 10\n  F0/2   an IP phone with a PC behind it         data VLAN 10, voice VLAN 20\n  G0/1   an access point with two networks       trunk: VLANs 10 and 30, native VLAN 99 to manage it\n\n  switchport mode access / switchport access vlan 10\n  switchport voice vlan 20                       the phone tags its own traffic\n  switchport trunk native vlan 99                the one VLAN without a tag\n  switchport nonegotiate                         no DTP: nobody can talk the port into something else\n  spanning-tree portfast                         for ports without a switch behind them\n  show interfaces f0/2 switchport\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "i1",
+      "task": "Open F0/1, for the PC.",
+      "hint": "interface f0/1",
+      "accept": [
+        "interface FastEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "acc1",
+      "task": "Make it an access port.",
+      "hint": "switchport mode access",
+      "accept": [
+        "switchport mode access"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "An access port belongs to one VLAN, and frames leave it without a tag. The PC knows nothing about VLANs.",
+      "section": "interface FastEthernet0/1"
+    },
+    {
+      "id": "v1",
+      "task": "Put it into VLAN 10.",
+      "hint": "switchport access vlan 10",
+      "accept": [
+        "switchport access vlan 10"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface FastEthernet0/1",
+      "explanation": "Without this line, the port stays in VLAN 1."
+    },
+    {
+      "id": "pf1",
+      "task": "Let it forward at once, without waiting for spanning tree.",
+      "hint": "spanning-tree portfast",
+      "accept": [
+        "spanning-tree portfast"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%Warning: portfast should only be enabled on ports connected to a single\n host. Connecting hubs, concentrators, switches, bridges, etc... to this\n interface  when portfast is enabled, can cause temporary bridging loops.\n Use with CAUTION\n\n%Portfast has been configured on FastEthernet0/1 but will only\n have effect when the interface is in a non-trunking mode.",
+      "explanation": "Only for ports where no switch can follow.",
+      "section": "interface FastEthernet0/1"
+    },
+    {
+      "id": "i2",
+      "task": "Open F0/2, for the phone and the PC behind it.",
+      "hint": "interface f0/2",
+      "accept": [
+        "interface FastEthernet0/2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "acc2",
+      "task": "Make it an access port.",
+      "hint": "switchport mode access",
+      "accept": [
+        "switchport mode access"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "It stays an access port although it will carry two VLANs.",
+      "section": "interface FastEthernet0/2"
+    },
+    {
+      "id": "v2",
+      "task": "Put the PC into VLAN 10.",
+      "hint": "switchport access vlan 10",
+      "accept": [
+        "switchport access vlan 10"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "The PC's frames come without a tag and land in this VLAN.",
+      "section": "interface FastEthernet0/2"
+    },
+    {
+      "id": "voice",
+      "task": "Put the phone into VLAN 20.",
+      "hint": "switchport voice vlan 20",
+      "accept": [
+        "switchport voice vlan 20"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "The switch tells the phone about VLAN 20 with CDP or LLDP. The phone then tags its own frames, so voice can get priority.",
+      "section": "interface FastEthernet0/2"
+    },
+    {
+      "id": "pf2",
+      "task": "Let this port forward at once too.",
+      "hint": "spanning-tree portfast",
+      "accept": [
+        "spanning-tree portfast"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%Warning: portfast should only be enabled on ports connected to a single\n host. Connecting hubs, concentrators, switches, bridges, etc... to this\n interface  when portfast is enabled, can cause temporary bridging loops.\n Use with CAUTION\n\n%Portfast has been configured on FastEthernet0/2 but will only\n have effect when the interface is in a non-trunking mode.",
+      "section": "interface FastEthernet0/2"
+    },
+    {
+      "id": "ap",
+      "task": "Open G0/1, for the access point.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "trunk",
+      "task": "Make it a trunk.",
+      "hint": "switchport mode trunk",
+      "accept": [
+        "switchport mode trunk"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "This access point switches traffic locally: each wireless network becomes a VLAN on the wire. An access point that sends everything to a controller only needs an access port.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "native",
+      "task": "Use VLAN 99 as the native VLAN.",
+      "hint": "switchport trunk native vlan 99",
+      "accept": [
+        "switchport trunk native vlan 99"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "The access point sends its own management traffic without a tag. That lands in VLAN 99.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "allowed",
+      "task": "Allow only VLANs 10, 30 and 99.",
+      "hint": "switchport trunk allowed vlan 10,30,99",
+      "accept": [
+        "switchport trunk allowed vlan 10,30,99"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface GigabitEthernet0/1",
+      "explanation": "By default a trunk carries every VLAN. The access point has no business in the voice VLAN."
+    },
+    {
+      "id": "nego",
+      "task": "Turn off DTP, the trunk negotiation.",
+      "hint": "switchport nonegotiate",
+      "accept": [
+        "switchport nonegotiate"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "An access point doesn't speak DTP, and an attacker might.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "nego"
+    },
+    {
+      "id": "sp",
+      "task": "Check how F0/2 works.",
+      "hint": "show interfaces f0/2 switchport",
+      "accept": [
+        "show interfaces FastEthernet0/2 switchport"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Name: Fa0/2\nSwitchport: Enabled\nAdministrative Mode: static access\nOperational Mode: static access\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: native\nNegotiation of Trunking: Off\nAccess Mode VLAN: 10 (STAFF)\nTrunking Native Mode VLAN: 1 (default)\nAdministrative Native VLAN tagging: enabled\nVoice VLAN: 20 (VOICE)",
+      "explanation": "Access mode, VLAN 10 for data and VLAN 20 for voice.",
+      "after": "voice"
+    },
+    {
+      "id": "tr",
+      "task": "Show the trunks.",
+      "hint": "show interfaces trunk",
+      "accept": [
+        "show interfaces trunk"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port        Mode             Encapsulation  Status        Native vlan\nGi0/1       on               802.1q         trunking      99\nGi0/2       on               802.1q         trunking      1\n\nPort        Vlans allowed on trunk\nGi0/1       10,30,99\nGi0/2       1-4094\n\nPort        Vlans allowed and active in management domain\nGi0/1       10,30,99\nGi0/2       1,10,20,30,99\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi0/1       10,30,99\nGi0/2       1,10,20,30,99",
+      "explanation": "G0/1 has native VLAN 99 and only the VLANs it needs.",
+      "after": "allowed"
+    },
+    {
+      "id": "vl",
+      "task": "Show the VLANs and their ports.",
+      "hint": "show vlan brief",
+      "accept": [
+        "show vlan brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/3, Fa0/4, Fa0/5, Fa0/6\n                                                Fa0/7, Fa0/8\n10   STAFF                            active    Fa0/1, Fa0/2\n20   VOICE                            active    Fa0/2\n30   GUESTS                           active    \n99   MGMT                             active    \n1002 fddi-default                     act/unsup \n1003 token-ring-default               act/unsup \n1004 fddinet-default                  act/unsup \n1005 trnet-default                    act/unsup ",
+      "explanation": "F0/2 is in both VLAN 10 and VLAN 20. Trunks are not in this list.",
+      "after": "voice"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show power inline"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Module   Available     Used     Remaining\n          (Watts)     (Watts)    (Watts)\n------   ---------   --------   ---------\n1           370.0       21.7       348.3\nInterface Admin  Oper       Power   Device              Class Max\n                            (Watts)\n--------- ------ ---------- ------- ------------------- ----- ----\nFa0/2     auto   on         6.3     IP Phone 7841       1     30.0\nGi0/1     auto   on         15.4    AIR-AP2802I-E-K9    4     30.0"
+    }
+  ],
+  "config": "version 15.2\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname SW1\nvtp mode transparent\nspanning-tree mode rapid-pvst\nspanning-tree extend system-id\nvlan 10\n name STAFF\nvlan 20\n name VOICE\nvlan 30\n name GUESTS\nvlan 99\n name MGMT\ninterface FastEthernet0/1\ninterface FastEthernet0/2\ninterface FastEthernet0/3\ninterface FastEthernet0/4\ninterface FastEthernet0/5\ninterface FastEthernet0/6\ninterface FastEthernet0/7\ninterface FastEthernet0/8\ninterface GigabitEthernet0/1\ninterface GigabitEthernet0/2\n description Uplink\n switchport mode trunk\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

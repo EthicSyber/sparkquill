@@ -544,6 +544,10 @@
     [
       "route-map[ \\t]+[^ \\t]+(?:[ \\t]+(?:permit|deny))?(?:[ \\t]+[0-9]+)?",
       "(config-route-map)#"
+    ],
+    [
+      "tacacs[ \\t]+server[ \\t]+[^ \\t]+",
+      "(config-server-tacacs)#"
     ]
   ],
   "runs": [
@@ -2489,6 +2493,25 @@
           "misses": 5
         },
         {
+          "input": "tacacs server T1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge-1(config-server-tacacs)#",
+          "done": [
+            "en",
+            "int",
+            "ip",
+            "ver"
+          ],
+          "hints": 0,
+          "misses": 5
+        },
+        {
           "input": "end",
           "reply": {
             "kind": "command",
@@ -3101,6 +3124,206 @@
             "finished": false
           },
           "prompt": "Edge#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "conf t",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "ip access-list ext IN",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-ext-nacl)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "20 deny ip any any",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-ext-nacl)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "5 permit udp any any eq 67",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-ext-nacl)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "do sh run | sec access-list",
+          "reply": {
+            "kind": "command",
+            "output": "ip access-list extended IN\n 5 permit udp any any eq 67\n 20 deny ip any any",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-ext-nacl)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "remark last",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-ext-nacl)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "do sh run | sec access-list",
+          "reply": {
+            "kind": "command",
+            "output": "ip access-list extended IN\n 20 deny ip any any\n 5 permit udp any any eq 67\n remark last",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-ext-nacl)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "tacacs server T1",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-server-tacacs)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "address ipv4 10.0.0.5",
+          "reply": {
+            "kind": "command",
+            "output": "",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-server-tacacs)#",
+          "done": [
+            "ip",
+            "up",
+            "passive",
+            "check",
+            "save"
+          ],
+          "hints": 0,
+          "misses": 2
+        },
+        {
+          "input": "do sh run | sec tacacs",
+          "reply": {
+            "kind": "command",
+            "output": "tacacs server T1\n address ipv4 10.0.0.5",
+            "completed": [],
+            "clear": false,
+            "finished": false
+          },
+          "prompt": "Edge(config-server-tacacs)#",
           "done": [
             "ip",
             "up",

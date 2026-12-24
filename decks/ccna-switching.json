@@ -1236,6 +1236,744 @@
       "category": "Network Rules",
       "difficulty": "intermediate",
       "explanation": "Every switch port is one: three PCs and the link to R1 make 4. The hub, its two PCs and R1's port share one more. There are 2 broadcast domains, one for each router interface."
+    },
+    {
+      "id": "q49",
+      "type": "command",
+      "prompt": "From global configuration mode, make GigabitEthernet0/24 a trunk that carries only VLANs 10 and 20.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "interface GigabitEthernet0/24\nswitchport mode trunk\nswitchport trunk allowed vlan 10,20",
+        "interface GigabitEthernet0/24\nswitchport trunk allowed vlan 10,20\nswitchport mode trunk"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "VLANs & Trunking",
+      "difficulty": "intermediate",
+      "explanation": "To add VLAN 30 later, use 'switchport trunk allowed vlan add 30'. Without 'add' you replace the list."
+    },
+    {
+      "id": "q50",
+      "type": "command",
+      "prompt": "SW1 is a layer 3 switch. From global configuration mode, make 192.168.10.1/24 its gateway address for VLAN 10.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "interface vlan 10\nip address 192.168.10.1 255.255.255.0\nno shutdown",
+        "interface vlan 10\nip address 192.168.10.1 255.255.255.0",
+        "interface vlan 10\nno shutdown\nip address 192.168.10.1 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "VLANs & Trunking",
+      "difficulty": "intermediate",
+      "explanation": "Such an interface is an SVI. The switch also needs 'ip routing' before it routes between VLANs."
+    },
+    {
+      "id": "q51",
+      "type": "multiple-choice",
+      "prompt": "The SVI for VLAN 30 is up/down. What is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A native VLAN"
+        },
+        {
+          "id": "B",
+          "text": "An active port in VLAN 30"
+        },
+        {
+          "id": "C",
+          "text": "A second SVI in VLAN 30"
+        },
+        {
+          "id": "D",
+          "text": "A default route"
+        }
+      ],
+      "answer": "B",
+      "category": "VLANs & Trunking",
+      "difficulty": "intermediate",
+      "explanation": "An SVI comes up when its VLAN exists and at least one port that carries it is up and forwarding."
+    },
+    {
+      "id": "q52",
+      "type": "command",
+      "prompt": "Put this interface into channel group 1 with LACP, so that it starts the negotiation itself.",
+      "shell": "SW1(config-if)#",
+      "accept": [
+        "channel-group 1 mode active"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "EtherChannel",
+      "difficulty": "intermediate",
+      "explanation": "'passive' only answers. Two passive ends never form a channel."
+    },
+    {
+      "id": "q53",
+      "type": "multiple-choice",
+      "prompt": "In 'show etherchannel summary', what does Po1(SU) with Gi0/1(P) and Gi0/2(s) mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gi0/2 is the backup port of the channel"
+        },
+        {
+          "id": "B",
+          "text": "The channel is down on both ports"
+        },
+        {
+          "id": "C",
+          "text": "The channel is up, but Gi0/2 is not part of it"
+        },
+        {
+          "id": "D",
+          "text": "Both ports work in the channel"
+        }
+      ],
+      "answer": "C",
+      "category": "EtherChannel",
+      "difficulty": "intermediate",
+      "explanation": "S is layer 2, U is in use, P is bundled and s is suspended. A suspended port usually has other settings than the rest."
+    },
+    {
+      "id": "q54",
+      "type": "multi-select",
+      "prompt": "Which two settings must be the same on all ports of an EtherChannel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Description"
+        },
+        {
+          "id": "B",
+          "text": "Speed and duplex"
+        },
+        {
+          "id": "C",
+          "text": "Allowed VLANs"
+        },
+        {
+          "id": "D",
+          "text": "MAC address"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "category": "EtherChannel",
+      "difficulty": "intermediate",
+      "explanation": "A port that differs is left out. Make changes on the port-channel interface, which passes them on."
+    },
+    {
+      "id": "q55",
+      "type": "command",
+      "prompt": "From global configuration mode, set GigabitEthernet0/5 for a PC in VLAN 10 and an IP phone in VLAN 110.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "interface GigabitEthernet0/5\nswitchport mode access\nswitchport access vlan 10\nswitchport voice vlan 110",
+        "interface GigabitEthernet0/5\nswitchport mode access\nswitchport voice vlan 110\nswitchport access vlan 10",
+        "interface GigabitEthernet0/5\nswitchport access vlan 10\nswitchport voice vlan 110\nswitchport mode access"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "The phone tags its own frames with VLAN 110. The PC behind it sends without a tag and lands in VLAN 10."
+    },
+    {
+      "id": "q56",
+      "type": "multiple-choice",
+      "prompt": "How does a Cisco phone learn which voice VLAN to use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the DNS server"
+        },
+        {
+          "id": "B",
+          "text": "From the switch, through CDP or LLDP-MED"
+        },
+        {
+          "id": "C",
+          "text": "From spanning tree"
+        },
+        {
+          "id": "D",
+          "text": "From the PC behind it, through its network card"
+        }
+      ],
+      "answer": "B",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "Turn off both protocols on the port and the phone stays in the data VLAN."
+    },
+    {
+      "id": "q57",
+      "type": "matching",
+      "prompt": "Match each PoE standard to the most power a switch port gives.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "802.3af (PoE)",
+          "pair": "15.4 W"
+        },
+        {
+          "id": "B",
+          "text": "802.3at (PoE+)",
+          "pair": "30 W"
+        },
+        {
+          "id": "C",
+          "text": "802.3bt (type 4)",
+          "pair": "90 W"
+        }
+      ],
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "A little gets lost in the cable, so the device receives less. Modern access points often need PoE+ or more."
+    },
+    {
+      "id": "q58",
+      "type": "command",
+      "prompt": "Type the command that shows how much power each port of SW1 gives and how much is left.",
+      "shell": "SW1#",
+      "accept": [
+        "show power inline"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "When the budget is used up, the next phone or access point simply stays dark."
+    },
+    {
+      "id": "q59",
+      "type": "command",
+      "prompt": "Turn on PortFast for this access port.",
+      "shell": "SW1(config-if)#",
+      "accept": [
+        "spanning-tree portfast"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "The port forwards at once and doesn't wait 30 seconds. Use it only where a host is connected, never toward a switch."
+    },
+    {
+      "id": "q60",
+      "type": "multiple-choice",
+      "prompt": "An access point serves three VLANs without a controller. Which port setting does it need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A trunk with the three VLANs"
+        },
+        {
+          "id": "B",
+          "text": "An access port in one of the VLANs"
+        },
+        {
+          "id": "C",
+          "text": "An access port with a voice VLAN"
+        },
+        {
+          "id": "D",
+          "text": "A routed port"
+        }
+      ],
+      "answer": "A",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "An access point that switches client traffic itself tags each SSID with its own VLAN."
+    },
+    {
+      "id": "q61",
+      "type": "multiple-choice",
+      "prompt": "What should happen to switch ports that nobody uses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give each an IP address"
+        },
+        {
+          "id": "B",
+          "text": "Leave them in VLAN 1 so that new hosts work at once"
+        },
+        {
+          "id": "C",
+          "text": "Shut them down and put them in an unused VLAN"
+        },
+        {
+          "id": "D",
+          "text": "Make them trunks"
+        }
+      ],
+      "answer": "C",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "An open port in a meeting room is an open door to the network."
+    },
+    {
+      "id": "q62",
+      "type": "command",
+      "prompt": "From global configuration mode, open ports GigabitEthernet0/1 to 0/12 so that you can set them together.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "interface range GigabitEthernet0/1 - 12",
+        "interface range GigabitEthernet0/1-12"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "Every command after this goes to all twelve ports."
+    },
+    {
+      "id": "q63",
+      "type": "multi-select",
+      "prompt": "Which two settings suit a port for an office PC?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PortFast"
+        },
+        {
+          "id": "B",
+          "text": "Root guard"
+        },
+        {
+          "id": "C",
+          "text": "DHCP snooping trust"
+        },
+        {
+          "id": "D",
+          "text": "BPDU guard"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "PortFast brings the PC online fast. BPDU guard shuts the port when someone connects a switch."
+    },
+    {
+      "id": "q64",
+      "type": "multiple-choice",
+      "prompt": "What does 'switchport nonegotiate' do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops the port from learning MAC addresses"
+        },
+        {
+          "id": "B",
+          "text": "It stops the port from sending DTP"
+        },
+        {
+          "id": "C",
+          "text": "It fixes the speed at 1 Gbit/s"
+        },
+        {
+          "id": "D",
+          "text": "It turns off spanning tree"
+        }
+      ],
+      "answer": "B",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "DTP is how ports agree on a trunk. On a port with a fixed mode it is not needed, and an attacker could use it to get a trunk."
+    },
+    {
+      "id": "q65",
+      "type": "multiple-choice",
+      "prompt": "A server has two VLANs on one network card and tags its frames. What do you set on the switch port?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Access with voice VLAN"
+        },
+        {
+          "id": "B",
+          "text": "Port-channel in mode on"
+        },
+        {
+          "id": "C",
+          "text": "Trunk"
+        },
+        {
+          "id": "D",
+          "text": "Access in the native VLAN"
+        }
+      ],
+      "answer": "C",
+      "category": "Access Ports",
+      "difficulty": "intermediate",
+      "explanation": "Any device that sends tagged frames for several VLANs needs a trunk, not only switches."
+    },
+    {
+      "id": "q66",
+      "type": "multiple-choice",
+      "prompt": "What is the main difference between CDP and LLDP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CDP is encrypted, LLDP is not"
+        },
+        {
+          "id": "B",
+          "text": "CDP works at layer 3, LLDP at layer 2"
+        },
+        {
+          "id": "C",
+          "text": "CDP is Cisco's own, LLDP is an open standard"
+        },
+        {
+          "id": "D",
+          "text": "CDP is for routers, LLDP for switches"
+        }
+      ],
+      "answer": "C",
+      "category": "CDP and LLDP",
+      "difficulty": "entry",
+      "explanation": "Both send short frames to the direct neighbor. For other brands you need LLDP."
+    },
+    {
+      "id": "q67",
+      "type": "command",
+      "prompt": "From global configuration mode, turn on LLDP for the whole switch.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "lldp run"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "CDP is on by default on Cisco devices and LLDP usually is not."
+    },
+    {
+      "id": "q68",
+      "type": "command",
+      "prompt": "Type the command that shows the IP address and software version of every CDP neighbor.",
+      "shell": "SW1#",
+      "accept": [
+        "show cdp neighbors detail",
+        "show cdp entry *"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "Without 'detail' you only get name, ports, platform and capabilities."
+    },
+    {
+      "id": "q69",
+      "type": "multiple-choice",
+      "prompt": "The drawing says that SW1 Gi0/24 goes to SW2 Gi0/24. What does the output show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The link to SW2 is down"
+        },
+        {
+          "id": "B",
+          "text": "SW1 Gi0/24 is connected to SW2 Gi0/12"
+        },
+        {
+          "id": "C",
+          "text": "SW1 Gi0/12 is connected to SW2 Gi0/24"
+        },
+        {
+          "id": "D",
+          "text": "The drawing is right"
+        }
+      ],
+      "answer": "B",
+      "code": "SW1# show cdp neighbors\nDevice ID   Local Intrfce   Holdtme   Capability   Platform    Port ID\nSW2         Gig 0/24        142       S I          WS-C2960X   Gig 0/12",
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "'Local Intrfce' is the port on SW1 and 'Port ID' the port of the neighbor. Correct the drawing."
+    },
+    {
+      "id": "q70",
+      "type": "command",
+      "prompt": "Turn off CDP on this one interface, which leads to the provider.",
+      "shell": "R1(config-if)#",
+      "accept": [
+        "no cdp enable"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "CDP tells everyone on the link your model and software version. 'no cdp run' would turn it off everywhere."
+    },
+    {
+      "id": "q71",
+      "type": "matching",
+      "prompt": "Match each timer to its default value on Cisco devices.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "CDP updates",
+          "pair": "60 seconds"
+        },
+        {
+          "id": "B",
+          "text": "CDP hold time",
+          "pair": "180 seconds"
+        },
+        {
+          "id": "C",
+          "text": "LLDP updates",
+          "pair": "30 seconds"
+        },
+        {
+          "id": "D",
+          "text": "LLDP hold time",
+          "pair": "120 seconds"
+        }
+      ],
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "A neighbor that was unplugged stays in the list until the hold time has run out."
+    },
+    {
+      "id": "q72",
+      "type": "multiple-choice",
+      "prompt": "R1 and R2 are connected through a switch. Which CDP neighbor does R1 show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "R2"
+        },
+        {
+          "id": "B",
+          "text": "None"
+        },
+        {
+          "id": "C",
+          "text": "The switch"
+        },
+        {
+          "id": "D",
+          "text": "Both R2 and the switch"
+        }
+      ],
+      "answer": "C",
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "CDP frames are not passed on, so you only see what is directly connected."
+    },
+    {
+      "id": "q73",
+      "type": "command",
+      "prompt": "Type the command that lists the LLDP neighbors of SW1, one line each.",
+      "shell": "SW1#",
+      "accept": [
+        "show lldp neighbors"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "Capability R is a router, B a bridge or switch, T a telephone and W an access point."
+    },
+    {
+      "id": "q74",
+      "type": "multi-select",
+      "prompt": "Which two can you check in a network drawing with CDP or LLDP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which model is at the other end"
+        },
+        {
+          "id": "B",
+          "text": "Which ports are connected"
+        },
+        {
+          "id": "C",
+          "text": "Which routes the neighbor knows"
+        },
+        {
+          "id": "D",
+          "text": "Which VLANs the hosts use"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "category": "CDP and LLDP",
+      "difficulty": "intermediate",
+      "explanation": "They describe the direct neighbor. For the rest you need other show commands."
+    },
+    {
+      "id": "q75",
+      "type": "command",
+      "prompt": "From global configuration mode, switch SW1 to Rapid PVST+.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "spanning-tree mode rapid-pvst"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "Current Catalyst switches use it by default. Older ones start with pvst."
+    },
+    {
+      "id": "q76",
+      "type": "command",
+      "prompt": "From global configuration mode, make SW1 the root bridge of VLAN 10 with the priority 4096.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "spanning-tree vlan 10 priority 4096"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "Priorities go in steps of 4096, and the lowest wins. The default is 32768 plus the VLAN number."
+    },
+    {
+      "id": "q77",
+      "type": "matching",
+      "prompt": "Match each port role of rapid spanning tree to its job.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Root",
+          "pair": "The best way to the root bridge"
+        },
+        {
+          "id": "B",
+          "text": "Designated",
+          "pair": "Forwards for its segment"
+        },
+        {
+          "id": "C",
+          "text": "Alternate",
+          "pair": "Stands by as another way to the root"
+        },
+        {
+          "id": "D",
+          "text": "Backup",
+          "pair": "Stands by for a designated port of the same switch"
+        }
+      ],
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "An alternate port takes over at once when the root port fails. That is where the speed comes from."
+    },
+    {
+      "id": "q78",
+      "type": "multiple-choice",
+      "prompt": "Which states does a rapid spanning tree port have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Active, standby, listen"
+        },
+        {
+          "id": "B",
+          "text": "Blocking, listening, learning, forwarding"
+        },
+        {
+          "id": "C",
+          "text": "Discarding, learning, forwarding"
+        },
+        {
+          "id": "D",
+          "text": "Down, init, full"
+        }
+      ],
+      "answer": "C",
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "Discarding stands for the old states disabled, blocking and listening."
+    },
+    {
+      "id": "q79",
+      "type": "multiple-choice",
+      "prompt": "Which switch becomes the root bridge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None, because two priorities are the same"
+        },
+        {
+          "id": "B",
+          "text": "SW1"
+        },
+        {
+          "id": "C",
+          "text": "SW3"
+        },
+        {
+          "id": "D",
+          "text": "SW2"
+        }
+      ],
+      "answer": "C",
+      "code": "Switch   Priority   MAC address\nSW1      32768      0011.2222.0001\nSW2      28672      0011.2222.0009\nSW3      28672      0011.2222.0005",
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "SW2 and SW3 share the lowest priority, so the lower MAC address decides."
+    },
+    {
+      "id": "q80",
+      "type": "command",
+      "prompt": "From global configuration mode, turn on BPDU guard for every port that has PortFast.",
+      "shell": "SW1(config)#",
+      "accept": [
+        "spanning-tree portfast bpduguard default",
+        "spanning-tree portfast edge bpduguard default"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "A port that hears a BPDU goes to err-disabled. Newer IOS versions show the word 'edge'."
+    },
+    {
+      "id": "q81",
+      "type": "matching",
+      "prompt": "Match each protection to what it does.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "BPDU guard",
+          "pair": "Shuts the port when a BPDU arrives"
+        },
+        {
+          "id": "B",
+          "text": "Root guard",
+          "pair": "Blocks the port when a better root shows up"
+        },
+        {
+          "id": "C",
+          "text": "Loop guard",
+          "pair": "Blocks the port when expected BPDUs stop"
+        },
+        {
+          "id": "D",
+          "text": "BPDU filter",
+          "pair": "Stops sending BPDUs on the port"
+        }
+      ],
+      "category": "STP Protection",
+      "difficulty": "intermediate",
+      "explanation": "BPDU filter set on an interface also ignores incoming BPDUs, so it can cause a loop. Avoid it."
     }
   ]
 }

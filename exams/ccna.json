@@ -1,0 +1,368 @@
+{
+  "schema": "sparkquill.exam/1",
+  "id": "ccna",
+  "version": "200-301 v2.0",
+  "source": "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics",
+  "checked": "2026-12-24",
+  "mock": {
+    "questions": 100,
+    "minutes": 120,
+    "note": "Cisco gives you 120 minutes and doesn't publish the number of questions, so this mock takes 100. Every question comes from the decks tagged CCNA."
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Network Infrastructure and Connectivity",
+      "weight": 25,
+      "topics": [
+        {
+          "id": "1.1",
+          "title": "Cables, fiber and interface faults",
+          "questions": {
+            "ccna-labs": ["q27", "q28"],
+            "ccna-routing": ["q12"],
+            "network-connectivity": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12"]
+          },
+          "labs": ["cisco-interface-faults"]
+        },
+        {
+          "id": "1.2",
+          "title": "Virtual machines and containers",
+          "questions": {
+            "network-design": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"]
+          }
+        },
+        {
+          "id": "1.3",
+          "title": "IPv4 addresses and subnets",
+          "questions": {
+            "ccna-subnetting": ["q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q43", "q44", "q45", "q47", "q48", "q49", "q50", "q51", "q52", "q53", "q54", "q55", "q56", "q57", "q58", "q59", "q60", "q61", "q62", "q63", "q64", "q65", "q66", "q67", "q68", "q69", "q70"],
+            "ccna-mixed-expert": ["q1", "q2", "q4", "q5", "q7", "q8", "q10", "q11", "q13", "q14"],
+            "ccna-routing": ["q2", "q9", "q10", "q61", "q62", "q63", "q95"]
+          },
+          "labs": ["cisco-troubleshooting"]
+        },
+        {
+          "id": "1.4",
+          "title": "IPv6 addresses",
+          "questions": {
+            "ccna-routing": ["q64", "q65", "q66", "q67", "q68", "q70", "q100", "q101", "q102", "q103", "q104", "q105", "q106", "q107"]
+          },
+          "labs": ["cisco-ipv6-ospfv3"]
+        },
+        {
+          "id": "1.5",
+          "title": "Wireless basics",
+          "questions": {
+            "wireless-networking": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13"]
+          },
+          "labs": ["cisco-edge-ports", "windows-wifi-client"]
+        },
+        {
+          "id": "1.6",
+          "title": "Connecting Windows, macOS and Linux clients",
+          "questions": {
+            "ccna-routing": ["q99"],
+            "network-connectivity": ["q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24"]
+          },
+          "labs": ["windows-network-checks", "linux-networking", "windows-wifi-client"]
+        },
+        {
+          "id": "1.7",
+          "title": "DHCP servers, clients and relays",
+          "questions": {
+            "ccna-routing": ["q97"],
+            "ip-services": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12"]
+          },
+          "labs": ["cisco-router-on-a-stick", "cisco-dhcp-relay"]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Switching and Network Access",
+      "weight": 25,
+      "topics": [
+        {
+          "id": "2.1",
+          "title": "VLANs, trunks and EtherChannel",
+          "questions": {
+            "ccna-labs": ["q25"],
+            "ccna-switching": ["q26", "q27", "q28", "q29", "q30", "q31", "q32", "q36", "q37", "q43", "q44", "q49", "q50", "q51", "q52", "q53", "q54"]
+          },
+          "labs": ["cisco-vlans-and-trunks", "cisco-router-on-a-stick", "cisco-etherchannel"]
+        },
+        {
+          "id": "2.2",
+          "title": "Ports for PCs, phones and access points",
+          "questions": {
+            "ccna-switching": ["q42", "q55", "q56", "q57", "q58", "q59", "q60", "q61", "q62", "q63", "q64", "q65"]
+          },
+          "labs": ["cisco-edge-ports"]
+        },
+        {
+          "id": "2.3",
+          "title": "Mapping neighbors with CDP and LLDP",
+          "questions": {
+            "ccna-labs": ["q3", "q22", "q26"],
+            "ccna-switching": ["q66", "q67", "q68", "q69", "q70", "q71", "q72", "q73", "q74"]
+          },
+          "labs": ["cisco-neighbor-map"]
+        },
+        {
+          "id": "2.4",
+          "title": "Finding Layer 2 and Layer 3 faults",
+          "questions": {
+            "ccna-routing": ["q16"],
+            "ccna-switching": ["q47"],
+            "network-connectivity": ["q25", "q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36"]
+          },
+          "labs": ["cisco-troubleshooting", "cisco-interface-faults"]
+        },
+        {
+          "id": "2.5",
+          "title": "Rapid spanning tree and its protection",
+          "questions": {
+            "ccna-switching": ["q33", "q34", "q35", "q41", "q45", "q46", "q75", "q76", "q77", "q78", "q79", "q80", "q81"]
+          },
+          "labs": ["cisco-spanning-tree"]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "IP Routing",
+      "weight": 20,
+      "topics": [
+        {
+          "id": "3.1",
+          "title": "Reading a routing table",
+          "questions": {
+            "ccna-labs": ["q23", "q24"],
+            "ccna-mixed-expert": ["q3", "q6", "q9", "q12", "q15"],
+            "ccna-subnetting": ["q38", "q39", "q40", "q41", "q42", "q46"],
+            "ccna-routing": ["q1", "q3", "q4", "q8", "q11", "q13", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39", "q40", "q41", "q42", "q45", "q49", "q50", "q52", "q54", "q57", "q60", "q78", "q92", "q93", "q94"]
+          },
+          "labs": ["cisco-static-routes"]
+        },
+        {
+          "id": "3.2",
+          "title": "Static routes",
+          "questions": {
+            "ccna-routing": ["q5", "q6", "q14", "q15", "q43", "q56", "q108", "q109", "q110", "q111", "q112", "q113", "q114", "q115"]
+          },
+          "labs": ["cisco-static-routes"]
+        },
+        {
+          "id": "3.3",
+          "title": "Single-area OSPF",
+          "questions": {
+            "ccna-routing": ["q44", "q46", "q47", "q48", "q51", "q53", "q55", "q58", "q59", "q69", "q71", "q72", "q73", "q74", "q75", "q76", "q77", "q79", "q80", "q81", "q82", "q83", "q84", "q85", "q86", "q87", "q88", "q89", "q90", "q91", "q96", "q98", "q116", "q117", "q118"]
+          },
+          "labs": ["cisco-ospf-single-area", "cisco-ipv6-ospfv3"]
+        },
+        {
+          "id": "3.4",
+          "title": "HSRP and VRRP",
+          "questions": {
+            "ccna-routing": ["q119", "q120", "q121", "q122", "q123", "q124", "q125", "q126", "q127", "q128", "q129", "q130", "q131"]
+          },
+          "labs": ["cisco-gateway-redundancy"]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Network Services and Security",
+      "weight": 20,
+      "topics": [
+        {
+          "id": "4.1",
+          "title": "Local users and AAA",
+          "questions": {
+            "ccna-security": ["q1", "q2", "q3", "q4", "q5", "q8", "q10", "q11", "q13", "q14", "q15", "q26", "q27", "q30", "q31", "q32"]
+          },
+          "labs": ["cisco-secure-access", "cisco-aaa-tacacs"]
+        },
+        {
+          "id": "4.2",
+          "title": "Moving files with SCP and SFTP",
+          "questions": {
+            "network-operations": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9"]
+          },
+          "labs": ["cisco-file-transfer"]
+        },
+        {
+          "id": "4.3",
+          "title": "NAT and PAT",
+          "questions": {
+            "ip-services": ["q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25"]
+          },
+          "labs": ["cisco-nat-pat"]
+        },
+        {
+          "id": "4.4",
+          "title": "DNS records",
+          "questions": {
+            "ip-services": ["q26", "q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37"]
+          },
+          "labs": ["linux-dns-and-routes"]
+        },
+        {
+          "id": "4.5",
+          "title": "IPsec VPNs",
+          "questions": {
+            "ccna-security": ["q16"],
+            "access-lists-and-vpns": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11"]
+          }
+        },
+        {
+          "id": "4.6",
+          "title": "Access lists",
+          "questions": {
+            "ccna-labs": ["q29", "q30"],
+            "ccna-subnetting": ["q9"],
+            "access-lists-and-vpns": ["q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24"]
+          },
+          "labs": ["cisco-secure-access", "cisco-access-lists"]
+        },
+        {
+          "id": "4.7",
+          "title": "Layer 2 security",
+          "questions": {
+            "ccna-security": ["q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q28", "q29", "q33", "q34", "q35", "q36"],
+            "ccna-switching": ["q38", "q39", "q40"]
+          },
+          "labs": ["cisco-port-security"]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "AI, and Network Operations and Management",
+      "weight": 10,
+      "topics": [
+        {
+          "id": "5.1",
+          "title": "AI agents in network operations",
+          "questions": {
+            "network-operations": ["q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19"]
+          }
+        },
+        {
+          "id": "5.2",
+          "title": "Prompts for network work",
+          "questions": {
+            "network-operations": ["q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28", "q29"]
+          }
+        },
+        {
+          "id": "5.3",
+          "title": "Ways to manage a network",
+          "questions": {
+            "network-operations": ["q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38"]
+          }
+        },
+        {
+          "id": "5.4",
+          "title": "SNMP",
+          "questions": {
+            "network-operations": ["q39", "q40", "q41", "q42", "q43", "q44", "q45", "q46", "q47", "q48"]
+          },
+          "labs": ["cisco-monitoring"]
+        },
+        {
+          "id": "5.5",
+          "title": "Configuration management with Ansible",
+          "questions": {
+            "network-operations": ["q49", "q50", "q51", "q52", "q53", "q54", "q55", "q56", "q57", "q58", "q59"]
+          },
+          "labs": ["ansible-network-settings"]
+        },
+        {
+          "id": "5.6",
+          "title": "Reading syslog messages",
+          "questions": {
+            "network-operations": ["q60", "q61", "q62", "q63", "q64", "q65", "q66", "q67", "q68", "q69", "q70", "q71"]
+          },
+          "labs": ["cisco-monitoring"]
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "title": "Foundations and topics of v1.1",
+      "topics": [
+        {
+          "id": "base-cli",
+          "title": "Working on the Cisco command line",
+          "questions": {
+            "ccna-labs": ["q1", "q2", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20"],
+            "ccna-security": ["q12"]
+          },
+          "labs": ["cisco-ios-basics"]
+        },
+        {
+          "id": "base-numbers",
+          "title": "Binary and hexadecimal",
+          "questions": {
+            "ccna-subnetting": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q10", "q11", "q12", "q13", "q14", "q71"]
+          }
+        },
+        {
+          "id": "base-osi",
+          "title": "The OSI model",
+          "questions": {
+            "osi-model": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q10", "q11", "q12", "q13", "q14", "q15"],
+            "ccna-routing": ["q7"]
+          }
+        },
+        {
+          "id": "base-switching",
+          "title": "How switches forward frames",
+          "questions": {
+            "ccna-switching": ["q1", "q2", "q3", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25"],
+            "ccna-labs": ["q21"]
+          }
+        },
+        {
+          "id": "base-designs",
+          "title": "Devices and network designs",
+          "questions": {
+            "ccna-switching": ["q4", "q5", "q6", "q48"],
+            "network-design": ["q11", "q12", "q13", "q14", "q15", "q16", "q17"]
+          }
+        },
+        {
+          "id": "base-services",
+          "title": "TCP, UDP, NTP and QoS",
+          "questions": {
+            "network-design": ["q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28"]
+          },
+          "labs": ["cisco-monitoring"]
+        },
+        {
+          "id": "base-security",
+          "title": "Threats, passwords and policies",
+          "questions": {
+            "ccna-security": ["q6", "q7", "q9", "q37", "q38", "q39", "q40", "q41", "q42"]
+          }
+        },
+        {
+          "id": "base-wlan",
+          "title": "Access points and controllers",
+          "questions": {
+            "wireless-networking": ["q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21"]
+          }
+        },
+        {
+          "id": "base-automation",
+          "title": "Controllers, REST APIs and JSON",
+          "questions": {
+            "network-operations": ["q72", "q73", "q74", "q75", "q76", "q77", "q78", "q79", "q80", "q81"]
+          }
+        }
+      ]
+    }
+  ]
+}

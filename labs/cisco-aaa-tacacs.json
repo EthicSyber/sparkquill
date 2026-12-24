@@ -1,0 +1,190 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-aaa-tacacs",
+  "title": "Cisco security: central logins with AAA",
+  "description": "Check every login against a TACACS+ server, and keep a local account for the day the server is gone.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "network-security",
+    "aaa",
+    "tacacs"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "advanced",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "Twelve admins, forty devices, and everyone shares one password. When somebody leaves, forty devices need a new one. From now on a TACACS+ server at 10.0.99.20 checks who you are.\n\n  AAA   authentication (who are you?), authorization (what may you do?), accounting (what did you do?)\n\n  username NAME privilege 15 secret SECRET          the way in when the server is down\n  aaa new-model                                     turn AAA on\n  tacacs server NAME                                address and shared key\n  aaa authentication login default group tacacs+ local\n  aaa authorization exec default group tacacs+ local\n\nThe methods are tried from left to right. The next one only counts when the server doesn't answer, not when it says no.\n\nTACACS+ (TCP 49) encrypts the whole message and can check single commands. RADIUS (UDP 1812 and 1813) hides only the password and is the usual choice for users and Wi-Fi.\n\nDo it in this order: create the local account first. aaa new-model changes the login on every line at once, and you don't want to lock yourself out.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "user",
+      "task": "Create the emergency account breakglass with privilege 15 and the secret Ember!Glass42.",
+      "hint": "username breakglass privilege 15 secret Ember!Glass42",
+      "accept": [
+        "username breakglass privilege 15 secret Ember!Glass42"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "secret stores a hash. password would store the word itself, or a code that anybody can turn back."
+    },
+    {
+      "id": "new",
+      "task": "Turn AAA on.",
+      "hint": "aaa new-model",
+      "accept": [
+        "aaa new-model"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "From this moment every line uses AAA. Until you say otherwise, that means the local accounts."
+    },
+    {
+      "id": "srv",
+      "task": "Add a TACACS+ server called TAC1.",
+      "hint": "tacacs server TAC1",
+      "accept": [
+        "tacacs server TAC1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-server-tacacs)#"
+    },
+    {
+      "id": "addr",
+      "task": "Its address is 10.0.99.20.",
+      "hint": "address ipv4 10.0.99.20",
+      "accept": [
+        "address ipv4 10.0.99.20"
+      ],
+      "match": "abbrev",
+      "in": "(config-server-tacacs)#",
+      "section": "tacacs server TAC1",
+      "explanation": "R1 will talk to it on TCP port 49."
+    },
+    {
+      "id": "key",
+      "task": "The shared key is Quill-7731.",
+      "hint": "key Quill-7731",
+      "accept": [
+        "key Quill-7731"
+      ],
+      "match": "abbrev",
+      "in": "(config-server-tacacs)#",
+      "explanation": "The same key has to be on the server. When it differs, every login fails and falls back to the next method.",
+      "section": "tacacs server TAC1"
+    },
+    {
+      "id": "auth",
+      "task": "Check logins with TACACS+ first, and with the local accounts when no server answers.",
+      "hint": "aaa authentication login default group tacacs+ local",
+      "accept": [
+        "aaa authentication login default group tacacs+ local"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "default covers every line that has no list of its own: console and VTY."
+    },
+    {
+      "id": "exec",
+      "task": "Let the server decide who gets a shell and with which privilege. Fall back to local.",
+      "hint": "aaa authorization exec default group tacacs+ local",
+      "accept": [
+        "aaa authorization exec default group tacacs+ local"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Now the server can send one admin straight to privilege 15 and another one to privilege 1."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "exec"
+    },
+    {
+      "id": "test",
+      "task": "Test the server with the account ada and the password Test-Only-1, before you log out.",
+      "hint": "test aaa group tacacs+ ada Test-Only-1 legacy",
+      "accept": [
+        "test aaa group tacacs+ ada Test-Only-1 legacy"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Attempting authentication test to server-group tacacs+ using tacacs+\nUser was successfully authenticated.",
+      "explanation": "Keep this session open until the test works. It is your way back in.",
+      "after": "exec"
+    },
+    {
+      "id": "show",
+      "task": "Show the counters of the server.",
+      "hint": "show tacacs",
+      "accept": [
+        "show tacacs"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Tacacs+ Server -  public  :\n               Server name: TAC1\n            Server address: 10.0.99.20\n               Server port: 49\n              Socket opens:          1\n             Socket closes:          1\n             Socket aborts:          0\n             Socket errors:          0\n           Socket Timeouts:          0\n   Failed Connect Attempts:          0\n        Total Packets Sent:          3\n        Total Packets Recv:          3",
+      "explanation": "Packets were sent and received, and there are no failed connects. Errors here mean the network or the address. A wrong key shows up as failed logins.",
+      "after": "key"
+    },
+    {
+      "id": "run",
+      "task": "Show the AAA lines of the running-config.",
+      "hint": "show running-config | include aaa",
+      "accept": [
+        "show running-config | include aaa",
+        "show running-config | section aaa"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "after": "exec",
+      "explanation": "Three lines: AAA is on, who may log in, and what they get."
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show users"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "    Line       User       Host(s)              Idle       Location\n*  2 vty 0     ops        idle                 00:00:00   10.0.99.31\n\n  Interface    User               Mode         Idle     Peer Address"
+    }
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\nip domain name example.net\ninterface GigabitEthernet0/0\n description Management\n ip address 10.0.99.1 255.255.255.0\nip ssh version 2\nline con 0\n logging synchronous\nline vty 0 4\n login local\n transport input ssh"
+}

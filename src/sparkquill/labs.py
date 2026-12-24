@@ -465,6 +465,7 @@ IOS_SUBMODES = (
     (r"ip[ \t]+access-list[ \t]+extended[ \t]+[^ \t]+", "(config-ext-nacl)#"),
     (r"ip[ \t]+dhcp[ \t]+pool[ \t]+[^ \t]+", "(dhcp-config)#"),
     (r"route-map[ \t]+[^ \t]+(?:[ \t]+(?:permit|deny))?(?:[ \t]+[0-9]+)?", "(config-route-map)#"),
+    (r"tacacs[ \t]+server[ \t]+[^ \t]+", "(config-server-tacacs)#"),
 )
 _IOS_HOSTNAME = re.compile(r"(?:hostname|hostnam|hostna|hostn|host|hos|ho)[ \t]+([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}[A-Za-z0-9])?)",
                            re.IGNORECASE | re.ASCII)

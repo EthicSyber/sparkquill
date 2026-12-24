@@ -1,0 +1,248 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-interface-faults",
+  "title": "Cisco troubleshooting: slow, dead and noisy ports",
+  "description": "Read the status and the error counters of four switch ports, then fix a duplex mismatch, a closed port and one that shut itself down.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "switching",
+    "troubleshooting",
+    "interfaces"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "SW1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "Four desks have complained about SW1:\n\n  F0/3   a machine controller: it works, but file copies crawl\n  F0/7   stopped working this morning\n  F0/9   new desk, the port never worked\n  F0/12  the connection drops now and then\n\nDon't guess. The switch already knows which layer each problem is on.\n\n  show interfaces status                 one line for each port: connected, notconnect, disabled, err-disabled\n  show interfaces f0/3                   duplex, speed and the error counters\n  show interfaces status err-disabled    why a port shut itself down\n  show interfaces counters errors        the error counters of every port\n\nThe controller's network card is fixed to 100 Mb/s and full duplex, and the maker doesn't let you change that.\n\nLate collisions on one side usually mean a duplex mismatch. CRC errors without collisions point at the cable, a connector or interference.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "status",
+      "task": "Show the status of every port, one line each.",
+      "hint": "show interfaces status",
+      "accept": [
+        "show interfaces status"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port      Name               Status       Vlan       Duplex  Speed Type\nFa0/1                        connected    10         a-full  a-100 10/100BaseTX\nFa0/2                        connected    10         a-full  a-100 10/100BaseTX\nFa0/3     Desk 3             connected    10         a-half  a-100 10/100BaseTX\nFa0/4                        notconnect   10           auto   auto 10/100BaseTX\nFa0/5                        notconnect   10           auto   auto 10/100BaseTX\nFa0/6                        notconnect   10           auto   auto 10/100BaseTX\nFa0/7     Desk 7             err-disabled 10           auto   auto 10/100BaseTX\nFa0/8                        notconnect   10           auto   auto 10/100BaseTX\nFa0/9     Desk 9             disabled     10           auto   auto 10/100BaseTX\nFa0/10                       notconnect   10           auto   auto 10/100BaseTX\nFa0/11                       notconnect   10           auto   auto 10/100BaseTX\nFa0/12    Desk 12            connected    10         a-full  a-100 10/100BaseTX\nGi0/1     Uplink             connected    trunk      a-full a-1000 10/100/1000BaseTX",
+      "explanation": "disabled means somebody typed shutdown. err-disabled means the switch did it by itself. The a- means negotiated: F0/3 ended up with a-half, and every other port has a-full."
+    },
+    {
+      "id": "f3",
+      "task": "Look at F0/3 in detail.",
+      "hint": "show interfaces f0/3",
+      "accept": [
+        "show interfaces FastEthernet0/3"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "FastEthernet0/3 is up, line protocol is up (connected)\n  Hardware is Fast Ethernet, address is 0011.2233.4403 (bia 0011.2233.4403)\n  Description: Desk 3\n  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec,\n     reliability 255/255, txload 1/255, rxload 1/255\n  Encapsulation ARPA, loopback not set\n  Keepalive set (10 sec)\n  Half-duplex, 100Mb/s, media type is 10/100BaseTX\n     612480 packets input, 401772190 bytes, 0 no buffer\n     Received 1377 broadcasts (1204 multicasts)\n     0 runts, 0 giants, 0 throttles\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     0 watchdog, 1204 multicast, 0 pause input\n     0 input packets with dribble condition detected\n     918223 packets output, 702118344 bytes, 0 underruns\n     0 output errors, 8841 collisions, 1 interface resets\n     0 unknown protocol drops\n     0 babbles, 3127 late collision, 0 deferred",
+      "explanation": "Up, so layer 1 looks fine, but it runs at half duplex and counts late collisions. The controller runs at full duplex and sends whenever it wants. That is a duplex mismatch."
+    },
+    {
+      "id": "f12",
+      "task": "Look at F0/12 in detail.",
+      "hint": "show interfaces f0/12",
+      "accept": [
+        "show interfaces FastEthernet0/12"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "FastEthernet0/12 is up, line protocol is up (connected)\n  Hardware is Fast Ethernet, address is 0011.2233.440c (bia 0011.2233.440c)\n  Description: Desk 12\n  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec,\n     reliability 255/255, txload 1/255, rxload 1/255\n  Encapsulation ARPA, loopback not set\n  Keepalive set (10 sec)\n  Full-duplex, 100Mb/s, media type is 10/100BaseTX\n     612480 packets input, 401772190 bytes, 0 no buffer\n     Received 1377 broadcasts (1204 multicasts)\n     0 runts, 0 giants, 0 throttles\n     4433 input errors, 4419 CRC, 0 frame, 0 overrun, 0 ignored\n     0 watchdog, 1204 multicast, 0 pause input\n     0 input packets with dribble condition detected\n     918223 packets output, 702118344 bytes, 0 underruns\n     0 output errors, 0 collisions, 1 interface resets\n     0 unknown protocol drops\n     0 babbles, 0 late collision, 0 deferred",
+      "explanation": "Full duplex and no collisions, but thousands of CRC errors: frames arrive damaged. No command fixes that. Replace the patch cable first, then test the wall socket."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "i3",
+      "task": "Open F0/3.",
+      "hint": "interface f0/3",
+      "accept": [
+        "interface FastEthernet0/3"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "speed",
+      "task": "Set the speed to 100 Mb/s, like the controller.",
+      "hint": "speed 100",
+      "accept": [
+        "speed 100"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "The controller doesn't negotiate. SW1 can sense the speed by itself, but not the duplex, so it has to assume half.",
+      "section": "interface FastEthernet0/3"
+    },
+    {
+      "id": "duplex",
+      "task": "Set the duplex to full, like the controller.",
+      "hint": "duplex full",
+      "accept": [
+        "duplex full"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/3, changed state to down\n%LINK-3-UPDOWN: Interface FastEthernet0/3, changed state to down\n%LINK-3-UPDOWN: Interface FastEthernet0/3, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/3, changed state to up",
+      "explanation": "Both ends now have the same fixed settings. The better habit is auto on both ends. Auto on one end and fixed on the other gives you this mismatch.",
+      "section": "interface FastEthernet0/3"
+    },
+    {
+      "id": "i9",
+      "task": "Open F0/9, the new desk.",
+      "hint": "interface f0/9",
+      "accept": [
+        "interface FastEthernet0/9"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "noshut",
+      "task": "Turn the port on.",
+      "hint": "no shutdown",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-3-UPDOWN: Interface FastEthernet0/9, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/9, changed state to up",
+      "section": "interface FastEthernet0/9"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "noshut"
+    },
+    {
+      "id": "why",
+      "task": "Find out why F0/7 shut itself down.",
+      "hint": "show interfaces status err-disabled",
+      "accept": [
+        "show interfaces status err-disabled"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port      Name               Status       Reason               Err-disabled Vlans\nFa0/7     Desk 7             err-disabled bpduguard",
+      "explanation": "BPDU guard: a switch was plugged into the desk port. Take the switch away before you turn the port on again, or it closes again at once."
+    },
+    {
+      "id": "i7",
+      "task": "The extra switch is gone. Open F0/7.",
+      "hint": "conf t, then interface f0/7",
+      "accept": [
+        "interface FastEthernet0/7"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "after": "why"
+    },
+    {
+      "id": "shut",
+      "task": "Shut the port down first.",
+      "hint": "shutdown",
+      "accept": [
+        "shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-5-CHANGED: Interface FastEthernet0/7, changed state to administratively down",
+      "explanation": "An err-disabled port stays closed until you shut it down and turn it on again (or errdisable recovery does it).",
+      "after": "i7",
+      "section": "interface FastEthernet0/7"
+    },
+    {
+      "id": "noshut7",
+      "task": "Turn it on again.",
+      "hint": "no shutdown",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-3-UPDOWN: Interface FastEthernet0/7, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/7, changed state to up",
+      "after": "shut",
+      "section": "interface FastEthernet0/7"
+    },
+    {
+      "id": "status2",
+      "task": "Show the status of every port again. You can stay in configuration mode.",
+      "hint": "do show interfaces status",
+      "accept": [
+        "show interfaces status"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port      Name               Status       Vlan       Duplex  Speed Type\nFa0/1                        connected    10         a-full  a-100 10/100BaseTX\nFa0/2                        connected    10         a-full  a-100 10/100BaseTX\nFa0/3     Desk 3             connected    10           full    100 10/100BaseTX\nFa0/4                        notconnect   10           auto   auto 10/100BaseTX\nFa0/5                        notconnect   10           auto   auto 10/100BaseTX\nFa0/6                        notconnect   10           auto   auto 10/100BaseTX\nFa0/7     Desk 7             connected    10         a-full  a-100 10/100BaseTX\nFa0/8                        notconnect   10           auto   auto 10/100BaseTX\nFa0/9     Desk 9             connected    10         a-full  a-100 10/100BaseTX\nFa0/10                       notconnect   10           auto   auto 10/100BaseTX\nFa0/11                       notconnect   10           auto   auto 10/100BaseTX\nFa0/12    Desk 12            connected    10         a-full  a-100 10/100BaseTX\nGi0/1     Uplink             connected    trunk      a-full a-1000 10/100/1000BaseTX",
+      "explanation": "Three desks work: F0/3 shows full and 100, set by hand, and nothing is disabled any more. F0/12 still needs a new cable.",
+      "after": "noshut7"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "end, then copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload.",
+      "after": "status2"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show interfaces counters errors"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Port        Align-Err     FCS-Err    Xmit-Err     Rcv-Err  UnderSize  OutDiscards\nFa0/3               0           0           0           0          0            0\nFa0/12             14        4419           0        4433          0            0\n\nPort      Single-Col  Multi-Col   Late-Col  Excess-Col  Carri-Sen      Runts     Giants\nFa0/3           4102       1612       3127           0          0          0          0\nFa0/12             0          0          0           0          0          0          0"
+    },
+    {
+      "accept": [
+        "show interfaces FastEthernet0/7"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "FastEthernet0/7 is down, line protocol is down (err-disabled)\n  Hardware is Fast Ethernet, address is 0011.2233.4407 (bia 0011.2233.4407)\n  Description: Desk 7"
+    },
+    {
+      "accept": [
+        "show interfaces FastEthernet0/9"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "FastEthernet0/9 is administratively down, line protocol is down (disabled)\n  Hardware is Fast Ethernet, address is 0011.2233.4409 (bia 0011.2233.4409)\n  Description: Desk 9"
+    }
+  ],
+  "config": "version 15.2\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname SW1\nvtp mode transparent\nspanning-tree mode rapid-pvst\nspanning-tree extend system-id\nvlan 10\n name STAFF\ninterface FastEthernet0/1\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/2\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/3\n description Desk 3\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/4\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/5\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/6\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/7\n description Desk 7\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n spanning-tree bpduguard enable\ninterface FastEthernet0/8\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/9\n description Desk 9\n switchport access vlan 10\n switchport mode access\n shutdown\n spanning-tree portfast\ninterface FastEthernet0/10\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/11\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface FastEthernet0/12\n description Desk 12\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\ninterface GigabitEthernet0/1\n description Uplink\n switchport mode trunk\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

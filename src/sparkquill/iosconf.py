@@ -34,13 +34,18 @@ GRAMMAR: dict[str, list[str]] = {
         "service password-encryption",
         "no service password-encryption",
         "hostname|<word>",
+        "boot system <word>",
         "logging buffered|<num>",
         "enable secret|<secret>",
         "enable password|<word>",
         "aaa new-model",
         "no aaa new-model",
+        "aaa authentication login <word>|<line>",
+        "aaa authorization exec <word>|<line>",
+        "aaa accounting exec <word>|<line>",
         "errdisable recovery cause <word>",
         "errdisable recovery interval|<num>",
+        "ip routing",
         "ip dhcp excluded-address <ip> <ip>",
         "ip dhcp excluded-address <ip>",
         "ip dhcp pool <word> > dhcp",
@@ -68,6 +73,7 @@ GRAMMAR: dict[str, list[str]] = {
         "spanning-tree vlan <word> priority|<num>",
         "spanning-tree vlan <word> root primary = spanning-tree vlan <word> priority 24576",
         "spanning-tree vlan <word> root secondary = spanning-tree vlan <word> priority 28672",
+        "lldp run",
         "vlan <vlans> > vlan",
         "interface range <ifs> > interface",
         "interface <if> > interface",
@@ -96,6 +102,7 @@ GRAMMAR: dict[str, list[str]] = {
         "ip ssh version|<num>",
         "ip ssh time-out|<num>",
         "ip ssh authentication-retries|<num>",
+        "ip scp server enable",
         "ip as-path access-list <num> (permit|deny) <line>",
         "ip community-list standard <word> (permit|deny) <line>",
         "ip access-list standard <word> > acl",
@@ -106,6 +113,7 @@ GRAMMAR: dict[str, list[str]] = {
         "logging trap|<word>",
         "ipv6 route <v6> <if> <v6>",
         "ipv6 route <v6> <v6>",
+        "ipv6 route <v6> <v6> <num>",
         "ipv6 route <v6> <if>",
         "ipv6 router ospf <num> > ospf6",
         "ipv6 router eigrp <num> > eigrp6",
@@ -115,6 +123,11 @@ GRAMMAR: dict[str, list[str]] = {
         "access-list <num> remark <line>",
         "access-list <num> (permit|deny) <line>",
         "snmp-server community <word> (ro|rw)",
+        "snmp-server location|<line>",
+        "snmp-server contact|<line>",
+        "snmp-server enable traps|<line>",
+        "snmp-server host <ip> version 2c <word>",
+        "tacacs server <word> > tacacs",
         "banner motd|<banner>",
         "line (con|vty|aux) <num> <num> > line",
         "line (con|vty|aux) <num> > line",
@@ -152,6 +165,8 @@ GRAMMAR: dict[str, list[str]] = {
         "standby <num> priority|<num>",
         "standby <num> preempt",
         "standby <num> track <num> decrement <num>",
+        "vrrp <num> ip|<ip>",
+        "vrrp <num> priority|<num>",
         "switchport access vlan|<num>",
         "switchport trunk encapsulation|dot1q",
         "switchport trunk native vlan|<num>",
@@ -263,6 +278,7 @@ GRAMMAR: dict[str, list[str]] = {
         "passive-interface <if>",
         "default-information originate|<rest>",
     ],
+    "tacacs": ["address ipv4|<ip>", "key|<word>"],
     "eigrp6": ["passive-interface <if>", "eigrp router-id|<ip>", "no shutdown"],
     "vlan": ["name|<word>"],
     "dhcp": [
@@ -728,9 +744,14 @@ class IosConfig:
 
     @staticmethod
     def _ordered(section: Section) -> list[str]:
-        """A section's lines in IOS's order. BGP keeps the lines of one neighbor together; access lists keep yours."""
+        """A section's lines in IOS's order. BGP keeps the lines of one neighbor together.
+
+        Access lists keep your order, or go by number when every line has one.
+        """
         if section.kind == "acl":
-            return [s.text for s in section.lines]
+            texts = [s.text for s in section.lines]
+            numbered = all(_NUM.fullmatch(t.split(" ")[0]) for t in texts)
+            return sorted(texts, key=lambda t: int(t.split(" ")[0])) if numbered else texts
         first: dict[str, int] = {}
         keyed = []
         for n, s in enumerate(section.lines):

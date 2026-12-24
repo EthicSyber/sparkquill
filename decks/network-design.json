@@ -1,0 +1,775 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "network-design",
+  "title": "Network Devices, Virtualization and Services",
+  "description": "What routers, switches and firewalls do, how networks are laid out, virtual machines and containers, and TCP, UDP, NTP and QoS. For the CCNA. Not affiliated with or endorsed by Cisco.",
+  "tags": [
+    "networking",
+    "network-basics",
+    "network-services",
+    "ccna",
+    "virtualization",
+    "qos"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What does a hypervisor do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives addresses to virtual machines"
+        },
+        {
+          "id": "B",
+          "text": "It encrypts the disks of a server and backs them up"
+        },
+        {
+          "id": "C",
+          "text": "It joins several switches into one"
+        },
+        {
+          "id": "D",
+          "text": "It shares one computer among virtual machines"
+        }
+      ],
+      "answer": "D",
+      "category": "Virtualization",
+      "difficulty": "entry",
+      "explanation": "It gives every virtual machine its share of CPU, memory, disk and network."
+    },
+    {
+      "id": "q2",
+      "type": "matching",
+      "prompt": "Match each hypervisor type to where it runs.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Type 1",
+          "pair": "Directly on the hardware"
+        },
+        {
+          "id": "B",
+          "text": "Type 2",
+          "pair": "As a program on an operating system"
+        }
+      ],
+      "decoys": [
+        "Inside a container"
+      ],
+      "category": "Virtualization",
+      "difficulty": "entry",
+      "explanation": "ESXi, Hyper-V and KVM are type 1 and run in data centers. VirtualBox is type 2 and runs on a laptop."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What do all containers on a host share?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same root folder"
+        },
+        {
+          "id": "B",
+          "text": "The same IP address"
+        },
+        {
+          "id": "C",
+          "text": "The kernel of the host"
+        },
+        {
+          "id": "D",
+          "text": "One set of processes"
+        }
+      ],
+      "answer": "C",
+      "category": "Virtualization",
+      "difficulty": "intermediate",
+      "explanation": "A virtual machine brings its own kernel. A container only brings the program and what it needs, so it starts in seconds and stays small."
+    },
+    {
+      "id": "q4",
+      "type": "multi-select",
+      "prompt": "Which two are advantages of containers over virtual machines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They start faster"
+        },
+        {
+          "id": "B",
+          "text": "They are separated from the host more strictly"
+        },
+        {
+          "id": "C",
+          "text": "They take less disk and memory"
+        },
+        {
+          "id": "D",
+          "text": "They can run another kernel than the host"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "category": "Virtualization",
+      "difficulty": "intermediate",
+      "explanation": "The shared kernel makes them light, and it is also why the wall around them is thinner."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "How do two virtual machines on the same host and in the same VLAN reach each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Through the host's virtual switch"
+        },
+        {
+          "id": "B",
+          "text": "Through a cable between two ports"
+        },
+        {
+          "id": "C",
+          "text": "Through the hypervisor's web page"
+        },
+        {
+          "id": "D",
+          "text": "Through the nearest router"
+        }
+      ],
+      "answer": "A",
+      "category": "Virtualization",
+      "difficulty": "intermediate",
+      "explanation": "The virtual switch forwards by MAC address, like a real one. The frames never leave the host."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "A server hosts virtual machines in VLANs 10, 20 and 30. How should its switch port be set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a trunk that carries the three VLANs"
+        },
+        {
+          "id": "B",
+          "text": "As a routed port with three addresses"
+        },
+        {
+          "id": "C",
+          "text": "As a port with port security for one MAC"
+        },
+        {
+          "id": "D",
+          "text": "As an access port in VLAN 10"
+        }
+      ],
+      "answer": "A",
+      "category": "Virtualization",
+      "difficulty": "intermediate",
+      "explanation": "The virtual switch tags the frames of each machine. Port security with a limit of one would shut the port as soon as the second machine sends."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "Virtual machines on one host use separate routing tables for two customers with the same address range. What makes that possible on a router?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "VRF"
+        },
+        {
+          "id": "B",
+          "text": "NTP"
+        },
+        {
+          "id": "C",
+          "text": "STP"
+        },
+        {
+          "id": "D",
+          "text": "LACP"
+        }
+      ],
+      "answer": "A",
+      "category": "Virtualization",
+      "difficulty": "intermediate",
+      "explanation": "A VRF is a separate routing table on the same router. Overlapping addresses don't meet."
+    },
+    {
+      "id": "q8",
+      "type": "true-false",
+      "prompt": "A virtual machine has its own operating system and its own virtual network card.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Virtualization",
+      "difficulty": "entry",
+      "explanation": "To the network it looks like a separate computer with its own MAC and IP address."
+    },
+    {
+      "id": "q9",
+      "type": "matching",
+      "prompt": "Match each cloud model to what you still manage yourself.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "IaaS",
+          "pair": "The operating system and everything on it"
+        },
+        {
+          "id": "B",
+          "text": "PaaS",
+          "pair": "Your program and its data"
+        },
+        {
+          "id": "C",
+          "text": "SaaS",
+          "pair": "Only your users and settings"
+        }
+      ],
+      "category": "Virtualization",
+      "difficulty": "intermediate",
+      "explanation": "From infrastructure to software, the provider takes over more and more."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Your virtual machines lose their network when the physical port of the host goes down. What avoids this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A larger MTU on the virtual switch"
+        },
+        {
+          "id": "B",
+          "text": "A second IP address on each machine"
+        },
+        {
+          "id": "C",
+          "text": "Two physical links from the virtual switch"
+        },
+        {
+          "id": "D",
+          "text": "A snapshot of each machine, taken every hour"
+        }
+      ],
+      "answer": "C",
+      "category": "Virtualization",
+      "difficulty": "advanced",
+      "explanation": "Give the virtual switch two uplinks, best to two switches. The machines don't notice when one fails."
+    },
+    {
+      "id": "q11",
+      "type": "matching",
+      "prompt": "Match each device to its main job.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Router",
+          "pair": "Connects different networks"
+        },
+        {
+          "id": "B",
+          "text": "Layer 2 switch",
+          "pair": "Connects hosts in one network"
+        },
+        {
+          "id": "C",
+          "text": "Firewall",
+          "pair": "Decides which traffic is allowed"
+        },
+        {
+          "id": "D",
+          "text": "Access point",
+          "pair": "Connects wireless clients"
+        }
+      ],
+      "category": "Devices and Designs",
+      "difficulty": "entry",
+      "explanation": "A layer 3 switch does the first two jobs, and many firewalls route as well."
+    },
+    {
+      "id": "q12",
+      "type": "matching",
+      "prompt": "Match each layer of a campus network to its job.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Access",
+          "pair": "Connects PCs, phones and access points"
+        },
+        {
+          "id": "B",
+          "text": "Distribution",
+          "pair": "Joins the access switches and applies policy"
+        },
+        {
+          "id": "C",
+          "text": "Core",
+          "pair": "Moves traffic fast between the distribution blocks"
+        }
+      ],
+      "category": "Devices and Designs",
+      "difficulty": "intermediate",
+      "explanation": "In a collapsed core, one pair of switches does the work of both the distribution and the core layer."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "In a spine-leaf network, what is each leaf switch connected to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One spine switch"
+        },
+        {
+          "id": "B",
+          "text": "Every spine switch"
+        },
+        {
+          "id": "C",
+          "text": "The core router only"
+        },
+        {
+          "id": "D",
+          "text": "Every other leaf switch"
+        }
+      ],
+      "answer": "B",
+      "category": "Devices and Designs",
+      "difficulty": "intermediate",
+      "explanation": "Any two servers are then the same number of hops apart, which suits the server-to-server traffic of a data center."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "What sets a next-generation firewall apart from a plain one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has more than two interfaces"
+        },
+        {
+          "id": "B",
+          "text": "It recognizes applications, not only ports"
+        },
+        {
+          "id": "C",
+          "text": "It works only at layer 2, so it needs no address"
+        },
+        {
+          "id": "D",
+          "text": "It replaces the routing protocol"
+        }
+      ],
+      "answer": "B",
+      "category": "Devices and Designs",
+      "difficulty": "intermediate",
+      "explanation": "It can allow one web application and block another, although both use port 443. Most also stop known attacks."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "Which system stops an attack by itself, and not only reports it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A syslog server"
+        },
+        {
+          "id": "B",
+          "text": "An IPS"
+        },
+        {
+          "id": "C",
+          "text": "A packet capture"
+        },
+        {
+          "id": "D",
+          "text": "An IDS"
+        }
+      ],
+      "answer": "B",
+      "category": "Devices and Designs",
+      "difficulty": "intermediate",
+      "explanation": "An intrusion prevention system stands in the path of the traffic. A detection system only watches a copy."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does a small office usually have instead of separate devices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One box that routes, switches and offers Wi-Fi"
+        },
+        {
+          "id": "B",
+          "text": "Three layers of switches with a router for each floor"
+        },
+        {
+          "id": "C",
+          "text": "A spine-leaf network"
+        },
+        {
+          "id": "D",
+          "text": "One switch for each PC"
+        }
+      ],
+      "answer": "A",
+      "category": "Devices and Designs",
+      "difficulty": "entry",
+      "explanation": "Such a box often does DHCP, NAT and the firewall as well."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "Why is a full mesh of WAN links rare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Routing protocols can't use it"
+        },
+        {
+          "id": "B",
+          "text": "The number of links grows too fast"
+        },
+        {
+          "id": "C",
+          "text": "It needs one subnet for all sites"
+        },
+        {
+          "id": "D",
+          "text": "It allows no backup paths"
+        }
+      ],
+      "answer": "B",
+      "category": "Devices and Designs",
+      "difficulty": "intermediate",
+      "explanation": "n sites need n(n-1)/2 links: 10 sites already need 45. Hub and spoke needs 9."
+    },
+    {
+      "id": "q18",
+      "type": "matching",
+      "prompt": "Match each service to its port.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSH",
+          "pair": "22"
+        },
+        {
+          "id": "B",
+          "text": "DNS",
+          "pair": "53"
+        },
+        {
+          "id": "C",
+          "text": "HTTP",
+          "pair": "80"
+        },
+        {
+          "id": "D",
+          "text": "HTTPS",
+          "pair": "443"
+        },
+        {
+          "id": "E",
+          "text": "Telnet",
+          "pair": "23"
+        }
+      ],
+      "decoys": [
+        "161"
+      ],
+      "category": "Transport and IP Services",
+      "difficulty": "entry",
+      "explanation": "161 is SNMP. Access lists and firewall rules use these numbers all the time."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "Why does voice traffic use UDP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "UDP puts the packets back in order"
+        },
+        {
+          "id": "B",
+          "text": "UDP encrypts the conversation"
+        },
+        {
+          "id": "C",
+          "text": "A late packet is useless, so resending doesn't help"
+        },
+        {
+          "id": "D",
+          "text": "TCP can't carry sound, because it only works with text"
+        }
+      ],
+      "answer": "C",
+      "category": "Transport and IP Services",
+      "difficulty": "entry",
+      "explanation": "UDP adds no waiting. The phone hides a few lost packets."
+    },
+    {
+      "id": "q20",
+      "type": "ordering",
+      "prompt": "Put the start of a TCP connection in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SYN"
+        },
+        {
+          "id": "B",
+          "text": "SYN-ACK"
+        },
+        {
+          "id": "C",
+          "text": "ACK"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "category": "Transport and IP Services",
+      "difficulty": "entry",
+      "explanation": "Both sides tell each other their first sequence number, and each confirms the other's."
+    },
+    {
+      "id": "q21",
+      "type": "matching",
+      "prompt": "Match each part of TCP to its use.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sequence number",
+          "pair": "Puts data back in order"
+        },
+        {
+          "id": "B",
+          "text": "Acknowledgment",
+          "pair": "Says what has arrived"
+        },
+        {
+          "id": "C",
+          "text": "Window",
+          "pair": "Limits how much may be on the way"
+        },
+        {
+          "id": "D",
+          "text": "RST flag",
+          "pair": "Ends a connection at once"
+        }
+      ],
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "Together they make TCP reliable, at the price of more delay than UDP."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "Why do network devices need the same time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So frames don't collide"
+        },
+        {
+          "id": "B",
+          "text": "So routing updates arrive in order"
+        },
+        {
+          "id": "C",
+          "text": "So the DHCP server doesn't give out an address twice at once"
+        },
+        {
+          "id": "D",
+          "text": "So log entries from different devices can be compared"
+        }
+      ],
+      "answer": "D",
+      "category": "Transport and IP Services",
+      "difficulty": "entry",
+      "explanation": "Certificates and some logins also fail when a clock is far off. NTP keeps clocks in step."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "A router shows NTP stratum 16. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It serves 16 clients"
+        },
+        {
+          "id": "B",
+          "text": "Its clock is not synchronized"
+        },
+        {
+          "id": "C",
+          "text": "It is 16 hops from the time server"
+        },
+        {
+          "id": "D",
+          "text": "It has the most exact clock"
+        }
+      ],
+      "answer": "B",
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "Stratum 1 is attached to a reference clock such as GPS. Each step away adds one, and 16 means no source at all."
+    },
+    {
+      "id": "q24",
+      "type": "command",
+      "prompt": "From global configuration mode, make R1 take its time from the server 192.0.2.123.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ntp server 192.0.2.123"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "Check it with 'show ntp associations' and 'show ntp status'. The first sync can take minutes."
+    },
+    {
+      "id": "q25",
+      "type": "matching",
+      "prompt": "Match each QoS tool to what it does.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Classification",
+          "pair": "Sorts packets into classes"
+        },
+        {
+          "id": "B",
+          "text": "Marking",
+          "pair": "Writes a DSCP value into the packet"
+        },
+        {
+          "id": "C",
+          "text": "Queuing",
+          "pair": "Decides who goes first when a link is full"
+        },
+        {
+          "id": "D",
+          "text": "Policing",
+          "pair": "Drops what is over the agreed rate"
+        },
+        {
+          "id": "E",
+          "text": "Shaping",
+          "pair": "Holds back what is over the rate and sends it later"
+        }
+      ],
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "Policing drops and shaping delays: that is the difference you are most often asked for."
+    },
+    {
+      "id": "q26",
+      "type": "multiple-choice",
+      "prompt": "Which DSCP marking do voice packets normally carry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "EF"
+        },
+        {
+          "id": "B",
+          "text": "CS0"
+        },
+        {
+          "id": "C",
+          "text": "AF11"
+        },
+        {
+          "id": "D",
+          "text": "AF41"
+        }
+      ],
+      "answer": "A",
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "Expedited Forwarding, value 46, goes into the priority queue. AF41 is common for video calls."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "When does QoS make a difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When a link has more to send than it can"
+        },
+        {
+          "id": "B",
+          "text": "When both ends use full duplex"
+        },
+        {
+          "id": "C",
+          "text": "When the link is empty"
+        },
+        {
+          "id": "D",
+          "text": "When every packet has the same size"
+        }
+      ],
+      "answer": "A",
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "QoS shares out what is scarce. It doesn't make a link faster."
+    },
+    {
+      "id": "q28",
+      "type": "multi-select",
+      "prompt": "Which two describe TFTP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses UDP port 69"
+        },
+        {
+          "id": "B",
+          "text": "It encrypts the file"
+        },
+        {
+          "id": "C",
+          "text": "It uses TCP ports 20 and 21"
+        },
+        {
+          "id": "D",
+          "text": "It has no login"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "category": "Transport and IP Services",
+      "difficulty": "intermediate",
+      "explanation": "20 and 21 are FTP. TFTP is simple enough for a boot loader, but only safe in a protected network."
+    }
+  ]
+}

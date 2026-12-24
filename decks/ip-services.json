@@ -1,0 +1,895 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "ip-services",
+  "title": "DHCP, DNS and NAT",
+  "description": "Handing out addresses, looking up names and translating private addresses on Cisco routers, with the faults that come up most. For the CCNA. Not affiliated with or endorsed by Cisco.",
+  "tags": [
+    "networking",
+    "network-services",
+    "cisco-ios",
+    "ccna",
+    "dhcp",
+    "dns",
+    "nat"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "command",
+      "prompt": "From global configuration mode, keep DHCP on R1 from handing out 192.168.10.1 to 192.168.10.10.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip dhcp excluded-address 192.168.10.1 192.168.10.10"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "Exclude the fixed addresses first: gateway, switches, printers. The command belongs in global mode, not in the pool."
+    },
+    {
+      "id": "q2",
+      "type": "command",
+      "prompt": "From global configuration mode, create the DHCP pool LAN for 192.168.10.0/24 with the gateway 192.168.10.1.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip dhcp pool LAN\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1",
+        "ip dhcp pool LAN\nnetwork 192.168.10.0 /24\ndefault-router 192.168.10.1",
+        "ip dhcp pool LAN\ndefault-router 192.168.10.1\nnetwork 192.168.10.0 255.255.255.0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "The router serves the pool on the interface whose address is in that network. No interface is named."
+    },
+    {
+      "id": "q3",
+      "type": "command",
+      "prompt": "The DHCP server is 10.1.1.5 in another subnet. Type the command for the router interface that faces the clients.",
+      "shell": "R1(config-if)#",
+      "accept": [
+        "ip helper-address 10.1.1.5"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "A DHCP Discover is a broadcast and stops at the router. The relay sends it on as a unicast."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "How does a DHCP server know which pool to use for a request that came through a relay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the client's host name"
+        },
+        {
+          "id": "B",
+          "text": "From the order in which the pools were made"
+        },
+        {
+          "id": "C",
+          "text": "From the port of the switch"
+        },
+        {
+          "id": "D",
+          "text": "From the relay's interface address in the request"
+        }
+      ],
+      "answer": "D",
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "The relay writes the address of the interface that faces the client into the giaddr field. The server picks the pool that contains it."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "The helper address is set on the router interface that faces the DHCP server. Clients get no address. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It belongs on the interface that faces the clients"
+        },
+        {
+          "id": "B",
+          "text": "It needs a second helper address for the way back to R1"
+        },
+        {
+          "id": "C",
+          "text": "It only works with IPv6"
+        },
+        {
+          "id": "D",
+          "text": "It has to be set on the switch ports"
+        }
+      ],
+      "answer": "A",
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "The router must catch the broadcast where it comes in."
+    },
+    {
+      "id": "q6",
+      "type": "command",
+      "prompt": "Type the command that shows which client has which address from R1's DHCP pools.",
+      "shell": "R1#",
+      "accept": [
+        "show ip dhcp binding"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "It lists address, client identifier and the end of the lease."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "'show ip dhcp pool' says 'Total addresses: 254, Leased addresses: 254'. New clients get no address. What helps right away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A second default router"
+        },
+        {
+          "id": "B",
+          "text": "Turning off the relay on the client side"
+        },
+        {
+          "id": "C",
+          "text": "A shorter lease or a larger subnet"
+        },
+        {
+          "id": "D",
+          "text": "A longer domain name"
+        }
+      ],
+      "answer": "C",
+      "category": "DHCP",
+      "difficulty": "advanced",
+      "explanation": "The pool is used up. In a guest network with many short visits, leases of a few hours keep it from filling."
+    },
+    {
+      "id": "q8",
+      "type": "command",
+      "prompt": "From global configuration mode, let GigabitEthernet0/1 of R1 get its address from the provider by DHCP.",
+      "shell": "R1(config)#",
+      "accept": [
+        "interface GigabitEthernet0/1\nip address dhcp",
+        "interface GigabitEthernet0/1\nip address dhcp\nno shutdown",
+        "interface GigabitEthernet0/1\nno shutdown\nip address dhcp"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "As a DHCP client, the router also gets a default route from the provider, with an administrative distance of 254."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "'show ip dhcp conflict' lists 192.168.10.20. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two pools have the same name"
+        },
+        {
+          "id": "B",
+          "text": "The lease of the address ran out and nobody renewed it in time"
+        },
+        {
+          "id": "C",
+          "text": "The address was already in use when the server tried it"
+        },
+        {
+          "id": "D",
+          "text": "The client refused the default gateway"
+        }
+      ],
+      "answer": "C",
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "The server pings an address before it offers it. A reply means that someone set it by hand, so the server sets it aside."
+    },
+    {
+      "id": "q10",
+      "type": "matching",
+      "prompt": "Match each DHCP option to what it gives the client.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Option 3",
+          "pair": "Default gateway"
+        },
+        {
+          "id": "B",
+          "text": "Option 6",
+          "pair": "DNS servers"
+        },
+        {
+          "id": "C",
+          "text": "Option 51",
+          "pair": "Length of the lease"
+        },
+        {
+          "id": "D",
+          "text": "Option 150",
+          "pair": "TFTP servers for Cisco phones"
+        }
+      ],
+      "category": "DHCP",
+      "difficulty": "intermediate",
+      "explanation": "On IOS, default-router and dns-server set the first two."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "When does a client first try to renew its lease?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every 60 seconds"
+        },
+        {
+          "id": "B",
+          "text": "When the lease has run out"
+        },
+        {
+          "id": "C",
+          "text": "After half of the lease time"
+        },
+        {
+          "id": "D",
+          "text": "Only after a restart"
+        }
+      ],
+      "answer": "C",
+      "category": "DHCP",
+      "difficulty": "entry",
+      "explanation": "It asks its own server directly. If that fails, it asks any server after 87.5% of the time."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "Clients in VLAN 20 get addresses from 192.168.99.0/24, which isn't used in your network. What is most likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The clients use old leases from home and never ask for a new one"
+        },
+        {
+          "id": "B",
+          "text": "The pool for VLAN 20 is used up"
+        },
+        {
+          "id": "C",
+          "text": "Someone connected a device that runs its own DHCP server"
+        },
+        {
+          "id": "D",
+          "text": "The relay has the wrong helper address"
+        }
+      ],
+      "answer": "C",
+      "category": "DHCP",
+      "difficulty": "advanced",
+      "explanation": "A rogue server, often a small home router. DHCP snooping lets offers in only on trusted ports."
+    },
+    {
+      "id": "q13",
+      "type": "matching",
+      "prompt": "Match each NAT address name to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Inside local",
+          "pair": "Your host's private address"
+        },
+        {
+          "id": "B",
+          "text": "Inside global",
+          "pair": "Your host as the internet sees it"
+        },
+        {
+          "id": "C",
+          "text": "Outside global",
+          "pair": "The real address of the server on the internet"
+        }
+      ],
+      "decoys": [
+        "The address of the default gateway"
+      ],
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "'Inside' says whose host it is, and 'local' or 'global' says from which side you look."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "How does PAT let many hosts share one public address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It shortens the private addresses"
+        },
+        {
+          "id": "B",
+          "text": "It changes the MAC address of each host"
+        },
+        {
+          "id": "C",
+          "text": "It tells the connections apart by port number"
+        },
+        {
+          "id": "D",
+          "text": "It gives each host a time slot"
+        }
+      ],
+      "answer": "C",
+      "category": "NAT and PAT",
+      "difficulty": "entry",
+      "explanation": "IOS calls it overload. One address has room for tens of thousands of connections."
+    },
+    {
+      "id": "q15",
+      "type": "command",
+      "prompt": "From global configuration mode, translate the addresses of access list 1 to the address of GigabitEthernet0/1, shared by all hosts.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip nat inside source list 1 interface GigabitEthernet0/1 overload"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "Without overload, only one host at a time could use the address."
+    },
+    {
+      "id": "q16",
+      "type": "command",
+      "prompt": "From global configuration mode, make the inside server 192.168.1.10 always reachable as 203.0.113.10.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip nat inside source static 192.168.1.10 203.0.113.10"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "First the inside address, then the public one. A static entry also works for connections that start outside."
+    },
+    {
+      "id": "q17",
+      "type": "command",
+      "prompt": "From global configuration mode, send TCP port 443 of 203.0.113.10 to port 443 of the inside server 192.168.1.10.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip nat inside source static tcp 192.168.1.10 443 203.0.113.10 443"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "NAT and PAT",
+      "difficulty": "advanced",
+      "explanation": "This is port forwarding. The other ports of the public address stay free for other servers."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "NAT is set up, but 'show ip nat translations' stays empty while hosts try to reach the internet. What do you check first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The NTP server of the router"
+        },
+        {
+          "id": "B",
+          "text": "The clock of the router and its NTP server settings"
+        },
+        {
+          "id": "C",
+          "text": "The duplex of the interfaces"
+        },
+        {
+          "id": "D",
+          "text": "The inside and outside marks on the interfaces"
+        }
+      ],
+      "answer": "D",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "Without 'ip nat inside' and 'ip nat outside' the router never translates. Next, check the access list."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "What does the access list in 'ip nat inside source list 1 ...' do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It picks the addresses that are translated"
+        },
+        {
+          "id": "B",
+          "text": "It logs every translation"
+        },
+        {
+          "id": "C",
+          "text": "It blocks traffic from the internet"
+        },
+        {
+          "id": "D",
+          "text": "It lists the public addresses"
+        }
+      ],
+      "answer": "A",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "A host that isn't permitted there is routed with its private address, and gets no answer from the internet."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "A NAT pool has 5 addresses and no overload. What happens to the sixth host?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It shares the first address"
+        },
+        {
+          "id": "B",
+          "text": "It takes over the oldest translation at once"
+        },
+        {
+          "id": "C",
+          "text": "It uses the address of the interface"
+        },
+        {
+          "id": "D",
+          "text": "It gets no translation, and its packets are dropped"
+        }
+      ],
+      "answer": "D",
+      "category": "NAT and PAT",
+      "difficulty": "advanced",
+      "explanation": "Dynamic NAT gives each host an address of its own. When the pool is empty, the rest have to wait."
+    },
+    {
+      "id": "q21",
+      "type": "multiple-choice",
+      "prompt": "Look at the translations. How many inside hosts use the public address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Four"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Three"
+        },
+        {
+          "id": "D",
+          "text": "One"
+        }
+      ],
+      "answer": "B",
+      "code": "Pro Inside global        Inside local         Outside local        Outside global\ntcp 203.0.113.2:1025     192.168.1.11:51000   198.51.100.7:443     198.51.100.7:443\ntcp 203.0.113.2:1026     192.168.1.12:51000   198.51.100.7:443     198.51.100.7:443\ntcp 203.0.113.2:1027     192.168.1.12:51004   198.51.100.9:443     198.51.100.9:443",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "192.168.1.11 and 192.168.1.12. The second one has two connections."
+    },
+    {
+      "id": "q22",
+      "type": "command",
+      "prompt": "Type the command that removes every dynamic entry from the NAT table.",
+      "shell": "R1#",
+      "accept": [
+        "clear ip nat translation *"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "IOS refuses to change a NAT rule that is in use, so clear the table first. Running connections break."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "Which addresses need NAT to reach the internet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "203.0.113.5 and 198.51.100.5"
+        },
+        {
+          "id": "B",
+          "text": "10.4.4.4 and 192.168.7.7"
+        },
+        {
+          "id": "C",
+          "text": "172.32.1.1 and 192.169.1.1"
+        },
+        {
+          "id": "D",
+          "text": "8.8.4.4 and 1.1.1.1"
+        }
+      ],
+      "answer": "B",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 172.32.1.1 is just outside the second one."
+    },
+    {
+      "id": "q24",
+      "type": "ordering",
+      "prompt": "A host behind PAT opens a web page. Put the steps in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The packet enters the inside interface"
+        },
+        {
+          "id": "B",
+          "text": "The router picks the way out"
+        },
+        {
+          "id": "C",
+          "text": "The router swaps the source address and port"
+        },
+        {
+          "id": "D",
+          "text": "The packet leaves the outside interface"
+        },
+        {
+          "id": "E",
+          "text": "The answer comes back to the public address"
+        },
+        {
+          "id": "F",
+          "text": "The router looks up the port and restores the private address"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "From inside to outside, IOS routes first and translates after that. On the way back it translates first."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "What is a drawback of NAT?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works only when OSPF runs on both the inside and the outside"
+        },
+        {
+          "id": "B",
+          "text": "It slows down traffic inside the LAN"
+        },
+        {
+          "id": "C",
+          "text": "It needs a public address for each host"
+        },
+        {
+          "id": "D",
+          "text": "Hosts can't be reached from outside without extra rules"
+        }
+      ],
+      "answer": "D",
+      "category": "NAT and PAT",
+      "difficulty": "intermediate",
+      "explanation": "That is often called protection, but it isn't a firewall. It also gets in the way of protocols that carry addresses in their data."
+    },
+    {
+      "id": "q26",
+      "type": "matching",
+      "prompt": "Match each of these five DNS record types to what it holds.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A",
+          "pair": "IPv4 address"
+        },
+        {
+          "id": "B",
+          "text": "AAAA",
+          "pair": "IPv6 address"
+        },
+        {
+          "id": "C",
+          "text": "CNAME",
+          "pair": "Another name for the host"
+        },
+        {
+          "id": "D",
+          "text": "MX",
+          "pair": "Mail server of the domain"
+        },
+        {
+          "id": "E",
+          "text": "PTR",
+          "pair": "Name for an address"
+        }
+      ],
+      "category": "DNS",
+      "difficulty": "entry",
+      "explanation": "PTR records are for reverse lookups, from address to name."
+    },
+    {
+      "id": "q27",
+      "type": "command",
+      "prompt": "Type the dig command that prints only the IPv4 address of www.example.com, without the rest of the answer.",
+      "shell": "$",
+      "accept": [
+        "dig +short www.example.com",
+        "dig www.example.com +short",
+        "dig +short www.example.com A",
+        "dig +short A www.example.com",
+        "dig www.example.com A +short"
+      ],
+      "language": "bash",
+      "category": "DNS",
+      "difficulty": "entry",
+      "explanation": "A is the default type, so you can leave it out."
+    },
+    {
+      "id": "q28",
+      "type": "command",
+      "prompt": "Type the dig command that asks the server 192.0.2.53 for the mail servers of example.com. Give the server first.",
+      "shell": "$",
+      "accept": [
+        "dig @192.0.2.53 example.com MX",
+        "dig @192.0.2.53 MX example.com",
+        "dig @192.0.2.53 +short example.com MX",
+        "dig @192.0.2.53 example.com MX +short"
+      ],
+      "language": "bash",
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "Asking one server directly shows whether the record is wrong at the source or only old in a cache."
+    },
+    {
+      "id": "q29",
+      "type": "command",
+      "prompt": "Type the nslookup command that asks the DNS server 192.0.2.53 for www.example.com.",
+      "shell": "C:\\>",
+      "accept": [
+        "nslookup www.example.com 192.0.2.53"
+      ],
+      "language": "text",
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "The server comes last. nslookup works on Windows, macOS and Linux."
+    },
+    {
+      "id": "q30",
+      "type": "multiple-choice",
+      "prompt": "The web server moved to a new address an hour ago. Some users still reach the old one. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their DNS cache keeps the old record until its TTL ends"
+        },
+        {
+          "id": "B",
+          "text": "Their default gateway is wrong"
+        },
+        {
+          "id": "C",
+          "text": "Their DHCP lease has run out and they kept the old address"
+        },
+        {
+          "id": "D",
+          "text": "Their browser uses UDP instead of TCP"
+        }
+      ],
+      "answer": "A",
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "Lower the TTL a day before a move, and set it back afterwards."
+    },
+    {
+      "id": "q31",
+      "type": "matching",
+      "prompt": "Match each DNS answer to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "NXDOMAIN",
+          "pair": "The name doesn't exist"
+        },
+        {
+          "id": "B",
+          "text": "SERVFAIL",
+          "pair": "The server couldn't get an answer"
+        },
+        {
+          "id": "C",
+          "text": "REFUSED",
+          "pair": "The server won't answer you"
+        },
+        {
+          "id": "D",
+          "text": "NOERROR without an answer",
+          "pair": "The name exists, but not with this record type"
+        }
+      ],
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "NXDOMAIN is a clear no. SERVFAIL means that something is broken on the way to the answer."
+    },
+    {
+      "id": "q32",
+      "type": "multiple-choice",
+      "prompt": "www.example.com is a CNAME for web.example.net. Which record holds the IPv4 address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The MX record of example.com"
+        },
+        {
+          "id": "B",
+          "text": "The PTR record of web.example.net"
+        },
+        {
+          "id": "C",
+          "text": "The A record of web.example.net"
+        },
+        {
+          "id": "D",
+          "text": "The A record of www.example.com"
+        }
+      ],
+      "answer": "C",
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "A name with a CNAME may have no other records. The resolver follows it to the other name."
+    },
+    {
+      "id": "q33",
+      "type": "multiple-choice",
+      "prompt": "Mail to example.com fails. What is wrong with this record?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mail server has no address record"
+        },
+        {
+          "id": "B",
+          "text": "A domain may have only one MX record"
+        },
+        {
+          "id": "C",
+          "text": "The preference 10 is too low"
+        },
+        {
+          "id": "D",
+          "text": "MX records need a public key"
+        }
+      ],
+      "answer": "A",
+      "code": "$ dig +short example.com MX\n10 mail.example.com.\n$ dig +short mail.example.com\n$",
+      "category": "DNS",
+      "difficulty": "advanced",
+      "explanation": "The MX record points at a name, and that name must have an A or AAAA record."
+    },
+    {
+      "id": "q34",
+      "type": "ordering",
+      "prompt": "A resolver with an empty cache looks up www.example.com. Put its questions in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks a root server"
+        },
+        {
+          "id": "B",
+          "text": "It asks a server for .com"
+        },
+        {
+          "id": "C",
+          "text": "It asks a server for example.com"
+        },
+        {
+          "id": "D",
+          "text": "It gives the answer to the client"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "Each server only knows the next step. The resolver keeps every answer for its TTL."
+    },
+    {
+      "id": "q35",
+      "type": "multiple-choice",
+      "prompt": "Which port does a normal DNS query use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "UDP 53"
+        },
+        {
+          "id": "B",
+          "text": "UDP 67"
+        },
+        {
+          "id": "C",
+          "text": "TCP 443"
+        },
+        {
+          "id": "D",
+          "text": "TCP 25"
+        }
+      ],
+      "answer": "A",
+      "category": "DNS",
+      "difficulty": "entry",
+      "explanation": "Large answers and zone transfers use TCP 53. A firewall should allow both."
+    },
+    {
+      "id": "q36",
+      "type": "command",
+      "prompt": "From global configuration mode, tell R1 to use the DNS server 192.0.2.53.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip name-server 192.0.2.53"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "DNS",
+      "difficulty": "intermediate",
+      "explanation": "'ip domain lookup' has to be on as well, which is the default."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "ping intranet works on the office PCs, but ping intranet.corp.example fails. What do you check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the PCs have a default gateway"
+        },
+        {
+          "id": "B",
+          "text": "Whether the record exists in the zone corp.example"
+        },
+        {
+          "id": "C",
+          "text": "Whether the firewall blocks ICMP from the office to the server"
+        },
+        {
+          "id": "D",
+          "text": "Whether the DHCP lease is still valid"
+        }
+      ],
+      "answer": "B",
+      "category": "DNS",
+      "difficulty": "advanced",
+      "explanation": "The short name gets a suffix added, maybe of another zone. Ask for the full name with dig or nslookup."
+    }
+  ]
+}

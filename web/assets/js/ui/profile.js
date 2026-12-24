@@ -1,7 +1,7 @@
 /** XP, rank and badge panels for the Terminal Lab and quiz results. */
 import { h } from './dom.js';
 import { sparkBurst } from './sparks.js';
-import { BADGES, badgeInfo, rank, streakDays } from '../core/gamify.js';
+import { BADGES, TOPIC_LEVELS, badgeInfo, rank, streakDays } from '../core/gamify.js';
 
 function meter(r, label) {
   return h(
@@ -9,6 +9,13 @@ function meter(r, label) {
     { class: 'xp-meter', role: 'progressbar', 'aria-label': label, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(r.progress) },
     h('span', { class: 'xp-meter__fill', style: { width: `${r.progress}%` } }),
   );
+}
+
+/** How many exam topics are covered, understood and mastered, with the way to the page that shows them. */
+function topicLine(profile) {
+  const levels = Object.values(profile.topics);
+  const counts = TOPIC_LEVELS.map(([name], i) => `${levels.filter((n) => n > i).length} ${name.toLowerCase()}`).join(' · ');
+  return h('p', { class: 'muted' }, `Exam topics: ${levels.length ? counts : 'none covered yet'} · `, h('a', { href: 'progress.html' }, 'Topic progress'));
 }
 
 /** The player's rank, XP bar, streak and every badge (earned or locked). */
@@ -31,6 +38,7 @@ export function profileCard(profile, { level = 2 } = {}) {
         { class: 'muted' },
         `Labs cleared: ${profile.cleared.length} · quizzes finished: ${profile.quizzes} · lessons done: ${profile.lessons.length} · streak: ${days} day${days === 1 ? '' : 's'} (best ${profile.streak.best})`,
       ),
+      topicLine(profile),
     ),
     h(
       'ul',
@@ -70,6 +78,52 @@ export function profileStrip(profile) {
   );
 }
 
+const newBadges = (ids, burst) =>
+  ids.length
+    ? h(
+        'ul',
+        { class: 'award__badges' },
+        ids.map((id, i) => {
+          const b = badgeInfo(id);
+          return h(
+            'li',
+            { class: 'badge is-earned is-new' },
+            h('span', { class: 'badge__icon', 'aria-hidden': 'true' }, '★', i === 0 ? burst : null),
+            h('span', { class: 'badge__name' }, `Badge unlocked: ${b.name}`),
+            h('span', { class: 'badge__how' }, b.description),
+          );
+        }),
+      )
+    : null;
+
+/** The exam topics a run brought to a new level: { reached, award } from checkTopics. `link` leads to the progress page. */
+export function topicPanel({ reached, award }, { link = true } = {}) {
+  const exams = [...new Set(reached.map((t) => t.key.split('/')[0]))];
+  return h(
+    'section',
+    { class: 'award topic-award', 'aria-label': 'Exam topics' },
+    h('p', { class: 'award__xp' }, `+${award.xp} XP`, h('span', { class: 'muted' }, ` ${reached.length === 1 ? 'exam topic' : 'exam topics'}`)),
+    h(
+      'ul',
+      { class: 'topic-award__list' },
+      reached.map((t) => h('li', {}, medal(t.level), h('span', {}, t.title), h('span', { class: 'muted' }, t.exam))),
+    ),
+    award.rankUp ? h('p', { class: 'award__rankup' }, `RANK UP: level ${award.rank.level}, ${award.rank.name}`) : null,
+    newBadges(award.badges, null),
+    link && h('p', {}, h('a', { href: `progress.html${exams.length === 1 ? `?exam=${encodeURIComponent(exams[0])}` : ''}` }, 'See your topic progress')),
+  );
+}
+
+/** The level of a topic, a domain or an exam: three marks and the name of the level. */
+export function medal(level) {
+  return h(
+    'span',
+    { class: ['medal', `medal--${level}`] },
+    h('span', { class: 'medal__marks', 'aria-hidden': 'true' }, '◆'.repeat(level) + '◇'.repeat(TOPIC_LEVELS.length - level)),
+    level ? TOPIC_LEVELS[level - 1][0] : 'Not covered',
+  );
+}
+
 /** What one run earned: XP and its parts, rank up, new badges, streak. */
 export function awardPanel(award) {
   // One burst for each run at most: on the rank up, or else on the first new badge.
@@ -88,21 +142,6 @@ export function awardPanel(award) {
     award.rankUp ? h('p', { class: 'award__rankup', role: 'status' }, burst, `RANK UP: level ${award.rank.level}, ${award.rank.name}`) : null,
     h('p', { class: 'muted' }, `${award.rank.name}: ${award.rank.progress}% to the next rank${award.streak > 1 ? ` · streak: ${award.streak} days` : ''}`),
     meter(award.rank, 'Progress to the next rank'),
-    award.badges.length
-      ? h(
-          'ul',
-          { class: 'award__badges' },
-          award.badges.map((id, i) => {
-            const b = badgeInfo(id);
-            return h(
-              'li',
-              { class: 'badge is-earned is-new' },
-              h('span', { class: 'badge__icon', 'aria-hidden': 'true' }, '★', i === 0 && !award.rankUp ? burst : null),
-              h('span', { class: 'badge__name' }, `Badge unlocked: ${b.name}`),
-              h('span', { class: 'badge__how' }, b.description),
-            );
-          }),
-        )
-      : null,
+    newBadges(award.badges, award.rankUp ? null : burst),
   );
 }

@@ -2580,6 +2580,762 @@
       "category": "Network Communication",
       "difficulty": "entry",
       "explanation": "PC1 sends traffic for other networks to 192.0.2.254, and nobody has that address. The router is 192.0.2.1. Traffic within the subnet needs no gateway, so the ping to PC2 works."
+    },
+    {
+      "id": "q100",
+      "type": "command",
+      "prompt": "Give this interface the address 2001:db8:1::1 with a 64-bit prefix.",
+      "shell": "R1(config-if)#",
+      "accept": [
+        "ipv6 address 2001:db8:1::1/64"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "IOS adds a link-local address by itself. To route IPv6, the router needs 'ipv6 unicast-routing'."
+    },
+    {
+      "id": "q101",
+      "type": "multiple-choice",
+      "prompt": "An interface has the MAC address 0011.2233.4455 and the prefix 2001:db8:1::/64. What is its EUI-64 address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2001:db8:1::211:22ff:fe33:4455"
+        },
+        {
+          "id": "B",
+          "text": "2001:db8:1::fffe:11:2233:4455"
+        },
+        {
+          "id": "C",
+          "text": "2001:db8:1::11:22ff:fe33:4455"
+        },
+        {
+          "id": "D",
+          "text": "2001:db8:1::211:2233:4455"
+        }
+      ],
+      "answer": "A",
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Put ff:fe in the middle and flip the seventh bit, so 00 becomes 02."
+    },
+    {
+      "id": "q102",
+      "type": "multiple-choice",
+      "prompt": "Your provider gives you 2001:db8:40::/48. How many /64 subnets can you make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4,096"
+        },
+        {
+          "id": "B",
+          "text": "256"
+        },
+        {
+          "id": "C",
+          "text": "65,536"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "C",
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "There are 16 bits between /48 and /64, and 2 to the power of 16 is 65,536."
+    },
+    {
+      "id": "q103",
+      "type": "matching",
+      "prompt": "Match each IPv6 address to its type.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2001:db8::1",
+          "pair": "Global unicast (documentation range)"
+        },
+        {
+          "id": "B",
+          "text": "fe80::1",
+          "pair": "Link-local"
+        },
+        {
+          "id": "C",
+          "text": "fd12:3456::1",
+          "pair": "Unique local"
+        },
+        {
+          "id": "D",
+          "text": "ff02::1",
+          "pair": "Multicast, all nodes"
+        }
+      ],
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "IPv6 has no broadcast. Multicast does its work."
+    },
+    {
+      "id": "q104",
+      "type": "command",
+      "prompt": "Type the command that shows the IPv6 addresses and the state of every interface, in short form.",
+      "shell": "R1#",
+      "accept": [
+        "show ipv6 interface brief"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "Each interface should have a link-local address and, where hosts are, a global one."
+    },
+    {
+      "id": "q105",
+      "type": "multiple-choice",
+      "prompt": "Hosts in the LAN have only fe80 addresses. The router's interface has 2001:db8:1::1/64. What is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A DHCP pool for IPv4"
+        },
+        {
+          "id": "B",
+          "text": "A default route on the hosts"
+        },
+        {
+          "id": "C",
+          "text": "ipv6 unicast-routing on the router"
+        },
+        {
+          "id": "D",
+          "text": "A shorter prefix on the interface"
+        }
+      ],
+      "answer": "C",
+      "category": "IPv6 Architecture",
+      "difficulty": "advanced",
+      "explanation": "Without it, the router sends no router advertisements, so the hosts learn neither prefix nor gateway."
+    },
+    {
+      "id": "q106",
+      "type": "multiple-choice",
+      "prompt": "What takes the place of ARP in IPv6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Neighbor Discovery"
+        },
+        {
+          "id": "B",
+          "text": "Router ID"
+        },
+        {
+          "id": "C",
+          "text": "Anycast"
+        },
+        {
+          "id": "D",
+          "text": "DHCPv6"
+        }
+      ],
+      "answer": "A",
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "A host asks with a neighbor solicitation and gets a neighbor advertisement back. Both are ICMPv6."
+    },
+    {
+      "id": "q107",
+      "type": "multiple-choice",
+      "prompt": "A static IPv6 route points to fe80::2 as the next hop. What else has to be in the command?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The area number"
+        },
+        {
+          "id": "B",
+          "text": "The MAC address of the neighbor"
+        },
+        {
+          "id": "C",
+          "text": "The router ID"
+        },
+        {
+          "id": "D",
+          "text": "The outgoing interface"
+        }
+      ],
+      "answer": "D",
+      "category": "IPv6 Architecture",
+      "difficulty": "intermediate",
+      "explanation": "fe80::2 can exist on every link, so the router must know which one you mean."
+    },
+    {
+      "id": "q108",
+      "type": "command",
+      "prompt": "From global configuration mode, add a default route to the next hop 203.0.113.1.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.1"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Static Routes",
+      "difficulty": "entry",
+      "explanation": "0.0.0.0/0 matches everything, and every longer prefix beats it."
+    },
+    {
+      "id": "q109",
+      "type": "command",
+      "prompt": "From global configuration mode, add a static route to 10.20.0.0/16 through 192.0.2.2 as a backup for OSPF, with the distance 120.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip route 10.20.0.0 255.255.0.0 192.0.2.2 120"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "OSPF has 110. The static route stays out of the table until the OSPF route is gone."
+    },
+    {
+      "id": "q110",
+      "type": "command",
+      "prompt": "From global configuration mode, add an IPv6 default route to the next hop 2001:db8:12::2.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ipv6 route ::/0 2001:db8:12::2"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "::/0 is the IPv6 form of 0.0.0.0/0."
+    },
+    {
+      "id": "q111",
+      "type": "multiple-choice",
+      "prompt": "A static route is in the running configuration but not in 'show ip route'. Which reason is common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The router can't reach the next hop"
+        },
+        {
+          "id": "B",
+          "text": "The router has to be restarted"
+        },
+        {
+          "id": "C",
+          "text": "The route needs a metric"
+        },
+        {
+          "id": "D",
+          "text": "The route has no description"
+        }
+      ],
+      "answer": "A",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "The next hop must be in a connected or known network. A better route from another source can also keep it out."
+    },
+    {
+      "id": "q112",
+      "type": "multiple-choice",
+      "prompt": "PC1 behind R1 can't reach PC2 behind R2. R1 has a route to PC2's network. What do you check next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether R2 has a route back to PC1's network"
+        },
+        {
+          "id": "B",
+          "text": "Whether both routers have the same name"
+        },
+        {
+          "id": "C",
+          "text": "Whether R1 has a second route"
+        },
+        {
+          "id": "D",
+          "text": "Whether PC2 uses the same mask as PC1"
+        }
+      ],
+      "answer": "A",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "A ping needs both ways. A missing return route is the classic fault with static routes."
+    },
+    {
+      "id": "q113",
+      "type": "multiple-choice",
+      "prompt": "What is a host route?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A route without a next hop"
+        },
+        {
+          "id": "B",
+          "text": "A route to one address, with /32"
+        },
+        {
+          "id": "C",
+          "text": "A route to the local host"
+        },
+        {
+          "id": "D",
+          "text": "A route that a host creates"
+        }
+      ],
+      "answer": "B",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "In IPv6 it is a /128. Routers also add one for each of their own addresses, marked L."
+    },
+    {
+      "id": "q114",
+      "type": "multiple-choice",
+      "prompt": "What is wrong with this route to the LAN 192.168.20.0/24?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The next hop is missing"
+        },
+        {
+          "id": "B",
+          "text": "The network is private"
+        },
+        {
+          "id": "C",
+          "text": "The distance is missing"
+        },
+        {
+          "id": "D",
+          "text": "The mask is too long"
+        }
+      ],
+      "answer": "D",
+      "code": "ip route 192.168.20.0 255.255.255.128 10.0.0.2",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "/25 covers only .0 to .127. Hosts from .128 up get no route, so half of the LAN seems to be down."
+    },
+    {
+      "id": "q115",
+      "type": "command",
+      "prompt": "From global configuration mode, send traffic for 192.168.0.0/16 to nowhere, so that a summary can't loop.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ip route 192.168.0.0 255.255.0.0 Null0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Static Routes",
+      "difficulty": "intermediate",
+      "explanation": "Exact routes still win. Only traffic for networks that don't exist is dropped here."
+    },
+    {
+      "id": "q116",
+      "type": "command",
+      "prompt": "From global configuration mode, start OSPFv3 process 1 with the router ID 1.1.1.1.",
+      "shell": "R1(config)#",
+      "accept": [
+        "ipv6 router ospf 1\nrouter-id 1.1.1.1"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "multiline": true,
+      "category": "OSPF Architecture",
+      "difficulty": "intermediate",
+      "explanation": "The router ID is still written like an IPv4 address. Without any IPv4 address on the router you have to set it."
+    },
+    {
+      "id": "q117",
+      "type": "command",
+      "prompt": "Put this interface into area 0 of OSPFv3 process 1.",
+      "shell": "R1(config-if)#",
+      "accept": [
+        "ipv6 ospf 1 area 0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "OSPF Architecture",
+      "difficulty": "intermediate",
+      "explanation": "OSPFv3 has no network statements. You turn it on for each interface."
+    },
+    {
+      "id": "q118",
+      "type": "multiple-choice",
+      "prompt": "Which addresses do OSPFv3 neighbors use to talk to each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their router IDs"
+        },
+        {
+          "id": "B",
+          "text": "Their global addresses"
+        },
+        {
+          "id": "C",
+          "text": "Their IPv4 addresses"
+        },
+        {
+          "id": "D",
+          "text": "Their link-local addresses"
+        }
+      ],
+      "answer": "D",
+      "category": "OSPF Architecture",
+      "difficulty": "intermediate",
+      "explanation": "So the next hop of an OSPFv3 route is always an fe80 address."
+    },
+    {
+      "id": "q119",
+      "type": "multiple-choice",
+      "prompt": "Which problem do HSRP and VRRP solve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hosts have only one default gateway"
+        },
+        {
+          "id": "B",
+          "text": "Routers have too many routes"
+        },
+        {
+          "id": "C",
+          "text": "Switches flood too many frames"
+        },
+        {
+          "id": "D",
+          "text": "Hosts run out of addresses"
+        }
+      ],
+      "answer": "A",
+      "category": "First-Hop Redundancy",
+      "difficulty": "entry",
+      "explanation": "Two routers share a virtual address. The hosts use it as gateway and don't notice when one router fails."
+    },
+    {
+      "id": "q120",
+      "type": "matching",
+      "prompt": "Match each gateway redundancy protocol to its description.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HSRP",
+          "pair": "Cisco's own, with an active and a standby router"
+        },
+        {
+          "id": "B",
+          "text": "VRRP",
+          "pair": "An open standard, with a master and backups"
+        }
+      ],
+      "decoys": [
+        "An open standard, with an active and a standby router"
+      ],
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "VRRP also works between routers of different brands."
+    },
+    {
+      "id": "q121",
+      "type": "multiple-choice",
+      "prompt": "Which router is active?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both share the traffic"
+        },
+        {
+          "id": "B",
+          "text": "R1, because it was configured first"
+        },
+        {
+          "id": "C",
+          "text": "R1, because its address is lower"
+        },
+        {
+          "id": "D",
+          "text": "R2, because its priority is higher"
+        }
+      ],
+      "answer": "D",
+      "code": "Group 10, virtual IP 192.168.10.1\nR1: 192.168.10.2, priority 100, preempt\nR2: 192.168.10.3, priority 110, preempt",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "The highest priority wins, and 100 is the default. With equal priorities the higher address decides."
+    },
+    {
+      "id": "q122",
+      "type": "multiple-choice",
+      "prompt": "The active HSRP router R1 (priority 110) restarts, and R2 (100) takes over. R1 comes back, but R2 stays active. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The timers are different"
+        },
+        {
+          "id": "B",
+          "text": "R1 lost its priority"
+        },
+        {
+          "id": "C",
+          "text": "Preempt is not set on R1"
+        },
+        {
+          "id": "D",
+          "text": "The virtual address moved for good"
+        }
+      ],
+      "answer": "C",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "HSRP doesn't take the role back by default. VRRP does."
+    },
+    {
+      "id": "q123",
+      "type": "command",
+      "prompt": "Type the command that shows the HSRP state of each group in one line.",
+      "shell": "R1#",
+      "accept": [
+        "show standby brief"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "You see group, priority, P for preempt, state, and the active, standby and virtual addresses."
+    },
+    {
+      "id": "q124",
+      "type": "multiple-choice",
+      "prompt": "What does this output say about R1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its interface is down"
+        },
+        {
+          "id": "B",
+          "text": "It has no partner"
+        },
+        {
+          "id": "C",
+          "text": "It is the active router for 192.168.10.1"
+        },
+        {
+          "id": "D",
+          "text": "It is the standby router for 192.168.10.1"
+        }
+      ],
+      "answer": "C",
+      "code": "R1# show standby brief\n                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   110 P Active  local           192.168.10.3    192.168.10.1",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "'local' stands for R1 itself. 192.168.10.3 waits as the standby router."
+    },
+    {
+      "id": "q125",
+      "type": "multiple-choice",
+      "prompt": "Both routers show the state Active for the same HSRP group. What is most likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They use the same virtual address"
+        },
+        {
+          "id": "B",
+          "text": "They have the same priority"
+        },
+        {
+          "id": "C",
+          "text": "They don't receive each other's hellos"
+        },
+        {
+          "id": "D",
+          "text": "They have preempt turned on"
+        }
+      ],
+      "answer": "C",
+      "category": "First-Hop Redundancy",
+      "difficulty": "advanced",
+      "explanation": "The virtual address has to be the same. When hellos don't get through, for example because the VLAN is missing on a trunk, each router thinks it is alone."
+    },
+    {
+      "id": "q126",
+      "type": "matching",
+      "prompt": "Match each protocol to its virtual MAC address for group 10.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HSRP version 1",
+          "pair": "0000.0c07.ac0a"
+        },
+        {
+          "id": "B",
+          "text": "HSRP version 2",
+          "pair": "0000.0c9f.f00a"
+        },
+        {
+          "id": "C",
+          "text": "VRRP for IPv4",
+          "pair": "0000.5e00.010a"
+        }
+      ],
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "0a is 10 in hexadecimal. You can tell from a host's ARP table which protocol the gateway uses."
+    },
+    {
+      "id": "q127",
+      "type": "matching",
+      "prompt": "Match each protocol to the multicast address of its hellos.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HSRP version 1",
+          "pair": "224.0.0.2"
+        },
+        {
+          "id": "B",
+          "text": "HSRP version 2",
+          "pair": "224.0.0.102"
+        },
+        {
+          "id": "C",
+          "text": "VRRP",
+          "pair": "224.0.0.18"
+        }
+      ],
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "An access list on the interface must let them through, or both routers become active."
+    },
+    {
+      "id": "q128",
+      "type": "ordering",
+      "prompt": "Put the HSRP states in order, up to the router that forwards.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Initial"
+        },
+        {
+          "id": "B",
+          "text": "Listen"
+        },
+        {
+          "id": "C",
+          "text": "Speak"
+        },
+        {
+          "id": "D",
+          "text": "Standby"
+        },
+        {
+          "id": "E",
+          "text": "Active"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "A router that stays in Speak hears nothing useful from its partner. (Learn is only used when the virtual address isn't set.)"
+    },
+    {
+      "id": "q129",
+      "type": "multiple-choice",
+      "prompt": "What does 'standby 10 track' do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It copies the configuration to the partner"
+        },
+        {
+          "id": "B",
+          "text": "It lowers the priority when a watched link fails"
+        },
+        {
+          "id": "C",
+          "text": "It measures the delay to the hosts"
+        },
+        {
+          "id": "D",
+          "text": "It writes every state change to the log"
+        }
+      ],
+      "answer": "B",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "Without it, a router stays active although its way to the internet is gone."
+    },
+    {
+      "id": "q130",
+      "type": "multiple-choice",
+      "prompt": "Which address do you set as the default gateway on the hosts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The address of the standby router"
+        },
+        {
+          "id": "B",
+          "text": "The address of the active router"
+        },
+        {
+          "id": "C",
+          "text": "The address of the switch"
+        },
+        {
+          "id": "D",
+          "text": "The virtual address"
+        }
+      ],
+      "answer": "D",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "A host with the real address of a router loses its gateway when that router fails."
+    },
+    {
+      "id": "q131",
+      "type": "multiple-choice",
+      "prompt": "After a failover, why do hosts reach the gateway without a new ARP request?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The switch answers for the router"
+        },
+        {
+          "id": "B",
+          "text": "The hosts restart their network card"
+        },
+        {
+          "id": "C",
+          "text": "The hosts keep two gateways"
+        },
+        {
+          "id": "D",
+          "text": "The virtual MAC address stays the same"
+        }
+      ],
+      "answer": "D",
+      "category": "First-Hop Redundancy",
+      "difficulty": "intermediate",
+      "explanation": "The new active router sends a gratuitous ARP, so the switches learn the MAC address on the new port."
     }
   ]
 }

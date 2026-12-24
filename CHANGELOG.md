@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.8] - 2026-12-24
+
+### Added
+
+- **Exam topics** page: how much of every topic you have **covered** (every question answered, every lab cleared), **understood** (80% of your last answers right) and **mastered** (80% right again on later days). Each level gives XP and stays, and there are four badges to earn. It works for any exam with a topic list. The CCNA is the first, with the 29 topics of version 2.0 and 9 background topics.
+- **Practice by topic**, and a CCNA **mock exam** over all its decks: 100 questions in 120 minutes, shared out by the weights of version 2.0. Cisco doesn't publish the real number of questions.
+- 305 questions, and six decks: Cables, Clients and Troubleshooting; Wireless Networking; DHCP, DNS and NAT; Access Lists and VPNs; Network Devices, Virtualization and Services; Network Management, Automation and AI. The switching, routing and security decks grew too.
+- 13 labs. Cisco: port faults, EtherChannel, ports for phones and access points, CDP and LLDP, DHCP relay, static routes with a backup, HSRP and VRRP, AAA with TACACS+, updates over SCP, extended access lists, and logs, time and SNMP. Also a Windows laptop on the wrong Wi-Fi, and Ansible with output from the real tool.
+- `sparkquill exams [EXAM]`, and `sparkquill play topic:ccna/1.1` or `play exam:ccna --mock`. In Python: `sparkquill.exams`.
+- Cisco labs know AAA, TACACS+ servers, VRRP, LLDP, SNMP hosts and traps, `boot system` and the SCP server.
+
+### Changed
+
+- A numbered access list in a Cisco lab prints its rules in order of their numbers.
+
 ## [1.24.7] - 2026-12-23
 
 ### Added
@@ -1538,7 +1553,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.7...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.8...HEAD
+[1.24.8]: https://github.com/EthicSyber/sparkquill/compare/v1.24.7...v1.24.8
 [1.24.7]: https://github.com/EthicSyber/sparkquill/compare/v1.24.6...v1.24.7
 [1.24.6]: https://github.com/EthicSyber/sparkquill/compare/v1.24.5...v1.24.6
 [1.24.5]: https://github.com/EthicSyber/sparkquill/compare/v1.24.4...v1.24.5

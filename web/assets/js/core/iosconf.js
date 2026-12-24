@@ -395,9 +395,16 @@ export class IosConfig {
     return [...out, 'end'].join('\n');
   }
 
-  /** A section's lines in IOS's order. BGP keeps the lines of one neighbor together; access lists keep yours. */
+  /**
+   * A section's lines in IOS's order. BGP keeps the lines of one neighbor together. Access lists keep
+   * your order, or go by number when every line has one.
+   */
   static #ordered(section) {
-    if (section.kind === 'acl') return section.lines.map((s) => s.text);
+    if (section.kind === 'acl') {
+      const texts = section.lines.map((s) => s.text);
+      const number = (t) => Number(t.split(' ')[0]);
+      return texts.every((t) => /^[0-9]{1,10} /.test(t)) ? texts.sort((a, b) => number(a) - number(b)) : texts;
+    }
     const peers = [];
     return section.lines
       .map((s, n) => {

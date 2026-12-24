@@ -205,6 +205,25 @@ $ sparkquill lab powershell-basics
 $ sparkquill lab python-repl-basics
 ```
 
+### `exams`: exam topics, and what covers them
+
+```
+sparkquill exams [EXAM] [--json]
+```
+
+Lists the exams that have a topic list, or the topics of one exam with how many questions and labs cover each.
+
+```console
+$ sparkquill exams ccna
+CCNA 200-301 v2.0
+Network Infrastructure and Connectivity  25%
+  1.1              15 q  1 lab   Cables, fiber and interface faults
+  1.2              10 q  0 labs  Virtual machines and containers
+  …
+```
+
+Play the questions of one topic with `sparkquill play topic:ccna/1.1`, and those of the whole exam with `sparkquill play exam:ccna`. Add `--mock` for a mock exam shared out by the weights of the domains. The website's Exam topics page keeps track of the topics you have covered, understood and mastered.
+
 ### `profile`: XP, rank, streak and badges
 
 ```
@@ -309,6 +328,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.generate` | New subnetting, wildcard mask, number and routing questions |
 | `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
 | `sparkquill.labcode` | Code that takes several lines in a language console |
+| `sparkquill.exams` | Which questions and labs cover which topic of an exam |
 | `sparkquill.speedrun` | The website's speed-run ladders: loading and checking them |
 | `sparkquill.labfs` | The read-only files of a lab and the commands that answer from them |
 | `sparkquill.labman` | Short manual pages for the commands in labs |
@@ -817,13 +837,14 @@ Pure functions over a profile dict; the website's `gamify.js` scores exactly the
 | `record_lab(profile, lab, results, seconds, today)` | Add a lab run. Returns `(new_profile, award)` |
 | `record_quiz(profile, correct, total, today)` | Add a finished quiz. Returns `(new_profile, award)` |
 | `record_lesson(profile, key, today)` | Mark an Academy lesson done (`key` is `<section>/<slug>`). 10 XP the first time, a 0 XP replay after. Raises `InvalidArgumentError` for a bad key |
+| `record_topics(profile, levels)` | Keep the levels reached in exam topics, as `{"ccna/1.1": 2}`: 1 covered, 2 understood, 3 mastered. A level never goes down and earns its XP once (25, 50 and 100). `award["topics"]` holds what is new. Raises `InvalidArgumentError` for a bad key or level |
 | `record_speedrun(profile, solved, clean, today)` | Add a speed run: `solved` commands answered right; `clean` is a whole ladder on the clock with no life lost. Returns `(new_profile, award)` |
 | `streak_days(profile, today)` | The running streak as of `today`: 0 once a whole day has gone by without studying |
 | `lab_xp(lab, results, seconds=None, *, replay=False)`, `quiz_xp(correct, total)`, `beat_the_clock(lab, results, seconds)` | The scoring on its own |
 | `rank(xp)` | `{level, name, floor, next, progress}` |
 | `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
 | `profile_path()`, `load_profile(path=None)`, `save_profile(profile, path=None)` | The terminal's profile file |
-| `merge_profiles(current, incoming)` | Combine two profiles without losing anything: the larger XP, quiz count and best streak, every cleared lab, shell, platform, badge and lesson, and the running streak from the more recent one |
+| `merge_profiles(current, incoming)` | Combine two profiles without losing anything: the larger XP, quiz count and best streak, every cleared lab, shell, platform, badge and lesson, the higher level of each exam topic, and the running streak from the more recent one |
 | `export_backup(profile, exported_at=None)`, `check_backup(raw)` | A `sparkquill.backup/1` file (the website's backup format) for a profile; the profile in one, or `ImportExportError` listing every problem |
 
 An `award` is `{xp, parts, replay, badges, rank, rankUp, streak}`: `parts` lists `{label, xp}`, `badges` the ones just unlocked.
@@ -849,6 +870,19 @@ The website's speed runs read `web/assets/speedrun/ladders.json` (`sparkquill.sp
 | `load_ladders(path)` | The file as a dict. Raises `SpeedrunError` listing every problem |
 | `validate_ladders(data)` | The problems as `[{"path", "message"}]`, empty when it is fine. Two rungs of a ladder can't share an answer |
 | `check_ladders(path)` | The same as strings, for `sparkquill check` |
+
+### Exam topics (`sparkquill.exams`)
+
+`exams/<exam tag>.json` (`sparkquill.exam/1`) lists the domains and topics of an exam, with the questions and labs that cover each topic. The format is described in [`exams/README.md`](https://github.com/EthicSyber/sparkquill/blob/main/exams/README.md).
+
+| Name | Meaning |
+|---|---|
+| `load_exam(path)`, `load_exams_dir(folder)` | One exam file as a dict, or all of them. Raises `ExamTopicsError` listing every problem |
+| `validate_exam(data)` | The problems as `[{"path", "message"}]`, empty when it is fine |
+| `check_exams(folder, decks, labs)` | `(problems, exams)`: also checks that every question and lab exists, and that everything tagged with an exam has a topic |
+| `exam_topics(exam)`, `exam_domains(exam)` | Every topic in order; the domains the exam asks about |
+| `topic_deck(exam, topic_id, decks)`, `exam_deck(exam, decks)` | One topic, or the whole exam, as a `Deck` made from `decks` (`{id: Deck}`). Question ids become `<deck>/<question>` |
+| `build_exam_catalog(exams)` | The `sparkquill.exams/1` index the website reads |
 
 ### Library index (`sparkquill.catalog`)
 
@@ -877,6 +911,7 @@ SparkQuillError                 SQ_UNKNOWN
 ├── LessonValidationError       SQ_LESSON_INVALID     has .issues (an Academy file breaks the lesson format)
 ├── SqlConsoleError             SQ_SQL_CONSOLE        has .issues (the SQL console's exercise file is invalid)
 ├── SpeedrunError               SQ_SPEEDRUN           has .issues (the speed-run ladder file is invalid)
+├── ExamTopicsError             SQ_EXAM_TOPICS        has .issues (a file in exams/ is invalid)
 ├── SearchIndexError            SQ_SEARCH_INDEX       (the Academy's full-text index is too large to ship)
 └── DataFileError               SQ_DATA_FILE          has .issues (the data dashboard's practice files are incomplete)
 ```

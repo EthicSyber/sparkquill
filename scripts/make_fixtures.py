@@ -554,11 +554,12 @@ SIM_SCRIPTS = {
     "ios": ["show ip int brief", "sh ver", "foo", "en", "show ip int br", "disable", "enable", "conf t", "sh run",
             "do sh ip int br", "hostname Edge-1", "int g0/0", "ip add 192.0.2.1 255.255.255.0", "no shut",
             "bogus words", "do show version", "router ospf 1", "exit", "line con 0", "end", "configure terminal",
-            "interface range g0/1 - 2", "exit", "vlan 10", "ip dhcp pool LAN", "exit", "route-map OUT permit 10", "end", "disable", "logout"],
+            "interface range g0/1 - 2", "exit", "vlan 10", "ip dhcp pool LAN", "exit", "route-map OUT permit 10", "tacacs server T1", "end", "disable", "logout"],
     "ios-config": ["show startup-config", "sh run | s router", "conf t", "int g0/9", "int g0/0", "ip address 203.0.113.2 255.255.255.252", "no shut", "ip add 10.0.0.9 255.255.255.0",
                    "do sh run int g0/0", "int gi 0/1", "ip  add 203.0.113.2 255.255.255.252", "no shut", "router ospf 1", "passive g 0/0", "network 10.0.0.0 0.0.0.255 area 0", "nonsense here",
                    "hostname Edge", "exit", "sh run | sec router", "show running-config", "sh start", "wr", "show startup-config", "conf t", "int range g0/0 - 1", "desc Both", "exit", "vlan 20", "end",
-                   "sh run | i desc", "copy run start", "sh run | i nope"],
+                   "sh run | i desc", "copy run start", "sh run | i nope", "conf t", "ip access-list ext IN", "20 deny ip any any", "5 permit udp any any eq 67",
+                   "do sh run | sec access-list", "remark last", "do sh run | sec access-list", "tacacs server T1", "address ipv4 10.0.0.5", "do sh run | sec tacacs"],
 }
 
 _UNIX_LINES = """
@@ -657,25 +658,31 @@ GAMIFY_EVENTS = [
     ("speedrun", 1, False, "2026-12-31"),
     ("speedrun", 16, True, "2027-01-01"),
     ("speedrun", 0, False, "2027-01-02"),
+    ("topics", {"ccna/1.1": 1, "ceh/module-03": 2}),
+    ("topics", {"ccna/1.1": 3, "ceh/module-03": 1, "ccna/1.2": 1}),
+    ("topics", {"ccna/1.1": 2}),
+    ("topics", {f"ccna/{n}.1": 2 for n in range(2, 12)}),
 ]
 GAMIFY_PROFILES = [
     None, "junk", {"version": 2, "xp": 50},
     {"version": 1, "xp": -4, "cleared": ["a", "a", 3, ""], "shells": "bash", "quizzes": 2.5,
      "streak": {"days": 2, "best": 1, "last": "2026-02-30"}, "badges": ["flawless", "made-up", "first-root"],
-     "lessons": ["docs/getting-started", "Bad/Key", "no-slash", "docs/getting-started", 7]},
+     "lessons": ["docs/getting-started", "Bad/Key", "no-slash", "docs/getting-started", 7],
+     "topics": {"ccna/1.1": 2, "ccna/1.2": 4, "ccna/1.3": True, "ccna": 1, "CCNA/1.4": 1, "ccna/1.5": 0, "ceh/module-03": 3}},
     {"version": 1, "xp": 6100, "streak": {"days": 9, "best": 9, "last": "2026-W51-1"}},
 ]
 
 
 _P = {"version": 1, "xp": 120, "cleared": ["bash-basics"], "shells": ["bash"], "platforms": ["linux"], "quizzes": 3,
-      "streak": {"days": 2, "best": 4, "last": "2026-12-20"}, "badges": ["first-root"], "lessons": ["sentinel/s01-a"]}
+      "streak": {"days": 2, "best": 4, "last": "2026-12-20"}, "badges": ["first-root"], "lessons": ["sentinel/s01-a"],
+      "topics": {"ccna/1.1": 2, "ccna/1.2": 1}}
 GAMIFY_MERGES = [
     (None, None),
     (_P, None),
     (None, _P),
     (_P, {"version": 1, "xp": 300, "cleared": ["bash-basics", "ps-basics"], "shells": ["powershell"], "platforms": [],
           "quizzes": 1, "streak": {"days": 5, "best": 5, "last": "2026-12-22"}, "badges": ["first-root", "bookworm"],
-          "lessons": ["docs/start", "sentinel/s01-a"]}),
+          "lessons": ["docs/start", "sentinel/s01-a"], "topics": {"ccna/1.2": 3, "ccna/2.1": 1, "ccna/1.1": 1}}),
     (_P, {"version": 1, "xp": 10, "streak": {"days": 7, "best": 7, "last": "2026-12-19"}}),
     (_P, {"version": 1, "streak": {"days": 3, "best": 3, "last": "2026-12-20"}}),
     (_P, "junk"),
@@ -684,7 +691,7 @@ GAMIFY_MERGES = [
 
 def gamify_fixture() -> dict:
     from sparkquill.gamify import (merge_profiles, new_profile, normalise_profile, rank, record_lab, record_lesson,
-                                   record_quiz, record_speedrun, streak_days)
+                                   record_quiz, record_speedrun, record_topics, streak_days)
     profile = new_profile()
     steps = []
     for ev in GAMIFY_EVENTS:
@@ -694,6 +701,8 @@ def gamify_fixture() -> dict:
         elif ev[0] == "lesson":
             _, key, today = ev
             profile, award = record_lesson(profile, key, today)
+        elif ev[0] == "topics":
+            profile, award = record_topics(profile, ev[1])
         elif ev[0] == "speedrun":
             profile, award = record_speedrun(profile, *ev[1:])
         else:

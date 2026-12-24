@@ -1,0 +1,223 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-monitoring",
+  "title": "Cisco: logs, time and SNMP in one place",
+  "description": "Give a router the right time, send its log messages to a server, let the monitoring read it over SNMP, and find out what went wrong last night.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "device-management",
+    "syslog",
+    "ntp",
+    "snmp",
+    "network-services"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "At 02:14 last night the branch was offline for a minute. Nobody knows why, and R1's clock is wrong. Make sure that next time you can read it in one place.\n\n  NTP 10.0.99.5     syslog server 10.0.99.40     monitoring (SNMP) 10.0.99.41\n\n  ntp server ADDRESS                   the right time on every log line\n  logging host ADDRESS                 send messages to a syslog server\n  logging trap warnings                which ones: this level and everything more urgent\n  logging buffered 16384               keep the last ones here too\n  snmp-server community NAME ro        let the monitoring read, never write\n\nLevels: 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging. In %LINK-3-UPDOWN, the 3 is the level.\n\nSNMP version 2c sends its community in clear text. Version 3 adds a login and encryption, so use it when the monitoring can.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "log",
+      "task": "Read the log of last night.",
+      "hint": "show logging",
+      "accept": [
+        "show logging"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Syslog logging: enabled (0 messages dropped, 3 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)\n    Console logging: level debugging, 41 messages logged, xml disabled\n    Monitor logging: level debugging, 0 messages logged, xml disabled\n    Buffer logging:  level debugging, 41 messages logged, xml disabled\n    Trap logging: level informational, 45 message lines logged\n\nLog Buffer (8192 bytes):\n\n*Dec 23 02:13:51.204: %SYS-5-CONFIG_I: Configured from console by ops on vty0 (10.0.99.31)\n*Dec 23 02:14:07.118: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down\n*Dec 23 02:14:08.120: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\n*Dec 23 02:14:09.004: %OSPF-5-ADJCHG: Process 1, Nbr 203.0.113.1 on GigabitEthernet0/1 from FULL to DOWN, Neighbor Down: Interface down or detached\n*Dec 23 02:15:02.731: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up\n*Dec 23 02:15:03.733: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
+      "explanation": "Read upwards from 02:14:09. The interface G0/1 went down first (level 3), and OSPF lost its neighbor because of it. %SYS-5-CONFIG_I says that somebody was configuring R1 from 10.0.99.31 just before. That is who to ask."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "ntp",
+      "task": "Take the time from 10.0.99.5.",
+      "hint": "ntp server 10.0.99.5",
+      "accept": [
+        "ntp server 10.0.99.5"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The star in front of the log lines means that R1 never had the right time. Without it, you can't compare the logs of two devices."
+    },
+    {
+      "id": "host",
+      "task": "Send log messages to 10.0.99.40.",
+      "hint": "logging host 10.0.99.40",
+      "accept": [
+        "logging host 10.0.99.40"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Syslog uses UDP port 514. The buffer in RAM is gone after a reload, and the server still has everything."
+    },
+    {
+      "id": "trap",
+      "task": "Send only level 4 and more urgent.",
+      "hint": "logging trap warnings",
+      "accept": [
+        "logging trap warnings",
+        "logging trap 4"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "That is levels 0 to 4. Level 5 messages, such as %LINEPROTO-5-UPDOWN, stay on R1."
+    },
+    {
+      "id": "buf",
+      "task": "Keep 16384 bytes of messages on R1 as well.",
+      "hint": "logging buffered 16384",
+      "accept": [
+        "logging buffered 16384"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The buffer is in RAM. When it is full, the oldest messages go first."
+    },
+    {
+      "id": "comm",
+      "task": "Let the monitoring read R1 with the community Quill-RO.",
+      "hint": "snmp-server community Quill-RO ro",
+      "accept": [
+        "snmp-server community Quill-RO ro"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "ro is read only. Never use public or private: attackers try those first."
+    },
+    {
+      "id": "loc",
+      "task": "Say where the router stands: Branch 7, rack 2.",
+      "hint": "snmp-server location Branch 7, rack 2",
+      "accept": [
+        "snmp-server location Branch 7, rack 2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The monitoring shows this text next to the alarm, so nobody has to look up where the router is."
+    },
+    {
+      "id": "trapdst",
+      "task": "Send SNMP traps to 10.0.99.41, with version 2c and the same community.",
+      "hint": "snmp-server host 10.0.99.41 version 2c Quill-RO",
+      "accept": [
+        "snmp-server host 10.0.99.41 version 2c Quill-RO"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The monitoring asks on UDP port 161 (get). A trap goes the other way, to port 162, without being asked."
+    },
+    {
+      "id": "traps",
+      "task": "Send a trap when a link goes down or comes up.",
+      "hint": "snmp-server enable traps snmp linkdown linkup",
+      "accept": [
+        "snmp-server enable traps snmp linkdown linkup",
+        "snmp-server enable traps snmp linkup linkdown"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Without a list of traps, R1 sends every kind it knows, and the important ones drown."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "traps"
+    },
+    {
+      "id": "st",
+      "task": "Check that the clock is right.",
+      "hint": "show ntp status",
+      "accept": [
+        "show ntp status"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Clock is synchronized, stratum 3, reference is 10.0.99.5\nnominal freq is 250.0000 Hz, actual freq is 249.9987 Hz, precision is 2**10\nntp uptime is 91200 (1/100 of seconds), resolution is 4000\nreference time is EED762C2.5A1CAC08 (09:22:10.352 UTC Thu Dec 24 2026)\nclock offset is 0.4127 msec, root delay is 14.02 msec\nroot dispersion is 9.31 msec, peer dispersion is 2.04 msec\nloopfilter state is 'CTRL' (Normal Controlled Loop), drift is 0.000005211 s/s\nsystem poll interval is 64, last update was 38 sec ago.",
+      "explanation": "Synchronized, stratum 3: R1 is one step behind its server, which is stratum 2. A lower number is closer to a real clock.",
+      "after": "ntp"
+    },
+    {
+      "id": "assoc",
+      "task": "Show the time servers R1 knows.",
+      "hint": "show ntp associations",
+      "accept": [
+        "show ntp associations"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "  address         ref clock       st   when   poll reach  delay  offset   disp\n*~10.0.99.5       198.51.100.7     2     38     64   377  1.024   0.412  2.041\n * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured",
+      "explanation": "The * marks the server R1 follows. reach 377 means that the last eight questions were all answered.",
+      "after": "ntp"
+    },
+    {
+      "id": "snmp",
+      "task": "Show the SNMP counters.",
+      "hint": "show snmp",
+      "accept": [
+        "show snmp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Chassis: FTX1840AAAA\nLocation: Branch 7, rack 2\n212 SNMP packets input\n    0 Bad SNMP version errors\n    0 Unknown community name\n    0 Illegal operation for community name supplied\n    0 Encoding errors\n    1840 Number of requested variables\n    0 Number of altered variables\n    64 Get-request PDUs\n    148 Get-next PDUs\n    0 Set-request PDUs\n213 SNMP packets output\n    0 Too big errors (Maximum packet size 1500)\n    0 No such name errors\n    0 Bad values errors\n    0 General errors\n    212 Response PDUs\n    1 Trap PDUs\nSNMP Trap Queue: 0 dropped due to resource failures.\nSNMP logging: enabled\n    Logging to 10.0.99.41.162, 0/10, 1 sent, 0 dropped.",
+      "explanation": "The monitoring has asked, and nobody used a wrong community. That line going up means somebody is guessing.",
+      "after": "trapdst"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show clock"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "09:22:48.114 UTC Thu Dec 24 2026"
+    },
+    {
+      "accept": [
+        "show clock detail"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "09:22:48.114 UTC Thu Dec 24 2026\nTime source is NTP"
+    }
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\ninterface GigabitEthernet0/0\n description Branch LAN\n ip address 192.168.10.1 255.255.255.0\ninterface GigabitEthernet0/1\n description Provider\n ip address 203.0.113.2 255.255.255.248\ninterface GigabitEthernet0/2\n description Management\n ip address 10.0.99.1 255.255.255.0\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

@@ -56,6 +56,7 @@ export const ErrorCode = Object.freeze({
   SPEEDRUN: 'SQ_SPEEDRUN',
   SEARCH_INDEX: 'SQ_SEARCH_INDEX',
   DATA_FILE: 'SQ_DATA_FILE',
+  EXAM_TOPICS: 'SQ_EXAM_TOPICS',
 });
 
 /** Base class for every SparkQuill error. */
@@ -256,6 +257,19 @@ export class SqlConsoleError extends SparkQuillError {
     const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
     const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
     return `${this.message} ${shown.join('; ')}${more}`.trim();
+  }
+}
+
+/** The topics of an exam did not load, or their file breaks its format. `issues` lists the problems. */
+export class ExamTopicsError extends SparkQuillError {
+  constructor(message, issues = [], options = {}) {
+    super(message, {
+      code: ErrorCode.EXAM_TOPICS,
+      hint: 'Reload the page. If it keeps happening, please report it.',
+      ...options,
+      details: { issues, ...(options.details || {}) },
+    });
+    this.issues = issues;
   }
 }
 

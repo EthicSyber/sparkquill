@@ -4,13 +4,14 @@ import { h, mount, $, param, richText, exhibit, download, DIFFICULTY_LABEL } fro
 import { showFault, toastError } from '../ui/fault.js';
 import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
+import { EXAM_PREFIX, TOPIC_PREFIX, checkTopics, loadTopicDeck } from '../core/exams.js';
 import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from '../core/generate.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace, mockPlan } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
 import { answerIds, matchingOptions, rightText } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
-import { awardPanel } from '../ui/profile.js';
+import { awardPanel, topicPanel } from '../ui/profile.js';
 import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -95,6 +96,7 @@ boot(async ({ store }) => {
   let loaded;
   if (topic !== null) loaded = { deck: generatedDeck(topic, savedIds) };
   else if (study !== null) loaded = await loadStudyDeck(deckId, { store, savedIds });
+  else if (deckId?.startsWith(TOPIC_PREFIX) || deckId?.startsWith(EXAM_PREFIX)) loaded = { deck: await loadTopicDeck(deckId, { store }) };
   else loaded = await loadDeck(deckId, { store });
   let { deck } = loaded;
   /** What a paused run is restored from: a study run may hold questions that are no longer on its list. */
@@ -376,7 +378,7 @@ boot(async ({ store }) => {
     const categories = offered?.categories ?? (study ? [...new Set(deck.questions.map(groupOf))].sort((a, b) => a.localeCompare(b)) : deckCategories(deck));
     const counts = offered ? [10, 20, 30, 50, 100] : [10, 20, 30, 50].filter((n) => n < deck.questions.length);
     const plan = offered || study ? null : mockPlan(deck);
-    const isTwenty = study !== null || offered !== null;
+    const isTwenty = study !== null || offered !== null || deckId.startsWith(EXAM_PREFIX);
 
     const form = h(
       'form',
@@ -394,9 +396,11 @@ boot(async ({ store }) => {
                 [
                   'mock',
                   'Mock exam',
-                  deck.exam.minutes
-                    ? `${plan.questions} questions shared out like the real exam, at its pace. The real one has ${deck.exam.questions} questions in ${deck.exam.minutes} minutes.`
-                    : `${plan.questions} questions shared out like the real exam. The real one has ${deck.exam.questions} questions and works differently, so the clock here is only for practice.`,
+                  deck.exam.note
+                    ? `${plan.questions} questions in ${plan.minutes} minutes, shared out by the weight of each domain. ${deck.exam.note}`
+                    : deck.exam.minutes
+                      ? `${plan.questions} questions shared out like the real exam, at its pace. The real one has ${deck.exam.questions} questions in ${deck.exam.minutes} minutes.`
+                      : `${plan.questions} questions shared out like the real exam. The real one has ${deck.exam.questions} questions and works differently, so the clock here is only for practice.`,
                 ],
               ]
             : []),
@@ -1194,6 +1198,18 @@ boot(async ({ store }) => {
     );
   }
 
+  /** Exam topics this run brought to a new level. They need the topic lists, so they show up a moment later. */
+  const topicSlot = h('div', { 'aria-live': 'polite' });
+  async function showTopics() {
+    mount(topicSlot);
+    try {
+      const news = await checkTopics(store, { deckIds: [...new Set(deck.questions.map((q) => home(q).deckId))] });
+      if (news) mount(topicSlot, topicPanel(news));
+    } catch (err) {
+      toastError(err);
+    }
+  }
+
   function renderResults() {
     setKeys(null);
     stopTimer();
@@ -1202,6 +1218,7 @@ boot(async ({ store }) => {
     try {
       recordResult(store, { ...r, deckId: deckId });
       award = awardQuiz(store, r.score, r.total);
+      showTopics();
     } catch (err) {
       toastError(err);
     }
@@ -1285,6 +1302,7 @@ boot(async ({ store }) => {
             )
           : null,
         award ? awardPanel(award) : null,
+        topicSlot,
         h(
           'div',
           { class: 'actions' },

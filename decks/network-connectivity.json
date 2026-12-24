@@ -1,0 +1,913 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "network-connectivity",
+  "title": "Cables, Clients and Troubleshooting",
+  "description": "Cable and interface faults, network settings on Windows, macOS and Linux, and finding out why two hosts can't reach each other. For the CCNA. Not affiliated with or endorsed by Cisco.",
+  "tags": [
+    "networking",
+    "troubleshooting",
+    "network-basics",
+    "cisco-ios",
+    "ccna"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "How long may a copper Ethernet run over twisted pair be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "55 meters"
+        },
+        {
+          "id": "B",
+          "text": "300 meters"
+        },
+        {
+          "id": "C",
+          "text": "100 meters"
+        },
+        {
+          "id": "D",
+          "text": "1 kilometer"
+        }
+      ],
+      "answer": "C",
+      "category": "Cables and Interfaces",
+      "difficulty": "entry",
+      "explanation": "100 meters covers the whole channel, patch cords included. Go further with fiber or with a switch in between."
+    },
+    {
+      "id": "q2",
+      "type": "matching",
+      "prompt": "Match each cable to where it fits best.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cat 6 copper",
+          "pair": "A desk 40 meters from the switch"
+        },
+        {
+          "id": "B",
+          "text": "Multimode fiber",
+          "pair": "Two racks 200 meters apart in one building"
+        },
+        {
+          "id": "C",
+          "text": "Single-mode fiber",
+          "pair": "Two buildings 5 kilometers apart"
+        }
+      ],
+      "category": "Cables and Interfaces",
+      "difficulty": "entry",
+      "explanation": "Single-mode has a tiny core and carries light for kilometers. Multimode has a wider core and is meant for shorter runs."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "An interface shows late collisions that keep rising. What is the most likely cause?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A missing default route"
+        },
+        {
+          "id": "B",
+          "text": "A duplex mismatch"
+        },
+        {
+          "id": "C",
+          "text": "A full MAC address table"
+        },
+        {
+          "id": "D",
+          "text": "A wrong subnet mask"
+        }
+      ],
+      "answer": "B",
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "A collision after the first 64 bytes should never happen on a healthy link. One side runs half duplex and sends while the other side is already sending."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does this output tell you about GigabitEthernet0/1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The interface was shut down by an administrator"
+        },
+        {
+          "id": "B",
+          "text": "The far end runs another routing protocol"
+        },
+        {
+          "id": "C",
+          "text": "The two ends use different IP subnets"
+        },
+        {
+          "id": "D",
+          "text": "Frames arrive damaged, so check the cable"
+        }
+      ],
+      "answer": "D",
+      "code": "GigabitEthernet0/1 is up, line protocol is up\n     5 minute input rate 482000 bits/sec\n     91822 packets input, 11093412 bytes\n     0 runts, 0 giants, 0 throttles\n     3120 input errors, 3120 CRC, 0 frame\n     0 output errors, 0 collisions",
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "CRC errors mean that the checksum of a frame didn't match. Usual causes are a bad cable, a dirty fiber connector, a failing transceiver or electrical noise."
+    },
+    {
+      "id": "q5",
+      "type": "matching",
+      "prompt": "Match each counter in 'show interfaces' to what it counts.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "runts",
+          "pair": "Frames under 64 bytes"
+        },
+        {
+          "id": "B",
+          "text": "giants",
+          "pair": "Frames over the largest allowed size"
+        },
+        {
+          "id": "C",
+          "text": "CRC",
+          "pair": "Frames whose checksum is wrong"
+        },
+        {
+          "id": "D",
+          "text": "output drops",
+          "pair": "Frames the full send queue had no room for"
+        }
+      ],
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "Drops point at congestion. The other three point at the link or at settings that differ on the two ends."
+    },
+    {
+      "id": "q6",
+      "type": "matching",
+      "prompt": "Match each status to its usual cause.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "administratively down / down",
+          "pair": "The shutdown command"
+        },
+        {
+          "id": "B",
+          "text": "down / down",
+          "pair": "No cable, or the far end is off"
+        },
+        {
+          "id": "C",
+          "text": "up / down",
+          "pair": "The two ends disagree at layer 2"
+        },
+        {
+          "id": "D",
+          "text": "down (err-disabled)",
+          "pair": "A protection feature closed the port"
+        }
+      ],
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "The first word is layer 1 and the second is layer 2. 'administratively' always means that someone typed shutdown."
+    },
+    {
+      "id": "q7",
+      "type": "command",
+      "prompt": "Type the command that shows every switch port with its status, VLAN, duplex and speed, one line per port.",
+      "shell": "SW1#",
+      "accept": [
+        "show interfaces status"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Cables and Interfaces",
+      "difficulty": "entry",
+      "explanation": "It is the fastest look at a whole switch: connected, notconnect, disabled or err-disabled, with a- in front of values that were negotiated."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "SW1's port is set to speed 100 and duplex full. The PC at the other end negotiates. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The link stays down on both ends"
+        },
+        {
+          "id": "B",
+          "text": "The switch turns negotiation back on"
+        },
+        {
+          "id": "C",
+          "text": "The PC falls back to half duplex"
+        },
+        {
+          "id": "D",
+          "text": "Both ends run at full duplex"
+        }
+      ],
+      "answer": "C",
+      "category": "Cables and Interfaces",
+      "difficulty": "advanced",
+      "explanation": "A fixed port sends no negotiation, so the PC can sense the speed but not the duplex, and must assume half. Leave both ends on auto, or fix both."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "A fiber link stays down/down. The transceivers match and both ports are enabled. What should you try first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lower the MTU on both ends"
+        },
+        {
+          "id": "B",
+          "text": "Set the duplex to half"
+        },
+        {
+          "id": "C",
+          "text": "Change the native VLAN"
+        },
+        {
+          "id": "D",
+          "text": "Swap the two strands at one end"
+        }
+      ],
+      "answer": "D",
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "Transmit must reach receive. With both strands straight through, two transmitters face each other."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "One end of a fiber link has a 10GBASE-SR module and the other a 10GBASE-LR module. What is wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have different duplex settings and can't agree"
+        },
+        {
+          "id": "B",
+          "text": "LR modules only reach 100 meters"
+        },
+        {
+          "id": "C",
+          "text": "They use different light and different fiber"
+        },
+        {
+          "id": "D",
+          "text": "SR modules only work in routers"
+        }
+      ],
+      "answer": "C",
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "SR is 850 nm over multimode and LR is 1310 nm over single-mode. Both ends need the same type."
+    },
+    {
+      "id": "q11",
+      "type": "ordering",
+      "prompt": "A port is err-disabled by port security. Put the repair in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find the reason with 'show interfaces status err-disabled'"
+        },
+        {
+          "id": "B",
+          "text": "Remove the cause"
+        },
+        {
+          "id": "C",
+          "text": "Enter the interface"
+        },
+        {
+          "id": "D",
+          "text": "Type shutdown"
+        },
+        {
+          "id": "E",
+          "text": "Type no shutdown"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "Bringing the port back before the cause is gone only shuts it again."
+    },
+    {
+      "id": "q12",
+      "type": "true-false",
+      "prompt": "A straight-through cable between two modern switches usually works, because the ports sort out the pairs by themselves.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Cables and Interfaces",
+      "difficulty": "intermediate",
+      "explanation": "The feature is called auto-MDIX. It needs speed and duplex on auto on many models."
+    },
+    {
+      "id": "q13",
+      "type": "command",
+      "prompt": "On Windows, type the command that shows the IP address, DNS servers, DHCP server and MAC address of every adapter.",
+      "shell": "C:\\>",
+      "accept": [
+        "ipconfig /all"
+      ],
+      "language": "text",
+      "category": "Client Connectivity",
+      "difficulty": "entry",
+      "explanation": "Without /all you only get address, mask and gateway."
+    },
+    {
+      "id": "q14",
+      "type": "matching",
+      "prompt": "Match each system to the command that shows its IP addresses.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Windows",
+          "pair": "ipconfig"
+        },
+        {
+          "id": "B",
+          "text": "macOS",
+          "pair": "ifconfig"
+        },
+        {
+          "id": "C",
+          "text": "Linux",
+          "pair": "ip addr"
+        }
+      ],
+      "decoys": [
+        "show ip interface brief"
+      ],
+      "category": "Client Connectivity",
+      "difficulty": "entry",
+      "explanation": "macOS still has ifconfig. Current Linux systems have replaced it with ip."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "A Windows PC has the address 169.254.18.7. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No DHCP server answered"
+        },
+        {
+          "id": "B",
+          "text": "The address was set by hand"
+        },
+        {
+          "id": "C",
+          "text": "The PC uses a public address"
+        },
+        {
+          "id": "D",
+          "text": "The DNS server is down"
+        }
+      ],
+      "answer": "A",
+      "category": "Client Connectivity",
+      "difficulty": "entry",
+      "explanation": "Windows gives itself a 169.254.0.0/16 address when DHCP fails. Such an address works only on the local link."
+    },
+    {
+      "id": "q16",
+      "type": "ordering",
+      "prompt": "A user says 'the internet is down'. Put these checks in order, from the PC outwards.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ping 127.0.0.1"
+        },
+        {
+          "id": "B",
+          "text": "ping the PC's own address"
+        },
+        {
+          "id": "C",
+          "text": "ping the default gateway"
+        },
+        {
+          "id": "D",
+          "text": "ping an address on the internet"
+        },
+        {
+          "id": "E",
+          "text": "ping a name on the internet"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "Each step adds one part of the path. The first one that fails tells you where to look."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "A laptop can ping 198.51.100.10 but not www.example.com. What do you check first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cable of the laptop"
+        },
+        {
+          "id": "B",
+          "text": "The DNS settings of the laptop"
+        },
+        {
+          "id": "C",
+          "text": "The default gateway of the laptop"
+        },
+        {
+          "id": "D",
+          "text": "The laptop's MAC address"
+        }
+      ],
+      "answer": "B",
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "Reaching a remote address proves the link, the address and the gateway. Only the name fails."
+    },
+    {
+      "id": "q18",
+      "type": "command",
+      "prompt": "On Windows, type the command that empties the local DNS cache.",
+      "shell": "C:\\>",
+      "accept": [
+        "ipconfig /flushdns"
+      ],
+      "language": "text",
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "After a DNS change, a PC can keep the old answer until its time to live runs out."
+    },
+    {
+      "id": "q19",
+      "type": "command",
+      "prompt": "On Linux, type the command that shows the routing table, default gateway included.",
+      "shell": "$",
+      "accept": [
+        "ip route",
+        "ip route show",
+        "ip r"
+      ],
+      "language": "bash",
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "The line that starts with 'default via' is the gateway. On macOS and Windows, netstat -rn does the same job."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "PC1 has 192.168.10.140/25 and the gateway 192.168.10.1. Why can't it leave its subnet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The gateway must end in .254"
+        },
+        {
+          "id": "B",
+          "text": "The mask is not allowed on a PC"
+        },
+        {
+          "id": "C",
+          "text": "The gateway is in another subnet"
+        },
+        {
+          "id": "D",
+          "text": "The address is a broadcast address"
+        }
+      ],
+      "answer": "C",
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "A /25 splits the network at .128. PC1 is in 192.168.10.128/25, and .1 is in the lower half."
+    },
+    {
+      "id": "q21",
+      "type": "matching",
+      "prompt": "Match what the user sees to the likely cause.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Wi-Fi network isn't in the list",
+          "pair": "The laptop is out of range, or its radio is off"
+        },
+        {
+          "id": "B",
+          "text": "The Wi-Fi password is refused",
+          "pair": "The security key is wrong"
+        },
+        {
+          "id": "C",
+          "text": "It connects but gets 169.254.x.x",
+          "pair": "DHCP doesn't answer in that VLAN"
+        },
+        {
+          "id": "D",
+          "text": "It connects, but pages load slowly",
+          "pair": "The channel is crowded or the signal is weak"
+        }
+      ],
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "Go through them in the same order as the client does: find, join, get an address, send data."
+    },
+    {
+      "id": "q22",
+      "type": "command",
+      "prompt": "On Windows, type the command that shows the routers on the way to 198.51.100.10 without looking up their names.",
+      "shell": "C:\\>",
+      "accept": [
+        "tracert -d 198.51.100.10"
+      ],
+      "language": "text",
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "-d skips the reverse lookups, which makes it much faster. On Linux and macOS the command is traceroute -n."
+    },
+    {
+      "id": "q23",
+      "type": "command",
+      "prompt": "On Linux, type the command that shows which MAC addresses the host has learned for its neighbors.",
+      "shell": "$",
+      "accept": [
+        "ip neigh",
+        "ip neighbor",
+        "ip neighbour",
+        "ip neigh show",
+        "ip n",
+        "arp -n",
+        "arp -a"
+      ],
+      "language": "bash",
+      "category": "Client Connectivity",
+      "difficulty": "advanced",
+      "explanation": "FAILED or INCOMPLETE next to the gateway means that nobody answers ARP for it: wrong VLAN, wrong address or a dead link."
+    },
+    {
+      "id": "q24",
+      "type": "multiple-choice",
+      "prompt": "Two PCs report an address conflict. Both have 192.168.5.50. How do you prevent this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give both PCs a longer mask"
+        },
+        {
+          "id": "B",
+          "text": "Lower the DHCP lease to one hour"
+        },
+        {
+          "id": "C",
+          "text": "Exclude fixed addresses from the DHCP pool"
+        },
+        {
+          "id": "D",
+          "text": "Turn off ARP on the switch that connects both PCs"
+        }
+      ],
+      "answer": "C",
+      "category": "Client Connectivity",
+      "difficulty": "intermediate",
+      "explanation": "Conflicts mostly come from an address set by hand that DHCP also hands out."
+    },
+    {
+      "id": "q25",
+      "type": "multiple-choice",
+      "prompt": "PC1 can ping its gateway but nothing in other subnets, and every other PC in the VLAN works. What do you suspect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PC1's default gateway setting"
+        },
+        {
+          "id": "B",
+          "text": "The router's OSPF process"
+        },
+        {
+          "id": "C",
+          "text": "PC1's switch port VLAN"
+        },
+        {
+          "id": "D",
+          "text": "The trunk to the router"
+        }
+      ],
+      "answer": "A",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "Pinging the gateway only takes the local subnet. A PC with a missing or wrong gateway setting still reaches it when you type its address."
+    },
+    {
+      "id": "q26",
+      "type": "command",
+      "prompt": "Type the command that shows on which port SW1 learned the MAC address 0050.7966.6800.",
+      "shell": "SW1#",
+      "accept": [
+        "show mac address-table address 0050.7966.6800"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "entry",
+      "explanation": "It tells you where a host is. If the port is a trunk, repeat the command on the next switch."
+    },
+    {
+      "id": "q27",
+      "type": "multiple-choice",
+      "prompt": "What does this output explain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The host has no IP address"
+        },
+        {
+          "id": "B",
+          "text": "The port is in the err-disabled state"
+        },
+        {
+          "id": "C",
+          "text": "The host is in VLAN 1 instead of VLAN 20"
+        },
+        {
+          "id": "D",
+          "text": "The trunk is not working"
+        }
+      ],
+      "answer": "C",
+      "code": "SW1# show interfaces gigabitEthernet 0/5 switchport\nName: Gi0/5\nSwitchport: Enabled\nAdministrative Mode: static access\nOperational Mode: static access\nAccess Mode VLAN: 1 (default)\n\n! The host should be in VLAN 20",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "The port is a working access port, only in the wrong VLAN. 'switchport access vlan 20' repairs it."
+    },
+    {
+      "id": "q28",
+      "type": "ordering",
+      "prompt": "PC1 pings PC2 in another VLAN for the first time. Put the steps in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PC1 sees that PC2 is in another subnet"
+        },
+        {
+          "id": "B",
+          "text": "PC1 asks for the MAC address of its gateway"
+        },
+        {
+          "id": "C",
+          "text": "PC1 sends the packet to the gateway"
+        },
+        {
+          "id": "D",
+          "text": "The router looks up PC2's network"
+        },
+        {
+          "id": "E",
+          "text": "The router asks for PC2's MAC address"
+        },
+        {
+          "id": "F",
+          "text": "The router sends the packet to PC2"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "Two ARP exchanges take place, one on each side of the router. This is also why the first ping often times out."
+    },
+    {
+      "id": "q29",
+      "type": "multiple-choice",
+      "prompt": "What does a traceroute that ends in the same two routers over and over tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The DNS server is down"
+        },
+        {
+          "id": "B",
+          "text": "There is a routing loop"
+        },
+        {
+          "id": "C",
+          "text": "The destination blocks ICMP"
+        },
+        {
+          "id": "D",
+          "text": "The path is longer than 30 hops"
+        }
+      ],
+      "answer": "B",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "Two routers send the packet back and forth until its TTL is used up. Look at the routes of both for that destination."
+    },
+    {
+      "id": "q30",
+      "type": "matching",
+      "prompt": "Match each reply on a Cisco router's ping to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "!",
+          "pair": "A reply came back"
+        },
+        {
+          "id": "B",
+          "text": ".",
+          "pair": "No reply in time"
+        },
+        {
+          "id": "C",
+          "text": "U",
+          "pair": "A router said the destination is unreachable"
+        }
+      ],
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "A first '.' followed by '!!!!' is normal: ARP needed the time of the first packet."
+    },
+    {
+      "id": "q31",
+      "type": "command",
+      "prompt": "Type the command that shows which MAC addresses R1 knows for the IP addresses around it.",
+      "shell": "R1#",
+      "accept": [
+        "show ip arp",
+        "show arp"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "'Incomplete' means that R1 asked and nobody answered, so the fault is on that local segment."
+    },
+    {
+      "id": "q32",
+      "type": "multiple-choice",
+      "prompt": "In a packet capture you see many ARP requests for 192.168.1.1 and no replies. What is most likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The gateway is down or in another VLAN"
+        },
+        {
+          "id": "B",
+          "text": "The PCs have the wrong DNS server"
+        },
+        {
+          "id": "C",
+          "text": "The switch blocks broadcasts by default"
+        },
+        {
+          "id": "D",
+          "text": "The web server refuses connections"
+        }
+      ],
+      "answer": "A",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "advanced",
+      "explanation": "The requests are in the capture, so broadcasts work. The one that should answer isn't there."
+    },
+    {
+      "id": "q33",
+      "type": "multiple-choice",
+      "prompt": "In a capture, a client sends TCP SYN packets to a server and gets no answer at all. What fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The client uses the wrong protocol version"
+        },
+        {
+          "id": "B",
+          "text": "A firewall drops the packets silently"
+        },
+        {
+          "id": "C",
+          "text": "The server has no program on that port"
+        },
+        {
+          "id": "D",
+          "text": "The client's window is too small"
+        }
+      ],
+      "answer": "B",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "advanced",
+      "explanation": "A closed port answers with RST. Silence means that the SYN or its answer is dropped on the way."
+    },
+    {
+      "id": "q34",
+      "type": "multiple-choice",
+      "prompt": "'show interfaces trunk' on SW1 doesn't list the link to SW2, although it is up. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The link is blocked by spanning tree"
+        },
+        {
+          "id": "B",
+          "text": "The link works as an access link"
+        },
+        {
+          "id": "C",
+          "text": "The link belongs to an EtherChannel"
+        },
+        {
+          "id": "D",
+          "text": "The link carries every VLAN"
+        }
+      ],
+      "answer": "B",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "Only working trunks are listed. Check the mode at both ends: auto on both sides never makes a trunk."
+    },
+    {
+      "id": "q35",
+      "type": "multi-select",
+      "prompt": "Which two commands on a switch help you follow a host's frames at layer 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "show ip protocols"
+        },
+        {
+          "id": "B",
+          "text": "show interfaces trunk"
+        },
+        {
+          "id": "C",
+          "text": "show mac address-table"
+        },
+        {
+          "id": "D",
+          "text": "show ip route"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "The first says where the host is, the second whether its VLAN is carried on. The other two are about routing."
+    },
+    {
+      "id": "q36",
+      "type": "command",
+      "prompt": "R1 has several interfaces. Type the ping command that tests 10.2.2.2 with the address of GigabitEthernet0/0 as the source.",
+      "shell": "R1#",
+      "accept": [
+        "ping 10.2.2.2 source GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Layer 2 and 3 Troubleshooting",
+      "difficulty": "intermediate",
+      "explanation": "Without a source, R1 uses the interface it sends from. Testing from the LAN side also proves that the far end knows the way back to the LAN."
+    }
+  ]
+}

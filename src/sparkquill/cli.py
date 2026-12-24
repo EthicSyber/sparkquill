@@ -9,6 +9,7 @@
     sparkquill info DECK                  counts by type, difficulty and category
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
+    sparkquill exams [EXAM]               exam topics, and the questions and labs for each
     sparkquill profile [--reset]          your XP, rank, streak and badges
     sparkquill profile --export FILE      back up your profile (--import FILE merges one back)
     sparkquill academy [TRACK]            list the Academy tracks, or one track's lessons
@@ -85,6 +86,42 @@ def _labs_dirs() -> list[Path]:
     if bundled and all(bundled.resolve() != d.resolve() for d in dirs):
         dirs.append(bundled)
     return dirs
+
+
+def bundled_exams_dir() -> Path | None:
+    """The exam topics shipped with the package (or the repository's exams/)."""
+    shipped = Path(__file__).resolve().parent / "data" / "exams"
+    if shipped.is_dir():
+        return shipped
+    repo = Path(__file__).resolve().parents[2] / "exams"
+    return repo if repo.is_dir() else None
+
+
+def _exams_dir() -> Path | None:
+    """The project's own exams/ with its own decks, else the built-in ones: a topic only fits the decks it came with."""
+    return Path("exams") if Path("exams").is_dir() and Path("decks").is_dir() else bundled_exams_dir()
+
+
+def _load_exam(exam_id: str) -> dict:
+    from .exams import load_exam
+    folder = _exams_dir()
+    path = folder / f"{exam_id}.json" if folder and exam_id.replace("-", "").isalnum() else None
+    if path is None or not path.is_file():
+        raise DeckLoadError(f'There are no topics for an exam called "{exam_id}".', code=ErrorCode.DECK_NOT_FOUND,
+                            hint="List the exams with: sparkquill exams")
+    return load_exam(path)
+
+
+def _exam_deck(arg: str) -> Deck | None:
+    """The deck behind ``topic:<exam>/<topic>`` or ``exam:<exam>``, or None for anything else."""
+    from .exams import EXAM_PREFIX, TOPIC_PREFIX, exam_deck, exam_topics, topic_deck
+    if not arg.startswith((EXAM_PREFIX, TOPIC_PREFIX)):
+        return None
+    exam_id, _, topic = arg.split(":", 1)[1].partition("/")
+    exam = _load_exam(exam_id)
+    folder = Path("decks") if _exams_dir() == Path("exams") else bundled_decks_dir()
+    decks = {d: load_deck(folder / f"{d}.json") for d in {d for t in exam_topics(exam) for d in t["questions"]}} if folder else {}
+    return topic_deck(exam, topic, decks) if arg.startswith(TOPIC_PREFIX) else exam_deck(exam, decks)
 
 
 def _resolve_lab(arg: str) -> Path:
@@ -275,7 +312,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 
 def cmd_play(args: argparse.Namespace) -> int:
-    deck = load_deck(_resolve_deck(args.deck))
+    deck = _exam_deck(args.deck) or load_deck(_resolve_deck(args.deck))
     options = dict(limit=args.limit, difficulty=args.difficulty, category=args.category,
                    shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
                    seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons, mock=args.mock)
@@ -330,6 +367,40 @@ def _award(record) -> None:
         return
     c.line()
     show_award(award, console=c)
+
+
+def cmd_exams(args: argparse.Namespace) -> int:
+    from .exams import exam_topics, load_exams_dir
+    from .tags import EXAMS
+    c = _console()
+    if args.exam:
+        exam = _load_exam(args.exam)
+        if args.json:
+            print(json.dumps(exam, indent=2, ensure_ascii=False))
+            return 0
+        c.line(f"{EXAMS[exam['id']][0]} {exam['version']}", "bold", "cyan")
+        width = max(len(t["id"]) for t in exam_topics(exam))
+        for domain in exam["domains"]:
+            c.line(f"{domain['title']}" + (f"  {domain['weight']}%" if "weight" in domain else ""), "magenta")
+            for t in domain["topics"]:
+                questions, labs = sum(map(len, t["questions"].values())), len(t.get("labs", []))
+                c.line(f"  {c.paint(t['id'].ljust(width), 'cyan')}  {questions:>3} q  {labs} lab{'s' if labs != 1 else ' '}  {t['title']}")
+        c.line(f"Play a topic with: sparkquill play topic:{exam['id']}/{exam_topics(exam)[0]['id']}", "muted")
+        c.line(f"Play them all with: sparkquill play exam:{exam['id']}" + (" --mock" if "mock" in exam else ""), "muted")
+        return 0
+    folder = _exams_dir()
+    exams = load_exams_dir(folder) if folder else []
+    if args.json:
+        print(json.dumps([{"id": e["id"], "title": EXAMS[e["id"]][1], "version": e["version"], "topics": len(exam_topics(e))} for e in exams], indent=2))
+        return 0
+    if not exams:
+        c.line("No exam topics found.", "amber")
+        return 1
+    width = max(len(e["id"]) for e in exams)
+    for e in exams:
+        c.line(f"  {c.paint(e['id'].ljust(width), 'cyan')}  {len(exam_topics(e)):>3} topics  {EXAMS[e['id']][0]} {e['version']}")
+    c.line(f"See the topics of one with: sparkquill exams {exams[0]['id']}", "muted")
+    return 0
 
 
 def cmd_labs(args: argparse.Namespace) -> int:
@@ -478,7 +549,7 @@ def cmd_profile(args: argparse.Namespace) -> int:
 def cmd_info(args: argparse.Namespace) -> int:
     from .engine import mock_plan
     from .tags import describe_tag, sort_tags
-    deck = load_deck(_resolve_deck(args.deck))
+    deck = _exam_deck(args.deck) or load_deck(_resolve_deck(args.deck))
     stats = deck.stats()
     if args.json:
         print(json.dumps({"id": deck.id, "title": deck.title, "tags": list(deck.tags), **stats}, indent=2))
@@ -608,8 +679,13 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--quiet", action="store_true", help="don't log requests")
     s.set_defaults(fn=cmd_serve)
 
+    s = sub.add_parser("exams", help="list the exams, or the topics of one with their questions and labs")
+    s.add_argument("exam", nargs="?", help="an exam tag, e.g. ccna")
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.set_defaults(fn=cmd_exams)
+
     s = sub.add_parser("play", help="take a quiz in the terminal")
-    s.add_argument("deck", help="deck file or deck id")
+    s.add_argument("deck", help="deck file or deck id, or topic:EXAM/TOPIC or exam:EXAM (see `sparkquill exams`)")
     s.add_argument("--limit", type=int, help="ask at most this many questions")
     s.add_argument("--difficulty", choices=["entry", "intermediate", "advanced", "expert"],
                    help="only questions of this difficulty")

@@ -42,6 +42,24 @@ POSIX_PAGES = _pages(r"""
 - --disabled-password :: no password login; keys only
 > sudo adduser ada :: create ada, her home folder and her group
 > sudo adduser ada sudo :: add ada to the sudo group
+# ansible: run one module on many machines
+= ansible [-i INVENTORY] GROUP -m MODULE [-a ARGUMENTS]
+- -i FILE :: the inventory: which machines there are
+- -m MODULE :: what to run
+- -a ARGUMENTS :: its settings
+> ansible -i inventory.ini all -m ping :: can Ansible log in everywhere?
+# ansible-inventory: show the machines and groups of an inventory
+= ansible-inventory [-i INVENTORY] --graph | --list | --host NAME
+- --graph :: groups and hosts as a tree
+- --list :: everything as JSON
+> ansible-inventory -i inventory.ini --graph :: check the groups
+# ansible-playbook: bring machines into the state a playbook describes
+= ansible-playbook [-i INVENTORY] [OPTIONS] PLAYBOOK
+- --check, -C :: only say what would change
+- --diff, -D :: show the changed lines
+- --limit GROUP :: only these machines
+- --syntax-check :: only read the playbook
+> ansible-playbook -i inventory.ini site.yml --check :: a dry run
 # apt: install, update and remove packages (Debian and Ubuntu)
 = apt COMMAND [PACKAGE ...]
 - update :: fetch the newest package lists
@@ -756,6 +774,13 @@ CMD_PAGES = _pages(r"""
 - use :: network drives
 - start :: services that are running
 > net localgroup administrators :: who has full control?
+# netsh: network settings, Wi-Fi included
+= netsh wlan show interfaces | networks | profiles
+- wlan show interfaces :: the Wi-Fi connection you have now
+- wlan show networks mode=bssid :: every network and access point in reach
+- wlan connect name=PROFILE :: join a network this PC knows
+- wlan delete profile name=PROFILE :: forget a network
+> netsh wlan show interfaces :: band, channel and signal
 # netstat: network connections
 = netstat [OPTIONS]
 - -a :: listening ports too

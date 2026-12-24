@@ -122,11 +122,31 @@
     },
     {
       "kind": "global",
+      "line": "boot system NAME",
+      "result": {
+        "text": "boot system NAME",
+        "key": "boot system NAME",
+        "order": 6,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "boot syst NAME",
+      "result": {
+        "text": "boot system NAME",
+        "key": "boot system NAME",
+        "order": 6,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
       "line": "logging buffered 7",
       "result": {
         "text": "logging buffered 7",
         "key": "logging buffered",
-        "order": 6,
+        "order": 7,
         "opens": ""
       }
     },
@@ -136,7 +156,7 @@
       "result": {
         "text": "logging buffered 7",
         "key": "logging buffered",
-        "order": 6,
+        "order": 7,
         "opens": ""
       }
     },
@@ -146,7 +166,7 @@
       "result": {
         "text": "enable secret 9 <removed>",
         "key": "enable secret",
-        "order": 7,
+        "order": 8,
         "opens": ""
       }
     },
@@ -156,7 +176,7 @@
       "result": {
         "text": "enable secret 9 <removed>",
         "key": "enable secret",
-        "order": 7,
+        "order": 8,
         "opens": ""
       }
     },
@@ -166,7 +186,7 @@
       "result": {
         "text": "enable password NAME",
         "key": "enable password",
-        "order": 8,
+        "order": 9,
         "opens": ""
       }
     },
@@ -176,7 +196,7 @@
       "result": {
         "text": "enable password NAME",
         "key": "enable password",
-        "order": 8,
+        "order": 9,
         "opens": ""
       }
     },
@@ -186,7 +206,7 @@
       "result": {
         "text": "aaa new-model",
         "key": "aaa new-model",
-        "order": 9,
+        "order": 10,
         "opens": ""
       }
     },
@@ -196,7 +216,7 @@
       "result": {
         "text": "aaa new-model",
         "key": "aaa new-model",
-        "order": 9,
+        "order": 10,
         "opens": ""
       }
     },
@@ -206,7 +226,7 @@
       "result": {
         "text": "no aaa new-model",
         "key": "aaa new-model",
-        "order": 10,
+        "order": 11,
         "opens": ""
       }
     },
@@ -216,7 +236,67 @@
       "result": {
         "text": "no aaa new-model",
         "key": "aaa new-model",
-        "order": 10,
+        "order": 11,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "aaa authentication login NAME Some more text",
+      "result": {
+        "text": "aaa authentication login NAME Some more text",
+        "key": "aaa authentication login NAME",
+        "order": 12,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "aaa auth logi NAME Some more text",
+      "result": {
+        "text": "aaa authentication login NAME Some more text",
+        "key": "aaa authentication login NAME",
+        "order": 12,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "aaa authorization exec NAME Some more text",
+      "result": {
+        "text": "aaa authorization exec NAME Some more text",
+        "key": "aaa authorization exec NAME",
+        "order": 13,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "aaa auth exec NAME Some more text",
+      "result": {
+        "text": "aaa authorization exec NAME Some more text",
+        "key": "aaa authorization exec NAME",
+        "order": 13,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "aaa accounting exec NAME Some more text",
+      "result": {
+        "text": "aaa accounting exec NAME Some more text",
+        "key": "aaa accounting exec NAME",
+        "order": 14,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "aaa acco exec NAME Some more text",
+      "result": {
+        "text": "aaa accounting exec NAME Some more text",
+        "key": "aaa accounting exec NAME",
+        "order": 14,
         "opens": ""
       }
     },
@@ -226,7 +306,7 @@
       "result": {
         "text": "errdisable recovery cause NAME",
         "key": "errdisable recovery cause NAME",
-        "order": 11,
+        "order": 15,
         "opens": ""
       }
     },
@@ -236,7 +316,7 @@
       "result": {
         "text": "errdisable recovery cause NAME",
         "key": "errdisable recovery cause NAME",
-        "order": 11,
+        "order": 15,
         "opens": ""
       }
     },
@@ -246,7 +326,7 @@
       "result": {
         "text": "errdisable recovery interval 7",
         "key": "errdisable recovery interval",
-        "order": 12,
+        "order": 16,
         "opens": ""
       }
     },
@@ -256,7 +336,27 @@
       "result": {
         "text": "errdisable recovery interval 7",
         "key": "errdisable recovery interval",
-        "order": 12,
+        "order": 16,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "ip routing",
+      "result": {
+        "text": "ip routing",
+        "key": "ip routing",
+        "order": 17,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "ip rout",
+      "result": {
+        "text": "ip routing",
+        "key": "ip routing",
+        "order": 17,
         "opens": ""
       }
     },
@@ -266,7 +366,7 @@
       "result": {
         "text": "ip dhcp excluded-address 192.0.2.1 192.0.2.1",
         "key": "ip dhcp excluded-address 192.0.2.1 192.0.2.1",
-        "order": 13,
+        "order": 18,
         "opens": ""
       }
     },
@@ -276,7 +376,7 @@
       "result": {
         "text": "ip dhcp excluded-address 192.0.2.1 192.0.2.1",
         "key": "ip dhcp excluded-address 192.0.2.1 192.0.2.1",
-        "order": 13,
+        "order": 18,
         "opens": ""
       }
     },
@@ -286,7 +386,7 @@
       "result": {
         "text": "ip dhcp excluded-address 192.0.2.1",
         "key": "ip dhcp excluded-address 192.0.2.1",
-        "order": 14,
+        "order": 19,
         "opens": ""
       }
     },
@@ -296,7 +396,7 @@
       "result": {
         "text": "ip dhcp excluded-address 192.0.2.1",
         "key": "ip dhcp excluded-address 192.0.2.1",
-        "order": 14,
+        "order": 19,
         "opens": ""
       }
     },
@@ -306,7 +406,7 @@
       "result": {
         "text": "ip dhcp pool NAME",
         "key": "ip dhcp pool NAME",
-        "order": 15,
+        "order": 20,
         "opens": "dhcp"
       }
     },
@@ -316,7 +416,7 @@
       "result": {
         "text": "ip dhcp pool NAME",
         "key": "ip dhcp pool NAME",
-        "order": 15,
+        "order": 20,
         "opens": "dhcp"
       }
     },
@@ -326,7 +426,7 @@
       "result": {
         "text": "ip dhcp snooping vlan NAME",
         "key": "ip dhcp snooping vlan",
-        "order": 16,
+        "order": 21,
         "opens": ""
       }
     },
@@ -336,7 +436,7 @@
       "result": {
         "text": "ip dhcp snooping vlan NAME",
         "key": "ip dhcp snooping vlan",
-        "order": 16,
+        "order": 21,
         "opens": ""
       }
     },
@@ -346,7 +446,7 @@
       "result": {
         "text": "no ip dhcp snooping information option",
         "key": "ip dhcp snooping information option",
-        "order": 17,
+        "order": 22,
         "opens": ""
       }
     },
@@ -356,7 +456,7 @@
       "result": {
         "text": "no ip dhcp snooping information option",
         "key": "ip dhcp snooping information option",
-        "order": 17,
+        "order": 22,
         "opens": ""
       }
     },
@@ -366,7 +466,7 @@
       "result": {
         "text": "ip dhcp snooping",
         "key": "ip dhcp snooping",
-        "order": 18,
+        "order": 23,
         "opens": ""
       }
     },
@@ -376,7 +476,7 @@
       "result": {
         "text": "ip dhcp snooping",
         "key": "ip dhcp snooping",
-        "order": 18,
+        "order": 23,
         "opens": ""
       }
     },
@@ -386,7 +486,7 @@
       "result": {
         "text": "ip arp inspection vlan NAME",
         "key": "ip arp inspection vlan",
-        "order": 19,
+        "order": 24,
         "opens": ""
       }
     },
@@ -396,7 +496,7 @@
       "result": {
         "text": "ip arp inspection vlan NAME",
         "key": "ip arp inspection vlan",
-        "order": 19,
+        "order": 24,
         "opens": ""
       }
     },
@@ -406,7 +506,7 @@
       "result": {
         "text": "no ip domain lookup",
         "key": "ip domain lookup",
-        "order": 20,
+        "order": 25,
         "opens": ""
       }
     },
@@ -416,7 +516,7 @@
       "result": {
         "text": "no ip domain lookup",
         "key": "ip domain lookup",
-        "order": 20,
+        "order": 25,
         "opens": ""
       }
     },
@@ -426,7 +526,7 @@
       "result": {
         "text": "no ip domain lookup",
         "key": "ip domain lookup",
-        "order": 20,
+        "order": 25,
         "opens": ""
       }
     },
@@ -436,7 +536,7 @@
       "result": {
         "text": "no ip domain lookup",
         "key": "ip domain lookup",
-        "order": 20,
+        "order": 25,
         "opens": ""
       }
     },
@@ -446,7 +546,7 @@
       "result": {
         "text": "ip domain name NAME",
         "key": "ip domain name",
-        "order": 22,
+        "order": 27,
         "opens": ""
       }
     },
@@ -456,7 +556,7 @@
       "result": {
         "text": "ip domain name NAME",
         "key": "ip domain name",
-        "order": 22,
+        "order": 27,
         "opens": ""
       }
     },
@@ -466,7 +566,7 @@
       "result": {
         "text": "ip domain name NAME",
         "key": "ip domain name",
-        "order": 22,
+        "order": 27,
         "opens": ""
       }
     },
@@ -476,7 +576,7 @@
       "result": {
         "text": "ip domain name NAME",
         "key": "ip domain name",
-        "order": 22,
+        "order": 27,
         "opens": ""
       }
     },
@@ -486,7 +586,7 @@
       "result": {
         "text": "ip name-server 192.0.2.1",
         "key": "ip name-server 192.0.2.1",
-        "order": 24,
+        "order": 29,
         "opens": ""
       }
     },
@@ -496,7 +596,7 @@
       "result": {
         "text": "ip name-server 192.0.2.1",
         "key": "ip name-server 192.0.2.1",
-        "order": 24,
+        "order": 29,
         "opens": ""
       }
     },
@@ -506,7 +606,7 @@
       "result": {
         "text": "ip cef",
         "key": "ip cef",
-        "order": 25,
+        "order": 30,
         "opens": ""
       }
     },
@@ -516,7 +616,7 @@
       "result": {
         "text": "ip cef",
         "key": "ip cef",
-        "order": 25,
+        "order": 30,
         "opens": ""
       }
     },
@@ -526,7 +626,7 @@
       "result": {
         "text": "ipv6 unicast-routing",
         "key": "ipv6 unicast-routing",
-        "order": 26,
+        "order": 31,
         "opens": ""
       }
     },
@@ -536,7 +636,7 @@
       "result": {
         "text": "ipv6 unicast-routing",
         "key": "ipv6 unicast-routing",
-        "order": 26,
+        "order": 31,
         "opens": ""
       }
     },
@@ -546,7 +646,7 @@
       "result": {
         "text": "ipv6 cef",
         "key": "ipv6 cef",
-        "order": 27,
+        "order": 32,
         "opens": ""
       }
     },
@@ -556,7 +656,7 @@
       "result": {
         "text": "ipv6 cef",
         "key": "ipv6 cef",
-        "order": 27,
+        "order": 32,
         "opens": ""
       }
     },
@@ -566,7 +666,7 @@
       "result": {
         "text": "username NAME privilege 7 secret 9 <removed>",
         "key": "username NAME privilege 7 secret",
-        "order": 28,
+        "order": 33,
         "opens": ""
       }
     },
@@ -576,7 +676,7 @@
       "result": {
         "text": "username NAME privilege 7 secret 9 <removed>",
         "key": "username NAME privilege 7 secret",
-        "order": 28,
+        "order": 33,
         "opens": ""
       }
     },
@@ -586,7 +686,7 @@
       "result": {
         "text": "username NAME secret 9 <removed>",
         "key": "username NAME secret",
-        "order": 29,
+        "order": 34,
         "opens": ""
       }
     },
@@ -596,7 +696,7 @@
       "result": {
         "text": "username NAME secret 9 <removed>",
         "key": "username NAME secret",
-        "order": 29,
+        "order": 34,
         "opens": ""
       }
     },
@@ -606,7 +706,7 @@
       "result": {
         "text": "username NAME password NAME",
         "key": "username NAME password",
-        "order": 30,
+        "order": 35,
         "opens": ""
       }
     },
@@ -616,7 +716,7 @@
       "result": {
         "text": "username NAME password NAME",
         "key": "username NAME password",
-        "order": 30,
+        "order": 35,
         "opens": ""
       }
     },
@@ -626,7 +726,7 @@
       "result": {
         "text": "vtp domain NAME",
         "key": "vtp domain",
-        "order": 31,
+        "order": 36,
         "opens": ""
       }
     },
@@ -636,7 +736,7 @@
       "result": {
         "text": "vtp domain NAME",
         "key": "vtp domain",
-        "order": 31,
+        "order": 36,
         "opens": ""
       }
     },
@@ -646,7 +746,7 @@
       "result": {
         "text": "vtp mode off",
         "key": "vtp mode",
-        "order": 32,
+        "order": 37,
         "opens": ""
       }
     },
@@ -656,7 +756,7 @@
       "result": {
         "text": "vtp mode off",
         "key": "vtp mode",
-        "order": 32,
+        "order": 37,
         "opens": ""
       }
     },
@@ -666,7 +766,7 @@
       "result": {
         "text": "spanning-tree mode mst",
         "key": "spanning-tree mode",
-        "order": 33,
+        "order": 38,
         "opens": ""
       }
     },
@@ -676,7 +776,7 @@
       "result": {
         "text": "spanning-tree mode mst",
         "key": "spanning-tree mode",
-        "order": 33,
+        "order": 38,
         "opens": ""
       }
     },
@@ -686,7 +786,7 @@
       "result": {
         "text": "spanning-tree portfast default",
         "key": "spanning-tree portfast default",
-        "order": 34,
+        "order": 39,
         "opens": ""
       }
     },
@@ -696,7 +796,7 @@
       "result": {
         "text": "spanning-tree portfast default",
         "key": "spanning-tree portfast default",
-        "order": 34,
+        "order": 39,
         "opens": ""
       }
     },
@@ -706,7 +806,7 @@
       "result": {
         "text": "spanning-tree portfast bpduguard default",
         "key": "spanning-tree portfast bpduguard default",
-        "order": 35,
+        "order": 40,
         "opens": ""
       }
     },
@@ -716,7 +816,7 @@
       "result": {
         "text": "spanning-tree portfast bpduguard default",
         "key": "spanning-tree portfast bpduguard default",
-        "order": 35,
+        "order": 40,
         "opens": ""
       }
     },
@@ -726,7 +826,7 @@
       "result": {
         "text": "spanning-tree extend system-id",
         "key": "spanning-tree extend system-id",
-        "order": 36,
+        "order": 41,
         "opens": ""
       }
     },
@@ -736,7 +836,7 @@
       "result": {
         "text": "spanning-tree extend system-id",
         "key": "spanning-tree extend system-id",
-        "order": 36,
+        "order": 41,
         "opens": ""
       }
     },
@@ -746,7 +846,7 @@
       "result": {
         "text": "spanning-tree vlan NAME priority 7",
         "key": "spanning-tree vlan NAME priority",
-        "order": 37,
+        "order": 42,
         "opens": ""
       }
     },
@@ -756,7 +856,7 @@
       "result": {
         "text": "spanning-tree vlan NAME priority 7",
         "key": "spanning-tree vlan NAME priority",
-        "order": 37,
+        "order": 42,
         "opens": ""
       }
     },
@@ -766,7 +866,7 @@
       "result": {
         "text": "spanning-tree vlan NAME priority 24576",
         "key": "spanning-tree vlan NAME priority",
-        "order": 37,
+        "order": 42,
         "opens": ""
       }
     },
@@ -776,7 +876,7 @@
       "result": {
         "text": "spanning-tree vlan NAME priority 24576",
         "key": "spanning-tree vlan NAME priority",
-        "order": 37,
+        "order": 42,
         "opens": ""
       }
     },
@@ -786,7 +886,7 @@
       "result": {
         "text": "spanning-tree vlan NAME priority 28672",
         "key": "spanning-tree vlan NAME priority",
-        "order": 37,
+        "order": 42,
         "opens": ""
       }
     },
@@ -796,7 +896,27 @@
       "result": {
         "text": "spanning-tree vlan NAME priority 28672",
         "key": "spanning-tree vlan NAME priority",
-        "order": 37,
+        "order": 42,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "lldp run",
+      "result": {
+        "text": "lldp run",
+        "key": "lldp run",
+        "order": 45,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "lldp run",
+      "result": {
+        "text": "lldp run",
+        "key": "lldp run",
+        "order": 45,
         "opens": ""
       }
     },
@@ -806,7 +926,7 @@
       "result": {
         "text": "vlan 10,20-22",
         "key": "vlan 10,20-22",
-        "order": 40,
+        "order": 46,
         "opens": "vlan"
       }
     },
@@ -816,7 +936,7 @@
       "result": {
         "text": "vlan 10,20-22",
         "key": "vlan 10,20-22",
-        "order": 40,
+        "order": 46,
         "opens": "vlan"
       }
     },
@@ -826,7 +946,7 @@
       "result": {
         "text": "interface range FastEthernet0/1,FastEthernet0/2,FastEthernet0/3,GigabitEthernet0/2",
         "key": "interface range FastEthernet0/1,FastEthernet0/2,FastEthernet0/3,GigabitEthernet0/2",
-        "order": 41,
+        "order": 47,
         "opens": "interface"
       }
     },
@@ -836,7 +956,7 @@
       "result": {
         "text": "interface range FastEthernet0/1,FastEthernet0/2,FastEthernet0/3,GigabitEthernet0/2",
         "key": "interface range FastEthernet0/1,FastEthernet0/2,FastEthernet0/3,GigabitEthernet0/2",
-        "order": 41,
+        "order": 47,
         "opens": "interface"
       }
     },
@@ -846,7 +966,7 @@
       "result": {
         "text": "interface GigabitEthernet0/1",
         "key": "interface GigabitEthernet0/1",
-        "order": 42,
+        "order": 48,
         "opens": "interface"
       }
     },
@@ -856,7 +976,7 @@
       "result": {
         "text": "interface GigabitEthernet0/1",
         "key": "interface GigabitEthernet0/1",
-        "order": 42,
+        "order": 48,
         "opens": "interface"
       }
     },
@@ -866,7 +986,7 @@
       "result": {
         "text": "router eigrp 7",
         "key": "router eigrp 7",
-        "order": 43,
+        "order": 49,
         "opens": "eigrp"
       }
     },
@@ -876,7 +996,7 @@
       "result": {
         "text": "router eigrp 7",
         "key": "router eigrp 7",
-        "order": 43,
+        "order": 49,
         "opens": "eigrp"
       }
     },
@@ -886,7 +1006,7 @@
       "result": {
         "text": "router ospf 7",
         "key": "router ospf 7",
-        "order": 44,
+        "order": 50,
         "opens": "ospf"
       }
     },
@@ -896,7 +1016,7 @@
       "result": {
         "text": "router ospf 7",
         "key": "router ospf 7",
-        "order": 44,
+        "order": 50,
         "opens": "ospf"
       }
     },
@@ -906,7 +1026,7 @@
       "result": {
         "text": "router rip",
         "key": "router rip",
-        "order": 45,
+        "order": 51,
         "opens": "rip"
       }
     },
@@ -916,7 +1036,7 @@
       "result": {
         "text": "router rip",
         "key": "router rip",
-        "order": 45,
+        "order": 51,
         "opens": "rip"
       }
     },
@@ -926,7 +1046,7 @@
       "result": {
         "text": "router bgp 7",
         "key": "router bgp 7",
-        "order": 46,
+        "order": 52,
         "opens": "bgp"
       }
     },
@@ -936,7 +1056,7 @@
       "result": {
         "text": "router bgp 7",
         "key": "router bgp 7",
-        "order": 46,
+        "order": 52,
         "opens": "bgp"
       }
     },
@@ -946,7 +1066,7 @@
       "result": {
         "text": "ip forward-protocol nd",
         "key": "ip forward-protocol nd",
-        "order": 47,
+        "order": 53,
         "opens": ""
       }
     },
@@ -956,7 +1076,7 @@
       "result": {
         "text": "ip forward-protocol nd",
         "key": "ip forward-protocol nd",
-        "order": 47,
+        "order": 53,
         "opens": ""
       }
     },
@@ -966,7 +1086,7 @@
       "result": {
         "text": "no ip http server",
         "key": "ip http server",
-        "order": 48,
+        "order": 54,
         "opens": ""
       }
     },
@@ -976,7 +1096,7 @@
       "result": {
         "text": "no ip http server",
         "key": "ip http server",
-        "order": 48,
+        "order": 54,
         "opens": ""
       }
     },
@@ -986,7 +1106,7 @@
       "result": {
         "text": "ip http server",
         "key": "ip http server",
-        "order": 49,
+        "order": 55,
         "opens": ""
       }
     },
@@ -996,7 +1116,7 @@
       "result": {
         "text": "ip http server",
         "key": "ip http server",
-        "order": 49,
+        "order": 55,
         "opens": ""
       }
     },
@@ -1006,7 +1126,7 @@
       "result": {
         "text": "no ip http secure-server",
         "key": "ip http secure-server",
-        "order": 50,
+        "order": 56,
         "opens": ""
       }
     },
@@ -1016,7 +1136,7 @@
       "result": {
         "text": "no ip http secure-server",
         "key": "ip http secure-server",
-        "order": 50,
+        "order": 56,
         "opens": ""
       }
     },
@@ -1026,7 +1146,7 @@
       "result": {
         "text": "ip http secure-server",
         "key": "ip http secure-server",
-        "order": 51,
+        "order": 57,
         "opens": ""
       }
     },
@@ -1036,7 +1156,7 @@
       "result": {
         "text": "ip http secure-server",
         "key": "ip http secure-server",
-        "order": 51,
+        "order": 57,
         "opens": ""
       }
     },
@@ -1046,7 +1166,7 @@
       "result": {
         "text": "ip nat pool NAME 192.0.2.1 192.0.2.1 netmask 192.0.2.1",
         "key": "ip nat pool NAME",
-        "order": 52,
+        "order": 58,
         "opens": ""
       }
     },
@@ -1056,7 +1176,7 @@
       "result": {
         "text": "ip nat pool NAME 192.0.2.1 192.0.2.1 netmask 192.0.2.1",
         "key": "ip nat pool NAME",
-        "order": 52,
+        "order": 58,
         "opens": ""
       }
     },
@@ -1066,7 +1186,7 @@
       "result": {
         "text": "ip nat pool NAME 192.0.2.1 192.0.2.1 prefix-length 7",
         "key": "ip nat pool NAME",
-        "order": 53,
+        "order": 59,
         "opens": ""
       }
     },
@@ -1076,7 +1196,7 @@
       "result": {
         "text": "ip nat pool NAME 192.0.2.1 192.0.2.1 prefix-length 7",
         "key": "ip nat pool NAME",
-        "order": 53,
+        "order": 59,
         "opens": ""
       }
     },
@@ -1086,7 +1206,7 @@
       "result": {
         "text": "ip nat inside source list NAME interface GigabitEthernet0/1 overload",
         "key": "ip nat inside source list NAME",
-        "order": 54,
+        "order": 60,
         "opens": ""
       }
     },
@@ -1096,7 +1216,7 @@
       "result": {
         "text": "ip nat inside source list NAME interface GigabitEthernet0/1 overload",
         "key": "ip nat inside source list NAME",
-        "order": 54,
+        "order": 60,
         "opens": ""
       }
     },
@@ -1106,7 +1226,7 @@
       "result": {
         "text": "ip nat inside source list NAME pool NAME overload",
         "key": "ip nat inside source list NAME",
-        "order": 55,
+        "order": 61,
         "opens": ""
       }
     },
@@ -1116,7 +1236,7 @@
       "result": {
         "text": "ip nat inside source list NAME pool NAME overload",
         "key": "ip nat inside source list NAME",
-        "order": 55,
+        "order": 61,
         "opens": ""
       }
     },
@@ -1126,7 +1246,7 @@
       "result": {
         "text": "ip nat inside source list NAME pool NAME",
         "key": "ip nat inside source list NAME",
-        "order": 56,
+        "order": 62,
         "opens": ""
       }
     },
@@ -1136,7 +1256,7 @@
       "result": {
         "text": "ip nat inside source list NAME pool NAME",
         "key": "ip nat inside source list NAME",
-        "order": 56,
+        "order": 62,
         "opens": ""
       }
     },
@@ -1146,7 +1266,7 @@
       "result": {
         "text": "ip nat inside source static udp 192.0.2.1 7 interface GigabitEthernet0/1 7",
         "key": "ip nat inside source static udp 192.0.2.1 7 interface GigabitEthernet0/1 7",
-        "order": 57,
+        "order": 63,
         "opens": ""
       }
     },
@@ -1156,7 +1276,7 @@
       "result": {
         "text": "ip nat inside source static udp 192.0.2.1 7 interface GigabitEthernet0/1 7",
         "key": "ip nat inside source static udp 192.0.2.1 7 interface GigabitEthernet0/1 7",
-        "order": 57,
+        "order": 63,
         "opens": ""
       }
     },
@@ -1166,7 +1286,7 @@
       "result": {
         "text": "ip nat inside source static udp 192.0.2.1 7 192.0.2.1 7",
         "key": "ip nat inside source static udp 192.0.2.1 7 192.0.2.1 7",
-        "order": 58,
+        "order": 64,
         "opens": ""
       }
     },
@@ -1176,7 +1296,7 @@
       "result": {
         "text": "ip nat inside source static udp 192.0.2.1 7 192.0.2.1 7",
         "key": "ip nat inside source static udp 192.0.2.1 7 192.0.2.1 7",
-        "order": 58,
+        "order": 64,
         "opens": ""
       }
     },
@@ -1186,7 +1306,7 @@
       "result": {
         "text": "ip nat inside source static 192.0.2.1 192.0.2.1",
         "key": "ip nat inside source static 192.0.2.1 192.0.2.1",
-        "order": 59,
+        "order": 65,
         "opens": ""
       }
     },
@@ -1196,7 +1316,7 @@
       "result": {
         "text": "ip nat inside source static 192.0.2.1 192.0.2.1",
         "key": "ip nat inside source static 192.0.2.1 192.0.2.1",
-        "order": 59,
+        "order": 65,
         "opens": ""
       }
     },
@@ -1206,7 +1326,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 192.0.2.1",
         "key": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 192.0.2.1",
-        "order": 60,
+        "order": 66,
         "opens": ""
       }
     },
@@ -1216,7 +1336,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 192.0.2.1",
         "key": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 192.0.2.1",
-        "order": 60,
+        "order": 66,
         "opens": ""
       }
     },
@@ -1226,7 +1346,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 192.0.2.1 7",
         "key": "ip route 192.0.2.1 192.0.2.1 192.0.2.1 7",
-        "order": 61,
+        "order": 67,
         "opens": ""
       }
     },
@@ -1236,7 +1356,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 192.0.2.1 7",
         "key": "ip route 192.0.2.1 192.0.2.1 192.0.2.1 7",
-        "order": 61,
+        "order": 67,
         "opens": ""
       }
     },
@@ -1246,7 +1366,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 192.0.2.1",
         "key": "ip route 192.0.2.1 192.0.2.1 192.0.2.1",
-        "order": 62,
+        "order": 68,
         "opens": ""
       }
     },
@@ -1256,7 +1376,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 192.0.2.1",
         "key": "ip route 192.0.2.1 192.0.2.1 192.0.2.1",
-        "order": 62,
+        "order": 68,
         "opens": ""
       }
     },
@@ -1266,7 +1386,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 7",
         "key": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 7",
-        "order": 63,
+        "order": 69,
         "opens": ""
       }
     },
@@ -1276,7 +1396,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 7",
         "key": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1 7",
-        "order": 63,
+        "order": 69,
         "opens": ""
       }
     },
@@ -1286,7 +1406,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1",
         "key": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1",
-        "order": 64,
+        "order": 70,
         "opens": ""
       }
     },
@@ -1296,7 +1416,7 @@
       "result": {
         "text": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1",
         "key": "ip route 192.0.2.1 192.0.2.1 GigabitEthernet0/1",
-        "order": 64,
+        "order": 70,
         "opens": ""
       }
     },
@@ -1306,7 +1426,7 @@
       "result": {
         "text": "ip ssh version 7",
         "key": "ip ssh version",
-        "order": 65,
+        "order": 71,
         "opens": ""
       }
     },
@@ -1316,7 +1436,7 @@
       "result": {
         "text": "ip ssh version 7",
         "key": "ip ssh version",
-        "order": 65,
+        "order": 71,
         "opens": ""
       }
     },
@@ -1326,7 +1446,7 @@
       "result": {
         "text": "ip ssh time-out 7",
         "key": "ip ssh time-out",
-        "order": 66,
+        "order": 72,
         "opens": ""
       }
     },
@@ -1336,7 +1456,7 @@
       "result": {
         "text": "ip ssh time-out 7",
         "key": "ip ssh time-out",
-        "order": 66,
+        "order": 72,
         "opens": ""
       }
     },
@@ -1346,7 +1466,7 @@
       "result": {
         "text": "ip ssh authentication-retries 7",
         "key": "ip ssh authentication-retries",
-        "order": 67,
+        "order": 73,
         "opens": ""
       }
     },
@@ -1356,7 +1476,27 @@
       "result": {
         "text": "ip ssh authentication-retries 7",
         "key": "ip ssh authentication-retries",
-        "order": 67,
+        "order": 73,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "ip scp server enable",
+      "result": {
+        "text": "ip scp server enable",
+        "key": "ip scp server enable",
+        "order": 74,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "ip scp serv enab",
+      "result": {
+        "text": "ip scp server enable",
+        "key": "ip scp server enable",
+        "order": 74,
         "opens": ""
       }
     },
@@ -1366,7 +1506,7 @@
       "result": {
         "text": "ip as-path access-list 7 deny Some more text",
         "key": "ip as-path access-list 7 deny Some more text",
-        "order": 68,
+        "order": 75,
         "opens": ""
       }
     },
@@ -1376,7 +1516,7 @@
       "result": {
         "text": "ip as-path access-list 7 deny Some more text",
         "key": "ip as-path access-list 7 deny Some more text",
-        "order": 68,
+        "order": 75,
         "opens": ""
       }
     },
@@ -1386,7 +1526,7 @@
       "result": {
         "text": "ip community-list standard NAME deny Some more text",
         "key": "ip community-list standard NAME deny Some more text",
-        "order": 69,
+        "order": 76,
         "opens": ""
       }
     },
@@ -1396,7 +1536,7 @@
       "result": {
         "text": "ip community-list standard NAME deny Some more text",
         "key": "ip community-list standard NAME deny Some more text",
-        "order": 69,
+        "order": 76,
         "opens": ""
       }
     },
@@ -1406,7 +1546,7 @@
       "result": {
         "text": "ip access-list standard NAME",
         "key": "ip access-list standard NAME",
-        "order": 70,
+        "order": 77,
         "opens": "acl"
       }
     },
@@ -1416,7 +1556,7 @@
       "result": {
         "text": "ip access-list standard NAME",
         "key": "ip access-list standard NAME",
-        "order": 70,
+        "order": 77,
         "opens": "acl"
       }
     },
@@ -1426,7 +1566,7 @@
       "result": {
         "text": "ip access-list extended NAME",
         "key": "ip access-list extended NAME",
-        "order": 71,
+        "order": 78,
         "opens": "acl"
       }
     },
@@ -1436,7 +1576,7 @@
       "result": {
         "text": "ip access-list extended NAME",
         "key": "ip access-list extended NAME",
-        "order": 71,
+        "order": 78,
         "opens": "acl"
       }
     },
@@ -1446,7 +1586,7 @@
       "result": {
         "text": "ip prefix-list NAME seq 7 deny Some more text",
         "key": "ip prefix-list NAME seq 7",
-        "order": 72,
+        "order": 79,
         "opens": ""
       }
     },
@@ -1456,7 +1596,7 @@
       "result": {
         "text": "ip prefix-list NAME seq 7 deny Some more text",
         "key": "ip prefix-list NAME seq 7",
-        "order": 72,
+        "order": 79,
         "opens": ""
       }
     },
@@ -1466,7 +1606,7 @@
       "result": {
         "text": "ip prefix-list NAME deny Some more text",
         "key": "ip prefix-list NAME deny Some more text",
-        "order": 73,
+        "order": 80,
         "opens": ""
       }
     },
@@ -1476,7 +1616,7 @@
       "result": {
         "text": "ip prefix-list NAME deny Some more text",
         "key": "ip prefix-list NAME deny Some more text",
-        "order": 73,
+        "order": 80,
         "opens": ""
       }
     },
@@ -1486,7 +1626,7 @@
       "result": {
         "text": "logging host 192.0.2.1",
         "key": "logging host 192.0.2.1",
-        "order": 74,
+        "order": 81,
         "opens": ""
       }
     },
@@ -1496,7 +1636,7 @@
       "result": {
         "text": "logging host 192.0.2.1",
         "key": "logging host 192.0.2.1",
-        "order": 74,
+        "order": 81,
         "opens": ""
       }
     },
@@ -1506,7 +1646,7 @@
       "result": {
         "text": "logging trap NAME",
         "key": "logging trap",
-        "order": 75,
+        "order": 82,
         "opens": ""
       }
     },
@@ -1516,7 +1656,7 @@
       "result": {
         "text": "logging trap NAME",
         "key": "logging trap",
-        "order": 75,
+        "order": 82,
         "opens": ""
       }
     },
@@ -1526,7 +1666,7 @@
       "result": {
         "text": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1 2001:DB8:1::1/64",
         "key": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1 2001:DB8:1::1/64",
-        "order": 76,
+        "order": 83,
         "opens": ""
       }
     },
@@ -1536,7 +1676,7 @@
       "result": {
         "text": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1 2001:DB8:1::1/64",
         "key": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1 2001:DB8:1::1/64",
-        "order": 76,
+        "order": 83,
         "opens": ""
       }
     },
@@ -1546,7 +1686,7 @@
       "result": {
         "text": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64",
         "key": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64",
-        "order": 77,
+        "order": 84,
         "opens": ""
       }
     },
@@ -1556,7 +1696,27 @@
       "result": {
         "text": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64",
         "key": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64",
-        "order": 77,
+        "order": 84,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "ipv6 route 2001:db8:1::1/64 2001:db8:1::1/64 7",
+      "result": {
+        "text": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64 7",
+        "key": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64 7",
+        "order": 85,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "ipv6 rout 2001:db8:1::1/64 2001:db8:1::1/64 7",
+      "result": {
+        "text": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64 7",
+        "key": "ipv6 route 2001:DB8:1::1/64 2001:DB8:1::1/64 7",
+        "order": 85,
         "opens": ""
       }
     },
@@ -1566,7 +1726,7 @@
       "result": {
         "text": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1",
         "key": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1",
-        "order": 78,
+        "order": 86,
         "opens": ""
       }
     },
@@ -1576,7 +1736,7 @@
       "result": {
         "text": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1",
         "key": "ipv6 route 2001:DB8:1::1/64 GigabitEthernet0/1",
-        "order": 78,
+        "order": 86,
         "opens": ""
       }
     },
@@ -1586,7 +1746,7 @@
       "result": {
         "text": "ipv6 router ospf 7",
         "key": "ipv6 router ospf 7",
-        "order": 79,
+        "order": 87,
         "opens": "ospf6"
       }
     },
@@ -1596,7 +1756,7 @@
       "result": {
         "text": "ipv6 router ospf 7",
         "key": "ipv6 router ospf 7",
-        "order": 79,
+        "order": 87,
         "opens": "ospf6"
       }
     },
@@ -1606,7 +1766,7 @@
       "result": {
         "text": "ipv6 router eigrp 7",
         "key": "ipv6 router eigrp 7",
-        "order": 80,
+        "order": 88,
         "opens": "eigrp6"
       }
     },
@@ -1616,7 +1776,7 @@
       "result": {
         "text": "ipv6 router eigrp 7",
         "key": "ipv6 router eigrp 7",
-        "order": 80,
+        "order": 88,
         "opens": "eigrp6"
       }
     },
@@ -1626,7 +1786,7 @@
       "result": {
         "text": "route-map NAME deny 7",
         "key": "route-map NAME deny 7",
-        "order": 81,
+        "order": 89,
         "opens": "route-map"
       }
     },
@@ -1636,7 +1796,7 @@
       "result": {
         "text": "route-map NAME deny 7",
         "key": "route-map NAME deny 7",
-        "order": 81,
+        "order": 89,
         "opens": "route-map"
       }
     },
@@ -1646,7 +1806,7 @@
       "result": {
         "text": "route-map NAME deny 10",
         "key": "route-map NAME deny 10",
-        "order": 81,
+        "order": 89,
         "opens": "route-map"
       }
     },
@@ -1656,7 +1816,7 @@
       "result": {
         "text": "route-map NAME deny 10",
         "key": "route-map NAME deny 10",
-        "order": 81,
+        "order": 89,
         "opens": "route-map"
       }
     },
@@ -1666,7 +1826,7 @@
       "result": {
         "text": "route-map NAME permit 10",
         "key": "route-map NAME permit 10",
-        "order": 81,
+        "order": 89,
         "opens": "route-map"
       }
     },
@@ -1676,7 +1836,7 @@
       "result": {
         "text": "route-map NAME permit 10",
         "key": "route-map NAME permit 10",
-        "order": 81,
+        "order": 89,
         "opens": "route-map"
       }
     },
@@ -1686,7 +1846,7 @@
       "result": {
         "text": "access-list 7 remark Some more text",
         "key": "access-list 7 remark Some more text",
-        "order": 84,
+        "order": 92,
         "opens": ""
       }
     },
@@ -1696,7 +1856,7 @@
       "result": {
         "text": "access-list 7 remark Some more text",
         "key": "access-list 7 remark Some more text",
-        "order": 84,
+        "order": 92,
         "opens": ""
       }
     },
@@ -1706,7 +1866,7 @@
       "result": {
         "text": "access-list 7 deny Some more text",
         "key": "access-list 7 deny Some more text",
-        "order": 85,
+        "order": 93,
         "opens": ""
       }
     },
@@ -1716,7 +1876,7 @@
       "result": {
         "text": "access-list 7 deny Some more text",
         "key": "access-list 7 deny Some more text",
-        "order": 85,
+        "order": 93,
         "opens": ""
       }
     },
@@ -1726,7 +1886,7 @@
       "result": {
         "text": "snmp-server community NAME rw",
         "key": "snmp-server community NAME rw",
-        "order": 86,
+        "order": 94,
         "opens": ""
       }
     },
@@ -1736,8 +1896,108 @@
       "result": {
         "text": "snmp-server community NAME rw",
         "key": "snmp-server community NAME rw",
-        "order": 86,
+        "order": 94,
         "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp-server location Some more text",
+      "result": {
+        "text": "snmp-server location Some more text",
+        "key": "snmp-server location",
+        "order": 95,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp loca Some more text",
+      "result": {
+        "text": "snmp-server location Some more text",
+        "key": "snmp-server location",
+        "order": 95,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp-server contact Some more text",
+      "result": {
+        "text": "snmp-server contact Some more text",
+        "key": "snmp-server contact",
+        "order": 96,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp cont Some more text",
+      "result": {
+        "text": "snmp-server contact Some more text",
+        "key": "snmp-server contact",
+        "order": 96,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp-server enable traps Some more text",
+      "result": {
+        "text": "snmp-server enable traps Some more text",
+        "key": "snmp-server enable traps",
+        "order": 97,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp enab trap Some more text",
+      "result": {
+        "text": "snmp-server enable traps Some more text",
+        "key": "snmp-server enable traps",
+        "order": 97,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp-server host 192.0.2.1 version 2c NAME",
+      "result": {
+        "text": "snmp-server host 192.0.2.1 version 2c NAME",
+        "key": "snmp-server host 192.0.2.1 version 2c NAME",
+        "order": 98,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "snmp host 192.0.2.1 vers 2c NAME",
+      "result": {
+        "text": "snmp-server host 192.0.2.1 version 2c NAME",
+        "key": "snmp-server host 192.0.2.1 version 2c NAME",
+        "order": 98,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "global",
+      "line": "tacacs server NAME",
+      "result": {
+        "text": "tacacs server NAME",
+        "key": "tacacs server NAME",
+        "order": 99,
+        "opens": "tacacs"
+      }
+    },
+    {
+      "kind": "global",
+      "line": "taca serv NAME",
+      "result": {
+        "text": "tacacs server NAME",
+        "key": "tacacs server NAME",
+        "order": 99,
+        "opens": "tacacs"
       }
     },
     {
@@ -1746,7 +2006,7 @@
       "result": {
         "text": "banner motd ^CKeep out^C",
         "key": "banner motd",
-        "order": 87,
+        "order": 100,
         "opens": ""
       }
     },
@@ -1756,7 +2016,7 @@
       "result": {
         "text": "banner motd ^CKeep out^C",
         "key": "banner motd",
-        "order": 87,
+        "order": 100,
         "opens": ""
       }
     },
@@ -1766,7 +2026,7 @@
       "result": {
         "text": "line aux 7 7",
         "key": "line aux 7 7",
-        "order": 88,
+        "order": 101,
         "opens": "line"
       }
     },
@@ -1776,7 +2036,7 @@
       "result": {
         "text": "line aux 7 7",
         "key": "line aux 7 7",
-        "order": 88,
+        "order": 101,
         "opens": "line"
       }
     },
@@ -1786,7 +2046,7 @@
       "result": {
         "text": "line aux 7",
         "key": "line aux 7",
-        "order": 89,
+        "order": 102,
         "opens": "line"
       }
     },
@@ -1796,7 +2056,7 @@
       "result": {
         "text": "line aux 7",
         "key": "line aux 7",
-        "order": 89,
+        "order": 102,
         "opens": "line"
       }
     },
@@ -1806,7 +2066,7 @@
       "result": {
         "text": "line con 7",
         "key": "line con 7",
-        "order": 89,
+        "order": 102,
         "opens": "line"
       }
     },
@@ -1816,7 +2076,7 @@
       "result": {
         "text": "line con 7",
         "key": "line con 7",
-        "order": 89,
+        "order": 102,
         "opens": "line"
       }
     },
@@ -1826,7 +2086,7 @@
       "result": {
         "text": "ntp server 192.0.2.1",
         "key": "ntp server 192.0.2.1",
-        "order": 91,
+        "order": 104,
         "opens": ""
       }
     },
@@ -1836,7 +2096,7 @@
       "result": {
         "text": "ntp server 192.0.2.1",
         "key": "ntp server 192.0.2.1",
-        "order": 91,
+        "order": 104,
         "opens": ""
       }
     },
@@ -2442,11 +2702,51 @@
     },
     {
       "kind": "interface",
+      "line": "vrrp 7 ip 192.0.2.1",
+      "result": {
+        "text": "vrrp 7 ip 192.0.2.1",
+        "key": "vrrp 7 ip",
+        "order": 30,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "interface",
+      "line": "vrrp 7 ip 192.0.2.1",
+      "result": {
+        "text": "vrrp 7 ip 192.0.2.1",
+        "key": "vrrp 7 ip",
+        "order": 30,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "interface",
+      "line": "vrrp 7 priority 7",
+      "result": {
+        "text": "vrrp 7 priority 7",
+        "key": "vrrp 7 priority",
+        "order": 31,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "interface",
+      "line": "vrrp 7 prio 7",
+      "result": {
+        "text": "vrrp 7 priority 7",
+        "key": "vrrp 7 priority",
+        "order": 31,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "interface",
       "line": "switchport access vlan 7",
       "result": {
         "text": "switchport access vlan 7",
         "key": "switchport access vlan",
-        "order": 30,
+        "order": 32,
         "opens": ""
       }
     },
@@ -2456,7 +2756,7 @@
       "result": {
         "text": "switchport access vlan 7",
         "key": "switchport access vlan",
-        "order": 30,
+        "order": 32,
         "opens": ""
       }
     },
@@ -2466,7 +2766,7 @@
       "result": {
         "text": "switchport trunk encapsulation dot1q",
         "key": "switchport trunk encapsulation",
-        "order": 31,
+        "order": 33,
         "opens": ""
       }
     },
@@ -2476,7 +2776,7 @@
       "result": {
         "text": "switchport trunk encapsulation dot1q",
         "key": "switchport trunk encapsulation",
-        "order": 31,
+        "order": 33,
         "opens": ""
       }
     },
@@ -2486,7 +2786,7 @@
       "result": {
         "text": "switchport trunk native vlan 7",
         "key": "switchport trunk native vlan",
-        "order": 32,
+        "order": 34,
         "opens": ""
       }
     },
@@ -2496,7 +2796,7 @@
       "result": {
         "text": "switchport trunk native vlan 7",
         "key": "switchport trunk native vlan",
-        "order": 32,
+        "order": 34,
         "opens": ""
       }
     },
@@ -2506,7 +2806,7 @@
       "result": {
         "text": "switchport trunk allowed vlan Some more text",
         "key": "switchport trunk allowed vlan",
-        "order": 33,
+        "order": 35,
         "opens": ""
       }
     },
@@ -2516,7 +2816,7 @@
       "result": {
         "text": "switchport trunk allowed vlan Some more text",
         "key": "switchport trunk allowed vlan",
-        "order": 33,
+        "order": 35,
         "opens": ""
       }
     },
@@ -2526,7 +2826,7 @@
       "result": {
         "text": "switchport mode trunk",
         "key": "switchport mode",
-        "order": 34,
+        "order": 36,
         "opens": ""
       }
     },
@@ -2536,7 +2836,7 @@
       "result": {
         "text": "switchport mode trunk",
         "key": "switchport mode",
-        "order": 34,
+        "order": 36,
         "opens": ""
       }
     },
@@ -2546,7 +2846,7 @@
       "result": {
         "text": "switchport mode dynamic desirable",
         "key": "switchport mode",
-        "order": 35,
+        "order": 37,
         "opens": ""
       }
     },
@@ -2556,7 +2856,7 @@
       "result": {
         "text": "switchport mode dynamic desirable",
         "key": "switchport mode",
-        "order": 35,
+        "order": 37,
         "opens": ""
       }
     },
@@ -2566,7 +2866,7 @@
       "result": {
         "text": "switchport nonegotiate",
         "key": "switchport nonegotiate",
-        "order": 36,
+        "order": 38,
         "opens": ""
       }
     },
@@ -2576,7 +2876,7 @@
       "result": {
         "text": "switchport nonegotiate",
         "key": "switchport nonegotiate",
-        "order": 36,
+        "order": 38,
         "opens": ""
       }
     },
@@ -2586,7 +2886,7 @@
       "result": {
         "text": "switchport voice vlan 7",
         "key": "switchport voice vlan",
-        "order": 37,
+        "order": 39,
         "opens": ""
       }
     },
@@ -2596,7 +2896,7 @@
       "result": {
         "text": "switchport voice vlan 7",
         "key": "switchport voice vlan",
-        "order": 37,
+        "order": 39,
         "opens": ""
       }
     },
@@ -2606,7 +2906,7 @@
       "result": {
         "text": "switchport port-security maximum 7",
         "key": "switchport port-security maximum",
-        "order": 38,
+        "order": 40,
         "opens": ""
       }
     },
@@ -2616,7 +2916,7 @@
       "result": {
         "text": "switchport port-security maximum 7",
         "key": "switchport port-security maximum",
-        "order": 38,
+        "order": 40,
         "opens": ""
       }
     },
@@ -2626,7 +2926,7 @@
       "result": {
         "text": "switchport port-security violation shutdown",
         "key": "switchport port-security violation",
-        "order": 39,
+        "order": 41,
         "opens": ""
       }
     },
@@ -2636,7 +2936,7 @@
       "result": {
         "text": "switchport port-security violation shutdown",
         "key": "switchport port-security violation",
-        "order": 39,
+        "order": 41,
         "opens": ""
       }
     },
@@ -2646,7 +2946,7 @@
       "result": {
         "text": "switchport port-security mac-address sticky",
         "key": "switchport port-security mac-address sticky",
-        "order": 40,
+        "order": 42,
         "opens": ""
       }
     },
@@ -2656,7 +2956,7 @@
       "result": {
         "text": "switchport port-security mac-address sticky",
         "key": "switchport port-security mac-address sticky",
-        "order": 40,
+        "order": 42,
         "opens": ""
       }
     },
@@ -2666,7 +2966,7 @@
       "result": {
         "text": "switchport port-security mac-address 0050.56ab.cd01",
         "key": "switchport port-security mac-address 0050.56ab.cd01",
-        "order": 41,
+        "order": 43,
         "opens": ""
       }
     },
@@ -2676,7 +2976,7 @@
       "result": {
         "text": "switchport port-security mac-address 0050.56ab.cd01",
         "key": "switchport port-security mac-address 0050.56ab.cd01",
-        "order": 41,
+        "order": 43,
         "opens": ""
       }
     },
@@ -2686,7 +2986,7 @@
       "result": {
         "text": "switchport port-security aging time 7",
         "key": "switchport port-security aging time",
-        "order": 42,
+        "order": 44,
         "opens": ""
       }
     },
@@ -2696,7 +2996,7 @@
       "result": {
         "text": "switchport port-security aging time 7",
         "key": "switchport port-security aging time",
-        "order": 42,
+        "order": 44,
         "opens": ""
       }
     },
@@ -2706,7 +3006,7 @@
       "result": {
         "text": "switchport port-security",
         "key": "switchport port-security",
-        "order": 43,
+        "order": 45,
         "opens": ""
       }
     },
@@ -2716,7 +3016,7 @@
       "result": {
         "text": "switchport port-security",
         "key": "switchport port-security",
-        "order": 43,
+        "order": 45,
         "opens": ""
       }
     },
@@ -2726,7 +3026,7 @@
       "result": {
         "text": "ip arp inspection trust",
         "key": "ip arp inspection trust",
-        "order": 44,
+        "order": 46,
         "opens": ""
       }
     },
@@ -2736,7 +3036,7 @@
       "result": {
         "text": "ip arp inspection trust",
         "key": "ip arp inspection trust",
-        "order": 44,
+        "order": 46,
         "opens": ""
       }
     },
@@ -2746,7 +3046,7 @@
       "result": {
         "text": "shutdown",
         "key": "shutdown",
-        "order": 45,
+        "order": 47,
         "opens": ""
       }
     },
@@ -2756,7 +3056,7 @@
       "result": {
         "text": "shutdown",
         "key": "shutdown",
-        "order": 45,
+        "order": 47,
         "opens": ""
       }
     },
@@ -2766,7 +3066,7 @@
       "result": {
         "text": "bandwidth 7",
         "key": "bandwidth",
-        "order": 46,
+        "order": 48,
         "opens": ""
       }
     },
@@ -2776,7 +3076,7 @@
       "result": {
         "text": "bandwidth 7",
         "key": "bandwidth",
-        "order": 46,
+        "order": 48,
         "opens": ""
       }
     },
@@ -2786,7 +3086,7 @@
       "result": {
         "text": "delay 7",
         "key": "delay",
-        "order": 47,
+        "order": 49,
         "opens": ""
       }
     },
@@ -2796,7 +3096,7 @@
       "result": {
         "text": "delay 7",
         "key": "delay",
-        "order": 47,
+        "order": 49,
         "opens": ""
       }
     },
@@ -2806,7 +3106,7 @@
       "result": {
         "text": "duplex half",
         "key": "duplex",
-        "order": 48,
+        "order": 50,
         "opens": ""
       }
     },
@@ -2816,7 +3116,7 @@
       "result": {
         "text": "duplex half",
         "key": "duplex",
-        "order": 48,
+        "order": 50,
         "opens": ""
       }
     },
@@ -2826,7 +3126,7 @@
       "result": {
         "text": "speed 1000",
         "key": "speed",
-        "order": 49,
+        "order": 51,
         "opens": ""
       }
     },
@@ -2836,7 +3136,7 @@
       "result": {
         "text": "speed 1000",
         "key": "speed",
-        "order": 49,
+        "order": 51,
         "opens": ""
       }
     },
@@ -2846,7 +3146,7 @@
       "result": {
         "text": "ipv6 address 2001:DB8:1::1/64 link-local",
         "key": "ipv6 address 2001:DB8:1::1/64 link-local",
-        "order": 50,
+        "order": 52,
         "opens": ""
       }
     },
@@ -2856,7 +3156,7 @@
       "result": {
         "text": "ipv6 address 2001:DB8:1::1/64 link-local",
         "key": "ipv6 address 2001:DB8:1::1/64 link-local",
-        "order": 50,
+        "order": 52,
         "opens": ""
       }
     },
@@ -2866,7 +3166,7 @@
       "result": {
         "text": "ipv6 address 2001:DB8:1::1/64 eui-64",
         "key": "ipv6 address 2001:DB8:1::1/64 eui-64",
-        "order": 51,
+        "order": 53,
         "opens": ""
       }
     },
@@ -2876,7 +3176,7 @@
       "result": {
         "text": "ipv6 address 2001:DB8:1::1/64 eui-64",
         "key": "ipv6 address 2001:DB8:1::1/64 eui-64",
-        "order": 51,
+        "order": 53,
         "opens": ""
       }
     },
@@ -2886,7 +3186,7 @@
       "result": {
         "text": "ipv6 address 2001:DB8:1::1/64",
         "key": "ipv6 address 2001:DB8:1::1/64",
-        "order": 52,
+        "order": 54,
         "opens": ""
       }
     },
@@ -2896,7 +3196,7 @@
       "result": {
         "text": "ipv6 address 2001:DB8:1::1/64",
         "key": "ipv6 address 2001:DB8:1::1/64",
-        "order": 52,
+        "order": 54,
         "opens": ""
       }
     },
@@ -2906,7 +3206,7 @@
       "result": {
         "text": "ipv6 enable",
         "key": "ipv6 enable",
-        "order": 53,
+        "order": 55,
         "opens": ""
       }
     },
@@ -2916,7 +3216,7 @@
       "result": {
         "text": "ipv6 enable",
         "key": "ipv6 enable",
-        "order": 53,
+        "order": 55,
         "opens": ""
       }
     },
@@ -2926,7 +3226,7 @@
       "result": {
         "text": "ipv6 nd other-config-flag",
         "key": "ipv6 nd other-config-flag",
-        "order": 54,
+        "order": 56,
         "opens": ""
       }
     },
@@ -2936,7 +3236,7 @@
       "result": {
         "text": "ipv6 nd other-config-flag",
         "key": "ipv6 nd other-config-flag",
-        "order": 54,
+        "order": 56,
         "opens": ""
       }
     },
@@ -2946,7 +3246,7 @@
       "result": {
         "text": "ipv6 eigrp 7",
         "key": "ipv6 eigrp 7",
-        "order": 55,
+        "order": 57,
         "opens": ""
       }
     },
@@ -2956,7 +3256,7 @@
       "result": {
         "text": "ipv6 eigrp 7",
         "key": "ipv6 eigrp 7",
-        "order": 55,
+        "order": 57,
         "opens": ""
       }
     },
@@ -2966,7 +3266,7 @@
       "result": {
         "text": "ipv6 ospf network broadcast",
         "key": "ipv6 ospf network",
-        "order": 56,
+        "order": 58,
         "opens": ""
       }
     },
@@ -2976,7 +3276,7 @@
       "result": {
         "text": "ipv6 ospf network broadcast",
         "key": "ipv6 ospf network",
-        "order": 56,
+        "order": 58,
         "opens": ""
       }
     },
@@ -2986,7 +3286,7 @@
       "result": {
         "text": "ipv6 ospf cost 7",
         "key": "ipv6 ospf cost",
-        "order": 57,
+        "order": 59,
         "opens": ""
       }
     },
@@ -2996,7 +3296,7 @@
       "result": {
         "text": "ipv6 ospf cost 7",
         "key": "ipv6 ospf cost",
-        "order": 57,
+        "order": 59,
         "opens": ""
       }
     },
@@ -3006,7 +3306,7 @@
       "result": {
         "text": "ipv6 ospf 7 area 0",
         "key": "ipv6 ospf 7 area",
-        "order": 58,
+        "order": 60,
         "opens": ""
       }
     },
@@ -3016,7 +3316,7 @@
       "result": {
         "text": "ipv6 ospf 7 area 0",
         "key": "ipv6 ospf 7 area",
-        "order": 58,
+        "order": 60,
         "opens": ""
       }
     },
@@ -3026,7 +3326,7 @@
       "result": {
         "text": "negotiation auto",
         "key": "negotiation auto",
-        "order": 59,
+        "order": 61,
         "opens": ""
       }
     },
@@ -3036,7 +3336,7 @@
       "result": {
         "text": "negotiation auto",
         "key": "negotiation auto",
-        "order": 59,
+        "order": 61,
         "opens": ""
       }
     },
@@ -3046,7 +3346,7 @@
       "result": {
         "text": "clock rate 7",
         "key": "clock rate",
-        "order": 60,
+        "order": 62,
         "opens": ""
       }
     },
@@ -3056,7 +3356,7 @@
       "result": {
         "text": "clock rate 7",
         "key": "clock rate",
-        "order": 60,
+        "order": 62,
         "opens": ""
       }
     },
@@ -3066,7 +3366,7 @@
       "result": {
         "text": "channel-group 7 mode auto",
         "key": "channel-group",
-        "order": 61,
+        "order": 63,
         "opens": ""
       }
     },
@@ -3076,7 +3376,7 @@
       "result": {
         "text": "channel-group 7 mode auto",
         "key": "channel-group",
-        "order": 61,
+        "order": 63,
         "opens": ""
       }
     },
@@ -3086,7 +3386,7 @@
       "result": {
         "text": "no cdp enable",
         "key": "cdp enable",
-        "order": 62,
+        "order": 64,
         "opens": ""
       }
     },
@@ -3096,7 +3396,7 @@
       "result": {
         "text": "no cdp enable",
         "key": "cdp enable",
-        "order": 62,
+        "order": 64,
         "opens": ""
       }
     },
@@ -3106,7 +3406,7 @@
       "result": {
         "text": "spanning-tree portfast",
         "key": "spanning-tree portfast",
-        "order": 63,
+        "order": 65,
         "opens": ""
       }
     },
@@ -3116,7 +3416,7 @@
       "result": {
         "text": "spanning-tree portfast",
         "key": "spanning-tree portfast",
-        "order": 63,
+        "order": 65,
         "opens": ""
       }
     },
@@ -3126,7 +3426,7 @@
       "result": {
         "text": "spanning-tree bpduguard disable",
         "key": "spanning-tree bpduguard",
-        "order": 64,
+        "order": 66,
         "opens": ""
       }
     },
@@ -3136,7 +3436,7 @@
       "result": {
         "text": "spanning-tree bpduguard disable",
         "key": "spanning-tree bpduguard",
-        "order": 64,
+        "order": 66,
         "opens": ""
       }
     },
@@ -3146,7 +3446,7 @@
       "result": {
         "text": "spanning-tree guard loop",
         "key": "spanning-tree guard",
-        "order": 65,
+        "order": 67,
         "opens": ""
       }
     },
@@ -3156,7 +3456,7 @@
       "result": {
         "text": "spanning-tree guard loop",
         "key": "spanning-tree guard",
-        "order": 65,
+        "order": 67,
         "opens": ""
       }
     },
@@ -3166,7 +3466,7 @@
       "result": {
         "text": "ip dhcp snooping limit rate 7",
         "key": "ip dhcp snooping limit rate",
-        "order": 66,
+        "order": 68,
         "opens": ""
       }
     },
@@ -3176,7 +3476,7 @@
       "result": {
         "text": "ip dhcp snooping limit rate 7",
         "key": "ip dhcp snooping limit rate",
-        "order": 66,
+        "order": 68,
         "opens": ""
       }
     },
@@ -3186,7 +3486,7 @@
       "result": {
         "text": "ip dhcp snooping trust",
         "key": "ip dhcp snooping trust",
-        "order": 67,
+        "order": 69,
         "opens": ""
       }
     },
@@ -3196,7 +3496,7 @@
       "result": {
         "text": "ip dhcp snooping trust",
         "key": "ip dhcp snooping trust",
-        "order": 67,
+        "order": 69,
         "opens": ""
       }
     },
@@ -4561,6 +4861,46 @@
       }
     },
     {
+      "kind": "tacacs",
+      "line": "address ipv4 192.0.2.1",
+      "result": {
+        "text": "address ipv4 192.0.2.1",
+        "key": "address ipv4",
+        "order": 0,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "tacacs",
+      "line": "addr ipv4 192.0.2.1",
+      "result": {
+        "text": "address ipv4 192.0.2.1",
+        "key": "address ipv4",
+        "order": 0,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "tacacs",
+      "line": "key NAME",
+      "result": {
+        "text": "key NAME",
+        "key": "key",
+        "order": 1,
+        "opens": ""
+      }
+    },
+    {
+      "kind": "tacacs",
+      "line": "key NAME",
+      "result": {
+        "text": "key NAME",
+        "key": "key",
+        "order": 1,
+        "opens": ""
+      }
+    },
+    {
       "kind": "eigrp6",
       "line": "passive-interface gi 0/1",
       "result": {
@@ -5341,7 +5681,7 @@
       "result": {
         "text": "switchport mode dynamic desirable",
         "key": "switchport mode",
-        "order": 35,
+        "order": 37,
         "opens": ""
       }
     },
@@ -5356,7 +5696,7 @@
       "result": {
         "text": "interface Vlan10",
         "key": "interface Vlan10",
-        "order": 42,
+        "order": 48,
         "opens": "interface"
       }
     },
@@ -5366,7 +5706,7 @@
       "result": {
         "text": "interface Vlan10",
         "key": "interface Vlan10",
-        "order": 42,
+        "order": 48,
         "opens": "interface"
       }
     },
@@ -5381,7 +5721,7 @@
       "result": {
         "text": "interface GigabitEthernet0/0.10",
         "key": "interface GigabitEthernet0/0.10",
-        "order": 42,
+        "order": 48,
         "opens": "interface"
       }
     },
@@ -5391,7 +5731,7 @@
       "result": {
         "text": "interface Null0",
         "key": "interface Null0",
-        "order": 42,
+        "order": 48,
         "opens": "interface"
       }
     },
@@ -5406,7 +5746,7 @@
       "result": {
         "text": "interface range FastEthernet0/1",
         "key": "interface range FastEthernet0/1",
-        "order": 41,
+        "order": 47,
         "opens": "interface"
       }
     },
@@ -5421,7 +5761,7 @@
       "result": {
         "text": "line vty 0 15",
         "key": "line vty 0 15",
-        "order": 88,
+        "order": 101,
         "opens": "line"
       }
     },
@@ -5436,7 +5776,7 @@
       "result": {
         "text": "enable secret 9 <removed>",
         "key": "enable secret",
-        "order": 7,
+        "order": 8,
         "opens": ""
       }
     },
@@ -5446,7 +5786,7 @@
       "result": {
         "text": "username ada secret 9 <removed>",
         "key": "username ada secret",
-        "order": 29,
+        "order": 34,
         "opens": ""
       }
     },
@@ -5456,7 +5796,7 @@
       "result": {
         "text": "ip route 0.0.0.0 0.0.0.0 Null0 250",
         "key": "ip route 0.0.0.0 0.0.0.0 Null0 250",
-        "order": 63,
+        "order": 69,
         "opens": ""
       }
     },

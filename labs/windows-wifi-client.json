@@ -1,0 +1,155 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "windows-wifi-client",
+  "title": "Windows CMD: the laptop on the wrong Wi-Fi",
+  "description": "Slow, and no file server: read the band, channel, signal and security of a Wi-Fi connection, and move the laptop to the right network.",
+  "tags": [
+    "network-basics",
+    "troubleshooting",
+    "windows",
+    "ccna",
+    "wireless",
+    "cmd"
+  ],
+  "platform": "windows",
+  "shell": "cmd",
+  "difficulty": "entry",
+  "host": "LT-017",
+  "user": "ada",
+  "timeLimit": 600,
+  "briefing": "A colleague's laptop is slow today and can't open the file server, files.corp.example.net. Everybody else is fine. The staff network is EMBER-STAFF, 10.20.0.0/22.\n\nGo from the radio upwards: which network, how good is the signal, which address, and only then the server.\n\n  netsh wlan show interfaces                  the network you are on: band, channel, signal, security\n  netsh wlan show networks mode=bssid         every network in reach, with every access point\n  netsh wlan show profiles                    networks this laptop remembers\n  netsh wlan connect name=PROFILE\n  ipconfig /all\n\n2.4 GHz reaches further and goes through walls better, but it is crowded: only channels 1, 6 and 11 don't overlap. 5 GHz and 6 GHz are faster and have many more channels.",
+  "objectives": [
+    {
+      "id": "where",
+      "task": "Show the Wi-Fi connection this laptop has now.",
+      "hint": "netsh wlan show interfaces",
+      "accept": [
+        "netsh wlan show interfaces"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nThere is 1 interface on the system:\n\n    Name                   : Wi-Fi\n    Description            : Intel(R) Wi-Fi 6 AX201 160MHz\n    GUID                   : 11111111-2222-3333-4444-555555555555\n    Physical address       : 02:5e:10:00:00:42\n    Interface type         : Primary\n    State                  : connected\n    SSID                   : EMBER-GUEST\n    AP BSSID               : 02:11:22:33:44:11\n    Band                   : 2.4 GHz\n    Channel                : 6\n    Network type           : Infrastructure\n    Radio type             : 802.11n\n    Authentication         : Open\n    Cipher                 : None\n    Connection mode        : Profile\n    Receive rate (Mbps)    : 26\n    Transmit rate (Mbps)   : 26\n    Signal                 : 34%\n    Profile                : EMBER-GUEST",
+      "explanation": "EMBER-GUEST: the wrong network. It is open, so nothing is encrypted on the air. It is on 2.4 GHz with a weak signal, which explains the speed."
+    },
+    {
+      "id": "ip",
+      "task": "Show the full IP configuration.",
+      "hint": "ipconfig /all",
+      "accept": [
+        "ipconfig /all"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : LT-017\n   Primary Dns Suffix  . . . . . . . : corp.example.net\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : \n   Description . . . . . . . . . . . : Intel(R) Wi-Fi 6 AX201 160MHz\n   Physical Address. . . . . . . . . : 02-5E-10-00-00-42\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 192.168.30.77(Preferred) \n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.30.1\n   DHCP Server . . . . . . . . . . . : 192.168.30.1\n   DNS Servers . . . . . . . . . . . : 192.168.30.1\n   NetBIOS over Tcpip. . . . . . . . : Enabled",
+      "explanation": "DHCP works, but the address is from the guest range, 192.168.30.0/24. Guests are kept away from the file server."
+    },
+    {
+      "id": "air",
+      "task": "Show every network in reach, with every access point.",
+      "hint": "netsh wlan show networks mode=bssid",
+      "accept": [
+        "netsh wlan show networks mode=bssid",
+        "netsh wlan show networks mode=Bssid interface=\"Wi-Fi\""
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nInterface name : Wi-Fi\nThere are 3 networks currently visible.\n\nSSID 1 : EMBER-STAFF\n    Network type            : Infrastructure\n    Authentication          : WPA2-Enterprise\n    Encryption              : CCMP\n    BSSID 1                 : 02:11:22:33:44:10\n         Signal             : 34%\n         Radio type         : 802.11n\n         Band               : 2.4 GHz\n         Channel            : 6\n    BSSID 2                 : 02:11:22:33:44:20\n         Signal             : 88%\n         Radio type         : 802.11ax\n         Band               : 5 GHz\n         Channel            : 44\n\nSSID 2 : EMBER-GUEST\n    Network type            : Infrastructure\n    Authentication          : Open\n    Encryption              : None\n    BSSID 1                 : 02:11:22:33:44:11\n         Signal             : 34%\n         Radio type         : 802.11n\n         Band               : 2.4 GHz\n         Channel            : 6\n\nSSID 3 : CoffeeBar\n    Network type            : Infrastructure\n    Authentication          : WPA2-Personal\n    Encryption              : CCMP\n    BSSID 1                 : 02:aa:bb:cc:dd:01\n         Signal             : 61%\n         Radio type         : 802.11n\n         Band               : 2.4 GHz\n         Channel            : 5",
+      "explanation": "EMBER-STAFF is there twice. The one on 5 GHz, channel 44, has 88%. CoffeeBar sits on channel 5 and disturbs everything on channel 6, because the two overlap."
+    },
+    {
+      "id": "prof",
+      "task": "Show which networks this laptop remembers.",
+      "hint": "netsh wlan show profiles",
+      "accept": [
+        "netsh wlan show profiles",
+        "netsh wlan show profile"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nProfiles on interface Wi-Fi:\n\nGroup policy profiles (read only)\n---------------------------------\n    <None>\n\nUser profiles\n-------------\n    All User Profile     : EMBER-GUEST\n    All User Profile     : EMBER-STAFF",
+      "explanation": "Both are saved. Windows connected to the guest network by itself."
+    },
+    {
+      "id": "join",
+      "task": "Connect to the staff network.",
+      "hint": "netsh wlan connect name=PROFILE",
+      "accept": [
+        "netsh wlan connect name=EMBER-STAFF",
+        "netsh wlan connect name=\"EMBER-STAFF\"",
+        "netsh wlan connect EMBER-STAFF",
+        "netsh wlan connect name=EMBER-STAFF ssid=EMBER-STAFF"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Connection request was completed successfully.",
+      "explanation": "WPA2-Enterprise: everyone logs in with their own account, checked by a RADIUS server. With WPA2-Personal everybody shares one password.",
+      "after": "prof"
+    },
+    {
+      "id": "forget",
+      "task": "Forget the guest network, so that Windows doesn't choose it again.",
+      "hint": "netsh wlan delete profile name=PROFILE",
+      "accept": [
+        "netsh wlan delete profile name=EMBER-GUEST",
+        "netsh wlan delete profile name=\"EMBER-GUEST\"",
+        "netsh wlan delete profile EMBER-GUEST"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "Profile \"EMBER-GUEST\" is deleted from interface \"Wi-Fi\".",
+      "explanation": "You can also keep the profile and only turn off \"connect automatically\".",
+      "after": "join"
+    },
+    {
+      "id": "now",
+      "task": "Look at the connection again.",
+      "hint": "netsh wlan show interfaces",
+      "accept": [
+        "netsh wlan show interfaces"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nThere is 1 interface on the system:\n\n    Name                   : Wi-Fi\n    Description            : Intel(R) Wi-Fi 6 AX201 160MHz\n    GUID                   : 11111111-2222-3333-4444-555555555555\n    Physical address       : 02:5e:10:00:00:42\n    Interface type         : Primary\n    State                  : connected\n    SSID                   : EMBER-STAFF\n    AP BSSID               : 02:11:22:33:44:20\n    Band                   : 5 GHz\n    Channel                : 44\n    Network type           : Infrastructure\n    Radio type             : 802.11ax\n    Authentication         : WPA2-Enterprise\n    Cipher                 : CCMP\n    Connection mode        : Profile\n    Receive rate (Mbps)    : 866.7\n    Transmit rate (Mbps)   : 866.7\n    Signal                 : 88%\n    Profile                : EMBER-STAFF",
+      "explanation": "5 GHz, 88% and 802.11ax, which is Wi-Fi 6. CCMP is the AES encryption of WPA2.",
+      "after": "join"
+    },
+    {
+      "id": "ip2",
+      "task": "Check the address again.",
+      "hint": "ipconfig /all",
+      "accept": [
+        "ipconfig /all"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : LT-017\n   Primary Dns Suffix  . . . . . . . : corp.example.net\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : \n   Description . . . . . . . . . . . : Intel(R) Wi-Fi 6 AX201 160MHz\n   Physical Address. . . . . . . . . : 02-5E-10-00-00-42\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 10.20.1.42(Preferred) \n   Subnet Mask . . . . . . . . . . . : 255.255.252.0\n   Default Gateway . . . . . . . . . : 10.20.0.1\n   DHCP Server . . . . . . . . . . . : 10.20.0.10\n   DNS Servers . . . . . . . . . . . : 10.20.0.10\n   NetBIOS over Tcpip. . . . . . . . : Enabled",
+      "explanation": "10.20.1.42 with mask 255.255.252.0 is in 10.20.0.0/22.",
+      "after": "join"
+    },
+    {
+      "id": "ping",
+      "task": "Check that the file server answers.",
+      "hint": "ping files.corp.example.net",
+      "accept": [
+        "ping files.corp.example.net",
+        "ping files"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nPinging files.corp.example.net [10.20.0.20] with 32 bytes of data:\nReply from 10.20.0.20: bytes=32 time=3ms TTL=128\nReply from 10.20.0.20: bytes=32 time=2ms TTL=128\nReply from 10.20.0.20: bytes=32 time=2ms TTL=128\nReply from 10.20.0.20: bytes=32 time=4ms TTL=128\n\nPing statistics for 10.20.0.20:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 2ms, Maximum = 4ms, Average = 2ms",
+      "explanation": "The name works, so DNS is right, and the server answers.",
+      "after": "join"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "netsh wlan show networks"
+      ],
+      "match": "code",
+      "caseSensitive": false,
+      "output": "\nInterface name : Wi-Fi\nThere are 3 networks currently visible.\n\nSSID 1 : EMBER-STAFF\n    Network type            : Infrastructure\n    Authentication          : WPA2-Enterprise\n    Encryption              : CCMP\n\nSSID 2 : EMBER-GUEST\n    Network type            : Infrastructure\n    Authentication          : Open\n    Encryption              : None\n\nSSID 3 : CoffeeBar\n    Network type            : Infrastructure\n    Authentication          : WPA2-Personal\n    Encryption              : CCMP"
+    }
+  ]
+}

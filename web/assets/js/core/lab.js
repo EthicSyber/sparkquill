@@ -377,6 +377,7 @@ export const IOS_SUBMODES = Object.freeze(
     ['ip[ \\t]+access-list[ \\t]+extended[ \\t]+[^ \\t]+', '(config-ext-nacl)#'],
     ['ip[ \\t]+dhcp[ \\t]+pool[ \\t]+[^ \\t]+', '(dhcp-config)#'],
     ['route-map[ \\t]+[^ \\t]+(?:[ \\t]+(?:permit|deny))?(?:[ \\t]+[0-9]+)?', '(config-route-map)#'],
+    ['tacacs[ \\t]+server[ \\t]+[^ \\t]+', '(config-server-tacacs)#'],
   ].map(([pattern, mode]) => Object.freeze([pattern, mode])),
 );
 const IOS_SUBMODE_RES = IOS_SUBMODES.map(([pattern, mode]) => [new RegExp(`^(?:${pattern})$`, 'i'), mode]);

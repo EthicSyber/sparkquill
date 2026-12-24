@@ -44,7 +44,9 @@ The exam number stays 200-301. If your test date is on or after 3 February 2027,
 | IPsec | [VPNs](/networking-reference/vpns) |
 
 > [!NOTE]
-> These guides don't cover the whole exam yet. Still missing: wireless, NAT and PAT, first-hop redundancy (HSRP and VRRP), DNS troubleshooting, SNMP and syslog, virtual machines and containers, automation with Ansible, and AI in network operations. Use another source for those.
+> These guides don't cover the whole exam yet. Still missing: wireless, NAT and PAT, first-hop redundancy (HSRP and VRRP), DNS troubleshooting, SNMP and syslog, virtual machines and containers, automation with Ansible, and AI in network operations. There are questions for all of them, and labs for most.
+
+[Exam topics](https://ethicsyber.github.io/sparkquill/progress.html?exam=ccna) lists every topic of v2.0 with its questions and labs, and shows which ones you have covered, understood and mastered.
 
 ## A way to study
 

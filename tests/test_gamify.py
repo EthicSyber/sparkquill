@@ -9,7 +9,7 @@ from sparkquill.cli import run
 from sparkquill.errors import ErrorCode, ImportExportError, InvalidArgumentError, StorageError
 from sparkquill.gamify import (BACKUP_SCHEMA, BADGES, badge_info, check_backup, export_backup, lab_xp, load_profile,
                                merge_profiles, new_profile, normalise_profile, profile_path, rank, record_lab,
-                               record_lesson, record_quiz, record_speedrun, save_profile, streak_days)
+                               record_lesson, record_quiz, record_speedrun, record_topics, save_profile, streak_days)
 
 from .conftest import FIXTURES
 
@@ -27,6 +27,8 @@ def test_recorded_run_matches_the_fixture():
             profile, award = record_lesson(profile, *args)
         elif kind == "speedrun":
             profile, award = record_speedrun(profile, *args)
+        elif kind == "topics":
+            profile, award = record_topics(profile, *args)
         else:
             profile, award = record_quiz(profile, *args)
         assert award == step["award"], step["event"]
@@ -44,6 +46,18 @@ def test_a_clean_speed_run_earns_its_badge():
     assert award["xp"] == 32 and award["badges"] == ["speed-demon"]
     p, award = record_speedrun(new_profile(), 1, False, "2026-12-20")
     assert award["parts"] == [{"label": "1 command × 2", "xp": 2}] and award["badges"] == []
+
+
+def test_topic_levels_only_go_up_and_pay_once():
+    p, award = record_topics(new_profile(), {"ccna/1.1": 2})
+    assert award["xp"] == 75 and award["badges"] == ["on-the-map", "it-clicked"] and p["streak"]["days"] == 0
+    p, award = record_topics(p, {"ccna/1.1": 1})
+    assert award["xp"] == 0 and award["topics"] == {} and p["topics"] == {"ccna/1.1": 2}
+    p, award = record_topics(p, {"ccna/1.1": 3})
+    assert award["xp"] == 100 and award["topics"] == {"ccna/1.1": 3}
+    for bad in (None, [], {"ccna": 1}, {"ccna/1.1": 0}, {"ccna/1.1": 4}, {"ccna/1.1": True}, {5: 1}):
+        with pytest.raises(InvalidArgumentError):
+            record_topics(p, bad)
 
 
 def test_lessons_earn_xp_once_and_badges():

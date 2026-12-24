@@ -227,7 +227,10 @@ More ways to make questions.
 - ✅ Images in questions (topology diagrams), with alt text required by the schema (v1.24.4)
 - ✅ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck (v1.24.6)
 - ✅ Names by subject, with tags and filters for area, system and exam (v1.24.7)
-- ⬜ CCNA v2.0, which replaces v1.1 on 2027-02-03: guides and questions for NAT, HSRP/VRRP, wireless, DNS, SNMP and syslog, containers, Ansible and AI in operations, then a CCNA mock exam
+- ✅ CCNA v2.0, which replaces v1.1 on 2027-02-03 (v1.24.8): questions for every exam topic, 13 more labs, and a mock exam over all the decks
+- ✅ Exam topics (v1.24.8): covered, understood and mastered per topic, with levels, XP and badges, for any exam with a file in `exams/`
+- ⬜ Study guides for the new CCNA v2.0 topics: wireless, NAT, HSRP/VRRP, DNS, SNMP and syslog, virtual machines and containers, Ansible, AI in operations
+- ⬜ Topic lists for the other exams
 
 ## v1.25: Offline and installable ⬜
 
@@ -244,7 +247,6 @@ Needs decisions before work starts.
 
 - 💭 Share a deck by link (compressed into the URL) with no server
 - 💭 Import decks from a GitHub Gist or raw URL (needs a CSP change and an allow-list)
-- 💭 Multi-deck exams (e.g. "full CCNA mock")
 - 💭 Optional sync between devices. This would be the first backend, so weigh it against keeping SparkQuill static.
 
 ---

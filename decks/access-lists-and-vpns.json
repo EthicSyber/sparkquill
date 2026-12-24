@@ -1,0 +1,600 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "access-lists-and-vpns",
+  "title": "Access Lists and VPNs",
+  "description": "Standard and extended access lists, where to place them, and IPsec tunnels between sites and for remote access. For the CCNA. Not affiliated with or endorsed by Cisco.",
+  "tags": [
+    "networking",
+    "network-security",
+    "cisco-ios",
+    "ccna",
+    "acl",
+    "vpn",
+    "ipsec"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "matching",
+      "prompt": "Match each VPN type to its use.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Site-to-site",
+          "pair": "Joins two offices, and the PCs notice nothing"
+        },
+        {
+          "id": "B",
+          "text": "Remote access",
+          "pair": "Connects one person's laptop to the office"
+        }
+      ],
+      "decoys": [
+        "Joins two VLANs on one switch"
+      ],
+      "category": "IPsec VPNs",
+      "difficulty": "entry",
+      "explanation": "In the first case the routers or firewalls build the tunnel, in the second a program on the laptop does."
+    },
+    {
+      "id": "q2",
+      "type": "matching",
+      "prompt": "Match each part of IPsec to what it does.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "IKE",
+          "pair": "Agrees on keys and settings"
+        },
+        {
+          "id": "B",
+          "text": "ESP",
+          "pair": "Encrypts and protects the packets"
+        },
+        {
+          "id": "C",
+          "text": "AH",
+          "pair": "Protects the packets without encrypting them"
+        }
+      ],
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "ESP is used almost everywhere. AH doesn't survive NAT, because it covers the IP addresses."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What does tunnel mode encrypt that transport mode doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The keys of both sides"
+        },
+        {
+          "id": "B",
+          "text": "The Ethernet header"
+        },
+        {
+          "id": "C",
+          "text": "The payload of the packet"
+        },
+        {
+          "id": "D",
+          "text": "The original IP header"
+        }
+      ],
+      "answer": "D",
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "Tunnel mode packs the whole packet into a new one, so nobody on the way sees which hosts talk to each other."
+    },
+    {
+      "id": "q4",
+      "type": "matching",
+      "prompt": "Match each goal to what reaches it.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Confidentiality",
+          "pair": "AES"
+        },
+        {
+          "id": "B",
+          "text": "Integrity",
+          "pair": "SHA-256 with a key (HMAC)"
+        },
+        {
+          "id": "C",
+          "text": "Authentication of the peer",
+          "pair": "Pre-shared key or certificate"
+        },
+        {
+          "id": "D",
+          "text": "Key exchange",
+          "pair": "Diffie-Hellman"
+        }
+      ],
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "An IPsec proposal names one choice for each of these. Both sides must have one in common."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Two routers fail to build an IPsec tunnel. They can ping each other. What do you compare first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The IKE and IPsec settings on both sides"
+        },
+        {
+          "id": "B",
+          "text": "The host names of both sides"
+        },
+        {
+          "id": "C",
+          "text": "The spanning tree mode of both sides"
+        },
+        {
+          "id": "D",
+          "text": "The MAC addresses of both sides"
+        }
+      ],
+      "answer": "A",
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "Encryption, hash, group, lifetime and key must fit, and the lists of protected networks must mirror each other."
+    },
+    {
+      "id": "q6",
+      "type": "multi-select",
+      "prompt": "Which traffic must a firewall let through for IPsec with NAT in the way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TCP port 22"
+        },
+        {
+          "id": "B",
+          "text": "UDP port 4500"
+        },
+        {
+          "id": "C",
+          "text": "UDP port 500"
+        },
+        {
+          "id": "D",
+          "text": "UDP port 161"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "500 is IKE. When a NAT is found, IKE and ESP move to UDP 4500."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "Why is GRE often combined with IPsec?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "GRE hides the public addresses"
+        },
+        {
+          "id": "B",
+          "text": "GRE carries multicast, and IPsec encrypts it"
+        },
+        {
+          "id": "C",
+          "text": "IPsec needs GRE to exchange keys"
+        },
+        {
+          "id": "D",
+          "text": "GRE encrypts faster than IPsec and needs no keys at all"
+        }
+      ],
+      "answer": "B",
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "Routing protocols such as OSPF send multicast, which a plain crypto map doesn't carry."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "What is a full tunnel in remote access?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only traffic for the company goes through the tunnel"
+        },
+        {
+          "id": "B",
+          "text": "The tunnel uses its full bandwidth"
+        },
+        {
+          "id": "C",
+          "text": "The tunnel stays up when the laptop is off"
+        },
+        {
+          "id": "D",
+          "text": "All traffic of the laptop goes through the company"
+        }
+      ],
+      "answer": "D",
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "The other way is a split tunnel: web traffic goes straight to the internet. That saves bandwidth but passes by the company's filters."
+    },
+    {
+      "id": "q9",
+      "type": "ordering",
+      "prompt": "Put the start of an IPsec tunnel in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Traffic for the other site arrives"
+        },
+        {
+          "id": "B",
+          "text": "IKE builds a protected channel"
+        },
+        {
+          "id": "C",
+          "text": "The two sides check each other's identity"
+        },
+        {
+          "id": "D",
+          "text": "They agree on the keys for the data"
+        },
+        {
+          "id": "E",
+          "text": "The packets travel encrypted in ESP"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "This is why the first packets are often lost: the tunnel is only built when it is needed."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Which protocol does a browser-based remote access VPN use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SNMP"
+        },
+        {
+          "id": "B",
+          "text": "TLS"
+        },
+        {
+          "id": "C",
+          "text": "GRE"
+        },
+        {
+          "id": "D",
+          "text": "CAPWAP"
+        }
+      ],
+      "answer": "B",
+      "category": "IPsec VPNs",
+      "difficulty": "entry",
+      "explanation": "It uses TCP 443, which nearly every network allows. The Cisco Secure Client can use TLS or IPsec."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "What does an IPsec VPN not protect against?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Changes to packets on the way"
+        },
+        {
+          "id": "B",
+          "text": "Someone reading along on hotel Wi-Fi"
+        },
+        {
+          "id": "C",
+          "text": "Malware on the laptop itself"
+        },
+        {
+          "id": "D",
+          "text": "A false peer without the key"
+        }
+      ],
+      "answer": "C",
+      "category": "IPsec VPNs",
+      "difficulty": "intermediate",
+      "explanation": "The tunnel protects the way, not its ends."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What happens to a packet that matches no line of an access list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is dropped"
+        },
+        {
+          "id": "B",
+          "text": "It is allowed"
+        },
+        {
+          "id": "C",
+          "text": "It is only written to the log"
+        },
+        {
+          "id": "D",
+          "text": "It is sent to the default gateway"
+        }
+      ],
+      "answer": "A",
+      "category": "Access Lists",
+      "difficulty": "entry",
+      "explanation": "Every list ends with an invisible 'deny any'. A list with only deny lines blocks everything."
+    },
+    {
+      "id": "q13",
+      "type": "matching",
+      "prompt": "Match each kind of access list to what it can check.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Standard",
+          "pair": "Only the source address"
+        },
+        {
+          "id": "B",
+          "text": "Extended",
+          "pair": "Source, destination, protocol and port"
+        }
+      ],
+      "decoys": [
+        "Only the MAC address"
+      ],
+      "category": "Access Lists",
+      "difficulty": "entry",
+      "explanation": "Numbers 1-99 and 1300-1999 are standard, 100-199 and 2000-2699 extended."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "Where do you usually place an extended access list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the loopback interface"
+        },
+        {
+          "id": "B",
+          "text": "On every interface of the path"
+        },
+        {
+          "id": "C",
+          "text": "Close to the destination"
+        },
+        {
+          "id": "D",
+          "text": "Close to the source"
+        }
+      ],
+      "answer": "D",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "It is exact enough to drop unwanted traffic early. A standard list only knows the source, so it goes near the destination."
+    },
+    {
+      "id": "q15",
+      "type": "command",
+      "prompt": "From global configuration mode, add a line to access list 10 that permits 192.168.10.0/24.",
+      "shell": "R1(config)#",
+      "accept": [
+        "access-list 10 permit 192.168.10.0 0.0.0.255"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "The wildcard mask is the opposite of the subnet mask: 0 means check, 255 means ignore."
+    },
+    {
+      "id": "q16",
+      "type": "command",
+      "prompt": "Inside an extended named access list, permit HTTPS from 10.1.1.0/24 to the host 10.9.9.9.",
+      "shell": "R1(config-ext-nacl)#",
+      "accept": [
+        "permit tcp 10.1.1.0 0.0.0.255 host 10.9.9.9 eq 443",
+        "permit tcp 10.1.1.0 0.0.0.255 10.9.9.9 0.0.0.0 eq 443"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "The port stands behind the destination, because it is the server's port. 'host' is short for the wildcard 0.0.0.0."
+    },
+    {
+      "id": "q17",
+      "type": "command",
+      "prompt": "Apply the access list WEB-IN to traffic that enters this interface.",
+      "shell": "R1(config-if)#",
+      "accept": [
+        "ip access-group WEB-IN in"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "'in' and 'out' are seen from the router. Each interface takes one IPv4 list per direction."
+    },
+    {
+      "id": "q18",
+      "type": "command",
+      "prompt": "Let only the hosts of the standard access list ADMINS open SSH sessions to R1.",
+      "shell": "R1(config-line)#",
+      "accept": [
+        "access-class ADMINS in"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "On VTY lines the command is access-class. ip access-group belongs on interfaces."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "Which packets does this list block?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSH from 10.1.1.5 to any host"
+        },
+        {
+          "id": "B",
+          "text": "SSH from any host to 10.1.1.5"
+        },
+        {
+          "id": "C",
+          "text": "All traffic from 10.1.1.5"
+        },
+        {
+          "id": "D",
+          "text": "All SSH traffic"
+        }
+      ],
+      "answer": "A",
+      "code": "ip access-list extended EDGE\n deny   tcp host 10.1.1.5 any eq 22\n permit ip any any",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "Source first, destination second. Everything else falls through to the permit line."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "Why does this list not block 10.1.1.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The permit line above it matches first"
+        },
+        {
+          "id": "B",
+          "text": "The list has to be extended"
+        },
+        {
+          "id": "C",
+          "text": "The deny line needs a wildcard mask"
+        },
+        {
+          "id": "D",
+          "text": "A standard list can't name one host"
+        }
+      ],
+      "answer": "A",
+      "code": "Standard IP access list 20\n    10 permit 10.1.1.0, wildcard bits 0.0.0.255\n    20 deny   10.1.1.5",
+      "category": "Access Lists",
+      "difficulty": "advanced",
+      "explanation": "The first match decides, and the router stops reading. Put exact lines above general ones."
+    },
+    {
+      "id": "q21",
+      "type": "command",
+      "prompt": "Inside the named access list STAFF, add the line 'deny host 10.1.1.5' before line 10, with the number 5.",
+      "shell": "R1(config-std-nacl)#",
+      "accept": [
+        "5 deny host 10.1.1.5",
+        "5 deny 10.1.1.5",
+        "5 deny 10.1.1.5 0.0.0.0"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Lists",
+      "difficulty": "advanced",
+      "explanation": "Lines get the numbers 10, 20, 30, which leaves room to add one later."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "Which address and wildcard match the four networks 192.168.4.0/24 to 192.168.7.0/24?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "192.168.4.0 0.0.3.255"
+        },
+        {
+          "id": "B",
+          "text": "192.168.4.0 0.0.0.255"
+        },
+        {
+          "id": "C",
+          "text": "192.168.4.0 0.0.4.255"
+        },
+        {
+          "id": "D",
+          "text": "192.168.0.0 0.0.7.255"
+        }
+      ],
+      "answer": "A",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "Four networks need two free bits in the third octet, which is 3. With 0.0.7.255 you would match eight networks."
+    },
+    {
+      "id": "q23",
+      "type": "multiple-choice",
+      "prompt": "After you apply a new list inbound on the LAN interface, clients can no longer get an address by DHCP. The router is the server. What is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line that permits OSPF"
+        },
+        {
+          "id": "B",
+          "text": "A line that permits TCP port 53"
+        },
+        {
+          "id": "C",
+          "text": "A line that permits ICMP echo from the LAN to the router"
+        },
+        {
+          "id": "D",
+          "text": "A line that permits UDP from port 68 to port 67"
+        }
+      ],
+      "answer": "D",
+      "category": "Access Lists",
+      "difficulty": "advanced",
+      "explanation": "A new client has no address yet, so it sends from 0.0.0.0 to 255.255.255.255. A line for the LAN's subnet doesn't match that."
+    },
+    {
+      "id": "q24",
+      "type": "command",
+      "prompt": "Type the command that shows all access lists with the number of matches of each line.",
+      "shell": "R1#",
+      "accept": [
+        "show access-lists",
+        "show access-list"
+      ],
+      "match": "abbrev",
+      "language": "cisco-ios",
+      "category": "Access Lists",
+      "difficulty": "intermediate",
+      "explanation": "The counters tell you whether traffic reaches the line you think it does."
+    }
+  ]
+}

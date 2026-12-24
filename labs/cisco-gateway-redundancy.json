@@ -1,0 +1,219 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-gateway-redundancy",
+  "title": "Cisco routing: a gateway that never goes away",
+  "description": "Share one gateway address between two routers with HSRP, do the same with VRRP, and read which router is in charge.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "routing",
+    "hsrp",
+    "vrrp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "Every PC knows one default gateway. When that router dies, the PC is cut off, even with a second router next to it. So R1 and R2 share an extra address, the virtual IP, and the PCs use that one.\n\n  Staff, G0/0    R1 192.168.10.2   R2 192.168.10.3   virtual 192.168.10.1   HSRP group 10\n  Guests, G0/1   R1 192.168.20.2   R2 192.168.20.3   virtual 192.168.20.1   VRRP group 20\n\n  standby version 2              HSRP is Cisco's own protocol\n  standby 10 ip ADDRESS          the virtual IP\n  standby 10 priority 110        higher wins, 100 is the default\n  standby 10 preempt             take the job back after a failure\n  vrrp 20 ip ADDRESS             VRRP is the standard, and it preempts by default\n  show standby brief / show vrrp brief\n\nHSRP calls the routers active and standby. VRRP calls them master and backup. R2 is set up already, with the default priority on both.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "staff",
+      "task": "Open the staff LAN, G0/0.",
+      "hint": "interface g0/0",
+      "accept": [
+        "interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "ver",
+      "task": "Use HSRP version 2.",
+      "hint": "standby version 2",
+      "accept": [
+        "standby version 2"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Both routers need the same version. Version 2 also allows group numbers up to 4095 and IPv6.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "vip",
+      "task": "Share 192.168.10.1 in group 10.",
+      "hint": "standby 10 ip 192.168.10.1",
+      "accept": [
+        "standby 10 ip 192.168.10.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "The group also gets its own MAC address, 0000.0c9f.f00a. The PCs never notice which router answers.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "pri",
+      "task": "Give R1 priority 110, so that it wins.",
+      "hint": "standby 10 priority 110",
+      "accept": [
+        "standby 10 priority 110"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "R2 has the default, 100. With equal priorities, the higher IP address wins.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "pre",
+      "task": "Let R1 take over again when it comes back.",
+      "hint": "standby 10 preempt",
+      "accept": [
+        "standby 10 preempt"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%HSRP-5-STATECHANGE: GigabitEthernet0/0 Grp 10 state Standby -> Active",
+      "explanation": "Without it, R2 keeps the job after a failure, even though its priority is lower.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "guest",
+      "task": "Open the guest LAN, G0/1.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "vvip",
+      "task": "Share 192.168.20.1 with VRRP group 20.",
+      "hint": "vrrp 20 ip 192.168.20.1",
+      "accept": [
+        "vrrp 20 ip 192.168.20.1"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface GigabitEthernet0/1",
+      "explanation": "VRRP group 20 gets the virtual MAC address 0000.5e00.0114. The last two digits are the group in hexadecimal."
+    },
+    {
+      "id": "vpri",
+      "task": "Give R1 priority 110 here too.",
+      "hint": "vrrp 20 priority 110",
+      "accept": [
+        "vrrp 20 priority 110"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%VRRP-6-STATECHANGE: Gi0/1 Grp 20 state Backup -> Master",
+      "explanation": "No preempt line needed: VRRP does that by default.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "vpri"
+    },
+    {
+      "id": "sb",
+      "task": "Check HSRP, one line for each group.",
+      "hint": "show standby brief",
+      "accept": [
+        "show standby brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   110 P Active  local           192.168.10.3    192.168.10.1",
+      "explanation": "Active is local, so R1 forwards for the staff LAN. R2 waits as standby. The P stands for preempt.",
+      "after": "pre"
+    },
+    {
+      "id": "sd",
+      "task": "Show the details of HSRP.",
+      "hint": "show standby",
+      "accept": [
+        "show standby"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "GigabitEthernet0/0 - Group 10 (version 2)\n  State is Active\n    2 state changes, last state change 00:01:12\n  Virtual IP address is 192.168.10.1\n  Active virtual MAC address is 0000.0c9f.f00a\n    Local virtual MAC address is 0000.0c9f.f00a (v2 default)\n  Hello time 3 sec, hold time 10 sec\n    Next hello sent in 1.264 secs\n  Preemption enabled\n  Active router is local\n  Standby router is 192.168.10.3, priority 100 (expires in 9.312 sec)\n  Priority 110 (configured 110)\n  Group name is \"hsrp-Gi0/0-10\" (default)",
+      "explanation": "A hello goes out every 3 seconds. After 10 seconds without one, the standby router takes over.",
+      "after": "sb"
+    },
+    {
+      "id": "vb",
+      "task": "Check VRRP.",
+      "hint": "show vrrp brief",
+      "accept": [
+        "show vrrp brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface          Grp Pri Time  Own Pre State   Master addr     Group addr\nGi0/1              20  110 3570       Y  Master  192.168.20.2    192.168.20.1",
+      "explanation": "Master means R1 does the work here too. Pre is Y: it preempts.",
+      "after": "vpri"
+    },
+    {
+      "id": "run",
+      "task": "Show the running-config of G0/0 only.",
+      "hint": "show running-config interface g0/0",
+      "accept": [
+        "show running-config interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "after": "pre",
+      "explanation": "The real address and the virtual one are both there. Only the virtual one goes to the PCs as their gateway."
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show vrrp"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "GigabitEthernet0/1 - Group 20  \n  State is Master  \n  Virtual IP address is 192.168.20.1\n  Virtual MAC address is 0000.5e00.0114\n  Advertisement interval is 1.000 sec\n  Preemption enabled\n  Priority is 110 \n  Master Router is 192.168.20.2 (local), priority is 110 \n  Master Advertisement interval is 1.000 sec\n  Master Down interval is 3.570 sec"
+    }
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\nno ip domain lookup\ninterface GigabitEthernet0/0\n description Staff\n ip address 192.168.10.2 255.255.255.0\ninterface GigabitEthernet0/1\n description Guests\n ip address 192.168.20.2 255.255.255.0\ninterface GigabitEthernet0/2\n description Core\n ip address 10.0.0.2 255.255.255.252\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

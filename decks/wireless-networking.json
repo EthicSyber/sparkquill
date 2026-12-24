@@ -1,0 +1,587 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "wireless-networking",
+  "title": "Wireless Networking",
+  "description": "Channels and bands, signal strength, WPA2 and WPA3, access points and wireless controllers. For the CCNA. Not affiliated with or endorsed by Cisco.",
+  "tags": [
+    "networking",
+    "wireless",
+    "ccna",
+    "wpa3"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "Which channels in the 2.4 GHz band don't overlap each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5, 10 and 15"
+        },
+        {
+          "id": "B",
+          "text": "1, 2 and 3"
+        },
+        {
+          "id": "C",
+          "text": "1, 6 and 11"
+        },
+        {
+          "id": "D",
+          "text": "1, 4 and 8"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Basics",
+      "difficulty": "entry",
+      "explanation": "Channels are 5 MHz apart, but a signal is about 20 MHz wide. Five numbers of distance keep them apart."
+    },
+    {
+      "id": "q2",
+      "type": "matching",
+      "prompt": "Match each band to what it is known for.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2.4 GHz",
+          "pair": "Long reach, few channels, much interference"
+        },
+        {
+          "id": "B",
+          "text": "5 GHz",
+          "pair": "More channels and more speed, less reach"
+        },
+        {
+          "id": "C",
+          "text": "6 GHz",
+          "pair": "The newest band, only for Wi-Fi 6E and later"
+        }
+      ],
+      "category": "Wireless Basics",
+      "difficulty": "entry",
+      "explanation": "Higher frequencies lose more strength in air and walls, and they have more room."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What is the SSID of a wireless network for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sets the channel"
+        },
+        {
+          "id": "B",
+          "text": "It names the wireless network"
+        },
+        {
+          "id": "C",
+          "text": "It encrypts the wireless network"
+        },
+        {
+          "id": "D",
+          "text": "It limits the number of clients"
+        }
+      ],
+      "answer": "B",
+      "category": "Wireless Basics",
+      "difficulty": "entry",
+      "explanation": "One access point can offer several SSIDs, each in its own VLAN."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What is a BSSID?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The IP address of the controller"
+        },
+        {
+          "id": "B",
+          "text": "The MAC address of the radio for one SSID"
+        },
+        {
+          "id": "C",
+          "text": "The password of the network"
+        },
+        {
+          "id": "D",
+          "text": "The name of the building"
+        }
+      ],
+      "answer": "B",
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "All access points of an office share the SSID, but each has its own BSSID. That is how a client tells them apart."
+    },
+    {
+      "id": "q5",
+      "type": "matching",
+      "prompt": "Match each word about radio signals to its meaning.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "RSSI",
+          "pair": "How strong the signal arrives"
+        },
+        {
+          "id": "B",
+          "text": "SNR",
+          "pair": "How far the signal is above the noise"
+        },
+        {
+          "id": "C",
+          "text": "Co-channel interference",
+          "pair": "Two access points on the same channel hear each other"
+        },
+        {
+          "id": "D",
+          "text": "Adjacent-channel interference",
+          "pair": "Signals on overlapping channels disturb each other"
+        }
+      ],
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "A strong signal in loud noise is still a poor link, so SNR tells more than RSSI alone."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which signal is the strongest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-88 dBm"
+        },
+        {
+          "id": "B",
+          "text": "-72 dBm"
+        },
+        {
+          "id": "C",
+          "text": "-45 dBm"
+        },
+        {
+          "id": "D",
+          "text": "-60 dBm"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "The values are negative, so the one nearest to zero wins. Voice wants about -67 dBm or better."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "A microwave oven disturbs the Wi-Fi in a kitchen. What helps most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add a second SSID"
+        },
+        {
+          "id": "B",
+          "text": "Use a longer password"
+        },
+        {
+          "id": "C",
+          "text": "Move the clients to 5 GHz"
+        },
+        {
+          "id": "D",
+          "text": "Hide the SSID"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "Microwave ovens, Bluetooth and many old cordless devices work at 2.4 GHz. The 5 GHz band doesn't hear them."
+    },
+    {
+      "id": "q8",
+      "type": "matching",
+      "prompt": "Match each security standard to its encryption or key exchange.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "WPA2",
+          "pair": "AES-CCMP"
+        },
+        {
+          "id": "B",
+          "text": "WPA3-Personal",
+          "pair": "SAE"
+        },
+        {
+          "id": "C",
+          "text": "WEP",
+          "pair": "RC4, long broken"
+        }
+      ],
+      "category": "Wireless Basics",
+      "difficulty": "entry",
+      "explanation": "SAE replaces the shared-key handshake of WPA2, so a recorded handshake can't be guessed offline."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "What does WPA2-Enterprise or WPA3-Enterprise need that the Personal mode doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A longer channel"
+        },
+        {
+          "id": "B",
+          "text": "A second access point"
+        },
+        {
+          "id": "C",
+          "text": "A RADIUS server"
+        },
+        {
+          "id": "D",
+          "text": "A hidden SSID"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "Everyone logs in with an account of their own through 802.1X. When someone leaves, you close one account and don't change a shared key."
+    },
+    {
+      "id": "q10",
+      "type": "true-false",
+      "prompt": "The 6 GHz band allows WPA3 but not WPA2.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "WPA3 or, for open networks, Enhanced Open is required there. Old clients have to stay on 2.4 or 5 GHz."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "Why do wireless clients on one channel have to take turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The SSID allows one client"
+        },
+        {
+          "id": "B",
+          "text": "The air is shared, and radios work half duplex"
+        },
+        {
+          "id": "C",
+          "text": "The switch port runs at half duplex"
+        },
+        {
+          "id": "D",
+          "text": "The access point has one IP address for all of its clients"
+        }
+      ],
+      "answer": "B",
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "Wi-Fi uses CSMA/CA: listen, wait a random time, then send. More clients on a channel means less for each."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "You make channels 80 MHz wide instead of 20 MHz in an office with 30 access points. What is the risk?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Less speed for each client"
+        },
+        {
+          "id": "B",
+          "text": "No encryption on wide channels"
+        },
+        {
+          "id": "C",
+          "text": "Fewer separate channels, so more interference"
+        },
+        {
+          "id": "D",
+          "text": "Clients can't see the SSID until they reconnect"
+        }
+      ],
+      "answer": "C",
+      "category": "Wireless Basics",
+      "difficulty": "advanced",
+      "explanation": "A wide channel is faster for one client but uses up four small ones. Busy offices often do better with 20 or 40 MHz."
+    },
+    {
+      "id": "q13",
+      "type": "multi-select",
+      "prompt": "Which two help against dead spots in a warehouse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Antennas that point where the clients are"
+        },
+        {
+          "id": "B",
+          "text": "A larger DHCP pool"
+        },
+        {
+          "id": "C",
+          "text": "More access points in the right places"
+        },
+        {
+          "id": "D",
+          "text": "A longer Wi-Fi password"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "category": "Wireless Basics",
+      "difficulty": "intermediate",
+      "explanation": "Measure first: a site survey shows where the signal is weak."
+    },
+    {
+      "id": "q14",
+      "type": "matching",
+      "prompt": "Match each access point type to how it works.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Autonomous",
+          "pair": "Has its own full configuration"
+        },
+        {
+          "id": "B",
+          "text": "Lightweight",
+          "pair": "Is run by a wireless controller"
+        },
+        {
+          "id": "C",
+          "text": "Cloud-managed",
+          "pair": "Is run from a website of the vendor"
+        }
+      ],
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "With hundreds of access points, setting each by hand is no option."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "What is CAPWAP?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The encryption that a client and its access point agree on at login"
+        },
+        {
+          "id": "B",
+          "text": "The name of a wireless channel"
+        },
+        {
+          "id": "C",
+          "text": "The protocol that gives phones their VLAN"
+        },
+        {
+          "id": "D",
+          "text": "The tunnel between a lightweight access point and its controller"
+        }
+      ],
+      "answer": "D",
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "It uses UDP 5246 for control and 5247 for data."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "A lightweight access point in local mode connects to a switch. Which port setting is normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "EtherChannel with LACP"
+        },
+        {
+          "id": "B",
+          "text": "Routed port"
+        },
+        {
+          "id": "C",
+          "text": "Access port"
+        },
+        {
+          "id": "D",
+          "text": "Trunk with all VLANs"
+        }
+      ],
+      "answer": "C",
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "All client traffic goes through the tunnel to the controller, so the access point needs one VLAN only. The controller gets the trunk."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "An access point runs in FlexConnect mode with local switching. Which port setting does it need for three client VLANs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Port with DHCP snooping trust"
+        },
+        {
+          "id": "B",
+          "text": "Trunk"
+        },
+        {
+          "id": "C",
+          "text": "Routed port"
+        },
+        {
+          "id": "D",
+          "text": "Access port in VLAN 1"
+        }
+      ],
+      "answer": "B",
+      "category": "Access Points and Controllers",
+      "difficulty": "advanced",
+      "explanation": "The client traffic enters the switch right there, in different VLANs, so the port has to carry them all."
+    },
+    {
+      "id": "q18",
+      "type": "matching",
+      "prompt": "Match each access point mode to its use.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Local",
+          "pair": "Serves clients through the controller"
+        },
+        {
+          "id": "B",
+          "text": "Monitor",
+          "pair": "Only listens, for rogue access points"
+        },
+        {
+          "id": "C",
+          "text": "Sniffer",
+          "pair": "Captures wireless frames for analysis"
+        },
+        {
+          "id": "D",
+          "text": "Bridge",
+          "pair": "Links two places by radio"
+        }
+      ],
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "Monitor and sniffer mode serve no clients at all."
+    },
+    {
+      "id": "q19",
+      "type": "multiple-choice",
+      "prompt": "Which controller port do you use for the first setup, and when the network is down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Virtual interface"
+        },
+        {
+          "id": "B",
+          "text": "Distribution system port"
+        },
+        {
+          "id": "C",
+          "text": "Redundancy port"
+        },
+        {
+          "id": "D",
+          "text": "Console port"
+        }
+      ],
+      "answer": "D",
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "The service port is a second way in, for management outside the normal network."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "What must match so that a client roams from one access point to the next without a new login page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "BSSID of both"
+        },
+        {
+          "id": "B",
+          "text": "Channel and power"
+        },
+        {
+          "id": "C",
+          "text": "SSID and security settings"
+        },
+        {
+          "id": "D",
+          "text": "Name and IP address of both"
+        }
+      ],
+      "answer": "C",
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "The channels should be different, or the two would disturb each other. The BSSID is always different."
+    },
+    {
+      "id": "q21",
+      "type": "ordering",
+      "prompt": "Put the start of a lightweight access point in order.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets power and an IP address"
+        },
+        {
+          "id": "B",
+          "text": "It looks for a controller"
+        },
+        {
+          "id": "C",
+          "text": "It builds the CAPWAP tunnel"
+        },
+        {
+          "id": "D",
+          "text": "It downloads image and configuration"
+        },
+        {
+          "id": "E",
+          "text": "It offers the SSIDs"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Access Points and Controllers",
+      "difficulty": "intermediate",
+      "explanation": "When an access point doesn't show up, check the steps in this order. DHCP option 43 or DNS can tell it where the controller is."
+    }
+  ]
+}

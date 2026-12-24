@@ -13,7 +13,8 @@ import { CUSTOM, deleteCustomLab, findLab, loadCustomLabs } from '../core/labsto
 import { labCard, labGrid, clock, PLATFORM_LABEL, SHELL_LABEL } from '../ui/labgrid.js';
 import { Keys, awardLab, loadProfile, recordLabResult } from '../core/storage.js';
 import { loadBoards } from '../core/speedrun.js';
-import { awardPanel, profileCard } from '../ui/profile.js';
+import { awardPanel, profileCard, topicPanel } from '../ui/profile.js';
+import { checkTopics } from '../core/exams.js';
 import { tagFilters, tagItems } from '../ui/tags.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -304,6 +305,13 @@ boot(async ({ store }) => {
     } catch (err) {
       toastError(err);
     }
+    // Exam topics this lab brought to a new level.
+    const topicSlot = h('div', { 'aria-live': 'polite' });
+    if (r.complete && !own) {
+      checkTopics(store, { labIds: [lab.id] })
+        .then((news) => news && mount(topicSlot, topicPanel(news)))
+        .catch(toastError);
+    }
     const title = r.complete ? 'ROOT ACCESS' : reason === 'timeout' ? 'CONNECTION DROPPED' : 'SESSION CLOSED';
     const line = r.complete
       ? `Every objective done in ${clock(seconds)}.${entry?.best === Math.round(seconds) ? ' New best time.' : ''}`
@@ -324,6 +332,7 @@ boot(async ({ store }) => {
           `Hints used: ${r.hints} · wrong commands: ${r.misses} · commands typed: ${r.commands}${entry?.best ? ` · best: ${clock(entry.best)}` : ''}`,
         ),
         award ? awardPanel(award) : null,
+        topicSlot,
         h(
           'ol',
           { class: 'objectives objectives--report' },

@@ -1,0 +1,238 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-dhcp-relay",
+  "title": "Cisco: DHCP from a server in another network",
+  "description": "Forward DHCP requests to a central server with a helper address, and let the router get its own address from the provider.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "network-services",
+    "dhcp",
+    "routing"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "The branch router R1 used to hand out addresses itself. Now one server at the head office, 10.0.50.10, does it for everybody. The staff LAN is on G0/0 and the voice LAN on G0/1. G0/2 goes to the provider, who gives R1 its address with DHCP.\n\nA PC without an address shouts to everybody on its LAN (DISCOVER). Routers don't pass broadcasts on, so the server never hears it. A relay turns that shout into a normal packet to the server.\n\n  ip helper-address SERVER     (interface) relay the DHCP requests that come in here\n  no ip dhcp pool NAME         stop handing out addresses from this pool\n  ip address dhcp              (interface) be a DHCP client\n  show ip interface g0/0       shows the helper address\n  show dhcp lease              what R1 got as a client\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "ping",
+      "task": "Check that R1 reaches the DHCP server at 10.0.50.10.",
+      "hint": "ping 10.0.50.10",
+      "accept": [
+        "ping 10.0.50.10"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 10.0.50.10, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 4/5/8 ms",
+      "explanation": "A relay needs a route to the server, and the server needs a route back to the LAN."
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "nopool",
+      "task": "Remove the old pool, STAFF.",
+      "hint": "no ip dhcp pool STAFF",
+      "accept": [
+        "no ip dhcp pool STAFF"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Otherwise R1 answers the clients itself, and the server never gets a request."
+    },
+    {
+      "id": "lan",
+      "task": "Open the staff LAN, G0/0.",
+      "hint": "interface g0/0",
+      "accept": [
+        "interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "help",
+      "task": "Relay its DHCP requests to 10.0.50.10.",
+      "hint": "ip helper-address 10.0.50.10",
+      "accept": [
+        "ip helper-address 10.0.50.10"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "It goes on the interface where the clients are, not on the one towards the server. R1 writes its own address, 192.168.10.1, into the request. That tells the server which pool to use.",
+      "section": "interface GigabitEthernet0/0"
+    },
+    {
+      "id": "voice",
+      "task": "Open the voice LAN, G0/1.",
+      "hint": "interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "help2",
+      "task": "Relay its DHCP requests too.",
+      "hint": "ip helper-address 10.0.50.10",
+      "accept": [
+        "ip helper-address 10.0.50.10"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "explanation": "Every LAN needs its own helper address. The command also forwards a few other UDP broadcasts, such as TFTP and DNS.",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "wan",
+      "task": "Open the interface to the provider, G0/2.",
+      "hint": "interface g0/2",
+      "accept": [
+        "interface GigabitEthernet0/2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#"
+    },
+    {
+      "id": "client",
+      "task": "Get its address with DHCP.",
+      "hint": "ip address dhcp",
+      "accept": [
+        "ip address dhcp"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "section": "interface GigabitEthernet0/2",
+      "explanation": "R1 now asks the provider for an address, a mask and a gateway, just as a PC does."
+    },
+    {
+      "id": "noshut",
+      "task": "Turn it on.",
+      "hint": "no shutdown",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up\n%DHCP-6-ADDRESS_ASSIGN: Interface GigabitEthernet0/2 assigned DHCP address 203.0.113.50, mask 255.255.255.0, hostname R1",
+      "explanation": "A Cisco router can be all three: server, relay and client.",
+      "section": "interface GigabitEthernet0/2"
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "noshut"
+    },
+    {
+      "id": "helper",
+      "task": "Check the helper address on G0/0.",
+      "hint": "show ip interface g0/0",
+      "accept": [
+        "show ip interface GigabitEthernet0/0",
+        "show ip interface GigabitEthernet0/0 | include Helper",
+        "show ip interface GigabitEthernet0/0 | include helper"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "GigabitEthernet0/0 is up, line protocol is up\n  Internet address is 192.168.10.1/24\n  Broadcast address is 255.255.255.255\n  Address determined by setup command\n  MTU is 1500 bytes\n  Helper address is 10.0.50.10\n  Directed broadcast forwarding is disabled\n  Outgoing access list is not set\n  Inbound  access list is not set",
+      "explanation": "When clients get 169.254 addresses, look here first. A missing helper address looks exactly like a dead server.",
+      "after": "help"
+    },
+    {
+      "id": "brief",
+      "task": "Show the addresses of every interface, short.",
+      "hint": "show ip interface brief",
+      "accept": [
+        "show ip interface brief"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Interface                  IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0         192.168.10.1    YES NVRAM  up                    up      \nGigabitEthernet0/1         192.168.20.1    YES NVRAM  up                    up      \nGigabitEthernet0/2         203.0.113.50    YES DHCP   up                    up      \nGigabitEthernet0/3         10.0.0.2        YES NVRAM  up                    up      ",
+      "explanation": "The Method column says how each interface got its address: G0/2 has DHCP.",
+      "after": "noshut"
+    },
+    {
+      "id": "default",
+      "task": "Show the static routes. You didn't type one of them.",
+      "hint": "show ip route static",
+      "accept": [
+        "show ip route static"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [254/0] via 203.0.113.1\n      10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nS        10.0.50.0/24 [1/0] via 10.0.0.1",
+      "explanation": "The provider's DHCP server also sent a default gateway, and R1 made a default route from it. Its distance is 254, so a default route you type yourself wins.",
+      "after": "noshut"
+    },
+    {
+      "id": "run",
+      "task": "Show the running-config of G0/0 only.",
+      "hint": "show running-config interface g0/0",
+      "accept": [
+        "show running-config interface GigabitEthernet0/0"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "after": "help",
+      "explanation": "The address of the interface and the relay, next to each other. That address is what the server sees."
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip dhcp binding"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Bindings from all pools not associated with VRF:\nIP address          Client-ID/              Lease expiration        Type\n                    Hardware address/\n                    User name"
+    },
+    {
+      "accept": [
+        "show dhcp lease"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Temp IP addr: 203.0.113.50  for peer on Interface: GigabitEthernet0/2\nTemp  sub net mask: 255.255.255.0\n   DHCP Lease server: 203.0.113.1, state: 5 Bound\n   Lease: 86400 secs,  Renewal: 43200 secs,  Rebind: 75600 secs\nTemp default-gateway addr: 203.0.113.1"
+    }
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\nno ip domain lookup\nip dhcp excluded-address 192.168.10.1 192.168.10.20\nip dhcp pool STAFF\n network 192.168.10.0 255.255.255.0\n default-router 192.168.10.1\ninterface GigabitEthernet0/0\n description Staff\n ip address 192.168.10.1 255.255.255.0\ninterface GigabitEthernet0/1\n description Voice\n ip address 192.168.20.1 255.255.255.0\ninterface GigabitEthernet0/2\n description Provider\n no ip address\n shutdown\ninterface GigabitEthernet0/3\n description Head office\n ip address 10.0.0.2 255.255.255.252\nip route 10.0.50.0 255.255.255.0 10.0.0.1\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}

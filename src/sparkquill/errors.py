@@ -59,6 +59,7 @@ class ErrorCode(str, enum.Enum):
     SPEEDRUN = "SQ_SPEEDRUN"
     SEARCH_INDEX = "SQ_SEARCH_INDEX"
     DATA_FILE = "SQ_DATA_FILE"
+    EXAM_TOPICS = "SQ_EXAM_TOPICS"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -227,6 +228,24 @@ class LessonValidationError(SparkQuillError):
         return f"{self.message} {shown}{more}".strip()
 
 
+class ExamTopicsError(SparkQuillError):
+    """An exam file (``exams/``) breaks its format. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.EXAM_TOPICS
+    default_hint = "Fix the listed problems and build again."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
 class SpeedrunError(SparkQuillError):
     """The speed-run ladder file breaks its format. ``issues`` lists every problem."""
 
@@ -322,5 +341,5 @@ __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
-    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "wrap_error", "ensure", "attempt",
+    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "wrap_error", "ensure", "attempt",
 ]

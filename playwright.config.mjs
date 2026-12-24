@@ -19,7 +19,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: /(pages|quiz|study|labs|builder|accessibility)\.spec\.mjs/ },
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: /(pages|progress|quiz|study|labs|builder|accessibility)\.spec\.mjs/ },
   ],
   webServer: { command: `node tests/browser/server.mjs ${PORT}`, url: `http://127.0.0.1:${PORT}/sparkquill/`, reuseExistingServer: false },
 });

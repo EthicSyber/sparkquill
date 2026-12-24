@@ -1,0 +1,188 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-file-transfer",
+  "title": "Cisco IOS: back up and update over SCP",
+  "description": "Copy the configuration to a server, fetch a new IOS image, check that it arrived whole, and choose it for the next boot.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "device-management",
+    "ssh",
+    "scp"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 600,
+  "briefing": "R1 gets a new IOS image tonight. The server at 10.0.99.30 has it, and it accepts SSH logins from the account ops.\n\n  copy running-config scp://ops@10.0.99.30/R1.cfg\n  copy scp://ops@10.0.99.30/IMAGE flash:\n  verify /md5 flash:IMAGE                 compare it with the value on the maker's page\n  boot system flash:IMAGE                 (config) what to load next time\n  show version / dir flash:\n\nTFTP and FTP send everything in clear text. SCP and SFTP run inside SSH, so nobody on the way can read or change the file.\n\nNew image    isr4300-universalk9.17.09.05a.SPA.bin\nMD5          7c1f0b6de2a94e58b3d07f61c9a2e413\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "ver",
+      "task": "Show the version R1 runs now.",
+      "hint": "show version",
+      "accept": [
+        "show version"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Cisco IOS XE Software, Version 17.06.05\nCisco IOS Software [Bengaluru], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 17.6.5, RELEASE SOFTWARE (fc2)\n\nR1 uptime is 41 weeks, 2 days, 6 hours, 13 minutes\nSystem image file is \"bootflash:isr4300-universalk9.17.06.05.SPA.bin\"\n\ncisco ISR4331/K9 (1RU) processor with 1795979K/3071K bytes of memory.\n4194304K bytes of physical memory.\n3207167K bytes of flash memory at bootflash:.\n\nConfiguration register is 0x2102",
+      "explanation": "Write down the image name. It is your way back when the new one makes trouble."
+    },
+    {
+      "id": "dir",
+      "task": "Check that the flash has room for an image of about 700 MB.",
+      "hint": "dir flash:",
+      "accept": [
+        "dir flash:",
+        "dir bootflash:",
+        "show flash:",
+        "dir"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Directory of bootflash:/\n\n   13  -rw-        691839128  Mar 11 2026 09:14:52 +00:00  isr4300-universalk9.17.06.05.SPA.bin\n   17  -rw-             2318  Oct  2 2026 16:40:07 +00:00  R1-old.cfg\n\n3284139008 bytes total (1985126400 bytes free)",
+      "explanation": "1.9 GB free: enough for both images."
+    },
+    {
+      "id": "backup",
+      "task": "Back up the running configuration to the server as R1.cfg.",
+      "hint": "copy running-config scp://ops@10.0.99.30/R1.cfg",
+      "accept": [
+        "copy running-config scp://ops@10.0.99.30/R1.cfg"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Address or name of remote host [10.0.99.30]? \nDestination username [ops]? \nDestination filename [R1.cfg]? \nWriting R1.cfg \nPassword: \n! Sink: C0644 2310 R1.cfg\n\n2310 bytes copied in 4.112 secs (562 bytes/sec)",
+      "explanation": "Always before an update, not after it. Never put the password into the URL: it would stay in the command history."
+    },
+    {
+      "id": "fetch",
+      "task": "Copy the new image to the flash.",
+      "hint": "copy scp://ops@10.0.99.30/IMAGE flash:",
+      "accept": [
+        "copy scp://ops@10.0.99.30/isr4300-universalk9.17.09.05a.SPA.bin flash:",
+        "copy scp://ops@10.0.99.30/isr4300-universalk9.17.09.05a.SPA.bin bootflash:"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Destination filename [isr4300-universalk9.17.09.05a.SPA.bin]? \nPassword: \n Sending file modes: C0644 706422748 isr4300-universalk9.17.09.05a.SPA.bin\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n706422748 bytes copied in 611.204 secs (1155789 bytes/sec)",
+      "explanation": "Every exclamation mark is a piece that arrived.",
+      "after": "dir"
+    },
+    {
+      "id": "md5",
+      "task": "Check that the image arrived whole.",
+      "hint": "verify /md5 flash:IMAGE",
+      "accept": [
+        "verify /md5 flash:isr4300-universalk9.17.09.05a.SPA.bin",
+        "verify /md5 bootflash:isr4300-universalk9.17.09.05a.SPA.bin"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": ".................................................................................Done!\nverify /md5 (bootflash:isr4300-universalk9.17.09.05a.SPA.bin) = 7c1f0b6de2a94e58b3d07f61c9a2e413",
+      "explanation": "The same value as in the briefing, so the file is complete and unchanged. Booting a damaged image can leave you with a router that doesn't start.",
+      "after": "fetch"
+    },
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#",
+      "after": "md5"
+    },
+    {
+      "id": "noboot",
+      "task": "Take the old boot line away.",
+      "hint": "no boot system",
+      "accept": [
+        "no boot system",
+        "no boot system flash:isr4300-universalk9.17.06.05.SPA.bin"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "The boot lines are tried from top to bottom. A new line goes below the old one, so the old image would still win."
+    },
+    {
+      "id": "boot",
+      "task": "Load the new image at the next start.",
+      "hint": "boot system flash:IMAGE",
+      "accept": [
+        "boot system flash:isr4300-universalk9.17.09.05a.SPA.bin",
+        "boot system bootflash:isr4300-universalk9.17.09.05a.SPA.bin"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "R1 reads this line at the next start. Nothing changes until then."
+    },
+    {
+      "id": "scp",
+      "task": "Turn on the SCP server, so that admins can also fetch files from R1.",
+      "hint": "ip scp server enable",
+      "accept": [
+        "ip scp server enable"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "It needs SSH and an account with privilege 15. Both are there."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "scp"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload."
+    },
+    {
+      "id": "bootvar",
+      "task": "Check what loads at the next start.",
+      "hint": "show boot",
+      "accept": [
+        "show boot"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "BOOT variable = flash:isr4300-universalk9.17.09.05a.SPA.bin,12;\nCONFIG_FILE variable does not exist\nBOOTLDR variable does not exist\nConfiguration register is 0x2102",
+      "explanation": "The new image comes first, and the register ends in 2, so R1 reads the boot lines. Now reload in the maintenance window.",
+      "after": "save"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ip ssh"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "SSH Enabled - version 2.0\nAuthentication methods:publickey,keyboard-interactive,password\nAuthentication timeout: 120 secs; Authentication retries: 3"
+    }
+  ],
+  "config": "version 17.6\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nhostname R1\nip domain name example.net\nboot system flash:isr4300-universalk9.17.06.05.SPA.bin\nusername ops privilege 15 secret 9 <removed>\ninterface GigabitEthernet0/0/0\n description Management\n ip address 10.0.99.1 255.255.255.0\n negotiation auto\nip ssh version 2\nline con 0\nline vty 0 4\n login local\n transport input ssh"
+}

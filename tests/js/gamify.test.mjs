@@ -14,6 +14,7 @@ import {
   recordLesson,
   recordQuiz,
   recordSpeedrun,
+  recordTopics,
   streakDays,
 } from '../../web/assets/js/core/gamify.js';
 import { InvalidArgumentError } from '../../web/assets/js/core/errors.js';
@@ -34,12 +35,20 @@ test('a run of labs and quizzes earns the same XP, badges and streaks as Python'
       [profile, award] = recordLesson(profile, key, today);
     } else if (kind === 'speedrun') {
       [profile, award] = recordSpeedrun(profile, ...args);
+    } else if (kind === 'topics') {
+      [profile, award] = recordTopics(profile, ...args);
     } else {
       const [correct, total, today] = args;
       [profile, award] = recordQuiz(profile, correct, total, today);
     }
     assert.deepEqual(award, step.award, JSON.stringify(step.event));
     assert.deepEqual(profile, step.profile, JSON.stringify(step.event));
+  }
+});
+
+test('a bad list of topic levels is refused', () => {
+  for (const bad of [null, [], { ccna: 1 }, { 'ccna/1.1': 0 }, { 'ccna/1.1': 4 }, { 'ccna/1.1': true }]) {
+    assert.throws(() => recordTopics(newProfile(), bad), InvalidArgumentError);
   }
 });
 

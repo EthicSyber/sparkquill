@@ -1,0 +1,227 @@
+{
+  "$schema": "../schema/lab.schema.json",
+  "schema": "sparkquill.lab/1",
+  "id": "cisco-static-routes",
+  "title": "Cisco routing: static routes and a backup path",
+  "description": "Add a static, a default and a floating static route, then read the routing table and watch the backup take over.",
+  "tags": [
+    "cisco-ios",
+    "ccna",
+    "routing",
+    "static-routes",
+    "ipv6"
+  ],
+  "platform": "cisco",
+  "shell": "ios",
+  "difficulty": "intermediate",
+  "host": "R1",
+  "cwd": "#",
+  "timeLimit": 720,
+  "briefing": "R1 connects the office LAN (G0/0) to two neighbors. R2 (10.0.12.2, on G0/1) has the fast link to the head office. R3 (10.0.13.2, on G0/2) has a slow one, for emergencies. The internet is behind R2 too. The head office uses 10.20.0.0/16.\n\n  ip route NETWORK MASK NEXT-HOP           distance 1: only a connected network is better\n  ip route NETWORK MASK NEXT-HOP 200       a floating static route: waits until the better one is gone\n  ip route 0.0.0.0 0.0.0.0 NEXT-HOP        the default route, for everything else\n  ipv6 route ::/0 NEXT-HOP                 the same for IPv6\n  show ip route / show ip route 10.20.5.9\n\nHow a router chooses: the longest prefix wins. Only between routes to the same prefix does the lower administrative distance count, and then the lower metric.\n\nSparkQuill is not affiliated with or endorsed by Cisco. CCNA, CCNP and IOS are Cisco trademarks.",
+  "objectives": [
+    {
+      "id": "conft",
+      "task": "Enter global configuration mode.",
+      "hint": "configure terminal (or conf t)",
+      "accept": [
+        "configure terminal",
+        "conf t",
+        "config t"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "cwd": "(config)#"
+    },
+    {
+      "id": "main",
+      "task": "Send traffic for the head office, 10.20.0.0/16, to R2.",
+      "hint": "ip route 10.20.0.0 255.255.0.0 10.0.12.2",
+      "accept": [
+        "ip route 10.20.0.0 255.255.0.0 10.0.12.2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Network, mask and the address of the next router. The next hop has to be in a network R1 is connected to."
+    },
+    {
+      "id": "backup",
+      "task": "Add the same route through R3 as a backup, with distance 200.",
+      "hint": "ip route 10.20.0.0 255.255.0.0 10.0.13.2 200",
+      "accept": [
+        "ip route 10.20.0.0 255.255.0.0 10.0.13.2 200"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "Now there are two routes to one prefix. Distance 1 beats 200, so only the first goes into the routing table."
+    },
+    {
+      "id": "default",
+      "task": "Send everything else to R2.",
+      "hint": "ip route 0.0.0.0 0.0.0.0 10.0.12.2",
+      "accept": [
+        "ip route 0.0.0.0 0.0.0.0 10.0.12.2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "0.0.0.0/0 matches every address, but it is the shortest prefix there is, so any other match wins."
+    },
+    {
+      "id": "default6",
+      "task": "Add the IPv6 default route through 2001:db8:12::2.",
+      "hint": "ipv6 route ::/0 2001:db8:12::2",
+      "accept": [
+        "ipv6 route ::/0 2001:db8:12::2"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "explanation": "::/0 is the IPv6 way to write \"everything\"."
+    },
+    {
+      "id": "end",
+      "task": "Return to privileged EXEC.",
+      "hint": "end",
+      "accept": [
+        "end"
+      ],
+      "match": "abbrev",
+      "cwd": "#",
+      "explanation": "Now look at what you built.",
+      "after": "default6"
+    },
+    {
+      "id": "table",
+      "task": "Show the routing table.",
+      "hint": "show ip route",
+      "accept": [
+        "show ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP\n       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area\n       ia - IS-IS inter area, * - candidate default, U - per-user static route\n\nGateway of last resort is 10.0.12.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 10.0.12.2\n      10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks\nC        10.0.12.0/30 is directly connected, GigabitEthernet0/1\nL        10.0.12.1/32 is directly connected, GigabitEthernet0/1\nC        10.0.13.0/30 is directly connected, GigabitEthernet0/2\nL        10.0.13.1/32 is directly connected, GigabitEthernet0/2\nS        10.20.0.0/16 [1/0] via 10.0.12.2\n      192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks\nC        192.168.10.0/24 is directly connected, GigabitEthernet0/0\nL        192.168.10.1/32 is directly connected, GigabitEthernet0/0",
+      "explanation": "Read [1/0] as distance 1, metric 0. The star marks the default route. The backup is not in the list, and that is right. The L routes (/32) are R1's own addresses.",
+      "after": "default"
+    },
+    {
+      "id": "lookup",
+      "task": "Ask which route R1 takes to 10.20.5.9.",
+      "hint": "show ip route 10.20.5.9",
+      "accept": [
+        "show ip route 10.20.5.9"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Routing entry for 10.20.0.0/16\n  Known via \"static\", distance 1, metric 0\n  Routing Descriptor Blocks:\n  * 10.0.12.2\n      Route metric is 0, traffic share count is 1",
+      "explanation": "10.20.0.0/16 and 0.0.0.0/0 both match. The /16 is longer, so it wins.",
+      "after": "main"
+    },
+    {
+      "id": "fail",
+      "task": "Now test the backup. Open G0/1, the link to R2.",
+      "hint": "conf t, then interface g0/1",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "after": "table"
+    },
+    {
+      "id": "shut",
+      "task": "Shut it down.",
+      "hint": "shutdown",
+      "accept": [
+        "shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down",
+      "after": "fail",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "float",
+      "task": "Show the static routes. You can stay in configuration mode.",
+      "hint": "do show ip route static",
+      "accept": [
+        "show ip route static"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Gateway of last resort is not set\n\n      10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks\nS        10.20.0.0/16 [200/0] via 10.0.13.2",
+      "explanation": "The next hop 10.0.12.2 is no longer reachable, so its routes are gone. The backup moved in with [200/0]. The default route has no backup, so the internet is down.",
+      "after": "shut"
+    },
+    {
+      "id": "open",
+      "task": "The test is over. Open G0/1 again.",
+      "hint": "interface g0/1 (conf t first, if you left configuration mode)",
+      "accept": [
+        "interface GigabitEthernet0/1"
+      ],
+      "match": "abbrev",
+      "in": "(config)#",
+      "cwd": "(config-if)#",
+      "after": "float"
+    },
+    {
+      "id": "up",
+      "task": "Turn the link on again.",
+      "hint": "no shutdown",
+      "accept": [
+        "no shutdown"
+      ],
+      "match": "abbrev",
+      "in": "(config-if)#",
+      "output": "%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
+      "after": "open",
+      "section": "interface GigabitEthernet0/1"
+    },
+    {
+      "id": "run",
+      "task": "Show only the ip route lines of the running-config.",
+      "hint": "do show running-config | include ip route",
+      "accept": [
+        "show running-config | include ip route",
+        "show running-config | section ip route"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "All three stay in the configuration, whether they are in the routing table or not.",
+      "after": "up"
+    },
+    {
+      "id": "save",
+      "task": "Save the configuration for the next boot.",
+      "hint": "end, then copy running-config startup-config",
+      "accept": [
+        "copy running-config startup-config",
+        "write memory",
+        "write"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "explanation": "The running-config lives in RAM. Only the startup-config survives a reload.",
+      "after": "up"
+    }
+  ],
+  "commands": [
+    {
+      "accept": [
+        "show ipv6 route static"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "IPv6 Routing Table - default - 6 entries\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\nS   ::/0 [1/0]\n     via 2001:DB8:12::2"
+    },
+    {
+      "accept": [
+        "ping 10.20.5.9"
+      ],
+      "match": "abbrev",
+      "in": "#",
+      "output": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 10.20.5.9, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 2/3/5 ms"
+    }
+  ],
+  "config": "version 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\nhostname R1\nno ip domain lookup\nipv6 unicast-routing\ninterface GigabitEthernet0/0\n description Office LAN\n ip address 192.168.10.1 255.255.255.0\n ipv6 address 2001:DB8:10::1/64\ninterface GigabitEthernet0/1\n description To R2 (fast)\n ip address 10.0.12.1 255.255.255.252\n ipv6 address 2001:DB8:12::1/64\ninterface GigabitEthernet0/2\n description To R3 (slow)\n ip address 10.0.13.1 255.255.255.252\nline con 0\n logging synchronous\nline vty 0 4\n login\n transport input ssh"
+}
