@@ -128,14 +128,10 @@ const isTyping = (el) => el instanceof Element && el.closest('input:not([type="r
 /** Whether a page may act on this key press: single characters can be turned off, and a dialog comes first. */
 export const allowsKey = (store, event) => !isDialogOpen() && (event.key.length > 1 || loadSettings(store).keys);
 
-/** The keys of every page, and the footer buttons that open the same two dialogs. */
+/** The keys of every page, and the menu and footer buttons that open the same two dialogs. */
 export function setUpShortcuts(store) {
-  document
-    .querySelector('.footer-nav')
-    ?.append(
-      h('button', { type: 'button', onclick: () => openThemes(store) }, 'Color theme'),
-      h('button', { type: 'button', onclick: () => openShortcuts(store) }, 'Keyboard shortcuts'),
-    );
+  document.querySelector('.site-nav__theme')?.addEventListener('click', () => openThemes(store));
+  document.querySelector('.footer-nav')?.append(h('button', { type: 'button', onclick: () => openShortcuts(store) }, 'Keyboard shortcuts'));
   let goUntil = 0;
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;

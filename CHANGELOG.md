@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.10] - 2026-12-24
+
+### Added
+
+- **A theme button in the menu**: a spark with a T, on every page.
+- **Icons in the menu**: a circuit chip for Home, a question for Quizzes, a lab flask for Labs and a graduation cap for the Academy. They take the colors of the theme.
+
+### Changed
+
+- The Python API link has SparkQuill's own snake, in the colors of the theme, instead of a recolored Python logo.
+- The menu folds into the Menu button on tablets too, instead of wrapping to a second line.
+- The theme link at the bottom of each page is gone, now that the button is in the menu. The list of keyboard shortcuts is still there.
+
 ## [1.25.9] - 2026-12-24
 
 ### Added
@@ -1691,7 +1704,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.9...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.10...HEAD
+[1.25.10]: https://github.com/EthicSyber/sparkquill/compare/v1.25.9...v1.25.10
 [1.25.9]: https://github.com/EthicSyber/sparkquill/compare/v1.25.8...v1.25.9
 [1.25.8]: https://github.com/EthicSyber/sparkquill/compare/v1.25.7...v1.25.8
 [1.25.7]: https://github.com/EthicSyber/sparkquill/compare/v1.25.6...v1.25.7

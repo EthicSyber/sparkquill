@@ -440,8 +440,82 @@ kbd {
   flex: none;
 }
 
-.site-nav__python {
-  filter: drop-shadow(0 0 0.3rem color-mix(in srgb, var(--cyan) 45%, transparent));
+/* The menu's own icons are drawn in the color of their link, so they follow the theme and the current page. */
+.site-nav__glyph {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-nav__fill {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.4;
+}
+
+.site-nav__core {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The theme button needs JavaScript: guard.js adds .js before the page is drawn. */
+.site-nav__theme-item {
+  display: none;
+}
+
+.js .site-nav__theme-item {
+  display: block;
+}
+
+.site-nav__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  padding: 0.3rem;
+  color: var(--cyan);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.site-nav__theme:hover {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.site-nav__t {
+  fill: var(--bg);
+}
+
+/* SparkQuill's own snake for the Python API: one body, a head and a tongue. */
+.site-nav__snake {
+  overflow: visible;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-nav__body {
+  stroke-width: 3.6;
+}
+
+.site-nav__head {
+  fill: var(--cyan);
+  stroke: none;
+}
+
+.site-nav__tongue {
+  stroke: var(--magenta);
+  stroke-width: 1.1;
+}
+
+.site-nav__snake .site-nav__t {
+  stroke: none;
 }
 
 .site-nav a.site-nav__profile {
@@ -509,7 +583,7 @@ kbd {
   top: 5px;
 }
 
-@media (max-width: 46rem) {
+@media (max-width: 64rem) {
   .js .site-header .nav-toggle {
     display: inline-flex;
   }
@@ -532,7 +606,7 @@ kbd {
     flex: 1 0 100%;
   }
 
-  /* the two icons share one row */
+  /* the three icons share one row */
   .js .site-header .site-nav__list > .site-nav__icon-item {
     flex: 1 1 0;
   }
@@ -542,8 +616,13 @@ kbd {
     padding: 0.7rem 0.75rem;
   }
 
+  .js .site-header .site-nav__theme {
+    width: 100%;
+  }
+
+  .js .site-header .site-nav__theme,
   .js .site-header .site-nav__icon-item .site-nav__external {
-    min-height: 2.75rem;
+    height: 3rem;
     border-color: var(--line);
   }
 

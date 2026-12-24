@@ -55,6 +55,9 @@ test('the menu opens and closes', async ({ page, isMobile }) => {
     await expect(labs).toBeHidden();
     await button.click();
   } else await expect(button).toBeHidden();
+  await page.getByRole('button', { name: 'Color theme' }).click();
+  await expect(page.getByRole('dialog', { name: 'Color theme' })).toBeVisible();
+  await page.keyboard.press('Escape');
   await labs.click();
   await expect(page).toHaveURL(/terminal\.html$/);
 });
