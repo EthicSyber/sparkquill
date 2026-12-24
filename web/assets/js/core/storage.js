@@ -28,6 +28,7 @@ export const Keys = Object.freeze({
   sqlConsole: 'sql-console',
   dataDashboard: 'data-dashboard',
   speedrun: 'speedrun',
+  settings: 'settings',
 });
 
 export const HISTORY_LIMIT = 500;

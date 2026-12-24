@@ -59,6 +59,7 @@ function fullStore() {
     questions: [{ type: 'multiple-choice', prompt: 'Why?', choices: [{ id: 'A', text: '' }], answer: '' }],
   });
   store.set(Keys.labDraft, { title: 'Half a lab' });
+  store.set(Keys.settings, { theme: 'amber' });
   return store;
 }
 
@@ -113,11 +114,12 @@ test('an old backup never replaces newer progress', () => {
   recordLabResult(store, { labId: 'linux-triage', complete: true, done: 5, total: 5, finishedAt: '2026-12-23T10:00:00.000Z' }, 60);
   store.set(Keys.sqlConsole, { solved: ['s1', 's2'], drafts: { s2: 'SELECT 2' } });
   store.set(Keys.labDraft, { title: 'Another lab' });
+  store.set(Keys.settings, { theme: 'ice', keys: false });
   const before = dump(store);
   const result = restore(store, file);
   assert.deepEqual(dump(store), before);
   assert.deepEqual(result.added, {});
-  assert.deepEqual(result.kept, { decks: 1, labs: 1, labDraft: 1 });
+  assert.deepEqual(result.kept, { decks: 1, labs: 1, labDraft: 1, settings: 1 });
 });
 
 test('two browsers add up', () => {

@@ -1,7 +1,7 @@
 /**
  * The study data in a backup file besides the profile and the Academy: run history, flags,
  * memory cards, your own decks and labs, paused runs, lab results, leaderboards, solved
- * exercises and builder drafts. No DOM. core/backup.js holds the file format around it.
+ * exercises, builder drafts and settings. No DOM. core/backup.js holds the file format around it.
  *
  * SECTIONS has one entry per part of the file. A new thing the site saves gets a key in
  * `Keys` and a section here (tests/js/backup.test.mjs fails when it is missing). A section has
@@ -18,6 +18,7 @@ import { validateLab } from './lab.js';
 import { loadBoards } from './speedrun.js';
 import { isRun } from './stats.js';
 import { cleanCards, cleanFlags, mergeCards } from './study.js';
+import { cleanSettings } from './settings.js';
 import { HISTORY_LIMIT, Keys } from './storage.js';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -267,6 +268,16 @@ const data = {
   },
 };
 
+/** The theme and the shortcuts switch: what was chosen here stays. */
+const settings = {
+  key: Keys.settings,
+  clean(raw) {
+    const value = cleanSettings(raw);
+    return [value, size(raw) - size(value)];
+  },
+  merge: (mine, theirs) => addMissing(cleanSettings(mine), theirs),
+};
+
 const isText = (v) => ['string', 'boolean', 'number'].includes(typeof v) || v === null;
 /** The deck builder opens its draft as it is, so every field must be what its form expects. */
 const isDraftQuestion = (q) =>
@@ -314,6 +325,7 @@ export const SECTIONS = Object.freeze({
   data,
   deckDraft: draft(Keys.builderDraft, isDeckDraft),
   labDraft: draft(Keys.labDraft, isPlainObject), // the lab builder repairs its own (repairDraft)
+  settings,
 });
 
 function readSection(store, { key, prefix }) {

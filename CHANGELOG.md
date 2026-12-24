@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-24
+
+### Added
+
+- **Eight color themes**: Neon Grid (the original), Synthwave, Green Phosphor, Amber Terminal, Black Ice, Ultraviolet, Hazard and High Contrast. Press `T` or use **Color theme** at the bottom of any page. The theme covers every page, lessons and highlighted code included, applies to other open tabs at once, and is remembered and saved by **Back up**.
+- **A list of every keyboard shortcut**: press `?` or use **Keyboard shortcuts** at the bottom of any page. The ones for the page you are on come first.
+- Keys for every page: `/` goes to the search box, and `G` then `H`, `Q`, `L` or `A` goes to Home, Quizzes, Labs or the Academy.
+- Single-key shortcuts, the ones in quizzes included, can be turned off in the list, for people who use speech input.
+
+### Changed
+
+- Selected text is dark on the highlight color, which is easier to read than white.
+- A backup that has a theme or shortcut setting in it can't be restored by an older version of the site.
+
 ## [1.24.12] - 2026-12-24
 
 ### Added
@@ -1594,7 +1608,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.12...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.0...HEAD
+[1.25.0]: https://github.com/EthicSyber/sparkquill/compare/v1.24.12...v1.25.0
 [1.24.12]: https://github.com/EthicSyber/sparkquill/compare/v1.24.11...v1.24.12
 [1.24.11]: https://github.com/EthicSyber/sparkquill/compare/v1.24.10...v1.24.11
 [1.24.10]: https://github.com/EthicSyber/sparkquill/compare/v1.24.9...v1.24.10

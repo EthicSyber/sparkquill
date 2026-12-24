@@ -17,6 +17,7 @@ import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
 import { reportUrl } from '../core/report.js';
+import { allowsKey } from '../ui/shortcuts.js';
 import { tagItems } from '../ui/tags.js';
 import { examNames } from '../core/tags.js';
 
@@ -305,8 +306,8 @@ boot(async ({ store }) => {
 
   function setKeys(fn) {
     if (keyHandler) document.removeEventListener('keydown', keyHandler);
-    keyHandler = fn;
-    if (fn) document.addEventListener('keydown', fn);
+    keyHandler = fn && ((event) => allowsKey(store, event) && fn(event));
+    if (keyHandler) document.addEventListener('keydown', keyHandler);
   }
 
   function save() {

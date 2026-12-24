@@ -108,7 +108,7 @@ Nine practice files come with 27 questions to answer from the data: find the add
 
 ### 🏆 XP, ranks and badges
 
-Every lab, quiz and speed run earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with everything else the browser keeps (quiz history, memory cards, flags, paused runs, lab results, notes, your own decks and labs) in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
+Every lab, quiz and speed run earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with everything else the browser keeps (quiz history, memory cards, flags, paused runs, lab results, notes, your own decks and labs, your color theme) in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
 
 Type `hint` when stuck and `tasks` to see what is left. Play them on the site or in your terminal:
 
@@ -209,6 +209,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, undo and redo, drag to reorder, local saving, and JSON export and import (SparkQuill format only)
+- **Eight color themes**, from Neon Grid to Amber Terminal and High Contrast, and a list of every **keyboard shortcut** (press `?`)
 - Soft cyber touches: drifting sparks on the home page, neon hover, and a spark burst for new badges and ranks
 - Keyboard play (`1`–`8`, `F` to flag, `Enter`); respects reduced-motion and high-contrast settings
 - A strict CSP, no `innerHTML` anywhere, and fault screens instead of blank pages

@@ -1,11 +1,13 @@
 /**
- * Shared page boot: global error handlers, storage, footer, and a safety net
+ * Shared page boot: global error handlers, storage, theme, shortcuts, footer, and a safety net
  * so a failing page shows a fault panel instead of a blank screen.
  */
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
+import { setUpShortcuts } from './shortcuts.js';
+import { setUpTheme } from './theme.js';
 
-export const VERSION = '1.24.12';
+export const VERSION = '1.25.0';
 
 let warnedStorage = false;
 
@@ -22,6 +24,8 @@ export async function boot(page) {
       toast(err.userMessage, 'warn', { timeout: 7000 });
     },
   });
+  setUpTheme(store);
+  setUpShortcuts(store);
   for (const el of document.querySelectorAll('[data-version]')) el.textContent = `v${VERSION}`;
   setUpNavMenu();
   setUpWideTables();

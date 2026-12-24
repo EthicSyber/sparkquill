@@ -12,6 +12,7 @@ import { Keys, loadProfile } from '../core/storage.js';
 import { profileCard } from '../ui/profile.js';
 import { clock } from '../ui/labgrid.js';
 import { addEmbers } from '../ui/sparks.js';
+import { applyTheme } from '../ui/theme.js';
 
 const RECENT = 5;
 const RESTORE_TOAST_MS = 12000;
@@ -36,6 +37,7 @@ function restoredParts({ xpGained, notesAdded, notesUpdated, lessonsDone, added 
     [n('speedrun'), plural(n('speedrun'), 'speed run')],
     [n('sql', 'data'), plural(n('sql', 'data'), 'solved exercise')],
     [n('deckDraft', 'labDraft'), plural(n('deckDraft', 'labDraft'), 'draft')],
+    [n('settings'), plural(n('settings'), 'setting')],
   ]
     .filter(([count]) => count)
     .map(([, text]) => text);
@@ -50,6 +52,7 @@ function keptParts({ kept }) {
     [kept.labs, plural(kept.labs, 'lab')],
     [runs, plural(runs, 'paused run')],
     [drafts, plural(drafts, 'draft')],
+    [kept.settings, plural(kept.settings, 'setting')],
   ]
     .filter(([count]) => count)
     .map(([, text]) => text);
@@ -100,6 +103,7 @@ boot(async ({ store }) => {
       const backup = checkBackup(raw);
       const restored = restoreBackup(store, backup);
       renderSaved();
+      applyTheme(store);
       const parts = restoredParts(restored);
       const timeout = RESTORE_TOAST_MS;
       toast(parts.length ? `Restored: ${parts.join(', ')}.` : 'Nothing new in this backup: this browser has all of it already.', 'success', { timeout });

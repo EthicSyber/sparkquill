@@ -1,13 +1,20 @@
 /**
  * Says so when a page's own script never starts: a file that didn't arrive, or files from two versions of the
  * site that don't fit together. boot() in shell.js handles every error after that. A classic script with no
- * imports, so it runs even when the modules don't, and before the page is first drawn.
+ * imports, so it runs even when the modules don't, and before the page is first drawn. That is also why it sets
+ * the saved color theme (core/settings.js): a page never flashes in another one.
  */
 (function guard() {
   'use strict';
   const root = document.documentElement;
   let shown = false;
   root.classList.add('js'); // styles for a page that is about to fill itself in
+  try {
+    const { theme } = JSON.parse(localStorage.getItem('sparkquill:v1:settings')) ?? {};
+    if (typeof theme === 'string') root.dataset.theme = theme; // one that doesn't exist looks like the default
+  } catch {
+    // Storage is blocked or damaged: the default theme, and core/storage.js reports it.
+  }
 
   function show() {
     const main = document.querySelector('main');

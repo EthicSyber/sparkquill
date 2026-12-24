@@ -236,8 +236,8 @@ More ways to make questions.
 ## v1.25: Offline and installable 🚧
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
-- ⬜ Theme variants: neon (default), amber terminal, high-contrast
-- ⬜ Keyboard shortcut overlay (`?`)
+- ✅ Eight color themes: Neon Grid (default), Synthwave, Green Phosphor, Amber Terminal, Black Ice, Ultraviolet, Hazard and High Contrast
+- ✅ Keyboard shortcut list (`?`), with keys to move around the site
 - ✅ Backup and restore everything (decks and labs, run history, memory cards, flags, paused runs, lab results, leaderboards, drafts) as one file
 
 ## v2.0: Sharing 💭
