@@ -253,6 +253,7 @@ One track per language with four large programs, from solid to expert, each grow
 
 - 🔨 Python: ✅ level 1, flintcheck, a network configuration auditor (F1.1–F1.5, 1.25.2); ⬜ level 2, beaconwatch, a service that watches others day and night; ⬜ level 3, coaldb, an SQL database with its own files; ⬜ level 4, hearthring, a store on five machines that survives failures
 - ⬜ C, C#, JavaScript and databases, on the same four levels
+- 🔨 **Rust full scale**: ✅ level 1, `sift`, a log search engine (1.25.6); ⬜ level 2, a server that speaks Redis's protocol; ⬜ level 3, an async runtime; ⬜ level 4, a replicated store
 
 ## Academy, deeper 🔨
 

@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.6] - 2026-12-24
+
+### Added
+
+- **Rust full scale**, a new Academy track with four big projects that grow over many lessons, from small tools to expert work. Level 1 is here: `sift`, a search engine for web server logs, in five lessons. It covers parsing without copying (F1.1), filters and traits (F1.2), reports and percentiles (F1.3), profiling and using every core (F1.4), and adding a format without breaking anyone (F1.5). Each lesson also shows the obvious version and how it fails.
+- A lesson quiz for the track with 20 questions, and five achievements, from Zero copy to Stable interface.
+
 ## [1.25.5] - 2026-12-24
 
 ### Added
@@ -1657,7 +1664,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.5...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.6...HEAD
+[1.25.6]: https://github.com/EthicSyber/sparkquill/compare/v1.25.5...v1.25.6
 [1.25.5]: https://github.com/EthicSyber/sparkquill/compare/v1.25.4...v1.25.5
 [1.25.4]: https://github.com/EthicSyber/sparkquill/compare/v1.25.3...v1.25.4
 [1.25.3]: https://github.com/EthicSyber/sparkquill/compare/v1.25.2...v1.25.3

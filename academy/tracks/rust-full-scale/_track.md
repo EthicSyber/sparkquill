@@ -1,0 +1,49 @@
+---
+title: "Rust full scale: big programs that hold up"
+summary: Four large projects that take you from small tools to expert work. Each one grows over several lessons, is broken on purpose, measured and tested until you can explain why it holds.
+project: a log search engine → a server → an async runtime → a store that survives losing a machine
+school: Rust
+order: 31
+decks: [rust]
+quiz: rust-full-scale-quiz
+tags: [rust, performance]
+---
+## How this track works
+
+[Rust tools](/tracks/rust-tools) builds a new program in every lesson. This track does the opposite. It has **four projects**, and each one grows over five or six lessons, the way real programs do: features are added, a design turns out to be right or wrong, and people begin to rely on it.
+
+Do Rust tools R0 to R4 first, or know what they cover: ownership, structs, enums, traits, errors and writing a test. You don't need to be good at lifetimes yet. That's where this track starts.
+
+Every lesson has:
+
+- what you'll build, with its real output, and the plan before the code
+- the code in steps, with the reason for each decision
+- **Break it**: the obvious version, and how it fails when you try it
+- practice with hidden solutions, and all files as they are at that point
+- a self-check, and three or more questions in the lesson quiz
+
+## The four levels
+
+| Level | Project | You arrive able to | You leave able to |
+|---|---|---|---|
+| 1 Solid | `sift`, a log search engine | write small tools | structure a program in crates, borrow with confidence, measure, change it without fear |
+| 2 Running | a server that speaks Redis's protocol | structure a program | build a service that runs for weeks: many clients, time, limits, shutdown |
+| 3 Engine | an async runtime of your own | run a service | write unsafe code and prove it sound, use atomics, know what `await` does |
+| 4 Expert | a replicated store | build an engine | keep promises when machines die and networks split, and check that by machine |
+
+**Level 1 is written.** The other three follow one level at a time.
+
+## Level 1: sift
+
+| Lesson | You'll build | You'll learn |
+|---|---|---|
+| F1.1 | a parser that copies nothing | workspaces, lifetimes in structs, newtypes, property tests, counting allocations |
+| F1.2 | filters typed on the command line | traits, blanket implementations, generic or `dyn`, `FromStr`, constant memory, broken pipes |
+| F1.3 | reports with percentiles | reports that stack and merge, dyn compatibility, histograms |
+| F1.4 | the same on every core | profiling, `memchr`, cutting a file for threads, `thread::scope`, what a shared lock costs |
+| F1.5 | a second format and JSON output | `Cow` and borrowed JSON, output as a promise, breaking changes, release builds |
+
+## Related
+
+- [Rust reference](/rust-reference/glossary): terms, syntax, the standard library and crates
+- [Rust tools](/tracks/rust-tools): the track before this one

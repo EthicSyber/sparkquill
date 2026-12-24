@@ -1,0 +1,25 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "rust-full-scale",
+  "title": "Rust full scale",
+  "mark": "RSX",
+  "group": "academy",
+  "order": 31,
+  "achievements": [
+    {"id": "zero-copy", "name": "Zero copy", "tier": "foothold",
+     "about": "You wrote a log parser that points into the line instead of copying it, and counted the allocations to prove it.",
+     "needs": {"lessons": ["rust-full-scale/f1-1-borrowing-parser"]}},
+    {"id": "filter-chain", "name": "Filter chain", "tier": "foothold",
+     "about": "You turned conditions typed by a person into filters that can't be nonsense, and joined them through one trait.",
+     "needs": {"lessons": ["rust-full-scale/f1-2-filters"]}},
+    {"id": "tail-latency-tracker", "name": "Tail latency tracker", "tier": "foothold",
+     "about": "You found the slowest one percent of a million requests with a table of 7 KB.",
+     "needs": {"lessons": ["rust-full-scale/f1-3-reports"]}},
+    {"id": "all-cores-hot", "name": "All cores hot", "tier": "escalation",
+     "about": "You profiled a log scanner, cut its file for every core and lost no line at the seams.",
+     "needs": {"lessons": ["rust-full-scale/f1-4-every-core"]}},
+    {"id": "stable-interface", "name": "Stable interface", "tier": "escalation",
+     "about": "You added a second log format to a finished tool and broke nobody who relied on it.",
+     "needs": {"lessons": ["rust-full-scale/f1-5-change-it-safely"]}}
+  ]
+}

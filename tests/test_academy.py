@@ -52,7 +52,7 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "javascript", "html-css", "web-templates",
-                                                "python-projects", "python-full-scale", "django", "rust-tools", "c-foundations", "sql-foundations",
+                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "sql-foundations",
                                                 "nosql-foundations", "kql-hunting", "linux-foundations"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
@@ -75,6 +75,8 @@ def test_the_real_academy_loads_cleanly():
     assert len(academy.shelf("rust-reference").pages) >= 36
     rust = next(t for t in academy.tracks if t.id == "rust-tools")
     assert rust.school == "Rust" and rust.written == 12 and len(rust.lessons) == 12
+    rust = next(t for t in academy.tracks if t.id == "rust-full-scale")
+    assert rust.school == "Rust" and rust.written == len(rust.lessons) == 5
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
     assert c.school == "C" and c.written == 12 and len(c.lessons) == 12

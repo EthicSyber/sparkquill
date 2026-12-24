@@ -1,0 +1,534 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "rust-full-scale-quiz",
+  "title": "Rust full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the Rust full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "rust"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "`Entry<'a>` holds `&'a str` fields. What does the `'a` say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The entry is kept in memory for at least that long"
+        },
+        {
+          "id": "B",
+          "text": "The text is copied when the original goes away"
+        },
+        {
+          "id": "C",
+          "text": "The text it points into lives at least that long"
+        },
+        {
+          "id": "D",
+          "text": "The entry can be used by one function at a time"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: A parser that copies nothing",
+      "explanation": "A lifetime is a promise that the compiler checks. It never makes anything live longer."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "`fn until(&mut self, stop: &str) -> Option<&str>` compiles, but you can't call it twice and keep both results. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result is taken to borrow the cursor itself"
+        },
+        {
+          "id": "B",
+          "text": "The text is changed by the second call"
+        },
+        {
+          "id": "C",
+          "text": "A `&str` can't be stored in a variable"
+        },
+        {
+          "id": "D",
+          "text": "The first result is dropped by the second call"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: A parser that copies nothing",
+      "explanation": "With no lifetime written, the compiler takes the one of `self`. `-> Option<&'a str>` says that the result points into the line instead."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "The field inside `Status(u16)` is private and `Status::new` returns an `Option`. What does that give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `Status` takes less memory than a `u16`"
+        },
+        {
+          "id": "B",
+          "text": "The number can be changed later without a check"
+        },
+        {
+          "id": "C",
+          "text": "Invalid codes are turned into 500 by default"
+        },
+        {
+          "id": "D",
+          "text": "Any `Status` you meet is between 100 and 599"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: A parser that copies nothing",
+      "explanation": "There's one door, and it checks. After that, no other code has to check again."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Two tests feed random text to the parser. Why does one of them start from a correct line and damage it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Correct lines make the test run much faster"
+        },
+        {
+          "id": "B",
+          "text": "Fully random text fails at the first field"
+        },
+        {
+          "id": "C",
+          "text": "Random text can't contain any quotes at all"
+        },
+        {
+          "id": "D",
+          "text": "The parser accepts only lines that it has seen"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: A parser that copies nothing",
+      "explanation": "Nearly valid input gets past the early checks and reaches the code behind them."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `impl<F: Fn(&Entry<'_>) -> bool> Filter for F` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns every filter into a closure"
+        },
+        {
+          "id": "B",
+          "text": "It makes every fitting closure a filter"
+        },
+        {
+          "id": "C",
+          "text": "It lets a filter change the entry"
+        },
+        {
+          "id": "D",
+          "text": "It stores the closures in one list"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: Filters that plug together",
+      "explanation": "It's a blanket implementation: one `impl` for all types that can be called in this way."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `Condition` have separate enums for text tests and number tests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two small enums are faster to compare than one"
+        },
+        {
+          "id": "B",
+          "text": "clap needs a separate type for each argument"
+        },
+        {
+          "id": "C",
+          "text": "The compiler limits how many variants it allows"
+        },
+        {
+          "id": "D",
+          "text": "A number with \"starts with\" can't be written down"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: Filters that plug together",
+      "explanation": "Nonsense is refused while parsing. After that, no code has to deal with it."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `scan` call a function for each entry instead of returning an iterator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Entries point into a buffer that's used again"
+        },
+        {
+          "id": "B",
+          "text": "An iterator can't return an error for a line"
+        },
+        {
+          "id": "C",
+          "text": "Functions are always faster than iterators"
+        },
+        {
+          "id": "D",
+          "text": "An iterator would have to read backwards"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: Filters that plug together",
+      "explanation": "Items of an `Iterator` stay valid while you ask for the next one. Here the next line replaces the text."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "`sift big.log | head -1` ends with a panic in the first version. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`head` closes the log file while it's being read"
+        },
+        {
+          "id": "B",
+          "text": "The log was too long for the memory of the pipe"
+        },
+        {
+          "id": "C",
+          "text": "`println!` panics when nobody reads the pipe"
+        },
+        {
+          "id": "D",
+          "text": "`head` sends an error message back to the program"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: Filters that plug together",
+      "explanation": "The write fails with \"broken pipe\". Return the error, and treat this one as a normal end."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Two servers report a p99 of 10 ms and 900 ms. How do you get the p99 of both together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the average of the two, which is 455 ms"
+        },
+        {
+          "id": "B",
+          "text": "Take the higher of the two, which is 900 ms"
+        },
+        {
+          "id": "C",
+          "text": "Weigh each by the server's number of requests"
+        },
+        {
+          "id": "D",
+          "text": "Add up their histograms and read it from the sum"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: Reports and percentiles",
+      "explanation": "A percentile doesn't contain enough to be merged. Counts do."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `By::add` try `get_mut` with the borrowed name before `entry` with an owned one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the map stays sorted by name"
+        },
+        {
+          "id": "B",
+          "text": "So only a new name is ever copied"
+        },
+        {
+          "id": "C",
+          "text": "Because `entry` can't change a value"
+        },
+        {
+          "id": "D",
+          "text": "Because `get_mut` adds missing names"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: Reports and percentiles",
+      "explanation": "`entry` needs a `String` every time, even when the group exists already."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The histogram has 32 steps for each doubling. What does that mean for its error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's at most 32 ms for any value"
+        },
+        {
+          "id": "B",
+          "text": "It's zero for all values over 32"
+        },
+        {
+          "id": "C",
+          "text": "It's at most about 3% of the value"
+        },
+        {
+          "id": "D",
+          "text": "It grows with the number of values"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Reports and percentiles",
+      "explanation": "The boxes get wider as the values grow, so the error stays the same in percent."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "`merge(&mut self, other: Self)` has `where Self: Sized`. What is that good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`dyn Report` stays possible, without `merge`"
+        },
+        {
+          "id": "B",
+          "text": "Reports of different kinds can be merged"
+        },
+        {
+          "id": "C",
+          "text": "The report is copied before it's merged"
+        },
+        {
+          "id": "D",
+          "text": "The method becomes faster for small reports"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Reports and percentiles",
+      "explanation": "Behind `dyn`, the real type isn't known, so \"another one of my type\" has no meaning there."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "The profiler blamed `StrSearcher::new`. What was the program doing there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copying the fields of each line"
+        },
+        {
+          "id": "B",
+          "text": "Waiting for the file to be read"
+        },
+        {
+          "id": "C",
+          "text": "Preparing a search, again and again"
+        },
+        {
+          "id": "D",
+          "text": "Asking the system for memory"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Every core at work",
+      "explanation": "`split_once` with a text studies that text first. For matches a few bytes away, the study costs more than the search."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "A line begins in part 1 and ends in part 2. Who reads it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The thread with part 1, beyond its end"
+        },
+        {
+          "id": "B",
+          "text": "The thread with part 2, from its start"
+        },
+        {
+          "id": "C",
+          "text": "Both, and the double is removed later"
+        },
+        {
+          "id": "D",
+          "text": "Neither, it's added after the threads end"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Every core at work",
+      "explanation": "A line belongs to the part it starts in. The other thread skips to the first line that starts in its own part."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a thread start reading one byte before its part?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first byte of a part is often damaged"
+        },
+        {
+          "id": "B",
+          "text": "Files can only be read from even places"
+        },
+        {
+          "id": "C",
+          "text": "It has to check that the other is done"
+        },
+        {
+          "id": "D",
+          "text": "A line may start exactly at the cut"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Every core at work",
+      "explanation": "If the byte before is a newline, nothing is skipped. Otherwise that whole line would be lost."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Four threads share one report behind a `Mutex` and lock it for each line. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It was four times as fast as before"
+        },
+        {
+          "id": "B",
+          "text": "It was slower than a single thread"
+        },
+        {
+          "id": "C",
+          "text": "It stopped with a data race at random"
+        },
+        {
+          "id": "D",
+          "text": "It was as fast, but used more memory"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Every core at work",
+      "explanation": "They spend their time waiting for the lock and being woken up. One report for each thread shares nothing."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "A JSON field is read into `&'a str`. When does that fail?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the text is longer than 255 bytes"
+        },
+        {
+          "id": "B",
+          "text": "When the text has an escape such as `\\u0026`"
+        },
+        {
+          "id": "C",
+          "text": "When the field comes last in the object"
+        },
+        {
+          "id": "D",
+          "text": "When the same line is read a second time"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Change it without fear",
+      "explanation": "The real text isn't in the input then, so there's nothing to point at. `Cow` can own it in that case."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't `#[derive(Serialize)]` simply put on `Summary`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "serde can't write numbers of that size"
+        },
+        {
+          "id": "B",
+          "text": "It would make the program much slower"
+        },
+        {
+          "id": "C",
+          "text": "Only structs in the CLI can be written"
+        },
+        {
+          "id": "D",
+          "text": "Its field names would become a promise"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Change it without fear",
+      "explanation": "Scripts read the output. With a separate struct, renaming a field inside doesn't break them."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "`Entry` has only public fields. You add another one. What is that for people who use the library?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A breaking change, if they build entries"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, since fields can always be added"
+        },
+        {
+          "id": "C",
+          "text": "A warning, until the next major version"
+        },
+        {
+          "id": "D",
+          "text": "A change that's visible only in the docs"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Change it without fear",
+      "explanation": "`Entry { client, time, ... }` in their code now misses a field. `#[non_exhaustive]` from the start would have prevented it."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "Adding the JSON format changed nothing in the filters, reports and threads. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They were written after the JSON reader"
+        },
+        {
+          "id": "B",
+          "text": "JSON lines have the same length as plain ones"
+        },
+        {
+          "id": "C",
+          "text": "They only know `Entry`, never the raw line"
+        },
+        {
+          "id": "D",
+          "text": "The compiler adapts them to each new format"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Change it without fear",
+      "explanation": "Only one place knows how a line is written, so only that place had to change."
+    }
+  ]
+}
