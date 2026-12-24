@@ -329,7 +329,7 @@ With cron, it's one line. The files should be there by two:
 The small tests check one rule each. `check.sh` runs the whole thing: a new database, six nights, a file that was cut off and must be refused, the seventh night, and a rebuild. Then it compares the report with `expected.txt`, a report that you've read and found correct.
 
 ```text
-$ ./check.sh
+$ bash check.sh
 ok   tests/test_clean.sql
 ok   tests/test_findings.sql
 ok   tests/test_history.sql
@@ -363,7 +363,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: shellcheck stock check.sh
-      - run: ./check.sh
+      - run: bash check.sh
 ```
 
 ## Practice
@@ -431,7 +431,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: shellcheck stock check.sh
-      - run: ./check.sh
+      - run: bash check.sh
 ```
 :::
 

@@ -1778,6 +1778,734 @@
       "answer": "B",
       "category": "F3.6: The machine that finds what you didn't think of",
       "explanation": "In a pull request you see every query that changes, and `check.sh` fails if the files don't fit the rules any more."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "The program forgets to say which customer it works for. What should it see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows of the last customer"
+        },
+        {
+          "id": "B",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "C",
+          "text": "The rows of all customers"
+        },
+        {
+          "id": "D",
+          "text": "An error for every table"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: Many customers, one database",
+      "explanation": "`me()` is NULL then, and a comparison with NULL is never true. A mistake leads to an empty page, and not to somebody else's data."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does kilnvault set the customer with `set_config(..., true)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The setting then holds for all connections in the pool"
+        },
+        {
+          "id": "B",
+          "text": "The setting can then no longer be changed by the program"
+        },
+        {
+          "id": "C",
+          "text": "The setting is then stored on disk and survives a restart"
+        },
+        {
+          "id": "D",
+          "text": "The setting ends with the transaction, not the connection"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: Many customers, one database",
+      "explanation": "A pool lends the same connection to one person after the other. A setting for the connection would still be there for the next one."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Customer 1 can't see customer 2's rows. How can they still learn that an email is taken there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A unique rule over all customers refuses the same value"
+        },
+        {
+          "id": "B",
+          "text": "The policy shows how many rows it has hidden from them"
+        },
+        {
+          "id": "C",
+          "text": "The primary key is visible to everybody who's logged in"
+        },
+        {
+          "id": "D",
+          "text": "An error message always contains the whole row it's about"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: Many customers, one database",
+      "explanation": "The policy hides rows, but not the conflict. With `UNIQUE (customer, email)` there's none."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "The test for separate customers takes the names of the tables from the catalog. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that it runs faster than with a list of names"
+        },
+        {
+          "id": "B",
+          "text": "So that it can skip tables without a customer"
+        },
+        {
+          "id": "C",
+          "text": "So that it also checks tables that are added later"
+        },
+        {
+          "id": "D",
+          "text": "So that it needs no rights on the tables itself"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: Many customers, one database",
+      "explanation": "Whoever adds a table and forgets the policy gets a red test, without having to remember anything."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Two keepers leave a case at the same moment, and each one checks first that the other is there. Which level prevents an empty case?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "REPEATABLE READ and SERIALIZABLE"
+        },
+        {
+          "id": "B",
+          "text": "All of them, since it's a transaction"
+        },
+        {
+          "id": "C",
+          "text": "Only SERIALIZABLE"
+        },
+        {
+          "id": "D",
+          "text": "None of them, it needs a trigger"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Promises, and a program that checks them",
+      "explanation": "Each one changes only their own row, so there's no conflict. SERIALIZABLE notices that both have read what the other one changed."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "The line breaks during `COMMIT`. What does the program know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: it may be stored, and it may not"
+        },
+        {
+          "id": "B",
+          "text": "It isn't stored, since there was no answer"
+        },
+        {
+          "id": "C",
+          "text": "It's stored, since a COMMIT can't fail"
+        },
+        {
+          "id": "D",
+          "text": "It's stored as soon as the line is back"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Promises, and a program that checks them",
+      "explanation": "So it tries again with the same key. If it was stored, nothing changes, and if not, it's stored now."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it take to change entry 7 of 50 without being noticed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Working out the seal of entry 7 again, and no other"
+        },
+        {
+          "id": "B",
+          "text": "Working out all the seals from 7 to the end again"
+        },
+        {
+          "id": "C",
+          "text": "Changing the entry while nobody is reading the case"
+        },
+        {
+          "id": "D",
+          "text": "Deleting entry 7 and adding it again with its number"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Promises, and a program that checks them",
+      "explanation": "Each seal includes the one before. If the last seal is also with somebody else, not even that helps."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do the people in the test write down when they asked and when they were answered?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The database can't store times with enough precision"
+        },
+        {
+          "id": "B",
+          "text": "The checker sorts the entries in the table by these times"
+        },
+        {
+          "id": "C",
+          "text": "Slow answers count as lost entries when it's checked later"
+        },
+        {
+          "id": "D",
+          "text": "The database doesn't know what it told to whom, and when"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Promises, and a program that checks them",
+      "explanation": "Only that way can a program find an old answer, or an entry that was confirmed and isn't there."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "With asynchronous replication, a server confirms an entry. Where is it for certain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On all of the servers"
+        },
+        {
+          "id": "B",
+          "text": "On two of the three servers"
+        },
+        {
+          "id": "C",
+          "text": "On none of the servers"
+        },
+        {
+          "id": "D",
+          "text": "On this one server"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: Three servers, and what 'done' means",
+      "explanation": "The log goes to the others when there's time. In the lesson, hundreds of confirmed entries were lost that way."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does one signature from *any* of two copies suffice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second copy fetches the entry before the primary dies"
+        },
+        {
+          "id": "B",
+          "text": "Any two of three servers include one that has the entry"
+        },
+        {
+          "id": "C",
+          "text": "The primary can't die while it's waiting for a signature"
+        },
+        {
+          "id": "D",
+          "text": "A copy never fails at the same time as the other copy"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Three servers, and what 'done' means",
+      "explanation": "Each entry is on two of three. Whoever asks two servers always meets one that has it."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "A `COMMIT` is waiting for the second server, and the program cancels it. What does PostgreSQL say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Done\", with a warning that's easy to miss"
+        },
+        {
+          "id": "B",
+          "text": "\"Cancelled\", and the change is undone everywhere"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, since the connection is closed by that"
+        },
+        {
+          "id": "D",
+          "text": "\"Unknown\", so that the program can ask again"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: Three servers, and what 'done' means",
+      "explanation": "The change is on one disk already and can't be taken back. So hang up in place of cancelling, and treat a missing answer as unknown."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "A user saves something and then reads from a copy. How do they see their own change for certain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The copy reads the table twice and compares the answers"
+        },
+        {
+          "id": "B",
+          "text": "The program waits for a second before it asks the copy"
+        },
+        {
+          "id": "C",
+          "text": "The copy waits until it has reached the place in the log"
+        },
+        {
+          "id": "D",
+          "text": "The copy gets the change directly from the user's program"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: Three servers, and what 'done' means",
+      "explanation": "Whoever writes remembers the LSN, and `WAIT FOR LSN` makes the copy get that far first."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the two copies have to do before one of them becomes the primary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Prove that the old primary is switched off"
+        },
+        {
+          "id": "B",
+          "text": "Delete what the old primary sent them last"
+        },
+        {
+          "id": "C",
+          "text": "Stop taking the log from the old primary"
+        },
+        {
+          "id": "D",
+          "text": "Copy the whole database from each other"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: The warden",
+      "explanation": "Then the old one can't confirm anything any more, whether it's dead, frozen or only cut off."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "b and c have promised. Which one becomes the primary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that has got furthest on the newest timeline"
+        },
+        {
+          "id": "B",
+          "text": "The one with the longest log, whatever its timeline"
+        },
+        {
+          "id": "C",
+          "text": "The one that answered the question of the warden first"
+        },
+        {
+          "id": "D",
+          "text": "The one whose name comes first, so that it's always clear"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: The warden",
+      "explanation": "Every confirmed entry is on at least one of the two, and so it's on the one that got furthest."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "An old primary is cut off, and nobody can switch it off. What can it still do wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Confirm new entries"
+        },
+        {
+          "id": "B",
+          "text": "Change the new primary"
+        },
+        {
+          "id": "C",
+          "text": "Begin a new timeline"
+        },
+        {
+          "id": "D",
+          "text": "Give old answers"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: The warden",
+      "explanation": "It gets no second signature, so it can't confirm anything. But it can read, and doesn't know that it's out of date."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does every server wake up as a copy?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A copy starts faster than a primary does"
+        },
+        {
+          "id": "B",
+          "text": "It can't know what has happened while it was off"
+        },
+        {
+          "id": "C",
+          "text": "A primary needs a password when it starts"
+        },
+        {
+          "id": "D",
+          "text": "PostgreSQL allows only copies to be restarted"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: The warden",
+      "explanation": "Its last memory may be \"I'm the primary\", although there's been a new one for hours."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Why don't three copies protect you from a wrong `DELETE`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They only copy new rows, and no rows that are deleted"
+        },
+        {
+          "id": "B",
+          "text": "They carry it out as well, a few milliseconds later"
+        },
+        {
+          "id": "C",
+          "text": "They notice it only when the primary is started again"
+        },
+        {
+          "id": "D",
+          "text": "They keep deleted rows, but nobody can read them there"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Back to one moment before",
+      "explanation": "Replication copies changes, and a mistake is a change like any other."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you need to bring back the database as it was at any moment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A backup from exactly that moment, or later"
+        },
+        {
+          "id": "B",
+          "text": "The log of the last day, without any backup"
+        },
+        {
+          "id": "C",
+          "text": "A copy that was paused after that moment"
+        },
+        {
+          "id": "D",
+          "text": "A backup from before, and the log since then"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Back to one moment before",
+      "explanation": "PostgreSQL starts with the files of the backup and redoes the log up to the moment you name."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A restore ended with an empty database, and the server ran without an error. What does that teach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check the data itself, and not whether the server runs"
+        },
+        {
+          "id": "B",
+          "text": "Restore backups only on the machine that made them"
+        },
+        {
+          "id": "C",
+          "text": "Make backups only while nobody is writing anything"
+        },
+        {
+          "id": "D",
+          "text": "Use two backups at once and compare how large they are"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Back to one moment before",
+      "explanation": "The copy had failed, and the start script made a new database. `drill` works out every seal again, so it can't be fooled."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can the missing entries be given back while people go on working?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The people's new entries are deleted first and added later"
+        },
+        {
+          "id": "B",
+          "text": "The table is locked, so that nobody can write to it then"
+        },
+        {
+          "id": "C",
+          "text": "Entries are only added, so nothing that's new is touched"
+        },
+        {
+          "id": "D",
+          "text": "The old server becomes the primary until the work is done"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Back to one moment before",
+      "explanation": "Each entry has its number and its seal already. It fills its own hole exactly."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "A cut-off primary confirms writes with `w: 1`. What happens to them later?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're sent to the others when it rejoins them"
+        },
+        {
+          "id": "B",
+          "text": "They stay on this server, and can be read there"
+        },
+        {
+          "id": "C",
+          "text": "They're rolled back when it rejoins the others"
+        },
+        {
+          "id": "D",
+          "text": "They're refused, and the driver gets an error"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: MongoDB, and what the majority knows",
+      "explanation": "The others have chosen a new primary by then. In the lesson, every one of thousands of confirmed writes was gone."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you gain when a file is named after the hash of its content?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sending twice is harmless, and every change is noticed"
+        },
+        {
+          "id": "B",
+          "text": "The file takes less space, and it's found more quickly"
+        },
+        {
+          "id": "C",
+          "text": "The file can be read only by somebody who has the hash"
+        },
+        {
+          "id": "D",
+          "text": "The file is spread evenly over all servers of the region"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: MongoDB, and what the majority knows",
+      "explanation": "The same content has the same name, and different content has a different one."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the file stored first, and the entry after it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A file takes longer than an entry does"
+        },
+        {
+          "id": "B",
+          "text": "A file without an entry does no harm"
+        },
+        {
+          "id": "C",
+          "text": "MongoDB has to work out the key first"
+        },
+        {
+          "id": "D",
+          "text": "PostgreSQL checks if the file is there"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: MongoDB, and what the majority knows",
+      "explanation": "The other way round, a sealed entry could point to something that never arrived. First what's pointed to, and then the pointer."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "The shard key is only the hash of the file. What's the drawback?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All new files end up on one and the same server"
+        },
+        {
+          "id": "B",
+          "text": "Two customers can't hand in the same file any more"
+        },
+        {
+          "id": "C",
+          "text": "The hash has to be worked out again on each server"
+        },
+        {
+          "id": "D",
+          "text": "A question about a customer goes to all servers"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: MongoDB, and what the majority knows",
+      "explanation": "The router can't know where the files of a customer are, so it asks everybody. And nothing says which region they're in."
+    },
+    {
+      "id": "f4-7-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do the accidents in the storm come from a seed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A storm from a seed is harder than one from pure chance"
+        },
+        {
+          "id": "B",
+          "text": "The servers can prepare for the accidents that are coming"
+        },
+        {
+          "id": "C",
+          "text": "Each server then has the same number of accidents each time"
+        },
+        {
+          "id": "D",
+          "text": "The same storm can be repeated when something breaks"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.7: The storm",
+      "explanation": "The plan is the same again. The exact moments still differ a little, so it may take a few tries."
+    },
+    {
+      "id": "f4-7-q2",
+      "type": "multiple-choice",
+      "prompt": "The storm is over, and all promises were kept. What has been proved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the system can't lose any data any more"
+        },
+        {
+          "id": "B",
+          "text": "That these accidents did no harm this time"
+        },
+        {
+          "id": "C",
+          "text": "That each part has been tested with every accident"
+        },
+        {
+          "id": "D",
+          "text": "That the checker would have found any mistake"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.7: The storm",
+      "explanation": "A storm can find mistakes, but it can't show that there are none. That's why you plant some, and see which ones it notices."
+    },
+    {
+      "id": "f4-7-q3",
+      "type": "multiple-choice",
+      "prompt": "Only one of the three servers with PostgreSQL is left. What does kilnvault do with a new entry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doesn't confirm it"
+        },
+        {
+          "id": "B",
+          "text": "It confirms it with a warning"
+        },
+        {
+          "id": "C",
+          "text": "It stores it in MongoDB for now"
+        },
+        {
+          "id": "D",
+          "text": "It confirms it after a minute"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.7: The storm",
+      "explanation": "The one that's left can't tell whether the others are dead or have gone on without it. No answer is better than an untrue one."
+    },
+    {
+      "id": "f4-7-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does PROMISES.md also say what isn't promised?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the checker knows which mistakes it can ignore"
+        },
+        {
+          "id": "B",
+          "text": "So that the storm leaves out the accidents that are named"
+        },
+        {
+          "id": "C",
+          "text": "So that people know the limits before they need them"
+        },
+        {
+          "id": "D",
+          "text": "So that nobody has to test the promises more than once"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.7: The storm",
+      "explanation": "Everybody assumes something about a system. If the limit is written down, somebody can decide whether it's good enough."
     }
   ]
 }

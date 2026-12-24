@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.40] - 2026-12-24
+
+### Added
+
+- **Databases full scale, level 4: kilnvault.** Seven lessons (F4.1–F4.7) that build an evidence vault for many customers: row level security, sealed chains of entries, three PostgreSQL servers that confirm nothing until a second one has it, a warden that chooses a new primary, going back to one moment before a wrong `DELETE`, a MongoDB cluster over two regions, and a storm of accidents from a seed with a program that checks every promise. That completes the track.
+- 28 quiz questions and eight achievements for it, with **Keeper of record** for the whole track.
+
+### Fixed
+
+- The check scripts of databases full scale levels 1 and 3 run with `bash check.sh`, also on GitHub. Copied from the lesson, the file isn't executable, and `./check.sh` was refused.
+
 ## [1.25.39] - 2026-12-24
 
 ### Added
@@ -1945,7 +1956,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.39...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.40...HEAD
+[1.25.40]: https://github.com/EthicSyber/sparkquill/compare/v1.25.39...v1.25.40
 [1.25.39]: https://github.com/EthicSyber/sparkquill/compare/v1.25.38...v1.25.39
 [1.25.38]: https://github.com/EthicSyber/sparkquill/compare/v1.25.37...v1.25.38
 [1.25.37]: https://github.com/EthicSyber/sparkquill/compare/v1.25.36...v1.25.37

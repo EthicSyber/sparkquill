@@ -206,6 +206,101 @@
           "databases-full-scale/f3-6-machine"
         ]
       }
+    },
+    {
+      "id": "tenant-isolator",
+      "name": "Tenant isolator",
+      "tier": "foothold",
+      "about": "You kept many customers apart in the same tables, and closed four holes through which they could see each other.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-1-customers"
+        ]
+      }
+    },
+    {
+      "id": "evidence-custodian",
+      "name": "Evidence custodian",
+      "tier": "foothold",
+      "about": "You sealed every entry together with the one before, and caught an administrator who changed a single word.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-2-promises"
+        ]
+      }
+    },
+    {
+      "id": "second-signature",
+      "name": "Second signature",
+      "tier": "foothold",
+      "about": "You killed a cut-off primary and lost none of its confirmed entries, because two servers had signed each one.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-3-three"
+        ]
+      }
+    },
+    {
+      "id": "fencing-officer",
+      "name": "Fencing officer",
+      "tier": "foothold",
+      "about": "You had two primaries at once, and made sure that the old one could neither confirm anything nor pass for the new one.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-4-warden"
+        ]
+      }
+    },
+    {
+      "id": "point-in-time",
+      "name": "Point in time",
+      "tier": "foothold",
+      "about": "You found a wrong DELETE in the log, went back to one transaction before it, and gave back exactly what was missing.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-5-back"
+        ]
+      }
+    },
+    {
+      "id": "data-resident",
+      "name": "Data resident",
+      "tier": "foothold",
+      "about": "You kept evidence files in the region of their customer, and saw thousands of confirmed writes roll back with w: 1.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-6-majority"
+        ]
+      }
+    },
+    {
+      "id": "storm-proof-vault",
+      "name": "Storm-proof vault",
+      "tier": "escalation",
+      "about": "You sent a storm of accidents through nine servers, and a program proved that every promise was kept.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f4-1-customers",
+          "databases-full-scale/f4-2-promises",
+          "databases-full-scale/f4-3-three",
+          "databases-full-scale/f4-4-warden",
+          "databases-full-scale/f4-5-back",
+          "databases-full-scale/f4-6-majority",
+          "databases-full-scale/f4-7-storm"
+        ]
+      }
+    },
+    {
+      "id": "keeper-of-record",
+      "name": "Keeper of record",
+      "tier": "root",
+      "about": "You built a register, an alarm desk, a rule language and an evidence vault, and proved that each one tells the truth.",
+      "needs": {
+        "track": "databases-full-scale",
+        "quizzes": {
+          "databases-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

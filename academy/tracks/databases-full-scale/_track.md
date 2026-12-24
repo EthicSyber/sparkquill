@@ -13,16 +13,14 @@ tags: [sql, postgresql, blue-team]
 
 You can write a query with a join and a `GROUP BY`. You've made a few tables, and they work. But a database that other people depend on is something else: the files that come in are wrong, somebody asks what was true last month, a query that took no time takes a minute, and you're not sure that the numbers in the report are right.
 
-This track takes you from there to the hard end of the craft. There are four levels, and each one is **one project that grows for five or six lessons**. Each level uses the database that suits it:
+This track takes you from there to the hard end of the craft. There are four levels, and each one is **one project that grows for five to seven lessons**. Each level uses the database that suits it:
 
 | Level | The project | The database | You leave able to |
 |---|---|---|---|
 | 1 Solid | **cinderstock** knows every machine in the company, who had it when, and which ones are vulnerable | PostgreSQL | design a database in clear parts, keep history, test it, and find out why it's slow |
 | 2 Running | **smokebell**, an alarm desk that takes in events day and night while people work with them | PostgreSQL and Redis | run a database under load, and change it while it's in use |
 | 3 Engine | **embertongue**, one detection rule translated for SQL, KQL and MongoDB, with a machine that checks that all three agree | all three languages | build a tool on top of databases, and prove that it's right |
-| 4 Expert | data for many customers that stays correct while servers fail | PostgreSQL and MongoDB, each on several servers | say exactly what your data survives, and test it by breaking things |
-
-Levels 1 to 3 are written, and the last one follows in one of the next releases.
+| 4 Expert | **kilnvault**, an evidence vault for many customers that stays correct while servers fail | PostgreSQL and MongoDB, each on several servers | say exactly what your data survives, and test it by breaking things |
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the monthly sales report](/tracks/sql-foundations/s03-sales-report) and [the SSH log](/tracks/sql-foundations/s04-auth-log-hunt) in the SQL track. If you can follow those two, start here.
@@ -75,6 +73,20 @@ You need Docker for PostgreSQL and Redis, and Python 3.11 or newer. The sensors 
 | F3.6 | be checked by a machine and shipped | random tests, shrinking, what tests can't find, speed |
 
 You need Docker for the three databases, and Python 3.11 or newer. Microsoft's KQL engine runs on Intel and AMD processors only. On a Mac with an M chip you do the lessons with PostgreSQL and MongoDB, and the KQL part is checked on GitHub.
+
+## Level 4: kilnvault
+
+| Lesson | The vault can now... | You'll learn |
+|---|---|---|
+| F4.1 | keep many customers apart in the same tables | row level security, roles, holes in it, tests from the catalog |
+| F4.2 | show every change, and check its promises | hash chains, isolation levels, write skew, histories |
+| F4.3 | lose a server and none of its entries | replication, quorum, what "done" means, reading from copies |
+| F4.4 | choose a new primary by itself | majority, promises, timelines, split brain |
+| F4.5 | undo a mistake that all servers have copied | point-in-time recovery, reading the log, restore drills |
+| F4.6 | keep files in the region of the customer | MongoDB replica sets, sharding, two databases without a transaction |
+| F4.7 | survive a storm of accidents | testing by breaking, planted mistakes, what tests can't show |
+
+You need Docker with about 4 GB of memory, and Python 3.11 or newer. From F4.3 on, it has to be PostgreSQL 19.
 
 ## Related
 

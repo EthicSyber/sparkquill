@@ -855,7 +855,7 @@ jobs:
             sleep 2
           done
           exit 1
-      - run: ./check.sh 120
+      - run: bash check.sh 120
 ```
 :::
 
