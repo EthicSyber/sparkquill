@@ -531,6 +531,630 @@
       "answer": "B",
       "category": "F1.5: What the night does",
       "explanation": "A mistake in the program, or somebody with its password, can add lines but can't change the past."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a pipeline about as fast as a function in Redis here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Redis turns every pipeline into a function before running it"
+        },
+        {
+          "id": "B",
+          "text": "Both make one trip, and the rest is waiting for the line"
+        },
+        {
+          "id": "C",
+          "text": "Both keep their answers in the memory of the program that asks"
+        },
+        {
+          "id": "D",
+          "text": "Commands in a pipeline run on several processor cores"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: One trip",
+      "explanation": "Five questions one after the other wait five times for the line. In one trip, you wait once."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Fifty threads read the counter, compare it with the limit, and then raise it. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The counter goes down again when two threads raise it at once"
+        },
+        {
+          "id": "B",
+          "text": "Redis refuses the second thread with an error about a conflict"
+        },
+        {
+          "id": "C",
+          "text": "The limit itself is changed by accident"
+        },
+        {
+          "id": "D",
+          "text": "Several of them read 59 and all go through"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: One trip",
+      "explanation": "Between the question and the count there's a gap, and others stand in it. A function runs alone, so there's no gap."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is SHA-256 good enough for API keys, but not for passwords?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The keys have 192 random bits, so nobody can guess them"
+        },
+        {
+          "id": "B",
+          "text": "API keys are only used by programs, and programs don't attack others"
+        },
+        {
+          "id": "C",
+          "text": "Passwords are shorter than the 32 characters that SHA-256 needs at least"
+        },
+        {
+          "id": "D",
+          "text": "The fingerprint of an API key can be turned back when it's needed"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: One trip",
+      "explanation": "People choose passwords that can be guessed, and a fast hash lets an attacker try billions. Random keys can't be guessed at any speed."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "In the function, all refusals come before the first change. What for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Redis runs reading commands faster at the beginning"
+        },
+        {
+          "id": "B",
+          "text": "A function may change only one key, and only at its end"
+        },
+        {
+          "id": "C",
+          "text": "A refused request leaves nothing behind"
+        },
+        {
+          "id": "D",
+          "text": "Changes would be undone when the function returns"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: One trip",
+      "explanation": "Nothing is undone in a function. If it counted first, refused requests and unknown keys would leave counters."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "How do 119 requests get through a limit of 60 a minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two clocks on two servers count them separately"
+        },
+        {
+          "id": "B",
+          "text": "The counter is only written to the disk once a minute"
+        },
+        {
+          "id": "C",
+          "text": "60 just before the window ends, and nearly 60 just after"
+        },
+        {
+          "id": "D",
+          "text": "Refused requests are given back to the customer after a while"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Fair limits",
+      "explanation": "At the border, two full windows come close together. One request opens the first window, and 59 more follow at its end."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the limiter keep for each key with GCRA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One point in time"
+        },
+        {
+          "id": "B",
+          "text": "The time of each request in the last minute"
+        },
+        {
+          "id": "C",
+          "text": "Two counters, for this minute and for the last one"
+        },
+        {
+          "id": "D",
+          "text": "A list of the refused requests, to be tried again later"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Fair limits",
+      "explanation": "Each request pushes the key's clock forward by one step. If it's too far ahead of the real time, the request has to wait."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the function take the time from Redis and not from the program that asks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Programs can't measure time more exactly than a second"
+        },
+        {
+          "id": "B",
+          "text": "There's one Redis, so all gates share one time"
+        },
+        {
+          "id": "C",
+          "text": "The network would change the number on its way"
+        },
+        {
+          "id": "D",
+          "text": "A Redis function isn't allowed to take numbers from outside"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Fair limits",
+      "explanation": "If one gate's clock is ahead, it would push the key's clock ahead for all the others. Only tests bring their own time."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "A program takes a slot for a slow request and is killed. What happens to the slot?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Redis notices the lost connection and gives it back at once"
+        },
+        {
+          "id": "B",
+          "text": "It stays taken until somebody deletes it by hand"
+        },
+        {
+          "id": "C",
+          "text": "The next request of the same customer takes over its work"
+        },
+        {
+          "id": "D",
+          "text": "It's free again when its 30 seconds are over"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Fair limits",
+      "explanation": "It's a lease. Tickets have an end, and those that are over are thrown out before counting."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a Bloom filter know for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That something was added at some point"
+        },
+        {
+          "id": "B",
+          "text": "How many times something was added"
+        },
+        {
+          "id": "C",
+          "text": "When something was added for the last time"
+        },
+        {
+          "id": "D",
+          "text": "That something was never added"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: A million things in two megabytes",
+      "explanation": "If one of the bits is 0, it was never added. If all are 1, others may have set them."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "The filter says \"maybe\" for an honest visitor. What happens in flashgate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The visitor is refused, and has to try again from another address"
+        },
+        {
+          "id": "B",
+          "text": "MongoDB is asked, and the visitor gets in a bit later"
+        },
+        {
+          "id": "C",
+          "text": "The visitor's address is taken out of the filter for good"
+        },
+        {
+          "id": "D",
+          "text": "The request passes, but its costs are counted twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: A million things in two megabytes",
+      "explanation": "The filter is fast and sometimes wrong, and the list in MongoDB is exact. Only one in a hundred honest visitors pays for the second question."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't an address be removed from a Bloom filter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its bits may belong to others as well"
+        },
+        {
+          "id": "B",
+          "text": "The filter is compressed and can only be read"
+        },
+        {
+          "id": "C",
+          "text": "Redis keeps a filter in a file that nobody may change"
+        },
+        {
+          "id": "D",
+          "text": "The positions of its bits are forgotten after adding"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: A million things in two megabytes",
+      "explanation": "Setting a bit back to 0 would make the filter forget others that share it. You can build a new filter from the list."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a HyperLogLog tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which things it has seen, in the order they came"
+        },
+        {
+          "id": "B",
+          "text": "Whether it has seen one certain thing before"
+        },
+        {
+          "id": "C",
+          "text": "About how many different things it has seen"
+        },
+        {
+          "id": "D",
+          "text": "Which thing it has seen most often, and how often that was"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: A million things in two megabytes",
+      "explanation": "It needs about 12 KB for any number of things, and it's usually right to within one percent. It can't name a single one."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "The collector adds a count to MongoDB and dies before deleting it in Redis. What's the result with `$inc`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoDB notices the double and drops it"
+        },
+        {
+          "id": "B",
+          "text": "The count is lost in both places"
+        },
+        {
+          "id": "C",
+          "text": "The next run adds the same count again"
+        },
+        {
+          "id": "D",
+          "text": "Redis takes the count back from MongoDB when it's asked for the next time"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Nothing unbilled",
+      "explanation": "That's \"at least once\". With `$set` of a final number under a fixed name, the second time changes nothing."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the name of a count contain the minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once the minute is over, the number never changes"
+        },
+        {
+          "id": "B",
+          "text": "Redis sorts its keys by time to find them faster"
+        },
+        {
+          "id": "C",
+          "text": "It lets the customer see the exact second of each request"
+        },
+        {
+          "id": "D",
+          "text": "Names have to be different on every server of a cluster"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Nothing unbilled",
+      "explanation": "Only a final number can be written twice without harm. The minute says when it's final."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What does \"idempotent\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It happens completely, or it doesn't happen at all"
+        },
+        {
+          "id": "B",
+          "text": "Nobody else can see it before it's finished"
+        },
+        {
+          "id": "C",
+          "text": "It gives the same result on every computer, however slow it is"
+        },
+        {
+          "id": "D",
+          "text": "Doing it twice has the same effect as doing it once"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Nothing unbilled",
+      "explanation": "With it, \"at least once\" becomes good enough, because a repeated run does no harm."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Redis runs with `--appendonly yes`, and the power fails. What may be missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because each write waits for the disk"
+        },
+        {
+          "id": "B",
+          "text": "About the last second"
+        },
+        {
+          "id": "C",
+          "text": "Everything since the last hour, because only pictures are saved"
+        },
+        {
+          "id": "D",
+          "text": "All counters, since only documents are written to the file"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Nothing unbilled",
+      "explanation": "Redis tells the disk once a second to really write. If only the process is killed, the operating system still has it all."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Redis with a replica has confirmed a write, and then the primary dies. Is the write safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because a write is only confirmed when all replicas have it"
+        },
+        {
+          "id": "B",
+          "text": "Only if the replica had received it by then"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because the sentinels keep a copy of each write for this moment"
+        },
+        {
+          "id": "D",
+          "text": "No, a replica always starts empty when it takes over"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: The server dies",
+      "explanation": "The copy goes out after the answer. What was still on its way is gone, and nobody tells you."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the price of `min-replicas-to-write 1` with one replica?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each write takes twice the memory on the primary"
+        },
+        {
+          "id": "B",
+          "text": "The sentinels need twice as long to choose a new primary"
+        },
+        {
+          "id": "C",
+          "text": "Reads have to wait until the replica has answered"
+        },
+        {
+          "id": "D",
+          "text": "If the replica dies, the primary stops taking writes too"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: The server dies",
+      "explanation": "It limits what can be lost, because a primary without a replica stops. But then a dead replica closes a healthy primary."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Redis is away. What does flashgate do with a request?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It decides with the keys from MongoDB and its own memory"
+        },
+        {
+          "id": "B",
+          "text": "It lets everybody pass until Redis is back"
+        },
+        {
+          "id": "C",
+          "text": "It refuses everybody, since nothing can be checked"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the request in a queue and answers when Redis is back"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: The server dies",
+      "explanation": "Closed would be an outage for all, and open would let stolen keys in. MongoDB knows the keys, and memory is good enough for the limits."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the gate only catch errors that mean \"I can't reach Redis\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The other errors are repaired by the library without telling us"
+        },
+        {
+          "id": "B",
+          "text": "Catching all errors would make every single request slower"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise a mistake of our own looks like an outage, and nobody sees it"
+        },
+        {
+          "id": "D",
+          "text": "Python can only catch a few kinds of errors in one place"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: The server dies",
+      "explanation": "With `except RedisError`, a missing module sent every request to the fallback, and all tests still passed."
+    },
+    {
+      "id": "f2-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Which part of `{07}:key:ada` decides on which server it lives?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`ada`, since the last part is the most exact"
+        },
+        {
+          "id": "B",
+          "text": "The whole name, including the braces"
+        },
+        {
+          "id": "C",
+          "text": "`07`"
+        },
+        {
+          "id": "D",
+          "text": "The type of the value that's stored in it"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.6: Six servers and a judge",
+      "explanation": "If there's something in braces, only that is used to calculate the slot. So everything with `{07}` is together."
+    },
+    {
+      "id": "f2-6-q2",
+      "type": "multiple-choice",
+      "prompt": "What must be true for all keys that one function call touches in a cluster?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're in the same slot"
+        },
+        {
+          "id": "B",
+          "text": "They were made by the same program"
+        },
+        {
+          "id": "C",
+          "text": "They're all of the same type, such as hashes"
+        },
+        {
+          "id": "D",
+          "text": "They're all on servers that have a replica at that moment"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.6: Six servers and a judge",
+      "explanation": "A function runs on one server, and Redis insists on one slot, since slots can move apart at any time."
+    },
+    {
+      "id": "f2-6-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes a promise such as \"always an answer, within a second\" useful?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sounds good to customers and is easy to remember"
+        },
+        {
+          "id": "B",
+          "text": "It can turn out to be wrong, so a program can check it"
+        },
+        {
+          "id": "C",
+          "text": "It's so general that it covers every case that may come"
+        },
+        {
+          "id": "D",
+          "text": "It takes all risks away from the people who run the system"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.6: Six servers and a judge",
+      "explanation": "\"The gate is reliable\" can't be wrong, so it says nothing. A number can be measured."
+    },
+    {
+      "id": "f2-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do you plant mistakes in the gate before trusting the storm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To give the servers more work than they have on normal days"
+        },
+        {
+          "id": "B",
+          "text": "To find out how many mistakes are needed until customers notice"
+        },
+        {
+          "id": "C",
+          "text": "To make the storm end sooner"
+        },
+        {
+          "id": "D",
+          "text": "To see that the judge would find them"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.6: Six servers and a judge",
+      "explanation": "A test that has never failed hasn't shown anything. The third mistake shows that the storm doesn't see everything."
     }
   ]
 }

@@ -263,7 +263,7 @@ One track per language with four large programs, from solid to expert, each grow
 - ✅ SQL: ✅ level 1, embertrail, answers from a click log (F1.1–F1.5); ✅ level 2, flarepath, a map of who could take over a company (F2.1–F2.5); ✅ level 3, emberstat, an extension for PostgreSQL (F3.1–F3.5); ✅ level 4, coalcount, totals that stay right while everybody writes (F4.1–F4.6). All in 1.25.49
 - ✅ KQL: ✅ level 1, blazelens, one picture from six kinds of log (F1.1–F1.5, 1.25.42); ✅ level 2, emberflume, a log database that takes in lines day and night (F2.1–F2.5, 1.25.46); ✅ level 3, sparktrail, an engine that links events into attacks (F3.1–F3.5, 1.25.48); ✅ level 4, firedrill, a drill that attacks your own rules (F4.1–F4.5, 1.25.50)
 - 🔨 Linux: ✅ level 1, sootprint, a tool that notices every change on a group of servers (F1.1–F1.5, 1.25.43); ⬜ level 2, stokehold, servers that put themselves right; ⬜ level 3, emberjar, a container runtime; ⬜ level 4, firebrick, a system that updates itself and survives power cuts
-- 🔨 NoSQL: ✅ level 1, blazebook, runbooks and incident logs in MongoDB (F1.1–F1.5, 1.25.44); ⬜ level 2, flashgate, a gate in front of an API on Redis; ⬜ level 3, peatbed, a storage engine; ⬜ level 4, pyregrid, a memory of everything seen, on Cassandra in two regions
+- 🔨 NoSQL: ✅ level 1, blazebook, runbooks and incident logs in MongoDB (F1.1–F1.5, 1.25.44); ✅ level 2, flashgate, a gate in front of an API on Redis (F2.1–F2.6, 1.25.51); ⬜ level 3, peatbed, a storage engine; ⬜ level 4, pyregrid, a memory of everything seen, on Cassandra in two regions
 
 ## Academy, deeper 🔨
 

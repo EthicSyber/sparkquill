@@ -64,6 +64,88 @@
           "nosql-full-scale/f1-5-nightly"
         ]
       }
+    },
+    {
+      "id": "single-round-trip",
+      "name": "Single round trip",
+      "tier": "foothold",
+      "about": "You put a whole decision into a function inside Redis, and closed the gap that let too many through.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-1-one-trip"
+        ]
+      }
+    },
+    {
+      "id": "rate-limiter",
+      "name": "Burst control",
+      "tier": "foothold",
+      "about": "You let 119 requests through a limit of 60, and then replaced the counter with a single point in time.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-2-fair-limits"
+        ]
+      }
+    },
+    {
+      "id": "bloom-in-the-dark",
+      "name": "Bloom sentry",
+      "tier": "foothold",
+      "about": "You kept a million bad addresses out with a filter of two megabytes, and locked nobody innocent out.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-3-counting-small"
+        ]
+      }
+    },
+    {
+      "id": "exactly-once",
+      "name": "Idempotent by design",
+      "tier": "foothold",
+      "about": "You billed 20,000 requests exactly, with a collector that died 66 times on the way.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-4-nothing-unbilled"
+        ]
+      }
+    },
+    {
+      "id": "failover-survivor",
+      "name": "Failover survivor",
+      "tier": "foothold",
+      "about": "You killed the primary, counted the confirmed writes that were gone, and kept the gate open while nobody was in charge.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-5-server-dies"
+        ]
+      }
+    },
+    {
+      "id": "judge-of-the-storm",
+      "name": "Chaos judge",
+      "tier": "foothold",
+      "about": "You wrote down five promises, killed servers for 40 seconds, and planted mistakes to see whether the judge finds them.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-6-six-servers"
+        ]
+      }
+    },
+    {
+      "id": "front-gate-held",
+      "name": "Front gate held",
+      "tier": "escalation",
+      "about": "You finished flashgate: one trip for each decision, fair limits, correct bills, and six servers of which any one may die.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f2-1-one-trip",
+          "nosql-full-scale/f2-2-fair-limits",
+          "nosql-full-scale/f2-3-counting-small",
+          "nosql-full-scale/f2-4-nothing-unbilled",
+          "nosql-full-scale/f2-5-server-dies",
+          "nosql-full-scale/f2-6-six-servers"
+        ]
+      }
     }
   ]
 }

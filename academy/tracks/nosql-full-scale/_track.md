@@ -18,7 +18,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | Level | The project | The database | You leave able to |
 |---|---|---|---|
 | 1 Solid | **blazebook**, the runbooks of a security team, and a log of every incident | MongoDB, documents | design documents from questions, keep copies right, find anything fast |
-| 2 Running | a gate in front of an API that decides in a millisecond | Redis, on several servers | make fast decisions that are right, count without missing one, and lose a server calmly |
+| 2 Running | **flashgate**, a gate in front of an API that decides in a millisecond | Redis, on several servers | make fast decisions that are right, count without missing one, and lose a server calmly |
 | 3 Engine | a key-value store with its own files | written by you, in Python | say what happens on the disk when you write, and prove that nothing gets lost |
 | 4 Expert | a memory of everything seen, in two regions | Cassandra, on six servers | choose what may be old, and what may never be lost, when servers and lines fail |
 
@@ -48,7 +48,20 @@ The programs are written in Python, and you should be able to read it. You need 
 
 The code is tested on MongoDB 8 and 9.
 
-Level 1 is written, and the others follow in one of the next releases.
+## Level 2: flashgate
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | check a key and count, in one trip | round trips, races, functions inside Redis, storing keys safely |
+| F2.2 | keep limits that can't be tricked | GCRA, bursts, leases for slow requests, testing time |
+| F2.3 | keep a million addresses out | Bloom filters, HyperLogLog, Top-K, an exact check behind a rough one |
+| F2.4 | bill every request once | idempotent work, final numbers, what Redis keeps when it's killed |
+| F2.5 | stay open when Redis dies | replicas, Sentinel, lost writes, a fallback that isn't blind |
+| F2.6 | run on six servers | Redis Cluster, hash slots, promises, a storm with a judge |
+
+This level needs Redis 8 and MongoDB 8. Docker brings both.
+
+Levels 1 to 2 are written, and the others follow in one of the next releases.
 
 ## Related
 

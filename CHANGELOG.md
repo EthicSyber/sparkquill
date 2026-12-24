@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.51] - 2026-12-24
+
+### Added
+
+- **NoSQL full scale, level 2: flashgate** (F2.1 to F2.6). A gate that every request to an API has to pass, on Redis. It decides in one trip with a function inside the database, keeps limits that can't be tricked at the border of a minute, keeps a million bad addresses out with two megabytes, and bills every request once although the collector keeps dying. When a server dies, the gate goes on with what it knows. At the end, it runs on a cluster of six servers, and a program kills them while a judge checks five written promises.
+- 24 more questions in the lesson quiz, and seven achievements, from **Single round trip** to **Front gate held**.
+
 ## [1.25.50] - 2026-12-24
 
 ### Added
@@ -2046,7 +2053,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.50...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.51...HEAD
+[1.25.51]: https://github.com/EthicSyber/sparkquill/compare/v1.25.50...v1.25.51
 [1.25.50]: https://github.com/EthicSyber/sparkquill/compare/v1.25.49...v1.25.50
 [1.25.49]: https://github.com/EthicSyber/sparkquill/compare/v1.25.48...v1.25.49
 [1.25.48]: https://github.com/EthicSyber/sparkquill/compare/v1.25.47...v1.25.48
