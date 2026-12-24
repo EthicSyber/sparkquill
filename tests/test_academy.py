@@ -57,6 +57,7 @@ def test_the_real_academy_loads_cleanly():
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
+    assert academy.shelves[8].id == "networking-reference" and len(academy.shelves[8].pages) >= 21
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert len(academy.shelf("python-reference").pages) >= 32
     game = next(t for t in academy.tracks if t.id == "cinderdeep")

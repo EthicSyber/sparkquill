@@ -53,7 +53,7 @@ FRONT_MATTER_KEYS = {
     "track": ("title", "summary", "project", "school", "order", "decks", "labs", "quiz"),
     "shelf": ("title", "summary", "order"),
     "lesson": ("title", "summary", "group", "status", "decks", "labs"),
-    "page": ("title", "summary", "group"),
+    "page": ("title", "summary", "group", "decks", "labs"),
 }
 REQUIRED_KEYS = {"track": ("title", "summary", "school"), "shelf": ("title", "summary"),
                  "lesson": ("title",), "page": ("title",)}
@@ -519,6 +519,16 @@ def _practice(decks: list[str], labs: list[str], deck_titles: dict[str, str], la
               f'{html.escape(lab_titles.get(lab, lab), quote=False)}</a></li>' for lab in labs]
     return (f'<section class="practice" aria-labelledby="practice-title"><h2 id="practice-title" class="practice__title">'
             f'Practice in SparkQuill</h2><ul class="practice__list">{"".join(links)}</ul></section>')
+
+
+def deck_guides(academy: Academy) -> dict[str, list[dict[str, str]]]:
+    """The reference pages that name a deck in ``decks:``, by deck id: its study guides, in shelf order."""
+    guides: dict[str, list[dict[str, str]]] = {}
+    for shelf in academy.shelves:
+        for page in shelf.pages:
+            for deck in page.decks:
+                guides.setdefault(deck, []).append({"title": page.title, "url": page.path})
+    return guides
 
 
 def _section_title(academy: Academy, section: str) -> tuple[str, str]:

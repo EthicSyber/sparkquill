@@ -43,7 +43,8 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .academy import Academy, build_academy_catalog, build_academy_search, load_academy, render_academy_home, render_site_pages
+from .academy import (Academy, build_academy_catalog, build_academy_search, deck_guides, load_academy,
+                      render_academy_home, render_site_pages)
 from .catalog import build_catalog
 from .datasamples import check_data_samples
 from .errors import BuildError, SparkQuillError
@@ -447,7 +448,7 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
         (out_dir / "decks" / IMAGES_FOLDER).mkdir(exist_ok=True)
         shutil.copy2(project.decks / IMAGES_FOLDER / name, out_dir / "decks" / IMAGES_FOLDER / name)
     write_text_atomic(out_dir / "decks" / "index.json",
-                      json.dumps(build_catalog(decks), indent=2, ensure_ascii=False) + "\n")
+                      json.dumps(build_catalog(decks, deck_guides(academy.academy)), indent=2, ensure_ascii=False) + "\n")
     for lab in labs:
         write_text_atomic(out_dir / "labs" / f"{lab['id']}.json", dumps_lab(lab))
     write_text_atomic(out_dir / "labs" / "index.json",

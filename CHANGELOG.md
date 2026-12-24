@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.6] - 2026-12-23
+
+### Added
+
+- **Networking study guides**: 21 pages in the Academy, made from the CCNA day-by-day notes. They cover Cisco IOS, addressing and subnetting, switching, routing, OSPF, DHCP and security, and each topic ends with questions to check yourself.
+- Every CCNA deck lists its **study guides** before a run, and again after a run with misses. Each guide links back to its decks and labs.
+- An exam map shows what CCNA v2.0 asks from 3 February 2027, which guide covers what, and what isn't covered yet.
+- Any reference page can name `decks` and `labs` in its front matter.
+
+### Changed
+
+- Checked against Cisco's pages, the guides correct a few points of the notes: /13 is `255.248.0.0`, SSH keys need 2048 bits, GRE is an open standard, and Cisco's per-VLAN spanning tree does work with other brands.
+
 ## [1.24.5] - 2026-12-23
 
 ### Added
@@ -1511,7 +1524,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.5...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.6...HEAD
+[1.24.6]: https://github.com/EthicSyber/sparkquill/compare/v1.24.5...v1.24.6
 [1.24.5]: https://github.com/EthicSyber/sparkquill/compare/v1.24.4...v1.24.5
 [1.24.4]: https://github.com/EthicSyber/sparkquill/compare/v1.24.3...v1.24.4
 [1.24.3]: https://github.com/EthicSyber/sparkquill/compare/v1.24.2...v1.24.3

@@ -29,6 +29,8 @@ for (const path of [
   'html-css/h02-text-and-meaning',
   'python-reference/',
   'kql-reference/joins-lookup-and-union',
+  'networking-reference/',
+  'networking-reference/spanning-tree',
   'docs/how-to-learn-here',
 ]) {
   test(`academy/${path} is accessible`, async ({ page }) => {

@@ -93,3 +93,13 @@ test('catalog validation catches bad file names and duplicates', () => {
   assert.throws(() => validateCatalog({ ...ok, decks: [{ id: 'a', file: '../etc/passwd', title: 'A' }] }), DeckValidationError);
   assert.throws(() => validateCatalog({ ...ok, decks: [ok.decks[0], ok.decks[0]] }), DeckValidationError);
 });
+
+test('study guides in the catalog must be Academy pages', () => {
+  const withGuides = (guides) => validateCatalog({ schema: 'sparkquill.catalog/1', decks: [{ id: 'a', file: 'a.json', title: 'A', guides }] }).decks[0].guides;
+  const guide = { title: 'Subnetting', url: 'academy/networking-reference/subnetting.html' };
+  assert.deepEqual(withGuides([guide]), [guide]);
+  assert.deepEqual(withGuides(undefined), []);
+  for (const bad of ['x', [null], [{ url: guide.url }], [{ title: 'A', url: 'javascript:alert(1)' }], [{ title: 'A', url: 'https://example.com/a.html' }]]) {
+    assert.throws(() => withGuides(bad), DeckValidationError);
+  }
+});

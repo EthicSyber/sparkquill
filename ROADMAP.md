@@ -225,7 +225,8 @@ More ways to make questions.
 - 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (Security+ has the 90 of a full-length mock since v1.24.5)
 - ✅ Mock exams per cert (v1.24.3): questions shared out by domain, at the pace of the real exam
 - ✅ Images in questions (topology diagrams), with alt text required by the schema (v1.24.4)
-- ⬜ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck
+- ✅ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck (v1.24.6)
+- ⬜ CCNA v2.0, which replaces v1.1 on 2027-02-03: guides and questions for NAT, HSRP/VRRP, wireless, DNS, SNMP and syslog, containers, Ansible and AI in operations, then a CCNA mock exam
 
 ## v1.25: Offline and installable ⬜
 

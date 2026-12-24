@@ -52,6 +52,23 @@ function picture({ file, alt }) {
   return h('div', { class: 'picture', tabindex: '0', role: 'group', 'aria-label': 'Picture' }, h('img', { src: `decks/images/${file}`, alt }));
 }
 
+/** The Academy pages that teach what a deck asks. They open in a new tab, so a run isn't lost. */
+function guideLinks(guides) {
+  if (!guides?.length) return null;
+  return h(
+    'details',
+    { class: 'guides', open: guides.length <= 4 },
+    h('summary', {}, guides.length === 1 ? 'Study guide' : `Study guides (${guides.length})`),
+    h(
+      'ul',
+      {},
+      guides.map((g) =>
+        h('li', {}, h('a', { href: g.url, target: '_blank', rel: 'noopener' }, g.title, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'))),
+      ),
+    ),
+  );
+}
+
 /** How the right answer of a typed question reads. A regex question shows its example, or else its patterns. */
 function acceptedCode(question) {
   if (question.example) return codeText(question.example);
@@ -490,6 +507,7 @@ boot(async ({ store }) => {
       ),
       h('p', { class: 'form-error', role: 'alert', hidden: true }),
       h('div', { class: 'actions' }, h('button', { class: 'btn btn--primary', type: 'submit' }, 'Start run'), resumable ? resumeButton(resumable) : null),
+      guideLinks(loaded.guides),
     );
 
     /** The questions the chosen settings leave, before the limit. */
@@ -1305,6 +1323,7 @@ boot(async ({ store }) => {
           h('a', { class: 'btn btn--ghost', href: 'stats.html' }, 'Statistics'),
           h('a', { class: 'btn btn--ghost', href: 'quizzes.html' }, 'All quizzes'),
         ),
+        r.missed.length ? guideLinks(loaded.guides) : null,
         bars('By category', r.byCategory),
         bars('By difficulty', r.byDifficulty, DIFFICULTY_LABEL),
         flagged.length ? h('section', { class: 'review' }, h('h3', {}, `Flagged (${flagged.length})`), flagged.map(reviewItem)) : null,

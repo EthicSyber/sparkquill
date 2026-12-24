@@ -94,7 +94,7 @@ export function deleteCustomDeck(store, id) {
 
 /**
  * Find a deck by id: custom decks first (prefixed "custom:"), then the catalog.
- * @returns {Promise<{deck: object, source: 'custom'|'builtin'}>}
+ * @returns {Promise<{deck: object, source: 'custom'|'builtin', guides?: {title: string, url: string}[]}>}
  */
 export async function loadDeck(id, { store, base = 'decks/', catalog = null, ...opts } = {}) {
   if (typeof id !== 'string' || !id) {
@@ -123,7 +123,7 @@ export async function loadDeck(id, { store, base = 'decks/', catalog = null, ...
       code: ErrorCode.CATALOG_INVALID,
     });
   }
-  return { deck, source: 'builtin' };
+  return { deck, source: 'builtin', guides: entry.guides };
 }
 
 /** Every id a question can be remembered under: published decks, saved ones, and the generated topics. */

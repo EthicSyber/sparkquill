@@ -15,7 +15,10 @@ PREFERRED_ORDER = (
 )
 
 
-def build_catalog(decks: Iterable[Deck]) -> dict[str, Any]:
+def build_catalog(decks: Iterable[Deck], guides: Mapping[str, list[dict[str, str]]] | None = None) -> dict[str, Any]:
+    """The index of the deck library. ``guides`` maps a deck id to its study guides, as ``{"title", "url"}``."""
+    guides = guides or {}
+
     def rank(d: Deck) -> tuple[int, str]:
         i = PREFERRED_ORDER.index(d.id) if d.id in PREFERRED_ORDER else len(PREFERRED_ORDER)
         return i, d.title.lower()
@@ -27,5 +30,6 @@ def build_catalog(decks: Iterable[Deck]) -> dict[str, Any]:
         "description": d.description,
         "tags": list(d.tags),
         "count": len(d.questions),
+        **({"guides": guides[d.id]} if guides.get(d.id) else {}),
     } for d in sorted(decks, key=rank)]
     return {"schema": CATALOG_SCHEMA, "decks": entries}

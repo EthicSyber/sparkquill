@@ -847,7 +847,7 @@ The website's speed runs read `web/assets/speedrun/ladders.json` (`sparkquill.sp
 
 ### Library index (`sparkquill.catalog`)
 
-`build_catalog(decks)` returns the `sparkquill.catalog/1` index the website reads: deck ids, titles, descriptions, tags and question counts, ordered by `PREFERRED_ORDER` and then by title.
+`build_catalog(decks, guides=None)` returns the `sparkquill.catalog/1` index the website reads: deck ids, titles, descriptions, tags, question counts and study guides (`{deck_id: [{"title": ..., "url": ...}]}`, which `sparkquill.academy.deck_guides(academy)` makes from the `decks:` of the reference pages), ordered by `PREFERRED_ORDER` and then by title.
 
 ---
 
