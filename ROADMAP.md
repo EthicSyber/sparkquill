@@ -173,6 +173,7 @@ After the outline lessons are written, every school grows: more projects to buil
 - ✅ More projects in Rust, Python, C, SQL, NoSQL, KQL and web development: ✅ a search engine for notes in Python (P12) and a crash-safe key-value store in Rust (R11), 1.20.14; ✅ a CHIP-8 emulator in C (C11) and room bookings that can't overlap in SQL (S11), 1.20.15; ✅ a map search in MongoDB and Redis (N11) and risk scores from weak signals in KQL (K12), 1.20.16; ✅ a canvas game in JavaScript (J32) and a portfolio that prints well in HTML & CSS (H22), 1.20.17
 - ✅ More C#, and more game projects that keep growing lesson after lesson, like Pocket Quest: ✅ **Cinderdeep**, a stealth roguelike in C# (✅ D0–D4 in 1.20.11: the window, maps, turns, random levels and line of sight; ✅ D5–D10 in 1.20.12: path finding, drone brains, items, replays, balance and shipping), ✅ **Small C# tools** in 1.20.13 (T1–T6: duplicate finder, secret scanner, link checker, password vault, spreadsheet, chat server)
 - ✅ **Linux from the ground up**: a 12-lesson Linux track (the shell, files and permissions, processes, services, networking, logs and hardening) with Terminal Labs to match. LX0–LX3 and two labs (1.20.1), LX4–LX7 and three labs (1.20.2), LX8–LX11 and three labs (1.20.3)
+- ✅ **Linux reference** shelf (1.25.47): 37 pages on the shell, text tools, files and disks, services and logs, networking, and the kernel's namespaces, cgroups and capabilities, with five how-to pages, every output from real Ubuntu 26.04 machines
 
 ## v1.21: Terminal Lab, level two ✅
 

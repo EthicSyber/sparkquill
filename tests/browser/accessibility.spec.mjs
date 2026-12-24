@@ -32,6 +32,8 @@ for (const path of [
   'python-reference/',
   'kql-reference/joins-lookup-and-union',
   'networking-reference/',
+  'linux-reference/',
+  'linux-reference/how-a-command-line-is-read',
   'networking-reference/spanning-tree',
   'docs/how-to-learn-here',
 ]) {

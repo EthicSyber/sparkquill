@@ -55,5 +55,6 @@ Level 1 is written. Levels 2 to 4 follow in the next releases.
 
 ## Related
 
+- The [Linux reference](/linux-reference/) for looking things up while you build
 - [Linux from the ground up](/tracks/linux-foundations) starts from zero
 - The [Linux labs](/labs/linux-log-hunt) and the **Linux system recon** deck

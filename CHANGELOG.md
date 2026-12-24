@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.47] - 2026-12-24
+
+### Added
+
+- **Linux reference**, a new shelf of 37 pages. It covers the shell (how a command line is read, quoting, redirects, tests, arrays, errors), `grep`, `sed` and `awk`, files and disks, processes, services, timers, logs, users and packages, networking from `ip` and `ss` to SSH, nftables and `tcpdump`, and the parts of the kernel that containers are made of: namespaces, cgroups, capabilities and seccomp. Five how-to pages solve a job from start to finish, such as a slow server, a full disk or a server that doesn't start. Every output comes from real Ubuntu 26.04 machines.
+
 ## [1.25.46] - 2026-12-24
 
 ### Added
@@ -2009,7 +2015,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.46...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.47...HEAD
+[1.25.47]: https://github.com/EthicSyber/sparkquill/compare/v1.25.46...v1.25.47
 [1.25.46]: https://github.com/EthicSyber/sparkquill/compare/v1.25.45...v1.25.46
 [1.25.45]: https://github.com/EthicSyber/sparkquill/compare/v1.25.44...v1.25.45
 [1.25.44]: https://github.com/EthicSyber/sparkquill/compare/v1.25.43...v1.25.44
