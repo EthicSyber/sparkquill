@@ -22,7 +22,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **coaldb** is an SQL database with its own files | run a service | build what others import: file formats, a query language, crash safety, speed |
 | 4 Expert | **hearthring** keeps one truth on five machines while some of them fail | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Level 1 is written, and the others follow in the next releases.
+Levels 1 and 2 are written, and the others follow in the next releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the expense tracker](/tracks/python-projects/p05-expense-tracker) and [shipping a package](/tracks/python-projects/p09-ship-it) in the Python projects track. If you can follow those two, start here.
@@ -51,6 +51,18 @@ The code is tested on Python 3.12, 3.13 and 3.14.
 | F1.5 | run every night without you | reports, approved output, a test for the architecture, CI |
 
 You don't need a network to follow along. Three configurations are part of the first lesson, and in F1.4 you'll run small SSH servers on your own computer.
+
+## Level 2: beaconwatch
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | ask 5,000 services how they are | asyncio, task groups, timeouts, limits, what one blocking line does |
+| F2.2 | keep a steady beat, and raise the alarm only when it's real | schedules that don't drift, state machines, an event loop with its own clock |
+| F2.3 | survive `kill -9`, and deliver every message | a database next to a loop, back pressure, the outbox, compacting old data |
+| F2.4 | show everything live on a web page | server-sent events, slow readers, protecting a local page |
+| F2.5 | run for weeks | clean stops, reloading, failing loudly, watchdogs, finding leaks |
+
+Level 2 uses one package, `aiohttp`. Its program is made for Linux and macOS, since Windows has no `SIGHUP`. On Windows, use WSL.
 
 ## Related
 

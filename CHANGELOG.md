@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.8] - 2026-12-24
+
+### Added
+
+- **Python full scale, level 2: beaconwatch** (F2.1 to F2.5), a monitoring service that is meant to run for weeks. It checks thousands of web pages, ports and certificates at once with asyncio, keeps a steady schedule, raises the alarm only when a failure is real, survives `kill -9` without forgetting an outage, shows a live status page, and can be handed to systemd. It has about 900 lines and 62 tests, one of which plays a whole day in a second.
+- 20 more questions in the lesson quiz of the track, and four achievements.
+
 ## [1.25.7] - 2026-12-24
 
 ### Added
@@ -1675,7 +1682,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.7...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.8...HEAD
+[1.25.8]: https://github.com/EthicSyber/sparkquill/compare/v1.25.7...v1.25.8
 [1.25.7]: https://github.com/EthicSyber/sparkquill/compare/v1.25.6...v1.25.7
 [1.25.6]: https://github.com/EthicSyber/sparkquill/compare/v1.25.5...v1.25.6
 [1.25.5]: https://github.com/EthicSyber/sparkquill/compare/v1.25.4...v1.25.5

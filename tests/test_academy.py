@@ -69,7 +69,7 @@ def test_the_real_academy_loads_cleanly():
     python = next(t for t in academy.tracks if t.id == "python-projects")
     assert python.school == "Python" and python.written == 13 and len(python.lessons) == 13
     full = next(t for t in academy.tracks if t.id == "python-full-scale")
-    assert full.school == "Python" and full.written == len(full.lessons) == 5
+    assert full.school == "Python" and full.written == len(full.lessons) == 10
     django = next(t for t in academy.tracks if t.id == "django")
     assert django.school == "Python" and django.written == 5 and len(django.lessons) == 23
     assert len(academy.shelf("rust-reference").pages) >= 36

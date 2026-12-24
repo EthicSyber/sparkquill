@@ -64,6 +64,55 @@
           "python-full-scale/f1-5-nightly"
         ]
       }
+    },
+    {
+      "id": "l2-heartbeat-monitor",
+      "name": "Flap dampener",
+      "tier": "foothold",
+      "about": "You checked thousands of services at once, and stopped raising the alarm for a single lost packet.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f2-1-many-checks",
+          "python-full-scale/f2-2-time"
+        ]
+      }
+    },
+    {
+      "id": "l2-dead-mans-ledger",
+      "name": "Dead man's ledger",
+      "tier": "foothold",
+      "about": "You killed your own program in the middle of an outage, and it came back knowing where it was.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f2-3-storage"
+        ]
+      }
+    },
+    {
+      "id": "l2-live-feed",
+      "name": "Live feed",
+      "tier": "foothold",
+      "about": "You sent live status to every open page, and one stuck reader couldn't hold up the rest.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f2-4-live"
+        ]
+      }
+    },
+    {
+      "id": "l2-always-on",
+      "name": "Always on",
+      "tier": "escalation",
+      "about": "You finished beaconwatch: it stops cleanly, fails loudly, watches its own health and doesn't leak.",
+      "needs": {
+        "lessons": [
+          "python-full-scale/f2-1-many-checks",
+          "python-full-scale/f2-2-time",
+          "python-full-scale/f2-3-storage",
+          "python-full-scale/f2-4-live",
+          "python-full-scale/f2-5-weeks"
+        ]
+      }
     }
   ]
 }

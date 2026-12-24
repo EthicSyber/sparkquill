@@ -529,6 +529,526 @@
       "answer": "B",
       "category": "F1.5: Every night, without you",
       "explanation": "With a clock, random numbers or an order that depends on threads, the test would fail without a reason."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "An `async def` function calls `time.sleep(5)`. What happens to the other tasks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They go on, since the function is `async`"
+        },
+        {
+          "id": "B",
+          "text": "They all stand still for 5 seconds"
+        },
+        {
+          "id": "C",
+          "text": "They go on in another thread"
+        },
+        {
+          "id": "D",
+          "text": "Python raises an error about blocking"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: A thousand checks at once",
+      "explanation": "There's one thread. A task gives way only at an `await` on something that isn't ready, so a blocking call holds up the whole loop."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "beaconwatch without a limit reported 3,983 of 5,000 healthy services as down. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The services were overloaded by so many visitors"
+        },
+        {
+          "id": "B",
+          "text": "asyncio can't handle more than 1,000 tasks"
+        },
+        {
+          "id": "C",
+          "text": "The timeouts were too short for so many answers"
+        },
+        {
+          "id": "D",
+          "text": "It ran out of open files, and took its own error for theirs"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: A thousand checks at once",
+      "explanation": "Every connection is an open file. A limit on how many run at once keeps the monitor from breaking itself."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't a check catch `CancelledError`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program couldn't stop the task any more"
+        },
+        {
+          "id": "B",
+          "text": "It's only raised when the network is down"
+        },
+        {
+          "id": "C",
+          "text": "Catching it would lose the result of the check"
+        },
+        {
+          "id": "D",
+          "text": "Python doesn't allow it to be caught"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: A thousand checks at once",
+      "explanation": "asyncio stops a task by raising it at an `await`. Whoever swallows it and goes on can't be stopped."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Which clock should measure how long a check took?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time of day, since people can read it"
+        },
+        {
+          "id": "B",
+          "text": "The clock of the server that was asked"
+        },
+        {
+          "id": "C",
+          "text": "The loop's own clock, which only goes forward"
+        },
+        {
+          "id": "D",
+          "text": "The time of day in UTC, so summer time doesn't matter"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: A thousand checks at once",
+      "explanation": "The time of day can jump when the computer corrects it. For durations, use a clock that never does."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A loop checks, then sleeps for 30 seconds. Each check takes 1.7 seconds. What's the result after a day?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly 2,880 checks, as planned"
+        },
+        {
+          "id": "B",
+          "text": "The checks overlap more and more"
+        },
+        {
+          "id": "C",
+          "text": "Over 150 checks are missing"
+        },
+        {
+          "id": "D",
+          "text": "One check is missing, the very last"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Time is an input",
+      "explanation": "The real interval is 31.7 seconds. A schedule on a fixed grid works out each start from the planned one, so nothing adds up."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does beaconwatch wait for three failures in a row before it says that a service is down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A single failure is often chance, and false alarms get ignored"
+        },
+        {
+          "id": "B",
+          "text": "The first two results are needed to work out the average time"
+        },
+        {
+          "id": "C",
+          "text": "The state machine has three states, and each one needs a result"
+        },
+        {
+          "id": "D",
+          "text": "It takes three tries for the network to find the right address"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Time is an input",
+      "explanation": "In a simulated day where 1 in 100 checks fails by chance, shouting each time made 582 false alarms. Three in a row made none."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the first delay of a target worked out with `zlib.crc32` and not with `hash`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`hash` is too slow for thousands of names"
+        },
+        {
+          "id": "B",
+          "text": "`hash` of a string is different in each process"
+        },
+        {
+          "id": "C",
+          "text": "`crc32` can't be guessed by an attacker"
+        },
+        {
+          "id": "D",
+          "text": "`hash` only works for numbers and tuples"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Time is an input",
+      "explanation": "The place of a target in the schedule should be the same after every restart."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "How can a test play a whole day of sleeping tasks in a second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every `sleep` in the program is taken out for the test"
+        },
+        {
+          "id": "B",
+          "text": "The tasks are spread over all processors of the computer"
+        },
+        {
+          "id": "C",
+          "text": "The test only runs the first and the last minute of the day"
+        },
+        {
+          "id": "D",
+          "text": "The loop's selector moves the clock forward and doesn't wait"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Time is an input",
+      "explanation": "The program itself is unchanged. It asks to be woken in 30 seconds, and the clock says at once that they're over."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "The disk is slow, and the queue of results is full. What does beaconwatch do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It throws away the oldest results"
+        },
+        {
+          "id": "B",
+          "text": "It makes the queue longer until the disk is back"
+        },
+        {
+          "id": "C",
+          "text": "It opens a second connection to the database"
+        },
+        {
+          "id": "D",
+          "text": "The checks wait, and leave out some turns"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Nothing gets lost",
+      "explanation": "That's back pressure. The memory has a limit, and nothing that was measured is lost."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the new health and the event stored in one transaction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So they get the same number in the database"
+        },
+        {
+          "id": "B",
+          "text": "So a crash can't leave one without the other"
+        },
+        {
+          "id": "C",
+          "text": "Because SQLite can't have two transactions in a second"
+        },
+        {
+          "id": "D",
+          "text": "So the event is sent before the health is stored"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Nothing gets lost",
+      "explanation": "If the health said 'down, and reported' while the event was lost, nobody would ever hear of the outage."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "The program crashes after a message was delivered, but before it was marked as sent. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's sent again after the restart"
+        },
+        {
+          "id": "B",
+          "text": "It's lost, and nobody notices"
+        },
+        {
+          "id": "C",
+          "text": "The receiver sends it back"
+        },
+        {
+          "id": "D",
+          "text": "It's marked as sent when the program starts"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Nothing gets lost",
+      "explanation": "That's 'at least once'. The message has an `id` that stays the same, so the receiver can notice the second one."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "When old results are summed up for each hour, what should be stored?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The availability of that hour in percent"
+        },
+        {
+          "id": "B",
+          "text": "The first and the last result of that hour"
+        },
+        {
+          "id": "C",
+          "text": "The number of checks and the number of good ones"
+        },
+        {
+          "id": "D",
+          "text": "Whether there was any failure in that hour"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Nothing gets lost",
+      "explanation": "Counts can be added up over any period. Percentages can't be averaged without going wrong."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A publisher writes to each reader in turn and waits with `drain`. One reader never reads. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only that reader misses the news"
+        },
+        {
+          "id": "B",
+          "text": "The others get the news a little later"
+        },
+        {
+          "id": "C",
+          "text": "After some time, nobody gets any news"
+        },
+        {
+          "id": "D",
+          "text": "Python closes the connection of that reader"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Live for everyone",
+      "explanation": "Once the buffers are full, `drain` for that reader never ends, and the loop never gets to the others."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What does beaconwatch keep for a reader that is slow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The newest view of each target"
+        },
+        {
+          "id": "B",
+          "text": "All news in order, until it catches up"
+        },
+        {
+          "id": "C",
+          "text": "Nothing: it has to ask again"
+        },
+        {
+          "id": "D",
+          "text": "The first news that it has missed"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Live for everyone",
+      "explanation": "Merging the news puts a limit on the memory, and the reader still ends up with the right picture."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the server send an empty message when nothing has happened for 15 seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the browser doesn't clear the table"
+        },
+        {
+          "id": "B",
+          "text": "Because an event stream needs a fixed rhythm"
+        },
+        {
+          "id": "C",
+          "text": "So the clocks of page and server stay the same"
+        },
+        {
+          "id": "D",
+          "text": "So the page can tell quiet from a broken connection"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Live for everyone",
+      "explanation": "Without it, old data would look like current data as long as nobody notices the cable."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "The status page is only open to `127.0.0.1`. Why does it check the `Host` header as well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Other computers can use the address `127.0.0.1` as well"
+        },
+        {
+          "id": "B",
+          "text": "A foreign page in your browser can point its own name there"
+        },
+        {
+          "id": "C",
+          "text": "The header says which user has opened the page"
+        },
+        {
+          "id": "D",
+          "text": "Without the header, HTTPS wouldn't work"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Live for everyone",
+      "explanation": "This is DNS rebinding. The browser takes the foreign name for the same site, and only the `Host` header gives it away."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "A helper that was started with `asyncio.create_task` raises an exception. When do you hear about it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At once: the program stops with that error"
+        },
+        {
+          "id": "B",
+          "text": "Perhaps never, as long as somebody holds on to the task"
+        },
+        {
+          "id": "C",
+          "text": "At the next `await` in the main program"
+        },
+        {
+          "id": "D",
+          "text": "After a minute, when asyncio looks for failed tasks"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: Healthy for weeks",
+      "explanation": "The error is kept in the task until somebody asks. In a `TaskGroup`, it ends the whole group."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "In which order does beaconwatch stop its parts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First the database, then the queue, then the checks"
+        },
+        {
+          "id": "B",
+          "text": "All at the same moment, to save time"
+        },
+        {
+          "id": "C",
+          "text": "In the order in which they were started"
+        },
+        {
+          "id": "D",
+          "text": "First the checks, then the queue, then the database"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: Healthy for weeks",
+      "explanation": "The order follows the data from its source to the disk, so what's on its way still arrives."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean when the loop is 6 seconds late in waking a task?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Something has blocked the loop for a long time"
+        },
+        {
+          "id": "B",
+          "text": "The network connection is slow today"
+        },
+        {
+          "id": "C",
+          "text": "Too many tasks are waiting for an answer"
+        },
+        {
+          "id": "D",
+          "text": "The clock of the computer was corrected"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: Healthy for weeks",
+      "explanation": "Tasks that wait cost nothing. Only code that runs without an `await` can hold up the loop."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "In a stress test, the memory grows quickly at first and then stays the same. Is that a leak?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, memory must never grow while a program runs"
+        },
+        {
+          "id": "B",
+          "text": "Yes, unless it shrinks again before the end"
+        },
+        {
+          "id": "C",
+          "text": "No, a leak keeps growing for as long as the test runs"
+        },
+        {
+          "id": "D",
+          "text": "It can't be a leak, because Python frees all memory"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: Healthy for weeks",
+      "explanation": "Caches fill up and stop. A leak is something that's added to and never removed, so it doesn't level off."
     }
   ]
 }
