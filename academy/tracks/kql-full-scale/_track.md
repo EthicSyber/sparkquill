@@ -18,10 +18,10 @@ This track takes you from there to the hard end of the craft. There are four lev
 |---|---|---|
 | 1 Solid | **blazelens**, one picture from six kinds of log | turn messy logs into data that you can trust, test it, and share it |
 | 2 Running | **emberflume**, a log database that takes in lines day and night | run a KQL database: take in, clean, count and alert, without losing or doubling anything |
-| 3 Engine | an engine that links events into attacks | write what others import: sequences, graphs and estimates, checked against a second implementation |
+| 3 Engine | **sparktrail**, an engine that links events into attacks | write functions that others build on: sequences, graphs and cases, each checked against a second implementation |
 | 4 Expert | a drill that attacks your own rules | say what a detection catches, what it misses and what it costs, and let a machine search for the hole |
 
-Levels 1 to 2 are written, and the others follow.
+Levels 1 to 3 are written, and the last one follows.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the stolen account](/tracks/kql-hunting/k02-the-stolen-account) and [a hunting library](/tracks/kql-hunting/k07-a-hunting-library) in the KQL threat hunting track. If you can follow those two, start here.
@@ -64,6 +64,18 @@ All output comes from the emulator, on Linux. The lessons weren't run on the fre
 | F2.5 | survive a bad day, and be repaired while it runs | reading again, health checks, errors that pass, a storm from a seed |
 
 You need Docker for the emulator if you want to kill the engine in the last lesson. Everything else also works with a cluster.
+
+## Level 3: sparktrail
+
+| Lesson | The engine can now... | You'll learn |
+|---|---|---|
+| F3.1 | find a guessed password in the order of events | `scan` and its steps, a judge that's slow and simple, invented worlds, shrinking a failure |
+| F3.2 | follow somebody from machine to machine | `make-graph`, `graph-match`, ways that keep to the clock |
+| F3.3 | find a program that calls home, even if it's never on time | gaps, the median and the distance from it, why `percentile` isn't enough |
+| F3.4 | turn 23 findings into one story | connected components, busy things that glue everything together, `prev()` before a filter |
+| F3.5 | work through millions of events, and be checked on every change | ways that explode, earliest arrival, rows read, what `rare` means, CI |
+
+Everything also works with a cluster. The judge sends big queries, so it's faster with an engine on your own computer.
 
 ## Related
 

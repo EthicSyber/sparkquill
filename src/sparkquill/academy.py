@@ -47,7 +47,7 @@ __all__ = [
 
 ACADEMY_INDEX_SCHEMA = "sparkquill.academy/1"
 ACADEMY_SEARCH_SCHEMA = "sparkquill.academy-search/1"
-MAX_SEARCH_BYTES = 8 * 1024 * 1024  # the browser fetches it whole on the first search
+MAX_SEARCH_BYTES = 12 * 1024 * 1024  # the browser fetches it whole on the first search, compressed to about a third
 SECTIONS = ("docs",)
 SHELF = re.compile(r"^(?:reference|[a-z0-9][a-z0-9-]{0,40}-reference)$")
 FRONT_MATTER_KEYS = {
@@ -784,13 +784,20 @@ def build_academy_search(academy: Academy) -> dict[str, Any]:
 
     ``pages`` is a list of ``[key, sections]``, and each section is ``[anchor, heading, prose, code]``:
     ``prose`` is the section's text without Markdown marks, and ``code`` the distinct names in its code
-    blocks (code is long and repetitive, so only its names are searchable). Titles and links come from
+    blocks (code is long and repetitive, so only its names are searchable, each in the first section of the
+    page that has it). Titles and links come from
     ``academy/index.json``, joined on ``key``.
     """
     pages = []
     for page in academy.pages():
         doc = render_markdown(page.body, extended=True, skip_title=False)
-        pages.append([page.key, [[s.anchor, s.title, s.text, s.code] for s in doc.sections]])
+        seen: set[str] = set()
+        sections = []
+        for section in doc.sections:
+            names = [name for name in section.code.split() if name not in seen]
+            seen.update(names)
+            sections.append([section.anchor, section.title, section.text, " ".join(names)])
+        pages.append([page.key, sections])
     index = {"schema": ACADEMY_SEARCH_SCHEMA, "pages": pages}
     size = len(json.dumps(index, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if size > MAX_SEARCH_BYTES:

@@ -134,6 +134,65 @@
           "kql-full-scale/f2-5-a-bad-day"
         ]
       }
+    },
+    {
+      "id": "ground-truth",
+      "name": "Ground truth",
+      "tier": "foothold",
+      "about": "You wrote a judge for your own query, and it found mistakes that a table of results had hidden.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f3-1-ask-a-judge"
+        ]
+      }
+    },
+    {
+      "id": "path-walker",
+      "name": "Path walker",
+      "tier": "foothold",
+      "about": "You followed an intruder over two servers, and never let them leave a machine before they arrived.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f3-2-from-machine-to-machine"
+        ]
+      }
+    },
+    {
+      "id": "heartbeat-listener",
+      "name": "Heartbeat listener",
+      "tier": "foothold",
+      "about": "You found the one program that calls home among 73 steady pulses.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f3-3-the-steady-pulse"
+        ]
+      }
+    },
+    {
+      "id": "case-builder",
+      "name": "Case builder",
+      "tier": "foothold",
+      "about": "You linked nine findings on four machines into one story, and kept the administrator out of it.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f3-4-one-case"
+        ]
+      }
+    },
+    {
+      "id": "correlation-engineer",
+      "name": "Correlation engineer",
+      "tier": "escalation",
+      "about": "You swapped the heart of a running engine, and a judge confirmed that no answer had changed.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f3-1-ask-a-judge",
+          "kql-full-scale/f3-2-from-machine-to-machine",
+          "kql-full-scale/f3-3-the-steady-pulse",
+          "kql-full-scale/f3-4-one-case",
+          "kql-full-scale/f3-5-too-many-ways"
+        ]
+      }
     }
   ]
 }

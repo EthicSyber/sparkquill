@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.48] - 2026-12-24
+
+### Added
+
+- **KQL full scale, level 3: sparktrail** (F3.1 to F3.5), an engine that links events into attacks. It finds a guessed password in the order of events, follows somebody from machine to machine, finds a program that calls home and is never on time, and turns 23 findings into cases, one of which tells the whole evening. A second, slow and simple implementation in Python checks each function in thousands of invented small worlds, and shrinks every difference to a few lines. In the last lesson, the engine goes through 2.5 million events, is stopped by a thousand logins, and gets a new heart without a single answer changing. It has 17 tests.
+- 20 more questions in the lesson quiz of the track, and five achievements, from **Ground truth** to **Correlation engineer**.
+
+### Changed
+
+- The Academy's full-text index lists each name from the code of a page once, with the first section that has it, and not again in every section. The index had reached its limit of 8 MB. It's 11 percent smaller now, and every page is still found by the same words. The limit is 12 MB from now on, which is about 4 MB on the way to the browser, so that there's room for the tracks that are being written.
+
 ## [1.25.47] - 2026-12-24
 
 ### Added
@@ -2015,7 +2026,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.47...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.48...HEAD
+[1.25.48]: https://github.com/EthicSyber/sparkquill/compare/v1.25.47...v1.25.48
 [1.25.47]: https://github.com/EthicSyber/sparkquill/compare/v1.25.46...v1.25.47
 [1.25.46]: https://github.com/EthicSyber/sparkquill/compare/v1.25.45...v1.25.46
 [1.25.45]: https://github.com/EthicSyber/sparkquill/compare/v1.25.44...v1.25.45

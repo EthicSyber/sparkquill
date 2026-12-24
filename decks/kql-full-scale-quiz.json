@@ -1050,6 +1050,526 @@
       "answer": "C",
       "category": "F2.5: A bad day",
       "explanation": "That wasn't in the dice. Write down next to such a test what it leaves out."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `scan` do with a row that fits none of its steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sets the first step back to zero"
+        },
+        {
+          "id": "B",
+          "text": "It stops and gives out an error"
+        },
+        {
+          "id": "C",
+          "text": "It leaves every state as it was"
+        },
+        {
+          "id": "D",
+          "text": "It gives the row to the last step"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: Ask a judge",
+      "explanation": "That's why a good login that came too early didn't end the count. One step that takes every row avoids this."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the judge written in another way than the query?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that both don't share the same mistakes"
+        },
+        {
+          "id": "B",
+          "text": "So that it runs faster than the engine"
+        },
+        {
+          "id": "C",
+          "text": "So that it can read more of the events"
+        },
+        {
+          "id": "D",
+          "text": "So that people don't need to know KQL"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: Ask a judge",
+      "explanation": "If you translate the query line by line, you translate its mistakes too."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the invented worlds have only two machines and a few minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the engine doesn't run out of memory"
+        },
+        {
+          "id": "B",
+          "text": "So that everything that can collide does"
+        },
+        {
+          "id": "C",
+          "text": "So that the numbers are easy to add up"
+        },
+        {
+          "id": "D",
+          "text": "So that they look like a real office"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: Ask a judge",
+      "explanation": "Two events in the same second or a pause of exactly ten minutes turn up all the time in a small world, and hardly ever in a big one."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "The judge reports 2,000 worlds without a difference. What should you look at next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How long the engine took for all of them"
+        },
+        {
+          "id": "B",
+          "text": "Whether the seed is an even number"
+        },
+        {
+          "id": "C",
+          "text": "How many rows the real table has"
+        },
+        {
+          "id": "D",
+          "text": "In how many there was something to find"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: Ask a judge",
+      "explanation": "If both found nothing in any world, they agreed on nothing at all."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A login from `c` to `a` is at 0:36, and one from `b` to `c` at 1:18. Who can get from `b` to `a`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Anybody, since both arrows are there"
+        },
+        {
+          "id": "B",
+          "text": "Only an administrator of both machines"
+        },
+        {
+          "id": "C",
+          "text": "Only somebody who waits until 1:18"
+        },
+        {
+          "id": "D",
+          "text": "Nobody, since the second step comes too early"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: From machine to machine",
+      "explanation": "A graph without times says yes. You can't leave a machine before you've arrived."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `way*1..4` mean in a `graph-match`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Four ways at the most in the answer"
+        },
+        {
+          "id": "B",
+          "text": "One to four edges in a row"
+        },
+        {
+          "id": "C",
+          "text": "An edge that's four hours long at most"
+        },
+        {
+          "id": "D",
+          "text": "Machines with one to four logins"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: From machine to machine",
+      "explanation": "The picture is the query: from `a` to `b` over one to four arrows."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "`Reach` lists four machines. What have you learned?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where somebody could have gone"
+        },
+        {
+          "id": "B",
+          "text": "Where the attacker has really been"
+        },
+        {
+          "id": "C",
+          "text": "Which machines are safe from now on"
+        },
+        {
+          "id": "D",
+          "text": "Which accounts were taken over"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: From machine to machine",
+      "explanation": "It follows every login, whoever made it. That's right for `what do we have to check?`."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the judge compare the way itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ways can't be sent as an answer"
+        },
+        {
+          "id": "B",
+          "text": "The engine gives ways in random letters"
+        },
+        {
+          "id": "C",
+          "text": "Two different ways can be equally early"
+        },
+        {
+          "id": "D",
+          "text": "Python has no type for such a list"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: From machine to machine",
+      "explanation": "Both answers would be right. A check of the way has to accept every right one."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "A few calls of a steady program are missing. What happens to the middle gap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doubles for each missing call"
+        },
+        {
+          "id": "B",
+          "text": "It becomes the longest gap"
+        },
+        {
+          "id": "C",
+          "text": "It hardly changes"
+        },
+        {
+          "id": "D",
+          "text": "It can't be worked out any more"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: The steady pulse",
+      "explanation": "A few gaps are twice as long, and they end up at the end of the sorted list. The average would move."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Every call comes about ten minutes after the last one. Why does a search for periods find so little?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each delay moves all of the later calls"
+        },
+        {
+          "id": "B",
+          "text": "Ten minutes are too short for a period"
+        },
+        {
+          "id": "C",
+          "text": "There are too few calls in one night"
+        },
+        {
+          "id": "D",
+          "text": "The calls have different sizes"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: The steady pulse",
+      "explanation": "A period needs the beat to be in step after a hundred calls. This one drifts."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `Beats` work out the median from a sorted list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`percentile` can't handle whole numbers"
+        },
+        {
+          "id": "B",
+          "text": "`percentile` needs a table with an index"
+        },
+        {
+          "id": "C",
+          "text": "`percentile` leaves out the largest value"
+        },
+        {
+          "id": "D",
+          "text": "`percentile` is documented as an estimate"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: The steady pulse",
+      "explanation": "And for an even number of values, there are two middles. A function for others must say which one it takes."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "72 of 73 steady pulses are harmless. What separates the last one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the fastest of all the pulses"
+        },
+        {
+          "id": "B",
+          "text": "No other machine calls its address"
+        },
+        {
+          "id": "C",
+          "text": "It has the largest number of calls"
+        },
+        {
+          "id": "D",
+          "text": "It never leaves out a single call"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: The steady pulse",
+      "explanation": "Computers are steady, so the pulse alone says little. What others do is the yardstick."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Finding A shares a machine with B, and B an account with C. Are A and C in one case?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, they'd have to share something themselves"
+        },
+        {
+          "id": "B",
+          "text": "Yes, everything that hangs together is"
+        },
+        {
+          "id": "C",
+          "text": "Only if A and C have the same rule"
+        },
+        {
+          "id": "D",
+          "text": "Only if B is the first of the three"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: One case",
+      "explanation": "That's what a connected component is, and it's how you get from a laptop to a server it never talked to."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens if the account of a busy administrator may link findings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The account is missing from the story"
+        },
+        {
+          "id": "B",
+          "text": "Each finding gets a case of its own"
+        },
+        {
+          "id": "C",
+          "text": "The rules no longer see the account"
+        },
+        {
+          "id": "D",
+          "text": "Many findings become one huge case"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: One case",
+      "explanation": "In the lesson, 21 of 23 findings ended up in one case. Things that are everywhere are glue."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "`| where X | project From = prev(Id)`: which row does `prev` look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The last one that passed the filter"
+        },
+        {
+          "id": "B",
+          "text": "The one before it in the full table"
+        },
+        {
+          "id": "C",
+          "text": "The first one in the sorted table"
+        },
+        {
+          "id": "D",
+          "text": "The one with the next smaller `Id`"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: One case",
+      "explanation": "The neighbor you want may have been filtered out. Use `prev()` in an `extend` before the `where`."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Which case do you look at first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one with the most findings"
+        },
+        {
+          "id": "B",
+          "text": "The one that began most recently"
+        },
+        {
+          "id": "C",
+          "text": "The one with the most kinds of evidence"
+        },
+        {
+          "id": "D",
+          "text": "The one with the most machines"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: One case",
+      "explanation": "Ten findings of one kind often come from one harmless habit. Six different kinds hardly do."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "2.5 million events were no problem, and a thousand logins stopped the engine. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The logins had very long names"
+        },
+        {
+          "id": "B",
+          "text": "The logins were in too many extents"
+        },
+        {
+          "id": "C",
+          "text": "The number of ways exploded"
+        },
+        {
+          "id": "D",
+          "text": "The table had no index on the time"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Too many ways",
+      "explanation": "Eight logins between each two servers give 7,920 times 8 to the power of 4 ways with four steps."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is it enough to keep only the earliest arrival at each machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Who is early can take every later login"
+        },
+        {
+          "id": "B",
+          "text": "The earliest way is always the shortest"
+        },
+        {
+          "id": "C",
+          "text": "Later arrivals are never by attackers"
+        },
+        {
+          "id": "D",
+          "text": "The engine sorts the rows by time"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Too many ways",
+      "explanation": "Whatever a later one can do from there, the earlier one can do too. So nothing gets lost."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "What made it safe to replace the inside of `Reach`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A backup copy of the older function"
+        },
+        {
+          "id": "B",
+          "text": "A judge that gives the same answers for both"
+        },
+        {
+          "id": "C",
+          "text": "A comment that explains the change"
+        },
+        {
+          "id": "D",
+          "text": "A test with the largest real table"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Too many ways",
+      "explanation": "Everything inside changed, and the judge compared the answers in thousands of worlds."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A tool was used in a hundred companies at once, and the rule for rare programs said nothing. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule had been switched off for size"
+        },
+        {
+          "id": "B",
+          "text": "The program had a new name everywhere"
+        },
+        {
+          "id": "C",
+          "text": "The table had been filled too quickly"
+        },
+        {
+          "id": "D",
+          "text": "It counted all of the companies together"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Too many ways",
+      "explanation": "Rare is always rare among somebody. Within one company, the tool ran on two machines."
     }
   ]
 }

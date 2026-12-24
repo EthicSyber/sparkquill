@@ -61,6 +61,13 @@ def test_real_index_covers_every_page_once():
     assert all(len(section) == 4 and all(isinstance(v, str) for v in section) for _, sections in index["pages"] for section in sections)
 
 
+def test_a_code_name_is_listed_once_per_page():
+    index = build_academy_search(load_academy(ROOT / "academy").academy)
+    for key, sections in index["pages"]:
+        names = [name for _, _, _, code in sections for name in code.split()]
+        assert len(names) == len(set(names)), key
+
+
 def test_index_size_guard(monkeypatch):
     academy = load_academy(ROOT / "academy").academy
     monkeypatch.setattr(academy_mod, "MAX_SEARCH_BYTES", 1024)

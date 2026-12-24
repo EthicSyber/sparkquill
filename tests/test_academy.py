@@ -99,7 +99,7 @@ def test_the_real_academy_loads_cleanly():
     kql = next(t for t in academy.tracks if t.id == "kql-hunting")
     assert kql.school == "KQL" and kql.written == 13 and len(kql.lessons) == 13 and kql.decks == ["kql"]
     kql_full = next(t for t in academy.tracks if t.id == "kql-full-scale")
-    assert kql_full.school == "KQL" and kql_full.written == len(kql_full.lessons) == 10
+    assert kql_full.school == "KQL" and kql_full.written == len(kql_full.lessons) == 15
     databases = next(t for t in academy.tracks if t.id == "databases-full-scale")
     assert databases.school == "Databases" and databases.written == len(databases.lessons) == 24
     linux = next(t for t in academy.tracks if t.id == "linux-foundations")
