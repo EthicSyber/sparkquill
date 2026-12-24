@@ -51,6 +51,17 @@
       }
     },
     {
+      "id": "air-gapped",
+      "name": "Air-gapped",
+      "tier": "foothold",
+      "about": "You took the whole terminal off the network and it kept answering.",
+      "needs": {
+        "actions": [
+          "offline-saved"
+        ]
+      }
+    },
+    {
       "id": "interrogator",
       "name": "Interrogator",
       "tier": "foothold",

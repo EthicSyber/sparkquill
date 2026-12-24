@@ -61,6 +61,7 @@ class ErrorCode(str, enum.Enum):
     DATA_FILE = "SQ_DATA_FILE"
     EXAM_TOPICS = "SQ_EXAM_TOPICS"
     ACHIEVEMENTS = "SQ_ACHIEVEMENTS"
+    OFFLINE = "SQ_OFFLINE"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -320,6 +321,13 @@ class DataFileError(SparkQuillError):
         return f"{self.message} {shown}{more}".strip()
 
 
+class OfflineError(SparkQuillError):
+    """The website's offline copy could not be saved or removed. Raised by the web app; here so both sides know the same errors."""
+
+    default_code = ErrorCode.OFFLINE
+    default_hint = "Reload the page and try again."
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -354,5 +362,6 @@ __all__ = [
     "ErrorCode", "SparkQuillError", "InvalidArgumentError", "DeckLoadError", "DeckValidationError",
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
-    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "AchievementsError", "wrap_error", "ensure", "attempt",
+    "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "AchievementsError", "OfflineError",
+    "wrap_error", "ensure", "attempt",
 ]

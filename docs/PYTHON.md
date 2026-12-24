@@ -89,7 +89,7 @@ $ sparkquill check
 sparkquill build [--root DIR] [--out DIR]
 ```
 
-Runs `check`, then writes the site to `_site/` (or `--out`), including one page per Academy lesson under `academy/`. If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file. Script and stylesheet addresses in the built site carry a hash of the code (`?v=…`), so a browser never mixes files from two deploys.
+Runs `check`, then writes the site to `_site/` (or `--out`), including one page per Academy lesson under `academy/`. If anything is wrong it writes nothing and exits `1` with `SQ_BUILD_FAILED`. It only ever empties a folder it created itself (marked by `.sparkquill-build`), and writes `build-info.json` with a SHA-256 for every file. Script and stylesheet addresses in the built site carry a hash of the code (`?v=…`), so a browser never mixes files from two deploys. `offline.json` lists every file with a hash of its content for the browsers that keep an offline copy.
 
 ### `serve`: preview the website
 
@@ -944,7 +944,8 @@ SparkQuillError                 SQ_UNKNOWN
 ├── ExamTopicsError             SQ_EXAM_TOPICS        has .issues (a file in exams/ is invalid)
 ├── AchievementsError           SQ_ACHIEVEMENTS       has .issues (a file in achievements/ is invalid)
 ├── SearchIndexError            SQ_SEARCH_INDEX       (the Academy's full-text index is too large to ship)
-└── DataFileError               SQ_DATA_FILE          has .issues (the data dashboard's practice files are incomplete)
+├── DataFileError               SQ_DATA_FILE          has .issues (the data dashboard's practice files are incomplete)
+└── OfflineError                SQ_OFFLINE            (web app only)
 ```
 
 The code in brackets is the class default; a few functions raise the class with a more specific code, shown after it. Branch on `err.code`, not on the message text, which may be reworded.

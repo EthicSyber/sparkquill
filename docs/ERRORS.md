@@ -32,6 +32,7 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `AchievementsError` | `SQ_ACHIEVEMENTS` | The list of achievements is damaged (web), or a file in `achievements/` breaks its format (Python). Has `issues` in Python |
 | `SearchIndexError` | `SQ_SEARCH_INDEX` | The Academy's full-text index is too large to ship (Python), or did not load or is damaged (web: search falls back to titles and summaries) |
 | `DataFileError` | `SQ_DATA_FILE` | The data dashboard can't open a file: it is damaged, too large, or stored in a way the page can't read (web), or the practice files don't match their list (Python). Has `issues` in Python |
+| `OfflineError` | `SQ_OFFLINE` | The offline copy could not be saved, updated or removed (web only) |
 
 Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
 
@@ -67,6 +68,7 @@ Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JS
 | `SQ_SQL_CONSOLE` | The SQL console's engine, database or exercise file failed to load or validate |
 | `SQ_SEARCH_INDEX` | The Academy's full-text index could not be built, or failed to load |
 | `SQ_DATA_FILE` | A data file could not be opened, or the data dashboard's practice files are incomplete |
+| `SQ_OFFLINE` | The offline copy of the site could not be saved, updated or removed |
 
 Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.
 

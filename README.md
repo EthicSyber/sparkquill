@@ -197,6 +197,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - One menu on every page: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI icons, the color theme button, and a link to the [author's profile](https://ethicsyber.github.io/cyber-profile/) (it folds into a Menu button on phones and tablets)
 - The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes in Markdown, progress, and full-text search over every lesson and reference page
 - A home page with your rank, XP, badges and the runs you can pick up again
+- **Works offline**: install it like an app, or save the quizzes, labs and tools (about 2 MB) or everything with the Academy (about 14 MB) in your browser. The copy updates itself and only downloads what changed
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
 - **Mock exams** for the cert decks: questions shared out by exam domain, on the clock, marked at the end

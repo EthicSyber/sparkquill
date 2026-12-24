@@ -4,10 +4,11 @@
  */
 import { createStore } from '../core/storage.js';
 import { installGlobalHandlers, showFault, toast } from './fault.js';
+import { setUpOffline } from './offline.js';
 import { setUpShortcuts } from './shortcuts.js';
 import { setUpTheme } from './theme.js';
 
-export const VERSION = '1.25.40';
+export const VERSION = '1.25.41';
 
 let warnedStorage = false;
 
@@ -28,6 +29,7 @@ export async function boot(page) {
   setUpShortcuts(store);
   for (const el of document.querySelectorAll('[data-version]')) el.textContent = `v${VERSION}`;
   setUpNavMenu();
+  setUpOffline(VERSION);
   setUpWideTables();
   for (const el of document.querySelectorAll('[data-year]')) el.textContent = String(new Date().getFullYear());
   const main = document.querySelector('main');

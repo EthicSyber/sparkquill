@@ -239,9 +239,9 @@ New tracks and longer projects, released as they're ready.
 
 - ✅ **Beautiful pages**: a design track with HTML and CSS, one finished page template in every lesson. ✅ B0–B7: space, type, colour, depth, motion, a dashboard, sign-in and error pages (v1.25.4). ✅ B8–B11: a manual page, an HTML email, one kit with three looks, a whole site (v1.25.12)
 
-## v1.25: Offline and installable 🚧
+## v1.25: Offline and installable ✅
 
-- ⬜ Progressive Web App: service worker, offline decks, install prompt
+- ✅ Installable app and offline copy: quizzes, labs and tools, or everything with the Academy (v1.25.41)
 - ✅ Eight color themes: Neon Grid (default), Synthwave, Green Phosphor, Amber Terminal, Black Ice, Ultraviolet, Hazard and High Contrast
 - ✅ Keyboard shortcut list (`?`), with keys to move around the site
 - ✅ Achievements for every track, lab and exam, in four tiers, declared in `achievements/<set>.json`

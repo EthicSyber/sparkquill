@@ -5779,3 +5779,41 @@ pre.has-copy {
 .achievement-award__emblem {
   position: relative;
 }
+
+/* Install and offline (offline.html) */
+.offline__choices {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.offline__choices legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+.offline__choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.7rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.offline__choice:has(input:checked) {
+  border-color: var(--cyan);
+}
+
+.offline__choice > span {
+  grid-column: 2;
+}
+
+.offline__state {
+  font-family: var(--font-mono);
+}

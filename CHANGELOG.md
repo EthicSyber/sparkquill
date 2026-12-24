@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.41] - 2026-12-24
+
+### Added
+
+- **Install SparkQuill like an app, and use it without a connection.** The new [Install and offline](https://ethicsyber.github.io/sparkquill/offline.html) page saves the site in your browser: either the quizzes, labs and tools (about 2 MB to download) or everything with the whole Academy (about 14 MB). It shows the progress, goes on where a cut-off download stopped, and removes the copy again without touching your progress. Lesson examples run offline too, in the same sandbox.
+- The site can be installed with its own icon and window from Chrome, Edge, Safari and phones. The installed app saves the small copy the first time it opens.
+- An offline copy updates itself after a release and downloads only the files that changed. With a connection you always get the site itself, so nobody is stuck on an old version. Nothing is saved for visitors who don't ask.
+- The achievement **Air-gapped**.
+- For developers: the build writes `offline.json`, a list of every file with a hash of its content.
+
 ## [1.25.40] - 2026-12-24
 
 ### Added
@@ -1956,7 +1966,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.40...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.41...HEAD
+[1.25.41]: https://github.com/EthicSyber/sparkquill/compare/v1.25.40...v1.25.41
 [1.25.40]: https://github.com/EthicSyber/sparkquill/compare/v1.25.39...v1.25.40
 [1.25.39]: https://github.com/EthicSyber/sparkquill/compare/v1.25.38...v1.25.39
 [1.25.38]: https://github.com/EthicSyber/sparkquill/compare/v1.25.37...v1.25.38

@@ -17,7 +17,7 @@ EXTERNAL = [(REPO, "GitHub"), (PYPI, "PyPI"), (PROFILE, "EthicSyber")]
 CURRENT = {"index.html": "./", "achievements.html": "./", "quizzes.html": "quizzes.html", "play.html": "quizzes.html", "stats.html": "quizzes.html",
            "progress.html": "quizzes.html",
            "builder.html": "quizzes.html", "lab-builder.html": "terminal.html", "terminal.html": "terminal.html", "academy.html": "academy.html",
-           "api.html": "api.html", "about.html": None, "sql.html": "terminal.html", "data.html": "terminal.html",
+           "api.html": "api.html", "about.html": None, "offline.html": None, "sql.html": "terminal.html", "data.html": "terminal.html",
            "speedrun.html": "terminal.html"}
 #: Pages without the menu: the self-contained 404 page and the sandboxed code runner.
 NO_MENU = {"404.html", "runner.html"}

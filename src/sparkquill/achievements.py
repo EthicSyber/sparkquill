@@ -37,6 +37,7 @@ GROUPS: dict[str, str] = {"site": "All over the site", "academy": "Academy track
 #: Things that count once and leave nothing else behind: id -> (what to do, page). The page calls ``recordAction(store, id)``.
 ACTIONS: dict[str, tuple[str, str]] = {
     "theme-changed": ("Choose another color theme (press T on any page)", "about.html#themes"),
+    "offline-saved": ("Save the site for offline use", "offline.html#offline"),
     "shortcuts-opened": ("Open the list of keyboard shortcuts (press ? on any page)", "about.html#themes"),
 }
 #: What ``totals`` can count, with its text for a number.

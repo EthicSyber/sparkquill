@@ -78,7 +78,14 @@ test('the code runner is a classic script that only talks to its parent and its 
   assert.match(src, /setAttribute\('sandbox', 'allow-scripts allow-modals allow-forms'\)/);
   assert.doesNotMatch(src, /allow-same-origin|^import |^export /m);
   const lesson = await readFile(path.join(SITE, 'assets/js/pages/lesson.js'), 'utf8');
-  assert.match(lesson, /sandbox: 'allow-scripts allow-modals allow-forms'/);
+  assert.match(lesson, /\.\.\.runnerFrame\(ROOT\)/);
+  assert.doesNotMatch(lesson, /allow-same-origin/);
+  const frame = await readFile(path.join(SITE, 'assets/js/ui/offline.js'), 'utf8');
+  assert.match(frame, /runner\.html`, sandbox: 'allow-scripts allow-modals allow-forms'/);
+  const worker = await readFile(path.join(SITE, 'sw.js'), 'utf8');
+  assert.match(worker, /const SANDBOX = 'sandbox allow-scripts allow-modals allow-forms';/);
+  assert.match(worker, /'content-security-policy': SANDBOX/);
+  assert.doesNotMatch(frame + worker, /allow-same-origin/);
   assert.match(lesson, /e\.source !== frame\.contentWindow/);
 });
 

@@ -493,6 +493,8 @@ def _page(template: str, *, title: str, description: str, body: str, data: dict[
   <meta name="description" content="{_e(description)}">
   <title>{_e(title)} · SparkQuill Academy</title>
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{prefix}assets/icons/app-180.png">
+  <link rel="manifest" href="{prefix}app.webmanifest">
   <link rel="stylesheet" href="{prefix}assets/css/sparkquill.css">
   <script src="{prefix}assets/js/ui/guard.js"></script>
   <script type="module" src="{prefix}assets/js/pages/{script}"></script>

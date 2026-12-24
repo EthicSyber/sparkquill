@@ -27,6 +27,7 @@ export default [
   // core/ has no DOM: it runs in Node for the tests, so only what both have is allowed.
   { files: ['web/assets/js/core/**/*.js'], languageOptions: { globals: globals['shared-node-browser'] } },
   { files: ['web/assets/js/{runner/runner,ui/guard}.js'], languageOptions: { sourceType: 'script', globals: globals.browser } },
+  { files: ['web/sw.js'], languageOptions: { sourceType: 'script', globals: globals.serviceworker } },
   { files: ['tests/**/*.mjs', '*.config.mjs'], languageOptions: { globals: globals.node }, rules: { 'no-console': 'off' } },
   // Functions given to page.evaluate() run in the page. Playwright's fixtures start with an empty pattern.
   { files: ['tests/browser/**/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.browser } }, rules: { 'no-empty-pattern': 'off' } },

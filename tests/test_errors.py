@@ -25,7 +25,7 @@ def test_codes_match_the_web_app_exactly():
     (E.LessonValidationError, "SQ_LESSON_INVALID"), (E.SqlConsoleError, "SQ_SQL_CONSOLE"),
     (E.SearchIndexError, "SQ_SEARCH_INDEX"), (E.DataFileError, "SQ_DATA_FILE"),
     (E.SpeedrunError, "SQ_SPEEDRUN"), (E.ExamTopicsError, "SQ_EXAM_TOPICS"),
-    (E.AchievementsError, "SQ_ACHIEVEMENTS"),
+    (E.AchievementsError, "SQ_ACHIEVEMENTS"), (E.OfflineError, "SQ_OFFLINE"),
 ])
 def test_subclasses_have_their_own_code(cls, code):
     err = cls("boom")

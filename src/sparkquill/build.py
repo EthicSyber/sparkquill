@@ -30,6 +30,7 @@ Output: the web app, canonical deck and lab files, the exam topics, generated ``
 ``labs/index.json``, ``exams/index.json`` and ``achievements/index.json``, both JSON Schemas, ``api.html`` filled in from
 ``docs/PYTHON.md`` (see :func:`render_api_page`), the Academy (one page per
 lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
+``offline.json`` (what a browser downloads for offline use, see :mod:`sparkquill.offline`) and
 ``build-info.json`` with a SHA-256 for every file. Script and stylesheet addresses
 carry a hash of the code (see :func:`stamp_assets`).
 """
@@ -57,6 +58,7 @@ from .exams import build_exam_catalog, check_exams
 from .files import IMAGES_FOLDER, dumps_deck, load_decks_dir, write_text_atomic
 from .labs import build_lab_catalog, dumps_lab, load_labs_dir
 from .mdhtml import render_markdown
+from .offline import offline_list
 from .speedrun import check_ladders
 from .sqlconsole import check_sql_exercises
 from .tags import EXAMS
@@ -498,7 +500,8 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     shutil.copy2(project.schema, out_dir / "schema" / "deck.schema.json")
     if project.lab_schema.is_file():
         shutil.copy2(project.lab_schema, out_dir / "schema" / "lab.schema.json")
-    stamp_assets(out_dir)
+    stamp = stamp_assets(out_dir)
+    write_text_atomic(out_dir / "offline.json", json.dumps(offline_list(out_dir, __version__, stamp), separators=(",", ":")) + "\n")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / MARKER).write_text(f"sparkquill {__version__}\n", encoding="utf-8")
 

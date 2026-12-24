@@ -58,6 +58,7 @@ export const ErrorCode = Object.freeze({
   DATA_FILE: 'SQ_DATA_FILE',
   EXAM_TOPICS: 'SQ_EXAM_TOPICS',
   ACHIEVEMENTS: 'SQ_ACHIEVEMENTS',
+  OFFLINE: 'SQ_OFFLINE',
 });
 
 /** Base class for every SparkQuill error. */
@@ -369,5 +370,12 @@ export class SearchIndexError extends SparkQuillError {
 export class DataFileError extends SparkQuillError {
   constructor(message, options = {}) {
     super(message, { code: ErrorCode.DATA_FILE, hint: 'Check that the file opens in the program that made it, then try again.', ...options });
+  }
+}
+
+/** The offline copy could not be started, saved or removed, or offline.json is damaged. */
+export class OfflineError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.OFFLINE, hint: 'The site itself still works. Reload the page and try again.', ...options });
   }
 }

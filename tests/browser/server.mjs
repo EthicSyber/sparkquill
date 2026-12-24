@@ -1,14 +1,14 @@
 /**
  * Serves _site/ the way GitHub Pages does: under /sparkquill/, with 404.html for missing pages,
  * `name` answering with `name.html`, gzip for text, and ten minutes of browser cache for every file.
- *   node tests/browser/server.mjs [port]
+ *   node tests/browser/server.mjs [port] [folder]
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const SITE = path.resolve(import.meta.dirname, '../../_site');
+const SITE = path.resolve(process.argv[3] ?? path.join(import.meta.dirname, '../../_site'));
 const BASE = '/sparkquill/';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -17,6 +17,7 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
   '.wasm': 'application/wasm',
 };
 

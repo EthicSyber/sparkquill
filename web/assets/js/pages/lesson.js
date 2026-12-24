@@ -14,6 +14,7 @@ import { achievementCard, showUnlocked } from '../ui/achievements.js';
 import { achievementProgress, achievementState, loadAchievements } from '../core/achievements.js';
 import { awardLesson, loadAcademy, loadProfile, saveAcademy } from '../core/storage.js';
 import { MAX_NOTE, deleteNote, markDone, progress, saveNote, unmarkDone } from '../core/academy.js';
+import { runnerFrame } from '../ui/offline.js';
 
 const ROOT = '../../';
 const QUIET_MS = 1500;
@@ -119,8 +120,7 @@ function runBlock(block) {
   const frame = h('iframe', {
     class: kind === 'html' ? 'run-output__preview' : 'run-output__hidden',
     title: kind === 'html' ? 'Preview of the example' : 'Runs the example',
-    sandbox: 'allow-scripts allow-modals allow-forms',
-    src: `${ROOT}runner.html`,
+    ...runnerFrame(ROOT),
     tabindex: kind === 'html' ? null : '-1',
     'aria-hidden': kind === 'html' ? null : 'true',
   });
