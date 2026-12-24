@@ -1153,6 +1153,630 @@
       "answer": "D",
       "category": "F2.6: Stop, start, survive",
       "explanation": "Node ends when nothing is left to do. If a start fails halfway, everything that's running already has to be taken down."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't a lexer alone know whether a `/` is a division or starts a regular expression?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The end of a regular expression isn't marked in any way"
+        },
+        {
+          "id": "B",
+          "text": "Both are written with the same number of letters"
+        },
+        {
+          "id": "C",
+          "text": "The answer depends on the flags after the last `/`"
+        },
+        {
+          "id": "D",
+          "text": "It depends on whether the grammar expects a value there"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: Cut it into words",
+      "explanation": "`b / c / d` has two divisions, and `x = / c /` has a regular expression, with the same letters. Only the parser knows what may come next."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the flag `y` change in a regular expression?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It finds all matches instead of the first one"
+        },
+        {
+          "id": "B",
+          "text": "It only matches exactly at `lastIndex`"
+        },
+        {
+          "id": "C",
+          "text": "It also matches across several lines"
+        },
+        {
+          "id": "D",
+          "text": "It takes the longest of all possible matches"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: Cut it into words",
+      "explanation": "Without it, the search goes on from there until something fits. A lexer wants to know what's at this place."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "The guess about `/` was right for all 9.3 million words of real code. Why was it replaced anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Valid code such as `if (ok) /a/.test(b)` breaks it"
+        },
+        {
+          "id": "B",
+          "text": "It made the lexer several times slower than acorn"
+        },
+        {
+          "id": "C",
+          "text": "It needed more memory for each of the words"
+        },
+        {
+          "id": "D",
+          "text": "Regular expressions are no longer allowed after `)`"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: Cut it into words",
+      "explanation": "After `)`, a division is likely but not certain. Somebody will write the other case, and get an error that makes no sense."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "A comparison with acorn found no difference in 5,297 files. Why did `\\u0069f` still go wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "acorn makes the same mistake with such names"
+        },
+        {
+          "id": "B",
+          "text": "The comparison leaves out all names"
+        },
+        {
+          "id": "C",
+          "text": "None of these files has an escape in a name"
+        },
+        {
+          "id": "D",
+          "text": "Escapes in names aren't part of the language"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: Cut it into words",
+      "explanation": "A reference is good for the mass, and small examples are good for the strange cases. You need both."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "`#binary` was called with the power of `+` and has read `b`. The next word is `*`. What does it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It returns `b`, since `*` belongs to the caller"
+        },
+        {
+          "id": "B",
+          "text": "It throws an error, since parentheses are missing"
+        },
+        {
+          "id": "C",
+          "text": "It takes `* c` as well, since `*` holds tighter"
+        },
+        {
+          "id": "D",
+          "text": "It starts again with the power 0"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Grow a tree",
+      "explanation": "It returns everything that holds tighter than the given power. So `a + b * c` becomes `a + (b * c)`."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the parser deal with `(a, b)`, which may turn out to be parameters when `=>` follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reads a value once, and changes it into a pattern later"
+        },
+        {
+          "id": "B",
+          "text": "It looks for `=>` in the rest of the file first"
+        },
+        {
+          "id": "C",
+          "text": "It tries both ways and keeps the one that works"
+        },
+        {
+          "id": "D",
+          "text": "It always assumes parameters, since they're more common"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Grow a tree",
+      "explanation": "Trying both ways doubles the work for each level of nesting. 25 levels would be 33 million attempts."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "`const a = b` is followed by a line that starts with `(c)`. What does JavaScript see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two statements, since a new line ends the first one"
+        },
+        {
+          "id": "B",
+          "text": "A syntax error, since the semicolon is missing"
+        },
+        {
+          "id": "C",
+          "text": "Two statements, but only in a module"
+        },
+        {
+          "id": "D",
+          "text": "One statement that calls `b` with `c`"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Grow a tree",
+      "explanation": "A new line only ends a statement if the next word can't go on. `b (c)` is a perfectly good call."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Our parser accepts `break` outside of a loop. Why is that acceptable for a bundler?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bundle leaves such statements out"
+        },
+        {
+          "id": "B",
+          "text": "Such a program doesn't run anyway, neither before nor after"
+        },
+        {
+          "id": "C",
+          "text": "The specification leaves it to each parser"
+        },
+        {
+          "id": "D",
+          "text": "TypeScript has already checked the file by then"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Grow a tree",
+      "explanation": "What must never happen is reading a right program in a wrong way. For an engine that runs the code, it'd be a bug."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the scope analysis first collect all declarations and only then connect the uses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Imports are only known after all files have been read"
+        },
+        {
+          "id": "B",
+          "text": "A function may use a variable that's declared further down"
+        },
+        {
+          "id": "C",
+          "text": "Two declarations could have the same name"
+        },
+        {
+          "id": "D",
+          "text": "The tree doesn't keep the order of the text"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Who means what",
+      "explanation": "In one go, such a use would find nothing, or a wrong variable further outside."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "A package has `\"exports\": { \"require\": \"./a.cjs\", \"import\": \"./a.js\" }`. Who decides about the order in which conditions are tried?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Node, by a fixed list of conditions"
+        },
+        {
+          "id": "B",
+          "text": "The file that imports it"
+        },
+        {
+          "id": "C",
+          "text": "The newest condition always comes first"
+        },
+        {
+          "id": "D",
+          "text": "The package, by the order of its keys"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Who means what",
+      "explanation": "The first key that's valid for us wins. Node only says which conditions are true."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "`src/core/graph.ts` gets a `Host` instead of reading files itself. What does that make possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tests with whole programs in memory"
+        },
+        {
+          "id": "B",
+          "text": "Reading several files at the same time"
+        },
+        {
+          "id": "C",
+          "text": "Using packages that aren't installed"
+        },
+        {
+          "id": "D",
+          "text": "Following imports that form a circle"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Who means what",
+      "explanation": "The core says what it needs, and the disk is only one way to provide it. A few texts are another one."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Two `export *` in a module both have an `x`, from different files. What happens when somebody imports `x`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first `export *` wins"
+        },
+        {
+          "id": "B",
+          "text": "The last `export *` wins"
+        },
+        {
+          "id": "C",
+          "text": "It's an error, since it isn't clear which one is meant"
+        },
+        {
+          "id": "D",
+          "text": "Both are called, one after the other"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Who means what",
+      "explanation": "Node says that the name is ambiguous. A bundler that silently chose one would hide a mistake."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "`import { a as x }` is used in `(a) => a + x`. Why can't the bundler just write `a` for `x`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`a` was renamed by the import and doesn't exist now"
+        },
+        {
+          "id": "B",
+          "text": "An arrow function can't use variables from outside"
+        },
+        {
+          "id": "C",
+          "text": "The parameter `a` would hide the variable"
+        },
+        {
+          "id": "D",
+          "text": "Both would then be exported under one name"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: One file",
+      "explanation": "`(a) => a + a` runs without an error and gives a wrong result. For each use, all scopes up to the top have to be checked."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "Module A has its own `name`, and module B means the global `name` of the browser. What has to happen in one file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The `name` of A gets a new name"
+        },
+        {
+          "id": "B",
+          "text": "The `name` of B gets a new name"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, since there's only one declaration"
+        },
+        {
+          "id": "D",
+          "text": "B has to be put in front of A"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: One file",
+      "explanation": "Otherwise B would suddenly see the variable of A. A global can't be renamed, as it isn't ours."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the bundler change the original text instead of printing the tree again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Printing a tree isn't possible without a parser generator"
+        },
+        {
+          "id": "B",
+          "text": "Only a few words change, and comments and places survive"
+        },
+        {
+          "id": "C",
+          "text": "The tree doesn't contain the names of variables"
+        },
+        {
+          "id": "D",
+          "text": "A printed file would run more slowly in Node"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: One file",
+      "explanation": "A printer would need code for each of 70 kinds of nodes. With pieces of the original, the source map is nearly done as well."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "5,000 random programs behave the same as in Node, but more than half of them stop at once with an error. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bundler is right, since the errors are the same too"
+        },
+        {
+          "id": "B",
+          "text": "Node and the bundler share the same bug"
+        },
+        {
+          "id": "C",
+          "text": "Random programs aren't useful for a bundler"
+        },
+        {
+          "id": "D",
+          "text": "The generator needs work, since most of the code was never tested"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: One file",
+      "explanation": "A test that passes can still test hardly anything. Look at what it really does."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does tree shaking start with nothing and add what's needed, instead of removing what's unused?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Removing text takes longer than adding it"
+        },
+        {
+          "id": "B",
+          "text": "Unused code can't be found without running it"
+        },
+        {
+          "id": "C",
+          "text": "The exports are only known at the very end"
+        },
+        {
+          "id": "D",
+          "text": "Two functions that only use each other would never be removed"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Shake the tree",
+      "explanation": "Each of them is used, by the other one. From the start of the program, nobody ever gets there."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "`const a = window.name;` and nobody uses `a`. Why does the line stay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `const` always has to have a value"
+        },
+        {
+          "id": "B",
+          "text": "`name` could be a getter, or `window` could be missing"
+        },
+        {
+          "id": "C",
+          "text": "`window` is reserved, so it can't be removed"
+        },
+        {
+          "id": "D",
+          "text": "Another module could import `a` later"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Shake the tree",
+      "explanation": "A getter is a function that could do anything, and a missing `window` stops the program. When in doubt, it stays."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A package says `\"sideEffects\": false`, but one of its files extends `Array.prototype` when it's loaded. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bundle can lose that file and break"
+        },
+        {
+          "id": "B",
+          "text": "The bundler notices the change and keeps the file"
+        },
+        {
+          "id": "C",
+          "text": "The program breaks in development as well"
+        },
+        {
+          "id": "D",
+          "text": "The whole package is left out"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Shake the tree",
+      "explanation": "It's a promise by the author, and the bundler believes it. A list of the files with effects would be right."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `/* @__PURE__ */` in front of a call mean for a bundler?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may run the call while bundling"
+        },
+        {
+          "id": "B",
+          "text": "It must keep the call in any case"
+        },
+        {
+          "id": "C",
+          "text": "It may leave out the call if nobody uses the result"
+        },
+        {
+          "id": "D",
+          "text": "It may move the call to the end of the file"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Shake the tree",
+      "explanation": "The bundler can't look into every function, so the author or the compiler gives the hint."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a source map store the difference to the last place, and not the place itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Places could change when the bundle is moved"
+        },
+        {
+          "id": "B",
+          "text": "The browser can only add and not search"
+        },
+        {
+          "id": "C",
+          "text": "Differences are small, and small numbers need few letters"
+        },
+        {
+          "id": "D",
+          "text": "So that nobody can read the original places"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: The way back",
+      "explanation": "With VLQ, a number up to 15 is a single letter. `0, 0, 7` is much shorter than `2, 1043, 21`."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "You put `app.js.map` on a public server, with `sourcesContent` in it. What can visitors see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Your complete original code, with comments"
+        },
+        {
+          "id": "B",
+          "text": "Only the names of your files"
+        },
+        {
+          "id": "C",
+          "text": "Only the names of your variables"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, as long as no error happens"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: The way back",
+      "explanation": "That can be fine, but decide it on purpose. Many upload the maps only to their error service."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "The parser was the suspect, but measuring showed something else. What took most of the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writing the bundle and its map"
+        },
+        {
+          "id": "B",
+          "text": "Renaming variables with the same name"
+        },
+        {
+          "id": "C",
+          "text": "Reading the text of 644 files"
+        },
+        {
+          "id": "D",
+          "text": "Asking the disk where each import leads"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: The way back",
+      "explanation": "Parsing took 13 of 151 ms. Finding files took more than 120, since popular modules were looked up again and again."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does `Disk` remember the promise of an answer, and not the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Promises need less memory than texts"
+        },
+        {
+          "id": "B",
+          "text": "Many ask at the same time, before there's an answer"
+        },
+        {
+          "id": "C",
+          "text": "The answer could be different for each one who asks"
+        },
+        {
+          "id": "D",
+          "text": "An answer can't be stored in a `Map`"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: The way back",
+      "explanation": "If it only kept results, a hundred modules that ask together would all go to the disk."
     }
   ]
 }

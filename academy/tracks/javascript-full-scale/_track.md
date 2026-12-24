@@ -22,7 +22,7 @@ This track takes you from there to the hard end of the craft. There are four lev
 | 3 Engine | **smeltpack** is a bundler: it reads modules, throws away what's unused, and writes one file | run a service | build what others import: a parser, a module graph, source maps, speed |
 | 4 Expert | **hearthpad** is an editor in which many people write at once, offline too, and the server can't read a word | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-Levels 1 and 2 are written, and the others follow in the next releases.
+Levels 1 to 3 are written, and the last one follows in one of the next releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [TypeScript essentials](/tracks/javascript/j28-typescript) and [testing](/tracks/javascript/j29-testing) in the JavaScript track. If you can follow those two, start here.
@@ -64,6 +64,19 @@ You don't need a project of your own to follow along. An example is part of the 
 | F2.6 | be stopped and started under load | shutdown, backpressure, a full disk, chaos, systemd |
 
 Everything runs on your own computer, including the attackers. The chaos test works on Linux and macOS. It hasn't been tried on Windows, which doesn't have the same signals.
+
+## Level 3: smeltpack
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F3.1 | cut JavaScript into words | a lexer, sticky patterns, testing against a reference |
+| F3.2 | turn the words into a tree | recursive descent, precedence, arrow functions |
+| F3.3 | find all modules, and the variable behind each import | scopes, Node's rules for packages, circles |
+| F3.4 | write them into one file | new names, live bindings, random programs from a seed |
+| F3.5 | leave out what nobody uses | side effects, promises that lie, a fair comparison |
+| F3.6 | lead an error back to its place, build while you type, and pack itself | source maps, profiling, watching files |
+
+This level has the longest files of the track, as a parser for a whole language can't be short. You don't need to know anything about compilers. If you want to go on from there, [Build a compiler](/tracks/compilers) leads down to machine code.
 
 ## Related
 

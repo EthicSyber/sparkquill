@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.29] - 2026-12-24
+
+### Added
+
+- **JavaScript full scale, level 3: smeltpack** (F3.1 to F3.6), a bundler written from scratch: a lexer and a parser for all of modern JavaScript, module resolution with the rules of Node, scope hoisting, tree shaking, source maps and a watch mode. It has about 3,700 lines, 56 tests and no dependencies when it runs, and it packs itself. It was compared with acorn (the same trees for 5,297 real files), with Node (13,737 imports, and thousands of random programs), and with Rollup and esbuild (size). It's tested on Node 24 and 26, on Linux.
+- 24 questions in the lesson quiz of the track.
+- Five achievements: **Grammar infiltrator**, **Import tracer**, **Namespace smuggler**, **Payload shrinker** and **Bootstrapped**.
+
 ## [1.25.28] - 2026-12-24
 
 ### Added
@@ -1857,7 +1865,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.28...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.29...HEAD
+[1.25.29]: https://github.com/EthicSyber/sparkquill/compare/v1.25.28...v1.25.29
 [1.25.28]: https://github.com/EthicSyber/sparkquill/compare/v1.25.27...v1.25.28
 [1.25.27]: https://github.com/EthicSyber/sparkquill/compare/v1.25.26...v1.25.27
 [1.25.26]: https://github.com/EthicSyber/sparkquill/compare/v1.25.25...v1.25.26
