@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.37] - 2026-12-24
+
+### Added
+
+- **Databases full scale, level 2: smokebell** (F2.1 to F2.6), an alarm desk on PostgreSQL and Redis that never rests. It stores each event exactly once although the network loses answers, shares the work between workers that may be killed at any time, opens one alarm per attack, and lets people take and close alarms. You change a table with ten million rows while sensors write to it, turn it into one table per day, and at the end kill every part of the system within a minute and prove that nothing was lost. It has 37 tests and runs on PostgreSQL 16 to 19.
+- 24 more questions in the lesson quiz of the track, and six achievements, from **Replay resistant** to **Storm survivor**.
+
 ## [1.25.36] - 2026-12-24
 
 ### Added
@@ -1921,7 +1928,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.36...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.37...HEAD
+[1.25.37]: https://github.com/EthicSyber/sparkquill/compare/v1.25.36...v1.25.37
 [1.25.36]: https://github.com/EthicSyber/sparkquill/compare/v1.25.35...v1.25.36
 [1.25.35]: https://github.com/EthicSyber/sparkquill/compare/v1.25.34...v1.25.35
 [1.25.34]: https://github.com/EthicSyber/sparkquill/compare/v1.25.33...v1.25.34

@@ -18,11 +18,11 @@ This track takes you from there to the hard end of the craft. There are four lev
 | Level | The project | The database | You leave able to |
 |---|---|---|---|
 | 1 Solid | **cinderstock** knows every machine in the company, who had it when, and which ones are vulnerable | PostgreSQL | design a database in clear parts, keep history, test it, and find out why it's slow |
-| 2 Running | an alarm desk that takes in events day and night while people work with them | PostgreSQL and Redis | run a database under load, and change it while it's in use |
+| 2 Running | **smokebell**, an alarm desk that takes in events day and night while people work with them | PostgreSQL and Redis | run a database under load, and change it while it's in use |
 | 3 Engine | one detection rule, translated for SQL, KQL and MongoDB, with a machine that checks that all three agree | all three languages | build a tool on top of databases, and prove that it's right |
 | 4 Expert | data for many customers that stays correct while servers fail | PostgreSQL and MongoDB, each on several servers | say exactly what your data survives, and test it by breaking things |
 
-Level 1 is written, and the others follow in the next releases.
+Levels 1 and 2 are written, and the others follow in the next releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the monthly sales report](/tracks/sql-foundations/s03-sales-report) and [the SSH log](/tracks/sql-foundations/s04-auth-log-hunt) in the SQL track. If you can follow those two, start here.
@@ -49,6 +49,19 @@ Every lesson ends with a database that you can build from nothing with one comma
 | F1.5 | run every night without you | guards, roles, query plans with 5,000 machines, CI |
 
 You need PostgreSQL 16 or newer, `psql` and `bash`, and no other programming language. The code is tested on PostgreSQL 16, 17, 18 and 19. All data is invented.
+
+## Level 2: smokebell
+
+| Lesson | The desk can now... | You'll learn |
+|---|---|---|
+| F2.1 | take in events and store each one exactly once | keys that make sending twice safe, batches, what a commit promises |
+| F2.2 | judge them with many workers, and call people | a queue with `SKIP LOCKED`, one alarm per attack, outbox and lease |
+| F2.3 | be used by many people at once | what belongs in Redis, races, stampedes, living without Redis |
+| F2.4 | change a table of ten million rows while it's in use | locks, add-fill-tighten, `CONCURRENTLY`, two versions at once |
+| F2.5 | drop a day of events in a tenth of a second | partitions, `VACUUM`, long transactions |
+| F2.6 | lose every one of its parts within a minute | connection pools, the numbers that matter, testing by breaking |
+
+You need Docker for PostgreSQL and Redis, and Python 3.11 or newer. The sensors and workers are written in Python, and you should be able to read it. The code is tested on PostgreSQL 16, 17, 18 and 19 with Redis 8.
 
 ## Related
 

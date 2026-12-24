@@ -530,6 +530,630 @@
       "answer": "B",
       "category": "F1.5: Every night, without you",
       "explanation": "Approved output shows what a change does to a real report. It's only worth something if somebody reads the difference."
+    },
+    {
+      "id": "f2-1-q1",
+      "type": "multiple-choice",
+      "prompt": "A sensor sends a batch and gets no answer. What does it know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The batch is lost, since every stored batch is answered"
+        },
+        {
+          "id": "B",
+          "text": "Nothing: the batch may be stored, or it may be lost"
+        },
+        {
+          "id": "C",
+          "text": "The batch is stored, since only the answer can be lost"
+        },
+        {
+          "id": "D",
+          "text": "The batch is half stored, up to where the line broke"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: Never lose an event",
+      "explanation": "Losing the batch and losing the answer look the same from the sensor's side. So it sends again, and the key makes that harmless."
+    },
+    {
+      "id": "f2-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Each sensor numbers its events 1, 2, 3 and so on. What does that give you that a random UUID doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Events that come twice are kept out"
+        },
+        {
+          "id": "B",
+          "text": "Two sensors never use the same key"
+        },
+        {
+          "id": "C",
+          "text": "The database can store them in any order"
+        },
+        {
+          "id": "D",
+          "text": "You can see that an event is missing"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: Never lose an event",
+      "explanation": "Both keep out doubles. But only numbers without holes show a gap."
+    },
+    {
+      "id": "f2-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you risk with `synchronous_commit = off`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Events that were confirmed can be gone after a crash"
+        },
+        {
+          "id": "B",
+          "text": "Events can be stored twice when two sensors send at once"
+        },
+        {
+          "id": "C",
+          "text": "The tables can be damaged so that PostgreSQL won't start"
+        },
+        {
+          "id": "D",
+          "text": "Events can appear in the table in the wrong order"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: Never lose an event",
+      "explanation": "PostgreSQL says \"done\" before the data is on the disk. In the lesson, 110 confirmed events were gone after a crash. The tables themselves stay intact."
+    },
+    {
+      "id": "f2-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Storing 100 events per commit was about thirty times as fast as one per commit. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL compresses rows that arrive in the same batch"
+        },
+        {
+          "id": "B",
+          "text": "Rows in a batch aren't checked against the primary key"
+        },
+        {
+          "id": "C",
+          "text": "A commit costs about the same for one event as for a hundred"
+        },
+        {
+          "id": "D",
+          "text": "A batch uses all processor cores, and a single row only one"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: Never lose an event",
+      "explanation": "Each commit means a trip to the server and a wait for the disk. A batch shares that cost."
+    },
+    {
+      "id": "f2-2-q1",
+      "type": "multiple-choice",
+      "prompt": "A reader remembers the last `id` and asks for everything above it. Why does it miss rows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two rows can get the same id when many connections write"
+        },
+        {
+          "id": "B",
+          "text": "PostgreSQL gives out ids in a random order under load"
+        },
+        {
+          "id": "C",
+          "text": "A row with a lower id can become visible after a higher one"
+        },
+        {
+          "id": "D",
+          "text": "Rows are moved to a new id when they're updated later"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: A queue that loses nothing",
+      "explanation": "An id is given out when the row is written, and the row is visible after the commit. The two orders differ as soon as several connections write."
+    },
+    {
+      "id": "f2-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `SKIP LOCKED` do in the query of a worker?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It passes over jobs that another worker is holding"
+        },
+        {
+          "id": "B",
+          "text": "It unlocks jobs whose worker has died in the meantime"
+        },
+        {
+          "id": "C",
+          "text": "It lets two workers handle the same job at the same time"
+        },
+        {
+          "id": "D",
+          "text": "It waits for a locked job, but for a short time only"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: A queue that loses nothing",
+      "explanation": "Without it, all workers want the same first jobs, and eight of them do the work of one."
+    },
+    {
+      "id": "f2-2-q3",
+      "type": "multiple-choice",
+      "prompt": "A worker is killed after it deleted its jobs, but before the commit. What happens to the jobs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're lost, because they had already been deleted"
+        },
+        {
+          "id": "B",
+          "text": "They're in the queue again, because nothing was committed"
+        },
+        {
+          "id": "C",
+          "text": "They're in the table `stuck`, where a person finds them"
+        },
+        {
+          "id": "D",
+          "text": "They come back when a lease of 30 seconds has run out"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: A queue that loses nothing",
+      "explanation": "Taking the jobs and writing the result is one transaction. PostgreSQL undoes all of it."
+    },
+    {
+      "id": "f2-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can the message about an alarm go out twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two alarms can be opened for one attack at the same time"
+        },
+        {
+          "id": "B",
+          "text": "The unique index on open alarms doesn't cover messages"
+        },
+        {
+          "id": "C",
+          "text": "PostgreSQL repeats a transaction that was interrupted"
+        },
+        {
+          "id": "D",
+          "text": "The sender can die after the call and before it notes that"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: A queue that loses nothing",
+      "explanation": "A call to the outside can't be undone or committed together with the database. So it happens at least once, with a key that lets the other side drop the second one."
+    },
+    {
+      "id": "f2-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these belongs in Redis, as smokebell uses it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Who has taken an alarm to work on it"
+        },
+        {
+          "id": "B",
+          "text": "Which events nobody has judged so far"
+        },
+        {
+          "id": "C",
+          "text": "Which messages still have to be sent"
+        },
+        {
+          "id": "D",
+          "text": "Who's looking at an alarm right now"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: What may be forgotten",
+      "explanation": "If it's gone, it's back within seconds. The other three are work, and losing them means that something is never done, or done twice."
+    },
+    {
+      "id": "f2-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a stampede?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sensor sends more events than its limit allows it to"
+        },
+        {
+          "id": "B",
+          "text": "A cached value expires, and everyone works it out at once"
+        },
+        {
+          "id": "C",
+          "text": "Too many keys in Redis are deleted at the same moment"
+        },
+        {
+          "id": "D",
+          "text": "All workers wait for the same row in the table of jobs"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: What may be forgotten",
+      "explanation": "In the lesson, sixty screens caused 133 queries in ten seconds that way. With one caller doing the work and the others showing the old value, there were 5."
+    },
+    {
+      "id": "f2-3-q3",
+      "type": "multiple-choice",
+      "prompt": "A sensor sends far too much. Why does it get the answer \"later\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps its events and sends them again, so none is lost"
+        },
+        {
+          "id": "B",
+          "text": "PostgreSQL can't store events that arrive too quickly"
+        },
+        {
+          "id": "C",
+          "text": "The events are put in Redis until there's more time"
+        },
+        {
+          "id": "D",
+          "text": "A sensor that's told to wait is broken and gets replaced"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: What may be forgotten",
+      "explanation": "This is backpressure. Whoever is too fast waits at their own place, and the others aren't disturbed."
+    },
+    {
+      "id": "f2-3-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is an error from Redis that's quietly swallowed a danger in tests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The test takes longer, because it waits for the timeout"
+        },
+        {
+          "id": "B",
+          "text": "Redis then deletes the keys that the next test needs"
+        },
+        {
+          "id": "C",
+          "text": "The answer without Redis can look just like the right one"
+        },
+        {
+          "id": "D",
+          "text": "The test runner can't show errors from other programs"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: What may be forgotten",
+      "explanation": "A command with a mistake in it returned \"nobody else is looking\", and that's what the test expected. So the tests also check that Redis never failed."
+    },
+    {
+      "id": "f2-4-q1",
+      "type": "multiple-choice",
+      "prompt": "`ALTER TABLE ... ADD COLUMN` takes a millisecond. Why could it stop all sensors for five seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It wrote the new column into each of the ten million rows"
+        },
+        {
+          "id": "B",
+          "text": "It had to check the new column in every index of the table"
+        },
+        {
+          "id": "C",
+          "text": "It waited for a report, and everyone else waited behind it"
+        },
+        {
+          "id": "D",
+          "text": "It cut the connections of the sensors, and they came back"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Change it while it's in use",
+      "explanation": "Locks are handed out in order. A waiting `ALTER TABLE` blocks all who come after it, although they'd get along with the report."
+    },
+    {
+      "id": "f2-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `NOT VALID` mean for a new `CHECK` constraint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It holds for new rows, and the old ones aren't checked yet"
+        },
+        {
+          "id": "B",
+          "text": "It's written down, but it holds for no row at all so far"
+        },
+        {
+          "id": "C",
+          "text": "It holds for old rows, and new ones may still break it"
+        },
+        {
+          "id": "D",
+          "text": "It's checked at the end of each transaction, not before"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Change it while it's in use",
+      "explanation": "So adding it takes no time. `VALIDATE CONSTRAINT` checks the old rows later, with a lock that lets others read and write."
+    },
+    {
+      "id": "f2-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does smokebell separate `deploy` and `deploy finish`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PostgreSQL allows only one change of a table at a time"
+        },
+        {
+          "id": "B",
+          "text": "The second part can only run when nobody is connected"
+        },
+        {
+          "id": "C",
+          "text": "The first part is a test, and only the second is real"
+        },
+        {
+          "id": "D",
+          "text": "For a while, the old and the new version run side by side"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Change it while it's in use",
+      "explanation": "First comes what the old version can live with. What only the new one can live with has to wait until the old one is gone."
+    },
+    {
+      "id": "f2-4-q4",
+      "type": "multiple-choice",
+      "prompt": "`CREATE INDEX CONCURRENTLY` fails halfway. What's true afterwards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing is left, because the transaction was undone"
+        },
+        {
+          "id": "B",
+          "text": "A broken index is there, and it slows down every write"
+        },
+        {
+          "id": "C",
+          "text": "The index works, but only for the rows it had reached"
+        },
+        {
+          "id": "D",
+          "text": "The table can't be written to until the index is dropped"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Change it while it's in use",
+      "explanation": "It can't run inside a transaction, so nothing is undone. The broken index has to be dropped before the next try."
+    },
+    {
+      "id": "f2-5-q1",
+      "type": "multiple-choice",
+      "prompt": "You delete a million rows. Why does the table stay as big as before?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows are moved to the end of the table as a backup"
+        },
+        {
+          "id": "B",
+          "text": "The rows are only marked, and their space is reused later"
+        },
+        {
+          "id": "C",
+          "text": "The table shrinks only when the server is started again"
+        },
+        {
+          "id": "D",
+          "text": "The rows stay until the whole day they belong to is over"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: Throw old days away",
+      "explanation": "Someone with an older view may still need them. `VACUUM` frees the space for new rows later, and the file normally keeps its size."
+    },
+    {
+      "id": "f2-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Ten million rows became part of the new table in 0.2 seconds. How?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows were copied before, while the sensors were writing"
+        },
+        {
+          "id": "B",
+          "text": "The rows were moved by several workers at the same time"
+        },
+        {
+          "id": "C",
+          "text": "The rows are still in the old table, and a view joins both"
+        },
+        {
+          "id": "D",
+          "text": "The old table was attached as a part, and no row was moved"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: Throw old days away",
+      "explanation": "A validated rule had already shown which days the old table holds. So only PostgreSQL's own lists had to change."
+    },
+    {
+      "id": "f2-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the table divided by `at` and not by `taken_in`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`at` is the same each time an event is sent"
+        },
+        {
+          "id": "B",
+          "text": "`at` is always later than the time of storing"
+        },
+        {
+          "id": "C",
+          "text": "`taken_in` can be empty for a few events"
+        },
+        {
+          "id": "D",
+          "text": "PostgreSQL can't divide a table by `now()`"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: Throw old days away",
+      "explanation": "The key has to contain the column that divides the table. With `taken_in`, an event that's sent again after midnight would be stored twice."
+    },
+    {
+      "id": "f2-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A transaction with a fixed view does nothing for an hour. Why does the queue get slow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It holds a lock on the queue that the workers wait for"
+        },
+        {
+          "id": "B",
+          "text": "It uses up the memory that the workers need for sorting"
+        },
+        {
+          "id": "C",
+          "text": "Dead rows can't be cleaned up while it may still see them"
+        },
+        {
+          "id": "D",
+          "text": "It keeps new jobs from becoming visible to the workers"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: Throw old days away",
+      "explanation": "The workers have to walk past more and more dead rows. In the lesson a batch took ten times as long after 70 seconds."
+    },
+    {
+      "id": "f2-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do 500 sensors get by with 15 connections to PostgreSQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each connection can run 40 queries at the same time"
+        },
+        {
+          "id": "B",
+          "text": "Most of their events are kept in Redis for some time"
+        },
+        {
+          "id": "C",
+          "text": "Each of them needs one for a few milliseconds only"
+        },
+        {
+          "id": "D",
+          "text": "Most of them are turned away and give up for good"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.6: A minute of storm",
+      "explanation": "The pool lends a connection and takes it back. The sensors take turns."
+    },
+    {
+      "id": "f2-6-q2",
+      "type": "multiple-choice",
+      "prompt": "Which number says best whether the workers keep up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The age of the oldest job"
+        },
+        {
+          "id": "B",
+          "text": "The number of jobs waiting"
+        },
+        {
+          "id": "C",
+          "text": "The number of workers running"
+        },
+        {
+          "id": "D",
+          "text": "The jobs finished since the start"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.6: A minute of storm",
+      "explanation": "Thousands of jobs can be a moment's work. But if one has waited for a minute and a half, something's wrong."
+    },
+    {
+      "id": "f2-6-q3",
+      "type": "multiple-choice",
+      "prompt": "In the storm with a careless sensor, an attack was lost. Why did the check of the alarms still pass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It had been written by the same person as the rule"
+        },
+        {
+          "id": "B",
+          "text": "It could only judge the events that had been stored"
+        },
+        {
+          "id": "C",
+          "text": "It ran before the last jobs in the queue were done"
+        },
+        {
+          "id": "D",
+          "text": "It counted alarms that were opened by other attacks"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.6: A minute of storm",
+      "explanation": "What never arrived can't be found in what's there. Only the numbers of the events showed that something was missing."
+    },
+    {
+      "id": "f2-6-q4",
+      "type": "multiple-choice",
+      "prompt": "What's a clean stop good for, if the system also survives `kill -9`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It prevents events from being stored more than once"
+        },
+        {
+          "id": "B",
+          "text": "It makes sure that no confirmed event can be lost"
+        },
+        {
+          "id": "C",
+          "text": "It's needed so that PostgreSQL can finish its work"
+        },
+        {
+          "id": "D",
+          "text": "It saves work that would have to be done again"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.6: A minute of storm",
+      "explanation": "The system has to be right without it. With it, no batch has to be sent or judged a second time."
     }
   ]
 }

@@ -11,28 +11,44 @@
       "name": "Dirty data handler",
       "tier": "foothold",
       "about": "You loaded three messy exports without losing a line, and listed every value that couldn't be read.",
-      "needs": { "lessons": ["databases-full-scale/f1-1-raw-files"] }
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f1-1-raw-files"
+        ]
+      }
     },
     {
       "id": "identity-resolver",
       "name": "Identity resolver",
       "tier": "foothold",
       "about": "You worked out which lines are the same machine, and weren't fooled by a shared dock or a fake serial number.",
-      "needs": { "lessons": ["databases-full-scale/f1-2-same-machine"] }
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f1-2-same-machine"
+        ]
+      }
     },
     {
       "id": "timeline-keeper",
       "name": "Timeline keeper",
       "tier": "foothold",
       "about": "You built a history that says which machine had an IP address on the night of an incident.",
-      "needs": { "lessons": ["databases-full-scale/f1-3-history"] }
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f1-3-history"
+        ]
+      }
     },
     {
       "id": "patch-gap",
       "name": "Patch gap measured",
       "tier": "foothold",
       "about": "You matched installed programs against advisories, and measured for how many days each hole was open.",
-      "needs": { "lessons": ["databases-full-scale/f1-4-vulnerable"] }
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f1-4-vulnerable"
+        ]
+      }
     },
     {
       "id": "asset-intelligence",
@@ -40,7 +56,84 @@
       "tier": "escalation",
       "about": "You finished cinderstock: it refuses files that can't be true, and reports every weak machine each night.",
       "needs": {
-        "lessons": ["databases-full-scale/f1-1-raw-files", "databases-full-scale/f1-2-same-machine", "databases-full-scale/f1-3-history", "databases-full-scale/f1-4-vulnerable", "databases-full-scale/f1-5-nightly"]
+        "lessons": [
+          "databases-full-scale/f1-1-raw-files",
+          "databases-full-scale/f1-2-same-machine",
+          "databases-full-scale/f1-3-history",
+          "databases-full-scale/f1-4-vulnerable",
+          "databases-full-scale/f1-5-nightly"
+        ]
+      }
+    },
+    {
+      "id": "replay-resistant",
+      "name": "Replay resistant",
+      "tier": "foothold",
+      "about": "You stored every event exactly once, although the network lost answers and connections were cut.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f2-1-taking-in"
+        ]
+      }
+    },
+    {
+      "id": "alert-correlator",
+      "name": "Alert correlator",
+      "tier": "foothold",
+      "about": "You turned thousands of events into one alarm per attack, with workers that were killed while they worked.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f2-2-queue"
+        ]
+      }
+    },
+    {
+      "id": "stampede-breaker",
+      "name": "Stampede breaker",
+      "tier": "foothold",
+      "about": "You showed sixty screens the same numbers with 5 queries instead of 600, and kept the desk running without Redis.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f2-3-redis"
+        ]
+      }
+    },
+    {
+      "id": "hot-patcher",
+      "name": "Hot patcher",
+      "tier": "foothold",
+      "about": "You changed a table with millions of rows while sensors were writing to it, and hardly anyone had to wait.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f2-4-in-use"
+        ]
+      }
+    },
+    {
+      "id": "retention-enforcer",
+      "name": "Retention enforcer",
+      "tier": "foothold",
+      "about": "You split a table into days while it was in use, and dropped a million old events in a tenth of a second.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f2-5-old-days"
+        ]
+      }
+    },
+    {
+      "id": "storm-survivor",
+      "name": "Storm survivor",
+      "tier": "escalation",
+      "about": "You killed every part of your alarm desk within a minute, PostgreSQL included, and proved that no event was lost.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f2-1-taking-in",
+          "databases-full-scale/f2-2-queue",
+          "databases-full-scale/f2-3-redis",
+          "databases-full-scale/f2-4-in-use",
+          "databases-full-scale/f2-5-old-days",
+          "databases-full-scale/f2-6-storm"
+        ]
       }
     }
   ]
