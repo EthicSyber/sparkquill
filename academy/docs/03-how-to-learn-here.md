@@ -13,6 +13,7 @@ summary: The tracks, the lesson format, the callout boxes, notes, and how lesson
 | [Cinderdeep](/tracks/cinderdeep) | one project: a stealth roguelike for the terminal | practising C# on game problems: random levels, line of sight, path finding, replays |
 | [Small C# tools](/tracks/csharp-tools) | six separate tools, one for each lesson, in any order | useful programs in an evening: files, Git, the web, encryption, parsing, networking |
 | [ASP.NET Core](/tracks/aspnet) | full tutorial, a project per module | building web APIs and apps with .NET |
+| [Django](/tracks/django) | one small site, then a help desk, then full-scale projects | building web applications in Python, from the first page to sites that hold up |
 | [JavaScript](/tracks/javascript) | full tutorial, runnable examples | the language of the browser, from zero |
 | [HTML & CSS](/tracks/html-css) | full tutorial, live resizable previews | page structure, styling, layout and accessibility |
 

@@ -1,0 +1,406 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "django-quiz",
+  "title": "Django: lesson quiz",
+  "description": "One short quiz per written lesson of the Django track in the Academy. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "python",
+    "web",
+    "django"
+  ],
+  "questions": [
+    {
+      "id": "d00-q1",
+      "type": "multiple-choice",
+      "prompt": "A visitor asks for an address that two patterns in `urlpatterns` fit. Which view answers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The view of the longest pattern in the list that fits"
+        },
+        {
+          "id": "B",
+          "text": "The view whose pattern was added to the file last"
+        },
+        {
+          "id": "C",
+          "text": "The view of the first pattern in the list that fits"
+        },
+        {
+          "id": "D",
+          "text": "Neither: Django stops and reports a conflict"
+        }
+      ],
+      "answer": "C",
+      "category": "D0: A Django site on your own machine",
+      "explanation": "Django reads the patterns from top to bottom and stops at the first match. Put the more exact pattern above the more general one."
+    },
+    {
+      "id": "d00-q2",
+      "type": "multiple-choice",
+      "prompt": "You ran `startapp vault`, wrote a template in it, and Django says that the template doesn't exist. What do you check first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That `vault` is listed in `INSTALLED_APPS`"
+        },
+        {
+          "id": "B",
+          "text": "That `DEBUG` is set to `False` in the settings"
+        },
+        {
+          "id": "C",
+          "text": "That the database tables were made with `migrate`"
+        },
+        {
+          "id": "D",
+          "text": "That `runserver` was started on port 8000"
+        }
+      ],
+      "answer": "A",
+      "category": "D0: A Django site on your own machine",
+      "explanation": "Django doesn't look inside an app until it's in `INSTALLED_APPS`. Templates that don't exist and models without tables are the usual signs."
+    },
+    {
+      "id": "d00-q3",
+      "type": "multiple-choice",
+      "prompt": "A view returns `HttpResponse(f\"<h1>Hello {name}</h1>\")`, and `name` comes from the address. What's the danger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name can be too long, and then the server runs out of memory"
+        },
+        {
+          "id": "B",
+          "text": "The f-string can run Python code that a visitor puts in the address"
+        },
+        {
+          "id": "C",
+          "text": "The page is stored on the server and later shown to all other visitors"
+        },
+        {
+          "id": "D",
+          "text": "A link can put a script in your page, run with the visitor's session"
+        }
+      ],
+      "answer": "D",
+      "category": "D0: A Django site on your own machine",
+      "explanation": "That's cross-site scripting. The attacker chooses the text, and somebody who's signed in clicks the link. `format_html` or a template escapes the value."
+    },
+    {
+      "id": "d01-q1",
+      "type": "multiple-choice",
+      "prompt": "Your page shows the layout, but not the text you added to the child template. What's the most likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The template is missing a `{% load static %}` line"
+        },
+        {
+          "id": "B",
+          "text": "The text is outside a block that the layout has"
+        },
+        {
+          "id": "C",
+          "text": "The view passed the text without escaping it first"
+        },
+        {
+          "id": "D",
+          "text": "The layout was changed after the server started"
+        }
+      ],
+      "answer": "B",
+      "category": "D1: Pages from templates",
+      "explanation": "In a template with `extends`, everything outside a block is dropped without an error. A block with a name that the layout doesn't have is dropped too."
+    },
+    {
+      "id": "d01-q2",
+      "type": "multiple-choice",
+      "prompt": "In a template you write `{{ snippet.titel }}` by mistake. What does the visitor see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A 500 page, because the name is unknown"
+        },
+        {
+          "id": "B",
+          "text": "Nothing in that place, and no error"
+        },
+        {
+          "id": "C",
+          "text": "The text `snippet.titel` in the page"
+        },
+        {
+          "id": "D",
+          "text": "The word `None` in place of the title"
+        }
+      ],
+      "answer": "B",
+      "category": "D1: Pages from templates",
+      "explanation": "A name that can't be found becomes an empty text. When a value is missing from a page, look for a spelling mistake first."
+    },
+    {
+      "id": "d01-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is still dangerous, even though Django escapes `{{ … }}` by itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`<p>{{ notes }}</p>`, when a visitor typed the notes"
+        },
+        {
+          "id": "B",
+          "text": "`<p>{{ title|upper }}</p>`, when a visitor typed the title"
+        },
+        {
+          "id": "C",
+          "text": "`<td title=\"{{ name }}\">`, when a visitor typed the name"
+        },
+        {
+          "id": "D",
+          "text": "`<a href=\"{{ link }}\">`, when a visitor typed the link"
+        }
+      ],
+      "answer": "D",
+      "category": "D1: Pages from templates",
+      "explanation": "A link such as `javascript:alert(1)` has no character that needs escaping. Check that it starts with `https://` before you save it."
+    },
+    {
+      "id": "d02-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `makemigrations` do to the database?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: it writes a file with the steps"
+        },
+        {
+          "id": "B",
+          "text": "It makes the new tables and columns"
+        },
+        {
+          "id": "C",
+          "text": "It empties the tables that have changed"
+        },
+        {
+          "id": "D",
+          "text": "It checks that the tables fit the models"
+        }
+      ],
+      "answer": "A",
+      "category": "D2: The database, in Python",
+      "explanation": "`makemigrations` compares the models with the earlier migrations and writes the difference down. `migrate` then carries the steps out."
+    },
+    {
+      "id": "d02-q2",
+      "type": "multiple-choice",
+      "prompt": "A script calls `save()` on an object with a shell that isn't one of the choices. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's saved with the default shell in its place"
+        },
+        {
+          "id": "B",
+          "text": "It fails, because the table refuses the value"
+        },
+        {
+          "id": "C",
+          "text": "It's saved, because `save()` doesn't check choices"
+        },
+        {
+          "id": "D",
+          "text": "It fails with a `ValidationError` from the model"
+        }
+      ],
+      "answer": "C",
+      "category": "D2: The database, in Python",
+      "explanation": "Choices are checked by `full_clean()`, which forms and the admin call for you. In a script, call it yourself or add a constraint to the table."
+    },
+    {
+      "id": "d02-q3",
+      "type": "multiple-choice",
+      "prompt": "When does `Snippet.objects.filter(risky=True)` ask the database?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As soon as the line has been run"
+        },
+        {
+          "id": "B",
+          "text": "When the view returns its response"
+        },
+        {
+          "id": "C",
+          "text": "When you use the result, for example in a loop"
+        },
+        {
+          "id": "D",
+          "text": "Only when you call `.save()` on it"
+        }
+      ],
+      "answer": "C",
+      "category": "D2: The database, in Python",
+      "explanation": "A QuerySet is a question. You can keep adding to it, and the database is only asked when the rows are needed."
+    },
+    {
+      "id": "d03-q1",
+      "type": "multiple-choice",
+      "prompt": "Grace may change commands, but the admin won't let her in. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Staff status on her account"
+        },
+        {
+          "id": "B",
+          "text": "Superuser status on her account"
+        },
+        {
+          "id": "C",
+          "text": "A second group with more rights"
+        },
+        {
+          "id": "D",
+          "text": "The permission to view users"
+        }
+      ],
+      "answer": "A",
+      "category": "D3: The admin, an editor for free",
+      "explanation": "Staff status decides who may enter the admin at all. Permissions decide what they can do there."
+    },
+    {
+      "id": "d03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a bulk action that changes data need `permissions=[\"change\"]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Without it, the action only runs on one row at a time"
+        },
+        {
+          "id": "B",
+          "text": "Without it, the change isn't saved in the database"
+        },
+        {
+          "id": "C",
+          "text": "Without it, only superusers can see it in the menu"
+        },
+        {
+          "id": "D",
+          "text": "Without it, people who may only look can run it too"
+        }
+      ],
+      "answer": "D",
+      "category": "D3: The admin, an editor for free",
+      "explanation": "The admin protects its own pages, but it can't know what your method does. The setting ties the action to a right."
+    },
+    {
+      "id": "d03-q3",
+      "type": "multiple-choice",
+      "prompt": "Django stores a password after 1,500,000 rounds of hashing. What are the rounds for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They make it possible to send the password to a user who lost it"
+        },
+        {
+          "id": "B",
+          "text": "They make each guess slow for someone who stole the database"
+        },
+        {
+          "id": "C",
+          "text": "They make the stored text short enough to fit in its column"
+        },
+        {
+          "id": "D",
+          "text": "They make sure that no two users can have the same password"
+        }
+      ],
+      "answer": "B",
+      "category": "D3: The admin, an editor for free",
+      "explanation": "A hash can't be turned back, only guessed. The rounds cost you a moment at sign-in, and cost an attacker that moment for every guess."
+    },
+    {
+      "id": "d04-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is `fields = \"__all__\"` in a `ModelForm` a bad habit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The form gets slower with every field in the model"
+        },
+        {
+          "id": "B",
+          "text": "A field you add to the model later can be set by any visitor"
+        },
+        {
+          "id": "C",
+          "text": "The form then skips the length checks from the model"
+        },
+        {
+          "id": "D",
+          "text": "The fields are shown in a random order on the page"
+        }
+      ],
+      "answer": "B",
+      "category": "D4: Forms you can trust",
+      "explanation": "That's mass assignment. Name the fields that visitors may set, and a new `owner` or `approved` field stays out of their reach."
+    },
+    {
+      "id": "d04-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the CSRF token prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the visitor is signed in to your site"
+        },
+        {
+          "id": "B",
+          "text": "That the form's fields were filled in correctly"
+        },
+        {
+          "id": "C",
+          "text": "That the connection to the server is encrypted"
+        },
+        {
+          "id": "D",
+          "text": "That the form came from one of your own pages"
+        }
+      ],
+      "answer": "D",
+      "category": "D4: Forms you can trust",
+      "explanation": "Another site can make a browser send a request to yours, but it can't read your pages. So it can't know the token."
+    },
+    {
+      "id": "d04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a view answer a successful POST with a redirect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that a reload doesn't send the form a second time"
+        },
+        {
+          "id": "B",
+          "text": "So that the browser can check the CSRF token again"
+        },
+        {
+          "id": "C",
+          "text": "So that the database has time to finish saving the row"
+        },
+        {
+          "id": "D",
+          "text": "So that the message about success is shown on every page"
+        }
+      ],
+      "answer": "A",
+      "category": "D4: Forms you can trust",
+      "explanation": "Without the redirect, the page itself is the answer to the POST, and reloading it repeats the POST: two orders, two payments."
+    }
+  ]
+}

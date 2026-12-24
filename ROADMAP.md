@@ -248,6 +248,12 @@ One track per language with four large programs, from solid to expert, each grow
 - 🔨 Python: ✅ level 1, flintcheck, a network configuration auditor (F1.1–F1.5, 1.25.2); ⬜ level 2, beaconwatch, a service that watches others day and night; ⬜ level 3, coaldb, an SQL database with its own files; ⬜ level 4, hearthring, a store on five machines that survives failures
 - ⬜ C, C#, JavaScript and databases, on the same four levels
 
+## Academy, deeper 🔨
+
+Longer tracks that end in full-scale projects, released in stages next to the milestones above.
+
+- 🔨 **Django track** (D0–D22): a command vault, the Emberdesk help desk, then full-scale projects. D0–D4 written, the rest outlined
+
 ## v2.0: Sharing 💭
 
 Needs decisions before work starts.

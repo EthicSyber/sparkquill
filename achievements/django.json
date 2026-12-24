@@ -1,0 +1,45 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "django",
+  "title": "Django",
+  "mark": "DJ",
+  "group": "academy",
+  "order": 25,
+  "achievements": [
+    {
+      "id": "request-tracer",
+      "name": "Request tracer",
+      "tier": "foothold",
+      "about": "You followed a request from the address bar to your own function, then put a script in your own page and closed the hole.",
+      "needs": {
+        "lessons": [
+          "django/d00-setup"
+        ]
+      }
+    },
+    {
+      "id": "vault-builder",
+      "name": "Vault builder",
+      "tier": "foothold",
+      "about": "You built pages from templates, moved the data into a database and wrote a loader that can run twice without harm.",
+      "needs": {
+        "lessons": [
+          "django/d01-pages-and-templates",
+          "django/d02-the-database"
+        ]
+      }
+    },
+    {
+      "id": "forgery-blocker",
+      "name": "Forgery blocker",
+      "tier": "escalation",
+      "about": "You had a forged form and a colleague without the right both answered with 403, and kept real passwords out of the vault.",
+      "needs": {
+        "lessons": [
+          "django/d03-the-admin",
+          "django/d04-forms"
+        ]
+      }
+    }
+  ]
+}
