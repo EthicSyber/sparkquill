@@ -135,6 +135,77 @@
           "databases-full-scale/f2-6-storm"
         ]
       }
+    },
+    {
+      "id": "rule-linguist",
+      "name": "Rule linguist",
+      "tier": "foothold",
+      "about": "You designed a language for detection rules, and decided what a rule means when half of an event is missing.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f3-1-meaning"
+        ]
+      }
+    },
+    {
+      "id": "three-valued-thinker",
+      "name": "Three-valued thinker",
+      "tier": "foothold",
+      "about": "You translated rules to SQL that never answers \"don't know\", and proved it with 768 conditions.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f3-2-sql"
+        ]
+      }
+    },
+    {
+      "id": "strict-matcher",
+      "name": "Strict matcher",
+      "tier": "foothold",
+      "about": "You translated rules to KQL and caught five friendly operators that find more, or less, than the rule says.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f3-3-kql"
+        ]
+      }
+    },
+    {
+      "id": "operator-injection-stopped",
+      "name": "Operator injection stopped",
+      "tier": "foothold",
+      "about": "You built MongoDB pipelines out of rules, and kept a text with a dollar sign from turning into a field.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f3-4-mongodb"
+        ]
+      }
+    },
+    {
+      "id": "boundary-watcher",
+      "name": "Boundary watcher",
+      "tier": "foothold",
+      "about": "You counted attacks in a sliding window in three databases, and caught the one that lies across the full hour.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f3-5-counting"
+        ]
+      }
+    },
+    {
+      "id": "differential-tester",
+      "name": "Differential tester",
+      "tier": "escalation",
+      "about": "You built a machine that invents rules until databases disagree, and planted mistakes to find out what it can't see.",
+      "needs": {
+        "lessons": [
+          "databases-full-scale/f3-1-meaning",
+          "databases-full-scale/f3-2-sql",
+          "databases-full-scale/f3-3-kql",
+          "databases-full-scale/f3-4-mongodb",
+          "databases-full-scale/f3-5-counting",
+          "databases-full-scale/f3-6-machine"
+        ]
+      }
     }
   ]
 }

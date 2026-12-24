@@ -19,10 +19,10 @@ This track takes you from there to the hard end of the craft. There are four lev
 |---|---|---|---|
 | 1 Solid | **cinderstock** knows every machine in the company, who had it when, and which ones are vulnerable | PostgreSQL | design a database in clear parts, keep history, test it, and find out why it's slow |
 | 2 Running | **smokebell**, an alarm desk that takes in events day and night while people work with them | PostgreSQL and Redis | run a database under load, and change it while it's in use |
-| 3 Engine | one detection rule, translated for SQL, KQL and MongoDB, with a machine that checks that all three agree | all three languages | build a tool on top of databases, and prove that it's right |
+| 3 Engine | **embertongue**, one detection rule translated for SQL, KQL and MongoDB, with a machine that checks that all three agree | all three languages | build a tool on top of databases, and prove that it's right |
 | 4 Expert | data for many customers that stays correct while servers fail | PostgreSQL and MongoDB, each on several servers | say exactly what your data survives, and test it by breaking things |
 
-Levels 1 and 2 are written, and the others follow in the next releases.
+Levels 1 to 3 are written, and the last one follows in one of the next releases.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [the monthly sales report](/tracks/sql-foundations/s03-sales-report) and [the SSH log](/tracks/sql-foundations/s04-auth-log-hunt) in the SQL track. If you can follow those two, start here.
@@ -62,6 +62,19 @@ You need PostgreSQL 16 or newer, `psql` and `bash`, and no other programming lan
 | F2.6 | lose every one of its parts within a minute | connection pools, the numbers that matter, testing by breaking |
 
 You need Docker for PostgreSQL and Redis, and Python 3.11 or newer. The sensors and workers are written in Python, and you should be able to read it. The code is tested on PostgreSQL 16, 17, 18 and 19 with Redis 8.
+
+## Level 3: embertongue
+
+| Lesson | The language can now... | You'll learn |
+|---|---|---|
+| F3.1 | be read, explained and judged | small languages, trees, error messages, deciding what a rule means |
+| F3.2 | become SQL | NULL and `NOT`, constants in quotes, tests with nasty values |
+| F3.3 | become KQL | empty and null, friendly operators, a KQL engine on your own computer |
+| F3.4 | become a MongoDB pipeline | expressions, constants that turn into fields, addresses by hand |
+| F3.5 | count in a stretch of time | sliding windows in three ways, running a rule every hour |
+| F3.6 | be checked by a machine and shipped | random tests, shrinking, what tests can't find, speed |
+
+You need Docker for the three databases, and Python 3.11 or newer. Microsoft's KQL engine runs on Intel and AMD processors only. On a Mac with an M chip you do the lessons with PostgreSQL and MongoDB, and the KQL part is checked on GitHub.
 
 ## Related
 

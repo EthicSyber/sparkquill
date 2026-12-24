@@ -1154,6 +1154,630 @@
       "answer": "D",
       "category": "F2.6: A minute of storm",
       "explanation": "The system has to be right without it. With it, no batch has to be sent or judged a second time."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "In embertongue, `port` is missing. What do `port >= 1024` and `not port < 1024` say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both say no, since there's no port to compare"
+        },
+        {
+          "id": "B",
+          "text": "Both say yes, since the two mean the same thing"
+        },
+        {
+          "id": "C",
+          "text": "Both say \"don't know\", so the event is left out"
+        },
+        {
+          "id": "D",
+          "text": "The first says no, and the second says yes"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: One rule, one meaning",
+      "explanation": "A comparison with something missing is false, and `not` turns it round. So two conditions that mean the same in school can differ."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the language have no regular expressions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None of the three databases can search with a pattern"
+        },
+        {
+          "id": "B",
+          "text": "Each database has its own dialect, so a pattern can differ"
+        },
+        {
+          "id": "C",
+          "text": "They can't be written inside of a rule file with quotes"
+        },
+        {
+          "id": "D",
+          "text": "They'd make the judge too slow for a whole day of events"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: One rule, one meaning",
+      "explanation": "All three can do it, but the same pattern may find different things. What can't mean the same everywhere stays out."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the parser turn `!=` into `not` and `==`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every node it doesn't have is one less to translate"
+        },
+        {
+          "id": "B",
+          "text": "Databases answer `==` faster than they answer `!=`"
+        },
+        {
+          "id": "C",
+          "text": "The sign `!` has a special meaning in all databases"
+        },
+        {
+          "id": "D",
+          "text": "Text can't be compared with `!=` if case is ignored"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: One rule, one meaning",
+      "explanation": "Each kind of node has to be translated three times and tested three times. A small tree saves a lot of that."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "What makes the judge a good measure for the databases?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses an index of its own, so that it's never too slow"
+        },
+        {
+          "id": "B",
+          "text": "It asks all three databases and takes the most common answer"
+        },
+        {
+          "id": "C",
+          "text": "It's so short and simple that you can check it by reading"
+        },
+        {
+          "id": "D",
+          "text": "It's written in Python, and Python's comparisons are the standard"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: One rule, one meaning",
+      "explanation": "The judge is slow and has no tricks. It says what a rule means, and the others have to agree with it."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `NOT (\"user\" = 'a')` give in SQL when the user is NULL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True, so `WHERE` lets the row through"
+        },
+        {
+          "id": "B",
+          "text": "False, so `WHERE` leaves the row out"
+        },
+        {
+          "id": "C",
+          "text": "NULL, so `WHERE` leaves the row out"
+        },
+        {
+          "id": "D",
+          "text": "An error, because NULL has no opposite"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: SQL, and the third answer",
+      "explanation": "The comparison gives NULL, and the opposite of \"don't know\" is still \"don't know\". `coalesce(..., false)` around the comparison solves it."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the translation say `lower(... COLLATE \"C\")`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that it changes A to Z only, on every server"
+        },
+        {
+          "id": "B",
+          "text": "So that `É` and `é` count as the same letter"
+        },
+        {
+          "id": "C",
+          "text": "So that PostgreSQL can use an index for it"
+        },
+        {
+          "id": "D",
+          "text": "So that a text with NULL gives an empty one"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: SQL, and the third answer",
+      "explanation": "Without it, the language of the database decides which letters change, and that can be another one on the next server."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the cast to `inet` inside of a `CASE`, and not behind an `AND`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`CASE` can use an index on the address, and `AND` can't"
+        },
+        {
+          "id": "B",
+          "text": "`AND` doesn't work between a text and a network address"
+        },
+        {
+          "id": "C",
+          "text": "`CASE` turns a broken address into the address 0.0.0.0"
+        },
+        {
+          "id": "D",
+          "text": "With `AND`, PostgreSQL may do the cast first and fail"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: SQL, and the third answer",
+      "explanation": "SQL doesn't promise an order for `AND`. One field with `n/a` in it would then end the whole query with an error."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the point of the list in `nasty.py`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It holds the attacks that the finished rules should find"
+        },
+        {
+          "id": "B",
+          "text": "Every operator meets values that have broken things before"
+        },
+        {
+          "id": "C",
+          "text": "It names the values that aren't allowed in the database"
+        },
+        {
+          "id": "D",
+          "text": "It fills the table with enough rows to measure the speed"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: SQL, and the third answer",
+      "explanation": "Three examples you make up show only what you've already thought of. The list crosses 768 conditions with an event for each value."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Which fields need extra care for `not` in KQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text, because it can be null"
+        },
+        {
+          "id": "B",
+          "text": "Numbers, because they can be null"
+        },
+        {
+          "id": "C",
+          "text": "Both, because both can be null"
+        },
+        {
+          "id": "D",
+          "text": "Neither, because nothing is null"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: KQL, where text is never null",
+      "explanation": "Text that's missing is empty in KQL, and a comparison with it is simply false. A number that's missing gives null, and `not` leaves it null."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `Command has \"a\"` say about the text `ab`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because `has` looks for any piece"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because `has` looks at the beginning"
+        },
+        {
+          "id": "C",
+          "text": "No, because `has` looks at the case as well"
+        },
+        {
+          "id": "D",
+          "text": "No, because `has` looks for whole words"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: KQL, where text is never null",
+      "explanation": "`has` is fast because it uses an index over words. `ab` contains the letter, but it isn't the word `a`."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does embertongue write `translate` and not `tolower` in KQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`tolower` also changes letters such as `É`"
+        },
+        {
+          "id": "B",
+          "text": "`tolower` is slower than `translate` is"
+        },
+        {
+          "id": "C",
+          "text": "`tolower` gives null for an empty text"
+        },
+        {
+          "id": "D",
+          "text": "`tolower` can't be used inside of `where`"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: KQL, where text is never null",
+      "explanation": "The judge knows only A to Z. `translate` changes exactly the 26 letters that we name, and it's the slower one."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "The tests are in a class that knows no database. What does that give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tests run without a database, so they're much faster"
+        },
+        {
+          "id": "B",
+          "text": "A test that fails is skipped for the other databases"
+        },
+        {
+          "id": "C",
+          "text": "A new engine has to pass all of them with a few lines"
+        },
+        {
+          "id": "D",
+          "text": "Each database gets tests that were made to fit it best"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: KQL, where text is never null",
+      "explanation": "Each engine only says \"that's me\". So nobody can write kinder tests for the third database than for the first."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "In a MongoDB expression, `$lt` compares a missing port with 10. What comes out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Null, because a missing port can't be compared"
+        },
+        {
+          "id": "B",
+          "text": "False, because a missing port isn't a number"
+        },
+        {
+          "id": "C",
+          "text": "True, because null comes before all numbers"
+        },
+        {
+          "id": "D",
+          "text": "An error, because the two types don't match"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: MongoDB, a query made of data",
+      "explanation": "MongoDB has one order for all values of all types, and null is near its beginning. So check for null first."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `{\"$eq\": [\"$who.name\", \"$a\"]}` compare the name with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the value of the field `a`"
+        },
+        {
+          "id": "B",
+          "text": "With the text `$a`, dollar included"
+        },
+        {
+          "id": "C",
+          "text": "With the text `a`, without the dollar"
+        },
+        {
+          "id": "D",
+          "text": "With a variable that the shell sets"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: MongoDB, a query made of data",
+      "explanation": "In an expression, a text that begins with `$` is the name of a field. `$literal` makes a constant of it."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "`$indexOfCP` finds nothing and says −1. Why did that make a wrong `endswith`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "MongoDB counts places in a text from the end backwards"
+        },
+        {
+          "id": "B",
+          "text": "For an empty text, length minus length is −1 as well"
+        },
+        {
+          "id": "C",
+          "text": "−1 counts as true, like every number that isn't zero"
+        },
+        {
+          "id": "D",
+          "text": "`$eq` treats two negative numbers as if they were equal"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: MongoDB, a query made of data",
+      "explanation": "0 minus 1 is −1, and \"not found\" is −1 too. They're equal, so an event without a user \"ended in a\"."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `$ifNull` do in front of every field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It leaves out documents that don't have the field"
+        },
+        {
+          "id": "B",
+          "text": "It stores `null` in documents without the field"
+        },
+        {
+          "id": "C",
+          "text": "It lets MongoDB use an index on a nested field"
+        },
+        {
+          "id": "D",
+          "text": "It makes \"isn't there\" and `null` the same thing"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: MongoDB, a query made of data",
+      "explanation": "For an expression these are two things, and `$eq` with null is false for a field that isn't there."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Windows go by the clock, 03:00 to 03:05 and so on, and the limit is 10. What's missed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ten attempts that all come in the same second"
+        },
+        {
+          "id": "B",
+          "text": "Ten attempts between 03:01 and 03:04 that day"
+        },
+        {
+          "id": "C",
+          "text": "Attempts from two addresses at the same time"
+        },
+        {
+          "id": "D",
+          "text": "Nine attempts at 03:04 and nine more at 03:06"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Counting in a stretch of time",
+      "explanation": "Each window sees nine. A sliding window looks back five minutes from every event, and sees eighteen."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `RANGE ... CURRENT ROW` include that `ROWS ... CURRENT ROW` doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The row that's being looked at itself"
+        },
+        {
+          "id": "B",
+          "text": "Later rows with exactly the same time"
+        },
+        {
+          "id": "C",
+          "text": "Rows from the other groups at that time"
+        },
+        {
+          "id": "D",
+          "text": "Rows whose time is missing in the table"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Counting in a stretch of time",
+      "explanation": "`RANGE` goes by the value and not by the line. Events at the same moment then count for each other."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does each event go into two slots in the KQL join?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What lies five minutes back can be in the slot before"
+        },
+        {
+          "id": "B",
+          "text": "The second slot is a copy in case the first one is lost"
+        },
+        {
+          "id": "C",
+          "text": "Two smaller slots can be joined faster than a large one"
+        },
+        {
+          "id": "D",
+          "text": "`join` needs at least two lines for each key to work"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Counting in a stretch of time",
+      "explanation": "With one slot, an attack across the border between two slots is cut in half. The exact condition on the time comes after that."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "A rule runs every hour with a window of five minutes. Which events does it have to read?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The last hour, and nothing from before that"
+        },
+        {
+          "id": "B",
+          "text": "The last five minutes of the hour, no more"
+        },
+        {
+          "id": "C",
+          "text": "The last hour, and the five minutes before that"
+        },
+        {
+          "id": "D",
+          "text": "All events since the first day, every time"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Counting in a stretch of time",
+      "explanation": "It looks further back than it reports. Otherwise an attack across the full hour is split between two runs, and neither sees it."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can a random test check a rule without knowing the right result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only checks whether the query runs at all"
+        },
+        {
+          "id": "B",
+          "text": "It uses rules that never find any event at all"
+        },
+        {
+          "id": "C",
+          "text": "It only checks whether several programs agree"
+        },
+        {
+          "id": "D",
+          "text": "It gets the results from a list made earlier"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: The machine that finds what you didn't think of",
+      "explanation": "That's differential testing. If two of them disagree, at least one is wrong, and then you look at which."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "The dice are loaded: few letters, short texts, few values. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the rules would hardly ever find an event"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise the same seed would give a different case"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise the databases would refuse the long texts"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the smallest case couldn't be worked out"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: The machine that finds what you didn't think of",
+      "explanation": "Truly random text never matches truly random text. With few values, rules and events have something to do with each other."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "`dcount()` was planted as a mistake, and no test found it. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives the same as `count_distinct`, only much faster"
+        },
+        {
+          "id": "B",
+          "text": "The judge estimates too, and makes the same mistake"
+        },
+        {
+          "id": "C",
+          "text": "The machine can't make rules that count different names"
+        },
+        {
+          "id": "D",
+          "text": "It's exact for few values, and the tests have only few"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: The machine that finds what you didn't think of",
+      "explanation": "In the lesson it was exact up to 1,000 names and wrong at 2,000. A machine finds only what can happen in the world you built for it."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are the translated files kept in Git, although they can be made at any time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Git makes the files smaller than the program would make them"
+        },
+        {
+          "id": "B",
+          "text": "A change to the translator shows what it does to every rule"
+        },
+        {
+          "id": "C",
+          "text": "The databases can load the rules only from a Git repository"
+        },
+        {
+          "id": "D",
+          "text": "The translation takes too long to be made with every release"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: The machine that finds what you didn't think of",
+      "explanation": "In a pull request you see every query that changes, and `check.sh` fails if the files don't fit the rules any more."
     }
   ]
 }

@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.39] - 2026-12-24
+
+### Added
+
+- **Databases full scale, level 3: embertongue** (F3.1 to F3.6), a small language for detection rules that means the same in PostgreSQL, KQL and MongoDB. You decide what a rule means when something is missing, translate it in three ways, count attacks in a sliding window, and build a machine that makes up random rules until two databases disagree. It has 37 tests, and in its longest run all three databases agreed with the reference on 32,725 random rules. The lessons show the mistakes too: 22 translations that look right, how each one was found, and two that random rules missed.
+- 24 more questions in the lesson quiz of the track, and six achievements, from **Rule linguist** to **Differential tester**.
+
 ## [1.25.38] - 2026-12-24
 
 ### Added
@@ -1938,7 +1945,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.38...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.39...HEAD
+[1.25.39]: https://github.com/EthicSyber/sparkquill/compare/v1.25.38...v1.25.39
 [1.25.38]: https://github.com/EthicSyber/sparkquill/compare/v1.25.37...v1.25.38
 [1.25.37]: https://github.com/EthicSyber/sparkquill/compare/v1.25.36...v1.25.37
 [1.25.36]: https://github.com/EthicSyber/sparkquill/compare/v1.25.35...v1.25.36
