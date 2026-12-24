@@ -43,6 +43,7 @@ export const TAGS = Object.freeze({
   web: { group: 'area', label: 'Web development', family: 'programming' },
   games: { group: 'area', label: 'Games', family: 'programming' },
   assembly: { group: 'area', label: 'Assembly', family: 'programming' },
+  compilers: { group: 'area', label: 'Compilers', family: 'programming' },
   databases: { group: 'area', label: 'Databases', family: 'databases' },
   sql: { group: 'area', label: 'SQL', family: 'databases' },
   nosql: { group: 'area', label: 'NoSQL', family: 'databases' },

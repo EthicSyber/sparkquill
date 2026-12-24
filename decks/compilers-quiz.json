@@ -1,0 +1,560 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "compilers-quiz",
+  "title": "Build your own compiler: lesson quiz",
+  "description": "One short quiz per written lesson of the Build your own compiler track in the Academy. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "compilers"
+  ],
+  "questions": [
+    {
+      "id": "cp00-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the linker do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns a program into a tree"
+        },
+        {
+          "id": "B",
+          "text": "It joins pieces of machine code into one program"
+        },
+        {
+          "id": "C",
+          "text": "It checks the types of all the variables"
+        },
+        {
+          "id": "D",
+          "text": "It translates assembly back into text"
+        }
+      ],
+      "answer": "B",
+      "category": "CP0: number, the smallest compiler",
+      "explanation": "The compiled program and the runtime are separate files at first, and the linker puts them together."
+    },
+    {
+      "id": "cp00-q2",
+      "type": "multiple-choice",
+      "prompt": "What is a runtime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time that a program takes to run"
+        },
+        {
+          "id": "B",
+          "text": "The list of errors in a program"
+        },
+        {
+          "id": "C",
+          "text": "The folder with all the source files"
+        },
+        {
+          "id": "D",
+          "text": "The part that every compiled program needs"
+        }
+      ],
+      "answer": "D",
+      "category": "CP0: number, the smallest compiler",
+      "explanation": "Printing a number, for example, is written once and added to each program."
+    },
+    {
+      "id": "cp00-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the finished program run without Python?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Python is copied into it as a whole"
+        },
+        {
+          "id": "B",
+          "text": "The system starts Python in the background"
+        },
+        {
+          "id": "C",
+          "text": "It is stored as a text that every system knows"
+        },
+        {
+          "id": "D",
+          "text": "It contains only machine code"
+        }
+      ],
+      "answer": "D",
+      "category": "CP0: number, the smallest compiler",
+      "explanation": "Python was only needed to write the assembly."
+    },
+    {
+      "id": "cp01-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a lexer do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It checks that all variables exist"
+        },
+        {
+          "id": "B",
+          "text": "It builds a tree from the program"
+        },
+        {
+          "id": "C",
+          "text": "It cuts a text into words, numbers and symbols"
+        },
+        {
+          "id": "D",
+          "text": "It picks a register for each value"
+        }
+      ],
+      "answer": "C",
+      "category": "CP1: tokens, from letters to words",
+      "explanation": "After it, no other part has to think about spaces and comments."
+    },
+    {
+      "id": "cp01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must `<=` stand before `<` in the pattern?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first part that fits wins"
+        },
+        {
+          "id": "B",
+          "text": "Longer symbols are faster to compare"
+        },
+        {
+          "id": "C",
+          "text": "It is a rule for all regular expressions to be sorted"
+        },
+        {
+          "id": "D",
+          "text": "`<` isn't allowed at the start of a line"
+        }
+      ],
+      "answer": "A",
+      "category": "CP1: tokens, from letters to words",
+      "explanation": "Otherwise `<=` would be read as two tokens."
+    },
+    {
+      "id": "cp01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does every token keep its line and column?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that later parts can point to a mistake"
+        },
+        {
+          "id": "B",
+          "text": "So that the program runs line by line"
+        },
+        {
+          "id": "C",
+          "text": "So that comments can be put back"
+        },
+        {
+          "id": "D",
+          "text": "Because two tokens on one line are not allowed"
+        }
+      ],
+      "answer": "A",
+      "category": "CP1: tokens, from letters to words",
+      "explanation": "Most mistakes are found by parts that never see the text itself."
+    },
+    {
+      "id": "cp02-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens to the brackets of `(1 + 2) * 3` in the tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They become a node of their own"
+        },
+        {
+          "id": "B",
+          "text": "They are kept as text in the `*`"
+        },
+        {
+          "id": "C",
+          "text": "They are moved to the end of the program"
+        },
+        {
+          "id": "D",
+          "text": "They are gone, and the shape says the same"
+        }
+      ],
+      "answer": "D",
+      "category": "CP2: tree, what belongs together",
+      "explanation": "Brackets only decide which tree is built."
+    },
+    {
+      "id": "cp02-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the parser make `8 - 4 - 2` mean `(8 - 4) - 2`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reads the program from right to left"
+        },
+        {
+          "id": "B",
+          "text": "The right side may only use stronger operators"
+        },
+        {
+          "id": "C",
+          "text": "It works out the first two numbers right away"
+        },
+        {
+          "id": "D",
+          "text": "It adds the missing brackets to the text"
+        }
+      ],
+      "answer": "B",
+      "category": "CP2: tree, what belongs together",
+      "explanation": "The inner call returns just the 4, and the outer loop goes on with the next `-`."
+    },
+    {
+      "id": "cp02-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `expect(\")\")` do if the next token is something else?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It skips tokens until it finds one"
+        },
+        {
+          "id": "B",
+          "text": "It reports an error"
+        },
+        {
+          "id": "C",
+          "text": "It adds the bracket by itself"
+        },
+        {
+          "id": "D",
+          "text": "It returns `None` and goes on"
+        }
+      ],
+      "answer": "B",
+      "category": "CP2: tree, what belongs together",
+      "explanation": "`accept` is for things that may be there, and `expect` for things that must be."
+    },
+    {
+      "id": "cp03-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the largest 64-bit number plus 1 in Flint?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The smallest one, far below zero"
+        },
+        {
+          "id": "B",
+          "text": "An error that stops the program"
+        },
+        {
+          "id": "C",
+          "text": "A larger number, because Python has no limit"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "A",
+      "category": "CP3: interpreter, run the tree",
+      "explanation": "The upper part of the result is lost, exactly as in a register."
+    },
+    {
+      "id": "cp03-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the interpreter not use Python's `//` for `-7 / 2`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only works for numbers above zero"
+        },
+        {
+          "id": "B",
+          "text": "It gives a number with a fraction"
+        },
+        {
+          "id": "C",
+          "text": "It rounds down, and processors cut off"
+        },
+        {
+          "id": "D",
+          "text": "It is much slower than any other operator"
+        }
+      ],
+      "answer": "C",
+      "category": "CP3: interpreter, run the tree",
+      "explanation": "`-7 // 2` is -4 in Python. The processor gives -3."
+    },
+    {
+      "id": "cp03-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the interpreter good for once there is a compiler?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes compiled programs faster"
+        },
+        {
+          "id": "B",
+          "text": "It replaces the linker on a Mac"
+        },
+        {
+          "id": "C",
+          "text": "It says what the right output is"
+        },
+        {
+          "id": "D",
+          "text": "It turns assembly back into a tree"
+        }
+      ],
+      "answer": "C",
+      "category": "CP3: interpreter, run the tree",
+      "explanation": "Every test runs in both. If they disagree, one of them is wrong."
+    },
+    {
+      "id": "cp04-q1",
+      "type": "multiple-choice",
+      "prompt": "To compute `a + b`, why is `a` put on the stack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Addition only works with values in memory"
+        },
+        {
+          "id": "B",
+          "text": "Working out `b` needs the same register"
+        },
+        {
+          "id": "C",
+          "text": "The stack is faster than a register"
+        },
+        {
+          "id": "D",
+          "text": "`a` might be needed after the program ends"
+        }
+      ],
+      "answer": "B",
+      "category": "CP4: assembly, let the processor do it",
+      "explanation": "The rule is that every expression leaves its value in the first register, so `b` would overwrite `a`."
+    },
+    {
+      "id": "cp04-q2",
+      "type": "multiple-choice",
+      "prompt": "How does one code generator support two processors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It writes both kinds of assembly into one file"
+        },
+        {
+          "id": "B",
+          "text": "It uses only instructions that both have"
+        },
+        {
+          "id": "C",
+          "text": "It runs the program in an emulator"
+        },
+        {
+          "id": "D",
+          "text": "It asks a target object for each small step"
+        }
+      ],
+      "answer": "D",
+      "category": "CP4: assembly, let the processor do it",
+      "explanation": "The generator says `push` or `number(42)`, and each target knows its own way to write that."
+    },
+    {
+      "id": "cp04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a large number put together from pieces on ARM64?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The memory can't hold 64 bits at once"
+        },
+        {
+          "id": "B",
+          "text": "Registers are only 16 bits wide"
+        },
+        {
+          "id": "C",
+          "text": "The assembler reads just four digits"
+        },
+        {
+          "id": "D",
+          "text": "An instruction has only 32 bits"
+        }
+      ],
+      "answer": "D",
+      "category": "CP4: assembly, let the processor do it",
+      "explanation": "One `mov` has room for 16 bits of the number. `movk` adds more pieces."
+    },
+    {
+      "id": "cp05-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does a variable live in the program from the simple code generator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In a dictionary with its name"
+        },
+        {
+          "id": "B",
+          "text": "In the file of the compiler"
+        },
+        {
+          "id": "C",
+          "text": "In a slot of the function's stack frame"
+        },
+        {
+          "id": "D",
+          "text": "In a register of its own"
+        }
+      ],
+      "answer": "C",
+      "category": "CP5: variables, and mistakes found early",
+      "explanation": "The names are gone. Only a distance from the frame pointer is left."
+    },
+    {
+      "id": "cp05-q2",
+      "type": "multiple-choice",
+      "prompt": "When does the checker find `true + 1`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Before the program runs"
+        },
+        {
+          "id": "B",
+          "text": "When the line is reached"
+        },
+        {
+          "id": "C",
+          "text": "Only if the result is printed"
+        },
+        {
+          "id": "D",
+          "text": "After the program has ended"
+        }
+      ],
+      "answer": "A",
+      "category": "CP5: variables, and mistakes found early",
+      "explanation": "It works out the type of each expression from the tree, without running anything."
+    },
+    {
+      "id": "cp05-q3",
+      "type": "multiple-choice",
+      "prompt": "What is type inference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler finds out types by itself"
+        },
+        {
+          "id": "B",
+          "text": "The user writes a type for every variable"
+        },
+        {
+          "id": "C",
+          "text": "Types are only checked while a program runs"
+        },
+        {
+          "id": "D",
+          "text": "All values are turned into text"
+        }
+      ],
+      "answer": "A",
+      "category": "CP5: variables, and mistakes found early",
+      "explanation": "From `let ready = 3 > 2;` it follows that `ready` is a `bool`."
+    },
+    {
+      "id": "cp06-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `n != 0 and 10 / n > 1` do if `n` is 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops with a division by zero"
+        },
+        {
+          "id": "B",
+          "text": "It is true, because 0 is ignored"
+        },
+        {
+          "id": "C",
+          "text": "It works out both sides and compares them"
+        },
+        {
+          "id": "D",
+          "text": "It is false, and nothing is divided"
+        }
+      ],
+      "answer": "D",
+      "category": "CP6: loops and decisions",
+      "explanation": "If the left side of an `and` is false, the right side is never looked at."
+    },
+    {
+      "id": "cp06-q2",
+      "type": "multiple-choice",
+      "prompt": "What is left of an `if` in the finished program?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A block with brackets"
+        },
+        {
+          "id": "B",
+          "text": "Comparisons and jumps"
+        },
+        {
+          "id": "C",
+          "text": "A call of the interpreter"
+        },
+        {
+          "id": "D",
+          "text": "A list with both parts"
+        }
+      ],
+      "answer": "B",
+      "category": "CP6: loops and decisions",
+      "explanation": "A processor runs one instruction after another, unless a jump sends it elsewhere."
+    },
+    {
+      "id": "cp06-q3",
+      "type": "multiple-choice",
+      "prompt": "A variable is made inside a `while` block. How long does it exist?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Until the program ends"
+        },
+        {
+          "id": "B",
+          "text": "Until the end of the block"
+        },
+        {
+          "id": "C",
+          "text": "Until another variable is made"
+        },
+        {
+          "id": "D",
+          "text": "Until the next function call"
+        }
+      ],
+      "answer": "B",
+      "category": "CP6: loops and decisions",
+      "explanation": "That is its scope. The checker forgets the name after the block."
+    }
+  ]
+}

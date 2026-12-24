@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations",
-                                                "nosql-foundations", "kql-hunting", "linux-foundations", "assembly"]
+                                                "nosql-foundations", "kql-hunting", "linux-foundations", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -99,6 +99,8 @@ def test_the_real_academy_loads_cleanly():
     assert linux.school == "Linux" and linux.written == len(linux.lessons) == 13
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
     asm = next(t for t in academy.tracks if t.id == "assembly")
+    compilers = next(t for t in academy.tracks if t.id == "compilers")
+    assert compilers.school == asm.school and compilers.written == len(compilers.lessons) == 7
     assert asm.school == "Assembly and compilers" and asm.written == len(asm.lessons) == 12 and asm.decks == ["assembly"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
@@ -148,6 +150,7 @@ def test_highlight_spans_and_labels():
     c = highlight('#include <stdio.h>\nint main(void) { return 0; } // done', "c")
     assert '<span class="tok-keyword">#include</span> &lt;stdio.h&gt;' in c and '<span class="tok-type">int</span>' in c
     assert '<span class="tok-comment">// done</span>' in c and language_label("c") == "C"
+    assert '<span class="tok-keyword">fn</span> f(n: <span class="tok-type">int</span>)' in highlight("fn f(n: int) { }", "flint")
     asm = highlight('Lnext:\n    ldrb w2, [x1], #1  // it\'s one byte\n    cmp eax, 0x2a\n    .asciz "hi"', "asm")
     assert '<span class="tok-name">Lnext</span>:' in asm and '    <span class="tok-keyword">ldrb</span> <span class="tok-type">w2</span>' in asm
     assert '<span class="tok-number">#1</span>  <span class="tok-comment">// it\'s one byte</span>' in asm

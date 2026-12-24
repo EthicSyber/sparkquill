@@ -1,0 +1,31 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "compilers",
+  "title": "Build your own compiler",
+  "mark": "CC",
+  "group": "academy",
+  "order": 91,
+  "achievements": [
+    {"id": "source-to-shell", "name": "Source to shell", "tier": "foothold",
+     "about": "You turned a line of text into a program that runs without you.",
+     "needs": {"lessons": ["compilers/cp00-number"]}},
+    {"id": "token-sniffer", "name": "Token sniffer", "tier": "foothold",
+     "about": "You cut raw source text into tokens and marked the exact spot of every unknown byte.",
+     "needs": {"lessons": ["compilers/cp01-tokens"]}},
+    {"id": "tree-surgeon", "name": "Tree surgeon", "tier": "foothold",
+     "about": "You wrote a parser by hand and got every precedence right with one small table.",
+     "needs": {"lessons": ["compilers/cp02-tree"]}},
+    {"id": "trusted-oracle", "name": "Trusted oracle", "tier": "foothold",
+     "about": "You built an interpreter that says what every program should do, down to the last bit.",
+     "needs": {"lessons": ["compilers/cp03-interpreter"]}},
+    {"id": "payload-builder", "name": "Payload builder", "tier": "escalation",
+     "about": "You generated working machine code for two processors from the same tree.",
+     "needs": {"lessons": ["compilers/cp04-assembly"]}},
+    {"id": "static-analyst", "name": "Static analyst", "tier": "foothold",
+     "about": "You found unknown names and wrong types without running a single line.",
+     "needs": {"lessons": ["compilers/cp05-variables"]}},
+    {"id": "control-flow-operator", "name": "Control flow operator", "tier": "foothold",
+     "about": "You flattened loops and decisions into labels and jumps, and skipped what need not run.",
+     "needs": {"lessons": ["compilers/cp06-loops"]}}
+  ]
+}

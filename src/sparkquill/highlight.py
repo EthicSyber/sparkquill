@@ -24,7 +24,7 @@ LANG_LABELS = {
     "py": "Python", "python": "Python",
     "rust": "Rust", "rs": "Rust",
     "c": "C", "h": "C",
-    "asm": "Assembly",
+    "asm": "Assembly", "flint": "Flint",
     "bash": "Shell", "sh": "Shell", "shell": "Shell", "zsh": "Shell", "console": "Shell",
     "powershell": "PowerShell", "ps1": "PowerShell",
     "json": "JSON", "css": "CSS", "html": "HTML", "xml": "XML",
@@ -89,6 +89,9 @@ _KQL_TYPES = set("""ago now bin datetime timespan tostring toint tolong todouble
 dcount countif sumif avg min max sum percentile make_set make_list arg_max arg_min iff case isempty isnotempty
 isnull isnotnull extract parse_json format_datetime startofday dayofweek""".split())
 
+# The small language that the "Build your own compiler" track compiles.
+_FLINT_KEYWORDS = set("let if else while fn return true false and or not".split())
+
 _C_LIKE = {
     "csharp": (_CS_KEYWORDS, _CS_TYPES, "//", True),
     "js": (_JS_KEYWORDS, _JS_TYPES, "//", True),
@@ -100,6 +103,7 @@ _C_LIKE = {
     "json": (set(["true", "false", "null"]), set(), None, False),
     "sql": (_SQL_KEYWORDS, _SQL_TYPES, "--", True),
     "kql": (_KQL_KEYWORDS, _KQL_TYPES, "//", False),
+    "flint": (_FLINT_KEYWORDS, {"int", "bool", "text"}, "//", False),
 }
 
 _FAMILY = {
@@ -107,7 +111,7 @@ _FAMILY = {
     "js": "js", "javascript": "js", "mjs": "js", "ts": "js", "typescript": "js",
     "py": "python", "python": "python",
     "rust": "rust", "rs": "rust",
-    "c": "c", "h": "c", "asm": "asm",
+    "c": "c", "h": "c", "asm": "asm", "flint": "flint",
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
     "json": "json", "css": "css", "html": "html", "xml": "html", "razor": "html",

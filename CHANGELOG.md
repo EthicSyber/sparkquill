@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.18] - 2026-12-24
+
+### Added
+
+- **Build your own compiler**, a new Academy track in *Assembly and compilers*. You write a compiler in Python for a small language called Flint, one idea at a time, and after each lesson it works. The first seven lessons are written:
+  - *From text to a result*: CP0 compiles a single number, CP1 cuts text into tokens, CP2 builds a tree, CP3 runs the tree, and CP4 turns it into assembly for ARM64 and x86-64.
+  - *A real language*: CP5 adds variables and a checker that finds mistakes before the program runs, and CP6 adds `if`, `while`, `and` and `or`.
+- Each lesson lists everything that changes in the project, file by file, and comes with tests that run each program in the interpreter and compiled.
+- A lesson quiz and seven achievements for the track, from Source to shell to Control flow operator.
+- Flint code is highlighted in lessons, and *Compilers* is a subject you can filter by.
+
 ## [1.25.17] - 2026-12-24
 
 ### Added
@@ -1768,7 +1779,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.17...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.18...HEAD
+[1.25.18]: https://github.com/EthicSyber/sparkquill/compare/v1.25.17...v1.25.18
 [1.25.17]: https://github.com/EthicSyber/sparkquill/compare/v1.25.16...v1.25.17
 [1.25.16]: https://github.com/EthicSyber/sparkquill/compare/v1.25.15...v1.25.16
 [1.25.15]: https://github.com/EthicSyber/sparkquill/compare/v1.25.14...v1.25.15
