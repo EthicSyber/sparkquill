@@ -1,0 +1,535 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "kql-full-scale-quiz",
+  "title": "KQL full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the KQL full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "kql",
+    "sentinel"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does blazelens store every log line exactly as it came?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the engine can compress the lines better than columns"
+        },
+        {
+          "id": "B",
+          "text": "So that queries on a stretch of time read fewer rows"
+        },
+        {
+          "id": "C",
+          "text": "So that a parser that was wrong can be corrected for the past too"
+        },
+        {
+          "id": "D",
+          "text": "So that KQL can work out the columns by itself"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: Six logs, and no line lost",
+      "explanation": "Columns that a wrong parser made can't be repaired without the line. The price is that every question reads the text again."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "In a line from sshd, which part can somebody choose who only tries to log in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name of the user"
+        },
+        {
+          "id": "B",
+          "text": "The address they come from"
+        },
+        {
+          "id": "C",
+          "text": "The time of the attempt"
+        },
+        {
+          "id": "D",
+          "text": "The name of the server"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: Six logs, and no line lost",
+      "explanation": "The name is whatever they type, even `x from 10.0.1.21 port 22 ssh2`. So a parser must not take the first thing that looks like an address."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `greedy = true` change in `parse-kv`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All pairs in the line become columns, also ones you didn't name"
+        },
+        {
+          "id": "B",
+          "text": "Values are converted to the type that fits them best"
+        },
+        {
+          "id": "C",
+          "text": "The last of several pairs with the same name is used"
+        },
+        {
+          "id": "D",
+          "text": "A value may have spaces, and goes on until the next pair begins"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: Six logs, and no line lost",
+      "explanation": "CEF puts no quotes around its values. Without greedy mode, `msg=hello there` would end after `hello`."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "A test in blazelens is a query. When has it passed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it returns exactly one row"
+        },
+        {
+          "id": "B",
+          "text": "When it returns no rows"
+        },
+        {
+          "id": "C",
+          "text": "When it returns the value true"
+        },
+        {
+          "id": "D",
+          "text": "When it ends without an error"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: Six logs, and no line lost",
+      "explanation": "It asks for what's wrong. If a row comes back, it shows you what went wrong."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Two parts of a `union` have a column `Bytes`, one as `int` and one as `long`. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One column of the type `long`"
+        },
+        {
+          "id": "B",
+          "text": "`Bytes_int` and `Bytes_long`"
+        },
+        {
+          "id": "C",
+          "text": "An error that names both types"
+        },
+        {
+          "id": "D",
+          "text": "One column of the type `dynamic`"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: One shape for everything",
+      "explanation": "There's no error, and each of the two is empty where the other one is full. A test for the shape finds that."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with cutting off everything from the `@` on to get an account?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Names with capital letters are no longer found"
+        },
+        {
+          "id": "B",
+          "text": "It fails for accounts that have no `@` in them"
+        },
+        {
+          "id": "C",
+          "text": "It's too slow for a table with many events"
+        },
+        {
+          "id": "D",
+          "text": "A guest can turn into one of your people"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: One shape for everything",
+      "explanation": "`mira@elsewhere.example` would become `mira`. So the function knows the name of our own company."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `Activity(from, till)` not include the moment `till`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that no event is counted in two stretches"
+        },
+        {
+          "id": "B",
+          "text": "Because `between` can't be used with two parameters"
+        },
+        {
+          "id": "C",
+          "text": "Because the last event of a day is often incomplete"
+        },
+        {
+          "id": "D",
+          "text": "So that the engine can skip the last block of data"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: One shape for everything",
+      "explanation": "An event at midnight belongs to exactly one day. With both ends included, it would be counted twice."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does the word `4625` belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In every question that asks for failed logins"
+        },
+        {
+          "id": "B",
+          "text": "In a column of its own that all logs share"
+        },
+        {
+          "id": "C",
+          "text": "Only in the part that translates Windows"
+        },
+        {
+          "id": "D",
+          "text": "In the list of words that `Kind` may have"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: One shape for everything",
+      "explanation": "`Kind` has one word for a failed login, whatever log it comes from. Then a question needn't know any log."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Why isn't it enough to join events with leases by address?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Addresses are text, and text can't be joined exactly"
+        },
+        {
+          "id": "B",
+          "text": "The firewall and DHCP write addresses in different ways"
+        },
+        {
+          "id": "C",
+          "text": "An address has many holders in a week, and each one matches"
+        },
+        {
+          "id": "D",
+          "text": "Leases have no line number to join with"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Whose address was it at that moment?",
+      "explanation": "1,825 events became 13,990 rows. The moment has to match too."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "The shortcut \"last holder of the day\" is right in 96 percent of all cases. Why is it still bad?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It fails where something unusual happened"
+        },
+        {
+          "id": "B",
+          "text": "It needs far more memory than the exact way"
+        },
+        {
+          "id": "C",
+          "text": "It can't be written without a stored function"
+        },
+        {
+          "id": "D",
+          "text": "It's only right for laptops, and not for tunnels"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Whose address was it at that moment?",
+      "explanation": "Addresses change hands around an incident. The shortcut gave the thief's upload to Lena, who got the address afterwards."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `Who()` keep events for which it finds nobody?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the engine reports an error in the join"
+        },
+        {
+          "id": "B",
+          "text": "An address that nobody held may be the most interesting one"
+        },
+        {
+          "id": "C",
+          "text": "They're needed so that the rows stay in order"
+        },
+        {
+          "id": "D",
+          "text": "Their person can be guessed from the event before"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: Whose address was it at that moment?",
+      "explanation": "An `inner` join would drop them, and you'd never know that they were there."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "An event has the account `svc-backup` and the person `mira`. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mira is allowed to use the account `svc-backup`"
+        },
+        {
+          "id": "B",
+          "text": "Mira sat at the keyboard at that moment"
+        },
+        {
+          "id": "C",
+          "text": "The account `svc-backup` was made by Mira"
+        },
+        {
+          "id": "D",
+          "text": "The login came through Mira's tunnel"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: Whose address was it at that moment?",
+      "explanation": "`Person` says who held the address. Who really used it is another question."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find where a visit begins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Round every time down to the hour with `bin()`"
+        },
+        {
+          "id": "B",
+          "text": "Take the first event of each day with `arg_min`"
+        },
+        {
+          "id": "C",
+          "text": "Join the table with itself on the person"
+        },
+        {
+          "id": "D",
+          "text": "Sort, then compare each row with the last"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: The story of one day",
+      "explanation": "A new visit begins with another person, another place, or a pause that's too long. `row_cumsum` then counts the beginnings."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "When do two stretches of time overlap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both begin on the same day"
+        },
+        {
+          "id": "B",
+          "text": "When each one begins before the other one ends"
+        },
+        {
+          "id": "C",
+          "text": "When one begins and ends inside of the other"
+        },
+        {
+          "id": "D",
+          "text": "When the later one ends after the earlier one"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: The story of one day",
+      "explanation": "`From < Till1 and From1 < Till` is all you need. Lists of cases usually forget one."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "What's `bin(At, 1h)` the wrong tool for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Finding out which events belong together"
+        },
+        {
+          "id": "B",
+          "text": "Drawing a chart with one column for each hour"
+        },
+        {
+          "id": "C",
+          "text": "Counting the events in every full hour"
+        },
+        {
+          "id": "D",
+          "text": "Comparing the same hour on different days"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: The story of one day",
+      "explanation": "The full hour means nothing to the people in your logs. It cut one stay into two."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Mira's password was changed and the tunnel is closed. What's still open?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The remote desktop session from her laptop"
+        },
+        {
+          "id": "B",
+          "text": "The lease of her laptop in the office"
+        },
+        {
+          "id": "C",
+          "text": "The access key that was made in the cloud"
+        },
+        {
+          "id": "D",
+          "text": "The connections to the outside from 14:43"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: The story of one day",
+      "explanation": "A key works without the password. When you tell a story, ask at every line whether it's over."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a query parameter protect you from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That a value has a mistake in its spelling"
+        },
+        {
+          "id": "B",
+          "text": "That a query reads more rows than it should"
+        },
+        {
+          "id": "C",
+          "text": "That a value turns into a part of the query"
+        },
+        {
+          "id": "D",
+          "text": "That a result is too large to be sent"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Keep it true",
+      "explanation": "The value travels next to the text of the query. A quote in it is only a character."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Somebody repairs a function in the web page of the cluster. What finds out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Comparing the cluster with the files"
+        },
+        {
+          "id": "B",
+          "text": "Deploying all files again"
+        },
+        {
+          "id": "C",
+          "text": "Running the tests on the parsers"
+        },
+        {
+          "id": "D",
+          "text": "Counting the rows that a query reads"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Keep it true",
+      "explanation": "Deploying would silently undo the repair. The comparison tells you before that happens."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "Which change to a function does a list of its columns and types not catch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A column with a new name"
+        },
+        {
+          "id": "B",
+          "text": "A column that has become a number"
+        },
+        {
+          "id": "C",
+          "text": "A column that no longer exists"
+        },
+        {
+          "id": "D",
+          "text": "A column that means something else now"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Keep it true",
+      "explanation": "Name and type are the same, so nothing looks different. Give such a column a new name."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "The story of one day reads the whole week. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The emulator can't work with stretches of time"
+        },
+        {
+          "id": "B",
+          "text": "The time is hidden inside of the text"
+        },
+        {
+          "id": "C",
+          "text": "The parameters are only applied to the finished result"
+        },
+        {
+          "id": "D",
+          "text": "The function `Story` was written without a filter"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Keep it true",
+      "explanation": "The engine can only skip data if it knows the time without reading the line. That needs a real time column."
+    }
+  ]
+}

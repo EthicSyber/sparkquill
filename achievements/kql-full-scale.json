@@ -1,0 +1,80 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "kql-full-scale",
+  "title": "KQL full scale",
+  "mark": "KQL+",
+  "group": "academy",
+  "order": 71,
+  "achievements": [
+    {
+      "id": "raw-line-reader",
+      "name": "Raw line reader",
+      "tier": "foothold",
+      "about": "You took six kinds of log apart, listed every line that couldn't be read, and didn't fall for an address hidden in a user name.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f1-1-six-logs"
+        ]
+      }
+    },
+    {
+      "id": "schema-smith",
+      "name": "Schema smith",
+      "tier": "foothold",
+      "about": "You brought six logs into one shape and kept a guest with the right name out of a colleague's account.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f1-2-one-shape"
+        ]
+      }
+    },
+    {
+      "id": "lease-tracker",
+      "name": "Lease tracker",
+      "tier": "foothold",
+      "about": "You named the person behind an address at the exact moment, and measured how often three shortcuts blame somebody else.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f1-3-whose-address"
+        ]
+      }
+    },
+    {
+      "id": "two-places-at-once",
+      "name": "Two places at once",
+      "tier": "foothold",
+      "about": "You put a stolen account's day on one page and found its owner at their desk at the same time.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f1-4-the-story"
+        ]
+      }
+    },
+    {
+      "id": "promise-keeper",
+      "name": "Promise keeper",
+      "tier": "foothold",
+      "about": "You kept a stranger's text from becoming a query, and built a check that notices every change made by hand.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f1-5-keep-it-true"
+        ]
+      }
+    },
+    {
+      "id": "one-picture",
+      "name": "One picture",
+      "tier": "escalation",
+      "about": "You built a tested body of KQL that turns six logs into one shape, one story and one proof.",
+      "needs": {
+        "lessons": [
+          "kql-full-scale/f1-1-six-logs",
+          "kql-full-scale/f1-2-one-shape",
+          "kql-full-scale/f1-3-whose-address",
+          "kql-full-scale/f1-4-the-story",
+          "kql-full-scale/f1-5-keep-it-true"
+        ]
+      }
+    }
+  ]
+}

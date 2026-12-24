@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.42] - 2026-12-24
+
+### Added
+
+- **KQL full scale**, a new track from solid to expert, with one project per level. Level 1 is **blazelens** (F1.1 to F1.5): six kinds of log from one company become one shape, every address gets the person who held it at that moment, and a stolen password shows up as somebody who was in two places at once. It has 24 tests that are KQL queries themselves. The lessons show how a made-up user name puts a false address into a log, and how three common shortcuts blame the wrong person.
+- A lesson quiz for the track with 20 questions, and six achievements, from **Raw line reader** to **One picture**.
+
 ## [1.25.41] - 2026-12-24
 
 ### Added
@@ -1966,7 +1973,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.41...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.42...HEAD
+[1.25.42]: https://github.com/EthicSyber/sparkquill/compare/v1.25.41...v1.25.42
 [1.25.41]: https://github.com/EthicSyber/sparkquill/compare/v1.25.40...v1.25.41
 [1.25.40]: https://github.com/EthicSyber/sparkquill/compare/v1.25.39...v1.25.40
 [1.25.39]: https://github.com/EthicSyber/sparkquill/compare/v1.25.38...v1.25.39

@@ -1,0 +1,60 @@
+---
+title: "KQL full scale: from solid to expert"
+summary: Large KQL projects that grow lesson by lesson - one picture from six kinds of log, a log database that never stops, an engine that links events into attacks, and a drill that attacks your own rules.
+project: Four full-scale KQL projects, each one harder than the last
+school: KQL
+order: 71
+decks: [kql]
+quiz: kql-full-scale-quiz
+tags: [kql, blue-team, sentinel]
+---
+## Who this is for
+
+You can write a KQL query with `summarize` and a `join`, and you've hunted through a few logs. But the logs at work are messier, the same person has five names in them, the data never stops coming, and nobody can tell you whether your rule would really catch the attack that it was written for.
+
+This track takes you from there to the hard end of the craft. There are four levels, and each one is **one project that grows for five lessons**:
+
+| Level | The project | You leave able to |
+|---|---|---|
+| 1 Solid | **blazelens**, one picture from six kinds of log | turn messy logs into data that you can trust, test it, and share it |
+| 2 Running | a log database that takes in lines day and night | run a KQL database: take in, clean, count and alert, without losing or doubling anything |
+| 3 Engine | an engine that links events into attacks | write what others import: sequences, graphs and estimates, checked against a second implementation |
+| 4 Expert | a drill that attacks your own rules | say what a detection catches, what it misses and what it costs, and let a machine search for the hole |
+
+Level 1 is written, and the others follow.
+
+> [!TIP]
+> Not sure you're ready? The first lesson expects about as much as [the stolen account](/tracks/kql-hunting/k02-the-stolen-account) and [a hunting library](/tracks/kql-hunting/k07-a-hunting-library) in the KQL threat hunting track. If you can follow those two, start here.
+
+## How a lesson works
+
+- **What you'll build**, with real output, and **what you'll learn**
+- the build, step by step, with the reason for every choice
+- **Break it**: the obvious version, and how it fails when you run it
+- practice with hidden solutions
+- every file that's new or has changed, in full, under **The files**
+- a self-check, and what comes next
+
+Every lesson ends with a database that you can build from nothing with a few commands, and with tests that pass. Commit after each lesson. When something fails, you can then see what you changed.
+
+## What you need
+
+A place where KQL runs, and Python 3.11 or newer without any packages. On Linux, Windows or an Intel Mac, that's the Kusto emulator in Docker. It needs about 5 GB of disk. On a Mac with an M chip, use the [free cluster](/kql-reference/where-kql-runs).
+
+All output comes from the emulator, on Linux. The lessons weren't run on the free cluster. All data is invented.
+
+## Level 1: blazelens
+
+| Lesson | The lens can now... | You'll learn |
+|---|---|---|
+| F1.1 | read six kinds of log, and list what it couldn't read | `parse`, `parse-kv`, time zones, functions that take a table, log injection |
+| F1.2 | show everything in one shape | `union` and types, one spelling for an account, tests that hold a shape |
+| F1.3 | say whose address it was at that moment | stretches of time with `next()`, joins by moment, measuring a shortcut |
+| F1.4 | tell the day of a person on one page | visits with `row_cumsum`, overlaps, two places at once |
+| F1.5 | be used and changed by others | query parameters, drift, promises, rows read, CI with a KQL engine |
+
+## Related
+
+- [KQL threat hunting](/tracks/kql-hunting) starts from zero
+- [Databases full scale](/tracks/databases-full-scale): its third level translates one detection rule to SQL, KQL and MongoDB
+- [KQL reference](/kql-reference/glossary): every operator and hunting pattern, with real output
