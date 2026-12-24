@@ -71,7 +71,7 @@ The code was run on Django 6.1 with Python 3.14.
 | D21 | Cinderwatch | scheduling, many workers, alerts, time series, charts |
 | D22 | A reusable Django app on PyPI | packaging, test matrix, docs, versions |
 
-D0 to D7 are written. The rest are outlines for now, and they arrive in order.
+D0 to D12 are written. The rest are outlines for now, and they arrive in order.
 
 ## Related
 

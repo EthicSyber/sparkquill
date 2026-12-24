@@ -73,6 +73,61 @@
           "django/d07-tests"
         ]
       }
+    },
+    {
+      "id": "fail-closed",
+      "name": "Fail closed",
+      "tier": "foothold",
+      "about": "You built a site that would rather not start than run with a missing secret, and pulled its database out while it was live.",
+      "needs": {
+        "lessons": [
+          "django/d08-start-right"
+        ]
+      }
+    },
+    {
+      "id": "race-referee",
+      "name": "Race referee",
+      "tier": "escalation",
+      "about": "You let two agents grab the same ticket fifty times, saw both of them win, and ended it with a row lock.",
+      "needs": {
+        "lessons": [
+          "django/d09-rules-in-the-database"
+        ]
+      }
+    },
+    {
+      "id": "graceful-fallback",
+      "name": "Graceful fallback",
+      "tier": "foothold",
+      "about": "You made a board that moves its cards without a reload, and that still works with the network or the script gone.",
+      "needs": {
+        "lessons": [
+          "django/d10-class-based-views"
+        ]
+      }
+    },
+    {
+      "id": "payload-inspector",
+      "name": "Payload inspector",
+      "tier": "escalation",
+      "about": "You looked inside files from strangers, unmasked a program dressed as a picture and kept a hostile page from ever running.",
+      "needs": {
+        "lessons": [
+          "django/d11-uploads"
+        ]
+      }
+    },
+    {
+      "id": "dead-mans-queue",
+      "name": "Dead man's queue",
+      "tier": "escalation",
+      "about": "You built a job queue whose workers can die in the middle of a job without losing it.",
+      "needs": {
+        "lessons": [
+          "django/d12-email-and-tasks"
+        ]
+      }
     }
   ]
 }

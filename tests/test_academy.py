@@ -75,7 +75,7 @@ def test_the_real_academy_loads_cleanly():
     js_full = next(t for t in academy.tracks if t.id == "javascript-full-scale")
     assert js_full.school.startswith("Web") and js_full.written == len(js_full.lessons) == 5
     django = next(t for t in academy.tracks if t.id == "django")
-    assert django.school == "Python" and django.written == 8 and len(django.lessons) == 23
+    assert django.school == "Python" and django.written == 13 and len(django.lessons) == 23
     assert len(academy.shelf("rust-reference").pages) >= 36
     rust = next(t for t in academy.tracks if t.id == "rust-tools")
     assert rust.school == "Rust" and rust.written == 12 and len(rust.lessons) == 12

@@ -635,6 +635,396 @@
       "answer": "C",
       "category": "D7: Tests that find real mistakes",
       "explanation": "If the page is broken for everybody, Eve still gets 404 and the test passes. Show that it works for the right person, too."
+    },
+    {
+      "id": "d08-q1",
+      "type": "multiple-choice",
+      "prompt": "Your settings do `DEBUG = bool(os.environ[\"DEBUG\"])`, and the server has `DEBUG=false`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Debug mode is off, because Python reads the word `false`"
+        },
+        {
+          "id": "B",
+          "text": "The site doesn't start, because `false` needs a capital F"
+        },
+        {
+          "id": "C",
+          "text": "Debug mode is on, because any text that isn't empty counts as true"
+        },
+        {
+          "id": "D",
+          "text": "Debug mode is off, because Django checks the value again"
+        }
+      ],
+      "answer": "C",
+      "category": "D8: A project that starts right",
+      "explanation": "Environment variables are always text. Compare with a short list of words for yes and no, and report anything else as a mistake."
+    },
+    {
+      "id": "d08-q2",
+      "type": "multiple-choice",
+      "prompt": "When should a project get its own user model?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Before the first `migrate`, even if the class is still empty"
+        },
+        {
+          "id": "B",
+          "text": "As soon as the first real user has signed up"
+        },
+        {
+          "id": "C",
+          "text": "When Django's own user is missing a field you need"
+        },
+        {
+          "id": "D",
+          "text": "After the other tables exist, so that they can be linked"
+        }
+      ],
+      "answer": "A",
+      "category": "D8: A project that starts right",
+      "explanation": "Other tables point to the user table, and their migrations remember which one. Changing it later means moving all of them by hand."
+    },
+    {
+      "id": "d08-q3",
+      "type": "multiple-choice",
+      "prompt": "The health page of a site only returns the text \"ok\". What does it miss?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The site was started with a wrong port number"
+        },
+        {
+          "id": "B",
+          "text": "The server that runs the site has been switched off"
+        },
+        {
+          "id": "C",
+          "text": "The page is asked for more than once a minute"
+        },
+        {
+          "id": "D",
+          "text": "The site can't reach its database, so every other page fails"
+        }
+      ],
+      "answer": "D",
+      "category": "D8: A project that starts right",
+      "explanation": "The page should answer one question: can this site do its work? Asking the database for something tiny is enough."
+    },
+    {
+      "id": "d09-q1",
+      "type": "multiple-choice",
+      "prompt": "Two agents take the same ticket. Both views read \"new\", then both save, each inside `transaction.atomic()`. What's the result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second save fails, because `atomic` lets one in at a time"
+        },
+        {
+          "id": "B",
+          "text": "Both think they have it, and the second save hides the first"
+        },
+        {
+          "id": "C",
+          "text": "Neither is saved, because `atomic` takes both changes back"
+        },
+        {
+          "id": "D",
+          "text": "The first one keeps it, because the row belongs to them now"
+        }
+      ],
+      "answer": "B",
+      "category": "D9: Rules the database keeps",
+      "explanation": "`atomic` means all or nothing. It doesn't mean alone. Lock the row with `select_for_update()` before you look at it."
+    },
+    {
+      "id": "d09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `select_for_update(skip_locked=True)` make possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many workers read the same row, and all of them may change it"
+        },
+        {
+          "id": "B",
+          "text": "Many workers each take a different row, and nobody waits"
+        },
+        {
+          "id": "C",
+          "text": "One worker reads all rows, and the others wait until it's done"
+        },
+        {
+          "id": "D",
+          "text": "A worker changes a row that somebody else has locked"
+        }
+      ],
+      "answer": "B",
+      "category": "D9: Rules the database keeps",
+      "explanation": "It turns a table into a work queue: a row that somebody has their hand on is passed over."
+    },
+    {
+      "id": "d09-q3",
+      "type": "multiple-choice",
+      "prompt": "A constraint in the table says that solved tickets need a date. A colleague fixes a ticket with SQL by hand and forgets it. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The change is saved, and Django repairs it on the next read"
+        },
+        {
+          "id": "B",
+          "text": "The change is saved, because constraints only hold for Django"
+        },
+        {
+          "id": "C",
+          "text": "The database fills in today's date by itself"
+        },
+        {
+          "id": "D",
+          "text": "The database refuses the change"
+        }
+      ],
+      "answer": "D",
+      "category": "D9: Rules the database keeps",
+      "explanation": "That's why a rule belongs in the table: it holds for views, scripts, the admin and people with an SQL prompt."
+    },
+    {
+      "id": "d10-q1",
+      "type": "multiple-choice",
+      "prompt": "`class Report(TemplateView, AgentsOnly)`: who can open this page?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everybody, because `TemplateView` answers before the check"
+        },
+        {
+          "id": "B",
+          "text": "Only agents, because the check always runs first"
+        },
+        {
+          "id": "C",
+          "text": "Nobody, because the two classes get in each other's way"
+        },
+        {
+          "id": "D",
+          "text": "Only agents, but the page is shown without its data"
+        }
+      ],
+      "answer": "A",
+      "category": "D10: Class-based views and pages that update in place",
+      "explanation": "Python looks from left to right. The class that checks the rights has to come first."
+    },
+    {
+      "id": "d10-q2",
+      "type": "multiple-choice",
+      "prompt": "A script loads part of a page with `fetch`, but the session is over. What should it be ready for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer is empty, and the old part disappears"
+        },
+        {
+          "id": "B",
+          "text": "`fetch` throws an error that has to be caught"
+        },
+        {
+          "id": "C",
+          "text": "The answer is the sign-in page, and doesn't belong in that spot"
+        },
+        {
+          "id": "D",
+          "text": "The browser opens a window that asks for the password"
+        }
+      ],
+      "answer": "C",
+      "category": "D10: Class-based views and pages that update in place",
+      "explanation": "`fetch` follows the redirect without a word. Mark the right answers, for example with a header, and show anything else as a normal page."
+    },
+    {
+      "id": "d10-q3",
+      "type": "multiple-choice",
+      "prompt": "One address gives the whole page or only a part, depending on a header. What's `Vary` for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It tells the server which of the two answers is wanted"
+        },
+        {
+          "id": "B",
+          "text": "It tells the browser to load the page again each time"
+        },
+        {
+          "id": "C",
+          "text": "It tells caches that there are two answers for this address"
+        },
+        {
+          "id": "D",
+          "text": "It tells the script which part of the page to replace"
+        }
+      ],
+      "answer": "C",
+      "category": "D10: Class-based views and pages that update in place",
+      "explanation": "Without it, the browser may show the stored part, without the menu and the styles, when somebody presses Back."
+    },
+    {
+      "id": "d11-q1",
+      "type": "multiple-choice",
+      "prompt": "An upload has the name `cat.png` and the content type `image/png`. What do you know about it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing yet, because the sender wrote both"
+        },
+        {
+          "id": "B",
+          "text": "It's a picture, because the two agree with each other"
+        },
+        {
+          "id": "C",
+          "text": "It's a picture, because the browser has looked inside"
+        },
+        {
+          "id": "D",
+          "text": "It's safe to show, but perhaps not a PNG"
+        }
+      ],
+      "answer": "A",
+      "category": "D11: Files from strangers",
+      "explanation": "Look at the content. Name and content type are lines of text in the request, and anybody can write anything there."
+    },
+    {
+      "id": "d11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is SVG missing from the list of allowed pictures?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a format that most browsers can't show"
+        },
+        {
+          "id": "B",
+          "text": "It takes up far more space than a PNG"
+        },
+        {
+          "id": "C",
+          "text": "It can't be recognised by looking at the content"
+        },
+        {
+          "id": "D",
+          "text": "It's a text format that can have scripts in it"
+        }
+      ],
+      "answer": "D",
+      "category": "D11: Files from strangers",
+      "explanation": "Opened as a page of your site, a script in an SVG runs with the rights of whoever looks at it."
+    },
+    {
+      "id": "d11-q3",
+      "type": "multiple-choice",
+      "prompt": "Saving a reply fails after its file was written to the disk, and the transaction is taken back. What about the file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's removed together with the row in the database"
+        },
+        {
+          "id": "B",
+          "text": "It stays, and a clean-up command has to find it later"
+        },
+        {
+          "id": "C",
+          "text": "It's removed when the visitor's session ends"
+        },
+        {
+          "id": "D",
+          "text": "It stays, and it's shown with the next reply"
+        }
+      ],
+      "answer": "B",
+      "category": "D11: Files from strangers",
+      "explanation": "`atomic` covers the database, not the disk. Delete files that no row points to, but leave the newest ones alone."
+    },
+    {
+      "id": "d12-q1",
+      "type": "multiple-choice",
+      "prompt": "A job is sent to Redis inside a transaction, and now and then the worker can't find the row. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The worker has an older version of the code"
+        },
+        {
+          "id": "B",
+          "text": "The worker was faster than the end of the transaction"
+        },
+        {
+          "id": "C",
+          "text": "The row was deleted by another transaction"
+        },
+        {
+          "id": "D",
+          "text": "The worker isn't allowed to read that table"
+        }
+      ],
+      "answer": "B",
+      "category": "D12: Email and work in the background",
+      "explanation": "Nobody else can see the row before the transaction is over. Use `on_commit`, or keep the queue in the same database."
+    },
+    {
+      "id": "d12-q2",
+      "type": "multiple-choice",
+      "prompt": "A worker loses its power in the middle of a job. How does the job get done?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The worker marks the job as failed just before it stops"
+        },
+        {
+          "id": "B",
+          "text": "The database notices the lost connection and runs the job"
+        },
+        {
+          "id": "C",
+          "text": "The job is started again when somebody reloads the page"
+        },
+        {
+          "id": "D",
+          "text": "Its lease runs out, and then another worker can take it"
+        }
+      ],
+      "answer": "D",
+      "category": "D12: Email and work in the background",
+      "explanation": "A dead worker can't report anything. So it only borrows the job for a few minutes, and after that it's ready again."
+    },
+    {
+      "id": "d12-q3",
+      "type": "multiple-choice",
+      "prompt": "A worker sends an email and dies before writing that down. What's the honest thing to say about such a queue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each email goes out at least once, and now and then twice"
+        },
+        {
+          "id": "B",
+          "text": "Each email goes out exactly once, thanks to the transaction"
+        },
+        {
+          "id": "C",
+          "text": "Each email goes out at most once, and now and then never"
+        },
+        {
+          "id": "D",
+          "text": "Each email goes out once for every worker that's running"
+        }
+      ],
+      "answer": "A",
+      "category": "D12: Email and work in the background",
+      "explanation": "Sending and writing it down can't happen in one step. Choose at least once, and make a second time harmless."
     }
   ]
 }
