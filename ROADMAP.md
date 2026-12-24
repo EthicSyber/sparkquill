@@ -233,12 +233,12 @@ More ways to make questions.
 - ⬜ Study guides for the smaller CCNA topics that have only questions: cable and fiber faults, client network settings, SCP and SFTP, ways to manage a network
 - ⬜ Topic lists for the other exams
 
-## v1.25: Offline and installable ⬜
+## v1.25: Offline and installable 🚧
 
 - ⬜ Progressive Web App: service worker, offline decks, install prompt
 - ⬜ Theme variants: neon (default), amber terminal, high-contrast
 - ⬜ Keyboard shortcut overlay (`?`)
-- ⬜ Backup and restore everything (decks, history, paused runs) as one file (the memory boxes, flags and run history of v1.23 are not in the backup yet)
+- ✅ Backup and restore everything (decks and labs, run history, memory cards, flags, paused runs, lab results, leaderboards, drafts) as one file
 
 ## v2.0: Sharing 💭
 

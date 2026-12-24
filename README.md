@@ -108,7 +108,7 @@ Nine practice files come with 27 questions to answer from the data: find the add
 
 ### 🏆 XP, ranks and badges
 
-Every lab, quiz and speed run earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with every Academy note in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
+Every lab, quiz and speed run earns XP: points per objective, a bonus for clearing the lab, and more for no hints, no wrong commands and beating half the clock. Climb seven ranks from Newbie to Root, keep a daily streak, and unlock badges like Polyglot (three shells or languages), Cross-platform (Linux, macOS and Windows) and Code runner (Python, C# and Rust). The site keeps your profile in the browser, and **Back up** saves it with everything else the browser keeps (quiz history, memory cards, flags, paused runs, lab results, notes, your own decks and labs) in one file that **Restore** merges back; in the terminal, `sparkquill profile` shows it and `sparkquill profile --export` and `--import` use the same backup file.
 
 Type `hint` when stuck and `tasks` to see what is left. Play them on the site or in your terminal:
 

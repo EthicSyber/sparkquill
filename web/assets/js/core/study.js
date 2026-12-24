@@ -39,7 +39,11 @@ export const STUDY_KINDS = Object.freeze({
 
 /** Flagged questions as { deckId: [questionId, …] }, in the order they were flagged. */
 export function loadFlags(store) {
-  const raw = store.get(Keys.flags, {});
+  return cleanFlags(store.get(Keys.flags, {}));
+}
+
+/** Flags from anywhere, without what is damaged. */
+export function cleanFlags(raw) {
   const out = {};
   if (!isPlainObject(raw)) return out;
   for (const [deckId, ids] of Object.entries(raw)) {
@@ -99,7 +103,11 @@ function isCard(c) {
  * Damaged cards are left out.
  */
 export function loadCards(store) {
-  const raw = store.get(Keys.study, {});
+  return cleanCards(store.get(Keys.study, {}));
+}
+
+/** Cards from anywhere, without the damaged ones. */
+export function cleanCards(raw) {
   const out = {};
   if (!isPlainObject(raw)) return out;
   for (const [deckId, cards] of Object.entries(raw)) {
@@ -132,6 +140,18 @@ export function nextCard(card, isCorrect, seconds, today) {
     seconds: Math.round((before.seconds + (isClocked ? seconds : 0)) * 10) / 10,
     clocked: before.clocked + (isClocked ? 1 : 0),
   };
+}
+
+/**
+ * One card from two copies of it, for restoring a backup. The one with more answers wins. When the
+ * other one was answered later (another browser, or a new start after the data was cleared), its
+ * answers count as the latest, and a miss there still sends the question back to box 1.
+ */
+export function mergeCards(a, b) {
+  const [most, other] = b.seen > a.seen || (b.seen === a.seen && b.last > a.last) ? [b, a] : [a, b];
+  if (other.last <= most.last) return most;
+  const merged = { ...most, last: other.last, recent: `${most.recent}${other.recent}`.slice(-RECENT) };
+  return other.recent.endsWith('0') ? { ...merged, box: 1, due: other.due } : merged;
 }
 
 /** Save one answer. Returns the question's new card. */

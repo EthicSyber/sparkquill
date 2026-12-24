@@ -12,16 +12,20 @@ const LATELY = 3;
 const percentOf = (right, total) => (total ? Math.round((right / total) * 100) : null);
 const isTally = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n) && n >= 0) && v[0] <= v[1] && v[1] > 0;
 
+/** Is this entry of the run history whole? */
+export function isRun(r) {
+  return (
+    isPlainObject(r) &&
+    typeof r.deckId === 'string' &&
+    [r.score, r.total, r.percent].every((n) => Number.isFinite(n) && n >= 0) &&
+    !Number.isNaN(Date.parse(r.finishedAt))
+  );
+}
+
 /** The finished runs, oldest first, without damaged entries. */
 export function readRuns(history) {
   return (Array.isArray(history) ? history : [])
-    .filter(
-      (r) =>
-        isPlainObject(r) &&
-        typeof r.deckId === 'string' &&
-        [r.score, r.total, r.percent].every((n) => Number.isFinite(n) && n >= 0) &&
-        !Number.isNaN(Date.parse(r.finishedAt)),
-    )
+    .filter(isRun)
     .map((r) => ({
       deckId: r.deckId,
       title: typeof r.deckTitle === 'string' && r.deckTitle ? r.deckTitle : r.deckId,

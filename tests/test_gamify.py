@@ -173,6 +173,9 @@ def test_backup_round_trip_and_refusals():
     assert check_backup(json.loads(json.dumps(file))) == profile
     assert FIX["merge"] and json.loads((FIXTURES / "backup.json").read_text(encoding="utf-8")) == \
         export_backup(FIX["merge"][3]["current"], exported_at="2026-12-22T00:00:00.000Z")
+    assert check_backup({**file, "saved": {"flags": {"python": ["q1"]}}}) == profile, "the website's other data is left alone"
+    with pytest.raises(ImportExportError, match="saved: must be an object"):
+        check_backup({**file, "saved": []})
     with pytest.raises(ImportExportError, match="Academy notes file"):
         check_backup({"schema": "sparkquill.academy-notes/1", "done": {}, "notes": {}})
     with pytest.raises(ImportExportError) as info:

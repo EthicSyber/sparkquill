@@ -17,7 +17,6 @@ export const Keys = Object.freeze({
   history: 'history',
   flags: 'flags',
   study: 'study',
-  settings: 'settings',
   session: (deckId) => `session:${deckId}`,
   builderDraft: 'builder-draft',
   lab: (labId) => `lab:${labId}`,
@@ -45,6 +44,12 @@ class MemoryBackend {
   }
   removeItem(k) {
     this.map.delete(k);
+  }
+  get length() {
+    return this.map.size;
+  }
+  key(i) {
+    return [...this.map.keys()][i] ?? null;
   }
 }
 
@@ -122,6 +127,32 @@ export function createStore({ backend, onWarning = () => {} } = {}) {
           cause: err,
         });
       }
+    },
+
+    /** Save several values or none: when one doesn't fit, what was there before is put back. */
+    setAll(values) {
+      const before = Object.keys(values).map((key) => [key, store.getItem(NAMESPACE + key)]);
+      try {
+        for (const [key, value] of Object.entries(values)) this.set(key, value);
+      } catch (err) {
+        for (const [key] of before) store.removeItem(NAMESPACE + key); // make room first
+        for (const [key, raw] of before) if (raw !== null) store.setItem(NAMESPACE + key, raw);
+        throw err;
+      }
+    },
+
+    /** Every saved key that starts with `prefix`, sorted. */
+    keys(prefix = '') {
+      const out = [];
+      try {
+        for (let i = 0; i < store.length; i += 1) {
+          const key = store.key(i);
+          if (key.startsWith(NAMESPACE + prefix)) out.push(key.slice(NAMESPACE.length));
+        }
+      } catch (err) {
+        onWarning(new StorageError('Could not list the saved data.', { cause: err }));
+      }
+      return out.sort();
     },
 
     remove(key) {

@@ -444,7 +444,7 @@ def badge_info(badge_id: str) -> dict[str, str]:
 # --------------------------------------------------------------------------- backups (the same file as the website's)
 
 def export_backup(profile: Any, exported_at: str | None = None) -> dict[str, Any]:
-    """A ``sparkquill.backup/1`` file for ``profile``. Its Academy part is empty: only the browser keeps notes."""
+    """A ``sparkquill.backup/1`` file for ``profile``. It has no notes and no ``saved`` part: only the browser keeps those."""
     from datetime import datetime, timezone
     at = exported_at or datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     return {"schema": BACKUP_SCHEMA, "exportedAt": at, "profile": normalise_profile(profile),
@@ -455,7 +455,8 @@ def check_backup(raw: Any) -> dict[str, Any]:
     """Return the profile in a backup file (from the website or :func:`export_backup`).
 
     Raises :class:`~sparkquill.errors.ImportExportError` listing every problem. The Academy part
-    must be an object, but its notes are left alone: the terminal has nowhere to keep them.
+    must be an object, and so must ``saved`` (the browser's other study data, not in every file), but
+    what is in them is left alone: the terminal has nowhere to keep it.
     """
     from .errors import ImportExportError
     if not isinstance(raw, dict):
@@ -466,11 +467,13 @@ def check_backup(raw: Any) -> dict[str, Any]:
     issues = []
     if raw.get("schema") != BACKUP_SCHEMA:
         issues.append({"path": "schema", "message": f'must be "{BACKUP_SCHEMA}"'})
-    issues += [{"path": k, "message": "is not allowed"} for k in raw if k not in ("schema", "exportedAt", "profile", "academy")]
+    issues += [{"path": k, "message": "is not allowed"} for k in raw if k not in ("schema", "exportedAt", "profile", "academy", "saved")]
     if not isinstance(raw.get("profile"), dict) or raw["profile"].get("version") != PROFILE_VERSION:
         issues.append({"path": "profile", "message": f'must be a profile object with "version": {PROFILE_VERSION}'})
     if not isinstance(raw.get("academy"), dict):
         issues.append({"path": "academy", "message": "must be an object with done and notes"})
+    if "saved" in raw and not isinstance(raw["saved"], dict):
+        issues.append({"path": "saved", "message": "must be an object"})
     if issues:
         shown = "; ".join(f"{i['path']}: {i['message']}" for i in issues[:5])
         raise ImportExportError(f"The backup was refused. {shown}", details={"issues": issues})

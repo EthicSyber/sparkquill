@@ -65,4 +65,10 @@ export class FakeStorage {
   removeItem(k) {
     this.map.delete(k);
   }
+  get length() {
+    return this.map.size;
+  }
+  key(i) {
+    return [...this.map.keys()][i] ?? null;
+  }
 }

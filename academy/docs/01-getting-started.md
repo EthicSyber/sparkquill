@@ -38,8 +38,10 @@ Nothing is sent anywhere. That also means progress stays in the browser you used
 
 On the [Academy home](/academy#notes), **Export** downloads your notes and done marks as one JSON file. **Import** on another browser (or after clearing site data) merges them back in. Imports are checked first, and a damaged file is refused with the reason.
 
+To save everything at once, use **Back up** under Your progress on the home page. That file holds your notes too, with your XP, quiz history, memory cards, flags, paused runs, and your own decks and labs. **Restore** merges it into any browser.
+
 > [!PITFALL]
-> Clearing your browser's site data deletes notes and progress. Export first if you've written notes you want to keep.
+> Clearing your browser's site data deletes notes and progress. Export or back up first if there is something you want to keep.
 
 ## Coming from CodingAcademy?
 

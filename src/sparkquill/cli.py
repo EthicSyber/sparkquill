@@ -531,7 +531,7 @@ def cmd_profile(args: argparse.Namespace) -> int:
         save_profile(after)
         _console().line(f"Restored from {src}: +{after['xp'] - before['xp']} XP, "
                         f"{len(after['badges']) - len(before['badges'])} new badges.", "green")
-        _console().line("Academy notes in the file are only kept on the website: restore it there to get them.", "muted")
+        _console().line("Notes, run history, flags and memory cards in the file are only kept on the website: restore it there to get them.", "muted")
         return 0
     if args.reset:
         save_profile(new_profile())

@@ -2,30 +2,79 @@
 import { boot } from '../ui/shell.js';
 import { h, mount, $, download } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
-import { checkBackup, exportBackup, mergeBackup } from '../core/backup.js';
+import { MAX_BACKUP_BYTES, checkBackup, exportBackup, restoreBackup } from '../core/backup.js';
 import { ImportExportError, wrapError } from '../core/errors.js';
-import { MAX_IMPORT_BYTES, fetchJson, knownDeckIds, loadCatalog } from '../core/decks.js';
+import { fetchJson, knownDeckIds, loadCatalog } from '../core/decks.js';
 import { studyCounts } from '../core/study.js';
 import { allEntries } from '../core/academy.js';
 import { loadLabCatalog } from '../core/lab.js';
-import { Keys, loadAcademy, loadProfile, saveAcademy, saveProfile } from '../core/storage.js';
+import { Keys, loadProfile } from '../core/storage.js';
 import { profileCard } from '../ui/profile.js';
 import { clock } from '../ui/labgrid.js';
 import { addEmbers } from '../ui/sparks.js';
 
 const RECENT = 5;
+const RESTORE_TOAST_MS = 12000;
+
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** What a restore brought in, in words, for each part of core/saved.js that has something new. */
+function restoredParts({ xpGained, notesAdded, notesUpdated, lessonsDone, added }) {
+  const n = (...names) => names.reduce((total, name) => total + (added[name] ?? 0), 0);
+  return [
+    [xpGained, `+${xpGained} XP`],
+    [notesAdded, plural(notesAdded, 'new note')],
+    [notesUpdated, plural(notesUpdated, 'updated note')],
+    [lessonsDone, plural(lessonsDone, 'finished lesson')],
+    [n('history'), plural(n('history'), 'quiz run')],
+    [n('cards'), plural(n('cards'), 'memory card')],
+    [n('flags'), plural(n('flags'), 'flag')],
+    [n('quizRuns', 'labRuns'), plural(n('quizRuns', 'labRuns'), 'paused run')],
+    [n('labResults'), plural(n('labResults'), 'lab result')],
+    [n('decks'), plural(n('decks'), 'deck')],
+    [n('labs'), plural(n('labs'), 'lab')],
+    [n('speedrun'), plural(n('speedrun'), 'speed run')],
+    [n('sql', 'data'), plural(n('sql', 'data'), 'solved exercise')],
+    [n('deckDraft', 'labDraft'), plural(n('deckDraft', 'labDraft'), 'draft')],
+  ]
+    .filter(([count]) => count)
+    .map(([, text]) => text);
+}
+
+/** What stayed as it was because this browser has its own version, in words. */
+function keptParts({ kept }) {
+  const runs = (kept.quizRuns ?? 0) + (kept.labRuns ?? 0);
+  const drafts = (kept.deckDraft ?? 0) + (kept.labDraft ?? 0);
+  return [
+    [kept.decks, plural(kept.decks, 'deck')],
+    [kept.labs, plural(kept.labs, 'lab')],
+    [runs, plural(runs, 'paused run')],
+    [drafts, plural(drafts, 'draft')],
+  ]
+    .filter(([count]) => count)
+    .map(([, text]) => text);
+}
 
 boot(async ({ store }) => {
   const stats = $('#hero-stats');
   addEmbers($('.hero'));
-  mount($('#progress'), profileCard(loadProfile(store), { level: 3 }));
+  /** The published decks and labs, once they have loaded. */
+  let decks = null;
+  let labTitles = {};
 
-  // Back up and restore: the profile plus Academy notes, in one file.
+  /** Everything on the page that comes from saved data. */
+  function renderSaved() {
+    mount($('#progress'), profileCard(loadProfile(store), { level: 3 }));
+    renderRecent();
+    renderDue();
+  }
+
+  // Back up and restore: everything this browser keeps, in one file.
   const exportBtn = $('#backup-export');
   exportBtn.disabled = false;
   exportBtn.addEventListener('click', () => {
     try {
-      const file = exportBackup(loadProfile(store), loadAcademy(store));
+      const file = exportBackup(store);
       download(`sparkquill-backup-${file.exportedAt.slice(0, 10)}.json`, `${JSON.stringify(file, null, 2)}\n`);
     } catch (err) {
       toastError(wrapError(err, ImportExportError, 'Could not make the backup.'));
@@ -38,9 +87,9 @@ boot(async ({ store }) => {
     importInput.value = '';
     if (!file) return;
     try {
-      if (file.size > MAX_IMPORT_BYTES)
+      if (file.size > MAX_BACKUP_BYTES)
         throw new ImportExportError('That file is too large to be a SparkQuill backup.', {
-          hint: `The limit is ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB.`,
+          hint: `The limit is ${Math.round(MAX_BACKUP_BYTES / 1024 / 1024)} MB.`,
         });
       let raw;
       try {
@@ -48,95 +97,98 @@ boot(async ({ store }) => {
       } catch (err) {
         throw new ImportExportError(`${file.name} is not valid JSON.`, { cause: err });
       }
-      const merged = mergeBackup(loadProfile(store), loadAcademy(store), checkBackup(raw));
-      saveProfile(store, merged.profile);
-      saveAcademy(store, merged.academy);
-      mount($('#progress'), profileCard(merged.profile, { level: 3 }));
-      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-      toast(
-        `Restored: +${merged.xpGained} XP, ${plural(merged.notesAdded, 'new note')}, ${merged.notesUpdated} updated, ${plural(merged.lessonsDone, 'lesson')} marked done.`,
-        'success',
-      );
+      const backup = checkBackup(raw);
+      const restored = restoreBackup(store, backup);
+      renderSaved();
+      const parts = restoredParts(restored);
+      const timeout = RESTORE_TOAST_MS;
+      toast(parts.length ? `Restored: ${parts.join(', ')}.` : 'Nothing new in this backup: this browser has all of it already.', 'success', { timeout });
+      const kept = keptParts(restored);
+      if (kept.length) toast(`Already here in another version, so not replaced: ${kept.join(', ')}.`, 'warn', { timeout });
+      if (backup.dropped) toast(`${plural(backup.dropped, 'damaged entry', 'damaged entries')} in the file could not be restored.`, 'warn', { timeout });
     } catch (err) {
       toastError(err);
     }
   });
 
-  // Quiz runs and lab runs, newest first.
-  const history = Array.isArray(store.get(Keys.history, [])) ? store.get(Keys.history, []) : [];
-  const labResults = store.get(Keys.labResults, {});
-  const labMap = labResults && typeof labResults === 'object' && !Array.isArray(labResults) ? labResults : {};
-  const runs = [
-    ...history
-      .filter((r) => r && typeof r.deckId === 'string' && typeof r.percent === 'number')
-      .map((r) => ({
-        when: String(r.finishedAt || ''),
-        kind: 'Quiz',
-        title: r.deckTitle || r.deckId,
-        detail: `${r.percent}%`,
-        href: `play.html?deck=${encodeURIComponent(r.deckId)}`,
-      })),
-    ...Object.entries(labMap)
-      .filter(([, r]) => r && typeof r === 'object')
-      .map(([id, r]) => ({
-        when: String(r.finishedAt || ''),
-        kind: 'Lab',
-        title: id,
-        detail: `${Number.isInteger(r.lastDone) ? r.lastDone : 0}/${Number.isInteger(r.total) ? r.total : '?'} objectives${Number.isInteger(r.best) ? ` · best ${clock(r.best)}` : ''}`,
-        href: `terminal.html?lab=${encodeURIComponent(id)}`,
-      })),
-  ]
-    .sort((a, b) => b.when.localeCompare(a.when))
-    .slice(0, RECENT);
+  /** Quiz runs and lab runs, newest first. */
+  function renderRecent() {
+    const history = Array.isArray(store.get(Keys.history, [])) ? store.get(Keys.history, []) : [];
+    const labResults = store.get(Keys.labResults, {});
+    const labMap = labResults && typeof labResults === 'object' && !Array.isArray(labResults) ? labResults : {};
+    const runs = [
+      ...history
+        .filter((r) => r && typeof r.deckId === 'string' && typeof r.percent === 'number')
+        .map((r) => ({
+          when: String(r.finishedAt || ''),
+          kind: 'Quiz',
+          title: r.deckTitle || r.deckId,
+          detail: `${r.percent}%`,
+          href: `play.html?deck=${encodeURIComponent(r.deckId)}`,
+        })),
+      ...Object.entries(labMap)
+        .filter(([, r]) => r && typeof r === 'object')
+        .map(([id, r]) => ({
+          when: String(r.finishedAt || ''),
+          kind: 'Lab',
+          title: labTitles[id] ?? id,
+          detail: `${Number.isInteger(r.lastDone) ? r.lastDone : 0}/${Number.isInteger(r.total) ? r.total : '?'} objectives${Number.isInteger(r.best) ? ` · best ${clock(r.best)}` : ''}`,
+          href: `terminal.html?lab=${encodeURIComponent(id)}`,
+        })),
+    ]
+      .sort((a, b) => b.when.localeCompare(a.when))
+      .slice(0, RECENT);
 
-  mount(
-    $('#recent'),
-    runs.length
-      ? h(
-          'ul',
-          { class: 'recent' },
-          runs.map((r) =>
-            h(
-              'li',
-              { class: 'recent__item' },
-              h('span', { class: ['recent__kind', `recent__kind--${r.kind.toLowerCase()}`] }, r.kind),
-              h('a', { class: 'recent__title', href: r.href }, r.title),
-              h('span', { class: 'recent__detail' }, r.detail),
+    mount(
+      $('#recent'),
+      runs.length
+        ? h(
+            'ul',
+            { class: 'recent' },
+            runs.map((r) =>
+              h(
+                'li',
+                { class: 'recent__item' },
+                h('span', { class: ['recent__kind', `recent__kind--${r.kind.toLowerCase()}`] }, r.kind),
+                h('a', { class: 'recent__title', href: r.href }, r.title),
+                h('span', { class: 'recent__detail' }, r.detail),
+              ),
             ),
+          )
+        : h(
+            'p',
+            { class: 'empty' },
+            'Nothing yet. Start with a ',
+            h('a', { href: 'quizzes.html' }, 'quiz'),
+            ' or the ',
+            h('a', { href: 'terminal.html?lab=bash-basics' }, 'Bash basics lab'),
+            '.',
           ),
-        )
-      : h(
-          'p',
-          { class: 'empty' },
-          'Nothing yet. Start with a ',
-          h('a', { href: 'quizzes.html' }, 'quiz'),
-          ' or the ',
-          h('a', { href: 'terminal.html?lab=bash-basics' }, 'Bash basics lab'),
-          '.',
-        ),
-  );
+    );
+  }
+
+  function renderDue() {
+    if (!decks) return;
+    const { due } = studyCounts(store, knownDeckIds(decks, store));
+    if (due) mount($('#due-today'), h('a', { href: 'play.html?deck=study:due' }, `${plural(due, 'question is', 'questions are')} due for review today →`));
+    $('#due-today').hidden = !due;
+  }
+
+  renderSaved();
 
   // Counts load last: the page is useful without them.
-  const [decks, labs, academy] = await Promise.all([
+  const [catalog, labs, academy] = await Promise.all([
     loadCatalog().catch(() => null),
     loadLabCatalog().catch(() => null),
     fetchJson('academy/index.json').catch(() => null),
   ]);
   const lessons = academy ? allEntries(academy).filter((e) => !e.outline).length : null;
+  decks = catalog;
   const questions = decks ? decks.decks.reduce((n, d) => n + (d.count || 0), 0) : null;
-  const titles = labs ? Object.fromEntries(labs.labs.map((l) => [l.id, l.title])) : {};
-  for (const a of document.querySelectorAll('#recent .recent__title')) {
-    const id = new URL(a.href).searchParams.get('lab');
-    if (id && titles[id]) a.textContent = titles[id];
-  }
+  if (labs) labTitles = Object.fromEntries(labs.labs.map((l) => [l.id, l.title]));
+  renderRecent();
+  renderDue();
   if (decks) $('#mode-quizzes').textContent = `${decks.decks.length} decks, ${questions} questions →`;
-  if (decks) {
-    const { due } = studyCounts(store, knownDeckIds(decks, store));
-    if (due) {
-      mount($('#due-today'), h('a', { href: 'play.html?deck=study:due' }, `${due} question${due === 1 ? ' is' : 's are'} due for review today →`));
-      $('#due-today').hidden = false;
-    }
-  }
   if (labs) $('#mode-labs').textContent = `${labs.labs.length} labs →`;
   if (lessons !== null) $('#mode-academy').textContent = `${academy.tracks.length} tracks, ${lessons} lessons →`;
   mount(

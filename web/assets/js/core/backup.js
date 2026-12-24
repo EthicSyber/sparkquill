@@ -1,31 +1,36 @@
 /**
- * One file for everything you have earned and written: the XP profile and the
- * Academy (done marks and notes). Pure functions, no DOM.
+ * One file for everything this browser keeps: the XP profile, the Academy (done
+ * marks and notes) and the rest of the study data (core/saved.js). No DOM.
  *
- *   { schema: "sparkquill.backup/1", exportedAt, profile, academy: { done, notes } }
+ *   { schema: "sparkquill.backup/1", exportedAt, profile, academy: { done, notes }, saved: { … } }
  *
- * `sparkquill profile --export` writes the same format from the terminal
- * (with an empty Academy, which only the browser keeps), and
- * `sparkquill profile --import` reads its profile. An import never replaces
- * what you have: profiles are merged (mergeProfiles) and so are notes
- * (mergeAcademy), so loading a backup twice changes nothing.
+ * `saved` came in 1.24.11. Older files and the ones `sparkquill profile --export`
+ * writes don't have it (nor notes, in the terminal's), and restore all the same.
+ * `sparkquill profile --import` reads only the profile. An import never replaces
+ * what you have: everything is merged, so loading a backup twice changes nothing.
  */
 import { ImportExportError, LessonValidationError } from './errors.js';
 import { isPlainObject } from './schema.js';
 import { EXPORT_SCHEMA, checkImport, mergeAcademy, normaliseAcademy } from './academy.js';
 import { PROFILE_VERSION, mergeProfiles, normaliseProfile } from './gamify.js';
+import { checkSaved, mergeSaved, readSaved } from './saved.js';
+import { Keys, loadAcademy, loadProfile } from './storage.js';
 
 export const BACKUP_SCHEMA = 'sparkquill.backup/1';
 
-/** The backup file for a profile and an Academy state. */
-export function exportBackup(profile, academy, exportedAt = new Date().toISOString()) {
-  const a = normaliseAcademy(academy);
-  return { schema: BACKUP_SCHEMA, exportedAt, profile: normaliseProfile(profile), academy: { done: a.done, notes: a.notes } };
+/** A full browser store is about 10 MB, and more once it is laid out as a file. */
+export const MAX_BACKUP_BYTES = 40 * 1024 * 1024;
+
+/** The backup file for everything in the store. */
+export function exportBackup(store, exportedAt = new Date().toISOString()) {
+  const { done, notes } = loadAcademy(store);
+  return { schema: BACKUP_SCHEMA, exportedAt, profile: loadProfile(store), academy: { done, notes }, saved: readSaved(store) };
 }
 
 /**
- * Check a backup file. Returns { profile, academy }, or throws ImportExportError
+ * Check a backup file. Returns { profile, academy, saved, dropped }, or throws ImportExportError
  * listing every problem (an Academy notes file is pointed to the Academy page).
+ * Single damaged entries in `saved` don't refuse the file: `dropped` counts them.
  */
 export function checkBackup(raw) {
   if (!isPlainObject(raw))
@@ -36,7 +41,7 @@ export function checkBackup(raw) {
   const issues = [];
   if (raw.schema !== BACKUP_SCHEMA) issues.push({ path: 'schema', message: `must be "${BACKUP_SCHEMA}"` });
   for (const k of Object.keys(raw)) {
-    if (!['schema', 'exportedAt', 'profile', 'academy'].includes(k)) issues.push({ path: k, message: 'is not allowed' });
+    if (!['schema', 'exportedAt', 'profile', 'academy', 'saved'].includes(k)) issues.push({ path: k, message: 'is not allowed' });
   }
   if (!isPlainObject(raw.profile) || raw.profile.version !== PROFILE_VERSION)
     issues.push({ path: 'profile', message: `must be a profile object with "version": ${PROFILE_VERSION}` });
@@ -50,6 +55,8 @@ export function checkBackup(raw) {
       for (const i of err.issues) issues.push({ path: `academy.${i.path}`, message: i.message });
     }
   }
+  const { saved, dropped, issues: savedIssues } = checkSaved(raw.saved);
+  issues.push(...savedIssues);
   if (issues.length) {
     const shown = issues
       .slice(0, 5)
@@ -57,16 +64,19 @@ export function checkBackup(raw) {
       .join('; ');
     throw new ImportExportError(`The backup was refused. ${shown}${issues.length > 5 ? ` (+${issues.length - 5} more)` : ''}`, { details: { issues } });
   }
-  return { profile: normaliseProfile(raw.profile), academy };
+  return { profile: normaliseProfile(raw.profile), academy, saved, dropped };
 }
 
 /**
- * Merge a checked backup into what is stored now. Returns
- * { profile, academy, xpGained, notesAdded, notesUpdated, lessonsDone }.
+ * Merge a checked backup into the store: all of it, or nothing when the browser is full.
+ * Returns { xpGained, notesAdded, notesUpdated, lessonsDone, added, kept }; `added` and `kept`
+ * count the entries of each part of `saved` (see mergeSaved).
  */
-export function mergeBackup(currentProfile, currentAcademy, backup) {
-  const before = normaliseProfile(currentProfile);
+export function restoreBackup(store, backup) {
+  const before = loadProfile(store);
   const profile = mergeProfiles(before, backup.profile);
-  const merged = mergeAcademy(normaliseAcademy(currentAcademy), backup.academy);
-  return { profile, academy: merged.state, xpGained: profile.xp - before.xp, notesAdded: merged.added, notesUpdated: merged.updated, lessonsDone: merged.done };
+  const merged = mergeAcademy(loadAcademy(store), backup.academy);
+  const { values, added, kept } = mergeSaved(store, backup.saved);
+  store.setAll({ [Keys.profile]: profile, [Keys.academy]: normaliseAcademy(merged.state), ...values });
+  return { xpGained: profile.xp - before.xp, notesAdded: merged.added, notesUpdated: merged.updated, lessonsDone: merged.done, added, kept };
 }

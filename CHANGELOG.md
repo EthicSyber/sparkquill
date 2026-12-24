@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.11] - 2026-12-24
+
+### Added
+
+- **Back up saves everything the browser keeps**, in one file: quiz history, memory cards, flags, paused quizzes and labs, lab results, speed-run leaderboards, solved SQL and data exercises, your own decks and labs, and builder drafts, next to the XP, badges, exam topics and notes it had before.
+- **Restore** says what it brought in, and what it left alone because this browser has its own version.
+
+### Changed
+
+- Restoring merges, and never replaces something newer. Runs, flags and solved exercises add up. A memory card keeps the copy with the most answers, and a later miss still counts. A deck, lab, draft or paused run you have here stays as it is. A quiz you finished after the backup doesn't come back as paused.
+- A restore is saved as a whole or not at all, also when the browser's storage is full. Damaged entries in a file are left out and counted.
+- Backups may be up to 40 MB. Files from earlier versions and from `sparkquill profile --export` restore as before, and `sparkquill profile --import` accepts the new files (it reads only the profile).
+
 ## [1.24.10] - 2026-12-24
 
 ### Added
@@ -1575,7 +1588,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.10...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.24.11...HEAD
+[1.24.11]: https://github.com/EthicSyber/sparkquill/compare/v1.24.10...v1.24.11
 [1.24.10]: https://github.com/EthicSyber/sparkquill/compare/v1.24.9...v1.24.10
 [1.24.9]: https://github.com/EthicSyber/sparkquill/compare/v1.24.8...v1.24.9
 [1.24.8]: https://github.com/EthicSyber/sparkquill/compare/v1.24.7...v1.24.8

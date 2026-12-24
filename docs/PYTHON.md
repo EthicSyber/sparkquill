@@ -845,7 +845,7 @@ Pure functions over a profile dict; the website's `gamify.js` scores exactly the
 | `RANKS`, `BADGES`, `badge_info(id)` | The rank table and `(id, name, how to earn it)` badges |
 | `profile_path()`, `load_profile(path=None)`, `save_profile(profile, path=None)` | The terminal's profile file |
 | `merge_profiles(current, incoming)` | Combine two profiles without losing anything: the larger XP, quiz count and best streak, every cleared lab, shell, platform, badge and lesson, the higher level of each exam topic, and the running streak from the more recent one |
-| `export_backup(profile, exported_at=None)`, `check_backup(raw)` | A `sparkquill.backup/1` file (the website's backup format) for a profile; the profile in one, or `ImportExportError` listing every problem |
+| `export_backup(profile, exported_at=None)`, `check_backup(raw)` | A `sparkquill.backup/1` file (the website's backup format) for a profile; the profile in one, or `ImportExportError` listing every problem. The website's file also has Academy notes and a `saved` part with its other study data, which are left alone |
 
 An `award` is `{xp, parts, replay, badges, rank, rankUp, streak}`: `parts` lists `{label, xp}`, `badges` the ones just unlocked.
 

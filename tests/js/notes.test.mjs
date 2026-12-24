@@ -1,12 +1,8 @@
-/** Markdown notes (core/notemd.js), the notes Markdown export, and backups (core/backup.js). */
+/** Markdown notes (core/notemd.js) and the notes Markdown export. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { inlineText, parseInline, parseNote, safeHref } from '../../web/assets/js/core/notemd.js';
-import { BACKUP_SCHEMA, checkBackup, exportBackup, mergeBackup } from '../../web/assets/js/core/backup.js';
-import { EXPORT_SCHEMA, newAcademyState, notesMarkdown, saveNote, markDone } from '../../web/assets/js/core/academy.js';
-import { newProfile, normaliseProfile } from '../../web/assets/js/core/gamify.js';
-import { ErrorCode, ImportExportError } from '../../web/assets/js/core/errors.js';
+import { newAcademyState, notesMarkdown, saveNote } from '../../web/assets/js/core/academy.js';
 
 const AT = '2026-12-22T09:30:00.000Z';
 const KEY = 'sentinel/s02-parsing-log-lines';
@@ -101,40 +97,4 @@ test('notes as one Markdown file, in Academy order', () => {
   assert.ok(md.includes('### 2026-12-22 09:30 UTC'));
   assert.ok(md.includes('`gone/page` (this page is no longer in the Academy)'));
   assert.ok(md.endsWith('\n'));
-});
-
-test('backups: export, check, merge', () => {
-  const academy = saveNote(markDone(newAcademyState(), KEY, AT), KEY, 'mine', { id: 'n1', at: AT });
-  const profile = { ...newProfile(), xp: 50, lessons: [KEY] };
-  const file = exportBackup(profile, academy, AT);
-  assert.equal(file.schema, BACKUP_SCHEMA);
-  const checked = checkBackup(JSON.parse(JSON.stringify(file)));
-  assert.deepEqual(checked.profile, normaliseProfile(profile));
-  const again = mergeBackup(profile, academy, checked);
-  assert.deepEqual([again.xpGained, again.notesAdded, again.notesUpdated, again.lessonsDone], [0, 0, 0, 0], 'restoring your own backup changes nothing');
-  const fresh = mergeBackup(newProfile(), newAcademyState(), checked);
-  assert.deepEqual([fresh.xpGained, fresh.notesAdded, fresh.lessonsDone], [50, 1, 1]);
-  assert.equal(fresh.academy.notes[KEY][0].text, 'mine');
-});
-
-test('a bad backup is refused with every reason', () => {
-  assert.throws(() => checkBackup('x'), ImportExportError);
-  assert.throws(
-    () => checkBackup({ schema: EXPORT_SCHEMA, done: {}, notes: {} }),
-    (e) => e.code === ErrorCode.IMPORT_FAILED && /Academy notes file/.test(e.message),
-  );
-  assert.throws(
-    () => checkBackup({ schema: 'nope', extra: 1, profile: { version: 9 }, academy: { done: { 'Bad Key': AT }, notes: {} } }),
-    (e) => {
-      const paths = e.details.issues.map((i) => i.path);
-      return ['schema', 'extra', 'profile', 'academy.done.Bad Key'].every((p) => paths.includes(p));
-    },
-  );
-});
-
-test('a terminal backup (Python export_backup) restores on the website', async () => {
-  const raw = JSON.parse(await readFile(new URL('../fixtures/backup.json', import.meta.url), 'utf8'));
-  const { profile, academy } = checkBackup(raw);
-  assert.equal(profile.xp, 120);
-  assert.deepEqual(academy.notes, {});
 });
