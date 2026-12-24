@@ -29,9 +29,9 @@ Every lesson has:
 | 1 Solid | `sift`, a log search engine | write small tools | structure a program in crates, borrow with confidence, measure, change it without fear |
 | 2 Running | `emberwire`, a server that speaks Redis's protocol | structure a program | build a service that runs for weeks: many clients, time, limits, shutdown |
 | 3 Engine | `cinderloop`, an async runtime of your own | run a service | write unsafe code and prove it sound, use atomics, know what `await` does |
-| 4 Expert | a replicated store | build an engine | keep promises when machines die and networks split, and check that by machine |
+| 4 Expert | `ashkeep`, a replicated store | build an engine | keep promises when machines die and networks split, and check that by machine |
 
-**Levels 1 to 3 are written.** Level 4 is on its way.
+All four levels are written. Together, that's 23 lessons. Take your time: a level is a project of several weeks if you type everything yourself and do the practice.
 
 ## Level 1: sift
 
@@ -68,6 +68,19 @@ You don't need any experience with `unsafe` or atomics for this level. You do ne
 | F3.4 | threads that run tasks | a task's states in one byte, `catch_unwind`, aborting, an orderly end |
 | F3.5 | timers and TCP | `epoll` and `kqueue`, edge triggered news, `sleep`, `timeout` |
 | F3.6 | level 2's server on it, against `tokio` | hops, work stealing, fairness, Miri, loom and sanitizers in CI |
+
+## Level 4: ashkeep
+
+You need the ideas from F2.1 (logic without a network) and F2.5 (journals and `fsync`) here. You can do this level without level 3.
+
+| Lesson | You'll build | You'll learn |
+|---|---|---|
+| F4.1 | a world for machines in one thread, and a store that forgets | deterministic simulation, split networks, why copies aren't enough |
+| F4.2 | elections | majorities, terms, votes that survive a crash, random patience |
+| F4.3 | one log for all machines | replicated state machines, what's final and when, rules instead of examples |
+| F4.4 | a checker for the answers of many clients | linearizability, commands that run once, reads that aren't out of date |
+| F4.5 | a journal on a disk that loses power | binary formats, torn writes, failed `fsync`, snapshots |
+| F4.6 | three programs that `redis-cli` can talk to | real time and networks around tested logic, failover, what each kind of test can't see |
 
 ## Related
 

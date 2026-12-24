@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.34] - 2026-12-24
+
+### Added
+
+- **Rust full scale, level 4**: `ashkeep`, a store on several machines that keeps its promises while they die, in six lessons. It starts with a simulated world that follows from one seed and a store that loses data in it (F4.1), elects a leader (F4.2), keeps one log on all machines with Raft (F4.3), checks the answers of many clients for linearizability (F4.4), adds a journal and snapshots on a disk that loses power (F4.5), and ends with three real programs that `redis-cli` can talk to while their leader gets a `kill -9` (F4.6). With this, the track is complete: 23 lessons in four levels.
+- 24 more questions in the track's quiz, and seven achievements, from Time loop to Consensus architect, the one for the whole track.
+
 ## [1.25.33] - 2026-12-24
 
 ### Added
@@ -1898,7 +1905,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.33...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.34...HEAD
+[1.25.34]: https://github.com/EthicSyber/sparkquill/compare/v1.25.33...v1.25.34
 [1.25.33]: https://github.com/EthicSyber/sparkquill/compare/v1.25.32...v1.25.33
 [1.25.32]: https://github.com/EthicSyber/sparkquill/compare/v1.25.31...v1.25.32
 [1.25.31]: https://github.com/EthicSyber/sparkquill/compare/v1.25.30...v1.25.31

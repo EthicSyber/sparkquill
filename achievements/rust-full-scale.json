@@ -56,6 +56,27 @@
      "needs": {"lessons": ["rust-full-scale/f3-5-clock-and-network"]}},
     {"id": "runtime-forger", "name": "Runtime forger", "tier": "escalation",
      "about": "You moved a real server onto a runtime of your own, and it kept up with tokio.",
-     "needs": {"lessons": ["rust-full-scale/f3-6-fast-and-proven"]}}
+     "needs": {"lessons": ["rust-full-scale/f3-6-fast-and-proven"]}},
+    {"id": "time-loop", "name": "Time loop", "tier": "foothold",
+     "about": "You built a world that fits into one number, and lived through the same crash twice.",
+     "needs": {"lessons": ["rust-full-scale/f4-1-a-world-in-a-seed"]}},
+    {"id": "quorum-keeper", "name": "Quorum keeper", "tier": "foothold",
+     "about": "You let machines elect a leader, and caught the one that had forgotten its vote.",
+     "needs": {"lessons": ["rust-full-scale/f4-2-one-leader"]}},
+    {"id": "figure-eight", "name": "Figure eight", "tier": "escalation",
+     "about": "You kept one log on all machines, and played the one-in-100,000 trap from the paper by hand.",
+     "needs": {"lessons": ["rust-full-scale/f4-3-one-log"]}},
+    {"id": "lie-detector", "name": "Lie detector", "tier": "escalation",
+     "about": "You wrote a judge that finds one impossible answer among the histories of many clients.",
+     "needs": {"lessons": ["rust-full-scale/f4-4-find-the-lie"]}},
+    {"id": "torn-page", "name": "Torn page", "tier": "foothold",
+     "about": "You cut the power in the middle of a write and told a torn end from a damaged disk.",
+     "needs": {"lessons": ["rust-full-scale/f4-5-a-disk-that-lies"]}},
+    {"id": "leader-slayer", "name": "Leader slayer", "tier": "escalation",
+     "about": "You killed the leader of a real cluster under load, and not one of 188,581 answers was wrong.",
+     "needs": {"lessons": ["rust-full-scale/f4-6-three-real-machines"]}},
+    {"id": "consensus-architect", "name": "Consensus architect", "tier": "root",
+     "about": "You built a search engine, a server, a runtime and a cluster, and broke each one until it held.",
+     "needs": {"track": "rust-full-scale", "quizzes": {"rust-full-scale-quiz": 80}}}
   ]
 }

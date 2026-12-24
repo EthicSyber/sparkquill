@@ -80,7 +80,7 @@ def test_the_real_academy_loads_cleanly():
     rust = next(t for t in academy.tracks if t.id == "rust-tools")
     assert rust.school == "Rust" and rust.written == 12 and len(rust.lessons) == 12
     rust = next(t for t in academy.tracks if t.id == "rust-full-scale")
-    assert rust.school == "Rust" and rust.written == len(rust.lessons) == 17
+    assert rust.school == "Rust" and rust.written == len(rust.lessons) == 23
     assert len(academy.shelf("c-reference").pages) >= 27
     c = next(t for t in academy.tracks if t.id == "c-foundations")
     assert c.school == "C" and c.written == 12 and len(c.lessons) == 12

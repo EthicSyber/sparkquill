@@ -1777,6 +1777,630 @@
       "answer": "C",
       "category": "F3.6: Fast, and proven",
       "explanation": "Miri doesn't know enough of the system for that. The sanitizer watches the real program, but only the orders that happen."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the simulator use a `BTreeMap` and never go through a `HashMap`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `HashMap` can't hold two events at once"
+        },
+        {
+          "id": "B",
+          "text": "A `BTreeMap` needs less memory for events"
+        },
+        {
+          "id": "C",
+          "text": "A `BTreeMap` can be used by many threads"
+        },
+        {
+          "id": "D",
+          "text": "A `HashMap` has another order in each run"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: A world in a seed",
+      "explanation": "Everything random has to come from the seed. Otherwise the same seed is another world each time."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "A `Node` never looks at the clock and never sends anything itself. What's that good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler can check the network protocol"
+        },
+        {
+          "id": "B",
+          "text": "The same code runs in a simulator and for real"
+        },
+        {
+          "id": "C",
+          "text": "It needs less memory while it's waiting for news"
+        },
+        {
+          "id": "D",
+          "text": "Two nodes can share one disk without a lock"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: A world in a seed",
+      "explanation": "It can't tell whether the network around it is real. So thousands of worlds can be tried in one thread."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "The naive store answered \"done\", and later the value was gone. What was the mistake?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sent its copies in the wrong order to the others"
+        },
+        {
+          "id": "B",
+          "text": "It stored the value under the wrong key"
+        },
+        {
+          "id": "C",
+          "text": "It answered before the value was safe elsewhere"
+        },
+        {
+          "id": "D",
+          "text": "It waited too long for the other machines"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: A world in a seed",
+      "explanation": "The leader crashed before the copy had arrived. \"Done\" has to be true whatever happens next."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "A machine doesn't answer any more. What can the others conclude for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: dead, slow and cut off look the same"
+        },
+        {
+          "id": "B",
+          "text": "It has crashed, since the network reports breaks"
+        },
+        {
+          "id": "C",
+          "text": "It's slow, because a dead one closes its port"
+        },
+        {
+          "id": "D",
+          "text": "It's cut off, if two others can't reach it"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: A world in a seed",
+      "explanation": "That's what makes this field hard, and it's why both sides of a split can think the other one is dead."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a leader need the votes of more than half of all machines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of the machines may be switched off"
+        },
+        {
+          "id": "B",
+          "text": "The messages would take too long otherwise"
+        },
+        {
+          "id": "C",
+          "text": "Two majorities always share a member"
+        },
+        {
+          "id": "D",
+          "text": "The others are needed to store the log"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: One leader at a time",
+      "explanation": "And that member votes only once per term. So there can't be two winners in one term."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A machine gets a message with a higher term than its own. What does it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes over the term and becomes a follower"
+        },
+        {
+          "id": "B",
+          "text": "It ignores it, because it isn't from its leader"
+        },
+        {
+          "id": "C",
+          "text": "It starts an election with an even higher term"
+        },
+        {
+          "id": "D",
+          "text": "It asks the others whether the term is right"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: One leader at a time",
+      "explanation": "That's also how an old leader is removed when it returns after a split."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must a vote be on the disk before the answer is sent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The candidate reads the vote from the disk"
+        },
+        {
+          "id": "B",
+          "text": "The other machines have to count the votes"
+        },
+        {
+          "id": "C",
+          "text": "It couldn't become a candidate itself later"
+        },
+        {
+          "id": "D",
+          "text": "After a crash, the machine could vote again"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: One leader at a time",
+      "explanation": "With two votes from one machine, one term can have two leaders. The simulator found that in world 15."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "All machines wait exactly 300 ms for a leader before they stand for election. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one in the list always wins"
+        },
+        {
+          "id": "B",
+          "text": "All stand at once, and nobody ever wins"
+        },
+        {
+          "id": "C",
+          "text": "The election is over sooner than usual"
+        },
+        {
+          "id": "D",
+          "text": "The machine with the longest log wins"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: One leader at a time",
+      "explanation": "Each votes for itself, again and again. That's why everybody picks its patience by chance."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "The leader sends an entry together with the address of the one before it. What does the follower check with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the entry hasn't been changed on the way"
+        },
+        {
+          "id": "B",
+          "text": "That its whole log up to there is the same"
+        },
+        {
+          "id": "C",
+          "text": "That the leader still has a majority behind it"
+        },
+        {
+          "id": "D",
+          "text": "That the entry has already been run elsewhere"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: One log for all",
+      "explanation": "The one before was checked in the same way when it came, and so on, back to the first."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does whoever wins an election already have every final entry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The old leader sends its log to the winner"
+        },
+        {
+          "id": "B",
+          "text": "Final entries are sent along with each vote"
+        },
+        {
+          "id": "C",
+          "text": "The winner fetches them before it begins"
+        },
+        {
+          "id": "D",
+          "text": "Nobody votes for a log that's behind their own"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: One log for all",
+      "explanation": "A final entry is on a majority, and a winner needs a majority. The member they share would refuse."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "An entry from an old term is now on a majority of machines. Why may the leader not call it final yet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A newer log could still win and overwrite it"
+        },
+        {
+          "id": "B",
+          "text": "The client first has to confirm that it arrived"
+        },
+        {
+          "id": "C",
+          "text": "It has to be on all machines in that case"
+        },
+        {
+          "id": "D",
+          "text": "The old leader may still want to change it"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: One log for all",
+      "explanation": "That's figure 8 of the Raft paper. It's final together with the first entry of the leader's own term."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "A follower gets an old message with entries that it already has. Why must it not cut off what comes after them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cutting a log is too slow for a follower"
+        },
+        {
+          "id": "B",
+          "text": "The entries would be run a second time"
+        },
+        {
+          "id": "C",
+          "text": "The leader may already count on those entries"
+        },
+        {
+          "id": "D",
+          "text": "The leader would have to step down because of it"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: One log for all",
+      "explanation": "Messages overtake each other. The log is only cut where it really differs."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "One client has read `2`. After that, another one reads `1`, which was written earlier. Is that linearizable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, since they are two different clients"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if both reads went to the same leader"
+        },
+        {
+          "id": "C",
+          "text": "No, because two clients must not read at once"
+        },
+        {
+          "id": "D",
+          "text": "No, nobody may go back to an older value"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: Find the lie",
+      "explanation": "It must look as if there were one store, and each command happened at some moment between its call and its answer."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "A client got no answer and sends its `append` again. How does the store avoid running it twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compares the text with the end of the value"
+        },
+        {
+          "id": "B",
+          "text": "It knows the client's last number and the answer"
+        },
+        {
+          "id": "C",
+          "text": "It looks for an equal command in the last second"
+        },
+        {
+          "id": "D",
+          "text": "It asks the client whether it's a repetition"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: Find the lie",
+      "explanation": "This memory is part of the replicated state, so that the next leader has it as well."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a leader ask the others before it answers a read from memory?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The others may have the value in a newer format"
+        },
+        {
+          "id": "B",
+          "text": "The read has to be on the disk of a majority"
+        },
+        {
+          "id": "C",
+          "text": "It may have been replaced without noticing"
+        },
+        {
+          "id": "D",
+          "text": "It has to find out who's allowed to read"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: Find the lie",
+      "explanation": "An old leader behind a split would happily give out old data."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the checker treat each key by itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Commands on different keys can't affect each other"
+        },
+        {
+          "id": "B",
+          "text": "Each key is stored on another machine"
+        },
+        {
+          "id": "C",
+          "text": "Two clients never use the same key at once, by design"
+        },
+        {
+          "id": "D",
+          "text": "The keys have to be sorted first anyway"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: Find the lie",
+      "explanation": "Many small searches are far quicker than one large one."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "The last frame in the journal has a wrong checksum, and nothing comes after it. What does the machine do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It refuses to start until someone looks at it"
+        },
+        {
+          "id": "B",
+          "text": "It asks the leader for the missing frame"
+        },
+        {
+          "id": "C",
+          "text": "It cuts the frame off and goes on"
+        },
+        {
+          "id": "D",
+          "text": "It repairs the frame with the checksum"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: A disk that lies",
+      "explanation": "That frame was never synced, so nobody has been told about it."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "There's a bad frame in the middle, with good ones after it. Why does the machine refuse to start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has lost something that it had confirmed"
+        },
+        {
+          "id": "B",
+          "text": "The good frames are in the wrong order"
+        },
+        {
+          "id": "C",
+          "text": "The checksum of the file can't be computed"
+        },
+        {
+          "id": "D",
+          "text": "The file has become too large to be read in one go"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: A disk that lies",
+      "explanation": "It may have forgotten a vote or an entry that others rely on. The group can go on without it."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "`fsync` returns an error. Why is it wrong to just call it again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second call would write all of the data a second time"
+        },
+        {
+          "id": "B",
+          "text": "The disk is locked after the first error"
+        },
+        {
+          "id": "C",
+          "text": "The other machines would notice the delay"
+        },
+        {
+          "id": "D",
+          "text": "It may report success without the data being safe"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: A disk that lies",
+      "explanation": "Linux may mark the data as written after a failure. So the machine stops and reads its journal again."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What must be in a snapshot, apart from the data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The votes of all machines in this term"
+        },
+        {
+          "id": "B",
+          "text": "All that follows from the log, like sessions"
+        },
+        {
+          "id": "C",
+          "text": "The messages that are still on their way to others"
+        },
+        {
+          "id": "D",
+          "text": "A copy of the last few hundred entries"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: A disk that lies",
+      "explanation": "Without the sessions, a repeated request runs a second time after a snapshot."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "The network code simply throws messages away when a queue is full. Why is that allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "TCP keeps them and sends them again a little later"
+        },
+        {
+          "id": "B",
+          "text": "The logic copes with lost messages anyway"
+        },
+        {
+          "id": "C",
+          "text": "The queue is written to the disk first"
+        },
+        {
+          "id": "D",
+          "text": "The clients are told to ask again"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: Three real machines",
+      "explanation": "Thousands of simulated worlds had lost messages. So the code around it can stay simple."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "A store without `fsync` got a `kill -9` on all machines, and nothing was lost. What does that show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That `fsync` isn't needed with three machines"
+        },
+        {
+          "id": "B",
+          "text": "That the journal was written more slowly"
+        },
+        {
+          "id": "C",
+          "text": "That the disk has a battery of its own"
+        },
+        {
+          "id": "D",
+          "text": "Only that the system still had the data"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: Three real machines",
+      "explanation": "`kill -9` ends the program and not the operating system. Only a power cut would show the mistake."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "No answer came within two seconds. What's the honest message to the client?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may have happened, or it may not"
+        },
+        {
+          "id": "B",
+          "text": "It has failed and can safely be repeated"
+        },
+        {
+          "id": "C",
+          "text": "It has worked, but the answer is late"
+        },
+        {
+          "id": "D",
+          "text": "There's no leader, so nothing has happened"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: Three real machines",
+      "explanation": "Whoever says \"failed\" here invites the client to run it twice."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "You go from three machines to five. What do you gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Writes are nearly twice as fast"
+        },
+        {
+          "id": "B",
+          "text": "Each machine stores less data"
+        },
+        {
+          "id": "C",
+          "text": "Two may fail instead of one"
+        },
+        {
+          "id": "D",
+          "text": "Elections aren't needed any more"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: Three real machines",
+      "explanation": "The leader has to send more and wait for more. More machines give safety and not speed."
     }
   ]
 }
