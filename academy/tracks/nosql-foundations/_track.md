@@ -49,6 +49,7 @@ All twelve modules are written.
 
 ## Related
 
+- [NoSQL full scale](/tracks/nosql-full-scale) is the next step: four large projects, from solid to expert
 - [Databases full scale](/tracks/databases-full-scale) is a next step: large database projects that grow over several lessons
 - [NoSQL reference](/nosql-reference/glossary): MongoDB and Redis, every concept with real output
 - [NoSQL injection](/nosql-reference/nosql-injection) and [securing MongoDB and Redis](/nosql-reference/securing-mongodb-and-redis)

@@ -260,6 +260,7 @@ One track per language with four large programs, from solid to expert, each grow
 - ✅ Databases: ✅ level 1, cinderstock, a register of every machine and its weak spots in PostgreSQL (F1.1–F1.5, 1.25.21); ✅ level 2, smokebell, an alarm desk on PostgreSQL and Redis that takes in events day and night (F2.1–F2.6, 1.25.37); ✅ level 3, embertongue, one detection rule for SQL, KQL and MongoDB (F3.1–F3.6, 1.25.39); ✅ level 4, kilnvault, an evidence vault that stays correct while servers fail (F4.1–F4.7, 1.25.40)
 - 🔨 KQL: ✅ level 1, blazelens, one picture from six kinds of log (F1.1–F1.5, 1.25.42); ⬜ level 2, a log database that takes in lines day and night; ⬜ level 3, an engine that links events into attacks; ⬜ level 4, a drill that attacks your own rules
 - 🔨 Linux: ✅ level 1, sootprint, a tool that notices every change on a group of servers (F1.1–F1.5, 1.25.43); ⬜ level 2, stokehold, servers that put themselves right; ⬜ level 3, emberjar, a container runtime; ⬜ level 4, firebrick, a system that updates itself and survives power cuts
+- 🔨 NoSQL: ✅ level 1, blazebook, runbooks and incident logs in MongoDB (F1.1–F1.5, 1.25.44); ⬜ level 2, flashgate, a gate in front of an API on Redis; ⬜ level 3, peatbed, a storage engine; ⬜ level 4, pyregrid, a memory of everything seen, on Cassandra in two regions
 
 ## Academy, deeper 🔨
 

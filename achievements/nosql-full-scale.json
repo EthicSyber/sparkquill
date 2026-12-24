@@ -1,0 +1,69 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "nosql-full-scale",
+  "title": "NoSQL full scale",
+  "mark": "NO+",
+  "group": "academy",
+  "order": 61,
+  "achievements": [
+    {
+      "id": "document-architect",
+      "name": "Document architect",
+      "tier": "foothold",
+      "about": "You measured three designs for the same data, and drove one of them into the 16 MB wall.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f1-1-questions"
+        ]
+      }
+    },
+    {
+      "id": "snapshot-taken",
+      "name": "Snapshot taken",
+      "tier": "foothold",
+      "about": "You kept every version of a runbook, so an old incident report still says what was really done.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f1-2-versions"
+        ]
+      }
+    },
+    {
+      "id": "write-skew-hunter",
+      "name": "Write skew hunter",
+      "tier": "foothold",
+      "about": "You killed a program between two writes, counted the lost lines, and caught two transactions that broke a rule together.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f1-3-many-hands"
+        ]
+      }
+    },
+    {
+      "id": "needle-in-the-index",
+      "name": "Needle in the index",
+      "tier": "foothold",
+      "about": "You found one incident among 200,000 without reading the rest, and only for the team it belongs to.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f1-4-finding"
+        ]
+      }
+    },
+    {
+      "id": "runbook-authority",
+      "name": "Runbook authority",
+      "tier": "escalation",
+      "about": "You finished blazebook: runbooks for the worst night, a log nobody can rewrite, and a check that compares every copy.",
+      "needs": {
+        "lessons": [
+          "nosql-full-scale/f1-1-questions",
+          "nosql-full-scale/f1-2-versions",
+          "nosql-full-scale/f1-3-many-hands",
+          "nosql-full-scale/f1-4-finding",
+          "nosql-full-scale/f1-5-nightly"
+        ]
+      }
+    }
+  ]
+}

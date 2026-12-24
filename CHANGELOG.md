@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.44] - 2026-12-24
+
+### Added
+
+- **NoSQL full scale**, a new Academy track for people who know the basics of MongoDB and Redis. It has four levels, from solid to expert, and each level is one project on another kind of database.
+- **Level 1: blazebook** (F1.1 to F1.5) is finished. It keeps the runbooks of a security team and a log of every incident in MongoDB. Old runs stay as they were when a book changes, twenty people can work on one run without losing a line, any run among 200,000 is found in about a millisecond, and a check at night compares every copy with its source.
+- A lesson quiz for the new track, with 20 questions, and five achievements, from **Document architect** to **Runbook authority**.
+
 ## [1.25.43] - 2026-12-24
 
 ### Added
@@ -1980,7 +1988,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.43...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.44...HEAD
+[1.25.44]: https://github.com/EthicSyber/sparkquill/compare/v1.25.43...v1.25.44
 [1.25.43]: https://github.com/EthicSyber/sparkquill/compare/v1.25.42...v1.25.43
 [1.25.42]: https://github.com/EthicSyber/sparkquill/compare/v1.25.41...v1.25.42
 [1.25.41]: https://github.com/EthicSyber/sparkquill/compare/v1.25.40...v1.25.41

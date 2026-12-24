@@ -1,0 +1,57 @@
+---
+title: "NoSQL full scale: from solid to expert"
+summary: Four large projects that grow lesson by lesson - runbooks for bad nights in MongoDB, a gate that decides in a millisecond with Redis, a storage engine of your own, and a cluster across two regions with Cassandra.
+project: Four full-scale projects, each one harder than the last
+school: NoSQL
+order: 61
+decks: [nosql]
+quiz: nosql-full-scale-quiz
+labs: [bash-basics, linux-pipes-and-text]
+tags: [nosql, mongodb, redis, python]
+---
+## Who this is for
+
+You've used MongoDB and Redis. You can insert, find and group, and you know what a sorted set is. Then it gets serious: a document grows until nothing fits any more, two people save at the same moment and one of them loses, a server dies and takes the last second with it, and somebody asks which of your numbers are right.
+
+This track takes you from there to the hard end of the craft. There are four levels, and each one is **one project that grows for five or six lessons**. Each level belongs to another kind of database:
+
+| Level | The project | The database | You leave able to |
+|---|---|---|---|
+| 1 Solid | **blazebook**, the runbooks of a security team, and a log of every incident | MongoDB, documents | design documents from questions, keep copies right, find anything fast |
+| 2 Running | a gate in front of an API that decides in a millisecond | Redis, on several servers | make fast decisions that are right, count without missing one, and lose a server calmly |
+| 3 Engine | a key-value store with its own files | written by you, in Python | say what happens on the disk when you write, and prove that nothing gets lost |
+| 4 Expert | a memory of everything seen, in two regions | Cassandra, on six servers | choose what may be old, and what may never be lost, when servers and lines fail |
+
+> [!TIP]
+> Not sure you're ready? The first lesson expects about as much as [the recipe box](/tracks/nosql-foundations/n01-recipe-box) and [the sales report](/tracks/nosql-foundations/n02-sales-report) in the NoSQL track. If you can follow those two, start here.
+
+## How a lesson works
+
+- **What you'll build**, with real output, and **what you'll learn**
+- the build, step by step, with the reason for every choice
+- **Break it**: the obvious version, and how it fails when you run it
+- practice with hidden solutions
+- every file that's new or has changed, in full, under **The files**
+- a self-check, and what comes next
+
+The programs are written in Python, and you should be able to read it. You need Docker, and Python 3.12 or newer. Every lesson ends with a program that runs and tests that pass. Commit after each lesson. When something fails, you can then see what you changed. All data is invented.
+
+## Level 1: blazebook
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F1.1 | keep runbooks, and runs with a log | designing from questions, three designs measured, a schema the database checks |
+| F1.2 | change a book without changing the past | snapshots, versions, two editors at once, steps of different kinds |
+| F1.3 | let twenty people work on one run | transactions, sending twice, write skew, hot documents |
+| F1.4 | find a run among 200,000 | indexes for filter and order, pages, words, teams, testing query plans |
+| F1.5 | look after itself at night | numbers that can be added up, checking copies, roles, CI |
+
+The code is tested on MongoDB 8 and 9.
+
+Level 1 is written, and the others follow in one of the next releases.
+
+## Related
+
+- [NoSQL from the ground up](/tracks/nosql-foundations) starts from zero, with twelve smaller projects
+- [Databases full scale](/tracks/databases-full-scale) uses several kinds of databases side by side
+- [NoSQL reference](/nosql-reference/glossary): MongoDB and Redis, every concept with real output

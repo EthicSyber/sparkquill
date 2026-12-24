@@ -1,0 +1,536 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "nosql-full-scale-quiz",
+  "title": "NoSQL full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the NoSQL full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "nosql",
+    "mongodb",
+    "redis"
+  ],
+  "questions": [
+    {
+      "id": "f1-1-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you write down before you design documents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tables you'd make, and how they're joined"
+        },
+        {
+          "id": "B",
+          "text": "The size of the disk and the memory that the server will need"
+        },
+        {
+          "id": "C",
+          "text": "The questions people ask, and how often each one comes"
+        },
+        {
+          "id": "D",
+          "text": "The names of all fields and their types, sorted"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: Start from the questions",
+      "explanation": "One document should answer one question, so the frequent questions decide what belongs together."
+    },
+    {
+      "id": "f1-1-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the log of a run live in its own collection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows without an end, and a document can't pass 16 MB"
+        },
+        {
+          "id": "B",
+          "text": "An array in a document can only hold numbers and short texts"
+        },
+        {
+          "id": "C",
+          "text": "An index can't be made on fields of an array"
+        },
+        {
+          "id": "D",
+          "text": "Every collection may hold only one kind of value"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: Start from the questions",
+      "explanation": "Keep together what's read together, unless it grows without an end. The run keeps only a copy of the last five lines."
+    },
+    {
+      "id": "f1-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `$elemMatch` add to the filter in `tick`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The filter also finds steps with this id in all the other runs"
+        },
+        {
+          "id": "B",
+          "text": "The update changes every step that's open"
+        },
+        {
+          "id": "C",
+          "text": "The search uses an index on the step's id"
+        },
+        {
+          "id": "D",
+          "text": "Both conditions must be true for the same step"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: Start from the questions",
+      "explanation": "Without it, one step could have the right id and another one could be open, and the run would still match."
+    },
+    {
+      "id": "f1-1-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `additionalProperties: False` catch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A field that's missing, although it's needed in every document"
+        },
+        {
+          "id": "B",
+          "text": "A field with a wrong name, such as `stat` for `state`"
+        },
+        {
+          "id": "C",
+          "text": "A number that's larger than its maximum"
+        },
+        {
+          "id": "D",
+          "text": "A document that has been stored twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: Start from the questions",
+      "explanation": "Missing fields are caught by `required`. Unknown names are welcome unless you forbid them."
+    },
+    {
+      "id": "f1-2-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a run copy the steps of its book instead of pointing to them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A lookup across two collections isn't possible"
+        },
+        {
+          "id": "B",
+          "text": "The run must stay as it was when the book changes later"
+        },
+        {
+          "id": "C",
+          "text": "The copy takes less space than the name and version of the book"
+        },
+        {
+          "id": "D",
+          "text": "MongoDB updates copies of documents by itself"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: A book that changes, runs that don't",
+      "explanation": "A run that points to the book would later claim steps that nobody did."
+    },
+    {
+      "id": "f1-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Two editors publish at the same moment. What decides who wins?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A lock that's taken when the editor is opened"
+        },
+        {
+          "id": "B",
+          "text": "The clocks of the two computers that they are working on"
+        },
+        {
+          "id": "C",
+          "text": "The order of their names in the collection"
+        },
+        {
+          "id": "D",
+          "text": "A unique index on the book and its version"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: A book that changes, runs that don't",
+      "explanation": "Both try to insert the same version number, and the database accepts only one."
+    },
+    {
+      "id": "f1-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is an old version of a book never corrected, not even a typing error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Else nobody can be sure what a run was made from"
+        },
+        {
+          "id": "B",
+          "text": "MongoDB doesn't allow updates of old documents"
+        },
+        {
+          "id": "C",
+          "text": "The index on the versions would have to be built once again"
+        },
+        {
+          "id": "D",
+          "text": "A correction needs more space than a new version"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: A book that changes, runs that don't",
+      "explanation": "A version means something only if it never changes. A new version costs two kilobytes."
+    },
+    {
+      "id": "f1-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The program checks a book, and the database checks it again. What's the program's check for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Making the check in the database unnecessary"
+        },
+        {
+          "id": "B",
+          "text": "Saving a trip across the network for the books that are correct"
+        },
+        {
+          "id": "C",
+          "text": "Telling people in their words what they have to correct"
+        },
+        {
+          "id": "D",
+          "text": "Allowing fields that the database would refuse"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: A book that changes, runs that don't",
+      "explanation": "The database protects the data from every program. The program explains, and a test keeps both rules the same."
+    },
+    {
+      "id": "f1-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Why must the function in `with_transaction` do nothing but database work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs on the server, where Python isn't there"
+        },
+        {
+          "id": "B",
+          "text": "It has to finish before the session is opened"
+        },
+        {
+          "id": "C",
+          "text": "It may run again from the start after a collision"
+        },
+        {
+          "id": "D",
+          "text": "It can't return a value to the program"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Many hands on one run",
+      "explanation": "Database work is undone when the transaction is tried again. A mail that was sent isn't."
+    },
+    {
+      "id": "f1-3-q2",
+      "type": "multiple-choice",
+      "prompt": "Two transactions succeed, and a retired book has an open run. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each read what the other changed, and wrote elsewhere"
+        },
+        {
+          "id": "B",
+          "text": "One of them forgot to commit the last write that it had made"
+        },
+        {
+          "id": "C",
+          "text": "Both of them wrote to the same document"
+        },
+        {
+          "id": "D",
+          "text": "The snapshot of one of them was five minutes old"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Many hands on one run",
+      "explanation": "This is write skew. MongoDB stops two transactions only if they write the same document, so make them touch one."
+    },
+    {
+      "id": "f1-3-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the key of an action do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It encrypts the line before it's stored"
+        },
+        {
+          "id": "B",
+          "text": "The same action, sent twice, counts only once"
+        },
+        {
+          "id": "C",
+          "text": "It says which user may read the line later"
+        },
+        {
+          "id": "D",
+          "text": "It puts the lines of a run into the right order"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: Many hands on one run",
+      "explanation": "Answers get lost, and people click again. The key travels with the action, so the second time is recognised."
+    },
+    {
+      "id": "f1-3-q4",
+      "type": "multiple-choice",
+      "prompt": "A program is killed in the middle of a transaction. What do others notice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They see one half of the changes that the dead program made"
+        },
+        {
+          "id": "B",
+          "text": "They have to restart the server to go on"
+        },
+        {
+          "id": "C",
+          "text": "They lose the last changes they made themselves"
+        },
+        {
+          "id": "D",
+          "text": "They can't change that document until the limit is over"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: Many hands on one run",
+      "explanation": "Nothing was committed, but the server keeps the transaction open until its lifetime limit, which is 60 seconds by default."
+    },
+    {
+      "id": "f1-4-q1",
+      "type": "multiple-choice",
+      "prompt": "A page is reached with `skip(39980).limit(20)`. How much of the index does the database read?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20 entries, since it jumps to the right place"
+        },
+        {
+          "id": "B",
+          "text": "About 2,000 entries, one for each of the pages in between, then 20 more"
+        },
+        {
+          "id": "C",
+          "text": "None, since pages are kept in memory"
+        },
+        {
+          "id": "D",
+          "text": "About 40,000 entries, and it throws most of them away"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Find it among 200,000",
+      "explanation": "`skip` counts through everything that it leaves out. Go on from the last run you showed."
+    },
+    {
+      "id": "f1-4-q2",
+      "type": "multiple-choice",
+      "prompt": "In which order do fields go into an index for \"newest runs of my team\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First the time, then the team, then `_id`"
+        },
+        {
+          "id": "B",
+          "text": "First the team, then the time, then `_id`"
+        },
+        {
+          "id": "C",
+          "text": "First `_id`, then the team, then the time"
+        },
+        {
+          "id": "D",
+          "text": "The order of the fields makes no difference"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Find it among 200,000",
+      "explanation": "Equal first, then the order. Within one team the entries are sorted by time already."
+    },
+    {
+      "id": "f1-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a pattern on the title slowest for a word that no title has?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never finds 20 hits, so it reads every run"
+        },
+        {
+          "id": "B",
+          "text": "Rare words are stored at the end of the disk"
+        },
+        {
+          "id": "C",
+          "text": "The pattern is compiled again for every run"
+        },
+        {
+          "id": "D",
+          "text": "The database waits for the word to be added"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Find it among 200,000",
+      "explanation": "With many hits it can stop early. Tests usually search for words that are there, so nobody notices."
+    },
+    {
+      "id": "f1-4-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the program answer \"there's no run R-0003\" when the run belongs to another team?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The run was deleted when the team changed"
+        },
+        {
+          "id": "B",
+          "text": "The index of the other team can't be opened"
+        },
+        {
+          "id": "C",
+          "text": "A different answer would tell that the run exists"
+        },
+        {
+          "id": "D",
+          "text": "The number of the run is given again to whichever team asks next"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Find it among 200,000",
+      "explanation": "\"You may not see this\" is information too. A run that isn't yours looks like one that isn't there."
+    },
+    {
+      "id": "f1-5-q1",
+      "type": "multiple-choice",
+      "prompt": "You have the median of each day. How do you get the median of the year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the average of all the days' medians"
+        },
+        {
+          "id": "B",
+          "text": "Take the median of all the days' medians"
+        },
+        {
+          "id": "C",
+          "text": "You can't; keep counts in buckets and add those"
+        },
+        {
+          "id": "D",
+          "text": "Add up the medians of all days and divide them by the days"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: What the night does",
+      "explanation": "A day with thousands of fast runs would count as much as a quiet one. Counts can be added up."
+    },
+    {
+      "id": "f1-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a run count for the day it was closed and not for the day it was started?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After closing it can't change, so a day is final"
+        },
+        {
+          "id": "B",
+          "text": "On most days, more runs are closed than are started by the teams"
+        },
+        {
+          "id": "C",
+          "text": "The start isn't stored in the document"
+        },
+        {
+          "id": "D",
+          "text": "The index on the start would be larger"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: What the night does",
+      "explanation": "With the start, last Monday's numbers would still move on Friday."
+    },
+    {
+      "id": "f1-5-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a session with `snapshot=True` prevent in the check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Changes by others while the check is running"
+        },
+        {
+          "id": "B",
+          "text": "Reading the same document more than one time"
+        },
+        {
+          "id": "C",
+          "text": "Copies that are wrong because of a mistake"
+        },
+        {
+          "id": "D",
+          "text": "False alarms from changes between two questions"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: What the night does",
+      "explanation": "All questions see the database as of one moment, while people go on writing."
+    },
+    {
+      "id": "f1-5-q4",
+      "type": "multiple-choice",
+      "prompt": "The program's user may insert into the log but not update it. What does that protect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody can read the lines of the log without having a password"
+        },
+        {
+          "id": "B",
+          "text": "Lines stay as they were, even if the program is wrong"
+        },
+        {
+          "id": "C",
+          "text": "The log can't grow larger than the disk"
+        },
+        {
+          "id": "D",
+          "text": "Two lines can't have the same number"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: What the night does",
+      "explanation": "A mistake in the program, or somebody with its password, can add lines but can't change the past."
+    }
+  ]
+}

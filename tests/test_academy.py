@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations",
-                                                "nosql-foundations", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
+                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -92,6 +92,8 @@ def test_the_real_academy_loads_cleanly():
     assert len(academy.shelf("nosql-reference").pages) >= 27
     nosql = next(t for t in academy.tracks if t.id == "nosql-foundations")
     assert nosql.school == "NoSQL" and nosql.written == 12 and len(nosql.lessons) == 12 and nosql.decks == ["nosql"]
+    deep = next(t for t in academy.tracks if t.id == "nosql-full-scale")
+    assert deep.school == "NoSQL" and deep.written == len(deep.lessons) == 5
     assert len(academy.shelf("kql-reference").pages) >= 27
     kql = next(t for t in academy.tracks if t.id == "kql-hunting")
     assert kql.school == "KQL" and kql.written == 13 and len(kql.lessons) == 13 and kql.decks == ["kql"]
