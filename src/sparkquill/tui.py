@@ -279,7 +279,7 @@ def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str
     ends = clock() + (session.exam_ends_at or 0) - time.time()
     typed = any(q.is_command for q in deck.questions)
     c.line()
-    c.line("⚡ SPARKQUILL EXAM", "bold", "cyan")
+    c.line("⚡ SPARKQUILL MOCK EXAM" if session.state["settings"].get("mock") else "⚡ SPARKQUILL EXAM", "bold", "cyan")
     c.line(f"// {deck.title} · {session.total} questions · {session.exam_minutes} minutes · q to hand it in"
            + (" (:q on typed questions)" if typed else ""), "magenta")
     c.line("No answer is marked until the end, and there is no going back.", "muted")

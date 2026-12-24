@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import random
 import secrets
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Iterable
@@ -29,6 +30,41 @@ EXAM_SECONDS_PER_QUESTION = 72
 def exam_pace(count: int) -> int:
     """The usual number of minutes for an exam of ``count`` questions."""
     return min(MAX_EXAM_MINUTES, max(1, -(-count * EXAM_SECONDS_PER_QUESTION // 60)))
+
+
+@dataclass(frozen=True)
+class MockPlan:
+    """What a mock exam of a deck looks like."""
+    questions: int
+    minutes: int
+    #: questions from each domain
+    shares: dict[str, int]
+
+
+def _shares(domains: tuple[tuple[str, int], ...], count: int) -> dict[str, int]:
+    """Share ``count`` questions out by weight. What is left over goes to the largest remainders."""
+    total = sum(w for _, w in domains)
+    shares = {c: w * count // total for c, w in domains}
+    by_rest = sorted(range(len(domains)), key=lambda i: (-(domains[i][1] * count % total), i))
+    for i in by_rest[: count - sum(shares.values())]:
+        shares[domains[i][0]] += 1
+    return shares
+
+
+def mock_plan(deck: Deck) -> MockPlan | None:
+    """The largest mock exam the deck has questions for with every domain at its real share, or None without ``exam``.
+
+    The clock runs at the pace of the real exam, or :func:`exam_pace` when that has none.
+    """
+    if deck.exam is None:
+        return None
+    have = Counter(q.category for q in deck.questions)
+    for count in range(min(deck.exam.questions, len(deck)), 0, -1):
+        shares = _shares(deck.exam.domains, count)
+        if all(n <= have[c] for c, n in shares.items()):
+            break
+    real = deck.exam.minutes
+    return MockPlan(count, -(-count * real // deck.exam.questions) if real else exam_pace(count), shares)
 
 
 def _valid_minutes(value: Any) -> bool:
@@ -87,11 +123,15 @@ class QuizSession:
     def create(cls, deck: Deck, *, shuffle_questions: bool = True, shuffle_choices: bool = True,
                limit: int | None = None, difficulty: str | None = None, category: str | None = None,
                question_ids: Iterable[str] | None = None, seed: int | None = None,
-               timed: bool = True, lessons: bool = True, exam_minutes: int | None = None) -> "QuizSession":
+               timed: bool = True, lessons: bool = True, exam_minutes: int | None = None,
+               mock: bool = False) -> "QuizSession":
         """Start a run. ``timed=False`` ignores every ``timeLimit``; ``lessons=False`` skips briefings.
 
         ``exam_minutes`` makes the run an exam: one clock for the whole run, which starts
         now and never pauses. Question timers and lessons are off.
+
+        ``mock=True`` makes it a mock of the deck's real ``exam``: :func:`mock_plan` says how many
+        questions come from each domain and, without ``exam_minutes``, how long it lasts.
         """
         if not isinstance(deck, Deck):
             raise InvalidArgumentError("QuizSession.create needs a Deck.")
@@ -101,6 +141,15 @@ class QuizSession:
             raise InvalidArgumentError("Question limit must be a positive whole number.")
         if exam_minutes is not None and not _valid_minutes(exam_minutes):
             raise InvalidArgumentError(f"Exam minutes must be a whole number from 1 to {MAX_EXAM_MINUTES}.")
+        plan = None
+        if mock:
+            plan = mock_plan(deck)
+            if plan is None:
+                raise InvalidArgumentError(f'The deck "{deck.id}" has no mock exam.', hint='Decks with an "exam" have one.')
+            if limit or difficulty or category or question_ids is not None:
+                raise InvalidArgumentError("A mock exam picks its own questions.",
+                                           hint="Leave out the limit, difficulty and category.")
+            exam_minutes = plan.minutes if exam_minutes is None else exam_minutes
         exam = exam_minutes is not None
         pool = list(deck.questions)
         if difficulty:
@@ -115,6 +164,9 @@ class QuizSession:
                                  hint="Try a different difficulty or category.")
         seed = secrets.randbits(32) if seed is None else seed
         rng = random.Random(seed)
+        if plan:
+            picked = {q.id for name, n in plan.shares.items() for q in rng.sample([q for q in pool if q.category == name], n)}
+            pool = [q for q in pool if q.id in picked]
         order = [q.id for q in pool]
         if shuffle_questions:
             rng.shuffle(order)
@@ -136,7 +188,7 @@ class QuizSession:
             "version": SESSION_VERSION, "deckId": deck.id, "seed": seed, "order": order,
             "choiceOrder": choice_order, "index": 0, "responses": [], "startedAt": _now(), "finishedAt": None,
             "settings": {"timed": bool(timed) and not exam, "lessons": bool(lessons) and not exam,
-                         "examMinutes": exam_minutes},
+                         "examMinutes": exam_minutes, "mock": bool(mock)},
         })
 
     @classmethod

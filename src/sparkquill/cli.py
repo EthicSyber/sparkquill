@@ -273,7 +273,7 @@ def cmd_play(args: argparse.Namespace) -> int:
     deck = load_deck(_resolve_deck(args.deck))
     options = dict(limit=args.limit, difficulty=args.difficulty, category=args.category,
                    shuffle_questions=not args.no_shuffle, shuffle_choices=not args.no_shuffle,
-                   seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons)
+                   seed=args.seed, timed=not args.no_timer, lessons=not args.no_lessons, mock=args.mock)
     return _play(deck, options, args)
 
 
@@ -302,7 +302,7 @@ def _play(deck, options: dict, args: argparse.Namespace) -> int:
     from .tui import play
     session = QuizSession.create(deck, **options)
     if args.exam is not None:
-        minutes = exam_pace(session.total) if args.exam is True else args.exam
+        minutes = session.exam_minutes or exam_pace(session.total) if args.exam is True else args.exam
         session = QuizSession.create(deck, **options, exam_minutes=minutes)
     percent = play(deck, session)
     if percent >= 0 and not args.no_xp:
@@ -468,6 +468,7 @@ def cmd_profile(args: argparse.Namespace) -> int:
 
 
 def cmd_info(args: argparse.Namespace) -> int:
+    from .engine import mock_plan
     deck = load_deck(_resolve_deck(args.deck))
     stats = deck.stats()
     if args.json:
@@ -483,6 +484,12 @@ def cmd_info(args: argparse.Namespace) -> int:
         c.line(label, "magenta")
         for name, n in stats[key].items():
             c.line(f"  {n:>4}  {name}")
+    plan = mock_plan(deck)
+    if plan and deck.exam:
+        c.line("Mock exam", "magenta")
+        c.line(f"  {plan.questions} questions in {plan.minutes} minutes: sparkquill play {deck.id} --mock")
+        for name, weight in deck.exam.domains:
+            c.line(f"  {weight:>3}%  {name}")
     return 0
 
 
@@ -598,6 +605,8 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-shuffle", action="store_true", help="keep the deck's question and choice order")
     s.add_argument("--exam", type=int, nargs="?", const=True, metavar="MINUTES",
                    help="one clock for the whole run and no marking until the end (default: 72 seconds a question)")
+    s.add_argument("--mock", action="store_true",
+                   help="a mock exam: questions shared out by domain and timed like the real one (cert decks)")
     s.add_argument("--no-timer", action="store_true", help="ignore question time limits")
     s.add_argument("--no-lessons", action="store_true", help="skip lesson briefings")
     s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")

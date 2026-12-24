@@ -50,6 +50,8 @@ export const LIMITS = Object.freeze({
   maxChoices: 8,
   minOrdering: 3,
   maxDecoys: 8,
+  maxDomains: 20,
+  maxExamMinutes: 600,
   maxTitle: 120,
   maxDescription: 600,
   maxPrompt: 4000,
@@ -68,7 +70,9 @@ export const LIMITS = Object.freeze({
 });
 
 /** The only fields allowed at each level. Anything else is rejected, not ignored. */
-export const DECK_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'questions']);
+export const DECK_KEYS = Object.freeze(['$schema', 'schema', 'id', 'title', 'description', 'tags', 'exam', 'questions']);
+export const EXAM_KEYS = Object.freeze(['questions', 'minutes', 'domains']);
+export const DOMAIN_KEYS = Object.freeze(['category', 'weight']);
 export const QUESTION_KEYS = Object.freeze([
   'id',
   'type',
@@ -340,6 +344,44 @@ export function validateQuestion(raw, path = 'question') {
   return question;
 }
 
+function whole(value, path, most, add) {
+  if (!Number.isInteger(value) || value < 1 || value > most) {
+    add(path, `must be a whole number from 1 to ${most}`);
+    return 0;
+  }
+  return value;
+}
+
+/** The real exam a deck prepares for. `categories` is null when the questions themselves have problems. */
+function checkExam(raw, categories, add) {
+  if (!isPlainObject(raw)) {
+    add('exam', 'must be an object');
+    return null;
+  }
+  unknownKeys(raw, EXAM_KEYS, 'exam', add);
+  const exam = { questions: whole(raw.questions, 'exam.questions', LIMITS.maxQuestions, add) };
+  if (raw.minutes !== undefined) exam.minutes = whole(raw.minutes, 'exam.minutes', LIMITS.maxExamMinutes, add);
+  exam.domains = [];
+  if (!Array.isArray(raw.domains) || raw.domains.length < 2 || raw.domains.length > LIMITS.maxDomains) {
+    add('exam.domains', `must be an array of 2-${LIMITS.maxDomains} domains`);
+    return exam;
+  }
+  raw.domains.forEach((d, i) => {
+    const p = `exam.domains[${i}]`;
+    if (!isPlainObject(d)) {
+      add(p, 'must be an object');
+      return;
+    }
+    unknownKeys(d, DOMAIN_KEYS, p, add);
+    const category = text(d.category, `${p}.category`, LIMITS.maxCategory, add, true);
+    const weight = whole(d.weight, `${p}.weight`, 100, add);
+    if (category && exam.domains.some((x) => x.category === category)) add(`${p}.category`, `duplicate category "${category}"`);
+    else if (category && categories && !categories.has(category)) add(`${p}.category`, `no question has the category "${category}"`);
+    exam.domains.push({ category, weight });
+  });
+  return exam;
+}
+
 /**
  * Validate and normalise a whole deck.
  * @param {unknown} raw  Parsed JSON.
@@ -393,6 +435,12 @@ export function validateDeck(raw, { source = 'deck' } = {}) {
     });
   }
 
+  let exam = null;
+  if (raw.exam !== undefined) {
+    const whole = Array.isArray(raw.questions) && questions.length === raw.questions.length;
+    exam = checkExam(raw.exam, whole ? new Set(questions.map((q) => q.category ?? '')) : null, add);
+  }
+
   if (issues.length) {
     throw new DeckValidationError(`${source} failed validation with ${issues.length} problem(s).`, issues, {
       details: { source },
@@ -403,6 +451,7 @@ export function validateDeck(raw, { source = 'deck' } = {}) {
   const deck = { schema: DECK_SCHEMA, id, title };
   if (description) deck.description = description;
   if (tags.length) deck.tags = tags;
+  if (exam) deck.exam = exam;
   deck.questions = questions;
   return deck;
 }

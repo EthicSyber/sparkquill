@@ -393,6 +393,68 @@
       "message": "is not a valid regular expression"
     }
   ],
+  "invalid/exam-not-an-object": [
+    {
+      "path": "exam",
+      "message": "must be an object"
+    }
+  ],
+  "invalid/exam-empty": [
+    {
+      "path": "exam.questions",
+      "message": "must be a whole number from 1 to 1000"
+    },
+    {
+      "path": "exam.domains",
+      "message": "must be an array of 2-20 domains"
+    }
+  ],
+  "invalid/exam-bad-domains": [
+    {
+      "path": "exam.pass",
+      "message": "is not a SparkQuill field"
+    },
+    {
+      "path": "exam.questions",
+      "message": "must be a whole number from 1 to 1000"
+    },
+    {
+      "path": "exam.minutes",
+      "message": "must be a whole number from 1 to 600"
+    },
+    {
+      "path": "exam.domains[0].weight",
+      "message": "must be a whole number from 1 to 100"
+    },
+    {
+      "path": "exam.domains[1].weight",
+      "message": "must be a whole number from 1 to 100"
+    },
+    {
+      "path": "exam.domains[1].category",
+      "message": "duplicate category \"Layers\""
+    },
+    {
+      "path": "exam.domains[2].name",
+      "message": "is not a SparkQuill field"
+    },
+    {
+      "path": "exam.domains[2].category",
+      "message": "no question has the category \"Nowhere\""
+    },
+    {
+      "path": "exam.domains[3]",
+      "message": "must be an object"
+    },
+    {
+      "path": "exam.domains[4].category",
+      "message": "is required"
+    },
+    {
+      "path": "exam.domains[4].weight",
+      "message": "must be a whole number from 1 to 100"
+    }
+  ],
   "invalid/example-elsewhere": [
     {
       "path": "questions[0].multiline",
@@ -439,6 +501,20 @@
       "ccna",
       "networking"
     ],
+    "exam": {
+      "questions": 100,
+      "minutes": 120,
+      "domains": [
+        {
+          "category": "Routing Table",
+          "weight": 60
+        },
+        {
+          "category": "Routing",
+          "weight": 40
+        }
+      ]
+    },
     "questions": [
       {
         "id": "q1",

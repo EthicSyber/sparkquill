@@ -43,7 +43,29 @@ The canonical definition is [`schema/deck.schema.json`](../schema/deck.schema.js
 | `title` | yes | Up to 120 characters |
 | `description` | no | Up to 600 characters |
 | `tags` | no | Up to 12 strings of up to 32 characters; stored lowercase |
+| `exam` | no | The real exam the deck prepares for, see below. It turns on the mock exam |
 | `questions` | yes | 1 to 1000 questions |
+
+### The real exam (`exam`)
+
+```json
+"exam": {
+  "questions": 90,
+  "minutes": 165,
+  "domains": [
+    { "category": "Engagement Management", "weight": 13 },
+    { "category": "Attacks & Exploits", "weight": 87 }
+  ]
+}
+```
+
+| Field | Required | Rules |
+|---|---|---|
+| `questions` | yes | How many questions the real exam has, 1 to 1000 |
+| `minutes` | no | How long it lasts, 1 to 600. Leave it out when the exam has no clock that a quiz could copy, such as a 48-hour lab |
+| `domains` | yes | 2 to 20 objects. `category` is the category of the questions in that domain, and at least one question must have it. `weight` is its percent of the exam, 1 to 100 |
+
+A mock exam is as long as the deck allows with every domain at its share, and never longer than the real exam. It runs at the pace of the real exam, or at 72 seconds a question without `minutes`. The weights don't have to add up to exactly 100, because some published ones don't. Take all numbers from the exam's own page.
 
 ## Question fields
 

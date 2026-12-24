@@ -17,8 +17,10 @@ from pathlib import Path
 
 from sparkquill import iosconf, labman
 from sparkquill.generate import KINDS, build_question, generate_questions
+from sparkquill.engine import mock_plan
 from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
 from sparkquill.matching import is_match
+from sparkquill.models import Deck
 from sparkquill.schema import check_deck
 
 ROOT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
@@ -30,6 +32,8 @@ BASE = {"schema": "sparkquill.deck/1", "id": "fixture", "title": "Fixture deck",
 
 FULL = {"$schema": "../schema/deck.schema.json", "schema": "sparkquill.deck/1", "id": "fixture-full",
         "title": "  Everything deck  ", "description": "Uses every field.", "tags": ["CCNA", "ccna", "Networking"],
+        "exam": {"questions": 100.0, "minutes": 120, "domains": [
+            {"category": " Routing Table ", "weight": 60}, {"category": "Routing", "weight": 40}]},
         "questions": [
             {"id": "q1", "type": "multiple-choice", "prompt": "Which route wins?",
              "code": "\n\nR1# show ip route\n  O  10.0.0.0/8 [110/2]   \n\n",
@@ -204,6 +208,12 @@ def invalid_cases():
             {**c, "pair": "x"} for c in q0(d)["choices"]])),
         "command-bad-example": _arranged(4, lambda q: q.update(example="nmap 192.0.2.5", multiline="yes")),
         "command-example-on-bad-regex": _arranged(4, lambda q: q.update(example="x", accept=["(x"])),
+        "exam-not-an-object": case(lambda d: d.update(exam=[90])),
+        "exam-empty": case(lambda d: d.update(exam={})),
+        "exam-bad-domains": case(lambda d: q0(d).update(category="Layers") or d.update(exam={
+            "questions": 1.5, "minutes": 601, "pass": 75, "domains": [
+                {"category": "Layers", "weight": 0}, {"category": "Layers", "weight": 101},
+                {"category": "Nowhere", "weight": 50, "name": "x"}, "x", {"weight": True}]})),
         "example-elsewhere": case(lambda d: q0(d).update(example="x", multiline=True)),
     }
 
@@ -800,6 +810,36 @@ def dump(obj) -> str:
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
 
+# (questions in the real exam, its minutes, [(questions the deck has, percent)])
+MOCK_CASES = [
+    (90, 90, [(6, 16), (10, 24), (8, 19), (11, 27), (5, 14)]),
+    (125, 240, [(2, 6), (7, 17), (6, 15), (9, 24), (6, 14), (2, 5), (4, 10), (2, 5), (2, 5)]),
+    (45, None, [(10, 25), (10, 25), (14, 35), (6, 15)]),
+    (10, 15, [(50, 50), (50, 50)]),       # more questions than the exam asks
+    (100, 120, [(1, 50), (30, 50)]),      # one thin domain holds the rest back
+    (60, 60, [(1, 1), (30, 99)]),         # a small domain gets no question
+    (9, 7, [(5, 1), (5, 1), (5, 1)]),     # equal weights, equal remainders
+]
+
+
+def mock_deck(questions: int, minutes: int | None, domains: list[tuple[int, int]]) -> dict:
+    names = [f"Domain {i + 1}" for i in range(len(domains))]
+    return {"schema": "sparkquill.deck/1", "id": "mock", "title": "Mock", "exam": {
+        "questions": questions, **({"minutes": minutes} if minutes else {}),
+        "domains": [{"category": n, "weight": w} for n, (_, w) in zip(names, domains)]},
+        "questions": [{**q0(BASE), "id": f"d{i}-{k}", "category": n}
+                      for i, (n, (have, _)) in enumerate(zip(names, domains)) for k in range(have)]}
+
+
+def mock_fixture() -> list[dict]:
+    out = []
+    for case in MOCK_CASES:
+        plan = mock_plan(Deck.from_dict(mock_deck(*case)))
+        out.append({"deck": mock_deck(*case), "plan": {"questions": plan.questions, "minutes": plan.minutes, "shares": [
+            {"category": c, "count": n} for c, n in plan.shares.items()]}})
+    return out
+
+
 def render() -> dict[Path, str]:
     files: dict[Path, str] = {}
     expected: dict[str, object] = {}
@@ -844,6 +884,7 @@ def render() -> dict[Path, str]:
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "iosgrammar.js"] = ios_grammar_js()
     files[ROOT / "labs" / "iosconf.json"] = dump(ios_config_cases())
     files[ROOT / "generate.json"] = dump(generated_fixture())
+    files[ROOT / "mock.json"] = dump(mock_fixture())
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     files[ROOT / "backup.json"] = dump(backup_fixture())
     return files

@@ -125,3 +125,9 @@ test('ordering, matching and multi-line questions are accessible', async ({ page
   await page.getByRole('button', { name: 'Run' }).click();
   await next('several lines');
 });
+
+test('the mock exam setup is accessible', async ({ page }) => {
+  await open(page, 'play.html?deck=ceh');
+  await page.getByRole('radio', { name: /^Mock exam/ }).check();
+  await audit(page, 'mock exam setup');
+});

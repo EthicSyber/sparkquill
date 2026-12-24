@@ -26,6 +26,36 @@ export function examPace(count) {
   return Math.min(MAX_EXAM_MINUTES, Math.max(1, Math.ceil((count * EXAM_SECONDS_PER_QUESTION) / 60)));
 }
 
+/** Share `count` questions out by weight. What is left over goes to the largest remainders. */
+function shareOut(domains, count) {
+  const total = domains.reduce((sum, d) => sum + d.weight, 0);
+  const shares = domains.map((d) => Math.floor((d.weight * count) / total));
+  const rest = (i) => (domains[i].weight * count) % total;
+  const left = count - shares.reduce((a, b) => a + b, 0);
+  const byRest = domains.map((_, i) => i).sort((a, b) => rest(b) - rest(a) || a - b);
+  for (const i of byRest.slice(0, left)) shares[i] += 1;
+  return domains.map((d, i) => ({ category: d.category, count: shares[i] }));
+}
+
+/**
+ * The largest mock exam the deck has questions for with every domain at its real share, or null without `exam`.
+ * The clock runs at the pace of the real exam, or `examPace` when that has none.
+ * @returns {{questions: number, minutes: number, shares: {category: string, count: number}[]} | null}
+ */
+export function mockPlan(deck) {
+  if (!deck.exam) return null;
+  const { questions, minutes, domains } = deck.exam;
+  const have = (category) => deck.questions.filter((q) => q.category === category).length;
+  const most = new Map(domains.map((d) => [d.category, have(d.category)]));
+  let count = Math.min(questions, deck.questions.length);
+  let shares = shareOut(domains, count);
+  while (count > 1 && shares.some((s) => s.count > most.get(s.category))) {
+    count -= 1;
+    shares = shareOut(domains, count);
+  }
+  return { questions: count, minutes: minutes ? Math.ceil((count * minutes) / questions) : examPace(count), shares };
+}
+
 export class QuizSession {
   /** Use QuizSession.create or QuizSession.restore. */
   constructor(deck, state) {
@@ -49,6 +79,8 @@ export class QuizSession {
    * @param {boolean} [options.lessons=true] false skips lesson briefings.
    * @param {number}  [options.examMinutes] Makes the run an exam: one clock for the whole run, which starts now
    *   and never pauses. Question timers and lessons are off.
+   * @param {boolean} [options.mock=false]  A mock of the deck's real `exam`: mockPlan says how many questions come
+   *   from each domain and, without examMinutes, how long it lasts.
    */
   static create(deck, options = {}) {
     ensure(deck && Array.isArray(deck.questions), InvalidArgumentError, 'QuizSession.create needs a validated deck.');
@@ -62,8 +94,16 @@ export class QuizSession {
       seed = newSeed(),
       timed = true,
       lessons = true,
-      examMinutes = null,
+      mock = false,
     } = options;
+    const plan = mock ? mockPlan(deck) : null;
+    if (mock) {
+      ensure(plan, InvalidArgumentError, `The deck "${deck.id}" has no mock exam.`, { hint: 'Decks with an "exam" have one.' });
+      ensure(!limit && !difficulty && !category && !questionIds, InvalidArgumentError, 'A mock exam picks its own questions.', {
+        hint: 'Leave out the limit, difficulty and category.',
+      });
+    }
+    const examMinutes = options.examMinutes ?? plan?.minutes ?? null;
     const exam = examMinutes !== null;
 
     if (difficulty !== undefined && difficulty !== '') {
@@ -96,6 +136,19 @@ export class QuizSession {
     });
 
     const rng = createRng(seed);
+    if (plan) {
+      const picked = new Set(
+        plan.shares.flatMap(({ category: name, count }) =>
+          shuffled(
+            pool.filter((q) => q.category === name),
+            rng,
+          )
+            .slice(0, count)
+            .map((q) => q.id),
+        ),
+      );
+      pool = pool.filter((q) => picked.has(q.id));
+    }
     let order = pool.map((q) => q.id);
     if (shuffleQuestions) order = shuffled(order, rng);
     if (limit) order = order.slice(0, limit);
@@ -129,6 +182,7 @@ export class QuizSession {
         timed: timed !== false && !exam,
         lessons: lessons !== false && !exam,
         examMinutes,
+        mock: Boolean(mock),
       },
     });
   }

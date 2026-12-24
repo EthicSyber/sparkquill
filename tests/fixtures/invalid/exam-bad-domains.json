@@ -1,0 +1,52 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "fixture",
+  "title": "Fixture deck",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "Which layer routes packets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Network"
+        },
+        {
+          "id": "B",
+          "text": "Transport"
+        },
+        {
+          "id": "C",
+          "text": "Session"
+        }
+      ],
+      "answer": "A",
+      "category": "Layers"
+    }
+  ],
+  "exam": {
+    "questions": 1.5,
+    "minutes": 601,
+    "pass": 75,
+    "domains": [
+      {
+        "category": "Layers",
+        "weight": 0
+      },
+      {
+        "category": "Layers",
+        "weight": 101
+      },
+      {
+        "category": "Nowhere",
+        "weight": 50,
+        "name": "x"
+      },
+      "x",
+      {
+        "weight": true
+      }
+    ]
+  }
+}

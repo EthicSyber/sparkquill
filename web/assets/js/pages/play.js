@@ -5,7 +5,7 @@ import { showFault, toastError } from '../ui/fault.js';
 import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
 import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from '../core/generate.js';
-import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace } from '../core/engine.js';
+import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace, mockPlan } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
 import { answerIds, matchingOptions, rightText } from '../core/schema.js';
 import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
@@ -349,6 +349,7 @@ boot(async ({ store }) => {
     const groupOf = (q) => (study ? q.source.title : q.category);
     const categories = offered?.categories ?? (study ? [...new Set(deck.questions.map(groupOf))].sort((a, b) => a.localeCompare(b)) : deckCategories(deck));
     const counts = offered ? [10, 20, 30, 50, 100] : [10, 20, 30, 50].filter((n) => n < deck.questions.length);
+    const plan = offered || study ? null : mockPlan(deck);
     const isTwenty = study !== null || offered !== null;
 
     const form = h(
@@ -362,6 +363,17 @@ boot(async ({ store }) => {
         [
           ['practice', 'Practice', 'See the answer and the explanation after each question.'],
           ['exam', 'Exam', 'One clock for the whole run. Nothing is marked until the end, and there is no going back.'],
+          ...(plan
+            ? [
+                [
+                  'mock',
+                  'Mock exam',
+                  deck.exam.minutes
+                    ? `${plan.questions} questions shared out like the real exam, at its pace. The real one has ${deck.exam.questions} questions in ${deck.exam.minutes} minutes.`
+                    : `${plan.questions} questions shared out like the real exam. The real one has ${deck.exam.questions} questions and works differently, so the clock here is only for practice.`,
+                ],
+              ]
+            : []),
         ].map(([value, name, about]) =>
           h(
             'label',
@@ -426,12 +438,24 @@ boot(async ({ store }) => {
             )
           : null,
       ),
+      plan
+        ? h(
+            'div',
+            { class: 'mock-plan', hidden: true },
+            h('p', { class: 'field__label' }, 'Questions from each domain'),
+            h(
+              'ul',
+              {},
+              plan.shares.map((s, i) => h('li', {}, h('strong', {}, String(s.count)), ` ${s.category} `, h('span', {}, `${deck.exam.domains[i].weight}%`))),
+            ),
+          )
+        : null,
       h(
         'label',
         { class: 'field exam-minutes', hidden: true },
         h('span', { class: 'field__label' }, 'Exam minutes'),
         h('input', { type: 'number', name: 'minutes', min: '1', max: String(MAX_EXAM_MINUTES), step: '1', inputmode: 'numeric', autocomplete: 'off' }),
-        h('span', { class: 'field__hint' }, '72 seconds a question is about the pace of the CCNA exam. The clock keeps running if you close the page.'),
+        h('span', { class: 'field__hint' }, ''),
       ),
       h(
         'div',
@@ -474,11 +498,17 @@ boot(async ({ store }) => {
     minutes.addEventListener('input', () => {
       ownMinutes = minutes.value !== '';
     });
-    const isExam = () => form.elements.mode.value === 'exam';
+    const isMock = () => form.elements.mode.value === 'mock';
+    const isExam = () => form.elements.mode.value !== 'practice';
     form.addEventListener('change', () => {
       form.querySelector('.exam-minutes').hidden = !isExam();
       for (const el of form.querySelectorAll('.practice-only')) el.hidden = isExam();
-      if (!ownMinutes) minutes.value = String(examPace(poolSize()));
+      form.querySelector('.field-grid').hidden = isMock();
+      if (plan) form.querySelector('.mock-plan').hidden = !isMock();
+      if (!ownMinutes) minutes.value = String(isMock() ? plan.minutes : examPace(poolSize()));
+      form.querySelector('.exam-minutes .field__hint').textContent = `${
+        isMock() && deck.exam.minutes ? 'This is the pace of the real exam.' : '72 seconds a question is about the pace of the CCNA exam.'
+      } The clock keeps running if you close the page.`;
     });
 
     form.addEventListener('submit', (event) => {
@@ -507,7 +537,9 @@ boot(async ({ store }) => {
                   .slice(0, limit)
                   .map((q) => q.id),
               }
-            : { limit, difficulty: data.get('difficulty') || undefined, category: data.get('category') || undefined }),
+            : isMock()
+              ? { mock: true }
+              : { limit, difficulty: data.get('difficulty') || undefined, category: data.get('category') || undefined }),
           shuffleQuestions: data.get('shuffleQuestions') === 'on',
           shuffleChoices: data.get('shuffleChoices') === 'on',
           lessons: data.get('lessons') === 'on',
@@ -1203,7 +1235,7 @@ boot(async ({ store }) => {
       h(
         'section',
         { class: 'results panel' },
-        h('h2', { class: 'results__eyebrow' }, r.examMinutes ? 'EXAM COMPLETE' : 'RUN COMPLETE'),
+        h('h2', { class: 'results__eyebrow' }, settings.mock ? 'MOCK EXAM COMPLETE' : r.examMinutes ? 'EXAM COMPLETE' : 'RUN COMPLETE'),
         h('p', { class: ['results__score', r.percent >= 75 ? 'is-good' : r.percent >= 50 ? 'is-mid' : 'is-bad'] }, `${r.percent}%`),
         h('p', { class: 'results__line' }, `${r.score} of ${r.total} correct. ${verdict}`),
         r.examMinutes

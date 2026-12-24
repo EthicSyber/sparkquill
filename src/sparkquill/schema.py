@@ -32,6 +32,8 @@ LIMITS = MappingProxyType({
     "maxChoices": 8,
     "minOrdering": 3,
     "maxDecoys": 8,
+    "maxDomains": 20,
+    "maxExamMinutes": 600,
     "maxTitle": 120,
     "maxDescription": 600,
     "maxPrompt": 4000,
@@ -49,7 +51,9 @@ LIMITS = MappingProxyType({
     "maxTimeLimit": 900,
 })
 
-DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "questions")
+DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "exam", "questions")
+EXAM_KEYS = ("questions", "minutes", "domains")
+DOMAIN_KEYS = ("category", "weight")
 QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "choices", "decoys", "answer", "shell", "accept", "match",
                  "caseSensitive", "language", "multiline", "example", "category", "difficulty", "timeLimit", "explanation")
 COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language", "multiline", "example")
@@ -379,6 +383,46 @@ def validate_question(raw: object, path: str = "question") -> dict[str, Any]:
     return question
 
 
+def _whole(value: object, path: str, most: int, add: Adder) -> int:
+    if (not isinstance(value, (int, float)) or isinstance(value, bool)  # 90.0 is 90, as in JavaScript
+            or not float(value).is_integer() or not 1 <= value <= most):
+        add(path, f"must be a whole number from 1 to {most}")
+        return 0
+    return int(value)
+
+
+def _check_exam(raw: object, categories: set[str] | None, add: Adder) -> dict[str, Any] | None:
+    """The real exam a deck prepares for. ``categories`` is None when the questions themselves have problems."""
+    if not _is_obj(raw):
+        add("exam", "must be an object")
+        return None
+    assert isinstance(raw, dict)
+    _unknown_keys(raw, EXAM_KEYS, "exam", add)
+    exam: dict[str, Any] = {"questions": _whole(raw.get("questions"), "exam.questions", LIMITS["maxQuestions"], add)}
+    if "minutes" in raw:
+        exam["minutes"] = _whole(raw["minutes"], "exam.minutes", LIMITS["maxExamMinutes"], add)
+    domains: list[dict[str, Any]] = []
+    raw_domains = raw.get("domains")
+    if not isinstance(raw_domains, list) or not 2 <= len(raw_domains) <= LIMITS["maxDomains"]:
+        add("exam.domains", f"must be an array of 2-{LIMITS['maxDomains']} domains")
+    else:
+        for i, d in enumerate(raw_domains):
+            p = f"exam.domains[{i}]"
+            if not _is_obj(d):
+                add(p, "must be an object")
+                continue
+            _unknown_keys(d, DOMAIN_KEYS, p, add)
+            category = _text(d.get("category"), f"{p}.category", LIMITS["maxCategory"], add, True)
+            weight = _whole(d.get("weight"), f"{p}.weight", 100, add)
+            if category and any(x["category"] == category for x in domains):
+                add(f"{p}.category", f'duplicate category "{category}"')
+            elif category and categories is not None and category not in categories:
+                add(f"{p}.category", f'no question has the category "{category}"')
+            domains.append({"category": category, "weight": weight})
+    exam["domains"] = domains
+    return exam
+
+
 def check_deck(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
     """Validate a deck without raising. Returns ``(deck or None, issues)``."""
     issues: list[Issue] = []
@@ -435,6 +479,11 @@ def check_deck(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
                 seen.add(question["id"])
                 questions.append(question)
 
+    exam = None
+    if "exam" in raw:
+        whole = isinstance(raw_questions, list) and len(questions) == len(raw_questions)
+        exam = _check_exam(raw["exam"], {q.get("category", "") for q in questions} if whole else None, add)
+
     if issues:
         return None, issues
     deck: dict[str, Any] = {"schema": DECK_SCHEMA, "id": deck_id, "title": title}
@@ -442,6 +491,8 @@ def check_deck(raw: object) -> tuple[dict[str, Any] | None, list[Issue]]:
         deck["description"] = description
     if tags:
         deck["tags"] = tags
+    if exam:
+        deck["exam"] = exam
     deck["questions"] = questions
     return deck, issues
 

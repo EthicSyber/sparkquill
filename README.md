@@ -190,6 +190,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - A home page with your rank, XP, badges and the runs you can pick up again
 - A deck library with search, tag filters, best and last scores, and resume
 - Configurable runs: question count, difficulty, category, and shuffling
+- **Mock exams** for the cert decks: questions shared out by exam domain, on the clock, marked at the end
 - Multiple choice, true/false, select-all-that-apply, putting things in order, matching pairs, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
 - **Exam mode**: one clock for the whole run at the pace of the CCNA exam, and nothing marked until the end (in the terminal: `sparkquill play DECK --exam`)

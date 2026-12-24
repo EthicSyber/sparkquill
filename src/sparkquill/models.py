@@ -161,12 +161,25 @@ class Question:
 
 
 @dataclass(frozen=True)
+class Exam:
+    """The real exam a deck prepares for: its size, its length and the share of each domain."""
+    questions: int
+    domains: tuple[tuple[str, int], ...]  # (category, percent)
+    minutes: int | None = None  # None: no clock that a mock exam could copy
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"questions": self.questions, **({"minutes": self.minutes} if self.minutes else {}),
+                "domains": [{"category": c, "weight": w} for c, w in self.domains]}
+
+
+@dataclass(frozen=True)
 class Deck:
     id: str
     title: str
     questions: tuple[Question, ...]
     description: str = ""
     tags: tuple[str, ...] = field(default_factory=tuple)
+    exam: Exam | None = None
 
     def __len__(self) -> int:
         return len(self.questions)
@@ -209,6 +222,8 @@ class Deck:
             out["description"] = self.description
         if self.tags:
             out["tags"] = list(self.tags)
+        if self.exam:
+            out["exam"] = self.exam.to_dict()
         out["questions"] = [q.to_dict() for q in self.questions]
         return out
 
@@ -216,8 +231,11 @@ class Deck:
     def from_dict(cls, raw: object, *, source: str = "deck") -> "Deck":
         """Validate ``raw`` and build a Deck. Raises DeckValidationError."""
         d = validate_deck(raw, source=source)
+        exam = d.get("exam")
         return cls(
             id=d["id"], title=d["title"], description=d.get("description", ""),
             tags=tuple(d.get("tags", ())),
+            exam=exam and Exam(exam["questions"], tuple((x["category"], x["weight"]) for x in exam["domains"]),
+                               exam.get("minutes")),
             questions=tuple(Question._from_valid(q) for q in d["questions"]),
         )

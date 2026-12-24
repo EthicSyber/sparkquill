@@ -92,7 +92,19 @@ function blankQuestion(type = 'multiple-choice') {
 }
 
 function blankDraft() {
-  return { docId: uid(), originalId: null, id: '', idTouched: false, title: '', description: '', tags: '', questions: [blankQuestion()] };
+  return {
+    docId: uid(),
+    originalId: null,
+    id: '',
+    idTouched: false,
+    title: '',
+    description: '',
+    tags: '',
+    examQuestions: '',
+    examMinutes: '',
+    examDomains: '',
+    questions: [blankQuestion()],
+  };
 }
 
 /** The choices as the editor lists them: an ordering question in its right order. */
@@ -114,6 +126,9 @@ function toDraft(deck, { asCopy = false } = {}) {
     title: asCopy ? `${deck.title} (remix)`.slice(0, LIMITS.maxTitle) : deck.title,
     description: deck.description || '',
     tags: (deck.tags || []).join(', '),
+    examQuestions: deck.exam ? String(deck.exam.questions) : '',
+    examMinutes: deck.exam?.minutes ? String(deck.exam.minutes) : '',
+    examDomains: (deck.exam?.domains || []).map((d) => `${d.category} = ${d.weight}`).join('\n'),
     questions: deck.questions.map((q) => ({
       uid: uid(),
       id: q.id,
@@ -172,6 +187,24 @@ function toQuestion(q, fallbackId) {
   return out;
 }
 
+/** Text that should be a whole number. Anything else goes through as it is, so the validator explains what is wrong. */
+const numberIn = (value) => (/^\d+$/.test(value.trim()) ? Number(value) : value.trim());
+
+/** The mock exam fields → `exam`, or null when they are all empty. */
+function toExam({ examQuestions, examMinutes, examDomains }) {
+  if (![examQuestions, examMinutes, examDomains].some((v) => v.trim())) return null;
+  const exam = { questions: numberIn(examQuestions) };
+  if (examMinutes.trim()) exam.minutes = numberIn(examMinutes);
+  exam.domains = examDomains
+    .split('\n')
+    .filter((line) => line.trim())
+    .map((line) => {
+      const at = line.lastIndexOf('=');
+      return at < 0 ? { category: line, weight: '' } : { category: line.slice(0, at), weight: numberIn(line.slice(at + 1).replace('%', '')) };
+    });
+  return exam;
+}
+
 /** Draft → raw deck, giving new questions unused ids q1, q2, … */
 function toDeck(draft) {
   const used = new Set(draft.questions.map((q) => q.id).filter(Boolean));
@@ -194,6 +227,8 @@ function toDeck(draft) {
     .map((t) => t.trim().toLowerCase())
     .filter(Boolean);
   if (tags.length) deck.tags = tags;
+  const exam = toExam(draft);
+  if (exam) deck.exam = exam;
   return deck;
 }
 
@@ -433,6 +468,22 @@ boot(async ({ store }) => {
         field('Tags', bindText(draft, 'tags', { placeholder: 'ccna, routing' }), 'Comma separated.'),
       ),
       field('Description', bindText(draft, 'description', { rows: 2, maxlength: LIMITS.maxDescription }, 'textarea')),
+      h(
+        'details',
+        { class: 'exam-edit', open: Boolean(draft.examQuestions || draft.examDomains) },
+        h('summary', {}, 'Mock exam (optional)'),
+        h(
+          'div',
+          { class: 'field-grid' },
+          field('Questions in the real exam', bindText(draft, 'examQuestions', { inputmode: 'numeric', maxlength: '4' })),
+          field('Minutes', bindText(draft, 'examMinutes', { inputmode: 'numeric', maxlength: '3' }), 'Blank = 72 seconds a question.'),
+        ),
+        field(
+          'Domains',
+          bindText(draft, 'examDomains', { rows: 4, placeholder: 'Networking = 60\nSecurity = 40' }, 'textarea'),
+          'One per line: a category of your questions, = and its percent of the exam.',
+        ),
+      ),
       issueList(deckIssues),
     );
   }

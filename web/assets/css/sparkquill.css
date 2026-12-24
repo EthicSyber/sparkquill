@@ -2457,6 +2457,44 @@ pre.has-copy {
   color: var(--muted);
 }
 
+.mock-plan {
+  margin: 0 0 1rem;
+}
+
+.mock-plan p {
+  margin: 0;
+}
+
+.mock-plan ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mock-plan li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mock-plan strong {
+  display: inline-block;
+  min-width: 2rem;
+  color: var(--cyan);
+}
+
+.mock-plan span {
+  color: var(--muted);
+}
+
+.exam-edit {
+  margin-top: 0.75rem;
+}
+
+.exam-edit summary {
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+}
+
 .btn.flag-btn[aria-pressed='true'] {
   --c: var(--amber);
 }

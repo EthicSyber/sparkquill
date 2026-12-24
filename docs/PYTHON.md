@@ -103,7 +103,7 @@ Builds, then serves the site on `http://localhost:8080` (bound to `127.0.0.1` on
 
 ```
 sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed N] [--no-shuffle]
-                     [--exam [MINUTES]] [--no-timer] [--no-lessons] [--no-xp]
+                     [--exam [MINUTES]] [--mock] [--no-timer] [--no-lessons] [--no-xp]
 ```
 
 | Option | Meaning |
@@ -114,6 +114,7 @@ sparkquill play DECK [--limit N] [--difficulty LEVEL] [--category NAME] [--seed 
 | `--seed N` | Repeatable order: the same seed gives the same run |
 | `--no-shuffle` | Keep the deck's question and choice order |
 | `--exam [MINUTES]` | Exam mode: one clock for the whole run and nothing marked until the end. Without `MINUTES` it allows 72 seconds a question, about the pace of the CCNA exam |
+| `--mock` | A mock of the real exam, for decks that describe one: questions shared out by domain, at the pace of the exam. Add `--exam MINUTES` for another length. It doesn't go with `--limit`, `--difficulty` or `--category` |
 | `--no-timer` | Ignore question time limits |
 | `--no-lessons` | Skip lesson briefings |
 | `--no-xp` | Don't add this run to your profile (see `profile`) |
@@ -246,7 +247,7 @@ $ sparkquill academy reference --json
 sparkquill info DECK [--json]
 ```
 
-Counts by question type, difficulty and category, plus how many questions have exhibits and explanations. `--json` prints the same as [`Deck.stats()`](#deck-question-choice) with `id` and `title` added.
+Counts by question type, difficulty and category, plus how many questions have exhibits and explanations, and what a mock exam of the deck looks like. `--json` prints the same as [`Deck.stats()`](#deck-question-choice) with `id` and `title` added.
 
 ### `new`: start a deck
 
@@ -397,7 +398,7 @@ print(question["prompt"], question["accept"][0])   # What is the network address
 
 Frozen dataclasses: they can't be changed after creation, compare by value, and are safe to share. Build them with `Deck.from_dict` (which validates) rather than by hand.
 
-**`Deck`** `(id, title, questions, description="", tags=())`
+**`Deck`** `(id, title, questions, description="", tags=(), exam=None)`. `exam` is an `Exam(questions, domains, minutes=None)` when the deck describes a real one; `domains` holds `(category, percent)` pairs.
 
 | Member | Meaning |
 |---|---|
@@ -481,9 +482,22 @@ print(regex_problem("(?P<port>\\d+)"))   # uses Python-only regex syntax
 
 A quiz is a small state machine: `current()` → `answer()` → `next()` → … → `results()`. Using it out of order raises `QuizStateError`.
 
-**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None, timed=True, lessons=True, exam_minutes=None)`**
+**`QuizSession.create(deck, *, shuffle_questions=True, shuffle_choices=True, limit=None, difficulty=None, category=None, question_ids=None, seed=None, timed=True, lessons=True, exam_minutes=None, mock=False)`**
 
 `timed=False` ignores every question's `timeLimit` and `lessons=False` tells players to skip briefings. Filters are combined. `limit` must be a positive integer and `difficulty` one of the four tiers (`InvalidArgumentError` otherwise). If nothing matches, it raises `QuizStateError` with code `SQ_QUIZ_EMPTY`. True/false choices are never shuffled. Give a `seed` for a repeatable run. `exam_minutes` (1 to 600, `InvalidArgumentError` otherwise) makes the run an exam: its clock starts at once and never pauses, and question timers and lessons are off. The session doesn't stop by itself: compare `exam_ends_at` with `time.time()` and call `finish()`. `sparkquill.engine.exam_pace(count)` gives the usual minutes for a number of questions.
+
+`mock=True` makes the run a mock of the deck's real exam and picks the questions itself, so it refuses `limit`, `difficulty`, `category` and `question_ids`, and also a deck without `exam` (`InvalidArgumentError`). `sparkquill.engine.mock_plan(deck)` shows what it will be: a `MockPlan(questions, minutes, shares)`, or `None` without `exam`.
+
+```python
+from sparkquill import load_deck, QuizSession
+from sparkquill.engine import mock_plan
+
+deck = load_deck("decks/security-plus.json")
+plan = mock_plan(deck)
+print(plan.shares["Security Operations"], "of", plan.questions)
+session = QuizSession.create(deck, mock=True)
+print(session.total == plan.questions, session.exam_minutes == plan.minutes)   # True True
+```
 
 | Member | Meaning |
 |---|---|
