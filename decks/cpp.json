@@ -1,0 +1,640 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "cpp",
+  "title": "C++ Fundamentals",
+  "description": "Modern C++ from first programs to code that holds up: values and references, strings, vectors and maps, ownership, classes, errors, undefined behavior, sanitizers and the mistakes attackers look for. Some questions show code and ask what it prints.",
+  "tags": [
+    "programming",
+    "cpp",
+    "secure-coding"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3.5"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: it doesn't compile"
+        }
+      ],
+      "answer": "C",
+      "code": "#include <print>\n\nint main() {\n    std::println(\"{}\", 7 / 2);\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "Both numbers are whole numbers, so `/` gives a whole number and drops the rest. Write 7.0 / 2 for 3.5."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 9"
+        },
+        {
+          "id": "B",
+          "text": "1 1"
+        },
+        {
+          "id": "C",
+          "text": "9 9"
+        },
+        {
+          "id": "D",
+          "text": "9 1"
+        }
+      ],
+      "answer": "A",
+      "code": "#include <print>\n\nint main() {\n    int a = 1;\n    int b = a;\n    b = 9;\n    std::println(\"{} {}\", a, b);\n}",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "`b` is a copy of `a`, so changing `b` leaves `a` alone. With `int& b = a;` they would be the same number."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 9"
+        },
+        {
+          "id": "B",
+          "text": "1 1"
+        },
+        {
+          "id": "C",
+          "text": "9 1"
+        },
+        {
+          "id": "D",
+          "text": "9 9"
+        }
+      ],
+      "answer": "D",
+      "code": "#include <print>\n\nint main() {\n    int a = 1;\n    int& b = a;\n    b = 9;\n    std::println(\"{} {}\", a, b);\n}",
+      "category": "References",
+      "difficulty": "entry",
+      "explanation": "`int& b` is a reference: a second name for `a`. Changing one changes the other, because there is only one number."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "What does `const` do in `const int limit = 10;`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value is kept in a file after the program ends"
+        },
+        {
+          "id": "B",
+          "text": "The compiler refuses any code that tries to change it"
+        },
+        {
+          "id": "C",
+          "text": "The program checks the value again on every use"
+        },
+        {
+          "id": "D",
+          "text": "Every other file can see it under the same name"
+        }
+      ],
+      "answer": "B",
+      "category": "Basics",
+      "difficulty": "entry",
+      "explanation": "A const variable can't be changed after it gets its value. Use it by default: fewer things that change means fewer places for mistakes."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "B",
+      "code": "#include <print>\n#include <string>\n\nint main() {\n    const std::string text = \"thé\";\n    std::println(\"{}\", text.size());\n}",
+      "category": "Strings",
+      "difficulty": "entry",
+      "explanation": "`size()` counts bytes, not characters. In UTF-8, é takes two bytes, so these three characters are four bytes."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "A function returns a `std::string_view` of a `std::string` that it made itself. What is wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `string_view` can't be returned by any function"
+        },
+        {
+          "id": "B",
+          "text": "The caller gets a copy, which wastes memory"
+        },
+        {
+          "id": "C",
+          "text": "The caller could change the text by accident"
+        },
+        {
+          "id": "D",
+          "text": "The text is gone when the caller looks at it"
+        }
+      ],
+      "answer": "D",
+      "category": "Strings",
+      "difficulty": "intermediate",
+      "explanation": "The string is destroyed when the function ends, and the view still points there. Return a `std::string`."
+    },
+    {
+      "id": "q7",
+      "type": "multiple-choice",
+      "prompt": "What is the difference between `v[i]` and `v.at(i)` for a `std::vector`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`at` always checks the index and throws if it's wrong"
+        },
+        {
+          "id": "B",
+          "text": "`at` counts from 1 and the brackets count from 0"
+        },
+        {
+          "id": "C",
+          "text": "`at` makes a copy of the vector before it reads"
+        },
+        {
+          "id": "D",
+          "text": "`at` adds an item when the index is too large"
+        }
+      ],
+      "answer": "A",
+      "category": "Containers",
+      "difficulty": "entry",
+      "explanation": "`v[i]` with a bad index is undefined behavior, unless the checked library is on. `v.at(i)` throws `std::out_of_range` in every build."
+    },
+    {
+      "id": "q8",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "C",
+      "code": "#include <map>\n#include <print>\n#include <string>\n\nint main() {\n    std::map<std::string, int> ports = {{\"ssh\", 22}, {\"web\", 80}};\n    ports[\"ssh\"] = 2222;\n    std::println(\"{}\", ports.size());\n}",
+      "category": "Containers",
+      "difficulty": "entry",
+      "explanation": "A `std::map` keeps each key once. The second line changes the value of \"ssh\" and doesn't add a new entry."
+    },
+    {
+      "id": "q9",
+      "type": "multiple-choice",
+      "prompt": "`counts` is a `std::map<std::string, int>`. What does `counts[\"new\"]` do when that key isn't there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It throws `std::out_of_range`"
+        },
+        {
+          "id": "B",
+          "text": "It returns -1 and changes nothing"
+        },
+        {
+          "id": "C",
+          "text": "It adds the key with the value 0"
+        },
+        {
+          "id": "D",
+          "text": "It is undefined behavior"
+        }
+      ],
+      "answer": "C",
+      "category": "Containers",
+      "difficulty": "intermediate",
+      "explanation": "The brackets create what they don't find. Use `contains` or `find` to look without adding, and `at` to get an exception."
+    },
+    {
+      "id": "q10",
+      "type": "multiple-choice",
+      "prompt": "Which of these can turn a reference to a vector's item into a dangling one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`v.push_back(x)`"
+        },
+        {
+          "id": "B",
+          "text": "`v.size()`"
+        },
+        {
+          "id": "C",
+          "text": "`v.at(0)`"
+        },
+        {
+          "id": "D",
+          "text": "`v.empty()`"
+        }
+      ],
+      "answer": "A",
+      "category": "Containers",
+      "difficulty": "intermediate",
+      "explanation": "When a vector has no room left, `push_back` moves all items to a bigger piece of memory. References, pointers and iterators to the old place are then no longer good."
+    },
+    {
+      "id": "q11",
+      "type": "multiple-choice",
+      "prompt": "What happens to the object in a `std::unique_ptr` when the pointer goes out of scope?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays until the program calls `delete`"
+        },
+        {
+          "id": "B",
+          "text": "It is destroyed and its memory given back"
+        },
+        {
+          "id": "C",
+          "text": "It moves to the function that called this one"
+        },
+        {
+          "id": "D",
+          "text": "It is kept until no other pointer uses it"
+        }
+      ],
+      "answer": "B",
+      "category": "Ownership",
+      "difficulty": "intermediate",
+      "explanation": "A `unique_ptr` is the only owner, so it cleans up when it ends, also when an exception ends the function. Sharing is what `shared_ptr` is for."
+    },
+    {
+      "id": "q12",
+      "type": "multiple-choice",
+      "prompt": "What does RAII mean in practice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every variable is set to zero as soon as the program starts to run"
+        },
+        {
+          "id": "B",
+          "text": "Memory is collected from time to time by a part of the running program"
+        },
+        {
+          "id": "C",
+          "text": "A function has to free everything by hand before each of its returns"
+        },
+        {
+          "id": "D",
+          "text": "An object takes something when it's made and gives it back when it's destroyed"
+        }
+      ],
+      "answer": "D",
+      "category": "Ownership",
+      "difficulty": "intermediate",
+      "explanation": "The constructor opens or takes, the destructor closes or gives back. So files, locks and memory are cleaned up on every way out, including errors."
+    },
+    {
+      "id": "q13",
+      "type": "multiple-choice",
+      "prompt": "What does `std::move(a)` do by itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It copies `a` and then deletes the original"
+        },
+        {
+          "id": "B",
+          "text": "It gives `a` a new address in memory at once"
+        },
+        {
+          "id": "C",
+          "text": "It ends the life of `a` right on that line"
+        },
+        {
+          "id": "D",
+          "text": "It only allows the contents of `a` to be taken"
+        }
+      ],
+      "answer": "D",
+      "category": "Ownership",
+      "difficulty": "intermediate",
+      "explanation": "`std::move` is a cast. The constructor or assignment that receives the result does the moving. After that, `a` still exists: give it a new value before you read it again."
+    },
+    {
+      "id": "q14",
+      "type": "multiple-choice",
+      "prompt": "Which members can code outside a `class` use when nothing else is written?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All: members of a class are public by default"
+        },
+        {
+          "id": "B",
+          "text": "None: members of a class are private by default"
+        },
+        {
+          "id": "C",
+          "text": "Only functions, and none of the variables"
+        },
+        {
+          "id": "D",
+          "text": "Only the members that are marked `const`"
+        }
+      ],
+      "answer": "B",
+      "category": "Classes",
+      "difficulty": "entry",
+      "explanation": "In a `class` everything is private until you write `public:`. In a `struct` it's the other way round."
+    },
+    {
+      "id": "q15",
+      "type": "multiple-choice",
+      "prompt": "A base class is used through a pointer, and objects are deleted through that pointer. What does it need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A virtual destructor"
+        },
+        {
+          "id": "B",
+          "text": "A private constructor"
+        },
+        {
+          "id": "C",
+          "text": "A static member"
+        },
+        {
+          "id": "D",
+          "text": "A copy of each derived class"
+        }
+      ],
+      "answer": "A",
+      "category": "Classes",
+      "difficulty": "intermediate",
+      "explanation": "Without a virtual destructor, deleting a derived object through a pointer to its base is undefined behavior, and the derived part isn't cleaned up."
+    },
+    {
+      "id": "q16",
+      "type": "multiple-choice",
+      "prompt": "What does this print?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "caught cleaned"
+        },
+        {
+          "id": "B",
+          "text": "caught"
+        },
+        {
+          "id": "C",
+          "text": "cleaned caught"
+        },
+        {
+          "id": "D",
+          "text": "cleaned"
+        }
+      ],
+      "answer": "C",
+      "code": "#include <print>\n#include <stdexcept>\n\nstruct Guard {\n    ~Guard() { std::print(\"cleaned \"); }\n};\n\nint main() {\n    try {\n        Guard guard;\n        throw std::runtime_error(\"no\");\n    } catch (const std::exception&) {\n        std::println(\"caught\");\n    }\n}",
+      "category": "Errors",
+      "difficulty": "intermediate",
+      "explanation": "When an exception leaves the block, objects made in it are destroyed first. So the destructor runs before the `catch`."
+    },
+    {
+      "id": "q17",
+      "type": "multiple-choice",
+      "prompt": "What does a function that returns `std::expected<int, std::string>` give back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number and a text together, and both are always set"
+        },
+        {
+          "id": "B",
+          "text": "A number that will be turned into text when it's needed"
+        },
+        {
+          "id": "C",
+          "text": "Either a number, or a text that says what went wrong"
+        },
+        {
+          "id": "D",
+          "text": "A number, or an exception that the caller has to catch"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors",
+      "difficulty": "intermediate",
+      "explanation": "`std::expected`, new in C++23, holds the value or the error. The caller sees in the type that it can fail, and checks before using the value."
+    },
+    {
+      "id": "q18",
+      "type": "multiple-choice",
+      "prompt": "Adding 1 to the largest `int` is ...",
+      "choices": [
+        {
+          "id": "A",
+          "text": "undefined behavior"
+        },
+        {
+          "id": "B",
+          "text": "always the smallest `int`"
+        },
+        {
+          "id": "C",
+          "text": "always 0"
+        },
+        {
+          "id": "D",
+          "text": "an exception"
+        }
+      ],
+      "answer": "A",
+      "category": "Undefined behavior",
+      "difficulty": "intermediate",
+      "explanation": "Signed overflow is undefined: the compiler may assume it never happens. `-fsanitize=undefined` reports it. Unsigned numbers wrap around instead."
+    },
+    {
+      "id": "q19",
+      "type": "true-false",
+      "prompt": "A program with undefined behavior can pass all its tests and still fail after a compiler update.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "answer": "A",
+      "category": "Undefined behavior",
+      "difficulty": "intermediate",
+      "explanation": "Undefined behavior comes with no promise at all. A new compiler, other options or another computer can change what happens, although the code is the same."
+    },
+    {
+      "id": "q20",
+      "type": "multiple-choice",
+      "prompt": "Which generator is right for a password reset token?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`std::mt19937`, with the current time as its seed"
+        },
+        {
+          "id": "B",
+          "text": "The operating system's, such as through `std::random_device`"
+        },
+        {
+          "id": "C",
+          "text": "`rand()`, after calling `srand` one single time"
+        },
+        {
+          "id": "D",
+          "text": "`std::mt19937`, with the user's number as its seed"
+        }
+      ],
+      "answer": "B",
+      "category": "Security",
+      "difficulty": "intermediate",
+      "explanation": "Everything `rand()` and `std::mt19937` produce follows from a small seed, so an attacker can recreate it. Secrets need the operating system's generator, or a library made for encryption."
+    },
+    {
+      "id": "q21",
+      "type": "multi-select",
+      "prompt": "Which of these help against reading past the end of a list? Select all that apply.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A range-based `for` loop"
+        },
+        {
+          "id": "B",
+          "text": "The checked standard library (`-D_GLIBCXX_ASSERTIONS`)"
+        },
+        {
+          "id": "C",
+          "text": "AddressSanitizer while you test"
+        },
+        {
+          "id": "D",
+          "text": "Building with `-O3`"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "category": "Security",
+      "difficulty": "intermediate",
+      "explanation": "The loop has no index to get wrong, the library checks each index, and AddressSanitizer reports bad reads in tests. Optimization doesn't add any check."
+    },
+    {
+      "id": "q22",
+      "type": "multiple-choice",
+      "prompt": "What do lines that start with `#include` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They download a library from the internet"
+        },
+        {
+          "id": "B",
+          "text": "They run another program before this one"
+        },
+        {
+          "id": "C",
+          "text": "They mark a comment for other programmers"
+        },
+        {
+          "id": "D",
+          "text": "They bring in declarations from another file"
+        }
+      ],
+      "answer": "D",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "The preprocessor puts the contents of that file in place of the line. `<print>` is searched among the system's files, `\"money.hpp\"` next to your own file first."
+    },
+    {
+      "id": "q23",
+      "type": "command",
+      "prompt": "Type the g++ command that compiles app.cpp to a program named app, using the C++23 standard and the two common warning sets (-Wall and -Wextra).",
+      "shell": "$",
+      "accept": [
+        "g++ -std=c++23 -Wall -Wextra app.cpp -o app",
+        "g++ -Wall -Wextra -std=c++23 app.cpp -o app",
+        "g++ -std=c++23 -Wall -Wextra -o app app.cpp",
+        "g++ -Wall -Wextra -std=c++23 -o app app.cpp"
+      ],
+      "language": "bash",
+      "category": "Tools",
+      "difficulty": "entry",
+      "explanation": "-std=c++23 picks the language version, -Wall -Wextra turn on the warnings that find real bugs, and -o names the program."
+    },
+    {
+      "id": "q24",
+      "type": "command",
+      "prompt": "Type the option (just the option) that turns on ThreadSanitizer when you compile with GCC or Clang.",
+      "shell": "$",
+      "accept": [
+        "-fsanitize=thread"
+      ],
+      "match": "exact",
+      "language": "bash",
+      "category": "Tools",
+      "difficulty": "intermediate",
+      "explanation": "ThreadSanitizer finds two threads that use the same value at the same time without a lock. It can't be combined with AddressSanitizer, so build twice."
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "cpp-foundations-quiz",
+  "title": "C++ from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the C++ from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "cpp"
+  ],
+  "questions": [
+    {
+      "id": "cx00-q1",
+      "type": "multiple-choice",
+      "prompt": "A program reads one item past the end of a list and still prints the right total. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The list has a hidden extra item that C++ always sets to zero"
+        },
+        {
+          "id": "B",
+          "text": "The compiler noticed the mistake and corrected it while building"
+        },
+        {
+          "id": "C",
+          "text": "Nothing: the read is undefined behavior and can go wrong at any time"
+        },
+        {
+          "id": "D",
+          "text": "The program is right, because its output is what you expected"
+        }
+      ],
+      "answer": "C",
+      "category": "CX0: Set up your workshop",
+      "explanation": "Reading past the end is undefined behavior. This time the memory behind the list held a zero. Another compiler, computer or day can give a wrong answer, a crash or leaked data."
+    },
+    {
+      "id": "cx00-q2",
+      "type": "multiple-choice",
+      "prompt": "The compiler reports three errors. Which one do you fix first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one, because later errors are often caused by it"
+        },
+        {
+          "id": "B",
+          "text": "The last one, because the compiler was sure of it by then"
+        },
+        {
+          "id": "C",
+          "text": "The one with the longest message, because it says the most"
+        },
+        {
+          "id": "D",
+          "text": "Any of them, because errors never depend on each other"
+        }
+      ],
+      "answer": "A",
+      "category": "CX0: Set up your workshop",
+      "explanation": "One missing semicolon can confuse the compiler for many lines. Fix the first error, compile again, and see what is left."
+    },
+    {
+      "id": "cx00-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these stays switched on in the program you give to other people?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "AddressSanitizer, because it finds the most mistakes"
+        },
+        {
+          "id": "B",
+          "text": "All of them, because a slower program is a safer one"
+        },
+        {
+          "id": "C",
+          "text": "None of them, because users never see a bug report"
+        },
+        {
+          "id": "D",
+          "text": "The checks of the standard library, because they are cheap"
+        }
+      ],
+      "answer": "D",
+      "category": "CX0: Set up your workshop",
+      "explanation": "The library checks cost little and turn a security hole into a clean stop. Sanitizers make a program slower and bigger and are meant for testing."
+    },
+    {
+      "id": "cx00-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is `for (int score : scores)` safer than counting with an index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It checks each number for overflow"
+        },
+        {
+          "id": "B",
+          "text": "There is no index that could be wrong"
+        },
+        {
+          "id": "C",
+          "text": "It makes a backup copy of the list first"
+        },
+        {
+          "id": "D",
+          "text": "It runs only when sanitizers are on"
+        }
+      ],
+      "answer": "B",
+      "category": "CX0: Set up your workshop",
+      "explanation": "The loop visits exactly the items that are there. The safest check is the one you no longer need."
+    },
+    {
+      "id": "cx01-q1",
+      "type": "multiple-choice",
+      "prompt": "`password` is an empty `std::string`. What is `password.size() - 1`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1, which makes the loop end at once"
+        },
+        {
+          "id": "B",
+          "text": "The largest number a size can hold"
+        },
+        {
+          "id": "C",
+          "text": "0, because sizes stop at zero"
+        },
+        {
+          "id": "D",
+          "text": "An error that the compiler reports"
+        }
+      ],
+      "answer": "B",
+      "category": "CX1: passcheck, a password checker",
+      "explanation": "A size can't be negative, so 0 minus 1 wraps around to the largest value. A loop that runs up to it goes far past the end of the text."
+    },
+    {
+      "id": "cx01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is `std::cin >> password` wrong for reading a password?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It shows the password on the screen a second time"
+        },
+        {
+          "id": "B",
+          "text": "It accepts at most eight characters by default"
+        },
+        {
+          "id": "C",
+          "text": "It changes capital letters into small ones"
+        },
+        {
+          "id": "D",
+          "text": "It stops at the first space and leaves the rest unread"
+        }
+      ],
+      "answer": "D",
+      "category": "CX1: passcheck, a password checker",
+      "explanation": "`>>` reads one word. The program would judge, or compare, only the first word of a passphrase. `std::getline` reads the whole line."
+    },
+    {
+      "id": "cx01-q3",
+      "type": "multiple-choice",
+      "prompt": "Why change a `char` to `unsigned char` before calling `std::tolower`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `char` can be negative, and the function can't handle that"
+        },
+        {
+          "id": "B",
+          "text": "It makes the function run faster on long texts"
+        },
+        {
+          "id": "C",
+          "text": "`std::tolower` works only on text in UTF-8 format"
+        },
+        {
+          "id": "D",
+          "text": "Without it the letter would become a capital"
+        }
+      ],
+      "answer": "A",
+      "category": "CX1: passcheck, a password checker",
+      "explanation": "The bytes of characters such as é are negative on most computers, which means a place before the start of the function's table. That is undefined behavior."
+    },
+    {
+      "id": "cx01-q4",
+      "type": "multiple-choice",
+      "prompt": "`passcheck` returns 1 for a weak password. Why does it return 2 when there is no input?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 means the password was weak in two ways"
+        },
+        {
+          "id": "B",
+          "text": "The shell can't pass on a 1 without any input"
+        },
+        {
+          "id": "C",
+          "text": "\"Couldn't check\" must never be mistaken for a result"
+        },
+        {
+          "id": "D",
+          "text": "Numbers above 1 make the program start again"
+        }
+      ],
+      "answer": "C",
+      "category": "CX1: passcheck, a password checker",
+      "explanation": "A script that uses the program has to tell a check that failed from a check that never ran. Treating the two alike is how broken checks go unnoticed."
+    },
+    {
+      "id": "cx02-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the careless version turn 19.99 into 1998 cents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cent is taken off as a fee for rounding"
+        },
+        {
+          "id": "B",
+          "text": "An `int` can't hold a number as large as 1999"
+        },
+        {
+          "id": "C",
+          "text": "19.99 is stored as slightly less, and the rest is cut off"
+        },
+        {
+          "id": "D",
+          "text": "`std::stod` ignores the last digit of a text"
+        }
+      ],
+      "answer": "C",
+      "category": "CX2: splitbill, money without mistakes",
+      "explanation": "A `double` can't store 19.99 exactly. Times 100 it is slightly less than 1999, and turning it into an `int` drops everything after the point. Count whole cents instead."
+    },
+    {
+      "id": "cx02-q2",
+      "type": "multiple-choice",
+      "prompt": "`std::from_chars` reads `3people` without an error. How do you notice that the text is wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stopped before the end of the text"
+        },
+        {
+          "id": "B",
+          "text": "It returns a negative number instead of 3"
+        },
+        {
+          "id": "C",
+          "text": "It throws an exception at the letter p"
+        },
+        {
+          "id": "D",
+          "text": "The value stays empty until you ask again"
+        }
+      ],
+      "answer": "A",
+      "category": "CX2: splitbill, money without mistakes",
+      "explanation": "`from_chars` also returns where it stopped. If that isn't the end of the text, something was left over, and the text wasn't just a number."
+    },
+    {
+      "id": "cx02-q3",
+      "type": "multiple-choice",
+      "prompt": "Two `int` values from outside are multiplied. What is the best protection against overflow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check afterwards whether the result is negative"
+        },
+        {
+          "id": "B",
+          "text": "Limit both values before the multiplication"
+        },
+        {
+          "id": "C",
+          "text": "Run the multiplication twice and compare"
+        },
+        {
+          "id": "D",
+          "text": "Turn on `-O2`, which removes the overflow"
+        }
+      ],
+      "answer": "B",
+      "category": "CX2: splitbill, money without mistakes",
+      "explanation": "After an overflow it is too late: the behavior is undefined, and the compiler may remove a check that comes after it. With limits, you can prove that the result fits."
+    },
+    {
+      "id": "cx02-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a function that returns `std::optional<int>` tell its caller?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value may change after the function ends"
+        },
+        {
+          "id": "B",
+          "text": "The caller may choose the type of the result"
+        },
+        {
+          "id": "C",
+          "text": "The function may be left out of the program"
+        },
+        {
+          "id": "D",
+          "text": "There may be no value, so look before you use it"
+        }
+      ],
+      "answer": "D",
+      "category": "CX2: splitbill, money without mistakes",
+      "explanation": "An optional holds a value or nothing. Test it first: using `*value` on an empty one is undefined behavior."
+    },
+    {
+      "id": "cx03-q1",
+      "type": "multiple-choice",
+      "prompt": "A passphrase of six words was made with `std::mt19937`, with the time as its seed. How would an attacker find it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try every combination of six words from the list"
+        },
+        {
+          "id": "B",
+          "text": "Read the seed from the first letter of each word"
+        },
+        {
+          "id": "C",
+          "text": "Ask the operating system for the same six words"
+        },
+        {
+          "id": "D",
+          "text": "Try every second as the seed and compare the results"
+        }
+      ],
+      "answer": "D",
+      "category": "CX3: wordforge, passphrases nobody can guess",
+      "explanation": "Everything the generator makes follows from the seed. A week has only 604,800 seconds, and trying all of them takes about a second."
+    },
+    {
+      "id": "cx03-q2",
+      "type": "multiple-choice",
+      "prompt": "What can happen when you call `push_back` on a vector while a loop goes through it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The loop skips the new item and ends one round early"
+        },
+        {
+          "id": "B",
+          "text": "The items move, and the loop reads memory that was given back"
+        },
+        {
+          "id": "C",
+          "text": "The vector refuses the item until the loop is finished"
+        },
+        {
+          "id": "D",
+          "text": "The new item replaces the one the loop is looking at"
+        }
+      ],
+      "answer": "B",
+      "category": "CX3: wordforge, passphrases nobody can guess",
+      "explanation": "A full vector moves its items to a bigger place. Whatever still points to the old place is a use after free. Collect new items in a second list."
+    },
+    {
+      "id": "cx03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `wordforge` refuse a list with only a few words?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result would look strong but be easy to guess"
+        },
+        {
+          "id": "B",
+          "text": "A vector needs at least 1,000 items to be sorted"
+        },
+        {
+          "id": "C",
+          "text": "`std::random_device` can't pick from a short list"
+        },
+        {
+          "id": "D",
+          "text": "A short list makes the program run too slowly"
+        }
+      ],
+      "answer": "A",
+      "category": "CX3: wordforge, passphrases nobody can guess",
+      "explanation": "The strength depends on how many words there are to choose from. The wrong file would give a weak passphrase that looks like a good one, so the program fails loudly."
+    },
+    {
+      "id": "cx03-q4",
+      "type": "multiple-choice",
+      "prompt": "One word from a list of 1,024 is worth 10 bits. What are four of them worth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "14 bits"
+        },
+        {
+          "id": "B",
+          "text": "4,096 bits"
+        },
+        {
+          "id": "C",
+          "text": "40 bits"
+        },
+        {
+          "id": "D",
+          "text": "10,000 bits"
+        }
+      ],
+      "answer": "C",
+      "category": "CX3: wordforge, passphrases nobody can guess",
+      "explanation": "Bits add up when each word is picked independently: 4 times 10 is 40. The number of possible phrases multiplies, and the bits add."
+    },
+    {
+      "id": "cx04-q1",
+      "type": "multiple-choice",
+      "prompt": "A map uses `std::string_view` keys that point into the variable `line`. Why does it break?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A map can hold only one `string_view` at a time"
+        },
+        {
+          "id": "B",
+          "text": "The keys are copied so often that memory runs out"
+        },
+        {
+          "id": "C",
+          "text": "Each new line replaces the text that the keys point to"
+        },
+        {
+          "id": "D",
+          "text": "A `string_view` can't be compared with another one"
+        }
+      ],
+      "answer": "C",
+      "category": "CX4: probewatch, who is trying the doors?",
+      "explanation": "A `string_view` holds a place and a length, not the text. Look with `string_view`, and keep with `std::string`."
+    },
+    {
+      "id": "cx04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does `probewatch` replace control characters in a path before printing it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An attacker can send commands that your terminal obeys"
+        },
+        {
+          "id": "B",
+          "text": "The server refuses to log a path that contains them"
+        },
+        {
+          "id": "C",
+          "text": "They take up more room in memory than letters do"
+        },
+        {
+          "id": "D",
+          "text": "The columns of the table wouldn't line up without it"
+        }
+      ],
+      "answer": "A",
+      "category": "CX4: probewatch, who is trying the doors?",
+      "explanation": "The path was written by the visitor. Terminals act on certain hidden characters, which could erase the line that shows the attack. Clean text for the place it goes to."
+    },
+    {
+      "id": "cx04-q3",
+      "type": "multiple-choice",
+      "prompt": "Your own server wrote the log. Why does the program still limit the number of clients it stores?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `std::map` can't hold more than 100,000 items"
+        },
+        {
+          "id": "B",
+          "text": "The log may have been written by an older server"
+        },
+        {
+          "id": "C",
+          "text": "Addresses above the limit are never dangerous"
+        },
+        {
+          "id": "D",
+          "text": "Strangers decide how many addresses end up in the log"
+        }
+      ],
+      "answer": "D",
+      "category": "CX4: probewatch, who is trying the doors?",
+      "explanation": "Everyone who can send a request can add to the log. Without a limit, an attacker with many addresses decides how much memory your program uses."
+    },
+    {
+      "id": "cx04-q4",
+      "type": "multiple-choice",
+      "prompt": "A number in a struct is declared as `int status;` with no value. What does it hold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zero, like every new variable"
+        },
+        {
+          "id": "B",
+          "text": "Whatever happened to be in memory"
+        },
+        {
+          "id": "C",
+          "text": "The largest `int` there is"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, so reading it won't compile"
+        }
+      ],
+      "answer": "B",
+      "category": "CX4: probewatch, who is trying the doors?",
+      "explanation": "A plain number without a value isn't set to anything. Write `int status = 0;` where you declare it."
+    }
+  ]
+}

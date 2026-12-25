@@ -52,7 +52,7 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
-                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "java-foundations", "sql-foundations", "sql-full-scale",
+                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "cpp-foundations", "java-foundations", "sql-foundations", "sql-full-scale",
                                                 "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
@@ -87,6 +87,8 @@ def test_the_real_academy_loads_cleanly():
     assert c.school == "C" and c.written == 12 and len(c.lessons) == 12
     big = next(t for t in academy.tracks if t.id == "c-full-scale")
     assert big.school == "C" and big.written == len(big.lessons) == 23
+    cpp = next(t for t in academy.tracks if t.id == "cpp-foundations")
+    assert cpp.school == "C++" and cpp.written == 5 and len(cpp.lessons) == 12
     java = next(t for t in academy.tracks if t.id == "java-foundations")
     assert java.school == "Java" and java.written == len(java.lessons) == 7
     assert len(academy.shelf("sql-reference").pages) >= 29
@@ -163,6 +165,11 @@ def test_highlight_spans_and_labels():
     c = highlight('#include <stdio.h>\nint main(void) { return 0; } // done', "c")
     assert '<span class="tok-keyword">#include</span> &lt;stdio.h&gt;' in c and '<span class="tok-type">int</span>' in c
     assert '<span class="tok-comment">// done</span>' in c and language_label("c") == "C"
+    cpp = highlight('#include <map>\nconst auto n = 1\'000\'000; std::string s = R"(a "b" \\)"; // é\nchar c = \'x\';', "cpp")
+    assert '<span class="tok-keyword">#include</span> &lt;<span class="tok-type">map</span>&gt;' in cpp and '<span class="tok-type">string</span> s' in cpp
+    assert '<span class="tok-string">R"(a "b" \\)"</span>; <span class="tok-comment">// é</span>' in cpp
+    assert '<span class="tok-number">1\'000\'000</span>;' in cpp and '<span class="tok-string">\'x\'</span>;' in cpp
+    assert language_label("cpp") == "C++"
     assert '<span class="tok-keyword">fn</span> f(n: <span class="tok-type">int</span>)' in highlight("fn f(n: int) { }", "flint")
     asm = highlight('Lnext:\n    ldrb w2, [x1], #1  // it\'s one byte\n    cmp eax, 0x2a\n    .asciz "hi"', "asm")
     assert '<span class="tok-name">Lnext</span>:' in asm and '    <span class="tok-keyword">ldrb</span> <span class="tok-type">w2</span>' in asm
@@ -342,7 +349,7 @@ def test_build_writes_the_academy(site):
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
-    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "Java", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers"]
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "C++", "Java", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
     search = json.loads((out / "academy" / "search.json").read_text(encoding="utf-8"))
     assert search == build_academy_search(load_academy(ACADEMY).academy)

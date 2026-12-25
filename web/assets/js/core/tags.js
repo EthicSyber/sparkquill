@@ -39,6 +39,7 @@ export const TAGS = Object.freeze({
   rust: { group: 'area', label: 'Rust', family: 'programming' },
   java: { group: 'area', label: 'Java', family: 'programming' },
   c: { group: 'area', label: 'C', family: 'programming' },
+  cpp: { group: 'area', label: 'C++', family: 'programming' },
   go: { group: 'area', label: 'Go', family: 'programming' },
   javascript: { group: 'area', label: 'JavaScript', family: 'programming' },
   web: { group: 'area', label: 'Web development', family: 'programming' },

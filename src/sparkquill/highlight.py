@@ -2,7 +2,7 @@
 
 A small hand-written lexer, so the site needs no highlighting library and no
 JavaScript to colour code. It knows C#, JavaScript/TypeScript, Python, Rust,
-Java, C, assembly, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
+Java, C, C++, assembly, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
 numbers, keywords, built-in types and capitalised names. Anything else is
 escaped and left plain.
 
@@ -24,7 +24,7 @@ LANG_LABELS = {
     "py": "Python", "python": "Python",
     "rust": "Rust", "rs": "Rust",
     "java": "Java", "jshell": "Java",
-    "c": "C", "h": "C",
+    "c": "C", "h": "C", "cpp": "C++", "c++": "C++", "hpp": "C++",
     "asm": "Assembly", "flint": "Flint",
     "bash": "Shell", "sh": "Shell", "shell": "Shell", "zsh": "Shell", "console": "Shell",
     "powershell": "PowerShell", "ps1": "PowerShell",
@@ -71,6 +71,13 @@ _Static_assert _Thread_local alignas alignof bool constexpr false nullptr static
 _C_TYPES = set("""char short int long float double signed unsigned void size_t ssize_t ptrdiff_t intptr_t uintptr_t int8_t int16_t
 int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE NULL errno""".split())
 
+_CPP_KEYWORDS = (_C_KEYWORDS - {"restrict", "typeof"}) | set("""and catch class co_await co_return co_yield concept consteval
+constinit const_cast decltype delete dynamic_cast explicit export final friend mutable namespace new noexcept not operator or
+override private protected public reinterpret_cast requires static_cast template this throw try typeid typename using
+virtual""".split())
+_CPP_TYPES = _C_TYPES | set("""char8_t char16_t char32_t wchar_t byte string string_view vector array map set span optional
+expected unique_ptr shared_ptr pair tuple function""".split())
+
 _SH_KEYWORDS = set("""if then else elif fi for while until do done case esac in function return export local readonly
 sudo cd echo cat grep sed awk ls cp mv rm mkdir chmod chown curl git dotnet npm node npx brew code python3 pip""".split())
 
@@ -105,6 +112,7 @@ _C_LIKE = {
     "rust": (_RS_KEYWORDS, _RS_TYPES, "//", True),
     "java": (_JAVA_KEYWORDS, _JAVA_TYPES, "//", True),
     "c": (_C_KEYWORDS, _C_TYPES, "//", True),
+    "cpp": (_CPP_KEYWORDS, _CPP_TYPES, "//", True),
     "python": (_PY_KEYWORDS, _PY_TYPES, "#", False),
     "shell": (_SH_KEYWORDS, set(), "#", False),
     "powershell": (_PS_KEYWORDS, set(), "#", False),
@@ -120,7 +128,7 @@ _FAMILY = {
     "py": "python", "python": "python",
     "rust": "rust", "rs": "rust",
     "java": "java", "jshell": "java",
-    "c": "c", "h": "c", "asm": "asm", "flint": "flint",
+    "c": "c", "h": "c", "cpp": "cpp", "c++": "cpp", "hpp": "cpp", "asm": "asm", "flint": "flint",
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
     "json": "json", "css": "css", "html": "html", "xml": "html", "razor": "html",
@@ -128,6 +136,8 @@ _FAMILY = {
 }
 
 _NUMBER = re.compile(r"0[xX][0-9A-Fa-f_]+|0[bB][01_]+|[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9]+)?[A-Za-z]*")
+#: C++ separates digits with ', as in 1'000'000.
+_CPP_NUMBER = re.compile(r"(?:0[xX][0-9A-Fa-f']+|0[bB][01']+|[0-9](?:'?[0-9])*(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)[A-Za-z]*")
 _WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
@@ -175,7 +185,7 @@ def _c_like(code: str, family: str) -> str:
         if line_comment and code.startswith(line_comment, i) and (family != "shell" or i == 0 or code[i - 1] in " \t\n;"):
             end = code.find("\n", i)
             token = ("comment", n if end < 0 else end)
-        elif family == "c" and c == "#" and code[:i].rsplit("\n", 1)[-1].strip() == "":
+        elif family in ("c", "cpp") and c == "#" and code[:i].rsplit("\n", 1)[-1].strip() == "":
             m = re.compile(r"#\s*[a-z]+").match(code, i)  # a preprocessor directive such as #include
             token = ("keyword", m.end()) if m else None
         elif block_comments and code.startswith("/*", i):
@@ -188,6 +198,9 @@ def _c_like(code: str, family: str) -> str:
             q = code[i:i + 3]
             end = code.find(q, i + 3)
             token = ("string", n if end < 0 else end + 3)
+        elif family == "cpp" and code.startswith('R"', i) and (m := re.compile(r'R"([^()\\\s"]{0,16})\(').match(code, i)):
+            end = code.find(f'){m.group(1)}"', m.end())  # a raw string such as R"(C:\new)"
+            token = ("string", n if end < 0 else end + len(m.group(1)) + 2)
         elif c in "\"'`" or (family == "csharp" and c in "$@" and code[i + 1:i + 3].lstrip("$@")[:1] == '"'):
             j = i
             verbatim = False
@@ -203,7 +216,7 @@ def _c_like(code: str, family: str) -> str:
                 q = code[j]
                 token = ("string", _string_end(code, j, q, verbatim=verbatim, multiline=(q == "`" or verbatim)))
         elif c.isdigit() and (i == 0 or not (code[i - 1].isalnum() or code[i - 1] == "_")):
-            m = _NUMBER.match(code, i)
+            m = (_CPP_NUMBER if family == "cpp" else _NUMBER).match(code, i)
             token = ("number", m.end()) if m else None
         elif c.isalpha() or c == "_":
             m = _WORD.match(code, i)

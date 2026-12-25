@@ -1,0 +1,80 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "cpp-foundations",
+  "title": "C++ from the ground up",
+  "mark": "C++",
+  "group": "academy",
+  "order": 43,
+  "achievements": [
+    {
+      "id": "three-nets",
+      "name": "Memory sentinel",
+      "tier": "foothold",
+      "about": "You caught a program lying about its memory with warnings, library checks and sanitizers.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx00-setup"
+        ]
+      }
+    },
+    {
+      "id": "hostile-input",
+      "name": "Hostile input",
+      "tier": "foothold",
+      "about": "You wrote a password checker that survives spaces, nothing at all and letters outside English.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx01-passcheck"
+        ]
+      }
+    },
+    {
+      "id": "overflow-averted",
+      "name": "Overflow averted",
+      "tier": "foothold",
+      "about": "You proved that a bill can't overflow, and split it without losing a cent.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx02-splitbill"
+        ]
+      }
+    },
+    {
+      "id": "seed-replayer",
+      "name": "Seed replayer",
+      "tier": "foothold",
+      "about": "You recreated a passphrase from the second it was made, then built one nobody can replay.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx03-wordforge"
+        ]
+      }
+    },
+    {
+      "id": "log-defanged",
+      "name": "Log defanged",
+      "tier": "foothold",
+      "about": "You found the visitors trying the doors, and kept their text from reaching your terminal.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx04-probewatch"
+        ]
+      }
+    },
+    {
+      "id": "nothing-trusted",
+      "name": "Nothing trusted",
+      "tier": "escalation",
+      "about": "You wrote four C++ tools that take input from people, files and attackers and believe none of it.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx00-setup",
+          "cpp-foundations/cx01-passcheck",
+          "cpp-foundations/cx02-splitbill",
+          "cpp-foundations/cx03-wordforge",
+          "cpp-foundations/cx04-probewatch"
+        ]
+      }
+    }
+  ]
+}

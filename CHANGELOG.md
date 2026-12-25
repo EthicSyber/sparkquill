@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-25
+
+### Added
+
+- **C++ from the ground up**, a new Academy track with secure and robust coding in every lesson. It assumes no other language. The first five of twelve lessons are written: CX0 sets up a compiler with three safety nets, and then you build **passcheck** (what's wrong with this password?), **splitbill** (shares a bill to the exact cent), **wordforge** (passphrases that can't be recreated) and **probewatch** (who is trying the doors of this web server?). In each one you break a careless version first, for real, and keep a habit from it. The other seven lessons are outlined.
+- The **C++ Fundamentals** quiz deck with 24 questions, a lesson quiz with 20, and six achievements, from **Memory sentinel** to **Nothing trusted**.
+- C++ code in lessons is highlighted (`cpp`), raw strings and digit separators included.
+
 ## [2.2.0] - 2026-12-25
 
 ### Added
@@ -2130,7 +2138,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/EthicSyber/sparkquill/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/EthicSyber/sparkquill/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/EthicSyber/sparkquill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/EthicSyber/sparkquill/compare/v1.25.56...v2.0.0
