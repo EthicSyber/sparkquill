@@ -1052,6 +1052,630 @@
       "answer": "C",
       "category": "F2.5: For months",
       "explanation": "With the seed, a failure can be repeated. The rule says what must be true whatever has happened. And a planted mistake shows that it finds something."
+    },
+    {
+      "id": "f3-1-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the runtime use `pivot_root` instead of `chroot` to give a box its own root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`chroot` needs root to use, while `pivot_root` does not at all"
+        },
+        {
+          "id": "B",
+          "text": "`pivot_root` runs faster because it never has to copy files"
+        },
+        {
+          "id": "C",
+          "text": "`pivot_root` unmounts the old root, so no way back to it is left"
+        },
+        {
+          "id": "D",
+          "text": "`chroot` cannot change the root inside a mount namespace"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: A world of its own",
+      "explanation": "A process that keeps a file or directory open outside the `chroot`, or that can call `chroot` again, can climb back out. `pivot_root` makes the new root the real root and lets you detach the old one, so no path to it is left."
+    },
+    {
+      "id": "f3-1-q2",
+      "type": "multiple-choice",
+      "prompt": "The first process the runtime starts in a new PID namespace is PID 1. What happens when it dies?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The kernel kills every other process in that namespace at once"
+        },
+        {
+          "id": "B",
+          "text": "The processes move back under the host's own PID 1"
+        },
+        {
+          "id": "C",
+          "text": "Nothing: the others keep running on as orphaned processes"
+        },
+        {
+          "id": "D",
+          "text": "The namespace lives on, but no new process may start in it"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: A world of its own",
+      "explanation": "PID 1 of a namespace is its init. When it exits, the kernel sends SIGKILL to everything else in the namespace, which is why a box ends the moment its main program does."
+    },
+    {
+      "id": "f3-1-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the box need its own mount of `/proc` after entering a new PID namespace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because the host keeps its own `/proc` mounted read-only"
+        },
+        {
+          "id": "B",
+          "text": "So that `/proc` lists the box's own processes and not the host's"
+        },
+        {
+          "id": "C",
+          "text": "Because `pivot_root` unmounts the old `/proc` on its way out"
+        },
+        {
+          "id": "D",
+          "text": "So that the box is allowed to write into `/proc/sys` freely"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: A world of its own",
+      "explanation": "`/proc` is filled from whatever PID namespace mounted it. Inheriting the host's mount would let the box see and signal every host process; a fresh mount from inside shows only its own."
+    },
+    {
+      "id": "f3-1-q4",
+      "type": "multiple-choice",
+      "prompt": "After `unshare(CLONE_NEWNS)`, why does the runtime make the root mount private before mounting anything?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the host's later mounts show up inside the box too"
+        },
+        {
+          "id": "B",
+          "text": "Because a new mount namespace starts with no mounts at all"
+        },
+        {
+          "id": "C",
+          "text": "So that `/proc` can then be mounted strictly read-only"
+        },
+        {
+          "id": "D",
+          "text": "So the box's own mounts do not propagate back onto the host"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: A world of its own",
+      "explanation": "A new mount namespace starts as a copy that still shares propagation with the host. Marking it private (rslave) stops the box's mounts from leaking out onto the host's tree."
+    },
+    {
+      "id": "f3-2-q1",
+      "type": "multiple-choice",
+      "prompt": "In an OCI image, what ties the configuration and the ordered layers together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The index, which stores every layer's bytes inline"
+        },
+        {
+          "id": "B",
+          "text": "The config file, which holds the list of all manifests"
+        },
+        {
+          "id": "C",
+          "text": "The top layer, which carries pointers back to the others"
+        },
+        {
+          "id": "D",
+          "text": "The manifest, which names the config and the layers in order"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Images",
+      "explanation": "`index.json` points at a manifest; the manifest names the config blob and the layer blobs in the order they stack. Each name is a digest of the thing it points at."
+    },
+    {
+      "id": "f3-2-q2",
+      "type": "multiple-choice",
+      "prompt": "A file is in a lower layer and removed in a higher one. How is that removal recorded in the layer's tar archive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As the very same file, but rewritten with zero bytes"
+        },
+        {
+          "id": "B",
+          "text": "As a whiteout entry named `.wh.<file>` that marks it deleted"
+        },
+        {
+          "id": "C",
+          "text": "As a symbolic link that points the name at `/dev/null`"
+        },
+        {
+          "id": "D",
+          "text": "Nothing: the file is just left out of that higher layer"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Images",
+      "explanation": "Leaving it out would let the lower copy show through. The whiteout entry (a character device 0/0 under overlayfs) tells the filesystem the name is deleted above."
+    },
+    {
+      "id": "f3-2-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the runtime check each layer's digest before it stacks the layer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A digest is taken from the bytes, so any change or damage shows"
+        },
+        {
+          "id": "B",
+          "text": "So that the layers may then be stacked in any order"
+        },
+        {
+          "id": "C",
+          "text": "So that two different images are able to share the layer"
+        },
+        {
+          "id": "D",
+          "text": "Because overlayfs needs the digest as the directory name"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Images",
+      "explanation": "A content address is a hash of the exact bytes. If one byte is flipped by a bad download or by tampering, the digest no longer matches and the runtime refuses the layer."
+    },
+    {
+      "id": "f3-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The same path exists in two stacked layers. Which one does overlayfs show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lower, earlier layer in the stack"
+        },
+        {
+          "id": "B",
+          "text": "Whichever of the two files is the larger"
+        },
+        {
+          "id": "C",
+          "text": "The upper, later layer in the stack"
+        },
+        {
+          "id": "D",
+          "text": "Neither: overlayfs reports it as a conflict"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Images",
+      "explanation": "Layers stack from base to top; the topmost layer that has the path wins. That is how a later layer replaces a file from an earlier one."
+    },
+    {
+      "id": "f3-3-q1",
+      "type": "multiple-choice",
+      "prompt": "A box reaches `memory.max`. What does the kernel do, and how do you make it take the whole box down together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It pauses the box until some memory is freed up again"
+        },
+        {
+          "id": "B",
+          "text": "`malloc` gets an error back; `memory.swap.max` changes that"
+        },
+        {
+          "id": "C",
+          "text": "It OOM-kills a process; `memory.oom.group` takes the whole box"
+        },
+        {
+          "id": "D",
+          "text": "It kills the host's largest process; `oom_score_adj` changes that"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Limits",
+      "explanation": "Without `oom.group`, the kernel kills one process and the rest limp on in a broken state. With it set, the whole cgroup dies as a unit, which is what you want for a box."
+    },
+    {
+      "id": "f3-3-q2",
+      "type": "multiple-choice",
+      "prompt": "`cpu.max` holds `50000 100000`. How much CPU is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half a core: 50 ms of runtime in each 100 ms period"
+        },
+        {
+          "id": "B",
+          "text": "Fifty cores in all, with the total capped at a hundred"
+        },
+        {
+          "id": "C",
+          "text": "Half of the host's whole CPU, however much that is"
+        },
+        {
+          "id": "D",
+          "text": "50 kHz out of a 100 kHz scheduling clock rate"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Limits",
+      "explanation": "The first number is the quota in microseconds, the second the period. 50000 of every 100000 microseconds is half of one CPU, regardless of how many cores the host has."
+    },
+    {
+      "id": "f3-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Before you can set `memory.max` on a child cgroup, what must its parent do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Raise its own `memory.max` to a larger value first"
+        },
+        {
+          "id": "B",
+          "text": "Move all of its own processes down into the child"
+        },
+        {
+          "id": "C",
+          "text": "Remount the cgroup2 filesystem as writable again"
+        },
+        {
+          "id": "D",
+          "text": "List `memory` in its own `cgroup.subtree_control` first"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Limits",
+      "explanation": "In cgroup v2 a controller is only available to children once the parent enables it in `subtree_control`. Forgetting that step is why a freshly made child often has no `memory.max` file."
+    },
+    {
+      "id": "f3-3-q4",
+      "type": "multiple-choice",
+      "prompt": "`pids.max` stops a fork bomb. Why is that better than counting the box's processes yourself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A counter cannot see processes in another namespace"
+        },
+        {
+          "id": "B",
+          "text": "The kernel refuses the fork; a counter you keep always races it"
+        },
+        {
+          "id": "C",
+          "text": "Unlike a counter, `pids.max` also limits kernel threads"
+        },
+        {
+          "id": "D",
+          "text": "Counting needs root, whereas `pids.max` does not need it"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Limits",
+      "explanation": "By the time your code reads a count and decides to act, a bomb has already forked thousands more. `pids.max` makes the kernel fail the fork itself, with no gap to race through."
+    },
+    {
+      "id": "f3-4-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a veth pair, and how does the runtime use one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A single interface that the box and host both share"
+        },
+        {
+          "id": "B",
+          "text": "Two linked ends, one in the box, one on the host bridge"
+        },
+        {
+          "id": "C",
+          "text": "A renamed copy of the host's own main interface"
+        },
+        {
+          "id": "D",
+          "text": "A tunnel that reaches across to another machine"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: A network",
+      "explanation": "A veth pair is like a patch cable. One end is moved into the box's network namespace, the other is attached to a bridge on the host, so the box's traffic reaches the host's network."
+    },
+    {
+      "id": "f3-4-q2",
+      "type": "multiple-choice",
+      "prompt": "`--publish 8086:80` sends traffic for the host's port 8086 to the box. Which nftables rule does that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A filter rule in the input chain accepting port 8086"
+        },
+        {
+          "id": "B",
+          "text": "A masquerade rule placed into the postrouting chain"
+        },
+        {
+          "id": "C",
+          "text": "A route that adds the box's own address onto the host"
+        },
+        {
+          "id": "D",
+          "text": "A DNAT rule in prerouting that rewrites the destination"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: A network",
+      "explanation": "Publishing is destination NAT: before routing, the packet's destination is rewritten from the host to the box. Masquerade handles the opposite direction, for traffic the box sends out."
+    },
+    {
+      "id": "f3-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the runtime masquerade the box's traffic on the way out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The box's private address is not routable off the host"
+        },
+        {
+          "id": "B",
+          "text": "To hide which box sent it from the other boxes"
+        },
+        {
+          "id": "C",
+          "text": "To encrypt the box's traffic before it leaves the host"
+        },
+        {
+          "id": "D",
+          "text": "To stop the box from reaching the internet at all"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: A network",
+      "explanation": "A reply needs a source address it can route back to. Masquerade (source NAT) swaps the box's private address for the host's, and undoes the swap on the replies."
+    },
+    {
+      "id": "f3-4-q4",
+      "type": "multiple-choice",
+      "prompt": "A box gets a fresh network namespace. Why must the runtime bring `lo` up inside it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because `lo` carries the box's traffic to the bridge"
+        },
+        {
+          "id": "B",
+          "text": "Without it the box cannot get an address over DHCP"
+        },
+        {
+          "id": "C",
+          "text": "A fresh namespace's loopback starts administratively down"
+        },
+        {
+          "id": "D",
+          "text": "The host's firewall blocks the box until `lo` comes up"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: A network",
+      "explanation": "Each network namespace has its own loopback, and it comes up administratively down. Programs that talk to 127.0.0.1, or bind it, fail until you set `lo` up."
+    },
+    {
+      "id": "f3-5-q1",
+      "type": "multiple-choice",
+      "prompt": "The box runs as root yet cannot load a kernel module or mount a filesystem. Why not?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Root inside a box is always a separate user to host root"
+        },
+        {
+          "id": "B",
+          "text": "The box's filesystem is mounted read-only, which blocks it"
+        },
+        {
+          "id": "C",
+          "text": "Those capabilities were dropped from its bounding set"
+        },
+        {
+          "id": "D",
+          "text": "seccomp quietly turns the box's root into a plain user"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Locks",
+      "explanation": "Capabilities, not the uid 0 label, decide what root may do. Dropping CAP_SYS_MODULE and CAP_SYS_ADMIN from the bounding set means they can never be gained again in that process tree."
+    },
+    {
+      "id": "f3-5-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `no_new_privs` stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A setuid program from gaining privileges when it is exec'd"
+        },
+        {
+          "id": "B",
+          "text": "A new process from ever being created inside the box"
+        },
+        {
+          "id": "C",
+          "text": "The box from reading the host's environment variables"
+        },
+        {
+          "id": "D",
+          "text": "A new namespace from being unshared by the box itself"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Locks",
+      "explanation": "With `no_new_privs` set, exec of a setuid or file-capability binary grants nothing extra. It is also what lets an unprivileged process install its own seccomp filter."
+    },
+    {
+      "id": "f3-5-q3",
+      "type": "multiple-choice",
+      "prompt": "The box's user namespace maps its root (uid 0) to a high, unprivileged host uid. How does that contain a breakout?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops the box from ever running as root at all"
+        },
+        {
+          "id": "B",
+          "text": "Files it makes are owned by a powerless host uid"
+        },
+        {
+          "id": "C",
+          "text": "It encrypts each of the box's files out on the host"
+        },
+        {
+          "id": "D",
+          "text": "It blocks every system call that depends on a uid"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Locks",
+      "explanation": "Inside, the box looks like root. On the host it is an unprivileged id with no rights over anyone else's files, so even a full escape gains nothing on the host."
+    },
+    {
+      "id": "f3-5-q4",
+      "type": "multiple-choice",
+      "prompt": "The seccomp filter makes `clone3` return `ENOSYS` rather than simply denying it. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`clone3` cannot be denied outright, only ever faked"
+        },
+        {
+          "id": "B",
+          "text": "`ENOSYS` is quicker for the kernel to return than a deny"
+        },
+        {
+          "id": "C",
+          "text": "A hard denial of `clone3` would crash the box's init"
+        },
+        {
+          "id": "D",
+          "text": "glibc then falls back to `clone`, which the filter can read"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Locks",
+      "explanation": "A hard denial of `clone3` would break programs that have no fallback. `ENOSYS` makes them think the new call is missing, so they use the older `clone`, whose flags the filter can then screen for things like a new user namespace."
+    },
+    {
+      "id": "f3-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does stopping a box so often take ten seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The runtime always waits a full ten seconds before any kill"
+        },
+        {
+          "id": "B",
+          "text": "The box's network takes a whole ten seconds to tear down"
+        },
+        {
+          "id": "C",
+          "text": "The filesystem must be flushed, and that takes ten seconds"
+        },
+        {
+          "id": "D",
+          "text": "PID 1 gets only signals it has a handler for, so TERM is ignored"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: For weeks",
+      "explanation": "The kernel won't deliver an unhandled signal to PID 1. A shell or server that doesn't handle TERM sits there until the grace period ends and the runtime kills the whole cgroup."
+    },
+    {
+      "id": "f3-6-q2",
+      "type": "multiple-choice",
+      "prompt": "An `init` running as PID 1 in a box does two jobs. What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It starts the network and mounts the box's filesystem"
+        },
+        {
+          "id": "B",
+          "text": "It forwards signals like TERM on, and it reaps orphaned zombies"
+        },
+        {
+          "id": "C",
+          "text": "It limits the memory and counts the running processes"
+        },
+        {
+          "id": "D",
+          "text": "It signs the box's logs and ships them off the machine"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: For weeks",
+      "explanation": "As PID 1 it must pass stop signals on so the box shuts down promptly, and it must `wait` for children that get reparented to it, or they pile up as zombies for the life of the box."
+    },
+    {
+      "id": "f3-6-q3",
+      "type": "multiple-choice",
+      "prompt": "`exec` enters a running box. Besides its namespaces, what else must the new process join to be safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same trimmed capabilities and seccomp filter as the box"
+        },
+        {
+          "id": "B",
+          "text": "Only the cgroup limits that the box is being held under"
+        },
+        {
+          "id": "C",
+          "text": "Nothing more, since joining the namespaces is quite enough"
+        },
+        {
+          "id": "D",
+          "text": "Host root, so that it is able to manage the box from inside"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: For weeks",
+      "explanation": "Joining only the namespaces but keeping host root and no filter would hand you full power inside the box, which is exactly the kind of careless `nsenter` the runtime avoids. `exec` re-applies the caps and seccomp too."
+    },
+    {
+      "id": "f3-6-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the garbage collector remove a layer's stored blob?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As soon as the box that had used it ends"
+        },
+        {
+          "id": "B",
+          "text": "Whenever the host disk is more than half full"
+        },
+        {
+          "id": "C",
+          "text": "Only when no image still refers to it"
+        },
+        {
+          "id": "D",
+          "text": "After it has sat unused for a set number of days"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: For weeks",
+      "explanation": "Layers are shared between images, so the collector counts references. A blob is deleted only once nothing points at it; removing it earlier would tear a layer out from under another image."
     }
   ]
 }

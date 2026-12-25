@@ -115,6 +115,72 @@
           "linux-full-scale/f2-5-for-months"
         ]
       }
+    },
+    {
+      "id": "namespace-smith",
+      "name": "Namespace smith",
+      "tier": "foothold",
+      "about": "You put a program in a world of its own with its own root, processes and mounts, and closed the way back out.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f3-1-a-world-of-its-own"
+        ]
+      }
+    },
+    {
+      "id": "layer-stacker",
+      "name": "Layer stacker",
+      "tier": "foothold",
+      "about": "You pulled a real OCI image apart into layers and stacked them back with overlayfs, whiteouts and all.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f3-2-images"
+        ]
+      }
+    },
+    {
+      "id": "cgroup-warden",
+      "name": "Cgroup warden",
+      "tier": "foothold",
+      "about": "You held a box to a slice of memory, CPU and processes, and watched a fork bomb and the OOM killer lose.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f3-3-limits"
+        ]
+      }
+    },
+    {
+      "id": "bridge-builder",
+      "name": "Bridge builder",
+      "tier": "foothold",
+      "about": "You gave a box its own network with a veth pair and a bridge, and published a port with NAT.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f3-4-network"
+        ]
+      }
+    },
+    {
+      "id": "sandbox-sealer",
+      "name": "Sandbox sealer",
+      "tier": "foothold",
+      "about": "You dropped a box's capabilities, screened its syscalls with seccomp, and watched an escape land as a nobody.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f3-5-locks"
+        ]
+      }
+    },
+    {
+      "id": "runtime-keeper",
+      "name": "Runtime keeper",
+      "tier": "escalation",
+      "about": "You ran boxes for weeks: detached, with logs, an init that reaps orphans, exec that joins every guard, and a collector.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f3-6-for-weeks"
+        ]
+      }
     }
   ]
 }

@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.55] - 2026-12-24
+
+### Added
+
+- **Linux full scale, level 3**: six lessons (F3.1–F3.6) that build **emberjar**, your own container runtime in Bash and one small static C program. You escape a `chroot` and then build a box with no way out, using namespaces and `pivot_root`. You pull a real OCI image apart into layers and stack them back with overlayfs, whiteouts and all. You hold a box to a slice of memory, CPU and processes with cgroup v2, and watch a fork bomb and the OOM killer lose. You give a box its own network with a veth pair, a bridge and NAT, and publish a port. You drop its capabilities, screen its syscalls with seccomp, and watch an escape land as a powerless nobody. At the end you run boxes for weeks: detached, with logs, an init that forwards signals and reaps orphans, `exec` into a running box, a clean stop, and a garbage collector. Every output comes from a real Ubuntu 26.04 machine, and the finished runtime is compared against `runc`.
+- 24 quiz questions and six achievements for it.
+
 ## [1.25.54] - 2026-12-24
 
 ### Added
@@ -2074,7 +2081,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.54...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.55...HEAD
+[1.25.55]: https://github.com/EthicSyber/sparkquill/compare/v1.25.54...v1.25.55
 [1.25.54]: https://github.com/EthicSyber/sparkquill/compare/v1.25.53...v1.25.54
 [1.25.53]: https://github.com/EthicSyber/sparkquill/compare/v1.25.52...v1.25.53
 [1.25.52]: https://github.com/EthicSyber/sparkquill/compare/v1.25.51...v1.25.52

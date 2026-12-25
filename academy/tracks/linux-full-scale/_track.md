@@ -63,7 +63,20 @@ You need one machine for the first three lessons, and two or three for the last 
 
 One machine is enough for the first lesson. The others need two to four.
 
-Levels 1 and 2 are written. Levels 3 and 4 follow in the next releases.
+## Level 3: emberjar
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F3.1 | put a program in a world of its own: its own root, processes, mounts and name | namespaces, `pivot_root`, why a box ends when its PID 1 does |
+| F3.2 | pull a real image apart into layers and stack them back | the OCI image format, overlayfs, whiteouts, content addresses |
+| F3.3 | hold a box to a slice of memory, CPU and processes | cgroup v2, the OOM killer, catching a fork bomb |
+| F3.4 | give a box its own network and publish a port | veth pairs, a bridge, network namespaces, NAT with nftables |
+| F3.5 | drop a box's rights so an escape gains nothing | capabilities, seccomp, `no_new_privs`, user namespaces |
+| F3.6 | run boxes for weeks, in the background | an init that reaps orphans, logs, stop, exec, a garbage collector |
+
+Level 3 needs a Linux machine you can be root on, with cgroup v2. The lessons use a throw-away Ubuntu VM so a mistake costs nothing.
+
+Levels 1 to 3 are written. Level 4 follows in the next release.
 
 ## Related
 
