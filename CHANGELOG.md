@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-25
+
+### Added
+
+- **Java from the ground up**, a new Academy track for people who have never programmed. Secure coding isn't a chapter at the end: in every lesson after the setup you attack a program that looks fine, see why it gives in, and build it properly. Part 1 has seven lessons (JV0–JV6): a workshop you can trust, a till that a big number makes pay its customer, a user name that forges a line in a log, a door that opens for a capital letter, a 16-character password worked out in a second, a gift card nobody can overdraw, and a badge reader where the compiler reports the case you forgot. Everything runs on Java 25.
+- 28 quiz questions and eight achievements for it, from **Trusted toolchain** to **Secure by habit**.
+- **Java Fundamentals**, a quiz of 26 questions. Many show code and ask what it prints, and every answer comes from a real run.
+- Java code in lessons is highlighted, and `java` is a tag.
+
 ## [2.1.0] - 2026-12-25
 
 ### Added
@@ -2121,7 +2130,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/EthicSyber/sparkquill/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/EthicSyber/sparkquill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/EthicSyber/sparkquill/compare/v1.25.56...v2.0.0
 [1.25.56]: https://github.com/EthicSyber/sparkquill/compare/v1.25.55...v1.25.56

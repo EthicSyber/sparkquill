@@ -2,7 +2,7 @@
 
 A small hand-written lexer, so the site needs no highlighting library and no
 JavaScript to colour code. It knows C#, JavaScript/TypeScript, Python, Rust,
-C, assembly, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
+Java, C, assembly, shell, SQL, KQL, JSON, CSS and HTML well enough for teaching code: comments, strings,
 numbers, keywords, built-in types and capitalised names. Anything else is
 escaped and left plain.
 
@@ -23,6 +23,7 @@ LANG_LABELS = {
     "ts": "TypeScript", "typescript": "TypeScript",
     "py": "Python", "python": "Python",
     "rust": "Rust", "rs": "Rust",
+    "java": "Java", "jshell": "Java",
     "c": "C", "h": "C",
     "asm": "Assembly", "flint": "Flint",
     "bash": "Shell", "sh": "Shell", "shell": "Shell", "zsh": "Shell", "console": "Shell",
@@ -57,6 +58,12 @@ _PY_TYPES = set("int float str bool bytes list dict set tuple object type len pr
 _RS_KEYWORDS = set("""as async await break const continue crate dyn else enum extern false fn for if impl in let loop match
 mod move mut pub ref return self Self static struct super trait true type unsafe use where while""".split())
 _RS_TYPES = set("i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str String Vec Option Result Some None Ok Err".split())
+
+_JAVA_KEYWORDS = set("""abstract assert break case catch class continue default do else enum exports extends false final finally
+for if implements import instanceof interface module native new null package permits private protected public
+record requires return sealed static super switch synchronized this throw throws transient true try var void volatile
+when while yield""".split())
+_JAVA_TYPES = set("boolean byte char double float int long short".split())
 
 _C_KEYWORDS = set("""auto break case const continue default do else enum extern for goto if inline register restrict return
 sizeof static struct switch typedef union volatile while _Alignas _Alignof _Atomic _Bool _Generic _Noreturn
@@ -96,6 +103,7 @@ _C_LIKE = {
     "csharp": (_CS_KEYWORDS, _CS_TYPES, "//", True),
     "js": (_JS_KEYWORDS, _JS_TYPES, "//", True),
     "rust": (_RS_KEYWORDS, _RS_TYPES, "//", True),
+    "java": (_JAVA_KEYWORDS, _JAVA_TYPES, "//", True),
     "c": (_C_KEYWORDS, _C_TYPES, "//", True),
     "python": (_PY_KEYWORDS, _PY_TYPES, "#", False),
     "shell": (_SH_KEYWORDS, set(), "#", False),
@@ -111,6 +119,7 @@ _FAMILY = {
     "js": "js", "javascript": "js", "mjs": "js", "ts": "js", "typescript": "js",
     "py": "python", "python": "python",
     "rust": "rust", "rs": "rust",
+    "java": "java", "jshell": "java",
     "c": "c", "h": "c", "asm": "asm", "flint": "flint",
     "bash": "shell", "sh": "shell", "shell": "shell", "zsh": "shell", "console": "shell",
     "powershell": "powershell", "ps1": "powershell",
@@ -185,7 +194,7 @@ def _c_like(code: str, family: str) -> str:
             while family == "csharp" and j < n and code[j] in "$@":
                 verbatim = verbatim or code[j] == "@"
                 j += 1
-            if family == "csharp" and code.startswith('"""', j):
+            if family in ("csharp", "java") and code.startswith('"""', j):
                 end = code.find('"""', j + 3)
                 token = ("string", n if end < 0 else end + 3)
             elif family == "rust" and c == "'" and not re.match(r"'(?:\\.|[^\\'])'", code[i:i + 4]):

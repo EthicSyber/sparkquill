@@ -1,0 +1,104 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "java-foundations",
+  "title": "Java from the ground up",
+  "mark": "JV",
+  "group": "academy",
+  "order": 45,
+  "achievements": [
+    {
+      "id": "trusted-toolchain",
+      "name": "Trusted toolchain",
+      "tier": "foothold",
+      "about": "You installed a Java you can trust and read your first stack trace.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv00-setup"
+        ]
+      }
+    },
+    {
+      "id": "overflow-catcher",
+      "name": "Overflow catcher",
+      "tier": "foothold",
+      "about": "You made a till owe you millions with one big number, and then closed the hole.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv01-numbers"
+        ]
+      }
+    },
+    {
+      "id": "log-forger",
+      "name": "Log forger",
+      "tier": "foothold",
+      "about": "You wrote a false line into a log through a user name, and then let only clean names in.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv02-text"
+        ]
+      }
+    },
+    {
+      "id": "denied-by-default",
+      "name": "Denied by default",
+      "tier": "foothold",
+      "about": "You walked through a door with a capital letter, and built one that says no when in doubt.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv03-decisions-and-loops"
+        ]
+      }
+    },
+    {
+      "id": "seed-cracker",
+      "name": "Seed cracker",
+      "tier": "foothold",
+      "about": "You recovered a 16-character password from the hour it was made in.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv04-methods-and-arrays"
+        ]
+      }
+    },
+    {
+      "id": "invariant-keeper",
+      "name": "Invariant keeper",
+      "tier": "foothold",
+      "about": "You built a purse that nobody can overdraw or rewrite.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv05-classes"
+        ]
+      }
+    },
+    {
+      "id": "access-arbiter",
+      "name": "Access arbiter",
+      "tier": "foothold",
+      "about": "You wrote an access policy where the compiler reports the case you forgot.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv06-records-and-enums"
+        ]
+      }
+    },
+    {
+      "id": "secure-by-habit",
+      "name": "Secure by habit",
+      "tier": "escalation",
+      "about": "You broke six Java programs, repaired them all, and kept seven habits.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv00-setup",
+          "java-foundations/jv01-numbers",
+          "java-foundations/jv02-text",
+          "java-foundations/jv03-decisions-and-loops",
+          "java-foundations/jv04-methods-and-arrays",
+          "java-foundations/jv05-classes",
+          "java-foundations/jv06-records-and-enums"
+        ]
+      }
+    }
+  ]
+}

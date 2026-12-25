@@ -1,0 +1,743 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "java-foundations-quiz",
+  "title": "Java from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the track Java from the ground up in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "java",
+    "secure-coding"
+  ],
+  "questions": [
+    {
+      "id": "jv00-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the Java compiler do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs bytecode and watches it for mistakes"
+        },
+        {
+          "id": "B",
+          "text": "It downloads the newest JDK and installs it for you"
+        },
+        {
+          "id": "C",
+          "text": "It checks source code and turns it into bytecode"
+        },
+        {
+          "id": "D",
+          "text": "It lets you try out one line of code at a time"
+        }
+      ],
+      "answer": "C",
+      "category": "JV0: Set up your workshop",
+      "explanation": "The compiler checks your `.java` text and makes bytecode. The JVM then runs that bytecode, and `jshell` is the tool for trying single lines."
+    },
+    {
+      "id": "jv00-q2",
+      "type": "multiple-choice",
+      "prompt": "A program prints `Before`, then `Exception in thread \"main\"` with a line number. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compiled and ran, and stopped at that line"
+        },
+        {
+          "id": "B",
+          "text": "The compiler refused it because of that line"
+        },
+        {
+          "id": "C",
+          "text": "It ran to the end and then printed a warning"
+        },
+        {
+          "id": "D",
+          "text": "The JVM skipped that line and then went on running"
+        }
+      ],
+      "answer": "A",
+      "category": "JV0: Set up your workshop",
+      "explanation": "Something was printed, so the program had been compiled and was running. The exception stopped it at the line named in the message."
+    },
+    {
+      "id": "jv00-q3",
+      "type": "multiple-choice",
+      "prompt": "Which way of installing a JDK protects you best against a changed download?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A pop-up which says that your Java is out of date"
+        },
+        {
+          "id": "B",
+          "text": "The first result of a web search for a Java download page"
+        },
+        {
+          "id": "C",
+          "text": "A copy from a stranger's USB stick, scanned by eye"
+        },
+        {
+          "id": "D",
+          "text": "A package manager that checks a checksum or signature"
+        }
+      ],
+      "answer": "D",
+      "category": "JV0: Set up your workshop",
+      "explanation": "Package managers know the official source and refuse a file that doesn't match its checksum or signature. A pop-up can offer you anything."
+    },
+    {
+      "id": "jv00-q4",
+      "type": "multiple-choice",
+      "prompt": "A stranger sends you `tool.jar`. What can it do when you start it with `java -jar`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing outside the folder that the jar file is in"
+        },
+        {
+          "id": "B",
+          "text": "Everything your own user account is allowed to do"
+        },
+        {
+          "id": "C",
+          "text": "Only print text, because the JVM blocks everything else"
+        },
+        {
+          "id": "D",
+          "text": "Only what the Java compiler approved on your machine"
+        }
+      ],
+      "answer": "B",
+      "category": "JV0: Set up your workshop",
+      "explanation": "A jar is a program like any other. It runs with your rights, so it can read your files and use your network."
+    },
+    {
+      "id": "jv01-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `IO.println(7 / 2);` print in Java?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`3.5`"
+        },
+        {
+          "id": "B",
+          "text": "`3`"
+        },
+        {
+          "id": "C",
+          "text": "`4`"
+        },
+        {
+          "id": "D",
+          "text": "`1`"
+        }
+      ],
+      "answer": "B",
+      "category": "JV1: Numbers that don't lie",
+      "explanation": "Two whole numbers give a whole number, and the rest is dropped. `7 / 2.0` gives 3.5, and `7 % 2` gives the rest, 1."
+    },
+    {
+      "id": "jv01-q2",
+      "type": "multiple-choice",
+      "prompt": "A till multiplies a price in cents by a huge quantity, both `int`, and prints a negative total. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The quantity was read as text and glued to the price"
+        },
+        {
+          "id": "B",
+          "text": "An `int` can't hold prices, only a `double` can"
+        },
+        {
+          "id": "C",
+          "text": "Java shows every amount above a million as a negative number, as a warning"
+        },
+        {
+          "id": "D",
+          "text": "The result was too big for an `int` and started again at the bottom"
+        }
+      ],
+      "answer": "D",
+      "category": "JV1: Numbers that don't lie",
+      "explanation": "An `int` ends at 2,147,483,647. A result beyond that wraps around to negative numbers without any message. This is integer overflow."
+    },
+    {
+      "id": "jv01-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `Math.multiplyExact(a, b)` do when the result doesn't fit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It throws an exception"
+        },
+        {
+          "id": "B",
+          "text": "It returns the largest possible number"
+        },
+        {
+          "id": "C",
+          "text": "It switches to a larger number type"
+        },
+        {
+          "id": "D",
+          "text": "It returns 0 and prints a warning"
+        }
+      ],
+      "answer": "A",
+      "category": "JV1: Numbers that don't lie",
+      "explanation": "The `Exact` methods calculate as usual, but stop with an `ArithmeticException` instead of handing you a wrong number."
+    },
+    {
+      "id": "jv01-q4",
+      "type": "multiple-choice",
+      "prompt": "What is a good way to store 19.99 in a shop program?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a `double`, because it has a decimal point"
+        },
+        {
+          "id": "B",
+          "text": "As an `int` that holds 19, with the cents dropped"
+        },
+        {
+          "id": "C",
+          "text": "As a `long` that counts cents: 1,999"
+        },
+        {
+          "id": "D",
+          "text": "As a `double` that is rounded after each step"
+        }
+      ],
+      "answer": "C",
+      "category": "JV1: Numbers that don't lie",
+      "explanation": "A `double` can't hold most decimal fractions exactly: 0.1 + 0.2 isn't 0.3. Whole cents are exact, and you add the point only for display."
+    },
+    {
+      "id": "jv02-q1",
+      "type": "multiple-choice",
+      "prompt": "In Java, how do you find out whether two strings hold the same text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`a == b`"
+        },
+        {
+          "id": "B",
+          "text": "`a = b`"
+        },
+        {
+          "id": "C",
+          "text": "`a.same(b)`"
+        },
+        {
+          "id": "D",
+          "text": "`a.equals(b)`"
+        }
+      ],
+      "answer": "D",
+      "category": "JV2: Text you can trust",
+      "explanation": "`equals` compares the text. `==` asks whether both variables point to the same object, which can be false for equal texts."
+    },
+    {
+      "id": "jv02-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the variable `name` hold after `String name = \" ada \"; name.strip();`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The text without spaces, because strip changes it"
+        },
+        {
+          "id": "B",
+          "text": "Still the text with both spaces, because the result was thrown away"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because strip moves the text out of `name` into a new variable"
+        },
+        {
+          "id": "D",
+          "text": "The text without the space at the end only"
+        }
+      ],
+      "answer": "B",
+      "category": "JV2: Text you can trust",
+      "explanation": "A string never changes. `strip()` hands back a new one, so you need `name = name.strip();`."
+    },
+    {
+      "id": "jv02-q3",
+      "type": "multiple-choice",
+      "prompt": "A server logs `login failed for ` plus a name from a stranger. The name contains a line break and a made-up entry. What is this attack called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integer overflow"
+        },
+        {
+          "id": "B",
+          "text": "Password spraying"
+        },
+        {
+          "id": "C",
+          "text": "Log forging"
+        },
+        {
+          "id": "D",
+          "text": "Off-by-one"
+        }
+      ],
+      "answer": "C",
+      "category": "JV2: Text you can trust",
+      "explanation": "The line break ends the real entry, and the rest looks like one the server wrote. Text from outside ended up where a new line has a meaning."
+    },
+    {
+      "id": "jv02-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a pattern of allowed characters better than removing `\\n` from a user name?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It also stops tricks that you've never heard of"
+        },
+        {
+          "id": "B",
+          "text": "It's shorter to write, and it runs faster"
+        },
+        {
+          "id": "C",
+          "text": "It repairs bad names, so nobody is refused"
+        },
+        {
+          "id": "D",
+          "text": "It accepts every name in every language"
+        }
+      ],
+      "answer": "A",
+      "category": "JV2: Text you can trust",
+      "explanation": "A list of forbidden things is never complete: there's also `\\r`, other control characters and lookalike letters. A pattern for good names refuses all of them."
+    },
+    {
+      "id": "jv03-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a check fails open?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When something unexpected happens, it refuses it"
+        },
+        {
+          "id": "B",
+          "text": "It shows its error messages to everybody"
+        },
+        {
+          "id": "C",
+          "text": "When something unexpected happens, it allows it"
+        },
+        {
+          "id": "D",
+          "text": "It ends without closing the files it has opened"
+        }
+      ],
+      "answer": "C",
+      "category": "JV3: Decisions that fail safely",
+      "explanation": "A door that starts with `open = true` and looks for reasons to say no lets in everything it doesn't recognise. Start with no instead."
+    },
+    {
+      "id": "jv03-q2",
+      "type": "multiple-choice",
+      "prompt": "`name` may be `null`. Which condition is safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`name != null && name.length() > 3`"
+        },
+        {
+          "id": "B",
+          "text": "`name.length() > 3 && name != null`"
+        },
+        {
+          "id": "C",
+          "text": "`name.length() > 3 || name == null`"
+        },
+        {
+          "id": "D",
+          "text": "`!(name.length() <= 3) && name != null`"
+        }
+      ],
+      "answer": "A",
+      "category": "JV3: Decisions that fail safely",
+      "explanation": "`&&` looks at the left side first and skips the right side when the left is false, so `length()` is never called on `null`."
+    },
+    {
+      "id": "jv03-q3",
+      "type": "multiple-choice",
+      "prompt": "Which loop visits every character of `text` and never goes past the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`for (int i = 0; i <= text.length(); i++)`"
+        },
+        {
+          "id": "B",
+          "text": "`for (int i = 1; i <= text.length(); i++)`"
+        },
+        {
+          "id": "C",
+          "text": "`for (int i = 1; i < text.length(); i++)`"
+        },
+        {
+          "id": "D",
+          "text": "`for (int i = 0; i < text.length(); i++)`"
+        }
+      ],
+      "answer": "D",
+      "category": "JV3: Decisions that fail safely",
+      "explanation": "Positions go from 0 to length - 1. With `<=` the last round goes one too far, and starting at 1 skips the first character."
+    },
+    {
+      "id": "jv03-q4",
+      "type": "multiple-choice",
+      "prompt": "A `switch` decides from typed text whether a door opens. What belongs in `default`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The most common answer, so that few people wait"
+        },
+        {
+          "id": "B",
+          "text": "The safe answer: the door stays closed"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because typed text is always one of the cases"
+        },
+        {
+          "id": "D",
+          "text": "A second try with the same text in capital letters"
+        }
+      ],
+      "answer": "B",
+      "category": "JV3: Decisions that fail safely",
+      "explanation": "Text from outside can be anything. `default` catches everything you didn't name, so it has to be the answer that does no harm."
+    },
+    {
+      "id": "jv04-q1",
+      "type": "multiple-choice",
+      "prompt": "An array has a `length` of 10. What happens at `a[10]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You get the last value of the array"
+        },
+        {
+          "id": "B",
+          "text": "The program stops with an exception"
+        },
+        {
+          "id": "C",
+          "text": "You get 0, as in every unused place"
+        },
+        {
+          "id": "D",
+          "text": "The array grows by one place"
+        }
+      ],
+      "answer": "B",
+      "category": "JV4: Methods, arrays and real randomness",
+      "explanation": "The positions are 0 to 9. Java checks every access and throws an `ArrayIndexOutOfBoundsException` instead of reading what lies next to the array."
+    },
+    {
+      "id": "jv04-q2",
+      "type": "multiple-choice",
+      "prompt": "After `int[] b = a; b[0] = 99;`, what is `a[0]`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What it was before, because `b` is a copy"
+        },
+        {
+          "id": "B",
+          "text": "0, because assigning an array empties the first one"
+        },
+        {
+          "id": "C",
+          "text": "Unknown, because Java picks one of the two"
+        },
+        {
+          "id": "D",
+          "text": "99, because both names stand for the same array"
+        }
+      ],
+      "answer": "D",
+      "category": "JV4: Methods, arrays and real randomness",
+      "explanation": "Assigning an array variable doesn't copy the array. `a.clone()` makes a real copy."
+    },
+    {
+      "id": "jv04-q3",
+      "type": "multiple-choice",
+      "prompt": "A 16-character password was made with `new Random(currentTimeInMillis)`. Why can an attacker find it quickly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are few possible seeds, and each gives one password"
+        },
+        {
+          "id": "B",
+          "text": "Sixteen characters are too few for any kind of password"
+        },
+        {
+          "id": "C",
+          "text": "`Random` can only make digits, so there are few passwords"
+        },
+        {
+          "id": "D",
+          "text": "`Random` writes each number it makes to a log file"
+        }
+      ],
+      "answer": "A",
+      "category": "JV4: Methods, arrays and real randomness",
+      "explanation": "The same seed always gives the same numbers. One hour has only 3.6 million milliseconds, and trying them all takes about a second."
+    },
+    {
+      "id": "jv04-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these should make the code in a password reset link?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`Math.random()`"
+        },
+        {
+          "id": "B",
+          "text": "`new Random()`"
+        },
+        {
+          "id": "C",
+          "text": "`SecureRandom`"
+        },
+        {
+          "id": "D",
+          "text": "`System.nanoTime()`"
+        }
+      ],
+      "answer": "C",
+      "category": "JV4: Methods, arrays and real randomness",
+      "explanation": "`SecureRandom` is made for values that nobody may guess. The others can be predicted or worked out."
+    },
+    {
+      "id": "jv05-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the best reason to make the balance of a purse `private`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Private fields are encrypted in the computer's memory"
+        },
+        {
+          "id": "B",
+          "text": "Private fields take up less memory than public ones"
+        },
+        {
+          "id": "C",
+          "text": "Private fields can't change after the constructor"
+        },
+        {
+          "id": "D",
+          "text": "Every change has to go through methods that check it"
+        }
+      ],
+      "answer": "D",
+      "category": "JV5: Classes that protect themselves",
+      "explanation": "With `private`, only the class itself can touch the field. So the rule that the balance is never negative has to be kept in one place only."
+    },
+    {
+      "id": "jv05-q2",
+      "type": "multiple-choice",
+      "prompt": "A constructor throws an exception because the card number is wrong. What does the caller get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An object with an empty card number"
+        },
+        {
+          "id": "B",
+          "text": "No object at all"
+        },
+        {
+          "id": "C",
+          "text": "The object that was made before this one"
+        },
+        {
+          "id": "D",
+          "text": "An object that is marked as broken"
+        }
+      ],
+      "answer": "B",
+      "category": "JV5: Classes that protect themselves",
+      "explanation": "When the constructor throws, `new` hands back nothing. That's how you make sure that every object that exists is a valid one."
+    },
+    {
+      "id": "jv05-q3",
+      "type": "multiple-choice",
+      "prompt": "A method returns a `private` array field directly. What is the danger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The caller gets an empty array, because it's private"
+        },
+        {
+          "id": "B",
+          "text": "The program doesn't compile, because it's private"
+        },
+        {
+          "id": "C",
+          "text": "The caller can change what is inside the object"
+        },
+        {
+          "id": "D",
+          "text": "The array is deleted as soon as the method ends"
+        }
+      ],
+      "answer": "C",
+      "category": "JV5: Classes that protect themselves",
+      "explanation": "The caller gets the same array, not a copy. `private` protects the variable, not the contents. Return `array.clone()`."
+    },
+    {
+      "id": "jv05-q4",
+      "type": "multiple-choice",
+      "prompt": "Why should `toString` leave out a full card number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Objects often end up in logs, which many people read"
+        },
+        {
+          "id": "B",
+          "text": "`toString` can only return a few characters of text"
+        },
+        {
+          "id": "C",
+          "text": "Long numbers in `toString` slow down the whole program"
+        },
+        {
+          "id": "D",
+          "text": "The compiler refuses digits in the result of `toString`"
+        }
+      ],
+      "answer": "A",
+      "category": "JV5: Classes that protect themselves",
+      "explanation": "Nobody plans to log a secret, but logging the object that holds one is easy. Show only the last digits."
+    },
+    {
+      "id": "jv06-q1",
+      "type": "multiple-choice",
+      "prompt": "A `switch` over your own enum names every value and has no `default`. What happens when someone adds a value to the enum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new value is treated like the first case in the switch"
+        },
+        {
+          "id": "B",
+          "text": "The switch returns `null` for the new value"
+        },
+        {
+          "id": "C",
+          "text": "The program doesn't compile until the new case is decided"
+        },
+        {
+          "id": "D",
+          "text": "The new value is skipped without any message"
+        }
+      ],
+      "answer": "C",
+      "category": "JV6: Let the compiler find the gap",
+      "explanation": "A `switch` that hands back a value has to cover everything. Without `default`, a forgotten case becomes a compiler error."
+    },
+    {
+      "id": "jv06-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `record Point(int x, int y) {}` give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A class whose values can't be changed after it's made"
+        },
+        {
+          "id": "B",
+          "text": "An array with exactly two places for whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "A file on disk that stores each point you make"
+        },
+        {
+          "id": "D",
+          "text": "A class where `x` and `y` can be set at any time"
+        }
+      ],
+      "answer": "A",
+      "category": "JV6: Let the compiler find the gap",
+      "explanation": "A record gets a constructor, a method to read each value, `equals` and `toString`, and its fields are private and final."
+    },
+    {
+      "id": "jv06-q3",
+      "type": "multiple-choice",
+      "prompt": "Which rule stays safe when a new zone called `VAULT` is added?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`zone != Zone.SERVER_ROOM`"
+        },
+        {
+          "id": "B",
+          "text": "`!(zone == Zone.SERVER_ROOM)`"
+        },
+        {
+          "id": "C",
+          "text": "`zone != null && zone != Zone.SERVER_ROOM`"
+        },
+        {
+          "id": "D",
+          "text": "`zone == Zone.LOBBY || zone == Zone.OFFICE`"
+        }
+      ],
+      "answer": "D",
+      "category": "JV6: Let the compiler find the gap",
+      "explanation": "It names what is allowed, so the vault stays closed until somebody decides otherwise. The other rules name what is forbidden and would open it."
+    },
+    {
+      "id": "jv06-q4",
+      "type": "multiple-choice",
+      "prompt": "A method looks up a phone number that may not exist. What is a clear way to return that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The text `\"null\"`, which each caller has to compare"
+        },
+        {
+          "id": "B",
+          "text": "`Optional<String>`, empty when there's none"
+        },
+        {
+          "id": "C",
+          "text": "A made-up number that nobody uses"
+        },
+        {
+          "id": "D",
+          "text": "`null`, with a note about it in a separate file"
+        }
+      ],
+      "answer": "B",
+      "category": "JV6: Let the compiler find the gap",
+      "explanation": "`Optional` tells every caller through its type that there may be nothing, and `orElse` says what to use then."
+    }
+  ]
+}

@@ -76,7 +76,7 @@ A reference shelf is a folder named `reference` or `<lang>-reference` (such as `
 - paragraphs, `**bold**`, `*italic*`, `` `code` ``, `[links](https://…)`
 - `-` and `1.` lists, nested by indenting; `- [ ]` and `- [x]` task boxes
 - tables with `|` (write `\|` for a literal pipe inside a cell)
-- fenced code blocks with a language (`csharp`, `js`, `ts`, `html`, `css`, `bash`, `python`, `rust`, `c`, `asm`, `flint`, `sql`, `kql`, `json`, `powershell`) are highlighted when the site is built, and get a Copy button
+- fenced code blocks with a language (`csharp`, `js`, `ts`, `html`, `css`, `bash`, `python`, `rust`, `java`, `c`, `asm`, `flint`, `sql`, `kql`, `json`, `powershell`) are highlighted when the site is built, and get a Copy button
 - `>` block quotes and callouts: `> [!TIP]`, `[!NOTE]`, `[!PITFALL]`, `[!INTERVIEW]`, `[!CHALLENGE]`, `[!CHECK]`, `[!PROJECT]`, `[!HINT]`
 - `---` for a horizontal rule
 - click-to-reveal blocks for hints and solutions:

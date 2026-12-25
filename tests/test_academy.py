@@ -52,7 +52,7 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
-                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "sql-foundations", "sql-full-scale",
+                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "java-foundations", "sql-foundations", "sql-full-scale",
                                                 "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
@@ -87,6 +87,8 @@ def test_the_real_academy_loads_cleanly():
     assert c.school == "C" and c.written == 12 and len(c.lessons) == 12
     big = next(t for t in academy.tracks if t.id == "c-full-scale")
     assert big.school == "C" and big.written == len(big.lessons) == 23
+    java = next(t for t in academy.tracks if t.id == "java-foundations")
+    assert java.school == "Java" and java.written == len(java.lessons) == 7
     assert len(academy.shelf("sql-reference").pages) >= 29
     sql = next(t for t in academy.tracks if t.id == "sql-foundations")
     assert sql.school == "SQL" and sql.written == 12 and len(sql.lessons) == 12 and sql.decks == ["sql"]
@@ -167,6 +169,8 @@ def test_highlight_spans_and_labels():
     assert '<span class="tok-number">#1</span>  <span class="tok-comment">// it\'s one byte</span>' in asm
     assert '<span class="tok-type">eax</span>, <span class="tok-number">0x2a</span>' in asm and language_label("asm") == "Assembly"
     assert '<span class="tok-keyword">.asciz</span> <span class="tok-string">"hi"</span>' in asm
+    java = highlight('final var s = """\n  "hi" // no comment\n  """; int n = 1_999; // yes', "java")
+    assert java.count("tok-comment") == 1 and java.count("tok-string") == 1 and '<span class="tok-type">int</span>' in java
     rs = highlight("fn first<'a>(s: &'a str) -> char { 'x' }", "rust")
     assert '<span class="tok-keyword">fn</span>' in rs and '<span class="tok-string">\'x\'</span>' in rs
     assert language_label("toml") == "TOML" and language_label("cmake") == "CMake"
@@ -338,7 +342,7 @@ def test_build_writes_the_academy(site):
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
-    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers"]
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "Java", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
     search = json.loads((out / "academy" / "search.json").read_text(encoding="utf-8"))
     assert search == build_academy_search(load_academy(ACADEMY).academy)

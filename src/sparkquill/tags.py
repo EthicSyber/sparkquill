@@ -34,7 +34,7 @@ AREAS: dict[str, tuple[str, dict[str, str]]] = {
         "administration": "Administration", "scripting": "Scripting", "scheduled-tasks": "Scheduled tasks",
     }),
     "programming": ("Programming", {
-        "python": "Python", "csharp": "C#", "rust": "Rust", "c": "C", "go": "Go", "javascript": "JavaScript",
+        "python": "Python", "csharp": "C#", "rust": "Rust", "java": "Java", "c": "C", "go": "Go", "javascript": "JavaScript",
         "web": "Web development", "games": "Games", "assembly": "Assembly", "compilers": "Compilers",
     }),
     "databases": ("Databases", {"sql": "SQL", "nosql": "NoSQL", "kql": "KQL"}),
