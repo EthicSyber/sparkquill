@@ -21,7 +21,7 @@ This track answers that by building. There are four levels, and each one is **on
 | 3 Engine | **kilnscript** is a small language that is turned into real Java classes, and can't do more than you allow | run a service | build what others import: from a design, fast, and measured |
 | 4 Expert | **forgequorum** is a ledger on several machines that stays right even when some of them lie | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-**Levels 1 to 3 are written.** The last one follows.
+**All four levels are written.**
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [Java from the ground up](/tracks/java-foundations). If you can follow [Maven and tests](/tracks/java-foundations/jv10-maven-and-tests) and [Ship it](/tracks/java-foundations/jv18-ship-it) there, start here.
@@ -78,6 +78,18 @@ flamewarden uses one library, the driver for SQLite. Everything else comes with 
 | F3.5 | do exactly what you allow | gates with a price, checking finished classes, classes that go away |
 
 kilnscript needs nothing but Java 25.
+
+## Level 4: forgequorum
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | keep a book that nobody can bend | signatures and replays, blocks and hashes, objects that never change |
+| F4.2 | agree with three others, even if one of them lies | votes, proofs, why it takes two rounds, a protocol without a clock |
+| F4.3 | live with lost messages and frozen machines | simulating a whole world from one number, safety and liveness |
+| F4.4 | crash without forgetting its word, and name whoever lies | planted mistakes, thinking like a thief, evidence |
+| F4.5 | run as four real servers | a journal for power cuts, bytes from strangers, a customer who believes nobody |
+
+forgequorum needs nothing but Java 25, too.
 
 ## Related
 

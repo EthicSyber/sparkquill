@@ -1570,6 +1570,526 @@
       "answer": "A",
       "category": "F3.5: Doors in the cage",
       "explanation": "A normal class stays as long as its class loader. After 100,000 changes, all of them were still there."
+    },
+    {
+      "id": "f41-q1",
+      "type": "multiple-choice",
+      "prompt": "What can a lying machine do that a broken one can't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stay silent for a very long time"
+        },
+        {
+          "id": "B",
+          "text": "Sign messages with other people's keys"
+        },
+        {
+          "id": "C",
+          "text": "Tell each of the others something different"
+        },
+        {
+          "id": "D",
+          "text": "Lose the messages that it receives"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: A ledger nobody can bend",
+      "explanation": "A broken machine looks the same to everybody. A liar has a different story for each of them."
+    },
+    {
+      "id": "f41-q2",
+      "type": "multiple-choice",
+      "prompt": "A signed transfer contains the names and the amount, but no number. What can the receiver do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hand it in a second time"
+        },
+        {
+          "id": "B",
+          "text": "Make the amount larger"
+        },
+        {
+          "id": "C",
+          "text": "Change who the giver is"
+        },
+        {
+          "id": "D",
+          "text": "Find out the giver's secret key"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: A ledger nobody can bend",
+      "explanation": "The signature is right each time. This is called a replay. With a number in the signed text, each transfer counts once."
+    },
+    {
+      "id": "f41-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does every block contain the hash of the block before it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The blocks take up less room on the disk"
+        },
+        {
+          "id": "B",
+          "text": "The transfers inside of it stay secret"
+        },
+        {
+          "id": "C",
+          "text": "New blocks can be found more quickly"
+        },
+        {
+          "id": "D",
+          "text": "Nobody can change an old block unnoticed"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: A ledger nobody can bend",
+      "explanation": "The last hash stands for the whole book. One changed coin on the first page changes all later hashes."
+    },
+    {
+      "id": "f41-q4",
+      "type": "multiple-choice",
+      "prompt": "Every signature and every sum in a ledger is right. What can still be wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some coins may have been made from nothing"
+        },
+        {
+          "id": "B",
+          "text": "There may be a second ledger that's also right"
+        },
+        {
+          "id": "C",
+          "text": "Somebody may have signed for another person"
+        },
+        {
+          "id": "D",
+          "text": "A transfer may have been counted twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: A ledger nobody can bend",
+      "explanation": "Mallory can sign two transfers of the same coins. Which one counts can't be computed. The machines have to agree on it."
+    },
+    {
+      "id": "f42-q1",
+      "type": "multiple-choice",
+      "prompt": "Four machines, one of them may lie. How many votes does a decision need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two"
+        },
+        {
+          "id": "B",
+          "text": "Three"
+        },
+        {
+          "id": "C",
+          "text": "Four"
+        },
+        {
+          "id": "D",
+          "text": "One"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Three of four",
+      "explanation": "With two, both of two blocks can win. With four, a single silent machine stops everything."
+    },
+    {
+      "id": "f42-q2",
+      "type": "multiple-choice",
+      "prompt": "How many machines does a group need so that two of them may lie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Four"
+        },
+        {
+          "id": "B",
+          "text": "Five"
+        },
+        {
+          "id": "C",
+          "text": "Six"
+        },
+        {
+          "id": "D",
+          "text": "Seven"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Three of four",
+      "explanation": "It takes three times the number of liars plus one. A decision then needs five votes."
+    },
+    {
+      "id": "f42-q3",
+      "type": "multiple-choice",
+      "prompt": "Three machines say FINISH for a block. Why can't the others skip this height any more?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two of the three are honest and never vote to skip it"
+        },
+        {
+          "id": "B",
+          "text": "The leader has locked the height on all machines"
+        },
+        {
+          "id": "C",
+          "text": "The others have already lost their right to vote"
+        },
+        {
+          "id": "D",
+          "text": "The block has been written to every single disk"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Three of four",
+      "explanation": "That leaves two machines, and skipping takes three votes. So everything that comes later builds on this block."
+    },
+    {
+      "id": "f42-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the class `Node` never ask for the time itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A clock would be too slow for the voting"
+        },
+        {
+          "id": "B",
+          "text": "Java has no clock that is exact enough"
+        },
+        {
+          "id": "C",
+          "text": "A test can then decide what time it is"
+        },
+        {
+          "id": "D",
+          "text": "The time would have to be signed as well"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Three of four",
+      "explanation": "The time comes in as a number. Hours pass in milliseconds, and the same input always gives the same output."
+    },
+    {
+      "id": "f43-q1",
+      "type": "multiple-choice",
+      "prompt": "A simulated world fails with seed 2555. What do you do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try other seeds until one of them works"
+        },
+        {
+          "id": "B",
+          "text": "Raise the time limit and hope for the best"
+        },
+        {
+          "id": "C",
+          "text": "Restart the computer and begin with seed 0"
+        },
+        {
+          "id": "D",
+          "text": "Run the same seed again and look closely"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: A thousand worlds",
+      "explanation": "Everything random comes from the seed, so the world is the same every time. You can repeat the failure as often as you like."
+    },
+    {
+      "id": "f43-q2",
+      "type": "multiple-choice",
+      "prompt": "\"No two honest machines ever have different blocks.\" What kind of promise is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Liveness"
+        },
+        {
+          "id": "B",
+          "text": "Safety"
+        },
+        {
+          "id": "C",
+          "text": "Patience"
+        },
+        {
+          "id": "D",
+          "text": "Fairness"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: A thousand worlds",
+      "explanation": "Safety means that something bad never happens. Liveness means that something good happens in the end."
+    },
+    {
+      "id": "f43-q3",
+      "type": "multiple-choice",
+      "prompt": "A machine repeats its vote every half second. Why does that do no harm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Repeated votes are thrown away by the network"
+        },
+        {
+          "id": "B",
+          "text": "Each repetition is signed with a new key"
+        },
+        {
+          "id": "C",
+          "text": "The same vote again changes nothing"
+        },
+        {
+          "id": "D",
+          "text": "Only the last one of the votes is counted"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: A thousand worlds",
+      "explanation": "A message that says something, and doesn't do anything, may arrive any number of times. So nobody has to track lost messages."
+    },
+    {
+      "id": "f43-q4",
+      "type": "multiple-choice",
+      "prompt": "You ask for a block with a certain hash, and a stranger sends it without a signature. What do you check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the block has that hash"
+        },
+        {
+          "id": "B",
+          "text": "Whether the stranger is in the group"
+        },
+        {
+          "id": "C",
+          "text": "Whether others have received it too"
+        },
+        {
+          "id": "D",
+          "text": "Whether it came fast enough"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: A thousand worlds",
+      "explanation": "Only the right block has this hash. It doesn't matter who sends it."
+    },
+    {
+      "id": "f44-q1",
+      "type": "multiple-choice",
+      "prompt": "You plant a mistake, and 10,000 simulated worlds don't notice it. What does that tell you first of all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mistake can't do any harm"
+        },
+        {
+          "id": "B",
+          "text": "The simulator needs a faster computer"
+        },
+        {
+          "id": "C",
+          "text": "The simulator may be too kind"
+        },
+        {
+          "id": "D",
+          "text": "The program is right after all"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: Nastier liars",
+      "explanation": "Perhaps nobody in these worlds tries to use the hole. Write a liar that does, and look again."
+    },
+    {
+      "id": "f44-q2",
+      "type": "multiple-choice",
+      "prompt": "A machine crashes and forgets that it has voted. Why is that dangerous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may vote for something else now"
+        },
+        {
+          "id": "B",
+          "text": "It needs a new key for each vote"
+        },
+        {
+          "id": "C",
+          "text": "It can't read new messages any more"
+        },
+        {
+          "id": "D",
+          "text": "It slows down the other machines"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: Nastier liars",
+      "explanation": "Two different votes are what a liar does. Without a memory, an honest machine becomes one."
+    },
+    {
+      "id": "f44-q3",
+      "type": "multiple-choice",
+      "prompt": "In which order does a machine write down its vote and send it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First send it, then write it down"
+        },
+        {
+          "id": "B",
+          "text": "Both at the same time, to save time"
+        },
+        {
+          "id": "C",
+          "text": "Only send it, since others remember it"
+        },
+        {
+          "id": "D",
+          "text": "First write it down, then send it"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: Nastier liars",
+      "explanation": "If it crashed after sending and before writing, it wouldn't know what it had promised."
+    },
+    {
+      "id": "f44-q4",
+      "type": "multiple-choice",
+      "prompt": "How can you prove to everybody that a machine has lied?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Show that it has been silent for a long time"
+        },
+        {
+          "id": "B",
+          "text": "Show two votes that it has signed for the same height"
+        },
+        {
+          "id": "C",
+          "text": "Show that most of the others don't trust it"
+        },
+        {
+          "id": "D",
+          "text": "Show the times at which its messages arrived"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: Nastier liars",
+      "explanation": "Nobody else could have made these signatures. Being silent proves nothing: the cable may be broken."
+    },
+    {
+      "id": "f45-q1",
+      "type": "multiple-choice",
+      "prompt": "A journal has a broken entry, and good entries follow after it. What should the machine do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cut the file off there and go on"
+        },
+        {
+          "id": "B",
+          "text": "Refuse to start"
+        },
+        {
+          "id": "C",
+          "text": "Skip the entry and read the rest"
+        },
+        {
+          "id": "D",
+          "text": "Delete the file and begin again"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Four real servers",
+      "explanation": "A torn end is normal after a power cut. Damage in the middle means that a promise would be forgotten."
+    },
+    {
+      "id": "f45-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the message with a block not contain the hash of the block?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hashes are too long for a network"
+        },
+        {
+          "id": "B",
+          "text": "The hash has to be kept secret"
+        },
+        {
+          "id": "C",
+          "text": "The sender doesn't know it yet"
+        },
+        {
+          "id": "D",
+          "text": "The receiver computes it anyway"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Four real servers",
+      "explanation": "What isn't sent can't be a lie."
+    },
+    {
+      "id": "f45-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does Java's `ObjectInputStream` have no place on a line to strangers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sender decides which classes are built"
+        },
+        {
+          "id": "B",
+          "text": "It can only read from files on a disk"
+        },
+        {
+          "id": "C",
+          "text": "It is unable to read any text at all"
+        },
+        {
+          "id": "D",
+          "text": "It works with a single thread only"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Four real servers",
+      "explanation": "Many break-ins into Java servers started there. Read a few kinds of messages that you've defined, and nothing else."
+    },
+    {
+      "id": "f45-q4",
+      "type": "multiple-choice",
+      "prompt": "A customer gets the history from one single machine. What makes it believable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A fast answer from the machine that was asked"
+        },
+        {
+          "id": "B",
+          "text": "A signature of the machine that was asked"
+        },
+        {
+          "id": "C",
+          "text": "A proof signed by three of the four machines"
+        },
+        {
+          "id": "D",
+          "text": "A history with a large number of blocks"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Four real servers",
+      "explanation": "Everything can be checked without trusting the one who shows it. A liar can only hide what's newest."
     }
   ]
 }

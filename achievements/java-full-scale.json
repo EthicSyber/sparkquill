@@ -215,6 +215,88 @@
           "java-full-scale/f3-5-cage"
         ]
       }
+    },
+    {
+      "id": "unbent-ledger",
+      "name": "Unbent ledger",
+      "tier": "foothold",
+      "about": "You kept a book that nobody can bend, and saw two honest machines believe a liar.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f4-1-ledger"
+        ]
+      }
+    },
+    {
+      "id": "quorum-forged",
+      "name": "Quorum forged",
+      "tier": "foothold",
+      "about": "Three votes of four, two rounds, one promise. No liar can split your group.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f4-2-votes"
+        ]
+      }
+    },
+    {
+      "id": "world-2555",
+      "name": "World 2555",
+      "tier": "foothold",
+      "about": "Everybody was honest, and still nothing moved. You found the one world in thousands where it happens.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f4-3-worlds"
+        ]
+      }
+    },
+    {
+      "id": "liar-smith",
+      "name": "Liar smith",
+      "tier": "foothold",
+      "about": "Your tests were too kind, so you built a worse villain, and it found what they had missed.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f4-4-nastier"
+        ]
+      }
+    },
+    {
+      "id": "traitor-named",
+      "name": "Traitor named",
+      "tier": "foothold",
+      "about": "Machine 3 changed sides. The others caught it with two of its own signatures.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f4-5-real"
+        ]
+      }
+    },
+    {
+      "id": "traitor-proof",
+      "name": "Traitor-proof",
+      "tier": "escalation",
+      "about": "You finished forgequorum: four machines, one liar, and a book that's always right.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f4-1-ledger",
+          "java-full-scale/f4-2-votes",
+          "java-full-scale/f4-3-worlds",
+          "java-full-scale/f4-4-nastier",
+          "java-full-scale/f4-5-real"
+        ]
+      }
+    },
+    {
+      "id": "lie-proof-architect",
+      "name": "Lie-proof architect",
+      "tier": "root",
+      "about": "You built four large Java programs, attacked each one yourself, and can say exactly what they promise.",
+      "needs": {
+        "track": "java-full-scale",
+        "quizzes": {
+          "java-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

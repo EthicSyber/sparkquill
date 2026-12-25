@@ -1755,4 +1755,4 @@ A call of a gate can cost much more than a step of a script. Without a price, a 
 
 ## Checkpoint
 
-Level 3 is done. You've built an engine: something that others import, with promises you've tested. In level 4, it gets lonely at the top. **forgequorum** is a ledger on several machines, and some of them lie. No single one can be believed, and still the result has to be right. It follows in one of the next versions.
+Level 3 is done. You've built an engine: something that others import, with promises you've tested. In level 4, it gets lonely at the top. **forgequorum** is a ledger on several machines, and some of them lie. No single one can be believed, and still the result has to be right. Next: [a ledger nobody can bend](/tracks/java-full-scale/f4-1-ledger).

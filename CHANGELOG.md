@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-25
+
+### Added
+
+- **Java full scale, level 4: forgequorum**, five lessons (F4.1–F4.5), and with it the track is complete. You build a ledger that four machines keep together, and that stays right even when one of them lies. A simulator runs thousands of worlds with lost messages, crashes and liars from one number, planted mistakes show that the first liars were too kind, and a thief finds what they had missed. At the end, four real servers keep paying while you kill one and take another one over, and the others name it with its own signatures.
+- 20 more quiz questions, and seven achievements, among them **Lie-proof architect** for the whole track.
+
 ## [2.13.0] - 2026-12-25
 
 ### Added
@@ -2224,7 +2231,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.13.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.14.0...HEAD
+[2.14.0]: https://github.com/EthicSyber/sparkquill/compare/v2.13.0...v2.14.0
 [2.13.0]: https://github.com/EthicSyber/sparkquill/compare/v2.12.0...v2.13.0
 [2.12.0]: https://github.com/EthicSyber/sparkquill/compare/v2.11.0...v2.12.0
 [2.11.0]: https://github.com/EthicSyber/sparkquill/compare/v2.10.0...v2.11.0
