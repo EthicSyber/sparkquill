@@ -530,6 +530,526 @@
       "answer": "B",
       "category": "F1.5: Fast, and still right",
       "explanation": "The product might have no room and go around to a small number. A division can't."
+    },
+    {
+      "id": "f21-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens to the local variables of a coroutine while it waits at a `co_await`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They stay on the stack of the thread, which has to wait"
+        },
+        {
+          "id": "B",
+          "text": "They stay in its frame, a piece of memory of its own"
+        },
+        {
+          "id": "C",
+          "text": "They're copied to the function that called it, and back"
+        },
+        {
+          "id": "D",
+          "text": "They're destroyed, and made again when it continues"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: Functions that wait",
+      "explanation": "That's why the thread is free for others, and why thousands of conversations need so little memory."
+    },
+    {
+      "id": "f21-q2",
+      "type": "multiple-choice",
+      "prompt": "A `Task` is destroyed while its coroutine waits in the middle of a conversation. What happens to the coroutine's open connection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays open until the visitor hangs up"
+        },
+        {
+          "id": "B",
+          "text": "It's handed over to the next task in the loop"
+        },
+        {
+          "id": "C",
+          "text": "It leaks, because the last line is never reached"
+        },
+        {
+          "id": "D",
+          "text": "It's closed, since all local variables get destroyed properly"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: Functions that wait",
+      "explanation": "Destroying the frame runs the destructors of everything that's alive at that place."
+    },
+    {
+      "id": "f21-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `await_suspend` return the next handle and not call `resume()` on it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calls inside of calls would pile up until the stack is full"
+        },
+        {
+          "id": "B",
+          "text": "`resume()` may only be called from another thread"
+        },
+        {
+          "id": "C",
+          "text": "The compiler would otherwise run both at the same time"
+        },
+        {
+          "id": "D",
+          "text": "A handle can be resumed only once in its whole life"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: Functions that wait",
+      "explanation": "With the returned handle, the compiler jumps there. A long chain of small tasks then stays flat."
+    },
+    {
+      "id": "f21-q4",
+      "type": "multiple-choice",
+      "prompt": "The core of the server only knows an interface for the network and the clock. What does the test gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The real network is tested together with the program"
+        },
+        {
+          "id": "B",
+          "text": "The server needs no limits as long as the test is running"
+        },
+        {
+          "id": "C",
+          "text": "A minute of waiting takes no time, and each run is the same"
+        },
+        {
+          "id": "D",
+          "text": "The sanitizers can then follow the program into the system"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: Functions that wait",
+      "explanation": "In the simulated network, the clock jumps to the next moment at which something happens."
+    },
+    {
+      "id": "f22-q1",
+      "type": "multiple-choice",
+      "prompt": "`Task<> visit(Loop& loop, const std::string& address)` is handed to the loop with a local variable. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler refuses to bind the variable to a reference"
+        },
+        {
+          "id": "B",
+          "text": "The address is copied twice, which costs time and memory"
+        },
+        {
+          "id": "C",
+          "text": "It continues after the variable is gone, and reads foreign memory"
+        },
+        {
+          "id": "D",
+          "text": "The loop can't tell two visitors with one address apart"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: Whoever stays too long",
+      "explanation": "A coroutine comes back to its caller at the first `co_await`. Handed to the loop means: parameters by value."
+    },
+    {
+      "id": "f22-q2",
+      "type": "multiple-choice",
+      "prompt": "A server ends a connection after 30 seconds without a message. How does an attacker stay for hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By sending one letter every 29 seconds"
+        },
+        {
+          "id": "B",
+          "text": "By sending all the letters in the first second"
+        },
+        {
+          "id": "C",
+          "text": "By opening the connection with a wrong address"
+        },
+        {
+          "id": "D",
+          "text": "By never reading what the server has to say"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: Whoever stays too long",
+      "explanation": "A limit that starts again with every message is no limit. Set one moment for the whole visit."
+    },
+    {
+      "id": "f22-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a `Seat` with a destructor guarantee that `count++` and `count--` don't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two visitors can't get a place in the same moment"
+        },
+        {
+          "id": "B",
+          "text": "The place is given back on every way out of the function"
+        },
+        {
+          "id": "C",
+          "text": "The number of places can't be changed by a visitor"
+        },
+        {
+          "id": "D",
+          "text": "The places are given out in the order of arrival"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: Whoever stays too long",
+      "explanation": "There's always one `co_return` that forgets the `count--`. After weeks, all places are taken by nobody."
+    },
+    {
+      "id": "f22-q4",
+      "type": "multiple-choice",
+      "prompt": "The server counts open visits per address in a map. Why does it remove an address when its count is 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A map can't store a value of 0 for a longer time"
+        },
+        {
+          "id": "B",
+          "text": "The address could belong to somebody else by then"
+        },
+        {
+          "id": "C",
+          "text": "Looking up an address with a count of 0 is slower"
+        },
+        {
+          "id": "D",
+          "text": "The map would grow with every address that ever came"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: Whoever stays too long",
+      "explanation": "Everything that grows with strangers needs a rule for how it shrinks."
+    },
+    {
+      "id": "f23-q1",
+      "type": "multiple-choice",
+      "prompt": "A decoy passes lines that start with `echo ` to the real shell. Why is that a hole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The real `echo` shows the version of the system"
+        },
+        {
+          "id": "B",
+          "text": "`echo` can be used to read files of other users"
+        },
+        {
+          "id": "C",
+          "text": "The visitor sees how long the real command takes"
+        },
+        {
+          "id": "D",
+          "text": "After a `;`, the shell runs whatever the visitor adds"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: A convincing fake",
+      "explanation": "Don't filter the way to something dangerous. Don't have a way: the fake only turns texts into texts."
+    },
+    {
+      "id": "f23-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the telnet filter have to be a state machine that remembers where it was?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Visitors may send their commands in any order"
+        },
+        {
+          "id": "B",
+          "text": "The network can cut a command at any place"
+        },
+        {
+          "id": "C",
+          "text": "Each visitor uses a different set of commands"
+        },
+        {
+          "id": "D",
+          "text": "The commands have to be sent back at the end"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: A convincing fake",
+      "explanation": "The first half may come in one piece and the second in the next. The test cuts at every single place."
+    },
+    {
+      "id": "f23-q3",
+      "type": "multiple-choice",
+      "prompt": "`terminal(Connection& line, ...)` is a coroutine and takes a reference. Why is that right here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its caller waits for it at once, and owns the connection until then"
+        },
+        {
+          "id": "B",
+          "text": "References are always safe if the coroutine returns nothing at all"
+        },
+        {
+          "id": "C",
+          "text": "A connection can't be destroyed as long as its socket is still open"
+        },
+        {
+          "id": "D",
+          "text": "The loop keeps a copy of everything that a coroutine refers to"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: A convincing fake",
+      "explanation": "Handed to the loop: by value. Awaited at once: a reference is fine."
+    },
+    {
+      "id": "f23-q4",
+      "type": "multiple-choice",
+      "prompt": "A visitor types `wget http://192.0.2.7/bot.sh`. Why does the decoy write down the address and not fetch the file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file is likely to be too large for the journal"
+        },
+        {
+          "id": "B",
+          "text": "The answer has to come faster than any download"
+        },
+        {
+          "id": "C",
+          "text": "It would connect to a place that an attacker has chosen"
+        },
+        {
+          "id": "D",
+          "text": "A download would need the visitor's own password"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: A convincing fake",
+      "explanation": "Some attackers use that to make you attack somebody else. The address alone is already worth a lot."
+    },
+    {
+      "id": "f24-q1",
+      "type": "multiple-choice",
+      "prompt": "A server writes its journal with `std::ofstream` and is stopped with `kill`. Why are the last lines missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`kill` deletes the files that a program has open at that time"
+        },
+        {
+          "id": "B",
+          "text": "The system removes lines that were written in the last second"
+        },
+        {
+          "id": "C",
+          "text": "They were still in the program's memory, waiting to be written"
+        },
+        {
+          "id": "D",
+          "text": "`std::ofstream` writes the lines of a file in reverse order"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: For weeks",
+      "explanation": "`SIGTERM` ends the program at once, without destructors. The lost lines are always the most interesting ones."
+    },
+    {
+      "id": "f24-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the signal handler only write one byte into a pipe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can interrupt the program anywhere, even inside of `malloc`"
+        },
+        {
+          "id": "B",
+          "text": "A handler has to be finished before the next signal arrives"
+        },
+        {
+          "id": "C",
+          "text": "The handler runs as another user, who may not open any files"
+        },
+        {
+          "id": "D",
+          "text": "The byte tells the program which one of the signals it was"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: For weeks",
+      "explanation": "Only a few functions are allowed in there. The loop reads the byte, and then everything is normal code again."
+    },
+    {
+      "id": "f24-q3",
+      "type": "multiple-choice",
+      "prompt": "`accept` fails because too many files are open, and the loop tries again at once. What do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The system closes the oldest connection to make room"
+        },
+        {
+          "id": "B",
+          "text": "The visitors get an error and leave after a second"
+        },
+        {
+          "id": "C",
+          "text": "The program ends with an exception from the loop"
+        },
+        {
+          "id": "D",
+          "text": "The program uses a whole core and gets nothing done"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: For weeks",
+      "explanation": "The visitor is still in front of the door, so `poll` reports them again at once. Wait a moment before you try again."
+    },
+    {
+      "id": "f24-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the decoy write \"still here\" into the journal every hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The system would end a program that doesn't write anything"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise, no visits and a broken program would look the same"
+        },
+        {
+          "id": "C",
+          "text": "The file would be thrown away if it doesn't grow for a day"
+        },
+        {
+          "id": "D",
+          "text": "Visitors can see from the outside that the program is alive"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: For weeks",
+      "explanation": "If a program has to report that something happens, it also has to report that it's alive."
+    },
+    {
+      "id": "f25-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a sentence an invariant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's checked at the start of the program only"
+        },
+        {
+          "id": "B",
+          "text": "It's true for every visitor, whatever they do"
+        },
+        {
+          "id": "C",
+          "text": "It says what one certain visitor should see"
+        },
+        {
+          "id": "D",
+          "text": "It can't be broken, so no test is needed for it"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: A storm from a seed",
+      "explanation": "\"Nobody stays longer than three minutes\" can be checked for visitors that nobody has thought of."
+    },
+    {
+      "id": "f25-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must nothing in the simulation use the real clock or threads?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clocks and threads don't work while a debugger is used"
+        },
+        {
+          "id": "B",
+          "text": "Real time would make the visitors' texts unreadable"
+        },
+        {
+          "id": "C",
+          "text": "The compiler can't optimize code that asks for the time"
+        },
+        {
+          "id": "D",
+          "text": "The same seed has to give the same storm each time"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: A storm from a seed",
+      "explanation": "\"It fails with seed 78\" is only worth something if it fails again tomorrow, on another computer."
+    },
+    {
+      "id": "f25-q3",
+      "type": "multiple-choice",
+      "prompt": "One visitor stayed 286 milliseconds too long. Why had no other test noticed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The visitor had to send a password right before the limit"
+        },
+        {
+          "id": "B",
+          "text": "The other tests were run without the sanitizers"
+        },
+        {
+          "id": "C",
+          "text": "The time was rounded to full seconds in the journal"
+        },
+        {
+          "id": "D",
+          "text": "The other tests only checked one visitor at a time"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: A storm from a seed",
+      "explanation": "Reading and writing had the limit, and the pause after a password didn't. You need a special moment to see it."
+    },
+    {
+      "id": "f25-q4",
+      "type": "multiple-choice",
+      "prompt": "The storms passed, and real visitors still waited for a second. Why couldn't the simulation find that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The simulation runs only a few hundred storms each time"
+        },
+        {
+          "id": "B",
+          "text": "Storms are made to find crashes, and not slow answers"
+        },
+        {
+          "id": "C",
+          "text": "The invented network has no queue in front of the door"
+        },
+        {
+          "id": "D",
+          "text": "A second is too short to be seen in a simulated storm"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: A storm from a seed",
+      "explanation": "A model only knows what you put into it. That's why there's a test with real connections too."
     }
   ]
 }

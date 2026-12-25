@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-25
+
+### Added
+
+- **C++ full scale, level 2: emberlure**, five lessons (F2.1–F2.5). You build a decoy server that looks like an old camera and writes down what attackers try: which passwords, which commands, and where they get their programs from. It talks to thousands of visitors in one thread, with coroutines, a `Task` and a loop that you write yourself. On the way, one silent visitor stops a server for good, a reference points to a visitor who's gone, a real `echo` opens the computer, and `kill` empties a journal. Then 5000 invented storms run through it in under a second, and one of them finds a visitor who stayed 286 milliseconds too long. It ends as a service in a very small box.
+- 20 questions in the C++ full scale quiz, 40 in all, and six achievements, from **Thousand conversations** to **Deception operator**.
+
 ## [2.10.0] - 2026-12-25
 
 ### Added
@@ -2199,7 +2206,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.10.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.11.0...HEAD
+[2.11.0]: https://github.com/EthicSyber/sparkquill/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/EthicSyber/sparkquill/compare/v2.9.0...v2.10.0
 [2.9.0]: https://github.com/EthicSyber/sparkquill/compare/v2.8.0...v2.9.0
 [2.8.0]: https://github.com/EthicSyber/sparkquill/compare/v2.7.0...v2.8.0

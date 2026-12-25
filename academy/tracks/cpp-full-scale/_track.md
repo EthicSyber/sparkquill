@@ -1,6 +1,6 @@
 ---
 title: "C++ full scale: from solid to expert"
-summary: Large programs in modern C++ that grow lesson by lesson and have to survive what strangers feed them, starting with a scanner that searches files with rules, like YARA.
+summary: Large programs in modern C++ that grow lesson by lesson and have to survive what strangers feed them, starting with a scanner that searches files with rules, like YARA, and a decoy server that writes down what attackers try.
 project: Four full-scale programs, each one harder than the last
 school: C++
 order: 44
@@ -17,11 +17,11 @@ This track answers that by building. There are four levels, and each one is **on
 | Level | The program | You arrive able to | You leave able to |
 |---|---|---|---|
 | 1 Solid | **cindersift** searches files with rules, in a part of YARA's language | write small tools | give a program of a thousand lines a shape, write a parser that strangers can't break, and make it fast without making it wrong |
-| 2 Running | a decoy server that attackers mistake for a real one, and that writes down what they do | structure an application | keep hundreds of conversations going at once, with coroutines, for weeks |
+| 2 Running | **emberlure** is a decoy: a server that looks weak, and writes down what attackers do | structure an application | hold thousands of conversations in one thread, with coroutines, and keep a service healthy for weeks |
 | 3 Engine | a runtime for WebAssembly, which runs programs you don't trust | run a service | build from a specification, and keep foreign code inside its box |
 | 4 Expert | a tool that runs a program with threads in every possible order | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-**Level 1 is written.** The other three follow, in this order.
+**Levels 1 and 2 are written.** The other two follow, in this order. Each level is a program of its own, so you can start with level 2 if level 1 looks too easy.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [pngpeek](/tracks/cpp-foundations/cx09-pngpeek) and [hashhunt](/tracks/cpp-foundations/cx10-hashhunt) in the first C++ track. If you can follow those two, start here. [Ship it](/tracks/cpp-foundations/cx11-ship-it) explains CMake, which every project here uses.
@@ -54,6 +54,21 @@ The code is C++23. It builds without a warning in GCC 14 and in Clang 18 with li
 | F1.5 | do all that several times faster | tables and caches, the worst case, fuzzing, comparing with the real YARA, CI |
 
 All samples are harmless. A small script that comes with the first lesson makes them.
+
+## Level 2: emberlure
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | talk to thousands of visitors in one thread | coroutines from the inside, a loop, a network that only exists in the tests |
+| F2.2 | throw out whoever stays too long | time limits, places that give themselves back, parameters that outlive their caller |
+| F2.3 | let attackers into a computer made of texts | a fake that can't become real, telnet, state machines |
+| F2.4 | run for weeks, and stop without losing a line | signals, full disks, a service with nothing to steal |
+| F2.5 | survive weeks of bad visitors in a second | invariants, simulation from a seed, fuzzing a server |
+
+Everything runs on your own computer. The visitors come from a small script.
+
+> [!PITFALL]
+> A decoy that others can reach attracts people who mean harm. Only put one into a network that's yours, or where you have permission in writing.
 
 ## Related
 
