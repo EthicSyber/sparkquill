@@ -181,6 +181,84 @@
           "linux-full-scale/f3-6-for-weeks"
         ]
       }
+    },
+    {
+      "id": "verity-smith",
+      "name": "Verity smith",
+      "tier": "foothold",
+      "about": "You packed a system into a read-only image and watched the kernel refuse the first byte anyone changed.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f4-1-the-verified-root"
+        ]
+      }
+    },
+    {
+      "id": "bootstrapper",
+      "name": "Bootstrapper",
+      "tier": "foothold",
+      "about": "You wrote the init that reads the state, brings up a slot's verified root, and hands the whole machine over to it.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f4-2-your-own-init"
+        ]
+      }
+    },
+    {
+      "id": "safe-lander",
+      "name": "Safe lander",
+      "tier": "foothold",
+      "about": "You gave a bad update a few tries and then fell back to the last good slot, so the machine never went dark.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f4-3-a-and-b"
+        ]
+      }
+    },
+    {
+      "id": "signed-and-sealed",
+      "name": "Signed and sealed",
+      "tier": "foothold",
+      "about": "You signed an image's root hash and turned away a forged one, an old one, and one swapped under its signature.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f4-4-signed-updates"
+        ]
+      }
+    },
+    {
+      "id": "untrusted-wire",
+      "name": "Untrusted wire",
+      "tier": "foothold",
+      "about": "You took updates from a server that lied every way it could, and the running system never once moved.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f4-5-a-lying-server"
+        ]
+      }
+    },
+    {
+      "id": "brownout-survivor",
+      "name": "Brownout survivor",
+      "tier": "escalation",
+      "about": "You cut the power at every point of an update, over and over from a seed, and it always came back on a good, verified slot.",
+      "needs": {
+        "lessons": [
+          "linux-full-scale/f4-6-for-keeps"
+        ]
+      }
+    },
+    {
+      "id": "firekeeper",
+      "name": "Firekeeper",
+      "tier": "root",
+      "about": "You built a system that verifies itself block by block, updates only from a source it can prove, and comes back from a power cut at any instant.",
+      "needs": {
+        "track": "linux-full-scale",
+        "quizzes": {
+          "linux-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

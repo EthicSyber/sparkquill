@@ -1676,6 +1676,630 @@
       "answer": "C",
       "category": "F3.6: For weeks",
       "explanation": "Layers are shared between images, so the collector counts references. A blob is deleted only once nothing points at it; removing it earlier would tear a layer out from under another image."
+    },
+    {
+      "id": "f4-1-q1",
+      "type": "multiple-choice",
+      "prompt": "firebrick signs and ships one 32-byte root hash for a 200 MB image. Why is that enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The image is compressed down to roughly that size first"
+        },
+        {
+          "id": "B",
+          "text": "Only the first block of the image actually needs checking"
+        },
+        {
+          "id": "C",
+          "text": "The top of a hash tree over every block, standing for them all"
+        },
+        {
+          "id": "D",
+          "text": "The rest of the image is checked later, the first time it is read"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: The verified root",
+      "explanation": "dm-verity builds a tree: a hash of every block, then hashes of those, up to one root hash. To match it with different content you would need a SHA-256 collision, so the one number is as good as the whole image."
+    },
+    {
+      "id": "f4-1-q2",
+      "type": "multiple-choice",
+      "prompt": "On the machine, where does the *correct* root hash come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the publisher, who built it before the image ever reached the machine"
+        },
+        {
+          "id": "B",
+          "text": "From the image itself, which carries its own correct hash"
+        },
+        {
+          "id": "C",
+          "text": "From the kernel, which works it out on the first boot"
+        },
+        {
+          "id": "D",
+          "text": "From the disk, which stores it next to the image"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: The verified root",
+      "explanation": "The machine only ever checks against a hash it was given by someone it trusts. It never decides what the right hash is; the authority lives off the device, which is what makes a stolen disk useless."
+    },
+    {
+      "id": "f4-1-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a read through the verified device do that a plain `mount` does not?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It keeps a second copy of each block to compare against"
+        },
+        {
+          "id": "B",
+          "text": "It mounts the image faster by skipping the hash tree"
+        },
+        {
+          "id": "C",
+          "text": "It makes the image writable once the hash is confirmed"
+        },
+        {
+          "id": "D",
+          "text": "It checks each block against the root hash and fails a bad one"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: The verified root",
+      "explanation": "The kernel checks every block as it is read; a block that does not match gives an I/O error. A plain mount hands the altered bytes straight to the reader and says nothing."
+    },
+    {
+      "id": "f4-1-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the system's root made read-only?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that it takes up less room on the disk than a writable one"
+        },
+        {
+          "id": "B",
+          "text": "So nothing on the machine can change it, and it stays verifiable"
+        },
+        {
+          "id": "C",
+          "text": "So that two machines can share the one disk at the same time"
+        },
+        {
+          "id": "D",
+          "text": "So that the kernel can mount it without needing any root rights"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: The verified root",
+      "explanation": "A read-only root is the same, and checkable, on every machine; nothing that runs, including an intruder, can alter it. Whatever must change lives on a separate writable area, kept apart on purpose."
+    },
+    {
+      "id": "f4-2-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `switch_root` do at the end of the init?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copies the image into RAM and runs it from there"
+        },
+        {
+          "id": "B",
+          "text": "Moves the mounted root into place and execs the image's init as PID 1"
+        },
+        {
+          "id": "C",
+          "text": "Mounts a second root beside the first for safety"
+        },
+        {
+          "id": "D",
+          "text": "Restarts the machine so the new root is picked up"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Your own init",
+      "explanation": "It moves the new root to /, frees the initramfs that was holding RAM, and `exec`s /sbin/init so the image's own init becomes PID 1. There is no reboot and no scaffolding left behind."
+    },
+    {
+      "id": "f4-2-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the init bring the slot up through dm-verity rather than a plain `mount`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So the slot can be mounted writable during boot"
+        },
+        {
+          "id": "B",
+          "text": "So the boot is faster than a plain mount would be"
+        },
+        {
+          "id": "C",
+          "text": "So two slots can be mounted at the same time"
+        },
+        {
+          "id": "D",
+          "text": "So a slot that was changed on disk cannot be booted"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Your own init",
+      "explanation": "The whole point of booting a verified image is that an altered disk is refused. A plain mount would boot a tampered slot without a word, which is exactly what firebrick exists to prevent."
+    },
+    {
+      "id": "f4-2-q3",
+      "type": "multiple-choice",
+      "prompt": "The boot-env lives on the state partition, not inside the image. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The image is read-only and the same everywhere; which slot to boot changes"
+        },
+        {
+          "id": "B",
+          "text": "The image has no room left for a small file like that"
+        },
+        {
+          "id": "C",
+          "text": "The boot-env must be encrypted and the image cannot be"
+        },
+        {
+          "id": "D",
+          "text": "The kernel can only read the boot-env from a real partition"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Your own init",
+      "explanation": "A verified, read-only image cannot hold anything that differs between boots or changes over time. Which slot to boot does both, so it lives on the one writable area."
+    },
+    {
+      "id": "f4-2-q4",
+      "type": "multiple-choice",
+      "prompt": "The init runs as PID 1. What is the risk, and how does the init avoid it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PID 1 cannot open files, so it passes them to a child"
+        },
+        {
+          "id": "B",
+          "text": "PID 1 runs without root, so it must raise its own rights"
+        },
+        {
+          "id": "C",
+          "text": "If PID 1 exits the kernel panics, so it `exec`s instead of returning"
+        },
+        {
+          "id": "D",
+          "text": "PID 1 has no memory limit, so it must set one itself"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Your own init",
+      "explanation": "The kernel panics if PID 1 ever exits. The init either hands off with `exec` (so PID 1 becomes the image's init) or never returns, so there is never a moment of PID 1 with nothing to do."
+    },
+    {
+      "id": "f4-3-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does firebrick keep two slots and install to the one it is not running?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that it can run both versions at the same time"
+        },
+        {
+          "id": "B",
+          "text": "So that updates can be twice as large as one slot"
+        },
+        {
+          "id": "C",
+          "text": "So a broken image never overwrites the system that is working"
+        },
+        {
+          "id": "D",
+          "text": "So the disk wears evenly across both of the slots"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: A and B",
+      "explanation": "Writing a bad image over your only system leaves a dead machine, perhaps out of reach. With two slots, the running one is untouched by an update and is always there to fall back to."
+    },
+    {
+      "id": "f4-3-q2",
+      "type": "multiple-choice",
+      "prompt": "A candidate spends one of its tries *before* the handoff, not after a clean boot. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A candidate that crashes or cuts power would otherwise be retried for ever"
+        },
+        {
+          "id": "B",
+          "text": "Counting after the boot would need the network to be up"
+        },
+        {
+          "id": "C",
+          "text": "The try cannot be written once the handoff has happened"
+        },
+        {
+          "id": "D",
+          "text": "Counting before the boot makes the boot itself faster"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: A and B",
+      "explanation": "If a try were only spent on a boot that finishes cleanly, an image that hangs or loses power each time would never use one up. Writing it down first means every attempt costs a try."
+    },
+    {
+      "id": "f4-3-q3",
+      "type": "multiple-choice",
+      "prompt": "Why must the running system call `confirm`, instead of firebrick marking a slot good as soon as it boots?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "firebrick cannot write the state once a slot has booted"
+        },
+        {
+          "id": "B",
+          "text": "Only the running system knows whether it is actually healthy"
+        },
+        {
+          "id": "C",
+          "text": "Booting already proves the services all came up fine"
+        },
+        {
+          "id": "D",
+          "text": "The publisher confirms the slot, not the device at all"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: A and B",
+      "explanation": "Booting only shows the image mounts and starts. Whether the network is up and the services work is known only to the running system, so only it can say 'keep me'; a slot that boots but is useless must still fall back."
+    },
+    {
+      "id": "f4-3-q4",
+      "type": "multiple-choice",
+      "prompt": "A freshly installed candidate slot will not even mount. What does firebrick do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Retries the candidate until its three tries run out"
+        },
+        {
+          "id": "B",
+          "text": "Rewrites the candidate from the good slot and boots it"
+        },
+        {
+          "id": "C",
+          "text": "Stops, and waits for an operator to choose a slot"
+        },
+        {
+          "id": "D",
+          "text": "Falls back to the good slot on that very boot"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: A and B",
+      "explanation": "A slot that fails its check can never boot, so there is no point spending tries on it. firebrick abandons it at once and brings up the good slot instead, so a broken update cannot leave the machine dead."
+    },
+    {
+      "id": "f4-4-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does firebrick sign the manifest rather than the whole image?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The image is far too large for any signature to cover"
+        },
+        {
+          "id": "B",
+          "text": "The image changes too often to be worth signing itself"
+        },
+        {
+          "id": "C",
+          "text": "A manifest signature is accepted by more kinds of device"
+        },
+        {
+          "id": "D",
+          "text": "The manifest holds the root hash, which already covers every byte"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: Signed updates",
+      "explanation": "The root hash stands for the whole image, so signing the 32-byte manifest is as strong as signing 200 MB and far cheaper. Change any image byte and its hash changes, so the old signature no longer fits."
+    },
+    {
+      "id": "f4-4-q2",
+      "type": "multiple-choice",
+      "prompt": "What does anti-rollback stop, that checking the signature alone does not?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An image that was signed with the wrong private key"
+        },
+        {
+          "id": "B",
+          "text": "Replaying an old, genuinely signed image with a since-fixed hole"
+        },
+        {
+          "id": "C",
+          "text": "An image whose content was swapped after it was signed"
+        },
+        {
+          "id": "D",
+          "text": "An image that is larger than the slot it is meant for"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: Signed updates",
+      "explanation": "A signature says who made an image, not when. Without anti-rollback an attacker could replay a real, old, signed image to reopen a patched hole. firebrick refuses any version not newer than the one it runs."
+    },
+    {
+      "id": "f4-4-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the device hold only the public key, never the private one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The public key can only check signatures, so a theft gains nothing"
+        },
+        {
+          "id": "B",
+          "text": "The private key is simply too large to fit on the device"
+        },
+        {
+          "id": "C",
+          "text": "The device signs its own images with the public key"
+        },
+        {
+          "id": "D",
+          "text": "The public key changes on every update, the private one does not"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: Signed updates",
+      "explanation": "A public key verifies but cannot sign. If the device is stolen or broken into, the attacker learns nothing that lets them forge an image. The private key stays on the build machine, in as few places as possible."
+    },
+    {
+      "id": "f4-4-q4",
+      "type": "multiple-choice",
+      "prompt": "The content check runs `veritysetup verify` on the image. What does that catch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An image that was signed by a key the device does not know"
+        },
+        {
+          "id": "B",
+          "text": "An image whose version is older than the running one"
+        },
+        {
+          "id": "C",
+          "text": "An image that does not actually produce the signed root hash"
+        },
+        {
+          "id": "D",
+          "text": "An image that was downloaded over plain HTTP"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: Signed updates",
+      "explanation": "It recomputes the root hash from the image on disk and compares it to the signed manifest. So a truncated or swapped image is caught even if some manifest and signature look fine together; the content must match what was signed."
+    },
+    {
+      "id": "f4-5-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is it safe to fetch firebrick updates over plain HTTP, with no TLS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HTTP cannot be tampered with on a local network"
+        },
+        {
+          "id": "B",
+          "text": "The server proves who it is before sending anything"
+        },
+        {
+          "id": "C",
+          "text": "The trust is in the signature, so changed bytes are caught anyway"
+        },
+        {
+          "id": "D",
+          "text": "The image is encrypted, so the channel need not be"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: A lying server",
+      "explanation": "TLS protects the channel, but firebrick already treats the bytes as hostile and checks them against its key and version. A changed byte breaks the signature or the content check. TLS is a fine extra, but the signature is what makes it safe."
+    },
+    {
+      "id": "f4-5-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does an update download into a staging area before anything is written to a slot?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The download is the untrusted part, and must be kept from the slots until it passes"
+        },
+        {
+          "id": "B",
+          "text": "The slots are too small to hold a download directly"
+        },
+        {
+          "id": "C",
+          "text": "Staging makes the download arrive noticeably faster"
+        },
+        {
+          "id": "D",
+          "text": "The kernel cannot write a slot while it is mounted"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: A lying server",
+      "explanation": "If the download were written straight to a slot, a cut-off or hostile one would leave a half-written, unchecked image where a boot might find it. Staging keeps every untrusted byte away from the slots until all three checks pass."
+    },
+    {
+      "id": "f4-5-q3",
+      "type": "multiple-choice",
+      "prompt": "A hostile server replays a real, correctly-signed image from last year. Why is it refused?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its signature no longer verifies after a year has passed"
+        },
+        {
+          "id": "B",
+          "text": "The server is not the one the device was told to use"
+        },
+        {
+          "id": "C",
+          "text": "The connection was not made over a secure channel"
+        },
+        {
+          "id": "D",
+          "text": "Its version is not newer than the one the device is running"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: A lying server",
+      "explanation": "Anti-rollback again: the signature proves the image came from the publisher, not that it is current. A server can withhold new versions, but it cannot roll a device back to an old, signed one."
+    },
+    {
+      "id": "f4-5-q4",
+      "type": "multiple-choice",
+      "prompt": "What is the worst a server that owns the whole network path can do to firebrick?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Replace the running image with one of its own choosing"
+        },
+        {
+          "id": "B",
+          "text": "Waste a download; it can never install an image or roll one back"
+        },
+        {
+          "id": "C",
+          "text": "Force the device back to an older, holed version"
+        },
+        {
+          "id": "D",
+          "text": "Read the device's private signing key off the wire"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: A lying server",
+      "explanation": "Since the device trusts only its key and its version counter, a hostile server can send anything and have it refused. It can cost bandwidth and withhold real updates, but it cannot make the device run or roll back to anything it did not sign."
+    },
+    {
+      "id": "f4-6-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is the boot-env replaced with `rename`, rather than written over in place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`rename` is faster than writing the bytes in place"
+        },
+        {
+          "id": "B",
+          "text": "`rename` is atomic, so a cut leaves the whole old file or the whole new one"
+        },
+        {
+          "id": "C",
+          "text": "Writing in place needs more room on the state partition"
+        },
+        {
+          "id": "D",
+          "text": "`rename` lets two boots read the file at the same time"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: For keeps",
+      "explanation": "Writing in place can be frozen half-done by a power cut, leaving a torn file. `rename` swaps a fully-written new file in as one indivisible step, so a reader sees only a whole file, old or new."
+    },
+    {
+      "id": "f4-6-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the slot written and flushed in full *before* the boot-env is flipped to it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Flipping first would make the install run more slowly"
+        },
+        {
+          "id": "B",
+          "text": "The boot-env cannot be written while a slot is being written"
+        },
+        {
+          "id": "C",
+          "text": "The slot cannot be flushed once the boot-env points at it"
+        },
+        {
+          "id": "D",
+          "text": "The boot-env is the promise the slot is ready, so it must be true first"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: For keeps",
+      "explanation": "If the boot-env were flipped first, a cut could leave it pointing at a half-written slot that the next boot would try. Writing and flushing the slot first means the 'ready' promise is only made once it holds."
+    },
+    {
+      "id": "f4-6-q3",
+      "type": "multiple-choice",
+      "prompt": "Of all the points a power cut can land during an install, why is only `after-flip` able to leave the new slot live?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every earlier point is before the boot-env moves, so the old slot still boots"
+        },
+        {
+          "id": "B",
+          "text": "The earlier points undo their own work when the power returns"
+        },
+        {
+          "id": "C",
+          "text": "Only `after-flip` writes anything to the disk at all"
+        },
+        {
+          "id": "D",
+          "text": "The kernel refuses to boot a slot cut at any other point"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: For keeps",
+      "explanation": "The boot-env is flipped last. A cut at any earlier point leaves it unchanged, so the next boot uses the old good slot. Only after the flip is the new slot live, and by then it is fully written, so it boots on trial or falls back."
+    },
+    {
+      "id": "f4-6-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the storm take a seed, rather than just running many random cuts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A seed makes the storm run through its rounds faster"
+        },
+        {
+          "id": "B",
+          "text": "A seed lets the storm cut the power more times per round"
+        },
+        {
+          "id": "C",
+          "text": "A seed makes a failure reproducible, so it can be replayed and fixed"
+        },
+        {
+          "id": "D",
+          "text": "A seed is needed before the kernel will allow a power cut"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: For keeps",
+      "explanation": "A crash you cannot reproduce is almost impossible to fix. The seed makes the whole storm deterministic, so a failure found on one seed can be replayed exactly, again and again, until it is understood."
     }
   ]
 }

@@ -108,7 +108,7 @@ def test_the_real_academy_loads_cleanly():
     assert linux.school == "Linux" and linux.written == len(linux.lessons) == 13
     assert linux.decks == ["sysrecon-linux", "shells-use-cases"]
     linux_full = next(t for t in academy.tracks if t.id == "linux-full-scale")
-    assert linux_full.school == "Linux" and linux_full.written == len(linux_full.lessons) == 16
+    assert linux_full.school == "Linux" and linux_full.written == len(linux_full.lessons) == 22
     asm = next(t for t in academy.tracks if t.id == "assembly")
     compilers = next(t for t in academy.tracks if t.id == "compilers")
     assert compilers.school == asm.school and compilers.written == len(compilers.lessons) == 13

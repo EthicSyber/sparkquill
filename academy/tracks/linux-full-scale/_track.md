@@ -76,7 +76,20 @@ One machine is enough for the first lesson. The others need two to four.
 
 Level 3 needs a Linux machine you can be root on, with cgroup v2. The lessons use a throw-away Ubuntu VM so a mistake costs nothing.
 
-Levels 1 to 3 are written. Level 4 follows in the next release.
+## Level 4: firebrick
+
+| Lesson | The system can now... | You'll learn |
+|---|---|---|
+| F4.1 | pack itself into a read-only image the kernel checks block by block | dm-verity, the root hash, content addressing |
+| F4.2 | boot that image from a slot, with your own init | the initramfs and its `/init`, `switch_root` |
+| F4.3 | keep two slots, and fall back when an update won't come up | A/B slots, boot counting, confirm |
+| F4.4 | take an update only when its signature and version check out | signing the root hash, anti-rollback |
+| F4.5 | pull updates from a server it has no reason to trust | staging, why plain HTTP is enough when images are signed |
+| F4.6 | come back from a power cut at any instant | the atomic flip, and a storm of cuts from a seed |
+
+Level 4 works with the kernel, as root, and makes disks and boots; use a throw-away VM with `veritysetup` and `erofs-utils`.
+
+All four levels are written.
 
 ## Related
 

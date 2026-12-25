@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.56] - 2026-12-24
+
+### Added
+
+- **Linux full scale, level 4**: six lessons (F4.1–F4.6) that build **firebrick**, a self-updating system image that survives power cuts, in Bash. You pack a system into a read-only image and hand the kernel one root hash, so dm-verity refuses the first byte anyone changes. You write your own init that boots that image from a slot and hands the machine over with `switch_root`. You keep two slots, A and B, with boot counting and a fall back to the last good one, so a broken update can never leave the machine dead. You sign an image's root hash, so an update is taken only when its signature, its version (no rollback) and its content all check out. You pull updates from a server you have no reason to trust, over plain HTTP, and let it lie in every way it can without ever harming the running system. Finally you flip the boot slot atomically, cut the power at every point from a seed, hundreds of times, and prove the machine always comes back on a good, verified slot. This completes the Linux full scale track: four projects, 22 lessons, from a weak intermediate to the hard end of the craft.
+- 24 quiz questions, six achievements, and the track's root achievement.
+
 ## [1.25.55] - 2026-12-24
 
 ### Added
@@ -2081,7 +2088,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.55...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.56...HEAD
+[1.25.56]: https://github.com/EthicSyber/sparkquill/compare/v1.25.55...v1.25.56
 [1.25.55]: https://github.com/EthicSyber/sparkquill/compare/v1.25.54...v1.25.55
 [1.25.54]: https://github.com/EthicSyber/sparkquill/compare/v1.25.53...v1.25.54
 [1.25.53]: https://github.com/EthicSyber/sparkquill/compare/v1.25.52...v1.25.53
