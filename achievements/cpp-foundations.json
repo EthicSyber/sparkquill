@@ -133,6 +133,64 @@
           "cpp-foundations/cx08-ringlog"
         ]
       }
+    },
+    {
+      "id": "stowaway-found",
+      "name": "Stowaway found",
+      "tier": "foothold",
+      "about": "You found a message and an archive hidden in a holiday picture, and read a file that lies about its size.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx09-pngpeek"
+        ]
+      }
+    },
+    {
+      "id": "race-spotter",
+      "name": "Race caught",
+      "tier": "foothold",
+      "about": "You put every core to work, caught two threads counting over each other, and still got one right answer.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx10-hashhunt"
+        ]
+      }
+    },
+    {
+      "id": "hardened-release",
+      "name": "Hardened release",
+      "tier": "foothold",
+      "about": "You looked inside a finished program to prove that its protections are really there.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx11-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "stranger-proof",
+      "name": "Stranger-proof",
+      "tier": "escalation",
+      "about": "You wrote C++ that takes files from strangers, shares memory between threads and ships with proof.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx09-pngpeek",
+          "cpp-foundations/cx10-hashhunt",
+          "cpp-foundations/cx11-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "defined-behavior",
+      "name": "Defined behavior",
+      "tier": "root",
+      "about": "You broke every careless version in the track, built the one that holds, and left nothing undefined.",
+      "needs": {
+        "track": "cpp-foundations",
+        "quizzes": {
+          "cpp-foundations-quiz": 80
+        }
+      }
     }
   ]
 }

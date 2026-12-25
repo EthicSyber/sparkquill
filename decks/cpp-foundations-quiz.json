@@ -945,6 +945,318 @@
       "answer": "B",
       "category": "CX8: ringlog, the last thousand events",
       "explanation": "The simple version is easy to trust. If both agree for many sizes and counts, a mistake in the clever one has few places to hide."
+    },
+    {
+      "id": "cx09-q1",
+      "type": "multiple-choice",
+      "prompt": "A file says a chunk has `size` bytes. The check is `if (at + size > end) break;`. Why isn't it enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The comparison should use `>=`, so one byte too many is read"
+        },
+        {
+          "id": "B",
+          "text": "The sum can wrap around to a small number and pass the check"
+        },
+        {
+          "id": "C",
+          "text": "`end` changes while the file is read, so the check comes late"
+        },
+        {
+          "id": "D",
+          "text": "The check runs once for each chunk and not once for each byte"
+        }
+      ],
+      "answer": "B",
+      "category": "CX9: pngpeek, look inside a picture",
+      "explanation": "With a size close to the largest number, the sum doesn't fit and starts again at zero. Compare the size with what is left, and nothing has to be added."
+    },
+    {
+      "id": "cx09-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a `std::span<const std::byte>` hold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A copy of the bytes that stays valid when the original is gone"
+        },
+        {
+          "id": "B",
+          "text": "The bytes and a checksum that shows whether they were changed"
+        },
+        {
+          "id": "C",
+          "text": "A pointer that grows by itself when more bytes are added to it"
+        },
+        {
+          "id": "D",
+          "text": "A place and a length: a view of bytes that belong to someone else"
+        }
+      ],
+      "answer": "D",
+      "category": "CX9: pngpeek, look inside a picture",
+      "explanation": "Like `string_view`, it looks at memory without owning it. So it mustn't outlive the bytes."
+    },
+    {
+      "id": "cx09-q3",
+      "type": "multiple-choice",
+      "prompt": "A program reads a size from a file and then writes `std::vector<char> body(size);`. What can an attacker do with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask for gigabytes of memory with a file of a few bytes"
+        },
+        {
+          "id": "B",
+          "text": "Read the memory that the vector used before it was cleared"
+        },
+        {
+          "id": "C",
+          "text": "Make the vector smaller than zero, which deletes the file"
+        },
+        {
+          "id": "D",
+          "text": "Store a program in the vector that runs when it is closed"
+        }
+      ],
+      "answer": "A",
+      "category": "CX9: pngpeek, look inside a picture",
+      "explanation": "The memory is asked for before anyone notices that the bytes aren't there. First check that they have arrived, then use memory."
+    },
+    {
+      "id": "cx09-q4",
+      "type": "multiple-choice",
+      "prompt": "What makes a fuzzer better than purely random input?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It knows the rules of the most common file formats"
+        },
+        {
+          "id": "B",
+          "text": "It proves that no input can make the program crash"
+        },
+        {
+          "id": "C",
+          "text": "It keeps inputs that reach new code and builds on them"
+        },
+        {
+          "id": "D",
+          "text": "It fixes the lines that it found while it is running"
+        }
+      ],
+      "answer": "C",
+      "category": "CX9: pngpeek, look inside a picture",
+      "explanation": "By watching which lines run, it works its way past the first checks. It can find bugs, but it can't prove that there are none."
+    },
+    {
+      "id": "cx10-q1",
+      "type": "multiple-choice",
+      "prompt": "Two threads run `counted++` on a plain `int` at the same time. What does C++ say about it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second thread waits until the first is done"
+        },
+        {
+          "id": "B",
+          "text": "Both count, but the order of the two is not fixed"
+        },
+        {
+          "id": "C",
+          "text": "It is a data race, so the behavior is undefined"
+        },
+        {
+          "id": "D",
+          "text": "The compiler turns it into an atomic operation"
+        }
+      ],
+      "answer": "C",
+      "category": "CX10: hashhunt, find duplicate files",
+      "explanation": "`counted++` reads, adds and writes. Without an atomic or a lock, counts get lost, and the compiler may assume it never happens."
+    },
+    {
+      "id": "cx10-q2",
+      "type": "multiple-choice",
+      "prompt": "Two threads each hold one lock and wait for the lock of the other. What prevents this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take both in one step with `std::scoped_lock both(a, b);`"
+        },
+        {
+          "id": "B",
+          "text": "Use a third lock that is taken only by the slower thread"
+        },
+        {
+          "id": "C",
+          "text": "Make both locks atomic, so that they can't be waited for"
+        },
+        {
+          "id": "D",
+          "text": "Let each thread sleep for a moment before it takes a lock"
+        }
+      ],
+      "answer": "A",
+      "category": "CX10: hashhunt, find duplicate files",
+      "explanation": "The library takes both in an order that can't get stuck. Holding only one lock at a time is better still."
+    },
+    {
+      "id": "cx10-q3",
+      "type": "multiple-choice",
+      "prompt": "Two files have the same size and the same hash. Why does `hashhunt` still compare them byte by byte?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The hash is calculated only from the names of the two files"
+        },
+        {
+          "id": "B",
+          "text": "Different files can have the same hash, by chance or on purpose"
+        },
+        {
+          "id": "C",
+          "text": "Two threads may have mixed up the hashes of different files"
+        },
+        {
+          "id": "D",
+          "text": "The hash changes each time a file is opened by a program"
+        }
+      ],
+      "answer": "B",
+      "category": "CX10: hashhunt, find duplicate files",
+      "explanation": "Different hashes prove that files differ. Equal hashes prove nothing for certain, and a simple hash can be matched on purpose."
+    },
+    {
+      "id": "cx10-q4",
+      "type": "multiple-choice",
+      "prompt": "How should a thread be stopped early?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "End it from outside, and then give back the locks it had taken"
+        },
+        {
+          "id": "B",
+          "text": "Destroy its `std::thread` object, which ends the thread quietly"
+        },
+        {
+          "id": "C",
+          "text": "Throw an exception in `main`, which arrives in all the threads"
+        },
+        {
+          "id": "D",
+          "text": "Ask it with a flag that it checks between two pieces of work"
+        }
+      ],
+      "answer": "D",
+      "category": "CX10: hashhunt, find duplicate files",
+      "explanation": "A thread that is ended from outside could hold a lock or be in the middle of a change. If it checks a flag, it can finish cleanly."
+    },
+    {
+      "id": "cx11-q1",
+      "type": "multiple-choice",
+      "prompt": "All tests pass, yet the release prints memory it shouldn't. What is a likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tests ran on the server and not on your computer"
+        },
+        {
+          "id": "B",
+          "text": "The release has a higher version number than the tests"
+        },
+        {
+          "id": "C",
+          "text": "The compiler removes tested code from the release"
+        },
+        {
+          "id": "D",
+          "text": "The release was built without the checks the tests had"
+        }
+      ],
+      "answer": "D",
+      "category": "CX11: Ship it",
+      "explanation": "The program you tested and the program you gave away were different builds. Keep the flags in the project, and look at the finished program."
+    },
+    {
+      "id": "cx11-q2",
+      "type": "multiple-choice",
+      "prompt": "What does `URL_HASH SHA256=...` do when CMake downloads a library?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It encrypts the library, so that nobody else can read it"
+        },
+        {
+          "id": "B",
+          "text": "It refuses a file that isn't exactly the one you chose"
+        },
+        {
+          "id": "C",
+          "text": "It looks for the newest version that has no known holes"
+        },
+        {
+          "id": "D",
+          "text": "It makes the download faster by asking a nearby server"
+        }
+      ],
+      "answer": "B",
+      "category": "CX11: Ship it",
+      "explanation": "If someone replaces the file on the server, the number no longer fits and the build stops."
+    },
+    {
+      "id": "cx11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the release job on the server not build the project or run its tests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It holds the right to publish, so it should run as little as possible"
+        },
+        {
+          "id": "B",
+          "text": "It would use another compiler and so change the version number"
+        },
+        {
+          "id": "C",
+          "text": "The tests would delete the archive before it had been published"
+        },
+        {
+          "id": "D",
+          "text": "A server isn't allowed to build a project more than once a day"
+        }
+      ],
+      "answer": "A",
+      "category": "CX11: Ship it",
+      "explanation": "Any code that runs in that job could use its permissions: a test, a build script or a library. So the other jobs do the work, and this one only publishes."
+    },
+    {
+      "id": "cx11-q4",
+      "type": "multiple-choice",
+      "prompt": "`clang-tidy` reports something in your code that is wrong only in its opinion. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Switch off `clang-tidy` until the next version of it comes out"
+        },
+        {
+          "id": "B",
+          "text": "Leave the message as it is, and tell others not to worry"
+        },
+        {
+          "id": "C",
+          "text": "Excuse that line for that one check, with the reason beside it"
+        },
+        {
+          "id": "D",
+          "text": "Exclude the whole file, so that it can't happen there again"
+        }
+      ],
+      "answer": "C",
+      "category": "CX11: Ship it",
+      "explanation": "The check stays useful everywhere else, and the next reader sees why the line is fine. Messages that everybody ignores hide the ones that matter."
     }
   ]
 }

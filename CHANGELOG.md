@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-25
+
+### Added
+
+- **C++ from the ground up**, part 3: files, threads and strangers. With these three lessons, the whole track of twelve is written. You build **pngpeek** (what's really inside this picture?) and let a fuzzer attack it, **hashhunt** (which files are here twice?) with threads that can't get in each other's way, and then ship both: CMake with presets, hardening flags that are checked in the finished program, `clang-tidy`, pinned libraries, CI, and releases that people can verify. The careless versions read 4 GB behind the end of a 20-byte file, lose count, and give away the code of a safe.
+- 12 questions in the C++ lesson quiz, 48 in all, and five achievements, with **Defined behavior** for the whole track.
+- A **C++ reference** shelf with 24 pages: glossary, syntax cheat sheet, standards and compilers, nine pages on the language, six on the standard library, building, debugging, secure C++, two how-tos, and what the errors mean. Every complete program on it was compiled and run with GCC and Clang.
+
 ## [2.6.0] - 2026-12-25
 
 ### Added
@@ -2166,7 +2174,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/EthicSyber/sparkquill/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/EthicSyber/sparkquill/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/EthicSyber/sparkquill/compare/v2.4.1...v2.5.0
 [2.4.1]: https://github.com/EthicSyber/sparkquill/compare/v2.4.0...v2.4.1

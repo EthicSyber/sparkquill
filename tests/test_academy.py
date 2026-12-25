@@ -59,6 +59,7 @@ def test_the_real_academy_loads_cleanly():
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
     assert academy.shelves[8].id == "networking-reference" and len(academy.shelves[8].pages) >= 21
     assert academy.shelves[9].id == "linux-reference" and len(academy.shelves[9].pages) >= 37
+    assert academy.shelves[10].id == "cpp-reference" and len(academy.shelves[10].pages) == 24
     assert academy.shelves[0].title == "C# and .NET reference" and len(academy.shelf("web-reference").pages) >= 31
     assert len(academy.shelf("python-reference").pages) >= 32
     game = next(t for t in academy.tracks if t.id == "cinderdeep")
@@ -88,7 +89,7 @@ def test_the_real_academy_loads_cleanly():
     big = next(t for t in academy.tracks if t.id == "c-full-scale")
     assert big.school == "C" and big.written == len(big.lessons) == 23
     cpp = next(t for t in academy.tracks if t.id == "cpp-foundations")
-    assert cpp.school == "C++" and cpp.written == 9 and len(cpp.lessons) == 12
+    assert cpp.school == "C++" and cpp.written == len(cpp.lessons) == 12
     java = next(t for t in academy.tracks if t.id == "java-foundations")
     assert java.school == "Java" and java.written == len(java.lessons) == 19
     assert len(academy.shelf("sql-reference").pages) >= 29

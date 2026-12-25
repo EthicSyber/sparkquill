@@ -47,10 +47,11 @@ The track uses **C++23** and its current library. Much of what you find in older
 | CX10 | `hashhunt`, find duplicate files | threads, locks, stopping cleanly | two threads, one variable |
 | CX11 | Ship it | CMake, static analysis, hardening, CI, releases | a flaw in a library you didn't write |
 
-CX0 to CX8 are written. The others are outlines for now and follow in the next releases, and full-scale projects come after them.
+CX0 to CX4 are first tools, CX5 to CX8 types you can trust, and CX9 to CX11 take your programs out to strangers. Bigger projects follow in a later release.
 
 ## Related
 
+- The [C++ reference](/cpp-reference), to look things up: every topic of this track on a page of its own
 - The [C++ Fundamentals](/decks/cpp) quiz, for practice between the modules
 - [C from the ground up](/tracks/c-foundations) is a separate track for the older, smaller language. You don't need it for this one
 - [Secure C](/c-reference/secure-c) describes the bugs both languages share
