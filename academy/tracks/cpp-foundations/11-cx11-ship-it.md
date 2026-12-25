@@ -679,4 +679,4 @@ It holds the permission to publish. If a test or a library were hostile, it coul
 
 That's the whole track. You started with a compiler and a program that was right by accident. Now you can write tools in modern C++ that hold up against bad input, bad luck and attackers, and you can prove it to the people who use them.
 
-Where to go from here: take one of your tools and give it to somebody. Nothing teaches as much as the first bug report.
+Where to go from here: take one of your tools and give it to somebody. Nothing teaches as much as the first bug report. And when you want something bigger, [C++ full scale](/tracks/cpp-full-scale) begins with a scanner that searches whole computers.

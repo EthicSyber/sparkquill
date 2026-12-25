@@ -47,7 +47,7 @@ The track uses **C++23** and its current library. Much of what you find in older
 | CX10 | `hashhunt`, find duplicate files | threads, locks, stopping cleanly | two threads, one variable |
 | CX11 | Ship it | CMake, static analysis, hardening, CI, releases | a flaw in a library you didn't write |
 
-CX0 to CX4 are first tools, CX5 to CX8 types you can trust, and CX9 to CX11 take your programs out to strangers. Bigger projects follow in a later release.
+CX0 to CX4 are first tools, CX5 to CX8 types you can trust, and CX9 to CX11 take your programs out to strangers. After that, [C++ full scale](/tracks/cpp-full-scale) goes on with large programs that grow lesson by lesson.
 
 ## Related
 

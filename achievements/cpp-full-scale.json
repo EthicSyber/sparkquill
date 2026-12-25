@@ -1,0 +1,80 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "cpp-full-scale",
+  "title": "C++ full scale",
+  "mark": "C++F",
+  "group": "academy",
+  "order": 44,
+  "achievements": [
+    {
+      "id": "one-pass-hunter",
+      "name": "One-pass hunter",
+      "tier": "foothold",
+      "about": "You found a thousand words as quickly as one, and proved it against the simplest search there is.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f1-1-many-words-one-pass"
+        ]
+      }
+    },
+    {
+      "id": "signature-author",
+      "name": "Signature author",
+      "tier": "foothold",
+      "about": "You gave a scanner its own language, and a parser that shrugs off a million parentheses.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f1-2-a-language-for-rules"
+        ]
+      }
+    },
+    {
+      "id": "silent-rule",
+      "name": "Silent rule",
+      "tier": "foothold",
+      "about": "You saw a number overflow and a detection go quiet, and made the parser refuse it.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f1-3-true-or-false"
+        ]
+      }
+    },
+    {
+      "id": "forged-report",
+      "name": "Forged report",
+      "tier": "foothold",
+      "about": "You caught a file name writing its own line into a scan report, and stopped it.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f1-4-whole-folders"
+        ]
+      }
+    },
+    {
+      "id": "worst-case-tamed",
+      "name": "Worst case tamed",
+      "tier": "foothold",
+      "about": "You made a scanner several times faster, then attacked it with its own worst file.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f1-5-fast-and-still-right"
+        ]
+      }
+    },
+    {
+      "id": "malware-sweeper",
+      "name": "Malware sweeper",
+      "tier": "escalation",
+      "about": "You finished cindersift: rules, whole folders, every core, and an honest word about what it couldn't see.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f1-1-many-words-one-pass",
+          "cpp-full-scale/f1-2-a-language-for-rules",
+          "cpp-full-scale/f1-3-true-or-false",
+          "cpp-full-scale/f1-4-whole-folders",
+          "cpp-full-scale/f1-5-fast-and-still-right"
+        ]
+      }
+    }
+  ]
+}

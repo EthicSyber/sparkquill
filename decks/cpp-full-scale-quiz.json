@@ -1,0 +1,535 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "cpp-full-scale-quiz",
+  "title": "C++ full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the C++ full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "cpp",
+    "secure-coding"
+  ],
+  "questions": [
+    {
+      "id": "f11-q1",
+      "type": "multiple-choice",
+      "prompt": "Aho-Corasick searches for a thousand words in one pass. What does each state in its tree stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of words that were found up to this place"
+        },
+        {
+          "id": "B",
+          "text": "The place in the file where the search has to start again"
+        },
+        {
+          "id": "C",
+          "text": "The last letters that were read, as far as they begin some word"
+        },
+        {
+          "id": "D",
+          "text": "The word that will probably come next in the file"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: Many words, one pass",
+      "explanation": "A state is a beginning of at least one word. The way back leads to the longest shorter beginning that also fits what was just read."
+    },
+    {
+      "id": "f11-q2",
+      "type": "multiple-choice",
+      "prompt": "A scanner reads a file in pieces of 64 KB and searches each piece alone. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A word that lies across the border of two pieces is missed"
+        },
+        {
+          "id": "B",
+          "text": "The last piece is searched twice, so counts are too high"
+        },
+        {
+          "id": "C",
+          "text": "Words at the start of the file are reported at a wrong place"
+        },
+        {
+          "id": "D",
+          "text": "The program needs as much memory as for the whole file"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: Many words, one pass",
+      "explanation": "Half of the word is in one piece and half in the next. Nothing says so, and everybody believes the result."
+    },
+    {
+      "id": "f11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the random test for the matcher build its words from only three different letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Small texts need less memory while the sanitizers are on"
+        },
+        {
+          "id": "B",
+          "text": "The matcher can only tell a few kinds of bytes apart"
+        },
+        {
+          "id": "C",
+          "text": "Random numbers would otherwise differ on each computer"
+        },
+        {
+          "id": "D",
+          "text": "Words then overlap all the time, and that's the hard case"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: Many words, one pass",
+      "explanation": "With 26 letters, words inside of words would hardly ever come up. Choose random data so that the hard case is common."
+    },
+    {
+      "id": "f11-q4",
+      "type": "multiple-choice",
+      "prompt": "`read_file` gets the size of the file from the system. Why does it still read until the end comes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The size is counted in blocks and has to be converted first"
+        },
+        {
+          "id": "B",
+          "text": "The file can grow or shrink meanwhile, so the size is only a hint"
+        },
+        {
+          "id": "C",
+          "text": "Reading the last byte is what closes the file on Linux"
+        },
+        {
+          "id": "D",
+          "text": "The size of a file never includes its line breaks"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: Many words, one pass",
+      "explanation": "Another program may be writing to the file. Some files on Linux even say 0 bytes and have more."
+    },
+    {
+      "id": "f12-q1",
+      "type": "multiple-choice",
+      "prompt": "A chain of a million `unique_ptr`s was built in a loop. Why does the program crash when it's cleaned up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The loop has reserved more memory than the computer has"
+        },
+        {
+          "id": "B",
+          "text": "Each destructor calls the next one, and the stack runs out"
+        },
+        {
+          "id": "C",
+          "text": "The first pointer is freed twice, once by its owner"
+        },
+        {
+          "id": "D",
+          "text": "`unique_ptr` may hold no more than 65,535 objects"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: A language for rules",
+      "explanation": "The recursion hides in the destructor. A flat list of parts is cleaned up in one go, however long it is."
+    },
+    {
+      "id": "f12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a parser for rules from the internet need a limit for nested parentheses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Deep conditions give a wrong answer when they're evaluated"
+        },
+        {
+          "id": "B",
+          "text": "The language would otherwise need a longer look ahead"
+        },
+        {
+          "id": "C",
+          "text": "Lines with many parentheses can't be shown in a message"
+        },
+        {
+          "id": "D",
+          "text": "It calls itself for each one, so a small file could crash it"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: A language for rules",
+      "explanation": "A file of 2 MB with a million parentheses was enough. When a stranger decides how deep something is nested, you need a limit."
+    },
+    {
+      "id": "f12-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `std::expected<std::vector<Rule>, ParseError>` tell whoever calls the function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They get either the rules or a mistake, and have to look which"
+        },
+        {
+          "id": "B",
+          "text": "The function may throw a `ParseError` when it's called"
+        },
+        {
+          "id": "C",
+          "text": "The rules are only computed once somebody asks for them"
+        },
+        {
+          "id": "D",
+          "text": "They get the rules, and a list of warnings beside them"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: A language for rules",
+      "explanation": "A mistake in a file with rules is an everyday result, and the type shows it."
+    },
+    {
+      "id": "f12-q4",
+      "type": "multiple-choice",
+      "prompt": "What does `std::variant` prevent that a struct with three fields and a number for the kind allows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copying the value while another thread is reading it"
+        },
+        {
+          "id": "B",
+          "text": "Using more memory than the largest of the three needs"
+        },
+        {
+          "id": "C",
+          "text": "Reading a field that doesn't belong to the kind it has now"
+        },
+        {
+          "id": "D",
+          "text": "Changing the value to another kind after it was made"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: A language for rules",
+      "explanation": "You get a value out of a variant only by saying what you expect, and that's checked."
+    },
+    {
+      "id": "f13-q1",
+      "type": "multiple-choice",
+      "prompt": "A rule says `filesize < 17592186044416MB`, and the program multiplies without checking. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program crashes with an overflow when it reads the rule"
+        },
+        {
+          "id": "B",
+          "text": "The result is the largest number, so all files are small enough"
+        },
+        {
+          "id": "C",
+          "text": "The result is 0, so the rule is never true, and nobody notices"
+        },
+        {
+          "id": "D",
+          "text": "The sanitizers stop the program, because overflow is undefined"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: True or false",
+      "explanation": "Numbers without a sign go around by definition. A rule that's never true looks exactly like a clean computer."
+    },
+    {
+      "id": "f13-q2",
+      "type": "multiple-choice",
+      "prompt": "`start` comes from a rule. Which check is safe in every case?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`start <= data.size() && n <= data.size() - start`"
+        },
+        {
+          "id": "B",
+          "text": "`start + n <= data.size()`"
+        },
+        {
+          "id": "C",
+          "text": "`data.size() - start - n >= 0`"
+        },
+        {
+          "id": "D",
+          "text": "`&data[start] + n <= data.data() + data.size()`"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: True or false",
+      "explanation": "A sum with a huge `start` goes around to a small number, and a `size_t` is never below 0. Compare with what's left."
+    },
+    {
+      "id": "f13-q3",
+      "type": "multiple-choice",
+      "prompt": "The matcher ignores capital letters for all patterns, also for those without `nocase`. Why is that right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most files don't have any capital letters in them anyway"
+        },
+        {
+          "id": "B",
+          "text": "It may report too much, because an exact check comes afterwards"
+        },
+        {
+          "id": "C",
+          "text": "`nocase` is what YARA does when the rule says nothing"
+        },
+        {
+          "id": "D",
+          "text": "The rules were changed to small letters when they were read"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: True or false",
+      "explanation": "First something quick that never misses anything, then something exact. The other way round, hits would get lost."
+    },
+    {
+      "id": "f13-q4",
+      "type": "multiple-choice",
+      "prompt": "A new kind of part is added to the variant, and somebody forgets it in `std::visit`. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`std::visit` skips the part and returns `false`"
+        },
+        {
+          "id": "B",
+          "text": "`std::visit` throws `std::bad_variant_access`"
+        },
+        {
+          "id": "C",
+          "text": "The part is treated like the last kind in the list"
+        },
+        {
+          "id": "D",
+          "text": "The program doesn't compile until the case is there"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: True or false",
+      "explanation": "That's the advantage over a chain of `if`s, which would compile and do nothing."
+    },
+    {
+      "id": "f14-q1",
+      "type": "multiple-choice",
+      "prompt": "A scanner uses `mmap`, and another program empties the file meanwhile. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The scanner gets zeros and finds nothing in the file"
+        },
+        {
+          "id": "B",
+          "text": "The system keeps the old contents until the scan is done"
+        },
+        {
+          "id": "C",
+          "text": "`mmap` throws an exception that the scanner can catch"
+        },
+        {
+          "id": "D",
+          "text": "A signal ends the whole program with all its threads"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Whole folders",
+      "explanation": "The memory promises a file that isn't there any more. Reading a copy with `read` simply ends earlier."
+    },
+    {
+      "id": "f14-q2",
+      "type": "multiple-choice",
+      "prompt": "Eight threads write their results into one vector without a lock. When is that fine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When every thread uses `push_back` and never reads the vector"
+        },
+        {
+          "id": "B",
+          "text": "When each writes only to its own place and the vector doesn't grow"
+        },
+        {
+          "id": "C",
+          "text": "When the vector was declared `const` before the threads start"
+        },
+        {
+          "id": "D",
+          "text": "When all of the threads write values of the same type"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Whole folders",
+      "explanation": "Different places are different memory. `push_back` changes the size and may move everything."
+    },
+    {
+      "id": "f14-q3",
+      "type": "multiple-choice",
+      "prompt": "A file name contains a quotation mark and a line break. What can it do to a report that's put together without care?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add a line of its own that says whatever the attacker wants"
+        },
+        {
+          "id": "B",
+          "text": "Delete the file with the report as soon as it's opened"
+        },
+        {
+          "id": "C",
+          "text": "Make the scanner skip all the files that come after it"
+        },
+        {
+          "id": "D",
+          "text": "Run a command on the computer that is doing the scan"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Whole folders",
+      "explanation": "Whenever a text from outside goes into a format, the characters that mean something there have to be escaped."
+    },
+    {
+      "id": "f14-q4",
+      "type": "multiple-choice",
+      "prompt": "A scan found nothing, but 40 files couldn't be read. Which exit code should it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one for \"nothing found\", because that's what happened"
+        },
+        {
+          "id": "B",
+          "text": "The one for \"found something\", to be on the safe side"
+        },
+        {
+          "id": "C",
+          "text": "One of its own, which says that the scan isn't complete"
+        },
+        {
+          "id": "D",
+          "text": "None, as long as the 40 files are listed in the output"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Whole folders",
+      "explanation": "\"Nothing found\" would be a lie. Another program that reads only the exit code has to know."
+    },
+    {
+      "id": "f15-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is one big table faster than a tree of `std::map`s that gives the same answers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The table needs less memory than the tree it came from"
+        },
+        {
+          "id": "B",
+          "text": "The compiler can leave out the table when it isn't used"
+        },
+        {
+          "id": "C",
+          "text": "There's less waiting for memory, with one look per byte"
+        },
+        {
+          "id": "D",
+          "text": "Lookups in a table are spread over all of the cores"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Fast, and still right",
+      "explanation": "A map is made of small pieces all over the memory. The processor mostly waits for them."
+    },
+    {
+      "id": "f15-q2",
+      "type": "multiple-choice",
+      "prompt": "The matcher was rewritten, and one line is missing. Which test found it at once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that compares it with the simplest search, on random texts"
+        },
+        {
+          "id": "B",
+          "text": "The one that measures how many MB it can scan per second"
+        },
+        {
+          "id": "C",
+          "text": "The one that checks which files include which other ones"
+        },
+        {
+          "id": "D",
+          "text": "The one that starts the program and looks at its exit code"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Fast, and still right",
+      "explanation": "It doesn't care how the answer is found, so it still fits after a rewrite. That's what makes big changes possible."
+    },
+    {
+      "id": "f15-q3",
+      "type": "multiple-choice",
+      "prompt": "A scanner reaches 600 MB/s with normal files. Why isn't that number a promise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed is only measured while the sanitizers are on"
+        },
+        {
+          "id": "B",
+          "text": "Files on a disk are always slower than files in memory"
+        },
+        {
+          "id": "C",
+          "text": "The compiler may produce a different program tomorrow"
+        },
+        {
+          "id": "D",
+          "text": "An attacker can choose the file that makes the most work"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Fast, and still right",
+      "explanation": "The average is about normal files. With 126 strange rules and a file full of `A`, the first version fell to 0.1 MB/s."
+    },
+    {
+      "id": "f15-q4",
+      "type": "multiple-choice",
+      "prompt": "Which size check is right before a table with `rows * columns` entries is reserved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`rows * columns > limit`"
+        },
+        {
+          "id": "B",
+          "text": "`rows > limit / columns`"
+        },
+        {
+          "id": "C",
+          "text": "`rows + columns > limit`"
+        },
+        {
+          "id": "D",
+          "text": "`rows > limit && columns > limit`"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Fast, and still right",
+      "explanation": "The product might have no room and go around to a small number. A division can't."
+    }
+  ]
+}

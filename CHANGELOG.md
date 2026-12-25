@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-25
+
+### Added
+
+- **C++ full scale, level 1: cindersift**, five lessons (F1.1–F1.5) in a new track. You build a scanner that searches files with rules, in a part of YARA's language: a thousand words in one pass, a lexer and a parser with the line of every mistake, patterns with holes, whole folders with many threads, and one big table that makes it several times faster. On the way, a million parentheses crash a parser, a rule falls silent because of an overflow, a file name writes its own line into the report, and a file full of the letter A brings the scanner nearly to a halt. In the end it gives the same 587,608 answers as the real YARA, for 400 random rules and 3,684 files.
+- A quiz with 20 questions for the lessons, and six achievements, from **One-pass hunter** to **Malware sweeper**.
+
 ## [2.8.0] - 2026-12-25
 
 ### Added
@@ -2185,7 +2192,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.8.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.9.0...HEAD
+[2.9.0]: https://github.com/EthicSyber/sparkquill/compare/v2.8.0...v2.9.0
 [2.8.0]: https://github.com/EthicSyber/sparkquill/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/EthicSyber/sparkquill/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/EthicSyber/sparkquill/compare/v2.5.0...v2.6.0
