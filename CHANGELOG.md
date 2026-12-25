@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-25
+
+### Added
+
+- **Java from the ground up, part 2: real tools**, six lessons (JV7–JV12). You fill a login counter with made-up names until its program runs out of memory, ship orders past a security check that two empty braces switched off, climb out of a folder with a file name, find two mistakes that green tests had missed, freeze a log analyzer with one line of spaces, and keep a 15-minute link open for 75 minutes on the night the clocks go back. Each time you then build the version that holds. On the way you learn collections, exceptions, files and secrets, Maven and JUnit, streams and patterns, and dates and times.
+- 24 more questions in the lesson quiz, and seven achievements, from **Resource warden** to **Hardened toolkit**.
+
 ## [2.3.0] - 2026-12-25
 
 ### Added
@@ -2138,7 +2145,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/EthicSyber/sparkquill/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/EthicSyber/sparkquill/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/EthicSyber/sparkquill/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/EthicSyber/sparkquill/compare/v2.0.0...v2.1.0

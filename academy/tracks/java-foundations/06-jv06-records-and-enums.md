@@ -415,4 +415,4 @@ Part 1 is done. You can write a complete program, and you have seven habits that
 - [ ] 6. Make wrong states impossible
 - [ ] 7. Let the compiler check for gaps
 
-Part 2 is about real tools: collections, errors, files, tests and logs. See [the path](/tracks/java-foundations) for what's coming.
+Part 2 is about real tools. It starts with [collections](/tracks/java-foundations/jv07-collections), and a counter that a stranger can fill until it bursts.

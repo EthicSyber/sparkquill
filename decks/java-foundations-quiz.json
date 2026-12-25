@@ -738,6 +738,630 @@
       "answer": "B",
       "category": "JV6: Let the compiler find the gap",
       "explanation": "`Optional` tells every caller through its type that there may be nothing, and `orElse` says what to use then."
+    },
+    {
+      "id": "jv07-q1",
+      "type": "multiple-choice",
+      "prompt": "You need to check very often whether a name is on the list of allowed users. Which collection fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`ArrayList`"
+        },
+        {
+          "id": "B",
+          "text": "`HashSet`"
+        },
+        {
+          "id": "C",
+          "text": "`ArrayDeque`"
+        },
+        {
+          "id": "D",
+          "text": "`LinkedList`"
+        }
+      ],
+      "answer": "B",
+      "category": "JV7: Collections with a limit",
+      "explanation": "A hash set goes straight to the right place, however many values it holds. The others look at their values one after another."
+    },
+    {
+      "id": "jv07-q2",
+      "type": "multiple-choice",
+      "prompt": "A login page counts failures per name in a `HashMap`. How can a stranger bring it down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By sending the same name so often that its counter turns negative at once"
+        },
+        {
+          "id": "B",
+          "text": "By sending a name with a capital letter, which a map can't store"
+        },
+        {
+          "id": "C",
+          "text": "By sending no name at all, which deletes the whole map"
+        },
+        {
+          "id": "D",
+          "text": "By sending a new made-up name each time until memory is full"
+        }
+      ],
+      "answer": "D",
+      "category": "JV7: Collections with a limit",
+      "explanation": "Each new name is a new entry, and nothing says stop. A limit on the number of names, and a count of what was left out, closes the hole."
+    },
+    {
+      "id": "jv07-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `stock.get(\"chair\")` give you when the map has no such key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`null`"
+        },
+        {
+          "id": "B",
+          "text": "`0`"
+        },
+        {
+          "id": "C",
+          "text": "An exception"
+        },
+        {
+          "id": "D",
+          "text": "An empty string"
+        }
+      ],
+      "answer": "A",
+      "category": "JV7: Collections with a limit",
+      "explanation": "`get` hands out `null`, and unpacking that into an `int` stops the program. `getOrDefault(\"chair\", 0)` is safer."
+    },
+    {
+      "id": "jv07-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens when you call `add` on a list made with `List.of(...)`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It adds the value at the end"
+        },
+        {
+          "id": "B",
+          "text": "It returns a longer list"
+        },
+        {
+          "id": "C",
+          "text": "It throws an exception"
+        },
+        {
+          "id": "D",
+          "text": "It does nothing, quietly"
+        }
+      ],
+      "answer": "C",
+      "category": "JV7: Collections with a limit",
+      "explanation": "`List.of` and `List.copyOf` make lists that nobody can change. That makes them safe to hand out."
+    },
+    {
+      "id": "jv08-q1",
+      "type": "multiple-choice",
+      "prompt": "A security check throws when a seal is wrong. The caller wraps it in `try { ... } catch (Exception e) { }` and ships the order below. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Orders with a wrong seal stay in the warehouse"
+        },
+        {
+          "id": "B",
+          "text": "The program doesn't compile, because the block is empty"
+        },
+        {
+          "id": "C",
+          "text": "The program ends at the first wrong seal"
+        },
+        {
+          "id": "D",
+          "text": "Every order ships, with or without a good seal"
+        }
+      ],
+      "answer": "D",
+      "category": "JV8: When things go wrong",
+      "explanation": "The empty block throws the answer of the check away, and the next line runs as if all was well. The check fails open."
+    },
+    {
+      "id": "jv08-q2",
+      "type": "multiple-choice",
+      "prompt": "Which error message should a stranger see when a database is down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Connection refused: db7.internal:5432, user shop"
+        },
+        {
+          "id": "B",
+          "text": "Something went wrong. Please quote E-4f21."
+        },
+        {
+          "id": "C",
+          "text": "NullPointerException at OrderService.java:118"
+        },
+        {
+          "id": "D",
+          "text": "The full stack trace, so that they can report it"
+        }
+      ],
+      "answer": "B",
+      "category": "JV8: When things go wrong",
+      "explanation": "Names of servers, users and files help an attacker. The person gets a number, and the details stand in your log under the same number."
+    },
+    {
+      "id": "jv08-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the `cause` of an exception for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To name the person who has to repair it"
+        },
+        {
+          "id": "B",
+          "text": "To decide which of the `catch` blocks runs first"
+        },
+        {
+          "id": "C",
+          "text": "To keep the original problem when you throw a more fitting one"
+        },
+        {
+          "id": "D",
+          "text": "To start the failed method again after a pause"
+        }
+      ],
+      "answer": "C",
+      "category": "JV8: When things go wrong",
+      "explanation": "You translate for the caller, and pass the old exception along. In the log you still see where it all began."
+    },
+    {
+      "id": "jv08-q4",
+      "type": "multiple-choice",
+      "prompt": "A payment method changes the balance first and checks the card service afterwards. What can go wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The money is gone although the payment failed"
+        },
+        {
+          "id": "B",
+          "text": "The compiler refuses the order of the lines"
+        },
+        {
+          "id": "C",
+          "text": "The card service is asked twice for each payment"
+        },
+        {
+          "id": "D",
+          "text": "The balance is only changed when the check fails"
+        }
+      ],
+      "answer": "A",
+      "category": "JV8: When things go wrong",
+      "explanation": "An exception ends the method where it is, and what was changed before stays changed. Do everything that can fail first."
+    },
+    {
+      "id": "jv09-q1",
+      "type": "multiple-choice",
+      "prompt": "A program opens `folder.resolve(name)` with a name from a stranger. What does `../secret.txt` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's refused, because `resolve` stays in the folder"
+        },
+        {
+          "id": "B",
+          "text": "It opens a file whose name has two dots in it"
+        },
+        {
+          "id": "C",
+          "text": "It leaves the folder and opens the file above it"
+        },
+        {
+          "id": "D",
+          "text": "It makes a new, empty file in the folder"
+        }
+      ],
+      "answer": "C",
+      "category": "JV9: Files, paths and secrets",
+      "explanation": "`..` means one folder up. This is path traversal. `resolve` puts paths together, and doesn't protect anything."
+    },
+    {
+      "id": "jv09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't it enough to remove `../` from a file name?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`....//` turns into `../` when the middle is taken out"
+        },
+        {
+          "id": "B",
+          "text": "Removing text from a name takes too long"
+        },
+        {
+          "id": "C",
+          "text": "`../` is allowed in the names of ordinary files"
+        },
+        {
+          "id": "D",
+          "text": "Java puts the two dots back in by itself"
+        }
+      ],
+      "answer": "A",
+      "category": "JV9: Files, paths and secrets",
+      "explanation": "Repairing bad input often makes new bad input. Allow only good names, and check where the path ends up."
+    },
+    {
+      "id": "jv09-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you gain by writing to a temporary file and moving it over the old one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The file takes up less room on the disk after the move"
+        },
+        {
+          "id": "B",
+          "text": "The file is encrypted while it's being written"
+        },
+        {
+          "id": "C",
+          "text": "Two people can edit the same file at the same time"
+        },
+        {
+          "id": "D",
+          "text": "A reader sees the old file or the new one, never half of one"
+        }
+      ],
+      "answer": "D",
+      "category": "JV9: Files, paths and secrets",
+      "explanation": "Moving with `ATOMIC_MOVE` swaps the file in one step. If the power fails while you write, only the temporary file is broken."
+    },
+    {
+      "id": "jv09-q4",
+      "type": "multiple-choice",
+      "prompt": "A password was committed to Git and deleted in the next commit. What should you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because it's been deleted"
+        },
+        {
+          "id": "B",
+          "text": "Replace the password"
+        },
+        {
+          "id": "C",
+          "text": "Delete it from the history and keep using it"
+        },
+        {
+          "id": "D",
+          "text": "Rename the file that it was in"
+        }
+      ],
+      "answer": "B",
+      "category": "JV9: Files, paths and secrets",
+      "explanation": "It's still in the history and in every copy. Once a secret was visible, it counts as known."
+    },
+    {
+      "id": "jv10-q1",
+      "type": "multiple-choice",
+      "prompt": "All tests pass, and every line of the program ran during the tests. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program has no mistakes left in it"
+        },
+        {
+          "id": "B",
+          "text": "The questions you asked got the right answers"
+        },
+        {
+          "id": "C",
+          "text": "The program is right for every possible input"
+        },
+        {
+          "id": "D",
+          "text": "The program is safe against attackers"
+        }
+      ],
+      "answer": "B",
+      "category": "JV10: Projects and tests that bite",
+      "explanation": "Coverage shows which lines nobody tried. It says nothing about the questions you didn't ask, such as a negative amount."
+    },
+    {
+      "id": "jv10-q2",
+      "type": "multiple-choice",
+      "prompt": "A coupon needs an order of at least 5,000 cents. Which three amounts test the edge best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1,000, 5,000 and 9,000"
+        },
+        {
+          "id": "B",
+          "text": "5,000, 50,000 and 500,000"
+        },
+        {
+          "id": "C",
+          "text": "0, 10,000 and 20,000"
+        },
+        {
+          "id": "D",
+          "text": "4,999, 5,000 and 5,001"
+        }
+      ],
+      "answer": "D",
+      "category": "JV10: Projects and tests that bite",
+      "explanation": "Mistakes such as `>` instead of `>=` show up only right at the edge: just below it, on it, and just above."
+    },
+    {
+      "id": "jv10-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `assertThrows(IllegalArgumentException.class, () -> price(-1))` check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That a negative price is refused with that exception"
+        },
+        {
+          "id": "B",
+          "text": "That `price(-1)` runs without any exception"
+        },
+        {
+          "id": "C",
+          "text": "That the test itself was written without a mistake"
+        },
+        {
+          "id": "D",
+          "text": "That `price` returns an exception as its value"
+        }
+      ],
+      "answer": "A",
+      "category": "JV10: Projects and tests that bite",
+      "explanation": "It passes only when the call throws that type. Tests for what must never happen matter most."
+    },
+    {
+      "id": "jv10-q4",
+      "type": "multiple-choice",
+      "prompt": "You add one library, and `mvn dependency:tree` shows eight more. What does it mean for you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the first one matters, because you chose it"
+        },
+        {
+          "id": "B",
+          "text": "The other eight are removed when you build the jar"
+        },
+        {
+          "id": "C",
+          "text": "All nine run with your program's rights, so watch them all"
+        },
+        {
+          "id": "D",
+          "text": "Maven checked the eight, so they can't have holes"
+        }
+      ],
+      "answer": "C",
+      "category": "JV10: Projects and tests that bite",
+      "explanation": "A library brings its own libraries, and a hole in any of them is a hole in your program. In 2021, many owners of Log4j didn't know that they had it."
+    },
+    {
+      "id": "jv11-q1",
+      "type": "multiple-choice",
+      "prompt": "What does `users.stream().filter(u -> u.length() > 3).toList()` do to the list `users`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It removes the short names from it"
+        },
+        {
+          "id": "B",
+          "text": "It sorts it by length first"
+        },
+        {
+          "id": "C",
+          "text": "It empties it while reading"
+        },
+        {
+          "id": "D",
+          "text": "Nothing; it builds a new list"
+        }
+      ],
+      "answer": "D",
+      "category": "JV11: Streams, patterns and logs",
+      "explanation": "A stream reads from its source and never changes it. The result is a new list."
+    },
+    {
+      "id": "jv11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can the pattern `(.*) (.*) (.*) (.*) from (.*)` freeze a program?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Patterns with more than three groups never come to an end"
+        },
+        {
+          "id": "B",
+          "text": "A long line of spaces can be split in a huge number of ways"
+        },
+        {
+          "id": "C",
+          "text": "The word `from` has to be searched for in a dictionary"
+        },
+        {
+          "id": "D",
+          "text": "`.*` loads the whole file into memory for each group"
+        }
+      ],
+      "answer": "B",
+      "category": "JV11: Streams, patterns and logs",
+      "explanation": "`.*` matches spaces too, so Java tries every way to share them out before it says no. This attack is called ReDoS."
+    },
+    {
+      "id": "jv11-q3",
+      "type": "multiple-choice",
+      "prompt": "Which pattern for a user name between two spaces leaves an attacker the least room?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`.*`"
+        },
+        {
+          "id": "B",
+          "text": "`(.+)+`"
+        },
+        {
+          "id": "C",
+          "text": "`[^ ]{1,40}`"
+        },
+        {
+          "id": "D",
+          "text": "`.{1,}`"
+        }
+      ],
+      "answer": "C",
+      "category": "JV11: Streams, patterns and logs",
+      "explanation": "It says that a space can't be part of the name, and it limits the length. So there's only one way to split the line."
+    },
+    {
+      "id": "jv11-q4",
+      "type": "multiple-choice",
+      "prompt": "A log analyzer meets lines it doesn't understand. What should it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Skip them, and report how many there were"
+        },
+        {
+          "id": "B",
+          "text": "Skip them without a word, because they aren't important"
+        },
+        {
+          "id": "C",
+          "text": "Stop at the first one and throw away the results"
+        },
+        {
+          "id": "D",
+          "text": "Guess the missing parts from the line before"
+        }
+      ],
+      "answer": "A",
+      "category": "JV11: Streams, patterns and logs",
+      "explanation": "When the number jumps, the format has changed or somebody is playing with the log. A silent program is blind and doesn't know it."
+    },
+    {
+      "id": "jv12-q1",
+      "type": "multiple-choice",
+      "prompt": "Which type should hold the moment when a login session ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`LocalDateTime`"
+        },
+        {
+          "id": "B",
+          "text": "`LocalDate`"
+        },
+        {
+          "id": "C",
+          "text": "`Instant`"
+        },
+        {
+          "id": "D",
+          "text": "`String`"
+        }
+      ],
+      "answer": "C",
+      "category": "JV12: Dates and times",
+      "explanation": "An `Instant` is the same moment everywhere. `LocalDateTime` has no place, and it's an hour wrong when the clocks change."
+    },
+    {
+      "id": "jv12-q2",
+      "type": "multiple-choice",
+      "prompt": "A link is made at 1:50 on the wall clock, 10 minutes before the clocks go back an hour, and stored as valid until 2:05. How long does it work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "75 minutes"
+        },
+        {
+          "id": "B",
+          "text": "15 minutes"
+        },
+        {
+          "id": "C",
+          "text": "5 minutes"
+        },
+        {
+          "id": "D",
+          "text": "45 minutes"
+        }
+      ],
+      "answer": "A",
+      "category": "JV12: Dates and times",
+      "explanation": "At 2:00 the clock jumps back to 1:00, so it takes an hour more until it shows 2:05. Add 15 minutes to an `Instant` instead."
+    },
+    {
+      "id": "jv12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a class take a `Clock` in its constructor instead of calling `Instant.now()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time is then more exact than the system's own"
+        },
+        {
+          "id": "B",
+          "text": "The class then works without any time zone data"
+        },
+        {
+          "id": "C",
+          "text": "The compiler then checks that no deadline has passed"
+        },
+        {
+          "id": "D",
+          "text": "A test can then set the time to any moment it needs"
+        }
+      ],
+      "answer": "D",
+      "category": "JV12: Dates and times",
+      "explanation": "With a clock that stands still you can check the last millisecond before a deadline and the first one after it, without waiting."
+    },
+    {
+      "id": "jv12-q4",
+      "type": "multiple-choice",
+      "prompt": "With its usual settings, what does Java make of `30.02.2027` and the pattern `dd.MM.uuuu`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An exception, because the day doesn't exist"
+        },
+        {
+          "id": "B",
+          "text": "28 February 2027, without a word"
+        },
+        {
+          "id": "C",
+          "text": "2 March 2027, counted on from the first"
+        },
+        {
+          "id": "D",
+          "text": "`null`, because the day doesn't exist"
+        }
+      ],
+      "answer": "B",
+      "category": "JV12: Dates and times",
+      "explanation": "It bends the date to the last day of the month. `withResolverStyle(ResolverStyle.STRICT)` refuses it."
     }
   ]
 }

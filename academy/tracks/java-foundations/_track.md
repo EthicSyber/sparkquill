@@ -40,12 +40,17 @@ Banks, shops, airlines, hospitals and phone networks run on Java, and so do many
 | JV4 | `emberpass`, a password generator | Secrets need `SecureRandom` |
 | JV5 | `Purse`, a gift card | Make wrong states impossible |
 | JV6 | `badgegate`, who may enter where | Let the compiler check for gaps |
+| JV7 | `gatewatch`, a counter for failed logins | Put a limit on everything that grows |
+| JV8 | `paydesk`, payments line by line | Never swallow an exception |
+| JV9 | `notes`, files in a box | A name from outside is never a path |
+| JV10 | A shop as a Maven project, with tests | Test what must never happen |
+| JV11 | `ashlog`, a log analyzer | Limit the work a stranger can cause |
+| JV12 | `passlink`, links that work once | A deadline is an `Instant` |
 
-These seven are written. They are part 1, and they take you from the first line to complete programs.
+These thirteen are written. Part 1 (JV0–JV6) takes you from the first line to complete programs, and part 2 (JV7–JV12) to tools other people can use.
 
 **Still to come**, in this order:
 
-- **Part 2, real tools:** collections, errors and exceptions, files and paths, packages and tests with Maven and JUnit, streams and logs, dates and times.
 - **Part 3, programs that face the internet:** databases without SQL injection, web clients and servers, many things at once with virtual threads, data from strangers, passwords and encryption, and shipping a program with its dependencies checked.
 - **Java full scale:** four large programs, from solid to expert, in a track of its own.
 

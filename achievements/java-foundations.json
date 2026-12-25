@@ -99,6 +99,88 @@
           "java-foundations/jv06-records-and-enums"
         ]
       }
+    },
+    {
+      "id": "resource-warden",
+      "name": "Resource warden",
+      "tier": "foothold",
+      "about": "You filled a login counter until its program ran out of memory, and then gave it a limit.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv07-collections"
+        ]
+      }
+    },
+    {
+      "id": "nothing-swallowed",
+      "name": "Nothing swallowed",
+      "tier": "foothold",
+      "about": "You shipped two orders with a bad seal through empty braces, and took the braces away.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv08-exceptions"
+        ]
+      }
+    },
+    {
+      "id": "jail-keeper",
+      "name": "Jail keeper",
+      "tier": "foothold",
+      "about": "You climbed out of a folder with two dots, and built a box that no file name can leave.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv09-files-and-secrets"
+        ]
+      }
+    },
+    {
+      "id": "edge-case-hunter",
+      "name": "Edge case hunter",
+      "tier": "foothold",
+      "about": "You found two mistakes in a coupon that all its green tests had missed.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv10-maven-and-tests"
+        ]
+      }
+    },
+    {
+      "id": "backtrack-breaker",
+      "name": "Backtrack breaker",
+      "tier": "foothold",
+      "about": "You froze a log analyzer with a line of spaces, and wrote a pattern that can't be frozen.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv11-streams-and-logs"
+        ]
+      }
+    },
+    {
+      "id": "time-bandit",
+      "name": "Time bandit",
+      "tier": "foothold",
+      "about": "You kept a 15-minute link open for 75 minutes on the night the clocks went back.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv12-dates-and-times"
+        ]
+      }
+    },
+    {
+      "id": "hardened-toolkit",
+      "name": "Hardened toolkit",
+      "tier": "escalation",
+      "about": "You built six tools that strangers can't fill, freeze or trick, and tested what must never happen.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv07-collections",
+          "java-foundations/jv08-exceptions",
+          "java-foundations/jv09-files-and-secrets",
+          "java-foundations/jv10-maven-and-tests",
+          "java-foundations/jv11-streams-and-logs",
+          "java-foundations/jv12-dates-and-times"
+        ]
+      }
     }
   ]
 }
