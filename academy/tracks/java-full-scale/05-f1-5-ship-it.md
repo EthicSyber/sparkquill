@@ -1109,4 +1109,4 @@ Because it's almost certainly a mistake, such as a typo or a step that didn't ru
 
 Level 1 is done. You've built a program of a thousand lines that has a shape, that can be changed without fear, and that holds against people who want to fool it.
 
-Take it to one of your own projects: lock its libraries, and read what they can do. In level 2, your program won't end after a second. **flamewarden** will run for weeks and sign people in, while others try to get in without a password. It follows in one of the next versions.
+Take it to one of your own projects: lock its libraries, and read what they can do. In level 2, your program won't end after a second. **flamewarden** will run for weeks and sign people in, while others try to get in without a password. Next: [the door](/tracks/java-full-scale/f2-1-sign-in).

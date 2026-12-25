@@ -75,6 +75,76 @@
           "java-full-scale/f1-5-ship-it"
         ]
       }
+    },
+    {
+      "id": "timing-leak-plugged",
+      "name": "Timing leak plugged",
+      "tier": "foothold",
+      "about": "A stopwatch told strangers who has an account. Now every wrong answer takes the same time.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f2-1-sign-in"
+        ]
+      }
+    },
+    {
+      "id": "spray-deflector",
+      "name": "Spray deflector",
+      "tier": "foothold",
+      "about": "One password against 10,000 names opened a hundred accounts. Yours stopped after ten tries, and Ada still got in.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f2-2-guessers"
+        ]
+      }
+    },
+    {
+      "id": "stolen-token-tripwire",
+      "name": "Stolen token tripwire",
+      "tier": "foothold",
+      "about": "A copied token gives itself away: the second time it's used, the session ends for the thief as well.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f2-3-sessions"
+        ]
+      }
+    },
+    {
+      "id": "twenty-five-kills",
+      "name": "Twenty-five kills, nobody lost",
+      "tier": "foothold",
+      "about": "You killed a service in the middle of its work, again and again, and every promise it had made was kept.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f2-4-stop-and-crash"
+        ]
+      }
+    },
+    {
+      "id": "forged-line-refused",
+      "name": "Forged line refused",
+      "tier": "foothold",
+      "about": "Mallory wrote a line of their own into the journal. In yours, it says: not a name.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f2-5-for-weeks"
+        ]
+      }
+    },
+    {
+      "id": "siege-breaker",
+      "name": "Siege breaker",
+      "tier": "escalation",
+      "about": "You finished flamewarden: guessers, thieves, crashes and floods, and the door still opens for the right people.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f2-1-sign-in",
+          "java-full-scale/f2-2-guessers",
+          "java-full-scale/f2-3-sessions",
+          "java-full-scale/f2-4-stop-and-crash",
+          "java-full-scale/f2-5-for-weeks"
+        ]
+      }
     }
   ]
 }

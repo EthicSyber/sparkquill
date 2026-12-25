@@ -95,7 +95,7 @@ def test_the_real_academy_loads_cleanly():
     java = next(t for t in academy.tracks if t.id == "java-foundations")
     assert java.school == "Java" and java.written == len(java.lessons) == 19
     java_full = next(t for t in academy.tracks if t.id == "java-full-scale")
-    assert java_full.school == "Java" and java_full.written == len(java_full.lessons) == 5
+    assert java_full.school == "Java" and java_full.written == len(java_full.lessons) == 10
     assert len(academy.shelf("sql-reference").pages) >= 29
     sql = next(t for t in academy.tracks if t.id == "sql-foundations")
     assert sql.school == "SQL" and sql.written == 12 and len(sql.lessons) == 12 and sql.decks == ["sql"]

@@ -530,6 +530,526 @@
       "answer": "C",
       "category": "F1.5: Hidden corners, and a guard in your build",
       "explanation": "Virtual threads are for waiting. When every thread computes, more of them only need more memory."
+    },
+    {
+      "id": "f21-q1",
+      "type": "multiple-choice",
+      "prompt": "A wrong name and a wrong password get the same answer. How can an attacker still find out which names exist?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By reading the headers of the answer"
+        },
+        {
+          "id": "B",
+          "text": "By sending the same request over IPv6"
+        },
+        {
+          "id": "C",
+          "text": "By asking for the name in capital letters"
+        },
+        {
+          "id": "D",
+          "text": "By measuring how long the answer takes"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.1: The door",
+      "explanation": "Without a hash to compute, the answer for an unknown name came after 2 ms and not after 134. So do the same work in both cases."
+    },
+    {
+      "id": "f21-q2",
+      "type": "multiple-choice",
+      "prompt": "Each visitor has a virtual thread. 200 people sign in at once, and even `/health` takes seconds. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java allows only 100 virtual threads at a time"
+        },
+        {
+          "id": "B",
+          "text": "Hashing keeps the few real threads busy"
+        },
+        {
+          "id": "C",
+          "text": "Virtual threads can't use the network"
+        },
+        {
+          "id": "D",
+          "text": "Each virtual thread needs a megabyte of memory"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.1: The door",
+      "explanation": "A virtual thread makes room for others only while it waits. Work that computes needs a small pool of its own."
+    },
+    {
+      "id": "f21-q3",
+      "type": "multiple-choice",
+      "prompt": "Why may the line in front of the hashing threads hold only a few people?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java's queues lose jobs when they hold more than a hundred of them"
+        },
+        {
+          "id": "B",
+          "text": "The first person in a long line would be asked for the password again"
+        },
+        {
+          "id": "C",
+          "text": "A line without an end uses up memory, and most of it has given up"
+        },
+        {
+          "id": "D",
+          "text": "The operating system stops programs with long lines after a minute"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.1: The door",
+      "explanation": "A quick answer of \"please try again\" helps more than a page that never loads."
+    },
+    {
+      "id": "f21-q4",
+      "type": "multiple-choice",
+      "prompt": "Session tokens are stored as a plain SHA-256. Why is that fine here, and wrong for passwords?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A token has 256 random bits, so nobody can try the likely ones"
+        },
+        {
+          "id": "B",
+          "text": "A token is only sent once, so nobody ever gets to see it"
+        },
+        {
+          "id": "C",
+          "text": "SHA-256 is slower for tokens than it is for passwords"
+        },
+        {
+          "id": "D",
+          "text": "A token is encrypted by the database before it's stored"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.1: The door",
+      "explanation": "Slow hashes protect what people choose. There's no list of popular random numbers."
+    },
+    {
+      "id": "f22-q1",
+      "type": "multiple-choice",
+      "prompt": "An account is locked for 15 minutes after five wrong passwords. What can Mallory do with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read Ada's password from the lock"
+        },
+        {
+          "id": "B",
+          "text": "Make the server forget Ada's account"
+        },
+        {
+          "id": "C",
+          "text": "Keep Ada out for as long as they like"
+        },
+        {
+          "id": "D",
+          "text": "Get five free tries for each password"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.2: The guessers",
+      "explanation": "Anybody can type wrong passwords. A lock that strangers can close is a weapon in their hands."
+    },
+    {
+      "id": "f22-q2",
+      "type": "multiple-choice",
+      "prompt": "An attacker tries one popular password on 10,000 names. Which limit stops them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one per network address"
+        },
+        {
+          "id": "B",
+          "text": "The one per user name"
+        },
+        {
+          "id": "C",
+          "text": "The one per known device"
+        },
+        {
+          "id": "D",
+          "text": "The one per session token"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.2: The guessers",
+      "explanation": "Each name sees a single wrong try. Only the place where all the tries come from has seen many."
+    },
+    {
+      "id": "f22-q3",
+      "type": "multiple-choice",
+      "prompt": "A thousand guesses for one name arrive at the same moment. What makes sure that only ten are checked?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server sorts them by the time they were sent"
+        },
+        {
+          "id": "B",
+          "text": "Each one is counted as soon as it turned out wrong"
+        },
+        {
+          "id": "C",
+          "text": "The database allows only ten readers at once"
+        },
+        {
+          "id": "D",
+          "text": "Each one pays before the password is checked"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.2: The guessers",
+      "explanation": "If you count afterwards, all thousand look at the counter while it still says zero."
+    },
+    {
+      "id": "f22-q4",
+      "type": "multiple-choice",
+      "prompt": "Behind your proxy, a request has the header `X-Forwarded-For: 192.0.2.99, 203.0.113.7`. Which address do you count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one, where the request began"
+        },
+        {
+          "id": "B",
+          "text": "The last one, which your proxy has added"
+        },
+        {
+          "id": "C",
+          "text": "Both of them, one after the other"
+        },
+        {
+          "id": "D",
+          "text": "Neither, because headers can't be read"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.2: The guessers",
+      "explanation": "Everything before the last entry was sent by the visitor, who can write what they like."
+    },
+    {
+      "id": "f23-q1",
+      "type": "multiple-choice",
+      "prompt": "A token says in its header which algorithm checks it. What does an attacker write there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A longer name, so that the server runs out of memory"
+        },
+        {
+          "id": "B",
+          "text": "`none`, or whatever is easiest to forge"
+        },
+        {
+          "id": "C",
+          "text": "The newest algorithm, which the server doesn't know"
+        },
+        {
+          "id": "D",
+          "text": "The name of the user whose account they want"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.3: Sessions that end",
+      "explanation": "A message must never choose how strictly it's examined. The server knows which way it accepts, and only that one."
+    },
+    {
+      "id": "f23-q2",
+      "type": "multiple-choice",
+      "prompt": "Each session token can be traded once for a new one. The same old token comes a second time, a minute later. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give the second one a new token as well"
+        },
+        {
+          "id": "B",
+          "text": "Refuse the second one and keep the session"
+        },
+        {
+          "id": "C",
+          "text": "Ask the first one for the network address"
+        },
+        {
+          "id": "D",
+          "text": "End the session for everybody who has it"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.3: Sessions that end",
+      "explanation": "Two people have the same token, and you can't know which one is honest. Ada can sign in again, and the thief can't."
+    },
+    {
+      "id": "f23-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the old token still work for 30 seconds after the trade?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer with the new one may have got lost"
+        },
+        {
+          "id": "B",
+          "text": "The database needs that long to store the new one"
+        },
+        {
+          "id": "C",
+          "text": "The other services have to hear about it first"
+        },
+        {
+          "id": "D",
+          "text": "The clocks of two computers are never the same"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.3: Sessions that end",
+      "explanation": "Without this mercy, a phone in a tunnel would lose its session. It's a small hole, chosen on purpose."
+    },
+    {
+      "id": "f23-q4",
+      "type": "multiple-choice",
+      "prompt": "Passes are signed with Ed25519 and not with a shared key. What does the shop gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can make passes by itself when the sign-in service is down for a while"
+        },
+        {
+          "id": "B",
+          "text": "It can read passes that were encrypted for the other services as well"
+        },
+        {
+          "id": "C",
+          "text": "It can check passes, but nobody can steal the power to make them from it"
+        },
+        {
+          "id": "D",
+          "text": "It can check passes without ever having to look at the clock on its wall"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.3: Sessions that end",
+      "explanation": "With a shared key, everyone who can check can also forge. Then the weakest service decides for all."
+    },
+    {
+      "id": "f24-q1",
+      "type": "multiple-choice",
+      "prompt": "A service gets SIGTERM. In which order does it close its parts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Database, thread pool, server"
+        },
+        {
+          "id": "B",
+          "text": "Thread pool, database, server"
+        },
+        {
+          "id": "C",
+          "text": "All three at the same time"
+        },
+        {
+          "id": "D",
+          "text": "Server, thread pool, database"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.4: Stop, crash and flood",
+      "explanation": "From the outside to the inside. The last visitors still need everything that comes after."
+    },
+    {
+      "id": "f24-q2",
+      "type": "multiple-choice",
+      "prompt": "Your server was killed with `kill -9` 25 times, and nobody who was welcomed is missing. What does that **not** prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the database survives a crash"
+        },
+        {
+          "id": "B",
+          "text": "That nothing is lost in a power cut"
+        },
+        {
+          "id": "C",
+          "text": "That the answer comes after the write"
+        },
+        {
+          "id": "D",
+          "text": "That the server starts again by itself"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.4: Stop, crash and flood",
+      "explanation": "After `kill -9`, the operating system is still alive and writes what it was given. Know what your test can't see."
+    },
+    {
+      "id": "f24-q3",
+      "type": "multiple-choice",
+      "prompt": "300 visitors start a request and never finish it. Why does the server stop answering?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each connection keeps one processor busy with waiting"
+        },
+        {
+          "id": "B",
+          "text": "The log fills the disk with 300 error messages"
+        },
+        {
+          "id": "C",
+          "text": "Each connection is an open file, and there are no more"
+        },
+        {
+          "id": "D",
+          "text": "The visitors have used up the server's bandwidth"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.4: Stop, crash and flood",
+      "explanation": "The server has nothing to do and can't take anybody. A time limit for requests ends that."
+    },
+    {
+      "id": "f24-q4",
+      "type": "multiple-choice",
+      "prompt": "After a short attack, every answer failed with `NoClassDefFoundError` until the restart. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java never tries again to start a class that failed once"
+        },
+        {
+          "id": "B",
+          "text": "The attackers had deleted a class from the jar"
+        },
+        {
+          "id": "C",
+          "text": "The class path is read again after each attack"
+        },
+        {
+          "id": "D",
+          "text": "The garbage collector had removed the class"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.4: Stop, crash and flood",
+      "explanation": "While all files were in use, a class couldn't read its data. So load what you need before the first visitor comes, and keep files in reserve."
+    },
+    {
+      "id": "f25-q1",
+      "type": "multiple-choice",
+      "prompt": "A task from `scheduleWithFixedDelay` throws an exception at night. What happens then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs again after twice the delay"
+        },
+        {
+          "id": "B",
+          "text": "The whole program ends with an error"
+        },
+        {
+          "id": "C",
+          "text": "It never runs again, and nobody is told"
+        },
+        {
+          "id": "D",
+          "text": "Java writes a warning and carries on"
+        }
+      ],
+      "answer": "C",
+      "category": "F2.5: For weeks",
+      "explanation": "It has to catch everything itself, and report it. This is one of the few places where that's right."
+    },
+    {
+      "id": "f25-q2",
+      "type": "multiple-choice",
+      "prompt": "A million old sessions have to go. Why delete them in bites of 500?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that others get their turn in between"
+        },
+        {
+          "id": "B",
+          "text": "So that the database file shrinks faster"
+        },
+        {
+          "id": "C",
+          "text": "So that it takes less time in total"
+        },
+        {
+          "id": "D",
+          "text": "So that deleted rows can be brought back"
+        }
+      ],
+      "answer": "A",
+      "category": "F2.5: For weeks",
+      "explanation": "In one piece, somebody who signed in waited for six seconds. In bites, it took longer in total, and hardly anybody noticed."
+    },
+    {
+      "id": "f25-q3",
+      "type": "multiple-choice",
+      "prompt": "Somebody types a name that isn't allowed. Why doesn't the journal contain what they typed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may be longer than a line in the journal can be"
+        },
+        {
+          "id": "B",
+          "text": "It would tell the visitor which names are allowed"
+        },
+        {
+          "id": "C",
+          "text": "It would count as a second try to sign in"
+        },
+        {
+          "id": "D",
+          "text": "It may be a password, or a text that forges a line"
+        }
+      ],
+      "answer": "D",
+      "category": "F2.5: For weeks",
+      "explanation": "People type passwords into the wrong field. And a line break in a name can write lines of its own."
+    },
+    {
+      "id": "f25-q4",
+      "type": "multiple-choice",
+      "prompt": "A backup of a running SQLite database was made with `cp flamewarden.db`. What's wrong with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java locks the file, so that the copy is empty"
+        },
+        {
+          "id": "B",
+          "text": "New data is still in the file ending in `-wal`"
+        },
+        {
+          "id": "C",
+          "text": "The copy belongs to another user and can't be read"
+        },
+        {
+          "id": "D",
+          "text": "The copy only works on the same computer"
+        }
+      ],
+      "answer": "B",
+      "category": "F2.5: For weeks",
+      "explanation": "In WAL mode, changes go into a second file first. `VACUUM INTO` writes a complete copy of one moment."
     }
   ]
 }

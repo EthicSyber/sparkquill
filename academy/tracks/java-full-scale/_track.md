@@ -21,7 +21,7 @@ This track answers that by building. There are four levels, and each one is **on
 | 3 Engine | **kilnscript** is a small language that is turned into real Java classes, and can't do more than you allow | run a service | build what others import: from a design, fast, and measured |
 | 4 Expert | **forgequorum** is a ledger on several machines that stays right even when some of them lie | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-**Level 1 is written.** The other three follow, in this order.
+**Levels 1 and 2 are written.** The other two follow, in this order.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [Java from the ground up](/tracks/java-foundations). If you can follow [Maven and tests](/tracks/java-foundations/jv10-maven-and-tests) and [Ship it](/tracks/java-foundations/jv18-ship-it) there, start here.
@@ -54,6 +54,18 @@ The code is for Java 25, the current long-term support release. It was built and
 | F1.5 | look into hidden corners, use every processor, and stand guard in your build | jars in jars, work in parallel with a fixed order, exit codes, shipping |
 
 emberscope works on real libraries: the ones in your own projects.
+
+## Level 2: flamewarden
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F2.1 | sign people up and in, and stay awake when 200 come at once | a service with a core, password hashes, what a stopwatch gives away, a limit on work |
+| F2.2 | slow down guessers and still let honest people in | a counter with one number, paying before trying, whom to believe |
+| F2.3 | notice a stolen session, and give signed passes to other services | tokens that work once, Ed25519, a new key every day |
+| F2.4 | stop cleanly, survive `kill -9`, and outlast slow visitors | testing a promise, time limits, a failure that never heals |
+| F2.5 | run for weeks | cleaning in small bites, a journal, an alarm, backups, systemd with few rights |
+
+flamewarden uses one library, the driver for SQLite. Everything else comes with Java.
 
 ## Related
 

@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-25
+
+### Added
+
+- **Java full scale, level 2: flamewarden**, five lessons (F2.1–F2.5). You build a service that signs people in and stays healthy for weeks while others attack it. In every lesson the obvious version fails for real, with numbers: a stopwatch shows who has an account, one password opens a hundred accounts, `kill -9` empties the file with all users, and a few hundred slow visitors silence a server for good. Then you build the version that holds: hashing with a limit on work, limits that don't lock honest people out, sessions that notice a thief, signed passes with a new key every day, a clean stop, a journal nobody can forge, real backups and a locked-down systemd service.
+- 20 more quiz questions, and six achievements, from **Timing leak plugged** to **Siege breaker**.
+
 ## [2.9.0] - 2026-12-25
 
 ### Added
@@ -2192,7 +2199,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.9.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.10.0...HEAD
+[2.10.0]: https://github.com/EthicSyber/sparkquill/compare/v2.9.0...v2.10.0
 [2.9.0]: https://github.com/EthicSyber/sparkquill/compare/v2.8.0...v2.9.0
 [2.8.0]: https://github.com/EthicSyber/sparkquill/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/EthicSyber/sparkquill/compare/v2.6.0...v2.7.0
