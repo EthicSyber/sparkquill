@@ -1674,6 +1674,630 @@
       "answer": "C",
       "category": "F3.6: Prove it",
       "explanation": "The box limits what a program can do. It doesn't make the answer of a stranger true."
+    },
+    {
+      "id": "f41-q1",
+      "type": "multiple-choice",
+      "prompt": "Two threads each do `if (left.load() > 0) left.fetch_sub(1);`. Both steps are atomic. How can the last ticket still be sold twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`fetch_sub` can lose one of two changes at the same time"
+        },
+        {
+          "id": "B",
+          "text": "`load` may return a number that was never in the counter"
+        },
+        {
+          "id": "C",
+          "text": "Both can look before either of them takes it"
+        },
+        {
+          "id": "D",
+          "text": "Atomics only work if a mutex protects them as well"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.1: Every order",
+      "explanation": "Each step is whole, but between looking and acting there's a gap. A `compare_exchange` does both in one step."
+    },
+    {
+      "id": "f41-q2",
+      "type": "multiple-choice",
+      "prompt": "A test with real threads runs a million times, and nothing goes wrong. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Little: the bad order may just be very rare here"
+        },
+        {
+          "id": "B",
+          "text": "The program is free of races on this kind of processor"
+        },
+        {
+          "id": "C",
+          "text": "A mistake would have shown up at least once by now"
+        },
+        {
+          "id": "D",
+          "text": "The program is right as long as it has only two threads"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.1: Every order",
+      "explanation": "The scheduler of the system prefers a few orders. A test with hope says nothing about the others."
+    },
+    {
+      "id": "f41-q3",
+      "type": "multiple-choice",
+      "prompt": "emberbraid runs the tested threads as fibers inside of one real thread. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fibers can use several cores, and threads only one"
+        },
+        {
+          "id": "B",
+          "text": "Real threads can't throw exceptions in C++23"
+        },
+        {
+          "id": "C",
+          "text": "Fibers share one stack, so their variables are easy to compare"
+        },
+        {
+          "id": "D",
+          "text": "Only one runs at a time, and changing over is fast"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.1: Every order",
+      "explanation": "The tool decides who takes the next step. Real threads would spend most of the time on handing over the turn."
+    },
+    {
+      "id": "f41-q4",
+      "type": "multiple-choice",
+      "prompt": "Why may a program that runs in `explore` not look at the clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The clock is stopped while the fibers are changing over"
+        },
+        {
+          "id": "B",
+          "text": "Going back to an earlier decision needs the same run again"
+        },
+        {
+          "id": "C",
+          "text": "Reading the time counts as a step and doubles the runs"
+        },
+        {
+          "id": "D",
+          "text": "A clock needs a real thread that updates it all the time"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.1: Every order",
+      "explanation": "The search repeats a run up to some decision, and then goes another way. That only works if the first part stays the same."
+    },
+    {
+      "id": "f42-q1",
+      "type": "multiple-choice",
+      "prompt": "One transfer locks Ann's account and then Bob's, another one Bob's and then Ann's. What prevents the deadlock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give both accounts a recursive mutex and not a normal one"
+        },
+        {
+          "id": "B",
+          "text": "Always lock the account with the smaller number first"
+        },
+        {
+          "id": "C",
+          "text": "Lock the accounts for a shorter time than before"
+        },
+        {
+          "id": "D",
+          "text": "Read both balances before the first of the two locks"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.2: Waiting for each other",
+      "explanation": "With one order for everybody, the holder of the last lock never waits for an earlier one, so no circle can form."
+    },
+    {
+      "id": "f42-q2",
+      "type": "multiple-choice",
+      "prompt": "`notify_one` is called while no thread is waiting. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The next thread that calls `wait` goes on immediately"
+        },
+        {
+          "id": "B",
+          "text": "It blocks until some thread has started to wait"
+        },
+        {
+          "id": "C",
+          "text": "The program ends with an exception of `std::system_error`"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, and a later `wait` doesn't get to know about it"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.2: Waiting for each other",
+      "explanation": "A condition variable has no memory. That's why the condition itself has to be in a variable that's checked under the lock."
+    },
+    {
+      "id": "f42-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `wait` have to unlock the mutex and begin to wait in one single step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise a message could come in the gap and get lost"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise two threads could own the mutex for a moment"
+        },
+        {
+          "id": "C",
+          "text": "The mutex would be locked twice when the thread wakes up"
+        },
+        {
+          "id": "D",
+          "text": "Unlocking it alone would wake up every other thread"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.2: Waiting for each other",
+      "explanation": "If somebody could change the condition and notify in between, the thread would go to sleep after the message."
+    },
+    {
+      "id": "f42-q4",
+      "type": "multiple-choice",
+      "prompt": "In a tested program, a loop asks an atomic again and again until it's true. Why does it need `braid::pause()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The loop would be too fast for the other threads to see"
+        },
+        {
+          "id": "B",
+          "text": "The compiler would take the loop out of the program"
+        },
+        {
+          "id": "C",
+          "text": "One order would let this loop run forever"
+        },
+        {
+          "id": "D",
+          "text": "`load` returns the same value until `pause` empties it"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.2: Waiting for each other",
+      "explanation": "`pause` says that this thread has nothing to do until somebody else changes something. So the others get a turn."
+    },
+    {
+      "id": "f43-q1",
+      "type": "multiple-choice",
+      "prompt": "Two threads change two different atomics. Why is one run enough for both orders?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The processor always does them at the same moment"
+        },
+        {
+          "id": "B",
+          "text": "The second order would find the same bug a bit later"
+        },
+        {
+          "id": "C",
+          "text": "Swapping the two steps can't change any result"
+        },
+        {
+          "id": "D",
+          "text": "Different atomics are protected by different locks"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.3: Fewer orders",
+      "explanation": "The steps are independent. All orders that differ only by such swaps end the same way, so one of them speaks for all."
+    },
+    {
+      "id": "f43-q2",
+      "type": "multiple-choice",
+      "prompt": "Step 9 has a vector clock that knows about step 4 of another thread. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A chain of dependent steps leads from 4 to 9"
+        },
+        {
+          "id": "B",
+          "text": "Step 4 took place at an earlier time of day"
+        },
+        {
+          "id": "C",
+          "text": "Both steps have changed the same variable"
+        },
+        {
+          "id": "D",
+          "text": "Step 9 can be swapped with step 4 freely"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.3: Fewer orders",
+      "explanation": "The clock says what had to come first, and not what happened to come first."
+    },
+    {
+      "id": "f43-q3",
+      "type": "multiple-choice",
+      "prompt": "The function `dependent` is wrong in one case. Which mistake is the dangerous one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It says `true` for two steps that can be swapped freely"
+        },
+        {
+          "id": "B",
+          "text": "It says `false` for two steps where the order matters"
+        },
+        {
+          "id": "C",
+          "text": "It gives another answer if you exchange its arguments"
+        },
+        {
+          "id": "D",
+          "text": "It says `true` for two steps of one and the same thread"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.3: Fewer orders",
+      "explanation": "Then orders are left out, and with them bugs, without a word. The other way round costs only time."
+    },
+    {
+      "id": "f43-q4",
+      "type": "multiple-choice",
+      "prompt": "The clever search says \"nothing found, these were all orders\". How does `test_search` find out if that's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs the clever search twice with different seeds"
+        },
+        {
+          "id": "B",
+          "text": "It counts the runs and compares them with a formula"
+        },
+        {
+          "id": "C",
+          "text": "It puts one bug into each program and looks for it"
+        },
+        {
+          "id": "D",
+          "text": "It lets the simple search run the same small programs"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.3: Fewer orders",
+      "explanation": "The full search is slow, but too simple to be wrong in the same way. The sets of results have to be equal."
+    },
+    {
+      "id": "f44-q1",
+      "type": "multiple-choice",
+      "prompt": "A thread stores 42 with `relaxed`, then sets a flag with `relaxed`. Another one sees the flag. What may it read for the first value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 42 for certain, because it was stored first"
+        },
+        {
+          "id": "B",
+          "text": "Any number at all, since this is undefined behavior"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because the load waits for a `release`"
+        },
+        {
+          "id": "D",
+          "text": "The 42, or the value from before"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.4: Old values",
+      "explanation": "Nothing connects the two atomics. With `release` for the flag and `acquire` for the load, the 42 would be certain."
+    },
+    {
+      "id": "f44-q2",
+      "type": "multiple-choice",
+      "prompt": "On your PC with an x86 processor, a program with too weak memory orders never fails. Why isn't it right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "x86 processors only check the memory order in debug builds"
+        },
+        {
+          "id": "B",
+          "text": "Another processor or compiler may use the freedom"
+        },
+        {
+          "id": "C",
+          "text": "The errors are there, but the atomics correct them later"
+        },
+        {
+          "id": "D",
+          "text": "It's right, because the standard describes x86 processors"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.4: Old values",
+      "explanation": "What counts is what C++ promises. ARM processors and the optimizer really do reorder such stores."
+    },
+    {
+      "id": "f44-q3",
+      "type": "multiple-choice",
+      "prompt": "The store uses `release`, but the load that sees its value uses `relaxed`. What does the reading thread know about earlier writes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: the knowledge was offered and not taken"
+        },
+        {
+          "id": "B",
+          "text": "Everything, because `release` works for both sides"
+        },
+        {
+          "id": "C",
+          "text": "Only the writes to variables that aren't atomic"
+        },
+        {
+          "id": "D",
+          "text": "Everything up to the last lock of the other thread"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.4: Old values",
+      "explanation": "It takes a pair. `release` puts the knowledge next to the value, and `acquire` picks it up."
+    },
+    {
+      "id": "f44-q4",
+      "type": "multiple-choice",
+      "prompt": "How does `braid::var` find a data race in a run in which all values came out right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs the program again and compares both results"
+        },
+        {
+          "id": "B",
+          "text": "It locks each variable and looks who has to wait"
+        },
+        {
+          "id": "C",
+          "text": "No chain connects the two uses, and the clocks show that"
+        },
+        {
+          "id": "D",
+          "text": "It checks if the value has changed since the last use"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.4: Old values",
+      "explanation": "A race is about a missing connection, and not about bad luck. So one run is enough to see it."
+    },
+    {
+      "id": "f45-q1",
+      "type": "multiple-choice",
+      "prompt": "In a stack without a lock, a thread reads the head `b`, is interrupted, and later finds `b` again. Why may its `compare_exchange` still do damage?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Another thread can change the head during the comparison"
+        },
+        {
+          "id": "B",
+          "text": "`compare_exchange` compares only half of the bits of the head"
+        },
+        {
+          "id": "C",
+          "text": "`b` can have been away in the meantime, with a new successor"
+        },
+        {
+          "id": "D",
+          "text": "The head was read with `acquire`, so it's locked until then"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.5: Without a lock",
+      "explanation": "That's the ABA problem. The value is the same, and what it stands for isn't."
+    },
+    {
+      "id": "f45-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a counter in the head of the list do against ABA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A head that comes back isn't equal to the old one"
+        },
+        {
+          "id": "B",
+          "text": "It limits how many threads may change the list at once"
+        },
+        {
+          "id": "C",
+          "text": "It tells each thread how long it has to wait"
+        },
+        {
+          "id": "D",
+          "text": "It counts the values, so that a loss gets noticed"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.5: Without a lock",
+      "explanation": "Each change makes a new number, so a `compare_exchange` with an outdated head fails, and the thread tries again."
+    },
+    {
+      "id": "f45-q3",
+      "type": "multiple-choice",
+      "prompt": "When is a set of calls from several threads linearizable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each call was over before the next one began"
+        },
+        {
+          "id": "B",
+          "text": "All threads have seen the values in the same order as in the code"
+        },
+        {
+          "id": "C",
+          "text": "No call had to repeat its `compare_exchange` more than once"
+        },
+        {
+          "id": "D",
+          "text": "One order of the calls gives the same results with a simple model"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.5: Without a lock",
+      "explanation": "Calls that overlap can go either way. A call that was over before another one began has to come first."
+    },
+    {
+      "id": "f45-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the stack a template that gets its atomics from outside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Templates are checked for data races by the compiler"
+        },
+        {
+          "id": "B",
+          "text": "The tested code and the shipped code are the same"
+        },
+        {
+          "id": "C",
+          "text": "`std::atomic` can't be used in a class with a template"
+        },
+        {
+          "id": "D",
+          "text": "The template picks the memory order for each processor"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.5: Without a lock",
+      "explanation": "A copy for the tests would sooner or later differ from the real thing, and then the test says nothing about it."
+    },
+    {
+      "id": "f46-q1",
+      "type": "multiple-choice",
+      "prompt": "In the queue with numbered places, a thread pushes a value, and its next `pop` returns nothing. How is that possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The queue has thrown the value away because it was full"
+        },
+        {
+          "id": "B",
+          "text": "An earlier push isn't visible to it as finished yet"
+        },
+        {
+          "id": "C",
+          "text": "The value was pushed into the place of another value"
+        },
+        {
+          "id": "D",
+          "text": "`pop` always needs two calls before a value comes out"
+        }
+      ],
+      "answer": "B",
+      "category": "F4.6: A promise to defend",
+      "explanation": "A pop has to take the first place. If that one isn't ready, the values behind it have to wait."
+    },
+    {
+      "id": "f46-q2",
+      "type": "multiple-choice",
+      "prompt": "What can the search of all orders say that the random search can't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which path leads to the bug that it has found"
+        },
+        {
+          "id": "B",
+          "text": "That the program has no bug with more threads either"
+        },
+        {
+          "id": "C",
+          "text": "How often the bug shows up on a real computer"
+        },
+        {
+          "id": "D",
+          "text": "That it has seen every order of this program"
+        }
+      ],
+      "answer": "D",
+      "category": "F4.6: A promise to defend",
+      "explanation": "The random search finds deep bugs in large programs quickly. But if it finds nothing, there are always more orders."
+    },
+    {
+      "id": "f46-q3",
+      "type": "multiple-choice",
+      "prompt": "Four threads push and four pop, on four cores. Why was the queue without a lock slower than the one with a mutex?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The threads kept spoiling each other's `compare_exchange`"
+        },
+        {
+          "id": "B",
+          "text": "The mutex let several threads into the queue at once"
+        },
+        {
+          "id": "C",
+          "text": "`std::atomic` locks the whole memory for each change"
+        },
+        {
+          "id": "D",
+          "text": "The queue without a lock copies each value twice"
+        }
+      ],
+      "answer": "A",
+      "category": "F4.6: A promise to defend",
+      "explanation": "\"Without a lock\" promises that a sleeping thread doesn't stop the others. It doesn't promise speed, so measure."
+    },
+    {
+      "id": "f46-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does ThreadSanitizer still get a job in the CI of emberbraid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It finds deadlocks, and emberbraid only finds races"
+        },
+        {
+          "id": "B",
+          "text": "It checks the orders that emberbraid has left out"
+        },
+        {
+          "id": "C",
+          "text": "It looks at the real program with real threads"
+        },
+        {
+          "id": "D",
+          "text": "It proves that the fibers don't share any variables"
+        }
+      ],
+      "answer": "C",
+      "category": "F4.6: A promise to defend",
+      "explanation": "One tool knows all orders of a small program, the other a few orders of the real one. Neither replaces the other."
     }
   ]
 }

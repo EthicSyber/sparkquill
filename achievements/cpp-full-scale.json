@@ -227,6 +227,100 @@
           "cpp-full-scale/f3-6-prove-it"
         ]
       }
+    },
+    {
+      "id": "one-in-a-million",
+      "name": "One in a million",
+      "tier": "foothold",
+      "about": "You found in three runs what a million rounds with real threads showed twelve times.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-1-every-order"
+        ]
+      }
+    },
+    {
+      "id": "circle-breaker",
+      "name": "Circle breaker",
+      "tier": "foothold",
+      "about": "You saw two transfers wait for each other forever, and gave everybody the same order.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-2-waiting-for-each-other"
+        ]
+      }
+    },
+    {
+      "id": "false-all-clear",
+      "name": "False all-clear",
+      "tier": "foothold",
+      "about": "You caught a clever search that missed a deadlock and swore it had seen everything.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-3-fewer-orders"
+        ]
+      }
+    },
+    {
+      "id": "yesterdays-news",
+      "name": "Yesterday's news",
+      "tier": "foothold",
+      "about": "You let a thread read a value long out of date, and showed that C++ allows exactly that.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-4-old-values"
+        ]
+      }
+    },
+    {
+      "id": "same-name-new-face",
+      "name": "Same name, new face",
+      "tier": "foothold",
+      "about": "You exposed ABA: a place that was gone, came back under its old name, and cost a value.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-5-without-a-lock"
+        ]
+      }
+    },
+    {
+      "id": "fine-print",
+      "name": "Fine print",
+      "tier": "foothold",
+      "about": "You wrote down what a queue without a lock really promises, and what your own tool can't see.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-6-a-promise-to-defend"
+        ]
+      }
+    },
+    {
+      "id": "no-order-left",
+      "name": "No order left",
+      "tier": "escalation",
+      "about": "You finished emberbraid: it runs a program in every order that matters and shows the one that breaks.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f4-1-every-order",
+          "cpp-full-scale/f4-2-waiting-for-each-other",
+          "cpp-full-scale/f4-3-fewer-orders",
+          "cpp-full-scale/f4-4-old-values",
+          "cpp-full-scale/f4-5-without-a-lock",
+          "cpp-full-scale/f4-6-a-promise-to-defend"
+        ]
+      }
+    },
+    {
+      "id": "built-to-be-attacked",
+      "name": "Built to be attacked",
+      "tier": "root",
+      "about": "You built a scanner, a decoy, a box for strangers' programs and a hunter of races, all in C++.",
+      "needs": {
+        "track": "cpp-full-scale",
+        "quizzes": {
+          "cpp-full-scale-quiz": 80
+        }
+      }
     }
   ]
 }

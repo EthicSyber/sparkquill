@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-12-25
+
+### Added
+
+- **C++ full scale, level 4: emberbraid**, six lessons (F4.1–F4.6), and with them the track is complete. You build a tool that runs a program with threads in every order that matters, and shows the one that breaks it. It finds in three runs what a million rounds with real threads showed twelve times. It names deadlocks and lost wake-ups, leaves out orders that only repeat others, and shows the old values that C++ allows but an x86 processor never lets you see. Its results were compared with herd7, a formal model of C++ memory, on a thousand random programs. Then it judges a stack and a queue without a lock: one small number less, and a value is lost in run 22,153. On the way, the clever search itself misses a deadlock and claims to have seen everything, until the simple one proves it wrong.
+- 24 questions in the C++ full scale quiz, 88 in all, and eight achievements, from **One in a million** to **Built to be attacked**, for the whole track.
+
 ## [2.14.0] - 2026-12-25
 
 ### Added
@@ -2231,7 +2238,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.14.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.15.0...HEAD
+[2.15.0]: https://github.com/EthicSyber/sparkquill/compare/v2.14.0...v2.15.0
 [2.14.0]: https://github.com/EthicSyber/sparkquill/compare/v2.13.0...v2.14.0
 [2.13.0]: https://github.com/EthicSyber/sparkquill/compare/v2.12.0...v2.13.0
 [2.12.0]: https://github.com/EthicSyber/sparkquill/compare/v2.11.0...v2.12.0

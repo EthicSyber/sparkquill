@@ -1,6 +1,6 @@
 ---
 title: "C++ full scale: from solid to expert"
-summary: Large programs in modern C++ that grow lesson by lesson and have to survive what strangers feed them, starting with a scanner that searches files with rules, like YARA, a decoy server that writes down what attackers try, and a WebAssembly runtime that keeps foreign programs in their box.
+summary: Large programs in modern C++ that grow lesson by lesson and have to survive what strangers feed them, starting with a scanner that searches files with rules, like YARA, a decoy server that writes down what attackers try, a WebAssembly runtime that keeps foreign programs in their box, and a tool that runs threads in every order that matters.
 project: Four full-scale programs, each one harder than the last
 school: C++
 order: 44
@@ -19,9 +19,9 @@ This track answers that by building. There are four levels, and each one is **on
 | 1 Solid | **cindersift** searches files with rules, in a part of YARA's language | write small tools | give a program of a thousand lines a shape, write a parser that strangers can't break, and make it fast without making it wrong |
 | 2 Running | **emberlure** is a decoy: a server that looks weak, and writes down what attackers do | structure an application | hold thousands of conversations in one thread, with coroutines, and keep a service healthy for weeks |
 | 3 Engine | **cinderbox** is a runtime for WebAssembly: it runs programs you don't trust | run a service | build from a specification, and keep foreign code inside its box |
-| 4 Expert | a tool that runs a program with threads in every possible order | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
+| 4 Expert | **emberbraid** runs a program with threads in every order that matters, and shows the one that breaks it | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-**Levels 1 to 3 are written.** Level 4 follows. Each level is a program of its own, so you can start with level 2 if level 1 looks too easy.
+Each level is a program of its own, so you can start with level 2 if level 1 looks too easy.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [pngpeek](/tracks/cpp-foundations/cx09-pngpeek) and [hashhunt](/tracks/cpp-foundations/cx10-hashhunt) in the first C++ track. If you can follow those two, start here. [Ship it](/tracks/cpp-foundations/cx11-ship-it) explains CMake, which every project here uses.
@@ -82,6 +82,19 @@ Everything runs on your own computer. The visitors come from a small script.
 | F3.6 | stand up to the engine of a browser | comparing, NaN, fuzzing, an installable library |
 
 You also need `wabt`, Clang with `wasm-ld`, Python and Node. The lessons say when, and where to get them.
+
+## Level 4: emberbraid
+
+| Lesson | The program can now... | You'll learn |
+|---|---|---|
+| F4.1 | run two threads in every order, and show the bad one | fibers, a scheduler of your own, going through a tree of decisions |
+| F4.2 | say who waits for whom | deadlocks, lost wake-ups, loops that wait politely |
+| F4.3 | do the same with a small part of the runs | vector clocks, leaving out orders that repeat others, a simple judge for a clever search |
+| F4.4 | show values that are out of date | relaxed, acquire, release and `seq_cst`, data races, comparing with a formal model |
+| F4.5 | judge a stack that has no lock | linearizability, the ABA problem, testing the real code |
+| F4.6 | search programs that are too large for all orders | a queue without a lock, honest promises, random search, a library |
+
+Everything runs on one computer with Linux or macOS. For one step you can install herd7, but you don't have to.
 
 ## Related
 
