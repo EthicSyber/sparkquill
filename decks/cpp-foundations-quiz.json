@@ -529,6 +529,422 @@
       "answer": "B",
       "category": "CX4: probewatch, who is trying the doors?",
       "explanation": "A plain number without a value isn't set to anything. Write `int status = 0;` where you declare it."
+    },
+    {
+      "id": "cx05-q1",
+      "type": "multiple-choice",
+      "prompt": "A network object is made with nothing filled in and has 0 fixed bits. Why is that a security hole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zero fixed bits makes the comparison run without an end"
+        },
+        {
+          "id": "B",
+          "text": "Zero fixed bits is a real network: every address there is"
+        },
+        {
+          "id": "C",
+          "text": "An object without values can't be compared, so it crashes"
+        },
+        {
+          "id": "D",
+          "text": "The compiler fills the address in with that of the server"
+        }
+      ],
+      "answer": "B",
+      "category": "CX5: gatelist, a list of who may come in",
+      "explanation": "The starting value was valid and meant \"everyone\". A type that can't be made without real values has no such accident."
+    },
+    {
+      "id": "cx05-q2",
+      "type": "multiple-choice",
+      "prompt": "A class has a private constructor, and a function `parse` that returns `std::optional<Network>`. What does that achieve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The object can be made only once in the whole program"
+        },
+        {
+          "id": "B",
+          "text": "Other files can't call `parse` without being a member"
+        },
+        {
+          "id": "C",
+          "text": "The object is hidden from debuggers and other programs"
+        },
+        {
+          "id": "D",
+          "text": "Every object that exists has passed the checks in `parse`"
+        }
+      ],
+      "answer": "D",
+      "category": "CX5: gatelist, a list of who may come in",
+      "explanation": "There is no other way in. Code that gets such an object never has to check it again."
+    },
+    {
+      "id": "cx05-q3",
+      "type": "multiple-choice",
+      "prompt": "What does `explicit` in front of a constructor with one parameter prevent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A value turning into an object without anyone asking for it"
+        },
+        {
+          "id": "B",
+          "text": "The object from being changed after it has been made"
+        },
+        {
+          "id": "C",
+          "text": "The constructor from being called more than one time"
+        },
+        {
+          "id": "D",
+          "text": "A second constructor with a different kind of parameter"
+        }
+      ],
+      "answer": "A",
+      "category": "CX5: gatelist, a list of who may come in",
+      "explanation": "Without `explicit`, passing a plain number where an address is expected would quietly build an address. With it, you have to write the type."
+    },
+    {
+      "id": "cx05-q4",
+      "type": "multiple-choice",
+      "prompt": "One line of an allow list can't be read. Why does `gatelist` refuse the whole file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lines after a bad line are always damaged as well"
+        },
+        {
+          "id": "B",
+          "text": "A file can't be read any further after such an error"
+        },
+        {
+          "id": "C",
+          "text": "The bad line may be the one that keeps somebody out"
+        },
+        {
+          "id": "D",
+          "text": "Skipping lines would make the numbers of the rules wrong"
+        }
+      ],
+      "answer": "C",
+      "category": "CX5: gatelist, a list of who may come in",
+      "explanation": "A list that is only partly read looks healthy and gives wrong answers. Stopping with the line number gets it repaired."
+    },
+    {
+      "id": "cx06-q1",
+      "type": "multiple-choice",
+      "prompt": "An object that closes a file in its destructor is copied by accident. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The copy opens the file again, and its contents are written twice"
+        },
+        {
+          "id": "B",
+          "text": "The file is never closed, because the two objects wait for each other"
+        },
+        {
+          "id": "C",
+          "text": "Two objects close the same number, which may be another file by then"
+        },
+        {
+          "id": "D",
+          "text": "The copy gets a number of its own, and the first one stops working"
+        }
+      ],
+      "answer": "C",
+      "category": "CX6: safetemp, files that clean up after themselves",
+      "explanation": "The system hands out closed numbers again. The second close, or a write through the old object, then hits a file that has nothing to do with it."
+    },
+    {
+      "id": "cx06-q2",
+      "type": "multiple-choice",
+      "prompt": "What is left in a `std::unique_ptr` after you move it into a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: it is empty, and the function owns the object"
+        },
+        {
+          "id": "B",
+          "text": "A second pointer that may still be used for reading"
+        },
+        {
+          "id": "C",
+          "text": "The object, until the function has returned a result"
+        },
+        {
+          "id": "D",
+          "text": "A copy of the object that has to be deleted by hand"
+        }
+      ],
+      "answer": "A",
+      "category": "CX6: safetemp, files that clean up after themselves",
+      "explanation": "Moving hands over the ownership. There is one owner before and one owner after, so the object is deleted exactly once."
+    },
+    {
+      "id": "cx06-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the rule of zero advise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Set every pointer to zero before the destructor gives back the memory"
+        },
+        {
+          "id": "B",
+          "text": "Let members own things, so your class needs no destructor of its own"
+        },
+        {
+          "id": "C",
+          "text": "Write a program that has zero warnings before you write a destructor"
+        },
+        {
+          "id": "D",
+          "text": "Give a class no members, so that nothing in it has to be cleaned up"
+        }
+      ],
+      "answer": "B",
+      "category": "CX6: safetemp, files that clean up after themselves",
+      "explanation": "When each small member looks after one thing, the compiler combines the right destructor and move functions for you."
+    },
+    {
+      "id": "cx06-q4",
+      "type": "multiple-choice",
+      "prompt": "A program checks that `/tmp/report.txt` doesn't exist and then creates it. What can an attacker do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read the answer of the check and guess the contents"
+        },
+        {
+          "id": "B",
+          "text": "Delete the folder `/tmp`, so that the check never ends"
+        },
+        {
+          "id": "C",
+          "text": "Make the check run twice, which creates two files"
+        },
+        {
+          "id": "D",
+          "text": "Put a link there between the check and the creation"
+        }
+      ],
+      "answer": "D",
+      "category": "CX6: safetemp, files that clean up after themselves",
+      "explanation": "Then your program writes wherever the link points. `mkstemp` picks a random name and creates the file in one step, and refuses if it exists."
+    },
+    {
+      "id": "cx07-q1",
+      "type": "multiple-choice",
+      "prompt": "How does `emberconf` save a file so that a crash can't ruin it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Empty the old file first, then write the new settings into it"
+        },
+        {
+          "id": "B",
+          "text": "Write the settings twice into the same file, one after the other"
+        },
+        {
+          "id": "C",
+          "text": "Lock the file, write into it, and unlock it when that is done"
+        },
+        {
+          "id": "D",
+          "text": "Write a new file next to it, then rename it over the old one"
+        }
+      ],
+      "answer": "D",
+      "category": "CX7: emberconf, settings that survive anything",
+      "explanation": "The old file stays complete until the rename, and the rename happens completely or not at all. Whoever reads the file sees all of the old or all of the new."
+    },
+    {
+      "id": "cx07-q2",
+      "type": "multiple-choice",
+      "prompt": "An exception is thrown. What happens to the local objects between the `throw` and the `catch`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They stay in memory until the program has ended"
+        },
+        {
+          "id": "B",
+          "text": "Their destructors run, the innermost ones first"
+        },
+        {
+          "id": "C",
+          "text": "They are copied into the exception for the report"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, unless the `catch` names each one of them"
+        }
+      ],
+      "answer": "B",
+      "category": "CX7: emberconf, settings that survive anything",
+      "explanation": "This is why types that own something are safe with exceptions: files are closed and memory is given back on the way out."
+    },
+    {
+      "id": "cx07-q3",
+      "type": "multiple-choice",
+      "prompt": "A user types a setting wrongly in a file. Which way of reporting fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`std::expected`, since such errors are part of the job"
+        },
+        {
+          "id": "B",
+          "text": "An exception, since typing mistakes are very rare"
+        },
+        {
+          "id": "C",
+          "text": "`std::abort`, since the file can't be trusted any more"
+        },
+        {
+          "id": "D",
+          "text": "A printed warning, and then a guess at what was meant"
+        }
+      ],
+      "answer": "A",
+      "category": "CX7: emberconf, settings that survive anything",
+      "explanation": "The caller will want to deal with it, and the type makes the possible error visible. Exceptions fit rare trouble that can't be handled on the spot."
+    },
+    {
+      "id": "cx07-q4",
+      "type": "multiple-choice",
+      "prompt": "What is the strong promise of a function that changes an object?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it fails, the object is empty but safe to use"
+        },
+        {
+          "id": "B",
+          "text": "It never fails, whatever values are passed to it"
+        },
+        {
+          "id": "C",
+          "text": "If it fails, the object is just as it was before"
+        },
+        {
+          "id": "D",
+          "text": "It tries again until the change has worked"
+        }
+      ],
+      "answer": "C",
+      "category": "CX7: emberconf, settings that survive anything",
+      "explanation": "Do everything that can fail on the side, and then switch in one step that can't fail halfway."
+    },
+    {
+      "id": "cx08-q1",
+      "type": "multiple-choice",
+      "prompt": "In a ring of 8 places, the next place is 2 and you want the item 5 before it. Why is `(next - 5) % size` dangerous with sizes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`%` can't be used with sizes and always gives back zero"
+        },
+        {
+          "id": "B",
+          "text": "The result is negative, which the sanitizers report as an error"
+        },
+        {
+          "id": "C",
+          "text": "2 - 5 wraps around to a huge number, and `%` makes it look valid"
+        },
+        {
+          "id": "D",
+          "text": "It is slow, because the ring is copied for each subtraction"
+        }
+      ],
+      "answer": "C",
+      "category": "CX8: ringlog, the last thousand events",
+      "explanation": "Sizes have no negative numbers. With some ring sizes the result is even right, which hides the bug. Count forward from the oldest item instead."
+    },
+    {
+      "id": "cx08-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a concept in front of a template do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It says what the type must be able to do"
+        },
+        {
+          "id": "B",
+          "text": "It makes the template faster for small types"
+        },
+        {
+          "id": "C",
+          "text": "It lists the names of the types to compile"
+        },
+        {
+          "id": "D",
+          "text": "It checks the values while the program runs"
+        }
+      ],
+      "answer": "A",
+      "category": "CX8: ringlog, the last thousand events",
+      "explanation": "If a type doesn't fit, the compiler names the missing demand where the template is used, and keeps out types that would compile but do the wrong thing."
+    },
+    {
+      "id": "cx08-q3",
+      "type": "multiple-choice",
+      "prompt": "Your container has `begin()` and `end()` with proper iterators. What do you get for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can be shared between threads without any locks"
+        },
+        {
+          "id": "B",
+          "text": "It grows by itself when there is no more room in it"
+        },
+        {
+          "id": "C",
+          "text": "The compiler checks every index before the program runs"
+        },
+        {
+          "id": "D",
+          "text": "`for` loops and the standard algorithms work with it"
+        }
+      ],
+      "answer": "D",
+      "category": "CX8: ringlog, the last thousand events",
+      "explanation": "Iterators are the common language between containers and the library, so sorting, searching and views need no special version for yours."
+    },
+    {
+      "id": "cx08-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you test a clever container for mistakes you haven't thought of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read the code twice, from the top and from the bottom"
+        },
+        {
+          "id": "B",
+          "text": "Run it beside a simple version and compare every answer"
+        },
+        {
+          "id": "C",
+          "text": "Test it with the largest size that fits into memory"
+        },
+        {
+          "id": "D",
+          "text": "Compile it with two compilers and compare the warnings"
+        }
+      ],
+      "answer": "B",
+      "category": "CX8: ringlog, the last thousand events",
+      "explanation": "The simple version is easy to trust. If both agree for many sizes and counts, a mistake in the clever one has few places to hide."
     }
   ]
 }

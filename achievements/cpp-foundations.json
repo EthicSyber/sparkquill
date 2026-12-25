@@ -75,6 +75,64 @@
           "cpp-foundations/cx04-probewatch"
         ]
       }
+    },
+    {
+      "id": "default-deny",
+      "name": "Implicit deny",
+      "tier": "foothold",
+      "about": "You built an access list where nobody gets in by accident, not even through an empty object.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx05-gatelist"
+        ]
+      }
+    },
+    {
+      "id": "no-residue",
+      "name": "No residue",
+      "tier": "foothold",
+      "about": "You wrote files that nobody else can open and that vanish on every way out.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx06-safetemp"
+        ]
+      }
+    },
+    {
+      "id": "blast-proof",
+      "name": "Atomic swap",
+      "tier": "foothold",
+      "about": "You made every step of saving a file fail once, and never lost a setting.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx07-emberconf"
+        ]
+      }
+    },
+    {
+      "id": "flight-recorder",
+      "name": "Flight recorder",
+      "tier": "foothold",
+      "about": "You built a ring that remembers the last events before the crash, and proved it against a simple one.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx08-ringlog"
+        ]
+      }
+    },
+    {
+      "id": "invariant-keeper",
+      "name": "Load bearing",
+      "tier": "escalation",
+      "about": "You wrote four types that can't exist in a wrong state, leak what they own or fail halfway.",
+      "needs": {
+        "lessons": [
+          "cpp-foundations/cx05-gatelist",
+          "cpp-foundations/cx06-safetemp",
+          "cpp-foundations/cx07-emberconf",
+          "cpp-foundations/cx08-ringlog"
+        ]
+      }
     }
   ]
 }

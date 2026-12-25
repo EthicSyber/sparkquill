@@ -270,7 +270,7 @@ One track per language with four large programs, from solid to expert, each grow
 Longer tracks that end in full-scale projects, released in stages next to the milestones above.
 
 - 🔨 **Java from the ground up**, with secure coding in every lesson: ✅ part 1, first programs (JV0–JV6, 2.2.0); ✅ part 2, real tools: collections, errors, files, tests, logs, dates (JV7–JV12, 2.4.0); ⬜ part 3, programs that face the internet: databases, web, threads, untrusted data, passwords and encryption, shipping; ⬜ Java full scale, four large programs
-- 🔨 **C++ from the ground up** (CX0–CX11), secure and robust coding in every lesson: ✅ CX0–CX4, first tools (2.3.0); ⬜ CX5–CX8, types you can trust; ⬜ CX9–CX11, files, threads and shipping; ⬜ then a C++ reference and full-scale projects
+- 🔨 **C++ from the ground up** (CX0–CX11), secure and robust coding in every lesson: ✅ CX0–CX4, first tools (2.3.0); ✅ CX5–CX8, types you can trust (2.5.0); ⬜ CX9–CX11, files, threads and shipping; ⬜ then a C++ reference and full-scale projects
 - ✅ **Django track** (D0–D22): a command vault, the Emberdesk help desk, then full-scale projects. All lessons written
 
 ## v2.0: Sharing ✅ (2026-12-25)

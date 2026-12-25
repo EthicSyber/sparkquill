@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-25
+
+### Added
+
+- **C++ from the ground up**, part 2: types you can trust. Four more lessons are written, nine of twelve so far. You build **gatelist** (who may come in?), **safetemp** (temporary files that nobody else can open and that always disappear), **emberconf** (settings that survive a crash at any moment) and **ringlog** (the last events before something broke), and learn classes, ownership and moving, exceptions and `std::expected`, templates and concepts on the way. Each one starts with a careless version that fails for real: an access list that lets everyone in, a log line that ends up in somebody's diary, settings lost halfway through saving, and a recorder that remembers the wrong event.
+- 16 questions in the C++ lesson quiz, 36 in all, and five achievements, from **Implicit deny** to **Load bearing**.
+
 ## [2.4.1] - 2026-12-25
 
 ### Added
@@ -2152,7 +2159,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.4.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/EthicSyber/sparkquill/compare/v2.4.1...v2.5.0
 [2.4.1]: https://github.com/EthicSyber/sparkquill/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/EthicSyber/sparkquill/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/EthicSyber/sparkquill/compare/v2.2.0...v2.3.0
