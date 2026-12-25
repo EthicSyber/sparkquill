@@ -126,8 +126,6 @@ public Renewal renew(String token) {
     }
     return store.endSessionTradedFrom(old).<Renewal>map(Renewal.Stolen::new).orElseGet(Renewal.Refused::new);
 }
-
-/** For the day a laptop gets lost. */
 ```
 
 ```java
@@ -145,9 +143,6 @@ public boolean tradeSession(String oldFingerprint, String newFingerprint, Instan
 public Optional<UserName> endSessionTradedFrom(String oldFingerprint) {
     return ask("DELETE FROM session WHERE previous = ? RETURNING name", oldFingerprint).map(UserName::new);
 }
-
-@Override
-public void addPublicKey(PublicKeyEntry key, Instant neededUntil) {
 ```
 
 Who's the thief, Ada or Mallory? We can't know. Maybe Mallory came first, maybe Ada. So the session ends for both. Ada signs in again with the password, and Mallory can't.
@@ -165,8 +160,6 @@ Look at the SQL again: each `UPDATE` has all its conditions in its `WHERE`. We n
 public void signOutEverywhere(String token) {
     whoIs(token).ifPresent(store::removeSessions);
 }
-
-public void signOut(String token) {
 ```
 
 For the lost laptop, that's the button people look for. It's one line, because the sessions are in a table. With tokens that know everything, it would be a project.

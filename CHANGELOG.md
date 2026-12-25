@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-25
+
+### Added
+
+- **Java full scale, level 3: kilnscript**, five lessons (F3.1–F3.5). You build a small language whose scripts strangers may write: a parser that no bracket storm can crash, a checker, a tank of fuel that stops every endless script at the same place on every computer, and a compiler that makes real Java classes, about thirty times faster than the interpreter. Then ten thousand random scripts compare both, planted mistakes show how good your tests really are, and a test reads every call in the finished classes to prove that a script can only use the doors you've opened.
+- 20 more quiz questions, and six achievements, from **Bracket storm weathered** to **Language founder**.
+
+### Fixed
+
+- Some excerpts of code in F2.2, F2.3 and F2.4 showed more lines than the text talks about.
+
 ## [2.11.0] - 2026-12-25
 
 ### Added
@@ -2206,7 +2217,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.11.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.12.0...HEAD
+[2.12.0]: https://github.com/EthicSyber/sparkquill/compare/v2.11.0...v2.12.0
 [2.11.0]: https://github.com/EthicSyber/sparkquill/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/EthicSyber/sparkquill/compare/v2.9.0...v2.10.0
 [2.9.0]: https://github.com/EthicSyber/sparkquill/compare/v2.8.0...v2.9.0

@@ -451,7 +451,6 @@ SqliteStore(String file) {
                     ) STRICT
                     """);
             st.execute("""
-                    CREATE TABLE IF NOT EXISTS session (
 ```
 
 `synchronous = FULL` makes SQLite wait until the disk says it has everything. That costs a few milliseconds for each sign-up. In exchange, "welcome" is a promise. You'll test that promise in F2.4 with `kill -9`.

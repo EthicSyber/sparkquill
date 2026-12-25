@@ -360,8 +360,6 @@ private static long maxConnections() {
     long files = isUnix ? ManagementFactory.getPlatformMXBean(UnixOperatingSystemMXBean.class).getMaxFileDescriptorCount() : 2_000;
     return Math.clamp(files / 2, 10, 1_000);
 }
-
-/** Longer than any answer takes. */
 ```
 
 And second: whatever Java wants to load should be loaded before the first stranger comes. So the server asks itself for its health once, and only then says that it's ready:

@@ -1050,6 +1050,526 @@
       "answer": "B",
       "category": "F2.5: For weeks",
       "explanation": "In WAL mode, changes go into a second file first. `VACUUM INTO` writes a complete copy of one moment."
+    },
+    {
+      "id": "f31-q1",
+      "type": "multiple-choice",
+      "prompt": "Shop owners write price rules in Java, and your program runs them with JShell. What's the danger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rule can only be one line long"
+        },
+        {
+          "id": "B",
+          "text": "A rule can do whatever your program can do"
+        },
+        {
+          "id": "C",
+          "text": "A rule runs in another time zone"
+        },
+        {
+          "id": "D",
+          "text": "A rule must be compiled twice"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: Reading what a stranger wrote",
+      "explanation": "It can read environment variables, open files and start programs. A language of your own only knows what you put into it."
+    },
+    {
+      "id": "f31-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does kilnscript allow only the letters a to z in names?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java can't store any other letters"
+        },
+        {
+          "id": "B",
+          "text": "Other letters take up too much memory"
+        },
+        {
+          "id": "C",
+          "text": "The parser would have to run twice"
+        },
+        {
+          "id": "D",
+          "text": "Two names could look the same and be different"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: Reading what a stranger wrote",
+      "explanation": "A Cyrillic а looks exactly like a Latin a. No reviewer could tell `admin` and its twin apart."
+    },
+    {
+      "id": "f31-q3",
+      "type": "multiple-choice",
+      "prompt": "A parser calls itself for each opening bracket. What does an attacker send?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hundred thousand opening brackets"
+        },
+        {
+          "id": "B",
+          "text": "A bracket that is closed twice"
+        },
+        {
+          "id": "C",
+          "text": "A script without any brackets"
+        },
+        {
+          "id": "D",
+          "text": "Brackets of two different kinds"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: Reading what a stranger wrote",
+      "explanation": "Every level needs a piece of the stack. Without a limit, a small file ends the program with a `StackOverflowError`."
+    },
+    {
+      "id": "f31-q4",
+      "type": "multiple-choice",
+      "prompt": "How does the parser read `10 - 3 - 2` as `(10 - 3) - 2`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reads the line from right to left, one sign at a time"
+        },
+        {
+          "id": "B",
+          "text": "It puts brackets around the first two numbers it finds"
+        },
+        {
+          "id": "C",
+          "text": "It only goes on for signs that are stronger than the last one"
+        },
+        {
+          "id": "D",
+          "text": "It computes each part as soon as it has read a number"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: Reading what a stranger wrote",
+      "explanation": "The second minus is as strong as the first, not stronger. So it's left to the caller, which already has `10 - 3`."
+    },
+    {
+      "id": "f32-q1",
+      "type": "multiple-choice",
+      "prompt": "A script runs in a thread of its own and never ends. How do you stop it from outside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With `thread.interrupt()`"
+        },
+        {
+          "id": "B",
+          "text": "With `thread.stop()`"
+        },
+        {
+          "id": "C",
+          "text": "With `System.gc()`"
+        },
+        {
+          "id": "D",
+          "text": "Not at all: it has to stop itself"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: The judge",
+      "explanation": "`interrupt()` only asks, and `stop()` doesn't work any more. So the script checks its fuel in every round of a loop."
+    },
+    {
+      "id": "f32-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is fuel better than a limit in seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fuel is refilled by itself after a while"
+        },
+        {
+          "id": "B",
+          "text": "The same script always stops at the same place"
+        },
+        {
+          "id": "C",
+          "text": "Seconds can't be measured inside a loop"
+        },
+        {
+          "id": "D",
+          "text": "A script can read how much fuel is left"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: The judge",
+      "explanation": "With a clock, a script works on a fast computer and fails on a busy one."
+    },
+    {
+      "id": "f32-q3",
+      "type": "multiple-choice",
+      "prompt": "Each round of a loop costs one unit. How did a script still burn a hundred times more time than intended?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It used a loop inside of another loop"
+        },
+        {
+          "id": "B",
+          "text": "It called a function that didn't exist"
+        },
+        {
+          "id": "C",
+          "text": "It compared two very long texts in each round"
+        },
+        {
+          "id": "D",
+          "text": "It stored its result in many variables"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: The judge",
+      "explanation": "A limit counts one thing, and the attacker uses another. Whatever takes longer for larger values has to cost more."
+    },
+    {
+      "id": "f32-q4",
+      "type": "multiple-choice",
+      "prompt": "The checker turns the tree into a second kind of tree. What's gained?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the second one, types and names can't be wrong"
+        },
+        {
+          "id": "B",
+          "text": "The second one needs no memory of its own"
+        },
+        {
+          "id": "C",
+          "text": "The second one can be read by people"
+        },
+        {
+          "id": "D",
+          "text": "The second one runs without any fuel"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: The judge",
+      "explanation": "Turn it into your own type once, at the border. Whoever gets the second tree has nothing left to check."
+    },
+    {
+      "id": "f33-q1",
+      "type": "multiple-choice",
+      "prompt": "A script is translated into Java source, and quotes are escaped. How did a text still break out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a text that was longer than one line"
+        },
+        {
+          "id": "B",
+          "text": "With a quote at the very end of the script"
+        },
+        {
+          "id": "C",
+          "text": "With `\\u0022`, another way to write a quote"
+        },
+        {
+          "id": "D",
+          "text": "With a second backslash after the first one"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: Real classes",
+      "explanation": "Java replaces such things before it looks for texts. A value became a command, so don't glue code together."
+    },
+    {
+      "id": "f33-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Java's verifier do with a class that we've made ourselves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It refuses instructions that don't fit together"
+        },
+        {
+          "id": "B",
+          "text": "It makes the class faster before it runs"
+        },
+        {
+          "id": "C",
+          "text": "It checks if the results will be right"
+        },
+        {
+          "id": "D",
+          "text": "It removes the calls that are dangerous"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: Real classes",
+      "explanation": "A mistake in our compiler becomes a `VerifyError`. But the verifier only knows what's possible, and not what's right."
+    },
+    {
+      "id": "f33-q3",
+      "type": "multiple-choice",
+      "prompt": "A long script became a method with 74,103 bytes, and Java allows 65,535. What does kilnscript do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks Java for a larger method"
+        },
+        {
+          "id": "B",
+          "text": "It leaves out the end of the script"
+        },
+        {
+          "id": "C",
+          "text": "It compiles the script a second time"
+        },
+        {
+          "id": "D",
+          "text": "It lets the slow interpreter run this script"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: Real classes",
+      "explanation": "That works because both do exactly the same, down to the fuel. Nobody notices more than the time."
+    },
+    {
+      "id": "f33-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you measure how fast a piece of Java code is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run it once, right after the start"
+        },
+        {
+          "id": "B",
+          "text": "Run it several times, and use the result"
+        },
+        {
+          "id": "C",
+          "text": "Count the lines of its bytecode"
+        },
+        {
+          "id": "D",
+          "text": "Run it with a very small input"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: Real classes",
+      "explanation": "The first runs measure the warming up. And if nobody uses the result, Java may leave out the work."
+    },
+    {
+      "id": "f34-q1",
+      "type": "multiple-choice",
+      "prompt": "Random scripts are run in two ways. Where does the right answer come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From a list that was written by hand"
+        },
+        {
+          "id": "B",
+          "text": "From the simple version, which acts as the judge"
+        },
+        {
+          "id": "C",
+          "text": "From the most common result of all runs"
+        },
+        {
+          "id": "D",
+          "text": "From the comments in the random scripts"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: Twins",
+      "explanation": "You need no examples with results. Whenever two things should do the same, one can check the other."
+    },
+    {
+      "id": "f34-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the test for random scripts also demand that every kind of ending has happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each ending needs a different seed to start"
+        },
+        {
+          "id": "B",
+          "text": "Java remembers only the last five endings"
+        },
+        {
+          "id": "C",
+          "text": "The scripts would otherwise run in parallel"
+        },
+        {
+          "id": "D",
+          "text": "Harmless scripts would agree and prove nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: Twins",
+      "explanation": "A generator that only makes easy scripts gives you a green test that has compared almost nothing."
+    },
+    {
+      "id": "f34-q3",
+      "type": "multiple-choice",
+      "prompt": "You plant a mistake in your program, and all tests stay green. What have you learned?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tests wouldn't notice such a mistake"
+        },
+        {
+          "id": "B",
+          "text": "The mistake has no effect on anybody"
+        },
+        {
+          "id": "C",
+          "text": "The compiler has repaired the mistake"
+        },
+        {
+          "id": "D",
+          "text": "The program is safe from this mistake"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: Twins",
+      "explanation": "That's mutation testing. Of seven planted mistakes, twelve careful tests missed four."
+    },
+    {
+      "id": "f34-q4",
+      "type": "multiple-choice",
+      "prompt": "Two versions were compared with 30,000 scripts, and a wrong multiplication wasn't found. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The scripts contained no multiplications"
+        },
+        {
+          "id": "B",
+          "text": "The mistake only appears on slow computers"
+        },
+        {
+          "id": "C",
+          "text": "Both versions called the same wrong method"
+        },
+        {
+          "id": "D",
+          "text": "The numbers were rounded before comparing"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: Twins",
+      "explanation": "Two witnesses who read the same newspaper are one witness. For what they share, you need another judge, such as `BigInteger`."
+    },
+    {
+      "id": "f35-q1",
+      "type": "multiple-choice",
+      "prompt": "A template may contain `{user.name}`, and the method is found with reflection. What's wrong with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name of a user could contain a bracket"
+        },
+        {
+          "id": "B",
+          "text": "Reflection only finds methods with arguments"
+        },
+        {
+          "id": "C",
+          "text": "The template can be used for one user only"
+        },
+        {
+          "id": "D",
+          "text": "`{user.getClass...}` leads to the rest of the program"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Doors in the cage",
+      "explanation": "Everything is open until somebody closes it. Turn it around: only the gates that you've written exist."
+    },
+    {
+      "id": "f35-q2",
+      "type": "multiple-choice",
+      "prompt": "How does kilnscript prove that a script can't do more than allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs every script once in an empty folder first"
+        },
+        {
+          "id": "B",
+          "text": "It lists every call in thousands of finished classes"
+        },
+        {
+          "id": "C",
+          "text": "It searches the scripts for dangerous words"
+        },
+        {
+          "id": "D",
+          "text": "It asks the author of the script to confirm it"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Doors in the cage",
+      "explanation": "Don't look at the plan, look at the result. The list has 17 methods, and that's the whole world of a script."
+    },
+    {
+      "id": "f35-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a gate to the outside cost fuel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gates can only be used once by each script"
+        },
+        {
+          "id": "B",
+          "text": "Java charges for each call between two classes"
+        },
+        {
+          "id": "C",
+          "text": "One call can cause far more work than a step of a script"
+        },
+        {
+          "id": "D",
+          "text": "The script would otherwise forget the answer"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Doors in the cage",
+      "explanation": "A million free questions to a database are an attack, even if the script itself hardly does anything."
+    },
+    {
+      "id": "f35-q4",
+      "type": "multiple-choice",
+      "prompt": "Rules are changed often, and each version becomes a new class. Why use hidden classes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They go away when nobody uses them any more"
+        },
+        {
+          "id": "B",
+          "text": "They can't be seen by the garbage collector"
+        },
+        {
+          "id": "C",
+          "text": "They take up less space than other classes"
+        },
+        {
+          "id": "D",
+          "text": "They can be changed after they've been loaded"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Doors in the cage",
+      "explanation": "A normal class stays as long as its class loader. After 100,000 changes, all of them were still there."
     }
   ]
 }

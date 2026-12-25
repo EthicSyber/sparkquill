@@ -298,106 +298,19 @@ What if Ada buys a new laptop in the middle of the siege? Then they have to wait
 Behind a proxy, all requests come from the proxy. The real address is in a header called `X-Forwarded-For`. And headers are written by... whoever sends the request:
 
 ```java
-/** The service as others see it: a handful of addresses, and a number for every answer. */
-final class Server implements AutoCloseable {
-    private static final int MAX_BODY = 2_000;
-    private static final System.Logger LOG = System.getLogger("flamewarden");
-
-    private final HttpServer http;
-    private final ExecutorService visitors = Executors.newVirtualThreadPerTaskExecutor();
-    private final Accounts accounts;
-    private final boolean behindProxy;
-
-    Server(int port, boolean behindProxy, Accounts accounts) throws IOException {
-        this.accounts = accounts;
-        this.behindProxy = behindProxy;
-        http = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
-        http.setExecutor(visitors);
-        http.createContext("/", this::handle);
-        http.start();
-    }
-
-    int port() {
-        return http.getAddress().getPort();
-    }
-
-    private record Answer(int status, String text) {}
-
-    private static final Answer TOO_MANY = new Answer(429, "too many tries, please wait");
-
-    private void handle(HttpExchange request) throws IOException {
-        try (request) {
-            Answer answer;
-            try {
-                answer = route(request);
-            } catch (IllegalArgumentException e) {
-                answer = new Answer(400, "bad request");
-            } catch (BusyException e) {
-                request.getResponseHeaders().set("Retry-After", "5");
-                answer = new Answer(503, "busy, please try again");
-            } catch (RuntimeException e) {
-                LOG.log(Level.ERROR, "request failed", e);
-                answer = new Answer(500, "something went wrong");
-            }
-            byte[] bytes = (answer.text() + "\n").getBytes(StandardCharsets.UTF_8);
-            request.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
-            request.getResponseHeaders().set("Cache-Control", "no-store");
-            request.sendResponseHeaders(answer.status(), bytes.length);
-            request.getResponseBody().write(bytes);
+private Visitor visitor(HttpExchange request) {
+    InetAddress address = request.getRemoteAddress().getAddress();
+    List<String> forwarded = request.getRequestHeaders().get("X-Forwarded-For");
+    if (behindProxy) {
+        if (forwarded == null) {
+            throw new IllegalArgumentException("this didn't come through the proxy");
         }
+        String all = forwarded.getLast();
+        address = InetAddress.ofLiteral(all.substring(all.lastIndexOf(',') + 1).strip());
     }
-
-    private Answer route(HttpExchange request) throws IOException, BusyException {
-        return switch (request.getRequestMethod() + " " + request.getRequestURI().getPath()) {
-            case "GET /health" -> new Answer(200, "ok");
-            case "POST /signup" -> signUp(form(request), visitor(request));
-            case "POST /login" -> signIn(form(request), visitor(request));
-            case "GET /me" -> accounts.whoIs(token(request)).map(name -> new Answer(200, name.text())).orElse(new Answer(401, "please sign in"));
-            case "POST /logout" -> {
-                accounts.signOut(token(request));
-                yield new Answer(200, "goodbye");
-            }
-            default -> new Answer(404, "not found");
-        };
-    }
-
-    private Answer signUp(Form form, Visitor visitor) throws BusyException {
-        return switch (accounts.signUp(form.get("name"), form.get("password"), visitor)) {
-            case WELCOME -> new Answer(201, "welcome");
-            case BAD_NAME -> new Answer(400, "a name has 3 to 30 characters: a to z, 0 to 9, _ and -");
-            case BAD_PASSWORD -> new Answer(400, "a password has 10 to 200 characters");
-            case NAME_TAKEN -> new Answer(409, "this name is taken");
-            case TOO_MANY_TRIES -> TOO_MANY;
-        };
-    }
-
-    private Answer signIn(Form form, Visitor visitor) throws BusyException {
-        return switch (accounts.signIn(form.get("name"), form.get("password"), visitor)) {
-            case SignIn.Welcome(String token, String device) -> new Answer(200, "session " + token + "\ndevice " + device);
-            case SignIn.Refused() -> new Answer(401, "wrong name or password");
-            case SignIn.TooManyTries() -> TOO_MANY;
-        };
-    }
-
-    /**
-     * Behind a proxy, every request comes from the proxy, and it adds the real address at the END of X-Forwarded-For.
-     * Everything before that was sent by the visitor, who can write what they like.
-     */
-    private Visitor visitor(HttpExchange request) {
-        InetAddress address = request.getRemoteAddress().getAddress();
-        List<String> forwarded = request.getRequestHeaders().get("X-Forwarded-For");
-        if (behindProxy) {
-            if (forwarded == null) {
-                throw new IllegalArgumentException("this didn't come through the proxy");
-            }
-            String all = forwarded.getLast();
-            address = InetAddress.ofLiteral(all.substring(all.lastIndexOf(',') + 1).strip());
-        }
-        String device = request.getRequestHeaders().getFirst("Device");
-        return new Visitor(Visitor.placeOf(address), device == null ? "" : device);
-    }
-
-    private static Form form(HttpExchange request) throws IOException {
+    String device = request.getRequestHeaders().getFirst("Device");
+    return new Visitor(Visitor.placeOf(address), device == null ? "" : device);
+}
 ```
 
 If Mallory sends `X-Forwarded-For: 192.0.2.99`, the proxy adds the true address at the **end**: `192.0.2.99, 203.0.113.7`. Many programs read the first one, and then every request comes from a new place. We read the last one, and only if we were started with `--behind-proxy`. Without a proxy, nobody added anything, and the whole header is made up.

@@ -11,11 +11,11 @@ A service that you can leave alone, and that tells you what you need to know. Th
 
 ```text
 $ java -jar target/flamewarden-1.0.0.jar --behind-proxy
-2026-12-25T21:23:49Z flamewarden listens on http://localhost:8080
-2026-12-25T21:23:49Z SIGNED_UP name=ada place=198.51.100.7
-2026-12-25T21:23:49Z SIGNED_IN name=ada place=198.51.100.7
-2026-12-25T21:23:49Z WRONG_PASSWORD name=ada place=203.0.113.9
-2026-12-25T21:23:49Z WRONG_PASSWORD name=correct-horse-battery place=203.0.113.9
+2026-12-25T21:50:19Z flamewarden listens on http://localhost:8080
+2026-12-25T21:50:19Z SIGNED_UP name=ada place=198.51.100.7
+2026-12-25T21:50:19Z SIGNED_IN name=ada place=198.51.100.7
+2026-12-25T21:50:19Z WRONG_PASSWORD name=ada place=203.0.113.9
+2026-12-25T21:50:20Z WRONG_PASSWORD name=correct-horse-battery place=203.0.113.9
 ```
 
 And the numbers, for you alone:
@@ -33,7 +33,7 @@ flamewarden_signed_out_total 0
 flamewarden_cleaned_up_total 0
 flamewarden_failed_total 0
 flamewarden_waiting 0
-flamewarden_memory_bytes 37000448
+flamewarden_memory_bytes 37169664
 ```
 
 ## What you'll learn
@@ -190,8 +190,6 @@ public int removeExpired(Instant now, int atMost) {
             + change("DELETE FROM device WHERE rowid IN (SELECT rowid FROM device WHERE expires <= ? LIMIT ?)", time, atMost)
             + change("DELETE FROM public_key WHERE needed <= ?", time);
 }
-
-/** A complete copy as of this moment, while everybody else goes on working. */
 ```
 
 SQLite has no `LIMIT` for `DELETE` in its normal build, so an inner `SELECT` picks the rows. An index on `expires` finds them without reading the whole table. Between two bites, there's a pause of 20 ms, and whoever waits gets their turn.
@@ -2036,6 +2034,4 @@ It could be a password in the wrong field, or a text with a line break that forg
 
 ## Checkpoint
 
-flamewarden runs, and level 2 is done. You've kept a program alive among people who mean harm. In level 3 you'll build something that others usually import: a language. **kilnscript** turns small scripts into real Java classes, and can't do more than you allow, whoever wrote the script. It follows in one of the next versions.
-
-Until then: put flamewarden in front of something of your own.
+flamewarden runs, and level 2 is done. You've kept a program alive among people who mean harm. In level 3 you'll build something that others usually import: a language. **kilnscript** turns small scripts into real Java classes, and can't do more than you allow, whoever wrote the script. Next: [reading what a stranger wrote](/tracks/java-full-scale/f3-1-reading).

@@ -21,7 +21,7 @@ This track answers that by building. There are four levels, and each one is **on
 | 3 Engine | **kilnscript** is a small language that is turned into real Java classes, and can't do more than you allow | run a service | build what others import: from a design, fast, and measured |
 | 4 Expert | **forgequorum** is a ledger on several machines that stays right even when some of them lie | build an engine | say exactly what a program promises, and let a machine search for the case that breaks it |
 
-**Levels 1 and 2 are written.** The other two follow, in this order.
+**Levels 1 to 3 are written.** The last one follows.
 
 > [!TIP]
 > Not sure you're ready? The first lesson expects about as much as [Java from the ground up](/tracks/java-foundations). If you can follow [Maven and tests](/tracks/java-foundations/jv10-maven-and-tests) and [Ship it](/tracks/java-foundations/jv18-ship-it) there, start here.
@@ -66,6 +66,18 @@ emberscope works on real libraries: the ones in your own projects.
 | F2.5 | run for weeks | cleaning in small bites, a journal, an alarm, backups, systemd with few rights |
 
 flamewarden uses one library, the driver for SQLite. Everything else comes with Java.
+
+## Level 3: kilnscript
+
+| Lesson | The language can now... | You'll learn |
+|---|---|---|
+| F3.1 | be read, and say where a script is wrong | lexer, parser, how strongly signs bind, limits for everything that calls itself |
+| F3.2 | refuse nonsense and run the rest | types, an interpreter, fuel, finding out what things really cost |
+| F3.3 | become real Java classes | bytecode, the Class-File API, the verifier, honest measuring |
+| F3.4 | prove that both ways give the same answer | random programs, comparing two versions, planting mistakes |
+| F3.5 | do exactly what you allow | gates with a price, checking finished classes, classes that go away |
+
+kilnscript needs nothing but Java 25.
 
 ## Related
 
