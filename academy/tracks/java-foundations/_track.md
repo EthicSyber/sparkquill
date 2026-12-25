@@ -46,13 +46,16 @@ Banks, shops, airlines, hospitals and phone networks run on Java, and so do many
 | JV10 | A shop as a Maven project, with tests | Test what must never happen |
 | JV11 | `ashlog`, a log analyzer | Limit the work a stranger can cause |
 | JV12 | `passlink`, links that work once | A deadline is an `Instant` |
+| JV13 | `bank`, accounts in a database | A value never becomes a command |
+| JV14 | A guest book on the web | Escape where you show it |
+| JV15 | `seats`, a ticket desk under a storm | Check and change in one step |
+| JV16 | `signup`, a strict reader for JSON | Your own type, once, at the border |
+| JV17 | `safebox`, passwords and encryption | Use what experts built |
+| JV18 | A release that others can check | Know what's in your program |
 
-These thirteen are written. Part 1 (JV0–JV6) takes you from the first line to complete programs, and part 2 (JV7–JV12) to tools other people can use.
+The path has three parts. **Part 1** (JV0–JV6) takes you from the first line to complete programs. **Part 2** (JV7–JV12) builds tools that other people can use. **Part 3** (JV13–JV18) opens them to the internet: databases, the web, many visitors at once, data from strangers, secrets, and a proper release.
 
-**Still to come**, in this order:
-
-- **Part 3, programs that face the internet:** databases without SQL injection, web clients and servers, many things at once with virtual threads, data from strangers, passwords and encryption, and shipping a program with its dependencies checked.
-- **Java full scale:** four large programs, from solid to expert, in a track of its own.
+**Still to come:** Java full scale, four large programs from solid to expert, in a track of its own.
 
 ## Setup
 

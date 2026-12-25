@@ -181,6 +181,100 @@
           "java-foundations/jv12-dates-and-times"
         ]
       }
+    },
+    {
+      "id": "injection-proof",
+      "name": "Injection proof",
+      "tier": "foothold",
+      "about": "You opened every account with one quotation mark, and then sent values where they can't be commands.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv13-databases"
+        ]
+      }
+    },
+    {
+      "id": "script-stopper",
+      "name": "Script stopper",
+      "tier": "foothold",
+      "about": "You put a script into a guest book, and built one that shows it as harmless text.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv14-web"
+        ]
+      }
+    },
+    {
+      "id": "race-condition-closer",
+      "name": "Race condition closer",
+      "tier": "foothold",
+      "about": "You sold a hundred seats almost ten thousand times, and then exactly a hundred times.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv15-many-at-once"
+        ]
+      }
+    },
+    {
+      "id": "border-guard",
+      "name": "Border guard",
+      "tier": "foothold",
+      "about": "You became an administrator with one extra field, and built a reader that lets nothing extra in.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv16-data-from-strangers"
+        ]
+      }
+    },
+    {
+      "id": "cipher-smith",
+      "name": "Cipher smith",
+      "tier": "foothold",
+      "about": "You guessed a fast hash within seconds, and then stored passwords slowly and sealed data.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv17-passwords-and-encryption"
+        ]
+      }
+    },
+    {
+      "id": "dependency-hunter",
+      "name": "Dependency hunter",
+      "tier": "foothold",
+      "about": "You read a file through somebody's name and an old library, and then shipped without it.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv18-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "hostile-network-ready",
+      "name": "Hostile network ready",
+      "tier": "escalation",
+      "about": "You built six programs that face strangers: their SQL, their scripts, their crowds and their data.",
+      "needs": {
+        "lessons": [
+          "java-foundations/jv13-databases",
+          "java-foundations/jv14-web",
+          "java-foundations/jv15-many-at-once",
+          "java-foundations/jv16-data-from-strangers",
+          "java-foundations/jv17-passwords-and-encryption",
+          "java-foundations/jv18-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "attack-tested-engineer",
+      "name": "Attack-tested engineer",
+      "tier": "root",
+      "about": "You broke eighteen Java programs on purpose, and built every one again so that it holds.",
+      "needs": {
+        "track": "java-foundations",
+        "quizzes": {
+          "java-foundations-quiz": 80
+        }
+      }
     }
   ]
 }

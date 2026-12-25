@@ -18,7 +18,7 @@ from .conftest import ROOT
 
 SETS = load_achievements_dir(ROOT / "achievements")
 #: Tracks that are still being written. They get their root for the whole track with the last lesson: one unlocked early would stay.
-GROWING: set[str] = {"cpp-foundations", "java-foundations"}
+GROWING: set[str] = {"cpp-foundations"}
 SMALL = {"schema": "sparkquill.achievements/1", "id": "net", "title": "Net", "mark": "NET", "group": "labs", "order": 1,
          "achievements": [{"id": "one", "name": "One", "tier": "foothold", "about": "You did it.", "needs": {"labs": ["l1"]}}]}
 SUBJECTS = Subjects(

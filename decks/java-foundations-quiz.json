@@ -1362,6 +1362,630 @@
       "answer": "B",
       "category": "JV12: Dates and times",
       "explanation": "It bends the date to the last day of the month. `withResolverStyle(ResolverStyle.STRICT)` refuses it."
+    },
+    {
+      "id": "jv13-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a `?` in a `PreparedStatement` stop SQL injection?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every quotation mark in the value is deleted before it's sent"
+        },
+        {
+          "id": "B",
+          "text": "The meaning of the command is fixed before the value arrives"
+        },
+        {
+          "id": "C",
+          "text": "The value is encrypted on its way to the database"
+        },
+        {
+          "id": "D",
+          "text": "The database refuses each value that has SQL words in it"
+        }
+      ],
+      "answer": "B",
+      "category": "JV13: Databases that can't be talked over",
+      "explanation": "The database works out the command with its gaps first. A value that comes later can only be a value, even if it looks like SQL."
+    },
+    {
+      "id": "jv13-q2",
+      "type": "multiple-choice",
+      "prompt": "Visitors may choose the column that a list is sorted by. How do you put their choice into the SQL?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a `?` in the `ORDER BY`, as for any other value"
+        },
+        {
+          "id": "B",
+          "text": "By adding the word to the SQL after removing the spaces"
+        },
+        {
+          "id": "C",
+          "text": "By adding the word to the SQL between two quotation marks"
+        },
+        {
+          "id": "D",
+          "text": "A `switch` turns known words into names"
+        }
+      ],
+      "answer": "D",
+      "category": "JV13: Databases that can't be talked over",
+      "explanation": "Names of columns can't be a `?`. An allow list means that only text you wrote yourself gets into the SQL."
+    },
+    {
+      "id": "jv13-q3",
+      "type": "multiple-choice",
+      "prompt": "A transfer takes money from Ada, and the program crashes before it reaches Bob. What saves the money?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A transaction that wasn't committed yet"
+        },
+        {
+          "id": "B",
+          "text": "A second transfer in the other direction"
+        },
+        {
+          "id": "C",
+          "text": "A `finally` block that closes the connection"
+        },
+        {
+          "id": "D",
+          "text": "A larger limit on the time for the query"
+        }
+      ],
+      "answer": "A",
+      "category": "JV13: Databases that can't be talked over",
+      "explanation": "Until `commit`, nothing counts. When the database starts again, it goes back to the state before the transaction."
+    },
+    {
+      "id": "jv13-q4",
+      "type": "multiple-choice",
+      "prompt": "Your code already refuses negative balances. Why add `CHECK (cents >= 0)` to the table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the queries on this table a good deal faster"
+        },
+        {
+          "id": "B",
+          "text": "It turns a negative balance into zero by itself"
+        },
+        {
+          "id": "C",
+          "text": "It holds for other programs too"
+        },
+        {
+          "id": "D",
+          "text": "Without it, the column can't store whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "JV13: Databases that can't be talked over",
+      "explanation": "The database outlives your program. A rule in the table holds for everybody who ever writes to it."
+    },
+    {
+      "id": "jv14-q1",
+      "type": "multiple-choice",
+      "prompt": "An entry in a guest book is `<script>...</script>`. What is the right thing to do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Delete the word `script` before you store it"
+        },
+        {
+          "id": "B",
+          "text": "Refuse all entries that have a `<` in them"
+        },
+        {
+          "id": "C",
+          "text": "Show it only to visitors who are signed in"
+        },
+        {
+          "id": "D",
+          "text": "Store it as it is, and escape it when you show it"
+        }
+      ],
+      "answer": "D",
+      "category": "JV14: A web server and a client",
+      "explanation": "With `&lt;` the browser shows the characters and runs nothing. Removing words can always be tricked, and `a < b` is an honest entry."
+    },
+    {
+      "id": "jv14-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a `Content-Security-Policy` of `default-src 'none'` add if you escape everything already?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because escaping makes this header useless"
+        },
+        {
+          "id": "B",
+          "text": "A second wall behind the escaping"
+        },
+        {
+          "id": "C",
+          "text": "Encryption for everything the page sends back"
+        },
+        {
+          "id": "D",
+          "text": "A limit on how many visitors can open the page"
+        }
+      ],
+      "answer": "B",
+      "category": "JV14: A web server and a client",
+      "explanation": "It tells the browser to load and run nothing. Each of the two walls can fail, but hardly both at once."
+    },
+    {
+      "id": "jv14-q3",
+      "type": "multiple-choice",
+      "prompt": "Your form checks with JavaScript that a text has at most 500 characters. What does the server have to do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Trust it, because the browser has already checked it"
+        },
+        {
+          "id": "B",
+          "text": "Check it only for visitors who use an old browser"
+        },
+        {
+          "id": "C",
+          "text": "Check it again itself"
+        },
+        {
+          "id": "D",
+          "text": "Read the whole body first and shorten it later"
+        }
+      ],
+      "answer": "C",
+      "category": "JV14: A web server and a client",
+      "explanation": "An attacker writes the request by hand. The check in the browser is a service for honest visitors."
+    },
+    {
+      "id": "jv14-q4",
+      "type": "multiple-choice",
+      "prompt": "Your server fetches a picture from an address that a visitor typed. What is the danger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can reach machines inside that the visitor can't reach"
+        },
+        {
+          "id": "B",
+          "text": "The picture could be larger than the visitor's screen"
+        },
+        {
+          "id": "C",
+          "text": "The visitor's browser would show the picture twice"
+        },
+        {
+          "id": "D",
+          "text": "The other server learns the visitor's password"
+        }
+      ],
+      "answer": "A",
+      "category": "JV14: A web server and a client",
+      "explanation": "This is SSRF. The visitor uses your server as a messenger to databases and settings pages behind the wall. Allow only hosts from a list."
+    },
+    {
+      "id": "jv15-q1",
+      "type": "multiple-choice",
+      "prompt": "`if (left > 0) { left = left - 1; }` runs in many threads at once. Why are more tickets sold than there are?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`left` is an `int` and overflows after a while"
+        },
+        {
+          "id": "B",
+          "text": "Virtual threads each have their own `left`"
+        },
+        {
+          "id": "C",
+          "text": "Others get in between the check and the change"
+        },
+        {
+          "id": "D",
+          "text": "The `if` is skipped when the computer is busy"
+        }
+      ],
+      "answer": "C",
+      "category": "JV15: Many visitors at once",
+      "explanation": "Two threads both see the last seat and both take it. Check and change have to be one step, for example under a lock."
+    },
+    {
+      "id": "jv15-q2",
+      "type": "multiple-choice",
+      "prompt": "`map` is a `ConcurrentHashMap`. Which line counts a visit safely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`map.merge(name, 1, Integer::sum)`"
+        },
+        {
+          "id": "B",
+          "text": "`map.put(name, map.get(name) + 1)`"
+        },
+        {
+          "id": "C",
+          "text": "`if (!map.containsKey(name)) map.put(name, 1)`"
+        },
+        {
+          "id": "D",
+          "text": "`map.replace(name, map.getOrDefault(name, 0) + 1)`"
+        }
+      ],
+      "answer": "A",
+      "category": "JV15: Many visitors at once",
+      "explanation": "`merge` does it all in one step. The others read first and write later, and another thread can come in between."
+    },
+    {
+      "id": "jv15-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does `lock.unlock()` belong in `finally`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`finally` runs faster than the rest of the method"
+        },
+        {
+          "id": "B",
+          "text": "The compiler refuses `unlock` in any other place"
+        },
+        {
+          "id": "C",
+          "text": "`finally` waits until all other threads are finished"
+        },
+        {
+          "id": "D",
+          "text": "An exception would otherwise leave the lock closed forever"
+        }
+      ],
+      "answer": "D",
+      "category": "JV15: Many visitors at once",
+      "explanation": "If the lock is never given back, every other thread waits without end."
+    },
+    {
+      "id": "jv15-q4",
+      "type": "multiple-choice",
+      "prompt": "What are virtual threads especially good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One long calculation that should finish earlier"
+        },
+        {
+          "id": "B",
+          "text": "Many tasks that spend most of their time waiting"
+        },
+        {
+          "id": "C",
+          "text": "Making a program use less electricity while it's idle"
+        },
+        {
+          "id": "D",
+          "text": "Protecting shared data without any locks"
+        }
+      ],
+      "answer": "B",
+      "category": "JV15: Many visitors at once",
+      "explanation": "While one waits for a network, others run. For pure calculation, the number of processor cores is the limit, and shared data still needs protection."
+    },
+    {
+      "id": "jv16-q1",
+      "type": "multiple-choice",
+      "prompt": "A sign-up form has name and e-mail. Somebody sends `\"admin\": true` as well. What is the best defence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hidden field in the form that says `false`"
+        },
+        {
+          "id": "B",
+          "text": "A type for sign-ups that has no such field"
+        },
+        {
+          "id": "C",
+          "text": "A longer name for the field, such as `is_admin_2`"
+        },
+        {
+          "id": "D",
+          "text": "A message on the page that asks people not to"
+        }
+      ],
+      "answer": "B",
+      "category": "JV16: Data from strangers",
+      "explanation": "What the type doesn't have can't be filled in. Your code decides who is an administrator, never the data."
+    },
+    {
+      "id": "jv16-q2",
+      "type": "multiple-choice",
+      "prompt": "Why should you never read data from outside with `ObjectInputStream`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's much slower than JSON for small objects"
+        },
+        {
+          "id": "B",
+          "text": "It can read numbers, but no text with accents"
+        },
+        {
+          "id": "C",
+          "text": "The objects take up twice the memory of a record"
+        },
+        {
+          "id": "D",
+          "text": "The sender chooses the class, and its code can run while reading"
+        }
+      ],
+      "answer": "D",
+      "category": "JV16: Data from strangers",
+      "explanation": "Your cast comes too late. With classes from common libraries, attackers have started programs in this way."
+    },
+    {
+      "id": "jv16-q3",
+      "type": "multiple-choice",
+      "prompt": "A stranger sends a line that never ends. What happens to a program that uses `readLine()`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It collects text until memory is full"
+        },
+        {
+          "id": "B",
+          "text": "It cuts the line after 4,096 characters"
+        },
+        {
+          "id": "C",
+          "text": "It hands out an empty line after a minute"
+        },
+        {
+          "id": "D",
+          "text": "It refuses the line, because it has no end"
+        }
+      ],
+      "answer": "A",
+      "category": "JV16: Data from strangers",
+      "explanation": "`readLine` waits for the end of the line. Count while you read, and stop at a limit."
+    },
+    {
+      "id": "jv16-q4",
+      "type": "multiple-choice",
+      "prompt": "Order 1042 is yours. You ask for order 1041 and see somebody else's. Which check is missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether 1041 is a whole number above zero"
+        },
+        {
+          "id": "B",
+          "text": "Whether the number has exactly four digits"
+        },
+        {
+          "id": "C",
+          "text": "Whether this order is yours"
+        },
+        {
+          "id": "D",
+          "text": "Whether the request was sent with JSON"
+        }
+      ],
+      "answer": "C",
+      "category": "JV16: Data from strangers",
+      "explanation": "A value can be perfectly valid and still not be yours to see. Ask for the number **and** the owner, and take the owner from the login."
+    },
+    {
+      "id": "jv17-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a single SHA-256 the wrong way to store passwords?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can be turned back into the password with a key"
+        },
+        {
+          "id": "B",
+          "text": "It gives a different result on each computer"
+        },
+        {
+          "id": "C",
+          "text": "It only works for passwords up to 32 characters"
+        },
+        {
+          "id": "D",
+          "text": "It's so fast that guessing is cheap"
+        }
+      ],
+      "answer": "D",
+      "category": "JV17: Passwords and encryption",
+      "explanation": "There's no way back, but guessing is cheap. Methods for passwords, such as PBKDF2 or Argon2id, are slow on purpose."
+    },
+    {
+      "id": "jv17-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a salt do, although it isn't secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes a short password as strong as a long one"
+        },
+        {
+          "id": "B",
+          "text": "Every password has to be attacked by itself"
+        },
+        {
+          "id": "C",
+          "text": "It lets you read the password again if it's forgotten"
+        },
+        {
+          "id": "D",
+          "text": "It lets the login skip the slow part next time"
+        }
+      ],
+      "answer": "B",
+      "category": "JV17: Passwords and encryption",
+      "explanation": "Equal passwords get different hashes, and finished tables are useless. A weak password is still weak, though."
+    },
+    {
+      "id": "jv17-q3",
+      "type": "multiple-choice",
+      "prompt": "What does AES-GCM give you that encryption with `\"AES\"` alone doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You no longer need to keep the key secret"
+        },
+        {
+          "id": "B",
+          "text": "You can open the data without the nonce"
+        },
+        {
+          "id": "C",
+          "text": "You notice when the encrypted data was changed"
+        },
+        {
+          "id": "D",
+          "text": "The encrypted data is shorter than the text"
+        }
+      ],
+      "answer": "C",
+      "category": "JV17: Passwords and encryption",
+      "explanation": "GCM adds a tag, a kind of seal. And equal texts look different each time, because of the nonce."
+    },
+    {
+      "id": "jv17-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does the key for your encrypted database belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Outside of the code and away from the database"
+        },
+        {
+          "id": "B",
+          "text": "In the code, as a constant with a harmless name"
+        },
+        {
+          "id": "C",
+          "text": "In a table of the same database, under another name"
+        },
+        {
+          "id": "D",
+          "text": "In the first commit, so that each copy has it"
+        }
+      ],
+      "answer": "A",
+      "category": "JV17: Passwords and encryption",
+      "explanation": "Whoever gets the data shouldn't find the key next to it. Use an environment variable, a protected file or a secret manager."
+    },
+    {
+      "id": "jv18-q1",
+      "type": "multiple-choice",
+      "prompt": "A library has a known hole, and you've updated it. The program still passes strangers' text to a method that carries out commands in it. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing more, because the newest version is always safe"
+        },
+        {
+          "id": "B",
+          "text": "Go back to the old version, because you know its hole"
+        },
+        {
+          "id": "C",
+          "text": "Change the program too, because the mistake is also in how it's used"
+        },
+        {
+          "id": "D",
+          "text": "Hide the version number, so that nobody can look it up"
+        }
+      ],
+      "answer": "C",
+      "category": "JV18: Ship it, and keep it safe",
+      "explanation": "The update closed the known part. A value that is treated as a command stays a hole, whatever the version."
+    },
+    {
+      "id": "jv18-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you use an SBOM for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To see quickly whether a library with a hole is in your program"
+        },
+        {
+          "id": "B",
+          "text": "To make the program start faster on small computers"
+        },
+        {
+          "id": "C",
+          "text": "To list the people who may change the program"
+        },
+        {
+          "id": "D",
+          "text": "To encrypt the jar before you hand it out"
+        }
+      ],
+      "answer": "A",
+      "category": "JV18: Ship it, and keep it safe",
+      "explanation": "It's the list of parts. When the next big hole becomes known, you search a file instead of guessing."
+    },
+    {
+      "id": "jv18-q3",
+      "type": "multiple-choice",
+      "prompt": "Building the same code twice gives two files with the same SHA-256. What is that good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program needs only half the room on the disk"
+        },
+        {
+          "id": "B",
+          "text": "Nobody can read the classes in the jar any more"
+        },
+        {
+          "id": "C",
+          "text": "The tests don't have to run before a release"
+        },
+        {
+          "id": "D",
+          "text": "Others can check where the file comes from"
+        }
+      ],
+      "answer": "D",
+      "category": "JV18: Ship it, and keep it safe",
+      "explanation": "With a reproducible build, anybody can build it and compare. A manipulated file would stand out."
+    },
+    {
+      "id": "jv18-q4",
+      "type": "multiple-choice",
+      "prompt": "Your workflow on GitHub only runs tests. Which permissions should it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "`contents: write`, in case a test needs it later"
+        },
+        {
+          "id": "B",
+          "text": "`contents: read`, and nothing else"
+        },
+        {
+          "id": "C",
+          "text": "All of them, because it's your own project"
+        },
+        {
+          "id": "D",
+          "text": "The same ones as the owner of the project"
+        }
+      ],
+      "answer": "B",
+      "category": "JV18: Ship it, and keep it safe",
+      "explanation": "The build also runs code from plugins and libraries. The fewer rights it has, the less a hijacked one can do."
     }
   ]
 }

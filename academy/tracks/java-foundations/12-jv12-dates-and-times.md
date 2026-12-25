@@ -421,4 +421,4 @@ Part 2 is done. You can build tools that other people use, and six more habits a
 - [ ] 12. Limit the work a stranger can cause
 - [ ] 13. A deadline is an `Instant`
 
-Part 3 takes your programs to the internet: databases, web servers, many visitors at once, and encryption. See [the path](/tracks/java-foundations) for what's coming.
+Part 3 takes your programs to the internet: databases, web servers, many visitors at once, and encryption. Next: [databases](/tracks/java-foundations/jv13-databases), and a login that one quotation mark opens.

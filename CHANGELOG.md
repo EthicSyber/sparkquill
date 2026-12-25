@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-25
+
+### Added
+
+- **Java from the ground up, part 3: facing the internet**, six lessons (JV13–JV18). The track is complete with them. You open every account of a bank with one quotation mark, put a script into a guest book, sell a hundred seats almost ten thousand times, become an administrator with one extra field, guess a stolen password within seconds, and read a file through somebody's name and an old library. Each time you then build the version that holds. On the way you learn databases and transactions, web servers and clients, virtual threads and locks, strict JSON, password storage and encryption, and how to ship a release that others can check.
+- 24 more questions in the lesson quiz, and eight achievements, up to **Attack-tested engineer** for the whole track.
+
 ## [2.5.0] - 2026-12-25
 
 ### Added
@@ -2159,7 +2166,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/EthicSyber/sparkquill/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/EthicSyber/sparkquill/compare/v2.4.1...v2.5.0
 [2.4.1]: https://github.com/EthicSyber/sparkquill/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/EthicSyber/sparkquill/compare/v2.3.0...v2.4.0
