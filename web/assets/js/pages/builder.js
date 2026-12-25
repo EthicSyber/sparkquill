@@ -415,7 +415,7 @@ boot(async ({ store }) => {
 
   function actionShare() {
     try {
-      openShareDialog(store, validateAll());
+      openShareDialog(store, 'deck', validateAll());
     } catch (err) {
       reportInvalid(err);
     }

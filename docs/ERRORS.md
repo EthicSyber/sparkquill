@@ -33,7 +33,7 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `SearchIndexError` | `SQ_SEARCH_INDEX` | The Academy's full-text index is too large to ship (Python), or did not load or is damaged (web: search falls back to titles and summaries) |
 | `DataFileError` | `SQ_DATA_FILE` | The data dashboard can't open a file: it is damaged, too large, or stored in a way the page can't read (web), or the practice files don't match their list (Python). Has `issues` in Python |
 | `OfflineError` | `SQ_OFFLINE` | The offline copy could not be saved, updated or removed (web only) |
-| `ShareError` | `SQ_SHARE_LINK` | A link with a deck in it is damaged, cut off or too long, or an address is not one a deck can come from |
+| `ShareError` | `SQ_SHARE_LINK` | A link with a deck or lab in it is damaged, cut off or too long, or an address is not one they can come from |
 
 Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
 
@@ -70,7 +70,7 @@ Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JS
 | `SQ_SEARCH_INDEX` | The Academy's full-text index could not be built, or failed to load |
 | `SQ_DATA_FILE` | A data file could not be opened, or the data dashboard's practice files are incomplete |
 | `SQ_OFFLINE` | The offline copy of the site could not be saved, updated or removed |
-| `SQ_SHARE_LINK` | A share link is damaged, cut off, too long or holds no deck |
+| `SQ_SHARE_LINK` | A share link is damaged, cut off, too long or holds no deck or lab |
 | `SQ_SHARE_ADDRESS` | An address is not a public file or Gist on GitHub (web only) |
 
 Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.

@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#05060a">
-  <meta name="description" content="Open a SparkQuill deck that someone shared by link, from a GitHub repository or from a Gist.">
-  <title>SparkQuill · Shared deck</title>
+  <meta name="description" content="Open a SparkQuill deck or lab that someone shared by link, from a GitHub repository or from a Gist.">
+  <title>SparkQuill · Shared with you</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/app-180.png">
   <link rel="manifest" href="app.webmanifest">
@@ -45,10 +45,10 @@
   <main id="main" tabindex="-1">
     <section class="page-head">
       <p class="eyebrow">// incoming</p>
-      <h1 class="page-title">Shared deck</h1>
-      <p class="page-lead">Look at a deck someone sent you, then save it to this browser. A deck in a link never touches a server.</p>
+      <h1 class="page-title">Shared with you</h1>
+      <p class="page-lead">Look at a deck or lab someone sent you, then save it to this browser. What is in a link never touches a server.</p>
     </section>
-    <div id="shared-deck" class="shared"></div>
+    <div id="shared-item" class="shared"></div>
     <section class="panel shared" aria-labelledby="open-title">
       <h2 id="open-title" class="panel__title">Open a link or an address</h2>
       <form id="shared-form">
@@ -56,11 +56,11 @@
           <span class="field__label">Link or address</span>
           <input id="shared-input" type="text" class="mono" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="shared-hint shared-problem">
         </label>
-        <p id="shared-hint" class="field__hint">A share link, a deck file in a public GitHub repository, or a public Gist. An address on GitHub is loaded from GitHub.</p>
+        <p id="shared-hint" class="field__hint">A share link, a deck or lab file in a public GitHub repository, or a public Gist. An address on GitHub is loaded from GitHub.</p>
         <p id="shared-problem" class="shared__problem" role="alert"></p>
         <button class="btn" type="submit">Open</button>
       </form>
-      <p class="muted">Have the file itself? Use <strong>Import JSON</strong> in the <a href="builder.html">builder</a>. To share a deck of your own, press <strong>Share</strong> next to it under <a href="quizzes.html#custom-title">Your decks</a>.</p>
+      <p class="muted">Have the file itself? Use <strong>Import JSON</strong> in the <a href="builder.html">deck builder</a> or the <a href="lab-builder.html">lab builder</a>. To share one of your own, press <strong>Share</strong> next to it under <a href="quizzes.html#custom-title">Your decks</a> or <a href="terminal.html#your-labs">Your labs</a>.</p>
     </section>
   </main>
   <footer class="site-footer">
@@ -72,8 +72,8 @@
       <a href="https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
       <a href="https://github.com/EthicSyber/sparkquill/issues" rel="noopener">Report an issue</a>
     </nav>
-    <span>SparkQuill <span data-version>v2.0.0</span></span>
-    <span class="muted">Runs entirely in your browser. A deck on GitHub is loaded from GitHub.</span>
+    <span>SparkQuill <span data-version>v2.1.0</span></span>
+    <span class="muted">Runs entirely in your browser. A file on GitHub is loaded from GitHub.</span>
     <span class="muted">MIT &copy; 2026 <a href="https://github.com/EthicSyber" rel="noopener">EthicSyber</a></span>
   </footer>
 </body>

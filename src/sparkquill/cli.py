@@ -16,8 +16,8 @@
     sparkquill profile --export FILE      back up your profile (--import FILE merges one back)
     sparkquill academy [TRACK]            list the Academy tracks, or one track's lessons
     sparkquill new ID --title T           start a new deck file from the template
-    sparkquill share DECK                 a link that holds the whole deck
-    sparkquill import-link LINK           save the deck in such a link
+    sparkquill share DECK_OR_LAB          a link that holds the whole deck or lab
+    sparkquill import-link LINK           save what is in such a link
     sparkquill import-csv FILE [options]  CSV -> deck
     sparkquill export-csv DECK [-o FILE]  deck -> CSV
     sparkquill schema                     print the deck JSON Schema
@@ -648,20 +648,47 @@ def cmd_new(args: argparse.Namespace) -> int:
     return 0
 
 
+def _deck_or_lab(arg: str) -> Deck | dict:
+    """A deck or lab by path, or by id: decks first, then labs."""
+    from .labs import load_lab
+    path = Path(arg)
+    if path.is_file():
+        return load_lab(path) if _is_lab_file(path) else load_deck(path)
+    try:
+        return load_deck(_resolve_deck(arg))
+    except DeckLoadError as err:
+        if err.code is not ErrorCode.DECK_NOT_FOUND:
+            raise
+    try:
+        return load_lab(_resolve_lab(arg))
+    except DeckLoadError as err:
+        if err.code is not ErrorCode.LAB_NOT_FOUND:
+            raise
+        raise DeckLoadError(f"No deck or lab file or id {arg!r}.", code=ErrorCode.DECK_NOT_FOUND,
+                            hint="Pass a path to a .json file, or an id from `sparkquill list` or `sparkquill labs`.") from err
+
+
 def cmd_share(args: argparse.Namespace) -> int:
     from .share import share_link
     # Only the link goes to stdout, so it can be piped: sparkquill share my-deck | pbcopy
-    print(share_link(load_deck(_resolve_deck(args.deck)), args.site))
-    Console(sys.stderr).line("The whole deck is in the link, answers included.", "muted")
+    item = _deck_or_lab(args.name)
+    print(share_link(item, args.site))
+    Console(sys.stderr).line(f"The whole {'deck' if isinstance(item, Deck) else 'lab'} is in the link, answers included.", "muted")
     return 0
 
 
 def cmd_import_link(args: argparse.Namespace) -> int:
     from .share import read_link
-    deck = read_link(args.link)
-    out = _out_path(args.output, Path("decks") / f"{deck.id}.json", args.force)
-    save_deck(deck, out)
-    _console().line(f"✓ wrote {out}  {len(deck)} questions", "lime")
+    item = read_link(args.link)
+    if isinstance(item, Deck):
+        out = _out_path(args.output, Path("decks") / f"{item.id}.json", args.force)
+        save_deck(item, out)
+        _console().line(f"✓ wrote {out}  {len(item)} questions", "lime")
+    else:
+        from .labs import dumps_lab
+        out = _out_path(args.output, Path("labs") / f"{item['id']}.json", args.force)
+        write_text_atomic(out, dumps_lab(item))
+        _console().line(f"✓ wrote {out}  lab, {len(item['objectives'])} objectives", "lime")
     return 0
 
 
@@ -841,14 +868,14 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_new)
 
-    s = sub.add_parser("share", help="print a link that holds a whole deck")
-    s.add_argument("deck", help="deck file or deck id")
+    s = sub.add_parser("share", help="print a link that holds a whole deck or lab")
+    s.add_argument("name", metavar="deck_or_lab", help="deck or lab file, or its id")
     s.add_argument("--site", default=DEFAULT_SITE, help="the SparkQuill site that opens it (default: %(default)s)")
     s.set_defaults(fn=cmd_share)
 
-    s = sub.add_parser("import-link", help="save the deck in a share link")
+    s = sub.add_parser("import-link", help="save the deck or lab in a share link")
     s.add_argument("link", help="the link, in quotes")
-    s.add_argument("-o", "--output", help="default: decks/<id>.json")
+    s.add_argument("-o", "--output", help="default: decks/<id>.json or labs/<id>.json")
     s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_import_link)
 

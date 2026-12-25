@@ -1,4 +1,5 @@
 /** axe on every kind of page and on the states a visitor moves through. No violations of any severity are allowed. */
+import { readFile } from 'node:fs/promises';
 import { readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, open, importDeck, answer, ARRANGE, DECK } from './helpers.mjs';
@@ -178,7 +179,7 @@ test('a question with a picture is accessible, and the picture loads', async ({ 
   await audit(page, 'question with a picture');
 });
 
-test('sharing a deck and opening one is accessible', async ({ page }) => {
+test('sharing, and opening what was shared, is accessible', async ({ page }) => {
   await importDeck(page);
   await page.getByRole('button', { name: 'Share', exact: true }).click();
   await page.getByText('A short link, with GitHub').click();
@@ -190,6 +191,11 @@ test('sharing a deck and opening one is accessible', async ({ page }) => {
   await page.getByText('See the questions').click();
   await audit(page, 'a shared deck');
   await open(page, short);
-  await expect(page.getByRole('button', { name: 'Get the deck' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Get it from GitHub' })).toBeVisible();
   await audit(page, 'a deck on GitHub');
+  const { goodLabs } = JSON.parse(await readFile(new URL('../fixtures/share.json', import.meta.url), 'utf8'));
+  await open(page, `shared.html#${goodLabs.stored.split('#')[1]}`);
+  await page.getByText('Read the briefing').click();
+  await page.getByText('See the tasks').click();
+  await audit(page, 'a shared lab');
 });

@@ -5,6 +5,7 @@
  *   lab-builder.html?from=<id>     → copy a published lab into a new one
  */
 import { boot } from '../ui/shell.js';
+import { openShareDialog } from '../ui/share.js';
 import { h, mount, $, param, download, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
 import { bindSelect, bindText, field, issueList } from '../ui/form.js';
@@ -187,6 +188,14 @@ boot(async ({ store }) => {
     try {
       const lab = validated();
       download(`${lab.id}.json`, labToJson(lab));
+    } catch (err) {
+      reportInvalid(err);
+    }
+  }
+
+  function actionShare() {
+    try {
+      openShareDialog(store, 'lab', validated());
     } catch (err) {
       reportInvalid(err);
     }
@@ -663,6 +672,7 @@ boot(async ({ store }) => {
         h('button', { type: 'button', class: 'btn btn--primary', onclick: () => actionSave() }, 'Save'),
         h('button', { type: 'button', class: 'btn', onclick: () => actionSave({ thenPlay: true }) }, 'Save & play'),
         h('button', { type: 'button', class: 'btn', onclick: actionExport }, 'Export JSON'),
+        h('button', { type: 'button', class: 'btn', onclick: actionShare }, 'Share'),
         h('button', { type: 'button', class: 'btn', onclick: () => fileInput.click() }, 'Import JSON'),
         fileInput,
         h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => sure('Start a new lab?') && replaceDraft(blankLab()) }, 'New lab'),

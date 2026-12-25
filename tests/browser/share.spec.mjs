@@ -1,4 +1,4 @@
-/** Sharing decks: the Share dialog, and the page that opens what someone sent. */
+/** Sharing decks and labs: the Share dialog, and the page that opens what someone sent. */
 import { readFile } from 'node:fs/promises';
 import { test as base, expect, open, importDeck, answer, DECK } from './helpers.mjs';
 
@@ -36,8 +36,8 @@ test('a shared link opens in another browser, without telling the server', async
   await expect(friend.getByRole('heading', { name: DECK.title })).toBeFocused();
   await expect(friend.getByText('4 questions: 1 multiple choice, 1 true or false, 1 select all that apply, 1 typed answer.')).toBeVisible();
   await friend.getByText('See the questions').click();
-  await expect(friend.locator('.shared-deck__questions li')).toHaveCount(4);
-  await expect(friend.locator('.shared-deck')).not.toContainText('192.168.0.0/16');
+  await expect(friend.locator('.shared-item__list li')).toHaveCount(4);
+  await expect(friend.locator('.shared-item')).not.toContainText('192.168.0.0/16');
   expect(await saved(friend)).toEqual({});
   expect(asked.filter((url) => url.includes('deck=') || !url.startsWith(baseURL))).toEqual([]);
 
@@ -83,7 +83,7 @@ test('a link that was cut off says so, and a whole one can be pasted', async ({ 
   const input = page.getByLabel('Link or address');
   await input.fill('https://example.org/deck.json');
   await page.getByRole('button', { name: 'Open', exact: true }).click();
-  await expect(page.locator('#shared-problem')).toContainText("Decks can't be opened from this address.");
+  await expect(page.locator('#shared-problem')).toContainText("Decks and labs can't be opened from this address.");
   await input.fill(link);
   await page.getByRole('button', { name: 'Open', exact: true }).click();
   await expect(page.getByRole('heading', { name: DECK.title })).toBeVisible();
@@ -98,8 +98,8 @@ test('text in a shared deck is only ever text', async ({ page }) => {
   await page.getByLabel('Link or address').fill('https://github.com/ada/quiz/blob/main/evil.json');
   await page.getByRole('button', { name: 'Open', exact: true }).click();
   await page.getByText('See the questions').click();
-  await expect(page.locator('.shared-deck__questions')).toHaveText(evil);
-  await expect(page.locator('#shared-deck img, #shared-deck script')).toHaveCount(0);
+  await expect(page.locator('.shared-item__list')).toHaveText(evil);
+  await expect(page.locator('#shared-item img, #shared-item script')).toHaveCount(0);
   await expect(page).not.toHaveTitle('owned');
 });
 
@@ -125,9 +125,9 @@ test('a short link to a Gist waits for a click before it asks GitHub', async ({ 
     });
   });
   await open(page, link);
-  await expect(page.getByRole('heading', { name: 'This deck is on GitHub' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'This one is on GitHub' })).toBeVisible();
   expect(asked).toBe(0);
-  await page.getByRole('button', { name: 'Get the deck' }).click();
+  await page.getByRole('button', { name: 'Get it from GitHub' }).click();
   await expect(page.getByText('✓ This deck is saved in your browser.')).toBeVisible();
   expect(asked).toBe(1);
 });
@@ -136,7 +136,7 @@ test('a file that is not on GitHub any more', async ({ page, expectedProblems })
   expectedProblems.push(/404/, /SQ_DECK_NOT_FOUND/);
   await github(page, 'https://raw.githubusercontent.com/ada/quiz/main/gone.json', '404', 404);
   await open(page, 'shared.html#from=https%3A%2F%2Fraw.githubusercontent.com%2Fada%2Fquiz%2Fmain%2Fgone.json');
-  await page.getByRole('button', { name: 'Get the deck' }).click();
+  await page.getByRole('button', { name: 'Get it from GitHub' }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'GitHub has no public file at this address.' })).toBeVisible();
 });
 
@@ -149,6 +149,75 @@ test('a deck that is too big for a link offers GitHub instead', async ({ page })
   await expect(dialog.getByText('is too big for a link')).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Copy link' })).toHaveCount(0);
   await expect(dialog.getByLabel('Address on GitHub')).toBeVisible();
+});
+
+const LAB = JSON.parse(await readFile(new URL('../../labs/bash-basics.json', import.meta.url), 'utf8'));
+const savedLabs = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('sparkquill:v1:custom-labs') ?? '{}'));
+
+test('a lab travels in a link, and starts in the other browser', async ({ page, browser, baseURL }) => {
+  await open(page, 'lab-builder.html');
+  await page
+    .locator('#lab-builder input[type=file]')
+    .setInputFiles({ name: 'lab.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ ...LAB, id: 'my-lab' })) });
+  await page.getByRole('button', { name: /^Save/ }).first().click();
+  await open(page, 'terminal.html');
+  await page.locator('#your-labs').getByRole('button', { name: 'Share' }).click();
+  const dialog = page.getByRole('dialog', { name: `Share "${LAB.title}"` });
+  await expect(dialog.getByText('Download the lab file')).toBeAttached();
+  const link = await dialog.getByLabel('Link', { exact: true }).inputValue();
+  expect(link).toContain('shared.html#lab=1.');
+
+  const context = await browser.newContext({ baseURL });
+  const friend = await context.newPage();
+  await open(friend, link);
+  await expect(friend.getByRole('heading', { name: LAB.title })).toBeFocused();
+  await expect(friend.getByText(`Lab: Linux, bash, `)).toContainText(`${LAB.objectives.length} tasks`);
+  await friend.getByText('See the tasks').click();
+  await expect(friend.locator('.shared-item__list li')).toHaveText(LAB.objectives.map((o) => o.task));
+  expect(await savedLabs(friend)).toEqual({});
+  await friend.getByRole('button', { name: 'Save & start' }).click();
+  await expect(friend.locator('#lab-title')).toHaveText(LAB.title);
+  await friend.getByRole('button', { name: 'Open terminal' }).click();
+  await expect(friend.locator('#term-input')).toBeVisible();
+
+  // The same link again, then after the friend has changed the lab.
+  await open(friend, link);
+  await expect(friend.getByText('✓ This lab is saved in your browser.')).toBeVisible();
+  await friend.evaluate(() => {
+    const labs = JSON.parse(localStorage.getItem('sparkquill:v1:custom-labs'));
+    labs['my-lab'].title = 'Changed';
+    localStorage.setItem('sparkquill:v1:custom-labs', JSON.stringify(labs));
+  });
+  await friend.reload();
+  await expect(friend.getByText('You already have a different lab with the id "my-lab": "Changed".')).toBeVisible();
+  await friend.getByRole('button', { name: 'Save as a copy' }).click();
+  await expect(friend.getByText('✓ This lab is saved in your browser.')).toBeVisible();
+  expect(Object.keys(await savedLabs(friend))).toEqual(['my-lab', 'my-lab-2']);
+  await context.close();
+});
+
+test('the lab builder shares, and a lab file opens from GitHub', async ({ page }) => {
+  await open(page, 'lab-builder.html');
+  await page
+    .locator('#lab-builder input[type=file]')
+    .setInputFiles({ name: 'lab.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(LAB)) });
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: `Share "${LAB.title}"` }).getByLabel('Link', { exact: true })).toHaveValue(/#lab=1\./);
+  await open(page, 'shared.html');
+  const evil = '<img src=x onerror="document.title=\'owned\'">';
+  await github(page, 'https://raw.githubusercontent.com/ada/quiz/main/lab.json', {
+    ...LAB,
+    title: evil,
+    briefing: evil,
+    objectives: [{ ...LAB.objectives[0], task: evil }],
+  });
+  await page.getByLabel('Link or address').fill('https://github.com/ada/quiz/blob/main/lab.json');
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await page.getByText('Read the briefing').click();
+  await page.getByText('See the tasks').click();
+  await expect(page.locator('.shared-item__list')).toHaveText(evil);
+  await expect(page.locator('#shared-item img')).toHaveCount(0);
+  await expect(page).not.toHaveTitle('owned');
 });
 
 test('sharing and receiving each unlock an achievement', async ({ page }) => {

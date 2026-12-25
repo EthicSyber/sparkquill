@@ -65,7 +65,7 @@ boot(async ({ store }) => {
         custom
           ? [
               h('a', { class: 'btn btn--ghost', href: `builder.html?deck=${encodeURIComponent(d.id)}` }, 'Edit'),
-              h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openShareDialog(store, loadCustomDecks(store)[d.id]) }, 'Share'),
+              h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openShareDialog(store, 'deck', loadCustomDecks(store)[d.id]) }, 'Share'),
               h(
                 'button',
                 {

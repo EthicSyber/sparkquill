@@ -1,12 +1,15 @@
-/** The Share dialog: a link that holds the whole deck, or a short one to a deck file on GitHub. */
+/** The Share dialog: a link that holds the whole deck or lab, or a short one to its file on GitHub. */
 import { deckToJson } from '../core/decks.js';
 import { ShareError } from '../core/errors.js';
+import { labToJson } from '../core/labstore.js';
 import { LONG_LINK, PAGE, addressLink, shareLink } from '../core/share.js';
 import { countAction } from './actions.js';
 import { openDialog } from './dialog.js';
 import { download, h, mount } from './dom.js';
 import { report, toastError } from './fault.js';
 import { field } from './form.js';
+
+const TO_JSON = { deck: deckToJson, lab: labToJson };
 
 /** A link to copy, or to hand to the share menu of a phone. */
 function linkBox(store, title, link) {
@@ -44,13 +47,16 @@ function linkBox(store, title, link) {
   ];
 }
 
-/** @param {object} deck  A valid deck. */
-export async function openShareDialog(store, deck) {
+/**
+ * @param {'deck' | 'lab'} kind
+ * @param {object} item  A valid deck or lab.
+ */
+export async function openShareDialog(store, kind, item) {
   const page = new URL(PAGE, document.baseURI).href;
   let link = null;
   let tooBig = null;
   try {
-    link = await shareLink(deck, page);
+    link = await shareLink(kind, item, page);
   } catch (err) {
     if (!(err instanceof ShareError)) {
       toastError(err);
@@ -71,7 +77,7 @@ export async function openShareDialog(store, deck) {
   const makeShort = (event) => {
     event.preventDefault();
     try {
-      mount(short, linkBox(store, deck.title, addressLink(address.value, page)));
+      mount(short, linkBox(store, item.title, addressLink(address.value, page)));
     } catch (err) {
       const e = report(err);
       mount(short, h('p', { class: 'field__hint', role: 'alert' }, e.userMessage));
@@ -79,13 +85,17 @@ export async function openShareDialog(store, deck) {
   };
 
   openDialog(
-    `Share "${deck.title}"`,
+    `Share "${item.title}"`,
     tooBig
       ? h('p', {}, tooBig.message)
       : [
-          h('p', {}, 'Whoever opens this link can look at the deck and save a copy. The whole deck is in the link, answers included, so nothing is uploaded.'),
-          linkBox(store, deck.title, link),
-          h('p', { class: 'muted' }, "Later changes to your deck don't reach a link you already sent."),
+          h(
+            'p',
+            {},
+            `Whoever opens this link can look at the ${kind} and save a copy. The whole ${kind} is in the link, answers included, so nothing is uploaded.`,
+          ),
+          linkBox(store, item.title, link),
+          h('p', { class: 'muted' }, `Later changes to your ${kind} don't reach a link you already sent.`),
           link.length > LONG_LINK
             ? h(
                 'p',
@@ -106,8 +116,8 @@ export async function openShareDialog(store, deck) {
           {},
           h(
             'button',
-            { type: 'button', class: 'btn btn--ghost btn--small', onclick: () => download(`${deck.id}.json`, deckToJson(deck)) },
-            'Download the deck file',
+            { type: 'button', class: 'btn btn--ghost btn--small', onclick: () => download(`${item.id}.json`, TO_JSON[kind](item)) },
+            `Download the ${kind} file`,
           ),
         ),
         h(

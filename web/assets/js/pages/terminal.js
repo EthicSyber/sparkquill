@@ -18,6 +18,7 @@ import { awardPanel, profileCard, topicPanel } from '../ui/profile.js';
 import { showUnlocked } from '../ui/achievements.js';
 import { checkTopics } from '../core/exams.js';
 import { guideLinks } from '../ui/guides.js';
+import { openShareDialog } from '../ui/share.js';
 import { tagFilters, tagItems } from '../ui/tags.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -460,6 +461,8 @@ boot(async ({ store }) => {
         'Delete',
       );
     const edit = (l) => h('a', { class: 'btn btn--ghost', href: `lab-builder.html?lab=${encodeURIComponent(l.id)}` }, 'Edit');
+    const share = (l) =>
+      h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openShareDialog(store, 'lab', loadCustomLabs(store)[l.id]) }, 'Share');
     mount(
       $('#your-labs'),
       h('h2', { class: 'section-title' }, 'Your labs'),
@@ -467,14 +470,19 @@ boot(async ({ store }) => {
         ? h(
             'div',
             { class: 'deck-grid' },
-            labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), remove(l)] })),
+            labs.map((l) => labCard(l, results[CUSTOM + l.id], { id: CUSTOM + l.id, actions: [edit(l), share(l), remove(l)] })),
           )
         : h(
             'p',
             { class: 'muted' },
             mine.length ? 'None of your labs match.' : 'Write a lab of your own: a scenario, objectives, and files or outputs for the shell. Nothing here yet.',
           ),
-      h('p', { class: 'actions' }, h('a', { class: 'btn', href: 'lab-builder.html' }, 'Build a lab')),
+      h(
+        'p',
+        { class: 'actions' },
+        h('a', { class: 'btn', href: 'lab-builder.html' }, 'Build a lab'),
+        h('a', { class: 'btn btn--ghost', href: 'shared.html' }, 'Open a shared lab'),
+      ),
     );
   }
 

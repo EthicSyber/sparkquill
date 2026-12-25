@@ -26,12 +26,114 @@
       }
     ]
   },
+  "lab": {
+    "schema": "sparkquill.lab/1",
+    "id": "fixture-bash",
+    "title": "Café 🔥 lab",
+    "description": "Every field.",
+    "tags": [
+      "linux",
+      "triage"
+    ],
+    "platform": "linux",
+    "shell": "bash",
+    "difficulty": "entry",
+    "host": "web01",
+    "user": "analyst",
+    "timeLimit": 120,
+    "briefing": "Something is listening.\n\nFind it.",
+    "objectives": [
+      {
+        "id": "procs",
+        "task": "List every process.",
+        "hint": "ps with BSD options",
+        "accept": [
+          "ps aux",
+          "ps -ef"
+        ],
+        "output": "  PID TTY CMD\n    1 ?   init"
+      },
+      {
+        "id": "sockets",
+        "task": "Show listening sockets with processes.",
+        "hint": "ss -tulpn",
+        "accept": [
+          "ss -(?=[a-z]*t)(?=[a-z]*l)(?=[a-z]*p)[tulpn]{3,5}",
+          "netstat -[tulpn]{4,5}"
+        ],
+        "match": "regex",
+        "explanation": "-l listening, -p process."
+      },
+      {
+        "id": "logs",
+        "task": "Go to /var/log.",
+        "accept": [
+          "cd /var/log"
+        ],
+        "cwd": "/var/log"
+      },
+      {
+        "id": "grep",
+        "task": "Count failed logins.",
+        "accept": [
+          "grep -c 'Failed password' auth.log"
+        ],
+        "match": "code",
+        "caseSensitive": false
+      }
+    ],
+    "commands": [
+      {
+        "accept": [
+          "ss -tulpn",
+          "ss -tlpn"
+        ],
+        "output": "LISTEN 0 5 0.0.0.0:4444 users:((\"nc\",pid=4242))"
+      },
+      {
+        "accept": [
+          "cd",
+          "cd ~"
+        ],
+        "cwd": "/home/analyst"
+      },
+      {
+        "accept": [
+          "cd /tmp"
+        ],
+        "cwd": "/tmp"
+      },
+      {
+        "accept": [
+          "whoami"
+        ],
+        "output": "analyst"
+      },
+      {
+        "accept": [
+          "ls"
+        ],
+        "in": "/var/log",
+        "output": "auth.log  syslog"
+      },
+      {
+        "accept": [
+          "ls"
+        ],
+        "output": "notes.txt"
+      }
+    ]
+  },
   "good": {
     "stored": "https://example.org/quiz/shared.html#deck=1.eAEBMwHM_nsic2NoZW1hIjogInNwYXJrcXVpbGwuZGVjay8xIiwgImlkIjogImZpeHR1cmUiLCAidGl0bGUiOiAiQ2Fmw6kg8J-UpSA8Yj5saW5rczwvYj4iLCAicXVlc3Rpb25zIjogW3siaWQiOiAicTEiLCAidHlwZSI6ICJtdWx0aXBsZS1jaG9pY2UiLCAicHJvbXB0IjogIldoaWNoIGxheWVyIHJvdXRlcyBwYWNrZXRzPyIsICJjaG9pY2VzIjogW3siaWQiOiAiQSIsICJ0ZXh0IjogIk5ldHdvcmsifSwgeyJpZCI6ICJCIiwgInRleHQiOiAiVHJhbnNwb3J0In0sIHsiaWQiOiAiQyIsICJ0ZXh0IjogIlNlc3Npb24ifV0sICJhbnN3ZXIiOiAiQSJ9XX2qmWCt",
     "compressed": "https://example.org/quiz/shared.html#deck=1.eNpNjjFOAzEQRa9iTb0hoo2iIEhPEySKKIXjTLQje9fembGSKNpb0FNRcA4uxBGwCdJSet77T76CuBY7CwuQZNkPmUK4O6Dz83togA4FHOmsmbE8lTRguazt8evTfL-_fZjlfhWo97Kc71fFGDKKUuwFFtvrbT7UkF5SHXY5KKWAM9dGcjWZOHZJC3ptybUm2Auy4ZgVxSTrPKo8FO3m_6s-1iie6_IZ9RTZw9j8saeJvbDtJUXWia4nukGR8lkYdw0U74T8Wx534w9H611N",
     "broken into lines by a mail program": " https://example.org/\nquiz/shared.html#deck=1.eAEBMwHM_nsic2NoZW1hIjogInNwYXJrcXVpbGwuZGVjay8x\r\n IiwgImlkIjogImZpeHR1cmUiLCAidGl0bGUiOiAiQ2Fmw6kg8J-UpSA8Yj5saW5rczwvYj4iLCAicXVlc3Rpb25zIjogW3siaWQiOiAicTEiLCAidHlwZSI6ICJtdWx0aXBsZS1jaG9pY2UiLCAicHJvbXB0IjogIldoaWNoIGxheWVyIHJvdXRlcyBwYWNrZXRzPyIsICJjaG9pY2VzIjogW3siaWQiOiAiQSIsICJ0ZXh0IjogIk5ldHdvcmsifSwgeyJpZCI6ICJCIiwgInRleHQiOiAiVHJhbnNwb3J0In0sIHsiaWQiOiAiQyIsICJ0ZXh0IjogIlNlc3Npb24ifV0sICJhbnN3ZXIiOiAiQSJ9XX2qmWCt\n",
     "with the full stop of the sentence around it": "https://example.org/quiz/shared.html#deck=1.eAEBMwHM_nsic2NoZW1hIjogInNwYXJrcXVpbGwuZGVjay8xIiwgImlkIjogImZpeHR1cmUiLCAidGl0bGUiOiAiQ2Fmw6kg8J-UpSA8Yj5saW5rczwvYj4iLCAicXVlc3Rpb25zIjogW3siaWQiOiAicTEiLCAidHlwZSI6ICJtdWx0aXBsZS1jaG9pY2UiLCAicHJvbXB0IjogIldoaWNoIGxheWVyIHJvdXRlcyBwYWNrZXRzPyIsICJjaG9pY2VzIjogW3siaWQiOiAiQSIsICJ0ZXh0IjogIk5ldHdvcmsifSwgeyJpZCI6ICJCIiwgInRleHQiOiAiVHJhbnNwb3J0In0sIHsiaWQiOiAiQyIsICJ0ZXh0IjogIlNlc3Npb24ifV0sICJhbnN3ZXIiOiAiQSJ9XX2qmWCt).",
     "with an encoded equals sign": "https://example.org/quiz/shared.html#deck%3D1.eAEBMwHM_nsic2NoZW1hIjogInNwYXJrcXVpbGwuZGVjay8xIiwgImlkIjogImZpeHR1cmUiLCAidGl0bGUiOiAiQ2Fmw6kg8J-UpSA8Yj5saW5rczwvYj4iLCAicXVlc3Rpb25zIjogW3siaWQiOiAicTEiLCAidHlwZSI6ICJtdWx0aXBsZS1jaG9pY2UiLCAicHJvbXB0IjogIldoaWNoIGxheWVyIHJvdXRlcyBwYWNrZXRzPyIsICJjaG9pY2VzIjogW3siaWQiOiAiQSIsICJ0ZXh0IjogIk5ldHdvcmsifSwgeyJpZCI6ICJCIiwgInRleHQiOiAiVHJhbnNwb3J0In0sIHsiaWQiOiAiQyIsICJ0ZXh0IjogIlNlc3Npb24ifV0sICJhbnN3ZXIiOiAiQSJ9XX2qmWCt"
+  },
+  "goodLabs": {
+    "stored": "https://example.org/quiz/shared.html#lab=1.eAEBZwWY-nsiJHNjaGVtYSI6ICIuLi9zY2hlbWEvbGFiLnNjaGVtYS5qc29uIiwgInNjaGVtYSI6ICJzcGFya3F1aWxsLmxhYi8xIiwgImlkIjogImZpeHR1cmUtYmFzaCIsICJ0aXRsZSI6ICJDYWbDqSDwn5SlIGxhYiIsICJkZXNjcmlwdGlvbiI6ICJFdmVyeSBmaWVsZC4iLCAidGFncyI6IFsiTGludXgiLCAibGludXgiLCAiVHJpYWdlIl0sICJwbGF0Zm9ybSI6ICJsaW51eCIsICJzaGVsbCI6ICJiYXNoIiwgImRpZmZpY3VsdHkiOiAiZW50cnkiLCAiaG9zdCI6ICJ3ZWIwMSIsICJ1c2VyIjogImFuYWx5c3QiLCAidGltZUxpbWl0IjogMTIwLCAiYnJpZWZpbmciOiAiICBTb21ldGhpbmcgaXMgbGlzdGVuaW5nLlxuXG5GaW5kIGl0LiAgIiwgIm9iamVjdGl2ZXMiOiBbeyJpZCI6ICJwcm9jcyIsICJ0YXNrIjogIkxpc3QgZXZlcnkgcHJvY2Vzcy4iLCAiaGludCI6ICJwcyB3aXRoIEJTRCBvcHRpb25zIiwgImFjY2VwdCI6IFsicHMgYXV4IiwgInBzIC1lZiJdLCAib3V0cHV0IjogIlxuICBQSUQgVFRZIENNRFxuICAgIDEgPyAgIGluaXQgICBcbiJ9LCB7ImlkIjogInNvY2tldHMiLCAidGFzayI6ICJTaG93IGxpc3RlbmluZyBzb2NrZXRzIHdpdGggcHJvY2Vzc2VzLiIsICJoaW50IjogInNzIC10dWxwbiIsICJhY2NlcHQiOiBbInNzIC0oPz1bYS16XSp0KSg_PVthLXpdKmwpKD89W2Etel0qcClbdHVscG5dezMsNX0iLCAibmV0c3RhdCAtW3R1bHBuXXs0LDV9Il0sICJtYXRjaCI6ICJyZWdleCIsICJleHBsYW5hdGlvbiI6ICItbCBsaXN0ZW5pbmcsIC1wIHByb2Nlc3MuIn0sIHsiaWQiOiAibG9ncyIsICJ0YXNrIjogIkdvIHRvIC92YXIvbG9nLiIsICJhY2NlcHQiOiBbImNkIC92YXIvbG9nIl0sICJjd2QiOiAiL3Zhci9sb2cifSwgeyJpZCI6ICJncmVwIiwgInRhc2siOiAiQ291bnQgZmFpbGVkIGxvZ2lucy4iLCAiYWNjZXB0IjogWyJncmVwIC1jICdGYWlsZWQgcGFzc3dvcmQnIGF1dGgubG9nIl0sICJtYXRjaCI6ICJjb2RlIiwgImNhc2VTZW5zaXRpdmUiOiBmYWxzZX1dLCAiY29tbWFuZHMiOiBbeyJhY2NlcHQiOiBbInNzIC10dWxwbiIsICJzcyAtdGxwbiJdLCAib3V0cHV0IjogIkxJU1RFTiAwIDUgMC4wLjAuMDo0NDQ0IHVzZXJzOigoXCJuY1wiLHBpZD00MjQyKSkifSwgeyJhY2NlcHQiOiBbImNkIiwgImNkIH4iXSwgImN3ZCI6ICIvaG9tZS9hbmFseXN0In0sIHsiYWNjZXB0IjogWyJjZCAvdG1wIl0sICJjd2QiOiAiL3RtcCIsICJvdXRwdXQiOiAiIn0sIHsiYWNjZXB0IjogWyJ3aG9hbWkiXSwgIm91dHB1dCI6ICJhbmFseXN0In0sIHsiYWNjZXB0IjogWyJscyJdLCAiaW4iOiAiL3Zhci9sb2ciLCAib3V0cHV0IjogImF1dGgubG9nICBzeXNsb2cifSwgeyJhY2NlcHQiOiBbImxzIl0sICJvdXRwdXQiOiAibm90ZXMudHh0In1dfczjq-I",
+    "in a sentence, with an encoded equals sign": "<https://example.org/quiz/shared.html#lab%3D1.eAEBZwWY-nsiJHNjaGVtYSI6ICIuLi9zY2hlbWEvbGFiLnNjaGVtYS5qc29uIiwgInNjaGVtYSI6ICJzcGFya3F1aWxsLmxhYi8xIiwgImlkIjogImZpeHR1cmUtYmFzaCIsICJ0aXRsZSI6ICJDYWbDqSDwn5SlIGxhYiIsICJkZXNjcmlwdGlvbiI6ICJFdmVyeSBmaWVsZC4iLCAidGFncyI6IFsiTGludXgiLCAibGludXgiLCAiVHJpYWdlIl0sICJwbGF0Zm9ybSI6ICJsaW51eCIsICJzaGVsbCI6ICJiYXNoIiwgImRpZmZpY3VsdHkiOiAiZW50cnkiLCAiaG9zdCI6ICJ3ZWIwMSIsICJ1c2VyIjogImFuYWx5c3QiLCAidGltZUxpbWl0IjogMTIwLCAiYnJpZWZpbmciOiAiICBTb21ldGhpbmcgaXMgbGlzdGVuaW5nLlxuXG5GaW5kIGl0LiAgIiwgIm9iamVjdGl2ZXMiOiBbeyJpZCI6ICJwcm9jcyIsICJ0YXNrIjogIkxpc3QgZXZlcnkgcHJvY2Vzcy4iLCAiaGludCI6ICJwcyB3aXRoIEJTRCBvcHRpb25zIiwgImFjY2VwdCI6IFsicHMgYXV4IiwgInBzIC1lZiJdLCAib3V0cHV0IjogIlxuICBQSUQgVFRZIENNRFxuICAgIDEgPyAgIGluaXQgICBcbiJ9LCB7ImlkIjogInNvY2tldHMiLCAidGFzayI6ICJTaG93IGxpc3RlbmluZyBzb2NrZXRzIHdpdGggcHJvY2Vzc2VzLiIsICJoaW50IjogInNzIC10dWxwbiIsICJhY2NlcHQiOiBbInNzIC0oPz1bYS16XSp0KSg_PVthLXpdKmwpKD89W2Etel0qcClbdHVscG5dezMsNX0iLCAibmV0c3RhdCAtW3R1bHBuXXs0LDV9Il0sICJtYXRjaCI6ICJyZWdleCIsICJleHBsYW5hdGlvbiI6ICItbCBsaXN0ZW5pbmcsIC1wIHByb2Nlc3MuIn0sIHsiaWQiOiAibG9ncyIsICJ0YXNrIjogIkdvIHRvIC92YXIvbG9nLiIsICJhY2NlcHQiOiBbImNkIC92YXIvbG9nIl0sICJjd2QiOiAiL3Zhci9sb2cifSwgeyJpZCI6ICJncmVwIiwgInRhc2siOiAiQ291bnQgZmFpbGVkIGxvZ2lucy4iLCAiYWNjZXB0IjogWyJncmVwIC1jICdGYWlsZWQgcGFzc3dvcmQnIGF1dGgubG9nIl0sICJtYXRjaCI6ICJjb2RlIiwgImNhc2VTZW5zaXRpdmUiOiBmYWxzZX1dLCAiY29tbWFuZHMiOiBbeyJhY2NlcHQiOiBbInNzIC10dWxwbiIsICJzcyAtdGxwbiJdLCAib3V0cHV0IjogIkxJU1RFTiAwIDUgMC4wLjAuMDo0NDQ0IHVzZXJzOigoXCJuY1wiLHBpZD00MjQyKSkifSwgeyJhY2NlcHQiOiBbImNkIiwgImNkIH4iXSwgImN3ZCI6ICIvaG9tZS9hbmFseXN0In0sIHsiYWNjZXB0IjogWyJjZCAvdG1wIl0sICJjd2QiOiAiL3RtcCIsICJvdXRwdXQiOiAiIn0sIHsiYWNjZXB0IjogWyJ3aG9hbWkiXSwgIm91dHB1dCI6ICJhbmFseXN0In0sIHsiYWNjZXB0IjogWyJscyJdLCAiaW4iOiAiL3Zhci9sb2ciLCAib3V0cHV0IjogImF1dGgubG9nICBzeXNsb2cifSwgeyJhY2NlcHQiOiBbImxzIl0sICJvdXRwdXQiOiAibm90ZXMudHh0In1dfczjq-I>."
   },
   "bad": {
     "cut off": {
@@ -93,6 +195,26 @@
     "a broken deck": {
       "link": "https://example.org/quiz/shared.html#deck=1.eAEBSwG0_nsic2NoZW1hIjogInNwYXJrcXVpbGwuZGVjay8xIiwgImlkIjogImZpeHR1cmUiLCAidGl0bGUiOiAiQ2FmXHUwMGU5IFx1ZDgzZFx1ZGQyNSA8Yj5saW5rczwvYj4iLCAicXVlc3Rpb25zIjogW3siaWQiOiAicTEiLCAidHlwZSI6ICJtdWx0aXBsZS1jaG9pY2UiLCAicHJvbXB0IjogIldoaWNoIGxheWVyIHJvdXRlcyBwYWNrZXRzPyIsICJjaG9pY2VzIjogW3siaWQiOiAiQSIsICJ0ZXh0IjogIk5ldHdvcmsifSwgeyJpZCI6ICJCIiwgInRleHQiOiAiVHJhbnNwb3J0In0sIHsiaWQiOiAiQyIsICJ0ZXh0IjogIlNlc3Npb24ifV0sICJhbnN3ZXIiOiAiQSJ9XSwgImV4dHJhIjogMX3up2WL",
       "code": "SQ_DECK_INVALID"
+    },
+    "a lab cut off": {
+      "link": "https://example.org/quiz/shared.html#lab=1.eAEBZwWY-nsiJHNjaGVtYSI6ICIuLi9zY2hlbWEvbGFiLnNjaGVtYS5qc29uIiwgInNjaGVtYSI6ICJzcGFya3F1aWxsLmxhYi8xIiwgImlkIjogImZpeHR1cmUtYmFzaCIsICJ0aXRsZSI6ICJDYWbDqSDwn5SlIGxhYiIsICJkZXNjcmlwdGlvbiI6ICJFdmVyeSBmaWVsZC4iLCAidGFncyI6IFsiTGludXgiLCAibGludXgiLCAiVHJpYWdlIl0sICJwbGF0Zm9ybSI6ICJsaW51eCIsICJzaGVsbCI6ICJiYXNoIiwgImRpZmZpY3VsdHkiOiAiZW50cnkiLCAiaG9zdCI6ICJ3ZWIwMSIsICJ1c2VyIjogImFuYWx5c3QiLCAidGltZUxpbWl0IjogMTIwLCAiYnJpZWZpbmciOiAiICBTb21ldGhpbmcgaXMgbGlzdGVuaW5nLlxuXG5GaW5kIGl0LiAgIiwgIm9iamVjdGl2ZXMiOiBbeyJpZCI6ICJwcm9jcyIsICJ0YXNrIjogIkxpc3QgZXZlcnkgcHJvY2Vzcy4iLCAiaGludCI6ICJwcyB3aXRoIEJTRCBvcHRpb25zIiwgImFjY2VwdCI6IFsicHMgYXV4IiwgInBzIC1lZiJdLCAib3V0cHV0IjogIlxuICBQSUQgVFRZIENNRFxuICAgIDEgPyAgIGluaXQgICBcbiJ9LCB7ImlkIjogInNvY2tldHMiLCAidGFzayI6ICJTaG93IGxpc3RlbmluZyBzb2NrZXRzIHdpdGggcHJvY2Vzc2VzLiIsICJoaW50IjogInNzIC10dWxwbiIsICJhY2NlcHQiOiBbInNzIC0oPz1bYS16XSp0KSg_PVthLXpdKmwpKD89W2Etel0qcClbdHVscG5dezMsNX0iLCAibmV0c3RhdCAtW3R1bHBuXXs0LDV9Il0sICJtYXRjaCI6ICJyZWdleCIsICJleHBsYW5hdGlvbiI6ICItbCBsaXN0ZW5pbmcsIC1wIHByb2Nlc3MuIn0sIHsiaWQiOiAibG9ncyIsICJ0YXNrIjogIkdvIHRvIC92YXIvbG9nLiIsICJhY2NlcHQiOiBbImNkIC92YXIvbG9nIl0sICJjd2QiOiAiL3Zhci9sb2cifSwgeyJpZCI6ICJncmVwIiwgInRhc2siOiAiQ291bnQgZmFpbGVkIGxvZ2lucy4iLCAiYWNjZXB0IjogWyJncmVwIC1jICdGYWlsZWQgcGFzc3dvcmQnIGF1dGgubG9nIl0sICJtYXRjaCI6ICJjb2RlIiwgImNhc2VTZW5zaXRpdmUiOiBmYWxzZX1dLCAiY29tbWFuZHMiOiBbeyJhY2NlcHQiOiBbInNzIC10dWxwbiIsICJzcyAtdGxwbiJdLCAib3V0cHV0IjogIkxJU1RFTiAwIDUgMC4wLjAuMDo0NDQ0IHVzZXJzOigoXCJuY1wiLHBpZD00MjQyKSkifSwgeyJhY2NlcHQiOiBbImNkIiwgImNkIH4iXSwgImN3ZCI6ICIvaG9tZS9hbmFseXN0In0sIHsiYWNjZXB0IjogWyJjZCAvdG1wIl0sICJjd2QiOiAiL3RtcCIsICJvdXRwdXQiOiAiIn0sIHsiYWNjZXB0IjogWyJ3aG9hbWkiXSwgIm91dHB1dCI6ICJhbmFseXN0In0sIHsiYWNjZXB0IjogWyJscyJdLCAiaW4iOiAiL3Zhci9sb2ciLCAib3V0cHV0IjogImF1dGgubG9nICBzeXNsb2cifSwgeyJhY2NlcHQiOiBbImxzIl0sICJvdXRwdXQiOiAibm90ZXMudHh0In",
+      "code": "SQ_SHARE_LINK"
+    },
+    "a deck called a lab": {
+      "link": "https://example.org/quiz/shared.html#lab=1.eAEBMwHM_nsic2NoZW1hIjogInNwYXJrcXVpbGwuZGVjay8xIiwgImlkIjogImZpeHR1cmUiLCAidGl0bGUiOiAiQ2Fmw6kg8J-UpSA8Yj5saW5rczwvYj4iLCAicXVlc3Rpb25zIjogW3siaWQiOiAicTEiLCAidHlwZSI6ICJtdWx0aXBsZS1jaG9pY2UiLCAicHJvbXB0IjogIldoaWNoIGxheWVyIHJvdXRlcyBwYWNrZXRzPyIsICJjaG9pY2VzIjogW3siaWQiOiAiQSIsICJ0ZXh0IjogIk5ldHdvcmsifSwgeyJpZCI6ICJCIiwgInRleHQiOiAiVHJhbnNwb3J0In0sIHsiaWQiOiAiQyIsICJ0ZXh0IjogIlNlc3Npb24ifV0sICJhbnN3ZXIiOiAiQSJ9XX2qmWCt",
+      "code": "SQ_LEGACY_FORMAT"
+    },
+    "a lab called a deck": {
+      "link": "https://example.org/quiz/shared.html#deck=1.eAEBZwWY-nsiJHNjaGVtYSI6ICIuLi9zY2hlbWEvbGFiLnNjaGVtYS5qc29uIiwgInNjaGVtYSI6ICJzcGFya3F1aWxsLmxhYi8xIiwgImlkIjogImZpeHR1cmUtYmFzaCIsICJ0aXRsZSI6ICJDYWbDqSDwn5SlIGxhYiIsICJkZXNjcmlwdGlvbiI6ICJFdmVyeSBmaWVsZC4iLCAidGFncyI6IFsiTGludXgiLCAibGludXgiLCAiVHJpYWdlIl0sICJwbGF0Zm9ybSI6ICJsaW51eCIsICJzaGVsbCI6ICJiYXNoIiwgImRpZmZpY3VsdHkiOiAiZW50cnkiLCAiaG9zdCI6ICJ3ZWIwMSIsICJ1c2VyIjogImFuYWx5c3QiLCAidGltZUxpbWl0IjogMTIwLCAiYnJpZWZpbmciOiAiICBTb21ldGhpbmcgaXMgbGlzdGVuaW5nLlxuXG5GaW5kIGl0LiAgIiwgIm9iamVjdGl2ZXMiOiBbeyJpZCI6ICJwcm9jcyIsICJ0YXNrIjogIkxpc3QgZXZlcnkgcHJvY2Vzcy4iLCAiaGludCI6ICJwcyB3aXRoIEJTRCBvcHRpb25zIiwgImFjY2VwdCI6IFsicHMgYXV4IiwgInBzIC1lZiJdLCAib3V0cHV0IjogIlxuICBQSUQgVFRZIENNRFxuICAgIDEgPyAgIGluaXQgICBcbiJ9LCB7ImlkIjogInNvY2tldHMiLCAidGFzayI6ICJTaG93IGxpc3RlbmluZyBzb2NrZXRzIHdpdGggcHJvY2Vzc2VzLiIsICJoaW50IjogInNzIC10dWxwbiIsICJhY2NlcHQiOiBbInNzIC0oPz1bYS16XSp0KSg_PVthLXpdKmwpKD89W2Etel0qcClbdHVscG5dezMsNX0iLCAibmV0c3RhdCAtW3R1bHBuXXs0LDV9Il0sICJtYXRjaCI6ICJyZWdleCIsICJleHBsYW5hdGlvbiI6ICItbCBsaXN0ZW5pbmcsIC1wIHByb2Nlc3MuIn0sIHsiaWQiOiAibG9ncyIsICJ0YXNrIjogIkdvIHRvIC92YXIvbG9nLiIsICJhY2NlcHQiOiBbImNkIC92YXIvbG9nIl0sICJjd2QiOiAiL3Zhci9sb2cifSwgeyJpZCI6ICJncmVwIiwgInRhc2siOiAiQ291bnQgZmFpbGVkIGxvZ2lucy4iLCAiYWNjZXB0IjogWyJncmVwIC1jICdGYWlsZWQgcGFzc3dvcmQnIGF1dGgubG9nIl0sICJtYXRjaCI6ICJjb2RlIiwgImNhc2VTZW5zaXRpdmUiOiBmYWxzZX1dLCAiY29tbWFuZHMiOiBbeyJhY2NlcHQiOiBbInNzIC10dWxwbiIsICJzcyAtdGxwbiJdLCAib3V0cHV0IjogIkxJU1RFTiAwIDUgMC4wLjAuMDo0NDQ0IHVzZXJzOigoXCJuY1wiLHBpZD00MjQyKSkifSwgeyJhY2NlcHQiOiBbImNkIiwgImNkIH4iXSwgImN3ZCI6ICIvaG9tZS9hbmFseXN0In0sIHsiYWNjZXB0IjogWyJjZCAvdG1wIl0sICJjd2QiOiAiL3RtcCIsICJvdXRwdXQiOiAiIn0sIHsiYWNjZXB0IjogWyJ3aG9hbWkiXSwgIm91dHB1dCI6ICJhbmFseXN0In0sIHsiYWNjZXB0IjogWyJscyJdLCAiaW4iOiAiL3Zhci9sb2ciLCAib3V0cHV0IjogImF1dGgubG9nICBzeXNsb2cifSwgeyJhY2NlcHQiOiBbImxzIl0sICJvdXRwdXQiOiAibm90ZXMudHh0In1dfczjq-I",
+      "code": "SQ_LEGACY_FORMAT"
+    },
+    "a list called a lab": {
+      "link": "https://example.org/quiz/shared.html#lab=1.eAEBAgD9_1tdARUAuQ",
+      "code": "SQ_LEGACY_FORMAT"
+    },
+    "a broken lab": {
+      "link": "https://example.org/quiz/shared.html#lab=1.eAEBfwWA-nsiJHNjaGVtYSI6ICIuLi9zY2hlbWEvbGFiLnNjaGVtYS5qc29uIiwgInNjaGVtYSI6ICJzcGFya3F1aWxsLmxhYi8xIiwgImlkIjogImZpeHR1cmUtYmFzaCIsICJ0aXRsZSI6ICJDYWZcdTAwZTkgXHVkODNkXHVkZDI1IGxhYiIsICJkZXNjcmlwdGlvbiI6ICJFdmVyeSBmaWVsZC4iLCAidGFncyI6IFsiTGludXgiLCAibGludXgiLCAiVHJpYWdlIl0sICJwbGF0Zm9ybSI6ICJsaW51eCIsICJzaGVsbCI6ICJiYXNoIiwgImRpZmZpY3VsdHkiOiAiZW50cnkiLCAiaG9zdCI6ICJ3ZWIwMSIsICJ1c2VyIjogImFuYWx5c3QiLCAidGltZUxpbWl0IjogMTIwLCAiYnJpZWZpbmciOiAiICBTb21ldGhpbmcgaXMgbGlzdGVuaW5nLlxuXG5GaW5kIGl0LiAgIiwgIm9iamVjdGl2ZXMiOiBbeyJpZCI6ICJwcm9jcyIsICJ0YXNrIjogIkxpc3QgZXZlcnkgcHJvY2Vzcy4iLCAiaGludCI6ICJwcyB3aXRoIEJTRCBvcHRpb25zIiwgImFjY2VwdCI6IFsicHMgYXV4IiwgInBzIC1lZiJdLCAib3V0cHV0IjogIlxuICBQSUQgVFRZIENNRFxuICAgIDEgPyAgIGluaXQgICBcbiJ9LCB7ImlkIjogInNvY2tldHMiLCAidGFzayI6ICJTaG93IGxpc3RlbmluZyBzb2NrZXRzIHdpdGggcHJvY2Vzc2VzLiIsICJoaW50IjogInNzIC10dWxwbiIsICJhY2NlcHQiOiBbInNzIC0oPz1bYS16XSp0KSg_PVthLXpdKmwpKD89W2Etel0qcClbdHVscG5dezMsNX0iLCAibmV0c3RhdCAtW3R1bHBuXXs0LDV9Il0sICJtYXRjaCI6ICJyZWdleCIsICJleHBsYW5hdGlvbiI6ICItbCBsaXN0ZW5pbmcsIC1wIHByb2Nlc3MuIn0sIHsiaWQiOiAibG9ncyIsICJ0YXNrIjogIkdvIHRvIC92YXIvbG9nLiIsICJhY2NlcHQiOiBbImNkIC92YXIvbG9nIl0sICJjd2QiOiAiL3Zhci9sb2cifSwgeyJpZCI6ICJncmVwIiwgInRhc2siOiAiQ291bnQgZmFpbGVkIGxvZ2lucy4iLCAiYWNjZXB0IjogWyJncmVwIC1jICdGYWlsZWQgcGFzc3dvcmQnIGF1dGgubG9nIl0sICJtYXRjaCI6ICJjb2RlIiwgImNhc2VTZW5zaXRpdmUiOiBmYWxzZX1dLCAiY29tbWFuZHMiOiBbeyJhY2NlcHQiOiBbInNzIC10dWxwbiIsICJzcyAtdGxwbiJdLCAib3V0cHV0IjogIkxJU1RFTiAwIDUgMC4wLjAuMDo0NDQ0IHVzZXJzOigoXCJuY1wiLHBpZD00MjQyKSkifSwgeyJhY2NlcHQiOiBbImNkIiwgImNkIH4iXSwgImN3ZCI6ICIvaG9tZS9hbmFseXN0In0sIHsiYWNjZXB0IjogWyJjZCAvdG1wIl0sICJjd2QiOiAiL3RtcCIsICJvdXRwdXQiOiAiIn0sIHsiYWNjZXB0IjogWyJ3aG9hbWkiXSwgIm91dHB1dCI6ICJhbmFseXN0In0sIHsiYWNjZXB0IjogWyJscyJdLCAiaW4iOiAiL3Zhci9sb2ciLCAib3V0cHV0IjogImF1dGgubG9nICBzeXNsb2cifSwgeyJhY2NlcHQiOiBbImxzIl0sICJvdXRwdXQiOiAibm90ZXMudHh0In1dLCAiZXh0cmEiOiAxfclesMA",
+      "code": "SQ_LAB_INVALID"
     }
   }
 }

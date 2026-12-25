@@ -96,7 +96,7 @@ One task, one command, a few seconds. The [speed run](https://ethicsyber.github.
 
 ### 🛠️ Lab builder
 
-Write a lab of your own on the [lab builder](https://ethicsyber.github.io/sparkquill/lab-builder.html) page, or start from a published one: a scenario, objectives, files and outputs. It checks every accepted answer while you type, and the terminal next to the form plays the lab as it is right now. Save it in your browser, or export the file and share it.
+Write a lab of your own on the [lab builder](https://ethicsyber.github.io/sparkquill/lab-builder.html) page, or start from a published one: a scenario, objectives, files and outputs. It checks every accepted answer while you type, and the terminal next to the form plays the lab as it is right now. Save it in your browser, share it with a link, or export the file.
 
 ### 🗄️ SQL console
 
@@ -193,7 +193,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 **Python (`sparkquill`)**
 
 - `validate`, `check` and `build`: strict checks on decks *and* the web app (Content Security Policy, links, banned JavaScript, matching versions) before anything is written
-- `share` and `import-link`: a whole deck in one link, made or opened from the terminal
+- `share` and `import-link`: a whole deck or lab in one link, made or opened from the terminal
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
 - `play`: a terminal quiz in the same neon style, with exhibits, multi-select, ordering, matching, typed answers, lessons, timers and a results breakdown
 - `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions and Python, C# and Rust consoles, with objectives, hints and a clock
@@ -228,7 +228,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, undo and redo, drag to reorder, local saving, and JSON export and import (SparkQuill format only)
-- **Share a deck by link**: the whole deck is packed into the address, so it opens in the other person's browser with no account and no server. Bigger decks open from a public file or Gist on GitHub
+- **Share a deck or lab by link**: all of it is packed into the address, so it opens in the other person's browser with no account and no server. Bigger ones open from a public file or Gist on GitHub
 - **Eight color themes**, from Neon Grid to Amber Terminal and High Contrast, and a list of every **keyboard shortcut** (press `?`)
 - Soft cyber touches: drifting sparks on the home page, neon hover, and a spark burst for new badges and ranks
 - Keyboard play (`1`–`8`, `F` to flag, `Enter`); respects reduced-motion and high-contrast settings

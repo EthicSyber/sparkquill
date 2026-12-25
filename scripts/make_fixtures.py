@@ -903,8 +903,11 @@ def stored_token(data: bytes, *, version: str = "1", tail: bytes = b"") -> str:
 
 
 def share_fixture() -> dict:
-    """Links that hold a deck, and what is wrong with the ones that don't (sparkquill.share and core/share.js)."""
+    """Links that hold a deck or lab, and what is wrong with the ones that don't (sparkquill.share and core/share.js)."""
     page = "https://example.org/quiz/shared.html#deck="
+    lab_page = page.replace("deck", "lab")
+    lab = {**copy.deepcopy(LAB_BASH), "title": "Caf\u00e9 \U0001f525 lab"}
+    lab_token = stored_token(json.dumps(lab, ensure_ascii=False).encode())
     deck = {**copy.deepcopy(BASE), "title": "Caf\u00e9 \U0001f525 <b>links</b>"}
     token = stored_token(json.dumps(deck, ensure_ascii=False).encode())
     bad = {
@@ -923,6 +926,15 @@ def share_fixture() -> dict:
         "not a deck": (page + stored_token(b'{"hello": 1}'), "SQ_LEGACY_FORMAT"),
         "a list": (page + stored_token(b"[]"), "SQ_LEGACY_FORMAT"),
         "a broken deck": (page + stored_token(json.dumps({**deck, "extra": 1}).encode()), "SQ_DECK_INVALID"),
+        "a lab cut off": (lab_page + lab_token[:-9], "SQ_SHARE_LINK"),
+        "a deck called a lab": (lab_page + token, "SQ_LEGACY_FORMAT"),
+        "a lab called a deck": (page + lab_token, "SQ_LEGACY_FORMAT"),
+        "a list called a lab": (lab_page + stored_token(b"[]"), "SQ_LEGACY_FORMAT"),
+        "a broken lab": (lab_page + stored_token(json.dumps({**lab, "extra": 1}).encode()), "SQ_LAB_INVALID"),
+    }
+    good_labs = {
+        "stored": lab_page + lab_token,
+        "in a sentence, with an encoded equals sign": "<" + lab_page.replace("=", "%3D") + lab_token + ">.",
     }
     good = {
         "stored": page + token,
@@ -931,7 +943,8 @@ def share_fixture() -> dict:
         "with the full stop of the sentence around it": page + token + ").",
         "with an encoded equals sign": page.replace("=", "%3D") + token,
     }
-    return {"deck": check_deck(deck)[0], "good": good, "bad": {name: {"link": link, "code": code} for name, (link, code) in bad.items()}}
+    return {"deck": check_deck(deck)[0], "lab": check_lab(lab)[0], "good": good, "goodLabs": good_labs,
+            "bad": {name: {"link": link, "code": code} for name, (link, code) in bad.items()}}
 
 
 def render() -> dict[Path, str]:

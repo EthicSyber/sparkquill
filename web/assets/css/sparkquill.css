@@ -5818,7 +5818,7 @@ pre.has-copy {
   font-family: var(--font-mono);
 }
 
-/* ------------------------------------------------------------------ sharing decks */
+/* ------------------------------------------------------------------ sharing decks and labs */
 .shared {
   margin-bottom: 1.5rem;
 }
@@ -5831,12 +5831,16 @@ pre.has-copy {
   display: none;
 }
 
-.shared-deck__questions {
+.shared-item__list {
   max-height: 24rem;
   overflow: auto;
 }
 
-.shared-deck__address {
+.shared-item details {
+  margin: 0.75rem 0;
+}
+
+.shared-item__address {
   overflow-wrap: anywhere;
 }
 

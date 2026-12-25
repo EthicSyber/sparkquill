@@ -11,6 +11,8 @@ The website's [lab builder](https://ethicsyber.github.io/sparkquill/lab-builder.
 ```bash
 sparkquill validate labs        # check everything here
 sparkquill lab bash-basics      # try one in your terminal
+sparkquill share bash-basics    # a link that holds the whole lab
+sparkquill import-link "https://..."   # save a lab someone shared with you
 ```
 
 Give a system lab `files` and `ls`, `cd`, `cat`, `grep` and friends answer by themselves ([Files in a lab](../docs/SCHEMA.md#files-in-a-lab)). Write outputs by hand only for the rest, copied from the real tool. Keep IP addresses in the documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) or private ranges and never put real hostnames, accounts or secrets in a lab.

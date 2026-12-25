@@ -22,8 +22,8 @@ Install it with `pip install sparkquill`, with `pip install sparkquill-core` to 
 | `sparkquill info DECK [--json]` | Its tags, and counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |
 | `sparkquill import-csv FILE [same options]` | Turn a CSV into `decks/<id>.json`. |
-| `sparkquill share DECK [--site URL]` | Print a link that holds the whole deck. Whoever opens it gets the deck in their browser, with no account and no server. |
-| `sparkquill import-link LINK [-o FILE]` | Save the deck in such a link as `decks/<id>.json`. |
+| `sparkquill share DECK_OR_LAB [--site URL]` | Print a link that holds the whole deck or lab. Whoever opens it gets it in their browser, with no account and no server. |
+| `sparkquill import-link LINK [-o FILE]` | Save what is in such a link as `decks/<id>.json` or `labs/<id>.json`. |
 | `sparkquill export-csv DECK [-o FILE]` | Write a deck as CSV for editing in a spreadsheet. |
 | `sparkquill schema` | Print the deck JSON Schema. |
 

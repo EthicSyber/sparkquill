@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-25
+
+### Added
+
+- **Share a lab by link.** **Share** next to your own labs and in the lab builder packs the whole lab into a link, files and accepted answers included. Whoever opens it can read the briefing and the tasks, save the lab, and start it in the terminal. As with decks, there is no account and no server, and nothing is saved before you press a button.
+- **Open a lab from GitHub.** The page for shared decks takes labs too: from a lab file in a public repository, or from a public Gist. It sees by itself which of the two it got.
+- `sparkquill share` and `sparkquill import-link` work for labs as well. `sparkquill.share` has `pack_lab` and `unpack_lab`, and `read_link` returns a lab as a dict when the link holds one.
+
+### Changed
+
+- The page **Shared deck** is now called **Shared with you**. Links to decks made with 2.0.0 open as before.
+
 ## [2.0.0] - 2026-12-25
 
 ### Added
@@ -2109,7 +2121,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/EthicSyber/sparkquill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/EthicSyber/sparkquill/compare/v1.25.56...v2.0.0
 [1.25.56]: https://github.com/EthicSyber/sparkquill/compare/v1.25.55...v1.25.56
 [1.25.55]: https://github.com/EthicSyber/sparkquill/compare/v1.25.54...v1.25.55

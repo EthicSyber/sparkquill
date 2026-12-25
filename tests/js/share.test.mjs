@@ -1,42 +1,61 @@
-/** Sharing decks: links (mirrored in Python, tests/test_share.py) and addresses on GitHub. */
+/** Sharing decks and labs: links (mirrored in Python, tests/test_share.py) and addresses on GitHub. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { deflateSync } from 'node:zlib';
 import { validateDeck, LIMITS } from '../../web/assets/js/core/schema.js';
 import { ErrorCode } from '../../web/assets/js/core/errors.js';
-import { MAX_LINK, addressLink, copyDeck, fetchDeck, packDeck, readShare, resolveAddress, shareLink, unpackDeck } from '../../web/assets/js/core/share.js';
+import { MAX_LINK, addressLink, copyItem, fetchShared, pack, readShare, resolveAddress, shareLink, unpack } from '../../web/assets/js/core/share.js';
+import { validateLab } from '../../web/assets/js/core/lab.js';
 import { sampleDeck } from './helpers.mjs';
 
 const FIX = new URL('../fixtures/', import.meta.url);
 const cases = JSON.parse(await readFile(new URL('share.json', FIX), 'utf8'));
 const PAGE = 'https://example.org/quiz/shared.html';
+const openLink = (link) => {
+  const { kind, token } = readShare(link);
+  return unpack(kind, token);
+};
+const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
 for (const [name, link] of Object.entries(cases.good)) {
-  test(`a good link opens: ${name}`, async () => assert.deepEqual(await unpackDeck(readShare(link).token), cases.deck));
+  test(`a good link opens: ${name}`, async () => assert.deepEqual(await openLink(link), cases.deck));
+}
+
+for (const [name, link] of Object.entries(cases.goodLabs)) {
+  test(`a good link to a lab opens: ${name}`, async () => assert.deepEqual(await openLink(link), cases.lab));
 }
 
 for (const [name, { link, code }] of Object.entries(cases.bad)) {
-  test(`a bad link says what is wrong: ${name}`, () => assert.rejects(unpackDeck(readShare(link).token), (e) => e.code === code && Boolean(e.hint)));
+  test(`a bad link says what is wrong: ${name}`, () => assert.rejects(openLink(link), (e) => e.code === code && Boolean(e.hint)));
 }
 
 test('every kind of question survives', async () => {
   for (const file of await readdir(new URL('valid/', FIX))) {
     const deck = validateDeck(JSON.parse(await readFile(new URL(`valid/${file}`, FIX), 'utf8')));
-    assert.deepEqual(await unpackDeck(await packDeck(deck)), deck, file);
+    assert.deepEqual(await unpack('deck', await pack('deck', deck)), deck, file);
+  }
+});
+
+test('every published lab survives and fits in a link', async () => {
+  const files = (await readdir(new URL('../../labs/', import.meta.url))).filter((name) => name.endsWith('.json') && name !== 'index.json');
+  assert.ok(files.length > 50);
+  for (const id of files) {
+    const lab = validateLab(await readJson(`../../labs/${id}`));
+    assert.deepEqual(await openLink(await shareLink('lab', lab, PAGE)), lab, id);
   }
 });
 
 test('a small link cannot unpack to something huge', async () => {
   const bomb = `1.${deflateSync(Buffer.alloc(15 * 1024 * 1024, 32), { level: 9 }).toString('base64url')}`;
   assert.ok(bomb.length < MAX_LINK);
-  await assert.rejects(unpackDeck(bomb), /too large/);
+  await assert.rejects(unpack('deck', bomb), /too large/);
 });
 
 test('a deck that is too big for a link is refused', async () => {
   const deck = JSON.parse(await readFile(new URL('../../decks/ccna-routing.json', import.meta.url), 'utf8'));
-  await assert.rejects(shareLink(deck, PAGE), (e) => e.code === ErrorCode.SHARE_LINK && /too big/.test(e.message));
-  assert.match(await shareLink(sampleDeck(), PAGE), /^https:\/\/example\.org\/quiz\/shared\.html#deck=1\.[\w-]+$/);
+  await assert.rejects(shareLink('deck', deck, PAGE), (e) => e.code === ErrorCode.SHARE_LINK && /too big/.test(e.message));
+  assert.match(await shareLink('deck', sampleDeck(), PAGE), /^https:\/\/example\.org\/quiz\/shared\.html#deck=1\.[\w-]+$/);
 });
 
 const GIST = '0123456789abcdef0123456789abcdef';
@@ -116,14 +135,23 @@ const text = JSON.stringify(deck);
 
 test('a deck file is read without cookies or a referrer', async () => {
   const { asked, options } = github({ [RAW]: text });
-  assert.equal((await fetchDeck(RAW, options)).id, 'sample');
+  assert.equal((await fetchShared(RAW, options)).item.id, 'sample');
   assert.equal(asked[0].options.credentials, 'omit');
   assert.equal(asked[0].options.referrerPolicy, 'no-referrer');
 });
 
+test('a lab file is recognised by what it says it is', async () => {
+  const lab = await readJson('../../labs/bash-basics.json');
+  const read = (answer) => fetchShared(RAW, github({ [RAW]: answer }).options);
+  assert.deepEqual(await read(lab), { kind: 'lab', item: validateLab(lab) });
+  await assert.rejects(read({ ...lab, extra: 1 }), (e) => e.code === ErrorCode.LAB_INVALID);
+  await assert.rejects(read({ hello: 1 }), /not a SparkQuill deck or lab/);
+  await assert.rejects(read(''), /is empty/);
+});
+
 test('what can go wrong with a deck file', async () => {
   const code = (answer, more = {}) =>
-    fetchDeck(RAW, { ...github({ [RAW]: answer }).options, ...more }).then(
+    fetchShared(RAW, { ...github({ [RAW]: answer }).options, ...more }).then(
       () => null,
       (e) => e.code,
     );
@@ -139,8 +167,12 @@ test('what can go wrong with a deck file', async () => {
   assert.equal(await code(text, { fetchImpl: hang, timeoutMs: 20 }), ErrorCode.DECK_TIMEOUT);
 });
 
-test('the deck in a Gist', async () => {
-  const read = (gist, anchor = '', more = {}) => fetchDeck(`https://gist.github.com/ada/${GIST}${anchor}`, github({ [API]: gist, ...more }).options);
+test('the deck or lab in a Gist', async () => {
+  const read = async (gist, anchor = '') => (await fetchShared(`https://gist.github.com/ada/${GIST}${anchor}`, github({ [API]: gist }).options)).item;
+  const lab = await readJson('../../labs/bash-basics.json');
+  assert.equal((await read(gistOf(file('notes.md', '# Hi'), file('lab.json', JSON.stringify(lab))))).id, 'bash-basics');
+  await assert.rejects(read(gistOf(file('lab.json', JSON.stringify(lab)), file('deck.json', text))), /2 decks or labs/);
+
   assert.equal((await read(gistOf(file('notes.md', '# Hi'), file('package.json', '{}'), file('deck.json', text)))).id, 'sample');
   assert.equal((await read(gistOf(file('deck.txt', text)))).id, 'sample');
 
@@ -157,12 +189,16 @@ test('the deck in a Gist', async () => {
 test('a big file in a Gist is read in full, and only from GitHub', async () => {
   const rawUrl = `https://gist.githubusercontent.com/ada/${GIST}/raw/abc/deck.json`;
   const cut = (raw_url) => gistOf(file('deck.json', text.slice(0, 50), { truncated: true, raw_url }));
-  const read = (gist) => fetchDeck(`https://gist.github.com/${GIST}`, github({ [API]: gist, [rawUrl]: text }).options);
+  const read = async (gist) => (await fetchShared(`https://gist.github.com/${GIST}`, github({ [API]: gist, [rawUrl]: text }).options)).item;
   assert.equal((await read(cut(rawUrl))).id, 'sample');
   await assert.rejects(read(cut('https://example.org/deck.json')), (e) => e.code === ErrorCode.SHARE_ADDRESS);
 });
 
-test('a copy gets a free id and stays a valid deck', () => {
+test('a copy gets a free id and stays valid', async () => {
+  const copyDeck = (item, taken) => copyItem('deck', item, taken);
+  const lab = validateLab(await readJson('../../labs/bash-basics.json'));
+  const second = copyItem('lab', lab, ['bash-basics']);
+  assert.deepEqual([second.id, second.title, second.objectives], ['bash-basics-2', `${lab.title} (2)`, lab.objectives]);
   assert.deepEqual([copyDeck(deck, ['sample']).id, copyDeck(deck, ['sample', 'sample-2']).id], ['sample-2', 'sample-3']);
   assert.equal(copyDeck(deck, []).title, 'Sample deck (2)');
   const long = copyDeck({ ...deck, id: `a${'-b'.repeat(31)}c`, title: 'T'.repeat(LIMITS.maxTitle) }, []);

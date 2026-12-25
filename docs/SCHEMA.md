@@ -362,14 +362,14 @@ Nothing else is accepted as a deck. A spreadsheet comes in with `sparkquill impo
 
 Files from CCNA_STUDY and QuizModel, the projects SparkQuill replaced, could be converted until 2.0. If you still have one, the last 1.x version does it: `pip install "sparkquill<2"`, then `sparkquill convert FILE`.
 
-## Shared decks
+## Shared decks and labs
 
-A deck can travel inside a link (`sparkquill share`, or **Share** on the website). The link is the address of `shared.html` plus `#deck=1.` and the deck:
+A deck or lab can travel inside a link (`sparkquill share`, or **Share** on the website). The link is the address of `shared.html` plus `#deck=1.` or `#lab=1.` and the deck or lab:
 
-1. the deck as compact JSON, without `$schema`
+1. the file as compact JSON, without `$schema`
 2. compressed in the zlib format (its checksum catches a link that was cut off or changed)
 3. written in URL-safe base64 without `=`
 
-The `1` is the version of this packing. The part after `#` is never sent to a server. A link can be up to 32,000 characters long, and what it unpacks to follows the same rules and the same 2 MB limit as a deck file. For a bigger deck, `shared.html#from=` and the address of a public file on GitHub does the same job.
+The `1` is the version of this packing. The part after `#` is never sent to a server. A link can be up to 32,000 characters long, and what it unpacks to follows the same rules and the same 2 MB limit as a file. For a bigger one, `shared.html#from=` and the address of a public file on GitHub does the same job.
 
 The code is `src/sparkquill/share.py` and `web/assets/js/core/share.js`; `tests/fixtures/share.json` keeps them in step.

@@ -337,16 +337,16 @@ sparkquill export-csv DECK [-o FILE] [--force]
 
 Columns are listed in [CLI.md](CLI.md#csv-columns). Problems are reported by spreadsheet row (`row 3.answer`). Export needs choice ids `A`, `B`, `C`… in order.
 
-### `share` and `import-link`: a deck in a link
+### `share` and `import-link`: a deck or lab in a link
 
 ```
-sparkquill share DECK [--site URL]
+sparkquill share DECK_OR_LAB [--site URL]
 sparkquill import-link LINK [-o FILE] [--force]
 ```
 
-`share` prints a link that holds the whole deck, answers included. Whoever opens it sees what is in the deck and can save it to their browser. `--site` is the address of the SparkQuill site that should open it (default: `https://ethicsyber.github.io/sparkquill/`). A deck that makes a link longer than 32,000 characters is refused: put its file on GitHub and share its address from the website instead.
+`share` takes a deck or lab file, or an id (decks are looked up first), and prints a link that holds all of it, answers included. Whoever opens it sees what is in it and can save it to their browser. `--site` is the address of the SparkQuill site that should open it (default: `https://ethicsyber.github.io/sparkquill/`). One that makes a link longer than 32,000 characters is refused: put its file on GitHub and share its address from the website instead.
 
-`import-link` writes the deck in such a link to `decks/<id>.json`, after the same checks as any deck file. Put the link in quotes. It never goes online, so a link to a file on GitHub (`#from=`) is refused with the address to download.
+`import-link` writes a deck to `decks/<id>.json` and a lab to `labs/<id>.json`, after the same checks as any file. Put the link in quotes. It never goes online, so a link to a file on GitHub (`#from=`) is refused with the address to download.
 
 ### `schema`: print the JSON Schema
 
@@ -386,7 +386,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.matching` | How typed answers are compared |
 | `sparkquill.csvio` | CSV import and export |
 | `sparkquill.tags` | What a tag means: `describe_tag(tag)`, `sort_tags(tags)`, `has_tag(tags, wanted)`, `exam_names(tags)`, and the tables `AREAS`, `SYSTEMS` and `EXAMS` |
-| `sparkquill.share` | Links that hold a whole deck |
+| `sparkquill.share` | Links that hold a whole deck or lab |
 | `sparkquill.catalog` | The library index (`decks/index.json`) |
 | `sparkquill.build` | Checking and building the website |
 | `sparkquill.mdhtml` | The small, safe Markdown renderer behind the website's Python API page |
@@ -665,12 +665,13 @@ print(deck_to_csv_text(deck).splitlines()[0][:40])   # id,type,prompt,code,choic
 
 | Name | Meaning |
 |---|---|
-| `share_link(deck, site=DEFAULT_SITE)` | A link that holds the whole `Deck` |
-| `read_link(link)` | The `Deck` in a link, validated |
+| `share_link(item, site=DEFAULT_SITE)` | A link that holds a whole `Deck`, or a whole lab (the dict from `load_lab`) |
+| `read_link(link)` | What a link holds, validated: a `Deck`, or a lab as a dict |
 | `pack_deck(deck)`, `unpack_deck(token)` | The part after `#deck=`, on its own |
+| `pack_lab(lab)`, `unpack_lab(token)` | The part after `#lab=`, on its own |
 | `MAX_LINK` | 32,000, the most characters a link may have |
 
-A link that is damaged, cut off, too long or not a share link raises `ShareError` (`SQ_SHARE_LINK`). A deck that breaks the format raises `DeckValidationError`, like a file.
+A link that is damaged, cut off, too long or not a share link raises `ShareError` (`SQ_SHARE_LINK`). A deck that breaks the format raises `DeckValidationError` and a lab `LabValidationError`, like a file.
 
 ```python
 from sparkquill import load_deck
@@ -1040,7 +1041,7 @@ except SparkQuillError as err:
 | `is_match` | `InvalidArgumentError` (unknown mode) |
 | `deck_from_csv`, `deck_from_csv_text` | `ImportExportError`, `DeckValidationError` (paths like `row 3.answer`) |
 | `deck_to_csv_text` | `ImportExportError` (choice ids not `A`, `B`, …) |
-| `share_link`, `read_link` | `ShareError`; `read_link` also `LegacyFormatError`, `DeckValidationError` |
+| `share_link`, `read_link` | `ShareError`; `read_link` also `LegacyFormatError`, `DeckValidationError`, `LabValidationError` |
 | `Project.find`, `build` | `BuildError` |
 | `validate_lab`, `load_lab` | `LabValidationError`, plus the `read_json` errors for `load_lab` |
 | `LabSession.run`, `LabSession.restore` | `LabStateError`, `InvalidArgumentError` (a line that is not a string) |
