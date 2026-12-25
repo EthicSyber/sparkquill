@@ -223,7 +223,7 @@ More ways to make questions.
 - ✅ A readable example answer for regex questions, shown instead of the pattern (v1.24.1)
 - ⬜ Turn more recognition questions into typed twins (list in the v1.2 deck notes)
 - ✅ More cert decks (v1.24.2): Security+ (SY0-801), CySA+ (CS0-004), CEH v13 and eJPT, 40 questions each, weighted by exam domain
-- 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (done in v1.24.9 for Security+, CySA+, PenTest+, SecAI+ and CEH; eJPT, OSCP+ and CPENT are still short)
+- 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (done in v1.24.9 for Security+, CySA+, PenTest+, SecAI+ and CEH; eJPT, OSCP+ and CPENT got 58 questions on scope, reports, detection and fixes in v2.4.1, and are still short on techniques)
 - ✅ Mock exams per cert (v1.24.3): questions shared out by domain, at the pace of the real exam
 - ✅ Images in questions (topology diagrams), with alt text required by the schema (v1.24.4)
 - ✅ Study notes: turn the CCNA day-by-day notes into readable study guides linked from each deck (v1.24.6)

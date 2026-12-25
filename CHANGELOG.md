@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-25
+
+### Added
+
+- 58 questions for the three hands-on pentesting decks, on the professional and defensive side: scope and permission, writing up findings, spotting attacks in logs, and fixing the weakness behind them. Penetration Testing Basics now has 58, Hands-on Pentesting 56, and Advanced Pentesting 53.
+- Two exam topics for the eJPT: permission and reporting, and spotting and stopping attacks on hosts.
+
 ## [2.4.0] - 2026-12-25
 
 ### Added
@@ -2145,7 +2152,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.4.1...HEAD
+[2.4.1]: https://github.com/EthicSyber/sparkquill/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/EthicSyber/sparkquill/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/EthicSyber/sparkquill/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/EthicSyber/sparkquill/compare/v2.1.0...v2.2.0

@@ -879,6 +879,548 @@
       "category": "IoT Testing",
       "difficulty": "advanced",
       "explanation": "# is the multi-level wildcard. Quote it so the shell does not treat it as a comment. -v prints topic names too."
+    },
+    {
+      "id": "q34",
+      "type": "multiple-choice",
+      "prompt": "The client's lawyer asks who is liable if a test causes an outage. Where should this be settled?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the scanner's settings"
+        },
+        {
+          "id": "B",
+          "text": "In the contract, before the test"
+        },
+        {
+          "id": "C",
+          "text": "In a chat on the first day"
+        },
+        {
+          "id": "D",
+          "text": "In the settings of the port scanner"
+        }
+      ],
+      "answer": "B",
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "Agree on liability, insurance and working hours while nobody is under pressure."
+    },
+    {
+      "id": "q35",
+      "type": "multiple-choice",
+      "prompt": "A target's network also carries the systems of a tenant in the same building. What must be clear before the test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which tenant pays more rent"
+        },
+        {
+          "id": "B",
+          "text": "Which network was built first"
+        },
+        {
+          "id": "C",
+          "text": "Which systems belong to whom"
+        },
+        {
+          "id": "D",
+          "text": "Which floor has the best view"
+        }
+      ],
+      "answer": "C",
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "The client can't give permission for systems it doesn't own."
+    },
+    {
+      "id": "q36",
+      "type": "multiple-choice",
+      "prompt": "How can the number of hosts, sites and applications help before a test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To choose the color of the report"
+        },
+        {
+          "id": "B",
+          "text": "To guess the client's passwords"
+        },
+        {
+          "id": "C",
+          "text": "To estimate the time and the price"
+        },
+        {
+          "id": "D",
+          "text": "To skip the rules of engagement"
+        }
+      ],
+      "answer": "C",
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "A test that is planned too short leaves gaps, and the report must name them."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "The client wants a copy of production used for risky tests. Why is this a good idea?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Copies never have any flaws"
+        },
+        {
+          "id": "B",
+          "text": "Results from a copy need no report"
+        },
+        {
+          "id": "C",
+          "text": "It makes the contract unnecessary"
+        },
+        {
+          "id": "D",
+          "text": "Errors there don't reach customers"
+        }
+      ],
+      "answer": "D",
+      "category": "Scoping & Engagement",
+      "difficulty": "intermediate",
+      "explanation": "Check that the copy has the same versions and settings. Mask personal data in it."
+    },
+    {
+      "id": "q38",
+      "type": "multiple-choice",
+      "prompt": "A firewall lets in everything that comes from source port 53. How is the rule fixed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Move the rule to the end of the list"
+        },
+        {
+          "id": "B",
+          "text": "Allow only replies to known requests"
+        },
+        {
+          "id": "C",
+          "text": "Write a comment next to the rule"
+        },
+        {
+          "id": "D",
+          "text": "Change the port in the rule to 54"
+        }
+      ],
+      "answer": "B",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "A stateful firewall remembers which query went out. The sender can choose any source port."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "What does this alert mean for the defender?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tiny fragments may hide an attack"
+        },
+        {
+          "id": "B",
+          "text": "The sensor needs more disk space"
+        },
+        {
+          "id": "C",
+          "text": "The network cable is damaged"
+        },
+        {
+          "id": "D",
+          "text": "A user downloads a large film"
+        }
+      ],
+      "answer": "A",
+      "code": "[**] Tiny fragments [**] {TCP} 203.0.113.60 -> 192.0.2.10\n     Frag Offset: 0x0001  Frag Size: 0x0008   (212 times in 10 s)",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "Let the sensor put fragments back together before it checks them, and drop packets that are too small to be normal."
+    },
+    {
+      "id": "q40",
+      "type": "multiple-choice",
+      "prompt": "A slow scan stays under the alarm limit of ten ports per minute. How can it still be found?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look only at the traffic of the last minute"
+        },
+        {
+          "id": "B",
+          "text": "Count the ports per source over a whole day"
+        },
+        {
+          "id": "C",
+          "text": "Turn off the alarms during the night"
+        },
+        {
+          "id": "D",
+          "text": "Set the limit to a thousand ports per minute"
+        }
+      ],
+      "answer": "B",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "Long windows find patient attackers. They need flow logs that are kept for long enough."
+    },
+    {
+      "id": "q41",
+      "type": "multiple-choice",
+      "prompt": "A router's management page can be reached from the guest network. What do you advise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Turn the guest network's name off"
+        },
+        {
+          "id": "B",
+          "text": "Give the page a friendlier design"
+        },
+        {
+          "id": "C",
+          "text": "Allow it only from a management network"
+        },
+        {
+          "id": "D",
+          "text": "Print the password on the router's case"
+        }
+      ],
+      "answer": "C",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "Use SSH or HTTPS, personal accounts and a central log for all changes."
+    },
+    {
+      "id": "q42",
+      "type": "multiple-choice",
+      "prompt": "Unused switch ports are open in a meeting room. Which fix fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Connect them all to the core network"
+        },
+        {
+          "id": "B",
+          "text": "Label them 'do not use' in large red letters"
+        },
+        {
+          "id": "C",
+          "text": "Cover them with a picture of the company"
+        },
+        {
+          "id": "D",
+          "text": "Shut them down, or ask for a login with 802.1X"
+        }
+      ],
+      "answer": "D",
+      "category": "Perimeter Defense Evasion",
+      "difficulty": "intermediate",
+      "explanation": "With 802.1X, a device gets access only after it has proved who it is."
+    },
+    {
+      "id": "q43",
+      "type": "multiple-choice",
+      "prompt": "A customer can open other customers' orders by changing a number. Where must this be fixed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the app, by hiding the number"
+        },
+        {
+          "id": "B",
+          "text": "In the address, with a longer number"
+        },
+        {
+          "id": "C",
+          "text": "On the server, with a check of the owner"
+        },
+        {
+          "id": "D",
+          "text": "In the database, by sorting the orders"
+        }
+      ],
+      "answer": "C",
+      "category": "Web App & API Testing",
+      "difficulty": "intermediate",
+      "explanation": "Numbers that are hard to guess help a little. The check of the owner is the real fix."
+    },
+    {
+      "id": "q44",
+      "type": "multiple-choice",
+      "prompt": "What should this API log make the team look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The orders are missing their dates"
+        },
+        {
+          "id": "B",
+          "text": "One token reads order after order"
+        },
+        {
+          "id": "C",
+          "text": "One user has typed a wrong password"
+        },
+        {
+          "id": "D",
+          "text": "The API answers in too many formats"
+        }
+      ],
+      "answer": "B",
+      "code": "token=a81f GET /api/orders/5001 200\ntoken=a81f GET /api/orders/5002 200\ntoken=a81f GET /api/orders/5003 200\n ... 1,940 more in 4 minutes ...",
+      "category": "Web App & API Testing",
+      "difficulty": "intermediate",
+      "explanation": "A normal customer opens a few orders of their own. Alert on many different ids per token."
+    },
+    {
+      "id": "q45",
+      "type": "multiple-choice",
+      "prompt": "How should a server treat the algorithm named in the header of a JWT?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask the user which one is right"
+        },
+        {
+          "id": "B",
+          "text": "Ignore it and use the one it expects"
+        },
+        {
+          "id": "C",
+          "text": "Accept each algorithm that it knows"
+        },
+        {
+          "id": "D",
+          "text": "Use it if the token is short"
+        }
+      ],
+      "answer": "B",
+      "category": "Web App & API Testing",
+      "difficulty": "intermediate",
+      "explanation": "The header comes from the sender. The server decides which algorithm and key are valid."
+    },
+    {
+      "id": "q46",
+      "type": "multiple-choice",
+      "prompt": "A C program copies input into a buffer without checking its length. What is the best fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give the buffer another name"
+        },
+        {
+          "id": "B",
+          "text": "Check the length before the copy"
+        },
+        {
+          "id": "C",
+          "text": "Print a warning after the copy"
+        },
+        {
+          "id": "D",
+          "text": "Make the buffer twice as large"
+        }
+      ],
+      "answer": "B",
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "intermediate",
+      "explanation": "A larger buffer only moves the problem. Sanitizers in the tests help to find such places."
+    },
+    {
+      "id": "q47",
+      "type": "multiple-choice",
+      "prompt": "How does a development team use fuzzing for defense?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It hides the crashes from the users"
+        },
+        {
+          "id": "B",
+          "text": "It hides the crashes from the users until the next version"
+        },
+        {
+          "id": "C",
+          "text": "It runs in the build, and each crash becomes a bug report"
+        },
+        {
+          "id": "D",
+          "text": "It runs once, after the last customer has left"
+        }
+      ],
+      "answer": "C",
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "intermediate",
+      "explanation": "Keep the input that caused the crash as a test, so that the bug can't come back."
+    },
+    {
+      "id": "q48",
+      "type": "multiple-choice",
+      "prompt": "A service crashes again and again with long, strange input in its log. What might this be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A user with a slow connection to the internet"
+        },
+        {
+          "id": "B",
+          "text": "A server that has far too much free memory left"
+        },
+        {
+          "id": "C",
+          "text": "Someone is trying to exploit a memory error"
+        },
+        {
+          "id": "D",
+          "text": "A scheduled update of the documentation"
+        }
+      ],
+      "answer": "C",
+      "category": "Reverse Engineering & Binary Exploitation",
+      "difficulty": "intermediate",
+      "explanation": "Save the crash dump and the input, limit access to the service, and look for a patch."
+    },
+    {
+      "id": "q49",
+      "type": "multiple-choice",
+      "prompt": "How can a maker make sure that a device runs only its own firmware?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An update by post"
+        },
+        {
+          "id": "B",
+          "text": "A firmware file with a long name"
+        },
+        {
+          "id": "C",
+          "text": "A sticker over the screws"
+        },
+        {
+          "id": "D",
+          "text": "Signed images and secure boot"
+        }
+      ],
+      "answer": "D",
+      "category": "IoT Testing",
+      "difficulty": "intermediate",
+      "explanation": "The device checks the signature before it installs or starts anything."
+    },
+    {
+      "id": "q50",
+      "type": "multiple-choice",
+      "prompt": "An MQTT broker accepts everyone. Which changes fix this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new port and a longer topic name"
+        },
+        {
+          "id": "B",
+          "text": "A second broker with the same settings"
+        },
+        {
+          "id": "C",
+          "text": "Logins, TLS and rights for each topic"
+        },
+        {
+          "id": "D",
+          "text": "Fewer messages and a larger screen"
+        }
+      ],
+      "answer": "C",
+      "category": "IoT Testing",
+      "difficulty": "intermediate",
+      "explanation": "Each device should read and write only its own topics."
+    },
+    {
+      "id": "q51",
+      "type": "multiple-choice",
+      "prompt": "A company has 200 cameras that no longer get updates. What do you recommend until they are replaced?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same new password on every camera"
+        },
+        {
+          "id": "B",
+          "text": "A list of the cameras on the web site"
+        },
+        {
+          "id": "C",
+          "text": "A restart of all the cameras every Sunday"
+        },
+        {
+          "id": "D",
+          "text": "A separate network without internet access"
+        }
+      ],
+      "answer": "D",
+      "category": "IoT Testing",
+      "difficulty": "intermediate",
+      "explanation": "Let only the video server talk to them, and watch for any other connection."
+    },
+    {
+      "id": "q52",
+      "type": "multiple-choice",
+      "prompt": "A client has 80 findings and a small team. How does the report help them to begin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the longest finding on the first page"
+        },
+        {
+          "id": "B",
+          "text": "With the longest of the findings printed on the first page"
+        },
+        {
+          "id": "C",
+          "text": "With a short list of fixes that remove the most risk"
+        },
+        {
+          "id": "D",
+          "text": "With a note that they should hire more staff"
+        }
+      ],
+      "answer": "C",
+      "category": "Reporting & Post-test",
+      "difficulty": "intermediate",
+      "explanation": "One change, such as a new base image, often closes many findings at once."
+    },
+    {
+      "id": "q53",
+      "type": "multiple-choice",
+      "prompt": "The client's security team didn't notice the test. What belongs in the report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which steps could have raised an alert, and how"
+        },
+        {
+          "id": "B",
+          "text": "The names of the people who were on duty"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because it would be impolite"
+        },
+        {
+          "id": "D",
+          "text": "A joke about their monitoring, to keep the mood light"
+        }
+      ],
+      "answer": "A",
+      "category": "Reporting & Post-test",
+      "difficulty": "intermediate",
+      "explanation": "List the time and trace of each step, so the team can build and test new alerts."
     }
   ]
 }

@@ -996,6 +996,504 @@
       "category": "Web Application Penetration Testing",
       "difficulty": "intermediate",
       "explanation": "The server ran your input as part of its template. Depending on the engine, this can lead to running commands on the server."
+    },
+    {
+      "id": "q41",
+      "type": "multiple-choice",
+      "prompt": "A friend asks you to test the web site of their employer as a favor. What do you need first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A second friend who acts as a witness"
+        },
+        {
+          "id": "B",
+          "text": "Written permission from the company"
+        },
+        {
+          "id": "C",
+          "text": "A list of the site's visitors"
+        },
+        {
+          "id": "D",
+          "text": "A second friend as a witness"
+        }
+      ],
+      "answer": "B",
+      "category": "Assessment Methodologies",
+      "difficulty": "entry",
+      "explanation": "Only the owner of a system can allow a test. An employee's wish isn't enough."
+    },
+    {
+      "id": "q42",
+      "type": "multiple-choice",
+      "prompt": "The scope lists 192.0.2.0/25. You find a server at 192.0.2.140. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Test it, since it is close to the range"
+        },
+        {
+          "id": "B",
+          "text": "Test it, but only at night"
+        },
+        {
+          "id": "C",
+          "text": "Leave it alone and ask the client"
+        },
+        {
+          "id": "D",
+          "text": "Remove it from the network"
+        }
+      ],
+      "answer": "C",
+      "category": "Assessment Methodologies",
+      "difficulty": "intermediate",
+      "explanation": "A /25 ends at 192.0.2.127. The client can add the server to the scope in writing."
+    },
+    {
+      "id": "q43",
+      "type": "multiple-choice",
+      "prompt": "Why does a client ask for the tester's own IP addresses before a test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To test the tester's computer"
+        },
+        {
+          "id": "B",
+          "text": "To test the computer that the tester uses"
+        },
+        {
+          "id": "C",
+          "text": "To tell the test from a real attack"
+        },
+        {
+          "id": "D",
+          "text": "To speed up the connection"
+        }
+      ],
+      "answer": "C",
+      "category": "Assessment Methodologies",
+      "difficulty": "intermediate",
+      "explanation": "The security team can then see at once which entries in the logs belong to the test."
+    },
+    {
+      "id": "q44",
+      "type": "multiple-choice",
+      "prompt": "A service stops answering while you test it. What comes first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stop, and call the agreed contact"
+        },
+        {
+          "id": "B",
+          "text": "Keep going to see if it returns"
+        },
+        {
+          "id": "C",
+          "text": "Move on and mention it next week"
+        },
+        {
+          "id": "D",
+          "text": "Restart the client's server yourself"
+        }
+      ],
+      "answer": "A",
+      "category": "Assessment Methodologies",
+      "difficulty": "intermediate",
+      "explanation": "Tell them what you ran and at what time. That helps them to bring the service back."
+    },
+    {
+      "id": "q45",
+      "type": "ordering",
+      "prompt": "Put the parts of one finding in a sensible order for the reader.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Title and severity"
+        },
+        {
+          "id": "B",
+          "text": "What the problem is"
+        },
+        {
+          "id": "C",
+          "text": "Evidence that it is real"
+        },
+        {
+          "id": "D",
+          "text": "What it could cost the business"
+        },
+        {
+          "id": "E",
+          "text": "How to fix it"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "category": "Assessment Methodologies",
+      "difficulty": "intermediate",
+      "explanation": "A reader who stops after two lines should still know how serious it is."
+    },
+    {
+      "id": "q46",
+      "type": "multiple-choice",
+      "prompt": "Which screenshot is good evidence in a report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One with only the tester's logo"
+        },
+        {
+          "id": "B",
+          "text": "One of the whole desktop with open chats"
+        },
+        {
+          "id": "C",
+          "text": "One with a customer's full card number"
+        },
+        {
+          "id": "D",
+          "text": "One with the host, the time and the result"
+        }
+      ],
+      "answer": "D",
+      "category": "Assessment Methodologies",
+      "difficulty": "intermediate",
+      "explanation": "Hide personal data and passwords. The picture should prove the point and nothing more."
+    },
+    {
+      "id": "q47",
+      "type": "multiple-choice",
+      "prompt": "Two findings are rated medium, but together they expose all customer data. How should the report show this?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Describe the chain and rate it as a whole"
+        },
+        {
+          "id": "B",
+          "text": "Delete both, since they overlap"
+        },
+        {
+          "id": "C",
+          "text": "Report only the first one"
+        },
+        {
+          "id": "D",
+          "text": "Leave both at medium without a comment"
+        }
+      ],
+      "answer": "A",
+      "category": "Assessment Methodologies",
+      "difficulty": "intermediate",
+      "explanation": "The client decides by the real risk, and that comes from the combination."
+    },
+    {
+      "id": "q48",
+      "type": "multiple-choice",
+      "prompt": "What do these lines tell the defender?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The server is out of disk space"
+        },
+        {
+          "id": "B",
+          "text": "A backup job is running on the server"
+        },
+        {
+          "id": "C",
+          "text": "One address tries many user names"
+        },
+        {
+          "id": "D",
+          "text": "A user has forgotten a password"
+        }
+      ],
+      "answer": "C",
+      "code": "sshd[811]: Failed password for invalid user admin from 203.0.113.44\nsshd[812]: Failed password for invalid user test from 203.0.113.44\nsshd[813]: Failed password for invalid user oracle from 203.0.113.44\nsshd[814]: Failed password for invalid user ubuntu from 203.0.113.44",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "Block the address, turn off password logins and allow SSH only from known networks."
+    },
+    {
+      "id": "q49",
+      "type": "multiple-choice",
+      "prompt": "Which setting in sshd_config makes guessing passwords pointless?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "PrintMotd no"
+        },
+        {
+          "id": "B",
+          "text": "X11Forwarding no"
+        },
+        {
+          "id": "C",
+          "text": "PasswordAuthentication no"
+        },
+        {
+          "id": "D",
+          "text": "ClientAliveInterval 300"
+        }
+      ],
+      "answer": "C",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "Only keys are accepted then. Another port keeps some noise away, but it isn't protection."
+    },
+    {
+      "id": "q50",
+      "type": "multiple-choice",
+      "prompt": "A report says that SMBv1 is still on. What is the right advice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give the server a new address"
+        },
+        {
+          "id": "B",
+          "text": "Allow it for administrators only"
+        },
+        {
+          "id": "C",
+          "text": "Rename the shared folders"
+        },
+        {
+          "id": "D",
+          "text": "Turn it off and patch the hosts"
+        }
+      ],
+      "answer": "D",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "SMBv1 is old and has had severe flaws. Current Windows versions don't need it."
+    },
+    {
+      "id": "q51",
+      "type": "multiple-choice",
+      "prompt": "Many computers share one local administrator password. What fixes this on Windows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new desktop background"
+        },
+        {
+          "id": "B",
+          "text": "Windows LAPS"
+        },
+        {
+          "id": "C",
+          "text": "A longer shared password"
+        },
+        {
+          "id": "D",
+          "text": "A hidden account name"
+        }
+      ],
+      "answer": "B",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "LAPS gives each computer its own random password and changes it regularly."
+    },
+    {
+      "id": "q52",
+      "type": "multiple-choice",
+      "prompt": "A Linux server has sent small packets to the same unknown address every 60 seconds since Monday. What should the defender do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the address to the allow list"
+        },
+        {
+          "id": "B",
+          "text": "Add the address to the list of allowed ones"
+        },
+        {
+          "id": "C",
+          "text": "Isolate it and find the process behind it"
+        },
+        {
+          "id": "D",
+          "text": "Raise the interval to 120 seconds"
+        }
+      ],
+      "answer": "C",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "A steady rhythm suggests a program that reports to somebody. Keep the memory and the logs as evidence."
+    },
+    {
+      "id": "q53",
+      "type": "multiple-choice",
+      "prompt": "A server is reachable from the whole office, but only two applications use it. Which fix lowers the risk most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sign on the server room door"
+        },
+        {
+          "id": "B",
+          "text": "A shorter host name"
+        },
+        {
+          "id": "C",
+          "text": "A stronger cable to the server"
+        },
+        {
+          "id": "D",
+          "text": "Firewall rules for just those two"
+        }
+      ],
+      "answer": "D",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "Whatever can't be reached can't be attacked. It also limits how far an intruder gets."
+    },
+    {
+      "id": "q54",
+      "type": "multiple-choice",
+      "prompt": "How can a defender notice that an internal host is scanning the network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its fan becomes louder than the fans of all others"
+        },
+        {
+          "id": "B",
+          "text": "Its users change their desktop pictures"
+        },
+        {
+          "id": "C",
+          "text": "It contacts many hosts and ports in a short time"
+        },
+        {
+          "id": "D",
+          "text": "It prints more pages than on other days"
+        }
+      ],
+      "answer": "C",
+      "category": "Host & Network Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "A flow log or a sensor inside the network shows it. A firewall at the border doesn't see it."
+    },
+    {
+      "id": "q55",
+      "type": "multiple-choice",
+      "prompt": "What does this part of an access log show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A customer pays for an order"
+        },
+        {
+          "id": "B",
+          "text": "Someone looks for hidden files and folders"
+        },
+        {
+          "id": "C",
+          "text": "A search engine follows the site's links"
+        },
+        {
+          "id": "D",
+          "text": "The site sends out its newsletter"
+        }
+      ],
+      "answer": "B",
+      "code": "203.0.113.9 \"GET /admin HTTP/1.1\" 404\n203.0.113.9 \"GET /backup HTTP/1.1\" 404\n203.0.113.9 \"GET /config HTTP/1.1\" 404\n203.0.113.9 \"GET /old HTTP/1.1\" 404",
+      "category": "Web Application Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "Many 404 answers in one second point to a word list. An alert on the rate of 404 finds it."
+    },
+    {
+      "id": "q56",
+      "type": "multiple-choice",
+      "prompt": "A login page can be tried without any limit. Which advice helps most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A picture of a lock"
+        },
+        {
+          "id": "B",
+          "text": "A login page in two languages"
+        },
+        {
+          "id": "C",
+          "text": "Rate limits and a second factor"
+        },
+        {
+          "id": "D",
+          "text": "A longer welcome text"
+        }
+      ],
+      "answer": "C",
+      "category": "Web Application Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "Slow down repeated failures per account and per address, and alert on them."
+    },
+    {
+      "id": "q57",
+      "type": "multiple-choice",
+      "prompt": "A template engine treats user input as part of the template. What is the right fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ask users not to type braces"
+        },
+        {
+          "id": "B",
+          "text": "Translate the template first"
+        },
+        {
+          "id": "C",
+          "text": "Make the input field shorter on the page"
+        },
+        {
+          "id": "D",
+          "text": "Pass the input as data, never as template"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Application Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "The template should be fixed text by the developer, and input only fills its placeholders."
+    },
+    {
+      "id": "q58",
+      "type": "multiple-choice",
+      "prompt": "A WordPress site has 30 plug-ins, and 12 are unused. What do you recommend?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Update them once every two years"
+        },
+        {
+          "id": "B",
+          "text": "Hide the names of all plug-ins"
+        },
+        {
+          "id": "C",
+          "text": "Install another plug-in that counts them"
+        },
+        {
+          "id": "D",
+          "text": "Remove the unused and update the rest"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Application Penetration Testing",
+      "difficulty": "intermediate",
+      "explanation": "A plug-in that is only switched off can still have files with flaws on the server."
     }
   ]
 }

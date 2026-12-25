@@ -897,6 +897,533 @@
       "category": "Password Attacks",
       "difficulty": "intermediate",
       "explanation": "13100 is Kerberos 5 TGS-REP etype 23. AS-REP roast hashes use 18200, and NTLM uses 1000."
+    },
+    {
+      "id": "q37",
+      "type": "multiple-choice",
+      "prompt": "Which note is most useful while you work through a long test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the commands that worked"
+        },
+        {
+          "id": "B",
+          "text": "A summary written from memory"
+        },
+        {
+          "id": "C",
+          "text": "The number of open windows on the screen"
+        },
+        {
+          "id": "D",
+          "text": "Time, host, command and result"
+        }
+      ],
+      "answer": "D",
+      "category": "Reporting",
+      "difficulty": "intermediate",
+      "explanation": "You can't write a good report from memory, and failed steps explain what was tested."
+    },
+    {
+      "id": "q38",
+      "type": "multiple-choice",
+      "prompt": "A report says 'the server is insecure'. How can the sentence be improved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Repeat it in the summary"
+        },
+        {
+          "id": "B",
+          "text": "Write it in capital letters"
+        },
+        {
+          "id": "C",
+          "text": "Repeat it once more in the summary for managers"
+        },
+        {
+          "id": "D",
+          "text": "Name the flaw, the proof and the effect"
+        }
+      ],
+      "answer": "D",
+      "category": "Reporting",
+      "difficulty": "intermediate",
+      "explanation": "The reader must be able to check the claim and to act on it."
+    },
+    {
+      "id": "q39",
+      "type": "multiple-choice",
+      "prompt": "A client has fixed a finding. What belongs in the result of the retest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The old finding without any change"
+        },
+        {
+          "id": "B",
+          "text": "What was checked, when, and the new status"
+        },
+        {
+          "id": "C",
+          "text": "Only the word 'done'"
+        },
+        {
+          "id": "D",
+          "text": "A new contract for the next three years"
+        }
+      ],
+      "answer": "B",
+      "category": "Reporting",
+      "difficulty": "intermediate",
+      "explanation": "If the fix is partial, say what is still open."
+    },
+    {
+      "id": "q40",
+      "type": "multiple-choice",
+      "prompt": "Your test showed a real customer's password. How does it appear in the report?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hidden, with a note where it was found"
+        },
+        {
+          "id": "B",
+          "text": "As a link to a public page on the internet"
+        },
+        {
+          "id": "C",
+          "text": "In full, so that the client believes it"
+        },
+        {
+          "id": "D",
+          "text": "In full, but in a small font"
+        }
+      ],
+      "answer": "A",
+      "category": "Reporting",
+      "difficulty": "intermediate",
+      "explanation": "The report is read by many people. Tell the client separately whose password must be changed."
+    },
+    {
+      "id": "q41",
+      "type": "multiple-choice",
+      "prompt": "Which sentence fits the summary for the management?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ORDER BY clause is not parameterized"
+        },
+        {
+          "id": "B",
+          "text": "An outsider could read all customer orders"
+        },
+        {
+          "id": "C",
+          "text": "The binary was built without a stack canary"
+        },
+        {
+          "id": "D",
+          "text": "The binary lacks a stack canary"
+        }
+      ],
+      "answer": "B",
+      "category": "Reporting",
+      "difficulty": "intermediate",
+      "explanation": "Managers decide on money and priorities, so describe the effect in their words."
+    },
+    {
+      "id": "q42",
+      "type": "multiple-choice",
+      "prompt": "A page loads whatever file name is in its address. What is the safest fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Allow only short file names"
+        },
+        {
+          "id": "B",
+          "text": "Choose from a fixed list of pages"
+        },
+        {
+          "id": "C",
+          "text": "Hide the address bar"
+        },
+        {
+          "id": "D",
+          "text": "Remove the word 'etc' from the input"
+        }
+      ],
+      "answer": "B",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Filters on single words can be avoided. A list has only what the developer put there."
+    },
+    {
+      "id": "q43",
+      "type": "multiple-choice",
+      "prompt": "Users may upload pictures. Which measure stops an uploaded file from running as code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Store them where the server runs nothing"
+        },
+        {
+          "id": "B",
+          "text": "Show the file size on the page"
+        },
+        {
+          "id": "C",
+          "text": "Ask users to upload only pictures"
+        },
+        {
+          "id": "D",
+          "text": "Sort the uploads by date and by the user's name"
+        }
+      ],
+      "answer": "A",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Also give each file a new name, check its type and allow only known endings."
+    },
+    {
+      "id": "q44",
+      "type": "multiple-choice",
+      "prompt": "A web tool must ping an address the user types. How is this built safely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run the command as root to avoid errors"
+        },
+        {
+          "id": "B",
+          "text": "Put the input in quotes and hope for the best"
+        },
+        {
+          "id": "C",
+          "text": "Allow the use of the tool only on weekdays"
+        },
+        {
+          "id": "D",
+          "text": "Check the address and call ping without a shell"
+        }
+      ],
+      "answer": "D",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "Without a shell, special characters have no meaning. The check refuses anything that isn't an address."
+    },
+    {
+      "id": "q45",
+      "type": "multiple-choice",
+      "prompt": "Which entry in a web server's process list should worry a defender?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The web server started a shell"
+        },
+        {
+          "id": "B",
+          "text": "The web server has four workers"
+        },
+        {
+          "id": "C",
+          "text": "The web server started at boot"
+        },
+        {
+          "id": "D",
+          "text": "The web server runs as www-data"
+        }
+      ],
+      "answer": "A",
+      "category": "Web Attacks",
+      "difficulty": "intermediate",
+      "explanation": "A web server rarely needs a shell. An alert on this parent and child finds many break-ins."
+    },
+    {
+      "id": "q46",
+      "type": "multiple-choice",
+      "prompt": "A script that root runs every minute can be changed by everyone. What is the fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only root may write to it and its folder"
+        },
+        {
+          "id": "B",
+          "text": "The script gets a comment at the top"
+        },
+        {
+          "id": "C",
+          "text": "The script gets a longer name"
+        },
+        {
+          "id": "D",
+          "text": "The job runs every hour instead"
+        }
+      ],
+      "answer": "A",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Check the folder too: whoever may write there can replace the file."
+    },
+    {
+      "id": "q47",
+      "type": "command",
+      "prompt": "Type the command that takes the SUID bit away from /usr/local/bin/report.",
+      "shell": "$",
+      "accept": [
+        "chmod u-s /usr/local/bin/report",
+        "sudo chmod u-s /usr/local/bin/report"
+      ],
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "The program then runs with the rights of the person who starts it. Test that it still does its job."
+    },
+    {
+      "id": "q48",
+      "type": "multiple-choice",
+      "prompt": "An operator may edit one configuration file as root. Which tool avoids giving them a root editor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "su -"
+        },
+        {
+          "id": "B",
+          "text": "nohup"
+        },
+        {
+          "id": "C",
+          "text": "sudoedit"
+        },
+        {
+          "id": "D",
+          "text": "sudo -i"
+        }
+      ],
+      "answer": "C",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "The editor runs with the operator's own rights on a copy, and sudo puts the result in place."
+    },
+    {
+      "id": "q49",
+      "type": "multiple-choice",
+      "prompt": "What should an analyst check after seeing these lines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the disk has enough space"
+        },
+        {
+          "id": "B",
+          "text": "Whether maya's use of sudo was expected"
+        },
+        {
+          "id": "C",
+          "text": "Whether the printer is online"
+        },
+        {
+          "id": "D",
+          "text": "Whether the clock shows the right year"
+        }
+      ],
+      "answer": "B",
+      "code": "sudo: maya : TTY=pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+      "category": "Linux Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Reading the password hashes isn't daily work. Ask maya over another channel, and look at the login before it."
+    },
+    {
+      "id": "q50",
+      "type": "multiple-choice",
+      "prompt": "A service path with spaces has no quotes. What do you recommend?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Restart the service every night"
+        },
+        {
+          "id": "B",
+          "text": "Move the service to a USB drive"
+        },
+        {
+          "id": "C",
+          "text": "Add the quotes and check folder rights"
+        },
+        {
+          "id": "D",
+          "text": "Give the service a shorter description"
+        }
+      ],
+      "answer": "C",
+      "category": "Windows Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Normal users should not be able to write to any folder on the path."
+    },
+    {
+      "id": "q51",
+      "type": "multiple-choice",
+      "prompt": "Which Windows event shows that a new service was installed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4634 in the Security log"
+        },
+        {
+          "id": "B",
+          "text": "7045 in the System log"
+        },
+        {
+          "id": "C",
+          "text": "1074 in the System log"
+        },
+        {
+          "id": "D",
+          "text": "4800 in the Security log"
+        }
+      ],
+      "answer": "B",
+      "category": "Windows Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "New services are rare on a finished server, so each one is worth a look."
+    },
+    {
+      "id": "q52",
+      "type": "multiple-choice",
+      "prompt": "An unattended setup file with a password is still on a server. What is the full fix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Delete the file and change the password"
+        },
+        {
+          "id": "B",
+          "text": "Rename the file to notes.txt"
+        },
+        {
+          "id": "C",
+          "text": "Move the file to another folder"
+        },
+        {
+          "id": "D",
+          "text": "Set the file to read-only for all of the users"
+        }
+      ],
+      "answer": "A",
+      "category": "Windows Privilege Escalation",
+      "difficulty": "intermediate",
+      "explanation": "Somebody may have read it already, so deleting it alone isn't enough."
+    },
+    {
+      "id": "q53",
+      "type": "multiple-choice",
+      "prompt": "How can a company protect service accounts whose tickets could be cracked offline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Passwords that are changed only by hand"
+        },
+        {
+          "id": "B",
+          "text": "Accounts with names that nobody can guess"
+        },
+        {
+          "id": "C",
+          "text": "Managed accounts with long random passwords"
+        },
+        {
+          "id": "D",
+          "text": "One shared account for all of the services"
+        }
+      ],
+      "answer": "C",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "Windows manages the password of a gMSA by itself, and nobody can guess it. AES instead of RC4 helps too."
+    },
+    {
+      "id": "q54",
+      "type": "multiple-choice",
+      "prompt": "Which account setting should an administrator look for and turn off?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Logon hours are limited to the daytime"
+        },
+        {
+          "id": "B",
+          "text": "Account expires at the end of the year"
+        },
+        {
+          "id": "C",
+          "text": "User must change password at next logon"
+        },
+        {
+          "id": "D",
+          "text": "Kerberos preauthentication not required"
+        }
+      ],
+      "answer": "D",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "With preauthentication, the domain controller checks the user before it hands out encrypted data."
+    },
+    {
+      "id": "q55",
+      "type": "multiple-choice",
+      "prompt": "A workstation that isn't a domain controller asks for directory replication. Event 4662 shows it. What should the team think?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone may be copying all password hashes"
+        },
+        {
+          "id": "B",
+          "text": "The workstation gets its monthly updates"
+        },
+        {
+          "id": "C",
+          "text": "The clock of the domain is being set"
+        },
+        {
+          "id": "D",
+          "text": "A user has changed the picture in their own profile"
+        }
+      ],
+      "answer": "A",
+      "category": "Active Directory",
+      "difficulty": "advanced",
+      "explanation": "Only domain controllers replicate. Isolate the host, and check who holds replication rights."
+    },
+    {
+      "id": "q56",
+      "type": "multiple-choice",
+      "prompt": "Why should domain administrators never sign in to normal workstations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their profile takes up too much space"
+        },
+        {
+          "id": "B",
+          "text": "It makes the domain controller slower"
+        },
+        {
+          "id": "C",
+          "text": "Workstations have much smaller screens"
+        },
+        {
+          "id": "D",
+          "text": "Their credentials could be stolen there"
+        }
+      ],
+      "answer": "D",
+      "category": "Active Directory",
+      "difficulty": "intermediate",
+      "explanation": "Use separate accounts and separate machines for administration."
     }
   ]
 }
