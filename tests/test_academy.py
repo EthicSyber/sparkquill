@@ -91,7 +91,7 @@ def test_the_real_academy_loads_cleanly():
     cpp = next(t for t in academy.tracks if t.id == "cpp-foundations")
     assert cpp.school == "C++" and cpp.written == len(cpp.lessons) == 12
     cpp_full = next(t for t in academy.tracks if t.id == "cpp-full-scale")
-    assert cpp_full.school == "C++" and cpp_full.written == len(cpp_full.lessons) == 10
+    assert cpp_full.school == "C++" and cpp_full.written == len(cpp_full.lessons) == 16
     java = next(t for t in academy.tracks if t.id == "java-foundations")
     assert java.school == "Java" and java.written == len(java.lessons) == 19
     java_full = next(t for t in academy.tracks if t.id == "java-full-scale")

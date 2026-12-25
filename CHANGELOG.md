@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-25
+
+### Added
+
+- **C++ full scale, level 3: cinderbox**, six lessons (F3.1–F3.6). You build a runtime for WebAssembly, the kind of box in which browsers run programs from strangers. It reads the binary format, proves that a program is harmless before it runs, runs what Clang compiles from C++, limits its time and memory, and passes 18,644 official tests. On the way, seven bytes ask for four gigabytes, a program with an empty stack reads a password, a sum of 32 bits leads out of the box, and a helpful function prints other people's addresses. Then it gets about ten times faster, with a mistake that none of the official tests sees, but a random program does. At the end, a thousand random programs end the same way in cinderbox and in the engine of Chrome and Node.
+- 24 questions in the C++ full scale quiz, 64 in all, and seven achievements, from **Seven-byte bomb** to **Box builder**.
+
 ## [2.12.0] - 2026-12-25
 
 ### Added
@@ -2217,7 +2224,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.12.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.13.0...HEAD
+[2.13.0]: https://github.com/EthicSyber/sparkquill/compare/v2.12.0...v2.13.0
 [2.12.0]: https://github.com/EthicSyber/sparkquill/compare/v2.11.0...v2.12.0
 [2.11.0]: https://github.com/EthicSyber/sparkquill/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/EthicSyber/sparkquill/compare/v2.9.0...v2.10.0

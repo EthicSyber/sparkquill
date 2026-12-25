@@ -145,6 +145,88 @@
           "cpp-full-scale/f2-5-a-storm-from-a-seed"
         ]
       }
+    },
+    {
+      "id": "seven-byte-bomb",
+      "name": "Seven-byte bomb",
+      "tier": "foothold",
+      "about": "You read a file that asks for four gigabytes with seven bytes, and gave it nothing.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-1-a-file-from-a-stranger"
+        ]
+      }
+    },
+    {
+      "id": "proof-before-trust",
+      "name": "Proof before trust",
+      "tier": "foothold",
+      "about": "You proved that a stranger's program is harmless before a single instruction of it had run.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-2-check-before-you-run"
+        ]
+      }
+    },
+    {
+      "id": "machine-in-the-machine",
+      "name": "Machine in the machine",
+      "tier": "foothold",
+      "about": "You built a computer in software and passed 18,000 tests that somebody else wrote.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-3-a-computer-in-software"
+        ]
+      }
+    },
+    {
+      "id": "confused-deputy",
+      "name": "Confused deputy",
+      "tier": "foothold",
+      "about": "You opened two small doors for strangers and saw how your own function can carry secrets out.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-4-strangers-at-work"
+        ]
+      }
+    },
+    {
+      "id": "lazy-but-right",
+      "name": "Lazy but right",
+      "tier": "foothold",
+      "about": "You made an interpreter ten times faster and let the slow one catch its mistake.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-5-ten-times-faster"
+        ]
+      }
+    },
+    {
+      "id": "second-opinion",
+      "name": "Second opinion",
+      "tier": "foothold",
+      "about": "You compared your runtime with the engine of a browser and could explain every difference.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-6-prove-it"
+        ]
+      }
+    },
+    {
+      "id": "box-builder",
+      "name": "Box builder",
+      "tier": "escalation",
+      "about": "You finished cinderbox: a WebAssembly runtime that lets strangers work and nothing out.",
+      "needs": {
+        "lessons": [
+          "cpp-full-scale/f3-1-a-file-from-a-stranger",
+          "cpp-full-scale/f3-2-check-before-you-run",
+          "cpp-full-scale/f3-3-a-computer-in-software",
+          "cpp-full-scale/f3-4-strangers-at-work",
+          "cpp-full-scale/f3-5-ten-times-faster",
+          "cpp-full-scale/f3-6-prove-it"
+        ]
+      }
     }
   ]
 }

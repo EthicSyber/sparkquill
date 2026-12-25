@@ -1050,6 +1050,630 @@
       "answer": "C",
       "category": "F2.5: A storm from a seed",
       "explanation": "A model only knows what you put into it. That's why there's a test with real connections too."
+    },
+    {
+      "id": "f31-q1",
+      "type": "multiple-choice",
+      "prompt": "A reader limits each function to 50,000 local variables and writes the type of each one into a vector. Why can a file of 400 KB still fill the memory?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit is only checked after the vector has been filled"
+        },
+        {
+          "id": "B",
+          "text": "A type needs eight bytes in memory and only one in the file"
+        },
+        {
+          "id": "C",
+          "text": "The compiler reserves twice as much as the vector asks for"
+        },
+        {
+          "id": "D",
+          "text": "It can have 100,000 functions, each within the limit"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.1: A file from a stranger",
+      "explanation": "A limit for one thing doesn't limit how many of these things there are. Keep a number and a type, as in the file."
+    },
+    {
+      "id": "f31-q2",
+      "type": "multiple-choice",
+      "prompt": "Before it makes room for a list, `count()` compares the number of things with the bytes that are left. Why does that work for every file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The format stores the size of the list twice, for safety"
+        },
+        {
+          "id": "B",
+          "text": "Each thing takes at least one byte in the file"
+        },
+        {
+          "id": "C",
+          "text": "A list in WebAssembly may never have more than 255 things"
+        },
+        {
+          "id": "D",
+          "text": "The bytes that are left always belong to that one list"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.1: A file from a stranger",
+      "explanation": "The sender has to pay for every entry with a byte, so few bytes can't ask for much memory."
+    },
+    {
+      "id": "f31-q3",
+      "type": "multiple-choice",
+      "prompt": "The fifth byte of a 32-bit number in LEB128 has bits that don't fit. A reader ignores them. What's the danger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two programs read the same file and see different numbers"
+        },
+        {
+          "id": "B",
+          "text": "The next number begins one bit too late and is wrong"
+        },
+        {
+          "id": "C",
+          "text": "The number becomes negative and stops the reading loop"
+        },
+        {
+          "id": "D",
+          "text": "The sanitizer reports undefined behavior in each shift"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.1: A file from a stranger",
+      "explanation": "If the scanner and the runtime disagree, an attacker shows one thing to the first and another to the second."
+    },
+    {
+      "id": "f31-q4",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with `if (before + number > limit)`, when `number` comes from the file and all three have 32 bits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compiler may calculate the right side first and skip the left"
+        },
+        {
+          "id": "B",
+          "text": "The comparison is always true, because `number` has no sign"
+        },
+        {
+          "id": "C",
+          "text": "The sum can overflow and become small, and then the limit is gone"
+        },
+        {
+          "id": "D",
+          "text": "It works, but it's slower than two comparisons in a row"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.1: A file from a stranger",
+      "explanation": "Write `number > limit - before`: subtract from what you know, and don't add to what a stranger says."
+    },
+    {
+      "id": "f32-q1",
+      "type": "multiple-choice",
+      "prompt": "An interpreter doesn't check programs first. Its stack is empty, and the program drops a value. What has the attacker won?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, since an empty stack simply stays empty"
+        },
+        {
+          "id": "B",
+          "text": "The program ends, and with it the whole process"
+        },
+        {
+          "id": "C",
+          "text": "The interpreter starts again with the first function"
+        },
+        {
+          "id": "D",
+          "text": "The next value lands in memory next to it"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.2: Check before you run",
+      "explanation": "Dropping below the bottom and then pushing overwrites whatever lies there. That's a way out of the box."
+    },
+    {
+      "id": "f32-q2",
+      "type": "multiple-choice",
+      "prompt": "The checker runs through the code with a stack of its own. What's on this stack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The addresses to which the open blocks will jump back"
+        },
+        {
+          "id": "B",
+          "text": "The types of the values, not the values"
+        },
+        {
+          "id": "C",
+          "text": "The values that the program had in its last test run"
+        },
+        {
+          "id": "D",
+          "text": "The instructions that haven't been checked so far"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.2: Check before you run",
+      "explanation": "`i32.add` needs two values of type i32 and leaves one. It doesn't matter which numbers they are."
+    },
+    {
+      "id": "f32-q3",
+      "type": "multiple-choice",
+      "prompt": "Code behind an endless loop never runs. Why does the checker look at it anyway?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise runtimes would disagree on what's valid"
+        },
+        {
+          "id": "B",
+          "text": "The loop could still be ended from outside by a signal"
+        },
+        {
+          "id": "C",
+          "text": "The compiler has put the functions' constants behind the loop"
+        },
+        {
+          "id": "D",
+          "text": "Later instructions can jump back into the middle of that code"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.2: Check before you run",
+      "explanation": "The specification says exactly what's allowed there: any type that an instruction asks for."
+    },
+    {
+      "id": "f32-q4",
+      "type": "multiple-choice",
+      "prompt": "Only `check()` can create a `Program`, and `Box` only accepts a `Program`. What does that achieve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The check is run a second time when the box starts"
+        },
+        {
+          "id": "B",
+          "text": "The module can be changed safely while it's running"
+        },
+        {
+          "id": "C",
+          "text": "Running a module that wasn't checked doesn't compile"
+        },
+        {
+          "id": "D",
+          "text": "Checked programs are kept, so they start faster later"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.2: Check before you run",
+      "explanation": "Parse, don't validate: the type is the proof that the check has happened."
+    },
+    {
+      "id": "f33-q1",
+      "type": "multiple-choice",
+      "prompt": "A load adds an address and an offset, both with 32 bits, and compares the sum with the size of the memory. Why is that a hole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The offset is negative in most programs that Clang makes"
+        },
+        {
+          "id": "B",
+          "text": "The memory can shrink between the comparison and the load"
+        },
+        {
+          "id": "C",
+          "text": "The comparison is done with floating point and gets rounded"
+        },
+        {
+          "id": "D",
+          "text": "The sum can wrap around and look like a small one"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.3: A computer in software",
+      "explanation": "The sum needs 33 bits. Calculate it with 64, in one function that every access goes through."
+    },
+    {
+      "id": "f33-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the interpreter keep its own list of functions, and not call itself for each `call` of the program?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "C++ functions can't return values of four different types"
+        },
+        {
+          "id": "B",
+          "text": "Endless calls would otherwise fill our own stack"
+        },
+        {
+          "id": "C",
+          "text": "Our own list lets two functions of the program run at once"
+        },
+        {
+          "id": "D",
+          "text": "A function that calls itself can't be optimized by the compiler"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.3: A computer in software",
+      "explanation": "With a list of our own, too many calls are a trap. With recursion, they'd be the end of our process."
+    },
+    {
+      "id": "f33-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens on most PCs if C++ code divides `INT_MIN` by -1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The processor raises an error, and we're gone"
+        },
+        {
+          "id": "B",
+          "text": "The result is 0, and a flag says that it isn't exact"
+        },
+        {
+          "id": "C",
+          "text": "The result is `INT_MAX`, the nearest number that fits"
+        },
+        {
+          "id": "D",
+          "text": "The compiler replaces it with a subtraction in all cases"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.3: A computer in software",
+      "explanation": "One stranger's division would take all other boxes with it. So we check first and throw a trap."
+    },
+    {
+      "id": "f33-q4",
+      "type": "multiple-choice",
+      "prompt": "The program that runs the official tests prints \"186 left out\". Why is that number important?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tests that were left out are run again at the end"
+        },
+        {
+          "id": "B",
+          "text": "A number above 100 means that the tests are too old"
+        },
+        {
+          "id": "C",
+          "text": "Tests that are skipped quietly look as if they had passed"
+        },
+        {
+          "id": "D",
+          "text": "It says how many tests are needed until the next version"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.3: A computer in software",
+      "explanation": "Someone who reads the result has to know what it says nothing about."
+    },
+    {
+      "id": "f34-q1",
+      "type": "multiple-choice",
+      "prompt": "A function from outside gets an address and a size from the program in the box, and prints that text. What does it have to do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make sure that the text contains only letters and digits"
+        },
+        {
+          "id": "B",
+          "text": "Copy the text into a file, and print it from there"
+        },
+        {
+          "id": "C",
+          "text": "Check that the program has been compiled by Clang"
+        },
+        {
+          "id": "D",
+          "text": "Ask the box if all of it is in its memory"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.4: Strangers at work",
+      "explanation": "The program itself can't read outside, but our function can. It mustn't become a confused deputy."
+    },
+    {
+      "id": "f34-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a limit in fuel better than a limit in seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Seconds can't be measured inside of a C++ program"
+        },
+        {
+          "id": "B",
+          "text": "The same program burns the same amount on every computer"
+        },
+        {
+          "id": "C",
+          "text": "Fuel makes each single instruction of the program faster"
+        },
+        {
+          "id": "D",
+          "text": "A program can buy more fuel when it needs more time"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.4: Strangers at work",
+      "explanation": "A slow day doesn't stop an honest program, and there's no thread that has to be killed in the middle."
+    },
+    {
+      "id": "f34-q3",
+      "type": "multiple-choice",
+      "prompt": "`memory.fill` with 64 KB is one instruction. What if it costs as much fuel as an addition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A little fuel keeps us busy for a long time"
+        },
+        {
+          "id": "B",
+          "text": "The program fills its memory and then can't read it"
+        },
+        {
+          "id": "C",
+          "text": "The box grows, because each fill asks for new pages"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, since the memory is limited to a few pages"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.4: Strangers at work",
+      "explanation": "Attackers look for the instruction that causes the most work per unit. Its price has to fit the work."
+    },
+    {
+      "id": "f34-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these does a box like cinderbox **not** promise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the program can't read the memory of our process"
+        },
+        {
+          "id": "B",
+          "text": "That a program without an end gets stopped sooner or later"
+        },
+        {
+          "id": "C",
+          "text": "That bad input can't confuse the program inside of the box"
+        },
+        {
+          "id": "D",
+          "text": "That the program can't open any file on the computer"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.4: Strangers at work",
+      "explanation": "In its own memory, a program can still overwrite its own variables. The box protects you from it, and not the program from itself."
+    },
+    {
+      "id": "f35-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can each position on the stack get a fixed slot when a program is translated?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "WebAssembly allows no more than one value on the stack at a time"
+        },
+        {
+          "id": "B",
+          "text": "Programs are translated again whenever the stack has changed"
+        },
+        {
+          "id": "C",
+          "text": "The slots are handed out in the first run and then never change"
+        },
+        {
+          "id": "D",
+          "text": "At each place in the code, the height of the stack is known"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.5: Ten times faster",
+      "explanation": "That's a rule the checker enforces, so the stack doesn't have to exist while the program runs."
+    },
+    {
+      "id": "f35-q2",
+      "type": "multiple-choice",
+      "prompt": "The translator notes that a value is \"still in the variable x\". What has to happen when x gets a new value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The note is changed, so that it says the new value"
+        },
+        {
+          "id": "B",
+          "text": "The old value is moved to its own slot first"
+        },
+        {
+          "id": "C",
+          "text": "The step that has written x before is taken out"
+        },
+        {
+          "id": "D",
+          "text": "The variable is locked until the value has been used"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.5: Ten times faster",
+      "explanation": "Otherwise `x++` gives the new value and not the old one. It's a wrong number without any error."
+    },
+    {
+      "id": "f35-q3",
+      "type": "multiple-choice",
+      "prompt": "With this mistake in the translator, all 18,644 official tests pass. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They don't know the shortcuts of this translator"
+        },
+        {
+          "id": "B",
+          "text": "They're only run with the careful interpreter, which is right"
+        },
+        {
+          "id": "C",
+          "text": "They leave out all programs that use local variables"
+        },
+        {
+          "id": "D",
+          "text": "They compare results only roughly, to allow for rounding"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.5: Ten times faster",
+      "explanation": "Tests for your clever ideas have to come from you, for example random programs that both ways run."
+    },
+    {
+      "id": "f35-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the slow interpreter stay in the project after the fast one is done?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's used for the first run, until the translation is ready"
+        },
+        {
+          "id": "B",
+          "text": "It uses less memory, so it's better for large programs"
+        },
+        {
+          "id": "C",
+          "text": "It's simple enough to check the fast one"
+        },
+        {
+          "id": "D",
+          "text": "It's needed for programs that were compiled without Clang"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.5: Ten times faster",
+      "explanation": "Keep the simple version of everything clever, and let the two run against each other."
+    },
+    {
+      "id": "f36-q1",
+      "type": "multiple-choice",
+      "prompt": "Two correct WebAssembly runtimes run the same program and end with different bytes in memory. How is that possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order of the bytes depends on the operating system"
+        },
+        {
+          "id": "B",
+          "text": "Each runtime begins with random bytes in its memory"
+        },
+        {
+          "id": "C",
+          "text": "One of them has stopped earlier, to save some fuel"
+        },
+        {
+          "id": "D",
+          "text": "The specification leaves open which bits a NaN has"
+        }
+      ],
+      "answer": "D",
+      "category": "F3.6: Prove it",
+      "explanation": "All of these bits mean \"not a number\". A program that looks at them can see a difference."
+    },
+    {
+      "id": "f36-q2",
+      "type": "multiple-choice",
+      "prompt": "The slow and the fast interpreter agree on a million random programs. Which mistake can still be there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A value that's saved too late in the fast one only"
+        },
+        {
+          "id": "B",
+          "text": "A sentence that you've misread for both"
+        },
+        {
+          "id": "C",
+          "text": "A crash in the slow one that happens in every program"
+        },
+        {
+          "id": "D",
+          "text": "A wrong jump that only the translated steps contain"
+        }
+      ],
+      "answer": "B",
+      "category": "F3.6: Prove it",
+      "explanation": "Both came from the same head. Only somebody else's program or tests can find that one."
+    },
+    {
+      "id": "f36-q3",
+      "type": "multiple-choice",
+      "prompt": "A fuzzer calls `read_module`, then `check`, then runs the program. Why isn't there a `catch (...)` around all of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It would hide the very bugs that we look for"
+        },
+        {
+          "id": "B",
+          "text": "C++ can't catch exceptions from inside of a sanitizer"
+        },
+        {
+          "id": "C",
+          "text": "The fuzzer gets much slower with each additional `catch`"
+        },
+        {
+          "id": "D",
+          "text": "Exceptions of the fuzzer itself would no longer be thrown"
+        }
+      ],
+      "answer": "A",
+      "category": "F3.6: Prove it",
+      "explanation": "If `Invalid` comes up while a program runs, the check has let something through. That has to be loud."
+    },
+    {
+      "id": "f36-q4",
+      "type": "multiple-choice",
+      "prompt": "A shop runs strangers' rules for discounts in a perfect box. What does it still have to do with the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Translate it back from WebAssembly into a C++ type"
+        },
+        {
+          "id": "B",
+          "text": "Run the rule again until two answers are the same"
+        },
+        {
+          "id": "C",
+          "text": "Check that it makes sense, for example that it isn't negative"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because the box only lets right answers out"
+        }
+      ],
+      "answer": "C",
+      "category": "F3.6: Prove it",
+      "explanation": "The box limits what a program can do. It doesn't make the answer of a stranger true."
     }
   ]
 }
