@@ -149,8 +149,8 @@ Every deck is a `sparkquill.deck/1` JSON file in `decks/`, defined by [`schema/d
 
 ```
 $ sparkquill validate old-quiz.json
-✗ SQ_LEGACY_FORMAT: old-quiz.json is in the old QuizModel format.
-  > SparkQuill only accepts its own deck format. Convert it first: sparkquill convert old-quiz.json
+✗ SQ_LEGACY_FORMAT: old-quiz.json is not a SparkQuill deck.
+  > Deck files must start with "schema": "sparkquill.deck/1". See docs/SCHEMA.md.
 ```
 
 The same applies to the web builder's **Import JSON**, the `decks/` folder (stray files stop the build), and CI.
@@ -193,7 +193,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 **Python (`sparkquill`)**
 
 - `validate`, `check` and `build`: strict checks on decks *and* the web app (Content Security Policy, links, banned JavaScript, matching versions) before anything is written
-- `convert`: CCNA_STUDY and QuizModel files to decks, listing every automatic repair (deprecated, removed in 2.0)
+- `share` and `import-link`: a whole deck in one link, made or opened from the terminal
 - `import-csv` and `export-csv`: edit questions in a spreadsheet
 - `play`: a terminal quiz in the same neon style, with exhibits, multi-select, ordering, matching, typed answers, lessons, timers and a results breakdown
 - `lab` and `labs`: simulated bash, zsh, CMD and PowerShell sessions and Python, C# and Rust consoles, with objectives, hints and a clock
@@ -228,6 +228,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Exhibits that show router and switch output in a monospace block
 - Instant feedback with explanations, a breakdown by category and difficulty, and "retry missed"
 - A builder with live validation, undo and redo, drag to reorder, local saving, and JSON export and import (SparkQuill format only)
+- **Share a deck by link**: the whole deck is packed into the address, so it opens in the other person's browser with no account and no server. Bigger decks open from a public file or Gist on GitHub
 - **Eight color themes**, from Neon Grid to Amber Terminal and High Contrast, and a list of every **keyboard shortcut** (press `?`)
 - Soft cyber touches: drifting sparks on the home page, neon hover, and a spark burst for new badges and ranks
 - Keyboard play (`1`–`8`, `F` to flag, `Enter`); respects reduced-motion and high-contrast settings
@@ -236,14 +237,14 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 ## 🧬 Layout
 
 ```
-src/sparkquill/   Python package: errors, schema, matching, models, files, legacy, csvio, catalog, engine, labs, academy, mdhtml, highlight, build, tui, cli
+src/sparkquill/   Python package: errors, schema, matching, models, files, share, csvio, catalog, engine, labs, academy, mdhtml, highlight, build, tui, cli
 web/              Website source: HTML pages, assets/css, assets/js/{core,ui,pages}
 decks/            The published quizzes (*.json), strict
 labs/             The terminal labs (*.json), strict
 academy/          The Academy: docs/, reference shelves and tracks/<track>/ lessons as Markdown, strict
 schema/           deck.schema.json and lab.schema.json, the canonical formats
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
-scripts/          make_fixtures.py, import_legacy.py (+ manifest)
+scripts/          make_fixtures.py and the other generators
 docs/             PYTHON (reference), QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING; assets/ for this README
 examples/         quickstart.py
 _site/            Build output (git-ignored); what GitHub Pages publishes

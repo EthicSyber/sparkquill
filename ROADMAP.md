@@ -271,14 +271,16 @@ Longer tracks that end in full-scale projects, released in stages next to the mi
 
 - ✅ **Django track** (D0–D22): a command vault, the Emberdesk help desk, then full-scale projects. All lessons written
 
-## v2.0: Sharing 💭
+## v2.0: Sharing ✅ (2026-12-25)
 
-Needs decisions before work starts.
+- ✅ Share a deck by link, compressed into the address, with no server
+- ✅ Open a deck from a public file or Gist on GitHub (`shared.html`, the only page that may reach another website)
+- ✅ `sparkquill share` and `sparkquill import-link` in the terminal
+- ✅ Removed `sparkquill convert`, `sparkquill.legacy` and `scripts/import_legacy.py` (deprecated in 1.6.0)
 
-- ⬜ Remove `sparkquill convert`, `sparkquill.legacy` and `scripts/import_legacy.py` (deprecated in 1.6.0). Keep the clear "not a SparkQuill deck" message on import
+## After v2.0 💭
 
-- 💭 Share a deck by link (compressed into the URL) with no server
-- 💭 Import decks from a GitHub Gist or raw URL (needs a CSP change and an allow-list)
+- 💭 Share a lab by link, the same way
 - 💭 Optional sync between devices. This would be the first backend, so weigh it against keeping SparkQuill static.
 
 ---

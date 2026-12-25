@@ -59,6 +59,8 @@ export const ErrorCode = Object.freeze({
   EXAM_TOPICS: 'SQ_EXAM_TOPICS',
   ACHIEVEMENTS: 'SQ_ACHIEVEMENTS',
   OFFLINE: 'SQ_OFFLINE',
+  SHARE_LINK: 'SQ_SHARE_LINK',
+  SHARE_ADDRESS: 'SQ_SHARE_ADDRESS',
 });
 
 /** Base class for every SparkQuill error. */
@@ -377,5 +379,12 @@ export class DataFileError extends SparkQuillError {
 export class OfflineError extends SparkQuillError {
   constructor(message, options = {}) {
     super(message, { code: ErrorCode.OFFLINE, hint: 'The site itself still works. Reload the page and try again.', ...options });
+  }
+}
+
+/** A link with a deck in it is damaged, cut off or too long, or an address is not one a deck can come from. */
+export class ShareError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.SHARE_LINK, ...options });
   }
 }

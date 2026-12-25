@@ -21,8 +21,9 @@ Install it with `pip install sparkquill`, with `pip install sparkquill-core` to 
 | `sparkquill exams [EXAM] [--json]` | The exams with a topic list, or the topics of one (`sparkquill exams ccna`) with how many questions and labs cover each. Play one topic with `sparkquill play topic:ccna/1.1`, or all of them with `sparkquill play exam:ccna --mock`. |
 | `sparkquill info DECK [--json]` | Its tags, and counts by type, difficulty and category. |
 | `sparkquill new ID [--title T]` | Write `decks/<id>.json` from a one-question template. |
-| `sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...]` | Convert a CCNA_STUDY or QuizModel file into `decks/<id>.json`, listing every repair. Deprecated: removed in 2.0. |
 | `sparkquill import-csv FILE [same options]` | Turn a CSV into `decks/<id>.json`. |
+| `sparkquill share DECK [--site URL]` | Print a link that holds the whole deck. Whoever opens it gets the deck in their browser, with no account and no server. |
+| `sparkquill import-link LINK [-o FILE]` | Save the deck in such a link as `decks/<id>.json`. |
 | `sparkquill export-csv DECK [-o FILE]` | Write a deck as CSV for editing in a spreadsheet. |
 | `sparkquill schema` | Print the deck JSON Schema. |
 
@@ -39,7 +40,7 @@ For a typed answer (`command`) leave the choices and `answer` blank and put each
 
 ```python
 from sparkquill import load_deck, save_deck, Deck, QuizSession
-from sparkquill.legacy import convert
+from sparkquill.share import read_link, share_link
 from sparkquill.csvio import deck_from_csv, save_csv
 from sparkquill.build import Project, build
 

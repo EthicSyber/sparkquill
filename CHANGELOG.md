@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
+### Added
+
+- **Share a deck by link.** **Share** next to your own decks and in the builder packs the whole deck into a link. Whoever opens it sees what is in the deck and can save it or start it, with no account and no server. The deck sits behind the `#` of the address, which browsers never send. A link that was cut off on the way says so instead of opening half a deck.
+- **Open a deck from GitHub.** The new page **Shared deck** also takes the address of a deck file in a public repository, or of a public Gist. For a deck that is too big for a link, the Share dialog makes a short link to such an address. It asks GitHub only after you press a button.
+- When you already have a different deck with the same id, you choose: save the new one as a copy, or replace yours.
+- `sparkquill share DECK` prints a link in the terminal and `sparkquill import-link LINK` saves the deck in one, with `sparkquill.share` behind them.
+- Two achievements: **Dead drop** and **Inbound connection**.
+- `ShareError` with the codes `SQ_SHARE_LINK` and `SQ_SHARE_ADDRESS`.
+
+### Removed
+
+- `sparkquill convert`, `sparkquill.legacy`, `sparkquill.files.detect_legacy`, the `lenient` option of `read_json` and `parse_json`, and `scripts/import_legacy.py`, all for the old CCNA_STUDY and QuizModel files. They were deprecated in 1.6.0, and all of those questions are in `decks/`. An old file is refused as "not a SparkQuill deck". To convert one you still have, use the last 1.x version: `pip install "sparkquill<2"`.
+
+### Security
+
+- The build now refuses a page whose Content Security Policy allows another website. Only `shared.html` may read from one: three GitHub addresses, for data only.
+
+Decks, labs, links, saved progress and backups from 1.x work as before.
+
 ## [1.25.56] - 2026-12-24
 
 ### Added
@@ -2088,7 +2109,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v1.25.56...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/EthicSyber/sparkquill/compare/v1.25.56...v2.0.0
 [1.25.56]: https://github.com/EthicSyber/sparkquill/compare/v1.25.55...v1.25.56
 [1.25.55]: https://github.com/EthicSyber/sparkquill/compare/v1.25.54...v1.25.55
 [1.25.54]: https://github.com/EthicSyber/sparkquill/compare/v1.25.53...v1.25.54

@@ -16,7 +16,8 @@
     sparkquill profile --export FILE      back up your profile (--import FILE merges one back)
     sparkquill academy [TRACK]            list the Academy tracks, or one track's lessons
     sparkquill new ID --title T           start a new deck file from the template
-    sparkquill convert FILE [options]     convert a CCNA_STUDY / QuizModel file
+    sparkquill share DECK                 a link that holds the whole deck
+    sparkquill import-link LINK           save the deck in such a link
     sparkquill import-csv FILE [options]  CSV -> deck
     sparkquill export-csv DECK [-o FILE]  deck -> CSV
     sparkquill schema                     print the deck JSON Schema
@@ -36,6 +37,7 @@ from .errors import BuildError, DeckLoadError, ErrorCode, ImportExportError, Inv
 from .files import load_deck, load_decks_dir, read_json, save_deck, write_text_atomic
 from .gamify import record_lab, record_quiz
 from .models import Deck
+from .share import DEFAULT_SITE
 from .tui import Console
 
 
@@ -646,25 +648,20 @@ def cmd_new(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_convert(args: argparse.Namespace) -> int:
-    import warnings
+def cmd_share(args: argparse.Namespace) -> int:
+    from .share import share_link
+    # Only the link goes to stdout, so it can be piped: sparkquill share my-deck | pbcopy
+    print(share_link(load_deck(_resolve_deck(args.deck)), args.site))
+    Console(sys.stderr).line("The whole deck is in the link, answers included.", "muted")
+    return 0
 
-    from .legacy import DEPRECATION, convert
-    Console(sys.stderr).line(f"! {DEPRECATION}", "amber")
-    src = Path(args.file)
-    raw = read_json(src, lenient=True)
-    title = args.title or src.stem.replace("_", " ").replace("-", " ").title()
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", DeprecationWarning)
-        result = convert(raw, title=title, deck_id=args.id, description=args.description or "",
-                         tags=args.tag or [])
-    out = _out_path(args.output, Path("decks") / f"{result.deck.id}.json", args.force)
-    save_deck(result.deck, out)
-    c = _console()
-    label = "CCNA_STUDY" if result.format == "ccna" else "QuizModel"
-    c.line(f"✓ {src} ({label}) -> {out}  {len(result.deck)} questions", "lime")
-    for fix in result.fixes:
-        c.line(f"    fix: {fix}", "amber")
+
+def cmd_import_link(args: argparse.Namespace) -> int:
+    from .share import read_link
+    deck = read_link(args.link)
+    out = _out_path(args.output, Path("decks") / f"{deck.id}.json", args.force)
+    save_deck(deck, out)
+    _console().line(f"✓ wrote {out}  {len(deck)} questions", "lime")
     return 0
 
 
@@ -844,17 +841,26 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_new)
 
-    for name, fn, help_ in (("convert", cmd_convert, "convert a CCNA_STUDY or QuizModel file (deprecated, removed in 2.0)"),
-                            ("import-csv", cmd_import_csv, "turn a CSV into a deck")):
-        s = sub.add_parser(name, help=help_)
-        s.add_argument("file", help="the file to read")
-        s.add_argument("--title", help="deck title (default: from the file name)")
-        s.add_argument("--id", help="deck id (default: from the title)")
-        s.add_argument("--description", help="deck description")
-        s.add_argument("--tag", action="append", help="repeat for several tags")
-        s.add_argument("-o", "--output", help="default: decks/<id>.json")
-        s.add_argument("--force", action="store_true", help="overwrite an existing file")
-        s.set_defaults(fn=fn)
+    s = sub.add_parser("share", help="print a link that holds a whole deck")
+    s.add_argument("deck", help="deck file or deck id")
+    s.add_argument("--site", default=DEFAULT_SITE, help="the SparkQuill site that opens it (default: %(default)s)")
+    s.set_defaults(fn=cmd_share)
+
+    s = sub.add_parser("import-link", help="save the deck in a share link")
+    s.add_argument("link", help="the link, in quotes")
+    s.add_argument("-o", "--output", help="default: decks/<id>.json")
+    s.add_argument("--force", action="store_true", help="overwrite an existing file")
+    s.set_defaults(fn=cmd_import_link)
+
+    s = sub.add_parser("import-csv", help="turn a CSV into a deck")
+    s.add_argument("file", help="the file to read")
+    s.add_argument("--title", help="deck title (default: from the file name)")
+    s.add_argument("--id", help="deck id (default: from the title)")
+    s.add_argument("--description", help="deck description")
+    s.add_argument("--tag", action="append", help="repeat for several tags")
+    s.add_argument("-o", "--output", help="default: decks/<id>.json")
+    s.add_argument("--force", action="store_true", help="overwrite an existing file")
+    s.set_defaults(fn=cmd_import_csv)
 
     s = sub.add_parser("export-csv", help="write a deck as CSV")
     s.add_argument("deck", help="deck file or deck id")

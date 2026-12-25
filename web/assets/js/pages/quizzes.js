@@ -6,6 +6,7 @@ import { loadCatalog, loadCustomDecks, deleteCustomDeck, knownDeckIds } from '..
 import { GENERATE_PREFIX, TOPICS } from '../core/generate.js';
 import { Keys, loadProfile, summariseHistory } from '../core/storage.js';
 import { studyCounts } from '../core/study.js';
+import { openShareDialog } from '../ui/share.js';
 import { studyCards } from '../ui/studycards.js';
 import { profileStrip } from '../ui/profile.js';
 import { tagFilters, tagItems } from '../ui/tags.js';
@@ -64,6 +65,7 @@ boot(async ({ store }) => {
         custom
           ? [
               h('a', { class: 'btn btn--ghost', href: `builder.html?deck=${encodeURIComponent(d.id)}` }, 'Edit'),
+              h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openShareDialog(store, loadCustomDecks(store)[d.id]) }, 'Share'),
               h(
                 'button',
                 {

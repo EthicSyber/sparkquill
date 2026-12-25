@@ -19,7 +19,6 @@ sparkquill academy [TRACK]            # list Academy tracks or one track's lesso
 sparkquill build                      # write _site/ (refuses on any problem)
 pytest tests/test_engine.py -k restore     # one test while iterating
 python scripts/make_fixtures.py       # after changing a validation rule (review expected.json)
-python scripts/import_legacy.py <dir> --out <folder>   # convert the original projects again (decks/ has corrections they lack)
 ```
 
 ## Layout
@@ -30,8 +29,9 @@ python scripts/import_legacy.py <dir> --out <folder>   # convert the original pr
 | `src/sparkquill/errors.py` | Python half of the exceptions toolkit |
 | `schema.py` | strict validation, `LIMITS`, allowed keys, UTF-16 length counting |
 | `models.py` | frozen `Deck` / `Question` / `Choice` dataclasses |
-| `files.py` | safe reads, canonical atomic writes, strict `decks/` folder loading, legacy detection |
-| `legacy.py` | the only place old formats are accepted (`sparkquill convert`) |
+| `files.py` | safe reads, canonical atomic writes, strict `decks/` folder loading |
+| `share.py` | a deck in a link: `#deck=1.<zlib, URL-safe base64>`; mirrored by `web/assets/js/core/share.js` (`tests/fixtures/share.json`) |
+| `web/shared.html`, `pages/shared.js`, `ui/share.js` | the page that opens a shared deck (from a link, a GitHub file or a Gist), and the Share dialog |
 | `csvio.py`, `catalog.py`, `engine.py` | CSV, generated `index.json`, `QuizSession` (lessons, per-question timers) |
 | `generate.py` | generated questions (`KINDS`, one small function each); mirrored by `web/assets/js/core/generate.js`. Played as `generate:<topic>` |
 | `labs.py` | lab validation and the `LabSession` shell and language-console simulator; mirrored by `web/assets/js/core/lab.js` |
@@ -91,9 +91,11 @@ python scripts/import_legacy.py <dir> --out <folder>   # convert the original pr
 
 ## Rules
 
-**One format, refused otherwise.** Decks are accepted only as `sparkquill.deck/1`. Unknown fields are errors, not ignored. Old formats and CSV come in only through `sparkquill convert` / `import-csv`, which write a proper deck. Never add a code path that silently accepts or "fixes" another format at load time.
+**One format, refused otherwise.** Decks are accepted only as `sparkquill.deck/1`. Unknown fields are errors, not ignored. CSV comes in only through `import-csv`, which writes a proper deck. Never add a code path that silently accepts or "fixes" another format at load time.
 
 **Validation rules change in three places at once:** `schema/deck.schema.json`, `src/sparkquill/schema.py`, and `web/assets/js/core/schema.js`. Then run `scripts/make_fixtures.py`, review the `expected.json` diff, and run both test suites. Issue paths and messages must be identical in Python and JavaScript.
+
+**A shared deck is untrusted.** Whoever made the link can put anything in it. Unpack with a size limit, validate like any file, show it with `h()` or `richText()`, and never save, replace or fetch anything before the visitor presses a button. `shared.html` is the only page that may reach another origin, and only with exactly `build.SHARED_CSP` (three GitHub addresses, `connect-src` only). `resolveAddress` in `core/share.js` decides which addresses count and drops the query, because GitHub puts access tokens there. A link's packing is permanent: links are out in the world, so a new packing gets a new number and `1` keeps working.
 
 **Typed answers match the same everywhere.** `src/sparkquill/matching.py` and `web/assets/js/core/matching.js` are mirrors. Change both, add cases to `MATCH_CASES` in `scripts/make_fixtures.py`, regenerate, and run both suites (`tests/fixtures/matching.json` is checked by pytest and node). Regex patterns are restricted to syntax both engines read the same way (`regex_problem`).
 

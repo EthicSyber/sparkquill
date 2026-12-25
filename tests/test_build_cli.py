@@ -84,7 +84,7 @@ def test_refuses_stray_and_invalid_deck_files(project):
         (root / "decks/fixture.json").write_text('{"schema": "sparkquill.deck/1"}', encoding="utf-8")
     problems = problems_after(project, mutate)
     assert any("notes.txt" in p for p in problems)
-    assert any("old.json" in p and "sparkquill convert" in p for p in problems)
+    assert any("old.json" in p and "is not a SparkQuill deck" in p for p in problems)
     assert any("fixture.json" in p for p in problems)
 
 
@@ -142,14 +142,12 @@ def test_cli_validate_and_check(monkeypatch, project, capsys):
     assert '"ok": false' in out
 
 
-def test_cli_new_convert_csv_info(monkeypatch, project, tmp_path, capsys):
+def test_cli_new_csv_info(monkeypatch, project, tmp_path, capsys):
     monkeypatch.chdir(project)
     monkeypatch.setenv("NO_COLOR", "1")
     assert run(["new", "My Deck", "--title", "My deck"]) == 0
     assert (project / "decks/my-deck.json").is_file()
     assert run(["new", "my-deck"]) == 1  # exists, no --force
-    assert run(["convert", str(FIXTURES / "uploads/legacy-quizmodel.json"), "--title", "Old quiz"]) == 0
-    assert (project / "decks/old-quiz.json").is_file()
     assert run(["export-csv", "fixture-full", "-o", str(tmp_path / "f.csv")]) == 0
     assert run(["import-csv", str(tmp_path / "f.csv"), "--id", "from-csv", "--title", "From CSV"]) == 0
     assert run(["info", "from-csv", "--json"]) == 0

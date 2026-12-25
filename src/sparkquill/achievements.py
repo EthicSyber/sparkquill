@@ -38,6 +38,8 @@ GROUPS: dict[str, str] = {"site": "All over the site", "academy": "Academy track
 ACTIONS: dict[str, tuple[str, str]] = {
     "theme-changed": ("Choose another color theme (press T on any page)", "about.html#themes"),
     "offline-saved": ("Save the site for offline use", "offline.html#offline"),
+    "deck-shared": ("Copy a link to one of your decks", "quizzes.html#custom-title"),
+    "deck-received": ("Save a deck that someone shared with you", "shared.html"),
     "shortcuts-opened": ("Open the list of keyboard shortcuts (press ? on any page)", "about.html#themes"),
 }
 #: What ``totals`` can count, with its text for a number.

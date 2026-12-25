@@ -177,3 +177,19 @@ test('a question with a picture is accessible, and the picture loads', async ({ 
   await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(100);
   await audit(page, 'question with a picture');
 });
+
+test('sharing a deck and opening one is accessible', async ({ page }) => {
+  await importDeck(page);
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await page.getByText('A short link, with GitHub').click();
+  await page.getByLabel('Address on GitHub').fill('https://github.com/ada/quiz/blob/main/dns.json');
+  await page.getByRole('button', { name: 'Make the link' }).click();
+  await audit(page, 'the Share dialog');
+  const [whole, short] = await page.locator('dialog input[readonly]').evaluateAll((all) => all.map((el) => el.value));
+  await open(page, whole);
+  await page.getByText('See the questions').click();
+  await audit(page, 'a shared deck');
+  await open(page, short);
+  await expect(page.getByRole('button', { name: 'Get the deck' })).toBeVisible();
+  await audit(page, 'a deck on GitHub');
+});

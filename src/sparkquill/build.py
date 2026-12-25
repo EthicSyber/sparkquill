@@ -82,6 +82,10 @@ RUNNER_CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 
 SQL_CONSOLE_CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; "
                    "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
                    "base-uri 'self'; form-action 'self'")
+#: The page that opens shared decks may read public files and Gists on GitHub. No other page may reach another origin.
+SHARED_CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
+              "connect-src 'self' https://raw.githubusercontent.com https://gist.githubusercontent.com https://api.github.com; "
+              "object-src 'none'; base-uri 'self'; form-action 'self'")
 
 
 @dataclass
@@ -366,6 +370,11 @@ def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
         if csp.group(1) != SQL_CONSOLE_CSP:
             name = "SQL console" if rel == "sql.html" else "data dashboard"
             problems.append(f"{where}: the {name} must use exactly SQL_CONSOLE_CSP (see sparkquill.build)")
+    elif rel == "shared.html":
+        if csp.group(1) != SHARED_CSP:
+            problems.append(f"{where}: the page for shared decks must use exactly SHARED_CSP (see sparkquill.build)")
+    elif re.search(r"https?:|//|\*", csp.group(1)):
+        problems.append(f"{where}: CSP must not allow another origin")
     elif "unsafe-inline" in csp.group(1) or "unsafe-eval" in csp.group(1):
         problems.append(f"{where}: CSP must not allow unsafe-inline or unsafe-eval")
     for needed, label in ((r'<html lang="[a-z-]+">', "lang"), (r"<title>[^<]+</title>", "title"),

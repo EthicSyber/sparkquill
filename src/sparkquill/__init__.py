@@ -1,14 +1,14 @@
 """SparkQuill: build, check and play quiz decks.
 
 The Python side of SparkQuill handles data: strict validation of the one deck
-format, conversion of legacy files, CSV import/export, the deck catalog, the
+format, CSV import/export, links that hold a deck, the deck catalog, the
 website build (including the Academy's lesson pages), a terminal quiz, and the
 Terminal Lab (simulated shells).
 Standard library only.
 """
 from __future__ import annotations
 
-__version__ = "1.25.56"
+__version__ = "2.0.0"
 
 from .errors import (BuildError, DataFileError, DeckLoadError, DeckValidationError, ErrorCode, ImportExportError,  # noqa: E402
                      InvalidArgumentError, LabStateError, LabValidationError, LegacyFormatError, LessonValidationError,

@@ -6,7 +6,7 @@ Only the SparkQuill deck format is accepted: see [docs/SCHEMA.md](../docs/SCHEMA
 
 ```bash
 sparkquill new my-deck --title "My deck"     # start from a template
-sparkquill convert old.json                   # bring in a CCNA_STUDY / QuizModel file
 sparkquill import-csv questions.csv           # or a spreadsheet
+sparkquill import-link "https://..."          # or a deck someone shared with you
 sparkquill validate                           # check everything here
 ```

@@ -9,10 +9,12 @@ diff of expected.json whenever you change a validation rule.
 """
 from __future__ import annotations
 
+import base64
 import copy
 import json
 import re
 import sys
+import zlib
 from pathlib import Path
 
 from sparkquill import iosconf, labman, tags
@@ -887,6 +889,51 @@ def mock_fixture() -> list[dict]:
     return out
 
 
+#: A token as zlib made it once. Written out, because another zlib may pack the same deck differently.
+SHARE_TOKEN = ("1.eNpNjjFOAzEQRa9iTb0hoo2iIEhPEySKKIXjTLQje9fembGSKNpb0FNRcA4uxBGwCdJSet77T76CuBY7CwuQZNkPmUK4O6Dz83togA4FHOms"
+               "mbE8lTRguazt8evTfL-_fZjlfhWo97Kc71fFGDKKUuwFFtvrbT7UkF5SHXY5KKWAM9dGcjWZOHZJC3ptybUm2Auy4ZgVxSTrPKo8FO3m_6s-1i"
+               "ie6_IZ9RTZw9j8saeJvbDtJUXWia4nukGR8lkYdw0U74T8Wx534w9H611N")
+
+
+def stored_token(data: bytes, *, version: str = "1", tail: bytes = b"") -> str:
+    """A token whose zlib data is not compressed, so it is the same with every zlib (one block, up to 65,535 bytes)."""
+    block = b"\x01" + len(data).to_bytes(2, "little") + (len(data) ^ 0xFFFF).to_bytes(2, "little") + data
+    packed = b"\x78\x01" + block + zlib.adler32(data).to_bytes(4, "big") + tail
+    return f"{version}." + base64.urlsafe_b64encode(packed).decode("ascii").rstrip("=")
+
+
+def share_fixture() -> dict:
+    """Links that hold a deck, and what is wrong with the ones that don't (sparkquill.share and core/share.js)."""
+    page = "https://example.org/quiz/shared.html#deck="
+    deck = {**copy.deepcopy(BASE), "title": "Caf\u00e9 \U0001f525 <b>links</b>"}
+    token = stored_token(json.dumps(deck, ensure_ascii=False).encode())
+    bad = {
+        "cut off": (page + token[:-9], "SQ_SHARE_LINK"),
+        "changed": (page + token[:60] + ("A" if token[60] != "A" else "B") + token[61:], "SQ_SHARE_LINK"),
+        "something after the deck": (page + stored_token(b"{}", tail=b"more"), "SQ_SHARE_LINK"),
+        "not base64": (page + "1.ab!cd", "SQ_SHARE_LINK"),
+        "one character too many": (page + "1.abcde", "SQ_SHARE_LINK"),
+        "empty": (page, "SQ_SHARE_LINK"),
+        "no version": (page + token[2:], "SQ_SHARE_LINK"),
+        "a newer version": (page + "2" + token[1:], "SQ_SHARE_LINK"),
+        "too long": (page + "1." + "A" * 32000, "SQ_SHARE_LINK"),
+        "not UTF-8": (page + stored_token(b'{"a": "\xff"}'), "SQ_SHARE_LINK"),
+        "not JSON": (page + stored_token(b"{"), "SQ_SHARE_LINK"),
+        "a byte order mark": (page + stored_token(b"\xef\xbb\xbf{}"), "SQ_SHARE_LINK"),
+        "not a deck": (page + stored_token(b'{"hello": 1}'), "SQ_LEGACY_FORMAT"),
+        "a list": (page + stored_token(b"[]"), "SQ_LEGACY_FORMAT"),
+        "a broken deck": (page + stored_token(json.dumps({**deck, "extra": 1}).encode()), "SQ_DECK_INVALID"),
+    }
+    good = {
+        "stored": page + token,
+        "compressed": page + SHARE_TOKEN,
+        "broken into lines by a mail program": " " + page[:20] + "\n" + page[20:] + token[:50] + "\r\n " + token[50:] + "\n",
+        "with the full stop of the sentence around it": page + token + ").",
+        "with an encoded equals sign": page.replace("=", "%3D") + token,
+    }
+    return {"deck": check_deck(deck)[0], "good": good, "bad": {name: {"link": link, "code": code} for name, (link, code) in bad.items()}}
+
+
 def render() -> dict[Path, str]:
     files: dict[Path, str] = {}
     expected: dict[str, object] = {}
@@ -936,6 +983,7 @@ def render() -> dict[Path, str]:
     files[ROOT / "mock.json"] = dump(mock_fixture())
     files[ROOT / "gamify.json"] = dump(gamify_fixture())
     files[ROOT / "backup.json"] = dump(backup_fixture())
+    files[ROOT / "share.json"] = dump(share_fixture())
     return files
 
 

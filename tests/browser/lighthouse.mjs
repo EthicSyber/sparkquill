@@ -14,6 +14,7 @@ const CATEGORIES = ['performance', 'accessibility', 'best-practices'];
 const PAGES = [
   '',
   'quizzes.html',
+  'shared.html',
   'play.html?deck=python',
   'stats.html',
   'progress.html',

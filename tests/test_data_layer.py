@@ -1,4 +1,4 @@
-"""Models, files, legacy conversion and CSV."""
+"""Models, files and CSV."""
 import json
 
 import pytest
@@ -6,8 +6,7 @@ import pytest
 from sparkquill import Deck, load_deck, load_decks_dir, save_deck
 from sparkquill.csvio import deck_from_csv_text, deck_to_csv_text
 from sparkquill.errors import (DeckLoadError, DeckValidationError, ErrorCode, ImportExportError, LegacyFormatError)
-from sparkquill.files import detect_legacy, dumps_deck, read_json
-from sparkquill.legacy import convert, split_prompt_and_code
+from sparkquill.files import dumps_deck, read_json
 from tests.conftest import FIXTURES, ROOT
 
 
@@ -56,13 +55,10 @@ def test_shipped_decks_total():
     assert sum(len(d) for _, d in report.decks) == 3811
     timed = [q for _, d in report.decks for q in d if q.time_limit]
     assert len(timed) >= 40 and all(q.lesson or q.category for q in timed)
-    # the nine legacy decks still hold their 308 questions (what came later has higher numbers)
+    # the nine decks from the projects SparkQuill replaced still hold their 308 questions (what came later has higher numbers)
     last = {"ccna-subnetting": 67, "ccna-switching": 40, "ccna-routing": 90, "ccna-security": 25, "ccna-labs": 30,
             "ccna-mixed-expert": 15, "osi-model": 11, "http-status-codes": 21, "computing-trivia": 10}
-    manifest = json.loads((ROOT / "scripts/legacy_manifest.json").read_text(encoding="utf-8"))
-    legacy = {m["id"] for m in manifest["decks"]}
-    assert legacy == set(last)
-    assert sum(int(q.id[1:]) <= last[d.id] for _, d in report.decks if d.id in legacy for q in d) == 308
+    assert sum(int(q.id[1:]) <= last[d.id] for _, d in report.decks if d.id in last for q in d) == 308
 
 
 def test_cyber_decks_have_original_question_disclaimer():
@@ -82,7 +78,6 @@ def test_read_json_errors(tmp_path):
     with pytest.raises(DeckLoadError) as info:
         read_json(bad)
     assert info.value.code is ErrorCode.DECK_PARSE_FAILED and info.value.details["line"] == 1
-    assert read_json(bad, lenient=True) == {"a": 1}
     big = tmp_path / "big.json"
     big.write_bytes(b" " * (2 * 1024 * 1024 + 1))
     with pytest.raises(ImportExportError) as info:
@@ -98,13 +93,8 @@ def test_read_json_errors(tmp_path):
 def test_strict_loading_refuses_other_formats(name):
     with pytest.raises(LegacyFormatError) as info:
         load_deck(FIXTURES / "uploads" / f"{name}.json")
-    assert info.value.hint
-
-
-def test_legacy_hint_names_the_convert_command():
-    with pytest.raises(LegacyFormatError) as info:
-        load_deck(FIXTURES / "uploads" / "legacy-ccna.json")
-    assert "sparkquill convert legacy-ccna.json" in info.value.hint
+    assert info.value.message == f"{name}.json is not a SparkQuill deck."
+    assert "sparkquill.deck/1" in info.value.hint
 
 
 def test_deck_folder_is_strict(tmp_path, deck):
@@ -124,71 +114,6 @@ def test_atomic_write_leaves_no_temp_files(tmp_path, deck):
     with pytest.raises(DeckValidationError):
         save_deck({"schema": "sparkquill.deck/1"}, tmp_path / "bad.json")
     assert not (tmp_path / "bad.json").exists()
-
-
-# --- legacy -------------------------------------------------------------------
-
-CCNA = {
-    "Q1": {"type": "Multiple Choice", "category": "Subnetting|Math",
-           "text": "Which route wins?\n\nR1# show ip route\nO  10.0.0.0/8", "choices": {"A": "O", "B": "S"},
-           "answer_key": "A", "difficulty": "Expert", "explanation": "Longest match."},
-    "Q2": {"type": "True | False", "category": "Routing", "text": "Routers drop unknown packets.",
-           "choices": {"A": "True", "B": "False"}, "answer_key": "A", "difficulty": "Entry", "explanation": ""},
-    "Q3": {"type": "Multiple Choice", "category": "OSPF", "text": "Pick two.",
-           "choices": {"A": "a", "B": "b", "C": "c"}, "answer_key": "B, C", "difficulty": "Legendary",
-           "explanation": ""},
-}
-QUIZMODEL = [
-    {"type": "multiple choice", "difficulty": "easy", "category": "http_response_codes",
-     "sub-category": "Informational", "question": "Continue?", "correct_answer": "100",
-     "answers": ["200 OK", "100 Continue"]},
-    {"type": "multiple choice", "difficulty": "easy", "category": "x", "question": "Auth?",
-     "correct_answer": "401 Unathorized", "answers": ["400 Bad Request", "401 Unauthorized", "400 Bad Request"]},
-    {"type": "boolean", "difficulty": "easy", "category": "x", "question": "RAM is memory.",
-     "correct_answer": "True", "answers": ["False", "True"]},
-]
-
-
-def test_detect_legacy():
-    assert detect_legacy(CCNA) == "ccna"
-    assert detect_legacy(QUIZMODEL) == "quizmodel"
-    assert detect_legacy({"schema": "sparkquill.deck/1"}) is None
-
-
-def test_convert_ccna():
-    result = convert(CCNA, title="CCNA test")
-    d = result.deck
-    assert d.id == "ccna-test" and result.format == "ccna"
-    q1, q2, q3 = d.questions
-    assert q1.prompt == "Which route wins?" and q1.code == "R1# show ip route\nO  10.0.0.0/8"
-    assert q1.category == "Subnetting / Math" and q1.difficulty == "expert"
-    assert q2.type == "true-false"
-    assert q3.type == "multi-select" and q3.answer == ("B", "C") and q3.difficulty == ""
-    assert any("Legendary" in f for f in result.fixes)
-
-
-def test_convert_quizmodel_repairs_data_bugs():
-    result = convert(QUIZMODEL, title="HTTP")
-    q1, q2, q3 = result.deck.questions
-    assert q1.choice(q1.answer[0]).text == "100 Continue"
-    assert q2.choice(q2.answer[0]).text == "401 Unauthorized" and len(q2.choices) == 2
-    assert [c.text for c in q3.choices] == ["True", "False"] and q3.type == "true-false"
-    assert q1.category == "Informational" and q1.difficulty == "entry"
-    assert len(result.fixes) == 3
-
-
-def test_convert_refuses_unknown_and_current_formats():
-    with pytest.raises(LegacyFormatError):
-        convert({"hello": 1}, title="x")
-    with pytest.raises(LegacyFormatError):
-        convert({"schema": "sparkquill.deck/1"}, title="x")
-
-
-def test_split_prompt_and_code():
-    assert split_prompt_and_code("Design this:\n\n- VLAN 10\n- WAN\n\nWhich rule applies?") == \
-        ("Design this:\n\nWhich rule applies?", "- VLAN 10\n- WAN")
-    assert split_prompt_and_code("Just a question?") == ("Just a question?", "")
-    assert split_prompt_and_code("Intro\n\nWhich one?") == ("Intro\n\nWhich one?", "")
 
 
 # --- CSV ----------------------------------------------------------------------
@@ -236,11 +161,6 @@ def test_csv_typed_rows_infer_type_and_report_mistakes():
     with pytest.raises(DeckValidationError) as info:
         deck_from_csv_text("prompt,choice_a,choice_b,answer,shell\nX,a,b,A,$\n", title="T", deck_id="t")
     assert info.value.issues[0]["path"] == "row 2.shell"
-
-
-def test_convert_is_deprecated():
-    with pytest.warns(DeprecationWarning, match="removed in SparkQuill 2.0"):
-        convert(CCNA, title="CCNA test")
 
 
 def test_csv_keeps_ordering_matching_and_multiline_questions():

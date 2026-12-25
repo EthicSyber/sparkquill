@@ -9,6 +9,7 @@ import { h, mount, $, param, download, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
 import { bindText as bindField, field } from '../ui/form.js';
 import { makeSortable } from '../ui/reorder.js';
+import { openShareDialog } from '../ui/share.js';
 import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LANGUAGES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
 import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
 import { loadCustomDecks, saveCustomDeck, loadDeck, parseDeckText, deckToJson } from '../core/decks.js';
@@ -407,6 +408,14 @@ boot(async ({ store }) => {
     try {
       const deck = validateAll();
       download(`${deck.id}.json`, deckToJson(deck));
+    } catch (err) {
+      reportInvalid(err);
+    }
+  }
+
+  function actionShare() {
+    try {
+      openShareDialog(store, validateAll());
     } catch (err) {
       reportInvalid(err);
     }
@@ -947,6 +956,7 @@ boot(async ({ store }) => {
         h('button', { type: 'button', class: 'btn btn--primary', onclick: () => actionSave() }, 'Save'),
         h('button', { type: 'button', class: 'btn', onclick: () => actionSave({ thenPlay: true }) }, 'Save & play'),
         h('button', { type: 'button', class: 'btn', onclick: actionExport }, 'Export JSON'),
+        h('button', { type: 'button', class: 'btn', onclick: actionShare }, 'Share'),
         h('button', { type: 'button', class: 'btn', onclick: () => fileInput.click() }, 'Import JSON'),
         fileInput,
         h('button', { type: 'button', class: 'btn btn--ghost', onclick: actionNew }, 'New deck'),

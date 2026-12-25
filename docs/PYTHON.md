@@ -36,7 +36,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'           # adds pytest, pyflakes and build
 ```
 
-| Installed from | `play`, `info`, `list`, `labs`, `lab`, `validate`, `convert`, CSV | `check`, `build`, `serve` |
+| Installed from | `play`, `info`, `list`, `labs`, `lab`, `validate`, `share`, `import-link`, CSV | `check`, `build`, `serve` |
 |---|---|---|
 | `sparkquill` | ✅ (built-in decks and labs included) | in a site made with [`init`](#init-start-a-site-of-your-own) |
 | `sparkquill-core` | ✅ (with your own decks and labs) | in a site made with [`init`](#init-start-a-site-of-your-own) |
@@ -328,16 +328,6 @@ sparkquill new ID [--title TITLE] [-o FILE] [--force]
 
 Writes `decks/<id>.json` with one template question to replace. The id is turned into a slug (`"My Deck"` → `my-deck`).
 
-### `convert`: bring in an old file
-
-> **Deprecated since 1.6.0, removed in 2.0.** Every question from QuizModel and CCNA_STUDY is already in `decks/`. The command still works in 1.x and prints a notice first.
-
-```
-sparkquill convert FILE [--title T] [--id ID] [--description D] [--tag T ...] [-o FILE] [--force]
-```
-
-Converts a CCNA_STUDY or QuizModel JSON file into a SparkQuill deck and lists every automatic repair it made (duplicate answers removed, answers matched by prefix, exhibits split out of prompts, trailing commas). `--tag` can be repeated. Default output: `decks/<id>.json`.
-
 ### `import-csv` and `export-csv`: edit in a spreadsheet
 
 ```
@@ -346,6 +336,17 @@ sparkquill export-csv DECK [-o FILE] [--force]
 ```
 
 Columns are listed in [CLI.md](CLI.md#csv-columns). Problems are reported by spreadsheet row (`row 3.answer`). Export needs choice ids `A`, `B`, `C`… in order.
+
+### `share` and `import-link`: a deck in a link
+
+```
+sparkquill share DECK [--site URL]
+sparkquill import-link LINK [-o FILE] [--force]
+```
+
+`share` prints a link that holds the whole deck, answers included. Whoever opens it sees what is in the deck and can save it to their browser. `--site` is the address of the SparkQuill site that should open it (default: `https://ethicsyber.github.io/sparkquill/`). A deck that makes a link longer than 32,000 characters is refused: put its file on GitHub and share its address from the website instead.
+
+`import-link` writes the deck in such a link to `decks/<id>.json`, after the same checks as any deck file. Put the link in quotes. It never goes online, so a link to a file on GitHub (`#from=`) is refused with the address to download.
 
 ### `schema`: print the JSON Schema
 
@@ -385,7 +386,7 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.matching` | How typed answers are compared |
 | `sparkquill.csvio` | CSV import and export |
 | `sparkquill.tags` | What a tag means: `describe_tag(tag)`, `sort_tags(tags)`, `has_tag(tags, wanted)`, `exam_names(tags)`, and the tables `AREAS`, `SYSTEMS` and `EXAMS` |
-| `sparkquill.legacy` | Converting CCNA_STUDY and QuizModel files |
+| `sparkquill.share` | Links that hold a whole deck |
 | `sparkquill.catalog` | The library index (`decks/index.json`) |
 | `sparkquill.build` | Checking and building the website |
 | `sparkquill.mdhtml` | The small, safe Markdown renderer behind the website's Python API page |
@@ -660,35 +661,33 @@ print([q.type for q in deck])        # ['multiple-choice', 'command']
 print(deck_to_csv_text(deck).splitlines()[0][:40])   # id,type,prompt,code,choice_a,choice_b,ch
 ```
 
-### Old formats (`sparkquill.legacy`)
+### Links (`sparkquill.share`)
 
-> **Deprecated since 1.6.0, removed in 2.0.** `convert()` raises a `DeprecationWarning`; the text is in `legacy.DEPRECATION`. Loading and the web import keep refusing old files with a clear message.
+| Name | Meaning |
+|---|---|
+| `share_link(deck, site=DEFAULT_SITE)` | A link that holds the whole `Deck` |
+| `read_link(link)` | The `Deck` in a link, validated |
+| `pack_deck(deck)`, `unpack_deck(token)` | The part after `#deck=`, on its own |
+| `MAX_LINK` | 32,000, the most characters a link may have |
+
+A link that is damaged, cut off, too long or not a share link raises `ShareError` (`SQ_SHARE_LINK`). A deck that breaks the format raises `DeckValidationError`, like a file.
 
 ```python
-from sparkquill.legacy import convert
-```
+from sparkquill import load_deck
+from sparkquill.share import read_link, share_link
 
-`convert(raw, *, title, deck_id=None, description="", tags=())` takes **parsed** CCNA_STUDY or QuizModel JSON and returns `Conversion(deck, format, fixes)`, where `format` is `"ccna"` or `"quizmodel"` and `fixes` lists every repair in plain words. It raises `LegacyFormatError` for anything else (including a file that is already a SparkQuill deck). Read old files with `read_json(path, lenient=True)`, which tolerates their trailing commas.
-
-```python
-from sparkquill.files import detect_legacy
-from sparkquill.legacy import convert
-
-old = {"Q1": {"type": "multiple choice", "category": "Ports", "text": "Default port for HTTPS?",
-              "choices": {"A": "80", "B": "443"}, "answer_key": "B", "difficulty": "easy"}}
-print(detect_legacy(old))                    # ccna
-result = convert(old, title="Old ports quiz", tags=["ports"])
-print(result.deck.id, result.format)         # old-ports-quiz ccna
-print(result.fixes)                          # [] (nothing needed repairing here)
+deck = load_deck("decks/osi-model.json")
+link = share_link(deck)
+print(link.split("#")[0])            # https://ethicsyber.github.io/sparkquill/shared.html
+print(read_link(link) == deck)       # True
 ```
 
 ### File helpers (`sparkquill.files`)
 
 | Name | Meaning |
 |---|---|
-| `read_json(path, *, lenient=False)` | Read JSON with SparkQuill errors (missing, too big, not UTF-8, bad JSON with line and column) |
-| `parse_json(text, *, name="input", lenient=False)` | The same for a string |
-| `detect_legacy(raw)` | `"ccna"`, `"quizmodel"` or `None` |
+| `read_json(path)` | Read JSON with SparkQuill errors (missing, too big, not UTF-8, bad JSON with line and column) |
+| `parse_json(text, *, name="input")` | The same for a string |
 | `ensure_deck_format(raw, name)` | Raise `LegacyFormatError` unless `raw` claims to be a `sparkquill.deck/1` deck |
 | `dumps_deck(deck)` | Canonical JSON text for a `Deck` or a deck dict |
 | `write_text_atomic(path, text)` | Write through a temporary file and rename, so readers never see half a file |
@@ -1041,7 +1040,7 @@ except SparkQuillError as err:
 | `is_match` | `InvalidArgumentError` (unknown mode) |
 | `deck_from_csv`, `deck_from_csv_text` | `ImportExportError`, `DeckValidationError` (paths like `row 3.answer`) |
 | `deck_to_csv_text` | `ImportExportError` (choice ids not `A`, `B`, …) |
-| `convert` | `LegacyFormatError`, `DeckValidationError` |
+| `share_link`, `read_link` | `ShareError`; `read_link` also `LegacyFormatError`, `DeckValidationError` |
 | `Project.find`, `build` | `BuildError` |
 | `validate_lab`, `load_lab` | `LabValidationError`, plus the `read_json` errors for `load_lab` |
 | `LabSession.run`, `LabSession.restore` | `LabStateError`, `InvalidArgumentError` (a line that is not a string) |

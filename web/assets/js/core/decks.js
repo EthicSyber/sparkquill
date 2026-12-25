@@ -184,20 +184,6 @@ export async function loadStudyDeck(id, { store, savedIds = [], ...opts }) {
 }
 
 /**
- * Recognise files from the projects SparkQuill replaced, so the error can say
- * exactly how to convert them. They are never accepted directly.
- * @returns {'ccna'|'quizmodel'|null}
- */
-export function detectLegacy(raw) {
-  if (Array.isArray(raw) && raw.length && raw.every((q) => q && typeof q === 'object' && 'question' in q && 'answers' in q)) return 'quizmodel';
-  if (raw && typeof raw === 'object' && !Array.isArray(raw) && !('schema' in raw)) {
-    const items = Object.values(raw);
-    if (items.length && items.every((q) => q && typeof q === 'object' && 'choices' in q && 'answer_key' in q)) return 'ccna';
-  }
-  return null;
-}
-
-/**
  * Parse an uploaded file's text into a validated deck.
  * Strict: only the SparkQuill deck format (sparkquill.deck/1) is accepted.
  * Anything else is rejected with a specific error and a way forward.
@@ -216,13 +202,6 @@ export function parseDeckText(text, { fileName = 'file' } = {}) {
   } catch (err) {
     throw wrapError(err, ImportExportError, `${fileName} is not valid JSON.`, {
       hint: 'Check for a missing or trailing comma. "sparkquill validate" pinpoints the line.',
-    });
-  }
-  const legacy = detectLegacy(raw);
-  if (legacy) {
-    throw new LegacyFormatError(`${fileName} is in the old ${legacy === 'ccna' ? 'CCNA_STUDY' : 'QuizModel'} format.`, {
-      hint: `SparkQuill only accepts its own deck format. Convert it first: sparkquill convert ${fileName}`,
-      details: { format: legacy },
     });
   }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw.schema !== DECK_SCHEMA) {

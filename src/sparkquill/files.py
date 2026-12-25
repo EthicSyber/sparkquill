@@ -2,8 +2,7 @@
 
 * Reads refuse files over :data:`MAX_FILE_BYTES` and report JSON errors with
   their line and column.
-* Strict loading accepts only ``sparkquill.deck/1``; legacy files are named
-  and pointed at ``sparkquill convert``.
+* Strict loading accepts only ``sparkquill.deck/1`` and says so about anything else.
 * Writes are atomic (temp file + rename) and deterministic (2-space indent,
   trailing newline, key order as in the schema), so diffs stay clean.
 """
@@ -25,8 +24,8 @@ MAX_FILE_BYTES = 2 * 1024 * 1024
 DECK_FILE_SUFFIX = ".json"
 
 
-def read_json(path: str | os.PathLike[str], *, lenient: bool = False) -> Any:
-    """Read JSON from ``path``. ``lenient`` tolerates trailing commas (legacy files only)."""
+def read_json(path: str | os.PathLike[str]) -> Any:
+    """Read JSON from ``path``."""
     p = Path(path)
     try:
         size = p.stat().st_size
@@ -43,19 +42,13 @@ def read_json(path: str | os.PathLike[str], *, lenient: bool = False) -> Any:
         raise ImportExportError(f"{p.name} is not UTF-8 text.", hint="Save the file as UTF-8 and try again.") from err
     except OSError as err:
         raise StorageError(f"Could not read {p}: {err.strerror}.") from err
-    return parse_json(text, name=p.name, lenient=lenient)
+    return parse_json(text, name=p.name)
 
 
-def parse_json(text: str, *, name: str = "input", lenient: bool = False) -> Any:
+def parse_json(text: str, *, name: str = "input") -> Any:
     try:
         return json.loads(text)
     except json.JSONDecodeError as err:
-        if lenient:
-            import re
-            try:
-                return json.loads(re.sub(r",(\s*[}\]])", r"\1", text))
-            except json.JSONDecodeError:
-                pass
         raise DeckLoadError(
             f"{name} is not valid JSON: {err.msg} at line {err.lineno}, column {err.colno}.",
             code=ErrorCode.DECK_PARSE_FAILED,
@@ -64,25 +57,8 @@ def parse_json(text: str, *, name: str = "input", lenient: bool = False) -> Any:
         ) from err
 
 
-def detect_legacy(raw: Any) -> str | None:
-    """Return "ccna" or "quizmodel" for files from the projects SparkQuill replaced."""
-    if isinstance(raw, list) and raw and all(isinstance(q, dict) and "question" in q and "answers" in q for q in raw):
-        return "quizmodel"
-    if isinstance(raw, dict) and "schema" not in raw and raw:
-        if all(isinstance(q, dict) and "choices" in q and "answer_key" in q for q in raw.values()):
-            return "ccna"
-    return None
-
-
 def ensure_deck_format(raw: Any, name: str) -> None:
     """Refuse anything that isn't even trying to be a SparkQuill deck, with a helpful error."""
-    legacy = detect_legacy(raw)
-    if legacy:
-        label = "CCNA_STUDY" if legacy == "ccna" else "QuizModel"
-        raise LegacyFormatError(f"{name} is in the old {label} format.",
-                                hint=f"SparkQuill only accepts its own deck format. Convert it first: "
-                                     f"sparkquill convert {name}",
-                                details={"format": legacy})
     if not isinstance(raw, dict) or raw.get("schema") != DECK_SCHEMA:
         raise LegacyFormatError(f"{name} is not a SparkQuill deck.",
                                 hint=f'Deck files must start with "schema": "{DECK_SCHEMA}". See docs/SCHEMA.md.')

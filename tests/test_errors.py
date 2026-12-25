@@ -26,6 +26,7 @@ def test_codes_match_the_web_app_exactly():
     (E.SearchIndexError, "SQ_SEARCH_INDEX"), (E.DataFileError, "SQ_DATA_FILE"),
     (E.SpeedrunError, "SQ_SPEEDRUN"), (E.ExamTopicsError, "SQ_EXAM_TOPICS"),
     (E.AchievementsError, "SQ_ACHIEVEMENTS"), (E.OfflineError, "SQ_OFFLINE"),
+    (E.ShareError, "SQ_SHARE_LINK"),
 ])
 def test_subclasses_have_their_own_code(cls, code):
     err = cls("boom")

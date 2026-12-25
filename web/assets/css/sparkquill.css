@@ -5817,3 +5817,37 @@ pre.has-copy {
 .offline__state {
   font-family: var(--font-mono);
 }
+
+/* ------------------------------------------------------------------ sharing decks */
+.shared {
+  margin-bottom: 1.5rem;
+}
+
+.shared__problem {
+  color: var(--red);
+}
+
+.shared__problem:empty {
+  display: none;
+}
+
+.shared-deck__questions {
+  max-height: 24rem;
+  overflow: auto;
+}
+
+.shared-deck__address {
+  overflow-wrap: anywhere;
+}
+
+.share-github {
+  margin-top: 1.25rem;
+}
+
+.share-github li {
+  margin: 0.5rem 0;
+}
+
+.share-short {
+  margin-top: 1rem;
+}

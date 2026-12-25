@@ -83,7 +83,7 @@ test('parseDeckText accepts only SparkQuill decks', () => {
   const legacy = JSON.stringify([{ question: 'Q?', correct_answer: 'Yes', answers: ['Yes', 'No'] }]);
   assert.throws(
     () => parseDeckText(legacy, { fileName: 'my_quiz.json' }),
-    (e) => e.code === ErrorCode.LEGACY_FORMAT && /sparkquill convert my_quiz\.json/.test(e.hint),
+    (e) => e.code === ErrorCode.LEGACY_FORMAT && e.message === 'my_quiz.json is not a SparkQuill deck.' && /sparkquill\.deck\/1/.test(e.hint),
   );
   assert.throws(() => parseDeckText('{oops'), ImportExportError);
   assert.throws(() => parseDeckText('   '), ImportExportError);

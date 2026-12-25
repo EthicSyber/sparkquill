@@ -62,6 +62,8 @@ class ErrorCode(str, enum.Enum):
     EXAM_TOPICS = "SQ_EXAM_TOPICS"
     ACHIEVEMENTS = "SQ_ACHIEVEMENTS"
     OFFLINE = "SQ_OFFLINE"
+    SHARE_LINK = "SQ_SHARE_LINK"
+    SHARE_ADDRESS = "SQ_SHARE_ADDRESS"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -171,7 +173,7 @@ class ImportExportError(SparkQuillError):
 
 
 class LegacyFormatError(SparkQuillError):
-    """A file is not in the SparkQuill deck format, or a legacy file can't be converted."""
+    """A file is not in the SparkQuill deck format."""
 
     default_code = ErrorCode.LEGACY_FORMAT
 
@@ -328,6 +330,12 @@ class OfflineError(SparkQuillError):
     default_hint = "Reload the page and try again."
 
 
+class ShareError(SparkQuillError):
+    """A link with a deck in it is damaged, cut off or too long, or an address is not one a deck can come from."""
+
+    default_code = ErrorCode.SHARE_LINK
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -363,5 +371,6 @@ __all__ = [
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
     "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "AchievementsError", "OfflineError",
+    "ShareError",
     "wrap_error", "ensure", "attempt",
 ]
