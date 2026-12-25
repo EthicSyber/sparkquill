@@ -344,4 +344,4 @@ It proves that the download isn't damaged. It doesn't prove where the file comes
 
 You started with one line of text on the screen. Now you can write a program that keeps its data, answers strangers, survives a crowd, protects its secrets and can be shipped and kept safe. That's the whole way from the first line to a release.
 
-What now? Pick one of your programs and give it to somebody who tries to break it. You'll learn more in that hour than in any lesson. And when you'd like to see how the same attacks look in another language, there's [secure C++](/tracks/cpp-foundations).
+What now? [Java full scale](/tracks/java-full-scale) goes on with large programs, and starts with a scanner that looks for holes like the one in this lesson. Or pick one of your programs and give it to somebody who tries to break it. You'll learn more in that hour than in any lesson. And when you'd like to see how the same attacks look in another language, there's [secure C++](/tracks/cpp-foundations).

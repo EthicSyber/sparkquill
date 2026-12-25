@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-25
+
+### Added
+
+- **Java full scale, level 1: emberscope**, five lessons (F1.1–F1.5) in a new track. You build a scanner that tells you what a library can do to your computer: start programs, run scripts, open files, talk to others. It follows every call from your own code through all libraries, and finds the way to the famous Text4Shell hole by itself. It writes down what you've accepted, and stops the build when a library is swapped or can suddenly do more. On the way you defuse a two-gigabyte jar, find a crash in Java's own class reader with 100,000 broken files, and dig out code that hides in a second version of a class.
+- A quiz with 20 questions for the lessons, and six achievements, from **Zip bomb technician** to **Library interrogator**.
+
+### Fixed
+
+- A long file name on a box that opens no longer makes a lesson wider than a phone's screen.
+
 ## [2.7.0] - 2026-12-25
 
 ### Added
@@ -2174,7 +2185,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/EthicSyber/sparkquill/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/EthicSyber/sparkquill/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/EthicSyber/sparkquill/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/EthicSyber/sparkquill/compare/v2.4.1...v2.5.0

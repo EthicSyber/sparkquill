@@ -269,7 +269,8 @@ One track per language with four large programs, from solid to expert, each grow
 
 Longer tracks that end in full-scale projects, released in stages next to the milestones above.
 
-- 🔨 **Java from the ground up**, with secure coding in every lesson: ✅ part 1, first programs (JV0–JV6, 2.2.0); ✅ part 2, real tools: collections, errors, files, tests, logs, dates (JV7–JV12, 2.4.0); ✅ part 3, programs that face the internet: databases, web, threads, untrusted data, passwords and encryption, shipping (JV13–JV18, 2.6.0); ⬜ Java full scale, four large programs
+- ✅ **Java from the ground up**, with secure coding in every lesson: ✅ part 1, first programs (JV0–JV6, 2.2.0); ✅ part 2, real tools: collections, errors, files, tests, logs, dates (JV7–JV12, 2.4.0); ✅ part 3, programs that face the internet: databases, web, threads, untrusted data, passwords and encryption, shipping (JV13–JV18, 2.6.0)
+- 🔨 **Java full scale**, with an attack and a fix in every lesson: ✅ level 1, emberscope, a scanner that tells what a library can do (F1.1–F1.5, 2.8.0); ⬜ level 2, flamewarden, a sign-in service; ⬜ level 3, kilnscript, a language on the JVM; ⬜ level 4, forgequorum, a ledger that stays right when machines lie
 - 🔨 **C++ from the ground up** (CX0–CX11), secure and robust coding in every lesson: ✅ CX0–CX4, first tools (2.3.0); ✅ CX5–CX8, types you can trust (2.5.0); ✅ CX9–CX11, files, threads and shipping (2.7.0); ✅ `cpp-reference/` shelf, 24 pages (2.7.0); ⬜ then full-scale projects
 - ✅ **Django track** (D0–D22): a command vault, the Emberdesk help desk, then full-scale projects. All lessons written
 

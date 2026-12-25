@@ -1,0 +1,535 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "java-full-scale-quiz",
+  "title": "Java full scale: lesson quiz",
+  "description": "One short quiz per written lesson of the Java full scale track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "java",
+    "secure-coding"
+  ],
+  "questions": [
+    {
+      "id": "f11-q1",
+      "type": "multiple-choice",
+      "prompt": "A scanner reads jars from strangers. How does it protect itself from an entry that unpacks to two gigabytes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It asks the ZIP file for the size of the entry first"
+        },
+        {
+          "id": "B",
+          "text": "It catches the `OutOfMemoryError` and tries again"
+        },
+        {
+          "id": "C",
+          "text": "It reads at most its limit and one byte more"
+        },
+        {
+          "id": "D",
+          "text": "It skips entries whose packed size is very small"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.1: What's in the jar",
+      "explanation": "The size in the file was written by the attacker. Counting while you read is the only number you can trust."
+    },
+    {
+      "id": "f11-q2",
+      "type": "multiple-choice",
+      "prompt": "One class in a jar is damaged. Why does emberscope refuse the whole jar?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise an attacker damages the class we shouldn't see"
+        },
+        {
+          "id": "B",
+          "text": "A ZIP file with one damaged entry can't be opened at all"
+        },
+        {
+          "id": "C",
+          "text": "The other classes would take too long to read after that"
+        },
+        {
+          "id": "D",
+          "text": "Java would refuse to run any program with such a jar"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.1: What's in the jar",
+      "explanation": "A part that couldn't be read must never look like a part with nothing in it."
+    },
+    {
+      "id": "f11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is `Class.forName` the wrong way to look at a class from a stranger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only finds classes that are public"
+        },
+        {
+          "id": "B",
+          "text": "It needs the source code of the class"
+        },
+        {
+          "id": "C",
+          "text": "It changes the bytes of the class"
+        },
+        {
+          "id": "D",
+          "text": "It can run the class's static block"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.1: What's in the jar",
+      "explanation": "Loading and starting a class already runs code. Reading the bytes doesn't."
+    },
+    {
+      "id": "f11-q4",
+      "type": "multiple-choice",
+      "prompt": "The parser was tested with 100,000 randomly damaged classes. What did this find that examples hadn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That Java refuses every class with a wrong byte"
+        },
+        {
+          "id": "B",
+          "text": "An exception that isn't in the documentation"
+        },
+        {
+          "id": "C",
+          "text": "That random numbers differ from run to run"
+        },
+        {
+          "id": "D",
+          "text": "That most damaged classes are read without a word"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.1: What's in the jar",
+      "explanation": "Fifteen of 300,000 made Java itself fail with a `ClassCastException`. You only write examples for problems you can think of."
+    },
+    {
+      "id": "f12-q1",
+      "type": "multiple-choice",
+      "prompt": "Searching class files for the text `java/lang/Runtime` flagged 51 classes. Only one library starts programs. Why so many?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java adds this name to each class it compiles"
+        },
+        {
+          "id": "B",
+          "text": "A name in a class file isn't a call"
+        },
+        {
+          "id": "C",
+          "text": "The jars had been packed twice by mistake"
+        },
+        {
+          "id": "D",
+          "text": "The search ignored capital letters"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.2: What can it do?",
+      "explanation": "Classes ask `Runtime` for the number of processors, or throw a `RuntimeException`. Only the calls tell you what the code does."
+    },
+    {
+      "id": "f12-q2",
+      "type": "multiple-choice",
+      "prompt": "A file with rules has a line that the program doesn't understand. What should happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It skips the line and goes on"
+        },
+        {
+          "id": "B",
+          "text": "It writes the line into a log for later"
+        },
+        {
+          "id": "C",
+          "text": "It guesses the nearest known word"
+        },
+        {
+          "id": "D",
+          "text": "It stops and names the line"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.2: What can it do?",
+      "explanation": "A skipped rule makes the report shorter and nicer, and nobody notices that something is missing."
+    },
+    {
+      "id": "f12-q3",
+      "type": "multiple-choice",
+      "prompt": "A method contains `return builder::start;` and no call to `start`. How does the scanner see it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reads the handle that the lambda instruction carries"
+        },
+        {
+          "id": "B",
+          "text": "It can't, since the method is only called later"
+        },
+        {
+          "id": "C",
+          "text": "It runs the method once and watches what happens"
+        },
+        {
+          "id": "D",
+          "text": "It looks for two colons in the source of the class"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.2: What can it do?",
+      "explanation": "A method reference or a lambda hands a method to somebody else. In the class file that's an `invokedynamic` instruction with a handle."
+    },
+    {
+      "id": "f12-q4",
+      "type": "multiple-choice",
+      "prompt": "How does the project make sure that its core never touches a file?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A comment at the top of each class asks for it"
+        },
+        {
+          "id": "B",
+          "text": "The core's classes are all marked as `final`"
+        },
+        {
+          "id": "C",
+          "text": "A test runs the scanner on the core's own classes"
+        },
+        {
+          "id": "D",
+          "text": "The files are opened with a very small limit"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.2: What can it do?",
+      "explanation": "A rule that a machine checks still holds on a busy Friday. The test also makes sure that there's something to check."
+    },
+    {
+      "id": "f13-q1",
+      "type": "multiple-choice",
+      "prompt": "A simple search from your own methods found no danger in a program with a famous hole. Where did it stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the first method with more than one parameter"
+        },
+        {
+          "id": "B",
+          "text": "At the border between two jars of the program"
+        },
+        {
+          "id": "C",
+          "text": "At a method that had been called twice before"
+        },
+        {
+          "id": "D",
+          "text": "At a call to an interface, which has no code"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.3: Can my program get there?",
+      "explanation": "The code is in the classes that implement the interface. The search has to go on in all of them."
+    },
+    {
+      "id": "f13-q2",
+      "type": "multiple-choice",
+      "prompt": "emberscope follows all classes that implement an interface, even if only one is ever used. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That's faster than looking for the right one"
+        },
+        {
+          "id": "B",
+          "text": "In doubt, a false alarm is better than a false all clear"
+        },
+        {
+          "id": "C",
+          "text": "Java runs all of them, one after the other"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise the report would be too short to print"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.3: Can my program get there?",
+      "explanation": "Decide first in which direction a tool may be wrong. Ten minutes for a false alarm is cheaper than a missed hole."
+    },
+    {
+      "id": "f13-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does breadth-first search give the shortest way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sorts all possible ways by their length at the end of the search"
+        },
+        {
+          "id": "B",
+          "text": "It always takes the call that comes first in the method's code"
+        },
+        {
+          "id": "C",
+          "text": "It reaches everything one step away before anything two steps away"
+        },
+        {
+          "id": "D",
+          "text": "It follows each way to its end, and then compares it with the last"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.3: Can my program get there?",
+      "explanation": "It goes outwards in rings. So the first time it gets to a point, no shorter way exists."
+    },
+    {
+      "id": "f13-q4",
+      "type": "multiple-choice",
+      "prompt": "No line of your program mentions the SQLite library, but its code runs. How?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java found it through a file in `META-INF/services`"
+        },
+        {
+          "id": "B",
+          "text": "Java runs each class on the class path once"
+        },
+        {
+          "id": "C",
+          "text": "The compiler copied its code into your program"
+        },
+        {
+          "id": "D",
+          "text": "The operating system started it for the file"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.3: Can my program get there?",
+      "explanation": "Java starts such services by itself. A search that only follows calls misses them, so the search has to start there as well."
+    },
+    {
+      "id": "f14-q1",
+      "type": "multiple-choice",
+      "prompt": "A list says that `textkit-1.0.jar` was accepted. Why isn't that enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two libraries never have the same name"
+        },
+        {
+          "id": "B",
+          "text": "Names in jars can only be read by Java"
+        },
+        {
+          "id": "C",
+          "text": "The file behind the name can be another one"
+        },
+        {
+          "id": "D",
+          "text": "The version number may have leading zeros"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.4: Something has changed",
+      "explanation": "A name is only a label. The SHA-256 is computed from the content, and nobody can make another file with the same one."
+    },
+    {
+      "id": "f14-q2",
+      "type": "multiple-choice",
+      "prompt": "`parse` writes what it has read and compares that with the text. What's the use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It notices whatever it skipped or misunderstood"
+        },
+        {
+          "id": "B",
+          "text": "It repairs the file if a line is missing"
+        },
+        {
+          "id": "C",
+          "text": "It makes reading the file a second time faster"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the old file as a backup"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.4: Something has changed",
+      "explanation": "You don't have to think of every kind of damage. If the result isn't exactly the text, the file is refused."
+    },
+    {
+      "id": "f14-q3",
+      "type": "multiple-choice",
+      "prompt": "The lock file is missing. What should `verify` do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Say that nothing has changed"
+        },
+        {
+          "id": "B",
+          "text": "Write a new one and carry on"
+        },
+        {
+          "id": "C",
+          "text": "Check only the newest library"
+        },
+        {
+          "id": "D",
+          "text": "Fail, because it couldn't check anything"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.4: Something has changed",
+      "explanation": "If a missing file counted as all is well, deleting it would be the easiest way past the check."
+    },
+    {
+      "id": "f14-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is there no `default` in the `switch` over the sealed type `Change`?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A `switch` over records isn't allowed to have a `default` branch"
+        },
+        {
+          "id": "B",
+          "text": "A new kind of change then doesn't compile until it's handled"
+        },
+        {
+          "id": "C",
+          "text": "The program would run the `default` branch for each change as well"
+        },
+        {
+          "id": "D",
+          "text": "Without it, the changes are printed in the order they were found"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.4: Something has changed",
+      "explanation": "The compiler finds the place that was forgotten. With a `default`, a new kind would quietly get the wrong words."
+    },
+    {
+      "id": "f15-q1",
+      "type": "multiple-choice",
+      "prompt": "A jar holds the class `TextKit` twice, the second time for Java 25. Which one should a scanner look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first, because Java always takes that one"
+        },
+        {
+          "id": "B",
+          "text": "Both, because it can't know which will run"
+        },
+        {
+          "id": "C",
+          "text": "The second, because newer code is safer"
+        },
+        {
+          "id": "D",
+          "text": "Neither, because the jar is damaged"
+        }
+      ],
+      "answer": "B",
+      "category": "F1.5: Hidden corners, and a guard in your build",
+      "explanation": "The same jar runs different code on different computers. In doubt, expect what both can do."
+    },
+    {
+      "id": "f15-q2",
+      "type": "multiple-choice",
+      "prompt": "Jars inside a jar are read too. Why do they all share one limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Java can only open a single jar at any one time"
+        },
+        {
+          "id": "B",
+          "text": "The inner jars are always smaller than the outer one"
+        },
+        {
+          "id": "C",
+          "text": "The temporary files would otherwise have the same name"
+        },
+        {
+          "id": "D",
+          "text": "A thousand inner jars would otherwise get a thousand limits"
+        }
+      ],
+      "answer": "D",
+      "category": "F1.5: Hidden corners, and a guard in your build",
+      "explanation": "The limit is a promise about the file somebody gave you, whatever is packed into it."
+    },
+    {
+      "id": "f15-q3",
+      "type": "multiple-choice",
+      "prompt": "Many jars are read at once. Why are the results collected in the order of the jobs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the same input always gives the same report"
+        },
+        {
+          "id": "B",
+          "text": "So that the slowest jar can't hold up the others"
+        },
+        {
+          "id": "C",
+          "text": "So that each processor gets the same number of jars"
+        },
+        {
+          "id": "D",
+          "text": "So that the threads don't need a limit on their number"
+        }
+      ],
+      "answer": "A",
+      "category": "F1.5: Hidden corners, and a guard in your build",
+      "explanation": "With a changing order, each comparison would show differences that aren't any, and the real one would drown."
+    },
+    {
+      "id": "f15-q4",
+      "type": "multiple-choice",
+      "prompt": "Reading classes keeps the processors busy. How many threads make sense?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One virtual thread for each of the jars"
+        },
+        {
+          "id": "B",
+          "text": "Ten times as many as there are processors"
+        },
+        {
+          "id": "C",
+          "text": "About as many as there are processors"
+        },
+        {
+          "id": "D",
+          "text": "Exactly one, because classes are related"
+        }
+      ],
+      "answer": "C",
+      "category": "F1.5: Hidden corners, and a guard in your build",
+      "explanation": "Virtual threads are for waiting. When every thread computes, more of them only need more memory."
+    }
+  ]
+}

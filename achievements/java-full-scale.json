@@ -1,0 +1,80 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "java-full-scale",
+  "title": "Java full scale",
+  "mark": "JV+",
+  "group": "academy",
+  "order": 46,
+  "achievements": [
+    {
+      "id": "zip-bomb-technician",
+      "name": "Zip bomb technician",
+      "tier": "foothold",
+      "about": "You defused a two-gigabyte jar and found an undocumented crash with 100,000 broken classes.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f1-1-jars"
+        ]
+      }
+    },
+    {
+      "id": "capability-profiler",
+      "name": "Capability profiler",
+      "tier": "foothold",
+      "about": "You turned thousands of calls into plain words: this library starts programs, that one reads files.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f1-2-powers"
+        ]
+      }
+    },
+    {
+      "id": "attack-path-tracer",
+      "name": "Attack path tracer",
+      "tier": "foothold",
+      "about": "You traced the way from a friendly greeting to the call that made Text4Shell famous.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f1-3-ways"
+        ]
+      }
+    },
+    {
+      "id": "swap-detected",
+      "name": "Swap detected",
+      "tier": "foothold",
+      "about": "You caught a library that was swapped behind an unchanged name and version.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f1-4-lock"
+        ]
+      }
+    },
+    {
+      "id": "nested-threat-hunter",
+      "name": "Nested threat hunter",
+      "tier": "foothold",
+      "about": "You found code hiding in a second version of a class and in a jar inside a jar.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f1-5-ship-it"
+        ]
+      }
+    },
+    {
+      "id": "library-interrogator",
+      "name": "Library interrogator",
+      "tier": "escalation",
+      "about": "You finished emberscope: no library in your build changes or gains a power without you knowing.",
+      "needs": {
+        "lessons": [
+          "java-full-scale/f1-1-jars",
+          "java-full-scale/f1-2-powers",
+          "java-full-scale/f1-3-ways",
+          "java-full-scale/f1-4-lock",
+          "java-full-scale/f1-5-ship-it"
+        ]
+      }
+    }
+  ]
+}

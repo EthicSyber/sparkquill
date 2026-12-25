@@ -52,7 +52,7 @@ def test_the_real_academy_loads_cleanly():
     assert report.problems == []
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
-                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "cpp-foundations", "java-foundations", "sql-foundations", "sql-full-scale",
+                                                "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "cpp-foundations", "java-foundations", "java-full-scale", "sql-foundations", "sql-full-scale",
                                                 "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
@@ -92,6 +92,8 @@ def test_the_real_academy_loads_cleanly():
     assert cpp.school == "C++" and cpp.written == len(cpp.lessons) == 12
     java = next(t for t in academy.tracks if t.id == "java-foundations")
     assert java.school == "Java" and java.written == len(java.lessons) == 19
+    java_full = next(t for t in academy.tracks if t.id == "java-full-scale")
+    assert java_full.school == "Java" and java_full.written == len(java_full.lessons) == 5
     assert len(academy.shelf("sql-reference").pages) >= 29
     sql = next(t for t in academy.tracks if t.id == "sql-foundations")
     assert sql.school == "SQL" and sql.written == 12 and len(sql.lessons) == 12 and sql.decks == ["sql"]

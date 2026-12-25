@@ -3931,6 +3931,7 @@ pre.has-copy {
 }
 
 .reveal > summary {
+  overflow-wrap: anywhere; /* long file names, on a phone */
   padding: 0.5rem 0.9rem;
   cursor: pointer;
   font: 600 0.85rem/1.4 var(--font-mono);

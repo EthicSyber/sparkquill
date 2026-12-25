@@ -55,7 +55,7 @@ Banks, shops, airlines, hospitals and phone networks run on Java, and so do many
 
 The path has three parts. **Part 1** (JV0–JV6) takes you from the first line to complete programs. **Part 2** (JV7–JV12) builds tools that other people can use. **Part 3** (JV13–JV18) opens them to the internet: databases, the web, many visitors at once, data from strangers, secrets, and a proper release.
 
-**Still to come:** Java full scale, four large programs from solid to expert, in a track of its own.
+**After that**, [Java full scale](/tracks/java-full-scale) goes on with large programs that grow lesson by lesson, from solid to expert.
 
 ## Setup
 
