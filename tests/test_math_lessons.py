@@ -28,6 +28,8 @@ LESSONS = [page for track in TRACKS for page in sorted(track.glob("[0-9]*.md"))]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
+#: Formulas about the names of angles and segments: the text around them is the proof.
+NAMED = re.compile(r"\\angle|[A-Z]{2}|\\(sin|cos|tan)(\^|\(| [A-Z])")
 INLINE = re.compile(r"\$`(.+?)`\$")
 BLOCK = re.compile(r"^```math\n(.*?)\n```$", re.S | re.M)
 ANSWERS = re.compile(r"^## Practice\n(.*?)^:::solution Answers\n(.*?)^:::$", re.S | re.M)
@@ -36,6 +38,7 @@ ITEM = re.compile(r"^(\d+)\. (.*)$", re.M)
 
 def typed(tex: str) -> str:
     """LaTeX as somebody would type it into the math tools."""
+    tex = re.sub(r"\\(sin|cos|tan) ([\d.]+)\^\\circ", r"\1(\2°)", tex)
     tex = re.sub(r"\^(\\circ|\{\\circ\})", "", tex)
     tex = re.sub(r"\\text\{( and | or )\}", r"\1", tex)
     tex = re.sub(r"\\text\{[^{}]*\}", "", tex)
@@ -46,7 +49,7 @@ def typed(tex: str) -> str:
         before = tex
         for pattern, plain in steps:
             tex = re.sub(pattern, plain, tex)
-    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|").replace(r"\ne", "!=")
+    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|").replace(r"\ne", "!=").replace(r"\approx", "≈")
     tex = tex.replace(r"\cdot", "*").replace(r"\div", "/").replace("{", "(").replace("}", ")").replace("&", "").strip()
     if "\\pm" in tex and tex != "\\pm":  # both signs, written out
         tex = f"{tex.replace(chr(92) + 'pm', '+')} or {tex.replace(chr(92) + 'pm', '-')}" if "=" in tex else tex.replace("\\pm", "±")
@@ -55,13 +58,19 @@ def typed(tex: str) -> str:
 
 
 def letters(math: str) -> set[str]:
-    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or) |sqrt", " ", math)))
+    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or) |sqrt|sin|cos|tan", " ", math)))
+
+
+def value(math: str) -> float:
+    return float(run(f"decimal({math})").text)
 
 
 def assert_close(tex: str, where: str) -> None:
     """Both sides of an approximately equals sign differ by less than a hundredth of their size."""
     for a, b in re.findall(r"([^=]+)\\approx([^=]+)", tex):
         a, b = typed(a), typed(b)
+        if rounded := re.fullmatch(r"\d+(?:\.(\d+))?", b.strip()):
+            assert abs(value(a) - float(b)) <= 0.5001 * 10 ** -len(rounded[1] or ""), f"{where}: {tex} isn't rounded right"
         assert run(f"decimal(abs(({a}) - ({b}))) < decimal(abs({a}))/100").text == "true", f"{where}: {tex}"
 
 
@@ -94,8 +103,17 @@ def check_geometry(problem: str, answer: str, asked: list[str], said: list[str],
         assert_same_solutions([*(f for f in equations if f not in solved), *solved], where)
         sizes = [run(f"subs({f}, {solved[0]})").text for f in asked if "=" not in f and "x" in f and re.search(r"\d", f)]
         assert not sums or not sizes or {f.split("=")[1].strip() for f in sums} & set(sizes), f"{where}: x isn't put into any size of the question"
-    if size and (sums or equations):
-        results = [f.split("=")[1].strip() for f in [*sums, *equations]]
+    if len(equations) == 1 and not sums and size:
+        assert size[1] in re.findall(r"[\d.]+", run(f"solve({equations[0]})").text), f"{where}: {size[1]} doesn't solve it"
+        return True
+    about = [f for f in said if "≈" in f]
+    for f in about if size else []:
+        if ratio := re.fullmatch(rf"(sin|cos|tan)\({re.escape(size[1])}°\) ≈ (.+)", f):  # an angle: the ratio leads back to it
+            found = value(f"degrees(a{ratio[1]}({ratio[2]}))")
+            assert round(found, len(size[1].partition(".")[2])) == float(size[1]), f"{where}: it's {found}"
+            return True
+    if size and (sums or equations or about):
+        results = [re.split("[=≈]", f)[1].strip() for f in [*sums, *equations, *about]]
         assert size[1] in results, f"{where}: {size[1]} is not the result of any step"
     return True
 
@@ -393,9 +411,9 @@ def test_every_line_of_a_worked_example_follows(path):
             continue
         if r"\text" in match.group(1).split("&&")[0] or r"\begin{cases}" in match.group(1):
             continue  # words, or a system: see below
+        if NAMED.search(match.group(1)):
+            continue
         found = rows(match.group(1))
-        if r"\angle" in match.group(1) or re.search("[A-Z]{2}", match.group(1)):
-            continue  # about names of angles and segments: the text around it is the proof
         if len(found) == 1 or found[1].startswith("&="):  # a chain: a = b = c
             parts = [typed(p) for p in " ".join(found).split("=")]
             if len(found) == 1 and len(parts) <= 2 and letters(typed(found[0])) and ("±" in parts[-1] or len(parts) == 2 and not is_same(*parts)):
@@ -428,7 +446,7 @@ def test_every_answer_solves_its_problem(path):
         for (number, problem), (_, answer) in zip(problems, answers):
             problem = f"{number}. {problem}"
             where = f"{path.name} {problem}"
-            asked, said = ([typed(f) for f in INLINE.findall(t) if not re.search(r"\\angle|[A-Z]{2}", f)] for t in (problem, answer))
+            asked, said = ([typed(f) for f in INLINE.findall(t) if not NAMED.search(f)] for t in (problem, answer))
             if check_geometry(problem, answer, asked, said, f"{path.parent.name} {where}") or check_polynomials(problem, answer, asked, said, where) or check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
                 continue
             if problem.split(". ", 1)[1].startswith("What is ") and len(asked) == 2 and re.match("[a-z] *=", asked[1]):
@@ -467,7 +485,7 @@ def test_formulas_with_numbers_are_true(path):
     for tex in INLINE.findall(text):
         assert_close(tex, path.name)
         tex = tex.split(r"\approx")[0]
-        if not re.search(r"[=<>]|\\[lg]e\b", tex) or tex in FALSE or not re.search(r"\d", tex) or re.search(r"\\(ne|text|angle)|[A-Z]{2}", tex):
+        if not re.search(r"[=<>]|\\[lg]e\b", tex) or tex in FALSE or not re.search(r"\d", tex) or re.search(r"\\(ne|text)", tex) or NAMED.search(tex):
             continue
         sides = typed(tex).split("=")
         if not letters(typed(tex)) and is_inequality(typed(tex)):

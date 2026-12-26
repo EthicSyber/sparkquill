@@ -43,6 +43,7 @@ TOPICS = (
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
     Topic("angles", "Endless angles", "Pairs of angles, lines that cross, parallel lines, and the angles of a triangle.", "math"),
+    Topic("right-triangles", "Endless right triangles", "Pythagoras, distances, the altitude, special triangles, and sine, cosine and tangent.", "math"),
 )
 
 
@@ -1009,6 +1010,70 @@ def _angle_polygon(rng: Rng) -> Made:
                     f"The exterior angles add up to 360°: {_f(f'360 {OVER} {sides} = {turn}')}.")
 
 
+TRIPLES = ((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41))
+
+
+def _length(ask: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question about a length that comes out even."""
+    return {"prompt": ask, "right": _f(str(right)), "accept": [str(right)], "match": "math",
+            "wrong": [_f(str(w)) for w in wrong], "more": [_f(str(w)) for w in (right + 1, right + 2, right + 3, right + 4)], "why": why}
+
+
+def _triple(rng: Rng, largest: int) -> tuple[int, int, int]:
+    """The legs in any order, and the hypotenuse."""
+    a, b, c = rng.pick(TRIPLES)
+    k = rng.int(1, max(1, largest // c))
+    return (b * k, a * k, c * k) if rng.int(0, 1) else (a * k, b * k, c * k)
+
+
+def _right_hypotenuse(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 60)
+    return _length(f"The legs of a right triangle are {a} and {b} long. How long is the hypotenuse?", c, [a + b, max(a, b), c + 1],
+                   f"Add the squares: {_f(f'{a}^2 + {b}^2 = {c * c}')}, and {_f(f'{ROOT}{{{c * c}}} = {c}')}.")
+
+
+def _right_leg(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 60)
+    return _length(f"The hypotenuse of a right triangle is {c} long, and one leg is {a} long. How long is the other leg?", b, [c - a, c + a, b + 1],
+                   f"Subtract the squares: {_f(f'{c}^2 - {a}^2 = {b * b}')}, and {_f(f'{ROOT}{{{b * b}}} = {b}')}.")
+
+
+def _right_distance(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 17)
+    x, y = rng.int(-9, 9), rng.int(-9, 9)
+    u, v = x + a * rng.pick((1, -1)), y + b * rng.pick((1, -1))
+    return _length(f"How far is it from ({x}, {y}) to ({u}, {v})?", c, [a + b, abs(a - b), c + 1],
+                   f"The points are {a} apart one way and {b} the other way. Those are the legs: {_f(f'{ROOT}{{{a}^2 + {b}^2}} = {c}')}.")
+
+
+def _right_altitude(rng: Rng) -> Made:
+    m, n = rng.pick(((1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (2, 5)))
+    k = rng.int(1, 4)
+    p, q, h = m * m * k, n * n * k, m * n * k
+    return _length(f"The altitude from the right angle cuts the hypotenuse of a right triangle into {p} and {q}. How long is the altitude?", h, [p + q, q - p, h + 1],
+                   f"Its square is the product of the two pieces: {_f(f'{p} {DOT} {q} = {h * h}')}, and {_f(f'{ROOT}{{{h * h}}} = {h}')}.")
+
+
+def _right_special(rng: Rng) -> Made:
+    n = rng.int(3, 20)
+    half = rng.int(0, 1)
+    ask, root, other = (("A right triangle has two angles of 45°, and its legs are {n} long. How long is the hypotenuse?", 2, 3) if half else
+                        ("A right triangle has the angles 30° and 60°, and its short leg is {n} long. How long is the other leg?", 3, 2))
+    said = f"{'The hypotenuse' if half else 'The long leg'} is {_f(f'{ROOT}{{{root}}}')} times as long as {'a leg' if half else 'the short leg'}."
+    return {"prompt": ask.format(n=n), "right": _f(f"{n}{ROOT}{{{root}}}"), "accept": [f"{n}sqrt({root})"], "match": "math", "why": said,
+            "wrong": [_f(f"{n}{ROOT}{{{other}}}"), _f(str(2 * n)), _f(f"{2 * n}{ROOT}{{{root}}}")], "more": [_f(str(n)), _f(f"{n + 1}{ROOT}{{{root}}}")]}
+
+
+def _right_ratio(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 1)
+    name, over = rng.pick((("sine", (a, c)), ("cosine", (b, c)), ("tangent", (a, b))))
+    rule = {"sine": "opposite over hypotenuse", "cosine": "adjacent over hypotenuse", "tangent": "opposite over adjacent"}[name]
+    return {"prompt": f"A right triangle has the legs {a} and {b}, and the hypotenuse is {c} long. What is the {name} of the angle opposite the {a}?",
+            "right": _f(_frac(*over)), "accept": [_slash(*over)], "match": "math",
+            "wrong": [_f(_frac(*w)) for w in ((a, c), (b, c), (a, b), (b, a)) if w != over], "more": [_f(_frac(c, a))],
+            "why": f"The {name} is {rule}."}
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1105,6 +1170,12 @@ KINDS: dict[str, Kind] = {
     "angle-isosceles": Kind("angles", "Triangles", "intermediate", _angle_isosceles),
     "angle-outside": Kind("angles", "Triangles", "advanced", _angle_outside),
     "angle-polygon": Kind("angles", "Polygons", "advanced", _angle_polygon),
+    "right-hypotenuse": Kind("right-triangles", "Pythagoras", "entry", _right_hypotenuse),
+    "right-leg": Kind("right-triangles", "Pythagoras", "entry", _right_leg),
+    "right-distance": Kind("right-triangles", "Distances", "intermediate", _right_distance),
+    "right-altitude": Kind("right-triangles", "The altitude", "advanced", _right_altitude),
+    "right-special": Kind("right-triangles", "Special triangles", "intermediate", _right_special),
+    "right-ratio": Kind("right-triangles", "Sine, cosine and tangent", "intermediate", _right_ratio),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

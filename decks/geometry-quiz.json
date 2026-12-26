@@ -3441,6 +3441,838 @@
       "answer": "A",
       "category": "GE32: Twice as large, four times the paint",
       "explanation": "The factor is 2, and $`2^2 = 4`$."
+    },
+    {
+      "id": "ge33-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the altitude from the right angle make out of a right triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two triangles similar to it"
+        },
+        {
+          "id": "B",
+          "text": "Two congruent triangles"
+        },
+        {
+          "id": "C",
+          "text": "Two equilateral triangles"
+        },
+        {
+          "id": "D",
+          "text": "A triangle and a square"
+        }
+      ],
+      "answer": "A",
+      "category": "GE33: Three similar triangles in one",
+      "explanation": "Each shares a sharp angle with the whole one, and has a right angle."
+    },
+    {
+      "id": "ge33-q2",
+      "type": "multiple-choice",
+      "prompt": "The altitude cuts the hypotenuse into $`p`$ and $`q`$. What is $`h^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p + q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p \\cdot q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p^2 + q^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(p + q)^2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "GE33: Three similar triangles in one",
+      "explanation": "From $`\\frac{h}{q} = \\frac{p}{h}`$."
+    },
+    {
+      "id": "ge33-q3",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ is the piece of the hypotenuse $`c`$ next to the leg $`a`$. What is $`a^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\cdot q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`c + p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`c \\cdot q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`c \\cdot p`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE33: Three similar triangles in one",
+      "explanation": "The leg needs the whole hypotenuse and the piece next to it."
+    },
+    {
+      "id": "ge33-q4",
+      "type": "multiple-choice",
+      "prompt": "The pieces of the hypotenuse are 2 and 18. How long is the altitude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "A",
+      "category": "GE33: Three similar triangles in one",
+      "explanation": "$`\\sqrt{2 \\cdot 18} = 6`$"
+    },
+    {
+      "id": "ge34-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`a^2 + b^2 = c^2`$ true for a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In every triangle"
+        },
+        {
+          "id": "B",
+          "text": "When all sides are whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "When there's a right angle opposite $`c`$"
+        },
+        {
+          "id": "D",
+          "text": "When $`c`$ is the shortest side"
+        }
+      ],
+      "answer": "C",
+      "category": "GE34: The theorem of Pythagoras",
+      "explanation": "The theorem is about right triangles only, and $`c`$ is the hypotenuse."
+    },
+    {
+      "id": "ge34-q2",
+      "type": "multiple-choice",
+      "prompt": "The hypotenuse is 15, and one leg is 9. How do you find the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{15^2 + 9^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15 - 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15^2 - 9^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{15^2 - 9^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE34: The theorem of Pythagoras",
+      "explanation": "For a leg, subtract the squares, and then take the root."
+    },
+    {
+      "id": "ge34-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get the theorem from the two small similar triangles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply $`p`$ and $`q`$"
+        },
+        {
+          "id": "B",
+          "text": "Subtract the two altitudes"
+        },
+        {
+          "id": "C",
+          "text": "Add up the three angles"
+        },
+        {
+          "id": "D",
+          "text": "Add $`a^2 = cp`$ and $`b^2 = cq`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE34: The theorem of Pythagoras",
+      "explanation": "The sum is $`c(p + q)`$, and $`p + q`$ is $`c`$."
+    },
+    {
+      "id": "ge34-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't the hypotenuse $`a + b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The legs are always equal"
+        },
+        {
+          "id": "B",
+          "text": "Only squares can be added"
+        },
+        {
+          "id": "C",
+          "text": "The angles don't fit"
+        },
+        {
+          "id": "D",
+          "text": "The direct way is shorter than the way around"
+        }
+      ],
+      "answer": "D",
+      "category": "GE34: The theorem of Pythagoras",
+      "explanation": "Two sides of a triangle are always longer together than the third."
+    },
+    {
+      "id": "ge35-q1",
+      "type": "multiple-choice",
+      "prompt": "A TV has a 50-inch screen. What is 50 inches long?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The width"
+        },
+        {
+          "id": "B",
+          "text": "The height"
+        },
+        {
+          "id": "C",
+          "text": "The edge all around"
+        },
+        {
+          "id": "D",
+          "text": "The diagonal"
+        }
+      ],
+      "answer": "D",
+      "category": "GE35: Find the right triangle",
+      "explanation": "Width and height are the legs, and the diagonal is the hypotenuse."
+    },
+    {
+      "id": "ge35-q2",
+      "type": "multiple-choice",
+      "prompt": "What are the legs of the right triangle between $`(2, 3)`$ and $`(5, 7)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 and 3"
+        },
+        {
+          "id": "B",
+          "text": "3 and 4"
+        },
+        {
+          "id": "C",
+          "text": "5 and 7"
+        },
+        {
+          "id": "D",
+          "text": "7 and 10"
+        }
+      ],
+      "answer": "B",
+      "category": "GE35: Find the right triangle",
+      "explanation": "$`5 - 2 = 3`$ and $`7 - 3 = 4`$. So the distance is 5."
+    },
+    {
+      "id": "ge35-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the height of an isosceles triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the whole base as one leg"
+        },
+        {
+          "id": "B",
+          "text": "With the base as the hypotenuse"
+        },
+        {
+          "id": "C",
+          "text": "With the sum of its sides"
+        },
+        {
+          "id": "D",
+          "text": "With half the base as one leg"
+        }
+      ],
+      "answer": "D",
+      "category": "GE35: Find the right triangle",
+      "explanation": "The altitude goes to the middle of the base."
+    },
+    {
+      "id": "ge35-q4",
+      "type": "multiple-choice",
+      "prompt": "How long is the diagonal of a box of 1 by 2 by 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "A",
+      "category": "GE35: Find the right triangle",
+      "explanation": "$`\\sqrt{1 + 4 + 4} = 3`$"
+    },
+    {
+      "id": "ge36-q1",
+      "type": "multiple-choice",
+      "prompt": "Which triangle has a right angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sides 9, 12, 15"
+        },
+        {
+          "id": "B",
+          "text": "Sides 4, 5, 6"
+        },
+        {
+          "id": "C",
+          "text": "Sides 6, 7, 10"
+        },
+        {
+          "id": "D",
+          "text": "Sides 5, 10, 15"
+        }
+      ],
+      "answer": "A",
+      "category": "GE36: Pythagoras the other way around",
+      "explanation": "$`81 + 144 = 225`$"
+    },
+    {
+      "id": "ge36-q2",
+      "type": "multiple-choice",
+      "prompt": "The longest side $`c`$ fits $`c^2 > a^2 + b^2`$. What kind of triangle is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Acute"
+        },
+        {
+          "id": "B",
+          "text": "Obtuse"
+        },
+        {
+          "id": "C",
+          "text": "Right"
+        },
+        {
+          "id": "D",
+          "text": "Equilateral"
+        }
+      ],
+      "answer": "B",
+      "category": "GE36: Pythagoras the other way around",
+      "explanation": "The angle opposite $`c`$ is opened wider than 90°."
+    },
+    {
+      "id": "ge36-q3",
+      "type": "multiple-choice",
+      "prompt": "How do builders check a right angle with a tape measure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With three equal sides"
+        },
+        {
+          "id": "B",
+          "text": "With sides of 3, 4 and 5"
+        },
+        {
+          "id": "C",
+          "text": "With sides of 1, 2 and 3"
+        },
+        {
+          "id": "D",
+          "text": "With two equal diagonals of a triangle"
+        }
+      ],
+      "answer": "B",
+      "category": "GE36: Pythagoras the other way around",
+      "explanation": "If the third side is 5, the angle between 3 and 4 is a right angle."
+    },
+    {
+      "id": "ge36-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule for congruent triangles proves the converse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSS"
+        },
+        {
+          "id": "B",
+          "text": "AAS"
+        },
+        {
+          "id": "C",
+          "text": "ASA"
+        },
+        {
+          "id": "D",
+          "text": "HL"
+        }
+      ],
+      "answer": "A",
+      "category": "GE36: Pythagoras the other way around",
+      "explanation": "A right triangle with the same legs has the same three sides."
+    },
+    {
+      "id": "ge37-q1",
+      "type": "multiple-choice",
+      "prompt": "A square has sides of 6. How long is its diagonal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\sqrt{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\sqrt{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE37: Two special right triangles",
+      "explanation": "Half a square is a 45-45-90 triangle."
+    },
+    {
+      "id": "ge37-q2",
+      "type": "multiple-choice",
+      "prompt": "Which side of a 30-60-90 triangle is half as long as the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one opposite the 60°"
+        },
+        {
+          "id": "B",
+          "text": "The one opposite the 90°"
+        },
+        {
+          "id": "C",
+          "text": "Neither of the legs"
+        },
+        {
+          "id": "D",
+          "text": "The one opposite the 30°"
+        }
+      ],
+      "answer": "D",
+      "category": "GE37: Two special right triangles",
+      "explanation": "It's half the base of an equilateral triangle."
+    },
+    {
+      "id": "ge37-q3",
+      "type": "multiple-choice",
+      "prompt": "The short leg of a 30-60-90 triangle is 5 long. How long are the other sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\sqrt{2}`$ and $`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$ and $`5\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$ and $`10\\sqrt{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\sqrt{3}`$ and $`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE37: Two special right triangles",
+      "explanation": "The ratio is $`1 : \\sqrt{3} : 2`$."
+    },
+    {
+      "id": "ge37-q4",
+      "type": "multiple-choice",
+      "prompt": "Which shape do you cut in half to get a 30-60-90 triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A square"
+        },
+        {
+          "id": "B",
+          "text": "An equilateral triangle"
+        },
+        {
+          "id": "C",
+          "text": "A regular pentagon"
+        },
+        {
+          "id": "D",
+          "text": "A right triangle"
+        }
+      ],
+      "answer": "B",
+      "category": "GE37: Two special right triangles",
+      "explanation": "Its altitude halves one angle of 60° and one side."
+    },
+    {
+      "id": "ge38-q1",
+      "type": "multiple-choice",
+      "prompt": "Which ratio is the sine of an angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Opposite over hypotenuse"
+        },
+        {
+          "id": "B",
+          "text": "Adjacent over hypotenuse"
+        },
+        {
+          "id": "C",
+          "text": "Opposite over adjacent"
+        },
+        {
+          "id": "D",
+          "text": "Hypotenuse over opposite"
+        }
+      ],
+      "answer": "A",
+      "category": "GE38: Sine, cosine and tangent",
+      "explanation": "SOH: sine is opposite over hypotenuse."
+    },
+    {
+      "id": "ge38-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\sin 25^\\circ`$ the same in a small and in a large triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both have the same hypotenuse"
+        },
+        {
+          "id": "B",
+          "text": "All right triangles with that angle are similar"
+        },
+        {
+          "id": "C",
+          "text": "The sine is always a half"
+        },
+        {
+          "id": "D",
+          "text": "Their areas are equal"
+        }
+      ],
+      "answer": "B",
+      "category": "GE38: Sine, cosine and tangent",
+      "explanation": "By AA, and similar triangles have the same ratios."
+    },
+    {
+      "id": "ge38-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these can't be the sine of an angle in a right triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.01"
+        },
+        {
+          "id": "B",
+          "text": "1.5"
+        },
+        {
+          "id": "C",
+          "text": "0.5"
+        },
+        {
+          "id": "D",
+          "text": "0.99"
+        }
+      ],
+      "answer": "B",
+      "category": "GE38: Sine, cosine and tangent",
+      "explanation": "A leg is never longer than the hypotenuse."
+    },
+    {
+      "id": "ge38-q4",
+      "type": "multiple-choice",
+      "prompt": "What is as large as $`\\sin 70^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos 70^\\circ`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin 20^\\circ`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\tan 20^\\circ`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos 20^\\circ`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE38: Sine, cosine and tangent",
+      "explanation": "Seen from the other angle, opposite and adjacent trade places."
+    },
+    {
+      "id": "ge39-q1",
+      "type": "multiple-choice",
+      "prompt": "You know the hypotenuse and an angle, and want the leg next to the angle. What do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cosine"
+        },
+        {
+          "id": "B",
+          "text": "The sine"
+        },
+        {
+          "id": "C",
+          "text": "The tangent"
+        },
+        {
+          "id": "D",
+          "text": "Pythagoras"
+        }
+      ],
+      "answer": "A",
+      "category": "GE39: Find a side",
+      "explanation": "Adjacent and hypotenuse are both in the cosine."
+    },
+    {
+      "id": "ge39-q2",
+      "type": "multiple-choice",
+      "prompt": "You know an angle and the leg opposite it, and want the hypotenuse. What do you calculate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The leg divided by the sine"
+        },
+        {
+          "id": "B",
+          "text": "The leg times the sine"
+        },
+        {
+          "id": "C",
+          "text": "The leg times the cosine"
+        },
+        {
+          "id": "D",
+          "text": "The leg divided by the tangent"
+        }
+      ],
+      "answer": "A",
+      "category": "GE39: Find a side",
+      "explanation": "$`\\sin A = \\frac{a}{c}`$, so $`c = \\frac{a}{\\sin A}`$."
+    },
+    {
+      "id": "ge39-q3",
+      "type": "multiple-choice",
+      "prompt": "You look down from a cliff at 15°. At which angle does the boat see you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "15°"
+        },
+        {
+          "id": "B",
+          "text": "75°"
+        },
+        {
+          "id": "C",
+          "text": "165°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "A",
+      "category": "GE39: Find a side",
+      "explanation": "The level at your eyes and the sea are parallel, so the angles are alternate interior angles."
+    },
+    {
+      "id": "ge39-q4",
+      "type": "multiple-choice",
+      "prompt": "You computed the hypotenuse, and it's shorter than one of the legs. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The triangle is very flat"
+        },
+        {
+          "id": "B",
+          "text": "There's a mistake"
+        },
+        {
+          "id": "C",
+          "text": "The angle is more than 45°"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, that can happen"
+        }
+      ],
+      "answer": "B",
+      "category": "GE39: Find a side",
+      "explanation": "The hypotenuse is always the longest side."
+    },
+    {
+      "id": "ge40-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\tan^{-1}`$ of 0.8 tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One divided by the tangent"
+        },
+        {
+          "id": "B",
+          "text": "The tangent of 0.8°"
+        },
+        {
+          "id": "C",
+          "text": "The angle whose tangent is 0.8"
+        },
+        {
+          "id": "D",
+          "text": "The other angle's sine"
+        }
+      ],
+      "answer": "C",
+      "category": "GE40: Find an angle",
+      "explanation": "The -1 isn't an exponent here. It asks for the angle."
+    },
+    {
+      "id": "ge40-q2",
+      "type": "multiple-choice",
+      "prompt": "You know both legs of a right triangle. Which inverse gives you an angle at once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The inverse sine"
+        },
+        {
+          "id": "B",
+          "text": "The inverse cosine"
+        },
+        {
+          "id": "C",
+          "text": "The inverse tangent"
+        },
+        {
+          "id": "D",
+          "text": "None of them"
+        }
+      ],
+      "answer": "C",
+      "category": "GE40: Find an angle",
+      "explanation": "The tangent compares the two legs."
+    },
+    {
+      "id": "ge40-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\cos A = \\frac{1}{2}`$. How large is the angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30°"
+        },
+        {
+          "id": "B",
+          "text": "45°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "90°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE40: Find an angle",
+      "explanation": "The leg next to it is half of the hypotenuse, so it's the 60° of a 30-60-90 triangle."
+    },
+    {
+      "id": "ge40-q4",
+      "type": "multiple-choice",
+      "prompt": "You know two sides of a right triangle and want the third. What's the shortest way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The inverse sine"
+        },
+        {
+          "id": "B",
+          "text": "The tangent"
+        },
+        {
+          "id": "C",
+          "text": "Pythagoras"
+        },
+        {
+          "id": "D",
+          "text": "Similar triangles"
+        }
+      ],
+      "answer": "C",
+      "category": "GE40: Find an angle",
+      "explanation": "No angle is needed."
     }
   ]
 }

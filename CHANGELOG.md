@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.30.0] - 2026-12-26
+
+### Added
+
+- **Geometry, unit 5: right triangles**, 8 lessons, GE33 to GE40: the altitude and three similar triangles, the theorem of Pythagoras with two proofs, distances on a grid and in a box, the converse and Pythagorean triples, the two special triangles, and sine, cosine and tangent for sides and angles.
+- **Endless right triangles**: six kinds of questions with new numbers on every run, on the site and with `sparkquill generate right-triangles`.
+- **Right triangles**, a deck of 32 questions with typed answers, 32 more questions in the geometry lesson quiz, and six achievements.
+
 ## [2.29.0] - 2026-12-26
 
 ### Added
@@ -2460,7 +2468,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.29.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.30.0...HEAD
+[2.30.0]: https://github.com/EthicSyber/sparkquill/compare/v2.29.0...v2.30.0
 [2.29.0]: https://github.com/EthicSyber/sparkquill/compare/v2.28.0...v2.29.0
 [2.28.0]: https://github.com/EthicSyber/sparkquill/compare/v2.27.0...v2.28.0
 [2.27.0]: https://github.com/EthicSyber/sparkquill/compare/v2.26.0...v2.27.0

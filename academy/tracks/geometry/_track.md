@@ -4,7 +4,7 @@ summary: "Learn geometry one idea at a time, from a single point to proofs you w
 project: angles, congruent triangles and polygons, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes]
+decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -27,7 +27,7 @@ Draw along. A sketch by hand, with the names of the points and everything you kn
 
 Where a picture has a slider or a ringed point, move it and watch what changes and what doesn't. The things that **don't** change are the ones worth a rule.
 
-After each lesson, take its quiz. [Endless angles](/decks/generate:angles) has new numbers on every run.
+After each lesson, take its quiz. [Endless angles](/decks/generate:angles) and [Endless right triangles](/decks/generate:right-triangles) have new numbers on every run.
 
 ## The path
 
@@ -84,6 +84,19 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles) has n
 | GE31 | Similar triangles measure what you can't reach |
 | GE32 | Lengths grow by k, areas by k², volumes by k³ |
 
+### Unit 5: Right triangles
+
+| Lesson | The new idea |
+|---|---|
+| GE33 | The altitude cuts a right triangle into two that are similar to it |
+| GE34 | The squares of the legs add up to the square of the hypotenuse |
+| GE35 | Between two points hides a right triangle |
+| GE36 | Three lengths tell you whether there's a right angle |
+| GE37 | Half a square and half an equilateral triangle |
+| GE38 | An angle fixes the ratios of the sides: sine, cosine, tangent |
+| GE39 | An angle and a side give you all the others |
+| GE40 | Two sides give you the angles |
+
 ### What comes next
 
-Cut a right triangle in two, and both parts are similar to the whole. From that comes the most famous formula of all. That's the unit about right triangles. Then it's about circles, area and volume, and shapes on a grid.
+The roundest shape there is. What does a tangent do, and why is every angle in a half circle a right angle? After circles it's about area and volume, and shapes on a grid.

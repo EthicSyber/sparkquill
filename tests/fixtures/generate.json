@@ -11042,9 +11042,982 @@
       "explanation": "The exterior angles add up to 360°: $`360 \\div 9 = 40`$."
     },
     {
-      "id": "angle-letter-t-9e379437",
+      "id": "right-hypotenuse-t-9e379437",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 97) + (2x + 20) = 180`$",
+      "prompt": "The legs of a right triangle are 21 and 20 long. How long is the hypotenuse?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`21^2 + 20^2 = 841`$, and $`\\sqrt{841} = 29`$."
+    },
+    {
+      "id": "right-hypotenuse-t-3c6f0de8",
+      "type": "command",
+      "prompt": "The legs of a right triangle are 40 and 9 long. How long is the hypotenuse?",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`40^2 + 9^2 = 1681`$, and $`\\sqrt{1681} = 41`$."
+    },
+    {
+      "id": "right-hypotenuse-t-daa68799",
+      "type": "command",
+      "prompt": "The legs of a right triangle are 5 and 12 long. How long is the hypotenuse?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`5^2 + 12^2 = 169`$, and $`\\sqrt{169} = 13`$."
+    },
+    {
+      "id": "right-hypotenuse-t-78de014a",
+      "type": "command",
+      "prompt": "The legs of a right triangle are 8 and 15 long. How long is the hypotenuse?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`8^2 + 15^2 = 289`$, and $`\\sqrt{289} = 17`$."
+    },
+    {
+      "id": "right-hypotenuse-c-9e379437",
+      "type": "multiple-choice",
+      "prompt": "The legs of a right triangle are 21 and 20 long. How long is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`21^2 + 20^2 = 841`$, and $`\\sqrt{841} = 29`$."
+    },
+    {
+      "id": "right-hypotenuse-c-3c6f0de8",
+      "type": "multiple-choice",
+      "prompt": "The legs of a right triangle are 40 and 9 long. How long is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`40^2 + 9^2 = 1681`$, and $`\\sqrt{1681} = 41`$."
+    },
+    {
+      "id": "right-hypotenuse-c-daa68799",
+      "type": "multiple-choice",
+      "prompt": "The legs of a right triangle are 5 and 12 long. How long is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`5^2 + 12^2 = 169`$, and $`\\sqrt{169} = 13`$."
+    },
+    {
+      "id": "right-hypotenuse-c-78de014a",
+      "type": "multiple-choice",
+      "prompt": "The legs of a right triangle are 8 and 15 long. How long is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Add the squares: $`8^2 + 15^2 = 289`$, and $`\\sqrt{289} = 17`$."
+    },
+    {
+      "id": "right-leg-t-9e379498",
+      "type": "command",
+      "prompt": "The hypotenuse of a right triangle is 39 long, and one leg is 15 long. How long is the other leg?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`39^2 - 15^2 = 1296`$, and $`\\sqrt{1296} = 36`$."
+    },
+    {
+      "id": "right-leg-t-3c6f0e49",
+      "type": "command",
+      "prompt": "The hypotenuse of a right triangle is 25 long, and one leg is 20 long. How long is the other leg?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`25^2 - 20^2 = 225`$, and $`\\sqrt{225} = 15`$."
+    },
+    {
+      "id": "right-leg-t-daa687fa",
+      "type": "command",
+      "prompt": "The hypotenuse of a right triangle is 39 long, and one leg is 15 long. How long is the other leg?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`39^2 - 15^2 = 1296`$, and $`\\sqrt{1296} = 36`$."
+    },
+    {
+      "id": "right-leg-t-78de01ab",
+      "type": "command",
+      "prompt": "The hypotenuse of a right triangle is 10 long, and one leg is 6 long. How long is the other leg?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`10^2 - 6^2 = 64`$, and $`\\sqrt{64} = 8`$."
+    },
+    {
+      "id": "right-leg-c-9e379498",
+      "type": "multiple-choice",
+      "prompt": "The hypotenuse of a right triangle is 39 long, and one leg is 15 long. How long is the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`39^2 - 15^2 = 1296`$, and $`\\sqrt{1296} = 36`$."
+    },
+    {
+      "id": "right-leg-c-3c6f0e49",
+      "type": "multiple-choice",
+      "prompt": "The hypotenuse of a right triangle is 25 long, and one leg is 20 long. How long is the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`25^2 - 20^2 = 225`$, and $`\\sqrt{225} = 15`$."
+    },
+    {
+      "id": "right-leg-c-daa687fa",
+      "type": "multiple-choice",
+      "prompt": "The hypotenuse of a right triangle is 39 long, and one leg is 15 long. How long is the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`39^2 - 15^2 = 1296`$, and $`\\sqrt{1296} = 36`$."
+    },
+    {
+      "id": "right-leg-c-78de01ab",
+      "type": "multiple-choice",
+      "prompt": "The hypotenuse of a right triangle is 10 long, and one leg is 6 long. How long is the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "Subtract the squares: $`10^2 - 6^2 = 64`$, and $`\\sqrt{64} = 8`$."
+    },
+    {
+      "id": "right-distance-t-9e3794f9",
+      "type": "command",
+      "prompt": "How far is it from (8, -8) to (29, -28)?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 21 apart one way and 20 the other way. Those are the legs: $`\\sqrt{21^2 + 20^2} = 29`$."
+    },
+    {
+      "id": "right-distance-t-3c6f0eaa",
+      "type": "command",
+      "prompt": "How far is it from (0, 2) to (9, 42)?",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 9 apart one way and 40 the other way. Those are the legs: $`\\sqrt{9^2 + 40^2} = 41`$."
+    },
+    {
+      "id": "right-distance-t-daa6885b",
+      "type": "command",
+      "prompt": "How far is it from (-5, -6) to (-29, 1)?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 24 apart one way and 7 the other way. Those are the legs: $`\\sqrt{24^2 + 7^2} = 25`$."
+    },
+    {
+      "id": "right-distance-t-78de020c",
+      "type": "command",
+      "prompt": "How far is it from (-2, 3) to (18, 24)?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 20 apart one way and 21 the other way. Those are the legs: $`\\sqrt{20^2 + 21^2} = 29`$."
+    },
+    {
+      "id": "right-distance-c-9e3794f9",
+      "type": "multiple-choice",
+      "prompt": "How far is it from (8, -8) to (29, -28)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 21 apart one way and 20 the other way. Those are the legs: $`\\sqrt{21^2 + 20^2} = 29`$."
+    },
+    {
+      "id": "right-distance-c-3c6f0eaa",
+      "type": "multiple-choice",
+      "prompt": "How far is it from (0, 2) to (9, 42)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`41`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 9 apart one way and 40 the other way. Those are the legs: $`\\sqrt{9^2 + 40^2} = 41`$."
+    },
+    {
+      "id": "right-distance-c-daa6885b",
+      "type": "multiple-choice",
+      "prompt": "How far is it from (-5, -6) to (-29, 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 24 apart one way and 7 the other way. Those are the legs: $`\\sqrt{24^2 + 7^2} = 25`$."
+    },
+    {
+      "id": "right-distance-c-78de020c",
+      "type": "multiple-choice",
+      "prompt": "How far is it from (-2, 3) to (18, 24)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The points are 20 apart one way and 21 the other way. Those are the legs: $`\\sqrt{20^2 + 21^2} = 29`$."
+    },
+    {
+      "id": "right-altitude-t-9e37955a",
+      "type": "command",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 16 and 100. How long is the altitude?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`16 \\cdot 100 = 1600`$, and $`\\sqrt{1600} = 40`$."
+    },
+    {
+      "id": "right-altitude-t-3c6f0f0b",
+      "type": "command",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 2 and 8. How long is the altitude?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`2 \\cdot 8 = 16`$, and $`\\sqrt{16} = 4`$."
+    },
+    {
+      "id": "right-altitude-t-daa688bc",
+      "type": "command",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 18 and 32. How long is the altitude?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`18 \\cdot 32 = 576`$, and $`\\sqrt{576} = 24`$."
+    },
+    {
+      "id": "right-altitude-t-78de026d",
+      "type": "command",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 3 and 27. How long is the altitude?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`3 \\cdot 27 = 81`$, and $`\\sqrt{81} = 9`$."
+    },
+    {
+      "id": "right-altitude-c-9e37955a",
+      "type": "multiple-choice",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 16 and 100. How long is the altitude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`116`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`16 \\cdot 100 = 1600`$, and $`\\sqrt{1600} = 40`$."
+    },
+    {
+      "id": "right-altitude-c-3c6f0f0b",
+      "type": "multiple-choice",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 2 and 8. How long is the altitude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`2 \\cdot 8 = 16`$, and $`\\sqrt{16} = 4`$."
+    },
+    {
+      "id": "right-altitude-c-daa688bc",
+      "type": "multiple-choice",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 18 and 32. How long is the altitude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`18 \\cdot 32 = 576`$, and $`\\sqrt{576} = 24`$."
+    },
+    {
+      "id": "right-altitude-c-78de026d",
+      "type": "multiple-choice",
+      "prompt": "The altitude from the right angle cuts the hypotenuse of a right triangle into 3 and 27. How long is the altitude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The altitude",
+      "difficulty": "advanced",
+      "explanation": "Its square is the product of the two pieces: $`3 \\cdot 27 = 81`$, and $`\\sqrt{81} = 9`$."
+    },
+    {
+      "id": "right-special-t-9e3795bb",
+      "type": "command",
+      "prompt": "A right triangle has the angles 30° and 60°, and its short leg is 4 long. How long is the other leg?",
+      "shell": "answer>",
+      "accept": [
+        "4sqrt(3)"
+      ],
+      "match": "math",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The long leg is $`\\sqrt{3}`$ times as long as the short leg."
+    },
+    {
+      "id": "right-special-t-3c6f0f6c",
+      "type": "command",
+      "prompt": "A right triangle has two angles of 45°, and its legs are 3 long. How long is the hypotenuse?",
+      "shell": "answer>",
+      "accept": [
+        "3sqrt(2)"
+      ],
+      "match": "math",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The hypotenuse is $`\\sqrt{2}`$ times as long as a leg."
+    },
+    {
+      "id": "right-special-t-daa6891d",
+      "type": "command",
+      "prompt": "A right triangle has two angles of 45°, and its legs are 10 long. How long is the hypotenuse?",
+      "shell": "answer>",
+      "accept": [
+        "10sqrt(2)"
+      ],
+      "match": "math",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The hypotenuse is $`\\sqrt{2}`$ times as long as a leg."
+    },
+    {
+      "id": "right-special-t-78de02ce",
+      "type": "command",
+      "prompt": "A right triangle has the angles 30° and 60°, and its short leg is 16 long. How long is the other leg?",
+      "shell": "answer>",
+      "accept": [
+        "16sqrt(3)"
+      ],
+      "match": "math",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The long leg is $`\\sqrt{3}`$ times as long as the short leg."
+    },
+    {
+      "id": "right-special-c-9e3795bb",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has the angles 30° and 60°, and its short leg is 4 long. How long is the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The long leg is $`\\sqrt{3}`$ times as long as the short leg."
+    },
+    {
+      "id": "right-special-c-3c6f0f6c",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has two angles of 45°, and its legs are 3 long. How long is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\sqrt{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The hypotenuse is $`\\sqrt{2}`$ times as long as a leg."
+    },
+    {
+      "id": "right-special-c-daa6891d",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has two angles of 45°, and its legs are 10 long. How long is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The hypotenuse is $`\\sqrt{2}`$ times as long as a leg."
+    },
+    {
+      "id": "right-special-c-78de02ce",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has the angles 30° and 60°, and its short leg is 16 long. How long is the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "The long leg is $`\\sqrt{3}`$ times as long as the short leg."
+    },
+    {
+      "id": "right-ratio-t-9e37961c",
+      "type": "command",
+      "prompt": "A right triangle has the legs 3 and 4, and the hypotenuse is 5 long. What is the tangent of the angle opposite the 3?",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-t-3c6f0fcd",
+      "type": "command",
+      "prompt": "A right triangle has the legs 3 and 4, and the hypotenuse is 5 long. What is the tangent of the angle opposite the 3?",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-t-daa6897e",
+      "type": "command",
+      "prompt": "A right triangle has the legs 15 and 8, and the hypotenuse is 17 long. What is the tangent of the angle opposite the 15?",
+      "shell": "answer>",
+      "accept": [
+        "15/8"
+      ],
+      "match": "math",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-t-78de032f",
+      "type": "command",
+      "prompt": "A right triangle has the legs 21 and 20, and the hypotenuse is 29 long. What is the tangent of the angle opposite the 21?",
+      "shell": "answer>",
+      "accept": [
+        "21/20"
+      ],
+      "match": "math",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-c-9e37961c",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has the legs 3 and 4, and the hypotenuse is 5 long. What is the tangent of the angle opposite the 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-c-3c6f0fcd",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has the legs 3 and 4, and the hypotenuse is 5 long. What is the tangent of the angle opposite the 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-c-daa6897e",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has the legs 15 and 8, and the hypotenuse is 17 long. What is the tangent of the angle opposite the 15?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{15}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{15}{17}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{17}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "right-ratio-c-78de032f",
+      "type": "multiple-choice",
+      "prompt": "A right triangle has the legs 21 and 20, and the hypotenuse is 29 long. What is the tangent of the angle opposite the 21?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{21}{29}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{21}{20}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{20}{29}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{20}{21}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sine, cosine and tangent",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is opposite over adjacent."
+    },
+    {
+      "id": "angle-letter-t-9e37967d",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f102e",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 37`$",
       "shell": "answer>",
       "accept": [
         "x = 21"
@@ -11052,55 +12025,69 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 37`$. Add $`37`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-t-3c6f0de8",
+      "id": "angle-letter-t-daa689df",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 65) + (3x + 19) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (3x + 6) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "x = 20"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-t-daa68799",
+      "id": "angle-letter-t-78de0390",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 2 = 3x - 11`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 12 = 4x - 6`$",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "x = 18"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`2 = x - 11`$. Add $`11`$ to both sides: $`13 = x`$. So $`x = 13`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`12 = x - 6`$. Add $`6`$ to both sides: $`18 = x`$. So $`x = 18`$."
     },
     {
-      "id": "angle-letter-t-78de014a",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 3x - 10`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 17"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = x - 10`$. Add $`10`$ to both sides: $`17 = x`$. So $`x = 17`$."
-    },
-    {
-      "id": "angle-letter-c-9e379437",
+      "id": "angle-letter-c-9e37967d",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 97) + (2x + 20) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 19) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 23`$"
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f102e",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 37`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{106}{3}`$"
         },
         {
           "id": "B",
@@ -11108,98 +12095,71 @@
         },
         {
           "id": "C",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 37`$. Add $`37`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-daa689df",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (3x + 6) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 26`$"
+        },
+        {
+          "id": "B",
           "text": "$`x = 20`$"
         },
         {
-          "id": "D",
-          "text": "$`x = 41`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-3c6f0de8",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 65) + (3x + 19) = 180`$",
-      "choices": [
+          "id": "C",
+          "text": "$`x = -\\frac{5}{2}`$"
+        },
         {
-          "id": "A",
+          "id": "D",
           "text": "$`x = 45`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = \\frac{3}{2}`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 25`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
-    },
-    {
-      "id": "angle-letter-c-daa68799",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 2 = 3x - 11`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{189}{5}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 13`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`2 = x - 11`$. Add $`11`$ to both sides: $`13 = x`$. So $`x = 13`$."
-    },
-    {
-      "id": "angle-letter-c-78de014a",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 3x - 10`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{183}{5}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = -3`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 16`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = x - 10`$. Add $`10`$ to both sides: $`17 = x`$. So $`x = 17`$."
+      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-78de0390",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 12 = 4x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`12 = x - 6`$. Add $`6`$ to both sides: $`18 = x`$. So $`x = 18`$."
     }
   ],
   "runs": [

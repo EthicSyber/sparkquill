@@ -145,6 +145,24 @@ def angle_of(prompt: str) -> int:
     return whole - sum(sizes)
 
 
+def length_of(prompt: str) -> str:
+    """The length or ratio asked for in a right triangle, worked out from the words of the question alone."""
+    n = [int(x) for x in re.findall(r"-?\d+(?!°|\d)", prompt)]
+    if "How far" in prompt:
+        return f"sqrt(({n[2]} - ({n[0]}))^2 + ({n[3]} - ({n[1]}))^2)"
+    if "How long is the hypotenuse" in prompt:
+        return f"sqrt({n[0]}^2 + {n[0]}^2)" if "45°" in prompt else f"sqrt({n[0]}^2 + {n[1]}^2)"
+    if "The hypotenuse of" in prompt:
+        return f"sqrt({n[0]}^2 - {n[1]}^2)"
+    if "altitude" in prompt:
+        return f"sqrt({n[0]} * {n[1]})"
+    if "30°" in prompt:
+        return f"{n[0]} * tan(60°)"
+    a, b, c = n[:3]
+    assert n[3] == a and a * a + b * b == c * c
+    return f"{a}/{c}" if "sine" in prompt and "cosine" not in prompt else f"{b}/{c}" if "cosine" in prompt else f"{a}/{b}"
+
+
 @pytest.mark.parametrize("kind", MATH_KINDS)
 def test_generated_math_is_right(kind):
     """The solver gets the right answer from the prompt alone, and no wrong choice is equal to it."""
@@ -152,6 +170,12 @@ def test_generated_math_is_right(kind):
         seed = n * 2654435761 % 2 ** 32
         q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in "ct")
         assert len(q["choices"]) == 4 and (q["prompt"], q["explanation"]) == (asked["prompt"], asked["explanation"])
+        if kind.startswith("right-"):
+            solved = run(length_of(q["prompt"])).text
+            assert len({typed(c["text"]) for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
         if "$" not in q["prompt"]:  # angles, asked in words: the last step of the explanation has the size
             sizes = [int(c["text"][:-1]) for c in q["choices"]]
             size = int(next(c["text"] for c in q["choices"] if c["id"] == q["answer"])[:-1])

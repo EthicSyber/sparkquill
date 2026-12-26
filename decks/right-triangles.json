@@ -1,0 +1,412 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "right-triangles",
+  "title": "Right triangles",
+  "description": "Use Pythagoras, special triangles, and sine, cosine and tangent to find lengths and angles. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "alt-height",
+      "type": "command",
+      "prompt": "The altitude from the right angle cuts the hypotenuse into 25 and 4. How long is the altitude?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "entry",
+      "explanation": "$`h^2 = 25 \\cdot 4 = 100`$"
+    },
+    {
+      "id": "alt-leg",
+      "type": "command",
+      "prompt": "The altitude from the right angle cuts the hypotenuse into 12 and 36. How long is the shorter leg?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "intermediate",
+      "explanation": "The hypotenuse is 48, and $`a^2 = 48 \\cdot 12 = 576`$."
+    },
+    {
+      "id": "alt-piece",
+      "type": "command",
+      "prompt": "A leg of a right triangle is 15 long, and the hypotenuse is 25. How long is the piece of the hypotenuse next to that leg, cut off by the altitude?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "The altitude",
+      "difficulty": "intermediate",
+      "explanation": "$`15^2 = 25 \\cdot p`$, so $`p = 9`$."
+    },
+    {
+      "id": "pyth-hypotenuse",
+      "type": "command",
+      "prompt": "The legs of a right triangle are 16 and 30. How long is the hypotenuse?",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "It's 8, 15, 17 times two."
+    },
+    {
+      "id": "pyth-leg",
+      "type": "command",
+      "prompt": "A right triangle has a hypotenuse of 37 and a leg of 12. How long is the other leg?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "$`37^2 - 12^2 = 1225 = 35^2`$"
+    },
+    {
+      "id": "pyth-root",
+      "type": "command",
+      "prompt": "The legs of a right triangle are 4 and 8. How long is the hypotenuse? Give a simplified root.",
+      "accept": [
+        "4sqrt(5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{16 + 64} = \\sqrt{80} = 4\\sqrt{5}`$"
+    },
+    {
+      "id": "pyth-letter",
+      "type": "command",
+      "prompt": "One leg of a right triangle is 14 longer than the other, and the hypotenuse is 26. How long is the shorter leg?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "advanced",
+      "explanation": "$`x^2 + (x + 14)^2 = 676`$ has the solutions 10 and -24."
+    },
+    {
+      "id": "pyth-areas",
+      "type": "command",
+      "prompt": "The square on the hypotenuse covers 90, and the square on one leg covers 54. How much does the square on the other leg cover?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Pythagoras",
+      "difficulty": "entry",
+      "explanation": "$`90 - 54 = 36`$"
+    },
+    {
+      "id": "dist-points",
+      "type": "command",
+      "prompt": "How far is it from $`(1, 3)`$ to $`(9, 18)`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The legs are 8 and 15."
+    },
+    {
+      "id": "dist-negative",
+      "type": "command",
+      "prompt": "How far is it from $`(-5, 2)`$ to $`(4, -10)`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The legs are $`4 - (-5) = 9`$ and $`2 - (-10) = 12`$."
+    },
+    {
+      "id": "dist-altitude",
+      "type": "command",
+      "prompt": "An isosceles triangle has two sides of 25 and a base of 14. How long is the altitude to the base?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "Half the base is 7, and $`25^2 - 7^2 = 576`$."
+    },
+    {
+      "id": "dist-rhombus",
+      "type": "command",
+      "prompt": "The diagonals of a rhombus are 16 and 30. How long is each side?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "intermediate",
+      "explanation": "The halves, 8 and 15, are the legs."
+    },
+    {
+      "id": "dist-box",
+      "type": "command",
+      "prompt": "How long is the diagonal of a box that is 8 wide, 9 long and 12 high?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`64 + 81 + 144 = 289`$"
+    },
+    {
+      "id": "conv-third",
+      "type": "command",
+      "prompt": "Two sides of a triangle are 9 and 12. How long must the third, longest side be for a right angle?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "The converse",
+      "difficulty": "intermediate",
+      "explanation": "$`9^2 + 12^2 = 225`$"
+    },
+    {
+      "id": "conv-angle",
+      "type": "command",
+      "prompt": "The sides of a triangle are 11, 60 and 61. How large is its largest angle? Answer in degrees.",
+      "accept": [
+        "90",
+        "90°"
+      ],
+      "match": "math",
+      "category": "The converse",
+      "difficulty": "entry",
+      "explanation": "$`11^2 + 60^2 = 3721 = 61^2`$, so it's a right angle."
+    },
+    {
+      "id": "conv-triple",
+      "type": "command",
+      "prompt": "The numbers $`m^2 - n^2`$, $`2mn`$ and $`m^2 + n^2`$ make a triple. What's the largest number for $`m = 5`$ and $`n = 2`$?",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "The converse",
+      "difficulty": "advanced",
+      "explanation": "$`25 + 4 = 29`$. The triple is 20, 21, 29."
+    },
+    {
+      "id": "spec-diagonal",
+      "type": "command",
+      "prompt": "A square has sides of 11. How long is its diagonal? Give the exact value.",
+      "accept": [
+        "11sqrt(2)"
+      ],
+      "match": "math",
+      "category": "Special triangles",
+      "difficulty": "entry",
+      "explanation": "The hypotenuse is $`\\sqrt{2}`$ times as long as a leg."
+    },
+    {
+      "id": "spec-leg",
+      "type": "command",
+      "prompt": "The hypotenuse of a 45-45-90 triangle is 12 long. How long is each leg? Give a simplified root.",
+      "accept": [
+        "6sqrt(2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{12}{\\sqrt{2}} = 6\\sqrt{2}`$"
+    },
+    {
+      "id": "spec-height",
+      "type": "command",
+      "prompt": "How high is an equilateral triangle with sides of 18? Give a simplified root.",
+      "accept": [
+        "9sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Special triangles",
+      "difficulty": "intermediate",
+      "explanation": "Half the side is 9, and the long leg is $`\\sqrt{3}`$ times as long."
+    },
+    {
+      "id": "spec-short",
+      "type": "command",
+      "prompt": "The long leg of a 30-60-90 triangle is 15 long. How long is the hypotenuse? Give a simplified root.",
+      "accept": [
+        "10sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Special triangles",
+      "difficulty": "advanced",
+      "explanation": "The short leg is $`\\frac{15}{\\sqrt{3}} = 5\\sqrt{3}`$, and the hypotenuse is twice as long."
+    },
+    {
+      "id": "trig-sine",
+      "type": "command",
+      "prompt": "A right triangle has the legs 20 and 21 and the hypotenuse 29. What is the sine of the angle opposite the 21?",
+      "accept": [
+        "21/29"
+      ],
+      "match": "math",
+      "category": "Sine, cosine, tangent",
+      "difficulty": "entry",
+      "explanation": "Opposite over hypotenuse."
+    },
+    {
+      "id": "trig-tangent",
+      "type": "command",
+      "prompt": "A right triangle has the legs 9 and 40. What is the tangent of its smallest angle?",
+      "accept": [
+        "9/40"
+      ],
+      "match": "math",
+      "category": "Sine, cosine, tangent",
+      "difficulty": "entry",
+      "explanation": "The smallest angle lies opposite the 9."
+    },
+    {
+      "id": "trig-other",
+      "type": "command",
+      "prompt": "$`\\cos A = \\frac{8}{17}`$ for a sharp angle $`A`$. What is $`\\sin A`$?",
+      "accept": [
+        "15/17"
+      ],
+      "match": "math",
+      "category": "Sine, cosine, tangent",
+      "difficulty": "intermediate",
+      "explanation": "The opposite leg is $`\\sqrt{17^2 - 8^2} = 15`$."
+    },
+    {
+      "id": "trig-complement",
+      "type": "command",
+      "prompt": "For which sharp angle is the sine as large as the cosine of 38°? Answer in degrees.",
+      "accept": [
+        "52",
+        "52°"
+      ],
+      "match": "math",
+      "category": "Sine, cosine, tangent",
+      "difficulty": "intermediate",
+      "explanation": "$`90 - 38 = 52`$"
+    },
+    {
+      "id": "side-sine",
+      "type": "command",
+      "prompt": "In a right triangle, the hypotenuse is 20 long, and one angle is 36°. How long is the leg opposite it? Round to two decimals.",
+      "accept": [
+        "11.76"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Find a side",
+      "difficulty": "intermediate",
+      "explanation": "$`20 \\cdot \\sin 36^\\circ`$"
+    },
+    {
+      "id": "side-cosine",
+      "type": "command",
+      "prompt": "In a right triangle, the leg next to an angle of 62° is 5 long. How long is the hypotenuse? Round to two decimals.",
+      "accept": [
+        "10.65"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Find a side",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5}{\\cos 62^\\circ}`$"
+    },
+    {
+      "id": "side-tower",
+      "type": "command",
+      "prompt": "From 50 m away, you see the top of a tower at an angle of elevation of 27°, measured from the ground. How many meters high is it? Round to one decimal.",
+      "accept": [
+        "25.5"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Find a side",
+      "difficulty": "intermediate",
+      "explanation": "$`50 \\cdot \\tan 27^\\circ`$"
+    },
+    {
+      "id": "side-boat",
+      "type": "command",
+      "prompt": "From a lighthouse of 35 m, you see a boat at an angle of depression of 12°. How many meters away from the foot is it? Round to a whole number.",
+      "accept": [
+        "165"
+      ],
+      "match": "math",
+      "tolerance": 0.6,
+      "category": "Find a side",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{35}{\\tan 12^\\circ}`$"
+    },
+    {
+      "id": "angle-half",
+      "type": "command",
+      "prompt": "In a right triangle, the leg opposite $`A`$ is 6 long, and the hypotenuse is 12. How large is $`A`$? Answer in degrees.",
+      "accept": [
+        "30",
+        "30°"
+      ],
+      "match": "math",
+      "category": "Find an angle",
+      "difficulty": "entry",
+      "explanation": "The sine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "angle-equal",
+      "type": "command",
+      "prompt": "In a right triangle, both legs are 7 long. How large is each sharp angle? Answer in degrees.",
+      "accept": [
+        "45",
+        "45°"
+      ],
+      "match": "math",
+      "category": "Find an angle",
+      "difficulty": "entry",
+      "explanation": "The tangent is 1."
+    },
+    {
+      "id": "angle-tangent",
+      "type": "command",
+      "prompt": "In a right triangle, the leg opposite $`A`$ is 9 long, and the one next to it is 4. How large is $`A`$? Round to one decimal. Answer in degrees.",
+      "accept": [
+        "66",
+        "66°"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Find an angle",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is $`\\frac{9}{4}`$."
+    },
+    {
+      "id": "angle-ramp",
+      "type": "command",
+      "prompt": "A ramp is 12 m long and rises 1 m. Which angle does it make with the ground? Round to one decimal. Answer in degrees.",
+      "accept": [
+        "4.8",
+        "4.8°"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Find an angle",
+      "difficulty": "advanced",
+      "explanation": "The sine is $`\\frac{1}{12}`$."
+    }
+  ]
+}

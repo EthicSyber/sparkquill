@@ -651,6 +651,7 @@ function eigrpMetric(rng) {
 
 const { abs } = Math;
 const SOLVE = 'Solve for x.';
+const ROOT = '\\sqrt';
 const DOT = '\\cdot';
 /** A formula in a sentence. */
 const f = (tex) => `$\`${tex}\`$`;
@@ -1350,6 +1351,128 @@ function anglePolygon(rng) {
   );
 }
 
+const TRIPLES = [
+  [3, 4, 5],
+  [5, 12, 13],
+  [8, 15, 17],
+  [7, 24, 25],
+  [20, 21, 29],
+  [9, 40, 41],
+];
+
+/** A question about a length that comes out even. */
+function length(ask, right, wrong, why) {
+  return {
+    prompt: ask,
+    right: f(String(right)),
+    accept: [String(right)],
+    match: 'math',
+    wrong: wrong.map((w) => f(String(w))),
+    more: [1, 2, 3, 4].map((n) => f(String(right + n))),
+    why,
+  };
+}
+
+/** The legs in any order, and the hypotenuse. */
+function triple(rng, largest) {
+  const [a, b, c] = rng.pick(TRIPLES);
+  const k = rng.int(1, Math.max(1, Math.floor(largest / c)));
+  return rng.int(0, 1) ? [b * k, a * k, c * k] : [a * k, b * k, c * k];
+}
+
+function rightHypotenuse(rng) {
+  const [a, b, c] = triple(rng, 60);
+  return length(
+    `The legs of a right triangle are ${a} and ${b} long. How long is the hypotenuse?`,
+    c,
+    [a + b, Math.max(a, b), c + 1],
+    `Add the squares: ${f(`${a}^2 + ${b}^2 = ${c * c}`)}, and ${f(`${ROOT}{${c * c}} = ${c}`)}.`,
+  );
+}
+
+function rightLeg(rng) {
+  const [a, b, c] = triple(rng, 60);
+  return length(
+    `The hypotenuse of a right triangle is ${c} long, and one leg is ${a} long. How long is the other leg?`,
+    b,
+    [c - a, c + a, b + 1],
+    `Subtract the squares: ${f(`${c}^2 - ${a}^2 = ${b * b}`)}, and ${f(`${ROOT}{${b * b}} = ${b}`)}.`,
+  );
+}
+
+function rightDistance(rng) {
+  const [a, b, c] = triple(rng, 17);
+  const [x, y] = [rng.int(-9, 9), rng.int(-9, 9)];
+  const u = x + a * rng.pick([1, -1]);
+  const v = y + b * rng.pick([1, -1]);
+  return length(
+    `How far is it from (${x}, ${y}) to (${u}, ${v})?`,
+    c,
+    [a + b, Math.abs(a - b), c + 1],
+    `The points are ${a} apart one way and ${b} the other way. Those are the legs: ${f(`${ROOT}{${a}^2 + ${b}^2} = ${c}`)}.`,
+  );
+}
+
+function rightAltitude(rng) {
+  const [m, n] = rng.pick([
+    [1, 2],
+    [1, 3],
+    [2, 3],
+    [1, 4],
+    [3, 4],
+    [2, 5],
+  ]);
+  const k = rng.int(1, 4);
+  const [p, q, h] = [m * m * k, n * n * k, m * n * k];
+  return length(
+    `The altitude from the right angle cuts the hypotenuse of a right triangle into ${p} and ${q}. How long is the altitude?`,
+    h,
+    [p + q, q - p, h + 1],
+    `Its square is the product of the two pieces: ${f(`${p} ${DOT} ${q} = ${h * h}`)}, and ${f(`${ROOT}{${h * h}} = ${h}`)}.`,
+  );
+}
+
+function rightSpecial(rng) {
+  const n = rng.int(3, 20);
+  const half = rng.int(0, 1);
+  const [root, other] = half ? [2, 3] : [3, 2];
+  return {
+    prompt: half
+      ? `A right triangle has two angles of 45°, and its legs are ${n} long. How long is the hypotenuse?`
+      : `A right triangle has the angles 30° and 60°, and its short leg is ${n} long. How long is the other leg?`,
+    right: f(`${n}${ROOT}{${root}}`),
+    accept: [`${n}sqrt(${root})`],
+    match: 'math',
+    why: `${half ? 'The hypotenuse' : 'The long leg'} is ${f(`${ROOT}{${root}}`)} times as long as ${half ? 'a leg' : 'the short leg'}.`,
+    wrong: [f(`${n}${ROOT}{${other}}`), f(String(2 * n)), f(`${2 * n}${ROOT}{${root}}`)],
+    more: [f(String(n)), f(`${n + 1}${ROOT}{${root}}`)],
+  };
+}
+
+function rightRatio(rng) {
+  const [a, b, c] = triple(rng, 1);
+  const [name, over, rule] = rng.pick([
+    ['sine', [a, c], 'opposite over hypotenuse'],
+    ['cosine', [b, c], 'adjacent over hypotenuse'],
+    ['tangent', [a, b], 'opposite over adjacent'],
+  ]);
+  const others = [
+    [a, c],
+    [b, c],
+    [a, b],
+    [b, a],
+  ].filter(([n, d]) => n !== over[0] || d !== over[1]);
+  return {
+    prompt: `A right triangle has the legs ${a} and ${b}, and the hypotenuse is ${c} long. What is the ${name} of the angle opposite the ${a}?`,
+    right: f(frac(...over)),
+    accept: [slash(...over)],
+    match: 'math',
+    wrong: others.map((w) => f(frac(...w))),
+    more: [f(frac(c, a))],
+    why: `The ${name} is ${rule}.`,
+  };
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -1458,6 +1581,12 @@ export const KINDS = Object.freeze({
   'angle-isosceles': kind('angles', 'Triangles', 'intermediate', angleIsosceles),
   'angle-outside': kind('angles', 'Triangles', 'advanced', angleOutside),
   'angle-polygon': kind('angles', 'Polygons', 'advanced', anglePolygon),
+  'right-hypotenuse': kind('right-triangles', 'Pythagoras', 'entry', rightHypotenuse),
+  'right-leg': kind('right-triangles', 'Pythagoras', 'entry', rightLeg),
+  'right-distance': kind('right-triangles', 'Distances', 'intermediate', rightDistance),
+  'right-altitude': kind('right-triangles', 'The altitude', 'advanced', rightAltitude),
+  'right-special': kind('right-triangles', 'Special triangles', 'intermediate', rightSpecial),
+  'right-ratio': kind('right-triangles', 'Sine, cosine and tangent', 'intermediate', rightRatio),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
