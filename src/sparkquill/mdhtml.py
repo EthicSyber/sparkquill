@@ -156,7 +156,7 @@ def _graph(body: str, ctx: _Ctx) -> str:
     try:
         graph = parse_graph(body)
     except GraphError as err:
-        ctx.problems.append("graph: " + "; ".join(f"{i.path}: {i.message}" for i in err.issues[:3]) if err.issues else err.message)
+        ctx.problems.append("graph: " + "; ".join(f"{i['path']}: {i['message']}" for i in err.issues[:3]) if err.issues else err.message)
         return f"<pre><code>{html.escape(body, quote=False)}</code></pre>"
     ctx.plain.append(" ".join(filter(None, (graph["title"], graph["alt"]))))
     title = f'<figcaption class="graph__title">{html.escape(graph["title"], quote=False)}</figcaption>' if graph["title"] else ""

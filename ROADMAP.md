@@ -292,7 +292,8 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Algebra, unit 2: lines and systems** (v2.20.0): 10 lessons, from points on a plane to two unknowns in words, and a deck with typed answers
 - ✅ **Algebra, unit 3: inequalities** (v2.21.0): 8 lessons, from the four signs to systems of inequalities, with absolute values and number lines, and a deck with typed answers
 - ✅ **Algebra, unit 4: powers and roots** (v2.22.0): 9 lessons, from what a power is to growth and decay, and a deck with typed answers
-- ⬜ **Algebra, units 5 and up**: polynomials, factoring, quadratics
+- ✅ **Algebra, unit 5: polynomials** (v2.23.0): 10 lessons, from the names of the parts to long division and zeros, and a deck with typed answers
+- ⬜ **Algebra, units 6 and up**: factoring, quadratics
 - ⬜ **Geometry**: angles, triangles, proofs, circles, area and volume, coordinates
 - ⬜ **Algebra 2**: functions, complex numbers, rational expressions, exponentials and logarithms, sequences
 - ⬜ **Trigonometry and precalculus**: the unit circle, identities, vectors, polar form, conic sections, limits

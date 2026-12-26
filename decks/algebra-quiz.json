@@ -3961,6 +3961,1046 @@
       "answer": "B",
       "category": "AL37: Growth and decay",
       "explanation": "$`9^x`$ is $`3^{2x}`$. The bases are the same, so $`2x = 8`$."
+    },
+    {
+      "id": "al38-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the degree of $`4x - x^5 + 9x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "B",
+      "category": "AL38: What a polynomial is",
+      "explanation": "The degree is the highest exponent, wherever it stands."
+    },
+    {
+      "id": "al38-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the coefficient of $`x^2`$ in $`x^3 - 7x + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "AL38: What a polynomial is",
+      "explanation": "There's no $`x^2`$, so there are zero of them. That 0 keeps a place free when you divide."
+    },
+    {
+      "id": "al38-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is a polynomial?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x^2}{3} - x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{x^2} - x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{x} + 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^x - 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL38: What a polynomial is",
+      "explanation": "The exponents must be whole numbers from 0 up. Dividing by a number is fine, because it's only the coefficient $`\\frac{1}{3}`$."
+    },
+    {
+      "id": "al38-q4",
+      "type": "multiple-choice",
+      "prompt": "You put 1 into a polynomial. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of its coefficients"
+        },
+        {
+          "id": "B",
+          "text": "Always 1"
+        },
+        {
+          "id": "C",
+          "text": "Its degree"
+        },
+        {
+          "id": "D",
+          "text": "Its constant"
+        }
+      ],
+      "answer": "A",
+      "category": "AL38: What a polynomial is",
+      "explanation": "Every power of 1 is 1, so only the numbers in front are added."
+    },
+    {
+      "id": "al39-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`(2x^2 + 3x) + (4x^2 - x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x^4 + 2x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8x^2 - 3x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^2 + 4x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6x^2 + 2x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL39: Add and subtract polynomials",
+      "explanation": "Like terms are collected, and their exponents stay as they are."
+    },
+    {
+      "id": "al39-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x^2 + 5) - (3x - 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - 3x + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 3x + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - 3x - 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - 3x + 9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL39: Add and subtract polynomials",
+      "explanation": "The minus sign belongs to both terms: $`- 3x + 4`$. Then $`5 + 4 = 9`$."
+    },
+    {
+      "id": "al39-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x^2 + x) - (x^2 - x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL39: Add and subtract polynomials",
+      "explanation": "$`x^2 + x - x^2 + x`$. The squares cancel out, the other two add up."
+    },
+    {
+      "id": "al39-q4",
+      "type": "multiple-choice",
+      "prompt": "Your result for a sum gives 12 for $`x = 1`$, and the question gives 14. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result is right, since 1 is a special number"
+        },
+        {
+          "id": "B",
+          "text": "Only the constant is wrong"
+        },
+        {
+          "id": "C",
+          "text": "The result is wrong"
+        },
+        {
+          "id": "D",
+          "text": "Nothing until you try a second number"
+        }
+      ],
+      "answer": "C",
+      "category": "AL39: Add and subtract polynomials",
+      "explanation": "Equal expressions have equal values for every number. One difference is enough to know that there's a mistake."
+    },
+    {
+      "id": "al40-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`3x(x - 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x^2 - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 - 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x^2 - 12x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL40: Multiply by one term",
+      "explanation": "$`3x`$ meets both terms."
+    },
+    {
+      "id": "al40-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`-x^2 (x - 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-x^3 - 2x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 - 2x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-x^3 + 2x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-x^2 - 2x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL40: Multiply by one term",
+      "explanation": "Minus times minus is plus in the second product."
+    },
+    {
+      "id": "al40-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x(x + 2) = x^2 - 10`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "D",
+          "text": "No solution"
+        }
+      ],
+      "answer": "C",
+      "category": "AL40: Multiply by one term",
+      "explanation": "$`x^2 + 2x = x^2 - 10`$. Take away $`x^2`$ on both sides: $`2x = -10`$."
+    },
+    {
+      "id": "al40-q4",
+      "type": "multiple-choice",
+      "prompt": "A polynomial with 4 terms is multiplied by $`2x`$. How many terms does the result have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "D",
+      "category": "AL40: Multiply by one term",
+      "explanation": "Each term gives exactly one new one, and all of them have different powers."
+    },
+    {
+      "id": "al41-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x + 6)(x + 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 8x + 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 12x + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + 8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL41: Multiply two binomials",
+      "explanation": "The middle number is the sum of 6 and 2, the last one is their product."
+    },
+    {
+      "id": "al41-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x - 7)(x + 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - 4x - 21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 4x - 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - 4x + 21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - 10x - 21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL41: Multiply two binomials",
+      "explanation": "$`-7 + 3 = -4`$, and $`-7 \\cdot 3 = -21`$."
+    },
+    {
+      "id": "al41-q3",
+      "type": "multiple-choice",
+      "prompt": "Which piece does somebody forget who writes $`(x + 5)(x + 4) = x^2 + 20`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The small rectangle, 20"
+        },
+        {
+          "id": "B",
+          "text": "The square, $`x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "The two rectangles, $`4x`$ and $`5x`$"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it's right"
+        }
+      ],
+      "answer": "C",
+      "category": "AL41: Multiply two binomials",
+      "explanation": "Two times two terms give four products. For $`x = 1`$ you can see it: 30 isn't 21."
+    },
+    {
+      "id": "al41-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`(2x + 3)(x - 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x^2 + 5x - 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x^2 - x - 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x^2 - 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x^2 + x - 3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL41: Multiply two binomials",
+      "explanation": "$`2x^2 - 2x + 3x - 3`$"
+    },
+    {
+      "id": "al42-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x + 8)^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 8x + 64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 16x + 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 16x + 64`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL42: The square of a sum",
+      "explanation": "Square both, and add twice their product: $`2 \\cdot 8x`$."
+    },
+    {
+      "id": "al42-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(3x - 2)^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9x^2 - 12x - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 - 12x + 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9x^2 - 12x + 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9x^2 - 6x + 4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL42: The square of a sum",
+      "explanation": "$`(3x)^2`$ is $`9x^2`$, twice the product is $`12x`$, and the last term is always positive."
+    },
+    {
+      "id": "al42-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is the square of a sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 7x + 49`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 14x + 14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 14x + 49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 49`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL42: The square of a sum",
+      "explanation": "It's $`(x + 7)^2`$, because twice 7 is 14."
+    },
+    {
+      "id": "al42-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you add to $`x^2 - 18x`$ to get a square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9"
+        },
+        {
+          "id": "B",
+          "text": "81"
+        },
+        {
+          "id": "C",
+          "text": "36"
+        },
+        {
+          "id": "D",
+          "text": "324"
+        }
+      ],
+      "answer": "B",
+      "category": "AL42: The square of a sum",
+      "explanation": "Half of 18 is 9, and $`9^2 = 81`$. The square is $`(x - 9)^2`$."
+    },
+    {
+      "id": "al43-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x + 9)(x - 9)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 81`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 - 18x + 81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - 18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - 81`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL43: A sum times a difference",
+      "explanation": "$`-9x`$ and $`+9x`$ cancel out."
+    },
+    {
+      "id": "al43-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(5 - 2x)(5 + 2x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x^2 - 25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25 - 2x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25 - 4x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25 - 20x + 4x^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL43: A sum times a difference",
+      "explanation": "The $`2x`$ is what changes its sign, so its square is taken away."
+    },
+    {
+      "id": "al43-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get $`68 \\cdot 72`$ in your head?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70^2 + 2^2 = 4904`$"
+        },
+        {
+          "id": "B",
+          "text": "$`70^2 = 4900`$"
+        },
+        {
+          "id": "C",
+          "text": "$`70^2 - 2^2 = 4896`$"
+        },
+        {
+          "id": "D",
+          "text": "$`70^2 - 2 = 4898`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL43: A sum times a difference",
+      "explanation": "Both are 2 away from 70: $`(70 - 2)(70 + 2)`$."
+    },
+    {
+      "id": "al43-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these can't be written as a product of a sum and a difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - 16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4x^2 - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100 - x^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL43: A sum times a difference",
+      "explanation": "The rule gives a difference of two squares, never their sum."
+    },
+    {
+      "id": "al44-q1",
+      "type": "multiple-choice",
+      "prompt": "How many products do you write down for $`(x^2 + x + 1)(x^3 - x + 2)`$ before you collect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "B",
+      "category": "AL44: Longer products",
+      "explanation": "Every one of three terms meets every one of three terms."
+    },
+    {
+      "id": "al44-q2",
+      "type": "multiple-choice",
+      "prompt": "What is the constant of $`(x + 2)(x - 3)(x + 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "C",
+          "text": "30"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL44: Longer products",
+      "explanation": "It's the product of the constants: $`2 \\cdot (-3) \\cdot 5`$."
+    },
+    {
+      "id": "al44-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x + 1)^3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^3 + 3x^2 + 3x + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^3 + x^2 + x + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x^3 + 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL44: Longer products",
+      "explanation": "The coefficients are 1, 3, 3, 1. For $`x = 1`$ they add up to 8, and that's $`2^3`$."
+    },
+    {
+      "id": "al44-q4",
+      "type": "multiple-choice",
+      "prompt": "Which degree does $`(x^2 - 4)(x^3 + x)`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "A",
+      "category": "AL44: Longer products",
+      "explanation": "The highest powers multiply: $`x^2 \\cdot x^3 = x^5`$. The degrees add up."
+    },
+    {
+      "id": "al45-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{12x^3 - 6x}{6x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x^2 - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x^2 - 6x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x^3 - 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL45: Divide by one term",
+      "explanation": "Both terms are divided. $`6x`$ divided by $`6x`$ is 1, not 0."
+    },
+    {
+      "id": "al45-q2",
+      "type": "multiple-choice",
+      "prompt": "In which one may you cancel the $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x + 3}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{x(x + 3)}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{x}{x + 3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3 - x}{x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL45: Divide by one term",
+      "explanation": "Only a factor of everything above the line can be canceled, and not a term of a sum."
+    },
+    {
+      "id": "al45-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{x + 8}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x}{2} + 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x + 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{x}{2} + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL45: Divide by one term",
+      "explanation": "Both terms are divided by 2."
+    },
+    {
+      "id": "al45-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you check a division of polynomials?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide the result by the divisor"
+        },
+        {
+          "id": "B",
+          "text": "Add the divisor to the result"
+        },
+        {
+          "id": "C",
+          "text": "Compare the degrees"
+        },
+        {
+          "id": "D",
+          "text": "Multiply the result by the divisor"
+        }
+      ],
+      "answer": "D",
+      "category": "AL45: Divide by one term",
+      "explanation": "Division undoes multiplication, so you must get back what stood above the line."
+    },
+    {
+      "id": "al46-q1",
+      "type": "multiple-choice",
+      "prompt": "You divide $`x^3 + 4x - 1`$ by $`x - 2`$. How do you write it down first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^3 + 0x^2 + 4x - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 + 4x^2 - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^3 + x^2 + 4x - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x + x^3 - 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL46: Long division",
+      "explanation": "A missing power gets the coefficient 0, so that like terms stand below each other."
+    },
+    {
+      "id": "al46-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the first term of $`(6x^3 - x + 2) \\div (2x + 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL46: Long division",
+      "explanation": "Only the first terms decide: $`6x^3`$ divided by $`2x`$."
+    },
+    {
+      "id": "al46-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the remainder of $`(x^2 + 3x + 1) \\div (x - 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "A",
+      "category": "AL46: Long division",
+      "explanation": "Put in 2: $`4 + 6 + 1`$."
+    },
+    {
+      "id": "al46-q4",
+      "type": "multiple-choice",
+      "prompt": "A polynomial has the value 0 for $`x = -4`$. What can you divide it by without a remainder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + 4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL46: Long division",
+      "explanation": "The remainder for $`x - a`$ is the value for $`x = a`$, and $`x + 4`$ is $`x - (-4)`$."
+    },
+    {
+      "id": "al47-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the zeros of $`(x - 3)(x + 8)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$ and 8"
+        },
+        {
+          "id": "B",
+          "text": "3 and 8"
+        },
+        {
+          "id": "C",
+          "text": "3 and $`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$ and 5"
+        }
+      ],
+      "answer": "C",
+      "category": "AL47: Graphs and zeros",
+      "explanation": "Ask which number makes each factor 0."
+    },
+    {
+      "id": "al47-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the graph of $`(x - 2)^2`$ do at $`x = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It touches the x-axis and turns back"
+        },
+        {
+          "id": "B",
+          "text": "It crosses the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "It has a gap"
+        },
+        {
+          "id": "D",
+          "text": "It crosses the y-axis"
+        }
+      ],
+      "answer": "A",
+      "category": "AL47: Graphs and zeros",
+      "explanation": "A square is never negative, so the curve can't get to the other side."
+    },
+    {
+      "id": "al47-q3",
+      "type": "multiple-choice",
+      "prompt": "Where do the ends of the graph of $`-x^3 + 100x^2`$ point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Left down, right up"
+        },
+        {
+          "id": "B",
+          "text": "Both up"
+        },
+        {
+          "id": "C",
+          "text": "Left up, right down"
+        },
+        {
+          "id": "D",
+          "text": "Both down"
+        }
+      ],
+      "answer": "C",
+      "category": "AL47: Graphs and zeros",
+      "explanation": "Far out, only $`-x^3`$ counts. It's an odd power, turned over by the minus sign."
+    },
+    {
+      "id": "al47-q4",
+      "type": "multiple-choice",
+      "prompt": "How many zeros can a polynomial of degree 4 have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly four"
+        },
+        {
+          "id": "B",
+          "text": "From none to four"
+        },
+        {
+          "id": "C",
+          "text": "At least one"
+        },
+        {
+          "id": "D",
+          "text": "Any number"
+        }
+      ],
+      "answer": "B",
+      "category": "AL47: Graphs and zeros",
+      "explanation": "Each zero gives a factor, so there are at most four. $`x^4 + 1`$ has none."
     }
   ]
 }

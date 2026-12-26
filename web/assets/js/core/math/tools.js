@@ -15,7 +15,7 @@ import * as nt from './numbers.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
-  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, treeOf } from './expr.js';
+  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, treeOf, writtenTerms } from './expr.js';
 import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
 import { parse, same, toTex, toText } from './syntax.js';
 
@@ -252,8 +252,27 @@ function polyDivide(a, b) {
   if (!p || !q) throw new MathUnsolvedError('Both must be polynomials in the same letter, with plain numbers.');
   return new Answer(
     al.polyDiv(p, q).map((r) => al.polyExpr(r, x)),
-    { note: 'The quotient, then the remainder.' },
+    { steps: al.divisionSteps(p, q, x), note: 'The quotient, then the remainder.' },
   );
+}
+
+function coefficientsOf(e, v) {
+  const x = v ? letter(v) : al.pickLetter(expression(e));
+  const cs = al.coefficients(expression(e), x);
+  if (cs) return cs;
+  throw new MathDomainError(`This isn't a polynomial in ${x}.`, { hint: `In a polynomial, ${x} is never in a denominator, under a root or in an exponent.` });
+}
+
+function degreeOf(e, v = null) {
+  const names = letters(expression(e));
+  if (v || names.length < 2) {
+    const cs = coefficientsOf(e, v);
+    if (cs.length === 1 && isZero(cs[0])) throw new MathDomainError("Zero has no degree, because it has no term that isn't zero.");
+    return num(cs.length - 1);
+  }
+  names.forEach((x) => coefficientsOf(e, sym(x)));
+  const one = (f) => (f.kind === '^' && f.args[0].kind === 's' ? Number(f.args[1].q.n) : Number(f.kind === 's'));
+  return num(Math.max(...writtenTerms(expand(e)).map((t) => (t.kind === '*' ? t.args : [t]).reduce((n, f) => n + one(f), 0))));
 }
 
 function completeSquare(e) {
@@ -959,7 +978,7 @@ const RUN = {
   lcm: (...vs) => fold(vs, (a, b) => (a && b ? (a / gcdBig(a, b)) * b : 0n)),
   base: (n, b) => nt.toBase(int(n), int(b)),
   contfrac: continued,
-  expand: (e) => expand(expression(e)),
+  expand: (e) => new Answer(expand(expression(e)), { steps: al.expandSteps(e) }),
   factor: (e) => (isInt(expression(e)) ? primeFactors(e) : al.factor(e)),
   together: (e) => al.together(expression(e)),
   subs: (e, ...changes) => {
@@ -975,6 +994,8 @@ const RUN = {
     return ca.nsolve(f, al.pickLetter(f), float(low), float(high));
   },
   square: completeSquare,
+  degree: degreeOf,
+  coefficients: (e, v = null) => new Answer(coefficientsOf(e, v).reverse(), { note: 'The highest power comes first. A 0 stands for a power that is missing.' }),
   polydiv: polyDivide,
   inverse: undoFunction,
   table: valueTable,

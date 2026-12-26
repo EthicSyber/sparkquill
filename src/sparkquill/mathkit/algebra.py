@@ -12,11 +12,12 @@ from fractions import Fraction as Q
 from ..errors import MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError
 from .expr import (E, HALF, INF, MINUS, ONE, PI, ZERO, Expr, add, as_float, compile_real, content, decimal, div, evalf, expand, fn,
                    has, is_int, is_num, is_zero, letters, mul, neg, num, parts_of, power, rebuild, same_value, split_coef, sub, subs, sym,
-                   tree_of, walk)
+                   terms_of, tree_of, walk)
 from .syntax import to_text
 
 MAX_DEGREE = 12
 MAX_COEF = 10 ** 12
+MAX_TERMS = 24   # more than this is no help as a step
 
 
 # --- polynomials --------------------------------------------------------------
@@ -444,6 +445,7 @@ class Solutions:
     side: tuple[str, Expr] | None = None   # an inequality with more letters: the sign, and what stands on the other side
     everything: bool = False
     periodic: bool = False   # an answer has a whole number n in it
+    start: str = ""   # what stood on the left when the right side was 0
     steps: list[tuple[str, tuple | None]] = field(default_factory=list)
 
     def tree(self):
@@ -539,10 +541,103 @@ def _by(c: Expr) -> str:
     return to_text(tree_of(c))
 
 
+def _brackets(t: Expr) -> tuple[Expr, list[Expr]] | None:
+    """A product as what stands in front and its brackets, a power of a bracket written out. None when it isn't that simple."""
+    front, sums = [], []
+    for f in t.args if t.kind == "*" else (t,):
+        base, n = (f.args[0], f.args[1].args[0]) if f.kind == "^" and f.args[0].kind == "+" and is_int(f.args[1]) else (f, 1)
+        if expand(base).key != base.key or n > 6:
+            return None
+        if n < 0:
+            return None
+        if base.kind == "+":
+            sums += [base] * int(n)
+        else:
+            front.append(f)
+    return mul(*front), sorted(sums, key=lambda s: (len(s.key), s.key))
+
+
+def expand_steps(e: Expr) -> list:
+    """How the brackets in ``e`` are multiplied out: every single product first, then the like terms. Empty when there is nothing to show."""
+    done = expand(e)
+    parts = [_brackets(t) for t in terms_of(e)]
+    if any(p is None for p in parts) or not any(p[1] for p in parts):
+        return []
+    if len(parts) > 1:
+        raw = [k for t in terms_of(e) for k in terms_of(expand(t))]
+        if len(raw) > MAX_TERMS:
+            return []
+        steps = [("Multiply out each product.", _sum(raw))]
+        if len(raw) != len(terms_of(done)):
+            steps.append(("Collect like terms.", tree_of(done)))
+        return _in_order(steps, done)
+    front, rest = parts[0]
+    steps = []
+
+    def put(say: str, *now) -> None:
+        fs = [*([] if front.key == "1" else [tree_of(front)]), *now, *(tree_of(s) for s in rest)]
+        steps.append((say, fs[0] if len(fs) == 1 else ("mul", *fs)))
+
+    if len(rest) != len({s.key for s in rest}):
+        put("Write the power as a product.")
+    now, rest = rest[0], rest[1:]
+    while rest:
+        raw = [mul(a, b) for a in terms_of(now) for b in terms_of(rest[0])]
+        now, rest = add(*raw), rest[1:]
+        if len(raw) > MAX_TERMS or any(t.kind == "+" for t in raw) or expand(now).key != now.key:
+            return []
+        put("Multiply every term of one bracket by every term of the other.", _sum(raw))
+        if len(raw) != len(terms_of(now)):
+            put("Collect like terms.", tree_of(now))
+    if front.key != "1":
+        raw = [mul(front, t) for t in terms_of(now)]
+        say = f"Multiply every term by {_by(front)}."
+        front = ONE
+        put(say, _sum(raw))
+    return _in_order(steps, done)
+
+
+def _in_order(steps: list, done: Expr) -> list:
+    """The steps, ending with the result as it is written."""
+    last = tree_of(done)
+    if to_text(steps[-1][1]) != to_text(last):
+        if len(terms_of(done)) < 3:
+            steps[-1] = (steps[-1][0], last)
+        else:
+            steps.append(("Put the terms in order.", last))
+    return steps
+
+
+def _sum(ts: list[Expr]):
+    return tree_of(ts[0]) if len(ts) == 1 else ("add", *(tree_of(t) for t in ts))
+
+
+def division_steps(p: list[Q], q: list[Q], x: str) -> list:
+    """Long division, one line for each term of the quotient."""
+    whole, rest = poly_div(p, q)
+    if len(p) < len(q) or sum(1 for c in whole if c) > MAX_TERMS:
+        return []
+    steps = []
+    left, by = list(p), poly_expr(q, x)
+    for k in range(len(whole) - 1, -1, -1):
+        if not whole[k]:
+            continue
+        t = poly_expr([Q(0)] * k + [whole[k]], x)
+        lead, first = poly_expr([Q(0)] * (len(q) - 1 + k) + [whole[k] * q[-1]], x), poly_expr([Q(0)] * (len(q) - 1) + [q[-1]], x)
+        take = poly_mul([Q(0)] * k + [whole[k]], q)
+        left = trim([c - (take[i] if i < len(take) else 0) for i, c in enumerate(left)])
+        steps.append((f"{_by(lead)} divided by {_by(first)} is {_by(t)}. Subtract {_by(t)} times the divisor, which is {_by(poly_expr(take, x))}. This is left:",
+                      tree_of(poly_expr(left, x))))
+    product = ("mul", tree_of(by), tree_of(poly_expr(whole, x)))
+    steps.append(("Check: the divisor times the quotient, plus the remainder, is what you started with.",
+                  ("rel", "=", tree_of(poly_expr(p, x)), product if rest == [0] else ("add", product, tree_of(poly_expr(rest, x))))))
+    return steps
+
+
 def linear_steps(left: Expr, right: Expr, x: str, op: str = "=") -> list | None:
     """The school way to solve an equation or inequality of the first degree with plain numbers."""
     a, b = poly_of(left, x), poly_of(right, x)
-    if not a or not b or len(a) > 2 or len(b) > 2:
+    if not a or not b or a[2:] != b[2:]:
         return None
     flip = _FLIP
     steps = []
@@ -551,9 +646,12 @@ def linear_steps(left: Expr, right: Expr, x: str, op: str = "=") -> list | None:
     def put(text: str) -> None:
         steps.append((text, equation(poly_expr(a, x), poly_expr(b, x), op)))
 
-    a, b = [*a, Q(0)][:2], [*b, Q(0)][:2]
     if poly_expr(a, x).key != left.key or poly_expr(b, x).key != right.key:
         put("Multiply out the brackets and collect like terms.")
+    same = [Q(0), Q(0), *a[2:]]
+    a, b = [*a, Q(0)][:2], [*b, Q(0)][:2]
+    if len(same) > 2:
+        put(f"{_by(poly_expr(same, x))} is on both sides, so take it away.")
     low = 1
     for c in (*a, *b):
         low = low * c.denominator // math.gcd(low, c.denominator)
@@ -663,9 +761,16 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         top, low = as_fraction(together(f)) if len(letters(f)) == 1 else (top, low)
         out.steps.append(("Bring everything to one side, over one denominator.", equation(div(top, low), ZERO)))
         out.steps.append(("A fraction is zero when its top is zero.", equation(expand(top), ZERO)))
+    p = None if has(low, x) else poly_of(d, x)
+    if p and right.key != "0" and any(p[1:-1]):
+        out.steps.append(("Bring everything to one side.", equation(d, ZERO)))
+    if right.key == "0":
+        out.start = left.key
     once = None if has(low, x) or poly_of(top, x) is not None or coefficients(top, x) else _in_one_place(left, right, x)
     found = _undo(*once, x, out, 0) if once else _solve_zero(top, x, out, 0)
     for e in found:
+        if has(e, "#i"):
+            continue
         if not _fits(left, right, x, e):
             out.steps.append((f"{x} = {_by(e)} does not work in the original equation, so it is left out.", None))
         elif all(k.key != e.key for k in out.exact):
@@ -821,11 +926,12 @@ def _solve_poly(p: list[Q], x: str, out: Solutions) -> list[Expr]:
         out.steps.append((f"Get {x} on its own.", equation(sym(x), e)))
         return [e]
     c, fs = factor_poly(p)
-    if len(fs) == 1 and fs[0][1] == 1 and len(p) == 3:
+    if len(p) == 3 and (p[0] and not p[1] or len(fs) == 1 and fs[0][1] == 1):
         return _quadratic(num(p[2]), num(p[1]), num(p[0]), x, out)
     if len(fs) > 1 or fs[0][1] > 1:
         whole = mul(num(c), *(power(poly_expr(f, x), num(k)) for f, k in fs))
-        out.steps.append(("Factor it.", equation(whole, ZERO)))
+        if whole.key != out.start:
+            out.steps.append(("Factor it.", equation(whole, ZERO)))
         out.steps.append(("A product is zero when one of its factors is zero.",
                           ("or", *(equation(poly_expr(f, x), ZERO) for f, _ in fs)) if len(fs) > 1 else equation(poly_expr(fs[0][0], x), ZERO)))
     found = []

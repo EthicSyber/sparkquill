@@ -156,4 +156,4 @@ If there's no common base, try whole numbers. When has money doubled at 4% a yea
 
 ## Checkpoint
 
-That's unit 4. Play the [Powers and roots](/decks/powers-and-roots) deck, where you type the answers. The next unit is about **polynomials**: sums of powers, and at last the answer to what $`(x + 3)^2`$ really is.
+That's unit 4. Play the [Powers and roots](/decks/powers-and-roots) deck, where you type the answers. Next: [AL38](/tracks/algebra/al38-what-a-polynomial-is), which starts **polynomials**: sums of powers, and soon the answer to what $`(x + 3)^2`$ really is.

@@ -81,7 +81,34 @@
       "result": {
         "typed": "\\operatorname{expand}\\left(\\left(x + 2\\right)^{3}\\right)",
         "text": "x^3 + 6x^2 + 12x + 8",
-        "tex": "x^{3} + 6x^{2} + 12x + 8"
+        "tex": "x^{3} + 6x^{2} + 12x + 8",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + 2)(x + 2)(x + 2)",
+            "tex": "\\left(x + 2\\right) \\left(x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + 2x + 2x + 4)(x + 2)",
+            "tex": "\\left(x^{2} + 2x + 2x + 4\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 4x + 4)(x + 2)",
+            "tex": "\\left(x^{2} + 4x + 4\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^3 + 2x^2 + 4x^2 + 8x + 4x + 8",
+            "tex": "x^{3} + 2x^{2} + 4x^{2} + 8x + 4x + 8"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^3 + 6x^2 + 12x + 8",
+            "tex": "x^{3} + 6x^{2} + 12x + 8"
+          }
+        ]
       }
     },
     {
@@ -153,11 +180,50 @@
       }
     },
     {
+      "line": "degree(4x^3 - x + 7)",
+      "result": {
+        "typed": "\\operatorname{degree}\\left(4x^{3} - x + 7\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "coefficients(4x^3 - x + 7)",
+      "result": {
+        "typed": "\\operatorname{coefficients}\\left(4x^{3} - x + 7\\right)",
+        "text": "[4, 0, -1, 7]",
+        "tex": "\\left[4, 0, -1, 7\\right]",
+        "note": "The highest power comes first. A 0 stands for a power that is missing."
+      }
+    },
+    {
       "line": "polydiv(x^3 - 1, x - 2)",
       "result": {
         "typed": "\\operatorname{polydiv}\\left(x^{3} - 1, x - 2\\right)",
         "text": "[x^2 + 2x + 4, 7]",
         "tex": "\\left[x^{2} + 2x + 4, 7\\right]",
+        "steps": [
+          {
+            "say": "x^3 divided by x is x^2. Subtract x^2 times the divisor, which is x^3 - 2x^2. This is left:",
+            "text": "2x^2 - 1",
+            "tex": "2x^{2} - 1"
+          },
+          {
+            "say": "2x^2 divided by x is 2x. Subtract 2x times the divisor, which is 2x^2 - 4x. This is left:",
+            "text": "4x - 1",
+            "tex": "4x - 1"
+          },
+          {
+            "say": "4x divided by x is 4. Subtract 4 times the divisor, which is 4x - 8. This is left:",
+            "text": "7",
+            "tex": "7"
+          },
+          {
+            "say": "Check: the divisor times the quotient, plus the remainder, is what you started with.",
+            "text": "x^3 - 1 = (x - 2)(x^2 + 2x + 4) + 7",
+            "tex": "x^{3} - 1 = \\left(x - 2\\right) \\left(x^{2} + 2x + 4\\right) + 7"
+          }
+        ],
         "note": "The quotient, then the remainder."
       }
     },
@@ -1424,12 +1490,6 @@
           },
           {
             "say": "A square is never negative, so no real number works."
-          },
-          {
-            "say": "x = -2i does not work in the original equation, so it is left out."
-          },
-          {
-            "say": "x = 2i does not work in the original equation, so it is left out."
           }
         ]
       }
@@ -1540,14 +1600,14 @@
         "tex": "x < -2 \\text{ or } x > 2",
         "steps": [
           {
-            "say": "Factor it.",
-            "text": "(x + 2)(x - 2) = 0",
-            "tex": "\\left(x + 2\\right) \\left(x - 2\\right) = 0"
+            "say": "Get the square on its own.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
           },
           {
-            "say": "A product is zero when one of its factors is zero.",
-            "text": "x - 2 = 0 or x + 2 = 0",
-            "tex": "x - 2 = 0 \\text{ or } x + 2 = 0"
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2",
+            "tex": "x = \\pm 2"
           },
           {
             "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
@@ -1712,7 +1772,34 @@
       "result": {
         "typed": "\\operatorname{expand}\\left(\\left(x + 2\\right)^{3}\\right)",
         "text": "x^3 + 6x^2 + 12x + 8",
-        "tex": "x^{3} + 6x^{2} + 12x + 8"
+        "tex": "x^{3} + 6x^{2} + 12x + 8",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + 2)(x + 2)(x + 2)",
+            "tex": "\\left(x + 2\\right) \\left(x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + 2x + 2x + 4)(x + 2)",
+            "tex": "\\left(x^{2} + 2x + 2x + 4\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 4x + 4)(x + 2)",
+            "tex": "\\left(x^{2} + 4x + 4\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^3 + 2x^2 + 4x^2 + 8x + 4x + 8",
+            "tex": "x^{3} + 2x^{2} + 4x^{2} + 8x + 4x + 8"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^3 + 6x^2 + 12x + 8",
+            "tex": "x^{3} + 6x^{2} + 12x + 8"
+          }
+        ]
       }
     },
     {
@@ -2272,14 +2359,14 @@
             "tex": "1 < x^{2}"
           },
           {
-            "say": "Factor it.",
-            "text": "-(x + 1)(x - 1) = 0",
-            "tex": "-\\left(x + 1\\right) \\left(x - 1\\right) = 0"
+            "say": "Get the square on its own.",
+            "text": "x^2 = 1",
+            "tex": "x^{2} = 1"
           },
           {
-            "say": "A product is zero when one of its factors is zero.",
-            "text": "x - 1 = 0 or x + 1 = 0",
-            "tex": "x - 1 = 0 \\text{ or } x + 1 = 0"
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±1",
+            "tex": "x = \\pm 1"
           },
           {
             "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
@@ -2295,14 +2382,14 @@
             "tex": "x^{2} < 9"
           },
           {
-            "say": "Factor it.",
-            "text": "(x + 3)(x - 3) = 0",
-            "tex": "\\left(x + 3\\right) \\left(x - 3\\right) = 0"
+            "say": "Get the square on its own.",
+            "text": "x^2 = 9",
+            "tex": "x^{2} = 9"
           },
           {
-            "say": "A product is zero when one of its factors is zero.",
-            "text": "x - 3 = 0 or x + 3 = 0",
-            "tex": "x - 3 = 0 \\text{ or } x + 3 = 0"
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±3",
+            "tex": "x = \\pm 3"
           },
           {
             "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
@@ -2690,14 +2777,14 @@
             "tex": "x^{2} = 4"
           },
           {
-            "say": "Factor it.",
-            "text": "(x + 2)(x - 2) = 0",
-            "tex": "\\left(x + 2\\right) \\left(x - 2\\right) = 0"
+            "say": "Get the square on its own.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
           },
           {
-            "say": "A product is zero when one of its factors is zero.",
-            "text": "x - 2 = 0 or x + 2 = 0",
-            "tex": "x - 2 = 0 \\text{ or } x + 2 = 0"
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2",
+            "tex": "x = \\pm 2"
           }
         ]
       }
@@ -2981,6 +3068,880 @@
             "say": "That made the number smaller, so multiply by a power of ten to make up for it.",
             "text": "1*10^1",
             "tex": "1 \\cdot 10^{1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + 3)^2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 3\\right)^{2}\\right)",
+        "text": "x^2 + 6x + 9",
+        "tex": "x^{2} + 6x + 9",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + 3)(x + 3)",
+            "tex": "\\left(x + 3\\right) \\left(x + 3\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^2 + 3x + 3x + 9",
+            "tex": "x^{2} + 3x + 3x + 9"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^2 + 6x + 9",
+            "tex": "x^{2} + 6x + 9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + 3)(x - 5))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 3\\right) \\left(x - 5\\right)\\right)",
+        "text": "x^2 - 2x - 15",
+        "tex": "x^{2} - 2x - 15",
+        "steps": [
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^2 - 5x + 3x - 15",
+            "tex": "x^{2} - 5x + 3x - 15"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^2 - 2x - 15",
+            "tex": "x^{2} - 2x - 15"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand(2x(x - 4))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(2x \\left(x - 4\\right)\\right)",
+        "text": "2x^2 - 8x",
+        "tex": "2x^{2} - 8x",
+        "steps": [
+          {
+            "say": "Multiply every term by 2x.",
+            "text": "2x^2 - 8x",
+            "tex": "2x^{2} - 8x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand(5(x - 2)^2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(5 \\left(x - 2\\right)^{2}\\right)",
+        "text": "5x^2 - 20x + 20",
+        "tex": "5x^{2} - 20x + 20",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "5(x - 2)(x - 2)",
+            "tex": "5 \\left(x - 2\\right) \\left(x - 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "5(x^2 - 2x - 2x + 4)",
+            "tex": "5 \\left(x^{2} - 2x - 2x + 4\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "5(x^2 - 4x + 4)",
+            "tex": "5 \\left(x^{2} - 4x + 4\\right)"
+          },
+          {
+            "say": "Multiply every term by 5.",
+            "text": "5x^2 - 20x + 20",
+            "tex": "5x^{2} - 20x + 20"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((2x - 1)(x^2 + 3x - 4))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(2x - 1\\right) \\left(x^{2} + 3x - 4\\right)\\right)",
+        "text": "2x^3 + 5x^2 - 11x + 4",
+        "tex": "2x^{3} + 5x^{2} - 11x + 4",
+        "steps": [
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "2x^3 + 6x^2 - 8x - x^2 - 3x + 4",
+            "tex": "2x^{3} + 6x^{2} - 8x - x^{2} - 3x + 4"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "2x^3 + 5x^2 - 11x + 4",
+            "tex": "2x^{3} + 5x^{2} - 11x + 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + 1)(x + 2)(x + 3))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 1\\right) \\left(x + 2\\right) \\left(x + 3\\right)\\right)",
+        "text": "x^3 + 6x^2 + 11x + 6",
+        "tex": "x^{3} + 6x^{2} + 11x + 6",
+        "steps": [
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + 2x + x + 2)(x + 3)",
+            "tex": "\\left(x^{2} + 2x + x + 2\\right) \\left(x + 3\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 3x + 2)(x + 3)",
+            "tex": "\\left(x^{2} + 3x + 2\\right) \\left(x + 3\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^3 + 3x^2 + 3x^2 + 9x + 2x + 6",
+            "tex": "x^{3} + 3x^{2} + 3x^{2} + 9x + 2x + 6"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^3 + 6x^2 + 11x + 6",
+            "tex": "x^{3} + 6x^{2} + 11x + 6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + 3)^2 - (x - 3)^2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 3\\right)^{2} - \\left(x - 3\\right)^{2}\\right)",
+        "text": "12x",
+        "tex": "12x",
+        "steps": [
+          {
+            "say": "Multiply out each product.",
+            "text": "-x^2 + 6x - 9 + x^2 + 6x + 9",
+            "tex": "-x^{2} + 6x - 9 + x^{2} + 6x + 9"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "12x",
+            "tex": "12x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((3 - x)(x + y))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(3 - x\\right) \\left(x + y\\right)\\right)",
+        "text": "-x^2 - x*y + 3x + 3y",
+        "tex": "-x^{2} - x y + 3x + 3y",
+        "steps": [
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "-x^2 + 3x - x*y + 3y",
+            "tex": "-x^{2} + 3x - x y + 3y"
+          },
+          {
+            "say": "Put the terms in order.",
+            "text": "-x^2 - x*y + 3x + 3y",
+            "tex": "-x^{2} - x y + 3x + 3y"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + sqrt(2))(x - sqrt(2)))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + \\sqrt{2}\\right) \\left(x - \\sqrt{2}\\right)\\right)",
+        "text": "x^2 - 2",
+        "tex": "x^{2} - 2",
+        "steps": [
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^2 - sqrt(2)*x + sqrt(2)*x - 2",
+            "tex": "x^{2} - \\sqrt{2}x + \\sqrt{2}x - 2"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^2 - 2",
+            "tex": "x^{2} - 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + 1)^5)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 1\\right)^{5}\\right)",
+        "text": "x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1",
+        "tex": "x^{5} + 5x^{4} + 10x^{3} + 10x^{2} + 5x + 1",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + 1)(x + 1)(x + 1)(x + 1)(x + 1)",
+            "tex": "\\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + x + x + 1)(x + 1)(x + 1)(x + 1)",
+            "tex": "\\left(x^{2} + x + x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 2x + 1)(x + 1)(x + 1)(x + 1)",
+            "tex": "\\left(x^{2} + 2x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^3 + x^2 + 2x^2 + 2x + x + 1)(x + 1)(x + 1)",
+            "tex": "\\left(x^{3} + x^{2} + 2x^{2} + 2x + x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^3 + 3x^2 + 3x + 1)(x + 1)(x + 1)",
+            "tex": "\\left(x^{3} + 3x^{2} + 3x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^4 + x^3 + 3x^3 + 3x^2 + 3x^2 + 3x + x + 1)(x + 1)",
+            "tex": "\\left(x^{4} + x^{3} + 3x^{3} + 3x^{2} + 3x^{2} + 3x + x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^4 + 4x^3 + 6x^2 + 4x + 1)(x + 1)",
+            "tex": "\\left(x^{4} + 4x^{3} + 6x^{2} + 4x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^5 + x^4 + 4x^4 + 4x^3 + 6x^3 + 6x^2 + 4x^2 + 4x + x + 1",
+            "tex": "x^{5} + x^{4} + 4x^{4} + 4x^{3} + 6x^{3} + 6x^{2} + 4x^{2} + 4x + x + 1"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1",
+            "tex": "x^{5} + 5x^{4} + 10x^{3} + 10x^{2} + 5x + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + y + 1)^3)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + y + 1\\right)^{3}\\right)",
+        "text": "x^3 + 3x^2*y + 3x*y^2 + y^3 + 3x^2 + 6x*y + 3y^2 + 3x + 3y + 1",
+        "tex": "x^{3} + 3x^{2}y + 3x y^{2} + y^{3} + 3x^{2} + 6x y + 3y^{2} + 3x + 3y + 1",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + y + 1)(x + y + 1)(x + y + 1)",
+            "tex": "\\left(x + y + 1\\right) \\left(x + y + 1\\right) \\left(x + y + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + x*y + x + x*y + y^2 + y + x + y + 1)(x + y + 1)",
+            "tex": "\\left(x^{2} + x y + x + x y + y^{2} + y + x + y + 1\\right) \\left(x + y + 1\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 2x*y + y^2 + 2x + 2y + 1)(x + y + 1)",
+            "tex": "\\left(x^{2} + 2x y + y^{2} + 2x + 2y + 1\\right) \\left(x + y + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^3 + x^2*y + x^2 + 2x^2*y + 2x*y^2 + 2x*y + x*y^2 + y^3 + y^2 + 2x^2 + 2x*y + 2x + 2x*y + 2y^2 + 2y + x + y + 1",
+            "tex": "x^{3} + x^{2}y + x^{2} + 2x^{2}y + 2x y^{2} + 2x y + x y^{2} + y^{3} + y^{2} + 2x^{2} + 2x y + 2x + 2x y + 2y^{2} + 2y + x + y + 1"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^3 + 3x^2*y + 3x*y^2 + y^3 + 3x^2 + 6x*y + 3y^2 + 3x + 3y + 1",
+            "tex": "x^{3} + 3x^{2}y + 3x y^{2} + y^{3} + 3x^{2} + 6x y + 3y^{2} + 3x + 3y + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x + 1)/(x + 2)^2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\frac{x + 1}{\\left(x + 2\\right)^{2}}\\right)",
+        "text": "x/(x^2 + 4x + 4) + 1/(x^2 + 4x + 4)",
+        "tex": "\\frac{x}{x^{2} + 4x + 4} + \\frac{1}{x^{2} + 4x + 4}"
+      }
+    },
+    {
+      "line": "expand(x + 1)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(x + 1\\right)",
+        "text": "x + 1",
+        "tex": "x + 1"
+      }
+    },
+    {
+      "line": "expand(-(x - 1))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(-\\left(x - 1\\right)\\right)",
+        "text": "1 - x",
+        "tex": "1 - x",
+        "steps": [
+          {
+            "say": "Multiply every term by -1.",
+            "text": "1 - x",
+            "tex": "1 - x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((sqrt(x + 1) + 1)^2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(\\sqrt{x + 1} + 1\\right)^{2}\\right)",
+        "text": "x + 2sqrt(x + 1) + 2",
+        "tex": "x + 2 \\sqrt{x + 1} + 2"
+      }
+    },
+    {
+      "line": "expand(3(x + 1) + 2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(3 \\left(x + 1\\right) + 2\\right)",
+        "text": "3x + 5",
+        "tex": "3x + 5",
+        "steps": [
+          {
+            "say": "Multiply out each product.",
+            "text": "3x + 3 + 2",
+            "tex": "3x + 3 + 2"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "3x + 5",
+            "tex": "3x + 5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "polydiv(x^3 - 2x + 5, x - 1)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(x^{3} - 2x + 5, x - 1\\right)",
+        "text": "[x^2 + x - 1, 4]",
+        "tex": "\\left[x^{2} + x - 1, 4\\right]",
+        "steps": [
+          {
+            "say": "x^3 divided by x is x^2. Subtract x^2 times the divisor, which is x^3 - x^2. This is left:",
+            "text": "x^2 - 2x + 5",
+            "tex": "x^{2} - 2x + 5"
+          },
+          {
+            "say": "x^2 divided by x is x. Subtract x times the divisor, which is x^2 - x. This is left:",
+            "text": "5 - x",
+            "tex": "5 - x"
+          },
+          {
+            "say": "-x divided by x is -1. Subtract -1 times the divisor, which is 1 - x. This is left:",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Check: the divisor times the quotient, plus the remainder, is what you started with.",
+            "text": "x^3 - 2x + 5 = (x - 1)(x^2 + x - 1) + 4",
+            "tex": "x^{3} - 2x + 5 = \\left(x - 1\\right) \\left(x^{2} + x - 1\\right) + 4"
+          }
+        ],
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "polydiv(2x^3 + 3x^2 - 5, 2x + 1)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(2x^{3} + 3x^{2} - 5, 2x + 1\\right)",
+        "text": "[x^2 + x - 1/2, -9/2]",
+        "tex": "\\left[x^{2} + x - \\frac{1}{2}, -\\frac{9}{2}\\right]",
+        "decimal": "x^2 + x - 1/2, -4.5",
+        "steps": [
+          {
+            "say": "2x^3 divided by 2x is x^2. Subtract x^2 times the divisor, which is 2x^3 + x^2. This is left:",
+            "text": "2x^2 - 5",
+            "tex": "2x^{2} - 5"
+          },
+          {
+            "say": "2x^2 divided by 2x is x. Subtract x times the divisor, which is 2x^2 + x. This is left:",
+            "text": "-x - 5",
+            "tex": "-x - 5"
+          },
+          {
+            "say": "-x divided by 2x is -1/2. Subtract -1/2 times the divisor, which is -x - 1/2. This is left:",
+            "text": "-9/2",
+            "tex": "-\\frac{9}{2}"
+          },
+          {
+            "say": "Check: the divisor times the quotient, plus the remainder, is what you started with.",
+            "text": "2x^3 + 3x^2 - 5 = (2x + 1)(x^2 + x - 1/2) - 9/2",
+            "tex": "2x^{3} + 3x^{2} - 5 = \\left(2x + 1\\right) \\left(x^{2} + x - \\frac{1}{2}\\right) - \\frac{9}{2}"
+          }
+        ],
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "polydiv(x, x^2)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(x, x^{2}\\right)",
+        "text": "[0, x]",
+        "tex": "\\left[0, x\\right]",
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "polydiv(6x^3 - 9x^2, 3x)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(6x^{3} - 9x^{2}, 3x\\right)",
+        "text": "[2x^2 - 3x, 0]",
+        "tex": "\\left[2x^{2} - 3x, 0\\right]",
+        "steps": [
+          {
+            "say": "6x^3 divided by 3x is 2x^2. Subtract 2x^2 times the divisor, which is 6x^3. This is left:",
+            "text": "-9x^2",
+            "tex": "-9x^{2}"
+          },
+          {
+            "say": "-9x^2 divided by 3x is -3x. Subtract -3x times the divisor, which is -9x^2. This is left:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Check: the divisor times the quotient, plus the remainder, is what you started with.",
+            "text": "6x^3 - 9x^2 = 3x*(2x^2 - 3x)",
+            "tex": "6x^{3} - 9x^{2} = 3x \\left(2x^{2} - 3x\\right)"
+          }
+        ],
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "polydiv(x^3 - 8, x - 2)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(x^{3} - 8, x - 2\\right)",
+        "text": "[x^2 + 2x + 4, 0]",
+        "tex": "\\left[x^{2} + 2x + 4, 0\\right]",
+        "steps": [
+          {
+            "say": "x^3 divided by x is x^2. Subtract x^2 times the divisor, which is x^3 - 2x^2. This is left:",
+            "text": "2x^2 - 8",
+            "tex": "2x^{2} - 8"
+          },
+          {
+            "say": "2x^2 divided by x is 2x. Subtract 2x times the divisor, which is 2x^2 - 4x. This is left:",
+            "text": "4x - 8",
+            "tex": "4x - 8"
+          },
+          {
+            "say": "4x divided by x is 4. Subtract 4 times the divisor, which is 4x - 8. This is left:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Check: the divisor times the quotient, plus the remainder, is what you started with.",
+            "text": "x^3 - 8 = (x - 2)(x^2 + 2x + 4)",
+            "tex": "x^{3} - 8 = \\left(x - 2\\right) \\left(x^{2} + 2x + 4\\right)"
+          }
+        ],
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "polydiv(x^2, 2)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(x^{2}, 2\\right)",
+        "text": "[x^2/2, 0]",
+        "tex": "\\left[\\frac{x^{2}}{2}, 0\\right]",
+        "steps": [
+          {
+            "say": "x^2 divided by 2 is x^2/2. Subtract x^2/2 times the divisor, which is x^2. This is left:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Check: the divisor times the quotient, plus the remainder, is what you started with.",
+            "text": "x^2 = 2(x^2/2)",
+            "tex": "x^{2} = 2 \\cdot \\frac{x^{2}}{2}"
+          }
+        ],
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "degree(3x^4 - x + 2)",
+      "result": {
+        "typed": "\\operatorname{degree}\\left(3x^{4} - x + 2\\right)",
+        "text": "4",
+        "tex": "4"
+      }
+    },
+    {
+      "line": "degree(x^2*y + x)",
+      "result": {
+        "typed": "\\operatorname{degree}\\left(x^{2}y + x\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "degree(7)",
+      "result": {
+        "typed": "\\operatorname{degree}\\left(7\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "degree(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Zero has no degree, because it has no term that isn't zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "degree(x^2*y^3, x)",
+      "result": {
+        "typed": "\\operatorname{degree}\\left(x^{2}y^{3}, x\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "degree(1/x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This isn't a polynomial in x.",
+        "hint": "In a polynomial, x is never in a denominator, under a root or in an exponent."
+      }
+    },
+    {
+      "line": "degree(x + 1/y)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This isn't a polynomial in y.",
+        "hint": "In a polynomial, y is never in a denominator, under a root or in an exponent."
+      }
+    },
+    {
+      "line": "coefficients(3x^4 - x + 2)",
+      "result": {
+        "typed": "\\operatorname{coefficients}\\left(3x^{4} - x + 2\\right)",
+        "text": "[3, 0, 0, -1, 2]",
+        "tex": "\\left[3, 0, 0, -1, 2\\right]",
+        "note": "The highest power comes first. A 0 stands for a power that is missing."
+      }
+    },
+    {
+      "line": "coefficients(a*x^2 + b*x + c, x)",
+      "result": {
+        "typed": "\\operatorname{coefficients}\\left(a x^{2} + b x + c, x\\right)",
+        "text": "[a, b, c]",
+        "tex": "\\left[a, b, c\\right]",
+        "note": "The highest power comes first. A 0 stands for a power that is missing."
+      }
+    },
+    {
+      "line": "coefficients(sqrt(x))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This isn't a polynomial in x.",
+        "hint": "In a polynomial, x is never in a denominator, under a root or in an exponent."
+      }
+    },
+    {
+      "line": "(x + 2)(x + 3) = x^2 + 16",
+      "result": {
+        "typed": "\\left(x + 2\\right) \\left(x + 3\\right) = x^{2} + 16",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "Multiply out the brackets and collect like terms.",
+            "text": "x^2 + 5x + 6 = x^2 + 16",
+            "tex": "x^{2} + 5x + 6 = x^{2} + 16"
+          },
+          {
+            "say": "x^2 is on both sides, so take it away.",
+            "text": "5x + 6 = 16",
+            "tex": "5x + 6 = 16"
+          },
+          {
+            "say": "Subtract 6 from both sides.",
+            "text": "5x = 10",
+            "tex": "5x = 10"
+          },
+          {
+            "say": "Divide both sides by 5.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(x + 1)^2 < x^2 - 5",
+      "result": {
+        "typed": "\\left(x + 1\\right)^{2} < x^{2} - 5",
+        "text": "x < -3",
+        "tex": "x < -3",
+        "steps": [
+          {
+            "say": "Multiply out the brackets and collect like terms.",
+            "text": "x^2 + 2x + 1 < x^2 - 5",
+            "tex": "x^{2} + 2x + 1 < x^{2} - 5"
+          },
+          {
+            "say": "x^2 is on both sides, so take it away.",
+            "text": "2x + 1 < -5",
+            "tex": "2x + 1 < -5"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "2x < -6",
+            "tex": "2x < -6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x < -3",
+            "tex": "x < -3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^3 + 2x = x^3 + 6",
+      "result": {
+        "typed": "x^{3} + 2x = x^{3} + 6",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "x^3 is on both sides, so take it away.",
+            "text": "2x = 6",
+            "tex": "2x = 6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 3",
+            "tex": "x = 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 = 5x - 6",
+      "result": {
+        "typed": "x^{2} = 5x - 6",
+        "text": "x = 2 or x = 3",
+        "tex": "x = 2 \\text{ or } x = 3",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 5x + 6 = 0",
+            "tex": "x^{2} - 5x + 6 = 0"
+          },
+          {
+            "say": "Factor it.",
+            "text": "(x - 2)(x - 3) = 0",
+            "tex": "\\left(x - 2\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x - 3 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x - 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(x - 1)(x + 2) = 0",
+      "result": {
+        "typed": "\\left(x - 1\\right) \\left(x + 2\\right) = 0",
+        "text": "x = -2 or x = 1",
+        "tex": "x = -2 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 1 = 0 or x + 2 = 0",
+            "tex": "x - 1 = 0 \\text{ or } x + 2 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2x(x + 3) = 0",
+      "result": {
+        "typed": "2x \\left(x + 3\\right) = 0",
+        "text": "x = -3 or x = 0",
+        "tex": "x = -3 \\text{ or } x = 0",
+        "steps": [
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x = 0 or x + 3 = 0",
+            "tex": "x = 0 \\text{ or } x + 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^3 = 4x",
+      "result": {
+        "typed": "x^{3} = 4x",
+        "text": "x = -2 or x = 0 or x = 2",
+        "tex": "x = -2 \\text{ or } x = 0 \\text{ or } x = 2",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^3 - 4x = 0",
+            "tex": "x^{3} - 4x = 0"
+          },
+          {
+            "say": "Factor it.",
+            "text": "x*(x + 2)(x - 2) = 0",
+            "tex": "x \\left(x + 2\\right) \\left(x - 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x = 0 or x - 2 = 0 or x + 2 = 0",
+            "tex": "x = 0 \\text{ or } x - 2 = 0 \\text{ or } x + 2 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 = 49",
+      "result": {
+        "typed": "x^{2} = 49",
+        "text": "x = -7 or x = 7",
+        "tex": "x = -7 \\text{ or } x = 7",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 49",
+            "tex": "x^{2} = 49"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±7",
+            "tex": "x = \\pm 7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "4x^2 = 9",
+      "result": {
+        "typed": "4x^{2} = 9",
+        "text": "x = -3/2 or x = 3/2",
+        "tex": "x = -\\frac{3}{2} \\text{ or } x = \\frac{3}{2}",
+        "decimal": "-1.5, 1.5",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 9/4",
+            "tex": "x^{2} = \\frac{9}{4}"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±3/2",
+            "tex": "x = \\pm \\frac{3}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 + 2x = 4",
+      "result": {
+        "typed": "x^{2} + 2x = 4",
+        "text": "x = -1 - sqrt(5) or x = sqrt(5) - 1",
+        "tex": "x = -1 - \\sqrt{5} \\text{ or } x = \\sqrt{5} - 1",
+        "decimal": "-3.236067977, 1.236067977",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 + 2x - 4 = 0",
+            "tex": "x^{2} + 2x - 4 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 2 and c = -4, so b^2 - 4ac = 20."
+          }
+        ]
+      }
+    },
+    {
+      "line": "(x - 1)(x + 2) = 4",
+      "result": {
+        "typed": "\\left(x - 1\\right) \\left(x + 2\\right) = 4",
+        "text": "x = -3 or x = 2",
+        "tex": "x = -3 \\text{ or } x = 2",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 + x - 6 = 0",
+            "tex": "x^{2} + x - 6 = 0"
+          },
+          {
+            "say": "Factor it.",
+            "text": "(x + 3)(x - 2) = 0",
+            "tex": "\\left(x + 3\\right) \\left(x - 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x + 3 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x + 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^4 = 16",
+      "result": {
+        "typed": "x^{4} = 16",
+        "text": "x = -2 or x = 2",
+        "tex": "x = -2 \\text{ or } x = 2",
+        "steps": [
+          {
+            "say": "Factor it.",
+            "text": "(x + 2)(x - 2)(x^2 + 4) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 2\\right) \\left(x^{2} + 4\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x + 2 = 0 or x^2 + 4 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x + 2 = 0 \\text{ or } x^{2} + 4 = 0"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = -4",
+            "tex": "x^{2} = -4"
+          },
+          {
+            "say": "A square is never negative, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "(x - 3)^2 = 0",
+      "result": {
+        "typed": "\\left(x - 3\\right)^{2} = 0",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 3 = 0",
+            "tex": "x - 3 = 0"
           }
         ]
       }

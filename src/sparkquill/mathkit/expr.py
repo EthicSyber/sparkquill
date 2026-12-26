@@ -979,6 +979,14 @@ def _pow_tree(b: Expr, q: Fraction):
     return ("pow", base, _num_tree(q))
 
 
+def terms_of(e: Expr) -> list[Expr]:
+    """The terms of a sum in the order people write them, or ``[e]``."""
+    if e.kind != "+":
+        return [e]
+    plain = not letters(e)
+    return sorted(e.args, key=lambda t: (not (plain and t.kind == "n"), -_degree(t), _order(t)))
+
+
 def tree_of(e: Expr):
     """``e`` as a tree, in the order people write it: ``x^2 - 3x + 2``, ``(x + 1)/(x - 2)``."""
     if e.kind == "n":
@@ -989,7 +997,7 @@ def tree_of(e: Expr):
         return ("const", e.name)
     if e.kind == "+":
         plain = not letters(e)
-        out = [tree_of(t) for t in sorted(e.args, key=lambda t: (not (plain and t.kind == "n"), -_degree(t), _order(t)))]
+        out = [tree_of(t) for t in terms_of(e)]
         if out[0][0] == "neg" and any(t[0] != "neg" for t in out) and plain and not has(e, "#i"):
             first = next(i for i, t in enumerate(out) if t[0] != "neg")
             out.insert(0, out.pop(first))

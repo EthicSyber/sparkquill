@@ -7,11 +7,12 @@ import { MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError } f
 import { Q, absBig, gcdBig, sortBy } from './rational.js';
 // prettier-ignore
 import { E, HALF, INF, MINUS, ONE, PI, ZERO, Expr, add, cdiv, compileReal, content, decimal, div, evalf, expand, fn, has, isInt, isNum, isZero,
-  letters, mul, neg, num, partsOf, power, rebuild, sameValue, splitCoef, sub, subs, sym, treeOf, walk } from './expr.js';
+  letters, mul, neg, num, partsOf, power, rebuild, sameValue, splitCoef, sub, subs, sym, treeOf, walk, writtenTerms } from './expr.js';
 import { toText } from './syntax.js';
 
 const MAX_DEGREE = 12;
 const MAX_COEF = new Q(10n ** 12n);
+const MAX_TERMS = 24; // more than this is no help as a step
 const Q0 = new Q(0);
 const Q1 = new Q(1);
 
@@ -462,6 +463,7 @@ export class Solutions {
     this.side = null; // an inequality with more letters: [sign, other side]
     this.everything = false;
     this.periodic = false;
+    this.start = ''; // what stood on the left when the right side was 0
     this.steps = [];
   }
 
@@ -541,15 +543,110 @@ export function shareRanges(a, b) {
 const FLIP = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
 
 /** The school way to solve an equation or inequality of the first degree with plain numbers, or null. */
+const bySize = (es) => sortBy(es, (s) => [s.key.length, s.key]);
+const sumOf = (ts) => (ts.length === 1 ? treeOf(ts[0]) : ['add', ...ts.map(treeOf)]);
+
+/** A product as what stands in front and its brackets, a power of a bracket written out. Null when it isn't that simple. */
+function brackets(t) {
+  const front = [];
+  const sums = [];
+  for (const f of t.kind === '*' ? t.args : [t]) {
+    const isPower = f.kind === '^' && f.args[0].kind === '+' && isInt(f.args[1]);
+    const base = isPower ? f.args[0] : f;
+    const n = isPower ? Number(f.args[1].q.n) : 1;
+    if (expand(base).key !== base.key || n > 6) return null;
+    if (n < 0) return null;
+    if (base.kind === '+') sums.push(...Array(n).fill(base));
+    else front.push(f);
+  }
+  return [mul(...front), bySize(sums)];
+}
+
+/** How the brackets in `e` are multiplied out: every single product first, then the like terms. Empty when there is nothing to show. */
+export function expandSteps(e) {
+  const done = expand(e);
+  const parts = writtenTerms(e).map(brackets);
+  if (parts.includes(null) || !parts.some(([, sums]) => sums.length)) return [];
+  if (parts.length > 1) {
+    const raw = writtenTerms(e).flatMap((t) => writtenTerms(expand(t)));
+    if (raw.length > MAX_TERMS) return [];
+    const steps = [['Multiply out each product.', sumOf(raw)]];
+    if (raw.length !== writtenTerms(done).length) steps.push(['Collect like terms.', treeOf(done)]);
+    return inOrder(steps, done);
+  }
+  let [front, rest] = parts[0];
+  const steps = [];
+  const put = (say, ...now) => {
+    const fs = [...(front.key === '1' ? [] : [treeOf(front)]), ...now, ...rest.map(treeOf)];
+    steps.push([say, fs.length === 1 ? fs[0] : ['mul', ...fs]]);
+  };
+  if (rest.length !== new Set(rest.map((s) => s.key)).size) put('Write the power as a product.');
+  let now;
+  [now, ...rest] = rest;
+  while (rest.length) {
+    const next = writtenTerms(rest[0]);
+    const raw = writtenTerms(now).flatMap((a) => next.map((b) => mul(a, b)));
+    now = add(...raw);
+    rest = rest.slice(1);
+    if (raw.length > MAX_TERMS || raw.some((t) => t.kind === '+') || expand(now).key !== now.key) return [];
+    put('Multiply every term of one bracket by every term of the other.', sumOf(raw));
+    if (raw.length !== writtenTerms(now).length) put('Collect like terms.', treeOf(now));
+  }
+  if (front.key !== '1') {
+    const raw = writtenTerms(now).map((t) => mul(front, t));
+    const say = `Multiply every term by ${by(front)}.`;
+    front = ONE;
+    put(say, sumOf(raw));
+  }
+  return inOrder(steps, done);
+}
+
+/** The steps, ending with the result as it is written. */
+function inOrder(steps, done) {
+  const last = treeOf(done);
+  const end = steps.at(-1);
+  if (toText(end[1]) === toText(last)) return steps;
+  if (writtenTerms(done).length < 3) end[1] = last;
+  else steps.push(['Put the terms in order.', last]);
+  return steps;
+}
+
+/** Long division, one line for each term of the quotient. */
+export function divisionSteps(p, q, x) {
+  const [whole, rest] = polyDiv(p, q);
+  if (p.length < q.length || whole.filter((c) => c.sign).length > MAX_TERMS) return [];
+  const steps = [];
+  const one = (c, k) => polyExpr([...Array(k).fill(Q0), c], x);
+  const top = q.length - 1;
+  let left = p;
+  for (let k = whole.length - 1; k >= 0; k -= 1) {
+    const c = whole[k];
+    if (!c.sign) continue;
+    const take = polyMul([...Array(k).fill(Q0), c], q);
+    left = trim(left.map((v, i) => (i < take.length ? v.sub(take[i]) : v)));
+    const t = by(one(c, k));
+    steps.push([
+      `${by(one(c.mul(q[top]), top + k))} divided by ${by(one(q[top], top))} is ${t}. Subtract ${t} times the divisor, which is ${by(polyExpr(take, x))}. This is left:`,
+      treeOf(polyExpr(left, x)),
+    ]);
+  }
+  const product = ['mul', treeOf(polyExpr(q, x)), treeOf(polyExpr(whole, x))];
+  const all = isNilPoly(rest) ? product : ['add', product, treeOf(polyExpr(rest, x))];
+  steps.push(['Check: the divisor times the quotient, plus the remainder, is what you started with.', ['rel', '=', treeOf(polyExpr(p, x)), all]]);
+  return steps;
+}
+
 export function linearSteps(left, right, x, op = '=') {
   let a = polyOf(left, x);
   let b = polyOf(right, x);
-  if (!a || !b || a.length > 2 || b.length > 2) return null;
+  if (!a || !b || (a.length !== b.length && Math.max(a.length, b.length) > 2) || a.slice(2).some((c, i) => c.cmp(b[i + 2]))) return null;
   const steps = [];
   const put = (text) => steps.push([text, equation(polyExpr(a, x), polyExpr(b, x), op)]);
+  if (polyExpr(a, x).key !== left.key || polyExpr(b, x).key !== right.key) put('Multiply out the brackets and collect like terms.');
+  const shared = [Q0, Q0, ...a.slice(2)];
   a = [...a, Q0].slice(0, 2);
   b = [...b, Q0].slice(0, 2);
-  if (polyExpr(a, x).key !== left.key || polyExpr(b, x).key !== right.key) put('Multiply out the brackets and collect like terms.');
+  if (shared.length > 2) put(`${by(polyExpr(shared, x))} is on both sides, so take it away.`);
   const low = new Q([...a, ...b].reduce((m, c) => (m * c.d) / gcdBig(m, c.d), 1n));
   if (!low.is(1) && (!a[1].isInt || !b[1].isInt) && (a[0].sign || b[1].sign)) {
     a = a.map((c) => c.mul(low));
@@ -664,8 +761,12 @@ export function solve(left, right, wanted = null) {
     out.steps.push(['Bring everything to one side, over one denominator.', equation(div(top, low), ZERO)]);
     out.steps.push(['A fraction is zero when its top is zero.', equation(expand(top), ZERO)]);
   }
+  const p = has(low, x) ? null : polyOf(d, x);
+  if (p && right.key !== '0' && p.slice(1, -1).some((c) => c.sign)) out.steps.push(['Bring everything to one side.', equation(d, ZERO)]);
+  if (right.key === '0') out.start = left.key;
   const once = has(low, x) || polyOf(top, x) || coefficients(top, x) ? null : inOnePlace(left, right, x);
   for (const e of once ? undo(...once, x, out, 0) : solveZero(top, x, out, 0)) {
+    if (has(e, '#i')) continue;
     if (!fits(left, right, x, e)) out.steps.push([`${x} = ${by(e)} does not work in the original equation, so it is left out.`, null]);
     else if (out.exact.every((k) => k.key !== e.key)) out.exact.push(e);
   }
@@ -823,10 +924,11 @@ function solvePoly(p, x, out) {
     return [e];
   }
   const [c, fs] = factorPoly(p);
-  if (fs.length === 1 && fs[0][1] === 1 && p.length === 3) return quadratic(num(p[2]), num(p[1]), num(p[0]), x, out);
+  if (p.length === 3 && ((p[0].sign && !p[1].sign) || (fs.length === 1 && fs[0][1] === 1))) return quadratic(num(p[2]), num(p[1]), num(p[0]), x, out);
   if (fs.length > 1 || fs[0][1] > 1) {
     const zeros = fs.map(([f]) => equation(polyExpr(f, x), ZERO));
-    out.steps.push(['Factor it.', equation(mul(num(c), ...fs.map(([f, k]) => power(polyExpr(f, x), num(k)))), ZERO)]);
+    const whole = mul(num(c), ...fs.map(([f, k]) => power(polyExpr(f, x), num(k))));
+    if (whole.key !== out.start) out.steps.push(['Factor it.', equation(whole, ZERO)]);
     out.steps.push(['A product is zero when one of its factors is zero.', zeros.length > 1 ? ['or', ...zeros] : zeros[0]]);
   }
   return fs.flatMap(([f]) => {

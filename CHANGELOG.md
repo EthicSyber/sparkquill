@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.23.0] - 2026-12-26
+
+### Added
+
+- **Algebra, unit 5: polynomials**, 10 lessons, AL38 to AL47: what a polynomial is, adding and subtracting, multiplying by one term, two binomials, the square of a sum, a sum times a difference, longer products, dividing by one term, long division, and graphs and zeros.
+- **Polynomials**, a deck of 41 questions with typed answers, 40 more questions in the algebra lesson quiz, and eight achievements.
+- `expand(...)` shows its steps: every single product, then the like terms.
+- `polydiv(...)` shows its steps: one line for each term of the quotient, and a check at the end.
+- The math tools `degree(3x^4 - x + 2)` and `coefficients(3x^4 - x + 2)`.
+
+### Changed
+
+- An equation where the squares cancel out, such as `(x + 2)(x + 3) = x^2 + 16`, is solved with every step instead of in one jump.
+- `solve` says when it brings everything to one side, no longer factors what is a product already, and takes the root of `x^2 = 49` instead of factoring it.
+- Complex solutions are left out quietly when only real ones are asked for.
+
+### Fixed
+
+- A mistake in a lesson's graph is reported with its line, and no longer stops the build with an unrelated error.
+
 ## [2.22.0] - 2026-12-26
 
 ### Added

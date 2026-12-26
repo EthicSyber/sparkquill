@@ -6,7 +6,7 @@ import pytest
 
 from sparkquill.cli import run as cli
 from sparkquill.engine import QuizSession
-from sparkquill.errors import ErrorCode, GraphError, MathError, QuizStateError, SparkQuillError
+from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError, QuizStateError, SparkQuillError
 from sparkquill.generate import KINDS, TOPICS, build_question, generate_deck
 from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
 from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
@@ -28,7 +28,8 @@ FACTS = [
     ("|2x - 1| = |x + 4|", "x = -1 or x = 5"), ("|x - 1| = 2x", "x = 1/3"), ("|x| + |x - 2| = 6", "x = -2 or x = 4"),
     ("2x - 3y <= 6", "y >= 2x/3 - 2"), ("solve(2x - 3y <= 6, x)", "x <= 3y/2 + 3"), ("1 < 2 < 3", "true"), ("3 < 2 or 1 = 1", "true"),
     ("4^x = 8", "x = 3/2"), ("2^(2x - 1) = 8^x", "x = -1"), ("(2/3)^x = 27/8", "x = -3"), ("2^x = 4*2^x", "no solution"), ("x^(3/2)", "x*sqrt(x)"),
-    ("scientific(0.00042)", "4.2*10^(-4)"), ("scientific(-320000)", "-3.2*10^5"), ("4.2x10^3", "4200"),
+    ("scientific(0.00042)", "4.2*10^(-4)"), ("degree(3x^4 - x + 2)", "4"), ("degree(x^2*y + x)", "3"), ("coefficients(3x^4 - x + 2)", "[3, 0, 0, -1, 2]"), ("(x + 2)(x + 3) = x^2 + 16", "x = 2"),
+    ("scientific(-320000)", "-3.2*10^5"), ("4.2x10^3", "4200"),
 ]
 
 
@@ -145,3 +146,22 @@ def test_command_line(capsys):
     assert "solve(equation, letter)" in capsys.readouterr().out
     assert cli(["math", "1/0"]) == 1
     assert "SQ_MATH_DOMAIN" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("line, steps", [
+    ("expand((x + 3)^2)", ["(x + 3)(x + 3)", "x^2 + 3x + 3x + 9", "x^2 + 6x + 9"]),
+    ("expand(5(x - 2)^2)", ["5(x - 2)(x - 2)", "5(x^2 - 2x - 2x + 4)", "5(x^2 - 4x + 4)", "5x^2 - 20x + 20"]),
+    ("expand(x + 1)", []),
+    ("polydiv(x^3 - 2x + 5, x - 1)", ["x^2 - 2x + 5", "5 - x", "4", "x^3 - 2x + 5 = (x - 1)(x^2 + x - 1) + 4"]),
+    ("(x + 2)(x + 3) = x^2 + 16", ["x^2 + 5x + 6 = x^2 + 16", "5x + 6 = 16", "5x = 10", "x = 2"]),
+    ("(x - 1)(x + 2) = 0", ["x - 1 = 0 or x + 2 = 0"]),
+    ("x^2 = 5x - 6", ["x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x - 2 = 0 or x - 3 = 0"]),
+])
+def test_steps_a_person_would_write(line, steps):
+    assert [s.get("text", "") for s in run(line).to_dict().get("steps", [])] == steps
+
+
+@pytest.mark.parametrize("line", ["degree(0)", "degree(1/x)", "degree(x + 1/y)", "coefficients(sqrt(x))"])
+def test_what_is_no_polynomial_is_refused(line):
+    with pytest.raises(MathDomainError):
+        run(line)

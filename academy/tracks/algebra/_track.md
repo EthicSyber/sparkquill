@@ -1,10 +1,10 @@
 ---
 title: "Algebra from the ground up"
 summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, what changes when one side is larger, and how to turn a real question into one."
-project: linear equations, inequalities, lines, systems, powers and roots, solved and checked
+project: linear equations, inequalities, lines, systems, powers, roots and polynomials, solved and checked
 school: Mathematics
 order: 100
-decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots]
+decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots, polynomials]
 quiz: algebra-quiz
 tags: [algebra]
 ---
@@ -86,6 +86,21 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 | AL36 | Roots are exponents too |
 | AL37 | The same percentage again and again puts time into the exponent |
 
+### Unit 5: Polynomials
+
+| Lesson | The new idea |
+|---|---|
+| AL38 | A sum of powers with numbers in front, like the digits of a number |
+| AL39 | Only like terms add up, and a minus sign reaches every term |
+| AL40 | One term multiplies every term of a sum |
+| AL41 | Every term meets every term, like four rooms in one |
+| AL42 | A square of a sum has a middle term |
+| AL43 | In a sum times a difference, the middle cancels out |
+| AL44 | A table keeps any product tidy |
+| AL45 | A sum over one term splits, and only factors cancel |
+| AL46 | Long division, and a remainder you can know beforehand |
+| AL47 | A product shows its zeros, the first term shows the ends |
+
 ### What comes next
 
-Polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.
+Factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

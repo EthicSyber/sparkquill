@@ -108,6 +108,39 @@ def check_inequalities(problem: str, answer: str, asked: list[str], said: list[s
     return True
 
 
+def check_polynomials(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
+    """Check an answer about degrees, zeros and divisions. False when it's about something else."""
+    question = problem.split(". ", 1)[1]
+    if "degree of" in problem:
+        assert_same_value(f"degree({asked[0]})", said[0], where)
+    elif "the zeros of" in problem:
+        assert run(f"{asked[0]} = 0").text == run(said[0]).text, where
+    elif "has the zeros" in problem:
+        zeros = {run(n).text for n in re.findall(r"-?\d+", problem.split("has the zeros")[1])}
+        assert set(run(f"{said[0]} = 0").text.replace("x = ", "").split(" or ")) == zeros, where
+        assert run(f"coefficients({said[0]})").text.startswith("[1,") and is_same(f"degree({said[0]})", f"degree({asked[0]})"), where
+    elif "At which height does the graph" in question:
+        assert_same_value(run(f"subs({asked[0]}, x = 0)").text, said[0], where)
+    elif "when you put in 10" in question:
+        assert run(f"subs({said[0]}, x = 10)").text == re.search(r"[\d,]*\d", question)[0].replace(",", ""), where
+    elif question.endswith("a polynomial?"):
+        try:
+            run(f"degree({asked[0]})")
+            assert answer.startswith("Yes"), where
+        except MathError:
+            assert answer.startswith("No"), where
+    elif asked and re.fullmatch(r"\(.+\) / \(.+\)", asked[0]):  # a division, perhaps with a remainder
+        whole, rest = run(f"polydiv({asked[0].replace(' / ', ', ')})").text[1:-1].split(", ")
+        if "Without dividing" in question:
+            assert said[0] == rest, where
+        else:
+            assert_same_value(whole, said[0], where)
+            assert rest == (said[1] if "remainder" in answer else "0"), where
+    else:
+        return False
+    return True
+
+
 def holds(rule: str, point: tuple[str, str]) -> bool:
     """Whether an inequality is true for x and y."""
     return run(put_in(rule, point, ("x", "y"))).text == "true"
@@ -311,7 +344,7 @@ def test_every_answer_solves_its_problem(path):
             problem = f"{number}. {problem}"
             where = f"{path.name} {problem}"
             asked, said = [typed(f) for f in INLINE.findall(problem)], [typed(f) for f in INLINE.findall(answer)]
-            if check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
+            if check_polynomials(problem, answer, asked, said, where) or check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
                 continue
             if problem.split(". ", 1)[1].startswith("What is ") and len(asked) == 2 and re.match("[a-z] *=", asked[1]):
                 assert_same_value(run(f"subs({asked[0]}, {asked[1]})").text, said[0], where)
@@ -337,6 +370,8 @@ def test_every_answer_solves_its_problem(path):
                 assert_same_value(asked[0], said[0], where)
                 if 29 <= int(path.name[:2]) <= 36:  # powers and roots: what's asked for is the form
                     assert check_answer(said[0], said[0], "scientific" if "scientific" in problem else "simplest") == "right", where
+                if 38 <= int(path.name[:2]) <= 44:  # polynomials: no parentheses left, and nothing to collect
+                    assert check_answer(said[0], said[0], "expanded") == "right", where
 
 
 @pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
@@ -393,5 +428,12 @@ def test_the_checks_can_fail():
     ]:
         with pytest.raises(AssertionError):
             check_inequalities(f"1. {problem}", answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")
+    for problem, answer in [
+        ("What is the degree of $`x - x^4`$?", "$`1`$"), ("What are the zeros of $`(x - 2)(x + 3)`$?", "$`x = 2 \\text{ or } x = 3`$"),
+        ("Which polynomial starts with $`x^2`$ and has the zeros 2 and 5?", "$`x^2 + 7x + 10`$"), ("Is $`x + 1`$ a polynomial?", "No."),
+        ("$`(x^2 + 3x + 5) \\div (x + 1)`$", "$`x + 2`$"), ("$`(x^2 + 3x + 5) \\div (x + 1)`$", "$`x + 2`$, remainder $`4`$"),
+    ]:
+        with pytest.raises(AssertionError):
+            check_polynomials(f"1. {problem}", answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")
     with pytest.raises(MathError):
         solutions("2x + = 3", "x")

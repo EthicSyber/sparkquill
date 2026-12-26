@@ -885,9 +885,16 @@ function powTree(b, q) {
   return ['pow', base, numTree(q)];
 }
 
+/** The terms of a sum in the order people write them, or `[e]`. */
+export function writtenTerms(e) {
+  if (e.kind !== '+') return [e];
+  const plain = !letters(e).length;
+  return sortBy(e.args, (t) => [!(plain && t.kind === 'n'), degree(t).neg(), order(t)]);
+}
+
 function sumTree(e) {
   const plain = !letters(e).length;
-  const out = sortBy(e.args, (t) => [!(plain && t.kind === 'n'), degree(t).neg(), order(t)]).map(treeOf);
+  const out = writtenTerms(e).map(treeOf);
   const real = !has(e, '#i');
   const isNeg = (t) => t[0] === 'neg';
   if (isNeg(out[0]) && plain && real) {

@@ -908,6 +908,12 @@ x = 3 or x = 5 | x > 0 and y > 0 | 1 < x + y < 3 | solve(-2 < x <= 5, x) | 3 < 2
 2^x = 32 | 4^x = 8 | 2^(2x - 1) = 8^x | (1/2)^x = 8 | 9^(x + 1) = 1/27 | (2/3)^x = 27/8 | 2^(x^2) = 16 | 2^x = 4*2^x | 3*2^x = 48 | 4^sqrt(x) = 64
 x^(3/2) | x^(5/3)/y^(3/2) | sqrt(18x^3) | (2x^3)^4 | 6x^5*y^2/(9x^2*y^5) | 4.2x10^3 | 3 × 10^-2 * 2x10^5 | scientific(320000) | scientific(-1/3)
 scientific(2/3, 3) | scientific(0) | scientific(7) | scientific(10^20) | scientific(1.5*10^-9) | scientific(pi) | scientific(9.99, 2)
+expand((x + 3)^2) | expand((x + 3)(x - 5)) | expand(2x(x - 4)) | expand(5(x - 2)^2) | expand((2x - 1)(x^2 + 3x - 4)) | expand((x + 1)(x + 2)(x + 3))
+expand((x + 3)^2 - (x - 3)^2) | expand((3 - x)(x + y)) | expand((x + sqrt(2))(x - sqrt(2))) | expand((x + 1)^5) | expand((x + y + 1)^3) | expand((x + 1)/(x + 2)^2)
+expand(x + 1) | expand(-(x - 1)) | expand((sqrt(x + 1) + 1)^2) | expand(3(x + 1) + 2) | polydiv(x^3 - 2x + 5, x - 1) | polydiv(2x^3 + 3x^2 - 5, 2x + 1) | polydiv(x, x^2)
+polydiv(6x^3 - 9x^2, 3x) | polydiv(x^3 - 8, x - 2) | polydiv(x^2, 2) | degree(3x^4 - x + 2) | degree(x^2*y + x) | degree(7) | degree(0) | degree(x^2*y^3, x) | degree(1/x)
+degree(x + 1/y) | coefficients(3x^4 - x + 2) | coefficients(a*x^2 + b*x + c, x) | coefficients(sqrt(x)) | (x + 2)(x + 3) = x^2 + 16 | (x + 1)^2 < x^2 - 5 | x^3 + 2x = x^3 + 6
+x^2 = 5x - 6 | (x - 1)(x + 2) = 0 | 2x(x + 3) = 0 | x^3 = 4x | x^2 = 49 | 4x^2 = 9 | x^2 + 2x = 4 | (x - 1)(x + 2) = 4 | x^4 = 16 | (x - 3)^2 = 0
 2 + | (1 + 2 | foo(3) | solve() | 5 5 | x + "a" | 2x = | gcd(1.5, 2) | [1, 2] + 3 | det([[1, 2, 3]]) | 10^10^10 | 999999!
 """
 

@@ -90,3 +90,9 @@ def test_a_list_that_goes_on_after_some_text_keeps_its_numbers():
     for extended in (False, True):
         html = render_markdown(text, extended=extended).html
         assert "<ol><li>one" in html and '<ol start="3"><li>three' in html
+
+
+def test_a_graph_with_a_mistake_is_reported_with_its_line():
+    page = render_markdown("```graph\nalt: A line.\ny = x\nA = (1, 2)\n```\n")
+    assert page.problems == ['graph: line 3: "A" does not start any line of a graph.']
+    assert "<pre><code>alt: A line." in page.html

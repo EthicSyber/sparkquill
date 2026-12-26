@@ -18,7 +18,8 @@ from . import matrix as mx
 from . import numbers as nt
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
-                   is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, tree_of)
+                   is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
+                   tree_of)
 from .syntax import parse, to_tex, to_text
 
 
@@ -333,6 +334,34 @@ def t_subs(e, *changes):
     return Answer(simplify(out))
 
 
+def t_expand(e):
+    return Answer(expand(_expr(e)), al.expand_steps(e))
+
+
+def _coefficients(e, v) -> list[Expr]:
+    x = _of(_expr(e), v)
+    cs = al.coefficients(e, x)
+    if cs is None:
+        raise MathDomainError(f"This isn't a polynomial in {x}.", hint=f"In a polynomial, {x} is never in a denominator, under a root or in an exponent.")
+    return cs
+
+
+def t_degree(e, v=None):
+    if v is not None or len(letters(_expr(e))) < 2:
+        cs = _coefficients(e, v)
+        if len(cs) == 1 and is_zero(cs[0]):
+            raise MathDomainError("Zero has no degree, because it has no term that isn't zero.")
+        return num(len(cs) - 1)
+    for x in letters(e):
+        _coefficients(e, sym(x))
+    return num(max(sum(f.args[1].args[0].numerator if f.kind == "^" and f.args[0].kind == "s" else int(f.kind == "s")
+                       for f in (t.args if t.kind == "*" else (t,))) for t in terms_of(expand(e))))
+
+
+def t_coefficients(e, v=None):
+    return Answer(_coefficients(e, v)[::-1], note="The highest power comes first. A 0 stands for a power that is missing.")
+
+
 def t_polydiv(a, b):
     a, b = _expr(a), _expr(b)
     x = al.pick_letter(add(a, mul(b, sym("x"))) if not letters(a) and not letters(b) else a if letters(a) else b)
@@ -341,7 +370,7 @@ def t_polydiv(a, b):
         raise MathUnsolvedError("Both must be polynomials in the same letter, with plain numbers.")
     whole, rest = al.poly_div(p, q)
     left, r = al.poly_expr(whole, x), al.poly_expr(rest, x)
-    return Answer([left, r], note="The quotient, then the remainder.")
+    return Answer([left, r], al.division_steps(p, q, x), note="The quotient, then the remainder.")
 
 
 def t_square(e):
@@ -1247,13 +1276,15 @@ TOOLS = (
     _t(0, "lcm(a, b, ...)", "The smallest number that all of them divide.", "lcm(4, 6, 10)", t_lcm, 1, 99),
     _t(0, "base(number, base)", "A whole number in another base, from 2 to 36.", "base(255, 16)", t_base, 2),
     _t(0, "contfrac(number)", "A fraction as a continued fraction.", "contfrac(415/93)", t_contfrac, 1),
-    _t(1, "expand(expression)", "Brackets multiplied out.", "expand((x + 2)^3)", lambda e: expand(_expr(e)), 1),
+    _t(1, "expand(expression)", "Brackets multiplied out.", "expand((x + 2)^3)", t_expand, 1),
     _t(1, "factor(expression)", "A product of factors that can't be split further.", "factor(6x^2 + 5x - 6)", t_factor, 1),
     _t(1, "together(expression)", "One fraction, with common factors divided out.", "together(1/x + 1/(x + 1))", lambda e: al.together(_expr(e)), 1),
     _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),
     _t(1, "solve(equation, letter)", "Equations, inequalities and systems, with the steps.", "solve(2x + 3 = 11)", t_solve, 1, 12),
     _t(1, "nsolve(equation, from, to)", "A solution between two points, as a decimal.", "nsolve(cos(x) = x, 0, 1)", t_nsolve, 3),
     _t(1, "square(quadratic)", "The square completed.", "square(x^2 + 6x + 5)", t_square, 1),
+    _t(1, "degree(polynomial, letter)", "The highest power, or the largest sum of exponents when there are several letters.", "degree(4x^3 - x + 7)", t_degree, 1, 2),
+    _t(1, "coefficients(polynomial, letter)", "The numbers in front of the powers, highest first.", "coefficients(4x^3 - x + 7)", t_coefficients, 1, 2),
     _t(1, "polydiv(a, b)", "One polynomial divided by another: quotient and remainder.", "polydiv(x^3 - 1, x - 2)", t_polydiv, 2),
     _t(1, "inverse(function)", "The function that undoes another.", "inverse(2x + 3)", t_inverse, 1),
     _t(1, "table(expression, from, to, step)", "A table of values.", "table(x^2, -3, 3)", t_table, 3, 4),

@@ -387,6 +387,97 @@
           "powers-and-roots": 80
         }
       }
+    },
+    {
+      "id": "protocol-parsed",
+      "name": "Protocol parsed",
+      "tier": "foothold",
+      "about": "You took a polynomial apart into its terms, degree and coefficients.",
+      "needs": {
+        "lessons": [
+          "algebra/al38-what-a-polynomial-is"
+        ]
+      }
+    },
+    {
+      "id": "signs-flipped",
+      "name": "Signs flipped",
+      "tier": "foothold",
+      "about": "You subtracted polynomials and carried the minus sign into every term.",
+      "needs": {
+        "lessons": [
+          "algebra/al39-add-and-subtract-polynomials"
+        ]
+      }
+    },
+    {
+      "id": "full-mesh",
+      "name": "Full mesh",
+      "tier": "foothold",
+      "about": "You multiplied sums so that every term meets every other, with none left out.",
+      "needs": {
+        "lessons": [
+          "algebra/al40-multiply-by-one-term",
+          "algebra/al41-multiply-two-binomials"
+        ]
+      }
+    },
+    {
+      "id": "middle-term-found",
+      "name": "Middle term found",
+      "tier": "foothold",
+      "about": "You squared a sum without losing its middle, and saw where the middle cancels out.",
+      "needs": {
+        "lessons": [
+          "algebra/al42-the-square-of-a-sum",
+          "algebra/al43-sum-times-difference"
+        ]
+      }
+    },
+    {
+      "id": "payload-expanded",
+      "name": "Payload expanded",
+      "tier": "foothold",
+      "about": "You multiplied three factors and met the triangle behind their numbers.",
+      "needs": {
+        "lessons": [
+          "algebra/al44-longer-products"
+        ]
+      }
+    },
+    {
+      "id": "clean-split",
+      "name": "Clean split",
+      "tier": "escalation",
+      "about": "You divided one polynomial by another and knew the remainder before you started.",
+      "needs": {
+        "lessons": [
+          "algebra/al45-divide-by-one-term",
+          "algebra/al46-long-division"
+        ]
+      }
+    },
+    {
+      "id": "axis-crossed",
+      "name": "Axis crossed",
+      "tier": "escalation",
+      "about": "You read the zeros off a product, and the ends of a graph off its first term.",
+      "needs": {
+        "lessons": [
+          "algebra/al47-graphs-and-zeros"
+        ]
+      }
+    },
+    {
+      "id": "fully-expanded",
+      "name": "Fully expanded",
+      "tier": "escalation",
+      "about": "You typed sums, products and quotients of polynomials, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "polynomials": 80
+        }
+      }
     }
   ]
 }

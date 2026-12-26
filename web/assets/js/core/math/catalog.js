@@ -127,6 +127,24 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "degree",
+    "call": "degree(polynomial, letter)",
+    "topic": "Algebra",
+    "about": "The highest power, or the largest sum of exponents when there are several letters.",
+    "example": "degree(4x^3 - x + 7)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "coefficients",
+    "call": "coefficients(polynomial, letter)",
+    "topic": "Algebra",
+    "about": "The numbers in front of the powers, highest first.",
+    "example": "coefficients(4x^3 - x + 7)",
+    "least": 1,
+    "most": 2
+  },
+  {
     "name": "polydiv",
     "call": "polydiv(a, b)",
     "topic": "Algebra",
