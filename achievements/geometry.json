@@ -96,6 +96,86 @@
           "lines-and-angles": 80
         }
       }
+    },
+    {
+      "id": "perfect-match",
+      "name": "Perfect match",
+      "tier": "foothold",
+      "about": "You named the kinds of triangles, and read from two names which parts are equal.",
+      "needs": {
+        "lessons": [
+          "geometry/ge10-kinds-of-triangles",
+          "geometry/ge11-congruent-triangles"
+        ]
+      }
+    },
+    {
+      "id": "three-part-key",
+      "name": "Three-part key",
+      "tier": "foothold",
+      "about": "You showed that three well chosen parts fix a whole triangle.",
+      "needs": {
+        "lessons": [
+          "geometry/ge12-two-sides-and-the-angle-between",
+          "geometry/ge13-two-angles-and-a-side"
+        ]
+      }
+    },
+    {
+      "id": "mirror-image",
+      "name": "Mirror image",
+      "tier": "foothold",
+      "about": "You folded an isosceles triangle, and proved that its base angles are equal.",
+      "needs": {
+        "lessons": [
+          "geometry/ge14-isosceles-triangles"
+        ]
+      }
+    },
+    {
+      "id": "rigid-frame",
+      "name": "Rigid frame",
+      "tier": "escalation",
+      "about": "You know why a frame of three sticks holds and one of four gives way.",
+      "needs": {
+        "lessons": [
+          "geometry/ge15-three-sides"
+        ]
+      }
+    },
+    {
+      "id": "chain-of-trust",
+      "name": "Chain of trust",
+      "tier": "escalation",
+      "about": "You built new proofs on the ones you already had, and cut an angle in half without measuring.",
+      "needs": {
+        "lessons": [
+          "geometry/ge16-put-it-to-use",
+          "geometry/ge17-right-triangles"
+        ]
+      }
+    },
+    {
+      "id": "no-detours",
+      "name": "No detours",
+      "tier": "escalation",
+      "about": "You proved that the straight way is always the shortest.",
+      "needs": {
+        "lessons": [
+          "geometry/ge18-the-longest-side"
+        ]
+      }
+    },
+    {
+      "id": "fully-congruent",
+      "name": "Fully congruent",
+      "tier": "escalation",
+      "about": "You typed your way through congruent triangles, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "congruent-triangles": 80
+        }
+      }
     }
   ]
 }

@@ -15,12 +15,12 @@ const pairs = (text) => Object.fromEntries([...text.matchAll(/(\S+)\s+(\S+)/g)].
 const LETTERS = pairs(`
   alpha α beta β gamma γ delta δ epsilon ε varepsilon ε zeta ζ eta η theta θ iota ι kappa κ lambda λ mu μ nu ν xi ξ pi π rho ρ sigma σ tau τ upsilon υ
   phi φ varphi φ chi χ psi ψ omega ω Gamma Γ Delta Δ Theta Θ Lambda Λ Xi Ξ Pi Π Sigma Σ Phi Φ Psi Ψ Omega Ω infty ∞ emptyset ∅ varnothing ∅ partial ∂
-  nabla ∇ ell ℓ aleph ℵ hbar ℏ Re ℜ Im ℑ`);
+  nabla ∇ triangle △ ell ℓ aleph ℵ hbar ℏ Re ℜ Im ℑ`);
 const SIGNS = pairs(`
   cdot ⋅ times × div ÷ pm ± mp ∓ ast ∗ circ ∘ bullet ∙ oplus ⊕ otimes ⊗ le ≤ leq ≤ ge ≥ geq ≥ ne ≠ neq ≠ approx ≈ equiv ≡ sim ∼ simeq ≃ cong ≅ propto
   ∝ ll ≪ gg ≫ mid ∣ nmid ∤ parallel ∥ perp ⊥ to → rightarrow → leftarrow ← leftrightarrow ↔ Rightarrow ⇒ implies ⟹ Leftarrow ⇐ Leftrightarrow ⇔ iff ⟺
   mapsto ↦ uparrow ↑ downarrow ↓ in ∈ notin ∉ ni ∋ subset ⊂ subseteq ⊆ supset ⊃ supseteq ⊇ cup ∪ cap ∩ setminus ∖ forall ∀ exists ∃ neg ¬ lnot ¬ land
-  ∧ wedge ∧ lor ∨ vee ∨ therefore ∴ because ∵ angle ∠ triangle △ ldots … dots … cdots ⋯ vdots ⋮ ddots ⋱ colon : prime ′ degree ° % % $ $ # # & & _ _
+  ∧ wedge ∧ lor ∨ vee ∨ therefore ∴ because ∵ angle ∠ ldots … dots … cdots ⋯ vdots ⋮ ddots ⋱ colon : prime ′ degree ° % % $ $ # # & & _ _
   checkmark ✓`);
 const BIG = { sum: '∑', prod: '∏', bigcup: '⋃', bigcap: '⋂', int: '∫', iint: '∬', iiint: '∭', oint: '∮' };
 const SPACES = { ',': '0.1667em', ':': '0.2222em', ';': '0.2778em', '!': '-0.1667em', ' ': '0.25em', quad: '1em', qquad: '2em' };
@@ -202,7 +202,8 @@ class Tex {
 
   command(name) {
     const letter = own(LETTERS, name);
-    if (letter) return ['mi', /^[A-Z]/.test(name) || ['infty', 'emptyset', 'partial', 'nabla'].includes(name) ? { mathvariant: 'normal' } : {}, letter];
+    if (letter)
+      return ['mi', /^[A-Z]/.test(name) || ['infty', 'emptyset', 'partial', 'nabla', 'triangle'].includes(name) ? { mathvariant: 'normal' } : {}, letter];
     const sign = own(SIGNS, name);
     if (sign) return mo(sign);
     const big = own(BIG, name);

@@ -296,7 +296,8 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Algebra, unit 6: factoring** (v2.24.0): 10 lessons, from a common factor to solving equations and shortening fractions, and a deck with typed answers
 - ✅ **Algebra, unit 7: quadratic equations** (v2.25.0): 11 lessons, from taking a root to parabolas and the largest value, and a deck with typed answers. The algebra track is complete
 - ✅ **Geometry, unit 1: points, lines and angles** (v2.26.0): 10 lessons, from a single point to a first proof and the angles of a triangle, a deck with typed answers, endless angle questions, and drawings of shapes
-- ⬜ **Geometry, the other units**: congruent triangles, quadrilaterals and polygons, similar shapes, right triangles, circles, area and volume, coordinates and moving shapes
+- ✅ **Geometry, unit 2: congruent triangles** (v2.27.0): 9 lessons, from matching parts to the longest side, with every rule proved, and a deck with typed answers
+- ⬜ **Geometry, the other units**: quadrilaterals and polygons, similar shapes, right triangles, circles, area and volume, coordinates and moving shapes
 - ⬜ **Algebra 2**: functions, complex numbers, rational expressions, exponentials and logarithms, sequences
 - ⬜ **Trigonometry and precalculus**: the unit circle, identities, vectors, polar form, conic sections, limits
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations

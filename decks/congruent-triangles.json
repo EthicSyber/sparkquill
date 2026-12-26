@@ -1,0 +1,436 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "congruent-triangles",
+  "title": "Congruent triangles",
+  "description": "Read matching parts, pick the right rule, and find sides and angles in isosceles and right triangles. You type every answer.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "kind-equilateral",
+      "type": "command",
+      "prompt": "The sides of an equilateral triangle are 51 long altogether. How long is one side?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Kinds of triangles",
+      "difficulty": "entry",
+      "explanation": "All three are equal: $`51 \\div 3 = 17`$."
+    },
+    {
+      "id": "kind-isosceles-sides",
+      "type": "command",
+      "prompt": "The legs of an isosceles triangle are $`3x - 1`$ and $`2x + 6`$ long. How long is a leg?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Kinds of triangles",
+      "difficulty": "intermediate",
+      "explanation": "$`3x - 1 = 2x + 6`$, so $`x = 7`$."
+    },
+    {
+      "id": "kind-two-lengths",
+      "type": "command",
+      "prompt": "An isosceles triangle has sides of 5 and 12. How long are all three sides together?",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Kinds of triangles",
+      "difficulty": "advanced",
+      "explanation": "The third side can't be 5, because $`5 + 5`$ is less than 12. So it's 12: $`5 + 12 + 12 = 29`$."
+    },
+    {
+      "id": "match-angle",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\cong \\triangle DEF`$. $`\\angle A`$ is 58° and $`\\angle E`$ is 71°. How large is $`\\angle F`$? Answer in degrees.",
+      "accept": [
+        "51",
+        "51°"
+      ],
+      "match": "math",
+      "category": "Matching parts",
+      "difficulty": "entry",
+      "explanation": "$`\\angle D`$ is 58°, so $`180 - 58 - 71 = 51`$."
+    },
+    {
+      "id": "match-side",
+      "type": "command",
+      "prompt": "$`\\triangle KLM \\cong \\triangle PQR`$. $`KL`$ is 7 long, $`LM`$ is 10 and $`KM`$ is 12. How long is $`PR`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Matching parts",
+      "difficulty": "entry",
+      "explanation": "The first and the third letter, so it matches $`KM`$."
+    },
+    {
+      "id": "match-letter-side",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\cong \\triangle DEF`$. $`AC`$ is $`5x - 8`$ long, and $`DF`$ is $`3x + 6`$. How long is $`DF`$?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Matching parts",
+      "difficulty": "intermediate",
+      "explanation": "$`5x - 8 = 3x + 6`$, so $`x = 7`$."
+    },
+    {
+      "id": "match-letter-angle",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\cong \\triangle DEF`$. $`\\angle B`$ is $`4x + 5`$, and $`\\angle E`$ is $`6x - 21`$, in degrees. How large is $`\\angle B`$? Answer in degrees.",
+      "accept": [
+        "57",
+        "57°"
+      ],
+      "match": "math",
+      "category": "Matching parts",
+      "difficulty": "intermediate",
+      "explanation": "$`4x + 5 = 6x - 21`$, so $`x = 13`$."
+    },
+    {
+      "id": "match-around",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\cong \\triangle XYZ`$. $`AB`$ is 9 long, $`YZ`$ is 14, and the sides of $`\\triangle ABC`$ are 34 long altogether. How long is $`XZ`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Matching parts",
+      "difficulty": "intermediate",
+      "explanation": "$`BC`$ matches $`YZ`$, so $`AC = 34 - 9 - 14`$, and $`XZ`$ matches $`AC`$."
+    },
+    {
+      "id": "match-unknowns",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\cong \\triangle DEF`$. $`\\angle A`$ is $`2x`$, $`\\angle B`$ is $`3x + 5`$, and $`\\angle F`$ is 75°. How large is $`\\angle E`$? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Matching parts",
+      "difficulty": "advanced",
+      "explanation": "$`2x + 3x + 5 + 75 = 180`$, so $`x = 20`$. $`\\angle E`$ matches $`\\angle B`$."
+    },
+    {
+      "id": "rule-sas",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have sides of 4 and 9 with an angle of 75° between them.",
+      "accept": [
+        "SAS"
+      ],
+      "category": "Which rule",
+      "difficulty": "entry",
+      "explanation": "The angle lies between the two sides."
+    },
+    {
+      "id": "rule-sss",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have sides of 5, 6 and 7.",
+      "accept": [
+        "SSS"
+      ],
+      "category": "Which rule",
+      "difficulty": "entry",
+      "explanation": "Three sides leave no choice for the angles."
+    },
+    {
+      "id": "rule-asa",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have angles of 35° and 80°, and the side between them is 6 long.",
+      "accept": [
+        "ASA"
+      ],
+      "category": "Which rule",
+      "difficulty": "entry",
+      "explanation": "The side lies between the two angles."
+    },
+    {
+      "id": "rule-aas",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have angles of 35° and 80°, and the side opposite the 35° angle is 6 long.",
+      "accept": [
+        "AAS"
+      ],
+      "category": "Which rule",
+      "difficulty": "intermediate",
+      "explanation": "The side isn't between the angles, but it's in the matching place."
+    },
+    {
+      "id": "rule-ssa",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have sides of 7 and 10 and an angle of 40° opposite the side of 7.",
+      "accept": [
+        "none"
+      ],
+      "category": "Which rule",
+      "difficulty": "intermediate",
+      "explanation": "The angle isn't between the sides, so there can be two different triangles."
+    },
+    {
+      "id": "rule-aaa",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have angles of 45°, 60° and 75°.",
+      "accept": [
+        "none"
+      ],
+      "category": "Which rule",
+      "difficulty": "intermediate",
+      "explanation": "The angles fix the shape, but not the size."
+    },
+    {
+      "id": "rule-hl",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have a right angle, a hypotenuse of 13 and a leg of 5.",
+      "accept": [
+        "HL"
+      ],
+      "category": "Which rule",
+      "difficulty": "intermediate",
+      "explanation": "In right triangles, the hypotenuse and one leg are enough."
+    },
+    {
+      "id": "rule-legs",
+      "type": "command",
+      "prompt": "Which rule shows that the two triangles are congruent? Type SSS, SAS, ASA, AAS, HL or none.\n\nBoth have a right angle, and legs of 6 and 8.",
+      "accept": [
+        "SAS"
+      ],
+      "category": "Which rule",
+      "difficulty": "advanced",
+      "explanation": "The right angle lies between the two legs."
+    },
+    {
+      "id": "iso-top",
+      "type": "command",
+      "prompt": "A base angle of an isosceles triangle is 67°. How large is the angle at the top? Answer in degrees.",
+      "accept": [
+        "46",
+        "46°"
+      ],
+      "match": "math",
+      "category": "Isosceles triangles",
+      "difficulty": "entry",
+      "explanation": "$`180 - 67 - 67 = 46`$"
+    },
+    {
+      "id": "iso-base",
+      "type": "command",
+      "prompt": "The angle at the top of an isosceles triangle is 38°. How large is a base angle? Answer in degrees.",
+      "accept": [
+        "71",
+        "71°"
+      ],
+      "match": "math",
+      "category": "Isosceles triangles",
+      "difficulty": "entry",
+      "explanation": "$`180 - 38 = 142`$, and half of it is 71."
+    },
+    {
+      "id": "iso-picture",
+      "type": "command",
+      "prompt": "Two sides of the triangle are equally long. How large is the angle with the question mark? Answer in degrees.",
+      "accept": [
+        "64",
+        "64°"
+      ],
+      "match": "math",
+      "graph": "alt: A triangle A B C. The sides A C and B C have the same stroke. The angle at A is 58 degrees, and the angle at C is unknown.\ngrid: none\nx: -4.5..4.5\ny: -0.9..6\npoint A = (-3, 0)\npoint B = (3, 0)\npoint C = (0, 3*tan(58°))\npolygon A B C\nequal A C\nequal B C\nangle B A C \"58°\"\nangle 2 A C B \"?\"",
+      "category": "Isosceles triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles are equal: $`180 - 58 - 58 = 64`$."
+    },
+    {
+      "id": "iso-outside",
+      "type": "command",
+      "prompt": "The exterior angle at the top of an isosceles triangle is 110°. How large is a base angle? Answer in degrees.",
+      "accept": [
+        "55",
+        "55°"
+      ],
+      "match": "math",
+      "category": "Isosceles triangles",
+      "difficulty": "intermediate",
+      "explanation": "The two far angles make 110° together, and they're equal."
+    },
+    {
+      "id": "iso-letter",
+      "type": "command",
+      "prompt": "A base angle of an isosceles triangle is $`2x + 5`$, and the angle at the top is $`5x - 10`$. How large is the angle at the top? Answer in degrees.",
+      "accept": [
+        "90",
+        "90°"
+      ],
+      "match": "math",
+      "category": "Isosceles triangles",
+      "difficulty": "advanced",
+      "explanation": "$`2(2x + 5) + 5x - 10 = 180`$, so $`9x = 180`$ and $`x = 20`$."
+    },
+    {
+      "id": "iso-chain",
+      "type": "command",
+      "prompt": "$`D`$ lies on the side $`BC`$ of the triangle $`ABC`$. $`AD`$, $`BD`$ and $`CD`$ are equally long, and $`\\angle B`$ is 34°. How large is $`\\angle C`$? Answer in degrees.",
+      "accept": [
+        "56",
+        "56°"
+      ],
+      "match": "math",
+      "category": "Isosceles triangles",
+      "difficulty": "advanced",
+      "explanation": "In $`\\triangle ABD`$, $`\\angle BAD`$ is 34° too. Let $`\\angle C`$ be $`x`$. Then $`\\angle CAD`$ is $`x`$, and $`34 + 34 + x + x = 180`$."
+    },
+    {
+      "id": "equilateral-outside",
+      "type": "command",
+      "prompt": "How large is an exterior angle of an equilateral triangle? Answer in degrees.",
+      "accept": [
+        "120",
+        "120°"
+      ],
+      "match": "math",
+      "category": "Isosceles triangles",
+      "difficulty": "intermediate",
+      "explanation": "Each angle inside is 60°, and $`180 - 60 = 120`$."
+    },
+    {
+      "id": "use-perp-bisector",
+      "type": "command",
+      "prompt": "$`P`$ is 15 away from $`A`$ and lies on the perpendicular bisector of $`AB`$. How far is it from $`B`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Put it to use",
+      "difficulty": "entry",
+      "explanation": "Every point on that line is equally far from both ends."
+    },
+    {
+      "id": "use-angle-bisector",
+      "type": "command",
+      "prompt": "$`P`$ lies on the bisector of an angle. Its distances from the two sides are $`4x - 3`$ and $`2x + 11`$. How far is $`P`$ from each side?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Put it to use",
+      "difficulty": "intermediate",
+      "explanation": "$`4x - 3 = 2x + 11`$, so $`x = 7`$."
+    },
+    {
+      "id": "use-compass",
+      "type": "command",
+      "prompt": "$`OA = OB`$ and $`AP = BP`$. $`\\angle AOB`$ is 86°. How large is $`\\angle AOP`$, if $`P`$ lies inside $`\\angle AOB`$? Answer in degrees.",
+      "accept": [
+        "43",
+        "43°"
+      ],
+      "match": "math",
+      "category": "Put it to use",
+      "difficulty": "intermediate",
+      "explanation": "$`\\triangle OAP \\cong \\triangle OBP`$ by SSS, so $`OP`$ cuts the angle in half."
+    },
+    {
+      "id": "use-ramp",
+      "type": "command",
+      "prompt": "A ramp rises at 30° and is 17 m long. How many meters does it go up?",
+      "accept": [
+        "8.5"
+      ],
+      "match": "math",
+      "category": "Put it to use",
+      "difficulty": "intermediate",
+      "explanation": "The height lies opposite 30°, so it's half of the hypotenuse."
+    },
+    {
+      "id": "use-short-leg",
+      "type": "command",
+      "prompt": "In a triangle with angles of 30°, 60° and 90°, the short leg and the hypotenuse are 36 long together. How long is the hypotenuse?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Put it to use",
+      "difficulty": "advanced",
+      "explanation": "The hypotenuse is twice the short leg: $`x + 2x = 36`$, so $`x = 12`$."
+    },
+    {
+      "id": "long-side",
+      "type": "command",
+      "prompt": "In the triangle $`ABC`$, $`\\angle A`$ is 50° and $`\\angle B`$ is 70°. Which side is the longest? Type its two letters.",
+      "accept": [
+        "AC",
+        "CA"
+      ],
+      "category": "The longest side",
+      "difficulty": "entry",
+      "explanation": "$`\\angle C`$ is 60°, so $`\\angle B`$ is the largest angle, and $`AC`$ lies opposite it."
+    },
+    {
+      "id": "short-side",
+      "type": "command",
+      "prompt": "In the triangle $`PQR`$, $`\\angle P`$ is 62° and $`\\angle Q`$ is 66°. Which side is the shortest? Type its two letters.",
+      "accept": [
+        "PQ",
+        "QP"
+      ],
+      "category": "The longest side",
+      "difficulty": "intermediate",
+      "explanation": "$`\\angle R`$ is 52°, the smallest angle, and $`PQ`$ lies opposite it."
+    },
+    {
+      "id": "third-most",
+      "type": "command",
+      "prompt": "Two sides of a triangle are 7 and 12 long, and the third side is a whole number. How long can it be at most?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "The longest side",
+      "difficulty": "entry",
+      "explanation": "It must be less than $`7 + 12 = 19`$."
+    },
+    {
+      "id": "third-least",
+      "type": "command",
+      "prompt": "Two sides of a triangle are 8 and 15 long, and the third side is a whole number. How long must it be at least?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "The longest side",
+      "difficulty": "intermediate",
+      "explanation": "It must be more than $`15 - 8 = 7`$."
+    },
+    {
+      "id": "third-range",
+      "type": "command",
+      "prompt": "Two sides of a triangle are 10 and 25 long. Write the lengths $`x`$ that the third side can have as an inequality.",
+      "accept": [
+        "15 < x < 35"
+      ],
+      "match": "math",
+      "category": "The longest side",
+      "difficulty": "advanced",
+      "explanation": "It lies between the difference and the sum."
+    },
+    {
+      "id": "detour",
+      "type": "command",
+      "prompt": "A straight path across a park is shorter than two paths along its edges, 90 m and 120 m long. The straight path is a multiple of 50 m. What's the longest it can be, in meters?",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "The longest side",
+      "difficulty": "advanced",
+      "explanation": "It must be less than $`90 + 120 = 210`$."
+    }
+  ]
+}

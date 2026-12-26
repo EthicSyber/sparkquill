@@ -131,6 +131,8 @@ def typed(text):
 def angle_of(prompt: str) -> int:
     """The size asked for, worked out from the words of the question alone."""
     sizes = [int(n) for n in re.findall(r"(\d+)°", prompt)]
+    if "isosceles" in prompt:
+        return 180 - 2 * sizes[0] if "base angle of" in prompt else (180 - sizes[0]) // 2
     if "exterior angle of" in prompt:
         return sizes[0] - sizes[1]
     if "exterior angle at" in prompt:

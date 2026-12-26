@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.27.0] - 2026-12-26
+
+### Added
+
+- **Geometry, unit 2: congruent triangles**, 9 lessons, GE10 to GE18: the kinds of triangles, matching parts, the rules SAS, ASA, AAS, SSS and HL with the reason each one works, isosceles triangles, compass constructions, triangles with 30° and 60°, the longest side, and which three lengths make a triangle.
+- **Congruent triangles**, a deck of 35 questions with typed answers, 36 more questions in the geometry lesson quiz, and seven achievements.
+- **Endless angles** asks about isosceles triangles, too.
+
+### Fixed
+
+- `\triangle ABC` has no gap around the sign anymore.
+
 ## [2.26.0] - 2026-12-26
 
 ### Added
@@ -2433,7 +2445,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.26.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.27.0...HEAD
+[2.27.0]: https://github.com/EthicSyber/sparkquill/compare/v2.26.0...v2.27.0
 [2.26.0]: https://github.com/EthicSyber/sparkquill/compare/v2.25.1...v2.26.0
 [2.25.1]: https://github.com/EthicSyber/sparkquill/compare/v2.25.0...v2.25.1
 [2.25.0]: https://github.com/EthicSyber/sparkquill/compare/v2.24.0...v2.25.0

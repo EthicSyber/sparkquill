@@ -10550,9 +10550,215 @@
       "explanation": "The angles of a triangle make 180° together: $`180 - 29 - 63 = 88`$."
     },
     {
-      "id": "angle-outside-t-9e379314",
+      "id": "angle-isosceles-t-9e379314",
       "type": "command",
-      "prompt": "An exterior angle of a triangle is 111°. One of the two far angles is 75°. How large is the other far angle? Answer in degrees.",
+      "prompt": "The angle at the top of an isosceles triangle is 38°. How large is a base angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "71",
+        "71°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 38 = 142`$, and half of that is 71°."
+    },
+    {
+      "id": "angle-isosceles-t-3c6f0cc5",
+      "type": "command",
+      "prompt": "The angle at the top of an isosceles triangle is 130°. How large is a base angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "25",
+        "25°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 130 = 50`$, and half of that is 25°."
+    },
+    {
+      "id": "angle-isosceles-t-daa68676",
+      "type": "command",
+      "prompt": "The angle at the top of an isosceles triangle is 36°. How large is a base angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "72",
+        "72°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 36 = 144`$, and half of that is 72°."
+    },
+    {
+      "id": "angle-isosceles-t-78de0027",
+      "type": "command",
+      "prompt": "The angle at the top of an isosceles triangle is 102°. How large is a base angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "39",
+        "39°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 102 = 78`$, and half of that is 39°."
+    },
+    {
+      "id": "angle-isosceles-c-9e379314",
+      "type": "multiple-choice",
+      "prompt": "The angle at the top of an isosceles triangle is 38°. How large is a base angle? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "71°"
+        },
+        {
+          "id": "B",
+          "text": "86°"
+        },
+        {
+          "id": "C",
+          "text": "142°"
+        },
+        {
+          "id": "D",
+          "text": "38°"
+        }
+      ],
+      "answer": "A",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 38 = 142`$, and half of that is 71°."
+    },
+    {
+      "id": "angle-isosceles-c-3c6f0cc5",
+      "type": "multiple-choice",
+      "prompt": "The angle at the top of an isosceles triangle is 130°. How large is a base angle? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50°"
+        },
+        {
+          "id": "B",
+          "text": "25°"
+        },
+        {
+          "id": "C",
+          "text": "130°"
+        },
+        {
+          "id": "D",
+          "text": "40°"
+        }
+      ],
+      "answer": "B",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 130 = 50`$, and half of that is 25°."
+    },
+    {
+      "id": "angle-isosceles-c-daa68676",
+      "type": "multiple-choice",
+      "prompt": "The angle at the top of an isosceles triangle is 36°. How large is a base angle? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "36°"
+        },
+        {
+          "id": "B",
+          "text": "144°"
+        },
+        {
+          "id": "C",
+          "text": "87°"
+        },
+        {
+          "id": "D",
+          "text": "72°"
+        }
+      ],
+      "answer": "D",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 36 = 144`$, and half of that is 72°."
+    },
+    {
+      "id": "angle-isosceles-c-78de0027",
+      "type": "multiple-choice",
+      "prompt": "The angle at the top of an isosceles triangle is 102°. How large is a base angle? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "102°"
+        },
+        {
+          "id": "B",
+          "text": "54°"
+        },
+        {
+          "id": "C",
+          "text": "39°"
+        },
+        {
+          "id": "D",
+          "text": "78°"
+        }
+      ],
+      "answer": "C",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "The base angles share the rest equally: $`180 - 102 = 78`$, and half of that is 39°."
+    },
+    {
+      "id": "angle-outside-t-9e379375",
+      "type": "command",
+      "prompt": "An exterior angle of a triangle is 117°. One of the two far angles is 53°. How large is the other far angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "64",
+        "64°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "The two far angles make the exterior angle together: $`117 - 53 = 64`$."
+    },
+    {
+      "id": "angle-outside-t-3c6f0d26",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 36° and 73°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "109",
+        "109°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "An exterior angle is as large as the two far angles together: $`36 + 73 = 109`$."
+    },
+    {
+      "id": "angle-outside-t-daa686d7",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 45° and 31°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "76",
+        "76°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "An exterior angle is as large as the two far angles together: $`45 + 31 = 76`$."
+    },
+    {
+      "id": "angle-outside-t-78de0088",
+      "type": "command",
+      "prompt": "An exterior angle of a triangle is 104°. One of the two far angles is 68°. How large is the other far angle? Answer in degrees.",
       "shell": "answer>",
       "accept": [
         "36",
@@ -10561,299 +10767,203 @@
       "match": "math",
       "category": "Triangles",
       "difficulty": "advanced",
-      "explanation": "The two far angles make the exterior angle together: $`111 - 75 = 36`$."
+      "explanation": "The two far angles make the exterior angle together: $`104 - 68 = 36`$."
     },
     {
-      "id": "angle-outside-t-3c6f0cc5",
-      "type": "command",
-      "prompt": "Two angles of a triangle are 25° and 25°. How large is the exterior angle at the third corner? Answer in degrees.",
-      "shell": "answer>",
-      "accept": [
-        "50",
-        "50°"
-      ],
-      "match": "math",
-      "category": "Triangles",
-      "difficulty": "advanced",
-      "explanation": "An exterior angle is as large as the two far angles together: $`25 + 25 = 50`$."
-    },
-    {
-      "id": "angle-outside-t-daa68676",
-      "type": "command",
-      "prompt": "Two angles of a triangle are 76° and 32°. How large is the exterior angle at the third corner? Answer in degrees.",
-      "shell": "answer>",
-      "accept": [
-        "108",
-        "108°"
-      ],
-      "match": "math",
-      "category": "Triangles",
-      "difficulty": "advanced",
-      "explanation": "An exterior angle is as large as the two far angles together: $`76 + 32 = 108`$."
-    },
-    {
-      "id": "angle-outside-t-78de0027",
-      "type": "command",
-      "prompt": "An exterior angle of a triangle is 81°. One of the two far angles is 40°. How large is the other far angle? Answer in degrees.",
-      "shell": "answer>",
-      "accept": [
-        "41",
-        "41°"
-      ],
-      "match": "math",
-      "category": "Triangles",
-      "difficulty": "advanced",
-      "explanation": "The two far angles make the exterior angle together: $`81 - 40 = 41`$."
-    },
-    {
-      "id": "angle-outside-c-9e379314",
+      "id": "angle-outside-c-9e379375",
       "type": "multiple-choice",
-      "prompt": "An exterior angle of a triangle is 111°. One of the two far angles is 75°. How large is the other far angle? Answer in degrees.",
+      "prompt": "An exterior angle of a triangle is 117°. One of the two far angles is 53°. How large is the other far angle? Answer in degrees.",
       "choices": [
         {
           "id": "A",
-          "text": "105°"
+          "text": "64°"
         },
         {
           "id": "B",
-          "text": "36°"
+          "text": "63°"
         },
         {
           "id": "C",
-          "text": "75°"
+          "text": "53°"
         },
         {
           "id": "D",
-          "text": "69°"
+          "text": "127°"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "Triangles",
       "difficulty": "advanced",
-      "explanation": "The two far angles make the exterior angle together: $`111 - 75 = 36`$."
+      "explanation": "The two far angles make the exterior angle together: $`117 - 53 = 64`$."
     },
     {
-      "id": "angle-outside-c-3c6f0cc5",
+      "id": "angle-outside-c-3c6f0d26",
       "type": "multiple-choice",
-      "prompt": "Two angles of a triangle are 25° and 25°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "prompt": "Two angles of a triangle are 36° and 73°. How large is the exterior angle at the third corner? Answer in degrees.",
       "choices": [
         {
           "id": "A",
-          "text": "130°"
+          "text": "71°"
         },
         {
           "id": "B",
-          "text": "155°"
+          "text": "144°"
         },
         {
           "id": "C",
-          "text": "50°"
+          "text": "109°"
         },
         {
           "id": "D",
-          "text": "60°"
+          "text": "107°"
         }
       ],
       "answer": "C",
       "category": "Triangles",
       "difficulty": "advanced",
-      "explanation": "An exterior angle is as large as the two far angles together: $`25 + 25 = 50`$."
+      "explanation": "An exterior angle is as large as the two far angles together: $`36 + 73 = 109`$."
     },
     {
-      "id": "angle-outside-c-daa68676",
+      "id": "angle-outside-c-daa686d7",
       "type": "multiple-choice",
-      "prompt": "Two angles of a triangle are 76° and 32°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "prompt": "Two angles of a triangle are 45° and 31°. How large is the exterior angle at the third corner? Answer in degrees.",
       "choices": [
         {
           "id": "A",
-          "text": "148°"
+          "text": "76°"
         },
         {
           "id": "B",
-          "text": "72°"
-        },
-        {
-          "id": "C",
           "text": "104°"
         },
         {
+          "id": "C",
+          "text": "149°"
+        },
+        {
           "id": "D",
-          "text": "108°"
+          "text": "135°"
         }
       ],
-      "answer": "D",
+      "answer": "A",
       "category": "Triangles",
       "difficulty": "advanced",
-      "explanation": "An exterior angle is as large as the two far angles together: $`76 + 32 = 108`$."
+      "explanation": "An exterior angle is as large as the two far angles together: $`45 + 31 = 76`$."
     },
     {
-      "id": "angle-outside-c-78de0027",
+      "id": "angle-outside-c-78de0088",
       "type": "multiple-choice",
-      "prompt": "An exterior angle of a triangle is 81°. One of the two far angles is 40°. How large is the other far angle? Answer in degrees.",
+      "prompt": "An exterior angle of a triangle is 104°. One of the two far angles is 68°. How large is the other far angle? Answer in degrees.",
       "choices": [
         {
           "id": "A",
-          "text": "40°"
+          "text": "36°"
         },
         {
           "id": "B",
-          "text": "140°"
+          "text": "68°"
         },
         {
           "id": "C",
-          "text": "99°"
+          "text": "112°"
         },
         {
           "id": "D",
-          "text": "41°"
+          "text": "76°"
         }
       ],
-      "answer": "D",
+      "answer": "A",
       "category": "Triangles",
       "difficulty": "advanced",
-      "explanation": "The two far angles make the exterior angle together: $`81 - 40 = 41`$."
+      "explanation": "The two far angles make the exterior angle together: $`104 - 68 = 36`$."
     },
     {
-      "id": "angle-letter-t-9e379375",
+      "id": "angle-letter-t-9e3793d6",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 11`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 86) + (3x + 2) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 17"
+        "x = 23"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 11`$. Add $`11`$ to both sides: $`17 = x`$. So $`x = 17`$."
+      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
     },
     {
-      "id": "angle-letter-t-3c6f0d26",
+      "id": "angle-letter-t-3c6f0d87",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (4x + 14) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 53`$",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "x = 14"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 53`$. Add $`53`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-t-daa686d7",
+      "id": "angle-letter-t-daa68738",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (2x + 19) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 13) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 15"
+        "x = 11"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
     },
     {
-      "id": "angle-letter-t-78de0088",
+      "id": "angle-letter-t-78de00e9",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 113) + (2x + 4) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (2x + 11) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "x = 16"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
     },
     {
-      "id": "angle-letter-c-9e379375",
+      "id": "angle-letter-c-9e3793d6",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 11`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 86) + (3x + 2) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -5`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "B",
-          "text": "$`x = \\frac{185}{7}`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "C",
-          "text": "$`x = 17`$"
+          "text": "$`x = \\frac{1}{2}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 18`$"
+          "text": "$`x = 22`$"
         }
       ],
-      "answer": "C",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 11`$. Add $`11`$ to both sides: $`17 = x`$. So $`x = 17`$."
+      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
     },
     {
-      "id": "angle-letter-c-3c6f0d26",
+      "id": "angle-letter-c-3c6f0d87",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (4x + 14) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 53`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = -5`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 13`$"
-        },
-        {
-          "id": "D",
           "text": "$`x = 14`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
-    },
-    {
-      "id": "angle-letter-c-daa686d7",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (2x + 19) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -15`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 15`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
-    },
-    {
-      "id": "angle-letter-c-78de0088",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 113) + (2x + 4) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 20`$"
         },
         {
           "id": "B",
@@ -10861,17 +10971,71 @@
         },
         {
           "id": "C",
-          "text": "$`x = 60`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "D",
-          "text": "$`x = 21`$"
+          "text": "$`x = -\\frac{25}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 53`$. Add $`53`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-c-daa68738",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 13) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-c-78de00e9",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (2x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
     }
   ],
   "runs": [
@@ -11041,20 +11205,20 @@
         "seed": 14
       },
       "ids": [
-        "angle-parallel-t-02bdacd4",
-        "angle-crossing-t-e035ef41",
-        "angle-outside-c-10039f12",
-        "angle-around-t-02bcb53a",
-        "angle-pair-c-5639fa83",
-        "angle-triangle-c-ee8f6c98",
-        "angle-letter-c-a4f44acf",
-        "angle-around-c-388228c3",
-        "angle-triangle-c-a60066fc",
+        "angle-parallel-c-ef68a725",
+        "angle-crossing-t-5c782d81",
+        "angle-letter-c-c265cec0",
+        "angle-around-c-29a5a145",
+        "angle-pair-c-6ce9bd11",
+        "angle-triangle-t-11675895",
+        "angle-outside-t-415f28f0",
+        "angle-isosceles-t-6469ee88",
         "angle-letter-c-2785652a",
-        "angle-parallel-t-4a8f0b29",
-        "angle-outside-c-f2af4912",
-        "angle-crossing-t-c76238a4",
-        "angle-pair-t-a9c790e8"
+        "angle-triangle-t-4a8f0b29",
+        "angle-isosceles-c-f2af4912",
+        "angle-around-t-c76238a4",
+        "angle-pair-t-a9c790e8",
+        "angle-parallel-c-7a46e87a"
       ]
     }
   ]

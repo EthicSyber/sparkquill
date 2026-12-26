@@ -1294,6 +1294,25 @@ function angleTriangle(rng) {
   );
 }
 
+function angleIsosceles(rng) {
+  const base = rng.int(25, 80);
+  const top = 180 - 2 * base;
+  if (rng.int(0, 1)) {
+    return degrees(
+      `A base angle of an isosceles triangle is ${base}°. How large is the angle at the top?`,
+      top,
+      [base, 180 - base, 90 - Math.floor(base / 2)],
+      `Both base angles are equal: ${f(`180 - ${base} - ${base} = ${top}`)}.`,
+    );
+  }
+  return degrees(
+    `The angle at the top of an isosceles triangle is ${top}°. How large is a base angle?`,
+    base,
+    [top, 180 - top, base + 15],
+    `The base angles share the rest equally: ${f(`180 - ${top} = ${2 * base}`)}, and half of that is ${base}°.`,
+  );
+}
+
 function angleOutside(rng) {
   const [a, b] = [rng.int(25, 85), rng.int(25, 85)];
   if (rng.int(0, 1)) {
@@ -1417,6 +1436,7 @@ export const KINDS = Object.freeze({
   'angle-crossing': kind('angles', 'Lines that cross', 'entry', angleCrossing),
   'angle-parallel': kind('angles', 'Parallel lines', 'intermediate', angleParallel),
   'angle-triangle': kind('angles', 'Triangles', 'entry', angleTriangle),
+  'angle-isosceles': kind('angles', 'Triangles', 'intermediate', angleIsosceles),
   'angle-outside': kind('angles', 'Triangles', 'advanced', angleOutside),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });

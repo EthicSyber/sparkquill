@@ -1049,6 +1049,942 @@
       "answer": "B",
       "category": "GE9: The angles of a triangle",
       "explanation": "$`90 + 90 = 180`$, and that's all there is."
+    },
+    {
+      "id": "ge10-q1",
+      "type": "multiple-choice",
+      "prompt": "Which side lies opposite $`\\angle B`$ in the triangle $`ABC`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`AB`$"
+        },
+        {
+          "id": "B",
+          "text": "$`BC`$"
+        },
+        {
+          "id": "C",
+          "text": "$`AC`$"
+        },
+        {
+          "id": "D",
+          "text": "The longest one"
+        }
+      ],
+      "answer": "C",
+      "category": "GE10: Kinds of triangles",
+      "explanation": "It's named by the two letters that are left over."
+    },
+    {
+      "id": "ge10-q2",
+      "type": "multiple-choice",
+      "prompt": "A triangle has angles of 30° and 55°. What kind is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Acute"
+        },
+        {
+          "id": "B",
+          "text": "Right"
+        },
+        {
+          "id": "C",
+          "text": "Obtuse"
+        },
+        {
+          "id": "D",
+          "text": "Equilateral"
+        }
+      ],
+      "answer": "C",
+      "category": "GE10: Kinds of triangles",
+      "explanation": "The third angle is 95°, and the largest angle decides."
+    },
+    {
+      "id": "ge10-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The side opposite the right angle"
+        },
+        {
+          "id": "B",
+          "text": "Any side of a right triangle"
+        },
+        {
+          "id": "C",
+          "text": "The side at the bottom"
+        },
+        {
+          "id": "D",
+          "text": "The shortest side of a right triangle"
+        }
+      ],
+      "answer": "A",
+      "category": "GE10: Kinds of triangles",
+      "explanation": "The other two sides are the legs."
+    },
+    {
+      "id": "ge10-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every equilateral triangle is isosceles"
+        },
+        {
+          "id": "B",
+          "text": "Every isosceles triangle is equilateral"
+        },
+        {
+          "id": "C",
+          "text": "No right triangle is isosceles"
+        },
+        {
+          "id": "D",
+          "text": "A scalene triangle has two equal sides"
+        }
+      ],
+      "answer": "A",
+      "category": "GE10: Kinds of triangles",
+      "explanation": "Isosceles means that at least two sides are equal."
+    },
+    {
+      "id": "ge11-q1",
+      "type": "multiple-choice",
+      "prompt": "$`\\triangle ABC \\cong \\triangle KLM`$. Which side is as long as $`BC`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`KL`$"
+        },
+        {
+          "id": "B",
+          "text": "$`KM`$"
+        },
+        {
+          "id": "C",
+          "text": "You can't tell without a drawing"
+        },
+        {
+          "id": "D",
+          "text": "$`LM`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE11: Congruent triangles",
+      "explanation": "The second and the third letter, in both names."
+    },
+    {
+      "id": "ge11-q2",
+      "type": "multiple-choice",
+      "prompt": "When you test whether two triangles are congruent, what may you do with one of them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only slide it"
+        },
+        {
+          "id": "B",
+          "text": "Turn it and flip it over"
+        },
+        {
+          "id": "C",
+          "text": "Turn it, but not flip it"
+        },
+        {
+          "id": "D",
+          "text": "Make it larger or smaller"
+        }
+      ],
+      "answer": "B",
+      "category": "GE11: Congruent triangles",
+      "explanation": "Congruent means the same size and shape, wherever and however it lies."
+    },
+    {
+      "id": "ge11-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\triangle ABC \\cong \\triangle DEF`$, $`\\angle A`$ is 40° and $`\\angle F`$ is 60°. How large is $`\\angle B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "80°"
+        },
+        {
+          "id": "D",
+          "text": "100°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE11: Congruent triangles",
+      "explanation": "$`\\angle F`$ matches $`\\angle C`$, so $`180 - 40 - 60 = 80`$."
+    },
+    {
+      "id": "ge11-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the order of the letters matter in $`\\triangle ABC \\cong \\triangle DEF`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It says which corners match"
+        },
+        {
+          "id": "B",
+          "text": "It says which triangle is larger"
+        },
+        {
+          "id": "C",
+          "text": "It must follow the alphabet"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter at all"
+        }
+      ],
+      "answer": "A",
+      "category": "GE11: Congruent triangles",
+      "explanation": "First with first, second with second, third with third."
+    },
+    {
+      "id": "ge12-q1",
+      "type": "multiple-choice",
+      "prompt": "What does SAS need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two sides and any angle"
+        },
+        {
+          "id": "B",
+          "text": "Two angles and the side between them"
+        },
+        {
+          "id": "C",
+          "text": "Two sides and the angle between them"
+        },
+        {
+          "id": "D",
+          "text": "A side and the two angles next to it"
+        }
+      ],
+      "answer": "C",
+      "category": "GE12: Two sides and the angle between",
+      "explanation": "The A stands in the middle, because the angle does."
+    },
+    {
+      "id": "ge12-q2",
+      "type": "multiple-choice",
+      "prompt": "You know that $`AB = DE`$ and $`BC = EF`$. Which angles must be equal, so that SAS works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\angle B`$ and $`\\angle E`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\angle A`$ and $`\\angle D`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\angle C`$ and $`\\angle F`$"
+        },
+        {
+          "id": "D",
+          "text": "Any pair will do"
+        }
+      ],
+      "answer": "A",
+      "category": "GE12: Two sides and the angle between",
+      "explanation": "$`AB`$ and $`BC`$ meet at $`B`$."
+    },
+    {
+      "id": "ge12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do two sides and an angle that isn't between them prove nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle could be larger than 90°"
+        },
+        {
+          "id": "B",
+          "text": "The second side may reach the line in two places"
+        },
+        {
+          "id": "C",
+          "text": "The sides could be equally long"
+        },
+        {
+          "id": "D",
+          "text": "They're only true for right triangles"
+        }
+      ],
+      "answer": "B",
+      "category": "GE12: Two sides and the angle between",
+      "explanation": "So there can be two different triangles with the same three parts."
+    },
+    {
+      "id": "ge12-q4",
+      "type": "multiple-choice",
+      "prompt": "Two segments cut each other in half where they cross. Which part do vertical angles give you for SAS?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A pair of equal sides"
+        },
+        {
+          "id": "B",
+          "text": "The third side"
+        },
+        {
+          "id": "C",
+          "text": "A right angle"
+        },
+        {
+          "id": "D",
+          "text": "The angle between the halves"
+        }
+      ],
+      "answer": "D",
+      "category": "GE12: Two sides and the angle between",
+      "explanation": "The two halves are the sides, and the vertical angles lie between them."
+    },
+    {
+      "id": "ge13-q1",
+      "type": "multiple-choice",
+      "prompt": "Two triangles have the same three angles. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're congruent"
+        },
+        {
+          "id": "B",
+          "text": "They have the same shape"
+        },
+        {
+          "id": "C",
+          "text": "They have the same size"
+        },
+        {
+          "id": "D",
+          "text": "They have the same longest side"
+        }
+      ],
+      "answer": "B",
+      "category": "GE13: Two angles and a side",
+      "explanation": "One can be a larger copy of the other. To be congruent, at least one side has to match."
+    },
+    {
+      "id": "ge13-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does AAS follow from ASA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two sides give you the third one"
+        },
+        {
+          "id": "B",
+          "text": "The side can be moved"
+        },
+        {
+          "id": "C",
+          "text": "All sides are equal"
+        },
+        {
+          "id": "D",
+          "text": "Two angles give you the third one"
+        }
+      ],
+      "answer": "D",
+      "category": "GE13: Two angles and a side",
+      "explanation": "The angles add up to 180°, so your side lies between two known angles after all."
+    },
+    {
+      "id": "ge13-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\angle A = \\angle D`$, $`\\angle B = \\angle E`$ and $`AB = DE`$. Which rule is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ASA"
+        },
+        {
+          "id": "B",
+          "text": "SAS"
+        },
+        {
+          "id": "C",
+          "text": "AAS"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "A",
+      "category": "GE13: Two angles and a side",
+      "explanation": "$`AB`$ lies between the angles at $`A`$ and $`B`$."
+    },
+    {
+      "id": "ge13-q4",
+      "type": "multiple-choice",
+      "prompt": "From two lighthouses you measure the angle to a ship. Why is that enough to find it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ships don't move fast"
+        },
+        {
+          "id": "B",
+          "text": "The angles make 180° together"
+        },
+        {
+          "id": "C",
+          "text": "The ship is equally far from both"
+        },
+        {
+          "id": "D",
+          "text": "Two different lines cross at one point at most"
+        }
+      ],
+      "answer": "D",
+      "category": "GE13: Two angles and a side",
+      "explanation": "The distance between the lighthouses is the side, and the angles are at its ends."
+    },
+    {
+      "id": "ge14-q1",
+      "type": "multiple-choice",
+      "prompt": "The angle at the top of an isosceles triangle is 50°. How large is each base angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50°"
+        },
+        {
+          "id": "B",
+          "text": "80°"
+        },
+        {
+          "id": "C",
+          "text": "130°"
+        },
+        {
+          "id": "D",
+          "text": "65°"
+        }
+      ],
+      "answer": "D",
+      "category": "GE14: Isosceles triangles",
+      "explanation": "$`180 - 50 = 130`$, shared by two equal angles."
+    },
+    {
+      "id": "ge14-q2",
+      "type": "multiple-choice",
+      "prompt": "How large is every angle of an equilateral triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the size"
+        },
+        {
+          "id": "D",
+          "text": "60°"
+        }
+      ],
+      "answer": "D",
+      "category": "GE14: Isosceles triangles",
+      "explanation": "All three are equal and make 180° together."
+    },
+    {
+      "id": "ge14-q3",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are equal. What do you know about its sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All three sides are equal"
+        },
+        {
+          "id": "B",
+          "text": "The side between those angles is the longest"
+        },
+        {
+          "id": "C",
+          "text": "The sides opposite those angles are equal"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "GE14: Isosceles triangles",
+      "explanation": "It's the converse of the rule about base angles, and it has its own proof."
+    },
+    {
+      "id": "ge14-q4",
+      "type": "multiple-choice",
+      "prompt": "An isosceles triangle has an angle of 120°. How large are the other two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120° and 60°"
+        },
+        {
+          "id": "B",
+          "text": "60° each"
+        },
+        {
+          "id": "C",
+          "text": "30° each"
+        },
+        {
+          "id": "D",
+          "text": "It could be two different answers"
+        }
+      ],
+      "answer": "C",
+      "category": "GE14: Isosceles triangles",
+      "explanation": "The angle of 120° can't be a base angle, because two of them would be more than 180°."
+    },
+    {
+      "id": "ge15-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you find so many triangles in bridges and cranes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs the least steel of all shapes"
+        },
+        {
+          "id": "B",
+          "text": "A triangle can't be pushed out of shape"
+        },
+        {
+          "id": "C",
+          "text": "It has the largest area"
+        },
+        {
+          "id": "D",
+          "text": "Its angles are always 60°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE15: Three sides",
+      "explanation": "Three side lengths leave no choice for the angles. Four do."
+    },
+    {
+      "id": "ge15-q2",
+      "type": "multiple-choice",
+      "prompt": "You draw a side of 7 and two circles, with radius 5 around one end and radius 4 around the other. What do you find where they cross?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The middle of the side"
+        },
+        {
+          "id": "B",
+          "text": "The center of the triangle"
+        },
+        {
+          "id": "C",
+          "text": "A right angle"
+        },
+        {
+          "id": "D",
+          "text": "The third corner of a triangle"
+        }
+      ],
+      "answer": "D",
+      "category": "GE15: Three sides",
+      "explanation": "The crossing point is 5 away from one end and 4 away from the other."
+    },
+    {
+      "id": "ge15-q3",
+      "type": "multiple-choice",
+      "prompt": "Which set of parts doesn't fix a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Three sides"
+        },
+        {
+          "id": "B",
+          "text": "Two angles and a side"
+        },
+        {
+          "id": "C",
+          "text": "Two sides and an angle opposite one of them"
+        },
+        {
+          "id": "D",
+          "text": "Two sides and the angle between"
+        }
+      ],
+      "answer": "C",
+      "category": "GE15: Three sides",
+      "explanation": "With that set there can be two different triangles."
+    },
+    {
+      "id": "ge15-q4",
+      "type": "multiple-choice",
+      "prompt": "In the four-sided figure $`ABCD`$, $`AB = CD`$ and $`BC = DA`$. What do you draw to prove something about it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle around $`A`$"
+        },
+        {
+          "id": "B",
+          "text": "The midpoint of $`AB`$"
+        },
+        {
+          "id": "C",
+          "text": "The segment $`AC`$"
+        },
+        {
+          "id": "D",
+          "text": "A line parallel to $`AB`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE15: Three sides",
+      "explanation": "It makes two triangles that share a side, and then SSS fits."
+    },
+    {
+      "id": "ge16-q1",
+      "type": "multiple-choice",
+      "prompt": "Two triangles are congruent by SAS. What else do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The third sides and the other two angles match, too"
+        },
+        {
+          "id": "B",
+          "text": "Only that the areas are equal"
+        },
+        {
+          "id": "C",
+          "text": "That both have a right angle"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, SAS is the end of the proof"
+        }
+      ],
+      "answer": "A",
+      "category": "GE16: Put congruence to use",
+      "explanation": "You put in three parts and get all six."
+    },
+    {
+      "id": "ge16-q2",
+      "type": "multiple-choice",
+      "prompt": "A proof should show that $`\\angle A = \\angle D`$. Which reason isn't allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSS, and then matching angles"
+        },
+        {
+          "id": "B",
+          "text": "ASA with two other angles"
+        },
+        {
+          "id": "C",
+          "text": "SAS with $`\\angle A = \\angle D`$ as one of the parts"
+        },
+        {
+          "id": "D",
+          "text": "Alternate interior angles"
+        }
+      ],
+      "answer": "C",
+      "category": "GE16: Put congruence to use",
+      "explanation": "That would be circular: it uses what it should prove."
+    },
+    {
+      "id": "ge16-q3",
+      "type": "multiple-choice",
+      "prompt": "You bisect an angle with a compass. Which rule shows that the halves are equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ASA"
+        },
+        {
+          "id": "B",
+          "text": "AAS"
+        },
+        {
+          "id": "C",
+          "text": "SSS"
+        },
+        {
+          "id": "D",
+          "text": "HL"
+        }
+      ],
+      "answer": "C",
+      "category": "GE16: Put congruence to use",
+      "explanation": "Two pairs of equal distances, and the ray itself belongs to both triangles."
+    },
+    {
+      "id": "ge16-q4",
+      "type": "multiple-choice",
+      "prompt": "$`P`$ is as far from $`A`$ as from $`B`$. Where does it lie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the midpoint of $`AB`$"
+        },
+        {
+          "id": "B",
+          "text": "On the perpendicular bisector of $`AB`$"
+        },
+        {
+          "id": "C",
+          "text": "On the line $`AB`$"
+        },
+        {
+          "id": "D",
+          "text": "On a circle around $`A`$ and $`B`$"
+        }
+      ],
+      "answer": "B",
+      "category": "GE16: Put congruence to use",
+      "explanation": "The midpoint is one such point, but there are endlessly many."
+    },
+    {
+      "id": "ge17-q1",
+      "type": "multiple-choice",
+      "prompt": "Two right triangles have the same hypotenuse and one leg the same. Are they congruent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, by SAS"
+        },
+        {
+          "id": "B",
+          "text": "Yes, by HL"
+        },
+        {
+          "id": "C",
+          "text": "Not always"
+        },
+        {
+          "id": "D",
+          "text": "Only if both legs are equally long"
+        }
+      ],
+      "answer": "B",
+      "category": "GE17: Right triangles",
+      "explanation": "Put back to back, they make an isosceles triangle."
+    },
+    {
+      "id": "ge17-q2",
+      "type": "multiple-choice",
+      "prompt": "Two right triangles have legs of 5 and 12. Which rule shows that they're congruent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "HL"
+        },
+        {
+          "id": "B",
+          "text": "AAS"
+        },
+        {
+          "id": "C",
+          "text": "SAS"
+        },
+        {
+          "id": "D",
+          "text": "SSS"
+        }
+      ],
+      "answer": "C",
+      "category": "GE17: Right triangles",
+      "explanation": "The right angle lies between the legs."
+    },
+    {
+      "id": "ge17-q3",
+      "type": "multiple-choice",
+      "prompt": "A triangle has angles of 30°, 60° and 90°, and a hypotenuse of 14. How long is the shortest side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "14"
+        },
+        {
+          "id": "B",
+          "text": "28"
+        },
+        {
+          "id": "C",
+          "text": "4.7"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "D",
+      "category": "GE17: Right triangles",
+      "explanation": "It lies opposite 30°, and it's half of the hypotenuse."
+    },
+    {
+      "id": "ge17-q4",
+      "type": "multiple-choice",
+      "prompt": "What do all points on the bisector of an angle have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equally far from the vertex"
+        },
+        {
+          "id": "B",
+          "text": "They lie on one circle"
+        },
+        {
+          "id": "C",
+          "text": "They're equally far from both sides of the angle"
+        },
+        {
+          "id": "D",
+          "text": "They're the midpoints of its sides"
+        }
+      ],
+      "answer": "C",
+      "category": "GE17: Right triangles",
+      "explanation": "The two perpendicular segments are matching sides of congruent triangles."
+    },
+    {
+      "id": "ge18-q1",
+      "type": "multiple-choice",
+      "prompt": "The angles of a triangle are $`\\angle A`$ = 45°, $`\\angle B`$ = 75° and $`\\angle C`$ = 60°. Which side is the longest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`AC`$"
+        },
+        {
+          "id": "B",
+          "text": "$`AB`$"
+        },
+        {
+          "id": "C",
+          "text": "$`BC`$"
+        },
+        {
+          "id": "D",
+          "text": "You need the lengths for that"
+        }
+      ],
+      "answer": "A",
+      "category": "GE18: Which side is the longest?",
+      "explanation": "It lies opposite the largest angle, the one at $`B`$."
+    },
+    {
+      "id": "ge18-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these can be the sides of a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5, 6 and 10"
+        },
+        {
+          "id": "B",
+          "text": "3, 4 and 8"
+        },
+        {
+          "id": "C",
+          "text": "2, 7 and 9"
+        },
+        {
+          "id": "D",
+          "text": "1, 5 and 7"
+        }
+      ],
+      "answer": "A",
+      "category": "GE18: Which side is the longest?",
+      "explanation": "The two shorter ones must be longer than the third together: $`5 + 6 = 11`$."
+    },
+    {
+      "id": "ge18-q3",
+      "type": "multiple-choice",
+      "prompt": "Two sides of a triangle are 6 and 10. What do you know about the third one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's between 6 and 10"
+        },
+        {
+          "id": "B",
+          "text": "It's between 4 and 16"
+        },
+        {
+          "id": "C",
+          "text": "It's less than 10"
+        },
+        {
+          "id": "D",
+          "text": "It's exactly 8"
+        }
+      ],
+      "answer": "B",
+      "category": "GE18: Which side is the longest?",
+      "explanation": "It lies between the difference and the sum of the other two."
+    },
+    {
+      "id": "ge18-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the hypotenuse always longer than each leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's drawn slanted"
+        },
+        {
+          "id": "B",
+          "text": "It's the sum of the legs"
+        },
+        {
+          "id": "C",
+          "text": "The legs are always equal"
+        },
+        {
+          "id": "D",
+          "text": "It lies opposite the largest angle"
+        }
+      ],
+      "answer": "D",
+      "category": "GE18: Which side is the longest?",
+      "explanation": "No angle in a right triangle can be larger than the right one."
     }
   ]
 }

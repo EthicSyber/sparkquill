@@ -1,10 +1,10 @@
 ---
 title: "Geometry from the ground up"
 summary: "Learn geometry one idea at a time, from a single point to proofs you write yourself. Every rule comes with the reason it's true, and most pictures can be moved."
-project: angles, parallel lines and triangles, measured, calculated and proved
+project: angles, parallel lines and congruent triangles, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles]
+decks: [lines-and-angles, congruent-triangles]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -46,6 +46,20 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles) has n
 | GE8 | A proof is a list of steps with a reason for each |
 | GE9 | One extra line shows that every triangle has 180° |
 
+### Unit 2: Congruent triangles
+
+| Lesson | The new idea |
+|---|---|
+| GE10 | Triangles have kinds, and every angle has an opposite side |
+| GE11 | Two triangles that fit on each other match in six parts |
+| GE12 | Two sides and the angle between them leave no choice |
+| GE13 | Two angles and a side do the same, but three angles don't |
+| GE14 | Equal sides lie opposite equal angles |
+| GE15 | Three sides make only one triangle, so it can't wobble |
+| GE16 | Three equal parts give you three more for free |
+| GE17 | With a right angle, two sides are always enough |
+| GE18 | The longest side lies opposite the largest angle |
+
 ### What comes next
 
-Congruent triangles: when are two triangles the same, and how little do you have to know to be sure? After that come polygons, similar shapes, right triangles, circles, area and volume, and shapes on a grid.
+Shapes with four sides and more: what's special about a parallelogram, and how large are the angles of a polygon? After that come similar shapes, right triangles, circles, area and volume, and shapes on a grid.

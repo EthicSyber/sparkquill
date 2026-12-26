@@ -980,6 +980,16 @@ def _angle_triangle(rng: Rng) -> Made:
                  f"The angles of a triangle make 180° together: {_f(f'180 - {a} - {b} = {c}')}.")
 
 
+def _angle_isosceles(rng: Rng) -> Made:
+    base = rng.int(25, 80)
+    top = 180 - 2 * base
+    if rng.int(0, 1):
+        return _degrees(f"A base angle of an isosceles triangle is {base}°. How large is the angle at the top?", top, [base, 180 - base, 90 - base // 2],
+                        f"Both base angles are equal: {_f(f'180 - {base} - {base} = {top}')}.")
+    return _degrees(f"The angle at the top of an isosceles triangle is {top}°. How large is a base angle?", base, [top, 180 - top, base + 15],
+                    f"The base angles share the rest equally: {_f(f'180 - {top} = {2 * base}')}, and half of that is {base}°.")
+
+
 def _angle_outside(rng: Rng) -> Made:
     a, b = rng.int(25, 85), rng.int(25, 85)
     if rng.int(0, 1):
@@ -1082,6 +1092,7 @@ KINDS: dict[str, Kind] = {
     "angle-crossing": Kind("angles", "Lines that cross", "entry", _angle_crossing),
     "angle-parallel": Kind("angles", "Parallel lines", "intermediate", _angle_parallel),
     "angle-triangle": Kind("angles", "Triangles", "entry", _angle_triangle),
+    "angle-isosceles": Kind("angles", "Triangles", "intermediate", _angle_isosceles),
     "angle-outside": Kind("angles", "Triangles", "advanced", _angle_outside),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }

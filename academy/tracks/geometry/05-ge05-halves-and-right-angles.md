@@ -37,7 +37,7 @@ show "Angle with the road" = angle(P, Q, R)
 The shortest way hits the road at a right angle. Every other way is slanted, and longer. So that's what is meant by the **distance** from a point to a line: the length of the perpendicular segment.
 
 > [!NOTE]
-> Why every other way is longer follows from the Pythagorean theorem, and that comes later in this track. Until then, take it from the drawing.
+> Why every other way is longer, you'll prove in [GE18](/tracks/geometry/ge18-the-longest-side). Until then, take it from the drawing.
 
 ## Cut an angle in half
 

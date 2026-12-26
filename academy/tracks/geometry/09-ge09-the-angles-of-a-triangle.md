@@ -174,4 +174,4 @@ Find the angle.
 
 ## Checkpoint
 
-That's unit 1. Test yourself with [Lines and angles](/decks/lines-and-angles), or practice with new numbers on every run in [Endless angles](/decks/generate:angles). The next unit asks when two triangles are the same.
+That's unit 1. Test yourself with [Lines and angles](/decks/lines-and-angles), or practice with new numbers on every run in [Endless angles](/decks/generate:angles). The next unit asks when two triangles are the same, and begins with their names: [GE10](/tracks/geometry/ge10-kinds-of-triangles).
