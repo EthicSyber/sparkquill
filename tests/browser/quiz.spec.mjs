@@ -188,3 +188,23 @@ test('an exam can be handed in early', async ({ page }) => {
   await page.getByRole('button', { name: 'Hand in' }).click();
   await expect(page.locator('.results__score')).toHaveText('25%');
 });
+
+test('a quiz loads the math core and the question generator only when it needs them', async ({ page }) => {
+  const loaded = () =>
+    page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .map((e) => /core\/(math\/kit|generate)\.js/.exec(e.name)?.[1])
+        .filter(Boolean)
+        .sort(),
+    );
+  for (const [deck, parts] of [
+    ['python', []],
+    ['algebra-quiz', ['math/kit']],
+    ['generate:subnetting', ['generate', 'math/kit']],
+  ]) {
+    await open(page, `play.html?deck=${deck}`);
+    await expect(page.getByRole('button', { name: 'Start run' })).toBeVisible();
+    expect(await loaded(), deck).toEqual(parts);
+  }
+});

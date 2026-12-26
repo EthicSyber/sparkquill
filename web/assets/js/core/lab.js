@@ -1096,13 +1096,13 @@ export async function loadLabCatalog({ base = 'labs/', ...opts } = {}) {
   return validateLabCatalog(await fetchJson(`${base}index.json`, opts));
 }
 
-/** Find a lab by id in the catalog, fetch and validate it. */
-export async function loadLab(id, { base = 'labs/', ...opts } = {}) {
+/** Find a lab by id in the catalog (fetched unless it is given), fetch and validate it. */
+export async function loadLab(id, { base = 'labs/', catalog = null, ...opts } = {}) {
   if (typeof id !== 'string' || !id) {
     throw new DeckLoadError('No lab was chosen.', { code: ErrorCode.LAB_NOT_FOUND, hint: 'Pick a lab from the list.' });
   }
-  const catalog = await loadLabCatalog({ base, ...opts });
-  const entry = catalog.labs.find((l) => l.id === id);
+  const { labs } = catalog ?? (await loadLabCatalog({ base, ...opts }));
+  const entry = labs.find((l) => l.id === id);
   if (!entry) throw new DeckLoadError(`There is no lab called "${id}".`, { code: ErrorCode.LAB_NOT_FOUND, hint: 'Pick a lab from the list.' });
   const lab = validateLab(await fetchJson(`${base}${entry.file}`, opts), { source: `Lab "${entry.title}"` });
   if (lab.id !== entry.id) {

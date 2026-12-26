@@ -12,32 +12,12 @@
 import { InvalidArgumentError, QuizStateError, ErrorCode } from './errors.js';
 import { createRng, newSeed } from './random.js';
 import { DIFFICULTIES, LIMITS, validateQuestion } from './schema.js';
+import { GENERATE_PREFIX, TOPICS } from './topics.js';
 
-/** Decks of this kind are played as play.html?deck=generate:<topic>. */
-export const GENERATE_PREFIX = 'generate:';
+export { GENERATE_PREFIX, TOPICS };
 
 /** How answers are given: a mix, all typed, or all multiple choice. */
 export const STYLES = Object.freeze(['mixed', 'typed', 'choice']);
-
-export const TOPICS = Object.freeze([
-  {
-    id: 'subnetting',
-    title: 'Endless subnetting',
-    about: 'Masks, network and broadcast addresses, host ranges, sizing and summary routes.',
-    tag: 'networking',
-  },
-  { id: 'wildcard', title: 'Endless wildcard masks', about: 'Wildcard masks and the ACL and OSPF lines that use them.' },
-  { id: 'numbers', title: 'Endless binary and hex', about: 'Binary, decimal and hexadecimal, both ways, and powers of two.' },
-  { id: 'routing', title: 'Endless route selection', about: 'Administrative distance, longest match, OSPF cost and the EIGRP metric.' },
-  { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
-  {
-    id: 'equations',
-    title: 'Endless equations',
-    about: 'Linear equations from one step to letters on both sides, inequalities and pairs of equations.',
-    tag: 'math',
-  },
-  { id: 'quadratics', title: 'Endless factoring and quadratics', about: 'Multiplying out, factoring, and solving quadratic equations.' },
-]);
 
 /* -------------------------------------------------------- random numbers */
 

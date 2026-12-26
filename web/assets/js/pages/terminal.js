@@ -18,7 +18,6 @@ import { awardPanel, profileCard, topicPanel } from '../ui/profile.js';
 import { showUnlocked } from '../ui/achievements.js';
 import { checkTopics } from '../core/exams.js';
 import { guideLinks } from '../ui/guides.js';
-import { openShareDialog } from '../ui/share.js';
 import { tagFilters, tagItems } from '../ui/tags.js';
 import { createTerm, keyHints } from '../ui/term.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -33,10 +32,9 @@ boot(async ({ store }) => {
   }
 
   mount(stage, h('p', { class: 'loading' }, 'Booting lab…'));
-  const lab = await findLab(labId, { store });
   const own = labId.startsWith(CUSTOM);
-  // Only extra reading, so a lab works without them.
-  const catalog = own ? null : await loadLabCatalog().catch(() => null);
+  const catalog = own ? null : await loadLabCatalog();
+  const lab = await findLab(labId, { store, catalog });
   const guides = catalog?.labs.find((l) => l.id === lab.id)?.guides;
   const saveId = own ? labId : lab.id; // a lab of your own never touches the results of a published one
   document.title = `${lab.title} · ${SITE_NAME} Terminal Lab`;
@@ -461,8 +459,10 @@ boot(async ({ store }) => {
         'Delete',
       );
     const edit = (l) => h('a', { class: 'btn btn--ghost', href: `lab-builder.html?lab=${encodeURIComponent(l.id)}` }, 'Edit');
-    const share = (l) =>
-      h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openShareDialog(store, 'lab', loadCustomLabs(store)[l.id]) }, 'Share');
+    // The dialog and what packs a link load with the first press.
+    const openShare = (l) =>
+      import('../ui/share.js').then(({ openShareDialog }) => openShareDialog(store, 'lab', loadCustomLabs(store)[l.id])).catch(toastError);
+    const share = (l) => h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openShare(l) }, 'Share');
     mount(
       $('#your-labs'),
       h('h2', { class: 'section-title' }, 'Your labs'),

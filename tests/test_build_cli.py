@@ -56,6 +56,21 @@ def test_every_script_and_style_address_is_stamped(tmp_path):
     assert len(stamps) == 1 and re.fullmatch(r"\?v=[0-9a-f]{12}", stamps.pop())
 
 
+def test_a_page_names_every_script_it_needs(project):
+    out = build(Project(project)).out
+    page = (out / "play.html").read_text(encoding="utf-8")
+    named = re.findall(r'<link rel="modulepreload" href="([^"?]+)\?v=[0-9a-f]{12}">', page)
+    assert len(named) == len(set(named)) > 20
+    known = {"assets/js/pages/play.js", *named}
+    for name in known:
+        text = (out / name).read_text(encoding="utf-8")
+        for path in re.findall(r"""^(?:import\s*|(?:import|export)[^'"();]*\bfrom\s*)['"](\.{1,2}/[^'"?]+\.js)""", text, re.MULTILINE):
+            assert ((out / name).parent / path).resolve().relative_to(out.resolve()).as_posix() in known, (name, path)
+    # What loads later stays out of the list, or every quiz would wait for it.
+    assert not known & {"assets/js/core/generate.js", "assets/js/core/math/kit.js", "assets/js/core/math/algebra.js"}
+    assert "modulepreload" not in (out / "runner.html").read_text(encoding="utf-8")
+
+
 def test_the_stamp_changes_with_any_script(project):
     p = Project(project)
     script = project / "web/assets/js/core/errors.js"

@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.25.1] - 2026-12-26
+
+### Changed
+
+- **Quizzes and labs open faster**, most of all on a phone. A quiz loads the math tools only when its deck has math in it, and the question generator only for endless questions. A lab asks for the list of labs once instead of twice, and loads the Share dialog when you press Share.
+- A page names all of its scripts at the top, so the browser fetches them together instead of finding them one after another.
+
+### Fixed
+
+- The speed check on GitHub failed for the quiz page and the lab page, which scored 94 with a limit of 95, and that held back the site.
+
 ## [2.25.0] - 2026-12-26
 
 ### Added
@@ -2413,7 +2424,16 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.17.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.25.1...HEAD
+[2.25.1]: https://github.com/EthicSyber/sparkquill/compare/v2.25.0...v2.25.1
+[2.25.0]: https://github.com/EthicSyber/sparkquill/compare/v2.24.0...v2.25.0
+[2.24.0]: https://github.com/EthicSyber/sparkquill/compare/v2.23.0...v2.24.0
+[2.23.0]: https://github.com/EthicSyber/sparkquill/compare/v2.22.0...v2.23.0
+[2.22.0]: https://github.com/EthicSyber/sparkquill/compare/v2.21.0...v2.22.0
+[2.21.0]: https://github.com/EthicSyber/sparkquill/compare/v2.20.0...v2.21.0
+[2.20.0]: https://github.com/EthicSyber/sparkquill/compare/v2.19.0...v2.20.0
+[2.19.0]: https://github.com/EthicSyber/sparkquill/compare/v2.18.0...v2.19.0
+[2.18.0]: https://github.com/EthicSyber/sparkquill/compare/v2.17.0...v2.18.0
 [2.17.0]: https://github.com/EthicSyber/sparkquill/compare/v2.16.0...v2.17.0
 [2.16.0]: https://github.com/EthicSyber/sparkquill/compare/v2.15.0...v2.16.0
 [2.15.0]: https://github.com/EthicSyber/sparkquill/compare/v2.14.0...v2.15.0

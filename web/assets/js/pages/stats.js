@@ -3,7 +3,7 @@ import { boot, setUpWideTables } from '../ui/shell.js';
 import { h, mount, $, download } from '../ui/dom.js';
 import { chart } from '../ui/chart.js';
 import { loadCatalog, loadCustomDecks } from '../core/decks.js';
-import { GENERATE_PREFIX, TOPICS } from '../core/generate.js';
+import { GENERATE_PREFIX, TOPICS } from '../core/topics.js';
 import { localDay, streakDays } from '../core/gamify.js';
 import { Keys, loadProfile } from '../core/storage.js';
 import { cardTotals, categoryStats, deckStats, questionsCsv, readRuns, runsCsv, scoreTrend } from '../core/stats.js';

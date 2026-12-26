@@ -1,5 +1,4 @@
 /** Play page (play.html?deck=<id>): setup → questions → results. */
-import '../core/math/kit.js';
 import { VERSION, boot } from '../ui/shell.js';
 import { h, mount, $, param, richText, exhibit, download, mathLine, mathWords, typedMath, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
@@ -7,7 +6,6 @@ import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
 import { guideLinks } from '../ui/guides.js';
 import { EXAM_PREFIX, TOPIC_PREFIX, checkTopics, loadTopicDeck } from '../core/exams.js';
-import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from '../core/generate.js';
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace, mockPlan } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
 import { answerIds, matchingOptions, rightText } from '../core/schema.js';
@@ -24,6 +22,8 @@ import { REPOSITORY, SITE_NAME } from '../core/site.js';
 import { allowsKey } from '../ui/shortcuts.js';
 import { tagItems } from '../ui/tags.js';
 import { examNames } from '../core/tags.js';
+import { usesMath } from '../core/mathkit.js';
+import { GENERATE_PREFIX } from '../core/topics.js';
 
 const KEYS = '12345678';
 /** Longer than this on one question means the player left it open and walked away. */
@@ -106,12 +106,18 @@ boot(async ({ store }) => {
   const topic = deckId?.startsWith(GENERATE_PREFIX) ? deckId.slice(GENERATE_PREFIX.length) : null;
   const savedOrder = store.get(sessionKey)?.order;
   const savedIds = Array.isArray(savedOrder) ? savedOrder.filter((id) => typeof id === 'string') : [];
+  // The math core and the question generator are large, so a run loads only what it needs. The build
+  // has checked the formulas of a published deck; any other deck is checked here, with the math core.
+  const loadMath = () => import('../core/math/kit.js');
+  if (topic !== null || study !== null || deckId?.startsWith('custom:')) await loadMath();
+  const generator = topic === null ? null : await import('../core/generate.js');
   let loaded;
-  if (topic !== null) loaded = { deck: generatedDeck(topic, savedIds) };
+  if (generator) loaded = { deck: generator.generatedDeck(topic, savedIds) };
   else if (study !== null) loaded = await loadStudyDeck(deckId, { store, savedIds });
   else if (deckId?.startsWith(TOPIC_PREFIX) || deckId?.startsWith(EXAM_PREFIX)) loaded = { deck: await loadTopicDeck(deckId, { store }) };
   else loaded = await loadDeck(deckId, { store });
   let { deck } = loaded;
+  if (usesMath(deck)) await loadMath();
   /** What a paused run is restored from: a study run may hold questions that are no longer on its list. */
   let resumeDeck = loaded.all ?? deck;
   /** Where a question is remembered: its own deck, also in a study run. */
@@ -384,7 +390,7 @@ boot(async ({ store }) => {
       return;
     }
 
-    const offered = topic === null ? null : topicOptions(topic);
+    const offered = generator?.topicOptions(topic) ?? null;
     const difficulties = offered?.difficulties ?? deckDifficulties(deck);
     /** A study run is narrowed down by deck; its categories come from everywhere. */
     const groupOf = (q) => (study ? q.source.title : q.category);
@@ -609,9 +615,9 @@ boot(async ({ store }) => {
   /** Start a run of new questions with the settings in `generated`. */
   function startGenerated() {
     const { examMinutes, ...options } = generated;
-    const fresh = generatedDeck(
+    const fresh = generator.generatedDeck(
       topic,
-      generateQuestions(topic, options).map((q) => q.id),
+      generator.generateQuestions(topic, options).map((q) => q.id),
     );
     // The questions come in a random order with shuffled choices already.
     session = QuizSession.create(fresh, { shuffleQuestions: false, shuffleChoices: false, examMinutes });

@@ -4,9 +4,9 @@
  */
 import { DeckLoadError, ImportExportError, LegacyFormatError, ErrorCode, wrapError } from './errors.js';
 import { validateCatalog, validateDeck, DECK_SCHEMA } from './schema.js';
-import { GENERATE_PREFIX, TOPICS, generatedDeck } from './generate.js';
 import { Keys } from './storage.js';
 import { STUDY_KINDS, forget, studyRefs } from './study.js';
+import { GENERATE_PREFIX, TOPICS } from './topics.js';
 
 export const FETCH_TIMEOUT_MS = 10000;
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
@@ -162,6 +162,7 @@ export async function loadStudyDeck(id, { store, savedIds = [], ...opts }) {
   const load = async (d) => {
     if (!d.startsWith(GENERATE_PREFIX)) return (await loadDeck(d, { store, catalog, ...opts })).deck;
     const ids = [...refs, ...saved].filter((r) => r.deckId === d).map((r) => r.id);
+    const { generatedDeck } = await import('./generate.js');
     return generatedDeck(d.slice(GENERATE_PREFIX.length), ids);
   };
   const decks = new Map(await Promise.all(deckIds.map(async (d) => [d, await load(d)])));

@@ -32,7 +32,7 @@ Output: the web app, canonical deck and lab files, the exam topics, generated ``
 lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
 ``offline.json`` (what a browser downloads for offline use, see :mod:`sparkquill.offline`) and
 ``build-info.json`` with a SHA-256 for every file. Script and stylesheet addresses
-carry a hash of the code (see :func:`stamp_assets`).
+carry a hash of the code (see :func:`stamp_assets`), and a page names all its scripts in its head (see :func:`preload_modules`).
 """
 from __future__ import annotations
 
@@ -425,6 +425,37 @@ ASSET_LINK = re.compile(r'((?:src|href)="(?:\.\./)*assets/(?:js|css)/[^"?#]+)(")
 JS_IMPORT = re.compile(r"""((?:\bfrom|\bimport)\s*\(?\s*(['"])\.{1,2}/[^'"?#\n]+\.js)(\2)""")
 
 
+#: The script of a page, and a static import at the start of a line (``import()`` loads later, so it doesn't count).
+PAGE_MODULE = re.compile(r'^([ \t]*)<script type="module" src="(assets/js/[^"?#]+)"></script>\n', re.MULTILINE)
+STATIC_IMPORT = re.compile(r"""^(?:import|export)\b(?:[^'";()]*\bfrom)?\s*(['"])(\.{1,2}/[^'"?#\n]+\.js)\1;""", re.MULTILINE)
+
+
+def module_graph(out_dir: Path, script: str) -> list[str]:
+    """Every script that ``script`` needs before it can run, nearest first, without ``script`` itself."""
+    found = [script]
+    for name in found:  # grows while it is read
+        for _, target in STATIC_IMPORT.findall((out_dir / name).read_text(encoding="utf-8")):
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(name), target))
+            if path not in found and (out_dir / path).is_file():
+                found.append(path)
+    return found[1:]
+
+
+def preload_modules(out_dir: Path) -> None:
+    """Name every script a page needs in its head, so the browser fetches them all at once.
+
+    Without this it finds the imports of a script only after that script has arrived, and a page
+    waits for one trip to the server per level of imports. Lesson pages show their text without
+    any script, so only the pages at the top of the site get the list.
+    """
+    for page in sorted(out_dir.glob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        match = PAGE_MODULE.search(text)
+        if match and (out_dir / match[2]).is_file():
+            links = "".join(f'{match[1]}<link rel="modulepreload" href="{name}">\n' for name in module_graph(out_dir, match[2]))
+            write_text_atomic(page, text[:match.end()] + links + text[match.end():])
+
+
 def stamp_assets(out_dir: Path) -> str:
     """Add ``?v=<hash>`` to every script and stylesheet address in the built site, and return the hash.
 
@@ -524,6 +555,7 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     shutil.copy2(project.schema, out_dir / "schema" / "deck.schema.json")
     if project.lab_schema.is_file():
         shutil.copy2(project.lab_schema, out_dir / "schema" / "lab.schema.json")
+    preload_modules(out_dir)
     stamp = stamp_assets(out_dir)
     write_text_atomic(out_dir / "offline.json", json.dumps(offline_list(out_dir, site_setting(project, "ui/shell.js", "VERSION") or __version__, stamp), separators=(",", ":")) + "\n")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")

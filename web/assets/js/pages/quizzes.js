@@ -3,7 +3,7 @@ import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
 import { showFault, toast, toastError } from '../ui/fault.js';
 import { loadCatalog, loadCustomDecks, deleteCustomDeck, knownDeckIds } from '../core/decks.js';
-import { GENERATE_PREFIX, TOPICS } from '../core/generate.js';
+import { GENERATE_PREFIX, TOPICS } from '../core/topics.js';
 import { Keys, loadProfile, summariseHistory } from '../core/storage.js';
 import { studyCounts } from '../core/study.js';
 import { openShareDialog } from '../ui/share.js';
