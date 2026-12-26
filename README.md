@@ -24,12 +24,49 @@ SparkQuill is a quiz builder and study tool in two halves:
 | **`>_` Python package** | `sparkquill` handles the data: strict validation of the one deck format, conversion of old files, CSV import and export, a terminal quiz, and the website build (including every Academy lesson page). Standard library only. |
 | **`</>` Static website** | HTML, CSS and JavaScript, no frameworks, for GitHub Pages: a home page with your progress, the Academy's lesson tracks, a quiz library and runner, a simulated Terminal Lab and an in-browser deck builder, in a neon cyber theme. |
 
-SparkQuill is built on my earlier [**QuizModel**](https://github.com/EthicSyber/QuizModel) project, which included study notes for networking. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **71 decks, 4,211 questions and 76 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **thirty-three lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, page design, Python, Rust, C, C++, Java, SQL, NoSQL, KQL and Linux.
+SparkQuill grew out of my earlier QuizModel project, which included study notes for networking and is now part of it. All 308 of its questions are here, and SparkQuill adds cybersecurity cert, command-line, coding and Cisco networking practice: **71 decks, 4,211 questions and 76 terminal labs**. The **Academy**, which started as my CodingAcademy app, adds **thirty-three lesson tracks** for C#, ASP.NET Core, JavaScript, HTML & CSS, page design, Python, Rust, C, C++, Java, SQL, NoSQL, KQL and Linux.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: dark neon theme with deck cards for networking, security, Python and more." width="49%">
-  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed an Nmap command at a Bash prompt and got ACCESS GRANTED." width="49%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-library.png" alt="The SparkQuill deck library: a search box, filters by area, system, exam and topic, and cards for the networking decks." width="49%">
+  <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/screenshot-typed.png" alt="A typed-answer question: the player typed the command w at a Bash prompt and got ACCESS GRANTED." width="49%">
 </p>
+
+## 🎬 See it in action
+
+Six short recordings of the site. Click one to see it full size, or its name to try that part yourself.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-quiz.gif"><img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-quiz.gif" alt="Searching the quiz decks for Linux, starting a run, and typing uptime and w as answers. Both get ACCESS GRANTED." width="100%"></a><br>
+      <strong><a href="https://ethicsyber.github.io/sparkquill/quizzes.html">Quizzes</a></strong><br>Find a deck, read the short lesson, then type the answer before the clock runs out.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-lab.gif"><img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-lab.gif" alt="A Linux lab in a simulated terminal: seven commands complete seven objectives, and the report says ROOT ACCESS." width="100%"></a><br>
+      <strong><a href="https://ethicsyber.github.io/sparkquill/terminal.html">Terminal Lab</a></strong><br>Investigate a hacked server in a simulated shell. Seven objectives, ten minutes.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-academy.gif"><img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-academy.gif" alt="Searching the Academy for console.log, opening the JavaScript lesson, running its example and marking it as done." width="100%"></a><br>
+      <strong><a href="https://ethicsyber.github.io/sparkquill/academy.html">Academy</a></strong><br>Search every lesson, run the code on the page, and mark the lesson done for XP.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-data.gif"><img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-data.gif" alt="The data dashboard charts a server log by time and by IP address, filters it to failed passwords, and accepts the attacker's address." width="100%"></a><br>
+      <strong><a href="https://ethicsyber.github.io/sparkquill/data.html">Data dashboard</a></strong><br>Open a log, chart it, filter it, and find the address behind an SSH attack.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-builder.gif"><img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-builder.gif" alt="Writing a deck called My home network in the builder, with one question about DNS, then playing it." width="100%"></a><br>
+      <strong><a href="https://ethicsyber.github.io/sparkquill/builder.html">Deck builder</a></strong><br>Write a question, mark the right answer, and play your own deck.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-share.gif"><img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/demo-share.gif" alt="Copying the share link of a deck, then opening it as someone else, looking at the questions and saving the deck." width="100%"></a><br>
+      <strong><a href="https://ethicsyber.github.io/sparkquill/shared.html">Sharing</a></strong><br>Copy a link that holds the whole deck. Whoever opens it can look, save and play.
+    </td>
+  </tr>
+</table>
 
 ## `{}` Academy
 

@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **See it in action** in the README: six GIFs, of a quiz, the Terminal Lab, the Academy, the data dashboard, the deck builder and sharing a deck. `scripts/make_demos.mjs` records them from the built site, so they can be made again when the site changes.
+
+### Changed
+
+- The README's two screenshots show the site as it is today, and it no longer links to the old QuizModel repository, which is gone.
+
 ## [2.15.0] - 2026-12-25
 
 ### Added

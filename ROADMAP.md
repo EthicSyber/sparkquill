@@ -292,6 +292,6 @@ Longer tracks that end in full-scale projects, released in stages next to the mi
 ## Housekeeping
 
 - ✅ MIT licence, Copyright (c) 2026 EthicSyber (same setup as hearthglyph and cindertrace)
-- ⬜ Add a screenshot or GIF to the README once the site is live
-- ⬜ Archive the old QuizModel repository with a link to SparkQuill
+- ✅ GIFs of each area of the site in the README, recorded by `scripts/make_demos.mjs`
+- ✅ QuizModel is part of SparkQuill now, and its old repository is gone
 - ⬜ Retire the CodingAcademy Blazor app (its content now lives in `academy/`)
