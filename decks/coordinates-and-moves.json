@@ -1,0 +1,446 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "coordinates-and-moves",
+  "title": "Coordinates and Moves",
+  "description": "Midpoints, slopes, lines and circles on a grid, then slides, reflections, turns and symmetry. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "mid-plain",
+      "type": "command",
+      "prompt": "What's the midpoint of $`(4, -1)`$ and $`(10, 9)`$? Write it as (x, y).",
+      "accept": [
+        "(7, 4)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`14 \\div 2 = 7`$ and $`8 \\div 2 = 4`$."
+    },
+    {
+      "id": "mid-other-end",
+      "type": "command",
+      "prompt": "$`M(3, 2)`$ is the midpoint of $`AB`$, and $`A`$ is $`(-1, 5)`$. Where is $`B`$? Write it as (x, y).",
+      "accept": [
+        "(7, -1)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "From $`A`$ to $`M`$ it's 4 to the right and 3 down. Do that once more."
+    },
+    {
+      "id": "grid-distance",
+      "type": "command",
+      "prompt": "How far is it from $`(-2, 3)`$ to $`(10, 8)`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{12^2 + 5^2} = 13`$"
+    },
+    {
+      "id": "grid-area",
+      "type": "command",
+      "prompt": "A triangle has the corners $`(0, 1)`$, $`(6, 0)`$ and $`(4, 5)`$. How large is its area?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "advanced",
+      "explanation": "The box is 6 by 5, and 3, 5 and 8 are too much: $`30 - 16 = 14`$."
+    },
+    {
+      "id": "slope-plain",
+      "type": "command",
+      "prompt": "What's the slope of the line through $`(-1, 2)`$ and $`(3, 14)`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Slope and lines",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{14 - 2}{3 + 1} = 3`$"
+    },
+    {
+      "id": "slope-down",
+      "type": "command",
+      "prompt": "What's the slope of the line through $`(2, 7)`$ and $`(8, 3)`$?",
+      "accept": [
+        "-2/3"
+      ],
+      "match": "math",
+      "category": "Slope and lines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3 - 7}{8 - 2} = -\\frac{2}{3}`$"
+    },
+    {
+      "id": "slope-perpendicular",
+      "type": "command",
+      "prompt": "A line has the slope $`-\\frac{4}{5}`$. What's the slope of a line perpendicular to it?",
+      "accept": [
+        "5/4"
+      ],
+      "match": "math",
+      "category": "Slope and lines",
+      "difficulty": "entry",
+      "explanation": "Turn the fraction over and change the sign."
+    },
+    {
+      "id": "line-parallel",
+      "type": "command",
+      "prompt": "Which line goes through $`(2, 1)`$ and is parallel to $`y = 3x + 4`$? Write it as y = ...",
+      "accept": [
+        "y = 3x - 5"
+      ],
+      "match": "math",
+      "category": "Slope and lines",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 3, and $`1 - 3 \\cdot 2 = -5`$."
+    },
+    {
+      "id": "line-perpendicular",
+      "type": "command",
+      "prompt": "Which line goes through $`(6, 1)`$ and is perpendicular to $`y = 3x + 4`$? Write it as y = ...",
+      "accept": [
+        "y = -1/3x + 3"
+      ],
+      "match": "math",
+      "category": "Slope and lines",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`-\\frac{1}{3}`$, and $`1 + 2 = 3`$."
+    },
+    {
+      "id": "line-cross",
+      "type": "command",
+      "prompt": "Where do $`y = 2x - 3`$ and $`y = -x + 9`$ cross? Write it as (x, y).",
+      "accept": [
+        "(4, 5)"
+      ],
+      "match": "math",
+      "category": "Slope and lines",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - 3 = -x + 9`$, so $`x = 4`$. The height is $`2 \\cdot 4 - 3 = 5`$."
+    },
+    {
+      "id": "circle-radius",
+      "type": "command",
+      "prompt": "What's the radius of the circle $`(x - 7)^2 + (y + 2)^2 = 81`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Circles as equations",
+      "difficulty": "entry",
+      "explanation": "On the right stands the square of the radius."
+    },
+    {
+      "id": "circle-center",
+      "type": "command",
+      "prompt": "Where is the center of the circle $`(x + 5)^2 + (y - 1)^2 = 16`$? Write it as (x, y).",
+      "accept": [
+        "(-5, 1)"
+      ],
+      "match": "math",
+      "category": "Circles as equations",
+      "difficulty": "entry",
+      "explanation": "$`x + 5`$ is $`x - (-5)`$."
+    },
+    {
+      "id": "circle-write",
+      "type": "command",
+      "prompt": "Write the equation of the circle with the center $`(-2, 4)`$ and the radius 3.",
+      "accept": [
+        "(x + 2)^2 + (y - 4)^2 = 9"
+      ],
+      "match": "math",
+      "category": "Circles as equations",
+      "difficulty": "intermediate",
+      "explanation": "The distance to the center is 3, and both sides are squared."
+    },
+    {
+      "id": "circle-through",
+      "type": "command",
+      "prompt": "A circle around the origin goes through $`(8, -6)`$. Write its equation.",
+      "accept": [
+        "x^2 + y^2 = 100"
+      ],
+      "match": "math",
+      "category": "Circles as equations",
+      "difficulty": "advanced",
+      "explanation": "$`8^2 + 6^2 = 100`$"
+    },
+    {
+      "id": "slide-plain",
+      "type": "command",
+      "prompt": "The point $`(-4, 6)`$ is moved 7 to the right and 9 down. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(3, -3)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "$`-4 + 7 = 3`$ and $`6 - 9 = -3`$"
+    },
+    {
+      "id": "slide-read",
+      "type": "command",
+      "prompt": "A translation takes $`(3, 8)`$ to $`(-1, 10)`$. Where does it take $`(5, 0)`$? Write it as (x, y).",
+      "accept": [
+        "(1, 2)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "intermediate",
+      "explanation": "It moves by 4 to the left and 2 up."
+    },
+    {
+      "id": "slide-back",
+      "type": "command",
+      "prompt": "After a move of 6 to the left and 1 up, a point is at $`(0, 0)`$. Where was it before? Write it as (x, y).",
+      "accept": [
+        "(6, -1)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "intermediate",
+      "explanation": "Go back: 6 to the right and 1 down."
+    },
+    {
+      "id": "mirror-x",
+      "type": "command",
+      "prompt": "The point $`(-5, -8)`$ is reflected over the x-axis. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(-5, 8)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "Only the height changes its sign."
+    },
+    {
+      "id": "mirror-y",
+      "type": "command",
+      "prompt": "The point $`(6, -1)`$ is reflected over the y-axis. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(-6, -1)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "Only the first number changes its sign."
+    },
+    {
+      "id": "mirror-diagonal",
+      "type": "command",
+      "prompt": "The point $`(-3, 7)`$ is reflected over the line $`y = x`$. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(7, -3)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "intermediate",
+      "explanation": "The two numbers change places."
+    },
+    {
+      "id": "mirror-upright",
+      "type": "command",
+      "prompt": "The point $`(-2, 5)`$ is reflected over the line $`x = 1`$. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(4, 5)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "advanced",
+      "explanation": "It's 3 to the left of the mirror, so the image is 3 to the right."
+    },
+    {
+      "id": "turn-quarter",
+      "type": "command",
+      "prompt": "The point $`(6, 1)`$ is turned by 90° counterclockwise around the origin. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(-1, 6)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "entry",
+      "explanation": "$`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "turn-half",
+      "type": "command",
+      "prompt": "The point $`(-9, 2)`$ is turned by 180° around the origin. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(9, -2)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "entry",
+      "explanation": "Both signs change."
+    },
+    {
+      "id": "turn-clockwise",
+      "type": "command",
+      "prompt": "The point $`(-4, 3)`$ is turned by 90° clockwise around the origin. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(3, 4)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "$`(x, y)`$ goes to $`(y, -x)`$."
+    },
+    {
+      "id": "turn-center",
+      "type": "command",
+      "prompt": "The point $`(5, 4)`$ is turned by 90° counterclockwise around $`(3, 1)`$. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(0, 3)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "advanced",
+      "explanation": "From the center it's 2 to the right and 3 up. After the turn, it's 3 to the left and 2 up."
+    },
+    {
+      "id": "both-parallel",
+      "type": "command",
+      "prompt": "Two parallel mirrors are 6 apart. How far does a point move when it's reflected over both?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "One move after another",
+      "difficulty": "intermediate",
+      "explanation": "Twice the distance."
+    },
+    {
+      "id": "both-crossing",
+      "type": "command",
+      "prompt": "Two mirrors cross at an angle of 27°. By how many degrees do both reflections together turn a shape? Answer in degrees.",
+      "accept": [
+        "54",
+        "54°"
+      ],
+      "match": "math",
+      "category": "One move after another",
+      "difficulty": "intermediate",
+      "explanation": "Twice the angle."
+    },
+    {
+      "id": "both-moves",
+      "type": "command",
+      "prompt": "The point $`(2, 5)`$ is reflected over the y-axis, and then turned by 90° counterclockwise around the origin. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(-5, -2)"
+      ],
+      "match": "math",
+      "category": "One move after another",
+      "difficulty": "advanced",
+      "explanation": "It goes over $`(-2, 5)`$."
+    },
+    {
+      "id": "scale-plain",
+      "type": "command",
+      "prompt": "The point $`(-6, 10)`$ is scaled from the origin with the factor 1.5. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(-9, 15)"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "$`-6 \\cdot 1.5 = -9`$ and $`10 \\cdot 1.5 = 15`$"
+    },
+    {
+      "id": "scale-center",
+      "type": "command",
+      "prompt": "The point $`(6, 3)`$ is scaled from $`(2, 1)`$ with the factor 3. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(14, 7)"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "advanced",
+      "explanation": "From the center it's 4 to the right and 2 up, so then 12 to the right and 6 up."
+    },
+    {
+      "id": "scale-area",
+      "type": "command",
+      "prompt": "A shape with an area of 7 is scaled with the factor 3. How large is the area of its image?",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "intermediate",
+      "explanation": "Areas are multiplied by the square: $`7 \\cdot 3^2 = 63`$."
+    },
+    {
+      "id": "sym-axes",
+      "type": "command",
+      "prompt": "How many axes of symmetry does a regular 12-gon have?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Symmetry and shortest ways",
+      "difficulty": "entry",
+      "explanation": "One for each side."
+    },
+    {
+      "id": "sym-turn",
+      "type": "command",
+      "prompt": "What's the smallest turn that takes a regular 15-gon to itself? Answer in degrees.",
+      "accept": [
+        "24",
+        "24°"
+      ],
+      "match": "math",
+      "category": "Symmetry and shortest ways",
+      "difficulty": "entry",
+      "explanation": "$`360 \\div 15 = 24`$"
+    },
+    {
+      "id": "sym-sides",
+      "type": "command",
+      "prompt": "The smallest turn that takes a regular polygon to itself is 40°. How many sides does it have?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Symmetry and shortest ways",
+      "difficulty": "intermediate",
+      "explanation": "$`360 \\div 40 = 9`$"
+    },
+    {
+      "id": "short-river",
+      "type": "command",
+      "prompt": "The x-axis is a river. How long is the shortest way from $`(0, 4)`$ over the river to $`(5, 8)`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Symmetry and shortest ways",
+      "difficulty": "intermediate",
+      "explanation": "The image of the goal is $`(5, -8)`$, and $`\\sqrt{5^2 + 12^2} = 13`$."
+    },
+    {
+      "id": "short-can",
+      "type": "command",
+      "prompt": "A can has a circumference of 30 and a height of 16. An ant crawls from the bottom edge to the top edge and exactly once around. How long is the shortest way?",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Symmetry and shortest ways",
+      "difficulty": "advanced",
+      "explanation": "Unrolled, it's the diagonal of a rectangle: $`\\sqrt{30^2 + 16^2} = 34`$."
+    }
+  ]
+}

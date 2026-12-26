@@ -4,7 +4,7 @@ summary: "Learn geometry one idea at a time, from a single point to proofs you w
 project: angles, congruent triangles and polygons, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles, circles, area-and-volume]
+decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles, circles, area-and-volume, coordinates-and-moves]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -27,7 +27,7 @@ Draw along. A sketch by hand, with the names of the points and everything you kn
 
 Where a picture has a slider or a ringed point, move it and watch what changes and what doesn't. The things that **don't** change are the ones worth a rule.
 
-After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [Endless right triangles](/decks/generate:right-triangles), [Endless circles](/decks/generate:circles) and [Endless area and volume](/decks/generate:area) have new numbers on every run.
+After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [Endless right triangles](/decks/generate:right-triangles), [Endless circles](/decks/generate:circles), [Endless area and volume](/decks/generate:area) and [Endless coordinates](/decks/generate:coordinates) have new numbers on every run.
 
 ## The path
 
@@ -128,6 +128,24 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [End
 | GE60 | Half a sphere is a cylinder without a cone |
 | GE61 | Volumes add up, but surfaces lose what's hidden |
 
+### Unit 8: Coordinates and moving shapes
+
+| Lesson | The new idea |
+|---|---|
+| GE62 | Two numbers for every corner, and the middle is an average |
+| GE63 | Equal slopes are parallel, and a product of -1 is a right angle |
+| GE64 | One equation holds all the points of a line |
+| GE65 | Letters for the corners turn a calculation into a proof |
+| GE66 | A circle is one distance, written down |
+| GE67 | A slide moves every point by the same arrow |
+| GE68 | A mirror stands in the middle between point and image |
+| GE69 | A turn needs a center, an angle and a direction |
+| GE70 | Two mirrors make a slide or a turn |
+| GE71 | Multiply every distance from one point, and only the size changes |
+| GE72 | A shape is symmetric when a move takes it to itself |
+| GE73 | Reflect the goal, and the shortest way is straight |
+| GE74 | All eight units, and which tool fits which question |
+
 ### What comes next
 
-The last unit puts shapes on a grid and moves them: coordinates, reflections, turns and symmetry.
+This track is complete. With geometry and all of [Algebra from the ground up](/tracks/algebra), you're ready for functions and for trigonometry, where triangles and circles meet again.

@@ -46,6 +46,7 @@ TOPICS = (
     Topic("right-triangles", "Endless right triangles", "Pythagoras, distances, the altitude, special triangles, and sine, cosine and tangent.", "math"),
     Topic("circles", "Endless circles", "Chords, tangents, arcs, inscribed angles, and lengths around a circle.", "math"),
     Topic("area", "Endless area and volume", "Triangles, trapezoids, circles, and the surface and volume of solids.", "math"),
+    Topic("coordinates", "Endless coordinates", "Midpoints, slopes and circles on a grid, and points that slide, flip, turn and grow.", "math"),
 )
 
 
@@ -1201,6 +1202,71 @@ def _solid_sphere(rng: Rng) -> Made:
     return _with_pi(f"A sphere has a radius of {r}. How large is its volume?", volume, [r ** 3, surface * r, r ** 3 // 3], f"It's {_f(f'{_frac(4, 3)} {PI} {DOT} {r}^3 = {volume}{PI}')}.")
 
 
+def _point(ask: str, right: tuple[int, int], wrong: list[tuple[int, int]], why: str) -> Made:
+    """A question whose answer is a point."""
+    x, y = right
+    tex = lambda p: _f(f"({p[0]}, {p[1]})")  # noqa: E731
+    return {"prompt": f"{ask} Answer as (x, y).", "right": tex(right), "accept": [f"({x}, {y})"], "match": "math",
+            "wrong": [tex(p) for p in wrong], "more": [tex(p) for p in ((x + 1, y), (x, y + 1), (x + 1, y + 1), (x + 2, y))], "why": why}
+
+
+def _place(rng: Rng) -> tuple[int, int]:
+    """A point with two different distances from the axes, and on neither of them."""
+    a, b = rng.int(1, 5), rng.int(6, 9)
+    if rng.int(0, 1):
+        a, b = b, a
+    return (a if rng.int(0, 1) else -a), (b if rng.int(0, 1) else -b)
+
+
+def _grid_midpoint(rng: Rng) -> Made:
+    (x, y), (p, q) = _place(rng), (rng.int(1, 6), rng.int(1, 6))
+    return _point(f"What's the midpoint of {_f(f'({x - p}, {y - q})')} and {_f(f'({x + p}, {y + q})')}?", (x, y), [(2 * x, 2 * y), (p, q), (y, x)],
+                  f"Add and halve: {_f(f'{2 * x} {OVER} 2 = {x}')} and {_f(f'{2 * y} {OVER} 2 = {y}')}.")
+
+
+def _grid_slope(rng: Rng) -> Made:
+    (x, y), right, m = _place(rng), rng.int(2, 5), rng.int(2, 6)
+    if rng.int(0, 1):
+        m = -m
+    return _length(f"What's the slope of the line through {_f(f'({x}, {y})')} and {_f(f'({x + right}, {y + m * right})')}?", m, [-m, m * right, -m * right],
+                   f"From the first point to the second, it's {right} to the right, and the height changes by {m * right}: {_f(f'{m * right} {OVER} {right} = {m}')}.")
+
+
+def _grid_circle(rng: Rng) -> Made:
+    (x, y), r = _place(rng), rng.int(2, 9)
+    left, up = (f"({name} {'-' if v > 0 else '+'} {abs(v)})^2" for name, v in (("x", x), ("y", y)))
+    return _point(f"Where is the center of the circle {_f(f'{left} + {up} = {r * r}')}?", (x, y), [(-x, -y), (x, -y), (-x, y)],
+                  f"Each bracket has the coordinate with the other sign: {_f(f'({x}, {y})')}.")
+
+
+def _move_slide(rng: Rng) -> Made:
+    (x, y), a, b = _place(rng), rng.int(1, 8), rng.int(1, 8)
+    side, way = rng.pick(("right", "left")), rng.pick(("up", "down"))
+    p, q = (a if side == "right" else -a), (b if way == "up" else -b)
+    return _point(f"The point {_f(f'({x}, {y})')} is moved {a} to the {side} and {b} {way}. Where does it land?", (x + p, y + q), [(x - p, y - q), (x + q, y + p), (x + p, y - q)],
+                  f"The first number changes by {p}, and the second one by {q}.")
+
+
+def _move_mirror(rng: Rng) -> Made:
+    x, y = _place(rng)
+    mirror, to, why = rng.pick((("the x-axis", (x, -y), "The height changes its sign."), ("the y-axis", (-x, y), "The first number changes its sign."),
+                                (f"the line {_f('y = x')}", (y, x), "The two numbers change places.")))
+    return _point(f"The point {_f(f'({x}, {y})')} is reflected over {mirror}. Where does it land?", to, [p for p in ((x, -y), (-x, y), (y, x), (-x, -y)) if p != to], why)
+
+
+def _move_turn(rng: Rng) -> Made:
+    x, y = _place(rng)
+    turn, to, rule = rng.pick((("90° counterclockwise", (-y, x), "(-y, x)"), ("180°", (-x, -y), "(-x, -y)"), ("90° clockwise", (y, -x), "(y, -x)")))
+    return _point(f"The point {_f(f'({x}, {y})')} is turned by {turn} around the origin. Where does it land?", to, [p for p in ((-y, x), (-x, -y), (y, -x), (y, x)) if p != to],
+                  f"With this turn, {_f('(x, y)')} goes to {_f(rule)}.")
+
+
+def _move_scale(rng: Rng) -> Made:
+    (x, y), k = _place(rng), rng.int(2, 5)
+    return _point(f"The point {_f(f'({x}, {y})')} is scaled from the origin with the factor {k}. Where does it land?", (k * x, k * y), [(x + k, y + k), (k * x, y), (x, k * y)],
+                  f"Multiply both numbers by {k}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1318,6 +1384,13 @@ KINDS: dict[str, Kind] = {
     "solid-box": Kind("area", "Solids", "entry", _solid_box),
     "solid-round": Kind("area", "Solids", "intermediate", _solid_round),
     "solid-sphere": Kind("area", "Solids", "advanced", _solid_sphere),
+    "grid-midpoint": Kind("coordinates", "Points on a grid", "entry", _grid_midpoint),
+    "grid-slope": Kind("coordinates", "Points on a grid", "entry", _grid_slope),
+    "grid-circle": Kind("coordinates", "Points on a grid", "intermediate", _grid_circle),
+    "move-slide": Kind("coordinates", "Slides", "entry", _move_slide),
+    "move-mirror": Kind("coordinates", "Reflections", "entry", _move_mirror),
+    "move-turn": Kind("coordinates", "Turns", "intermediate", _move_turn),
+    "move-scale": Kind("coordinates", "Larger and smaller", "entry", _move_scale),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

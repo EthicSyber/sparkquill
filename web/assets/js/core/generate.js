@@ -1696,6 +1696,147 @@ function solidSphere(rng) {
   );
 }
 
+/** A question whose answer is a point. */
+function point(ask, [x, y], wrong, why) {
+  const tex = (p) => f(`(${p[0]}, ${p[1]})`);
+  return {
+    prompt: `${ask} Answer as (x, y).`,
+    right: tex([x, y]),
+    accept: [`(${x}, ${y})`],
+    match: 'math',
+    wrong: wrong.map(tex),
+    more: [
+      [x + 1, y],
+      [x, y + 1],
+      [x + 1, y + 1],
+      [x + 2, y],
+    ].map(tex),
+    why,
+  };
+}
+
+/** A point with two different distances from the axes, and on neither of them. */
+function place(rng) {
+  let [a, b] = [rng.int(1, 5), rng.int(6, 9)];
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  return [rng.int(0, 1) ? a : -a, rng.int(0, 1) ? b : -b];
+}
+
+/** The places in a list that aren't the right one. */
+const others = (places, [x, y]) => places.filter((p) => p[0] !== x || p[1] !== y);
+
+function gridMidpoint(rng) {
+  const [x, y] = place(rng);
+  const [p, q] = [rng.int(1, 6), rng.int(1, 6)];
+  return point(
+    `What's the midpoint of ${f(`(${x - p}, ${y - q})`)} and ${f(`(${x + p}, ${y + q})`)}?`,
+    [x, y],
+    [
+      [2 * x, 2 * y],
+      [p, q],
+      [y, x],
+    ],
+    `Add and halve: ${f(`${2 * x} ${OVER} 2 = ${x}`)} and ${f(`${2 * y} ${OVER} 2 = ${y}`)}.`,
+  );
+}
+
+function gridSlope(rng) {
+  const [x, y] = place(rng);
+  const [right, size] = [rng.int(2, 5), rng.int(2, 6)];
+  const m = rng.int(0, 1) ? -size : size;
+  return length(
+    `What's the slope of the line through ${f(`(${x}, ${y})`)} and ${f(`(${x + right}, ${y + m * right})`)}?`,
+    m,
+    [-m, m * right, -m * right],
+    `From the first point to the second, it's ${right} to the right, and the height changes by ${m * right}: ${f(`${m * right} ${OVER} ${right} = ${m}`)}.`,
+  );
+}
+
+function gridCircle(rng) {
+  const [x, y] = place(rng);
+  const r = rng.int(2, 9);
+  const bracket = (name, v) => `(${name} ${v > 0 ? '-' : '+'} ${Math.abs(v)})^2`;
+  return point(
+    `Where is the center of the circle ${f(`${bracket('x', x)} + ${bracket('y', y)} = ${r * r}`)}?`,
+    [x, y],
+    [
+      [-x, -y],
+      [x, -y],
+      [-x, y],
+    ],
+    `Each bracket has the coordinate with the other sign: ${f(`(${x}, ${y})`)}.`,
+  );
+}
+
+function moveSlide(rng) {
+  const [x, y] = place(rng);
+  const [a, b] = [rng.int(1, 8), rng.int(1, 8)];
+  const [side, way] = [rng.pick(['right', 'left']), rng.pick(['up', 'down'])];
+  const [p, q] = [side === 'right' ? a : -a, way === 'up' ? b : -b];
+  return point(
+    `The point ${f(`(${x}, ${y})`)} is moved ${a} to the ${side} and ${b} ${way}. Where does it land?`,
+    [x + p, y + q],
+    [
+      [x - p, y - q],
+      [x + q, y + p],
+      [x + p, y - q],
+    ],
+    `The first number changes by ${p}, and the second one by ${q}.`,
+  );
+}
+
+function moveMirror(rng) {
+  const [x, y] = place(rng);
+  const [mirror, to, why] = rng.pick([
+    ['the x-axis', [x, -y], 'The height changes its sign.'],
+    ['the y-axis', [-x, y], 'The first number changes its sign.'],
+    [`the line ${f('y = x')}`, [y, x], 'The two numbers change places.'],
+  ]);
+  const places = [
+    [x, -y],
+    [-x, y],
+    [y, x],
+    [-x, -y],
+  ];
+  return point(`The point ${f(`(${x}, ${y})`)} is reflected over ${mirror}. Where does it land?`, to, others(places, to), why);
+}
+
+function moveTurn(rng) {
+  const [x, y] = place(rng);
+  const [turn, to, rule] = rng.pick([
+    ['90° counterclockwise', [-y, x], '(-y, x)'],
+    ['180°', [-x, -y], '(-x, -y)'],
+    ['90° clockwise', [y, -x], '(y, -x)'],
+  ]);
+  const places = [
+    [-y, x],
+    [-x, -y],
+    [y, -x],
+    [y, x],
+  ];
+  return point(
+    `The point ${f(`(${x}, ${y})`)} is turned by ${turn} around the origin. Where does it land?`,
+    to,
+    others(places, to),
+    `With this turn, ${f('(x, y)')} goes to ${f(rule)}.`,
+  );
+}
+
+function moveScale(rng) {
+  const [x, y] = place(rng);
+  const k = rng.int(2, 5);
+  return point(
+    `The point ${f(`(${x}, ${y})`)} is scaled from the origin with the factor ${k}. Where does it land?`,
+    [k * x, k * y],
+    [
+      [x + k, y + k],
+      [k * x, y],
+      [x, k * y],
+    ],
+    `Multiply both numbers by ${k}.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -1825,6 +1966,13 @@ export const KINDS = Object.freeze({
   'solid-box': kind('area', 'Solids', 'entry', solidBox),
   'solid-round': kind('area', 'Solids', 'intermediate', solidRound),
   'solid-sphere': kind('area', 'Solids', 'advanced', solidSphere),
+  'grid-midpoint': kind('coordinates', 'Points on a grid', 'entry', gridMidpoint),
+  'grid-slope': kind('coordinates', 'Points on a grid', 'entry', gridSlope),
+  'grid-circle': kind('coordinates', 'Points on a grid', 'intermediate', gridCircle),
+  'move-slide': kind('coordinates', 'Slides', 'entry', moveSlide),
+  'move-mirror': kind('coordinates', 'Reflections', 'entry', moveMirror),
+  'move-turn': kind('coordinates', 'Turns', 'intermediate', moveTurn),
+  'move-scale': kind('coordinates', 'Larger and smaller', 'entry', moveScale),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

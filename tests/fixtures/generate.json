@@ -14414,48 +14414,1129 @@
       "explanation": "It's four of its largest circles: $`4 \\cdot 9^2 \\pi = 324\\pi`$."
     },
     {
-      "id": "angle-letter-t-9e379c2c",
+      "id": "grid-midpoint-t-9e379c2c",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (4x + 6) = 180`$",
+      "prompt": "What's the midpoint of $`(1, -12)`$ and $`(5, -6)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 16"
+        "(3, -9)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`6 \\div 2 = 3`$ and $`-18 \\div 2 = -9`$."
     },
     {
-      "id": "angle-letter-t-3c6f15dd",
+      "id": "grid-midpoint-t-3c6f15dd",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 84`$",
+      "prompt": "What's the midpoint of $`(-8, 3)`$ and $`(0, 15)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 22"
+        "(-4, 9)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 84`$. Add $`84`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`-8 \\div 2 = -4`$ and $`18 \\div 2 = 9`$."
     },
     {
-      "id": "angle-letter-t-daa68f8e",
+      "id": "grid-midpoint-t-daa68f8e",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (4x + 11) = 180`$",
+      "prompt": "What's the midpoint of $`(-2, 7)`$ and $`(8, 11)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 17"
+        "(3, 9)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 95 = 180`$. Subtract $`95`$ from both sides: $`5x = 85`$. Then divide by $`5`$: $`x = 17`$."
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`6 \\div 2 = 3`$ and $`18 \\div 2 = 9`$."
     },
     {
-      "id": "angle-letter-t-78de093f",
+      "id": "grid-midpoint-t-78de093f",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 10) = 180`$",
+      "prompt": "What's the midpoint of $`(-2, -9)`$ and $`(4, -3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(1, -6)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`2 \\div 2 = 1`$ and $`-12 \\div 2 = -6`$."
+    },
+    {
+      "id": "grid-midpoint-c-9e379c2c",
+      "type": "multiple-choice",
+      "prompt": "What's the midpoint of $`(1, -12)`$ and $`(5, -6)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-9, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, -9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, -18)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`6 \\div 2 = 3`$ and $`-18 \\div 2 = -9`$."
+    },
+    {
+      "id": "grid-midpoint-c-3c6f15dd",
+      "type": "multiple-choice",
+      "prompt": "What's the midpoint of $`(-8, 3)`$ and $`(0, 15)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-8, 18)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, 9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(9, -4)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`-8 \\div 2 = -4`$ and $`18 \\div 2 = 9`$."
+    },
+    {
+      "id": "grid-midpoint-c-daa68f8e",
+      "type": "multiple-choice",
+      "prompt": "What's the midpoint of $`(-2, 7)`$ and $`(8, 11)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(9, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, 9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 18)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`6 \\div 2 = 3`$ and $`18 \\div 2 = 9`$."
+    },
+    {
+      "id": "grid-midpoint-c-78de093f",
+      "type": "multiple-choice",
+      "prompt": "What's the midpoint of $`(-2, -9)`$ and $`(4, -3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, -12)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, 1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "Add and halve: $`2 \\div 2 = 1`$ and $`-12 \\div 2 = -6`$."
+    },
+    {
+      "id": "grid-slope-t-9e379c8d",
+      "type": "command",
+      "prompt": "What's the slope of the line through $`(-4, -8)`$ and $`(-2, -12)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 2 to the right, and the height changes by -4: $`-4 \\div 2 = -2`$."
+    },
+    {
+      "id": "grid-slope-t-3c6f163e",
+      "type": "command",
+      "prompt": "What's the slope of the line through $`(2, 8)`$ and $`(5, -10)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 3 to the right, and the height changes by -18: $`-18 \\div 3 = -6`$."
+    },
+    {
+      "id": "grid-slope-t-daa68fef",
+      "type": "command",
+      "prompt": "What's the slope of the line through $`(-7, 2)`$ and $`(-4, 8)`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 3 to the right, and the height changes by 6: $`6 \\div 3 = 2`$."
+    },
+    {
+      "id": "grid-slope-t-78de09a0",
+      "type": "command",
+      "prompt": "What's the slope of the line through $`(8, -4)`$ and $`(11, 11)`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 3 to the right, and the height changes by 15: $`15 \\div 3 = 5`$."
+    },
+    {
+      "id": "grid-slope-c-9e379c8d",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line through $`(-4, -8)`$ and $`(-2, -12)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 2 to the right, and the height changes by -4: $`-4 \\div 2 = -2`$."
+    },
+    {
+      "id": "grid-slope-c-3c6f163e",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line through $`(2, 8)`$ and $`(5, -10)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 3 to the right, and the height changes by -18: $`-18 \\div 3 = -6`$."
+    },
+    {
+      "id": "grid-slope-c-daa68fef",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line through $`(-7, 2)`$ and $`(-4, 8)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 3 to the right, and the height changes by 6: $`6 \\div 3 = 2`$."
+    },
+    {
+      "id": "grid-slope-c-78de09a0",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line through $`(8, -4)`$ and $`(11, 11)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points on a grid",
+      "difficulty": "entry",
+      "explanation": "From the first point to the second, it's 3 to the right, and the height changes by 15: $`15 \\div 3 = 5`$."
+    },
+    {
+      "id": "grid-circle-t-9e379cee",
+      "type": "command",
+      "prompt": "Where is the center of the circle $`(x + 3)^2 + (y + 9)^2 = 9`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, -9)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(-3, -9)`$."
+    },
+    {
+      "id": "grid-circle-t-3c6f169f",
+      "type": "command",
+      "prompt": "Where is the center of the circle $`(x + 6)^2 + (y - 1)^2 = 9`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, 1)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(-6, 1)`$."
+    },
+    {
+      "id": "grid-circle-t-daa69050",
+      "type": "command",
+      "prompt": "Where is the center of the circle $`(x - 7)^2 + (y + 3)^2 = 64`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(7, -3)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(7, -3)`$."
+    },
+    {
+      "id": "grid-circle-t-78de0a01",
+      "type": "command",
+      "prompt": "Where is the center of the circle $`(x + 9)^2 + (y - 4)^2 = 9`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-9, 4)"
+      ],
+      "match": "math",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(-9, 4)`$."
+    },
+    {
+      "id": "grid-circle-c-9e379cee",
+      "type": "multiple-choice",
+      "prompt": "Where is the center of the circle $`(x + 3)^2 + (y + 9)^2 = 9`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, 9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, 9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, -9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, -9)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(-3, -9)`$."
+    },
+    {
+      "id": "grid-circle-c-3c6f169f",
+      "type": "multiple-choice",
+      "prompt": "Where is the center of the circle $`(x + 6)^2 + (y - 1)^2 = 9`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-6, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(6, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-6, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, -1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(-6, 1)`$."
+    },
+    {
+      "id": "grid-circle-c-daa69050",
+      "type": "multiple-choice",
+      "prompt": "Where is the center of the circle $`(x - 7)^2 + (y + 3)^2 = 64`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(7, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(7, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-7, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-7, -3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(7, -3)`$."
+    },
+    {
+      "id": "grid-circle-c-78de0a01",
+      "type": "multiple-choice",
+      "prompt": "Where is the center of the circle $`(x + 9)^2 + (y - 4)^2 = 9`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-9, -4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(9, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(9, -4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points on a grid",
+      "difficulty": "intermediate",
+      "explanation": "Each bracket has the coordinate with the other sign: $`(-9, 4)`$."
+    },
+    {
+      "id": "move-slide-t-9e379d4f",
+      "type": "command",
+      "prompt": "The point $`(-1, -6)`$ is moved 6 to the left and 8 up. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-7, 2)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by -6, and the second one by 8."
+    },
+    {
+      "id": "move-slide-t-3c6f1700",
+      "type": "command",
+      "prompt": "The point $`(9, 1)`$ is moved 6 to the right and 7 up. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(15, 8)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by 6, and the second one by 7."
+    },
+    {
+      "id": "move-slide-t-daa690b1",
+      "type": "command",
+      "prompt": "The point $`(8, -2)`$ is moved 7 to the left and 2 up. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(1, 0)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by -7, and the second one by 2."
+    },
+    {
+      "id": "move-slide-t-78de0a62",
+      "type": "command",
+      "prompt": "The point $`(8, 5)`$ is moved 6 to the right and 7 down. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(14, -2)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by 6, and the second one by -7."
+    },
+    {
+      "id": "move-slide-c-9e379d4f",
+      "type": "multiple-choice",
+      "prompt": "The point $`(-1, -6)`$ is moved 6 to the left and 8 up. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-7, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(7, -12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-7, -14)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5, -14)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by -6, and the second one by 8."
+    },
+    {
+      "id": "move-slide-c-3c6f1700",
+      "type": "multiple-choice",
+      "prompt": "The point $`(9, 1)`$ is moved 6 to the right and 7 up. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(16, 7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(15, 8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(15, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, -6)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by 6, and the second one by 7."
+    },
+    {
+      "id": "move-slide-c-daa690b1",
+      "type": "multiple-choice",
+      "prompt": "The point $`(8, -2)`$ is moved 7 to the left and 2 up. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(15, -4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(10, -9)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by -7, and the second one by 2."
+    },
+    {
+      "id": "move-slide-c-78de0a62",
+      "type": "multiple-choice",
+      "prompt": "The point $`(8, 5)`$ is moved 6 to the right and 7 down. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(14, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, 12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 11)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(14, 12)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The first number changes by 6, and the second one by -7."
+    },
+    {
+      "id": "move-mirror-t-9e379db0",
+      "type": "command",
+      "prompt": "The point $`(1, 8)`$ is reflected over the x-axis. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(1, -8)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The height changes its sign."
+    },
+    {
+      "id": "move-mirror-t-3c6f1761",
+      "type": "command",
+      "prompt": "The point $`(8, -5)`$ is reflected over the line $`y = x`$. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, 8)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The two numbers change places."
+    },
+    {
+      "id": "move-mirror-t-daa69112",
+      "type": "command",
+      "prompt": "The point $`(9, -3)`$ is reflected over the line $`y = x`$. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, 9)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The two numbers change places."
+    },
+    {
+      "id": "move-mirror-t-78de0ac3",
+      "type": "command",
+      "prompt": "The point $`(3, -9)`$ is reflected over the y-axis. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, -9)"
+      ],
+      "match": "math",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The first number changes its sign."
+    },
+    {
+      "id": "move-mirror-c-9e379db0",
+      "type": "multiple-choice",
+      "prompt": "The point $`(1, 8)`$ is reflected over the x-axis. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1, -8)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, -8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1, 8)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The height changes its sign."
+    },
+    {
+      "id": "move-mirror-c-3c6f1761",
+      "type": "multiple-choice",
+      "prompt": "The point $`(8, -5)`$ is reflected over the line $`y = x`$. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-8, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, 5)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The two numbers change places."
+    },
+    {
+      "id": "move-mirror-c-daa69112",
+      "type": "multiple-choice",
+      "prompt": "The point $`(9, -3)`$ is reflected over the line $`y = x`$. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-9, -3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(9, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-3, 9)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The two numbers change places."
+    },
+    {
+      "id": "move-mirror-c-78de0ac3",
+      "type": "multiple-choice",
+      "prompt": "The point $`(3, -9)`$ is reflected over the y-axis. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, -9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, 9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, 9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-9, 3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Reflections",
+      "difficulty": "entry",
+      "explanation": "The first number changes its sign."
+    },
+    {
+      "id": "move-turn-t-9e379e11",
+      "type": "command",
+      "prompt": "The point $`(-4, -7)`$ is turned by 90° clockwise around the origin. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-7, 4)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(y, -x)`$."
+    },
+    {
+      "id": "move-turn-t-3c6f17c2",
+      "type": "command",
+      "prompt": "The point $`(5, 6)`$ is turned by 90° counterclockwise around the origin. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, 5)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "move-turn-t-daa69173",
+      "type": "command",
+      "prompt": "The point $`(6, -3)`$ is turned by 90° counterclockwise around the origin. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(3, 6)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "move-turn-t-78de0b24",
+      "type": "command",
+      "prompt": "The point $`(8, -1)`$ is turned by 90° counterclockwise around the origin. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(1, 8)"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "move-turn-c-9e379e11",
+      "type": "multiple-choice",
+      "prompt": "The point $`(-4, -7)`$ is turned by 90° clockwise around the origin. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-7, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-7, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(7, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 7)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(y, -x)`$."
+    },
+    {
+      "id": "move-turn-c-3c6f17c2",
+      "type": "multiple-choice",
+      "prompt": "The point $`(5, 6)`$ is turned by 90° counterclockwise around the origin. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(6, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-6, 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, -6)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "move-turn-c-daa69173",
+      "type": "multiple-choice",
+      "prompt": "The point $`(6, -3)`$ is turned by 90° counterclockwise around the origin. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, -6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-6, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 6)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "move-turn-c-78de0b24",
+      "type": "multiple-choice",
+      "prompt": "The point $`(8, -1)`$ is turned by 90° counterclockwise around the origin. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1, -8)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, 8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, 8)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "With this turn, $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "move-scale-t-9e379e72",
+      "type": "command",
+      "prompt": "The point $`(7, 5)`$ is scaled from the origin with the factor 4. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(28, 20)"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 4."
+    },
+    {
+      "id": "move-scale-t-3c6f1823",
+      "type": "command",
+      "prompt": "The point $`(-7, 4)`$ is scaled from the origin with the factor 2. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-14, 8)"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 2."
+    },
+    {
+      "id": "move-scale-t-daa691d4",
+      "type": "command",
+      "prompt": "The point $`(3, -8)`$ is scaled from the origin with the factor 5. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(15, -40)"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 5."
+    },
+    {
+      "id": "move-scale-t-78de0b85",
+      "type": "command",
+      "prompt": "The point $`(7, -1)`$ is scaled from the origin with the factor 2. Where does it land? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(14, -2)"
+      ],
+      "match": "math",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 2."
+    },
+    {
+      "id": "move-scale-c-9e379e72",
+      "type": "multiple-choice",
+      "prompt": "The point $`(7, 5)`$ is scaled from the origin with the factor 4. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(7, 20)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(28, 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(28, 20)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(11, 9)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 4."
+    },
+    {
+      "id": "move-scale-c-3c6f1823",
+      "type": "multiple-choice",
+      "prompt": "The point $`(-7, 4)`$ is scaled from the origin with the factor 2. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-7, 8)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-14, 8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-14, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, 6)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 2."
+    },
+    {
+      "id": "move-scale-c-daa691d4",
+      "type": "multiple-choice",
+      "prompt": "The point $`(3, -8)`$ is scaled from the origin with the factor 5. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, -40)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(15, -40)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(15, -8)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 5."
+    },
+    {
+      "id": "move-scale-c-78de0b85",
+      "type": "multiple-choice",
+      "prompt": "The point $`(7, -1)`$ is scaled from the origin with the factor 2. Where does it land? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(14, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(14, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(7, -2)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Larger and smaller",
+      "difficulty": "entry",
+      "explanation": "Multiply both numbers by 2."
+    },
+    {
+      "id": "angle-letter-t-9e379ed3",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (4x + 10) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 12"
@@ -14463,101 +15544,59 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
     },
     {
-      "id": "angle-letter-c-9e379c2c",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (4x + 6) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 18`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 16`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 36`$"
-        }
+      "id": "angle-letter-t-3c6f1884",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (3x + 15) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 19"
       ],
-      "answer": "C",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
     },
     {
-      "id": "angle-letter-c-3c6f15dd",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 84`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = -20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 22`$"
-        }
+      "id": "angle-letter-t-daa69235",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 59`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
       ],
-      "answer": "D",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 84`$. Add $`84`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 59`$. Add $`59`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-c-daa68f8e",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (4x + 11) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 28`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = -1`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 16`$"
-        }
+      "id": "angle-letter-t-78de0be6",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 135) + (2x + 12) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 11"
       ],
-      "answer": "B",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 95 = 180`$. Subtract $`95`$ from both sides: $`5x = 85`$. Then divide by $`5`$: $`x = 17`$."
+      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
     },
     {
-      "id": "angle-letter-c-78de093f",
+      "id": "angle-letter-c-9e379ed3",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 10) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (4x + 10) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 60`$"
+          "text": "$`x = 14`$"
         },
         {
           "id": "B",
-          "text": "$`x = 13`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "C",
@@ -14565,13 +15604,94 @@
         },
         {
           "id": "D",
-          "text": "$`x = 11`$"
+          "text": "$`x = -6`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f1884",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (3x + 15) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 19`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
+    },
+    {
+      "id": "angle-letter-c-daa69235",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 59`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{235}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{55}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 59`$. Add $`59`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-78de0be6",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 135) + (2x + 12) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
     }
   ],
   "runs": [

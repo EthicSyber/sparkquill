@@ -13,6 +13,8 @@ from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value
 from sparkquill.mathkit.graph import parse_graph
 from sparkquill.models import Deck
 
+from .test_math_lessons import fits, moved, slope
+
 # Each answer was worked out by hand or taken from a table, not from the code.
 FACTS = [
     ("1/2 + 1/3", "5/6"), ("0.1 + 0.2", "3/10"), ("sqrt(72)", "6sqrt(2)"), ("20! / 18!", "380"), ("base(255, 16)", "FF"),
@@ -158,6 +160,10 @@ def angle_of(prompt: str) -> int:
     return whole - sum(sizes)
 
 
+def typed_point(choice: dict) -> tuple[str, str]:
+    return tuple(typed(choice["text"])[1:-1].split(", "))
+
+
 def size_of(prompt: str, n: list[int]) -> str:
     """An area, a surface or a volume."""
     a, b, c = (n + [0, 0])[:3]
@@ -210,6 +216,19 @@ def test_generated_math_is_right(kind):
         if kind.startswith(("right-", "area-", "solid-")) or kind in ("circle-chord", "circle-tangent", "circle-products", "circle-arc"):
             solved = run(length_of(q["prompt"])).text
             assert len({typed(c["text"]) for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith(("grid-", "move-")):
+            points = [tuple(p) for p in re.findall(r"\((-?\d+), (-?\d+)\)", q["prompt"])]
+            if kind == "grid-circle":  # the center is the only choice that makes the left side 0
+                solved = [c for c in map(typed_point, q["choices"]) if fits(typed(q["prompt"]).split("=")[0] + "= 0", c, ("x", "y"))]
+                assert len(solved) == 1
+                solved = solved[0]
+            else:
+                solved = slope(*points) if kind == "grid-slope" else [run(c).text for c in moved(q["prompt"])]
+            solved = solved if isinstance(solved, str) else f"({solved[0]}, {solved[1]})"
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue

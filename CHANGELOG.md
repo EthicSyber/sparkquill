@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.33.0] - 2026-12-26
+
+### Added
+
+- **Geometry, unit 8: coordinates and moving shapes**, 13 lessons, GE62 to GE74: shapes on a grid, slope, lines and circles as equations, proofs with coordinates, slides, reflections, turns, one move after another, dilations, symmetry, the shortest way, and a review of all of geometry. **The geometry track is complete**: 75 lessons from a single point to a proof of your own.
+- **Endless coordinates**: seven kinds of questions with new numbers on every run, on the site and with `sparkquill generate coordinates`.
+- **Coordinates and Moves**, a deck of 36 questions with typed answers, 52 more questions in the geometry lesson quiz, and ten achievements, one of them for the whole track.
+
 ## [2.32.0] - 2026-12-26
 
 ### Added
@@ -2485,7 +2493,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.32.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.33.0...HEAD
+[2.33.0]: https://github.com/EthicSyber/sparkquill/compare/v2.32.0...v2.33.0
 [2.32.0]: https://github.com/EthicSyber/sparkquill/compare/v2.31.0...v2.32.0
 [2.31.0]: https://github.com/EthicSyber/sparkquill/compare/v2.30.0...v2.31.0
 [2.30.0]: https://github.com/EthicSyber/sparkquill/compare/v2.29.0...v2.30.0

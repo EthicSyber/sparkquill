@@ -118,6 +118,52 @@ def check_geometry(problem: str, answer: str, asked: list[str], said: list[str],
     return True
 
 
+def moved(problem: str) -> tuple[str, str] | None:
+    """Where the words of a question about moves take its point: every slide, reflection, turn and scaling, one after the other."""
+    places = [p for f in INLINE.findall(problem) if (p := pair(typed(f)))]
+    if not places or not re.search("Where does it land|What's the midpoint", problem):
+        return None
+    if "midpoint" in problem:
+        return tuple(f"(({a}) + ({b}))/2" for a, b in zip(*places[:2]))
+    x, y = places[0]
+    for step in re.split(r"\band then\b", problem.split("Where does")[0]):
+        cx, cy = places[1] if len(places) > 1 else ("0", "0")
+        mirror = re.search(r"over the line \$`([xy]) = (.+?)`\$", step)
+        factor = re.search(r"factor (?:\$`(.+?)`\$|(\d+(?:\.\d+)?))", step)
+        if "over the x-axis" in step:
+            y = f"-({y})"
+        elif "over the y-axis" in step:
+            x = f"-({x})"
+        elif mirror and mirror[2] == "x":
+            x, y = y, x
+        elif mirror and mirror[1] == "x":
+            x = f"2 * ({mirror[2]}) - ({x})"
+        elif mirror:
+            y = f"2 * ({mirror[2]}) - ({y})"
+        elif factor:
+            k = typed(factor[1] or factor[2])
+            x, y = f"({cx}) + ({k}) * (({x}) - ({cx}))", f"({cy}) + ({k}) * (({y}) - ({cy}))"
+        elif turn := re.search(r"turned by (\d+)°( clockwise)?", step):
+            for _ in range((-1 if turn[2] else 1) * int(turn[1]) // 90 % 4):
+                x, y = f"({cx}) - (({y}) - ({cy}))", f"({cy}) + (({x}) - ({cx}))"
+        else:
+            across, up = re.search(r"moved (\d+) to the (?:right|left)", step), re.search(r"and (\d+) (?:up|down)", step)
+            x = f"({x}) {'+' if 'right' in step else '-'} {across[1]}"
+            y = f"({y}) {'+' if ' up' in step else '-'} {up[1]}"
+    return x, y
+
+
+def check_moves(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
+    """Check an answer about a point that moves, a midpoint, a slope or a line. False when it's about something else."""
+    if "geometry 6" not in where and "geometry 7" not in where or not any(pair(f) or letters(f) == {"x", "y"} for f in asked):
+        return False
+    if want := moved(problem):
+        found = pair(said[0])
+        assert found and all(map(is_same, want, found)), f"{where}: it lands on {[run(w).text for w in want]}"
+        return True
+    return "^2" not in "".join(asked) and bool(re.search("Which line goes|What's the slope of the line through|cross\\?|on the line", problem)) and check_points_and_lines(problem, answer, asked, said, where)
+
+
 def check_inequalities(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
     """Check an answer about inequalities. False when it's about something else."""
     if not any(is_inequality(f) for f in [*asked, *said]):
@@ -447,7 +493,7 @@ def test_every_answer_solves_its_problem(path):
             problem = f"{number}. {problem}"
             where = f"{path.name} {problem}"
             asked, said = ([typed(f) for f in INLINE.findall(t) if not NAMED.search(f)] for t in (problem, answer))
-            if check_geometry(problem, answer, asked, said, f"{path.parent.name} {where}") or check_polynomials(problem, answer, asked, said, where) or check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
+            if check_moves(problem, answer, asked, said, f"{path.parent.name} {where}") or check_geometry(problem, answer, asked, said, f"{path.parent.name} {where}") or check_polynomials(problem, answer, asked, said, where) or check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
                 continue
             if problem.split(". ", 1)[1].startswith("What is ") and len(asked) == 2 and re.match("[a-z] *=", asked[1]):
                 assert_same_value(run(f"subs({asked[0]}, {asked[1]})").text, said[0], where)
@@ -524,6 +570,14 @@ def test_the_checks_can_fail():
     ]:
         with pytest.raises(AssertionError):
             check_points_and_lines(problem, answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")
+    for problem, answer in [
+        ("The point $`(2, 9)`$ is reflected over the line $`y = x`$. Where does it land?", "$`(-9, 2)`$"),
+        ("The point $`(5, 2)`$ is turned by 90° clockwise around the origin. Where does it land?", "$`(-2, 5)`$"),
+        ("The point $`(4, 1)`$ is moved 2 to the left and 3 up. Where does it land?", "$`(6, 4)`$"),
+        ("What's the midpoint of $`(2, 3)`$ and $`(8, 7)`$?", "$`(5, 4)`$"),
+    ]:
+        with pytest.raises(AssertionError):
+            check_moves(problem, answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "geometry 67")
     for problem, answer in [
         ("$`2x + 1 > 7`$", "$`x < 3`$"), ("$`-x < 4`$", "$`x \\ge -4`$"), ("$`|x| < 5`$", "$`x < 5`$"), ("$`|x| = 7`$", "$`x = 7`$"),
         ("$`x > 1`$", "No solution."), ("Is $`-3`$ a solution of $`x > -5`$?", "No"), ("Is $`(1, 2)`$ a solution of $`y > 2x`$?", "Yes"),
