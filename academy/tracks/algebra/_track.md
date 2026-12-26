@@ -1,10 +1,10 @@
 ---
 title: "Algebra from the ground up"
 summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, what changes when one side is larger, and how to turn a real question into one."
-project: linear equations, inequalities, lines and systems, solved and checked
+project: linear equations, inequalities, lines, systems, powers and roots, solved and checked
 school: Mathematics
 order: 100
-decks: [solving-equations, lines-and-systems, inequalities]
+decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots]
 quiz: algebra-quiz
 tags: [algebra]
 ---
@@ -72,6 +72,20 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 | AL27 | With two letters, the solutions are half of the plane |
 | AL28 | Several limits at once are a region with corners |
 
+### Unit 4: Powers and roots
+
+| Lesson | The new idea |
+|---|---|
+| AL29 | A power counts equal factors, and holds on to one thing only |
+| AL30 | Multiplying adds the exponents, dividing subtracts them |
+| AL31 | An exponent on a power multiplies, and reaches every factor of a product |
+| AL32 | What an exponent of zero or less has to mean |
+| AL33 | Any number is a small number times a power of ten |
+| AL34 | A square root undoes a square, and an equation has two answers |
+| AL35 | A root splits between factors, so squares can come out |
+| AL36 | Roots are exponents too |
+| AL37 | The same percentage again and again puts time into the exponent |
+
 ### What comes next
 
-Powers, polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.
+Polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

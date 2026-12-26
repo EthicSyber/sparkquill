@@ -19,6 +19,15 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "scientific",
+    "call": "scientific(number, figures)",
+    "topic": "Numbers",
+    "about": "A number in scientific notation.",
+    "example": "scientific(0.00042)",
+    "least": 1,
+    "most": 2
+  },
+  {
     "name": "gcd",
     "call": "gcd(a, b, ...)",
     "topic": "Numbers",

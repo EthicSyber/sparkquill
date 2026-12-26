@@ -4,9 +4,9 @@
  * can be compared is listed.
  */
 import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
-import { gcdBig } from './rational.js';
+import { Q, absBig, gcdBig } from './rational.js';
 import { NEG_INF, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges } from './algebra.js';
-import { INF, content, evalf, expand, fromTree, has, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym } from './expr.js';
+import { INF, content, evalf, expand, fromTree, has, isInt, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym } from './expr.js';
 import { parse, same } from './syntax.js';
 
 const kids = (t) => t.slice(1).filter(Array.isArray);
@@ -300,6 +300,8 @@ function isSimplest(t) {
       for (const v of vs) {
         if (v.kind === '^' && isNum(v.args[1]) && !v.args[1].q.isInt && isNum(v.args[0]))
           bases.push('root'); // two number roots belong under one
+        else if (v.kind === '^' && isNum(v.args[1]) && !v.args[1].q.isInt)
+          bases.push(`root ${v.args[0].key}`); // x*sqrt(x) is fine
         else if (letters(v).length) bases.push(v.kind === '^' ? v.args[0].key : v.key);
       }
       return new Set(bases).size === bases.length && parts.every(isSimplest);
@@ -307,12 +309,17 @@ function isSimplest(t) {
     case 'div':
       return isReduced(t);
     case 'pow':
+      // (2x)^3 is 8x^3, and x^-2 is 1/x^2
+      if (letters(fromTree(t[1])).length && (fromTree(t[1]).kind === '*' || (wholeOf(t[2]) ?? 0n) < 0n)) return false;
       return !isNum(fromTree(t)) && isSimplest(t[1]) && t[1][0] !== 'pow' && !['0', '1'].includes(fromTree(t[2]).key);
     case 'call': {
       const v = fromTree(t);
       if (['sqrt', 'cbrt', 'root'].includes(t[1])) {
         if (v.kind !== '^' && !(v.kind === '*' && !v.args.some(isNum))) return false;
-        return isSimplest(t[2]);
+        const index = { sqrt: 2n, cbrt: 3n }[t[1]] ?? wholeOf(t[3]) ?? 0n;
+        const inside = fromTree(t[2]);
+        const isWhole = (f) => f.kind === '^' && isInt(f.args[1]) && absBig(f.args[1].q.n) >= index; // sqrt(x^3) is x*sqrt(x)
+        return !(inside.kind === '*' ? inside.args : [inside]).some(isWhole) && isSimplest(t[2]);
       }
       return (v.kind === 'f' || v.kind === '*') && parts.every(isSimplest);
     }
@@ -381,10 +388,20 @@ function isFactored(t) {
   });
 }
 
+/** `4.2*10^-4`: a decimal from 1 up to 10, times a power of ten. */
+function isScientific(t) {
+  const [kind, a, b] = t;
+  if (kind === 'rel') return a === '=' && t.slice(2).some(isScientific);
+  if (kind === 'neg') return isScientific(a);
+  if (kind === 'mul' && t.length === 3) return a[0] === 'num' && Q.parse(a[1]).cmp(new Q(1n)) >= 0 && Q.parse(a[1]).cmp(new Q(10n)) < 0 && isScientific(b);
+  return kind === 'pow' && same(a, ['num', '10']) && wholeOf(b) !== null;
+}
+
 /** Whether a tree is written in `form` (one of FORMS in ../matching.js). */
 export function inForm(t, form) {
   if (form === 'simplest') return isSimplest(t);
   if (form === 'expanded') return isExpanded(t);
+  if (form === 'scientific') return isScientific(t);
   return form !== 'factored' || isFactored(t);
 }
 
@@ -424,7 +441,12 @@ export function bestCheck(typed, accept, form = 'any', tolerance = 0) {
   return best;
 }
 
-const NOT_YET = { simplest: 'is not in its simplest form', expanded: 'is not multiplied out', factored: 'is not fully factored' };
+const NOT_YET = {
+  simplest: 'is not in its simplest form',
+  expanded: 'is not multiplied out',
+  factored: 'is not fully factored',
+  scientific: 'is not in scientific notation',
+};
 
 /** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */
 export function answerProblem(accepted, form = 'any') {

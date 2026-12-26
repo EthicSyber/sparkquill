@@ -50,6 +50,7 @@ _SWAP = (("\u2212", "-"), ("\u2013", "-"), ("\u00d7", "*"), ("\u00b7", "*"), ("\
 _SUPER = {"\u2070": "0", "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2074": "4", "\u2075": "5", "\u2076": "6", "\u2077": "7",
           "\u2078": "8", "\u2079": "9", "\u207b": "-"}
 _SUPER_RUN = re.compile("[" + "".join(_SUPER) + "]+")
+_TIMES_TEN = re.compile(r"(?<=[0-9]) ?x ?10 ?\^")  # 4.2x10^-4
 _THOUSANDS = re.compile(r"(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])")
 _TOKEN = re.compile(r"[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;\[\]{}|!%\u00b0\u00b1]))")
 _RELS = ("=", "<", ">", "<=", ">=", "!=")
@@ -57,11 +58,13 @@ _CLOSE = {"(": ")]", "[": "])", "{": "}"}
 
 
 def plain_input(text: str, thousands: bool = True) -> str:
-    """``text`` with the signs of a keyboard: ``×`` becomes ``*``, ``x²`` becomes ``x^(2)``, ``1,000`` becomes ``1000``."""
+    """``text`` with the signs of a keyboard: ``×`` becomes ``*``, ``x²`` becomes ``x^(2)``, ``1,000`` becomes ``1000``,
+    and in ``4.2x10^3`` the x is a times sign."""
     out = text
     for a, b in _SWAP:
         out = out.replace(a, b)
     out = _SUPER_RUN.sub(lambda m: "^(" + "".join(_SUPER[c] for c in m.group(0)) + ")", out)
+    out = _TIMES_TEN.sub("*10^", out)
     if thousands:
         out = _THOUSANDS.sub(lambda m: m.group(0).replace(",", ""), out)
     return re.sub(r"[ \t\r\n]+", " ", out).strip(" ")

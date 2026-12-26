@@ -653,6 +653,11 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         out.exact = [num(-p[0] / p[1])]
         out.steps = lines
         return out
+    same = _same_base(left, right, x, out) if has(left, x) and has(right, x) else None
+    if same:
+        inner = solve(*same, x)
+        inner.steps = out.steps + inner.steps
+        return inner
     top, low = as_fraction(f)
     if has(low, x):
         top, low = as_fraction(together(f)) if len(letters(f)) == 1 else (top, low)
@@ -886,6 +891,51 @@ def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
     return [simplify(div(sub(neg(b), root), two)), simplify(div(add(neg(b), root), two))]
 
 
+def _root_base(b: Q) -> tuple[Q, int]:
+    """``8`` is ``2^3`` and ``1/9`` is ``3^-2``: the smallest base, and the power."""
+    top, low = b.numerator, b.denominator
+    for k in range(max(top, low).bit_length(), 0, -1):
+        p, q = round(top ** (1 / k)) if top < 1 << 1000 else 0, round(low ** (1 / k)) if low < 1 << 1000 else 0
+        if p ** k == top and q ** k == low:
+            return (Q(q), -k) if p == 1 else (Q(p, q), k)
+    return b, 1
+
+
+def _power_of(e: Expr, p: Q) -> Expr | None:
+    """``n`` in ``e = p^n``, or None."""
+    if e.kind == "^" and is_num(e.args[0]):
+        n = _power_of(e.args[0], p)
+        return expand(mul(n, e.args[1])) if n is not None else None
+    if e.kind == "*":
+        found = [_power_of(t, p) for t in e.args]
+        return None if any(n is None for n in found) else expand(add(*found))
+    if not is_num(e) or e.args[0] <= 0:
+        return None
+    v = e.args[0]
+    if v == 1:
+        return ZERO
+    b, k = _root_base(v)
+    b0, _ = _root_base(p)
+    if b == p:
+        return num(k)
+    return num(-k) if b0 == p and b * p == 1 else None
+
+
+def _same_base(left: Expr, right: Expr, x: str, out: Solutions) -> tuple[Expr, Expr] | None:
+    """The exponents of both sides of ``4^x = 8``, when both are powers of the same number."""
+    base = next((t.args[0] for t in (*walk(left), *walk(right)) if t.kind == "^" and has(t.args[1], x) and is_num(t.args[0])), None)
+    if base is None or base.args[0] <= 0 or base.args[0] == 1:
+        return None
+    p, _ = _root_base(base.args[0])
+    a, b = _power_of(left, p), _power_of(right, p)
+    if a is None or b is None:
+        return None
+    root = tree_of(num(p))
+    out.steps.append((f"Write both sides as powers of {_by(num(p))}.", ("rel", "=", ("pow", root, tree_of(a)), ("pow", root, tree_of(b)))))
+    out.steps.append(("The bases are the same, so the exponents are too.", equation(a, b)))
+    return a, b
+
+
 def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
     """Solve ``f = v`` where ``x`` is in one place, by undoing one thing after another."""
     say = out.steps.append
@@ -933,6 +983,15 @@ def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
             if not letters(v) and evalf(v) <= 0:
                 say(("A power of a positive number is never zero or negative, so no real number works.", None))
                 return []
+            same = _same_base(f, v, x, out)
+            if same:
+                f, v = same
+                if poly_of(f, x) is None:
+                    continue
+                inner = solve(f, v, x)
+                out.steps += inner.steps
+                out.rounded += inner.rounded
+                return inner.exact
             f, v = e, (fn("ln", v) if b.key == "#e" else fn("log", v, b))
             say(("Take the logarithm of both sides.", equation(f, v)))
         else:

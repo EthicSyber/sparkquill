@@ -122,4 +122,4 @@ point (4, 4) "(4, 4)"
 
 ## Checkpoint
 
-That's unit 3. You can solve, draw and combine inequalities, and you know what bars around a number mean. Play the [Inequalities](/decks/inequalities) deck, where you type the answers. The next unit is about **powers**: what $`x \cdot x`$ can do that $`2x`$ can't.
+That's unit 3. You can solve, draw and combine inequalities, and you know what bars around a number mean. Play the [Inequalities](/decks/inequalities) deck, where you type the answers. Next: [AL29](/tracks/algebra/al29-what-a-power-is), which starts **powers**: what $`x \cdot x`$ can do that $`2x`$ can't.

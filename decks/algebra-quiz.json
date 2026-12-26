@@ -3025,6 +3025,942 @@
       "answer": "A",
       "category": "AL28: Several limits at once",
       "explanation": "The hours for all bikes and all scooters together may be at most 30."
+    },
+    {
+      "id": "al29-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the exponent of $`7^4`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 is multiplied by 4"
+        },
+        {
+          "id": "B",
+          "text": "There are 4 factors of 7"
+        },
+        {
+          "id": "C",
+          "text": "7 is added 4 times"
+        },
+        {
+          "id": "D",
+          "text": "4 is multiplied by itself 7 times"
+        }
+      ],
+      "answer": "B",
+      "category": "AL29: What a power is",
+      "explanation": "$`7^4 = 7 \\cdot 7 \\cdot 7 \\cdot 7`$. The base is what's multiplied, the exponent counts how often."
+    },
+    {
+      "id": "al29-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`-5^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL29: What a power is",
+      "explanation": "The exponent belongs only to the 5. With parentheses, $`(-5)^2`$ is 25."
+    },
+    {
+      "id": "al29-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one can be written as a single term?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x^2 + 4x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + x^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x^2 + 4x^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL29: What a power is",
+      "explanation": "Only the same power of the same letter can be collected: $`7x^2`$."
+    },
+    {
+      "id": "al29-q4",
+      "type": "multiple-choice",
+      "prompt": "Somebody claims that $`x^2 = 2x`$ and tests it with 2. What's wrong with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, one number is enough to prove it"
+        },
+        {
+          "id": "B",
+          "text": "A rule for powers can only be tested with letters"
+        },
+        {
+          "id": "C",
+          "text": "2 is one of the few numbers where it happens to be true"
+        },
+        {
+          "id": "D",
+          "text": "It should have been tested with 0, which is safer"
+        }
+      ],
+      "answer": "C",
+      "category": "AL29: What a power is",
+      "explanation": "It's true for 0 and 2 only. With 3 you see it at once: 9 and 6."
+    },
+    {
+      "id": "al30-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`x^4 \\cdot x^5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{20}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x^9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^{45}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL30: Multiply and divide powers",
+      "explanation": "Four factors and five factors are nine factors."
+    },
+    {
+      "id": "al30-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`3^2 \\cdot 3^5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9^7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3^{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3^7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9^{10}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL30: Multiply and divide powers",
+      "explanation": "The base stays 3. Only the number of factors changes."
+    },
+    {
+      "id": "al30-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{8x^6}{2x^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4x^4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x^8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL30: Multiply and divide powers",
+      "explanation": "Divide the numbers and subtract the exponents."
+    },
+    {
+      "id": "al30-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`x^2 + x^3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^5`$"
+        },
+        {
+          "id": "B",
+          "text": "It can't be made shorter"
+        },
+        {
+          "id": "C",
+          "text": "$`2x^5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL30: Multiply and divide powers",
+      "explanation": "There's no rule for adding different powers. Test it with 2: $`4 + 8 = 12`$, and $`2^5 = 32`$."
+    },
+    {
+      "id": "al31-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`(x^3)^4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4x^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{81}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL31: Powers of powers and products",
+      "explanation": "Four groups of three factors: multiply the exponents."
+    },
+    {
+      "id": "al31-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(3x)^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL31: Powers of powers and products",
+      "explanation": "The exponent reaches every factor, the 3 too."
+    },
+    {
+      "id": "al31-q3",
+      "type": "multiple-choice",
+      "prompt": "For which one is there no rule that gives the exponent to each part?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + y)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(xy)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\left(\\frac{x}{y}\\right)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5x)^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL31: Powers of powers and products",
+      "explanation": "In a product and in a fraction the factors can be sorted. A sum has none: $`(1 + 1)^2 = 4`$, not 2."
+    },
+    {
+      "id": "al31-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`(2x^2)^3 \\cdot x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x^7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8x^7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8x^6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL31: Powers of powers and products",
+      "explanation": "First the parentheses: $`8x^6`$. Then $`x^6 \\cdot x^1 = x^7`$."
+    },
+    {
+      "id": "al32-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`9^0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "Undefined"
+        }
+      ],
+      "answer": "C",
+      "category": "AL32: Zero and negative exponents",
+      "explanation": "$`\\frac{9^2}{9^2}`$ is 1, and the rule for dividing makes it $`9^0`$."
+    },
+    {
+      "id": "al32-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`4^{-3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{64}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{64}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL32: Zero and negative exponents",
+      "explanation": "The minus sign in an exponent says \"divide by it\". The number stays positive."
+    },
+    {
+      "id": "al32-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`4x^{-3}`$ without a negative exponent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4x^3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{x^3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{64x^3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4x^3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL32: Zero and negative exponents",
+      "explanation": "The exponent belongs only to the $`x`$, so the 4 stays above the line."
+    },
+    {
+      "id": "al32-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\left(\\frac{3}{7}\\right)^{-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{3}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL32: Zero and negative exponents",
+      "explanation": "An exponent of $`-1`$ gives the reciprocal."
+    },
+    {
+      "id": "al33-q1",
+      "type": "multiple-choice",
+      "prompt": "Which one is in scientific notation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`61 \\cdot 10^{-5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6.1 \\cdot 10^{-4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.61 \\cdot 10^{-3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.1 \\cdot 5^{-4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL33: Scientific notation",
+      "explanation": "The number in front is at least 1 and below 10, and the base is 10."
+    },
+    {
+      "id": "al33-q2",
+      "type": "multiple-choice",
+      "prompt": "What is 0.0038 in scientific notation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3.8 \\cdot 10^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.8 \\cdot 10^{-3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`38 \\cdot 10^{-4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.8 \\cdot 10^{-2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL33: Scientific notation",
+      "explanation": "The point moves 3 places. The number is below 1, so the exponent is negative."
+    },
+    {
+      "id": "al33-q3",
+      "type": "multiple-choice",
+      "prompt": "Which number is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9.8 \\cdot 10^8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`99 \\cdot 10^7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.2 \\cdot 10^9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.5 \\cdot 10^6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL33: Scientific notation",
+      "explanation": "Look at the exponent first. $`99 \\cdot 10^7`$ is $`9.9 \\cdot 10^8`$, so it's smaller too."
+    },
+    {
+      "id": "al33-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`(5 \\cdot 10^3) \\cdot (4 \\cdot 10^4)`$ in scientific notation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 \\cdot 10^8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20 \\cdot 10^7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 \\cdot 10^7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9 \\cdot 10^7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL33: Scientific notation",
+      "explanation": "It's $`20 \\cdot 10^7`$, and 20 isn't below 10, so the point moves once more."
+    },
+    {
+      "id": "al34-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sqrt{64}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8 and $`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "32"
+        },
+        {
+          "id": "D",
+          "text": "4096"
+        }
+      ],
+      "answer": "B",
+      "category": "AL34: Square roots",
+      "explanation": "The sign means the root that isn't negative. Only an equation such as $`x^2 = 64`$ has two solutions."
+    },
+    {
+      "id": "al34-q2",
+      "type": "multiple-choice",
+      "prompt": "How many real solutions does $`x^2 = -16`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "One"
+        },
+        {
+          "id": "C",
+          "text": "Two"
+        },
+        {
+          "id": "D",
+          "text": "Endlessly many"
+        }
+      ],
+      "answer": "A",
+      "category": "AL34: Square roots",
+      "explanation": "A square is never negative."
+    },
+    {
+      "id": "al34-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`(x + 1)^2 = 9`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only $`x = 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 3`$ or $`x = -3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 2`$ or $`x = -4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 8`$ or $`x = -10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL34: Square roots",
+      "explanation": "Take the root: $`x + 1 = 3`$ or $`x + 1 = -3`$."
+    },
+    {
+      "id": "al34-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sqrt{x^2}`$ for $`x = -6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "36"
+        },
+        {
+          "id": "D",
+          "text": "Undefined"
+        }
+      ],
+      "answer": "B",
+      "category": "AL34: Square roots",
+      "explanation": "The square is 36, and its root is 6. In general, $`\\sqrt{x^2} = |x|`$."
+    },
+    {
+      "id": "al35-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sqrt{45}`$ in simplest form?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\sqrt{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\sqrt{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\sqrt{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL35: Simplify and combine roots",
+      "explanation": "$`45`$ is 9 times 5, and the root of 9 comes out."
+    },
+    {
+      "id": "al35-q2",
+      "type": "multiple-choice",
+      "prompt": "Which one is false?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{9 \\cdot 16} = \\sqrt{9} \\cdot \\sqrt{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt{5} \\cdot \\sqrt{5} = 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{2} + \\sqrt{2} = 2\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL35: Simplify and combine roots",
+      "explanation": "The left side is 5, the right side is 7. Roots split between factors, not between the parts of a sum."
+    },
+    {
+      "id": "al35-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sqrt{8} + \\sqrt{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\sqrt{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL35: Simplify and combine roots",
+      "explanation": "$`\\sqrt{8} = 2\\sqrt{2}`$, and then they're like terms."
+    },
+    {
+      "id": "al35-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get the root out of the denominator of $`\\frac{4}{\\sqrt{7}}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Square the whole fraction"
+        },
+        {
+          "id": "B",
+          "text": "Multiply above and below by $`\\sqrt{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "Multiply only below the line by $`\\sqrt{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "Subtract $`\\sqrt{7}`$ above and below"
+        }
+      ],
+      "answer": "B",
+      "category": "AL35: Simplify and combine roots",
+      "explanation": "That's a multiplication by 1, so the value stays: $`\\frac{4\\sqrt{7}}{7}`$."
+    },
+    {
+      "id": "al36-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`36^{\\frac{1}{2}}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "18"
+        },
+        {
+          "id": "B",
+          "text": "72"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{36}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL36: Roots are exponents too",
+      "explanation": "An exponent of one half is a square root, not a half of the number."
+    },
+    {
+      "id": "al36-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`27^{\\frac{2}{3}}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "18"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "81"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "D",
+      "category": "AL36: Roots are exponents too",
+      "explanation": "The cube root of 27 is 3, and 3 squared is 9."
+    },
+    {
+      "id": "al36-q3",
+      "type": "multiple-choice",
+      "prompt": "How many real solutions does $`x^3 = -8`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "One"
+        },
+        {
+          "id": "D",
+          "text": "Three"
+        }
+      ],
+      "answer": "C",
+      "category": "AL36: Roots are exponents too",
+      "explanation": "An odd power keeps the sign of its base, so only $`-2`$ works."
+    },
+    {
+      "id": "al36-q4",
+      "type": "multiple-choice",
+      "prompt": "You solve $`\\sqrt{x + 1} = -2`$ by squaring and get $`x = 3`$. What's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no solution, since a root is never negative"
+        },
+        {
+          "id": "B",
+          "text": "The solution is 3, because squaring is allowed"
+        },
+        {
+          "id": "C",
+          "text": "The solution is $`-3`$, because the sign turns"
+        },
+        {
+          "id": "D",
+          "text": "The solutions are 3 and $`-3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL36: Roots are exponents too",
+      "explanation": "Test it: $`\\sqrt{3 + 1} = 2`$, not $`-2`$. Squaring made the two sides look the same."
+    },
+    {
+      "id": "al37-q1",
+      "type": "multiple-choice",
+      "prompt": "Something shrinks by 12% in each step. What's the factor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.12"
+        },
+        {
+          "id": "B",
+          "text": "1.12"
+        },
+        {
+          "id": "C",
+          "text": "0.88"
+        },
+        {
+          "id": "D",
+          "text": "$`-0.12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL37: Growth and decay",
+      "explanation": "After each step, 88% are still there."
+    },
+    {
+      "id": "al37-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the 300 say in $`y = 300 \\cdot 1.06^x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The amount at the start"
+        },
+        {
+          "id": "B",
+          "text": "The growth in each step"
+        },
+        {
+          "id": "C",
+          "text": "The amount after 6 steps"
+        },
+        {
+          "id": "D",
+          "text": "The number of steps"
+        }
+      ],
+      "answer": "A",
+      "category": "AL37: Growth and decay",
+      "explanation": "For $`x = 0`$ the power is 1, so $`y`$ is 300. It grows by 6% in each step."
+    },
+    {
+      "id": "al37-q3",
+      "type": "multiple-choice",
+      "prompt": "Which table shows exponential growth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2, 6, 10, 14"
+        },
+        {
+          "id": "B",
+          "text": "2, 4, 7, 11"
+        },
+        {
+          "id": "C",
+          "text": "2, 6, 18, 54"
+        },
+        {
+          "id": "D",
+          "text": "20, 15, 10, 5"
+        }
+      ],
+      "answer": "C",
+      "category": "AL37: Growth and decay",
+      "explanation": "Each number is 3 times the one before. In the second one, 4 is added each time, so it's a line."
+    },
+    {
+      "id": "al37-q4",
+      "type": "multiple-choice",
+      "prompt": "Solve $`9^x = 3^8`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{8}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL37: Growth and decay",
+      "explanation": "$`9^x`$ is $`3^{2x}`$. The bases are the same, so $`2x = 8`$."
     }
   ]
 }

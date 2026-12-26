@@ -52,6 +52,7 @@ const SWAP = [['\u2212', '-'], ['\u2013', '-'], ['\u00d7', '*'], ['\u00b7', '*']
   ['\u00a0', ' '], ['\u2061', '']];
 const SUPER = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 const SUPER_RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g;
+const TIMES_TEN = /(?<=[0-9]) ?x ?10 ?\^/g; // 4.2x10^-4
 const THOUSANDS = /(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])/g;
 const TOKEN = /[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;[\]{}|!%°±]))/y;
 const RELS = ['=', '<', '>', '<=', '>=', '!='];
@@ -61,11 +62,12 @@ const own = (o, k) => (Object.hasOwn(o, k) ? o[k] : undefined);
 const trimSpaces = (s) => s.replace(/^ +| +$/g, '');
 export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/** `text` with the signs of a keyboard: `×` becomes `*`, `x²` becomes `x^(2)`, `1,000` becomes `1000`. */
+/** `text` with the signs of a keyboard: `×` becomes `*`, `x²` becomes `x^(2)`, `1,000` becomes `1000`, and in `4.2x10^3` the x is a times sign. */
 export function plainInput(text, thousands = true) {
   let out = text;
   for (const [a, b] of SWAP) out = out.replaceAll(a, b);
   out = out.replace(SUPER_RUN, (m) => `^(${[...m].map((c) => SUPER[c]).join('')})`);
+  out = out.replace(TIMES_TEN, '*10^');
   if (thousands) out = out.replace(THOUSANDS, (m) => m.replaceAll(',', ''));
   return trimSpaces(out.replace(/[ \t\r\n]+/g, ' '));
 }

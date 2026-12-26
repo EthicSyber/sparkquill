@@ -282,6 +282,32 @@ def t_decimal(e, digits=None):
     return number_tree(decimal(_float(e), n))
 
 
+def t_scientific(e, digits=None):
+    n = _int(digits) if digits is not None else 15
+    if not 1 <= n <= 15:
+        raise MathLimitError("A decimal has from 1 to 15 figures here.")
+    e = _expr(e)
+    x = _float(e)
+    if x == 0:
+        raise MathDomainError("Zero has no first figure, so it can't be written this way.")
+    text = decimal(abs(x), n)
+    if digits is None and not (is_num(e) and Q(text) == abs(e.args[0])):
+        text = decimal(abs(x))
+    head, _, tail = text.partition("e")
+    whole, _, rest = head.partition(".")
+    figures = (whole + rest).lstrip("0")
+    exp = int(tail or 0) + (len(whole) - 1 if whole != "0" else len(figures) - len(rest) - 1)
+    figures = figures.rstrip("0")
+    front = figures[0] + ("." + figures[1:] if len(figures) > 1 else "")
+    t = ("mul", ("num", front), ("pow", ("num", "10"), number_tree(str(exp))))
+    steps = []
+    if exp:
+        way = "left" if exp > 0 else "right"
+        steps = [(f"Move the decimal point {abs(exp)} place{'s' * (abs(exp) != 1)} to the {way}, so that one figure other than 0 stands in front of it.", ("num", front)),
+                 (f"That made the number {'smaller' if exp > 0 else 'larger'}, so multiply by {'a power of ten' if exp > 0 else 'a negative power of ten'} to make up for it.", t)]
+    return Answer(("neg", t) if x < 0 else t, steps)
+
+
 def t_factor(e):
     e = _expr(e)
     if is_int(e):
@@ -1216,6 +1242,7 @@ def _t(topic: int, call: str, about: str, example: str, run: Callable, least: in
 TOOLS = (
     _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
     _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
+    _t(0, "scientific(number, figures)", "A number in scientific notation.", "scientific(0.00042)", t_scientific, 1, 2),
     _t(0, "gcd(a, b, ...)", "The largest number that divides all of them.", "gcd(84, 36)", t_gcd, 1, 99),
     _t(0, "lcm(a, b, ...)", "The smallest number that all of them divide.", "lcm(4, 6, 10)", t_lcm, 1, 99),
     _t(0, "base(number, base)", "A whole number in another base, from 2 to 36.", "base(255, 16)", t_base, 2),

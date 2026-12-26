@@ -76,13 +76,14 @@ When the point of the question is how the answer is written, add `form`:
 | `form` | The answer has to be |
 |---|---|
 | `any` | anything equal. This is the default |
-| `simplest` | in simplest form, so `2/4` isn't finished |
+| `simplest` | in simplest form, so `2/4`, `x^-2` and `sqrt(8)` aren't finished |
 | `expanded` | multiplied out |
 | `factored` | factored all the way |
+| `scientific` | in scientific notation, such as `4.2*10^-4` |
 
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
 
-What people can type: `3/4`, `1 1/2`, `0.75`, `x^2` or `x²`, `sqrt(2)` or `√2`, `pi`, `2x`, `|x|`, `sin(x)`, `<=`, `or`, `no solution`. The page shows how the text is read while they type. Something that can't be read as math doesn't count as an answer: they get a note and another try.
+What people can type: `3/4`, `1 1/2`, `0.75`, `x^2` or `x²`, `sqrt(2)` or `√2`, `pi`, `2x`, `4.2x10^-4`, `|x|`, `sin(x)`, `<=`, `or`, `no solution`. The page shows how the text is read while they type. Something that can't be read as math doesn't count as an answer: they get a note and another try.
 
 In the [deck builder](https://ethicsyber.github.io/sparkquill/builder.html), add a **Typed answer** and set **Matching** to **Math**.
 

@@ -158,6 +158,7 @@ FORM_NOTES = {
     "simplest": "That is equal to the answer, but it is not in its simplest form yet.",
     "expanded": "That is equal to the answer, but it is not multiplied out yet.",
     "factored": "That is equal to the answer, but it is not fully factored yet.",
+    "scientific": "That is equal to the answer, but it is not in scientific notation yet.",
 }
 
 

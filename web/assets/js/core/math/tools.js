@@ -285,6 +285,30 @@ function solveTool(first, ...rest) {
   return new Answer(s, { steps: s.steps, note: s.periodic ? 'n is any whole number.' : '' });
 }
 
+function scientific(v, digits = null) {
+  const n = digits === null ? 15 : small(digits);
+  if (n < 1 || n > 15) throw new MathLimitError('A decimal has from 1 to 15 figures here.');
+  const e = expression(v);
+  const x = float(e);
+  if (x === 0) throw new MathDomainError("Zero has no first figure, so it can't be written this way.");
+  let text = decimal(Math.abs(x), n);
+  if (digits === null && !(isNum(e) && Q.parse(text).cmp(e.q.abs()) === 0)) text = decimal(Math.abs(x));
+  const [head, tail = '0'] = text.split('e');
+  const [whole, rest = ''] = head.split('.');
+  const all = (whole + rest).replace(/^0+/, '');
+  const exp = Number(tail) + (whole === '0' ? all.length - rest.length - 1 : whole.length - 1);
+  const figures = all.replace(/0+$/, '');
+  const front = ['num', figures[0] + (figures.length > 1 ? `.${figures.slice(1)}` : '')];
+  const t = ['mul', front, ['pow', ['num', '10'], numberTree(String(exp))]];
+  const k = Math.abs(exp);
+  const up = exp > 0;
+  const steps = [
+    [`Move the decimal point ${k} place${k === 1 ? '' : 's'} to the ${up ? 'left' : 'right'}, so that one figure other than 0 stands in front of it.`, front],
+    [`That made the number ${up ? 'smaller' : 'larger'}, so multiply by a ${up ? '' : 'negative '}power of ten to make up for it.`, t],
+  ];
+  return new Answer(x < 0 ? ['neg', t] : t, { steps: exp ? steps : [] });
+}
+
 /** Equations and inequalities joined with `and` or `or`, or in a chain such as 1 < x <= 3. */
 const isCompound = ([kind, ...rest]) => kind === 'rel' || ((kind === 'and' || kind === 'or') && rest.every((x) => isTree(x) && isCompound(x)));
 
@@ -930,6 +954,7 @@ const RUN = {
     if (n < 1 || n > 15) throw new MathLimitError('A decimal has from 1 to 15 figures here.');
     return numberTree(decimal(float(e), n));
   },
+  scientific,
   gcd: (...vs) => fold(vs, gcdBig),
   lcm: (...vs) => fold(vs, (a, b) => (a && b ? (a / gcdBig(a, b)) * b : 0n)),
   base: (n, b) => nt.toBase(int(n), int(b)),

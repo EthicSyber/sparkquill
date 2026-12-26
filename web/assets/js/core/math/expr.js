@@ -905,6 +905,7 @@ function productTree(e) {
   const roots = new Map();
   for (const f of factorsOf(rest)) {
     const [base, exp] = f.kind === '^' ? f.args : [f, ONE];
+    const put = (list, k) => list.push([base.kind !== 'c' && base.kind !== 'n', base.kind !== 's', base.key.length, base.key, powTree(base, k)]);
     const [c] = splitCoef(exp);
     const under = exp.kind !== '+' && c.sign < 0;
     const pile = under ? below : above;
@@ -914,8 +915,12 @@ function productTree(e) {
       const value = base.q.pow(q.n);
       const old = roots.get(key);
       roots.set(key, { under, d: q.d, value: old ? old.value.mul(value) : value });
-    } else if (q) pile.push([base.kind !== 'c' && base.kind !== 'n', base.kind !== 's', base.key.length, base.key, powTree(base, q)]);
-    else pile.push([true, true, base.key.length, base.key, ['pow', treeOf(base), treeOf(under ? neg(exp) : exp)]]);
+    } else if (q) {
+      // x*sqrt(x) rather than sqrt(x^3)
+      const whole = (q.d === 2n || q.d === 3n) && !['n', '+'].includes(base.kind) ? q.n / q.d : 0n;
+      if (whole) put(pile, new Q(whole));
+      put(pile, q.sub(new Q(whole)));
+    } else pile.push([true, true, base.key.length, base.key, ['pow', treeOf(base), treeOf(under ? neg(exp) : exp)]]);
   }
   const inOrder = (pile) => sortBy(pile, (x) => x.slice(0, 4)).map((x) => x[4]);
   const tops = inOrder(above);

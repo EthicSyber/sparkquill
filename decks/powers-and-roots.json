@@ -1,0 +1,552 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "powers-and-roots",
+  "title": "Powers and Roots",
+  "description": "The rules for powers, negative exponents, scientific notation, roots, and growth. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "pow-value",
+      "type": "command",
+      "prompt": "Work it out.\n\n$`(-2)^6`$",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Six minus signs make three pairs, so the result is positive."
+    },
+    {
+      "id": "pow-minus",
+      "type": "command",
+      "prompt": "Work it out.\n\n$`-4^2`$",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The exponent belongs only to the 4."
+    },
+    {
+      "id": "pow-terms",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`6x^2 - x + 2x^2 + 5x`$",
+      "accept": [
+        "8x^2 + 4x"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Only the same powers are like terms."
+    },
+    {
+      "id": "pow-times",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`x^3 \\cdot x^8`$",
+      "accept": [
+        "x^11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Add the exponents."
+    },
+    {
+      "id": "pow-times-numbers",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`5x^2 y \\cdot 3x^4 y^2`$",
+      "accept": [
+        "15x^6 y^3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Multiply the numbers, add the exponents. A letter alone has the exponent 1."
+    },
+    {
+      "id": "pow-divide",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`\\frac{14x^9}{2x^3}`$",
+      "accept": [
+        "7x^6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Divide the numbers, subtract the exponents."
+    },
+    {
+      "id": "pow-divide-below",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`\\frac{6x^2 y^5}{9x^6 y}`$",
+      "accept": [
+        "2y^4/(3x^4)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "More $`x`$ below, more $`y`$ above. The numbers are reduced by 3."
+    },
+    {
+      "id": "pow-of-power",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`(x^5)^4`$",
+      "accept": [
+        "x^20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Multiply the exponents."
+    },
+    {
+      "id": "pow-of-product",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`(2x^3 y)^5`$",
+      "accept": [
+        "32x^15 y^5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Every factor gets the exponent, the 2 too: $`2^5 = 32`$."
+    },
+    {
+      "id": "pow-mixed",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`(3x^2)^2 \\cdot 2x^3`$",
+      "accept": [
+        "18x^7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "$`9x^4`$, then times $`2x^3`$."
+    },
+    {
+      "id": "pow-fraction",
+      "type": "command",
+      "prompt": "Write it as short as you can.\n\n$`\\frac{(4x^3)^2}{8x^4}`$",
+      "accept": [
+        "2x^2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{16x^6}{8x^4}`$"
+    },
+    {
+      "id": "neg-zero",
+      "type": "command",
+      "prompt": "Work it out.\n\n$`5 \\cdot 8^0`$",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Zero and negative exponents",
+      "difficulty": "entry",
+      "explanation": "$`8^0`$ is 1."
+    },
+    {
+      "id": "neg-number",
+      "type": "command",
+      "prompt": "Work it out. Type a fraction.\n\n$`3^{-4}`$",
+      "accept": [
+        "1/81"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Zero and negative exponents",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{3^4}`$"
+    },
+    {
+      "id": "neg-turn",
+      "type": "command",
+      "prompt": "Work it out. Type a fraction.\n\n$`\\left(\\frac{2}{7}\\right)^{-2}`$",
+      "accept": [
+        "49/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Zero and negative exponents",
+      "difficulty": "intermediate",
+      "explanation": "Turn the fraction over: $`\\left(\\frac{7}{2}\\right)^2`$."
+    },
+    {
+      "id": "neg-letter",
+      "type": "command",
+      "prompt": "Write it without negative exponents, as short as you can.\n\n$`7x^{-3}`$",
+      "accept": [
+        "7/x^3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Zero and negative exponents",
+      "difficulty": "entry",
+      "explanation": "The exponent belongs only to the $`x`$."
+    },
+    {
+      "id": "neg-times",
+      "type": "command",
+      "prompt": "Write it without negative exponents, as short as you can.\n\n$`x^{-6} \\cdot x^2`$",
+      "accept": [
+        "1/x^4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Zero and negative exponents",
+      "difficulty": "intermediate",
+      "explanation": "$`-6 + 2 = -4`$"
+    },
+    {
+      "id": "neg-divide",
+      "type": "command",
+      "prompt": "Write it without negative exponents, as short as you can.\n\n$`\\frac{x^3}{x^{-5}}`$",
+      "accept": [
+        "x^8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Zero and negative exponents",
+      "difficulty": "intermediate",
+      "explanation": "$`3 - (-5) = 8`$"
+    },
+    {
+      "id": "neg-all",
+      "type": "command",
+      "prompt": "Write it without negative exponents, as short as you can.\n\n$`(3x^{-2} y)^{-2}`$",
+      "accept": [
+        "x^4/(9y^2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Zero and negative exponents",
+      "difficulty": "advanced",
+      "explanation": "$`3^{-2} \\cdot x^4 \\cdot y^{-2}`$"
+    },
+    {
+      "id": "sci-large",
+      "type": "command",
+      "prompt": "Write it in scientific notation, such as 3.4*10^5.\n\n$`6020000`$",
+      "accept": [
+        "6.02*10^6"
+      ],
+      "match": "math",
+      "form": "scientific",
+      "category": "Scientific notation",
+      "difficulty": "entry",
+      "explanation": "The point moves 6 places, and the number is large."
+    },
+    {
+      "id": "sci-small",
+      "type": "command",
+      "prompt": "Write it in scientific notation, such as 3.4*10^5.\n\n$`0.000095`$",
+      "accept": [
+        "9.5*10^-5"
+      ],
+      "match": "math",
+      "form": "scientific",
+      "category": "Scientific notation",
+      "difficulty": "entry",
+      "explanation": "The point moves 5 places, and the number is below 1."
+    },
+    {
+      "id": "sci-back",
+      "type": "command",
+      "prompt": "Write it as an ordinary number.\n\n$`3.07 \\cdot 10^{-3}`$",
+      "accept": [
+        "0.00307"
+      ],
+      "match": "math",
+      "category": "Scientific notation",
+      "difficulty": "entry",
+      "explanation": "The exponent is negative, so the number is small."
+    },
+    {
+      "id": "sci-times",
+      "type": "command",
+      "prompt": "Write it in scientific notation, such as 3.4*10^5.\n\n$`(7 \\cdot 10^4) \\cdot (3 \\cdot 10^5)`$",
+      "accept": [
+        "2.1*10^10"
+      ],
+      "match": "math",
+      "form": "scientific",
+      "category": "Scientific notation",
+      "difficulty": "intermediate",
+      "explanation": "$`21 \\cdot 10^9`$, and 21 isn't below 10."
+    },
+    {
+      "id": "sci-divide",
+      "type": "command",
+      "prompt": "Write it in scientific notation, such as 3.4*10^5.\n\n$`\\frac{4 \\cdot 10^2}{8 \\cdot 10^8}`$",
+      "accept": [
+        "5*10^-7"
+      ],
+      "match": "math",
+      "form": "scientific",
+      "category": "Scientific notation",
+      "difficulty": "intermediate",
+      "explanation": "$`0.5 \\cdot 10^{-6}`$, and 0.5 is below 1."
+    },
+    {
+      "id": "root-value",
+      "type": "command",
+      "prompt": "Work it out.\n\n$`\\sqrt{144}`$",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Roots",
+      "difficulty": "entry",
+      "explanation": "$`12^2 = 144`$, and the sign means only the root that isn't negative."
+    },
+    {
+      "id": "root-simplify",
+      "type": "command",
+      "prompt": "Write it in simplest form. You can type a root as sqrt(2).\n\n$`\\sqrt{28}`$",
+      "accept": [
+        "2sqrt(7)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Roots",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{4 \\cdot 7}`$"
+    },
+    {
+      "id": "root-large",
+      "type": "command",
+      "prompt": "Write it in simplest form. You can type a root as sqrt(2).\n\n$`\\sqrt{108}`$",
+      "accept": [
+        "6sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Roots",
+      "difficulty": "intermediate",
+      "explanation": "The largest square in 108 is 36: $`\\sqrt{36 \\cdot 3}`$."
+    },
+    {
+      "id": "root-add",
+      "type": "command",
+      "prompt": "Write it in simplest form. You can type a root as sqrt(2).\n\n$`\\sqrt{45} - \\sqrt{20}`$",
+      "accept": [
+        "sqrt(5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Roots",
+      "difficulty": "intermediate",
+      "explanation": "$`3\\sqrt{5} - 2\\sqrt{5}`$"
+    },
+    {
+      "id": "root-times",
+      "type": "command",
+      "prompt": "Write it in simplest form. You can type a root as sqrt(2).\n\n$`3\\sqrt{2} \\cdot \\sqrt{10}`$",
+      "accept": [
+        "6sqrt(5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Roots",
+      "difficulty": "intermediate",
+      "explanation": "$`3\\sqrt{20} = 3 \\cdot 2\\sqrt{5}`$"
+    },
+    {
+      "id": "root-below",
+      "type": "command",
+      "prompt": "Write it in simplest form. You can type a root as sqrt(2).\n\n$`\\frac{12}{\\sqrt{6}}`$",
+      "accept": [
+        "2sqrt(6)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Roots",
+      "difficulty": "advanced",
+      "explanation": "Multiply above and below by $`\\sqrt{6}`$: $`\\frac{12\\sqrt{6}}{6}`$."
+    },
+    {
+      "id": "root-cube",
+      "type": "command",
+      "prompt": "Work it out.\n\n$`\\sqrt[3]{-125}`$",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Roots",
+      "difficulty": "entry",
+      "explanation": "$`(-5)^3 = -125`$. An odd root of a negative number is fine."
+    },
+    {
+      "id": "root-exponent",
+      "type": "command",
+      "prompt": "Work it out.\n\n$`32^{\\frac{3}{5}}`$",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Roots",
+      "difficulty": "intermediate",
+      "explanation": "The fifth root of 32 is 2, and $`2^3 = 8`$."
+    },
+    {
+      "id": "root-negative",
+      "type": "command",
+      "prompt": "Work it out. Type a fraction.\n\n$`25^{-\\frac{3}{2}}`$",
+      "accept": [
+        "1/125"
+      ],
+      "match": "math",
+      "category": "Roots",
+      "difficulty": "advanced",
+      "explanation": "The root of 25 is 5, $`5^3 = 125`$, and the minus sign puts it below the line."
+    },
+    {
+      "id": "eq-square",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`x^2 = 121`$",
+      "accept": [
+        "x = 11 or x = -11"
+      ],
+      "match": "math",
+      "category": "Equations with powers",
+      "difficulty": "entry",
+      "explanation": "Two numbers have the square 121."
+    },
+    {
+      "id": "eq-square-alone",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`4x^2 - 7 = 29`$",
+      "accept": [
+        "x = 3 or x = -3"
+      ],
+      "match": "math",
+      "category": "Equations with powers",
+      "difficulty": "intermediate",
+      "explanation": "Get the square alone: $`x^2 = 9`$."
+    },
+    {
+      "id": "eq-shifted",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`(x - 5)^2 = 36`$",
+      "accept": [
+        "x = 11 or x = -1"
+      ],
+      "match": "math",
+      "category": "Equations with powers",
+      "difficulty": "intermediate",
+      "explanation": "$`x - 5 = 6`$ or $`x - 5 = -6`$."
+    },
+    {
+      "id": "eq-cube",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`x^3 = -1000`$",
+      "accept": [
+        "x = -10"
+      ],
+      "match": "math",
+      "category": "Equations with powers",
+      "difficulty": "entry",
+      "explanation": "An odd power keeps the sign, so there's one solution."
+    },
+    {
+      "id": "eq-root",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\sqrt{3x + 1} = 7`$",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Equations with powers",
+      "difficulty": "intermediate",
+      "explanation": "Square both sides: $`3x + 1 = 49`$."
+    },
+    {
+      "id": "eq-root-none",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\".\n\n$`\\sqrt{x} + 9 = 4`$",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Equations with powers",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{x} = -5`$ is left, and a square root is never negative."
+    },
+    {
+      "id": "grow-factor",
+      "type": "command",
+      "prompt": "A value shrinks by 6% in each step. By which number is it multiplied?",
+      "accept": [
+        "0.94"
+      ],
+      "match": "math",
+      "category": "Growth and decay",
+      "difficulty": "entry",
+      "explanation": "94% are still there."
+    },
+    {
+      "id": "grow-value",
+      "type": "command",
+      "prompt": "A server log has 2000 lines and grows by 50% every day. How many lines are there after 3 days?",
+      "accept": [
+        "6750"
+      ],
+      "match": "math",
+      "category": "Growth and decay",
+      "difficulty": "intermediate",
+      "explanation": "$`2000 \\cdot 1.5^3`$"
+    },
+    {
+      "id": "grow-exponent",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`7 \\cdot 2^x = 224`$",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Growth and decay",
+      "difficulty": "entry",
+      "explanation": "$`2^x = 32`$, and 32 is $`2^5`$."
+    },
+    {
+      "id": "grow-base",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`8^x = 16`$",
+      "accept": [
+        "x = 4/3"
+      ],
+      "match": "math",
+      "category": "Growth and decay",
+      "difficulty": "advanced",
+      "explanation": "$`2^{3x} = 2^4`$, so $`3x = 4`$."
+    },
+    {
+      "id": "grow-half",
+      "type": "command",
+      "prompt": "A sample has 96 grams of a radioactive substance. Half of it decays every 5 days. After how many days are 3 grams left?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Growth and decay",
+      "difficulty": "advanced",
+      "explanation": "$`96 \\cdot 0.5^n = 3`$ gives $`0.5^n = \\frac{1}{32}`$, so 5 steps of 5 days."
+    }
+  ]
+}

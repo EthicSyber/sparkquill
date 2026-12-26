@@ -14,7 +14,7 @@ import pytest
 
 from sparkquill.academy import parse_front_matter
 from sparkquill.errors import MathError
-from sparkquill.mathkit import run
+from sparkquill.mathkit import check_answer, run
 
 ROOT = Path(__file__).resolve().parent.parent
 TRACKS = [p.parent for p in sorted((ROOT / "academy" / "tracks").glob("*/_track.md")) if parse_front_matter(p.read_text(encoding="utf-8"))[0]["school"] == "Mathematics"]
@@ -32,8 +32,13 @@ def typed(tex: str) -> str:
     """LaTeX as somebody would type it into the math tools."""
     tex = re.sub(r"\\text\{( and | or )\}", r"\1", tex)
     tex = re.sub(r"\\text\{[^{}]*\}", "", tex)
-    while (new := re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", tex)) != tex:
-        tex = new
+    steps = [(r"\^\{([^{}]*)\}", r"^(\1)"), (r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))"), (r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)"),
+             (r"\\sqrt\[(\w)\]\{([^{}]*)\}", r"((\2)^(1/\1))")]
+    before = None
+    while tex != before:
+        before = tex
+        for pattern, plain in steps:
+            tex = re.sub(pattern, plain, tex)
     tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|")
     tex = tex.replace(r"\cdot", "*").replace(r"\div", "/").replace("{", "(").replace("}", ")").replace("&", "").strip()
     assert "\\" not in tex, f"no way to check {tex}"
@@ -41,7 +46,14 @@ def typed(tex: str) -> str:
 
 
 def letters(math: str) -> set[str]:
-    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or) ", " ", math)))
+    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or) |sqrt", " ", math)))
+
+
+def assert_close(tex: str, where: str) -> None:
+    """Both sides of an approximately equals sign differ by less than a hundredth of their size."""
+    for a, b in re.findall(r"([^=]+)\\approx([^=]+)", tex):
+        a, b = typed(a), typed(b)
+        assert run(f"decimal(abs(({a}) - ({b}))) < decimal(abs({a}))/100").text == "true", f"{where}: {tex}"
 
 
 def is_inequality(math: str) -> bool:
@@ -92,7 +104,7 @@ def check_inequalities(problem: str, answer: str, asked: list[str], said: list[s
     elif "every number" in words or "no solution" in words:
         assert run(asked[0]).text == ("no solution" if "no solution" in words else "all real numbers"), where
     else:
-        assert_same_inequalities([rules[0], said[0]], where)
+        assert_same_inequalities([(rules or asked)[0], said[0]], where)
     return True
 
 
@@ -260,6 +272,9 @@ def test_a_system_is_solved_by_the_pair_after_it(path):
 def test_every_line_of_a_worked_example_follows(path):
     text = path.read_text(encoding="utf-8")
     for match in BLOCK.finditer(text):
+        if r"\approx" in match.group(1):
+            assert_close(match.group(1), path.name)
+            continue
         if r"\text" in match.group(1).split("&&")[0] or r"\begin{cases}" in match.group(1):
             continue  # words, or a system: see below
         found = rows(match.group(1))
@@ -298,6 +313,12 @@ def test_every_answer_solves_its_problem(path):
             asked, said = [typed(f) for f in INLINE.findall(problem)], [typed(f) for f in INLINE.findall(answer)]
             if check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
                 continue
+            if problem.split(". ", 1)[1].startswith("What is ") and len(asked) == 2 and re.match("[a-z] *=", asked[1]):
+                assert_same_value(run(f"subs({asked[0]}, {asked[1]})").text, said[0], where)
+                continue
+            if "Between which" in problem:
+                assert run(f"{said[0]} < {asked[0]} < {said[1]}").text == "true" and is_same(f"{said[0]} + 1", said[1]), where
+                continue
             if "For which" in problem:  # the answer is a value of another letter
                 name, value = said[0].split("=")
                 assert solutions(asked[1].replace(name.strip(), f"({value})"), "x") == "no solution", where
@@ -314,12 +335,16 @@ def test_every_answer_solves_its_problem(path):
                 assert_same_solutions([*(f for f in equations if f != final), final], where)
             elif asked and said and "=" not in asked[0] and not problem.split(".", 1)[1].strip().startswith(("Work out", "A ")):
                 assert_same_value(asked[0], said[0], where)
+                if 29 <= int(path.name[:2]) <= 36:  # powers and roots: what's asked for is the form
+                    assert check_answer(said[0], said[0], "scientific" if "scientific" in problem else "simplest") == "right", where
 
 
 @pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
 def test_formulas_with_numbers_are_true(path):
     text = BLOCK.sub("", path.read_text(encoding="utf-8"))
     for tex in INLINE.findall(text):
+        assert_close(tex, path.name)
+        tex = tex.split(r"\approx")[0]
         if not re.search(r"[=<>]|\\[lg]e\b", tex) or tex in FALSE or not re.search(r"\d", tex) or re.search(r"\\(ne|text|circ)", tex):
             continue
         sides = typed(tex).split("=")
@@ -340,6 +365,8 @@ def test_a_graph_shows_what_its_title_says(path):
 
 
 def test_the_checks_can_fail():
+    with pytest.raises(AssertionError):
+        assert_close(r"\sqrt{20} \approx 4.7", "wrong")
     with pytest.raises(AssertionError):
         assert_same_solutions(["2x + 3 = 11", "2x = 14", "x = 7"], "wrong")
     with pytest.raises(AssertionError):

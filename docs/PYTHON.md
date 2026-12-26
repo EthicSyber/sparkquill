@@ -493,7 +493,7 @@ Numbers are exact fractions and roots, so `1/3 + 1/6` is `1/2` and not `0.49999â
 | `run(line)` | Works out one line, like `sparkquill math`. Returns a `Result` with `text`, `tex`, `decimal`, `steps`, `note` and `table`, and `to_dict()` for all of it |
 | `expr(text)` | An `Expr` to calculate with: `+`, `-`, `*`, `/`, `**` and comparing with `same_value(a, b)` |
 | `check_answer(typed, accepted, form="any", tolerance=0)` | `"right"`, `"form"` or `"wrong"` |
-| `FORMS`, `TOOLS` | The four forms, and every tool with its `name`, `call`, `topic`, `about` and `example` |
+| `FORMS`, `TOOLS` | The five forms, and every tool with its `name`, `call`, `topic`, `about` and `example` |
 | `to_mathml(tex, display=False)`, `to_plain(tex)` | A formula for a web page, or as plain text |
 | `sparkquill.mathkit.graph.parse_graph(text)` | A graph as data. `GraphError` lists every line with a mistake |
 

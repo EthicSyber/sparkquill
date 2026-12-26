@@ -652,6 +652,12 @@ export function solve(left, right, wanted = null) {
     out.steps = lines;
     return out;
   }
+  const both = has(left, x) && has(right, x) ? sameBase(left, right, x, out) : null;
+  if (both) {
+    const inner = solve(...both, x);
+    inner.steps.unshift(...out.steps);
+    return inner;
+  }
   let [top, low] = asFraction(f);
   if (has(low, x)) {
     if (letters(f).length === 1) [top, low] = asFraction(together(f));
@@ -893,6 +899,47 @@ function quadratic(a, b, c, x, out) {
   return [simplify(div(sub(neg(b), root), two)), simplify(div(add(neg(b), root), two))];
 }
 
+/** `8` is `2^3` and `1/9` is `3^-2`: the smallest base, and the power. */
+function rootBase(b) {
+  const root = (v, k) => (v < 1n << 1000n ? BigInt(Math.round(Number(v) ** (1 / k))) : 0n);
+  for (let k = (b.n > b.d ? b.n : b.d).toString(2).length; k > 0; k -= 1) {
+    const [p, q] = [root(b.n, k), root(b.d, k)];
+    if (p ** BigInt(k) === b.n && q ** BigInt(k) === b.d) return p === 1n ? [new Q(q), -k] : [new Q(p, q), k];
+  }
+  return [b, 1];
+}
+
+/** `n` in `e = p^n`, or null. */
+function powerOf(e, p) {
+  if (e.kind === '^' && isNum(e.args[0])) {
+    const n = powerOf(e.args[0], p);
+    return n && expand(mul(n, e.args[1]));
+  }
+  if (e.kind === '*') {
+    const found = e.args.map((t) => powerOf(t, p));
+    return found.includes(null) ? null : expand(add(...found));
+  }
+  if (!isNum(e) || e.q.sign <= 0) return null;
+  if (e.q.is(1)) return ZERO;
+  const [b, k] = rootBase(e.q);
+  if (b.cmp(p) === 0) return num(k);
+  return rootBase(p)[0].cmp(p) === 0 && b.mul(p).is(1) ? num(-k) : null;
+}
+
+/** The exponents of both sides of `4^x = 8`, when both are powers of the same number, or null. */
+function sameBase(left, right, x, out) {
+  const t = [...walk(left), ...walk(right)].find((e) => e.kind === '^' && has(e.args[1], x) && isNum(e.args[0]));
+  const q = t?.args[0].q;
+  if (!q || q.sign <= 0 || q.is(1)) return null;
+  const [p] = rootBase(q);
+  const [a, b] = [powerOf(left, p), powerOf(right, p)];
+  if (!a || !b) return null;
+  const root = treeOf(num(p));
+  out.steps.push([`Write both sides as powers of ${by(num(p))}.`, ['rel', '=', ['pow', root, treeOf(a)], ['pow', root, treeOf(b)]]]);
+  out.steps.push(['The bases are the same, so the exponents are too.', equation(a, b)]);
+  return [a, b];
+}
+
 /** Solve `f = v` where `x` is in one place, by undoing one thing after another. */
 function undo(f, v, x, out, depth) {
   const say = (text, tree = null) => out.steps.push([text, tree]);
@@ -950,6 +997,15 @@ function undo(f, v, x, out, depth) {
       if (real && evalf(v) <= 0) {
         say('A power of a positive number is never zero or negative, so no real number works.');
         return [];
+      }
+      const same = sameBase(f, v, x, out);
+      if (same) {
+        [f, v] = same;
+        if (!polyOf(f, x)) continue;
+        const inner = solve(f, v, x);
+        out.steps.push(...inner.steps);
+        out.rounded.push(...inner.rounded);
+        return inner.exact;
       }
       f = e;
       v = b.key === '#e' ? fn('ln', v) : fn('log', v, b);

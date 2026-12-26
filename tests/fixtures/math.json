@@ -3,7 +3,8 @@
     "any",
     "simplest",
     "expanded",
-    "factored"
+    "factored",
+    "scientific"
   ],
   "run": [
     {
@@ -21,6 +22,26 @@
         "typed": "\\operatorname{decimal}\\left(\\pi, 12\\right)",
         "text": "3.14159265359",
         "tex": "3.14159265359"
+      }
+    },
+    {
+      "line": "scientific(0.00042)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(0.00042\\right)",
+        "text": "4.2*10^(-4)",
+        "tex": "4.2 \\cdot 10^{-4}",
+        "steps": [
+          {
+            "say": "Move the decimal point 4 places to the right, so that one figure other than 0 stands in front of it.",
+            "text": "4.2",
+            "tex": "4.2"
+          },
+          {
+            "say": "That made the number larger, so multiply by a negative power of ten to make up for it.",
+            "text": "4.2*10^(-4)",
+            "tex": "4.2 \\cdot 10^{-4}"
+          }
+        ]
       }
     },
     {
@@ -1638,7 +1659,12 @@
         "tex": "x = 5",
         "steps": [
           {
-            "say": "Take the logarithm of both sides.",
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^5",
+            "tex": "2^{x} = 2^{5}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
             "text": "x = 5",
             "tex": "x = 5"
           }
@@ -2490,6 +2516,476 @@
       }
     },
     {
+      "line": "2^x = 32",
+      "result": {
+        "typed": "2^{x} = 32",
+        "text": "x = 5",
+        "tex": "x = 5",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^5",
+            "tex": "2^{x} = 2^{5}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = 5",
+            "tex": "x = 5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "4^x = 8",
+      "result": {
+        "typed": "4^{x} = 8",
+        "text": "x = 3/2",
+        "tex": "x = \\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^(2x) = 2^3",
+            "tex": "2^{2x} = 2^{3}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "2x = 3",
+            "tex": "2x = 3"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 3/2",
+            "tex": "x = \\frac{3}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2^(2x - 1) = 8^x",
+      "result": {
+        "typed": "2^{2x - 1} = 8^{x}",
+        "text": "x = -1",
+        "tex": "x = -1",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^(2x - 1) = 2^(3x)",
+            "tex": "2^{2x - 1} = 2^{3x}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "2x - 1 = 3x",
+            "tex": "2x - 1 = 3x"
+          },
+          {
+            "say": "Subtract 3x from both sides.",
+            "text": "-x - 1 = 0",
+            "tex": "-x - 1 = 0"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "-x = 1",
+            "tex": "-x = 1"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(1/2)^x = 8",
+      "result": {
+        "typed": "\\left(\\frac{1}{2}\\right)^{x} = 8",
+        "text": "x = -3",
+        "tex": "x = -3",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^(-x) = 2^3",
+            "tex": "2^{-x} = 2^{3}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "-x = 3",
+            "tex": "-x = 3"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "x = -3",
+            "tex": "x = -3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "9^(x + 1) = 1/27",
+      "result": {
+        "typed": "9^{x + 1} = \\frac{1}{27}",
+        "text": "x = -5/2",
+        "tex": "x = -\\frac{5}{2}",
+        "decimal": "-2.5",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 3.",
+            "text": "3^(2x + 2) = 3^(-3)",
+            "tex": "3^{2x + 2} = 3^{-3}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "2x + 2 = -3",
+            "tex": "2x + 2 = -3"
+          },
+          {
+            "say": "Subtract 2 from both sides.",
+            "text": "2x = -5",
+            "tex": "2x = -5"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = -5/2",
+            "tex": "x = -\\frac{5}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(2/3)^x = 27/8",
+      "result": {
+        "typed": "\\left(\\frac{2}{3}\\right)^{x} = \\frac{27}{8}",
+        "text": "x = -3",
+        "tex": "x = -3",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2/3.",
+            "text": "(2/3)^x = (2/3)^(-3)",
+            "tex": "\\left(\\frac{2}{3}\\right)^{x} = \\left(\\frac{2}{3}\\right)^{-3}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = -3",
+            "tex": "x = -3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2^(x^2) = 16",
+      "result": {
+        "typed": "2^{x^{2}} = 16",
+        "text": "x = -2 or x = 2",
+        "tex": "x = -2 \\text{ or } x = 2",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^(x^2) = 2^4",
+            "tex": "2^{x^{2}} = 2^{4}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
+          },
+          {
+            "say": "Factor it.",
+            "text": "(x + 2)(x - 2) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x + 2 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x + 2 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2^x = 4*2^x",
+      "result": {
+        "typed": "2^{x} = 4 \\cdot 2^{x}",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^(x + 2)",
+            "tex": "2^{x} = 2^{x + 2}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = x + 2",
+            "tex": "x = x + 2"
+          },
+          {
+            "say": "Every x cancels out.",
+            "text": "-2 = 0",
+            "tex": "-2 = 0"
+          },
+          {
+            "say": "What is left is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "3*2^x = 48",
+      "result": {
+        "typed": "3 \\cdot 2^{x} = 48",
+        "text": "x = 4",
+        "tex": "x = 4",
+        "steps": [
+          {
+            "say": "Divide both sides by 3.",
+            "text": "2^x = 16",
+            "tex": "2^{x} = 16"
+          },
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^4",
+            "tex": "2^{x} = 2^{4}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = 4",
+            "tex": "x = 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "4^sqrt(x) = 64",
+      "result": {
+        "typed": "4^{\\sqrt{x}} = 64",
+        "text": "x = 9",
+        "tex": "x = 9",
+        "steps": [
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^(2sqrt(x)) = 2^6",
+            "tex": "2^{2 \\sqrt{x}} = 2^{6}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "2sqrt(x) = 6",
+            "tex": "2 \\sqrt{x} = 6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sqrt(x) = 3",
+            "tex": "\\sqrt{x} = 3"
+          },
+          {
+            "say": "Raise both sides to the power 2.",
+            "text": "x = 9",
+            "tex": "x = 9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^(3/2)",
+      "result": {
+        "typed": "x^{\\frac{3}{2}}",
+        "text": "x*sqrt(x)",
+        "tex": "x \\sqrt{x}"
+      }
+    },
+    {
+      "line": "x^(5/3)/y^(3/2)",
+      "result": {
+        "typed": "\\frac{x^{\\frac{5}{3}}}{y^{\\frac{3}{2}}}",
+        "text": "x*cbrt(x^2)/(y*sqrt(y))",
+        "tex": "\\frac{x \\sqrt[3]{x^{2}}}{y \\sqrt{y}}"
+      }
+    },
+    {
+      "line": "sqrt(18x^3)",
+      "result": {
+        "typed": "\\sqrt{18x^{3}}",
+        "text": "3sqrt(2)*sqrt(x^3)",
+        "tex": "3 \\sqrt{2} \\cdot \\sqrt{x^{3}}"
+      }
+    },
+    {
+      "line": "(2x^3)^4",
+      "result": {
+        "typed": "\\left(2x^{3}\\right)^{4}",
+        "text": "16x^12",
+        "tex": "16x^{12}"
+      }
+    },
+    {
+      "line": "6x^5*y^2/(9x^2*y^5)",
+      "result": {
+        "typed": "\\frac{6x^{5}y^{2}}{9x^{2}y^{5}}",
+        "text": "2x^3/(3y^3)",
+        "tex": "\\frac{2x^{3}}{3y^{3}}"
+      }
+    },
+    {
+      "line": "4.2x10^3",
+      "result": {
+        "typed": "4.2 \\cdot 10^{3}",
+        "text": "4200",
+        "tex": "4200"
+      }
+    },
+    {
+      "line": "3 × 10^-2 * 2x10^5",
+      "result": {
+        "typed": "3 \\cdot 10^{-2} \\cdot 2 \\cdot 10^{5}",
+        "text": "6000",
+        "tex": "6000"
+      }
+    },
+    {
+      "line": "scientific(320000)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(320000\\right)",
+        "text": "3.2*10^5",
+        "tex": "3.2 \\cdot 10^{5}",
+        "steps": [
+          {
+            "say": "Move the decimal point 5 places to the left, so that one figure other than 0 stands in front of it.",
+            "text": "3.2",
+            "tex": "3.2"
+          },
+          {
+            "say": "That made the number smaller, so multiply by a power of ten to make up for it.",
+            "text": "3.2*10^5",
+            "tex": "3.2 \\cdot 10^{5}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "scientific(-1/3)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(-\\frac{1}{3}\\right)",
+        "text": "-3.333333333*10^(-1)",
+        "tex": "-3.333333333 \\cdot 10^{-1}",
+        "steps": [
+          {
+            "say": "Move the decimal point 1 place to the right, so that one figure other than 0 stands in front of it.",
+            "text": "3.333333333",
+            "tex": "3.333333333"
+          },
+          {
+            "say": "That made the number larger, so multiply by a negative power of ten to make up for it.",
+            "text": "3.333333333*10^(-1)",
+            "tex": "3.333333333 \\cdot 10^{-1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "scientific(2/3, 3)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(\\frac{2}{3}, 3\\right)",
+        "text": "6.67*10^(-1)",
+        "tex": "6.67 \\cdot 10^{-1}",
+        "steps": [
+          {
+            "say": "Move the decimal point 1 place to the right, so that one figure other than 0 stands in front of it.",
+            "text": "6.67",
+            "tex": "6.67"
+          },
+          {
+            "say": "That made the number larger, so multiply by a negative power of ten to make up for it.",
+            "text": "6.67*10^(-1)",
+            "tex": "6.67 \\cdot 10^{-1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "scientific(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Zero has no first figure, so it can't be written this way.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "scientific(7)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(7\\right)",
+        "text": "7*10^0",
+        "tex": "7 \\cdot 10^{0}"
+      }
+    },
+    {
+      "line": "scientific(10^20)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(10^{20}\\right)",
+        "text": "1*10^20",
+        "tex": "1 \\cdot 10^{20}",
+        "steps": [
+          {
+            "say": "Move the decimal point 20 places to the left, so that one figure other than 0 stands in front of it.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That made the number smaller, so multiply by a power of ten to make up for it.",
+            "text": "1*10^20",
+            "tex": "1 \\cdot 10^{20}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "scientific(1.5*10^-9)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(1.5 \\cdot 10^{-9}\\right)",
+        "text": "1.5*10^(-9)",
+        "tex": "1.5 \\cdot 10^{-9}",
+        "steps": [
+          {
+            "say": "Move the decimal point 9 places to the right, so that one figure other than 0 stands in front of it.",
+            "text": "1.5",
+            "tex": "1.5"
+          },
+          {
+            "say": "That made the number larger, so multiply by a negative power of ten to make up for it.",
+            "text": "1.5*10^(-9)",
+            "tex": "1.5 \\cdot 10^{-9}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "scientific(pi)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(\\pi\\right)",
+        "text": "3.141592654*10^0",
+        "tex": "3.141592654 \\cdot 10^{0}"
+      }
+    },
+    {
+      "line": "scientific(9.99, 2)",
+      "result": {
+        "typed": "\\operatorname{scientific}\\left(9.99, 2\\right)",
+        "text": "1*10^1",
+        "tex": "1 \\cdot 10^{1}",
+        "steps": [
+          {
+            "say": "Move the decimal point 1 place to the left, so that one figure other than 0 stands in front of it.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That made the number smaller, so multiply by a power of ten to make up for it.",
+            "text": "1*10^1",
+            "tex": "1 \\cdot 10^{1}"
+          }
+        ]
+      }
+    },
+    {
       "line": "2 +",
       "result": {
         "error": "SQ_MATH_SYNTAX",
@@ -2864,6 +3360,132 @@
         0
       ],
       "result": "wrong"
+    },
+    {
+      "call": [
+        "(2x)^3",
+        "8x^3",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "x^-2",
+        "1/x^2",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "x^-2",
+        "1/x^2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x*sqrt(x)",
+        "sqrt(x^3)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sqrt(x^3)",
+        "x*sqrt(x)",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "3x*sqrt(2x)",
+        "sqrt(18x^3)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "(x + 1)^3",
+        "(x + 1)^3",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "4.2*10^-4",
+        "0.00042",
+        "scientific",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "4.2 x 10^-4",
+        "0.00042",
+        "scientific",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "4.2 × 10⁻⁴",
+        "0.00042",
+        "scientific",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "42*10^-5",
+        "0.00042",
+        "scientific",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "0.00042",
+        "0.00042",
+        "scientific",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "10^5",
+        "100000",
+        "scientific",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "-3*10^2",
+        "-300",
+        "scientific",
+        0
+      ],
+      "result": "right"
     },
     {
       "call": [

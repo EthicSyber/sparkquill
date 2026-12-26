@@ -1013,6 +1013,10 @@ def tree_of(e: Expr):
         if q is not None and base.kind == "n" and q.denominator > 1:
             roots.setdefault((pile is below, q.denominator), []).append((base.args[0] ** q.numerator, q))
         elif q is not None:
+            if q.denominator in (2, 3) and q > 1 and base.kind not in ("n", "+"):  # x*sqrt(x) rather than sqrt(x^3)
+                whole = q.numerator // q.denominator
+                pile.append((base.kind != "c", base.kind != "s", len(base.key), base.key, _pow_tree(base, Q(whole))))
+                q -= whole
             pile.append((base.kind not in ("c", "n"), base.kind != "s", len(base.key), base.key, _pow_tree(base, q)))
         else:
             pile.append((True, True, len(base.key), base.key, ("pow", tree_of(base), tree_of(up))))

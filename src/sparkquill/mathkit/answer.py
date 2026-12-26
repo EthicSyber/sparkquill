@@ -18,12 +18,12 @@ from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
 from .algebra import NEG_INF, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges
-from .expr import (INF, Expr, evalf, expand, from_tree, has, is_num, letters, neg, num, same_value, split_coef,
+from .expr import (INF, Expr, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
                    sub, sym)
 from .syntax import parse
 
 #: How an answer has to be written: any way, or in one of these forms.
-FORMS = ("any", "simplest", "expanded", "factored")
+FORMS = ("any", "simplest", "expanded", "factored", "scientific")
 
 
 def _lone(t) -> str | None:
@@ -308,6 +308,8 @@ def _is_simplest(t) -> bool:
             v = from_tree(x)
             if v.kind == "^" and is_num(v.args[1]) and v.args[1].args[0].denominator > 1 and is_num(v.args[0]):
                 bases.append("root")  # two number roots belong under one
+            elif v.kind == "^" and is_num(v.args[1]) and v.args[1].args[0].denominator > 1:
+                bases.append("root " + v.args[0].key)  # x*sqrt(x) is fine
             elif letters(v):
                 bases.append(v.args[0].key if v.kind == "^" else v.key)
         return len(set(bases)) == len(bases) and all(_is_simplest(x) for x in parts)
@@ -333,12 +335,19 @@ def _is_simplest(t) -> bool:
         return _is_simplest(t[1]) and _is_simplest(t[2])
     if kind == "pow":
         v = from_tree(t)
+        if letters(from_tree(t[1])) and (from_tree(t[1]).kind == "*" or (_whole(t[2]) or 0) < 0):
+            return False  # (2x)^3 is 8x^3, and x^-2 is 1/x^2
         return not is_num(v) and _is_simplest(t[1]) and not (t[1][0] == "pow") and from_tree(t[2]).key not in ("0", "1")
     if kind == "call":
         v = from_tree(t)
         if t[1] in ("sqrt", "cbrt", "root"):
             if is_num(v) or v.kind == "*" and any(is_num(f) for f in v.args) or v.kind != "^" and v.kind != "*":
                 return False
+            index = {"sqrt": 2, "cbrt": 3}.get(t[1]) or _whole(t[3]) or 0
+            inside = from_tree(t[2])
+            for f in inside.args if inside.kind == "*" else (inside,):  # sqrt(x^3) is x*sqrt(x)
+                if f.kind == "^" and is_int(f.args[1]) and abs(f.args[1].args[0]) >= index:
+                    return False
             return _is_simplest(t[2])
         return not is_num(v) and v.kind in "f*" and all(_is_simplest(x) for x in t[2:])
     if kind == "rel":
@@ -413,6 +422,17 @@ def _is_factored(t) -> bool:
     return True
 
 
+def _is_scientific(t) -> bool:
+    """``4.2*10^-4``: a decimal from 1 up to 10, times a power of ten."""
+    if t[0] == "rel":
+        return t[1] == "=" and any(_is_scientific(x) for x in t[2:])
+    if t[0] == "neg":
+        return _is_scientific(t[1])
+    if t[0] == "mul" and len(t) == 3:
+        return t[1][0] == "num" and 1 <= Q(t[1][1]) < 10 and _is_scientific(t[2])
+    return t[0] == "pow" and t[1] == ("num", "10") and _whole(t[2]) is not None
+
+
 def in_form(t, form: str) -> bool:
     """Whether a tree is written in ``form`` (one of :data:`FORMS`)."""
     if form == "simplest":
@@ -421,6 +441,8 @@ def in_form(t, form: str) -> bool:
         return _is_expanded(t)
     if form == "factored":
         return _is_factored(t)
+    if form == "scientific":
+        return _is_scientific(t)
     return True
 
 
@@ -479,7 +501,8 @@ def answer_problem(accepted: str, form: str = "any") -> str | None:
         t = parse(accepted)
         _read(t)
         if form != "any" and not in_form(t, form):
-            return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored"}[form]
+            return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored",
+                    "scientific": "is not in scientific notation"}[form]
     except MathError as err:
         return "can't be read as math: " + err.message
     return None

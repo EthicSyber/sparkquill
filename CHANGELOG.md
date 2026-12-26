@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.22.0] - 2026-12-26
+
+### Added
+
+- **Algebra, unit 4: powers and roots**, 9 lessons, AL29 to AL37: what a power is, multiplying and dividing powers, powers of powers and products, zero and negative exponents, scientific notation, square roots, simplifying roots, roots as exponents, and growth and decay.
+- **Powers and Roots**, a deck of 43 questions with typed answers, 36 more questions in the algebra lesson quiz, and eight achievements.
+- The math tool `scientific(0.00042)` writes a number in scientific notation, with the steps. A question can ask for it with `"form": "scientific"`.
+- Equations such as `4^x = 8` and `2^(2x - 1) = 8^x` are solved by writing both sides as powers of the same number.
+- `4.2x10^-4` is read as a number times a power of ten.
+
+### Changed
+
+- `x^(3/2)` is written as `x*sqrt(x)`.
+- With `"form": "simplest"`, an answer such as `(2x)^3`, `x^-2` or `sqrt(x^3)` isn't finished yet, and `x*sqrt(x)` is.
+
 ## [2.21.0] - 2026-12-26
 
 ### Added
