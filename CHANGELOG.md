@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-26
+
+### Added
+
+- **Algebra, unit 2: lines and systems**, 10 lessons, AL11 to AL20: points on a plane, slope, reading a line from its equation, finding the line through two points, intercepts, parallel and perpendicular lines, and systems of two equations on a graph, by substitution, by elimination and in words. Most have a graph with points or sliders to move.
+- **Lines and Systems of Equations**, a deck of 36 questions with typed answers: points, slopes, whole equations of lines, and pairs. Any correct way to write a line counts.
+- 40 more questions in the algebra lesson quiz, and nine achievements.
+- The tests now also check the points, slopes, lines and systems in the Mathematics school.
+
+### Fixed
+
+- In lessons and docs, a numbered list that goes on after some text keeps its numbers instead of starting at 1 again.
+
 ## [2.19.0] - 2026-12-26
 
 ### Added

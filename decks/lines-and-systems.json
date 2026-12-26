@@ -1,0 +1,448 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "lines-and-systems",
+  "title": "Lines and Systems of Equations",
+  "description": "Points, slopes, equations of lines, and two equations at once, on graphs and in words. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "point-read",
+      "type": "command",
+      "prompt": "What are the coordinates of the point? Type them as $`(x, y)`$.",
+      "accept": [
+        "(-4, 3)"
+      ],
+      "match": "math",
+      "graph": "alt: A point 4 to the left of the origin and 3 above it.\nx: -6..6\ny: -6..6\nxstep: 1\nystep: 1\npoint (-4, 3)",
+      "category": "Points and tables",
+      "difficulty": "entry",
+      "explanation": "It's 4 to the left and 3 up."
+    },
+    {
+      "id": "point-on",
+      "type": "command",
+      "prompt": "What is $`y`$ on the line $`y = 3x - 8`$ when $`x = 2`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Points and tables",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 2 - 8 = -2`$"
+    },
+    {
+      "id": "point-missing",
+      "type": "command",
+      "prompt": "The point $`(a, 11)`$ is on the graph of $`y = 4x - 5`$. What is $`a`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Points and tables",
+      "difficulty": "intermediate",
+      "explanation": "Solve $`4a - 5 = 11`$."
+    },
+    {
+      "id": "point-other",
+      "type": "command",
+      "prompt": "The point $`(6, b)`$ is on the graph of $`2x + 3y = 6`$. What is $`b`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Points and tables",
+      "difficulty": "intermediate",
+      "explanation": "Solve $`12 + 3b = 6`$."
+    },
+    {
+      "id": "slope-basic",
+      "type": "command",
+      "prompt": "What is the slope of the line through $`(2, 1)`$ and $`(5, 13)`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Slope",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{13 - 1}{5 - 2} = \\frac{12}{3}`$"
+    },
+    {
+      "id": "slope-negative",
+      "type": "command",
+      "prompt": "What is the slope of the line through $`(-1, 6)`$ and $`(3, -2)`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Slope",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{-2 - 6}{3 - (-1)} = \\frac{-8}{4}`$"
+    },
+    {
+      "id": "slope-fraction",
+      "type": "command",
+      "prompt": "What is the slope of the line through $`(-4, -1)`$ and $`(2, 3)`$?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "Slope",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3 - (-1)}{2 - (-4)} = \\frac{4}{6}`$"
+    },
+    {
+      "id": "slope-level",
+      "type": "command",
+      "prompt": "What is the slope of the line through $`(-2, 5)`$ and $`(7, 5)`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Slope",
+      "difficulty": "entry",
+      "explanation": "The rise is 0, so the line is level."
+    },
+    {
+      "id": "slope-graph",
+      "type": "command",
+      "prompt": "What is the slope of this line?",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "graph": "alt: A line falls to the right. It goes through the points (0, 2) and (4, 0).\nx: -6..6\ny: -6..6\nxstep: 1\nystep: 1\nline (0, 2) (4, 0)\npoint (0, 2)\npoint (4, 0)",
+      "category": "Slope",
+      "difficulty": "entry",
+      "explanation": "From $`(0, 2)`$ to $`(4, 0)`$ it's 4 to the right and 2 down: $`\\frac{-2}{4}`$."
+    },
+    {
+      "id": "slope-meaning",
+      "type": "command",
+      "prompt": "A download has 340 MB left after 20 seconds and 220 MB left after 50 seconds. By how many MB does the rest change each second? Mind the sign.",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Slope",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{220 - 340}{50 - 20} = \\frac{-120}{30}`$. It gets smaller, so the slope is negative."
+    },
+    {
+      "id": "line-slope",
+      "type": "command",
+      "prompt": "What is the slope of $`y = 7 - 2x`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Equations of lines",
+      "difficulty": "entry",
+      "explanation": "The slope is the number at the $`x`$, with its sign."
+    },
+    {
+      "id": "line-solve",
+      "type": "command",
+      "prompt": "Solve $`6x - 2y = 10`$ for $`y`$.",
+      "accept": [
+        "y = 3x - 5"
+      ],
+      "match": "math",
+      "category": "Equations of lines",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`6x`$: $`-2y = -6x + 10`$. Divide every term by $`-2`$."
+    },
+    {
+      "id": "line-graph",
+      "type": "command",
+      "prompt": "What is the equation of this line? Type it as $`y = mx + b`$.",
+      "accept": [
+        "y = 2x - 3"
+      ],
+      "match": "math",
+      "graph": "alt: A line rises to the right. It goes through the points (0, -3) and (2, 1).\nx: -6..6\ny: -6..6\nxstep: 1\nystep: 1\nline (0, -3) (2, 1)\npoint (0, -3)\npoint (2, 1)",
+      "category": "Equations of lines",
+      "difficulty": "entry",
+      "explanation": "It meets the y-axis at -3, and from there it's 2 to the right and 4 up to $`(2, 1)`$."
+    },
+    {
+      "id": "line-point",
+      "type": "command",
+      "prompt": "Find the line with slope $`-3`$ through $`(2, 5)`$. Type it as $`y = mx + b`$.",
+      "accept": [
+        "y = -3x + 11"
+      ],
+      "match": "math",
+      "category": "Equations of lines",
+      "difficulty": "intermediate",
+      "explanation": "$`5 = -3 \\cdot 2 + b`$, so $`b = 11`$."
+    },
+    {
+      "id": "line-two",
+      "type": "command",
+      "prompt": "Find the line through $`(-2, 1)`$ and $`(4, 13)`$. Type it as $`y = mx + b`$.",
+      "accept": [
+        "y = 2x + 5"
+      ],
+      "match": "math",
+      "category": "Equations of lines",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{12}{6} = 2`$, and $`1 = 2 \\cdot (-2) + b`$ gives $`b = 5`$."
+    },
+    {
+      "id": "line-two-fraction",
+      "type": "command",
+      "prompt": "Find the line through $`(3, 4)`$ and $`(9, 2)`$. Type it as $`y = mx + b`$.",
+      "accept": [
+        "y = -1/3x + 5"
+      ],
+      "match": "math",
+      "category": "Equations of lines",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-2}{6} = -\\frac{1}{3}`$, and $`4 = -1 + b`$."
+    },
+    {
+      "id": "line-upright",
+      "type": "command",
+      "prompt": "What is the equation of the upright line through $`(-7, 2)`$?",
+      "accept": [
+        "x = -7"
+      ],
+      "match": "math",
+      "category": "Equations of lines",
+      "difficulty": "intermediate",
+      "explanation": "Every point on it has the same x."
+    },
+    {
+      "id": "intercept-x",
+      "type": "command",
+      "prompt": "Where does $`5x + 2y = 20`$ meet the x-axis? Type the point as $`(x, y)`$.",
+      "accept": [
+        "(4, 0)"
+      ],
+      "match": "math",
+      "category": "Intercepts, parallel, perpendicular",
+      "difficulty": "entry",
+      "explanation": "Put in $`y = 0`$: $`5x = 20`$."
+    },
+    {
+      "id": "intercept-y",
+      "type": "command",
+      "prompt": "Where does $`4x - 3y = 18`$ meet the y-axis? Type the point as $`(x, y)`$.",
+      "accept": [
+        "(0, -6)"
+      ],
+      "match": "math",
+      "category": "Intercepts, parallel, perpendicular",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = 0`$: $`-3y = 18`$."
+    },
+    {
+      "id": "perp-slope",
+      "type": "command",
+      "prompt": "What is the slope of a line that is perpendicular to $`y = \\frac{4}{7}x + 1`$?",
+      "accept": [
+        "-7/4"
+      ],
+      "match": "math",
+      "category": "Intercepts, parallel, perpendicular",
+      "difficulty": "entry",
+      "explanation": "Turn it over and change the sign."
+    },
+    {
+      "id": "parallel-line",
+      "type": "command",
+      "prompt": "Find the line through $`(3, -2)`$ that is parallel to $`y = 4x + 9`$. Type it as $`y = mx + b`$.",
+      "accept": [
+        "y = 4x - 14"
+      ],
+      "match": "math",
+      "category": "Intercepts, parallel, perpendicular",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 4 again, and $`-2 = 4 \\cdot 3 + b`$."
+    },
+    {
+      "id": "perp-line",
+      "type": "command",
+      "prompt": "Find the line through $`(6, 5)`$ that is perpendicular to $`3x + y = 2`$. Type it as $`y = mx + b`$.",
+      "accept": [
+        "y = 1/3x + 3"
+      ],
+      "match": "math",
+      "category": "Intercepts, parallel, perpendicular",
+      "difficulty": "advanced",
+      "explanation": "The given slope is $`-3`$, so the new one is $`\\frac{1}{3}`$. Then $`5 = 2 + b`$."
+    },
+    {
+      "id": "sys-sub",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} y = 2x \\\\ x + y = 18 \\end{cases}`$",
+      "accept": [
+        "(6, 12)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "Put $`2x`$ in for $`y`$: $`3x = 18`$."
+    },
+    {
+      "id": "sys-both-y",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} y = x - 4 \\\\ y = -2x + 5 \\end{cases}`$",
+      "accept": [
+        "(3, -1)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "Both sides are $`y`$, so $`x - 4 = -2x + 5`$."
+    },
+    {
+      "id": "sys-sub-paren",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} x = 3y - 1 \\\\ 2x + 5y = 20 \\end{cases}`$",
+      "accept": [
+        "(5, 2)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "$`2(3y - 1) + 5y = 20`$, so $`11y = 22`$."
+    },
+    {
+      "id": "sys-add",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} 4x + y = 14 \\\\ 2x - y = 4 \\end{cases}`$",
+      "accept": [
+        "(3, 2)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "Add them: $`6x = 18`$."
+    },
+    {
+      "id": "sys-times",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} 3x + 2y = 4 \\\\ 5x - y = 11 \\end{cases}`$",
+      "accept": [
+        "(2, -1)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the second one by 2 and add: $`13x = 26`$."
+    },
+    {
+      "id": "sys-both-times",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} 2x + 3y = 1 \\\\ 3x + 5y = 3 \\end{cases}`$",
+      "accept": [
+        "(-4, 3)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "advanced",
+      "explanation": "Multiply by 3 and by $`-2`$, then add: $`-y = -3`$."
+    },
+    {
+      "id": "sys-fractions",
+      "type": "command",
+      "prompt": "Solve the system. Type the pair as $`(x, y)`$.\n\n$`\\begin{cases} 2x + y = 4 \\\\ 4x - 3y = 3 \\end{cases}`$",
+      "accept": [
+        "(3/2, 1)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "advanced",
+      "explanation": "Multiply the first one by 3 and add: $`10x = 15`$."
+    },
+    {
+      "id": "sys-none",
+      "type": "command",
+      "prompt": "Solve the system. If there is no solution, type \"no solution\".\n\n$`\\begin{cases} y = 3x + 2 \\\\ 6x - 2y = 5 \\end{cases}`$",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "$`6x - 2(3x + 2) = 5`$ leaves $`-4 = 5`$. The lines are parallel."
+    },
+    {
+      "id": "sys-graph",
+      "type": "command",
+      "prompt": "The graph shows both lines of a system. What is its solution? Type the point as $`(x, y)`$.",
+      "accept": [
+        "(2, -1)"
+      ],
+      "match": "math",
+      "graph": "alt: Two lines. One goes through (0, 1) and (1, 0). The other goes through (0, -2) and (4, 0).\nx: -6..6\ny: -6..6\nxstep: 1\nystep: 1\nline (0, 1) (1, 0)\nline (0, -2) (4, 0)",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "It's the point where the lines cross. It lies on both."
+    },
+    {
+      "id": "word-sum",
+      "type": "command",
+      "prompt": "Two numbers add up to 53, and their difference is 17. What is the larger one?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "entry",
+      "explanation": "Add $`x + y = 53`$ and $`x - y = 17`$: $`2x = 70`$."
+    },
+    {
+      "id": "word-prices",
+      "type": "command",
+      "prompt": "4 sandwiches and 3 juices cost $37. 2 sandwiches and 5 juices cost $29. What does a sandwich cost, in dollars?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "$`4s + 3j = 37`$ and $`2s + 5j = 29`$. Multiply the second one by $`-2`$ and add: $`-7j = -21`$, so $`j = 3`$."
+    },
+    {
+      "id": "word-mixture",
+      "type": "command",
+      "prompt": "How many liters of a 15% solution do you need, together with a 45% solution, to make 90 liters with 25%?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "advanced",
+      "explanation": "$`x + y = 90`$ and $`0.15x + 0.45y = 22.5`$."
+    },
+    {
+      "id": "word-current",
+      "type": "command",
+      "prompt": "A drone flies 24 km with the wind in 2 hours, and back against it in 3 hours. How fast is the wind, in km an hour?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "advanced",
+      "explanation": "$`2(d + w) = 24`$ and $`3(d - w) = 24`$, so $`d + w = 12`$ and $`d - w = 8`$."
+    },
+    {
+      "id": "word-packets",
+      "type": "command",
+      "prompt": "A capture holds 800 packets, some of 60 bytes and the rest of 1,500 bytes. Together they have 480,000 bytes. How many large packets are there?",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "$`s + g = 800`$ and $`60s + 1500g = 480000`$. Put in $`s = 800 - g`$: $`1440g = 432000`$."
+    }
+  ]
+}

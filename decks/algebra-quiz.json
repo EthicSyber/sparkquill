@@ -1153,6 +1153,1046 @@
       "answer": "B",
       "category": "AL10: From words to an equation",
       "explanation": "People come in whole numbers. Go back to the words: the equation doesn't know what it's about, but you do."
+    },
+    {
+      "id": "al11-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get from the origin to $`(-3, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 down, then 4 to the right"
+        },
+        {
+          "id": "B",
+          "text": "4 to the left, then 3 up"
+        },
+        {
+          "id": "C",
+          "text": "3 to the left, then 4 up"
+        },
+        {
+          "id": "D",
+          "text": "3 to the right, then 4 down"
+        }
+      ],
+      "answer": "C",
+      "category": "AL11: Points on a plane",
+      "explanation": "The first number is left or right, the second one down or up. A negative first number goes left."
+    },
+    {
+      "id": "al11-q2",
+      "type": "multiple-choice",
+      "prompt": "Where is the point $`(0, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "On the y-axis"
+        },
+        {
+          "id": "C",
+          "text": "In quadrant 1"
+        },
+        {
+          "id": "D",
+          "text": "At the origin"
+        }
+      ],
+      "answer": "B",
+      "category": "AL11: Points on a plane",
+      "explanation": "It goes neither right nor left, so it's straight above the origin."
+    },
+    {
+      "id": "al11-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a point is on the graph of an equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its two numbers make the equation true"
+        },
+        {
+          "id": "B",
+          "text": "Its two numbers are both positive or zero"
+        },
+        {
+          "id": "C",
+          "text": "It's one of the points in the table you made"
+        },
+        {
+          "id": "D",
+          "text": "The equation has that point as its only solution"
+        }
+      ],
+      "answer": "A",
+      "category": "AL11: Points on a plane",
+      "explanation": "The graph is the set of all solutions. The table shows only a few of them."
+    },
+    {
+      "id": "al11-q4",
+      "type": "multiple-choice",
+      "prompt": "Which point is on the graph of $`y = 2x - 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 5)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL11: Points on a plane",
+      "explanation": "$`2 \\cdot 3 - 1 = 5`$. Put the first number in for $`x`$ and compare with the second one."
+    },
+    {
+      "id": "al12-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line through $`(1, 2)`$ and $`(4, 8)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL12: Slope",
+      "explanation": "The rise is 6 and the run is 3, and $`\\frac{6}{3} = 2`$."
+    },
+    {
+      "id": "al12-q2",
+      "type": "multiple-choice",
+      "prompt": "Which line has a slope of 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An upright line"
+        },
+        {
+          "id": "B",
+          "text": "Every line through the origin"
+        },
+        {
+          "id": "C",
+          "text": "A line that falls to the right"
+        },
+        {
+          "id": "D",
+          "text": "A level line"
+        }
+      ],
+      "answer": "D",
+      "category": "AL12: Slope",
+      "explanation": "Its rise is 0. An upright line has a run of 0, and its slope is undefined."
+    },
+    {
+      "id": "al12-q3",
+      "type": "multiple-choice",
+      "prompt": "A graph shows days to the right and dollars up. Its line has a slope of -12. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The amount is gone after 12 days"
+        },
+        {
+          "id": "B",
+          "text": "The amount starts at 12 dollars below zero"
+        },
+        {
+          "id": "C",
+          "text": "It takes 12 days to lose one dollar"
+        },
+        {
+          "id": "D",
+          "text": "The amount falls by 12 dollars a day"
+        }
+      ],
+      "answer": "D",
+      "category": "AL12: Slope",
+      "explanation": "The slope is how much $`y`$ changes for each one of $`x`$: dollars per day."
+    },
+    {
+      "id": "al12-q4",
+      "type": "multiple-choice",
+      "prompt": "A line has a slope of $`\\frac{2}{3}`$. How do you get from one of its points to another?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 right, 3 up"
+        },
+        {
+          "id": "B",
+          "text": "3 right, 2 down"
+        },
+        {
+          "id": "C",
+          "text": "3 right, 2 up"
+        },
+        {
+          "id": "D",
+          "text": "2 left, 3 up"
+        }
+      ],
+      "answer": "C",
+      "category": "AL12: Slope",
+      "explanation": "Rise over run: the top number goes up, the bottom number goes to the right."
+    },
+    {
+      "id": "al13-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of $`y = 5 - 3x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL13: Read a line from y = mx + b",
+      "explanation": "The slope is the number at the $`x`$, with its sign. 5 is the y-intercept."
+    },
+    {
+      "id": "al13-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to the line $`y = mx + b`$ if only $`b`$ gets bigger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets steeper and stays in place"
+        },
+        {
+          "id": "B",
+          "text": "It turns around the origin"
+        },
+        {
+          "id": "C",
+          "text": "It moves up and stays as steep"
+        },
+        {
+          "id": "D",
+          "text": "It moves up and gets steeper as well"
+        }
+      ],
+      "answer": "C",
+      "category": "AL13: Read a line from y = mx + b",
+      "explanation": "$`b`$ is the height at which the line meets the y-axis. $`m`$ alone decides how steep it is."
+    },
+    {
+      "id": "al13-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of $`4x + 2y = 10`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL13: Read a line from y = mx + b",
+      "explanation": "Solve for $`y`$: $`2y = -4x + 10`$, so $`y = -2x + 5`$."
+    },
+    {
+      "id": "al13-q4",
+      "type": "multiple-choice",
+      "prompt": "A repair costs $40 plus $25 an hour. In $`y = mx + b`$, with $`x`$ in hours, what is $`m`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40"
+        },
+        {
+          "id": "B",
+          "text": "25"
+        },
+        {
+          "id": "C",
+          "text": "65"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "B",
+      "category": "AL13: Read a line from y = mx + b",
+      "explanation": "$`m`$ is what each hour adds. $`b`$ is the start, the $40."
+    },
+    {
+      "id": "al14-q1",
+      "type": "multiple-choice",
+      "prompt": "A line has a slope of 3 and goes through $`(2, 1)`$. What is $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL14: Find the equation of a line",
+      "explanation": "Put the point in: $`1 = 3 \\cdot 2 + b`$, so $`b = -5`$."
+    },
+    {
+      "id": "al14-q2",
+      "type": "multiple-choice",
+      "prompt": "You found a line through two points, and used the first one to get $`b`$. Which test is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in the first point again"
+        },
+        {
+          "id": "B",
+          "text": "Put in the second point"
+        },
+        {
+          "id": "C",
+          "text": "Put in $`(0, b)`$"
+        },
+        {
+          "id": "D",
+          "text": "Work out the slope the same way again"
+        }
+      ],
+      "answer": "B",
+      "category": "AL14: Find the equation of a line",
+      "explanation": "The first point fits by construction, even if the slope is wrong. The second one shows it."
+    },
+    {
+      "id": "al14-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the point-slope form of the line with slope 2 through $`(-4, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y - 5 = 2(x - 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y - 5 = 2(x + 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y + 5 = 2(x - 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y + 4 = 2(x - 5)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL14: Find the equation of a line",
+      "explanation": "The form subtracts the coordinates, and $`x - (-4)`$ is $`x + 4`$."
+    },
+    {
+      "id": "al14-q4",
+      "type": "multiple-choice",
+      "prompt": "Which equation describes the upright line through $`(3, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL14: Find the equation of a line",
+      "explanation": "Every point of that line has an x of 3, and any y."
+    },
+    {
+      "id": "al15-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the x-intercept of a line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in 0 for $`x`$ and solve for $`y`$"
+        },
+        {
+          "id": "B",
+          "text": "Solve the equation for $`x`$ and take its slope"
+        },
+        {
+          "id": "C",
+          "text": "Put in 0 for $`y`$ and solve for $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Read off the number in front of the $`x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL15: Where a line meets the axes",
+      "explanation": "On the x-axis, every height is 0."
+    },
+    {
+      "id": "al15-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does $`3x + 4y = 24`$ meet the y-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(6, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 24)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL15: Where a line meets the axes",
+      "explanation": "With $`x = 0`$, $`4y = 24`$ is left, so $`y = 6`$."
+    },
+    {
+      "id": "al15-q3",
+      "type": "multiple-choice",
+      "prompt": "Coffee costs $3 and lunch $8, and $`3x + 8y = 48`$. What does the x-intercept tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many lunches you get if you buy no coffee"
+        },
+        {
+          "id": "B",
+          "text": "What one coffee and one lunch cost together"
+        },
+        {
+          "id": "C",
+          "text": "How many coffees you get if you buy no lunch"
+        },
+        {
+          "id": "D",
+          "text": "How much money is left after you've bought lunch"
+        }
+      ],
+      "answer": "C",
+      "category": "AL15: Where a line meets the axes",
+      "explanation": "At the x-intercept, $`y`$ is 0: no lunches. It's 16 coffees."
+    },
+    {
+      "id": "al15-q4",
+      "type": "multiple-choice",
+      "prompt": "Which line never meets the x-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 4x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + y = 4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL15: Where a line meets the axes",
+      "explanation": "It's level and always 4 above the x-axis."
+    },
+    {
+      "id": "al16-q1",
+      "type": "multiple-choice",
+      "prompt": "Which line is parallel to $`y = 2x + 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -2x + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -\\frac{1}{2}x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 2x - 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 3x + 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL16: Parallel and perpendicular",
+      "explanation": "Parallel lines have the same slope and different y-intercepts."
+    },
+    {
+      "id": "al16-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of a line perpendicular to one with slope $`-\\frac{2}{5}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{5}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL16: Parallel and perpendicular",
+      "explanation": "Turn it over and change the sign. Test: $`-\\frac{2}{5} \\cdot \\frac{5}{2} = -1`$."
+    },
+    {
+      "id": "al16-q3",
+      "type": "multiple-choice",
+      "prompt": "Two lines have the slopes $`4`$ and $`-4`$. What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Perpendicular, because the signs differ"
+        },
+        {
+          "id": "B",
+          "text": "Parallel, because both are equally steep"
+        },
+        {
+          "id": "C",
+          "text": "Neither parallel nor perpendicular"
+        },
+        {
+          "id": "D",
+          "text": "The same line, seen from two sides"
+        }
+      ],
+      "answer": "C",
+      "category": "AL16: Parallel and perpendicular",
+      "explanation": "Perpendicular slopes multiply to -1, and these multiply to -16."
+    },
+    {
+      "id": "al16-q4",
+      "type": "multiple-choice",
+      "prompt": "You look for the line through $`(6, 1)`$ perpendicular to $`y = 3x - 2`$. What do you need from the given line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only its y-intercept"
+        },
+        {
+          "id": "B",
+          "text": "Only its slope"
+        },
+        {
+          "id": "C",
+          "text": "Its slope and its y-intercept"
+        },
+        {
+          "id": "D",
+          "text": "The point where it meets the x-axis"
+        }
+      ],
+      "answer": "B",
+      "category": "AL16: Parallel and perpendicular",
+      "explanation": "The new slope comes from the old one, and $`b`$ comes from the point."
+    },
+    {
+      "id": "al17-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a solution of a system of two equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two numbers, one for each of the equations"
+        },
+        {
+          "id": "B",
+          "text": "A pair that makes both equations true"
+        },
+        {
+          "id": "C",
+          "text": "A pair that makes at least one of them true"
+        },
+        {
+          "id": "D",
+          "text": "Any point on one of the two lines"
+        }
+      ],
+      "answer": "B",
+      "category": "AL17: Two equations at once",
+      "explanation": "Both have to be true at once, for the same pair. On the graph it's the point where the lines cross."
+    },
+    {
+      "id": "al17-q2",
+      "type": "multiple-choice",
+      "prompt": "Is $`(5, 2)`$ a solution of $`x + y = 7`$ and $`x - y = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, it fits only the first one"
+        },
+        {
+          "id": "B",
+          "text": "Yes, it fits both of them"
+        },
+        {
+          "id": "C",
+          "text": "No, it fits only the second one"
+        },
+        {
+          "id": "D",
+          "text": "No, it fits neither of them"
+        }
+      ],
+      "answer": "A",
+      "category": "AL17: Two equations at once",
+      "explanation": "$`5 + 2 = 7`$, but $`5 - 2 = 3`$. The solution is $`(4, 3)`$."
+    },
+    {
+      "id": "al17-q3",
+      "type": "multiple-choice",
+      "prompt": "How many solutions do $`y = 3x + 1`$ and $`y = 3x - 2`$ have together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Endlessly many"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "D",
+      "category": "AL17: Two equations at once",
+      "explanation": "The slopes are the same and the intercepts aren't, so the lines are parallel."
+    },
+    {
+      "id": "al17-q4",
+      "type": "multiple-choice",
+      "prompt": "The second equation of a system is the first one times 2. How many solutions are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one"
+        },
+        {
+          "id": "B",
+          "text": "None, because the numbers differ"
+        },
+        {
+          "id": "C",
+          "text": "Two, one for each equation"
+        },
+        {
+          "id": "D",
+          "text": "Every point of the line is one"
+        }
+      ],
+      "answer": "D",
+      "category": "AL17: Two equations at once",
+      "explanation": "Both describe the same line, so the second equation says nothing new."
+    },
+    {
+      "id": "al18-q1",
+      "type": "multiple-choice",
+      "prompt": "$`y = x + 3`$ and $`2x + y = 12`$. What's the next line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2(x + 3) + y = 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + 3 = 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + 3 = 2x + 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + (x + 3) = 12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL18: Solve a system by substitution",
+      "explanation": "$`y`$ is $`x + 3`$, so write that in place of the $`y`$ in the other equation."
+    },
+    {
+      "id": "al18-q2",
+      "type": "multiple-choice",
+      "prompt": "Which letter is the easiest to solve for in $`3x - 2y = 16`$ and $`x + 4y = -4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$ in the first one"
+        },
+        {
+          "id": "B",
+          "text": "$`y`$ in the first one"
+        },
+        {
+          "id": "C",
+          "text": "$`y`$ in the second one"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$ in the second one"
+        }
+      ],
+      "answer": "D",
+      "category": "AL18: Solve a system by substitution",
+      "explanation": "It has no number in front, so there's no fraction: $`x = -4y - 4`$."
+    },
+    {
+      "id": "al18-q3",
+      "type": "multiple-choice",
+      "prompt": "You solved one equation for $`x`$ and put it back into the same equation. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You get the right value of $`y`$ a little faster"
+        },
+        {
+          "id": "B",
+          "text": "You get a value of $`y`$ with the wrong sign"
+        },
+        {
+          "id": "C",
+          "text": "Everything cancels, and you learn nothing"
+        },
+        {
+          "id": "D",
+          "text": "The system turns out to have no solution"
+        }
+      ],
+      "answer": "C",
+      "category": "AL18: Solve a system by substitution",
+      "explanation": "An equation can't tell you more than it already did. Put it into the other one."
+    },
+    {
+      "id": "al18-q4",
+      "type": "multiple-choice",
+      "prompt": "You solve a system and get $`-2 = 6`$. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No solution"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -2`$ and $`y = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "Every point of the line is a solution"
+        },
+        {
+          "id": "D",
+          "text": "A mistake, because a letter has to be left"
+        }
+      ],
+      "answer": "A",
+      "category": "AL18: Solve a system by substitution",
+      "explanation": "The lines are parallel. If a true line such as $`6 = 6`$ were left, both equations would be the same line."
+    },
+    {
+      "id": "al19-q1",
+      "type": "multiple-choice",
+      "prompt": "Why may you add the two equations of a system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equations with the same letters are always equal"
+        },
+        {
+          "id": "B",
+          "text": "You add the same amount to both sides"
+        },
+        {
+          "id": "C",
+          "text": "It works only because the solution is a whole number"
+        },
+        {
+          "id": "D",
+          "text": "You may not, unless a letter cancels"
+        }
+      ],
+      "answer": "B",
+      "category": "AL19: Solve a system by elimination",
+      "explanation": "The second equation says that its two sides are the same number, so you may add one to the left and the other to the right."
+    },
+    {
+      "id": "al19-q2",
+      "type": "multiple-choice",
+      "prompt": "$`2x + 3y = 7`$ and $`5x - y = 9`$. What makes the $`y`$ cancel when you add?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one times 3"
+        },
+        {
+          "id": "B",
+          "text": "The second one times -3"
+        },
+        {
+          "id": "C",
+          "text": "The first one times 5"
+        },
+        {
+          "id": "D",
+          "text": "The second one times 3"
+        }
+      ],
+      "answer": "D",
+      "category": "AL19: Solve a system by elimination",
+      "explanation": "Then there's $`-3y`$ below $`3y`$. Don't forget the right side: it becomes 27."
+    },
+    {
+      "id": "al19-q3",
+      "type": "multiple-choice",
+      "prompt": "$`5x - y = 9`$, multiplied by 3, is:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15x - 3y = 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15x - y = 27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8x + 2y = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15x - 3y = 27`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL19: Solve a system by elimination",
+      "explanation": "Every term on both sides is multiplied."
+    },
+    {
+      "id": "al19-q4",
+      "type": "multiple-choice",
+      "prompt": "Which system is made for substitution rather than elimination?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 3y = 5`$ and $`2x - 3y = 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5x + 2y = 7`$ and $`3x + 2y = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4x + 7y = 2`$ and $`6x - 5y = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 4x - 1`$ and $`3x + 2y = 9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL19: Solve a system by elimination",
+      "explanation": "One equation already says what $`y`$ is. In the others, both have the form $`Ax + By = C`$."
+    },
+    {
+      "id": "al20-q1",
+      "type": "multiple-choice",
+      "prompt": "How many equations do you need to find two unknown numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One, if it has both letters"
+        },
+        {
+          "id": "B",
+          "text": "Two, and they may say the same"
+        },
+        {
+          "id": "C",
+          "text": "Two that say different things"
+        },
+        {
+          "id": "D",
+          "text": "Three, one of them for the test"
+        }
+      ],
+      "answer": "C",
+      "category": "AL20: Two unknowns in words",
+      "explanation": "One equation has endlessly many pairs. A second fact picks one of them, if it's really a new fact."
+    },
+    {
+      "id": "al20-q2",
+      "type": "multiple-choice",
+      "prompt": "You mix $`x`$ liters of a 10% and $`y`$ liters of a 40% solution into 60 liters with 20% salt. Which equation is about the salt?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + y = 60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1x + 0.4y = 60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.1x + 0.4y = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10x + 40y = 20`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL20: Two unknowns in words",
+      "explanation": "The salt in both parts adds up to the salt in the mix, 20% of 60 liters."
+    },
+    {
+      "id": "al20-q3",
+      "type": "multiple-choice",
+      "prompt": "A boat goes $`b`$ miles an hour in still water, and the river $`r`$. How fast is it against the current?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`b + r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b - r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r - b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b \\cdot r`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL20: Two unknowns in words",
+      "explanation": "The river takes its speed away. With the current it's $`b + r`$."
+    },
+    {
+      "id": "al20-q4",
+      "type": "multiple-choice",
+      "prompt": "*2 pens and 5 notebooks cost $24.* What does $`p`$ stand for in $`2p + 5n = 24`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of pens that were bought"
+        },
+        {
+          "id": "B",
+          "text": "The price of one pen in dollars"
+        },
+        {
+          "id": "C",
+          "text": "The price of both pens together"
+        },
+        {
+          "id": "D",
+          "text": "A pen, whatever it costs"
+        }
+      ],
+      "answer": "B",
+      "category": "AL20: Two unknowns in words",
+      "explanation": "There are 2 pens, and each costs $`p`$, so they cost $`2p`$. A letter always stands for a number."
     }
   ]
 }

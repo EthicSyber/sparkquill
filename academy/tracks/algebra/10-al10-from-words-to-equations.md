@@ -171,4 +171,4 @@ Write "Let ... be ..." for each one, then the equation.
 
 ## Checkpoint
 
-That's unit 1. You can solve any linear equation, explain every line, and build one from a question. Play the [Solving equations](/decks/solving-equations) deck, where you type the answers, and then [Endless equations](/decks/generate:equations) until it's easy. The next unit puts equations with two letters on a graph.
+That's unit 1. You can solve any linear equation, explain every line, and build one from a question. Play the [Solving equations](/decks/solving-equations) deck, where you type the answers, and then [Endless equations](/decks/generate:equations) until it's easy. Next: [AL11](/tracks/algebra/al11-points-on-a-plane), where unit 2 puts equations with two letters on a graph.

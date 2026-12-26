@@ -1,10 +1,10 @@
 ---
 title: "Algebra from the ground up"
-summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, and how to turn a real question into one."
-project: every kind of linear equation, solved and checked
+summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, and how to turn a real question into one."
+project: linear equations, lines and systems, solved and checked
 school: Mathematics
 order: 100
-decks: [solving-equations]
+decks: [solving-equations, lines-and-systems]
 quiz: algebra-quiz
 tags: [algebra]
 ---
@@ -44,6 +44,21 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 | AL9 | Solve a formula for the letter you need |
 | AL10 | Turn a question in words into an equation |
 
+### Unit 2: Lines and systems
+
+| Lesson | The new idea |
+|---|---|
+| AL11 | Two numbers are a place, and an equation with two letters is a picture |
+| AL12 | One number says how steep a line is |
+| AL13 | The equation of a line shows its slope and its start |
+| AL14 | Two points decide a whole line |
+| AL15 | Where a line meets the axes, and lines that describe a total |
+| AL16 | Two slopes tell you about parallel lines and right angles |
+| AL17 | Two equations at once, and the point where their lines cross |
+| AL18 | Replace a letter by what it's equal to |
+| AL19 | Add two equations so that a letter cancels |
+| AL20 | Two unknown numbers in a question in words |
+
 ### What comes next
 
-Lines and graphs, systems of equations, inequalities, powers, polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.
+Inequalities, powers, polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

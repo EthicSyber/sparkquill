@@ -83,3 +83,10 @@ def test_api_code_wraps_instead_of_hiding():
     css = (ROOT / "web" / "assets" / "css" / "sparkquill.css").read_text(encoding="utf-8")
     rule = re.search(r"\.api-doc pre \{[^}]*white-space: pre-wrap;[^}]*\}", css)
     assert rule and "overflow-wrap: anywhere" in rule.group(0)
+
+
+def test_a_list_that_goes_on_after_some_text_keeps_its_numbers():
+    text = "1. one\n2. two\n\nAnd then:\n\n3. three\n4. four\n"
+    for extended in (False, True):
+        html = render_markdown(text, extended=extended).html
+        assert "<ol><li>one" in html and '<ol start="3"><li>three' in html

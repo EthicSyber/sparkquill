@@ -248,9 +248,18 @@ def _code_block(info: str, body: str, ctx: _Ctx) -> str:
             '<div class="run-output" hidden></div></div>')
 
 
+def _open_list(line: str) -> str:
+    """The tag that starts a list. A numbered list that goes on after some text keeps its numbers."""
+    number = re.match(r"\s*(\d+)", line)
+    if not number:
+        return "<ul>"
+    return "<ol>" if int(number.group(1)) == 1 else f'<ol start="{int(number.group(1))}">'
+
+
 def _list(lines: list[str], i: int, ctx: _Ctx) -> tuple[str, int]:
     """Render a (possibly nested) list starting at ``lines[i]``."""
     items: list[tuple[int, bool, str]] = []
+    opening = _open_list(lines[i])
     while i < len(lines):
         m = _LIST_ITEM.match(lines[i])
         if m:
@@ -276,7 +285,7 @@ def _list(lines: list[str], i: int, ctx: _Ctx) -> tuple[str, int]:
     def build(indent: int) -> str:
         nonlocal pos
         tag = "ol" if items[pos][1] else "ul"
-        out = [f"<{tag}>"]
+        out = [opening if pos == 0 else f"<{tag}>"]
         while pos < len(items) and items[pos][0] >= indent:
             depth, _, text = items[pos]
             if depth > indent:
@@ -437,7 +446,7 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
                 rendered, i = _list(lines, i, ctx)
                 out.append(rendered)
                 continue
-            tag = "ul" if _BULLET.match(line) else "ol"
+            tag, opening = "ul" if _BULLET.match(line) else "ol", _open_list(line)
             items: list[str] = []
             while i < len(lines):
                 m = (_BULLET if tag == "ul" else _NUMBER).match(lines[i])
@@ -448,7 +457,7 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
                 else:
                     break
                 i += 1
-            out.append(f"<{tag}>" + "".join(f"<li>{_inline(t, ctx)}</li>" for t in items) + f"</{tag}>")
+            out.append(opening + "".join(f"<li>{_inline(t, ctx)}</li>" for t in items) + f"</{tag}>")
             continue
         para.append(line)
         i += 1
