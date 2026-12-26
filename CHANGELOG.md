@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.25.0] - 2026-12-26
+
+### Added
+
+- **Algebra, unit 7: quadratic equations**, 11 lessons, AL58 to AL68: taking the root, completing the square, the quadratic formula and where it comes from, the discriminant, choosing the shortest way, parabolas and their vertex, the largest and the smallest value, questions in words, and a review of all of algebra. **The algebra track is complete**, with 69 lessons.
+- **Quadratic equations**, a deck of 42 questions with typed answers, 44 more questions in the algebra lesson quiz, and nine achievements, one of them for the whole track.
+- The math tools `vertex(x^2 - 4x + 1)` and `discriminant(2x^2 - 4x - 1)`.
+- `square(...)` takes an equation too, and solves it by completing the square.
+
+### Changed
+
+- An equation such as `2(x - 3)^2 + 1 = 19` is solved by taking the root, with every step, instead of multiplying out.
+- `solve` shows the quadratic formula with the numbers in it, and how the result gets shorter.
+- `square(...)` shows how an expression becomes a square, and names its lowest or highest value.
+
+### Fixed
+
+- `extremes(...)` showed long fractions that looked exact when a point could only be found as a decimal. It shows the decimals now.
+
 ## [2.24.0] - 2026-12-26
 
 ### Added

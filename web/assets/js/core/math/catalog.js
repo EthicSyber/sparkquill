@@ -121,10 +121,28 @@ export const TOOLS = [
     "name": "square",
     "call": "square(quadratic)",
     "topic": "Algebra",
-    "about": "The square completed.",
+    "about": "The square completed, for a quadratic or a quadratic equation.",
     "example": "square(x^2 + 6x + 5)",
     "least": 1,
     "most": 1
+  },
+  {
+    "name": "vertex",
+    "call": "vertex(quadratic)",
+    "topic": "Algebra",
+    "about": "The lowest or highest point of a parabola.",
+    "example": "vertex(x^2 - 4x + 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "discriminant",
+    "call": "discriminant(quadratic, letter)",
+    "topic": "Algebra",
+    "about": "b^2 - 4ac, which tells how many real solutions there are.",
+    "example": "discriminant(2x^2 - 4x - 1)",
+    "least": 1,
+    "most": 2
   },
   {
     "name": "degree",

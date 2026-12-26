@@ -540,25 +540,24 @@ def ode(e: Expr, x0: float, y0: float, x1: float, steps: int) -> list[tuple[floa
     return out
 
 
-def extremes(e: Expr, x: str) -> list[tuple[Expr, Expr, str]]:
-    """Where the derivative is zero: the point, the value there, and ``minimum``, ``maximum`` or ``flat``."""
+def extremes(e: Expr, x: str) -> list[tuple[Expr | float, Expr | float, str]]:
+    """Where the derivative is zero: the point, the value there (floats when there is no exact one), and ``minimum``, ``maximum`` or ``flat``."""
     d = simplify(diff(e, x))
     found = solve(d, ZERO, x)
     if found.periodic or found.everything:
         raise MathUnsolvedError("There are endlessly many such points.", hint="Draw it to see them.")
     out = []
     run = compile_real(d)
-    points = [*found.exact, *(num(Q(v).limit_denominator(10 ** 10)) for v in found.rounded)]
-    points.sort(key=evalf)
-    marks = [evalf(p) for p in points]
-    for k, p in enumerate(points):
-        at = marks[k]
+    points = sorted([*((evalf(p), p) for p in found.exact), *((v, v) for v in found.rounded)], key=lambda t: t[0])
+    marks = [at for at, _ in points]
+    for at, p in points:
         gap = min([1.0, *(abs(at - m) for m in marks if m != at)]) / 2
         try:
             a, b = run({x: at - gap}), run({x: at + gap})
         except MathDomainError:
             a = b = 0.0
-        out.append((p, simplify(subs(e, {x: p})), "minimum" if a < 0 < b else "maximum" if a > 0 > b else "flat"))
+        value = simplify(subs(e, {x: p})) if isinstance(p, Expr) else evalf(e, {x: p})
+        out.append((p, value, "minimum" if a < 0 < b else "maximum" if a > 0 > b else "flat"))
     return out
 
 

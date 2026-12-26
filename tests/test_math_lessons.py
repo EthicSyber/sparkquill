@@ -41,6 +41,8 @@ def typed(tex: str) -> str:
             tex = re.sub(pattern, plain, tex)
     tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|").replace(r"\ne", "!=")
     tex = tex.replace(r"\cdot", "*").replace(r"\div", "/").replace("{", "(").replace("}", ")").replace("&", "").strip()
+    if "\\pm" in tex and tex != "\\pm":  # both signs, written out
+        tex = f"{tex.replace(chr(92) + 'pm', '+')} or {tex.replace(chr(92) + 'pm', '-')}" if "=" in tex else tex.replace("\\pm", "±")
     assert "\\" not in tex, f"no way to check {tex}"
     return tex
 
@@ -67,7 +69,9 @@ def assert_same_inequalities(lines: list[str], where: str) -> None:
     want = {"true": "all real numbers", "false": "no solution"}.get(want, want)
     for line in lines[:-1]:
         found = run(line).text
-        assert found == want, f"{where}: {line} gives {found}, and {lines[-1]} gives {want}"
+        parts = [[side.split("=")[-1] for side in text.split(" or ")] for text in (found, want)]  # (1 + sqrt(5))/2 is 1/2 + sqrt(5)/2
+        same = "=" in found and not re.search("[<>]", found + want) and len(parts[0]) == len(parts[1]) and all(map(is_same, *parts))
+        assert found == want or same, f"{where}: {line} gives {found}, and {lines[-1]} gives {want}"
 
 
 def check_inequalities(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
@@ -111,7 +115,43 @@ def check_inequalities(problem: str, answer: str, asked: list[str], said: list[s
 def check_polynomials(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
     """Check an answer about degrees, zeros and divisions. False when it's about something else."""
     question = problem.split(". ", 1)[1]
-    if "degree of" in problem:
+    if question.startswith("Which number completes"):
+        assert run(f"discriminant({asked[0]} + {said[0]})").text == "0", where
+    elif question.startswith("What is the discriminant"):
+        assert_same_value(f"discriminant({asked[0]})", said[0], where)
+    elif question.startswith("How many solutions"):
+        left, right = asked[0].split("=")
+        found = run(f"discriminant({left} - ({right}))").text
+        assert found == said[-1] and answer.startswith("Two" if int(found) > 0 else "One" if found == "0" else "None"), where
+    elif question.endswith("be factored with whole numbers?"):
+        found = run(f"sqrt(discriminant({asked[0]}))").text
+        assert found.isdigit() == answer.startswith("Yes"), where
+        if found.isdigit():
+            assert is_same(said[-1], asked[0]) and check_answer(said[-1], said[-1], "factored") == "right", where
+    elif "have exactly one solution" in question:  # the answer is a value of another letter
+        left, _ = asked[1].split("=")
+        assert run(f"solve(discriminant({left}, x) = 0, {asked[0]})").text == run(said[0]).text, where
+    elif question.startswith("What is the vertex of"):
+        assert run(f"vertex({asked[0].split('=')[1]})").text.strip("[]").split(", ") == [run(n).text for n in pair(said[0])], where
+    elif question.startswith("What is the vertex form"):
+        assert_same_value(asked[0], said[0], where)
+        assert run(f"square({asked[0]})").text == run(said[0]).text, where
+    elif re.search(r"(smallest|largest) (value|product|area|height)", question):
+        expression = next(f for f in [*asked, *said] if letters(f) and f not in letters(f))
+        assert run(f"vertex({expression})").text.strip("[]").split(", ")[1] in [run(f).text for f in said if not letters(f)], where
+        assert ("lowest" in run(f"vertex({expression})").note) == ("smallest" in question), where
+    elif question.startswith("Which way does"):
+        assert ("lowest" in run(f"vertex({asked[0].split('=')[1]})").note) == answer.startswith("Up"), where
+    elif "is narrower" in question:
+        sizes = [run(f"abs(({f.split('=')[1]}) / x^2)").text for f in asked]
+        assert run(f"{sizes[0]} > {sizes[1]}").text == str(said[0] == asked[0]).lower(), where
+    elif "axis of symmetry" in question:
+        a, b = re.findall(r"-?\d+", question)
+        assert is_same(said[0].split("=")[1], f"(({a}) + ({b}))/2"), where
+    elif "is moved" in question:
+        right, down = re.findall(r"\d+", question.split("is moved")[1])
+        assert_same_value(said[0].split("=")[1], f"subs({asked[0].split('=')[1]}, x = x - {right}) - {down}", where)
+    elif "degree of" in problem:
         assert_same_value(f"degree({asked[0]})", said[0], where)
     elif "the zeros of" in problem:
         assert run(f"{asked[0]} = 0").text == run(said[0]).text, where
@@ -131,8 +171,8 @@ def check_polynomials(problem: str, answer: str, asked: list[str], said: list[st
             assert answer.startswith("No"), where
     elif question.endswith(" right?") and len(asked) == 1 and asked[0].count("=") == 1:
         assert is_same(*asked[0].split("=")) == answer.startswith("Yes"), where
-    elif not asked and len(said) > 1 and " or " in said[-1]:  # a question in words: an equation, then its solutions
-        assert_same_inequalities(said, where)
+    elif not asked and len(said) > 1 and " or " in said[1]:  # a question in words: an equation, then its solutions
+        assert_same_inequalities(said[:2], where)
     elif question.startswith("Which values can't"):  # exactly these numbers leave the fraction without a value
         named = {int(n) for n in re.findall(r"-?\d+", answer.split(". ")[0])}
         for n in range(-9, 10):
@@ -330,7 +370,7 @@ def test_every_line_of_a_worked_example_follows(path):
         found = rows(match.group(1))
         if len(found) == 1 or found[1].startswith("&="):  # a chain: a = b = c
             parts = [typed(p) for p in " ".join(found).split("=")]
-            if len(found) == 1 and len(parts) == 2 and letters(typed(found[0])) and not is_same(*parts):
+            if len(found) == 1 and len(parts) <= 2 and letters(typed(found[0])) and ("±" in parts[-1] or len(parts) == 2 and not is_same(*parts)):
                 continue  # an equation to solve, or a formula, shown on its own
             if len(parts) > 2 and re.fullmatch("[a-z]", parts[0].strip()):  # m = ..., the name of a value
                 del parts[0]
@@ -452,6 +492,10 @@ def test_the_checks_can_fail():
         ("Which polynomial starts with $`x^2`$ and has the zeros 2 and 5?", "$`x^2 + 7x + 10`$"), ("Is $`x + 1`$ a polynomial?", "No."),
         ("$`(x^2 + 3x + 5) \\div (x + 1)`$", "$`x + 2`$"), ("$`(x^2 + 3x + 5) \\div (x + 1)`$", "$`x + 2`$, remainder $`4`$"),
         ("Is $`x^2 - 9 = (x - 3)^2`$ right?", "Yes"), ("$`\\frac{x^2 - 9}{x + 3}`$", "$`x - 3`$, for $`x \\ne 3`$."),
+        ("Which number completes $`x^2 + 6x`$ to a square?", "$`6`$"), ("How many solutions does $`x^2 + 3x + 1 = 0`$ have?", "None. It's $`5`$."),
+        ("Can $`6x^2 + x - 12`$ be factored with whole numbers?", "No."), ("What is the vertex of $`y = (x + 5)^2 - 1`$?", "$`(5, -1)`$"),
+        ("For which $`k`$ does $`x^2 + kx + 9 = 0`$ have exactly one solution?", "$`k = 6`$"), ("What is the largest value of $`6x - x^2`$?", "$`3`$"),
+        ("What is the vertex form of $`x^2 + 8x + 10`$?", "$`(x + 4)^2 + 6`$"), ("Which way does $`y = -(x + 4)^2 + 1`$ open?", "Upward"),
         ("Two numbers", "$`n(n + 1) = 72`$, so $`n = 8 \\text{ or } n = 9`$."),
     ]:
         with pytest.raises(AssertionError):

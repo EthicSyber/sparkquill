@@ -51,8 +51,8 @@ def test_shipped_decks_are_canonical():
 def test_shipped_decks_total():
     report = load_decks_dir(ROOT / "decks")
     assert report.ok
-    assert len(report.decks) == 78
-    assert sum(len(d) for _, d in report.decks) == 4679
+    assert len(report.decks) == 79
+    assert sum(len(d) for _, d in report.decks) == 4765
     timed = [q for _, d in report.decks for q in d if q.time_limit]
     assert len(timed) >= 40 and all(q.lesson or q.category for q in timed)
     # the nine decks from the projects SparkQuill replaced still hold their 308 questions (what came later has higher numbers)

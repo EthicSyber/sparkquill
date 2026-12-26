@@ -1016,6 +1016,11 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         out.steps.append(("Bring everything to one side, over one denominator.", equation(div(top, low), ZERO)))
         out.steps.append(("A fraction is zero when its top is zero.", equation(expand(top), ZERO)))
     p = None if has(low, x) else poly_of(d, x)
+    if p and len(p) == 3:
+        found = _one_square(left, right, x, out)
+        if found is not None:
+            out.exact = found
+            return out
     if p and right.key != "0" and any(p[1:-1]):
         out.steps.append(("Bring everything to one side.", equation(d, ZERO)))
     if right.key == "0":
@@ -1229,6 +1234,107 @@ def ordinal(n: int) -> str:
     return {2: "square", 3: "cube", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth"}.get(n, f"{n}th")
 
 
+def _one_square(left: Expr, right: Expr, x: str, out: Solutions) -> list[Expr] | None:
+    """``2(x - 3)^2 + 1 = 19``: with x in one square only, take the root instead of multiplying out. None for anything else."""
+    if has(right, x):
+        left, right = right, left
+    if has(right, x) or right.kind != "n":
+        return None
+    parts = left.args if left.kind == "+" else (left,)
+    inside = [t for t in parts if has(t, x)]
+    if len(inside) != 1 or any(t.kind != "n" for t in parts if not has(t, x)):
+        return None
+    a, square = split_coef(inside[0])
+    p = poly_of(square.args[0], x) if square.kind == "^" and square.args[1].key == "2" else None
+    if not p or len(p) != 2 or not p[0]:
+        return None
+    r = (right.args[0] - sum(t.args[0] for t in parts if t.kind == "n")) / a
+    if not r and len(parts) == 1:
+        return None  # a product that is zero
+    if a != 1 or len(parts) > 1:
+        out.steps.append(("Get the square on its own.", equation(square, num(r))))
+    return _root_steps(p, r, x, out)
+
+
+def _root_steps(p: list[Q], r: Q, x: str, out: Solutions) -> list[Expr]:
+    """``(p1*x + p0)^2 = r``, from there to the solutions."""
+    if r < 0:
+        out.steps.append(("A square is never negative, so no real number works.", None))
+        return []
+    base = poly_expr(p, x)
+    if not r:
+        out.steps.append(("Only 0 has the square 0.", equation(base, ZERO)))
+        return [num(-p[0] / p[1])]
+    root = power(num(r), HALF)
+
+    def put(say: str, side: Expr, middle: Expr, away: Expr) -> None:
+        out.steps.append((say, ("rel", "=", tree_of(side), ("pm", tree_of(middle), tree_of(away)))))
+
+    put("Take the square root of both sides. There are two: plus and minus.", base, ZERO, root)
+    if p[0]:
+        put(f"{'Subtract' if p[0] > 0 else 'Add'} {_by(num(abs(p[0])))} {'from' if p[0] > 0 else 'to'} both sides.", mul(num(p[1]), sym(x)), num(-p[0]), root)
+    if p[1] != 1:
+        put(f"Divide both sides by {_by(num(p[1]))}.", sym(x), num(-p[0] / p[1]), simplify(div(root, num(abs(p[1])))))
+    found = sorted((simplify(div(add(num(-p[0]), s), num(p[1]))) for s in (neg(root), root)), key=evalf)
+    if is_num(root):
+        out.steps.append(("Work out both.", ("or", *(equation(sym(x), e) for e in found))))
+    return found
+
+
+def complete_and_solve(left: Expr, right: Expr, x: str) -> Solutions:
+    """A quadratic equation, solved by completing the square."""
+    p = poly_of(expand(sub(left, right)), x)
+    if not p or len(p) != 3:
+        raise MathUnsolvedError("Completing the square needs a quadratic, such as x^2 + 6x + 5.")
+    out = Solutions(x)
+    c, b, a = p
+    now = (left.key, right.key)
+
+    def put(say: str, side: Expr, r: Q) -> None:
+        nonlocal now
+        if now != (side.key, num(r).key):
+            now = (side.key, num(r).key)
+            out.steps.append((say, equation(side, num(r))))
+
+    put(f"Bring everything with {x} to the left and the plain number to the right.", poly_expr([Q(0), b, a], x), -c)
+    c, b = c / a, b / a
+    put(f"Divide both sides by {_by(num(a))}.", poly_expr([Q(0), b, Q(1)], x), -c)
+    h = b / 2
+    if h:
+        put(f"Half of {_by(num(b))} is {_by(num(h))}, and its square is {_by(num(h * h))}. Add that to both sides.", poly_expr([h * h, b, Q(1)], x), h * h - c)
+        put("Now the left side is a square.", power(poly_expr([h, Q(1)], x), num(2)), h * h - c)
+    out.exact = _root_steps([h, Q(1)], h * h - c, x, out)
+    return out
+
+
+def square_steps(p: list[Q], x: str) -> list:
+    """How ``2x^2 + 12x + 5`` becomes ``2(x + 3)^2 - 13``."""
+    c, b, a = p
+    h = b / (2 * a)
+    if not h:
+        return []
+    steps, tail = [], [tree_of(num(c))] if c else []
+    square, linear = tree_of(power(sym(x), num(2))), tree_of(mul(num(b / a), sym(x)))
+    s = ("pow", tree_of(poly_expr([h, Q(1)], x)), ("num", "2"))
+    minus = ("neg", tree_of(num(h * h)))
+
+    def whole(t):
+        t = t if abs(a) == 1 else ("mul", tree_of(num(abs(a))), t)
+        return ("neg", t) if a < 0 else t
+
+    if a != 1:
+        steps.append((f"Take out {_by(num(a))} from the terms with {x}.", ("add", whole(("add", square, linear)), *tail) if tail else whole(("add", square, linear))))
+    inner = (square, linear, tree_of(num(h * h)), minus)
+    steps.append((f"Half of {_by(num(b / a))} is {_by(num(h))}, and its square is {_by(num(h * h))}. Add it and take it away again.",
+                  ("add", *inner, *tail) if a == 1 else ("add", whole(("add", *inner)), *tail) if tail else whole(("add", *inner))))
+    out = tree_of(num(-a * h * h))
+    steps.append(("The first three terms are a square." if a == 1 else f"The first three terms are a square. The last one comes out, times {_by(num(a))}.", ("add", whole(s), out, *tail)))
+    if tail:
+        k = c - a * h * h
+        steps.append(("Put the numbers together.", ("add", whole(s), tree_of(num(k))) if k else whole(s)))
+    return steps
+
+
 def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
     d = expand(sub(mul(b, b), mul(num(4), a, c)))
     s = sym(x) if "^" not in x else ("pow", ("sym", x.split("^")[0]), ("num", x.split("^")[1]))
@@ -1249,6 +1355,13 @@ def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
         out.steps.append(("That is negative, and a negative number has no real square root, so no real number works.", None))
     root = power(d, HALF)
     two = mul(num(2), a)
+    if all(is_num(e) for e in (a, b, c)) and d.args[0] >= 0:
+        size = num(abs(two.args[0]))
+        filled = ("pm", tree_of(neg(b)), ("call", "sqrt", tree_of(d)))
+        out.steps.append(("Put the numbers in.", ("rel", "=", left, ("div", filled, tree_of(two)))))
+        short = ("pm", tree_of(simplify(div(neg(b), two))), tree_of(simplify(div(root, size))))
+        if split_coef(root)[0] != 1:
+            out.steps.append(("Divide both parts, and make the root as simple as you can.", ("rel", "=", left, short)))
     return [simplify(div(sub(neg(b), root), two)), simplify(div(add(neg(b), root), two))]
 
 

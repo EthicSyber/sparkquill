@@ -1,0 +1,517 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "quadratic-equations",
+  "title": "Quadratic equations",
+  "description": "Take roots, complete the square, use the formula and find the vertex of a parabola. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "root-plain",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 = 144`$",
+      "accept": [
+        "x = 12 or x = -12"
+      ],
+      "match": "math",
+      "category": "Take the root",
+      "difficulty": "entry",
+      "explanation": "$`12^2`$ and $`(-12)^2`$ are both 144."
+    },
+    {
+      "id": "root-moved",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`(x - 4)^2 = 36`$",
+      "accept": [
+        "x = 10 or x = -2"
+      ],
+      "match": "math",
+      "category": "Take the root",
+      "difficulty": "entry",
+      "explanation": "$`x - 4 = \\pm 6`$, so $`x = 4 \\pm 6`$."
+    },
+    {
+      "id": "root-odd",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`(x + 2)^2 = 6`$",
+      "accept": [
+        "x = -2 ± sqrt(6)"
+      ],
+      "match": "math",
+      "category": "Take the root",
+      "difficulty": "intermediate",
+      "explanation": "$`x + 2 = \\pm \\sqrt{6}`$. The root doesn't come out even, so leave it."
+    },
+    {
+      "id": "root-front",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`5(x - 1)^2 = 45`$",
+      "accept": [
+        "x = 4 or x = -2"
+      ],
+      "match": "math",
+      "category": "Take the root",
+      "difficulty": "intermediate",
+      "explanation": "Divide by 5 first: $`(x - 1)^2 = 9`$."
+    },
+    {
+      "id": "root-outside",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`2(x + 3)^2 - 7 = 1`$",
+      "accept": [
+        "x = -1 or x = -5"
+      ],
+      "match": "math",
+      "category": "Take the root",
+      "difficulty": "intermediate",
+      "explanation": "Add 7, divide by 2: $`(x + 3)^2 = 4`$."
+    },
+    {
+      "id": "root-inside",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`(3x + 1)^2 = 16`$",
+      "accept": [
+        "x = 1 or x = -5/3"
+      ],
+      "match": "math",
+      "category": "Take the root",
+      "difficulty": "advanced",
+      "explanation": "$`3x + 1 = \\pm 4`$, so $`3x`$ is 3 or $`-5`$."
+    },
+    {
+      "id": "square-number",
+      "type": "command",
+      "prompt": "Which number completes $`x^2 + 18x`$ to a square?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Complete the square",
+      "difficulty": "entry",
+      "explanation": "Half of 18 is 9, and $`9^2 = 81`$."
+    },
+    {
+      "id": "square-number-odd",
+      "type": "command",
+      "prompt": "Which number completes $`x^2 - 7x`$ to a square?",
+      "accept": [
+        "49/4"
+      ],
+      "match": "math",
+      "category": "Complete the square",
+      "difficulty": "intermediate",
+      "explanation": "Half of 7 is $`\\frac{7}{2}`$, and that's squared."
+    },
+    {
+      "id": "square-even",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 + 4x - 6 = 0`$",
+      "accept": [
+        "x = -2 ± sqrt(10)"
+      ],
+      "match": "math",
+      "category": "Complete the square",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 + 4x + 4 = 10`$, so $`(x + 2)^2 = 10`$."
+    },
+    {
+      "id": "square-minus",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 - 14x + 40 = 0`$",
+      "accept": [
+        "x = 10 or x = 4"
+      ],
+      "match": "math",
+      "category": "Complete the square",
+      "difficulty": "intermediate",
+      "explanation": "$`(x - 7)^2 = 9`$, so $`x = 7 \\pm 3`$."
+    },
+    {
+      "id": "square-front",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`2x^2 - 12x + 4 = 0`$",
+      "accept": [
+        "x = 3 ± sqrt(7)"
+      ],
+      "match": "math",
+      "category": "Complete the square",
+      "difficulty": "advanced",
+      "explanation": "Divide by 2: $`x^2 - 6x + 2 = 0`$, so $`(x - 3)^2 = 7`$."
+    },
+    {
+      "id": "formula-roots",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 + 7x + 5 = 0`$",
+      "accept": [
+        "x = (-7 ± sqrt(29))/2"
+      ],
+      "match": "math",
+      "category": "The formula",
+      "difficulty": "entry",
+      "explanation": "$`49 - 20 = 29`$"
+    },
+    {
+      "id": "formula-even",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 - 8x + 9 = 0`$",
+      "accept": [
+        "x = 4 ± sqrt(7)"
+      ],
+      "match": "math",
+      "category": "The formula",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{8 \\pm \\sqrt{28}}{2}`$, and $`\\sqrt{28} = 2\\sqrt{7}`$."
+    },
+    {
+      "id": "formula-front",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`2x^2 + 3x - 4 = 0`$",
+      "accept": [
+        "x = (-3 ± sqrt(41))/4"
+      ],
+      "match": "math",
+      "category": "The formula",
+      "difficulty": "intermediate",
+      "explanation": "$`9 + 32 = 41`$, and the denominator is $`2 \\cdot 2`$."
+    },
+    {
+      "id": "formula-comes-out",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`6x^2 - x - 2 = 0`$",
+      "accept": [
+        "x = 2/3 or x = -1/2"
+      ],
+      "match": "math",
+      "category": "The formula",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 48 = 49`$, so $`\\frac{1 \\pm 7}{12}`$."
+    },
+    {
+      "id": "formula-sides",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`5x^2 = 4x + 2`$",
+      "accept": [
+        "x = (2 ± sqrt(14))/5"
+      ],
+      "match": "math",
+      "category": "The formula",
+      "difficulty": "advanced",
+      "explanation": "$`5x^2 - 4x - 2 = 0`$, so $`\\frac{4 \\pm \\sqrt{56}}{10}`$. Then divide both parts by 2."
+    },
+    {
+      "id": "disc-value",
+      "type": "command",
+      "prompt": "What's the discriminant of $`x^2 - 9x + 4`$?",
+      "accept": [
+        "65"
+      ],
+      "match": "math",
+      "category": "How many solutions",
+      "difficulty": "entry",
+      "explanation": "$`81 - 16`$"
+    },
+    {
+      "id": "disc-sign",
+      "type": "command",
+      "prompt": "What's the discriminant of $`3x^2 + 2x - 5`$?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "How many solutions",
+      "difficulty": "intermediate",
+      "explanation": "$`4 - 4 \\cdot 3 \\cdot (-5)`$. It's a square number, so the quadratic can be factored."
+    },
+    {
+      "id": "disc-count-two",
+      "type": "command",
+      "prompt": "How many real solutions does this equation have? Type a number.\n\n$`x^2 - 5x - 3 = 0`$",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How many solutions",
+      "difficulty": "entry",
+      "explanation": "$`25 + 12`$ is positive."
+    },
+    {
+      "id": "disc-count-none",
+      "type": "command",
+      "prompt": "How many real solutions does this equation have? Type a number.\n\n$`2x^2 - 3x + 4 = 0`$",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "How many solutions",
+      "difficulty": "intermediate",
+      "explanation": "$`9 - 32`$ is negative."
+    },
+    {
+      "id": "disc-one",
+      "type": "command",
+      "prompt": "For which $`c`$ does this equation have exactly one solution?\n\n$`x^2 - 20x + c = 0`$",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "How many solutions",
+      "difficulty": "advanced",
+      "explanation": "$`400 - 4c = 0`$"
+    },
+    {
+      "id": "way-take-out",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`3x^2 = 21x`$",
+      "accept": [
+        "x = 0 or x = 7"
+      ],
+      "match": "math",
+      "category": "Choose your way",
+      "difficulty": "entry",
+      "explanation": "$`3x(x - 7) = 0`$"
+    },
+    {
+      "id": "way-factor",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 - 4x - 45 = 0`$",
+      "accept": [
+        "x = 9 or x = -5"
+      ],
+      "match": "math",
+      "category": "Choose your way",
+      "difficulty": "entry",
+      "explanation": "$`(x - 9)(x + 5) = 0`$"
+    },
+    {
+      "id": "way-shape",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`(x + 5)(x - 1) = 16`$",
+      "accept": [
+        "x = 3 or x = -7"
+      ],
+      "match": "math",
+      "category": "Choose your way",
+      "difficulty": "intermediate",
+      "explanation": "Multiply out first: $`x^2 + 4x - 21 = 0`$."
+    },
+    {
+      "id": "way-hidden",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^4 - 7x^2 - 18 = 0`$",
+      "accept": [
+        "x = 3 or x = -3"
+      ],
+      "match": "math",
+      "category": "Choose your way",
+      "difficulty": "advanced",
+      "explanation": "$`(x^2 - 9)(x^2 + 2) = 0`$, and $`x^2 = -2`$ has no solution."
+    },
+    {
+      "id": "way-meet",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution with \"or\" between them, or use +- for plus or minus.\n\n$`x^2 + 1 = 4x - 2`$",
+      "accept": [
+        "x = 1 or x = 3"
+      ],
+      "match": "math",
+      "category": "Choose your way",
+      "difficulty": "advanced",
+      "explanation": "The places where a parabola and a line meet: $`x^2 - 4x + 3 = 0`$."
+    },
+    {
+      "id": "vertex-form",
+      "type": "command",
+      "prompt": "Where is the vertex? Type the point as $`(x, y)`$.\n\n$`y = (x - 6)^2 + 4`$",
+      "accept": [
+        "(6, 4)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "The square is 0 for $`x = 6`$, and then $`y = 4`$."
+    },
+    {
+      "id": "vertex-left",
+      "type": "command",
+      "prompt": "Where is the vertex? Type the point as $`(x, y)`$.\n\n$`y = -(x + 3)^2 + 9`$",
+      "accept": [
+        "(-3, 9)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`x + 3`$ is 0 for $`x = -3`$."
+    },
+    {
+      "id": "vertex-standard",
+      "type": "command",
+      "prompt": "Where is the vertex? Type the point as $`(x, y)`$.\n\n$`y = x^2 + 2x - 5`$",
+      "accept": [
+        "(-1, -6)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The place is $`-\\frac{2}{2} = -1`$, and $`1 - 2 - 5 = -6`$."
+    },
+    {
+      "id": "vertex-front",
+      "type": "command",
+      "prompt": "Where is the vertex? Type the point as $`(x, y)`$.\n\n$`y = 3x^2 - 12x + 8`$",
+      "accept": [
+        "(2, -4)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The place is $`\\frac{12}{6} = 2`$, and $`12 - 24 + 8 = -4`$."
+    },
+    {
+      "id": "vertex-down",
+      "type": "command",
+      "prompt": "Where is the vertex? Type the point as $`(x, y)`$.\n\n$`y = -2x^2 + 4x + 7`$",
+      "accept": [
+        "(1, 9)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "advanced",
+      "explanation": "The place is $`-\\frac{4}{-4} = 1`$, and $`-2 + 4 + 7 = 9`$."
+    },
+    {
+      "id": "axis-middle",
+      "type": "command",
+      "prompt": "A parabola has the zeros $`-3`$ and 7. At which $`x`$ is its vertex?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "Exactly in the middle: $`\\frac{-3 + 7}{2}`$."
+    },
+    {
+      "id": "graph-equation",
+      "type": "command",
+      "prompt": "This is the parabola $`y = x^2`$, moved. What's its equation?",
+      "accept": [
+        "y = (x - 2)^2 - 1"
+      ],
+      "match": "math",
+      "graph": "alt: A parabola that opens upward. Its lowest point is marked at (2, -1). It isn't labeled otherwise.\nx: -2..6\ny: -3..9\nxstep: 1\nystep: 1\ny = (x - 2)^2 - 1\npoint (2, -1)",
+      "category": "Parabolas",
+      "difficulty": "advanced",
+      "explanation": "It moved 2 to the right and 1 down. Any form of it counts, such as $`y = x^2 - 4x + 3`$."
+    },
+    {
+      "id": "small-value",
+      "type": "command",
+      "prompt": "What's the smallest value of $`(x - 8)^2 + 3`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "entry",
+      "explanation": "The square is never less than 0."
+    },
+    {
+      "id": "large-value",
+      "type": "command",
+      "prompt": "What's the largest value of $`x(16 - x)`$?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The zeros are 0 and 16, so the vertex is at 8."
+    },
+    {
+      "id": "large-fence",
+      "type": "command",
+      "prompt": "You have 28 meters of fence for a rectangle. How many square meters can it have at most?",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "$`x(14 - x)`$ is largest for $`x = 7`$."
+    },
+    {
+      "id": "large-wall",
+      "type": "command",
+      "prompt": "You have 36 meters of fence for three sides of a rectangle along a wall. How many square meters can it have at most?",
+      "accept": [
+        "162"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "advanced",
+      "explanation": "$`x(36 - 2x)`$ is largest for $`x = 9`$, and the long side is 18."
+    },
+    {
+      "id": "word-number",
+      "type": "command",
+      "prompt": "The square of a positive number is 42 more than the number. What's the number?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "entry",
+      "explanation": "$`n^2 - n - 42 = 0`$ gives 7 and $`-6`$."
+    },
+    {
+      "id": "word-rectangle",
+      "type": "command",
+      "prompt": "A rectangle is 6 cm longer than it's wide, and has an area of 91 square centimeters. How many centimeters wide is it?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "$`x(x + 6) = 91`$ gives 7 and $`-13`$."
+    },
+    {
+      "id": "word-fall",
+      "type": "command",
+      "prompt": "A stone is $`125 - 5t^2`$ meters high after $`t`$ seconds. After how many seconds does it land?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "$`5t^2 = 125`$, so $`t^2 = 25`$."
+    },
+    {
+      "id": "word-frame",
+      "type": "command",
+      "prompt": "A garden of 10 by 12 meters has a path of the same width all around. Together they cover 224 square meters. How many meters wide is the path?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "advanced",
+      "explanation": "$`(10 + 2x)(12 + 2x) = 224`$ gives 2 and $`-13`$."
+    },
+    {
+      "id": "word-growth",
+      "type": "command",
+      "prompt": "100 dollars grew to 144 in two years, by the same percentage each year. How many percent was it?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "advanced",
+      "explanation": "$`100(1 + r)^2 = 144`$, so $`1 + r = 1.2`$."
+    }
+  ]
+}

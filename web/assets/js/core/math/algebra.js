@@ -1013,6 +1013,11 @@ export function solve(left, right, wanted = null) {
     out.steps.push(['A fraction is zero when its top is zero.', equation(expand(top), ZERO)]);
   }
   const p = has(low, x) ? null : polyOf(d, x);
+  const roots = p && p.length === 3 ? oneSquare(left, right, x, out) : null;
+  if (roots) {
+    out.exact = roots;
+    return out;
+  }
   if (p && right.key !== '0' && p.slice(1, -1).some((c) => c.sign)) out.steps.push(['Bring everything to one side.', equation(d, ZERO)]);
   if (right.key === '0') out.start = left.key;
   const once = has(low, x) || polyOf(top, x) || coefficients(top, x) ? null : inOnePlace(left, right, x);
@@ -1231,6 +1236,108 @@ const FORMULA = [
   ['mul', ['num', '2'], ['sym', 'a']],
 ];
 
+/** `2(x - 3)^2 + 1 = 19`: with x in one square only, take the root instead of multiplying out. Null for anything else. */
+function oneSquare(one, other, x, out) {
+  const [left, right] = has(other, x) ? [other, one] : [one, other];
+  if (has(right, x) || !isNum(right)) return null;
+  const parts = termsOf(left);
+  const inside = parts.filter((t) => has(t, x));
+  if (inside.length !== 1 || parts.some((t) => !has(t, x) && !isNum(t))) return null;
+  const [a, square] = splitCoef(inside[0]);
+  const p = square.kind === '^' && square.args[1].key === '2' ? polyOf(square.args[0], x) : null;
+  if (!p || p.length !== 2 || !p[0].sign) return null;
+  const r = parts
+    .filter(isNum)
+    .reduce((v, t) => v.sub(t.q), right.q)
+    .div(a);
+  if (!r.sign && parts.length === 1) return null; // a product that is zero
+  if (!a.is(1) || parts.length > 1) out.steps.push(['Get the square on its own.', equation(square, num(r))]);
+  return rootSteps(p, r, x, out);
+}
+
+/** `(p1*x + p0)^2 = r`, from there to the solutions. */
+function rootSteps(p, r, x, out) {
+  if (r.sign < 0) {
+    out.steps.push(['A square is never negative, so no real number works.', null]);
+    return [];
+  }
+  const [q, k] = p;
+  const base = polyExpr(p, x);
+  if (!r.sign) {
+    out.steps.push(['Only 0 has the square 0.', equation(base, ZERO)]);
+    return [num(q.div(k).neg())];
+  }
+  const root = power(num(r), HALF);
+  const put = (say, side, middle, away) => out.steps.push([say, ['rel', '=', treeOf(side), ['pm', treeOf(middle), treeOf(away)]]]);
+  put('Take the square root of both sides. There are two: plus and minus.', base, ZERO, root);
+  if (q.sign) {
+    put(`${q.sign > 0 ? 'Subtract' : 'Add'} ${by(num(q.abs()))} ${q.sign > 0 ? 'from' : 'to'} both sides.`, mul(num(k), sym(x)), num(q.neg()), root);
+  }
+  if (!k.is(1)) put(`Divide both sides by ${by(num(k))}.`, sym(x), num(q.div(k).neg()), simplify(div(root, num(k.abs()))));
+  const found = sortBy(
+    [neg(root), root].map((s) => simplify(div(add(num(q.neg()), s), num(k)))),
+    (e) => [evalf(e)],
+  );
+  if (isNum(root)) out.steps.push(['Work out both.', ['or', ...found.map((e) => equation(sym(x), e))]]);
+  return found;
+}
+
+/** A quadratic equation, solved by completing the square. */
+export function completeAndSolve(left, right, x) {
+  const p = polyOf(expand(sub(left, right)), x);
+  if (!p || p.length !== 3) throw new MathUnsolvedError('Completing the square needs a quadratic, such as x^2 + 6x + 5.');
+  const out = new Solutions(x);
+  const a = p[2];
+  let now = `${left.key} = ${right.key}`;
+  const put = (say, side, r) => {
+    const next = `${side.key} = ${num(r).key}`;
+    if (next === now) return;
+    now = next;
+    out.steps.push([say, equation(side, num(r))]);
+  };
+  put(`Bring everything with ${x} to the left and the plain number to the right.`, polyExpr([Q0, p[1], a], x), p[0].neg());
+  const [c, b] = [p[0].div(a), p[1].div(a)];
+  put(`Divide both sides by ${by(num(a))}.`, polyExpr([Q0, b, Q1], x), c.neg());
+  const h = b.div(new Q(2));
+  const [hh, r] = [h.mul(h), h.mul(h).sub(c)];
+  if (h.sign) {
+    put(`Half of ${by(num(b))} is ${by(num(h))}, and its square is ${by(num(hh))}. Add that to both sides.`, polyExpr([hh, b, Q1], x), r);
+    put('Now the left side is a square.', power(polyExpr([h, Q1], x), num(2)), r);
+  }
+  out.exact = rootSteps([h, Q1], r, x, out);
+  return out;
+}
+
+/** How `2x^2 + 12x + 5` becomes `2(x + 3)^2 - 13`. */
+export function squareSteps([c, b, a], x) {
+  const h = b.div(a.mul(new Q(2)));
+  if (!h.sign) return [];
+  const steps = [];
+  const hh = treeOf(num(h.mul(h)));
+  const tail = c.sign ? [treeOf(num(c))] : [];
+  const start = [treeOf(power(sym(x), num(2))), treeOf(mul(num(b.div(a)), sym(x)))];
+  const square = ['pow', treeOf(polyExpr([h, Q1], x)), ['num', '2']];
+  const whole = (t) => {
+    const inside = a.abs().is(1) ? t : ['mul', treeOf(num(a.abs())), t];
+    return a.sign < 0 ? ['neg', inside] : inside;
+  };
+  const join = (t) => (tail.length ? ['add', t, ...tail] : t);
+  if (!a.is(1)) steps.push([`Take out ${by(num(a))} from the terms with ${x}.`, join(whole(['add', ...start]))]);
+  const inner = ['add', ...start, hh, ['neg', hh]];
+  steps.push([
+    `Half of ${by(num(b.div(a)))} is ${by(num(h))}, and its square is ${by(num(h.mul(h)))}. Add it and take it away again.`,
+    a.is(1) ? [...inner, ...tail] : join(whole(inner)),
+  ]);
+  const gone = a.mul(h).mul(h);
+  steps.push([
+    `The first three terms are a square.${a.is(1) ? '' : ` The last one comes out, times ${by(num(a))}.`}`,
+    ['add', whole(square), treeOf(num(gone.neg())), ...tail],
+  ]);
+  const k = c.sub(gone);
+  if (tail.length) steps.push(['Put the numbers together.', k.sign ? ['add', whole(square), treeOf(num(k))] : whole(square)]);
+  return steps;
+}
+
 function quadratic(a, b, c, x, out) {
   const d = expand(sub(mul(b, b), mul(num(4), a, c)));
   const [name, up] = x.split('^');
@@ -1252,6 +1359,11 @@ function quadratic(a, b, c, x, out) {
   }
   const root = power(d, HALF);
   const two = mul(num(2), a);
+  if ([a, b, c].every(isNum) && d.q.sign >= 0) {
+    out.steps.push(['Put the numbers in.', ['rel', '=', left, ['div', ['pm', treeOf(neg(b)), ['call', 'sqrt', treeOf(d)]], treeOf(two)]]]);
+    const short = ['pm', treeOf(simplify(div(neg(b), two))), treeOf(simplify(div(root, num(two.q.abs()))))];
+    if (!splitCoef(root)[0].is(1)) out.steps.push(['Divide both parts, and make the root as simple as you can.', ['rel', '=', left, short]]);
+  }
   return [simplify(div(sub(neg(b), root), two)), simplify(div(add(neg(b), root), two))];
 }
 

@@ -569,6 +569,110 @@
           "factoring": 80
         }
       }
+    },
+    {
+      "id": "plus-or-minus",
+      "name": "Plus or minus",
+      "tier": "foothold",
+      "about": "You opened a square with a root, and kept both solutions.",
+      "needs": {
+        "lessons": [
+          "algebra/al58-take-the-root"
+        ]
+      }
+    },
+    {
+      "id": "missing-corner",
+      "name": "Missing corner",
+      "tier": "foothold",
+      "about": "You found the piece that turns an expression into a square.",
+      "needs": {
+        "lessons": [
+          "algebra/al59-complete-the-square",
+          "algebra/al60-with-a-number-in-front"
+        ]
+      }
+    },
+    {
+      "id": "universal-key",
+      "name": "Universal key",
+      "tier": "escalation",
+      "about": "You worked out the quadratic formula yourself, instead of only learning it by heart.",
+      "needs": {
+        "lessons": [
+          "algebra/al61-the-quadratic-formula"
+        ]
+      }
+    },
+    {
+      "id": "early-warning",
+      "name": "Early warning",
+      "tier": "foothold",
+      "about": "You knew how many solutions there are before you solved anything, and which way is the shortest.",
+      "needs": {
+        "lessons": [
+          "algebra/al62-the-discriminant",
+          "algebra/al63-choose-your-way"
+        ]
+      }
+    },
+    {
+      "id": "turning-point",
+      "name": "Turning point",
+      "tier": "foothold",
+      "about": "You found the vertex of a parabola and drew the curve with five points.",
+      "needs": {
+        "lessons": [
+          "algebra/al64-the-parabola",
+          "algebra/al65-draw-a-parabola"
+        ]
+      }
+    },
+    {
+      "id": "peak-output",
+      "name": "Peak output",
+      "tier": "escalation",
+      "about": "You found the largest and the smallest value something can have.",
+      "needs": {
+        "lessons": [
+          "algebra/al66-largest-and-smallest"
+        ]
+      }
+    },
+    {
+      "id": "reality-check",
+      "name": "Reality check",
+      "tier": "escalation",
+      "about": "You turned questions into quadratic equations, and threw out the solutions that made no sense.",
+      "needs": {
+        "lessons": [
+          "algebra/al67-quadratics-in-words",
+          "algebra/al68-all-of-algebra"
+        ]
+      }
+    },
+    {
+      "id": "both-roots",
+      "name": "Both roots",
+      "tier": "escalation",
+      "about": "You typed your way through quadratic equations and parabolas, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "quadratic-equations": 80
+        }
+      }
+    },
+    {
+      "id": "unknown-no-more",
+      "name": "Unknown no more",
+      "tier": "root",
+      "about": "You learned algebra from the first equals sign to the quadratic formula, and every step has a reason.",
+      "needs": {
+        "track": "algebra",
+        "quizzes": {
+          "algebra-quiz": 80
+        }
+      }
     }
   ]
 }

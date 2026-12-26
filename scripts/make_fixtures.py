@@ -914,6 +914,8 @@ expand(x + 1) | expand(-(x - 1)) | expand((sqrt(x + 1) + 1)^2) | expand(3(x + 1)
 polydiv(6x^3 - 9x^2, 3x) | polydiv(x^3 - 8, x - 2) | polydiv(x^2, 2) | degree(3x^4 - x + 2) | degree(x^2*y + x) | degree(7) | degree(0) | degree(x^2*y^3, x) | degree(1/x)
 degree(x + 1/y) | coefficients(3x^4 - x + 2) | coefficients(a*x^2 + b*x + c, x) | coefficients(sqrt(x)) | (x + 2)(x + 3) = x^2 + 16 | (x + 1)^2 < x^2 - 5 | x^3 + 2x = x^3 + 6
 x^2 = 5x - 6 | (x - 1)(x + 2) = 0 | 2x(x + 3) = 0 | x^3 = 4x | x^2 = 49 | 4x^2 = 9 | x^2 + 2x = 4 | (x - 1)(x + 2) = 4 | x^4 = 16 | (x - 3)^2 = 0
+(x-3)^2 = 16 | 2(x+1)^2-6 = 8 | (3-2x)^2 = 5 | (x+4)^2 = -9 | (x-6)^2+5 = 5 | 25 = (x-1)^2/4 | 3x^2+5x-1 = 0 | square(x^2+6x+4 = 0) | square(3x^2+5x-1 = 0) | square(x^2+2x+5 = 0)
+square(2x^2 = 8x+10) | square(2x^2-12x+7) | square(-2x^2+3x+1) | square(x^2+4) | vertex(2x^2-12x+10) | vertex(-x^2/2+3x) | vertex(2x+1) | discriminant(2x^2-4x-1) | discriminant(a*x^2+b*x+c) | extremes(x^4-x^2+x)
 factor(6x^2+9x) | factor(x^2+7x+12) | factor(x^2-5x-14) | factor(6x^2+7x-3) | factor(x^2-49) | factor(4x^2-20x+25) | factor(2x^3-18x) | factor(x^3+2x^2-9x-18) | factor(x^3-6x^2+11x-6) | factor(x^4-1) | factor(x^4-5x^2+4) | factor(x^3+8)
 factor(x^2+4) | factor(x^2+3x+1) | factor(a*x+a*y+b*x+b*y) | factor(x^2-y^2) | factor(x^2*y+x*y^2) | factor(4a^2-12a*b+9b^2) | factor(x^3-y^3) | factor(x^2/2-2) | factor(-x^2+5x-6) | factor(x^4+4) | factor(x^2+x*y-6y^2) | factor(x) | factor((x+1)(x+2)) | factor((x+2)^3)
 factor(x^3*y-x*y^3) | factor(x*y+2x+3y+6) | factor(x^2-2) | factor(x^6-1) | simplify((x^2-9)/(x^2+5x+6)) | simplify((x^2-x)/(x-1)) | together(1/(x-1)-1/(x+1)) | simplify((2x^2-8)/(x^2+4x+4)) | simplify((3-x)/(x-3))

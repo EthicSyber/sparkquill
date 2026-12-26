@@ -6,7 +6,7 @@ import pytest
 
 from sparkquill.cli import run as cli
 from sparkquill.engine import QuizSession
-from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError, QuizStateError, SparkQuillError
+from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError, MathUnsolvedError, QuizStateError, SparkQuillError
 from sparkquill.generate import KINDS, TOPICS, build_question, generate_deck
 from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
 from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
@@ -29,6 +29,8 @@ FACTS = [
     ("2x - 3y <= 6", "y >= 2x/3 - 2"), ("solve(2x - 3y <= 6, x)", "x <= 3y/2 + 3"), ("1 < 2 < 3", "true"), ("3 < 2 or 1 = 1", "true"),
     ("4^x = 8", "x = 3/2"), ("2^(2x - 1) = 8^x", "x = -1"), ("(2/3)^x = 27/8", "x = -3"), ("2^x = 4*2^x", "no solution"), ("x^(3/2)", "x*sqrt(x)"),
     ("scientific(0.00042)", "4.2*10^(-4)"), ("degree(3x^4 - x + 2)", "4"), ("degree(x^2*y + x)", "3"), ("coefficients(3x^4 - x + 2)", "[3, 0, 0, -1, 2]"), ("(x + 2)(x + 3) = x^2 + 16", "x = 2"),
+    ("vertex(-x^2 + 2x + 3)", "[1, 4]"), ("discriminant(2x^2 - 4x - 1)", "24"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
+    ("extremes(x^4 - x^2 + x)", "[-0.8846461771]"),
     ("scientific(-320000)", "-3.2*10^5"), ("4.2x10^3", "4200"),
 ]
 
@@ -165,6 +167,13 @@ def test_command_line(capsys):
     ("factor(x^3 - 7x + 6)", ["(x - 1)(x^2 + x - 6)", "(x + 3)(x - 1)(x - 2)"]),
     ("factor(xy + 3x - 2y - 6)", ["x*(y + 3) - 2(y + 3)", "(y + 3)(x - 2)"]),
     ("simplify((x^2 - 9)/(x^2 + 5x + 6))", ["(x + 3)(x - 3)/((x + 2)(x + 3))", "(x - 3)/(x + 2)"]),
+    ("(x - 3)^2 = 16", ["x - 3 = ±4", "x = 3 ± 4", "x = -1 or x = 7"]),
+    ("2(x + 1)^2 - 6 = 8", ["(x + 1)^2 = 7", "x + 1 = ±sqrt(7)", "x = -1 ± sqrt(7)"]),
+    ("(x + 4)^2 = -9", [""]),
+    ("x^2 + 6x + 4 = 0", ["x = (-b ± sqrt(b^2 - 4a*c))/(2a)", "", "x = (-6 ± sqrt(20))/2", "x = -3 ± sqrt(5)"]),
+    ("square(x^2 + 6x + 4 = 0)", ["x^2 + 6x = -4", "x^2 + 6x + 9 = 5", "(x + 3)^2 = 5", "x + 3 = ±sqrt(5)", "x = -3 ± sqrt(5)"]),
+    ("square(2x^2 - 12x + 7)", ["2(x^2 - 6x) + 7", "2(x^2 - 6x + 9 - 9) + 7", "2(x - 3)^2 - 18 + 7", "2(x - 3)^2 - 11"]),
+    ("vertex(2x^2 - 12x + 10)", ["x = 3", "y = -8"]),
     ("x^2 = 5x - 6", ["x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x - 2 = 0 or x - 3 = 0"]),
 ])
 def test_steps_a_person_would_write(line, steps):
@@ -187,3 +196,17 @@ def test_large_integrals_are_not_refused(line, text):
 def test_a_shorter_fraction_names_the_forbidden_value():
     result = run("simplify((x^2 - 9)/(x^2 + 5x + 6))")
     assert result.text == "(x - 3)/(x + 2)" and "x can't be -3." in result.note
+
+
+@pytest.mark.parametrize("line", ["vertex(2x + 1)", "vertex(x^3)", "discriminant(x)", "square(x^3 = 8)", "square(1/x)"])
+def test_what_is_no_quadratic_is_refused(line):
+    with pytest.raises(MathUnsolvedError):
+        run(line)
+
+
+@pytest.mark.parametrize("line, words", [
+    ("discriminant(x^2 + 3x + 1)", "two real values"), ("discriminant(x^2 + 2x + 1)", "exactly one value"), ("discriminant(x^2 + 1)", "no real value"),
+    ("vertex(x^2)", "lowest"), ("vertex(-x^2)", "highest"), ("square(x^2 + 6x + 4)", "lowest value is -5, at x = -3"),
+])
+def test_a_quadratic_says_what_its_numbers_mean(line, words):
+    assert words in run(line).note

@@ -1,10 +1,10 @@
 ---
 title: "Algebra from the ground up"
 summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, what changes when one side is larger, and how to turn a real question into one."
-project: linear equations, inequalities, lines, systems, powers, roots, polynomials and factoring, solved and checked
+project: linear equations, inequalities, lines, systems, powers, roots, polynomials, factoring and quadratics, solved and checked
 school: Mathematics
 order: 100
-decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots, polynomials, factoring]
+decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots, polynomials, factoring, quadratic-equations]
 quiz: algebra-quiz
 tags: [algebra]
 ---
@@ -116,6 +116,22 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 | AL56 | A product is 0 only if one of its factors is |
 | AL57 | Only factors cancel, and forbidden values stay forbidden |
 
+### Unit 7: Quadratic equations
+
+| Lesson | The new idea |
+|---|---|
+| AL58 | A root opens a square, and there are two of them |
+| AL59 | One missing corner turns a sum into a square |
+| AL60 | Divide by the number in front, or take it out |
+| AL61 | The same steps with letters give a formula for all of them |
+| AL62 | The part under the root counts the solutions |
+| AL63 | A short look finds the shortest way |
+| AL64 | A square draws a parabola, and its lowest point can move |
+| AL65 | The vertex lies halfway between the zeros |
+| AL66 | The vertex answers what the most or the least is |
+| AL67 | A question decides which solution fits |
+| AL68 | A handful of ideas carries all of algebra |
+
 ### What comes next
 
-Quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.
+You've reached the end of this track. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

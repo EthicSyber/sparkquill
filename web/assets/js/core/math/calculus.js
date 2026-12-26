@@ -611,8 +611,9 @@ export function extremes(e, x) {
     throw new MathUnsolvedError('There are endlessly many such points.', { hint: 'Draw it to see them.' });
   }
   const run = compileReal(d);
-  const points = sortBy([...found.exact, ...found.rounded.map((v) => num(Q.from(v).limitDenominator(10 ** 10)))], (p) => evalf(p));
-  const marks = points.map((p) => evalf(p));
+  const place = (p) => (typeof p === 'number' ? p : evalf(p));
+  const points = sortBy([...found.exact, ...found.rounded], (p) => [place(p)]);
+  const marks = points.map(place);
   return points.map((p, k) => {
     const at = marks[k];
     const gap = Math.min(1, ...marks.filter((m) => m !== at).map((m) => abs(at - m))) / 2;
@@ -620,6 +621,6 @@ export function extremes(e, x) {
     let kind = 'flat';
     if (a < 0 && b > 0) kind = 'minimum';
     else if (a > 0 && b < 0) kind = 'maximum';
-    return [p, simplify(subs(e, { [x]: p })), kind];
+    return [p, typeof p === 'number' ? evalf(e, { [x]: p }) : simplify(subs(e, { [x]: p })), kind]; // numbers when there is no exact point
   });
 }

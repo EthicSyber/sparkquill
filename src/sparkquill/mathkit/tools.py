@@ -377,18 +377,45 @@ def t_polydiv(a, b):
     return Answer([left, r], al.division_steps(p, q, x), note="The quotient, then the remainder.")
 
 
-def t_square(e):
-    e = _expr(e)
-    x = al.pick_letter(e)
+def _quadratic(e, why: str) -> tuple[str, list[Q]]:
+    x = al.pick_letter(_expr(e))
     p = al.poly_of(e, x)
     if not p or len(p) != 3:
-        raise MathUnsolvedError("Completing the square needs a quadratic, such as x^2 + 6x + 5.")
+        raise MathUnsolvedError(f"{why} needs a quadratic, such as x^2 + 6x + 5.")
+    return x, p
+
+
+def t_vertex(e):
+    x, (c, b, a) = _quadratic(e, "A vertex")
+    h = -b / (2 * a)
+    k = c + b * h + a * h * h
+    side = "opens upward, so this is its lowest" if a > 0 else "opens downward, so this is its highest"
+    return Answer([num(h), num(k)], [
+        (f"The vertex is at {x} = -b/(2a), here with a = {al._by(num(a))} and b = {al._by(num(b))}.", al.equation(sym(x), num(h))),
+        (f"Put {al._by(num(h))} in for {x}.", al.equation(sym("y"), num(k)))], note=f"The parabola {side} point.")
+
+
+def t_discriminant(e, v=None):
+    x = _of(_expr(e), v)
+    cs = al.coefficients(e, x)
+    if not cs or len(cs) != 3:
+        raise MathUnsolvedError("A discriminant needs a quadratic, such as x^2 + 6x + 5.")
+    c, b, a = cs
+    d = expand(sub(mul(b, b), mul(num(4), a, c)))
+    note = "" if not is_num(d) else (f"It's positive, so there are two real values of {x} that make the quadratic 0." if d.args[0] > 0 else
+                                     f"It's 0, so exactly one value of {x} makes the quadratic 0." if not d.args[0] else
+                                     f"It's negative, so no real value of {x} makes the quadratic 0.")
+    return Answer(d, [(f"The discriminant is b^2 - 4ac, here with a = {al._by(a)}, b = {al._by(b)} and c = {al._by(c)}.", None)], note)
+
+
+def t_square(e):
+    if isinstance(e, Rel) and e.op == "=":
+        s = al.complete_and_solve(e.left, e.right, al.pick_letter(sub(e.left, e.right)))
+        return Answer(s, s.steps)
+    x, p = _quadratic(e, "Completing the square")
     h = p[1] / (2 * p[2])
-    s = add(sym(x), num(h))
-    out = add(mul(num(p[2]), power(s, TWO)), num(p[0] - p[2] * h * h))
-    steps = [(f"Half of {num(p[1] / p[2])} is {num(h)}, and its square is {num(h * h)}.", None),
-             (f"The lowest or highest point is at {x} = {num(-h)}.", None)]
-    return Answer(out, steps)
+    out = add(mul(num(p[2]), power(add(sym(x), num(h)), TWO)), num(p[0] - p[2] * h * h))
+    return Answer(out, al.square_steps(p, x), f"The {'lowest' if p[2] > 0 else 'highest'} value is {num(p[0] - p[2] * h * h)}, at {x} = {num(-h)}.")
 
 
 def t_solve(first, *rest):
@@ -713,7 +740,7 @@ def t_extremes(e):
     found = ca.extremes(e, x)
     if not found:
         return Answer(("word", "none"), note="The derivative is never zero.")
-    return Answer([p for p, _, _ in found], table={"head": [x, "value", "kind"], "rows": [[str(p), str(v), k] for p, v, k in found]})
+    return Answer([p for p, _, _ in found], table={"head": [x, "value", "kind"], "rows": [[to_text(tree(p)), to_text(tree(v)), k] for p, v, k in found]})
 
 
 def t_tangent(e, at):
@@ -1286,7 +1313,9 @@ TOOLS = (
     _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),
     _t(1, "solve(equation, letter)", "Equations, inequalities and systems, with the steps.", "solve(2x + 3 = 11)", t_solve, 1, 12),
     _t(1, "nsolve(equation, from, to)", "A solution between two points, as a decimal.", "nsolve(cos(x) = x, 0, 1)", t_nsolve, 3),
-    _t(1, "square(quadratic)", "The square completed.", "square(x^2 + 6x + 5)", t_square, 1),
+    _t(1, "square(quadratic)", "The square completed, for a quadratic or a quadratic equation.", "square(x^2 + 6x + 5)", t_square, 1),
+    _t(1, "vertex(quadratic)", "The lowest or highest point of a parabola.", "vertex(x^2 - 4x + 1)", t_vertex, 1),
+    _t(1, "discriminant(quadratic, letter)", "b^2 - 4ac, which tells how many real solutions there are.", "discriminant(2x^2 - 4x - 1)", t_discriminant, 1, 2),
     _t(1, "degree(polynomial, letter)", "The highest power, or the largest sum of exponents when there are several letters.", "degree(4x^3 - x + 7)", t_degree, 1, 2),
     _t(1, "coefficients(polynomial, letter)", "The numbers in front of the powers, highest first.", "coefficients(4x^3 - x + 7)", t_coefficients, 1, 2),
     _t(1, "polydiv(a, b)", "One polynomial divided by another: quotient and remainder.", "polydiv(x^3 - 1, x - 2)", t_polydiv, 2),

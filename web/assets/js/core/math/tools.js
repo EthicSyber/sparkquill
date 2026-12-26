@@ -284,17 +284,55 @@ function degreeOf(e, v = null) {
   return num(Math.max(...writtenTerms(expand(e)).map((t) => (t.kind === '*' ? t.args : [t]).reduce((n, f) => n + one(f), 0))));
 }
 
-function completeSquare(e) {
+function quadraticOf(e, why) {
   const [x, p] = poly(e);
-  if (!p || p.length !== 3) throw new MathUnsolvedError('Completing the square needs a quadratic, such as x^2 + 6x + 5.');
+  if (!p || p.length !== 3) throw new MathUnsolvedError(`${why} needs a quadratic, such as x^2 + 6x + 5.`);
+  return [x, p];
+}
+
+function vertex(e) {
+  const [x, [c, b, a]] = quadraticOf(e, 'A vertex');
+  const h = b.div(a.mul(new Q(2))).neg();
+  const k = c.add(b.mul(h)).add(a.mul(h).mul(h));
+  const eq = (name, v) => ['rel', '=', ['sym', name], treeOf(num(v))];
+  return new Answer([num(h), num(k)], {
+    steps: [
+      [`The vertex is at ${x} = -b/(2a), here with a = ${say(num(a))} and b = ${say(num(b))}.`, eq(x, h)],
+      [`Put ${say(num(h))} in for ${x}.`, eq('y', k)],
+    ],
+    note: `The parabola ${a.sign > 0 ? 'opens upward, so this is its lowest' : 'opens downward, so this is its highest'} point.`,
+  });
+}
+
+function discriminant(e, v = null) {
+  const x = v ? letter(v) : al.pickLetter(expression(e));
+  const cs = al.coefficients(expression(e), x);
+  if (!cs || cs.length !== 3) throw new MathUnsolvedError('A discriminant needs a quadratic, such as x^2 + 6x + 5.');
+  const [c, b, a] = cs;
+  const d = expand(sub(mul(b, b), mul(num(4), a, c)));
+  const notes = {
+    1: `It's positive, so there are two real values of ${x} that make the quadratic 0.`,
+    0: `It's 0, so exactly one value of ${x} makes the quadratic 0.`,
+    '-1': `It's negative, so no real value of ${x} makes the quadratic 0.`,
+  };
+  return new Answer(d, {
+    steps: [[`The discriminant is b^2 - 4ac, here with a = ${say(a)}, b = ${say(b)} and c = ${say(c)}.`, null]],
+    note: isNum(d) ? notes[d.q.cmp(new Q(0))] : '',
+  });
+}
+
+function completeSquare(e) {
+  if (e instanceof Rel && e.op === '=') {
+    const s = al.completeAndSolve(e.left, e.right, al.pickLetter(sub(e.left, e.right)));
+    return new Answer(s, { steps: s.steps });
+  }
+  const [x, p] = quadraticOf(e, 'Completing the square');
   const [c, b, a] = p;
   const h = b.div(a.mul(new Q(2)));
-  const out = add(mul(num(a), power(add(sym(x), num(h)), TWO)), num(c.sub(a.mul(h).mul(h))));
-  return new Answer(out, {
-    steps: [
-      [`Half of ${b.div(a)} is ${h}, and its square is ${h.mul(h)}.`, null],
-      [`The lowest or highest point is at ${x} = ${h.neg()}.`, null],
-    ],
+  const k = c.sub(a.mul(h).mul(h));
+  return new Answer(add(mul(num(a), power(add(sym(x), num(h)), TWO)), num(k)), {
+    steps: al.squareSteps(p, x),
+    note: `The ${a.sign > 0 ? 'lowest' : 'highest'} value is ${k}, at ${x} = ${h.neg()}.`,
   });
 }
 
@@ -615,7 +653,7 @@ function extremesTool(e) {
   if (!found.length) return new Answer(['word', 'none'], { note: 'The derivative is never zero.' });
   return new Answer(
     found.map((f) => f[0]),
-    { table: { head: [x, 'value', 'kind'], rows: found.map((f) => f.map(String)) } },
+    { table: { head: [x, 'value', 'kind'], rows: found.map(([p, v, kind]) => [say(p), say(v), kind]) } },
   );
 }
 
@@ -1003,6 +1041,8 @@ const RUN = {
     return ca.nsolve(f, al.pickLetter(f), float(low), float(high));
   },
   square: completeSquare,
+  vertex,
+  discriminant,
   degree: degreeOf,
   coefficients: (e, v = null) => new Answer(coefficientsOf(e, v).reverse(), { note: 'The highest power comes first. A 0 stands for a power that is missing.' }),
   polydiv: polyDivide,
