@@ -5,9 +5,13 @@
 * an answer in a list of answers solves the problem with the same number
 * the lines of an inequality have the same solutions too, and a number line shows what its title says
 * a formula with numbers only is true, unless the lesson says that it isn't
+* the size an angle has in a drawing is the size it's drawn with, and marks for equal and parallel sides are right
 """
 
+import json
 import re
+from fractions import Fraction
+from math import atan2, hypot, pi
 from pathlib import Path
 
 import pytest
@@ -15,6 +19,8 @@ import pytest
 from sparkquill.academy import parse_front_matter
 from sparkquill.errors import MathError
 from sparkquill.mathkit import check_answer, run
+from sparkquill.mathkit.expr import evalf, num, subs
+from sparkquill.mathkit.graph import parse_graph
 
 ROOT = Path(__file__).resolve().parent.parent
 TRACKS = [p.parent for p in sorted((ROOT / "academy" / "tracks").glob("*/_track.md")) if parse_front_matter(p.read_text(encoding="utf-8"))[0]["school"] == "Mathematics"]
@@ -30,6 +36,7 @@ ITEM = re.compile(r"^(\d+)\. (.*)$", re.M)
 
 def typed(tex: str) -> str:
     """LaTeX as somebody would type it into the math tools."""
+    tex = re.sub(r"\^(\\circ|\{\\circ\})", "", tex)
     tex = re.sub(r"\\text\{( and | or )\}", r"\1", tex)
     tex = re.sub(r"\\text\{[^{}]*\}", "", tex)
     steps = [(r"\^\{([^{}]*)\}", r"^(\1)"), (r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))"), (r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)"),
@@ -72,6 +79,25 @@ def assert_same_inequalities(lines: list[str], where: str) -> None:
         parts = [[side.split("=")[-1] for side in text.split(" or ")] for text in (found, want)]  # (1 + sqrt(5))/2 is 1/2 + sqrt(5)/2
         same = "=" in found and not re.search("[<>]", found + want) and len(parts[0]) == len(parts[1]) and all(map(is_same, *parts))
         assert found == want or same, f"{where}: {line} gives {found}, and {lines[-1]} gives {want}"
+
+
+def check_geometry(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
+    """An answer about lengths and angles starts with its size, and shows where it comes from: a calculation, an equation or a rule in words."""
+    if "geometry" not in where:
+        return False
+    size = re.match(r"(?:\$`x = )?(\d+(?:\.\d+)?)(?:`\$)?(?:°| |,|\.|:)", answer)
+    sums = [f for f in said if f.count("=") == 1 and not letters(f)]
+    equations = [f for f in said if f.count("=") == 1 and letters(f) == {"x"}]
+    if len(equations) > 1:
+        solved = [f for f in equations if re.fullmatch(r"x = [\d.]+", f)]
+        assert len(solved) == 1, where
+        assert_same_solutions([*(f for f in equations if f not in solved), *solved], where)
+        sizes = [run(f"subs({f}, {solved[0]})").text for f in asked if "=" not in f and "x" in f and re.search(r"\d", f)]
+        assert not sums or not sizes or {f.split("=")[1].strip() for f in sums} & set(sizes), f"{where}: x isn't put into any size of the question"
+    if size and (sums or equations):
+        results = [f.split("=")[1].strip() for f in [*sums, *equations]]
+        assert size[1] in results, f"{where}: {size[1]} is not the result of any step"
+    return True
 
 
 def check_inequalities(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
@@ -368,6 +394,8 @@ def test_every_line_of_a_worked_example_follows(path):
         if r"\text" in match.group(1).split("&&")[0] or r"\begin{cases}" in match.group(1):
             continue  # words, or a system: see below
         found = rows(match.group(1))
+        if r"\angle" in match.group(1) or re.search("[A-Z]{2}", match.group(1)):
+            continue  # about names of angles and segments: the text around it is the proof
         if len(found) == 1 or found[1].startswith("&="):  # a chain: a = b = c
             parts = [typed(p) for p in " ".join(found).split("=")]
             if len(found) == 1 and len(parts) <= 2 and letters(typed(found[0])) and ("±" in parts[-1] or len(parts) == 2 and not is_same(*parts)):
@@ -400,8 +428,8 @@ def test_every_answer_solves_its_problem(path):
         for (number, problem), (_, answer) in zip(problems, answers):
             problem = f"{number}. {problem}"
             where = f"{path.name} {problem}"
-            asked, said = [typed(f) for f in INLINE.findall(problem)], [typed(f) for f in INLINE.findall(answer)]
-            if check_polynomials(problem, answer, asked, said, where) or check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
+            asked, said = ([typed(f) for f in INLINE.findall(t) if not re.search(r"\\angle|[A-Z]{2}", f)] for t in (problem, answer))
+            if check_geometry(problem, answer, asked, said, f"{path.parent.name} {where}") or check_polynomials(problem, answer, asked, said, where) or check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
                 continue
             if problem.split(". ", 1)[1].startswith("What is ") and len(asked) == 2 and re.match("[a-z] *=", asked[1]):
                 assert_same_value(run(f"subs({asked[0]}, {asked[1]})").text, said[0], where)
@@ -439,7 +467,7 @@ def test_formulas_with_numbers_are_true(path):
     for tex in INLINE.findall(text):
         assert_close(tex, path.name)
         tex = tex.split(r"\approx")[0]
-        if not re.search(r"[=<>]|\\[lg]e\b", tex) or tex in FALSE or not re.search(r"\d", tex) or re.search(r"\\(ne|text|circ)", tex):
+        if not re.search(r"[=<>]|\\[lg]e\b", tex) or tex in FALSE or not re.search(r"\d", tex) or re.search(r"\\(ne|text|angle)|[A-Z]{2}", tex):
             continue
         sides = typed(tex).split("=")
         if not letters(typed(tex)) and is_inequality(typed(tex)):
@@ -502,3 +530,42 @@ def test_the_checks_can_fail():
             check_polynomials(f"1. {problem}", answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")
     with pytest.raises(MathError):
         solutions("2x + = 3", "x")
+
+
+def measured(item: dict, places: dict) -> list[list[float]]:
+    return [[evalf(subs(c, places)) for c in p] for p in item["points"]]
+
+
+def degrees(a: list[float], b: list[float], c: list[float]) -> float:
+    turn = abs(atan2(a[1] - b[1], a[0] - b[0]) - atan2(c[1] - b[1], c[0] - b[0])) * 180 / pi
+    return min(turn, 360 - turn)
+
+
+def drawings() -> list[tuple[str, str]]:
+    """The graphs of the lessons and of the decks that go with them."""
+    out = [(path.stem, block) for path in LESSONS for block in re.findall(r"^```graph\n(.*?)\n```$", path.read_text(encoding="utf-8"), re.S | re.M)]
+    for deck in (ROOT / "decks").glob("*.json"):
+        data = json.loads(deck.read_text(encoding="utf-8"))
+        if "geometry" in data["tags"]:
+            out += [(q["id"], q["graph"]) for q in data["questions"] if "graph" in q]
+    return out
+
+
+@pytest.mark.parametrize(("name", "text"), drawings(), ids=lambda v: v if "\n" not in v else "")
+def test_marks_and_sizes_in_a_drawing_are_right(name, text):
+    """An angle is as large as its label says, and sides with the same mark are equal or parallel."""
+    graph = parse_graph(text)
+    places = {s["name"]: num(Fraction(str(s["value"]))) for s in graph["sliders"]}
+    groups: dict[tuple, list] = {}
+    for item in graph["items"]:
+        if item.get("name"):
+            places |= {f"{item['name']}_{axis}": subs(c, places) for axis, c in zip("xy", item["at"])}
+        if item["kind"] == "angle" and (size := re.fullmatch(r"([\d.]+)°", item["label"])):
+            assert degrees(*measured(item, places)) == pytest.approx(float(size[1]), abs=0.01), f"{name}: {item['label']}"
+        if item["kind"] in ("equal", "parallel"):
+            (x1, y1), (x2, y2) = measured(item, places)
+            groups.setdefault((item["kind"], item["count"]), []).append((x2 - x1, y2 - y1))
+    for (kind, _), sides in groups.items():
+        assert len(sides) > 1, f"{name}: one mark alone says nothing"
+        for (x, y), (u, v) in zip(sides, sides[1:]):
+            assert (hypot(x, y) == pytest.approx(hypot(u, v), abs=1e-6)) if kind == "equal" else (x * v == pytest.approx(y * u, abs=1e-6)), f"{name}: {kind}"

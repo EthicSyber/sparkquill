@@ -866,6 +866,7 @@ GENERATED_RUNS = [
     ("arithmetic", {"count": 12, "seed": 11}),
     ("equations", {"count": 12, "seed": 12, "style": "typed"}),
     ("quadratics", {"count": 12, "seed": 13, "difficulty": "intermediate"}),
+    ("angles", {"count": 14, "seed": 14}),
 ]
 
 
@@ -942,7 +943,8 @@ MATH_ANSWERS = [
 
 MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
             "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", "",
-            "2|x| - |-5|", "||x| - 1|^2 < 3", "P(A | B)", "x | |x| < 3", "\\text{by } -2", "5\\text{ m} - 2", "|"]
+            "2|x| - |-5|", "||x| - 1|^2 < 3", "P(A | B)", "x | |x| < 3", "\\text{by } -2", "5\\text{ m} - 2", "|",
+            "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ"]
 
 MATH_GRAPHS = [
     "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",
@@ -950,6 +952,8 @@ MATH_GRAPHS = [
     "alt: Waves.\nxstep: pi/2\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",
     "y = x", "alt: nothing", "alt: x\ny = q", "alt: x\nx: 5..1\ny = x\nfoo", "alt: x\nslider x = 1 (0..2)\ny = x",
     "alt: A line.\nnumber line: -5..5\nslider a = 1 (-3..3)\nmark x > a \"more\"\nmark -1 <= x < 5/2\nmark x<=-4 or x = 3 or x >= 4",
+    "alt: A shape.\ngrid: none\npoint A = (0, 0)\npoint B = (4, 0)\npoint C = (2, 3)\npolygon A B C\nray A C\nequal 2 A C\nequal B C\nparallel 3 A B\nangle 2 B A C \"a\"",
+    "alt: x\ngrid: some\nequal 4 (0, 0) (1, 1)\nray (0, 0)\nsegment 2 (0, 0) (1, 1)",
     "alt: x\nmark x > 2", "alt: x\nnumber line: 0..5\nmark x\nmark 1 > x > 0\nmark x != 2",
 ]
 

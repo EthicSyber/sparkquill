@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "cpp-foundations", "cpp-full-scale", "java-foundations", "java-full-scale", "sql-foundations", "sql-full-scale",
-                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers", "algebra"]
+                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers", "algebra", "geometry"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -122,6 +122,8 @@ def test_the_real_academy_loads_cleanly():
     compilers = next(t for t in academy.tracks if t.id == "compilers")
     assert compilers.school == asm.school and compilers.written == len(compilers.lessons) == 13
     assert asm.school == "Assembly and compilers" and asm.written == len(asm.lessons) == 12 and asm.decks == ["assembly"]
+    geometry = next(t for t in academy.tracks if t.id == "geometry")
+    assert geometry.school == "Mathematics" and geometry.written == len(geometry.lessons) >= 10 and geometry.decks == ["lines-and-angles"]
     algebra = next(t for t in academy.tracks if t.id == "algebra")
     assert algebra.school == "Mathematics" and algebra.written == len(algebra.lessons) >= 69 and algebra.decks == ["solving-equations", "lines-and-systems", "inequalities", "powers-and-roots", "polynomials", "factoring", "quadratic-equations"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150

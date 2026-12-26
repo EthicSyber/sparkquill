@@ -40,7 +40,7 @@ NAMED = ("sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "arcs
          "dim", "ker", "gcd", "deg", "arg", "hom", "Pr", "lim", "max", "min", "sup", "inf")
 UNDER = ("lim", "max", "min", "sup", "inf", "gcd", "det", "Pr")
 SPACES = {",": "0.1667em", ":": "0.2222em", ";": "0.2778em", "!": "-0.1667em", " ": "0.25em", "quad": "1em", "qquad": "2em"}
-ACCENTS = {"vec": "→", "hat": "^", "bar": "¯", "tilde": "~", "dot": "˙", "ddot": "¨", "overline": "¯", "underline": "_", "overrightarrow": "→"}
+ACCENTS = {"vec": "→", "hat": "^", "bar": "¯", "tilde": "~", "dot": "˙", "ddot": "¨", "overline": "¯", "underline": "_", "overrightarrow": "→", "overleftrightarrow": "↔"}
 FENCES = {"(": "(", ")": ")", "[": "[", "]": "]", "|": "|", ".": "", "\\{": "{", "\\}": "}", "\\|": "‖", "\\langle": "⟨", "\\rangle": "⟩",
           "\\lfloor": "⌊", "\\rfloor": "⌋", "\\lceil": "⌈", "\\rceil": "⌉", "/": "/", "\\lbrace": "{", "\\rbrace": "}", "\\vert": "|"}
 DOUBLE = {"R": "ℝ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "C": "ℂ", "P": "ℙ", "F": "𝔽", "E": "𝔼", "H": "ℍ"}
@@ -273,7 +273,7 @@ class _Tex:
             return ("mi", {}, "".join(chr(0x1D400 + ord(w) - 65 if w < "a" else 0x1D41A + ord(w) - 97) for w in words))
         if name in ACCENTS:
             inner = self.argument()
-            wide = name in ("overline", "underline", "overrightarrow")
+            wide = name in ("overline", "underline", "overrightarrow", "overleftrightarrow")
             return ("munder" if name == "underline" else "mover", {"accent": "true"} if name != "underline" else {}, [inner, _mo(ACCENTS[name], stretchy="true" if wide else "false")])
         if name == "left":
             opened = self.fence()

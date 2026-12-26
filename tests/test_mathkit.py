@@ -63,6 +63,15 @@ def test_forms():
     assert set(FORM_NOTES) == set(FORMS) - {"any"} and "math" in QUESTION_MODES
 
 
+def test_a_shape_can_do_without_a_grid_and_mark_its_sides():
+    graph = parse_graph("alt: A shape.\ngrid: none\npoint A = (0, 0)\npoint B = (4, 0)\nray A B\nequal 2 A B\nparallel A B\nangle 3 A B (4, 3)")
+    assert graph["bare"] and graph["equal"]
+    assert [(i["kind"], i.get("count")) for i in graph["items"][2:]] == [("ray", None), ("equal", 2), ("parallel", 1), ("angle", 3)]
+    with pytest.raises(GraphError) as caught:
+        parse_graph("alt: x\ngrid: thin\nequal 4 (0, 0) (1, 1)")
+    assert [i["path"] for i in caught.value.issues] == ["line 2", "line 3", "graph"]
+
+
 def test_a_graph_says_what_is_wrong_and_where():
     with pytest.raises(GraphError) as caught:
         parse_graph("y = q\nfoo")
@@ -119,6 +128,19 @@ def typed(text):
     return re.sub(r"\^\{(\d+)\}", r"^\1", re.sub(r"\\sqrt\{(\w+)\}", r"sqrt(\1)", tex)).strip()
 
 
+def angle_of(prompt: str) -> int:
+    """The size asked for, worked out from the words of the question alone."""
+    sizes = [int(n) for n in re.findall(r"(\d+)°", prompt)]
+    if "exterior angle of" in prompt:
+        return sizes[0] - sizes[1]
+    if "exterior angle at" in prompt:
+        return sum(sizes)
+    if any(words in prompt for words in ("opposite it", "corresponding", "alternate interior")):
+        return sizes[0]
+    whole = 90 if "complementary" in prompt else 360 if "full turn" in prompt else 180
+    return whole - sum(sizes)
+
+
 @pytest.mark.parametrize("kind", MATH_KINDS)
 def test_generated_math_is_right(kind):
     """The solver gets the right answer from the prompt alone, and no wrong choice is equal to it."""
@@ -126,6 +148,12 @@ def test_generated_math_is_right(kind):
         seed = n * 2654435761 % 2 ** 32
         q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in "ct")
         assert len(q["choices"]) == 4 and (q["prompt"], q["explanation"]) == (asked["prompt"], asked["explanation"])
+        if "$" not in q["prompt"]:  # angles, asked in words: the last step of the explanation has the size
+            sizes = [int(c["text"][:-1]) for c in q["choices"]]
+            size = int(next(c["text"] for c in q["choices"] if c["id"] == q["answer"])[:-1])
+            assert len(set(sizes)) == 4 and all(0 < s < 360 for s in sizes) and size == angle_of(q["prompt"]), q
+            assert all(judge(f"{s}{sign}", asked["accept"], "any") == ("right" if s == size else "wrong") for s in sizes for sign in ("", "°")), q
+            continue
         line = typed(q["prompt"])
         solved = run(f"factor({line})" if asked.get("form") == "factored" else f"expand({line})" if asked.get("form") == "expanded" else line).text
         assert judge(solved, asked["accept"], asked.get("form", "any")) == "right", (q["prompt"], solved)

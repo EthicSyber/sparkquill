@@ -80,8 +80,12 @@ function prepare(graph) {
     const out = { ...item };
     for (const key of ['at', 'value', 'span', 'radius', 'points']) if (item[key]) out[key] = go(item[key]);
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
-    const isPlain = ['point', 'drag', 'text', 'show', 'angle'].includes(item.kind);
-    out.series = isPlain ? null : series++ % SERIES;
+    const isPlain = ['point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
+    // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
+    const isSide = graph.bare && ['segment', 'line', 'ray', 'vector'].includes(item.kind);
+    if (graph.bare && !series) series = 1;
+    if (isSide) out.series = 0;
+    else out.series = isPlain ? null : series++ % SERIES;
     return out;
   });
 }
@@ -170,7 +174,7 @@ function arrowHead(scale, from, to) {
 }
 
 /** The mark of an angle: an arc, or a small square for 90 degrees. */
-function angleMark(scale, [a, b, c]) {
+function angleMark(scale, [a, b, c], count, words) {
   const at = [scale.px(b[0]), scale.py(b[1])];
   const turn = (p) => Math.atan2(scale.py(p[1]) - at[1], scale.px(p[0]) - at[0]);
   const [from, to] = [turn(a), turn(c)];
@@ -181,8 +185,25 @@ function angleMark(scale, [a, b, c]) {
   const middle = from + sweep / 2;
   const dot = (a[0] - b[0]) * (c[0] - b[0]) + (a[1] - b[1]) * (c[1] - b[1]);
   const isSquare = Math.abs(dot) < 1e-9 * (1 + Math.hypot(a[0] - b[0], a[1] - b[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]));
-  const d = isSquare ? `M${on(from, 14)}L${on(middle, 14 * Math.SQRT2)}L${on(to, 14)}` : `M${on(from, 22)}A22,22 0 0 ${sweep > 0 ? 1 : 0} ${on(to, 22)}`;
-  return { d, text: [at[0] + 38 * Math.cos(middle), at[1] + 38 * Math.sin(middle)] };
+  const arc = (r) => `M${on(from, r)}A${r},${r} 0 0 ${sweep > 0 ? 1 : 0} ${on(to, r)}`;
+  const d = isSquare ? `M${on(from, 14)}L${on(middle, 14 * Math.SQRT2)}L${on(to, 14)}` : Array.from({ length: count }, (_, i) => arc(22 + 4 * i)).join('');
+  // Far enough out for the words to fit between the two sides.
+  const away = Math.min(72, Math.max(38, (8 + 3.2 * words.length) / Math.sin(Math.min(Math.abs(sweep), Math.PI) / 2))) + 4 * (count - 1);
+  return { d, text: [at[0] + away * Math.cos(middle), at[1] + away * Math.sin(middle)] };
+}
+
+const centered = (text, x, y) => s('text', { class: 'graph__label', x: x.toFixed(1), y: (y + 4).toFixed(1), 'text-anchor': 'middle' }, text);
+
+const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
+
+/** How far a place is from a stroke, in pixels. */
+function gapTo(p, [a, b]) {
+  const [u, v] = [
+    [b[0] - a[0], b[1] - a[1]],
+    [p[0] - a[0], p[1] - a[1]],
+  ];
+  const along = Math.max(0, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (u[0] ** 2 + u[1] ** 2 || 1)));
+  return Math.hypot(v[0] - along * u[0], v[1] - along * u[1]);
 }
 
 class Drawing {
@@ -219,7 +240,110 @@ class Drawing {
   }
 
   spot([x, y], text) {
-    this.words(text, this.scale.px(x), this.scale.py(y));
+    if (this.graph.bare) this.outside([x, y], text);
+    else this.words(text, this.scale.px(x), this.scale.py(y));
+  }
+
+  /** A place in pixels. */
+  pixels([x, y]) {
+    return [this.scale.px(x), this.scale.py(y)];
+  }
+
+  isInside([px, py]) {
+    return px >= 0 && py >= 0 && px <= this.scale.width && py <= this.scale.height;
+  }
+
+  /** The middle of all the points in the drawing, in pixels. */
+  get heart() {
+    const placesOf = (i) => {
+      if (i.kind === 'drag') return [[this.env[`${i.name}_x`], this.env[`${i.name}_y`]]];
+      return i.kind === 'point' || i.kind === 'circle' ? [this.of(i.at)] : (i.points || []).map((p) => this.of(p));
+    };
+    const all = this.items
+      .flatMap(placesOf)
+      .filter((p) => allFinite(p))
+      .map((p) => this.pixels(p))
+      .filter((p) => this.isInside(p));
+    const middle = (axis) => all.reduce((sum, p) => sum + p[axis], 0) / (all.length || 1);
+    return [middle(0), middle(1)];
+  }
+
+  /** Every straight stroke of the drawing, as two ends in pixels. */
+  get straights() {
+    return this.items.flatMap((item) => {
+      if (!['segment', 'line', 'ray', 'vector', 'polygon'].includes(item.kind)) return [];
+      const points = item.points.map((p) => this.of(p));
+      if (!allFinite(...points)) return [];
+      if (item.kind === 'polygon') return points.map((p, i) => [this.pixels(p), this.pixels(points[(i + 1) % points.length])]);
+      const ends = item.kind === 'line' || item.kind === 'ray' ? stretch(this.scale, ...points) : points;
+      return [[this.pixels(item.kind === 'ray' ? points[0] : ends[0]), this.pixels(ends[1])]];
+    });
+  }
+
+  /** Whether a place next to `at` lies inside an angle that is marked there. */
+  isMarked(at, to) {
+    return this.items.some((item) => {
+      if (item.kind !== 'angle') return false;
+      const points = item.points.map((p) => this.of(p));
+      if (!allFinite(...points)) return false;
+      const [a, b, c] = points.map((p) => this.pixels(p));
+      if (Math.hypot(b[0] - at[0], b[1] - at[1]) > 1) return false;
+      const gap = (p, q) => Math.abs(Math.atan2(cross(p, q), p[0] * q[0] + p[1] * q[1]));
+      const [u, v, w] = [a, c, to].map((p) => [p[0] - b[0], p[1] - b[1]]);
+      return gap(u, w) + gap(w, v) < gap(u, v) + 0.01;
+    });
+  }
+
+  /** The name of a point in a shape: on the outer side, and not on a line or an angle mark where that's possible. */
+  outside(place, text) {
+    const at = this.pixels(place);
+    if (!text || !this.isInside(at)) return;
+    const { heart, straights } = this;
+    const out = Math.atan2(at[1] - heart[1], at[0] - heart[0]) || -Math.PI / 2;
+    const half = (text.length - 1) * 4;
+    let best = null;
+    for (let i = 0; i < 24; i += 1) {
+      const turn = ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI) / 12;
+      const [dx, dy] = [Math.cos(out + turn), Math.sin(out + turn)];
+      const spot = [at[0] + dx * (17 + half * Math.abs(dx)), at[1] + dy * 17];
+      const near = Math.min(12, ...straights.map((line) => gapTo(spot, line)));
+      const cost = (12 - near) * 0.5 + Math.abs(turn) + (this.isMarked(at, spot) ? 2 : 0) + (this.isInside(spot) ? 0 : 9);
+      if (!best || cost < best.cost - 1e-9) best = { cost, spot };
+    }
+    this.front.append(centered(text, ...best.spot));
+  }
+
+  /** The size of a side, next to its middle and on the outer side of the shape. */
+  beside(place, text, [dx, dy]) {
+    const at = this.pixels(place);
+    const size = Math.hypot(dx, dy) || 1;
+    const { heart } = this;
+    const isOut = (at[0] - heart[0]) * -dy + (at[1] - heart[1]) * dx >= 0;
+    const [ux, uy] = [-dy, dx].map((v) => (isOut ? v : -v) / size);
+    this.front.append(centered(text, at[0] + ux * (15 + (text.length - 1) * 3.4 * Math.abs(ux)), at[1] + uy * 15));
+  }
+
+  /** Short strokes across the middle of a side, or arrow heads along it: sides with the same mark belong together. */
+  strokes(item, shape) {
+    const points = item.points.map((p) => this.of(p));
+    if (!allFinite(...points)) return;
+    const [a, b] = points.map(([x, y]) => [this.scale.px(x), this.scale.py(y)]);
+    const size = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const [ux, uy] = [(b[0] - a[0]) / size, (b[1] - a[1]) / size];
+    const place = (along, across) => {
+      const [x, y] = [(a[0] + b[0]) / 2 + ux * along - uy * across, (a[1] + b[1]) / 2 + uy * along + ux * across];
+      return `${x.toFixed(2)},${y.toFixed(2)}`;
+    };
+    const d = Array.from({ length: item.count }, (_, i) => shape(place, (i - (item.count - 1) / 2) * 6)).join('');
+    this.back.append(s('path', { class: 'graph__angle', d }));
+  }
+
+  equal(item) {
+    this.strokes(item, (place, at) => `M${place(at, -7)}L${place(at, 7)}`);
+  }
+
+  parallel(item) {
+    this.strokes(item, (place, at) => `M${place(at - 5, -6)}L${place(at + 4, 0)}L${place(at - 5, 6)}`);
   }
 
   of(point) {
@@ -327,7 +451,9 @@ class Drawing {
   between(item, points) {
     this.stroke(item, path(this.scale, points));
     const [[x1, y1], [x2, y2]] = points;
-    this.spot([(x1 + x2) / 2, (y1 + y2) / 2], item.label);
+    const middle = [(x1 + x2) / 2, (y1 + y2) / 2];
+    if (!this.graph.bare) this.spot(middle, item.label);
+    else if (item.label) this.beside(middle, item.label, [x2 - x1, y1 - y2]);
   }
 
   segment(item) {
@@ -339,6 +465,13 @@ class Drawing {
     const points = item.points.map((p) => this.of(p));
     if (!allFinite(...points)) return;
     this.stroke(item, path(this.scale, stretch(this.scale, ...points)));
+    this.spot(points[1], item.label);
+  }
+
+  ray(item) {
+    const points = item.points.map((p) => this.of(p));
+    if (!allFinite(...points)) return;
+    this.stroke(item, path(this.scale, [points[0], stretch(this.scale, ...points)[1]]));
     this.spot(points[1], item.label);
   }
 
@@ -356,13 +489,14 @@ class Drawing {
     this.fill(item, d);
     this.stroke(item, d);
     const middle = (i) => points.reduce((sum, p) => sum + p[i], 0) / points.length;
-    this.spot([middle(0), middle(1)], item.label);
+    if (this.graph.bare) this.front.append(centered(item.label, this.scale.px(middle(0)), this.scale.py(middle(1))));
+    else this.spot([middle(0), middle(1)], item.label);
   }
 
   angle(item) {
     const points = item.points.map((p) => this.of(p));
     if (!allFinite(...points)) return;
-    const mark = angleMark(this.scale, points);
+    const mark = angleMark(this.scale, points, item.count, item.label);
     this.back.append(s('path', { class: 'graph__angle', d: mark.d }));
     if (item.label) this.front.append(s('text', { class: 'graph__label', x: mark.text[0], y: mark.text[1] + 4, 'text-anchor': 'middle' }, item.label));
   }
@@ -420,6 +554,7 @@ class Drawing {
   }
 
   grid() {
+    if (this.graph.bare) return s('g');
     if (this.graph.line) return this.numberLine();
     const { scale, graph } = this;
     const { width, height } = scale;

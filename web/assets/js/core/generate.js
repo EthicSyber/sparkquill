@@ -1219,6 +1219,134 @@ function quadFormula(rng) {
   );
 }
 
+/** A question about the size of an angle. Typed with or without the degree sign. */
+function degrees(ask, right, wrong, why) {
+  return {
+    prompt: `${ask} Answer in degrees.`,
+    right: `${right}°`,
+    accept: [String(right), `${right}°`],
+    match: 'math',
+    wrong: wrong.map((w) => `${w}°`),
+    more: [right + 10, right + 5, right + 1].map((w) => `${w}°`),
+    why,
+  };
+}
+
+function anglePair(rng) {
+  if (rng.int(0, 1)) {
+    const a = rng.int(11, 79);
+    return degrees(
+      `Two angles are complementary. One of them is ${a}°. How large is the other one?`,
+      90 - a,
+      [180 - a, a, 100 - a],
+      `Complementary angles make 90° together: ${f(`90 - ${a} = ${90 - a}`)}.`,
+    );
+  }
+  const a = rng.int(21, 159);
+  return degrees(
+    `Two angles make a straight line. One of them is ${a}°. How large is the other one?`,
+    180 - a,
+    [a, abs(90 - a) || 80, 190 - a],
+    `On a straight line, two angles make 180° together: ${f(`180 - ${a} = ${180 - a}`)}.`,
+  );
+}
+
+function angleAround(rng) {
+  const [a, b] = [rng.int(60, 150), rng.int(60, 150)];
+  const c = 360 - a - b;
+  return degrees(
+    `Three angles meet at a point and fill a full turn. Two of them are ${a}° and ${b}°. How large is the third?`,
+    c,
+    [abs(180 - a - b) || 20, a + b - 90, c + 20],
+    `A full turn is 360°: ${f(`360 - ${a} - ${b} = ${c}`)}.`,
+  );
+}
+
+function angleCrossing(rng) {
+  const [a, isOpposite] = [rng.int(21, 79) + 80 * rng.int(0, 1), rng.int(0, 1)];
+  const ask = `Two lines cross, and one of the four angles is ${a}°. How large is`;
+  if (isOpposite) {
+    const why = 'Opposite angles at a crossing are vertical angles, and those are always equal.';
+    return degrees(`${ask} the angle opposite it?`, a, [180 - a, abs(90 - a) || 50, 2 * a], why);
+  }
+  const why = `Two angles next to each other make a straight line: ${f(`180 - ${a} = ${180 - a}`)}.`;
+  return degrees(`${ask} an angle next to it?`, 180 - a, [a, abs(90 - a) || 50, 360 - a], why);
+}
+
+function angleParallel(rng) {
+  const [a, name] = [rng.int(31, 79) + 70 * rng.int(0, 1), rng.pick(['corresponding', 'alternate interior', 'same-side interior'])];
+  const ask = `A line crosses two parallel lines. Two ${name} angles are marked, and one of them is ${a}°. How large is the other one?`;
+  if (name === 'same-side interior') {
+    const why = `Between parallel lines, same-side interior angles make 180° together: ${f(`180 - ${a} = ${180 - a}`)}.`;
+    return degrees(ask, 180 - a, [a, abs(90 - a) || 50, 360 - a], why);
+  }
+  return degrees(ask, a, [180 - a, abs(90 - a) || 50, 2 * a], `With parallel lines, ${name} angles are equal.`);
+}
+
+function angleTriangle(rng) {
+  const [a, b] = [rng.int(25, 85), rng.int(25, 85)];
+  const c = 180 - a - b;
+  return degrees(
+    `Two angles of a triangle are ${a}° and ${b}°. How large is the third?`,
+    c,
+    [a + b, abs(90 - a) || 40, c + 10],
+    `The angles of a triangle make 180° together: ${f(`180 - ${a} - ${b} = ${c}`)}.`,
+  );
+}
+
+function angleOutside(rng) {
+  const [a, b] = [rng.int(25, 85), rng.int(25, 85)];
+  if (rng.int(0, 1)) {
+    return degrees(
+      `Two angles of a triangle are ${a}° and ${b}°. How large is the exterior angle at the third corner?`,
+      a + b,
+      [180 - a - b, 180 - a, 180 - b],
+      `An exterior angle is as large as the two far angles together: ${f(`${a} + ${b} = ${a + b}`)}.`,
+    );
+  }
+  return degrees(
+    `An exterior angle of a triangle is ${a + b}°. One of the two far angles is ${a}°. How large is the other far angle?`,
+    b,
+    [180 - a - b, 180 - a, a],
+    `The two far angles make the exterior angle together: ${f(`${a + b} - ${a} = ${b}`)}.`,
+  );
+}
+
+function angleLetter(rng) {
+  const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
+  if (rng.int(0, 1)) {
+    const c = 180 - (a + 1) * x - b;
+    return xIs(
+      'Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.',
+      `(${poly([1, c])}) + (${poly([a, b])}) = 180`,
+      x,
+      1,
+      [
+        [180, a + 1],
+        [90 - b - c, a + 1],
+        [x + b, 1],
+      ],
+      `Add like terms: ${f(`${poly([a + 1, b + c])} = 180`)}. ${undo(b + c)} both sides: ${f(`${poly([a + 1, 0])} = ${180 - b - c}`)}. ` +
+        `Then divide by ${f(a + 1)}: ${f(`x = ${x}`)}.`,
+    );
+  }
+  const d = a + rng.int(1, 4);
+  const c = b - (d - a) * x;
+  return xIs(
+    'Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.',
+    `${poly([a, b])} = ${poly([d, c])}`,
+    x,
+    1,
+    [
+      [180 - b - c, a + d],
+      [b + c, d - a],
+      [x + b, 1],
+    ],
+    `Opposite angles are equal. Subtract ${f(poly([a, 0]))} from both sides: ${f(`${b} = ${poly([d - a, c])}`)}. ` +
+      `${undo(c)} both sides: ${f(`${b - c} = ${poly([d - a, 0])}`)}. So ${f(`x = ${x}`)}.`,
+  );
+}
+
 const kind = (topic, category, difficulty, make, isTyped = true) => Object.freeze({ topic, category, difficulty, make, isTyped });
 
 export const KINDS = Object.freeze({
@@ -1284,6 +1412,13 @@ export const KINDS = Object.freeze({
   'quad-square': kind('quadratics', 'Quadratic equations', 'intermediate', quadSquare),
   'quad-lead': kind('quadratics', 'Quadratic equations', 'advanced', quadLead),
   'quad-formula': kind('quadratics', 'Quadratic equations', 'expert', quadFormula),
+  'angle-pair': kind('angles', 'Angles that add up', 'entry', anglePair),
+  'angle-around': kind('angles', 'Angles that add up', 'intermediate', angleAround),
+  'angle-crossing': kind('angles', 'Lines that cross', 'entry', angleCrossing),
+  'angle-parallel': kind('angles', 'Parallel lines', 'intermediate', angleParallel),
+  'angle-triangle': kind('angles', 'Triangles', 'entry', angleTriangle),
+  'angle-outside': kind('angles', 'Triangles', 'advanced', angleOutside),
+  'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
 /** The topic with this id, e.g. "subnetting". */

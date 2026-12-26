@@ -1,0 +1,480 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "lines-and-angles",
+  "title": "Lines and angles",
+  "description": "Find lengths and angles: pairs of angles, crossing lines, parallel lines and triangles. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "segment-whole",
+      "type": "command",
+      "prompt": "$`B`$ lies on the segment $`AC`$. $`AB`$ is 14 long, and $`BC`$ is 9 long. How long is $`AC`$?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Segments",
+      "difficulty": "entry",
+      "explanation": "The parts make the whole: $`14 + 9 = 23`$."
+    },
+    {
+      "id": "segment-part",
+      "type": "command",
+      "prompt": "$`B`$ lies on the segment $`AC`$. $`AC`$ is 40 long, and $`AB`$ is 17 long. How long is $`BC`$?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Segments",
+      "difficulty": "entry",
+      "explanation": "$`40 - 17 = 23`$"
+    },
+    {
+      "id": "segment-names",
+      "type": "command",
+      "prompt": "Six points lie on one line. How many segments do they make?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Segments",
+      "difficulty": "intermediate",
+      "explanation": "$`5 + 4 + 3 + 2 + 1 = 15`$"
+    },
+    {
+      "id": "segment-letter",
+      "type": "command",
+      "prompt": "$`B`$ lies on the segment $`AC`$. $`AB`$ is $`x`$ long, $`BC`$ is $`3x - 2`$ long, and $`AC`$ is 38 long. How long is $`BC`$?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Segments",
+      "difficulty": "intermediate",
+      "explanation": "$`x + 3x - 2 = 38`$, so $`x = 10`$. Then $`3 \\cdot 10 - 2 = 28`$."
+    },
+    {
+      "id": "midpoint-letter",
+      "type": "command",
+      "prompt": "$`M`$ is the midpoint of $`AB`$. $`AM`$ is $`6x - 5`$ long, and $`MB`$ is $`4x + 3`$ long. How long is $`AB`$?",
+      "accept": [
+        "38"
+      ],
+      "match": "math",
+      "category": "Segments",
+      "difficulty": "advanced",
+      "explanation": "$`6x - 5 = 4x + 3`$, so $`x = 4`$. Each half is 19 long."
+    },
+    {
+      "id": "complement",
+      "type": "command",
+      "prompt": "What's the complement of 23°? Answer in degrees.",
+      "accept": [
+        "67",
+        "67°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "$`90 - 23 = 67`$"
+    },
+    {
+      "id": "supplement",
+      "type": "command",
+      "prompt": "What's the supplement of 104°? Answer in degrees.",
+      "accept": [
+        "76",
+        "76°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "$`180 - 104 = 76`$"
+    },
+    {
+      "id": "clock-five",
+      "type": "command",
+      "prompt": "How large is the angle between the hands of a clock at 5 o'clock? Answer in degrees.",
+      "accept": [
+        "150",
+        "150°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "Each hour is $`360 \\div 12 = 30`$ degrees, and $`5 \\cdot 30 = 150`$."
+    },
+    {
+      "id": "turn-eighth",
+      "type": "command",
+      "prompt": "How large is an eighth of a full turn? Answer in degrees.",
+      "accept": [
+        "45",
+        "45°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "$`360 \\div 8 = 45`$"
+    },
+    {
+      "id": "right-angle-split",
+      "type": "command",
+      "prompt": "The angle at $`O`$ between $`A`$ and $`C`$ is a right angle. How large is the angle with the question mark? Answer in degrees.",
+      "accept": [
+        "52",
+        "52°"
+      ],
+      "match": "math",
+      "graph": "alt: Three rays from the point O. The outer two make a right angle. The ray between them makes 38 degrees with the first one and an unknown angle with the second one.\ngrid: none\nx: -1..5\ny: -0.6..4.4\npoint O = (0, 0)\npoint A = (4, 0)\npoint B = (4*cos(38°), 4*sin(38°))\npoint C = (0, 4)\nsegment O A\nsegment O B\nsegment O C\nangle A O B \"38°\"\nangle 2 B O C \"?\"",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "$`90 - 38 = 52`$"
+    },
+    {
+      "id": "straight-three",
+      "type": "command",
+      "prompt": "The points $`A`$, $`O`$ and $`D`$ lie on a line. How large is the angle with the question mark? Answer in degrees.",
+      "accept": [
+        "75",
+        "75°"
+      ],
+      "match": "math",
+      "graph": "alt: A straight line through A, O and D. Two rays start at O above the line, so there are three angles side by side. The first is 42 degrees, the second is unknown, and the third is 63 degrees.\ngrid: none\nx: -5..5\ny: -0.6..4.4\npoint O = (0, 0)\npoint A = (4, 0)\npoint B = (4*cos(42°), 4*sin(42°))\npoint C = (4*cos(117°), 4*sin(117°))\npoint D = (-4, 0)\nline D A\nray O B\nray O C\nangle A O B \"42°\"\nangle 2 B O C \"?\"\nangle 3 C O D \"63°\"",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "$`180 - 42 - 63 = 75`$"
+    },
+    {
+      "id": "around-four",
+      "type": "command",
+      "prompt": "Four angles fill a full turn. Three of them are 85°, 100° and 62°. How large is the fourth? Answer in degrees.",
+      "accept": [
+        "113",
+        "113°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "$`360 - 85 - 100 - 62 = 113`$"
+    },
+    {
+      "id": "complement-letter",
+      "type": "command",
+      "prompt": "Two complementary angles are $`2x`$ and $`3x + 10`$. How large is the larger one? Answer in degrees.",
+      "accept": [
+        "58",
+        "58°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "$`5x + 10 = 90`$, so $`x = 16`$. The angles are 32° and 58°."
+    },
+    {
+      "id": "supplement-more",
+      "type": "command",
+      "prompt": "An angle is 4 times as large as its supplement. How large is the angle? Answer in degrees.",
+      "accept": [
+        "144",
+        "144°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "advanced",
+      "explanation": "$`x + 4x = 180`$, so $`x = 36`$. The larger one is $`4 \\cdot 36 = 144`$."
+    },
+    {
+      "id": "cross-opposite",
+      "type": "command",
+      "prompt": "How large is the angle with the question mark? Answer in degrees.",
+      "accept": [
+        "57",
+        "57°"
+      ],
+      "match": "math",
+      "graph": "alt: Two lines cross. One of the four angles is 57 degrees, and the one opposite is unknown.\ngrid: none\nx: -5..5\ny: -3..3\npoint (0, 0)\nline (-4, 0) (4, 0)\nline (0, 0) (cos(57°), sin(57°))\nangle (1, 0) (0, 0) (cos(57°), sin(57°)) \"57°\"\nangle (-1, 0) (0, 0) (-cos(57°), -sin(57°)) \"?\"",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "The two are vertical angles, so they're equal."
+    },
+    {
+      "id": "cross-next",
+      "type": "command",
+      "prompt": "Two lines cross. How large is the unknown angle next to the one you know? Answer in degrees.",
+      "accept": [
+        "127",
+        "127°"
+      ],
+      "match": "math",
+      "graph": "alt: Two lines cross. One of the four angles is 53 degrees, and the one next to it is unknown.\ngrid: none\nx: -5..5\ny: -3..3\npoint (0, 0)\nline (-4, 0) (4, 0)\nline (0, 0) (cos(53°), sin(53°))\nangle (1, 0) (0, 0) (cos(53°), sin(53°)) \"53°\"\nangle 2 (cos(53°), sin(53°)) (0, 0) (-1, 0) \"?\"",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "$`180 - 53 = 127`$"
+    },
+    {
+      "id": "cross-sum",
+      "type": "command",
+      "prompt": "Two lines cross. Two vertical angles are 98° together. How large is an angle next to them? Answer in degrees.",
+      "accept": [
+        "131",
+        "131°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "intermediate",
+      "explanation": "Each of the two is 49°, and $`180 - 49 = 131`$."
+    },
+    {
+      "id": "cross-letter",
+      "type": "command",
+      "prompt": "Two vertical angles are $`7x - 6`$ and $`4x + 27`$. How large is each of them? Answer in degrees.",
+      "accept": [
+        "71",
+        "71°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "intermediate",
+      "explanation": "$`7x - 6 = 4x + 27`$, so $`x = 11`$, and $`7 \\cdot 11 - 6 = 71`$."
+    },
+    {
+      "id": "cross-letter-next",
+      "type": "command",
+      "prompt": "Two lines cross. Two angles next to each other are $`5x - 10`$ and $`2x + 1`$. How large is the smaller one? Answer in degrees.",
+      "accept": [
+        "55",
+        "55°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "$`7x - 9 = 180`$, so $`x = 27`$. The angles are 125° and 55°."
+    },
+    {
+      "id": "bisect-half",
+      "type": "command",
+      "prompt": "A bisector cuts an angle of 137° in half. How large is each half? Answer in degrees.",
+      "accept": [
+        "68.5",
+        "68.5°"
+      ],
+      "match": "math",
+      "category": "Halves and right angles",
+      "difficulty": "entry",
+      "explanation": "$`137 \\div 2 = 68.5`$"
+    },
+    {
+      "id": "bisect-letter",
+      "type": "command",
+      "prompt": "A bisector makes the angles $`3x + 7`$ and $`5x - 13`$. How large is the whole angle? Answer in degrees.",
+      "accept": [
+        "74",
+        "74°"
+      ],
+      "match": "math",
+      "category": "Halves and right angles",
+      "difficulty": "intermediate",
+      "explanation": "$`3x + 7 = 5x - 13`$, so $`x = 10`$. Each half is 37°."
+    },
+    {
+      "id": "perpendicular-four",
+      "type": "command",
+      "prompt": "Two lines are perpendicular. How large is each of the four angles? Answer in degrees.",
+      "accept": [
+        "90",
+        "90°"
+      ],
+      "match": "math",
+      "category": "Halves and right angles",
+      "difficulty": "entry",
+      "explanation": "One right angle makes the other three right angles, too."
+    },
+    {
+      "id": "perp-bisector",
+      "type": "command",
+      "prompt": "$`P`$ lies on the perpendicular bisector of $`AB`$. $`PA`$ is $`4x - 1`$ long, and $`PB`$ is $`2x + 9`$ long. How long is $`PA`$?",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Halves and right angles",
+      "difficulty": "intermediate",
+      "explanation": "Both are equally long, so $`4x - 1 = 2x + 9`$, and $`x = 5`$."
+    },
+    {
+      "id": "parallel-corresponding",
+      "type": "command",
+      "prompt": "The two level lines are parallel. How large is the unknown angle? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "graph": "alt: Two parallel level lines and a line that crosses both, rising to the right. The angle at the top right of the upper crossing is 65 degrees. The angle at the top right of the lower crossing is unknown.\ngrid: none\nx: -4..7\ny: -1.8..4.8\npoint U = (3/tan(65°), 3)\npoint L = (0, 0)\nline (-3, 3) (6, 3)\nline (-3, 0) (6, 0)\nparallel (4, 3) (6, 3)\nparallel (4, 0) (6, 0)\nline L U\nangle (6, 3) U (6/tan(65°), 6) \"65°\"\nangle (6, 0) L U \"?\"",
+      "category": "Parallel lines",
+      "difficulty": "entry",
+      "explanation": "Both are at the top right of their crossing. They're corresponding angles, so they're equal."
+    },
+    {
+      "id": "parallel-alternate",
+      "type": "command",
+      "prompt": "How large is the angle with the question mark? The level lines are parallel. Answer in degrees.",
+      "accept": [
+        "72",
+        "72°"
+      ],
+      "match": "math",
+      "graph": "alt: Two parallel level lines and a line that crosses both, rising to the right. The angle at the bottom left of the upper crossing is 72 degrees. The angle at the top right of the lower crossing is unknown.\ngrid: none\nx: -4..7\ny: -1.8..4.8\npoint U = (3/tan(72°), 3)\npoint L = (0, 0)\nline (-3, 3) (6, 3)\nline (-3, 0) (6, 0)\nparallel (4, 3) (6, 3)\nparallel (4, 0) (6, 0)\nline L U\nangle (-3, 3) U L \"72°\"\nangle (6, 0) L U \"?\"",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "They lie between the lines on different sides of the transversal. Alternate interior angles are equal."
+    },
+    {
+      "id": "parallel-same-side",
+      "type": "command",
+      "prompt": "Two parallel lines are crossed by a third. How large is the unknown angle at the lower crossing? Answer in degrees.",
+      "accept": [
+        "62",
+        "62°"
+      ],
+      "match": "math",
+      "graph": "alt: Two parallel level lines and a line that crosses both, rising to the right. The angle at the bottom right of the upper crossing is 118 degrees. The angle at the top right of the lower crossing is unknown.\ngrid: none\nx: -4..7\ny: -1.8..4.8\npoint U = (3/tan(62°), 3)\npoint L = (0, 0)\nline (-3, 3) (6, 3)\nline (-3, 0) (6, 0)\nparallel (4, 3) (6, 3)\nparallel (4, 0) (6, 0)\nline L U\nangle (6, 3) U L \"118°\"\nangle 2 (6, 0) L U \"?\"",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "They lie between the lines on the same side of the transversal, so together they're 180°: $`180 - 118 = 62`$."
+    },
+    {
+      "id": "parallel-count",
+      "type": "command",
+      "prompt": "A line crosses two parallel lines, and one of the eight angles is 90°. How many of the eight are 90°? Type a number.",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "entry",
+      "explanation": "At the first crossing all four are 90°, and the second crossing has the same angles."
+    },
+    {
+      "id": "parallel-letter",
+      "type": "command",
+      "prompt": "Two same-side interior angles between parallel lines are $`4x - 3`$ and $`3x + 1`$. How large is the larger one? Answer in degrees.",
+      "accept": [
+        "101",
+        "101°"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "advanced",
+      "explanation": "$`7x - 2 = 180`$, so $`x = 26`$. The angles are 101° and 79°."
+    },
+    {
+      "id": "parallel-need",
+      "type": "command",
+      "prompt": "Two alternate interior angles are $`6x + 2`$ and $`9x - 34`$. For which $`x`$ are the lines parallel?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "advanced",
+      "explanation": "They have to be equal: $`6x + 2 = 9x - 34`$, so $`36 = 3x`$."
+    },
+    {
+      "id": "parallel-converse",
+      "type": "command",
+      "prompt": "Two same-side interior angles have to show that two lines are parallel. One is 97°. How large must the other one be? Answer in degrees.",
+      "accept": [
+        "83",
+        "83°"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "They have to make 180° together: $`180 - 97 = 83`$."
+    },
+    {
+      "id": "triangle-third",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 47° and 68°. How large is the third one? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "$`180 - 47 - 68 = 65`$"
+    },
+    {
+      "id": "triangle-right",
+      "type": "command",
+      "prompt": "A triangle has a right angle and an angle of 34°. How large is the third angle? Answer in degrees.",
+      "accept": [
+        "56",
+        "56°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "$`180 - 90 - 34 = 56`$. The two acute angles are complementary."
+    },
+    {
+      "id": "triangle-outside",
+      "type": "command",
+      "prompt": "How large is the exterior angle with the question mark? Answer in degrees.",
+      "accept": [
+        "123",
+        "123°"
+      ],
+      "match": "math",
+      "graph": "alt: A triangle A B C with an angle of 55 degrees at A and 68 degrees at C. The side from A to B goes on beyond B to the point D. The angle between B D and B C is unknown.\ngrid: none\nx: -0.8..10\ny: -0.8..6\npoint A = (0, 0)\npoint B = (6, 0)\npoint C = (6*sin(57°)/sin(68°)*cos(55°), 6*sin(57°)/sin(68°)*sin(55°))\npoint D = (9, 0)\npolygon A B C\nsegment B D\nangle B A C \"55°\"\nangle A C B \"68°\"\nangle 2 C B D \"?\"",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "It's as large as the two far angles together: $`55 + 68 = 123`$."
+    },
+    {
+      "id": "triangle-letter",
+      "type": "command",
+      "prompt": "The angles of a triangle are $`x`$, $`x + 15`$ and $`2x - 35`$. How large is the largest one? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "$`4x - 20 = 180`$, so $`x = 50`$. The angles are 50°, 65° and 65°."
+    },
+    {
+      "id": "triangle-far",
+      "type": "command",
+      "prompt": "An exterior angle of a triangle is $`5x`$. The two far angles are $`2x + 9`$ and 60°. How large is the exterior angle? Answer in degrees.",
+      "accept": [
+        "115",
+        "115°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "$`5x = 2x + 9 + 60`$, so $`x = 23`$, and $`5 \\cdot 23 = 115`$."
+    },
+    {
+      "id": "triangle-crossed",
+      "type": "command",
+      "prompt": "$`AB`$ and $`CD`$ are parallel. The lines $`AD`$ and $`BC`$ cross at $`E`$, between the two. The angle at $`A`$ in the triangle $`ABE`$ is 40°, and the angle at $`C`$ in the triangle $`CDE`$ is 75°. How large is the angle at $`E`$ in the triangle $`ABE`$? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "The angles at $`B`$ and $`C`$ are alternate interior angles, so the one at $`B`$ is 75°. Then $`180 - 40 - 75 = 65`$."
+    }
+  ]
+}

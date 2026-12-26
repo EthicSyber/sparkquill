@@ -42,6 +42,7 @@ TOPICS = (
     Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
+    Topic("angles", "Endless angles", "Pairs of angles, lines that cross, parallel lines, and the angles of a triangle.", "math"),
 )
 
 
@@ -930,6 +931,80 @@ def _quad_formula(rng: Rng) -> Made:
                  f"Then {_f(f'{_poly(1, p)} = {PM} {ROOT}{{{d}}}')}. The quadratic formula gives the same.")
 
 
+def _degrees(ask: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question about the size of an angle. Typed with or without the degree sign."""
+    return {"prompt": f"{ask} Answer in degrees.", "right": f"{right}°", "accept": [str(right), f"{right}°"], "match": "math",
+            "wrong": [f"{w}°" for w in wrong], "more": [f"{w}°" for w in (right + 10, right + 5, right + 1)], "why": why}
+
+
+def _angle_pair(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        a = rng.int(11, 79)
+        return _degrees(f"Two angles are complementary. One of them is {a}°. How large is the other one?", 90 - a, [180 - a, a, 100 - a],
+                     f"Complementary angles make 90° together: {_f(f'90 - {a} = {90 - a}')}.")
+    a = rng.int(21, 159)
+    return _degrees(f"Two angles make a straight line. One of them is {a}°. How large is the other one?", 180 - a, [a, abs(90 - a) or 80, 190 - a],
+                 f"On a straight line, two angles make 180° together: {_f(f'180 - {a} = {180 - a}')}.")
+
+
+def _angle_around(rng: Rng) -> Made:
+    a, b = rng.int(60, 150), rng.int(60, 150)
+    c = 360 - a - b
+    return _degrees(f"Three angles meet at a point and fill a full turn. Two of them are {a}° and {b}°. How large is the third?", c,
+                 [abs(180 - a - b) or 20, a + b - 90, c + 20], f"A full turn is 360°: {_f(f'360 - {a} - {b} = {c}')}.")
+
+
+def _angle_crossing(rng: Rng) -> Made:
+    a, opposite = rng.int(21, 79) + 80 * rng.int(0, 1), rng.int(0, 1)
+    ask = f"Two lines cross, and one of the four angles is {a}°. How large is an angle"
+    if opposite:
+        return _degrees(f"{ask.replace('an angle', 'the angle')} opposite it?", a, [180 - a, abs(90 - a) or 50, 2 * a],
+                     "Opposite angles at a crossing are vertical angles, and those are always equal.")
+    return _degrees(f"{ask} next to it?", 180 - a, [a, abs(90 - a) or 50, 360 - a],
+                 f"Two angles next to each other make a straight line: {_f(f'180 - {a} = {180 - a}')}.")
+
+
+def _angle_parallel(rng: Rng) -> Made:
+    a, name = rng.int(31, 79) + 70 * rng.int(0, 1), rng.pick(("corresponding", "alternate interior", "same-side interior"))
+    ask = f"A line crosses two parallel lines. Two {name} angles are marked, and one of them is {a}°. How large is the other one?"
+    if name == "same-side interior":
+        return _degrees(ask, 180 - a, [a, abs(90 - a) or 50, 360 - a],
+                     f"Between parallel lines, same-side interior angles make 180° together: {_f(f'180 - {a} = {180 - a}')}.")
+    return _degrees(ask, a, [180 - a, abs(90 - a) or 50, 2 * a], f"With parallel lines, {name} angles are equal.")
+
+
+def _angle_triangle(rng: Rng) -> Made:
+    a, b = rng.int(25, 85), rng.int(25, 85)
+    c = 180 - a - b
+    return _degrees(f"Two angles of a triangle are {a}° and {b}°. How large is the third?", c, [a + b, abs(90 - a) or 40, c + 10],
+                 f"The angles of a triangle make 180° together: {_f(f'180 - {a} - {b} = {c}')}.")
+
+
+def _angle_outside(rng: Rng) -> Made:
+    a, b = rng.int(25, 85), rng.int(25, 85)
+    if rng.int(0, 1):
+        return _degrees(f"Two angles of a triangle are {a}° and {b}°. How large is the exterior angle at the third corner?", a + b,
+                     [180 - a - b, 180 - a, 180 - b], f"An exterior angle is as large as the two far angles together: {_f(f'{a} + {b} = {a + b}')}.")
+    return _degrees(f"An exterior angle of a triangle is {a + b}°. One of the two far angles is {a}°. How large is the other far angle?", b,
+                 [180 - a - b, 180 - a, a], f"The two far angles make the exterior angle together: {_f(f'{a + b} - {a} = {b}')}.")
+
+
+def _angle_letter(rng: Rng) -> Made:
+    x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
+    if rng.int(0, 1):
+        c = 180 - (a + 1) * x - b
+        return _x_is("Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.",
+                     f"({_poly(1, c)}) + ({_poly(a, b)}) = 180", x, 1, [(180, a + 1), (90 - b - c, a + 1), (x + b, 1)],
+                     f"Add like terms: {_f(f'{_poly(a + 1, b + c)} = 180')}. {_undo(b + c)} both sides: {_f(f'{_poly(a + 1, 0)} = {180 - b - c}')}. "
+                     f"Then divide by {_f(str(a + 1))}: {_f(f'x = {x}')}.")
+    d = a + rng.int(1, 4)
+    c = b - (d - a) * x
+    return _x_is("Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.",
+                 f"{_poly(a, b)} = {_poly(d, c)}", x, 1, [(180 - b - c, a + d), (b + c, d - a), (x + b, 1)],
+                 f"Opposite angles are equal. Subtract {_f(_poly(a, 0))} from both sides: {_f(f'{b} = {_poly(d - a, c)}')}. "
+                 f"{_undo(c)} both sides: {_f(f'{b - c} = {_poly(d - a, 0)}')}. So {_f(f'x = {x}')}.")
+
+
 @dataclass(frozen=True)
 class Kind:
     topic: str
@@ -1002,6 +1077,13 @@ KINDS: dict[str, Kind] = {
     "quad-square": Kind("quadratics", "Quadratic equations", "intermediate", _quad_square),
     "quad-lead": Kind("quadratics", "Quadratic equations", "advanced", _quad_lead),
     "quad-formula": Kind("quadratics", "Quadratic equations", "expert", _quad_formula),
+    "angle-pair": Kind("angles", "Angles that add up", "entry", _angle_pair),
+    "angle-around": Kind("angles", "Angles that add up", "intermediate", _angle_around),
+    "angle-crossing": Kind("angles", "Lines that cross", "entry", _angle_crossing),
+    "angle-parallel": Kind("angles", "Parallel lines", "intermediate", _angle_parallel),
+    "angle-triangle": Kind("angles", "Triangles", "entry", _angle_triangle),
+    "angle-outside": Kind("angles", "Triangles", "advanced", _angle_outside),
+    "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 
 _ID = re.compile(r"^([a-z0-9-]+)-([tc])-([0-9a-f]{8})$")

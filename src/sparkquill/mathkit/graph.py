@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -36,8 +36,9 @@ _LABEL = re.compile(r'^(.*?)[ ]*"([^"]*)"$')
 _FOR = re.compile(r"^(.*?)[ ]+for[ ]+(?:([a-z])[ ]+in[ ]+)?(.+?)\.\.(.+)$")
 _MARK = re.compile(r"^x[ ]*(<=|>=|=|<|>)[ ]*(.+)$")
 _BETWEEN = re.compile(r"^(.+?)[ ]*(<=|<)[ ]*x[ ]*(<=|<)[ ]*(.+)$")
-_KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "number line")
-_SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3)}
+_KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "grid", "number line")
+_SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3), "ray": (2, 2), "equal": (2, 2), "parallel": (2, 2)}
+_MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
 
 
 class _Reader:
@@ -200,11 +201,13 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
     if word == "mark":
         return {"kind": "mark", "parts": [_part(r, p) for p in rest.split(" or ")], "label": label}
     if word in _SHAPES:
-        ps = [r.point(p) for p in _operands(rest)]
+        parts = _operands(rest)
+        count = int(parts.pop(0)) if word in _MARKS and parts and parts[0] in ("1", "2", "3") else 1
+        ps = [r.point(p) for p in parts]
         low, high = _SHAPES[word]
         if not low <= len(ps) <= high:
             raise MathSyntaxError(f"{word} needs {low if low == high else f'{low} to {high}'} points, with spaces between them.")
-        return {"kind": word, "points": ps, "label": label}
+        return {"kind": word, "points": ps, "label": label, **({"count": count} if word in _MARKS else {})}
     if word == "circle":
         parts = _operands(rest)
         if len(parts) < 2:
@@ -248,7 +251,7 @@ def parse_graph(text: str) -> dict[str, Any]:
     if not isinstance(text, str) or len(text) > MAX_GRAPH:
         raise GraphError(f"A graph is text of at most {MAX_GRAPH} characters.")
     issues: list[dict[str, str]] = []
-    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "line": False, "xstep": None, "ystep": None, "items": []}
+    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "line": False, "bare": False, "xstep": None, "ystep": None, "items": []}
     r = _Reader()
     lines = text.replace("\r\n", "\n").split("\n")
     count = 0
@@ -276,6 +279,10 @@ def parse_graph(text: str) -> dict[str, Any]:
                     if value != "equal":
                         raise MathSyntaxError("The only size is equal, for the same scale on both axes.")
                     out["equal"] = True
+                elif key == "grid":
+                    if value != "none":
+                        raise MathSyntaxError("The only grid is none, for a drawing without axes.")
+                    out["bare"] = out["equal"] = True
                 else:
                     out[key] = r.expr(value)
                     if letters(out[key]) or evalf(out[key]) <= 0:

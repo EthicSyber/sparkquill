@@ -1,0 +1,101 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "geometry",
+  "title": "Geometry from the ground up",
+  "mark": "∠",
+  "group": "academy",
+  "order": 101,
+  "achievements": [
+    {
+      "id": "two-points-one-line",
+      "name": "Two points, one line",
+      "tier": "foothold",
+      "about": "You learned what geometry is built from, and that the parts of a segment make the whole.",
+      "needs": {
+        "lessons": [
+          "geometry/ge00-points-lines-and-rays",
+          "geometry/ge01-lengths-and-midpoints"
+        ]
+      }
+    },
+    {
+      "id": "angle-of-attack",
+      "name": "Angle of attack",
+      "tier": "foothold",
+      "about": "You measured a turn in degrees, and found angles from the sums 90, 180 and 360.",
+      "needs": {
+        "lessons": [
+          "geometry/ge02-angles-and-degrees",
+          "geometry/ge03-angles-that-add-up"
+        ]
+      }
+    },
+    {
+      "id": "crossfire",
+      "name": "Crossfire",
+      "tier": "foothold",
+      "about": "You proved that the opposite angles of two crossing lines are always equal.",
+      "needs": {
+        "lessons": [
+          "geometry/ge04-where-two-lines-cross"
+        ]
+      }
+    },
+    {
+      "id": "direct-route",
+      "name": "Direct route",
+      "tier": "foothold",
+      "about": "You found the shortest way to a line, and cut angles and segments in half.",
+      "needs": {
+        "lessons": [
+          "geometry/ge05-halves-and-right-angles"
+        ]
+      }
+    },
+    {
+      "id": "parallel-tracks",
+      "name": "Parallel tracks",
+      "tier": "escalation",
+      "about": "You found eight angles from one, and showed with a single pair that two lines never meet.",
+      "needs": {
+        "lessons": [
+          "geometry/ge06-parallel-lines",
+          "geometry/ge07-are-they-parallel"
+        ]
+      }
+    },
+    {
+      "id": "burden-of-proof",
+      "name": "Burden of proof",
+      "tier": "escalation",
+      "about": "You wrote a proof in which every step has a reason.",
+      "needs": {
+        "lessons": [
+          "geometry/ge08-your-first-proof"
+        ]
+      }
+    },
+    {
+      "id": "one-extra-line",
+      "name": "One extra line",
+      "tier": "escalation",
+      "about": "You proved with one extra line that every triangle has 180 degrees.",
+      "needs": {
+        "lessons": [
+          "geometry/ge09-the-angles-of-a-triangle"
+        ]
+      }
+    },
+    {
+      "id": "right-on-target",
+      "name": "Right on target",
+      "tier": "escalation",
+      "about": "You typed your way through lines and angles, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "lines-and-angles": 80
+        }
+      }
+    }
+  ]
+}

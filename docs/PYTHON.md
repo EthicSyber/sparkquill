@@ -168,7 +168,7 @@ sparkquill generate [TOPIC] [--count N] [--difficulty LEVEL] [--category NAME] [
                             [--seed N] [--exam [MINUTES]] [--no-xp] [-o FILE] [--force]
 ```
 
-Makes questions on the spot and works out the right answer and the explanation, so practice never runs out. The topics are `subnetting`, `wildcard` (wildcard masks, ACL and OSPF lines), `numbers` (binary and hexadecimal), `routing` (administrative distance, longest match, OSPF cost, EIGRP metric), `arithmetic`, `equations` and `quadratics`. Leave out `TOPIC` to list them with their categories.
+Makes questions on the spot and works out the right answer and the explanation, so practice never runs out. The topics are `subnetting`, `wildcard` (wildcard masks, ACL and OSPF lines), `numbers` (binary and hexadecimal), `routing` (administrative distance, longest match, OSPF cost, EIGRP metric), `arithmetic`, `equations`, `quadratics` and `angles`. Leave out `TOPIC` to list them with their categories.
 
 | Option | Meaning |
 |---|---|

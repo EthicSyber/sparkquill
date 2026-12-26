@@ -24,7 +24,7 @@ const SIGNS = pairs(`
   checkmark ✓`);
 const BIG = { sum: '∑', prod: '∏', bigcup: '⋃', bigcap: '⋂', int: '∫', iint: '∬', iiint: '∭', oint: '∮' };
 const SPACES = { ',': '0.1667em', ':': '0.2222em', ';': '0.2778em', '!': '-0.1667em', ' ': '0.25em', quad: '1em', qquad: '2em' };
-const ACCENTS = { vec: '→', hat: '^', bar: '¯', tilde: '~', dot: '˙', ddot: '¨', overline: '¯', underline: '_', overrightarrow: '→' };
+const ACCENTS = { vec: '→', hat: '^', bar: '¯', tilde: '~', dot: '˙', ddot: '¨', overline: '¯', underline: '_', overrightarrow: '→', overleftrightarrow: '↔' };
 const FENCES = {
   '(': '(',
   ')': ')',
@@ -212,7 +212,7 @@ class Tex {
     if (space) return ['mspace', { width: space }, []];
     if (Object.hasOwn(ACCENTS, name)) {
       const inner = this.argument();
-      const accent = mo(ACCENTS[name], { stretchy: String(['overline', 'underline', 'overrightarrow'].includes(name)) });
+      const accent = mo(ACCENTS[name], { stretchy: String(['overline', 'underline', 'overrightarrow', 'overleftrightarrow'].includes(name)) });
       return name === 'underline' ? ['munder', {}, [inner, accent]] : ['mover', { accent: 'true' }, [inner, accent]];
     }
     switch (name) {

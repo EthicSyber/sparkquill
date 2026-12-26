@@ -38,6 +38,7 @@ for (const path of [
   'web-templates/b03-colour-and-a-landing-page',
   'web-templates/b08-find-it-fast-a-documentation-page',
   'algebra/al06-letters-on-both-sides',
+  'geometry/ge09-the-angles-of-a-triangle',
   'python-reference/',
   'kql-reference/joins-lookup-and-union',
   'networking-reference/',

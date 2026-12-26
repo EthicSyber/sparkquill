@@ -124,6 +124,7 @@ show "Slope" = m
 | `x: -5..5`, `y: 0..100` | The part you see. Without them, -10 to 10 |
 | `number line: -5..5` | One line of numbers instead of two axes, for `mark` |
 | `size: equal` | The same scale on both axes, so that a circle is round |
+| `grid: none` | No axes and no grid, for shapes. The scale is equal, and names go on the outer side of the shape |
 | `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart |
 
 **Things to move**
@@ -146,7 +147,10 @@ show "Slope" = m
 | `point C = (A_x, 3)` | A point. The name is optional |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `polygon A B C` | A shape with 3 to 12 corners |
-| `angle A B C` | The mark of the angle at B |
+| `ray A B` | From A through B and on without end |
+| `angle A B C` | The mark of the angle at B: an arc, or a small square for a right angle. `angle 2 A B C` has two arcs |
+| `equal A B`, `equal 2 A B` | One, two or three short strokes across a side. Sides with the same strokes are equally long |
+| `parallel A B`, `parallel 2 A B` | One, two or three arrow heads along a side. Sides with the same arrow heads are parallel |
 | `circle A 2` | A circle with its middle and its radius |
 | `text (1, 1) "words"` | Words at a place |
 | `show "Area" = area(A, B, C)` | A value below the graph. `dist(A, B)` and `angle(A, B, C)`, in degrees, work too |
@@ -188,6 +192,6 @@ The last one lists every tool, by subject:
 
 Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.
 
-For new questions on every run, play Endless arithmetic, equations or quadratics on the [Quizzes](https://ethicsyber.github.io/sparkquill/quizzes.html) page, or `sparkquill generate equations`.
+For new questions on every run, play Endless arithmetic, equations, quadratics or angles on the [Quizzes](https://ethicsyber.github.io/sparkquill/quizzes.html) page, or `sparkquill generate equations`.
 
 In code, see [the math section](PYTHON.md#math-sparkquillmathkit) of the Python reference. Every error is a `MathError`, listed with the [error codes](ERRORS.md#classes).

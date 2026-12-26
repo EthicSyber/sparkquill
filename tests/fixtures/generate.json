@@ -9728,6 +9728,1150 @@
       "category": "Quadratic equations",
       "difficulty": "expert",
       "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 4)^2 = 7`$. Then $`x - 4 = \\pm \\sqrt{7}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "angle-pair-t-9e37912f",
+      "type": "command",
+      "prompt": "Two angles make a straight line. One of them is 39°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "141",
+        "141°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "On a straight line, two angles make 180° together: $`180 - 39 = 141`$."
+    },
+    {
+      "id": "angle-pair-t-3c6f0ae0",
+      "type": "command",
+      "prompt": "Two angles are complementary. One of them is 58°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "32",
+        "32°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "Complementary angles make 90° together: $`90 - 58 = 32`$."
+    },
+    {
+      "id": "angle-pair-t-daa68491",
+      "type": "command",
+      "prompt": "Two angles are complementary. One of them is 79°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "11",
+        "11°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "Complementary angles make 90° together: $`90 - 79 = 11`$."
+    },
+    {
+      "id": "angle-pair-t-78ddfe42",
+      "type": "command",
+      "prompt": "Two angles make a straight line. One of them is 46°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "134",
+        "134°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "On a straight line, two angles make 180° together: $`180 - 46 = 134`$."
+    },
+    {
+      "id": "angle-pair-c-9e37912f",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. One of them is 39°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "141°"
+        },
+        {
+          "id": "B",
+          "text": "151°"
+        },
+        {
+          "id": "C",
+          "text": "51°"
+        },
+        {
+          "id": "D",
+          "text": "39°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "On a straight line, two angles make 180° together: $`180 - 39 = 141`$."
+    },
+    {
+      "id": "angle-pair-c-3c6f0ae0",
+      "type": "multiple-choice",
+      "prompt": "Two angles are complementary. One of them is 58°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "58°"
+        },
+        {
+          "id": "B",
+          "text": "42°"
+        },
+        {
+          "id": "C",
+          "text": "122°"
+        },
+        {
+          "id": "D",
+          "text": "32°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "Complementary angles make 90° together: $`90 - 58 = 32`$."
+    },
+    {
+      "id": "angle-pair-c-daa68491",
+      "type": "multiple-choice",
+      "prompt": "Two angles are complementary. One of them is 79°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11°"
+        },
+        {
+          "id": "B",
+          "text": "21°"
+        },
+        {
+          "id": "C",
+          "text": "79°"
+        },
+        {
+          "id": "D",
+          "text": "101°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "Complementary angles make 90° together: $`90 - 79 = 11`$."
+    },
+    {
+      "id": "angle-pair-c-78ddfe42",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. One of them is 46°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "144°"
+        },
+        {
+          "id": "B",
+          "text": "134°"
+        },
+        {
+          "id": "C",
+          "text": "44°"
+        },
+        {
+          "id": "D",
+          "text": "46°"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles that add up",
+      "difficulty": "entry",
+      "explanation": "On a straight line, two angles make 180° together: $`180 - 46 = 134`$."
+    },
+    {
+      "id": "angle-around-t-9e379190",
+      "type": "command",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 123° and 140°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "97",
+        "97°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 123 - 140 = 97`$."
+    },
+    {
+      "id": "angle-around-t-3c6f0b41",
+      "type": "command",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 112° and 132°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "116",
+        "116°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 112 - 132 = 116`$."
+    },
+    {
+      "id": "angle-around-t-daa684f2",
+      "type": "command",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 122° and 124°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "114",
+        "114°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 122 - 124 = 114`$."
+    },
+    {
+      "id": "angle-around-t-78ddfea3",
+      "type": "command",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 124° and 121°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "115",
+        "115°"
+      ],
+      "match": "math",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 124 - 121 = 115`$."
+    },
+    {
+      "id": "angle-around-c-9e379190",
+      "type": "multiple-choice",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 123° and 140°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "97°"
+        },
+        {
+          "id": "B",
+          "text": "83°"
+        },
+        {
+          "id": "C",
+          "text": "173°"
+        },
+        {
+          "id": "D",
+          "text": "117°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 123 - 140 = 97`$."
+    },
+    {
+      "id": "angle-around-c-3c6f0b41",
+      "type": "multiple-choice",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 112° and 132°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "154°"
+        },
+        {
+          "id": "B",
+          "text": "116°"
+        },
+        {
+          "id": "C",
+          "text": "136°"
+        },
+        {
+          "id": "D",
+          "text": "64°"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 112 - 132 = 116`$."
+    },
+    {
+      "id": "angle-around-c-daa684f2",
+      "type": "multiple-choice",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 122° and 124°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "66°"
+        },
+        {
+          "id": "B",
+          "text": "114°"
+        },
+        {
+          "id": "C",
+          "text": "156°"
+        },
+        {
+          "id": "D",
+          "text": "134°"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 122 - 124 = 114`$."
+    },
+    {
+      "id": "angle-around-c-78ddfea3",
+      "type": "multiple-choice",
+      "prompt": "Three angles meet at a point and fill a full turn. Two of them are 124° and 121°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "155°"
+        },
+        {
+          "id": "B",
+          "text": "135°"
+        },
+        {
+          "id": "C",
+          "text": "115°"
+        },
+        {
+          "id": "D",
+          "text": "65°"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles that add up",
+      "difficulty": "intermediate",
+      "explanation": "A full turn is 360°: $`360 - 124 - 121 = 115`$."
+    },
+    {
+      "id": "angle-crossing-t-9e3791f1",
+      "type": "command",
+      "prompt": "Two lines cross, and one of the four angles is 112°. How large is the angle opposite it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "112",
+        "112°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Opposite angles at a crossing are vertical angles, and those are always equal."
+    },
+    {
+      "id": "angle-crossing-t-3c6f0ba2",
+      "type": "command",
+      "prompt": "Two lines cross, and one of the four angles is 128°. How large is an angle next to it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "52",
+        "52°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Two angles next to each other make a straight line: $`180 - 128 = 52`$."
+    },
+    {
+      "id": "angle-crossing-t-daa68553",
+      "type": "command",
+      "prompt": "Two lines cross, and one of the four angles is 127°. How large is the angle opposite it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "127",
+        "127°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Opposite angles at a crossing are vertical angles, and those are always equal."
+    },
+    {
+      "id": "angle-crossing-t-78ddff04",
+      "type": "command",
+      "prompt": "Two lines cross, and one of the four angles is 56°. How large is an angle next to it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "124",
+        "124°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Two angles next to each other make a straight line: $`180 - 56 = 124`$."
+    },
+    {
+      "id": "angle-crossing-c-9e3791f1",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and one of the four angles is 112°. How large is the angle opposite it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "112°"
+        },
+        {
+          "id": "B",
+          "text": "22°"
+        },
+        {
+          "id": "C",
+          "text": "68°"
+        },
+        {
+          "id": "D",
+          "text": "224°"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Opposite angles at a crossing are vertical angles, and those are always equal."
+    },
+    {
+      "id": "angle-crossing-c-3c6f0ba2",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and one of the four angles is 128°. How large is an angle next to it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "52°"
+        },
+        {
+          "id": "B",
+          "text": "232°"
+        },
+        {
+          "id": "C",
+          "text": "38°"
+        },
+        {
+          "id": "D",
+          "text": "128°"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Two angles next to each other make a straight line: $`180 - 128 = 52`$."
+    },
+    {
+      "id": "angle-crossing-c-daa68553",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and one of the four angles is 127°. How large is the angle opposite it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "53°"
+        },
+        {
+          "id": "B",
+          "text": "254°"
+        },
+        {
+          "id": "C",
+          "text": "37°"
+        },
+        {
+          "id": "D",
+          "text": "127°"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Opposite angles at a crossing are vertical angles, and those are always equal."
+    },
+    {
+      "id": "angle-crossing-c-78ddff04",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and one of the four angles is 56°. How large is an angle next to it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "304°"
+        },
+        {
+          "id": "B",
+          "text": "56°"
+        },
+        {
+          "id": "C",
+          "text": "124°"
+        },
+        {
+          "id": "D",
+          "text": "34°"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "Two angles next to each other make a straight line: $`180 - 56 = 124`$."
+    },
+    {
+      "id": "angle-parallel-t-9e379252",
+      "type": "command",
+      "prompt": "A line crosses two parallel lines. Two same-side interior angles are marked, and one of them is 128°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "52",
+        "52°"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "Between parallel lines, same-side interior angles make 180° together: $`180 - 128 = 52`$."
+    },
+    {
+      "id": "angle-parallel-t-3c6f0c03",
+      "type": "command",
+      "prompt": "A line crosses two parallel lines. Two corresponding angles are marked, and one of them is 146°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "146",
+        "146°"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "With parallel lines, corresponding angles are equal."
+    },
+    {
+      "id": "angle-parallel-t-daa685b4",
+      "type": "command",
+      "prompt": "A line crosses two parallel lines. Two corresponding angles are marked, and one of them is 140°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "140",
+        "140°"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "With parallel lines, corresponding angles are equal."
+    },
+    {
+      "id": "angle-parallel-t-78ddff65",
+      "type": "command",
+      "prompt": "A line crosses two parallel lines. Two same-side interior angles are marked, and one of them is 42°. How large is the other one? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "138",
+        "138°"
+      ],
+      "match": "math",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "Between parallel lines, same-side interior angles make 180° together: $`180 - 42 = 138`$."
+    },
+    {
+      "id": "angle-parallel-c-9e379252",
+      "type": "multiple-choice",
+      "prompt": "A line crosses two parallel lines. Two same-side interior angles are marked, and one of them is 128°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "128°"
+        },
+        {
+          "id": "B",
+          "text": "232°"
+        },
+        {
+          "id": "C",
+          "text": "52°"
+        },
+        {
+          "id": "D",
+          "text": "38°"
+        }
+      ],
+      "answer": "C",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "Between parallel lines, same-side interior angles make 180° together: $`180 - 128 = 52`$."
+    },
+    {
+      "id": "angle-parallel-c-3c6f0c03",
+      "type": "multiple-choice",
+      "prompt": "A line crosses two parallel lines. Two corresponding angles are marked, and one of them is 146°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "146°"
+        },
+        {
+          "id": "B",
+          "text": "34°"
+        },
+        {
+          "id": "C",
+          "text": "292°"
+        },
+        {
+          "id": "D",
+          "text": "56°"
+        }
+      ],
+      "answer": "A",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "With parallel lines, corresponding angles are equal."
+    },
+    {
+      "id": "angle-parallel-c-daa685b4",
+      "type": "multiple-choice",
+      "prompt": "A line crosses two parallel lines. Two corresponding angles are marked, and one of them is 140°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "140°"
+        },
+        {
+          "id": "B",
+          "text": "50°"
+        },
+        {
+          "id": "C",
+          "text": "280°"
+        },
+        {
+          "id": "D",
+          "text": "40°"
+        }
+      ],
+      "answer": "A",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "With parallel lines, corresponding angles are equal."
+    },
+    {
+      "id": "angle-parallel-c-78ddff65",
+      "type": "multiple-choice",
+      "prompt": "A line crosses two parallel lines. Two same-side interior angles are marked, and one of them is 42°. How large is the other one? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48°"
+        },
+        {
+          "id": "B",
+          "text": "42°"
+        },
+        {
+          "id": "C",
+          "text": "138°"
+        },
+        {
+          "id": "D",
+          "text": "318°"
+        }
+      ],
+      "answer": "C",
+      "category": "Parallel lines",
+      "difficulty": "intermediate",
+      "explanation": "Between parallel lines, same-side interior angles make 180° together: $`180 - 42 = 138`$."
+    },
+    {
+      "id": "angle-triangle-t-9e3792b3",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 48° and 63°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "69",
+        "69°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 48 - 63 = 69`$."
+    },
+    {
+      "id": "angle-triangle-t-3c6f0c64",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 65° and 65°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "50",
+        "50°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 65 - 65 = 50`$."
+    },
+    {
+      "id": "angle-triangle-t-daa68615",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 73° and 66°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "41",
+        "41°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 73 - 66 = 41`$."
+    },
+    {
+      "id": "angle-triangle-t-78ddffc6",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 29° and 63°. How large is the third? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "88",
+        "88°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 29 - 63 = 88`$."
+    },
+    {
+      "id": "angle-triangle-c-9e3792b3",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 48° and 63°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "79°"
+        },
+        {
+          "id": "B",
+          "text": "69°"
+        },
+        {
+          "id": "C",
+          "text": "111°"
+        },
+        {
+          "id": "D",
+          "text": "42°"
+        }
+      ],
+      "answer": "B",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 48 - 63 = 69`$."
+    },
+    {
+      "id": "angle-triangle-c-3c6f0c64",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 65° and 65°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50°"
+        },
+        {
+          "id": "B",
+          "text": "130°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "25°"
+        }
+      ],
+      "answer": "A",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 65 - 65 = 50`$."
+    },
+    {
+      "id": "angle-triangle-c-daa68615",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 73° and 66°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "139°"
+        },
+        {
+          "id": "B",
+          "text": "17°"
+        },
+        {
+          "id": "C",
+          "text": "41°"
+        },
+        {
+          "id": "D",
+          "text": "51°"
+        }
+      ],
+      "answer": "C",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 73 - 66 = 41`$."
+    },
+    {
+      "id": "angle-triangle-c-78ddffc6",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 29° and 63°. How large is the third? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "92°"
+        },
+        {
+          "id": "B",
+          "text": "61°"
+        },
+        {
+          "id": "C",
+          "text": "88°"
+        },
+        {
+          "id": "D",
+          "text": "98°"
+        }
+      ],
+      "answer": "C",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "The angles of a triangle make 180° together: $`180 - 29 - 63 = 88`$."
+    },
+    {
+      "id": "angle-outside-t-9e379314",
+      "type": "command",
+      "prompt": "An exterior angle of a triangle is 111°. One of the two far angles is 75°. How large is the other far angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "36",
+        "36°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "The two far angles make the exterior angle together: $`111 - 75 = 36`$."
+    },
+    {
+      "id": "angle-outside-t-3c6f0cc5",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 25° and 25°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "50",
+        "50°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "An exterior angle is as large as the two far angles together: $`25 + 25 = 50`$."
+    },
+    {
+      "id": "angle-outside-t-daa68676",
+      "type": "command",
+      "prompt": "Two angles of a triangle are 76° and 32°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "108",
+        "108°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "An exterior angle is as large as the two far angles together: $`76 + 32 = 108`$."
+    },
+    {
+      "id": "angle-outside-t-78de0027",
+      "type": "command",
+      "prompt": "An exterior angle of a triangle is 81°. One of the two far angles is 40°. How large is the other far angle? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "41",
+        "41°"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "The two far angles make the exterior angle together: $`81 - 40 = 41`$."
+    },
+    {
+      "id": "angle-outside-c-9e379314",
+      "type": "multiple-choice",
+      "prompt": "An exterior angle of a triangle is 111°. One of the two far angles is 75°. How large is the other far angle? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "105°"
+        },
+        {
+          "id": "B",
+          "text": "36°"
+        },
+        {
+          "id": "C",
+          "text": "75°"
+        },
+        {
+          "id": "D",
+          "text": "69°"
+        }
+      ],
+      "answer": "B",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "The two far angles make the exterior angle together: $`111 - 75 = 36`$."
+    },
+    {
+      "id": "angle-outside-c-3c6f0cc5",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 25° and 25°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "130°"
+        },
+        {
+          "id": "B",
+          "text": "155°"
+        },
+        {
+          "id": "C",
+          "text": "50°"
+        },
+        {
+          "id": "D",
+          "text": "60°"
+        }
+      ],
+      "answer": "C",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "An exterior angle is as large as the two far angles together: $`25 + 25 = 50`$."
+    },
+    {
+      "id": "angle-outside-c-daa68676",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 76° and 32°. How large is the exterior angle at the third corner? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "148°"
+        },
+        {
+          "id": "B",
+          "text": "72°"
+        },
+        {
+          "id": "C",
+          "text": "104°"
+        },
+        {
+          "id": "D",
+          "text": "108°"
+        }
+      ],
+      "answer": "D",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "An exterior angle is as large as the two far angles together: $`76 + 32 = 108`$."
+    },
+    {
+      "id": "angle-outside-c-78de0027",
+      "type": "multiple-choice",
+      "prompt": "An exterior angle of a triangle is 81°. One of the two far angles is 40°. How large is the other far angle? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40°"
+        },
+        {
+          "id": "B",
+          "text": "140°"
+        },
+        {
+          "id": "C",
+          "text": "99°"
+        },
+        {
+          "id": "D",
+          "text": "41°"
+        }
+      ],
+      "answer": "D",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "The two far angles make the exterior angle together: $`81 - 40 = 41`$."
+    },
+    {
+      "id": "angle-letter-t-9e379375",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 11`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 11`$. Add $`11`$ to both sides: $`17 = x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f0d26",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (4x + 14) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-t-daa686d7",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (2x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 15"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-t-78de0088",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 113) + (2x + 4) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-9e379375",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{185}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 11`$. Add $`11`$ to both sides: $`17 = x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f0d26",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (4x + 14) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-daa686d7",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (2x + 19) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-c-78de0088",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 113) + (2x + 4) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
     }
   ],
   "runs": [
@@ -9888,6 +11032,29 @@
         "factor-quad-c-0a50cc0d",
         "quad-square-c-4a1d28fc",
         "quad-factor-t-5d7f9dca"
+      ]
+    },
+    {
+      "topic": "angles",
+      "options": {
+        "count": 14,
+        "seed": 14
+      },
+      "ids": [
+        "angle-parallel-t-02bdacd4",
+        "angle-crossing-t-e035ef41",
+        "angle-outside-c-10039f12",
+        "angle-around-t-02bcb53a",
+        "angle-pair-c-5639fa83",
+        "angle-triangle-c-ee8f6c98",
+        "angle-letter-c-a4f44acf",
+        "angle-around-c-388228c3",
+        "angle-triangle-c-a60066fc",
+        "angle-letter-c-2785652a",
+        "angle-parallel-t-4a8f0b29",
+        "angle-outside-c-f2af4912",
+        "angle-crossing-t-c76238a4",
+        "angle-pair-t-a9c790e8"
       ]
     }
   ]

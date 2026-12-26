@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.26.0] - 2026-12-26
+
+### Added
+
+- **Geometry from the ground up**, a new track in the Mathematics school. Unit 1, points, lines and angles, has 10 lessons, GE0 to GE9: points, lines, segments and rays, lengths and midpoints, degrees, angles that add up, vertical angles, bisectors and perpendicular lines, parallel lines, the converse of a rule, a first proof, and why every triangle has 180 degrees.
+- **Lines and angles**, a deck of 36 questions with typed answers, some with a drawing, a geometry lesson quiz with 40 questions, and eight achievements.
+- **Endless angles**: new questions about angles on every run, on the site and with `sparkquill generate angles`.
+- Drawings of shapes: `grid: none` leaves out the axes, `ray A B` draws a ray, `equal A B` and `parallel A B` mark sides that are equally long or parallel, and `angle 2 A B C` marks an angle with two arcs.
+- `\overleftrightarrow` in formulas, for the name of a line.
 ## [2.25.1] - 2026-12-26
 
 ### Changed
@@ -2424,7 +2433,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.25.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.26.0...HEAD
+[2.26.0]: https://github.com/EthicSyber/sparkquill/compare/v2.25.1...v2.26.0
 [2.25.1]: https://github.com/EthicSyber/sparkquill/compare/v2.25.0...v2.25.1
 [2.25.0]: https://github.com/EthicSyber/sparkquill/compare/v2.24.0...v2.25.0
 [2.24.0]: https://github.com/EthicSyber/sparkquill/compare/v2.23.0...v2.24.0

@@ -24,4 +24,5 @@ export const TOPICS = Object.freeze([
     tag: 'math',
   },
   { id: 'quadratics', title: 'Endless factoring and quadratics', about: 'Multiplying out, factoring, and solving quadratic equations.' },
+  { id: 'angles', title: 'Endless angles', about: 'Pairs of angles, lines that cross, parallel lines, and the angles of a triangle.' },
 ]);

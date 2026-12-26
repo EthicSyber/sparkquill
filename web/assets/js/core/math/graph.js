@@ -19,8 +19,10 @@ const LABEL = /^(.*?) *"([^"]*)"$/s;
 const FOR = /^(.*?) +for +(?:([a-z]) +in +)?(.+?)\.\.(.+)$/s;
 const MARK = /^x *(<=|>=|=|<|>) *(.+)$/s;
 const BETWEEN = /^(.+?) *(<=|<) *x *(<=|<) *(.+)$/s;
-const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'number line'];
-const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12], angle: [3, 3] };
+const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'grid', 'number line'];
+const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12], angle: [3, 3], ray: [2, 2], equal: [2, 2], parallel: [2, 2] };
+/** These can start with how many strokes the mark has. */
+const MARKS = new Set(['angle', 'equal', 'parallel']);
 
 const len = (s) => [...s].length;
 const strip = (s) => s.replace(/^ +| +$/g, '');
@@ -225,12 +227,14 @@ function item(r, line) {
   if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
   if (word === 'mark') return { kind: 'mark', parts: rest.split(' or ').map((p) => markPart(r, p)), label };
   if (Object.hasOwn(SHAPES, word)) {
-    const points = operands(rest).map((p) => r.point(p));
+    const parts = operands(rest);
+    const count = MARKS.has(word) && ['1', '2', '3'].includes(parts[0]) ? Number(parts.shift()) : 1;
+    const points = parts.map((p) => r.point(p));
     const [low, high] = SHAPES[word];
     if (points.length < low || points.length > high) {
       throw wrong(`${word} needs ${low === high ? low : `${low} to ${high}`} points, with spaces between them.`);
     }
-    return { kind: word, points, label };
+    return { kind: word, points, label, ...(MARKS.has(word) ? { count } : {}) };
   }
   if (word === 'circle') {
     const parts = operands(rest);
@@ -258,6 +262,9 @@ function setting(r, out, key, value) {
   else if (key === 'size') {
     if (value !== 'equal') throw wrong('The only size is equal, for the same scale on both axes.');
     out.equal = true;
+  } else if (key === 'grid') {
+    if (value !== 'none') throw wrong('The only grid is none, for a drawing without axes.');
+    Object.assign(out, { bare: true, equal: true });
   } else {
     const step = r.expr(value);
     if (letters(step).length || evalf(step) <= 0) throw wrong('A step must be a number above zero.');
@@ -269,7 +276,7 @@ function setting(r, out, key, value) {
 export function parseGraph(text) {
   if (typeof text !== 'string' || len(text) > MAX_GRAPH) throw new GraphError(`A graph is text of at most ${MAX_GRAPH} characters.`);
   const issues = [];
-  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, line: false, xstep: null, ystep: null, items: [] };
+  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, line: false, bare: false, xstep: null, ystep: null, items: [] };
   const r = new Reader();
   let count = 0;
   for (const [n, raw] of text.replaceAll('\r\n', '\n').split('\n').entries()) {

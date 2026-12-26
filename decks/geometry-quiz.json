@@ -1,0 +1,1054 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "geometry-quiz",
+  "title": "Geometry from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Geometry from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "ge00-q1",
+      "type": "multiple-choice",
+      "prompt": "What starts at one point and goes on without end in one direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A segment"
+        },
+        {
+          "id": "B",
+          "text": "A line"
+        },
+        {
+          "id": "C",
+          "text": "A vertex"
+        },
+        {
+          "id": "D",
+          "text": "A ray"
+        }
+      ],
+      "answer": "D",
+      "category": "GE0: Points, lines, segments and rays",
+      "explanation": "A segment has two ends, and a line has none."
+    },
+    {
+      "id": "ge00-q2",
+      "type": "multiple-choice",
+      "prompt": "How many straight lines go through two different points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None or one"
+        },
+        {
+          "id": "B",
+          "text": "Two, one each way"
+        },
+        {
+          "id": "C",
+          "text": "As many as you like"
+        },
+        {
+          "id": "D",
+          "text": "Exactly one"
+        }
+      ],
+      "answer": "D",
+      "category": "GE0: Points, lines, segments and rays",
+      "explanation": "It's the first rule of geometry, and the reason that two letters name a line."
+    },
+    {
+      "id": "ge00-q3",
+      "type": "multiple-choice",
+      "prompt": "Which name means the same as the ray $`AB`$, if $`C`$ lies further out on that ray?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ray $`BA`$"
+        },
+        {
+          "id": "B",
+          "text": "The ray $`CA`$"
+        },
+        {
+          "id": "C",
+          "text": "The ray $`AC`$"
+        },
+        {
+          "id": "D",
+          "text": "The segment $`AC`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE0: Points, lines, segments and rays",
+      "explanation": "Both start at $`A`$ and run in the same direction without end."
+    },
+    {
+      "id": "ge00-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't two different lines cross at two points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They would have to be parallel"
+        },
+        {
+          "id": "B",
+          "text": "There would be two lines through the same two points"
+        },
+        {
+          "id": "C",
+          "text": "A line has only one point"
+        },
+        {
+          "id": "D",
+          "text": "They would be too long to draw"
+        }
+      ],
+      "answer": "B",
+      "category": "GE0: Points, lines, segments and rays",
+      "explanation": "Through two points goes exactly one line, so the two lines would be the same one."
+    },
+    {
+      "id": "ge01-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`AB + BC = AC`$ true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For any three points"
+        },
+        {
+          "id": "B",
+          "text": "When $`AB`$ and $`BC`$ are equally long"
+        },
+        {
+          "id": "C",
+          "text": "When $`B`$ lies on the segment $`AC`$"
+        },
+        {
+          "id": "D",
+          "text": "When $`B`$ is off to the side of $`AC`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE1: Lengths and midpoints",
+      "explanation": "Otherwise the way over $`B`$ is a detour, and longer than $`AC`$."
+    },
+    {
+      "id": "ge01-q2",
+      "type": "multiple-choice",
+      "prompt": "Two segments in a drawing have the same small stroke across them. What does it say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're parallel"
+        },
+        {
+          "id": "B",
+          "text": "They lie on one line"
+        },
+        {
+          "id": "C",
+          "text": "They have the same length"
+        },
+        {
+          "id": "D",
+          "text": "They're cut at their midpoint"
+        }
+      ],
+      "answer": "C",
+      "category": "GE1: Lengths and midpoints",
+      "explanation": "Segments with the same length are congruent, and the same strokes show it."
+    },
+    {
+      "id": "ge01-q3",
+      "type": "multiple-choice",
+      "prompt": "$`M`$ is the midpoint of $`AB`$, one half is $`2x + 1`$ long and the other one $`x + 6`$. Which equation finds $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 1 + x + 6 = 180`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + 1 + x + 6 = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x + 1 = 2(x + 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + 1 = x + 6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE1: Lengths and midpoints",
+      "explanation": "A midpoint makes two equal halves."
+    },
+    {
+      "id": "ge01-q4",
+      "type": "multiple-choice",
+      "prompt": "$`B`$ lies on $`AC`$. $`AC`$ is 25 long, and $`AB`$ is 9 long. How long is $`BC`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "34"
+        },
+        {
+          "id": "B",
+          "text": "17"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "12.5"
+        }
+      ],
+      "answer": "C",
+      "category": "GE1: Lengths and midpoints",
+      "explanation": "$`25 - 9 = 16`$"
+    },
+    {
+      "id": "ge02-q1",
+      "type": "multiple-choice",
+      "prompt": "Which point is the vertex of $`\\angle KLM`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`K`$"
+        },
+        {
+          "id": "B",
+          "text": "$`M`$"
+        },
+        {
+          "id": "C",
+          "text": "$`L`$"
+        },
+        {
+          "id": "D",
+          "text": "You can't tell without a drawing"
+        }
+      ],
+      "answer": "C",
+      "category": "GE2: Angles and degrees",
+      "explanation": "The vertex always stands in the middle."
+    },
+    {
+      "id": "ge02-q2",
+      "type": "multiple-choice",
+      "prompt": "You make both sides of a 50° angle three times as long. How large is the angle now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50°"
+        },
+        {
+          "id": "B",
+          "text": "150°"
+        },
+        {
+          "id": "C",
+          "text": "100°"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the drawing"
+        }
+      ],
+      "answer": "A",
+      "category": "GE2: Angles and degrees",
+      "explanation": "Only the turn between the sides counts, not how long you draw them."
+    },
+    {
+      "id": "ge02-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a small square at a vertex mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle is exactly 90°"
+        },
+        {
+          "id": "B",
+          "text": "The angle is about 90°"
+        },
+        {
+          "id": "C",
+          "text": "The angle is acute"
+        },
+        {
+          "id": "D",
+          "text": "The two sides are equally long"
+        }
+      ],
+      "answer": "A",
+      "category": "GE2: Angles and degrees",
+      "explanation": "It's the mark of a right angle."
+    },
+    {
+      "id": "ge02-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these angles is obtuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90°"
+        },
+        {
+          "id": "B",
+          "text": "75°"
+        },
+        {
+          "id": "C",
+          "text": "135°"
+        },
+        {
+          "id": "D",
+          "text": "200°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE2: Angles and degrees",
+      "explanation": "Obtuse is more than 90° and less than 180°."
+    },
+    {
+      "id": "ge03-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the supplement of 48°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "42°"
+        },
+        {
+          "id": "B",
+          "text": "312°"
+        },
+        {
+          "id": "C",
+          "text": "132°"
+        },
+        {
+          "id": "D",
+          "text": "52°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE3: Angles that add up",
+      "explanation": "Supplementary angles make 180° together."
+    },
+    {
+      "id": "ge03-q2",
+      "type": "multiple-choice",
+      "prompt": "What are two angles called that make 90° together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Supplementary"
+        },
+        {
+          "id": "B",
+          "text": "Vertical"
+        },
+        {
+          "id": "C",
+          "text": "Adjacent"
+        },
+        {
+          "id": "D",
+          "text": "Complementary"
+        }
+      ],
+      "answer": "D",
+      "category": "GE3: Angles that add up",
+      "explanation": "In the order of the alphabet and of size: complementary is 90, supplementary is 180."
+    },
+    {
+      "id": "ge03-q3",
+      "type": "multiple-choice",
+      "prompt": "Two complementary angles are $`x`$ and $`2x`$. How large is the larger one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30°"
+        },
+        {
+          "id": "B",
+          "text": "120°"
+        },
+        {
+          "id": "C",
+          "text": "45°"
+        },
+        {
+          "id": "D",
+          "text": "60°"
+        }
+      ],
+      "answer": "D",
+      "category": "GE3: Angles that add up",
+      "explanation": "$`3x = 90`$, so $`x = 30`$, and the larger one is twice that."
+    },
+    {
+      "id": "ge03-q4",
+      "type": "multiple-choice",
+      "prompt": "Two angles in a drawing look as if they make a right angle. When may you calculate with 90?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it's drawn neatly"
+        },
+        {
+          "id": "B",
+          "text": "When the question says so, or there's a small square"
+        },
+        {
+          "id": "C",
+          "text": "Always, a drawing shows it"
+        },
+        {
+          "id": "D",
+          "text": "When both are acute"
+        }
+      ],
+      "answer": "B",
+      "category": "GE3: Angles that add up",
+      "explanation": "88° looks like 90° to anyone."
+    },
+    {
+      "id": "ge04-q1",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross. What do you know about angles that lie opposite each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They add up to 180°"
+        },
+        {
+          "id": "B",
+          "text": "They add up to 90°"
+        },
+        {
+          "id": "C",
+          "text": "They're both acute"
+        },
+        {
+          "id": "D",
+          "text": "They're equal"
+        }
+      ],
+      "answer": "D",
+      "category": "GE4: Where two lines cross",
+      "explanation": "They're vertical angles."
+    },
+    {
+      "id": "ge04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are vertical angles equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They were measured in many drawings"
+        },
+        {
+          "id": "B",
+          "text": "Each makes 180° with the same angle between them"
+        },
+        {
+          "id": "C",
+          "text": "They have the same sides"
+        },
+        {
+          "id": "D",
+          "text": "All angles at a crossing are equal"
+        }
+      ],
+      "answer": "B",
+      "category": "GE4: Where two lines cross",
+      "explanation": "Both are what's missing from 180° after the same angle, so they're the same number."
+    },
+    {
+      "id": "ge04-q3",
+      "type": "multiple-choice",
+      "prompt": "One angle at a crossing of two lines is 110°. Which sizes do the four angles have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "110°, 70°, 110°, 70°"
+        },
+        {
+          "id": "B",
+          "text": "110°, 110°, 110°, 30°"
+        },
+        {
+          "id": "C",
+          "text": "110°, 80°, 110°, 60°"
+        },
+        {
+          "id": "D",
+          "text": "110°, 250°, 110°, 250°"
+        }
+      ],
+      "answer": "A",
+      "category": "GE4: Where two lines cross",
+      "explanation": "Opposite ones are equal, and neighbors make 180°."
+    },
+    {
+      "id": "ge04-q4",
+      "type": "multiple-choice",
+      "prompt": "Two angles next to each other at a crossing are $`3x`$ and $`x + 20`$. Which equation is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x + x + 20 = 180`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x = x + 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x + x + 20 = 90`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x + x + 20 = 360`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE4: Where two lines cross",
+      "explanation": "Neighbors make a straight line. Only opposite angles are equal."
+    },
+    {
+      "id": "ge05-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the distance from a point to a line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of any segment to the line"
+        },
+        {
+          "id": "B",
+          "text": "The length of the perpendicular segment"
+        },
+        {
+          "id": "C",
+          "text": "The length to the middle of the line"
+        },
+        {
+          "id": "D",
+          "text": "The average of all ways to the line"
+        }
+      ],
+      "answer": "B",
+      "category": "GE5: Halves and right angles",
+      "explanation": "It's the shortest way, and every slanted one is longer."
+    },
+    {
+      "id": "ge05-q2",
+      "type": "multiple-choice",
+      "prompt": "$`P`$ lies on the perpendicular bisector of $`AB`$. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`PA`$ and $`PB`$ are equally long"
+        },
+        {
+          "id": "B",
+          "text": "$`P`$ is the midpoint of $`AB`$"
+        },
+        {
+          "id": "C",
+          "text": "$`PA`$ is perpendicular to $`PB`$"
+        },
+        {
+          "id": "D",
+          "text": "$`PA`$ is as long as $`AB`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE5: Halves and right angles",
+      "explanation": "Fold along the bisector: $`A`$ lands on $`B`$, and $`P`$ stays."
+    },
+    {
+      "id": "ge05-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the bisector of a 64° angle make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two angles of 64°"
+        },
+        {
+          "id": "B",
+          "text": "Two angles of 32°"
+        },
+        {
+          "id": "C",
+          "text": "A right angle and a smaller one"
+        },
+        {
+          "id": "D",
+          "text": "Two angles of 128°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE5: Halves and right angles",
+      "explanation": "To bisect means to cut into two equal parts."
+    },
+    {
+      "id": "ge05-q4",
+      "type": "multiple-choice",
+      "prompt": "A line goes through the midpoint of a segment. Is it the perpendicular bisector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "Only if it also crosses the segment at a right angle"
+        },
+        {
+          "id": "C",
+          "text": "No, it never is"
+        },
+        {
+          "id": "D",
+          "text": "Only if it's equally long"
+        }
+      ],
+      "answer": "B",
+      "category": "GE5: Halves and right angles",
+      "explanation": "It takes both: the midpoint and the right angle."
+    },
+    {
+      "id": "ge06-q1",
+      "type": "multiple-choice",
+      "prompt": "Two parallel lines and a transversal: which angles are at the same place at both crossings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Corresponding angles"
+        },
+        {
+          "id": "B",
+          "text": "Vertical angles"
+        },
+        {
+          "id": "C",
+          "text": "Alternate interior angles"
+        },
+        {
+          "id": "D",
+          "text": "Same-side interior angles"
+        }
+      ],
+      "answer": "A",
+      "category": "GE6: Parallel lines and a line across",
+      "explanation": "If the lines are parallel, they're equal."
+    },
+    {
+      "id": "ge06-q2",
+      "type": "multiple-choice",
+      "prompt": "Two parallel lines are crossed by a third one. A same-side interior angle is 100°. How large is its partner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100°"
+        },
+        {
+          "id": "B",
+          "text": "80°"
+        },
+        {
+          "id": "C",
+          "text": "260°"
+        },
+        {
+          "id": "D",
+          "text": "10°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE6: Parallel lines and a line across",
+      "explanation": "Same-side interior angles between parallel lines make 180° together."
+    },
+    {
+      "id": "ge06-q3",
+      "type": "multiple-choice",
+      "prompt": "Where do alternate interior angles lie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Outside the two lines, on the same side of the transversal"
+        },
+        {
+          "id": "B",
+          "text": "Opposite each other at one crossing"
+        },
+        {
+          "id": "C",
+          "text": "Next to each other at one crossing"
+        },
+        {
+          "id": "D",
+          "text": "Between the two lines, on different sides of the transversal"
+        }
+      ],
+      "answer": "D",
+      "category": "GE6: Parallel lines and a line across",
+      "explanation": "Interior means between the lines, and alternate means on different sides."
+    },
+    {
+      "id": "ge06-q4",
+      "type": "multiple-choice",
+      "prompt": "A line crosses two others, and nobody says that those are parallel. One angle at the first crossing is 75°. What do you know about the second crossing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It has an angle of 75°"
+        },
+        {
+          "id": "C",
+          "text": "It has an angle of 105°"
+        },
+        {
+          "id": "D",
+          "text": "All its angles are 90°"
+        }
+      ],
+      "answer": "A",
+      "category": "GE6: Parallel lines and a line across",
+      "explanation": "Equal corresponding angles need parallel lines."
+    },
+    {
+      "id": "ge07-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these shows that two lines are parallel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two vertical angles are equal"
+        },
+        {
+          "id": "B",
+          "text": "Two angles at one crossing make 180°"
+        },
+        {
+          "id": "C",
+          "text": "Two corresponding angles are equal"
+        },
+        {
+          "id": "D",
+          "text": "They look parallel in the drawing"
+        }
+      ],
+      "answer": "C",
+      "category": "GE7: Are they parallel?",
+      "explanation": "Vertical angles and neighbors are like that at every crossing, so they say nothing about the other line."
+    },
+    {
+      "id": "ge07-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the converse of \"if it's a square, then it has four corners\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it isn't a square, then it has no corners"
+        },
+        {
+          "id": "B",
+          "text": "If it has four corners, then it's a square"
+        },
+        {
+          "id": "C",
+          "text": "If it's a square, then it has three corners"
+        },
+        {
+          "id": "D",
+          "text": "It has four corners because it's a square"
+        }
+      ],
+      "answer": "B",
+      "category": "GE7: Are they parallel?",
+      "explanation": "The two halves swap places. This one is false: many shapes have four corners."
+    },
+    {
+      "id": "ge07-q3",
+      "type": "multiple-choice",
+      "prompt": "A rule is true. What do you know about its converse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true, too"
+        },
+        {
+          "id": "B",
+          "text": "It's false"
+        },
+        {
+          "id": "C",
+          "text": "It says the same thing"
+        },
+        {
+          "id": "D",
+          "text": "Nothing yet, it needs its own reason"
+        }
+      ],
+      "answer": "D",
+      "category": "GE7: Are they parallel?",
+      "explanation": "\"If it rains, the street is wet\" is true. A wet street doesn't have to come from rain."
+    },
+    {
+      "id": "ge07-q4",
+      "type": "multiple-choice",
+      "prompt": "How many counterexamples do you need to show that a statement is false?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "More than half of all cases"
+        },
+        {
+          "id": "D",
+          "text": "No number is enough"
+        }
+      ],
+      "answer": "A",
+      "category": "GE7: Are they parallel?",
+      "explanation": "One case that breaks the rule is enough. To show that it's true, examples never are."
+    },
+    {
+      "id": "ge08-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these can never be a reason in a proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It looks that way in the drawing"
+        },
+        {
+          "id": "B",
+          "text": "It was given"
+        },
+        {
+          "id": "C",
+          "text": "It's the definition of a midpoint"
+        },
+        {
+          "id": "D",
+          "text": "It was proved before"
+        }
+      ],
+      "answer": "A",
+      "category": "GE8: Your first proof",
+      "explanation": "A drawing shows one case, and not even that one exactly."
+    },
+    {
+      "id": "ge08-q2",
+      "type": "multiple-choice",
+      "prompt": "You know $`\\angle 1 = \\angle 2`$ and $`\\angle 2 = \\angle 3`$. Why is $`\\angle 1 = \\angle 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are equal to $`\\angle 2`$"
+        },
+        {
+          "id": "B",
+          "text": "They're vertical angles"
+        },
+        {
+          "id": "C",
+          "text": "All angles are equal"
+        },
+        {
+          "id": "D",
+          "text": "They make a straight line"
+        }
+      ],
+      "answer": "A",
+      "category": "GE8: Your first proof",
+      "explanation": "You may replace a thing with something equal to it."
+    },
+    {
+      "id": "ge08-q3",
+      "type": "multiple-choice",
+      "prompt": "You're stuck in a proof. What does working backward mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Start with the goal as a reason"
+        },
+        {
+          "id": "B",
+          "text": "Write the steps from bottom to top"
+        },
+        {
+          "id": "C",
+          "text": "Ask what would be enough to know the goal"
+        },
+        {
+          "id": "D",
+          "text": "Take away the given facts"
+        }
+      ],
+      "answer": "C",
+      "category": "GE8: Your first proof",
+      "explanation": "Then look for a way from what's given to that. The goal itself is never a reason."
+    },
+    {
+      "id": "ge08-q4",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with \"the lines are parallel because they never meet\", if you have to prove that they're parallel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parallel lines do meet somewhere"
+        },
+        {
+          "id": "B",
+          "text": "It uses what it should prove as the reason"
+        },
+        {
+          "id": "C",
+          "text": "It needs a drawing"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it's a good proof"
+        }
+      ],
+      "answer": "B",
+      "category": "GE8: Your first proof",
+      "explanation": "Never meeting is what parallel means. This is a circular proof."
+    },
+    {
+      "id": "ge09-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the three angles of a triangle add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "180°, for every triangle"
+        },
+        {
+          "id": "B",
+          "text": "180°, but only with a right angle"
+        },
+        {
+          "id": "C",
+          "text": "360°, for every triangle"
+        },
+        {
+          "id": "D",
+          "text": "It depends on how large the triangle is"
+        }
+      ],
+      "answer": "A",
+      "category": "GE9: The angles of a triangle",
+      "explanation": "The proof uses nothing about how the triangle looks."
+    },
+    {
+      "id": "ge09-q2",
+      "type": "multiple-choice",
+      "prompt": "Which extra line does the proof of the angle sum need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One through a corner, parallel to the opposite side"
+        },
+        {
+          "id": "B",
+          "text": "One from a corner to the middle of the opposite side"
+        },
+        {
+          "id": "C",
+          "text": "One that cuts an angle in half"
+        },
+        {
+          "id": "D",
+          "text": "One around the whole triangle"
+        }
+      ],
+      "answer": "A",
+      "category": "GE9: The angles of a triangle",
+      "explanation": "Alternate interior angles then bring all three angles to one straight line."
+    },
+    {
+      "id": "ge09-q3",
+      "type": "multiple-choice",
+      "prompt": "Two angles of a triangle are 35° and 45°. How large is the exterior angle at the third corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100°"
+        },
+        {
+          "id": "B",
+          "text": "135°"
+        },
+        {
+          "id": "C",
+          "text": "80°"
+        },
+        {
+          "id": "D",
+          "text": "145°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE9: The angles of a triangle",
+      "explanation": "It's as large as the two far angles together."
+    },
+    {
+      "id": "ge09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't a triangle have two right angles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Right angles are only in squares"
+        },
+        {
+          "id": "B",
+          "text": "Nothing would be left for the third angle"
+        },
+        {
+          "id": "C",
+          "text": "Its sides would be equally long"
+        },
+        {
+          "id": "D",
+          "text": "It would have four corners"
+        }
+      ],
+      "answer": "B",
+      "category": "GE9: The angles of a triangle",
+      "explanation": "$`90 + 90 = 180`$, and that's all there is."
+    }
+  ]
+}

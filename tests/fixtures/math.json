@@ -6111,6 +6111,20 @@
         "<math><mrow><mo stretchy=\"false\">|</mo></mrow></math>",
         "|"
       ]
+    },
+    {
+      "tex": "\\overleftrightarrow{AB} \\parallel \\overline{CD}",
+      "result": [
+        "<math><mrow><mover accent=\"true\"><mrow><mi>A</mi><mi>B</mi></mrow><mo stretchy=\"true\">↔</mo></mover><mo>∥</mo><mover accent=\"true\"><mrow><mi>C</mi><mi>D</mi></mrow><mo stretchy=\"true\">¯</mo></mover></mrow></math>",
+        "AB∥CD"
+      ]
+    },
+    {
+      "tex": "\\angle ABC = 50^\\circ",
+      "result": [
+        "<math><mrow><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><msup><mn>50</mn><mo>∘</mo></msup></mrow></math>",
+        "∠ABC = 50°"
+      ]
     }
   ],
   "graphs": [
@@ -6130,6 +6144,7 @@
         ],
         "equal": false,
         "line": false,
+        "bare": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -6172,6 +6187,7 @@
         ],
         "equal": true,
         "line": false,
+        "bare": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -6237,7 +6253,8 @@
                 "C_y"
               ]
             ],
-            "label": ""
+            "label": "",
+            "count": 1
           },
           {
             "kind": "show",
@@ -6269,6 +6286,7 @@
         ],
         "equal": false,
         "line": false,
+        "bare": false,
         "xstep": "pi/2",
         "ystep": null,
         "items": [
@@ -6389,6 +6407,7 @@
         ],
         "equal": false,
         "line": true,
+        "bare": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -6451,6 +6470,167 @@
           }
         ],
         "points": []
+      }
+    },
+    {
+      "lines": "alt: A shape.\ngrid: none\npoint A = (0, 0)\npoint B = (4, 0)\npoint C = (2, 3)\npolygon A B C\nray A C\nequal 2 A C\nequal B C\nparallel 3 A B\nangle 2 B A C \"a\"",
+      "problem": null,
+      "result": {
+        "alt": "A shape.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "point",
+            "name": "A",
+            "at": [
+              "0",
+              "0"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "point",
+            "name": "B",
+            "at": [
+              "4",
+              "0"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "point",
+            "name": "C",
+            "at": [
+              "2",
+              "3"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "B_x",
+                "B_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "ray",
+            "points": [
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "equal",
+            "points": [
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": "",
+            "count": 2
+          },
+          {
+            "kind": "equal",
+            "points": [
+              [
+                "B_x",
+                "B_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": "",
+            "count": 1
+          },
+          {
+            "kind": "parallel",
+            "points": [
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "B_x",
+                "B_y"
+              ]
+            ],
+            "label": "",
+            "count": 3
+          },
+          {
+            "kind": "angle",
+            "points": [
+              [
+                "B_x",
+                "B_y"
+              ],
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": "a",
+            "count": 2
+          }
+        ],
+        "sliders": [],
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "lines": "alt: x\ngrid: some\nequal 4 (0, 0) (1, 1)\nray (0, 0)\nsegment 2 (0, 0) (1, 1)",
+      "problem": "line 2: The only grid is none, for a drawing without axes.; line 3: A point is a name such as A, or two numbers such as (1, 2).; line 4: ray needs 2 points, with spaces between them.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
       }
     },
     {
