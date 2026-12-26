@@ -14,27 +14,14 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "How long may a copper Ethernet run over twisted pair be?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "55 meters"
-        },
-        {
-          "id": "B",
-          "text": "300 meters"
-        },
-        {
-          "id": "C",
-          "text": "100 meters"
-        },
-        {
-          "id": "D",
-          "text": "1 kilometer"
-        }
+      "accept": [
+        "(?:100 ?(?:m|met(?:er|re)s?)?|328 ?(?:ft|feet))\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "100 meters",
       "category": "Cables and Interfaces",
       "difficulty": "entry",
       "explanation": "100 meters covers the whole channel, patch cords included. Go further with fiber or with a switch in between."
@@ -66,27 +53,14 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An interface shows late collisions that keep rising. What is the most likely cause?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A missing default route"
-        },
-        {
-          "id": "B",
-          "text": "A duplex mismatch"
-        },
-        {
-          "id": "C",
-          "text": "A full MAC address table"
-        },
-        {
-          "id": "D",
-          "text": "A wrong subnet mask"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:half[ -]+)?duplex(?:[ -]+(?:mis[ -]?match|setting|configuration|problem|issue))?|mis[ -]?matched[ -]+duplex(?:[ -]+settings)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a duplex mismatch",
       "category": "Cables and Interfaces",
       "difficulty": "intermediate",
       "explanation": "A collision after the first 64 bytes should never happen on a healthy link. One side runs half duplex and sends while the other side is already sending."

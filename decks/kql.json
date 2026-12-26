@@ -141,27 +141,16 @@
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "You want rows whose CommandLine contains the whole word whoami, as fast as possible. Which operator?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "contains"
-        },
-        {
-          "id": "B",
-          "text": "has"
-        },
-        {
-          "id": "C",
-          "text": "matches regex"
-        },
-        {
-          "id": "D",
-          "text": "startswith"
-        }
+      "accept": [
+        "has",
+        "has_cs",
+        "| where CommandLine has \"whoami\"",
+        "where CommandLine has \"whoami\"",
+        "CommandLine has \"whoami\""
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Filtering",
       "difficulty": "intermediate",
       "explanation": "has looks for a whole term and can use the term index. contains looks for any substring and must read every value."
@@ -296,54 +285,27 @@
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "One address has 24 failed sign-ins across 24 different accounts in half an hour. What does that pattern most likely show?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A brute force against one account"
-        },
-        {
-          "id": "B",
-          "text": "A password spray"
-        },
-        {
-          "id": "C",
-          "text": "A user who forgot their password"
-        },
-        {
-          "id": "D",
-          "text": "A misconfigured service account"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:password[ -]+spray(?:ing)?(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a password spray",
       "category": "Hunting",
       "difficulty": "entry",
       "explanation": "One try per account, many accounts, from one source is a spray: a common password tried slowly to stay under lockout limits. A brute force is many tries against one account."
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
-      "prompt": "Which aggregation returns, for each group, the whole row with the latest time?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "max(TimeGenerated)"
-        },
-        {
-          "id": "B",
-          "text": "arg_max(TimeGenerated, *)"
-        },
-        {
-          "id": "C",
-          "text": "take_any(*)"
-        },
-        {
-          "id": "D",
-          "text": "make_list(TimeGenerated)"
-        }
+      "type": "command",
+      "prompt": "Type the aggregation that returns, for each group, the whole row with the latest TimeGenerated.",
+      "accept": [
+        "arg_max(TimeGenerated, *)"
       ],
-      "answer": "B",
+      "match": "code",
+      "language": "kql",
       "category": "Summarize",
       "difficulty": "intermediate",
       "explanation": "arg_max(TimeGenerated, *) keeps the row where TimeGenerated is largest, with all its columns. max() only returns the time."
@@ -450,27 +412,14 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In what time zone does Kusto store and compare datetime values?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The cluster's local time zone"
-        },
-        {
-          "id": "B",
-          "text": "The time zone of the user running the query"
-        },
-        {
-          "id": "C",
-          "text": "UTC"
-        },
-        {
-          "id": "D",
-          "text": "It depends on each table"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:UTC(?:[+]0)?|coordinated[ -]+universal[ -]+time|GMT|zulu)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "UTC",
       "category": "Time",
       "difficulty": "entry",
       "explanation": "Datetimes are always UTC. Convert for display at the end with datetime_utc_to_local()."
@@ -531,27 +480,14 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which join kind returns the rows of the left table that have NO match in the right table?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "leftouter"
-        },
-        {
-          "id": "B",
-          "text": "leftsemi"
-        },
-        {
-          "id": "C",
-          "text": "leftanti"
-        },
-        {
-          "id": "D",
-          "text": "rightanti"
-        }
+      "accept": [
+        "(?:(?:join )?(?:kind ?= ?)?(?:left)?anti(?:semi)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "leftanti",
       "category": "Joins",
       "difficulty": "intermediate",
       "explanation": "leftanti is the 'never seen before' join: for example, this week's user and country pairs that aren't in last month's list."
@@ -720,27 +656,14 @@
     },
     {
       "id": "q28",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In the Windows Security log, what does event 4625 record?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A successful logon"
-        },
-        {
-          "id": "B",
-          "text": "A failed logon"
-        },
-        {
-          "id": "C",
-          "text": "A new process"
-        },
-        {
-          "id": "D",
-          "text": "The audit log being cleared"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:failed|failure|unsuccessful)(?:[ -]+(?:account|user|windows))?(?:[ -]+(?:log|sign)[ -]?(?:on|in))?(?:[ -]+(?:attempt|failure))?s?|(?:an[ -]+account[ -]+)?(?:failed[ -]+to|couldn'?t|could[ -]+not)[ -]+(?:log|sign)[ -]+(?:on|in)|(?:log|sign)[ -]?(?:on|in)[ -]+(?:failure|failed)|account[ -]+failed[ -]+to[ -]+log[ -]+on)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a failed logon",
       "category": "Hunting",
       "difficulty": "entry",
       "explanation": "4624 is a successful logon, 4625 a failed one, 4688 a new process and 1102 a cleared audit log."

@@ -1,4 +1,5 @@
-"""The wording of the shipped decks: no repeated questions, no choices that break when shuffled."""
+"""The wording of the shipped decks: no repeated questions, no choices that break when shuffled, no typed
+question that points at choices it doesn't show."""
 from __future__ import annotations
 
 import re
@@ -54,3 +55,17 @@ def test_explanations_are_final():
     found = [(where, m.group()) for where, q in QUESTIONS for m in SECOND_THOUGHTS.finditer(q.explanation or "")
              if m.group().endswith(",") or m.group(2)]
     assert found == []
+
+
+POINTS_AT_CHOICES = re.compile(
+    r"\bwhich (one )?of (these|the following)\b|\b(which|what) (option|choice|answer)\b|\bbelow (is|are) correct\b", re.IGNORECASE)
+
+
+def test_typed_questions_do_not_mention_choices():
+    found = [(where, m.group()) for where, q in QUESTIONS if q.is_command for m in POINTS_AT_CHOICES.finditer(q.prompt)]
+    assert found == []
+
+
+def test_typed_questions_never_show_a_pattern_as_the_answer():
+    """A regex is unreadable as an answer, so the question names a readable one (``example``)."""
+    assert [where for where, q in QUESTIONS if q.is_command and q.match == "regex" and not q.example] == []

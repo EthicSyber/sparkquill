@@ -13,27 +13,12 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3"
-        },
-        {
-          "id": "B",
-          "text": "Compile error"
-        },
-        {
-          "id": "C",
-          "text": "2.5"
-        },
-        {
-          "id": "D",
-          "text": "2"
-        }
+      "accept": [
+        "2"
       ],
-      "answer": "D",
+      "language": "text",
       "code": "Console.WriteLine(5 / 2);",
       "category": "Basics",
       "difficulty": "entry",
@@ -41,27 +26,15 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
-      "prompt": "Which string uses interpolation to print 'Hi, Ada'?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$\"Hi, {name}\""
-        },
-        {
-          "id": "B",
-          "text": "\"Hi, {name}\""
-        },
-        {
-          "id": "C",
-          "text": "'Hi, {name}'"
-        },
-        {
-          "id": "D",
-          "text": "@\"Hi, {name}\""
-        }
+      "type": "command",
+      "prompt": "The variable name holds \"Ada\". Type an interpolated string that gives Hi, Ada.",
+      "accept": [
+        "$\"Hi, {name}\"",
+        "$\"Hi, {name}\";",
+        "Console.WriteLine($\"Hi, {name}\");"
       ],
-      "answer": "A",
+      "match": "code",
+      "language": "csharp",
       "category": "Basics",
       "difficulty": "entry",
       "explanation": "The $ prefix turns on interpolation. @ makes a verbatim string, where backslashes are literal."
@@ -227,27 +200,12 @@
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which access modifier makes a member visible only inside its own class?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "protected"
-        },
-        {
-          "id": "B",
-          "text": "private"
-        },
-        {
-          "id": "C",
-          "text": "internal"
-        },
-        {
-          "id": "D",
-          "text": "public"
-        }
+      "accept": [
+        "private"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Classes & OOP",
       "difficulty": "entry",
       "explanation": "internal is visible within the same assembly, and protected adds derived classes."
@@ -281,27 +239,12 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A base class method is marked virtual. Which keyword does a derived class use to replace its behaviour?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "base"
-        },
-        {
-          "id": "B",
-          "text": "sealed"
-        },
-        {
-          "id": "C",
-          "text": "new"
-        },
-        {
-          "id": "D",
-          "text": "override"
-        }
+      "accept": [
+        "override"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Classes & OOP",
       "difficulty": "intermediate",
       "explanation": "override replaces a virtual member polymorphically. 'new' hides it instead, which only applies when called through the derived type."
@@ -336,54 +279,26 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
-      "prompt": "Which collection gives fast lookups by key?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Stack<T>"
-        },
-        {
-          "id": "B",
-          "text": "List<T>"
-        },
-        {
-          "id": "C",
-          "text": "Queue<T>"
-        },
-        {
-          "id": "D",
-          "text": "Dictionary<TKey, TValue>"
-        }
+      "type": "command",
+      "prompt": "Which generic collection stores values and finds each one quickly by its key?",
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:System\\.Collections\\.Generic\\.)?(?:(?:Sorted|Concurrent|Frozen|Immutable)?Dictionary(?:<.*>)?)|hash[ -]?table)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "Dictionary<TKey, TValue>",
       "category": "Collections & LINQ",
       "difficulty": "entry",
       "explanation": "Dictionary is a hash table with near O(1) lookups. List lookups by value are O(n)."
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "16 4"
-        },
-        {
-          "id": "B",
-          "text": "1 4 9 16"
-        },
-        {
-          "id": "C",
-          "text": "4 16"
-        },
-        {
-          "id": "D",
-          "text": "2 4 16"
-        }
+      "accept": [
+        "4 16"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "var nums = new[] { 1, 2, 3, 4 };\nvar r = nums.Where(n => n % 2 == 0).Select(n => n * n);\nConsole.WriteLine(string.Join(\" \", r));",
       "category": "Collections & LINQ",
       "difficulty": "intermediate",
@@ -491,27 +406,14 @@
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which return type should most async methods that return no value use?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Thread"
-        },
-        {
-          "id": "B",
-          "text": "Task"
-        },
-        {
-          "id": "C",
-          "text": "IEnumerable"
-        },
-        {
-          "id": "D",
-          "text": "void"
-        }
+      "accept": [
+        "Task",
+        "ValueTask",
+        "System.Threading.Tasks.Task"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Async",
       "difficulty": "intermediate",
       "explanation": "async void can't be awaited and its exceptions crash the process. Use it only for event handlers."
@@ -545,27 +447,14 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
-      "prompt": "Which is the better way to rethrow a caught exception and keep its stack trace?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "throw;"
-        },
-        {
-          "id": "B",
-          "text": "Console.WriteLine(ex); throw new Exception();"
-        },
-        {
-          "id": "C",
-          "text": "return ex;"
-        },
-        {
-          "id": "D",
-          "text": "throw ex;"
-        }
+      "type": "command",
+      "prompt": "Type the statement that rethrows a caught exception and keeps its stack trace.",
+      "accept": [
+        "throw;",
+        "throw"
       ],
-      "answer": "A",
+      "match": "code",
+      "language": "csharp",
       "category": "Errors & Resources",
       "difficulty": "intermediate",
       "explanation": "'throw ex;' resets the stack trace to the current line. 'throw;' keeps the original."

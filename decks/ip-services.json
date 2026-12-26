@@ -462,27 +462,13 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Look at the translations. How many inside hosts use the public address?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Four"
-        },
-        {
-          "id": "B",
-          "text": "Two"
-        },
-        {
-          "id": "C",
-          "text": "Three"
-        },
-        {
-          "id": "D",
-          "text": "One"
-        }
+      "accept": [
+        "2",
+        "two"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "Pro Inside global        Inside local         Outside local        Outside global\ntcp 203.0.113.2:1025     192.168.1.11:51000   198.51.100.7:443     198.51.100.7:443\ntcp 203.0.113.2:1026     192.168.1.12:51000   198.51.100.7:443     198.51.100.7:443\ntcp 203.0.113.2:1027     192.168.1.12:51004   198.51.100.9:443     198.51.100.9:443",
       "category": "NAT and PAT",
       "difficulty": "intermediate",
@@ -825,27 +811,14 @@
     },
     {
       "id": "q35",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which port does a normal DNS query use?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "UDP 53"
-        },
-        {
-          "id": "B",
-          "text": "UDP 67"
-        },
-        {
-          "id": "C",
-          "text": "TCP 443"
-        },
-        {
-          "id": "D",
-          "text": "TCP 25"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:UDP[ -]+)?(?:port[ -]+)?53(?: ?/ ?UDP)?|UDP(?:/| ?: ?|[ -]+port[ -]+)53)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "UDP 53",
       "category": "DNS",
       "difficulty": "entry",
       "explanation": "Large answers and zone transfers use TCP 53. A firewall should allow both."

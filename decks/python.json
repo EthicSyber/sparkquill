@@ -12,27 +12,13 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "<class 'str'>"
-        },
-        {
-          "id": "B",
-          "text": "TypeError"
-        },
-        {
-          "id": "C",
-          "text": "<class 'int'>"
-        },
-        {
-          "id": "D",
-          "text": "<class 'float'>"
-        }
+      "accept": [
+        "<class 'float'>"
       ],
-      "answer": "D",
+      "match": "code",
+      "language": "python",
       "code": "print(type(7 / 7))",
       "category": "Basics",
       "difficulty": "entry",
@@ -40,27 +26,12 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "-4"
-        },
-        {
-          "id": "B",
-          "text": "3"
-        },
-        {
-          "id": "C",
-          "text": "4"
-        },
-        {
-          "id": "D",
-          "text": "3.5"
-        }
+      "accept": [
+        "3"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "print(7 // 2)",
       "category": "Basics",
       "difficulty": "entry",
@@ -68,27 +39,13 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "[0, 1, 2, 3, 4, 5]"
-        },
-        {
-          "id": "B",
-          "text": "[2, 4]"
-        },
-        {
-          "id": "C",
-          "text": "[0, 2, 4]"
-        },
-        {
-          "id": "D",
-          "text": "[0, 2, 4, 6]"
-        }
+      "accept": [
+        "[0, 2, 4]"
       ],
-      "answer": "C",
+      "match": "code",
+      "language": "python",
       "code": "print(list(range(0, 6, 2)))",
       "category": "Basics",
       "difficulty": "intermediate",
@@ -96,27 +53,13 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "'nohtyp'"
-        },
-        {
-          "id": "B",
-          "text": "'n'"
-        },
-        {
-          "id": "C",
-          "text": "IndexError"
-        },
-        {
-          "id": "D",
-          "text": "'python'"
-        }
+      "accept": [
+        "'nohtyp'"
       ],
-      "answer": "A",
+      "match": "code",
+      "language": "python",
       "code": "s = 'python'\nprint(repr(s[::-1]))",
       "category": "Basics",
       "difficulty": "intermediate",
@@ -124,27 +67,18 @@
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
-      "prompt": "Which f-string prints 'Total: 3.14' from total = 3.14159?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "f'Total: {total:.2f}'"
-        },
-        {
-          "id": "B",
-          "text": "f'Total: %.2f' % total"
-        },
-        {
-          "id": "C",
-          "text": "f'Total: {total:2}'"
-        },
-        {
-          "id": "D",
-          "text": "'Total: {total:.2f}'"
-        }
+      "type": "command",
+      "prompt": "total is 3.14159. Type an f-string that gives Total: 3.14.",
+      "accept": [
+        "f'Total: {total:.2f}'",
+        "f\"Total: {total:.2f}\"",
+        "f'Total: {round(total, 2)}'",
+        "f\"Total: {round(total, 2)}\"",
+        "print(f'Total: {total:.2f}')",
+        "print(f\"Total: {total:.2f}\")"
       ],
-      "answer": "A",
+      "match": "code",
+      "language": "python",
       "category": "Basics",
       "difficulty": "entry",
       "explanation": ".2f formats a float with two decimals. Without the f prefix the braces are printed literally."
@@ -197,27 +131,13 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "<generator object>"
-        },
-        {
-          "id": "B",
-          "text": "[1, 2, 3]"
-        },
-        {
-          "id": "C",
-          "text": "[1, 4, 9]"
-        },
-        {
-          "id": "D",
-          "text": "[2, 4, 6]"
-        }
+      "accept": [
+        "[1, 4, 9]"
       ],
-      "answer": "C",
+      "match": "code",
+      "language": "python",
       "code": "print([n * n for n in [1, 2, 3]])",
       "category": "Data Structures",
       "difficulty": "intermediate",
@@ -225,27 +145,12 @@
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "None"
-        },
-        {
-          "id": "B",
-          "text": "KeyError"
-        },
-        {
-          "id": "C",
-          "text": "0"
-        },
-        {
-          "id": "D",
-          "text": "'missing'"
-        }
+      "accept": [
+        "0"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "d = {'a': 1, 'b': 2}\nprint(d.get('c', 0))",
       "category": "Data Structures",
       "difficulty": "intermediate",
@@ -253,27 +158,13 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "(1, 2, 3)"
-        },
-        {
-          "id": "B",
-          "text": "{1: 1, 2: 2, 3: 3}"
-        },
-        {
-          "id": "C",
-          "text": "[1, 2, 2, 3, 3, 3]"
-        },
-        {
-          "id": "D",
-          "text": "{1, 2, 3}"
-        }
+      "accept": [
+        "{1, 2, 3}"
       ],
-      "answer": "D",
+      "match": "code",
+      "language": "python",
       "code": "print(set([1, 2, 2, 3, 3, 3]))",
       "category": "Data Structures",
       "difficulty": "intermediate",
@@ -281,27 +172,13 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "TypeError"
-        },
-        {
-          "id": "B",
-          "text": "[1, 2, 3] [1, 2]"
-        },
-        {
-          "id": "C",
-          "text": "[1, 2, 3] [1, 2, 3]"
-        },
-        {
-          "id": "D",
-          "text": "[1, 2] [1, 2, 3]"
-        }
+      "accept": [
+        "[1, 2, 3] [1, 2, 3]"
       ],
-      "answer": "C",
+      "match": "code",
+      "language": "python",
       "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a, b)",
       "category": "Data Structures",
       "difficulty": "advanced",
@@ -309,27 +186,13 @@
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "[1] [2]"
-        },
-        {
-          "id": "B",
-          "text": "[1] [1, 2]"
-        },
-        {
-          "id": "C",
-          "text": "[1, 2] [1, 2]"
-        },
-        {
-          "id": "D",
-          "text": "[] []"
-        }
+      "accept": [
+        "[1, 2] [1, 2]"
       ],
-      "answer": "C",
+      "match": "code",
+      "language": "python",
       "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1), add(2))",
       "category": "Functions",
       "difficulty": "advanced",
@@ -364,27 +227,14 @@
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "['fig', 'kiwi', 'banana']"
-        },
-        {
-          "id": "B",
-          "text": "['banana', 'fig', 'kiwi']"
-        },
-        {
-          "id": "C",
-          "text": "['kiwi', 'fig', 'banana']"
-        },
-        {
-          "id": "D",
-          "text": "['banana', 'kiwi', 'fig']"
-        }
+      "accept": [
+        "['kiwi', 'fig', 'banana']",
+        "[\"kiwi\", \"fig\", \"banana\"]"
       ],
-      "answer": "C",
+      "match": "code",
+      "language": "python",
       "code": "fruit = ['banana', 'kiwi', 'fig']\nprint(sorted(fruit, key=lambda w: w[-1], reverse=True))",
       "category": "Functions",
       "difficulty": "intermediate",
@@ -473,27 +323,14 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which method controls how an object is shown by print()?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "__str__"
-        },
-        {
-          "id": "B",
-          "text": "__call__"
-        },
-        {
-          "id": "C",
-          "text": "__len__"
-        },
-        {
-          "id": "D",
-          "text": "__init__"
-        }
+      "accept": [
+        "__str__",
+        "__str__()",
+        "__str__(self)"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Classes & OOP",
       "difficulty": "intermediate",
       "explanation": "print uses __str__, falling back to __repr__. __repr__ should give an unambiguous, developer-facing view."
@@ -531,27 +368,13 @@
     },
     {
       "id": "q20",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which block runs whether or not an exception was raised?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "raise"
-        },
-        {
-          "id": "B",
-          "text": "finally"
-        },
-        {
-          "id": "C",
-          "text": "else"
-        },
-        {
-          "id": "D",
-          "text": "except"
-        }
+      "accept": [
+        "finally",
+        "finally:"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Errors & Files",
       "difficulty": "intermediate",
       "explanation": "finally always runs, which suits cleanup. else runs only if no exception happened in try."
@@ -604,27 +427,19 @@
     },
     {
       "id": "q23",
-      "type": "multiple-choice",
-      "prompt": "Which command creates a virtual environment in a folder named .venv?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "python3 -m venv .venv"
-        },
-        {
-          "id": "B",
-          "text": "virtualenv --global .venv"
-        },
-        {
-          "id": "C",
-          "text": "python3 --venv .venv"
-        },
-        {
-          "id": "D",
-          "text": "pip install venv .venv"
-        }
+      "type": "command",
+      "prompt": "Type the command that creates a virtual environment in a folder named .venv.",
+      "shell": "$",
+      "accept": [
+        "python3 -m venv .venv",
+        "python -m venv .venv",
+        "py -m venv .venv",
+        "py -3 -m venv .venv",
+        "uv venv",
+        "uv venv .venv",
+        "virtualenv .venv"
       ],
-      "answer": "A",
+      "language": "bash",
       "category": "Standard Library & Tooling",
       "difficulty": "entry",
       "explanation": "The venv module ships with Python. Activate it with 'source .venv/bin/activate' (macOS/Linux) or '.venv\\Scripts\\activate' (Windows)."
@@ -745,27 +560,14 @@
     },
     {
       "id": "q28",
-      "type": "multiple-choice",
-      "prompt": "Which module should generate a password reset token?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "random"
-        },
-        {
-          "id": "B",
-          "text": "time"
-        },
-        {
-          "id": "C",
-          "text": "secrets"
-        },
-        {
-          "id": "D",
-          "text": "hashlib.md5 of the username"
-        }
+      "type": "command",
+      "prompt": "Which standard library module should generate a password reset token?",
+      "accept": [
+        "secrets",
+        "import secrets",
+        "the secrets module"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Secure Coding",
       "difficulty": "intermediate",
       "explanation": "secrets uses a cryptographically secure source, for example secrets.token_urlsafe(32). random is predictable."

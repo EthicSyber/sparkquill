@@ -5,13 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-26
+
+Harder to guess: 412 multiple-choice questions now ask you to type the answer.
+
 ### Added
 
 - **See it in action** in the README: six GIFs, of a quiz, the Terminal Lab, the Academy, the data dashboard, the deck builder and sharing a deck. `scripts/make_demos.mjs` records them from the built site, so they can be made again when the site changes.
 
 ### Changed
 
+- **412 questions in 32 decks are typed now**, which takes typed questions from 190 to 602. You type the number, the command, the output or the name instead of picking it from a list. Most are in Security Foundations (69), Subnetting and IP Addressing (47), Ethical Hacking Techniques (29), Security Operations and Incident Response (25) and IP Routing and OSPF (23).
+- **Fair ways to write an answer count.** For a term that means the abbreviation, British or American spelling, a hyphen or a space, and with or without "a" or "the": `DAC`, `discretionary access control` and `Discretionary Access-Control` are all right. For a prefix length, `/27`, `27` and `255.255.255.224` are. Cisco commands can be shortened as on a real switch. None of the old wrong choices is accepted.
+- Some questions say what to type, such as "Type the first and the last address."
+- The questions keep their ids, so your memory cards, flags and exam topics stay. A quiz you paused can't be resumed if one of these questions is in it, and SparkQuill asks you to start a new one.
+- The four timed questions in Shells and Their Use Cases give you 25 seconds instead of 15, because typing takes longer.
 - The README's two screenshots show the site as it is today, and it no longer links to the old QuizModel repository, which is gone.
+
+Questions stay multiple choice when several answers would be fair or the answer is a whole sentence. So do the lesson quizzes, and the decks for eJPT, OSCP and CPENT are unchanged.
 
 ## [2.15.0] - 2026-12-25
 
@@ -2246,7 +2257,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.15.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.16.0...HEAD
+[2.16.0]: https://github.com/EthicSyber/sparkquill/compare/v2.15.0...v2.16.0
 [2.15.0]: https://github.com/EthicSyber/sparkquill/compare/v2.14.0...v2.15.0
 [2.14.0]: https://github.com/EthicSyber/sparkquill/compare/v2.13.0...v2.14.0
 [2.13.0]: https://github.com/EthicSyber/sparkquill/compare/v2.12.0...v2.13.0

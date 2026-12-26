@@ -125,27 +125,15 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
-      "prompt": "Which Google search finds PDF files on example.com?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "link:example.com type=pdf"
-        },
-        {
-          "id": "B",
-          "text": "inurl:pdf.example.com"
-        },
-        {
-          "id": "C",
-          "text": "site:example.com filetype:pdf"
-        },
-        {
-          "id": "D",
-          "text": "cache:example.com pdf"
-        }
+      "type": "command",
+      "prompt": "Type the Google search that finds PDF files on example.com.",
+      "accept": [
+        "site:example.com filetype:pdf",
+        "filetype:pdf site:example.com",
+        "site:example.com ext:pdf",
+        "ext:pdf site:example.com"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Reconnaissance",
       "difficulty": "entry",
       "explanation": "site: limits the search to one domain and filetype: to one kind of file. The search never touches the target's own server."
@@ -405,54 +393,28 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Where does Windows store the password hashes of local accounts?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "In the HOSTS file"
-        },
-        {
-          "id": "B",
-          "text": "In the pagefile only"
-        },
-        {
-          "id": "C",
-          "text": "In the SAM database"
-        },
-        {
-          "id": "D",
-          "text": "In the boot sector"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:SAM(?:[ -]+(?:database|file|hive|registry[ -]+hive))?|security[ -]+accounts?[ -]+manager(?:[ -]+database)?(?:[ -]+\\(SAM\\))?|C:\\\\Windows\\\\System32\\\\config\\\\SAM)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the SAM database",
       "category": "System Hacking",
       "difficulty": "intermediate",
       "explanation": "Windows locks the SAM file while it runs. Attackers with admin rights read it from the registry, from a shadow copy or from another boot disk."
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A tester hides a file with the command below. What is this feature of NTFS called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Volume shadow copies"
-        },
-        {
-          "id": "B",
-          "text": "Encrypting File System"
-        },
-        {
-          "id": "C",
-          "text": "Alternate data streams"
-        },
-        {
-          "id": "D",
-          "text": "Symbolic links"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:alternate[ -]+(?:data|file)[ -]+streams?|ADS)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "alternate data streams",
       "code": "C:\\> type tool.exe > readme.txt:tool.exe",
       "category": "System Hacking",
       "difficulty": "intermediate",
@@ -460,27 +422,14 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which kind of malware analysis runs the sample in a sandbox and watches what it does?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Dynamic analysis"
-        },
-        {
-          "id": "B",
-          "text": "Static analysis"
-        },
-        {
-          "id": "C",
-          "text": "Risk analysis"
-        },
-        {
-          "id": "D",
-          "text": "Regression analysis"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:dynamic|behaviou?r(?:al)?|run[ -]?time)(?:[ -]+malware)?(?:[ -]+analysis)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "dynamic analysis",
       "category": "System Hacking",
       "difficulty": "intermediate",
       "explanation": "Static analysis reads the file without running it, for example its strings and imports. Some malware notices a sandbox and stays quiet."
@@ -541,27 +490,14 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
-      "prompt": "A caller says they are from IT and need Ada's password to 'finish an update'. They invented a whole story to sound real. What is this technique?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Dumpster diving"
-        },
-        {
-          "id": "B",
-          "text": "Shoulder surfing"
-        },
-        {
-          "id": "C",
-          "text": "Tailgating"
-        },
-        {
-          "id": "D",
-          "text": "Pretexting"
-        }
+      "type": "command",
+      "prompt": "A caller says they are from IT and need Ada's password to 'finish an update'. They invented a whole story to sound real. What is making up such a story called?",
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:pretext(?:ing)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "pretexting",
       "category": "Network & Perimeter Hacking",
       "difficulty": "entry",
       "explanation": "The pretext is the invented story. Real IT staff never need your password."
@@ -704,30 +640,17 @@
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which firewall reads the content of HTTP requests and can block an SQL injection?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A circuit-level gateway"
-        },
-        {
-          "id": "B",
-          "text": "A stateful firewall"
-        },
-        {
-          "id": "C",
-          "text": "A packet filter"
-        },
-        {
-          "id": "D",
-          "text": "A web application firewall"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:web[ -]+application[ -]+firewall|WAF|web[ -]+application[ -]+firewall[ -]+\\(WAF\\))\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a web application firewall",
       "category": "Network & Perimeter Hacking",
       "difficulty": "intermediate",
-      "explanation": "The others decide on addresses, ports and connection states, and never look inside the request."
+      "explanation": "Other kinds of firewall decide on addresses, ports and connection states, and never look inside the request."
     },
     {
       "id": "q25",
@@ -786,27 +709,14 @@
     },
     {
       "id": "q27",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A comment with a script is saved in the database and runs for every visitor. Which kind of XSS is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Reflected"
-        },
-        {
-          "id": "B",
-          "text": "DOM-based"
-        },
-        {
-          "id": "C",
-          "text": "Blind SQL"
-        },
-        {
-          "id": "D",
-          "text": "Stored"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:stored|persistent)(?:[ -]+(?:XSS|cross[ -]+site[ -]+scripting))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "stored",
       "category": "Web Application Hacking",
       "difficulty": "intermediate",
       "explanation": "Reflected XSS comes back in the reply to one crafted link. DOM-based XSS happens entirely in the browser's own script."
@@ -925,27 +835,14 @@
     },
     {
       "id": "q32",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker sets up an access point with the same name as the café's Wi-Fi. What is it called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A mesh node"
-        },
-        {
-          "id": "B",
-          "text": "A captive portal"
-        },
-        {
-          "id": "C",
-          "text": "An evil twin"
-        },
-        {
-          "id": "D",
-          "text": "A repeater"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:evil[ -]+twin(?:[ -]+(?:attack|AP|access[ -]+point))?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "an evil twin",
       "category": "Wireless Hacking",
       "difficulty": "entry",
       "explanation": "Devices join a known name by themselves. A VPN and certificate checks protect the traffic."
@@ -979,27 +876,14 @@
     },
     {
       "id": "q34",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which search engine lists devices on the internet, such as cameras and industrial controllers, by their banners?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Wayback Machine"
-        },
-        {
-          "id": "B",
-          "text": "VirusTotal"
-        },
-        {
-          "id": "C",
-          "text": "Maltego"
-        },
-        {
-          "id": "D",
-          "text": "Shodan"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:shodan(?:\\.io)?|censys|zoomeye)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "Shodan",
       "category": "Mobile, IoT & OT Hacking",
       "difficulty": "intermediate",
       "explanation": "Search for your own address range before somebody else does."
@@ -1060,27 +944,14 @@
     },
     {
       "id": "q37",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A process inside a container gains control of the host it runs on. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Cross-tenant billing"
-        },
-        {
-          "id": "B",
-          "text": "Image layering"
-        },
-        {
-          "id": "C",
-          "text": "Container escape"
-        },
-        {
-          "id": "D",
-          "text": "Cloud bursting"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:container[ -]+(?:escape|break[ -]?out)|escape|break[ -]?out|escaping(?:[ -]+the[ -]+container)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "container escape",
       "category": "Cloud Computing",
       "difficulty": "intermediate",
       "explanation": "Containers share the host's kernel. Privileged containers and a mounted Docker socket make an escape easy."
@@ -1144,27 +1015,14 @@
     },
     {
       "id": "q40",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Two different files have the same MD5 hash. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A salt"
-        },
-        {
-          "id": "B",
-          "text": "A collision"
-        },
-        {
-          "id": "C",
-          "text": "A birthday key"
-        },
-        {
-          "id": "D",
-          "text": "A cipher block"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:hash[ -]+|MD5[ -]+)?collision)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a collision",
       "category": "Cryptography",
       "difficulty": "intermediate",
       "explanation": "Collisions for MD5 and SHA-1 can be made on purpose, so don't use them for signatures."
@@ -1228,81 +1086,43 @@
     },
     {
       "id": "q43",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does an attacker do first in the Cyber Kill Chain?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Exploitation"
-        },
-        {
-          "id": "B",
-          "text": "Installation"
-        },
-        {
-          "id": "C",
-          "text": "Delivery"
-        },
-        {
-          "id": "D",
-          "text": "Reconnaissance"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:recon(?:naissance)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "reconnaissance",
       "category": "Ethical Hacking Overview",
       "difficulty": "intermediate",
       "explanation": "Weaponization and delivery follow. The earlier you break the chain, the smaller the damage."
     },
     {
       "id": "q44",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which class of attack is a wiretap that only listens?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Active"
-        },
-        {
-          "id": "B",
-          "text": "Distribution"
-        },
-        {
-          "id": "C",
-          "text": "Insider"
-        },
-        {
-          "id": "D",
-          "text": "Passive"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:passive(?:[ -]+attack)?|eavesdropping|sniffing|interception)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "passive",
       "category": "Ethical Hacking Overview",
       "difficulty": "intermediate",
       "explanation": "A passive attack changes nothing, so it is hard to detect. Encryption is the answer."
     },
     {
       "id": "q45",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which Google operator finds pages with a certain word in the title?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "inurl:"
-        },
-        {
-          "id": "B",
-          "text": "intitle:"
-        },
-        {
-          "id": "C",
-          "text": "cache:"
-        },
-        {
-          "id": "D",
-          "text": "link:"
-        }
+      "accept": [
+        "intitle:",
+        "intitle",
+        "allintitle:",
+        "allintitle"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Reconnaissance",
       "difficulty": "intermediate",
       "explanation": "intitle:\"index of\" finds open folder listings. inurl: looks at the address instead."
@@ -1512,27 +1332,14 @@
     },
     {
       "id": "q55",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which version of SNMP encrypts the traffic and checks the user?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "SNMPv1"
-        },
-        {
-          "id": "B",
-          "text": "SNMPv2c"
-        },
-        {
-          "id": "C",
-          "text": "SNMPv3"
-        },
-        {
-          "id": "D",
-          "text": "All versions do"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:SNMP ?)?(?:v|version[ -]+)?3)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "SNMPv3",
       "category": "Reconnaissance",
       "difficulty": "intermediate",
       "explanation": "Older versions send the community string in plain text."
@@ -1594,27 +1401,14 @@
     },
     {
       "id": "q58",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which part of a CVSS v3.1 score stays the same for everyone?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The base score"
-        },
-        {
-          "id": "B",
-          "text": "The environmental score"
-        },
-        {
-          "id": "C",
-          "text": "The local score"
-        },
-        {
-          "id": "D",
-          "text": "The temporal score"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:base(?:[ -]+(?:score|metrics?|metric[ -]+group|group))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "the base score",
       "category": "System Hacking",
       "difficulty": "intermediate",
       "explanation": "The other groups add the current situation and your own environment."
@@ -1651,27 +1445,14 @@
     },
     {
       "id": "q60",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A flaw has a CVSS v3.1 score of 9.1. What is its severity?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Critical"
-        },
-        {
-          "id": "B",
-          "text": "High"
-        },
-        {
-          "id": "C",
-          "text": "Medium"
-        },
-        {
-          "id": "D",
-          "text": "Severe"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:critical(?:[ -]+severity)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "critical",
       "category": "System Hacking",
       "difficulty": "intermediate",
       "explanation": "Critical starts at 9.0, high at 7.0 and medium at 4.0."
@@ -1762,27 +1543,14 @@
     },
     {
       "id": "q64",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An ordinary user becomes administrator through a flaw. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Vertical privilege escalation"
-        },
-        {
-          "id": "B",
-          "text": "Lateral movement"
-        },
-        {
-          "id": "C",
-          "text": "Persistence"
-        },
-        {
-          "id": "D",
-          "text": "Horizontal privilege escalation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:vertical[ -]+)?(?:local[ -]+)?privilege[ -]+escalation|priv[ -]?esc|elevation[ -]+of[ -]+privileges?|privilege[ -]+elevation)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "vertical privilege escalation",
       "category": "System Hacking",
       "difficulty": "intermediate",
       "explanation": "Horizontal means reaching another account with the same rights."
@@ -1803,27 +1571,14 @@
     },
     {
       "id": "q66",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which attack gets the password hash of a domain account that runs a service?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Kerberoasting"
-        },
-        {
-          "id": "B",
-          "text": "ARP poisoning"
-        },
-        {
-          "id": "C",
-          "text": "Bluesnarfing"
-        },
-        {
-          "id": "D",
-          "text": "Session fixation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:Kerberoasting)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "Kerberoasting",
       "category": "System Hacking",
       "difficulty": "intermediate",
       "explanation": "Any domain user can ask for the service ticket and crack it offline. Long random passwords stop it."
@@ -2022,54 +1777,28 @@
     },
     {
       "id": "q74",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker asks a DHCP server for every free address. What is this attack?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "DHCP starvation"
-        },
-        {
-          "id": "B",
-          "text": "MAC cloning"
-        },
-        {
-          "id": "C",
-          "text": "ARP poisoning"
-        },
-        {
-          "id": "D",
-          "text": "DNS poisoning"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:DHCP[ -]+)?(?:starvation|exhaustion)(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "DHCP starvation",
       "category": "Network & Perimeter Hacking",
       "difficulty": "intermediate",
       "explanation": "New devices get no address, or one from the attacker's own server. DHCP snooping helps."
     },
     {
       "id": "q75",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which switch feature drops ARP replies that don't match the DHCP table?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Link aggregation"
-        },
-        {
-          "id": "B",
-          "text": "Dynamic ARP inspection"
-        },
-        {
-          "id": "C",
-          "text": "Spanning tree"
-        },
-        {
-          "id": "D",
-          "text": "Port mirroring"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:dynamic[ -]+)?ARP[ -]+inspection|DAI)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "dynamic ARP inspection",
       "category": "Network & Perimeter Hacking",
       "difficulty": "intermediate",
       "explanation": "It uses the table that DHCP snooping builds."
@@ -2187,27 +1916,14 @@
     },
     {
       "id": "q80",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A stranger opens a loan with Grace's name and ID number. What is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Shoulder surfing"
-        },
-        {
-          "id": "B",
-          "text": "Identity theft"
-        },
-        {
-          "id": "C",
-          "text": "Piggybacking"
-        },
-        {
-          "id": "D",
-          "text": "Pharming"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:identity|ID)[ -]+(?:theft|fraud))\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "identity theft",
       "category": "Network & Perimeter Hacking",
       "difficulty": "intermediate",
       "explanation": "A credit freeze and a police report limit the damage."
@@ -2545,27 +2261,14 @@
     },
     {
       "id": "q93",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker sends blocked traffic inside DNS queries. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Flooding"
-        },
-        {
-          "id": "B",
-          "text": "Spoofing"
-        },
-        {
-          "id": "C",
-          "text": "Tunneling"
-        },
-        {
-          "id": "D",
-          "text": "Fragmentation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:DNS[ -]+)?tunnell?ing|DNS[ -]+tunnel)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "tunneling",
       "category": "Network & Perimeter Hacking",
       "difficulty": "intermediate",
       "explanation": "The firewall sees an allowed protocol. Inspect the content and the amount of DNS traffic."
@@ -2690,27 +2393,13 @@
     },
     {
       "id": "q98",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which HTTP method should be off, if it lets strangers upload files to the server?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "HEAD"
-        },
-        {
-          "id": "B",
-          "text": "GET"
-        },
-        {
-          "id": "C",
-          "text": "PUT"
-        },
-        {
-          "id": "D",
-          "text": "OPTIONS"
-        }
+      "accept": [
+        "PUT",
+        "HTTP PUT"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Web Application Hacking",
       "difficulty": "intermediate",
       "explanation": "OPTIONS may show which methods are allowed."
@@ -2882,27 +2571,14 @@
     },
     {
       "id": "q105",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A page never shows errors or data, but this input makes it answer five seconds later. Which kind of injection is it?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Second-order"
-        },
-        {
-          "id": "B",
-          "text": "Union-based"
-        },
-        {
-          "id": "C",
-          "text": "Time-based blind"
-        },
-        {
-          "id": "D",
-          "text": "Error-based"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:time[ -]+based(?:[ -]+blind)?|blind(?:[ -]+time[ -]+based)?)(?:[ -]+SQL)?(?:[ -]+injection)?|blind,?[ -]+time[ -]+based|SQL[ -]+time[ -]+based)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "time-based blind",
       "code": "id=1; IF (1=1) WAITFOR DELAY '0:0:5'--",
       "category": "Web Application Hacking",
       "difficulty": "intermediate",
@@ -2937,27 +2613,14 @@
     },
     {
       "id": "q107",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What prevents SQL injection best?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Hiding error messages"
-        },
-        {
-          "id": "B",
-          "text": "A faster database"
-        },
-        {
-          "id": "C",
-          "text": "Prepared statements"
-        },
-        {
-          "id": "D",
-          "text": "A longer table name"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:prepared|parameteri[sz]ed)[ -]+(?:statements?|quer(?:y|ies))|(?:query[ -]+)?parameteri[sz]ation|bound[ -]+parameters|parameter[ -]+binding)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "prepared statements",
       "category": "Web Application Hacking",
       "difficulty": "intermediate",
       "explanation": "The query and the values travel separately, so input never becomes code."
@@ -3021,27 +2684,14 @@
     },
     {
       "id": "q110",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which mode must a wireless card support to capture all frames in the air?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Managed mode"
-        },
-        {
-          "id": "B",
-          "text": "Safe mode"
-        },
-        {
-          "id": "C",
-          "text": "Monitor mode"
-        },
-        {
-          "id": "D",
-          "text": "Airplane mode"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:RF[ -]+)?monitor(?:ing)?(?:[ -]+mode)?|RFMON)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "monitor mode",
       "category": "Wireless Hacking",
       "difficulty": "intermediate",
       "explanation": "airmon-ng start wlan0 switches it on."
@@ -3075,27 +2725,14 @@
     },
     {
       "id": "q112",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An employee plugs a private access point into the office network. What is it called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "An evil twin"
-        },
-        {
-          "id": "B",
-          "text": "A captive portal"
-        },
-        {
-          "id": "C",
-          "text": "A rogue access point"
-        },
-        {
-          "id": "D",
-          "text": "A repeater"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:rogue(?:[ -]+(?:wireless|wi[ -]?fi))?(?:[ -]+(?:access[ -]+point|AP|device|WAP))?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a rogue access point",
       "category": "Wireless Hacking",
       "difficulty": "intermediate",
       "explanation": "It opens the wired network to everyone nearby. Wireless intrusion prevention finds it."
@@ -3472,27 +3109,14 @@
     },
     {
       "id": "q127",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker has both the plain text and its encrypted form. Which attack is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Side-channel"
-        },
-        {
-          "id": "B",
-          "text": "Known-plaintext"
-        },
-        {
-          "id": "C",
-          "text": "Birthday"
-        },
-        {
-          "id": "D",
-          "text": "Ciphertext-only"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:known[ -]+plain[ -]?text(?:[ -]+attack)?|KPA)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "known-plaintext",
       "category": "Cryptography",
       "difficulty": "intermediate",
       "explanation": "A good cipher such as AES resists it."

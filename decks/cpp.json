@@ -12,27 +12,12 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3.5"
-        },
-        {
-          "id": "B",
-          "text": "4"
-        },
-        {
-          "id": "C",
-          "text": "3"
-        },
-        {
-          "id": "D",
-          "text": "Nothing: it doesn't compile"
-        }
+      "accept": [
+        "3"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "#include <print>\n\nint main() {\n    std::println(\"{}\", 7 / 2);\n}",
       "category": "Basics",
       "difficulty": "entry",
@@ -40,27 +25,12 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1 9"
-        },
-        {
-          "id": "B",
-          "text": "1 1"
-        },
-        {
-          "id": "C",
-          "text": "9 9"
-        },
-        {
-          "id": "D",
-          "text": "9 1"
-        }
+      "accept": [
+        "1 9"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "#include <print>\n\nint main() {\n    int a = 1;\n    int b = a;\n    b = 9;\n    std::println(\"{} {}\", a, b);\n}",
       "category": "Basics",
       "difficulty": "entry",
@@ -68,27 +38,12 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1 9"
-        },
-        {
-          "id": "B",
-          "text": "1 1"
-        },
-        {
-          "id": "C",
-          "text": "9 1"
-        },
-        {
-          "id": "D",
-          "text": "9 9"
-        }
+      "accept": [
+        "9 9"
       ],
-      "answer": "D",
+      "language": "text",
       "code": "#include <print>\n\nint main() {\n    int a = 1;\n    int& b = a;\n    b = 9;\n    std::println(\"{} {}\", a, b);\n}",
       "category": "References",
       "difficulty": "entry",
@@ -123,27 +78,12 @@
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3"
-        },
-        {
-          "id": "B",
-          "text": "4"
-        },
-        {
-          "id": "C",
-          "text": "5"
-        },
-        {
-          "id": "D",
-          "text": "6"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <print>\n#include <string>\n\nint main() {\n    const std::string text = \"thé\";\n    std::println(\"{}\", text.size());\n}",
       "category": "Strings",
       "difficulty": "entry",
@@ -205,27 +145,12 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1"
-        },
-        {
-          "id": "B",
-          "text": "3"
-        },
-        {
-          "id": "C",
-          "text": "2"
-        },
-        {
-          "id": "D",
-          "text": "0"
-        }
+      "accept": [
+        "2"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "#include <map>\n#include <print>\n#include <string>\n\nint main() {\n    std::map<std::string, int> ports = {{\"ssh\", 22}, {\"web\", 80}};\n    ports[\"ssh\"] = 2222;\n    std::println(\"{}\", ports.size());\n}",
       "category": "Containers",
       "difficulty": "entry",
@@ -395,54 +320,26 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A base class is used through a pointer, and objects are deleted through that pointer. What does it need?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A virtual destructor"
-        },
-        {
-          "id": "B",
-          "text": "A private constructor"
-        },
-        {
-          "id": "C",
-          "text": "A static member"
-        },
-        {
-          "id": "D",
-          "text": "A copy of each derived class"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:public[ -]+)?virtual[ -]+(?:public[ -]+)?destructor)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "a virtual destructor",
       "category": "Classes",
       "difficulty": "intermediate",
       "explanation": "Without a virtual destructor, deleting a derived object through a pointer to its base is undefined behavior, and the derived part isn't cleaned up."
     },
     {
       "id": "q16",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "caught cleaned"
-        },
-        {
-          "id": "B",
-          "text": "caught"
-        },
-        {
-          "id": "C",
-          "text": "cleaned caught"
-        },
-        {
-          "id": "D",
-          "text": "cleaned"
-        }
+      "accept": [
+        "cleaned caught"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "#include <print>\n#include <stdexcept>\n\nstruct Guard {\n    ~Guard() { std::print(\"cleaned \"); }\n};\n\nint main() {\n    try {\n        Guard guard;\n        throw std::runtime_error(\"no\");\n    } catch (const std::exception&) {\n        std::println(\"caught\");\n    }\n}",
       "category": "Errors",
       "difficulty": "intermediate",
@@ -477,27 +374,14 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
-      "prompt": "Adding 1 to the largest `int` is ...",
-      "choices": [
-        {
-          "id": "A",
-          "text": "undefined behavior"
-        },
-        {
-          "id": "B",
-          "text": "always the smallest `int`"
-        },
-        {
-          "id": "C",
-          "text": "always 0"
-        },
-        {
-          "id": "D",
-          "text": "an exception"
-        }
+      "type": "command",
+      "prompt": "What does the C++ standard call it when a program adds 1 to the largest `int`?",
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:undefined(?:[ -]+behaviou?r)?|UB|(?:signed[ -]+)?(?:integer[ -]+)?overflow,[ -]+which[ -]+is[ -]+undefined(?:[ -]+behaviou?r)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "undefined behavior",
       "category": "Undefined behavior",
       "difficulty": "intermediate",
       "explanation": "Signed overflow is undefined: the compiler may assume it never happens. `-fsanitize=undefined` reports it. Unsigned numbers wrap around instead."

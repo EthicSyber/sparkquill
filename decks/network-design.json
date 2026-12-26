@@ -65,27 +65,14 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What do all containers on a host share?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The same root folder"
-        },
-        {
-          "id": "B",
-          "text": "The same IP address"
-        },
-        {
-          "id": "C",
-          "text": "The kernel of the host"
-        },
-        {
-          "id": "D",
-          "text": "One set of processes"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:host|host's|linux|OS|operating[ -]+system|shared|same|host[ -]+OS|host[ -]+operating[ -]+system)[ -]+)*kernel(?:[ -]+of[ -]+the[ -]+(?:host|OS|operating[ -]+system))?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the kernel of the host",
       "category": "Virtualization",
       "difficulty": "intermediate",
       "explanation": "A virtual machine brings its own kernel. A container only brings the program and what it needs, so it starts in seconds and stays small."
@@ -176,27 +163,14 @@
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Virtual machines on one host use separate routing tables for two customers with the same address range. What makes that possible on a router?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "VRF"
-        },
-        {
-          "id": "B",
-          "text": "NTP"
-        },
-        {
-          "id": "C",
-          "text": "STP"
-        },
-        {
-          "id": "D",
-          "text": "LACP"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:VRFs?(?:[ -]+lite)?|virtual[ -]+routing[ -]+(?:and|&)[ -]+forwarding(?:[ -]+\\(VRF\\))?(?:[ -]+instances?)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "VRF",
       "category": "Virtualization",
       "difficulty": "intermediate",
       "explanation": "A VRF is a separate routing table on the same router. Overlapping addresses don't meet."
@@ -383,27 +357,14 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which system stops an attack by itself, and not only reports it?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A syslog server"
-        },
-        {
-          "id": "B",
-          "text": "An IPS"
-        },
-        {
-          "id": "C",
-          "text": "A packet capture"
-        },
-        {
-          "id": "D",
-          "text": "An IDS"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:inline|network|host|host[ -]+based|network[ -]+based)[ -]+)*(?:N|H)?IPS|intrusion[ -]+prevention(?:[ -]+system)?(?:[ -]+\\(IPS\\))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "an IPS",
       "category": "Devices and Designs",
       "difficulty": "intermediate",
       "explanation": "An intrusion prevention system stands in the path of the traffic. A detection system only watches a copy."
@@ -689,27 +650,14 @@
     },
     {
       "id": "q26",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which DSCP marking do voice packets normally carry?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "EF"
-        },
-        {
-          "id": "B",
-          "text": "CS0"
-        },
-        {
-          "id": "C",
-          "text": "AF11"
-        },
-        {
-          "id": "D",
-          "text": "AF41"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:DSCP[ -]+)?(?:EF|46)(?:[ -]+\\(46\\))?|expedited[ -]+forwarding(?:[ -]+\\(EF\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "EF",
       "category": "Transport and IP Services",
       "difficulty": "intermediate",
       "explanation": "Expedited Forwarding, value 46, goes into the priority queue. AF41 is common for video calls."

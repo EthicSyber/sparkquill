@@ -221,7 +221,7 @@ More ways to make questions.
 - ✅ New question types (v1.24.1): ordering (e.g. OSI layers), matching (protocol ↔ port). (Typed answers shipped in v1.2.)
 - ✅ Multi-line typed answers (v1.24.1): a short script or a config block
 - ✅ A readable example answer for regex questions, shown instead of the pattern (v1.24.1)
-- ⬜ Turn more recognition questions into typed twins (list in the v1.2 deck notes)
+- ✅ Turn more recognition questions into typed ones (2.16.0, 412 questions in 32 decks)
 - ✅ More cert decks (v1.24.2): Security+ (SY0-801), CySA+ (CS0-004), CEH v13 and eJPT, 40 questions each, weighted by exam domain
 - 🔨 Grow each cert deck towards 100+ questions, weighted by exam domain (done in v1.24.9 for Security+, CySA+, PenTest+, SecAI+ and CEH; eJPT, OSCP+ and CPENT got 58 questions on scope, reports, detection and fixes in v2.4.1, and are still short on techniques)
 - ✅ Mock exams per cert (v1.24.3): questions shared out by domain, at the pace of the real exam

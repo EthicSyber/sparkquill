@@ -38,27 +38,13 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is in `w0` after these two instructions?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3600"
-        },
-        {
-          "id": "B",
-          "text": "3725"
-        },
-        {
-          "id": "C",
-          "text": "1"
-        },
-        {
-          "id": "D",
-          "text": "125"
-        }
+      "accept": [
+        "125",
+        "0x7d"
       ],
-      "answer": "D",
+      "language": "text",
       "code": "// w0 = 3725, w1 = 3600\nudiv w2, w0, w1\nmsub w0, w2, w1, w0",
       "category": "Registers and arithmetic",
       "difficulty": "entry",
@@ -93,81 +79,41 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
-      "prompt": "What does `lsl w0, w0, #3` do to a small unsigned number?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Adds 3 to it"
-        },
-        {
-          "id": "B",
-          "text": "Multiplies it by 8"
-        },
-        {
-          "id": "C",
-          "text": "Divides it by 8"
-        },
-        {
-          "id": "D",
-          "text": "Multiplies it by 3"
-        }
+      "type": "command",
+      "prompt": "`lsl w0, w0, #3` multiplies a small unsigned number. By how much?",
+      "accept": [
+        "(?:(?:by |times |x ?)?(?:8|eight)x?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "8",
       "category": "Registers and arithmetic",
       "difficulty": "entry",
       "explanation": "Each place to the left doubles the number, and three doublings make 8."
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "`w0` holds 4,294,967,295. What is in it after `add w0, w0, #1`?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "4,294,967,296"
-        },
-        {
-          "id": "B",
-          "text": "The program stops with an error"
-        },
-        {
-          "id": "C",
-          "text": "0"
-        },
-        {
-          "id": "D",
-          "text": "-2,147,483,648"
-        }
+      "accept": [
+        "0",
+        "0x0"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Registers and arithmetic",
       "difficulty": "intermediate",
       "explanation": "32 bits are full at 4,294,967,295. The number wraps to 0, and nothing reports it."
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which ARM64 register always reads as 0?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "`xzr`"
-        },
-        {
-          "id": "B",
-          "text": "`sp`"
-        },
-        {
-          "id": "C",
-          "text": "`x0`"
-        },
-        {
-          "id": "D",
-          "text": "`x30`"
-        }
+      "accept": [
+        "xzr",
+        "wzr",
+        "xzr or wzr"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Registers and arithmetic",
       "difficulty": "intermediate",
       "explanation": "`xzr` and `wzr` read as zero, and what you write to them is thrown away. `cmp` uses that: it is `subs` with `xzr` as the place for the result."
@@ -228,27 +174,14 @@
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
-      "prompt": "A program checks `if length < 100` with a signed comparison, then copies `length` bytes as an unsigned number. Which input is dangerous?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "100"
-        },
-        {
-          "id": "B",
-          "text": "0"
-        },
-        {
-          "id": "C",
-          "text": "-1"
-        },
-        {
-          "id": "D",
-          "text": "99"
-        }
+      "type": "command",
+      "prompt": "A program checks `if length < 100` with a signed comparison, then copies `length` bytes as an unsigned number. Type a length that passes the check and is dangerous.",
+      "accept": [
+        "(?:-[1-9][0-9]*)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "-1",
       "category": "Branches and flags",
       "difficulty": "advanced",
       "explanation": "-1 passes the signed check, and as an unsigned size it is enormous. Sizes should be unsigned from start to end."
@@ -451,54 +384,31 @@
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
-      "prompt": "`x0` is the address of a list of 32-bit numbers. Which loads number 5, counting from 0?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "`ldr w1, [x0, #40]`"
-        },
-        {
-          "id": "B",
-          "text": "`ldr w1, [x0, #5]`"
-        },
-        {
-          "id": "C",
-          "text": "`ldr w1, [x0], #5`"
-        },
-        {
-          "id": "D",
-          "text": "`ldr w1, [x0, #20]`"
-        }
+      "type": "command",
+      "prompt": "`x0` is the address of a list of 32-bit numbers. Type the instruction that loads number 5, counting from 0, into `w1`.",
+      "accept": [
+        "ldr w1, [x0, #20]",
+        "ldr w1, [x0, 20]",
+        "ldr w1, [x0, #0x14]",
+        "ldr w1, [x0, 0x14]"
       ],
-      "answer": "D",
+      "match": "code",
+      "caseSensitive": false,
+      "language": "text",
       "category": "Memory",
       "difficulty": "intermediate",
       "explanation": "Each number takes 4 bytes, so number 5 starts at 5 × 4 = 20."
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "The number `0x11223344` is stored at an address, on ARM64 or x86-64. Which byte is at that exact address?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "`11`"
-        },
-        {
-          "id": "B",
-          "text": "`22`"
-        },
-        {
-          "id": "C",
-          "text": "`44`"
-        },
-        {
-          "id": "D",
-          "text": "`33`"
-        }
+      "accept": [
+        "44",
+        "0x44",
+        "44h"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Memory",
       "difficulty": "intermediate",
       "explanation": "Both are little-endian as you use them: the lowest byte comes first."

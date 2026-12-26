@@ -72,81 +72,42 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An old medical device can't be patched, so the hospital puts it on its own VLAN behind a strict firewall rule. What type of control is the separate network?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Corrective"
-        },
-        {
-          "id": "B",
-          "text": "Directive"
-        },
-        {
-          "id": "C",
-          "text": "Compensating"
-        },
-        {
-          "id": "D",
-          "text": "Deterrent"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:compensat(?:ing|ory)(?:[ -]+control)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "compensating",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "A compensating control stands in for one that can't be used, here the missing patch."
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A change to the firewall is approved for Saturday night. Which document says how to undo it when it breaks something?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The standard operating procedure"
-        },
-        {
-          "id": "B",
-          "text": "The maintenance window"
-        },
-        {
-          "id": "C",
-          "text": "The impact analysis"
-        },
-        {
-          "id": "D",
-          "text": "The backout plan"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:back[ -]?out|roll[ -]?back)(?:[ -]+(?:plan|procedure))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "the backout plan",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "The impact analysis looks at what could go wrong. The backout plan is the list of steps that brings the old state back."
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Ada signs a document with her private key. What does Grace need to check the signature?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A key that both share"
-        },
-        {
-          "id": "B",
-          "text": "Ada's public key"
-        },
-        {
-          "id": "C",
-          "text": "Ada's private key"
-        },
-        {
-          "id": "D",
-          "text": "Grace's private key"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:Ada'?s[ -]+|her[ -]+)?public[ -]+key(?:[ -]+(?:of|from)[ -]+Ada)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "Ada's public key",
       "category": "General Security Concepts",
       "difficulty": "entry",
       "explanation": "Only the private key can make the signature, and anyone with the matching public key can check it. That gives integrity and non-repudiation."
@@ -247,27 +208,14 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A poster in the car park says 'Scan to pay for parking'. The QR code opens a fake payment page. What is this attack?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Quishing"
-        },
-        {
-          "id": "B",
-          "text": "Vishing"
-        },
-        {
-          "id": "C",
-          "text": "Smishing"
-        },
-        {
-          "id": "D",
-          "text": "Whaling"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:quishing|QR(?:[ -]+code)?[ -]+phishing)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "quishing",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "entry",
       "explanation": "Quishing is phishing with a QR code. Vishing uses voice calls, smishing uses text messages, and whaling goes after executives."
@@ -301,54 +249,28 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Employees often visit a trade association's website. An attacker adds malware to that site to reach them. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Watering hole attack"
-        },
-        {
-          "id": "B",
-          "text": "Pretexting"
-        },
-        {
-          "id": "C",
-          "text": "Typosquatting"
-        },
-        {
-          "id": "D",
-          "text": "Credential stuffing"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:watering[ -]+hole(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "a watering hole attack",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "The attacker waits where the victims already go. Typosquatting relies on a misspelled address instead."
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does the log below show?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A brute-force attack on one account"
-        },
-        {
-          "id": "B",
-          "text": "A denial-of-service attack"
-        },
-        {
-          "id": "C",
-          "text": "Pass-the-hash"
-        },
-        {
-          "id": "D",
-          "text": "Password spraying"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:password[ -]+spray(?:ing)?(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "password spraying",
       "code": "02:10:01 FAIL user=alovelace src=203.0.113.9\n02:10:03 FAIL user=ghopper   src=203.0.113.9\n02:10:05 FAIL user=rperlman  src=203.0.113.9\n02:40:01 FAIL user=alovelace src=203.0.113.9\n02:40:03 FAIL user=ghopper   src=203.0.113.9",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
@@ -413,54 +335,28 @@
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A help desk chatbot can read internal documents. A visitor types text that makes it ignore its rules and show a salary file. Which risk is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Prompt injection"
-        },
-        {
-          "id": "B",
-          "text": "Hallucination"
-        },
-        {
-          "id": "C",
-          "text": "Model theft"
-        },
-        {
-          "id": "D",
-          "text": "Data poisoning"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:direct[ -]+)?prompt[ -]+injection(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "prompt injection",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "Input is treated as instructions. Give the bot access only to what the person asking may see, because filters alone can be talked around."
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A program checks that a file is safe and opens it a moment later. An attacker swaps the file in between. What is this flaw?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "An integer overflow"
-        },
-        {
-          "id": "B",
-          "text": "A buffer overflow"
-        },
-        {
-          "id": "C",
-          "text": "A memory leak"
-        },
-        {
-          "id": "D",
-          "text": "A race condition"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:race[ -]+condition|TOC ?/?-?TOU(?:[ -]+(?:race|flaw|race[ -]+condition|vulnerability))?|time[ -]+of[ -]+check(?: ?(?:to|,|/) ?)?(?:[ -]+|-)?time[ -]+of[ -]+use)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a race condition",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "advanced",
       "explanation": "This one is known as time-of-check to time-of-use (TOCTOU). Checking and using the file in one step removes the gap."
@@ -494,27 +390,14 @@
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In a platform as a service (PaaS), who is responsible for patching the operating system?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The software's end users"
-        },
-        {
-          "id": "B",
-          "text": "The cloud provider"
-        },
-        {
-          "id": "C",
-          "text": "The internet provider"
-        },
-        {
-          "id": "D",
-          "text": "The customer"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:cloud|service|cloud[ -]+service|PaaS|platform)[ -]+)?(?:provider|vendor)|CSP)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "the cloud provider",
       "category": "Security Architecture",
       "difficulty": "entry",
       "explanation": "The customer looks after the application, its data and who has access. In infrastructure as a service, the customer patches the operating system too."
@@ -605,54 +488,28 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A firewall loses power. It should keep blocking all traffic instead of letting everything through. What is this behavior called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Load shedding"
-        },
-        {
-          "id": "B",
-          "text": "Failover"
-        },
-        {
-          "id": "C",
-          "text": "Fail closed"
-        },
-        {
-          "id": "D",
-          "text": "Fail open"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:fail(?:s|ing)?[ -]+(?:closed?|secure(?:ly)?))\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "fail closed",
       "category": "Security Architecture",
       "difficulty": "intermediate",
       "explanation": "Fail closed puts security first, and fail open puts availability first. A door on an escape route should fail open."
     },
     {
       "id": "q22",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which recovery site can take over within minutes, because its systems run with current data all the time?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Cold site"
-        },
-        {
-          "id": "B",
-          "text": "Offsite storage"
-        },
-        {
-          "id": "C",
-          "text": "Hot site"
-        },
-        {
-          "id": "D",
-          "text": "Warm site"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:hot(?:[ -]+(?:site|standby))?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a hot site",
       "category": "Security Architecture",
       "difficulty": "entry",
       "explanation": "A hot site costs the most. A warm site has equipment but needs its data restored, and a cold site is little more than a room with power."
@@ -705,27 +562,14 @@
     },
     {
       "id": "q25",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which email record tells receiving servers what to do with mail that fails SPF and DKIM checks?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "PTR"
-        },
-        {
-          "id": "B",
-          "text": "DMARC"
-        },
-        {
-          "id": "C",
-          "text": "MX"
-        },
-        {
-          "id": "D",
-          "text": "BIMI"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:DMARC(?:[ -]+(?:record|policy))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "DMARC",
       "category": "Security Operations",
       "difficulty": "entry",
       "explanation": "SPF lists the allowed servers and DKIM signs the message. DMARC sets the policy (none, quarantine or reject) and asks for reports."
@@ -850,27 +694,14 @@
     },
     {
       "id": "q30",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which sign-in method can't be phished, because it only works on the real website?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A one-time code from an app"
-        },
-        {
-          "id": "B",
-          "text": "A passkey"
-        },
-        {
-          "id": "C",
-          "text": "A security question"
-        },
-        {
-          "id": "D",
-          "text": "A code by text message"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:pass[ -]?keys?|FIDO(?: ?2)?(?:[ -]+(?:security[ -]+)?keys?)?|(?:(?:hardware|physical)[ -]+)?(?:security|hardware)[ -]+(?:key|token)s?|web[ -]?authn|yubikey)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a passkey",
       "category": "Security Operations",
       "difficulty": "entry",
       "explanation": "A passkey is tied to the site's domain, so the browser won't offer it to a look-alike. A person can be tricked into typing a code."
@@ -1062,27 +893,14 @@
     },
     {
       "id": "q37",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A server is worth $20,000. A flood would destroy half of it and is expected once every 10 years. What is the annualized loss expectancy?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$100,000"
-        },
-        {
-          "id": "B",
-          "text": "$1,000"
-        },
-        {
-          "id": "C",
-          "text": "$2,000"
-        },
-        {
-          "id": "D",
-          "text": "$10,000"
-        }
+      "accept": [
+        "(?:(?:\\$|USD ?)?1,?000(?:\\.00)?(?: ?(?:dollars|USD|\\$))?(?: (?:a|per) year)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "$1,000",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "The single loss is $20,000 × 0.5 = $10,000. Once in 10 years is a rate of 0.1, so $10,000 × 0.1 = $1,000 a year."
@@ -1119,81 +937,42 @@
     },
     {
       "id": "q39",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which agreement with a supplier promises a measurable level of service, such as 99.9% uptime?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "SLA"
-        },
-        {
-          "id": "B",
-          "text": "MOU"
-        },
-        {
-          "id": "C",
-          "text": "BPA"
-        },
-        {
-          "id": "D",
-          "text": "NDA"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:SLA|service[ -]+level[ -]+agreement(?:[ -]+\\(SLA\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "SLA",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "An SLA is a service-level agreement. An NDA protects secrets, an MOU states an intention, and a BPA sets the terms between business partners."
     },
     {
       "id": "q40",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A person asks a company to delete the data it holds about them. Under the GDPR, which role decides why and how that data is processed, and so has to answer?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The subprocessor"
-        },
-        {
-          "id": "B",
-          "text": "The data processor"
-        },
-        {
-          "id": "C",
-          "text": "The data custodian"
-        },
-        {
-          "id": "D",
-          "text": "The data controller"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:data[ -]+)?controller)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "the data controller",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "A processor only works on the controller's instructions. A custodian looks after the systems that hold the data."
     },
     {
       "id": "q41",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A company uses a firewall, antivirus, staff training and locked server rooms together. What is this approach called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Single point of failure"
-        },
-        {
-          "id": "B",
-          "text": "Defense in depth"
-        },
-        {
-          "id": "C",
-          "text": "Separation of duties"
-        },
-        {
-          "id": "D",
-          "text": "Security through obscurity"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:defen[cs]e[ -]+in[ -]+depth|layered[ -]+(?:security|defen[cs]e)|multi[ -]?layered[ -]+(?:security|defen[cs]e))\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "defense in depth",
       "category": "General Security Concepts",
       "difficulty": "entry",
       "explanation": "If one layer fails, the next one still stands in the way."
@@ -1230,27 +1009,14 @@
     },
     {
       "id": "q43",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Who reviews a planned change and decides whether it goes ahead?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The data protection officer"
-        },
-        {
-          "id": "B",
-          "text": "The help desk"
-        },
-        {
-          "id": "C",
-          "text": "The change advisory board"
-        },
-        {
-          "id": "D",
-          "text": "The incident response team"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:change[ -]+(?:advisory|control|management|approval|review)[ -]+board(?:[ -]+\\(C[AC]B\\))?|CAB|CCB)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the change advisory board",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "The board looks at the reason, the risk, the timing and the backout plan before it approves."
@@ -1284,27 +1050,14 @@
     },
     {
       "id": "q45",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which kind of encryption is fast enough for the contents of a large disk?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Asymmetric encryption"
-        },
-        {
-          "id": "B",
-          "text": "A key exchange"
-        },
-        {
-          "id": "C",
-          "text": "Symmetric encryption"
-        },
-        {
-          "id": "D",
-          "text": "A digital signature"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:symmetric(?:[ -]+key)?(?:[ -]+(?:encryption|cryptography))?|(?:private|secret)[ -]+key[ -]+encryption|AES)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "symmetric encryption",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "One key encrypts and decrypts, and processors have special instructions for it. Asymmetric encryption is used to protect or agree on that key."
@@ -1338,27 +1091,14 @@
     },
     {
       "id": "q47",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Lawyers need to open an employee's encrypted files after the employee has left. What makes that possible?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A longer key"
-        },
-        {
-          "id": "B",
-          "text": "A self-signed certificate"
-        },
-        {
-          "id": "C",
-          "text": "Key escrow"
-        },
-        {
-          "id": "D",
-          "text": "Key rotation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:key[ -]+(?:escrow|recovery)(?:[ -]+(?:agent|service|system))?|escrow)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "key escrow",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "A copy of the key is kept by a trusted party. Access to it needs strict rules, because whoever has the copy can read everything."
@@ -1384,54 +1124,28 @@
     },
     {
       "id": "q49",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which threat actor most likely has a large budget, great skill and the patience to stay hidden for years?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "An unskilled attacker"
-        },
-        {
-          "id": "B",
-          "text": "A hacktivist"
-        },
-        {
-          "id": "C",
-          "text": "An accidental insider"
-        },
-        {
-          "id": "D",
-          "text": "A state-sponsored group"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:nation[ -]+)?state(?:[ -]+sponsored|[ -]+backed)?|nation[ -]+state|government)(?:[ -]+(?:threat[ -]+|hacking[ -]+)?(?:actor|group|attacker|hacker)s?)?|APTs?(?:[ -]+groups?)?|advanced[ -]+persistent[ -]+threats?(?:[ -]+groups?)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a state-sponsored group",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "entry",
       "explanation": "Such a group is often called an advanced persistent threat."
     },
     {
       "id": "q50",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A sales team starts using a file-sharing service that the IT department doesn't know about. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Shadow IT"
-        },
-        {
-          "id": "B",
-          "text": "A supply chain attack"
-        },
-        {
-          "id": "C",
-          "text": "Data masking"
-        },
-        {
-          "id": "D",
-          "text": "An insider attack"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:shadow[ -]+IT)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "shadow IT",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "entry",
       "explanation": "Nobody patches, monitors or backs up what IT doesn't know. It often shows that the approved tools don't fit the work."
@@ -1468,81 +1182,42 @@
     },
     {
       "id": "q52",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "The finance team joins a video call in which the director orders an urgent payment. The director was never on the call. What was used?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A replay attack"
-        },
-        {
-          "id": "B",
-          "text": "A rootkit"
-        },
-        {
-          "id": "C",
-          "text": "Session hijacking"
-        },
-        {
-          "id": "D",
-          "text": "A deepfake"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:AI|video|real[ -]+time)[ -]+)?deep[ -]?fakes?(?:[ -]+video)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a deepfake",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "Voices and faces can be faked in real time. Confirm payments over a second, known channel, whoever seems to ask."
     },
     {
       "id": "q53",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker tries user names and passwords leaked from one website on many other websites. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A rainbow table attack"
-        },
-        {
-          "id": "B",
-          "text": "Credential stuffing"
-        },
-        {
-          "id": "C",
-          "text": "Password spraying"
-        },
-        {
-          "id": "D",
-          "text": "A dictionary attack"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:credential[ -]+stuffing(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "credential stuffing",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "It works because people reuse passwords. A different password for every site and a second factor stop it."
     },
     {
       "id": "q54",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this log suggest?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A buffer overflow attempt"
-        },
-        {
-          "id": "B",
-          "text": "A cross-site request forgery"
-        },
-        {
-          "id": "C",
-          "text": "A brute-force login"
-        },
-        {
-          "id": "D",
-          "text": "A normal long file name"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:stack|heap)(?:[ -]+based)?[ -]+)?buffer[ -]+over[ -]?(?:flow|run)(?:[ -]+(?:attempt|attack|exploit))?|stack[ -]+overflow|heap[ -]+overflow)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "a buffer overflow attempt",
       "code": "POST /upload  name=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...(4096 bytes)\nserver: process 2210 segmentation fault at 0x41414141",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
@@ -1607,108 +1282,56 @@
     },
     {
       "id": "q57",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A virtual machine lets an attacker reach the host and the other virtual machines on it. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "VM escape"
-        },
-        {
-          "id": "B",
-          "text": "Snapshotting"
-        },
-        {
-          "id": "C",
-          "text": "VM sprawl"
-        },
-        {
-          "id": "D",
-          "text": "Live migration"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:VM|virtual[ -]+machine|hypervisor|guest)[ -]+(?:escape|break[ -]?out))\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "VM escape",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "Keep the hypervisor patched. VM sprawl is another problem: machines that nobody remembers and nobody updates."
     },
     {
       "id": "q58",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which mobile risk comes from installing apps from outside the official store?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Containerization"
-        },
-        {
-          "id": "B",
-          "text": "Sideloading"
-        },
-        {
-          "id": "C",
-          "text": "Tethering"
-        },
-        {
-          "id": "D",
-          "text": "Geofencing"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:app[ -]+)?side[ -]?loading)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "sideloading",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "The store's checks are skipped. Company phone management can block it."
     },
     {
       "id": "q59",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker adds wrong examples to the data that a spam filter learns from. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Prompt injection"
-        },
-        {
-          "id": "B",
-          "text": "Model inversion"
-        },
-        {
-          "id": "C",
-          "text": "Hallucination"
-        },
-        {
-          "id": "D",
-          "text": "Data poisoning"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:training[ -]+)?data[ -]+poisoning(?:[ -]+attack)?|poisoning(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "data poisoning",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "The model then learns the wrong lesson. Check where training data comes from and who can change it."
     },
     {
       "id": "q60",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Someone uses only tools that are already on the computer, such as PowerShell and WMI. What is this way of working called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Living off the land"
-        },
-        {
-          "id": "B",
-          "text": "Zero-day exploitation"
-        },
-        {
-          "id": "C",
-          "text": "Card cloning"
-        },
-        {
-          "id": "D",
-          "text": "Typosquatting"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:living|live)[ -]+off[ -]+the[ -]+land(?:[ -]+(?:attack|technique))?|LOTL|LOL[ -]?bins?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "living off the land",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "Nothing new is installed, so antivirus has little to find. Look for unusual use of normal tools."
@@ -1826,54 +1449,28 @@
     },
     {
       "id": "q65",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Data on a laptop's disk is encrypted. Which state of data does this protect?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Data in motion"
-        },
-        {
-          "id": "B",
-          "text": "Data in transit"
-        },
-        {
-          "id": "C",
-          "text": "Data at rest"
-        },
-        {
-          "id": "D",
-          "text": "Data in use"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:data[ -]+)?at[ -]+rest)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "data at rest",
       "category": "Security Architecture",
       "difficulty": "entry",
       "explanation": "TLS protects data in transit. Data in use sits in memory and is the hardest to protect."
     },
     {
       "id": "q66",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "European customer data must stay in the EU, even when it is stored in the cloud. What is this about?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Data deduplication"
-        },
-        {
-          "id": "B",
-          "text": "Data masking"
-        },
-        {
-          "id": "C",
-          "text": "Data sovereignty"
-        },
-        {
-          "id": "D",
-          "text": "Data retention"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:data[ -]+)?(?:sovereignty|residency|locali[sz]ation))\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "data sovereignty",
       "category": "Security Architecture",
       "difficulty": "intermediate",
       "explanation": "Data falls under the laws of the place where it is stored. Cloud providers let you choose the region."
@@ -1907,27 +1504,14 @@
     },
     {
       "id": "q68",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "The power fails. What keeps the servers running until the generator has started?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A PDU"
-        },
-        {
-          "id": "B",
-          "text": "A second internet line"
-        },
-        {
-          "id": "C",
-          "text": "A surge protector"
-        },
-        {
-          "id": "D",
-          "text": "A UPS"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:UPS|uninterrupt[ia]ble[ -]+power[ -]+suppl(?:y|ies)(?:[ -]+\\(UPS\\))?|battery[ -]+backup)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a UPS",
       "category": "Security Architecture",
       "difficulty": "intermediate",
       "explanation": "A UPS runs on batteries for some minutes. A generator needs time to start, but can run for days."
@@ -2050,27 +1634,14 @@
     },
     {
       "id": "q73",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which method finds a hard-coded password before the program is even run?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Static code analysis"
-        },
-        {
-          "id": "B",
-          "text": "A penetration test"
-        },
-        {
-          "id": "C",
-          "text": "A web application firewall"
-        },
-        {
-          "id": "D",
-          "text": "A port scan"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:SAST|static(?:[ -]+application[ -]+security|[ -]+code)?[ -]+(?:testing|analysis)|static[ -]+application[ -]+security[ -]+testing(?:[ -]+\\(SAST\\))?|(?:source[ -]+)?code[ -]+(?:review|scan|analysis))\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "static code analysis",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Static analysis reads the source code. It can run on every change, so the mistake never reaches production."
@@ -2131,27 +1702,14 @@
     },
     {
       "id": "q76",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which access model lets the owner of a file decide who may open it?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Role-based access control"
-        },
-        {
-          "id": "B",
-          "text": "Attribute-based access control"
-        },
-        {
-          "id": "C",
-          "text": "Discretionary access control"
-        },
-        {
-          "id": "D",
-          "text": "Mandatory access control"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:discretionary(?:[ -]+access[ -]+control)?(?:[ -]+\\(DAC\\))?|DAC)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "discretionary access control",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Mandatory access control uses labels that the owner can't change, such as Secret. Attribute-based control looks at things like time, place and device."
@@ -2266,54 +1824,28 @@
     },
     {
       "id": "q81",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which log shows best that a laptop asked for the address of a known malicious domain?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The door access log"
-        },
-        {
-          "id": "B",
-          "text": "The print server log"
-        },
-        {
-          "id": "C",
-          "text": "The DNS log"
-        },
-        {
-          "id": "D",
-          "text": "The database log"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:DNS(?:[ -]+(?:server|resolver|query|queries))?(?:[ -]+logs?)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the DNS log",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Nearly every connection begins with a name lookup. DNS filtering can also block it at that point."
     },
     {
       "id": "q82",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Files and mail about a court case must not be deleted, although the retention period is over. What is this order called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A data subject request"
-        },
-        {
-          "id": "B",
-          "text": "A chain of custody"
-        },
-        {
-          "id": "C",
-          "text": "A legal hold"
-        },
-        {
-          "id": "D",
-          "text": "A retention label"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:legal|litigation)[ -]+hold(?:[ -]+(?:order|notice))?|(?:legal|litigation)[ -]+preservation(?:[ -]+order)?|preservation[ -]+order)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a legal hold",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Legal holds come before the normal rules for deleting data. IT has to turn off automatic deletion for them."
@@ -2350,27 +1882,14 @@
     },
     {
       "id": "q84",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which analysis finds out how long the company can do without each of its processes?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A vulnerability scan"
-        },
-        {
-          "id": "B",
-          "text": "A business impact analysis"
-        },
-        {
-          "id": "C",
-          "text": "A code review"
-        },
-        {
-          "id": "D",
-          "text": "A gap analysis"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:business[ -]+impact[ -]+(?:analysis|assessment)(?:[ -]+\\(BIA\\))?|BIA)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a business impact analysis",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "It gives the recovery time for each process, and the order in which to restore them."
@@ -2404,108 +1923,56 @@
     },
     {
       "id": "q86",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Before signing a contract, a company wants the right to check the supplier's security itself. Which clause does it need?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A non-compete clause"
-        },
-        {
-          "id": "B",
-          "text": "A termination clause"
-        },
-        {
-          "id": "C",
-          "text": "A right-to-audit clause"
-        },
-        {
-          "id": "D",
-          "text": "A force majeure clause"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:right[ -]+to[ -]+)?audit(?:[ -]+(?:clause|rights?))?|right[ -]+to[ -]+audit)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a right-to-audit clause",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "Without it, the supplier can refuse. Many suppliers offer an independent report, such as SOC 2, instead."
     },
     {
       "id": "q87",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which document describes the work, the results and the dates for one project under a larger contract?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A master service agreement"
-        },
-        {
-          "id": "B",
-          "text": "A non-disclosure agreement"
-        },
-        {
-          "id": "C",
-          "text": "A memorandum of understanding"
-        },
-        {
-          "id": "D",
-          "text": "A statement of work"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:statement[ -]+of[ -]+work(?:[ -]+\\(SOW\\))?|SOW|work[ -]+order(?:[ -]+\\(WO\\))?|WO)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a statement of work",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "The master agreement sets the general terms once. Each project then gets its own statement of work."
     },
     {
       "id": "q88",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An auditor checks 25 out of 3,000 changes. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Tokenization"
-        },
-        {
-          "id": "B",
-          "text": "Benchmarking"
-        },
-        {
-          "id": "C",
-          "text": "Sampling"
-        },
-        {
-          "id": "D",
-          "text": "Attestation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:audit|random|statistical)[ -]+)?(?:sampling|sample))\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "sampling",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "A sample picked at random gives a fair view without checking everything."
     },
     {
       "id": "q89",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In a penetration test, the testers get the network plans and source code beforehand. What kind of test is it?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A passive test"
-        },
-        {
-          "id": "B",
-          "text": "A known environment test"
-        },
-        {
-          "id": "C",
-          "text": "A physical test"
-        },
-        {
-          "id": "D",
-          "text": "An unknown environment test"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:fully[ -]+)?known(?:[ -]+environment)?(?:[ -]+(?:test|testing|penetration[ -]+test|pentest))?|(?:white|crystal|clear) ?-?box(?:[ -]+(?:test|testing|penetration[ -]+test|pentest))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a known environment test",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "It saves time and goes deeper. In an unknown environment the testers start with as little as an outsider."
@@ -2539,27 +2006,14 @@
     },
     {
       "id": "q91",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which part of the CIA triad does ransomware attack first, when it locks a hospital's files?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Confidentiality"
-        },
-        {
-          "id": "B",
-          "text": "Integrity of the network"
-        },
-        {
-          "id": "C",
-          "text": "Availability"
-        },
-        {
-          "id": "D",
-          "text": "Non-repudiation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:availability)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "availability",
       "category": "General Security Concepts",
       "difficulty": "entry",
       "explanation": "The files still exist, but nobody can use them. If the attackers copied them as well, confidentiality is lost too."
@@ -2591,27 +2045,14 @@
     },
     {
       "id": "q93",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In a zero trust design, which part makes the decision to allow or refuse a request?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The data plane"
-        },
-        {
-          "id": "B",
-          "text": "The policy enforcement point"
-        },
-        {
-          "id": "C",
-          "text": "The implicit trust zone"
-        },
-        {
-          "id": "D",
-          "text": "The policy engine"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:policy[ -]+engine(?:[ -]+\\(PE\\))?|PE|policy[ -]+decision[ -]+point(?:[ -]+\\(PDP\\))?|PDP)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "the policy engine",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "The policy engine decides, the policy administrator passes the decision on, and the enforcement point opens or closes the connection."
@@ -2672,27 +2113,14 @@
     },
     {
       "id": "q96",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Grace and Ada have never met. Which method lets them agree on a shared secret over a public network?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Salting both of the passwords"
-        },
-        {
-          "id": "B",
-          "text": "Diffie-Hellman key exchange"
-        },
-        {
-          "id": "C",
-          "text": "AES in GCM mode"
-        },
-        {
-          "id": "D",
-          "text": "SHA-256 hashing"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:elliptic[ -]+curve[ -]+)?diffie ?(?:-|–|/)? ?hellman(?:[ -]+key[ -]+(?:exchange|agreement))?|(?:EC)?DHE?(?:[ -]+key[ -]+exchange)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "Diffie-Hellman key exchange",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "Both sides send only public values, and each works out the same secret. AES needs such a shared key before it can start."
@@ -2726,27 +2154,14 @@
     },
     {
       "id": "q98",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which property means that a key stolen today can't decrypt traffic recorded last month?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Certificate pinning"
-        },
-        {
-          "id": "B",
-          "text": "Key stretching"
-        },
-        {
-          "id": "C",
-          "text": "Key escrow"
-        },
-        {
-          "id": "D",
-          "text": "Perfect forward secrecy"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:perfect[ -]+)?forward[ -]+secrecy(?:[ -]+\\(PFS\\))?|PFS)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "perfect forward secrecy",
       "category": "General Security Concepts",
       "difficulty": "intermediate",
       "explanation": "Every session uses its own temporary keys, which are thrown away. TLS 1.3 always works this way."
@@ -2861,27 +2276,14 @@
     },
     {
       "id": "q103",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A server runs software whose maker stopped publishing fixes last year. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "End-of-life software"
-        },
-        {
-          "id": "B",
-          "text": "A misconfiguration"
-        },
-        {
-          "id": "C",
-          "text": "A zero-day flaw"
-        },
-        {
-          "id": "D",
-          "text": "Shadow IT"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:end[ -]+of[ -]+(?:life|support)(?:[ -]+(?:software|system))?(?:[ -]+\\(EO[LS]\\))?|EO[LS]L?(?:[ -]+software)?|(?:legacy|unsupported|outdated|obsolete)(?:[ -]+(?:software|system))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "end-of-life software",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "New flaws will be found but never fixed. Replace it, or isolate it until it can be replaced."
@@ -3167,27 +2569,14 @@
     },
     {
       "id": "q114",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "The network is down, and administrators can still reach the routers over a separate link. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Load balancing"
-        },
-        {
-          "id": "B",
-          "text": "Load balancing between links"
-        },
-        {
-          "id": "C",
-          "text": "Out-of-band management"
-        },
-        {
-          "id": "D",
-          "text": "Split tunneling"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:out[ -]+of[ -]+band(?:[ -]+(?:management|access|network))?(?:[ -]+\\(OOBM?\\))?|OOBM?(?:[ -]+management)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "out-of-band management",
       "category": "Security Architecture",
       "difficulty": "intermediate",
       "explanation": "It works when the normal network doesn't, and it keeps management traffic away from users."
@@ -3221,27 +2610,14 @@
     },
     {
       "id": "q116",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A support screen shows a card number as **** **** **** 4242. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Encryption"
-        },
-        {
-          "id": "B",
-          "text": "Tokenization"
-        },
-        {
-          "id": "C",
-          "text": "Data masking"
-        },
-        {
-          "id": "D",
-          "text": "Hashing"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:data|card|PAN|number)[ -]+)?mask(?:ing|ed)|truncation)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "data masking",
       "category": "Security Architecture",
       "difficulty": "entry",
       "explanation": "Masking hides part of the value from the viewer. A token would replace the number with a different value."
@@ -3273,81 +2649,42 @@
     },
     {
       "id": "q118",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A disk fails on average once every 50,000 hours. Which measure is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "MTTR"
-        },
-        {
-          "id": "B",
-          "text": "RTO"
-        },
-        {
-          "id": "C",
-          "text": "MTBF"
-        },
-        {
-          "id": "D",
-          "text": "RPO"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:MTBF|mean[ -]+time[ -]+(?:between|before)[ -]+failures?(?:[ -]+\\(MTBF\\))?|MTTF|mean[ -]+time[ -]+to[ -]+failure)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "MTBF",
       "category": "Security Architecture",
       "difficulty": "intermediate",
       "explanation": "Mean time between failures says how often something breaks. MTTR says how long a repair takes."
     },
     {
       "id": "q119",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Two firewalls share the traffic, and either can take all of it if the other fails. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A warm site"
-        },
-        {
-          "id": "B",
-          "text": "A cold site"
-        },
-        {
-          "id": "C",
-          "text": "An active-active cluster"
-        },
-        {
-          "id": "D",
-          "text": "An active-passive cluster"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:active ?(?:-|–|/|to)? ?active(?:[ -]+(?:cluster|clustering|pair|failover|setup|configuration|HA|high[ -]+availability))?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "an active-active cluster",
       "category": "Security Architecture",
       "difficulty": "intermediate",
       "explanation": "In an active-passive pair, the second device only waits. Active-active uses both."
     },
     {
       "id": "q120",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which control lets only approved programs run on a computer?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A content filter"
-        },
-        {
-          "id": "B",
-          "text": "A port scanner"
-        },
-        {
-          "id": "C",
-          "text": "An application allow list"
-        },
-        {
-          "id": "D",
-          "text": "An intrusion detection system"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:application|app|program|software)[ -]+)?(?:allow|white)[ -]?list(?:ing)?|application[ -]+control)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "an application allow list",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Everything that isn't on the list is refused, including malware nobody has seen before."
@@ -3381,81 +2718,42 @@
     },
     {
       "id": "q122",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A laptop without current updates connects to the office network and ends up in a repair network. Which control did this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Network access control"
-        },
-        {
-          "id": "B",
-          "text": "A proxy server"
-        },
-        {
-          "id": "C",
-          "text": "A honeypot"
-        },
-        {
-          "id": "D",
-          "text": "Data loss prevention"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:network[ -]+(?:access|admission)[ -]+control(?:[ -]+\\(NAC\\))?|NAC)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "network access control",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "NAC checks a device before it lets it in. Devices that fail get a place where they can be updated."
     },
     {
       "id": "q123",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A used server disk must be thrown away. Which step proves later that it was done properly?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A purchase order"
-        },
-        {
-          "id": "B",
-          "text": "A new asset label"
-        },
-        {
-          "id": "C",
-          "text": "A certificate of destruction"
-        },
-        {
-          "id": "D",
-          "text": "A backup of the disk"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:certificate|certification)[ -]+of[ -]+(?:destruction|disposal|sanitization)|destruction[ -]+certificate)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a certificate of destruction",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "The company that shreds the disk certifies which serial numbers were destroyed, and when."
     },
     {
       "id": "q124",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A company pays strangers who report flaws under published rules. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A bug bounty program"
-        },
-        {
-          "id": "B",
-          "text": "A service level agreement"
-        },
-        {
-          "id": "C",
-          "text": "A red team exercise"
-        },
-        {
-          "id": "D",
-          "text": "A tabletop exercise"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:bug|vulnerability)[ -]+(?:bounty|reward)(?:[ -]+program(?:me)?)?|bounty[ -]+program(?:me)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "a bug bounty program",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "The rules say what may be tested. A disclosure policy without payment works in a similar way."
@@ -3499,27 +2797,14 @@
     },
     {
       "id": "q126",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which protocol sends log messages from routers and Linux servers to a central collector?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "NetFlow"
-        },
-        {
-          "id": "B",
-          "text": "SCAP"
-        },
-        {
-          "id": "C",
-          "text": "Syslog"
-        },
-        {
-          "id": "D",
-          "text": "SNMP"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:r|ng[ -]+)?syslog(?:[ -]+ng)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "Syslog",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Syslog traditionally uses UDP 514. Use TLS where the messages must not be read or lost."
@@ -3578,27 +2863,14 @@
     },
     {
       "id": "q129",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Access is allowed only if the user is a nurse, the device is managed and it is daytime. Which model is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Discretionary access control"
-        },
-        {
-          "id": "B",
-          "text": "Mandatory access control"
-        },
-        {
-          "id": "C",
-          "text": "Attribute-based access control"
-        },
-        {
-          "id": "D",
-          "text": "Role-based access control"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:attribute[ -]+based(?:[ -]+access[ -]+control)?(?:[ -]+\\(ABAC\\))?|ABAC)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "attribute-based access control",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Attributes of the user, the device and the situation are combined. Roles alone would only look at 'nurse'."
@@ -3689,27 +2961,14 @@
     },
     {
       "id": "q133",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In which phase of incident response are backups restored and systems watched closely?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Recovery"
-        },
-        {
-          "id": "B",
-          "text": "Identification"
-        },
-        {
-          "id": "C",
-          "text": "Containment"
-        },
-        {
-          "id": "D",
-          "text": "Preparation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:recover(?:y|ing)?(?:[ -]+phase)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "recovery",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Recovery comes after the cause is removed. Watching closely shows whether the attacker returns."
@@ -3743,27 +3002,14 @@
     },
     {
       "id": "q135",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which document tells staff what they may and may not do with company computers?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The change management log"
-        },
-        {
-          "id": "B",
-          "text": "The service level agreement"
-        },
-        {
-          "id": "C",
-          "text": "The acceptable use policy"
-        },
-        {
-          "id": "D",
-          "text": "The business continuity plan"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:acceptable|fair)[ -]+use(?:[ -]+policy)?(?:[ -]+\\(AUP\\))?|AUP)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the acceptable use policy",
       "category": "Program Management & Oversight",
       "difficulty": "entry",
       "explanation": "Staff usually sign it before they get an account."
@@ -3797,54 +3043,28 @@
     },
     {
       "id": "q137",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A company accepts a little more risk than usual to enter a new market. What does the board describe with this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Its exposure factor"
-        },
-        {
-          "id": "B",
-          "text": "Its residual risk"
-        },
-        {
-          "id": "C",
-          "text": "Its recovery point objective"
-        },
-        {
-          "id": "D",
-          "text": "Its risk appetite"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:risk[ -]+appetite|appetite)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "its risk appetite",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "Appetite is the risk an organization is willing to take. Residual risk is what remains after controls."
     },
     {
       "id": "q138",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Two companies plan to talk about a secret product. Which agreement should they sign first?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A business partnership agreement"
-        },
-        {
-          "id": "B",
-          "text": "A service level agreement"
-        },
-        {
-          "id": "C",
-          "text": "A non-disclosure agreement"
-        },
-        {
-          "id": "D",
-          "text": "A statement of work"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:mutual[ -]+)?(?:non[ -]?disclosure|confidentiality)[ -]+agreement(?:[ -]+\\(M?NDA\\))?|M?NDA)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a non-disclosure agreement",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "An NDA protects what is said before any contract about the work exists."
@@ -3882,27 +3102,14 @@
     },
     {
       "id": "q140",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A supplier shows a report by an independent auditor about its controls over a whole year. Which report is it most likely?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "SOC 2 Type II"
-        },
-        {
-          "id": "B",
-          "text": "A penetration test proposal"
-        },
-        {
-          "id": "C",
-          "text": "SOC 2 Type I"
-        },
-        {
-          "id": "D",
-          "text": "A self-assessment"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:SOC ?2 ?,? ?(?:type[ -]+)?(?:2|II))\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "SOC 2 Type II",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "Type I looks at one moment. Type II checks that the controls worked over a period of time."
@@ -3936,27 +3143,14 @@
     },
     {
       "id": "q142",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which two things does a risk rating for a threat usually combine?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Cost and license"
-        },
-        {
-          "id": "B",
-          "text": "Distance and speed"
-        },
-        {
-          "id": "C",
-          "text": "Age and color"
-        },
-        {
-          "id": "D",
-          "text": "Likelihood and impact"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:likelihood|probability) ?(?:and|x|×|times|,|&|/|\\*|[ -]+) ?(?:impact|severity|consequence)|impact ?(?:and|x|×|times|,|&|/|\\*|[ -]+) ?(?:likelihood|probability))\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "likelihood and impact",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "A rare event with a huge impact can matter as much as a common one with a small impact."
@@ -3990,27 +3184,14 @@
     },
     {
       "id": "q144",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which source of threat intelligence is shared among companies of one industry?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A CSR"
-        },
-        {
-          "id": "B",
-          "text": "An ISAC"
-        },
-        {
-          "id": "C",
-          "text": "A CMDB"
-        },
-        {
-          "id": "D",
-          "text": "An SLA"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:ISACs?|information[ -]+sharing[ -]+(?:and|&)[ -]+analysis[ -]+(?:center|centre|organi[sz]ation)s?(?:[ -]+\\(ISA[CO]\\))?|ISAO)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "an ISAC",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "Information sharing and analysis centers exist for banks, hospitals, energy and others."
@@ -4044,27 +3225,14 @@
     },
     {
       "id": "q146",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A group takes down a ministry's web site to protest against a law. Which kind of actor is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Hacktivists"
-        },
-        {
-          "id": "B",
-          "text": "Organized crime"
-        },
-        {
-          "id": "C",
-          "text": "Accidental insiders"
-        },
-        {
-          "id": "D",
-          "text": "Competitors"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:hacktivi(?:sts?|sm)(?:[ -]+group)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "hacktivists",
       "category": "Threats, Vulnerabilities & Attacks",
       "difficulty": "intermediate",
       "explanation": "They act for a political or social cause and usually want attention."
@@ -4189,27 +3357,14 @@
     },
     {
       "id": "q151",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which tool set lets a team check computers against a security baseline automatically?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "SNMP"
-        },
-        {
-          "id": "B",
-          "text": "SCAP"
-        },
-        {
-          "id": "C",
-          "text": "SAML"
-        },
-        {
-          "id": "D",
-          "text": "SMTP"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:SCAP|security[ -]+content[ -]+automation[ -]+protocol(?:[ -]+\\(SCAP\\))?|openSCAP)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "SCAP",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "The Security Content Automation Protocol describes settings and flaws in a form that tools can read."
@@ -4378,27 +3533,14 @@
     },
     {
       "id": "q158",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which source shows exactly what was sent over the network, byte for byte?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A firewall's rule list"
-        },
-        {
-          "id": "B",
-          "text": "NetFlow records"
-        },
-        {
-          "id": "C",
-          "text": "A vulnerability report"
-        },
-        {
-          "id": "D",
-          "text": "A packet capture"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:full[ -]+)?packet[ -]+(?:capture|dump|trace|log)s?|pcaps?(?:[ -]+file)?|full[ -]+packet[ -]+capture|network[ -]+capture|wireshark(?:[ -]+capture)?|tcpdump)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a packet capture",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "It needs a lot of storage, so it is often kept for a few days only."
@@ -4486,27 +3628,14 @@
     },
     {
       "id": "q162",
-      "type": "multiple-choice",
-      "prompt": "Which formula gives the annual loss expectancy (ALE)?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Asset value divided by ARO"
-        },
-        {
-          "id": "B",
-          "text": "RTO times RPO"
-        },
-        {
-          "id": "C",
-          "text": "SLE plus ARO"
-        },
-        {
-          "id": "D",
-          "text": "SLE times ARO"
-        }
+      "type": "command",
+      "prompt": "The annual loss expectancy (ALE) is the product of two figures. Type the formula.",
+      "accept": [
+        "(?:(?:ALE ?= ?)?(?:SLE|single loss expectancy) ?(?:\\*|x|×|times|multiplied by|by) ?(?:ARO|annual(?:i[sz]ed)? rate of occurrence)|(?:ALE ?= ?)?(?:ARO|annual(?:i[sz]ed)? rate of occurrence) ?(?:\\*|x|×|times|multiplied by|by) ?(?:SLE|single loss expectancy))\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "SLE × ARO",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "SLE is the loss from one event, and ARO is how often it happens in a year."
@@ -4540,27 +3669,14 @@
     },
     {
       "id": "q164",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which document sets out how a penetration tester may work and when?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The rules of engagement"
-        },
-        {
-          "id": "B",
-          "text": "The service level agreement"
-        },
-        {
-          "id": "C",
-          "text": "The data retention policy"
-        },
-        {
-          "id": "D",
-          "text": "The memorandum of understanding"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:rules[ -]+of[ -]+engagement(?:[ -]+\\(RoE\\))?(?:[ -]+document)?|RoE)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "the rules of engagement",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "It lists targets, times, methods and contacts."
@@ -4594,27 +3710,14 @@
     },
     {
       "id": "q166",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A new employee signs that they have read the security rules. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Provisioning"
-        },
-        {
-          "id": "B",
-          "text": "Attestation"
-        },
-        {
-          "id": "C",
-          "text": "Federation"
-        },
-        {
-          "id": "D",
-          "text": "Tokenization"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:attest(?:ation|ing)?|(?:policy[ -]+|signed[ -]+)?acknowledg(?:e)?ment)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "attestation",
       "category": "Program Management & Oversight",
       "difficulty": "intermediate",
       "explanation": "It shows that the person knew the rules, which matters in an audit or a dispute."

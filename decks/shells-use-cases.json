@@ -15,60 +15,33 @@
   "questions": [
     {
       "id": "bash",
-      "type": "multiple-choice",
+      "type": "command",
       "lesson": "bash (Bourne Again SHell, 1989) is the default login shell on most Linux distributions and the language of most shell scripts (#!/bin/bash). Learn it once and it works on servers, containers and CI runners.",
       "prompt": "You SSH into a typical Ubuntu server. Which shell are you most likely in?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "zsh"
-        },
-        {
-          "id": "B",
-          "text": "bash"
-        },
-        {
-          "id": "C",
-          "text": "PowerShell"
-        },
-        {
-          "id": "D",
-          "text": "fish"
-        }
+      "accept": [
+        "bash",
+        "/bin/bash"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Linux and Unix",
       "difficulty": "entry",
-      "timeLimit": 15,
+      "timeLimit": 25,
       "explanation": "bash is the default on Ubuntu, Debian, RHEL and most others."
     },
     {
       "id": "zsh",
-      "type": "multiple-choice",
+      "type": "command",
       "lesson": "macOS is Darwin, a BSD-based Unix. Apple switched the default shell from bash 3.2 to zsh in 2019. zsh reads almost all bash commands, and adds better completion, globbing and themes (oh-my-zsh). Its prompt usually ends in %.",
       "prompt": "Since macOS Catalina (2019), what is the default shell in Terminal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "bash"
-        },
-        {
-          "id": "B",
-          "text": "zsh"
-        },
-        {
-          "id": "C",
-          "text": "tcsh"
-        },
-        {
-          "id": "D",
-          "text": "sh"
-        }
+      "accept": [
+        "zsh",
+        "/bin/zsh",
+        "z shell"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "macOS (Darwin)",
       "difficulty": "entry",
-      "timeLimit": 15,
+      "timeLimit": 25,
       "explanation": "zsh became the default in Catalina; scripts written for bash still run with bash."
     },
     {
@@ -160,58 +133,31 @@
     },
     {
       "id": "equiv1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which PowerShell cmdlet does the job of bash's grep?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Get-Content"
-        },
-        {
-          "id": "B",
-          "text": "Select-String"
-        },
-        {
-          "id": "C",
-          "text": "Where-Object"
-        },
-        {
-          "id": "D",
-          "text": "Find-Item"
-        }
+      "shell": "PS>",
+      "accept": [
+        "Select-String",
+        "sls"
       ],
-      "answer": "B",
+      "language": "powershell",
       "category": "Translating",
       "difficulty": "entry",
-      "timeLimit": 15,
+      "timeLimit": 25,
       "explanation": "Select-String (alias sls) searches text in strings and files. In CMD it is findstr."
     },
     {
       "id": "equiv2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In CMD, which command prints a text file to the screen (like cat)?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "print"
-        },
-        {
-          "id": "B",
-          "text": "type"
-        },
-        {
-          "id": "C",
-          "text": "show"
-        },
-        {
-          "id": "D",
-          "text": "echo"
-        }
+      "shell": "C:\\>",
+      "accept": [
+        "type"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Translating",
       "difficulty": "entry",
-      "timeLimit": 15,
+      "timeLimit": 25,
       "explanation": "type FILE. In PowerShell, Get-Content (aliases cat, type, gc)."
     },
     {

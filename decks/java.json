@@ -12,27 +12,12 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "6"
-        },
-        {
-          "id": "B",
-          "text": "33"
-        },
-        {
-          "id": "C",
-          "text": "123"
-        },
-        {
-          "id": "D",
-          "text": "It doesn't compile"
-        }
+      "accept": [
+        "33"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "IO.println(1 + 2 + \"3\");",
       "category": "Text",
       "difficulty": "entry",
@@ -40,27 +25,14 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
-      "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "-4, then 1"
-        },
-        {
-          "id": "B",
-          "text": "-3.5, then 0"
-        },
-        {
-          "id": "C",
-          "text": "-3, then 1"
-        },
-        {
-          "id": "D",
-          "text": "-3, then -1"
-        }
+      "type": "command",
+      "prompt": "What does this print? Type the two numbers on one line.",
+      "accept": [
+        "(?:-3 ?,? ?(?:then |and )?-1)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "-3 -1",
       "code": "IO.println(-7 / 2);\nIO.println(-7 % 2);",
       "category": "Numbers",
       "difficulty": "intermediate",
@@ -96,27 +68,13 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2147483648"
-        },
-        {
-          "id": "B",
-          "text": "2147483647"
-        },
-        {
-          "id": "C",
-          "text": "-2147483648"
-        },
-        {
-          "id": "D",
-          "text": "It stops with an exception"
-        }
+      "accept": [
+        "-2147483648",
+        "-2,147,483,648"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "IO.println(Math.abs(Integer.MIN_VALUE));",
       "category": "Numbers",
       "difficulty": "expert",
@@ -152,27 +110,12 @@
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "B"
-        },
-        {
-          "id": "B",
-          "text": "A"
-        },
-        {
-          "id": "C",
-          "text": "66"
-        },
-        {
-          "id": "D",
-          "text": "It doesn't compile"
-        }
+      "accept": [
+        "B"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "char c = 'A';\nc++;\nIO.println(c);",
       "category": "Text",
       "difficulty": "intermediate",
@@ -180,27 +123,12 @@
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "ambar"
-        },
-        {
-          "id": "B",
-          "text": "amber"
-        },
-        {
-          "id": "C",
-          "text": "It doesn't compile"
-        },
-        {
-          "id": "D",
-          "text": "ember"
-        }
+      "accept": [
+        "ember"
       ],
-      "answer": "D",
+      "language": "text",
       "code": "String s = \"ember\";\ns.replace(\"e\", \"a\");\nIO.println(s);",
       "category": "Text",
       "difficulty": "entry",
@@ -236,27 +164,12 @@
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "4"
-        },
-        {
-          "id": "B",
-          "text": "2"
-        },
-        {
-          "id": "C",
-          "text": "3"
-        },
-        {
-          "id": "D",
-          "text": "5"
-        }
+      "accept": [
+        "2"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "IO.println(\"a,b,,\".split(\",\").length);",
       "category": "Text",
       "difficulty": "intermediate",
@@ -264,27 +177,12 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2"
-        },
-        {
-          "id": "B",
-          "text": "1"
-        },
-        {
-          "id": "C",
-          "text": "It doesn't compile"
-        },
-        {
-          "id": "D",
-          "text": "9"
-        }
+      "accept": [
+        "9"
       ],
-      "answer": "D",
+      "language": "text",
       "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[1] = 9;\nIO.println(a[1]);",
       "category": "Arrays",
       "difficulty": "entry",
@@ -292,27 +190,12 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "4"
-        },
-        {
-          "id": "B",
-          "text": "5"
-        },
-        {
-          "id": "C",
-          "text": "31"
-        },
-        {
-          "id": "D",
-          "text": "6"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "int[] a = {3, 1, 2};\nArrays.sort(a);\nIO.println(a[0] + a[a.length - 1]);",
       "category": "Arrays",
       "difficulty": "entry",
@@ -320,27 +203,12 @@
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "low"
-        },
-        {
-          "id": "B",
-          "text": "high"
-        },
-        {
-          "id": "C",
-          "text": "mid"
-        },
-        {
-          "id": "D",
-          "text": "midhigh"
-        }
+      "accept": [
+        "mid"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "int x = 5;\nString s = switch (x) {\n    case 1, 2, 3 -> \"low\";\n    case 4, 5, 6 -> \"mid\";\n    default -> \"high\";\n};\nIO.println(s);",
       "category": "Control flow",
       "difficulty": "entry",
@@ -348,27 +216,12 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "a"
-        },
-        {
-          "id": "B",
-          "text": "abc"
-        },
-        {
-          "id": "C",
-          "text": "ab"
-        },
-        {
-          "id": "D",
-          "text": "b"
-        }
+      "accept": [
+        "ab"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "int x = 1;\nswitch (x) {\n    case 1: IO.print(\"a\");\n    case 2: IO.print(\"b\"); break;\n    default: IO.print(\"c\");\n}",
       "category": "Control flow",
       "difficulty": "intermediate",
@@ -376,27 +229,12 @@
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "x1"
-        },
-        {
-          "id": "B",
-          "text": "1x"
-        },
-        {
-          "id": "C",
-          "text": "1"
-        },
-        {
-          "id": "D",
-          "text": "x"
-        }
+      "accept": [
+        "x1"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "int f() {\n    try {\n        return 1;\n    } finally {\n        IO.print(\"x\");\n    }\n}\n\nvoid main() {\n    IO.print(f());\n}",
       "category": "Errors",
       "difficulty": "intermediate",
@@ -404,27 +242,13 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "User@1b6d3586"
-        },
-        {
-          "id": "B",
-          "text": "ada"
-        },
-        {
-          "id": "C",
-          "text": "User[name=ada, password=***]"
-        },
-        {
-          "id": "D",
-          "text": "User[name=ada, password=s3cret]"
-        }
+      "accept": [
+        "User[name=ada, password=s3cret]"
       ],
-      "answer": "D",
+      "match": "code",
+      "language": "text",
       "code": "record User(String name, String password) {}\n\nvoid main() {\n    IO.println(new User(\"ada\", \"s3cret\"));\n}",
       "category": "Classes",
       "difficulty": "intermediate",
@@ -432,27 +256,14 @@
     },
     {
       "id": "q16",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which class should make a session ID that nobody can guess?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "java.util.Random"
-        },
-        {
-          "id": "B",
-          "text": "java.security.SecureRandom"
-        },
-        {
-          "id": "C",
-          "text": "java.util.concurrent.ThreadLocalRandom"
-        },
-        {
-          "id": "D",
-          "text": "java.lang.Math"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:java\\.security\\.)?SecureRandom)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "SecureRandom",
       "category": "Security",
       "difficulty": "entry",
       "explanation": "`Random`, `ThreadLocalRandom` and `Math.random()` can be predicted. They're made for speed, not for secrets."

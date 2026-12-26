@@ -36,23 +36,14 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "When configuring an IPv4 address on a Cisco IOS routing interface, the operational software displays the configuration parameter using a human-readable format separated by periods. What numerical base system characterizes this format?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Base-10"
-        },
-        {
-          "id": "B",
-          "text": "Base-16"
-        },
-        {
-          "id": "C",
-          "text": "Base-2"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:base[ -]?(?:10|ten)|(?:dotted[ -]+)?decimal|10)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "base-10",
       "category": "Number Bases",
       "difficulty": "entry",
       "explanation": "Human-readable IPv4 configurations use Dotted-Decimal notation, which maps 32 binary bits into four human-friendly Base-10 octets."
@@ -82,297 +73,136 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineering intern is studying bits and bytes. If a system calculates a value of 4 in decimal, what is its exact matching value represented in an 8-bit binary octet's lower bounds?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "00000010"
-        },
-        {
-          "id": "B",
-          "text": "00000100"
-        },
-        {
-          "id": "C",
-          "text": "00000110"
-        },
-        {
-          "id": "D",
-          "text": "00000101"
-        },
-        {
-          "id": "E",
-          "text": "00001001"
-        }
+      "accept": [
+        "00000100",
+        "100"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Binary column values run from right to left (1, 2, 4, 8...). Placing a 1 in the third column from the right evaluates cleanly to 4."
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "While auditing a routing table entry, you notice a specific internal metric flag evaluating to 9 in decimal. How does Cisco IOS represent this decimal integer in a binary bit configuration?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "00001011"
-        },
-        {
-          "id": "B",
-          "text": "00001001"
-        },
-        {
-          "id": "C",
-          "text": "00001100"
-        },
-        {
-          "id": "D",
-          "text": "00001010"
-        }
+      "accept": [
+        "00001001",
+        "1001"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Decimal 9 is calculated by adding the 8-bit column value and the 1-bit column value together (8 + 1 = 9), matching binary position 00001001."
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network security appliance logs a binary system flag reading 00001001. When translating this flag into your standard text-based ticketing system, what is its decimal value counterpart?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "9"
-        },
-        {
-          "id": "B",
-          "text": "7"
-        },
-        {
-          "id": "C",
-          "text": "1"
-        },
-        {
-          "id": "D",
-          "text": "5"
-        }
+      "accept": [
+        "9"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Unpacking binary 1001 yields a 1 in the '8' column and a 1 in the '1' column. Adding them together gives you a decimal value of 9."
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "When calculating subnet sizes for variable-length subnet masking (VLSM), you determine you must use 6 host bits to build your network segment. What is the evaluation of 2 to the 6th power (2^6)?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "32 potential variations"
-        },
-        {
-          "id": "B",
-          "text": "16 potential variations"
-        },
-        {
-          "id": "C",
-          "text": "128 potential variations"
-        },
-        {
-          "id": "D",
-          "text": "64 potential variations"
-        }
+      "accept": [
+        "64"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "2 raised to the 6th power calculates to 64 (2 * 2 * 2 * 2 * 2 * 2), defining total raw host combinations."
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer maps out three separate network expansions needing blocks governed by powers of 2. Respectively, what do the parameters 2^6, 2^3, and 2^4 mathematically evaluate to?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "8, 64, 16"
-        },
-        {
-          "id": "B",
-          "text": "64, 8, 16"
-        },
-        {
-          "id": "C",
-          "text": "16, 8, 64"
-        }
+      "accept": [
+        "(?:64[ ,]+8[ ,]+(?:and )?16)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "64, 8, 16",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Calculating the exponents sequentially: 2^6 equals 64, 2^3 equals 8, and 2^4 equals 16."
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
-      "prompt": "You are writing a standard access control list (ACL). You must convert the first octet of the IP address 192.168.1.1 into binary format. Which option is correct?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "11000000"
-        },
-        {
-          "id": "B",
-          "text": "10101100"
-        },
-        {
-          "id": "C",
-          "text": "00011111"
-        },
-        {
-          "id": "D",
-          "text": "00111000"
-        }
+      "type": "command",
+      "prompt": "You are writing a standard access control list (ACL). You must convert the first octet of the IP address 192.168.1.1 into binary format. Type the eight bits.",
+      "accept": [
+        "11000000"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "The value 192 turns on the first two high-order binary bits (128 + 64 = 192), making the remainder of the octet all zeroes."
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A loopback interface on a core router is assigned an address starting with decimal 128. What is the correct binary representation of the decimal value 128?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "11000000"
-        },
-        {
-          "id": "B",
-          "text": "10101100"
-        },
-        {
-          "id": "C",
-          "text": "10000000"
-        },
-        {
-          "id": "D",
-          "text": "00111000"
-        }
+      "accept": [
+        "10000000"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "The highest-order bit in a standard network octet carries a positional weight of 128. Turning this single bit on produces 10000000."
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A technician configures a custom subnet mask on a voice gateway and types out 240 as the third octet. What is the equivalent binary representation of 240?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "11001000"
-        },
-        {
-          "id": "B",
-          "text": "10101100"
-        },
-        {
-          "id": "C",
-          "text": "10001100"
-        },
-        {
-          "id": "D",
-          "text": "11110000"
-        }
+      "accept": [
+        "11110000"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Summing the first four bits from the left (128 + 64 + 32 + 16) equals exactly 240, yielding four consecutive high bits."
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "While debugging a packet drop on an edge device, an engineer spots an internal status parameter set to binary 00101100. What is this value in decimal format?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "192"
-        },
-        {
-          "id": "B",
-          "text": "240"
-        },
-        {
-          "id": "C",
-          "text": "52"
-        },
-        {
-          "id": "D",
-          "text": "44"
-        }
+      "accept": [
+        "44"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "The active bit columns in 00101100 are the 32, 8, and 4 columns. Adding these active weights (32 + 8 + 4) equals 44."
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network automation script extracts an interface mask value yielding a binary pattern of 11111100. What is the matching dotted-decimal value for this mask byte?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "192"
-        },
-        {
-          "id": "B",
-          "text": "240"
-        },
-        {
-          "id": "C",
-          "text": "252"
-        },
-        {
-          "id": "D",
-          "text": "44"
-        }
+      "accept": [
+        "252"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "A mask byte with six continuous bits turned on totals 252 (128 + 64 + 32 + 16 + 8 + 4), common in point-to-point /30 link allocations."
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A Cisco router's second octet of a configuration string contains the binary pattern 10101000. What is the correct decimal conversion of this pattern?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "152"
-        },
-        {
-          "id": "B",
-          "text": "240"
-        },
-        {
-          "id": "C",
-          "text": "252"
-        },
-        {
-          "id": "D",
-          "text": "168"
-        }
+      "accept": [
+        "168"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Number Bases",
       "difficulty": "intermediate",
       "explanation": "Activating the 128, 32, and 8 positional bit columns (128 + 32 + 8) computes to 168, commonly seen in 192.168.0.0 private blocks."
@@ -417,459 +247,221 @@
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network consultant advises an administrator to follow standard campus LAN design templates and size standard access VLANs to utilize a /24 prefix. How many valid, assignable host IP addresses does this design target provide per VLAN?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "254 assignable host addresses"
-        },
-        {
-          "id": "B",
-          "text": "62 assignable host addresses"
-        },
-        {
-          "id": "C",
-          "text": "2 assignable host addresses"
-        },
-        {
-          "id": "D",
-          "text": "30 assignable host addresses"
-        }
+      "accept": [
+        "254"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "intermediate",
       "explanation": "A /24 subnet contains 256 total IP addresses. Subtracting the network ID and broadcast address leaves 254 valid endpoints for end users."
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A site designer maps out restricted segments for engineering server clusters or modern high-density corporate WLAN infrastructure profiles. Which standard subnet size target provides up to 62 assignable host IP allocations?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A /24 subnet block"
-        },
-        {
-          "id": "B",
-          "text": "A /26 subnet block"
-        },
-        {
-          "id": "C",
-          "text": "A /30 subnet block"
-        },
-        {
-          "id": "D",
-          "text": "A /27 subnet block"
-        }
+      "accept": [
+        "/26",
+        "26",
+        "255.255.255.192"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "A /26 prefix provides 6 bits for hosts. 2^6 equals 64 total addresses. Subtracting 2 yields exactly 62 usable host addresses."
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrative requirement specifies setting up a multipoint frame or specialized non-broadcast branch cluster network. Which subnetting layout naturally supports a safe threshold of up to 30 usable endpoints?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/26 subnet layout"
-        },
-        {
-          "id": "B",
-          "text": "/24 subnet layout"
-        },
-        {
-          "id": "C",
-          "text": "/30 subnet layout"
-        },
-        {
-          "id": "D",
-          "text": "/27 subnet layout"
-        }
+      "accept": [
+        "/27",
+        "27",
+        "255.255.255.224"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "A /27 mask gives you 5 host bits. 2^5 calculates to 32 total addresses. After removing the network and broadcast addresses, you get 30 usable hosts."
     },
     {
       "id": "q20",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer needs to review inherited classful routing configurations. What is the classic, native default subnet mask applied to a standard Class A address block?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255.0.0.0"
-        },
-        {
-          "id": "B",
-          "text": "255.255.0.0"
-        },
-        {
-          "id": "C",
-          "text": "255.255.255.0"
-        },
-        {
-          "id": "D",
-          "text": "255.255.255.255"
-        }
+      "accept": [
+        "255.0.0.0",
+        "/8"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "entry",
       "explanation": "Class A addresses (ranging from 1.0.0.0 to 126.0.0.0) possess a default classful subnet mask assignment of 255.0.0.0, or prefix length /8."
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "While studying legacy IP assignment guidelines, an engineer configures an address within the Class C spectrum. What default subnet mask natively applies to a Class C block?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255.0.0.0"
-        },
-        {
-          "id": "B",
-          "text": "255.255.0.0"
-        },
-        {
-          "id": "C",
-          "text": "255.255.255.0"
-        },
-        {
-          "id": "D",
-          "text": "255.255.255.255"
-        }
+      "accept": [
+        "255.255.255.0",
+        "/24"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "entry",
       "explanation": "Class C networks (ranging from 192.0.0.0 to 223.255.255.0) use a standard default classful subnet mask layout of 255.255.255.0 (/24)."
     },
     {
       "id": "q22",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A router interface is processing a classful packet destined for an address in the 172.16.0.0 range. What default mask governs standard Class B network topologies?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255.0.0.0"
-        },
-        {
-          "id": "B",
-          "text": "255.255.0.0"
-        },
-        {
-          "id": "C",
-          "text": "255.255.255.0"
-        },
-        {
-          "id": "D",
-          "text": "255.255.255.255"
-        }
+      "accept": [
+        "255.255.0.0",
+        "/16"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "entry",
       "explanation": "Class B networks (spanning from 128.0.0.0 to 191.255.0.0) utilize a standard classful default mask of 255.255.0.0, or /16."
     },
     {
       "id": "q23",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A core engineer takes a standard classful /8 master network block and breaks it down into individual branch office subnets using a custom /24 architecture. How many bits were transitioned (borrowed) from host space to achieve this network segmentation?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "16 bits borrowed"
-        },
-        {
-          "id": "B",
-          "text": "8 bits borrowed"
-        },
-        {
-          "id": "C",
-          "text": "12 bits borrowed"
-        },
-        {
-          "id": "D",
-          "text": "22 bits borrowed"
-        }
+      "accept": [
+        "(?:16(?: bits)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "16",
       "category": "Subnetting",
       "difficulty": "intermediate",
       "explanation": "The calculation subtracts the original network prefix length from the new prefix length (24 - 8 = 16). 16 host bits were converted to network bits."
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An enterprise holds an old sub-allocated /12 network footprint. To optimize broadcast domains, engineers decide to carve this block into uniform /24 distribution clusters. How many bits must be borrowed?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "16 bits borrowed"
-        },
-        {
-          "id": "B",
-          "text": "8 bits borrowed"
-        },
-        {
-          "id": "C",
-          "text": "12 bits borrowed"
-        },
-        {
-          "id": "D",
-          "text": "22 bits borrowed"
-        }
+      "accept": [
+        "(?:12(?: bits)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "12",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "Subtracting the starting bits from the ending bits (24 - 12 = 12) shows that exactly 12 bits were borrowed from the host portion."
     },
     {
       "id": "q25",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "You are given a Class B private network block (/16). If you subnet this block exclusively into local access domains using a standard /24 prefix, how many unique subnets can you create?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "256 subnets"
-        },
-        {
-          "id": "B",
-          "text": "1024 subnets"
-        },
-        {
-          "id": "C",
-          "text": "512 subnets"
-        },
-        {
-          "id": "D",
-          "text": "128 subnets"
-        }
+      "accept": [
+        "256"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "Borrowing bits from a /16 to reach a /24 means 8 bits were taken. 2 to the 8th power (2^8) calculates to 256 unique subnets."
     },
     {
       "id": "q26",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrator plans to split a core Class A address allocation (/8) into unique regional routing zones using a /17 mask strategy. How many total subnets are produced by this specific VLSM expansion?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "256 subnets"
-        },
-        {
-          "id": "B",
-          "text": "1024 subnets"
-        },
-        {
-          "id": "C",
-          "text": "512 subnets"
-        },
-        {
-          "id": "D",
-          "text": "128 subnets"
-        }
+      "accept": [
+        "512"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "Subtracting the prefixes (17 - 8 = 9) reveals 9 borrowed bits. 2 raised to the 9th power (2^9) evaluates to exactly 512 subnets."
     },
     {
       "id": "q27",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A large data center design splits a /16 corporate supernet footprint into tighter, adjacent /23 virtualization zones. How many discrete operational subnets does this VLSM conversion generate?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "256 subnets"
-        },
-        {
-          "id": "B",
-          "text": "1024 subnets"
-        },
-        {
-          "id": "C",
-          "text": "512 subnets"
-        },
-        {
-          "id": "D",
-          "text": "128 subnets"
-        }
+      "accept": [
+        "128"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "Moving from a /16 prefix to a /23 prefix borrows 7 bits (23 - 16 = 7). 2 raised to the 7th power (2^7) yields exactly 128 subnets."
     },
     {
       "id": "q28",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Your organization is allocated the 172.16.0.0/16 private IP address workspace. If you slice this entire allocation into specialized engineering subnets using a /26 scheme, how many total networks can you build?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "512 subnets"
-        },
-        {
-          "id": "B",
-          "text": "128 subnets"
-        },
-        {
-          "id": "C",
-          "text": "1024 subnets"
-        },
-        {
-          "id": "D",
-          "text": "256 subnets"
-        }
+      "accept": [
+        "1024",
+        "1,024"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "expert",
       "explanation": "Subtracting network bits (26 - 16 = 10) indicates 10 borrowed bits. 2^10 evaluates to 1024 individual subnets available for assignment."
     },
     {
       "id": "q29",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer needs to provision point-to-point links across WAN endpoints using a Class C network range. How many efficient /30 point-to-point subnets can be built from this single Class C space?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "512 subnets"
-        },
-        {
-          "id": "B",
-          "text": "128 subnets"
-        },
-        {
-          "id": "C",
-          "text": "64 subnets"
-        },
-        {
-          "id": "D",
-          "text": "256 subnets"
-        }
+      "accept": [
+        "64"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "expert",
       "explanation": "A standard Class C network natively uses a /24 prefix. Transitioning from a /24 to a /30 borrows 6 bits. 2^6 equals 64 unique WAN point-to-point subnets."
     },
     {
       "id": "q30",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An enterprise architecture requires a minimum of 32 distinct subnets to segment departmental traffic within the 10.0.0.0/8 private allocation. Which subnet mask represents the most efficient VLSM design to meet this exact subnet count requirement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/10"
-        },
-        {
-          "id": "B",
-          "text": "/13"
-        },
-        {
-          "id": "C",
-          "text": "/24"
-        },
-        {
-          "id": "D",
-          "text": "/30"
-        }
+      "accept": [
+        "/13",
+        "13",
+        "255.248.0.0"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "expert",
       "explanation": "To achieve 32 subnets, you must borrow 5 bits (2^5 = 32). Adding 5 borrowed bits to the original /8 base prefix results in a highly efficient /13 mask."
     },
     {
       "id": "q31",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "You need to break up a Class B address space into at least 512 distinct isolated subnets for high-security container endpoints. Which subnet mask will accomplish this target with maximum efficiency?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/24"
-        },
-        {
-          "id": "B",
-          "text": "/30"
-        },
-        {
-          "id": "C",
-          "text": "/28"
-        },
-        {
-          "id": "D",
-          "text": "/25"
-        }
+      "accept": [
+        "/25",
+        "25",
+        "255.255.255.128"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "expert",
       "explanation": "A Class B base network starts at a /16 prefix. To get 512 subnets, you need 9 bits (2^9 = 512). Adding 9 bits to the baseline /16 prefix equals a /25 mask."
     },
     {
       "id": "q32",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer configures an interface on a Cisco Catalyst access switch with an IP address inside a standard /24 subnet profile. What is the maximum number of valid, assignable host IP addresses available to end-user devices within this subnet?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "256 usable host addresses"
-        },
-        {
-          "id": "B",
-          "text": "254 usable host addresses"
-        },
-        {
-          "id": "C",
-          "text": "64 usable host addresses"
-        },
-        {
-          "id": "D",
-          "text": "128 usable host addresses"
-        }
+      "accept": [
+        "254"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "intermediate",
       "explanation": "A /24 subnet contains 256 raw combinations. You must always subtract 2 addresses (the network address and the broadcast address), leaving 254 valid host assignments."
     },
     {
       "id": "q33",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer plans to provision a virtualization host inside a /20 network. What is the maximum number of usable host IP addresses available to allocate to virtual machine NICs in this segment?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "4096 usable host addresses"
-        },
-        {
-          "id": "B",
-          "text": "1024 usable host addresses"
-        },
-        {
-          "id": "C",
-          "text": "4094 usable host addresses"
-        },
-        {
-          "id": "D",
-          "text": "2048 usable host addresses"
-        }
+      "accept": [
+        "4094",
+        "4,094"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "expert",
       "explanation": "A /20 prefix leaves 12 bits for hosts (32 - 20 = 12). 2 to the 12th power (2^12) calculates to 4096. Subtracting 2 for network/broadcast boundaries leaves 4094 usable host assignments."
@@ -941,27 +533,14 @@
     },
     {
       "id": "q37",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A system administrator needs to provision an engineering laboratory VLAN that will support a total of 23 active endpoint host devices. What is the most efficient subnet mask prefix length to fulfill this host requirement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/30 prefix assignment"
-        },
-        {
-          "id": "B",
-          "text": "/24 prefix assignment"
-        },
-        {
-          "id": "C",
-          "text": "/28 prefix assignment"
-        },
-        {
-          "id": "D",
-          "text": "/27 prefix assignment"
-        }
+      "accept": [
+        "/27",
+        "27",
+        "255.255.255.224"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Subnetting",
       "difficulty": "advanced",
       "explanation": "A /28 prefix only yields 14 usable host IPs (16-2). A /27 prefix leaves 5 host bits, yielding 30 usable host IPs (32-2), which is the smallest block that safely fits 23 hosts."
@@ -1033,55 +612,30 @@
     },
     {
       "id": "q41",
-      "type": "multiple-choice",
-      "prompt": "A packet arrives at router R2 destined for the destination IP address 10.0.10.25. Given the routing table output below, which route entry will R2 select to forward the traffic?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "10.0.10.0/24 (Direct Connection)"
-        },
-        {
-          "id": "B",
-          "text": "10.0.10.16/28 (OSPF Route)"
-        },
-        {
-          "id": "C",
-          "text": "10.0.10.64/26 (OSPF Route)"
-        },
-        {
-          "id": "D",
-          "text": "0.0.0.0/0 (Static Default Gateway)"
-        }
+      "type": "command",
+      "prompt": "A packet arrives at router R2 destined for the destination IP address 10.0.10.25. Given the routing table output below, which prefix does R2 use to forward the traffic?",
+      "accept": [
+        "10.0.10.16/28",
+        "10.0.10.16"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "R2# show ip route\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nS*  0.0.0.0/0 [1/0] via 203.0.113.1\n    10.0.0.0/8 is variably subnetted, 6 subnets, 2 masks\nC       10.0.10.0/24 is directly connected, GigabitEthernet0/0\nL       10.0.10.2/32 is directly connected, GigabitEthernet0/0\nO       10.0.10.16/28 [110/4 ] via 10.0.123.3, GigabitEthernet2/0\nO       10.0.10.64/26 [110/7 ] via 10.0.123.3, GigabitEthernet2/0\nO       10.0.10.128/25 [110/3] via 10.0.123.3, GigabitEthernet2/0",
       "category": "Subnetting / Routing",
       "difficulty": "expert",
-      "explanation": "Cisco routers prioritize forwarding matching rules based on the 'longest prefix match'. The address 10.0.10.25 falls cleanly inside the 10.0.10.16/28 route (range .16 to .31), which has a more specific mask prefix than the /24 option."
+      "explanation": "Cisco routers prioritize forwarding matching rules based on the 'longest prefix match'. The address 10.0.10.25 falls cleanly inside the 10.0.10.16/28 route (range .16 to .31), which has a more specific mask prefix than the /24 route."
     },
     {
       "id": "q42",
-      "type": "multiple-choice",
-      "prompt": "An incoming packet hits a Cisco router targeting the destination host 10.0.0.37. The router table contains four distinct matching paths derived from different routing protocols. Which prefix entry will the router select to forward this packet?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The /26 route entry via 10.0.4.1"
-        },
-        {
-          "id": "B",
-          "text": "The /25 route entry via 10.0.1.1"
-        },
-        {
-          "id": "C",
-          "text": "The /28 route entry via 10.0.2.1"
-        },
-        {
-          "id": "D",
-          "text": "The /27 route entry via 10.0.3.1"
-        }
+      "type": "command",
+      "prompt": "An incoming packet hits a Cisco router targeting the destination host 10.0.0.37. The router table contains four distinct matching paths derived from different routing protocols. Which prefix does the router use to forward this packet? Type it with its length.",
+      "accept": [
+        "10.0.0.0/26",
+        "/26",
+        "10.0.4.1",
+        "via 10.0.4.1",
+        "10.0.0.0/26 via 10.0.4.1"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "i L1  10.0.0.0/25 [115/30]  via 10.0.1.1\nR     10.0.0.0/28 [120/3]   via 10.0.2.1\nD     10.0.0.0/27 [90/3587] via 10.0.3.1\nO     10.0.0.0/26 [110/2]   via 10.0.4.1",
       "category": "Subnetting / Routing",
       "difficulty": "expert",
@@ -1108,54 +662,27 @@
     },
     {
       "id": "q44",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Your corporate network strategy group assigns you the IP block 172.16.0.0/16. You are mandated to design a classless Variable Length Subnet Masking (VLSM) schema that builds exactly 64 separate subnets. What is the newly calculated prefix length required to achieve this topology constraint?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/20"
-        },
-        {
-          "id": "B",
-          "text": "/21"
-        },
-        {
-          "id": "C",
-          "text": "/22"
-        },
-        {
-          "id": "D",
-          "text": "/24"
-        }
+      "accept": [
+        "/22",
+        "22",
+        "255.255.252.0"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "To achieve 64 subnets, we apply the formula 2^S = 64, where S represents the number of borrowed bits. Since 2^6 = 64, we must borrow exactly 6 bits from the host portion. Adding these 6 borrowed bits to the baseline Class B prefix length yields 16 + 6 = /22."
     },
     {
       "id": "q45",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An access-layer design blueprint requires a subnet layout that yields exactly 62 usable host IP addresses per subnet segment while minimizing wasted address space. Which subnet mask meets this criteria?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255.255.255.128"
-        },
-        {
-          "id": "B",
-          "text": "255.255.255.192"
-        },
-        {
-          "id": "C",
-          "text": "255.255.255.224"
-        },
-        {
-          "id": "D",
-          "text": "255.255.255.240"
-        }
+      "accept": [
+        "255.255.255.192",
+        "/26"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "The formula for usable hosts is 2^H - 2, where H is the number of remaining host bits. To achieve 62 usable hosts: 2^H - 2 = 62 -> 2^H = 64 -> H = 6. With 6 host bits remaining in the last octet, the network portion claims 2 bits (8 - 6 = 2). In binary, 11000000 equals 192, giving a mask of 255.255.255.192 (/26)."
@@ -1189,27 +716,12 @@
     },
     {
       "id": "q47",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer splits a Class C network segment using a /29 subnet mask to provision point-to-point and small server groups. What is the total number of usable host IP addresses available inside each newly formed /29 subnet partition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2"
-        },
-        {
-          "id": "B",
-          "text": "6"
-        },
-        {
-          "id": "C",
-          "text": "8"
-        },
-        {
-          "id": "D",
-          "text": "14"
-        }
+      "accept": [
+        "6"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "A /29 prefix length leaves exactly 3 host bits (32 - 29 = 3). Applying the usable host calculation formula: 2^3 - 2 = 8 - 2 = 6 usable host addresses per subnet. The other two addresses are reserved for the Subnet ID and Broadcast ID."
@@ -1243,54 +755,25 @@
     },
     {
       "id": "q49",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "You are auditing a legacy network segment and locate a node configured with the IP credentials 192.168.10.142/26. What is the correct, matching Network ID string that identifies the subnet boundary this host belongs to?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "192.168.10.0"
-        },
-        {
-          "id": "B",
-          "text": "192.168.10.64"
-        },
-        {
-          "id": "C",
-          "text": "192.168.10.128"
-        },
-        {
-          "id": "D",
-          "text": "192.168.10.192"
-        }
+      "accept": [
+        "192.168.10.128",
+        "192.168.10.128/26"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "A /26 prefix length indicates that the subnet boundaries increment in block sizes of 64 (256 - 192 = 64). The available subnet boundaries within the last octet are .0, .64, .128, and .192. The host address value .142 falls between .128 and .191, meaning its valid Network ID is 192.168.10.128."
     },
     {
       "id": "q50",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A regional engineering plan dictates carving up a Class B allocation block (172.30.0.0/16) into a series of smaller classless /23 distribution subnets. How many discrete subnets are generated by this design modification?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "64"
-        },
-        {
-          "id": "B",
-          "text": "128"
-        },
-        {
-          "id": "C",
-          "text": "256"
-        },
-        {
-          "id": "D",
-          "text": "512"
-        }
+      "accept": [
+        "128"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "To determine the number of generated subnets, subtract the baseline prefix length from the target subnetting prefix length: 23 - 16 = 7 borrowed bits. Applying the subnet scaling calculation formula (2^S): 2^7 = 128 discrete subnets."
@@ -1324,189 +807,89 @@
     },
     {
       "id": "q52",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer evaluates the network block 10.254.12.192/29. What is the calculated directed broadcast address belonging to this specific subnet partition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "10.254.12.191"
-        },
-        {
-          "id": "B",
-          "text": "10.254.12.195"
-        },
-        {
-          "id": "C",
-          "text": "10.254.12.199"
-        },
-        {
-          "id": "D",
-          "text": "10.254.12.200"
-        }
+      "accept": [
+        "10.254.12.199"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "A /29 prefix length uses a block size increment of 8. The network boundary starts exactly at 10.254.12.192. Adding the block size of 8 gives the next subnet boundary as 10.254.12.200. The directed broadcast address is always the last address of the current block, which is 200 - 1 = 10.254.12.199."
     },
     {
       "id": "q53",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A junior network engineer is configuring an interface mask but is stuck on a classless prefix definition. What is the correct Dotted-Decimal notation equivalent for a /28 subnet mask?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255.255.255.192"
-        },
-        {
-          "id": "B",
-          "text": "255.255.255.224"
-        },
-        {
-          "id": "C",
-          "text": "255.255.255.240"
-        },
-        {
-          "id": "D",
-          "text": "255.255.255.248"
-        }
+      "accept": [
+        "255.255.255.240"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "intermediate",
       "explanation": "A /28 prefix means the first 28 bits are turned on as binary 1s. The first three octets use 24 bits (255.255.255). The fourth octet claims 4 bits (28 - 24 = 4). In binary, 11110000 equals 128 + 64 + 32 + 16 = 240, yielding 255.255.255.240."
     },
     {
       "id": "q54",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which Dotted-Decimal string represents the mathematically accurate subnet mask conversion for an interface assigned a /25 classless prefix length?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255.255.255.128"
-        },
-        {
-          "id": "B",
-          "text": "255.255.255.192"
-        },
-        {
-          "id": "C",
-          "text": "255.255.255.0"
-        },
-        {
-          "id": "D",
-          "text": "255.255.254.0"
-        }
+      "accept": [
+        "255.255.255.128"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "intermediate",
       "explanation": "A /25 mask borrows 1 bit from the fourth octet (25 - 24 = 1). Setting the highest bit of the final octet to a binary 1 results in an ordinal value of 10000000, which equals 128. This results in the mask 255.255.255.128."
     },
     {
       "id": "q55",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An OSPFv2 point-to-point interface layout requires a highly restrictive subnet mask that yields a block size increment of exactly 8 within the fourth octet. Which classless prefix notation matches this criteria?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/27"
-        },
-        {
-          "id": "B",
-          "text": "/28"
-        },
-        {
-          "id": "C",
-          "text": "/29"
-        },
-        {
-          "id": "D",
-          "text": "/30"
-        }
+      "accept": [
+        "/29",
+        "29",
+        "255.255.255.248"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "intermediate",
       "explanation": "A /29 mask leaves exactly 3 host bits (32 - 29 = 3). The block size calculation is 2^3 = 8. In dotted-decimal form, this mask turns on 5 bits in the last octet (128 + 64 + 32 + 16 + 8 = 248), resulting in 255.255.255.248."
     },
     {
       "id": "q56",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer audits a multi-layer switch configuration and encounters an interface assigned the subnet mask 255.255.252.0. What is the correct prefix notation value for this Classless Inter-Domain Routing (CIDR) mask?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/21"
-        },
-        {
-          "id": "B",
-          "text": "/22"
-        },
-        {
-          "id": "C",
-          "text": "/23"
-        },
-        {
-          "id": "D",
-          "text": "/19"
-        }
+      "accept": [
+        "/22",
+        "22"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "intermediate",
       "explanation": "The mask 255.255.252.0 has the first two octets fully turned on (8 + 8 = 16 bits). In the third octet, the value 252 translates to 6 binary bits turned on (11111100, losing only the 2 and 1 positions). Adding these bits together yields 16 + 6 = /22."
     },
     {
       "id": "q57",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is the corresponding CIDR prefix notation length for a multi-access distribution segment configured with the subnet mask 255.255.224.0?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/18"
-        },
-        {
-          "id": "B",
-          "text": "/19"
-        },
-        {
-          "id": "C",
-          "text": "/20"
-        },
-        {
-          "id": "D",
-          "text": "/21"
-        }
+      "accept": [
+        "/19",
+        "19"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "intermediate",
       "explanation": "The third octet value of 224 is composed of the first 3 binary bits turned on (128 + 64 + 32 = 224). Combining the 16 bits from the first two octets with these 3 bits yields a prefix length of 16 + 3 = /19."
     },
     {
       "id": "q58",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A core WAN interface configuration profile reads '255.255.128.0'. How many contiguous network bits are turned on as binary 1s inside this specific mask?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/13"
-        },
-        {
-          "id": "B",
-          "text": "/14"
-        },
-        {
-          "id": "C",
-          "text": "/15"
-        },
-        {
-          "id": "D",
-          "text": "/17"
-        }
+      "accept": [
+        "/17",
+        "17"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "intermediate",
       "explanation": "The value 255.255.128.0 means the first two octets are completely full (16 bits) and the third octet has only its highest single bit active (10000000 = 128). Summing the network bits yields 16 + 1 = /17."
@@ -1540,27 +923,14 @@
     },
     {
       "id": "q60",
-      "type": "multiple-choice",
-      "prompt": "An administrative endpoint reports an IP address of 192.168.10.56/27. What is the calculated range of valid, assignable host IP addresses available to devices operating inside this specific subnet block?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "192.168.10.1 to 192.168.10.30"
-        },
-        {
-          "id": "B",
-          "text": "192.168.10.33 to 192.168.10.62"
-        },
-        {
-          "id": "C",
-          "text": "192.168.10.32 to 192.168.10.63"
-        },
-        {
-          "id": "D",
-          "text": "192.168.10.49 to 192.168.10.62"
-        }
+      "type": "command",
+      "prompt": "An administrative endpoint reports an IP address of 192.168.10.56/27. What is the calculated range of valid, assignable host IP addresses available to devices operating inside this specific subnet block? Type the first and the last address.",
+      "accept": [
+        "(?:192\\.168\\.10\\.33 ?(?:-|–|to|and|,| ) ?(?:192\\.168\\.10)?\\.?62)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "192.168.10.33 to 192.168.10.62",
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "The subnet ID is 192.168.10.32 and the broadcast address is 192.168.10.63. Usable host addresses exclude these two boundaries. The first usable address is .32 + 1 = .33, and the last usable address is .63 - 1 = .62."
@@ -1675,54 +1045,25 @@
     },
     {
       "id": "q65",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A core router processes an update for the subnet prefix 10.1.145.70/23. What is the correct Network ID boundary calculated for this specific segment?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "10.1.145.0"
-        },
-        {
-          "id": "B",
-          "text": "10.1.144.0"
-        },
-        {
-          "id": "C",
-          "text": "10.1.140.0"
-        },
-        {
-          "id": "D",
-          "text": "10.1.128.0"
-        }
+      "accept": [
+        "10.1.144.0",
+        "10.1.144.0/23"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /23 prefix length increments by 2 in the third octet. Counting up by 2s (.140, .142, .144, .146), the value 145 falls into the 144 block. Zeroing out the remaining host bits across both the third and fourth octets yields a clean Network ID of 10.1.144.0."
     },
     {
       "id": "q66",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrative device tracks an asset located at the address 10.1.145.70/20. What is the calculated Directed Broadcast address for this subnet segment?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "10.1.145.255"
-        },
-        {
-          "id": "B",
-          "text": "10.1.159.255"
-        },
-        {
-          "id": "C",
-          "text": "10.1.155.255"
-        },
-        {
-          "id": "D",
-          "text": "10.1.160.255"
-        }
+      "accept": [
+        "10.1.159.255"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /20 prefix length increments by 16 in the third octet (32 - 20 = 12 host bits; 4 of them in the third octet. 2^4 = 16). Multiples of 16 lead to a boundary at .144 (16 x 9 = 144). The next subnet starts at .160 (.144 + 16 = 160). The broadcast address is the final value before the next block: 10.1.159.255."

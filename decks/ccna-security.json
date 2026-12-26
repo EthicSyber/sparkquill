@@ -204,27 +204,14 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which component of the operational AAA security model is explicitly responsible for determining what specific commands, privilege levels, or structural actions a validated user account is permitted to execute inside the device CLI?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Authentication"
-        },
-        {
-          "id": "B",
-          "text": "Authorization"
-        },
-        {
-          "id": "C",
-          "text": "Accounting"
-        },
-        {
-          "id": "D",
-          "text": "Access Management"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:authori[sz]ation)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "authorization",
       "category": "Network Security Foundations",
       "difficulty": "intermediate",
       "explanation": "Authorization controls a validated user's scope of command execution privileges. While Authentication confirms identity ('Who are you?'), Authorization regulates permissions ('What can you do?')."
@@ -258,27 +245,14 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrator wishes to secure a Cisco router console line. The requirement dictates that the interface should actively challenge anyone plugging in a physical console cable to provide local database credentials rather than a single shared line password. Which syntax line accomplishes this parameter?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Router(config-line)# login"
-        },
-        {
-          "id": "B",
-          "text": "Router(config-line)# login local"
-        },
-        {
-          "id": "C",
-          "text": "Router(config-line)# transport input telnet"
-        },
-        {
-          "id": "D",
-          "text": "Router(config)# enable secret password"
-        }
+      "shell": "R1(config-line)#",
+      "accept": [
+        "login local"
       ],
-      "answer": "B",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Device Access Control",
       "difficulty": "intermediate",
       "explanation": "The 'login local' command under a line sub-configuration prompt instructs the Cisco IOS engine to check any incoming connection attempts against the local username/password database instead of challenging users for a flat, shared line password."
@@ -312,27 +286,14 @@
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer is actively typing commands on a router while performing real-time OSPF troubleshooting. Inbound debug notification logs keep printing mid-line, breaking up the text entries visually on the screen. Which line sub-command stabilizes this output behavior?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "switchport nonegotiate"
-        },
-        {
-          "id": "B",
-          "text": "exec-timeout 10 0"
-        },
-        {
-          "id": "C",
-          "text": "logging synchronous"
-        },
-        {
-          "id": "D",
-          "text": "transport input ssh"
-        }
+      "shell": "R1(config-line)#",
+      "accept": [
+        "logging synchronous"
       ],
-      "answer": "C",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Device Access Control",
       "difficulty": "intermediate",
       "explanation": "The 'logging synchronous' command tells the line manager to cleanly separate asynchronous system messages from your manual command line entries. When a syslog message prints, the system automatically redraws your active, unfinished command prompt on a fresh new line below."
@@ -366,27 +327,14 @@
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An enterprise baseline requires deploying a centralized AAA protocol to manage administrative access to corporate routers and switches. The protocol must run reliably over TCP port 49, support granular command authorization, and fully encrypt the body of every packet payload. Which protocol must be selected?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "RADIUS"
-        },
-        {
-          "id": "B",
-          "text": "PAgP"
-        },
-        {
-          "id": "C",
-          "text": "TACACS+"
-        },
-        {
-          "id": "D",
-          "text": "OSPFv3"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:TACACS(?: ?\\+|[ -]+plus)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "TACACS+",
       "category": "External AAA Infrastructure",
       "difficulty": "expert",
       "explanation": "TACACS+ utilizes a reliable TCP connection on port 49, strictly separates all three components of the AAA security framework, and encrypts the entire body of its data payload. This deep, granular command logging and encryption focus makes it perfect for secure network device management plane administration."
@@ -501,27 +449,14 @@
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An unauthorized workstation is connected to a switch port protected by Port Security. The interface immediately drops the offending frames, logs a syslog alert notification to the terminal console screen, and actively increments a local violation counter while leaving valid hosts unblocked. Which port security violation mode is active?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "shutdown"
-        },
-        {
-          "id": "B",
-          "text": "protect"
-        },
-        {
-          "id": "C",
-          "text": "restrict"
-        },
-        {
-          "id": "D",
-          "text": "err-disabled"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:violation[ -]+)?restrict(?:[ -]+mode)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "restrict",
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "The 'restrict' violation mode drops unauthorized frames while keeping the interface physically up for valid pre-approved MAC addresses. It actively logs syslog notifications, generates SNMP trap alerts, and increments an explicit interface violation tracking counter. In contrast, 'protect' operates silently without incrementing a counter, and 'shutdown' brings the link completely down into an err-disabled state."
@@ -555,54 +490,28 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An attacker transmits malicious, unsolicited Gratuitous ARP (GARP) broadcast messages across an unmanaged Layer 2 segment to trick user workstations into mapping the Default Gateway's IP address straight to the attacker's local network interface card. What specific exploit style is being deployed?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "MAC Address Table Flooding"
-        },
-        {
-          "id": "B",
-          "text": "ARP Spoofing / Poisoning"
-        },
-        {
-          "id": "C",
-          "text": "VTP Revision Overwrite Attack"
-        },
-        {
-          "id": "D",
-          "text": "DHCP Option 82 Rogue Injection"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:ARP|gratuitous[ -]+ARP|GARP)(?:[ -]+cache|[ -]+table)?[ -]+(?:spoofing|poisoning)(?: ?/ ?(?:spoofing|poisoning))?(?:[ -]+attack)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "ARP spoofing",
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "ARP Spoofing (or ARP Poisoning) leverages Gratuitous ARP frames to map an attacker's hardware MAC address onto a legitimate IP target (such as the default gateway) within local client cache tables. This redirects local network traffic to the attacker, establishing a Man-in-the-Middle (MitM) intercept."
     },
     {
       "id": "q22",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer activates Dynamic ARP Inspection across an enterprise switch fabric using the command 'ip arp inspection vlan 10'. Which mandatory operational data framework must already be active on the device for DAI to perform its path validation lookups successfully?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "VTP Pruning data configuration scripts"
-        },
-        {
-          "id": "B",
-          "text": "The active OSPFv2 Link-State Database (LSDB)"
-        },
-        {
-          "id": "C",
-          "text": "The DHCP Snooping Binding Table"
-        },
-        {
-          "id": "D",
-          "text": "Static Route definitions configured inside the routing table"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:DHCP[ -]+snooping(?:[ -]+binding)?(?:[ -]+table|[ -]+database)?|snooping[ -]+binding(?:[ -]+table|[ -]+database)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the DHCP snooping binding table",
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "Dynamic ARP Inspection (DAI) does not automatically generate its own verification database. It directly references the trusted records compiled inside the DHCP Snooping Binding Table to confirm that incoming Layer 2 MAC addresses accurately map to their authorized Layer 3 IP configurations."
@@ -636,54 +545,29 @@
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrator wants to secure individual access ports against IP address spoofing attacks by ensuring the switch port physically drops any inbound traffic whose source IP header has been manipulated or statically modified by an attacker. Which interface command achieves this level of protection?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "spanning-tree portfast"
-        },
-        {
-          "id": "B",
-          "text": "ip verify source"
-        },
-        {
-          "id": "C",
-          "text": "switchport nonegotiate"
-        },
-        {
-          "id": "D",
-          "text": "ip helper-address"
-        }
+      "shell": "SW1(config-if)#",
+      "accept": [
+        "ip verify source"
       ],
-      "answer": "B",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Switch Security",
       "difficulty": "intermediate",
       "explanation": "The interface-level directive 'ip verify source' activates IP Source Guard (IPSG). This feature creates a hardware-level filter that inspects incoming packets on the interface, verifying that the source IP address matches the parameters tracked within the trusted DHCP Snooping table."
     },
     {
       "id": "q25",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer needs to lock down an access port to prevent an attacker from executing both IP Address Spoofing and MAC Address Spoofing exploits simultaneously on the same link. Which command configuration string must be applied directly to the sub-interface prompt?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "ip verify source port-security"
-        },
-        {
-          "id": "B",
-          "text": "switchport port-security mac-address sticky"
-        },
-        {
-          "id": "C",
-          "text": "ip arp inspection vlan default"
-        },
-        {
-          "id": "D",
-          "text": "transport input ssh"
-        }
+      "shell": "SW1(config-if)#",
+      "accept": [
+        "ip verify source port-security",
+        "ip verify source mac-check"
       ],
-      "answer": "A",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "Appending the parameter 'port-security' to the base 'ip verify source' statement instructs IP Source Guard to simultaneously cross-reference both the DHCP Snooping database and the interface's local Port Security MAC addresses. This double-layer lookup securely blocks both IP spoofing and MAC spoofing attempts on the link."

@@ -15,54 +15,28 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A Cisco Catalyst switch receives an ethernet frame and locates a matching entry for the destination hardware address within its content-addressable memory (CAM) table. What specific switching behavior dictates sending this frame out only the designated egress interface associated with that specific MAC address?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Forward"
-        },
-        {
-          "id": "B",
-          "text": "Flood"
-        },
-        {
-          "id": "C",
-          "text": "Broadcast"
-        },
-        {
-          "id": "D",
-          "text": "Filter"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:known[ -]+unicast[ -]+)?forward(?:ing|s|ed)?(?:[ -]+(?:it|the[ -]+frame))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "forward",
       "category": "Network Communication",
       "difficulty": "entry",
       "explanation": "Forwarding is the process of sending a frame out a single, precise interface when the destination MAC address is already dynamically or statically known in the MAC address table."
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An incoming frame reaches a layer 2 switch interface, but its destination hardware address is completely absent from the current MAC address table. What action will the switch perform to ensure delivery of this unknown unicast frame across the local broadcast domain?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Forward"
-        },
-        {
-          "id": "B",
-          "text": "Flood"
-        },
-        {
-          "id": "C",
-          "text": "Broadcast"
-        },
-        {
-          "id": "D",
-          "text": "Filter"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:unknown[ -]+unicast[ -]+)?flood(?:ing|s|ed)?(?:[ -]+(?:it|the[ -]+frame))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "flood",
       "category": "Network Communication",
       "difficulty": "entry",
       "explanation": "Flooding occurs when a switch copies an unknown unicast, multicast, or broadcast frame and sends it out all active ports within the originating VLAN, except the exact port on which the frame originally arrived."
@@ -96,54 +70,28 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer audits a legacy topology segment where all connected nodes compete for the same physical layer space, share a single collision domain, and communicate strictly using half-duplex rules. Which physical network device acts as a multiport repeater and exhibits this restrictive communication behavior?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Layer 2 Managed Switch"
-        },
-        {
-          "id": "B",
-          "text": "Layer 3 Autonomous Router"
-        },
-        {
-          "id": "C",
-          "text": "Legacy Shared Physical Hub"
-        },
-        {
-          "id": "D",
-          "text": "Enterprise End-User Laptop"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:legacy|shared|physical|ethernet|repeater|repeating|network)[ -]+)*hub)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a hub",
       "category": "Device Type",
       "difficulty": "entry",
       "explanation": "Hubs operate purely at Layer 1 (Physical). They possess zero logic to separate collision spaces, forcing all connected nodes into a single half-duplex collision domain that relies entirely on contention-based access rules."
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which network hardware device natively breaks a broad legacy network down into micro-segmented individual collision domains per interface link, handles concurrent bi-directional transmission via full-duplex properties, and executes data processing via store-and-forward mechanisms?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Layer 2 Switch"
-        },
-        {
-          "id": "B",
-          "text": "Layer 3 Router"
-        },
-        {
-          "id": "C",
-          "text": "Physical Layer Hub"
-        },
-        {
-          "id": "D",
-          "text": "Wireless Endpoint Laptop"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:layer[ -]+2|L2|ethernet|network|LAN)[ -]+)*switch)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "a Layer 2 switch",
       "category": "Device Type",
       "difficulty": "entry",
       "explanation": "A switch micro-segments the network. Every individual physical port on a switch represents its own independent Layer 2 collision domain, allowing collision-free full-duplex traffic to stream simultaneously."
@@ -200,23 +148,14 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer captures a packet trace targeting an individual interface workstation and notes a destination Ethernet address formatted precisely as 22-22-22-22-00-22. What categorical type of layer 2 transmission profile does this destination address isolate?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Unicast Destination Profile"
-        },
-        {
-          "id": "B",
-          "text": "Multicast Group Allocation"
-        },
-        {
-          "id": "C",
-          "text": "Broadcast Domain Identity"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:unicast(?:[ -]+(?:MAC|destination))*(?:[ -]+address)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "unicast",
       "category": "MAC Address Types",
       "difficulty": "intermediate",
       "explanation": "A unicast MAC address targets one singular network interface card endpoint on the network. It does not possess the specific organizational bits that designate a multicast or broad broadcast group."
@@ -246,23 +185,14 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network application registers an endpoint stream starting with the hex octet identifier prefix 01-00-5E. What specific classification of destination hardware address is reserved globally by this identifier?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Unicast Node Identifier"
-        },
-        {
-          "id": "B",
-          "text": "Multicast Destination Address"
-        },
-        {
-          "id": "C",
-          "text": "Broadcast Link Frame"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:IPv4[ -]+)?multicast(?:[ -]+(?:MAC|destination))*(?:[ -]+address)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "multicast",
       "category": "MAC Address Types",
       "difficulty": "advanced",
       "explanation": "The prefix 01-00-5E is a globally standardized IEEE hardware prefix used to map Layer 3 IPv4 multicast groups (224.0.0.0 through 239.255.255.255) into matching Layer 2 ethernet frames."
@@ -345,27 +275,14 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What action does a managed switch perform if it processes an incoming unicast ethernet frame containing a target destination address that is currently missing from its internal CAM database memory?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Forward"
-        },
-        {
-          "id": "B",
-          "text": "Flood"
-        },
-        {
-          "id": "C",
-          "text": "Broadcast"
-        },
-        {
-          "id": "D",
-          "text": "Filter"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:unknown[ -]+unicast[ -]+)?flood(?:ing|s|ed)?(?:[ -]+(?:it|the[ -]+frame))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "flood",
       "category": "Network Communication",
       "difficulty": "intermediate",
       "explanation": "An unknown unicast frame triggers an immediate Flood. The switch sends copies out all active ports in that VLAN to find the device, updating its table once the target device replies."
@@ -391,27 +308,14 @@
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "When a network switch intercepts a standard Layer 2 broadcast frame containing all hex ones, which action does the interface control logic immediately execute?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Forward"
-        },
-        {
-          "id": "B",
-          "text": "Flood"
-        },
-        {
-          "id": "C",
-          "text": "Broadcast"
-        },
-        {
-          "id": "D",
-          "text": "Filter"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:broadcast[ -]+)?flood(?:ing|s|ed)?(?:[ -]+(?:it|the[ -]+frame))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "flood",
       "category": "Network Communication",
       "difficulty": "entry",
       "explanation": "A broadcast frame forces the switch to perform a Flood operation, replicating the frame out all ports in the broadcast domain except the ingress interface."
@@ -437,27 +341,14 @@
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
-      "prompt": "What is the standard, default aging timer value applied to dynamic MAC address entries within a classic Cisco IOS Catalyst switch configuration before stale, inactive addresses are purged?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "300 seconds (5 minutes)"
-        },
-        {
-          "id": "B",
-          "text": "30 seconds"
-        },
-        {
-          "id": "C",
-          "text": "3000 seconds"
-        },
-        {
-          "id": "D",
-          "text": "180 seconds (3 minutes)"
-        }
+      "type": "command",
+      "prompt": "What is the standard, default aging timer value applied to dynamic MAC address entries within a classic Cisco IOS Catalyst switch configuration before stale, inactive addresses are purged? Type the number of seconds.",
+      "accept": [
+        "(?:300(?: ?(?:s|sec|secs|seconds))?|(?:5|five) ?(?:m|min|mins|minutes))\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "300 seconds",
       "category": "Network Communication",
       "difficulty": "advanced",
       "explanation": "Cisco switches apply a default aging timer of 300 seconds (5 minutes). If an address does not send any new frames within this window, it is cleaned out to save memory."
@@ -818,54 +709,28 @@
     },
     {
       "id": "q34",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer notices a downstream access switchport is fluctuating frequently, which should normally flood Topology Change Notification (TCN) frames across the campus network. However, the distribution tier switches report that the global CAM table aging clock remains stable at 300 seconds. What feature configured on the access ports is responsible for suppressing these TCN frames?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "VTP Pruning"
-        },
-        {
-          "id": "B",
-          "text": "PortFast"
-        },
-        {
-          "id": "C",
-          "text": "BPDU Filter"
-        },
-        {
-          "id": "D",
-          "text": "DTP Nonegotiate"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:spanning[ -]+tree[ -]+)?port[ -]?fast(?:[ -]+edge)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "PortFast",
       "category": "STP Protection",
       "difficulty": "expert",
       "explanation": "Interfaces configured with PortFast are designated as Spanning Tree 'Edge Ports'. When an edge port flags a link flap event (such as a workstation rebooting), it is suppressed from generating a global TCN. This leaves the core network stable and prevents upstream tables from dropping their aging clocks from 300 seconds down to 15 seconds."
     },
     {
       "id": "q35",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network administrator needs to protect the identity of the primary Root Bridge switch in a core distribution block. A downstream access switch should never be allowed to advertise a superior priority and steal the root role. Which interface optimization feature should be deployed on downstream-facing core switchports?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "BPDU Guard"
-        },
-        {
-          "id": "B",
-          "text": "Loop Guard"
-        },
-        {
-          "id": "C",
-          "text": "Root Guard"
-        },
-        {
-          "id": "D",
-          "text": "BPDU Filter"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:root[ -]?guard)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "Root Guard",
       "category": "STP Protection",
       "difficulty": "expert",
       "explanation": "Root Guard explicitly defends the root topology position. If an interface protected by Root Guard receives a superior BPDU from a downstream switch claiming to be the new root, the local port immediately transitions into a 'root-inconsistent' state, blocking the unauthorized traffic until the superior frames stop."
@@ -927,54 +792,28 @@
     },
     {
       "id": "q38",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrator wants to secure the access layer against MAC address flooding attacks, where an attacker utilizes an automated script to overwhelm the switch's CAM table with thousands of fake source MAC addresses. Which security mechanism targets this vulnerability directly at the port interface level?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Dynamic ARP Inspection (DAI)"
-        },
-        {
-          "id": "B",
-          "text": "Port Security"
-        },
-        {
-          "id": "C",
-          "text": "DHCP Snooping"
-        },
-        {
-          "id": "D",
-          "text": "IP Source Guard"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:switch[ -]?port[ -]+)?port[ -]+security)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "port security",
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "Cisco Port Security allows an administrator to define a maximum ceiling of valid MAC addresses permitted on an individual access interface. If an attacker attempts to flood the link with rogue MAC addresses, the port security limit is breached, forcing the port to drop the traffic or shut down before the CAM table fills up."
     },
     {
       "id": "q39",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An enterprise network experiences a Man-in-the-Middle (MitM) attack where a rogue machine responds to legitimate client host requests by transmitting fake, spoofed ARP replies. Which Layer 2 optimization security feature must be combined with DHCP Snooping to validate ARP headers against an authentic binding database?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Root Guard"
-        },
-        {
-          "id": "B",
-          "text": "BPDU Guard"
-        },
-        {
-          "id": "C",
-          "text": "Dynamic ARP Inspection (DAI)"
-        },
-        {
-          "id": "D",
-          "text": "Port Security"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:dynamic[ -]+)?ARP[ -]+inspection|DAI|dynamic[ -]+ARP[ -]+inspection[ -]+\\(DAI\\))\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "Dynamic ARP Inspection",
       "category": "Switch Security",
       "difficulty": "expert",
       "explanation": "Dynamic ARP Inspection (DAI) intercepts and validates all incoming ARP frames on untrusted switchports. It evaluates the source MAC and source IP inside the ARP packet against the trusted database generated by DHCP Snooping. If the mappings do not match, the fake ARP reply is discarded."
@@ -1146,27 +985,14 @@
     },
     {
       "id": "q46",
-      "type": "multiple-choice",
-      "prompt": "All links have the same speed. Which port ends up blocking?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Gi0/2 on SW3"
-        },
-        {
-          "id": "B",
-          "text": "Gi0/1 on SW1"
-        },
-        {
-          "id": "C",
-          "text": "Gi0/2 on SW2"
-        },
-        {
-          "id": "D",
-          "text": "Gi0/1 on SW3"
-        }
+      "type": "command",
+      "prompt": "All links have the same speed. Which port ends up blocking? Type the port and the switch, such as Gi0/9 on SW9.",
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:gigabit ?ethernet|gig?|g|port) ?0/2,? ?(?:(?:on|of)[ -]+)?SW3|SW3,?:?[ -]+(?:port[ -]+|interface[ -]+)?(?:gigabit ?ethernet|gig?|g) ?0/2)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "Gi0/2 on SW3",
       "image": {
         "file": "stp-triangle.svg",
         "alt": "Three switches in a triangle, joined by links of equal speed. SW1 has priority 4096. SW2 has priority 32768 and MAC address 0022.2222.2222. SW3 has priority 32768 and MAC address 0033.3333.3333. SW2 and SW3 each reach SW1 through their Gi0/1. The Gi0/2 ports of SW2 and SW3 are connected to each other."
@@ -1208,27 +1034,13 @@
     },
     {
       "id": "q48",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "SW1 is a switch and HUB1 is a hub. How many collision domains are there?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2"
-        },
-        {
-          "id": "B",
-          "text": "6"
-        },
-        {
-          "id": "C",
-          "text": "5"
-        },
-        {
-          "id": "D",
-          "text": "7"
-        }
+      "accept": [
+        "5",
+        "five"
       ],
-      "answer": "C",
+      "language": "text",
       "image": {
         "file": "collision-domains.svg",
         "alt": "Router R1 has two links. One goes to switch SW1, which has PC1, PC2 and PC3 connected to it. The other goes to hub HUB1, which has PC4 and PC5 connected to it."
@@ -1593,27 +1405,14 @@
     },
     {
       "id": "q65",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A server has two VLANs on one network card and tags its frames. What do you set on the switch port?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Access with voice VLAN"
-        },
-        {
-          "id": "B",
-          "text": "Port-channel in mode on"
-        },
-        {
-          "id": "C",
-          "text": "Trunk"
-        },
-        {
-          "id": "D",
-          "text": "Access in the native VLAN"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:802\\.1Q[ -]+|dot1q[ -]+)?trunk(?:ing)?(?:[ -]+(?:port|mode|link))?|switchport[ -]+mode[ -]+trunk)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "trunk",
       "category": "Access Ports",
       "difficulty": "intermediate",
       "explanation": "Any device that sends tagged frames for several VLANs needs a trunk, not only switches."

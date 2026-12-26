@@ -30,157 +30,79 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is layer 7 of the OSI model called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Application"
-        },
-        {
-          "id": "B",
-          "text": "Presentation"
-        },
-        {
-          "id": "C",
-          "text": "Session"
-        },
-        {
-          "id": "D",
-          "text": "Transport"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:application(?:[ -]+layer)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "application",
       "category": "OSI Model",
       "difficulty": "entry"
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is layer 3 of the OSI model called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Presentation"
-        },
-        {
-          "id": "B",
-          "text": "Data Link"
-        },
-        {
-          "id": "C",
-          "text": "Physical"
-        },
-        {
-          "id": "D",
-          "text": "Network"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:network(?:[ -]+layer)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "network",
       "category": "OSI Model",
       "difficulty": "entry"
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which layer of the OSI model converts bits into signals to transmit over a medium (e.g., cable, wireless, etc.)?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Application"
-        },
-        {
-          "id": "B",
-          "text": "Data Link"
-        },
-        {
-          "id": "C",
-          "text": "Network"
-        },
-        {
-          "id": "D",
-          "text": "Physical"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?1|physical(?:[ -]+layer)?(?:[ -]+\\((?:layer[ -]+)?1\\))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "physical",
       "category": "OSI Model",
       "difficulty": "entry"
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which layer of the OSI model deals with error detection, correction, and handling frames for transmission?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Data Link"
-        },
-        {
-          "id": "B",
-          "text": "Physical"
-        },
-        {
-          "id": "C",
-          "text": "Network"
-        },
-        {
-          "id": "D",
-          "text": "Transport"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?2|(?:data[ -]?)?link(?:[ -]+layer)?(?:[ -]+\\((?:layer[ -]+)?2\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "data link",
       "category": "OSI Model",
       "difficulty": "entry"
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "The __________ of the OSI Model is responsible for logical addressing and routing of data packets and includes the IP protocol.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Application"
-        },
-        {
-          "id": "B",
-          "text": "Data Link"
-        },
-        {
-          "id": "C",
-          "text": "Transport"
-        },
-        {
-          "id": "D",
-          "text": "Network"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?3|network(?:[ -]+layer)?(?:[ -]+\\((?:layer[ -]+)?3\\))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "network",
       "category": "OSI Model",
       "difficulty": "entry"
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "The __________ of the OSI Model establishes, manages, and terminates connections between applications.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Session"
-        },
-        {
-          "id": "B",
-          "text": "Application"
-        },
-        {
-          "id": "C",
-          "text": "Presentation"
-        },
-        {
-          "id": "D",
-          "text": "Data Link"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?5|session(?:[ -]+layer)?(?:[ -]+\\((?:layer[ -]+)?5\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "session",
       "category": "OSI Model",
       "difficulty": "entry"
     },
@@ -204,53 +126,27 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which layer of the OSI model gives software an interface to network services such as file transfer, email and web browsing, with protocols like HTTP, FTP and SMTP?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Data Link"
-        },
-        {
-          "id": "B",
-          "text": "Network"
-        },
-        {
-          "id": "C",
-          "text": "Transport"
-        },
-        {
-          "id": "D",
-          "text": "Application"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?7|application(?:[ -]+layer)?(?:[ -]+\\((?:layer[ -]+)?7\\))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "application",
       "category": "OSI Model",
       "difficulty": "entry"
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which layer of the OSI model delivers data between programs on two hosts, using port numbers, and is where TCP and UDP work?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Transport"
-        },
-        {
-          "id": "B",
-          "text": "Network"
-        },
-        {
-          "id": "C",
-          "text": "Session"
-        },
-        {
-          "id": "D",
-          "text": "Data Link"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?4|transport(?:[ -]+layer)?(?:[ -]+\\((?:layer[ -]+)?4\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "transport",
       "category": "OSI Model",
       "difficulty": "entry",
       "explanation": "Layer 4, Transport, adds port numbers so the data reaches the right program. TCP also makes delivery reliable; UDP doesn't."

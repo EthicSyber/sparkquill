@@ -269,27 +269,14 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which protocol does a browser-based remote access VPN use?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "SNMP"
-        },
-        {
-          "id": "B",
-          "text": "TLS"
-        },
-        {
-          "id": "C",
-          "text": "GRE"
-        },
-        {
-          "id": "D",
-          "text": "CAPWAP"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:SSL ?/ ?)?TLS|TLS ?/ ?SSL|SSL|HTTPS|transport[ -]+layer[ -]+security)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "TLS",
       "category": "IPsec VPNs",
       "difficulty": "entry",
       "explanation": "It uses TCP 443, which nearly every network allows. The Cisco Secure Client can use TLS or IPsec."
@@ -529,27 +516,12 @@
     },
     {
       "id": "q22",
-      "type": "multiple-choice",
-      "prompt": "Which address and wildcard match the four networks 192.168.4.0/24 to 192.168.7.0/24?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "192.168.4.0 0.0.3.255"
-        },
-        {
-          "id": "B",
-          "text": "192.168.4.0 0.0.0.255"
-        },
-        {
-          "id": "C",
-          "text": "192.168.4.0 0.0.4.255"
-        },
-        {
-          "id": "D",
-          "text": "192.168.0.0 0.0.7.255"
-        }
+      "type": "command",
+      "prompt": "Type the address and the wildcard mask that match exactly the four networks 192.168.4.0/24 to 192.168.7.0/24.",
+      "accept": [
+        "192.168.4.0 0.0.3.255"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Access Lists",
       "difficulty": "intermediate",
       "explanation": "Four networks need two free bits in the third octet, which is 3. With 0.0.7.255 you would match eight networks."

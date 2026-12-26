@@ -137,27 +137,14 @@
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "At which layer of the standard Open Systems Interconnection (OSI) reference model does logical routing and IP packet manipulation occur?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Layer 7 (Application)"
-        },
-        {
-          "id": "B",
-          "text": "Layer 5 (Session)"
-        },
-        {
-          "id": "C",
-          "text": "Layer 2 (Data Link)"
-        },
-        {
-          "id": "D",
-          "text": "Layer 3 (Network)"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:layer[ -]+)?(?:3|three)(?: ?[,(?::-]? ?network(?:[ -]+layer)?\\)?)?|network(?:[ -]+layer)?(?:[ -]+\\(?(?:layer[ -]+)?3\\)?)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "Layer 3 (network)",
       "category": "Network Communication",
       "difficulty": "entry",
       "explanation": "Routing operations, logical path selection, and IP network addressing sit squarely within Layer 3 (the Network Layer) of the OSI framework."
@@ -256,27 +243,14 @@
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which Cisco IOS sub-interface command directive is executed to clear a software administrative disable and bring an interface link back up?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "shut"
-        },
-        {
-          "id": "B",
-          "text": "open if"
-        },
-        {
-          "id": "C",
-          "text": "no shutdown"
-        },
-        {
-          "id": "D",
-          "text": "start interface"
-        }
+      "shell": "R1(config-if)#",
+      "accept": [
+        "no shutdown"
       ],
-      "answer": "C",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "Cisco ports are administratively disabled ('shutdown') by factory default. Running the 'no shutdown' command activates the physical interface parameters."
@@ -394,46 +368,28 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is the very first selection criteria used by a router to decide which routing source is the most trusted when multiple sources advertise the exact same network block?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Administrative Distance"
-        },
-        {
-          "id": "B",
-          "text": "Metric"
-        },
-        {
-          "id": "C",
-          "text": "Install the Route"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:administrative[ -]+distance(?:[ -]+\\(AD\\))?|admin[ -]+distance|AD|distance)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "administrative distance",
       "category": "Routing Table",
       "difficulty": "entry",
       "explanation": "Administrative Distance ranks the trustworthiness of the source. Lower AD numbers win selection prioritization before metric parameters are evaluated."
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "If a router faces a complete tie across identical Administrative Distance values from the same protocol source, what parameter breaks the tie to determine the best path?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Administrative Distance"
-        },
-        {
-          "id": "B",
-          "text": "Metric"
-        },
-        {
-          "id": "C",
-          "text": "Install the Route"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:lowest[ -]+|lower[ -]+|best[ -]+)?(?:metric|cost))\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "metric",
       "category": "Routing Table",
       "difficulty": "entry",
       "explanation": "Metrics evaluate the distance/cost of a path. When comparing identical protocol sources, the path option with the lowest metric value wins election into the table."
@@ -459,27 +415,14 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A router learns two paths to the same destination network block. One source has an Administrative Distance of 110, and the other has an Administrative Distance of 120. Which Cisco routing protocol corresponds to the chosen, preferred route?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Static"
-        },
-        {
-          "id": "B",
-          "text": "OSPF"
-        },
-        {
-          "id": "C",
-          "text": "RIP"
-        },
-        {
-          "id": "D",
-          "text": "EIGRP"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:OSPF)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "OSPF",
       "category": "Routing Table",
       "difficulty": "entry",
       "explanation": "The route with the lower AD wins selection (110 beats 120). An AD of 110 natively belongs to OSPF, while an AD of 120 belongs to RIP."
@@ -540,81 +483,36 @@
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is the default baseline Administrative Distance (AD) applied to routes learned via the Exterior Border Gateway Protocol (eBGP) routing protocol?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "110"
-        },
-        {
-          "id": "B",
-          "text": "200"
-        },
-        {
-          "id": "C",
-          "text": "20"
-        },
-        {
-          "id": "D",
-          "text": "1"
-        }
+      "accept": [
+        "20"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Routing Table",
       "difficulty": "entry",
       "explanation": "External BGP (eBGP) routes carry a highly trusted default AD of 20. Internal BGP (iBGP) routes default to an AD of 200."
     },
     {
       "id": "q25",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is the default baseline Administrative Distance (AD) value assigned to routes learned via the legacy Routing Information Protocol (RIP)?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "110"
-        },
-        {
-          "id": "B",
-          "text": "200"
-        },
-        {
-          "id": "C",
-          "text": "20"
-        },
-        {
-          "id": "D",
-          "text": "120"
-        }
+      "accept": [
+        "120"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Routing Table",
       "difficulty": "entry",
       "explanation": "RIP (both v1 and v2) routes carry a default Administrative Distance of 120, ranking it below OSPF and EIGRP in reliability."
     },
     {
       "id": "q26",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is the default baseline Administrative Distance (AD) metric applied to routes discovered dynamically via the Open Shortest Path First (OSPF) engine?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "200"
-        },
-        {
-          "id": "B",
-          "text": "120"
-        },
-        {
-          "id": "C",
-          "text": "115"
-        },
-        {
-          "id": "D",
-          "text": "110"
-        }
+      "accept": [
+        "110"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "Routing Table",
       "difficulty": "entry",
       "explanation": "OSPF routes are automatically categorized with a default Administrative Distance value of 110 inside Cisco IOS routing table structures."
@@ -873,27 +771,14 @@
     },
     {
       "id": "q38",
-      "type": "multiple-choice",
-      "prompt": "A packet is received destined for the endpoint IP 10.0.10.100. Based on the code prefixes inside the routing table display below, which type of routing configuration or protocol handles this forwarding decision?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "OSPF"
-        },
-        {
-          "id": "B",
-          "text": "EIGRP"
-        },
-        {
-          "id": "C",
-          "text": "RIP"
-        },
-        {
-          "id": "D",
-          "text": "Directly Connected"
-        }
+      "type": "command",
+      "prompt": "A packet is received destined for the endpoint IP 10.0.10.100. Based on the code prefixes inside the routing table display below, which routing protocol supplied the route that forwards it?",
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:OSPF|O)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "OSPF",
       "code": "C 10.0.10.0/24 GigabitEthernet0/0\nL 10.0.10.2/32 GigabitEthernet0/0\nO 10.0.10.16/28 GigabitEthernet2/0\nO 10.0.10.64/26 GigabitEthernet2/0\nO 10.0.10.128/25 GigabitEthernet2/0",
       "category": "Routing Decision",
       "difficulty": "entry",
@@ -901,23 +786,12 @@
     },
     {
       "id": "q39",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A packet arrives destined for the host IP address 10.0.10.30. Based on the metric brackets provided below, what is the exact operational route metric of the path selected by the lookup engine?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "4"
-        },
-        {
-          "id": "B",
-          "text": "7"
-        },
-        {
-          "id": "C",
-          "text": "3"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "C 10.0.10.0/24 GigabitEthernet0/0\nL 10.0.10.2/32 GigabitEthernet0/0\nO 10.0.10.16/28 [110/4] GigabitEthernet2/0\nO 10.0.10.64/26 [110/7] GigabitEthernet2/0\nO 10.0.10.128/25 [110/3] GigabitEthernet2/0",
       "category": "Routing Decision",
       "difficulty": "entry",
@@ -1416,27 +1290,12 @@
     },
     {
       "id": "q58",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Review the OSPF interface diagnostic metric output below. If a packet leaves this router through GigabitEthernet0/1, what cost does that link add to the OSPF path?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1"
-        },
-        {
-          "id": "B",
-          "text": "4"
-        },
-        {
-          "id": "C",
-          "text": "110"
-        },
-        {
-          "id": "D",
-          "text": "It depends on the VTP domain name"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "Router# show ip ospf interface brief\nInterface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nGi0/0        1     0               10.10.12.1/24      1     DR    1/1\nGi0/1        1     0               10.10.23.1/24      4     BDR   1/1\nLoopback0    1     0               1.1.1.1/32         1     LOOP  0/0",
       "category": "Routing Protocol Interpretation",
       "difficulty": "intermediate",
@@ -1527,27 +1386,13 @@
     },
     {
       "id": "q62",
-      "type": "multiple-choice",
-      "prompt": "An administrator executes a VLSM design tracking block for a branch network using the parent block 172.16.5.0/24. The largest segment (VLAN 5) is assigned 172.16.5.0/26. The second-largest segment (VLAN 10) requires a block accommodating up to 28 usable hosts. Which subnet block should be allocated next to ensure no overlapping occurs?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "172.16.5.32/27"
-        },
-        {
-          "id": "B",
-          "text": "172.16.5.64/27"
-        },
-        {
-          "id": "C",
-          "text": "172.16.5.64/28"
-        },
-        {
-          "id": "D",
-          "text": "172.16.5.128/26"
-        }
+      "type": "command",
+      "prompt": "An administrator executes a VLSM design tracking block for a branch network using the parent block 172.16.5.0/24. The largest segment (VLAN 5) is assigned 172.16.5.0/26. The second-largest segment (VLAN 10) requires a block accommodating up to 28 usable hosts. Which subnet block comes next, without a gap or an overlap? Type it with its prefix length.",
+      "accept": [
+        "172.16.5.64/27",
+        "172.16.5.64 255.255.255.224"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / VLSM",
       "difficulty": "expert",
       "explanation": "The first block (172.16.5.0/26) consumes addresses from .0 to .63. The next available starting boundary is exactly .64. To accommodate 28 usable hosts, we apply the 2^H - 2 metric. 2^5 - 2 = 30 usable hosts, which satisfies the requirement and leaves 5 host bits. A mask with 5 host bits is a /27 (32 - 5 = 27). Therefore, the next optimal contiguous block is 172.16.5.64/27 (spanning .64 to .95)."
@@ -1609,27 +1454,12 @@
     },
     {
       "id": "q65",
-      "type": "multiple-choice",
-      "prompt": "An engineer needs to compress the unshortened IPv6 address string '2001:0DB8:0000:0000:0008:0000:0000:1000' to the form that RFC 5952 recommends. Which choice is correct?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2001:DB8::8::1000"
-        },
-        {
-          "id": "B",
-          "text": "2001:DB8::8:0:0:1000"
-        },
-        {
-          "id": "C",
-          "text": "2001:DB8:0:0:8::1000"
-        },
-        {
-          "id": "D",
-          "text": "2001:DB8:0000:0000:8::1000"
-        }
+      "type": "command",
+      "prompt": "An engineer needs to compress the unshortened IPv6 address string '2001:0DB8:0000:0000:0008:0000:0000:1000' to the form that RFC 5952 recommends. Type the short form.",
+      "accept": [
+        "2001:DB8::8:0:0:1000"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "IPv6 Architecture",
       "difficulty": "expert",
       "explanation": "Leading zeros in each group can go (0DB8 becomes DB8), and a double colon (::) can replace one run of all-zero groups, once per address. Here there are two runs of the same length. Both '2001:DB8::8:0:0:1000' and '2001:DB8:0:0:8::1000' are valid addresses, but RFC 5952 says to shorten the first run when they tie. (It also recommends lowercase letters.)"
@@ -1663,108 +1493,53 @@
     },
     {
       "id": "q67",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Every IPv6 enabled interface automatically generates a Link-Local Address (LLA) to facilitate neighbor discovery and control protocols on the local segment. What specific prefix block is reserved for these link-local allocations?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2001::/16"
-        },
-        {
-          "id": "B",
-          "text": "FC00::/7"
-        },
-        {
-          "id": "C",
-          "text": "FE80::/10"
-        },
-        {
-          "id": "D",
-          "text": "FF02::/16"
-        }
+      "accept": [
+        "FE80::/10",
+        "FE80/10"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "IPv6 Architecture",
       "difficulty": "intermediate",
       "explanation": "Link-Local addresses strictly utilize the prefix block FE80::/10. These addresses are not routable between Layer 3 boundaries and are confined entirely to the local data link segment."
     },
     {
       "id": "q68",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An enterprise branch layout requires internal logical segmentation using an address space that functions exactly like private IPv4 addresses (RFC 1918 blocks). These addresses must be routable inside the company boundaries but dropped at the public ISP boundary. Which IPv6 block meets this requirement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Global Unicast Address (2001::/32)"
-        },
-        {
-          "id": "B",
-          "text": "Unique Local Address (FC00::/7)"
-        },
-        {
-          "id": "C",
-          "text": "Link-Local Address (FE80::/10)"
-        },
-        {
-          "id": "D",
-          "text": "Loopback Diagnostic Address (::1/128)"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:unique[ -]+local(?:[ -]+unicast)?(?:[ -]+address(?:es)?|[ -]+block)?|ULAs?|FC00::/7|FD00::/8)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "unique local",
       "category": "IPv6 Architecture",
       "difficulty": "intermediate",
       "explanation": "Unique Local Addresses (ULAs) utilize the prefix block FC00::/7 (often deployed as FD00::/8). They act as the IPv6 equivalent of private IPv4 address scopes, facilitating internal corporate routing while remaining unroutable on the public Internet."
     },
     {
       "id": "q69",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A corporate multi-layer switch interface is configured to run OSPFv3. The router needs to transmit a dynamic link-state update targeted strictly toward all OSPF routers on the local segment. Which destination address parameter will be stamped inside the IPv6 header?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "FF02::1"
-        },
-        {
-          "id": "B",
-          "text": "FF02::2"
-        },
-        {
-          "id": "C",
-          "text": "FF02::5"
-        },
-        {
-          "id": "D",
-          "text": "FF02::6"
-        }
+      "accept": [
+        "FF02::5"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "IPv6 Architecture",
       "difficulty": "expert",
       "explanation": "IPv6 eliminates broadcast frames entirely and replaces them with tailored multicast scopes. The address FF02::5 is the Link-Local Multicast scope for All OSPF Routers (equivalent to IPv4's 224.0.0.5). For comparison, FF02::1 targets All Nodes, and FF02::2 targets All Routers."
     },
     {
       "id": "q70",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrator implements Stateless Address Autoconfiguration (SLAAC) on a local network segment to allow endpoints to dynamically generate their own 64-bit host identifiers using their physical hardware MAC address. What architectural tracking sequence or process executes this 48-bit to 64-bit translation?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "DHCPv6 Statefully Generated Identity"
-        },
-        {
-          "id": "B",
-          "text": "Modified EUI-64 Process"
-        },
-        {
-          "id": "C",
-          "text": "Dynamic ARP Inspection Interface Mapping"
-        },
-        {
-          "id": "D",
-          "text": "VTP Revision Number Injection"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:modified[ -]+)?EUI[ -]?64(?:[ -]+process|[ -]+format)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "modified EUI-64",
       "category": "IPv6 Architecture",
       "difficulty": "expert",
       "explanation": "The Modified EUI-64 process takes a device's unique 48-bit physical MAC address, splits it exactly in half, inserts the 16-bit hexadecimal string FFFE into the middle, and flips the 7th bit (the Universal/Local bit) to compile a globally unique 64-bit host identifier prefix."
@@ -1871,27 +1646,14 @@
     },
     {
       "id": "q75",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which specialized verification command allows an engineer to inspect the complete layout of internal Type 1 Link-State Advertisements (LSAs) to verify the exact connectivity and subnets advertised by an active OSPF neighbor node?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "show ip interface brief"
-        },
-        {
-          "id": "B",
-          "text": "show ip ospf database router"
-        },
-        {
-          "id": "C",
-          "text": "show errdisable recovery"
-        },
-        {
-          "id": "D",
-          "text": "show cdp neighbors detail"
-        }
+      "shell": "R1#",
+      "accept": [
+        "show ip ospf database router"
       ],
-      "answer": "B",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "OSPF Architecture",
       "difficulty": "expert",
       "explanation": "The 'show ip ospf database router' command isolates the lookup to display internal details of Type 1 Router LSAs. This reveals structural link parameters, metrics, neighbor connections, and prefix boundaries advertised by routers inside that specific OSPF area."
@@ -2053,27 +1815,14 @@
     },
     {
       "id": "q82",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which OSPF packet type is generated by a router to explicitly request more detailed link-state information from a neighbor after reviewing a summary of paths inside a received Database Description (DBD) packet?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Type 1 (Hello Packet)"
-        },
-        {
-          "id": "B",
-          "text": "Type 3 (Link-State Request)"
-        },
-        {
-          "id": "C",
-          "text": "Type 4 (Link-State Update)"
-        },
-        {
-          "id": "D",
-          "text": "Type 5 (Link-State Acknowledgment)"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:link[ -]+state[ -]+request(?:[ -]+packet)?(?:[ -]+\\((?:LSR|type[ -]+3)\\))?|LSR(?:[ -]+packet)?|(?:type[ -]+)?3(?:[ -]+\\(link[ -]+state[ -]+request\\))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "Link-State Request (type 3)",
       "category": "OSPF Architecture",
       "difficulty": "intermediate",
       "explanation": "OSPF Type 3 packets are Link-State Requests (LSRs). When a router processes a neighbor's DBD preview list and discovers it is missing explicit topology data or holds an outdated entry, it issues an LSR to ask for the complete missing record details."
@@ -2243,27 +1992,12 @@
     },
     {
       "id": "q89",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A DROTHER router detects a local subnet change on one of its ports. Which destination multicast IP address does this router use to encapsulate and transmit its initial Link-State Update (LSU) containing the new LSA to the segment's supervisor nodes?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "224.0.0.1"
-        },
-        {
-          "id": "B",
-          "text": "224.0.0.5"
-        },
-        {
-          "id": "C",
-          "text": "224.0.0.6"
-        },
-        {
-          "id": "D",
-          "text": "255.255.255.255"
-        }
+      "accept": [
+        "224.0.0.6"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "OSPF Architecture",
       "difficulty": "expert",
       "explanation": "On a multi-access network, DROTHER routers send topology updates exclusively to the multicast address 224.0.0.6, which targets 'All DR/BDR Routers'. The DR then processes the change and propagates it to all other nodes on the segment using the 224.0.0.5 'All OSPF Routers' address."
@@ -2597,54 +2331,30 @@
     },
     {
       "id": "q101",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An interface has the MAC address 0011.2233.4455 and the prefix 2001:db8:1::/64. What is its EUI-64 address?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2001:db8:1::211:22ff:fe33:4455"
-        },
-        {
-          "id": "B",
-          "text": "2001:db8:1::fffe:11:2233:4455"
-        },
-        {
-          "id": "C",
-          "text": "2001:db8:1::11:22ff:fe33:4455"
-        },
-        {
-          "id": "D",
-          "text": "2001:db8:1::211:2233:4455"
-        }
+      "accept": [
+        "2001:db8:1::211:22ff:fe33:4455",
+        "2001:db8:1:0:211:22ff:fe33:4455",
+        "2001:db8:1::211:22ff:fe33:4455/64",
+        "2001:db8:1:0:211:22ff:fe33:4455/64",
+        "2001:0db8:0001:0000:0211:22ff:fe33:4455"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "IPv6 Architecture",
       "difficulty": "intermediate",
       "explanation": "Put ff:fe in the middle and flip the seventh bit, so 00 becomes 02."
     },
     {
       "id": "q102",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Your provider gives you 2001:db8:40::/48. How many /64 subnets can you make?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "4,096"
-        },
-        {
-          "id": "B",
-          "text": "256"
-        },
-        {
-          "id": "C",
-          "text": "65,536"
-        },
-        {
-          "id": "D",
-          "text": "16"
-        }
+      "accept": [
+        "65,536",
+        "65536",
+        "2^16"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "IPv6 Architecture",
       "difficulty": "intermediate",
       "explanation": "There are 16 bits between /48 and /64, and 2 to the power of 16 is 65,536."
@@ -2722,27 +2432,14 @@
     },
     {
       "id": "q106",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What takes the place of ARP in IPv6?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Neighbor Discovery"
-        },
-        {
-          "id": "B",
-          "text": "Router ID"
-        },
-        {
-          "id": "C",
-          "text": "Anycast"
-        },
-        {
-          "id": "D",
-          "text": "DHCPv6"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:neighbou?r[ -]+discovery(?:[ -]+protocol)?(?:[ -]+\\(NDP?\\))?|NDP?|ICMPv6[ -]+neighbou?r[ -]+discovery|neighbou?r[ -]+solicitations?(?:[ -]+and[ -]+advertisements?)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "Neighbor Discovery",
       "category": "IPv6 Architecture",
       "difficulty": "intermediate",
       "explanation": "A host asks with a neighbor solicitation and gets a neighbor advertisement back. Both are ICMPv6."

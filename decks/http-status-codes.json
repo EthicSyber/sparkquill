@@ -13,255 +13,118 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
-      "prompt": "This class of status code indicates an interim response for communicating connection status or request progress before completing the requested action and sending the final response.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1xx Informational response"
-        },
-        {
-          "id": "B",
-          "text": "2xx Successful response"
-        },
-        {
-          "id": "C",
-          "text": "3xx Redirection messages"
-        },
-        {
-          "id": "D",
-          "text": "4xx Client error responses"
-        },
-        {
-          "id": "E",
-          "text": "5xx Server error responses"
-        }
+      "type": "command",
+      "prompt": "This class of status code indicates an interim response for communicating connection status or request progress before completing the requested action and sending the final response. Which class is it? Type it like 9xx.",
+      "accept": [
+        "(?:1(?:xx|00s?|[0-9]xx)?(?: information(?:al)?(?: responses?)?)?|information(?:al)?(?: responses?)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "1xx",
       "category": "General",
       "difficulty": "entry"
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
-      "prompt": "This class of status code indicates that the client's request was successfully received, understood, and accepted.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1xx Informational response"
-        },
-        {
-          "id": "B",
-          "text": "2xx Successful response"
-        },
-        {
-          "id": "C",
-          "text": "3xx Redirection messages"
-        },
-        {
-          "id": "D",
-          "text": "4xx Client error responses"
-        },
-        {
-          "id": "E",
-          "text": "5xx Server error responses"
-        }
+      "type": "command",
+      "prompt": "This class of status code indicates that the client's request was successfully received, understood, and accepted. Which class is it? Type it like 9xx.",
+      "accept": [
+        "(?:2(?:xx|00s?|[0-9]xx)?(?: success(?:ful)?(?: responses?)?)?|success(?:ful)?(?: responses?)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "2xx",
       "category": "General",
       "difficulty": "entry"
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
-      "prompt": "This class of status code indicates that further action needs to be taken by the user agent in order to fulfill the request.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1xx Informational response"
-        },
-        {
-          "id": "B",
-          "text": "2xx Successful response"
-        },
-        {
-          "id": "C",
-          "text": "3xx Redirection messages"
-        },
-        {
-          "id": "D",
-          "text": "4xx Client error responses"
-        },
-        {
-          "id": "E",
-          "text": "5xx Server error responses"
-        }
+      "type": "command",
+      "prompt": "This class of status code indicates that further action needs to be taken by the user agent in order to fulfill the request. Which class is it? Type it like 9xx.",
+      "accept": [
+        "(?:3(?:xx|00s?|[0-9]xx)?(?: redirect(?:ion|s)?(?: (?:messages?|responses?))?)?|redirect(?:ion|s)?(?: (?:messages?|responses?))?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "3xx",
       "category": "General",
       "difficulty": "entry"
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
-      "prompt": "This class of status code indicates that a client seems to have erred.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1xx Informational response"
-        },
-        {
-          "id": "B",
-          "text": "2xx Successful response"
-        },
-        {
-          "id": "C",
-          "text": "3xx Redirection messages"
-        },
-        {
-          "id": "D",
-          "text": "4xx Client error responses"
-        },
-        {
-          "id": "E",
-          "text": "5xx Server error responses"
-        }
+      "type": "command",
+      "prompt": "This class of status code indicates that a client seems to have erred. Which class is it? Type it like 9xx.",
+      "accept": [
+        "(?:4(?:xx|00s?|[0-9]xx)?(?: client(?: side)? errors?(?: responses?)?)?|client(?: side)? errors?(?: responses?)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "4xx",
       "category": "General",
       "difficulty": "entry"
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
-      "prompt": "This class of status code indicates that the server is aware it has erred or is incapable of performing the requested method.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1xx Informational response"
-        },
-        {
-          "id": "B",
-          "text": "2xx Successful response"
-        },
-        {
-          "id": "C",
-          "text": "3xx Redirection messages"
-        },
-        {
-          "id": "D",
-          "text": "4xx Client error responses"
-        },
-        {
-          "id": "E",
-          "text": "5xx Server error responses"
-        }
+      "type": "command",
+      "prompt": "This class of status code indicates that the server is aware it has erred or is incapable of performing the requested method. Which class is it? Type it like 9xx.",
+      "accept": [
+        "(?:5(?:xx|00s?|[0-9]xx)?(?: server(?: side)? errors?(?: responses?)?)?|server(?: side)? errors?(?: responses?)?)\\.?"
       ],
-      "answer": "E",
+      "match": "regex",
+      "language": "text",
+      "example": "5xx",
       "category": "General",
       "difficulty": "entry"
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
-      "prompt": "This type of status code indicates that the initial part of a request has been received and has not yet been rejected by the server. The server sends the final response after the request has been fully received and acted on.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "201 Created"
-        },
-        {
-          "id": "B",
-          "text": "101 Switching Protocols"
-        },
-        {
-          "id": "C",
-          "text": "200 OK"
-        },
-        {
-          "id": "D",
-          "text": "100 Continue"
-        }
+      "type": "command",
+      "prompt": "This type of status code indicates that the initial part of a request has been received and has not yet been rejected by the server. The server sends the final response after the request has been fully received and acted on. Type the status code.",
+      "accept": [
+        "(?:100(?: continue)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "100",
       "category": "Informational",
       "difficulty": "entry"
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
-      "prompt": "This status code indicates that the request has succeeded.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "200 OK"
-        },
-        {
-          "id": "B",
-          "text": "202 Accepted"
-        },
-        {
-          "id": "C",
-          "text": "203 Non-Authoritative Information"
-        },
-        {
-          "id": "D",
-          "text": "205 Reset Content"
-        }
+      "type": "command",
+      "prompt": "This status code indicates that the request has succeeded. Type the status code.",
+      "accept": [
+        "(?:200(?: OK)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "200",
       "category": "Successful",
       "difficulty": "entry"
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
-      "prompt": "This status code indicates that the request has been fulfilled and has resulted in one or more new resources being created.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "201 Created"
-        },
-        {
-          "id": "B",
-          "text": "202 Accepted"
-        },
-        {
-          "id": "C",
-          "text": "203 Non-Authoritative Information"
-        },
-        {
-          "id": "D",
-          "text": "205 Reset Content"
-        }
+      "type": "command",
+      "prompt": "This status code indicates that the request has been fulfilled and has resulted in one or more new resources being created. Type the status code.",
+      "accept": [
+        "(?:201(?: created)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "201",
       "category": "Successful",
       "difficulty": "entry"
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
-      "prompt": "This status code indicates that a request has been accepted for processing, but processing has not been completed.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "201 Created"
-        },
-        {
-          "id": "B",
-          "text": "100 Continue"
-        },
-        {
-          "id": "C",
-          "text": "202 Accepted"
-        },
-        {
-          "id": "D",
-          "text": "204 No Content"
-        }
+      "type": "command",
+      "prompt": "This status code indicates that a request has been accepted for processing, but processing has not been completed. Type the status code.",
+      "accept": [
+        "(?:202(?: accepted)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "202",
       "category": "Successful",
       "difficulty": "entry"
     },
@@ -293,105 +156,53 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
-      "prompt": "This status code indicates that the server has fulfilled the request and wants the user agent to reset the document view (for example, to clear a form) to the state it had when it was first received from the server.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "205 Reset Content"
-        },
-        {
-          "id": "B",
-          "text": "202 Accepted"
-        },
-        {
-          "id": "C",
-          "text": "204 No Content"
-        },
-        {
-          "id": "D",
-          "text": "206 Partial Content"
-        }
+      "type": "command",
+      "prompt": "This status code indicates that the server has fulfilled the request and wants the user agent to reset the document view (for example, to clear a form) to the state it had when it was first received from the server. Type the status code.",
+      "accept": [
+        "(?:205(?: reset content)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "205",
       "category": "Successful",
       "difficulty": "entry"
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which status code indicates that the server has fulfilled the request and has no additional content to send in the response?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "204 No Content"
-        },
-        {
-          "id": "B",
-          "text": "206 Partial Content"
-        },
-        {
-          "id": "C",
-          "text": "201 Created"
-        },
-        {
-          "id": "D",
-          "text": "202 Accepted"
-        }
+      "accept": [
+        "(?:204(?: no content)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "204",
       "category": "Successful",
       "difficulty": "entry"
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which status code indicates that the server has fulfilled a range request by transferring one or more parts of the selected representation?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "200 OK"
-        },
-        {
-          "id": "B",
-          "text": "206 Partial Content"
-        },
-        {
-          "id": "C",
-          "text": "202 Accepted"
-        },
-        {
-          "id": "D",
-          "text": "201 Created"
-        }
+      "accept": [
+        "(?:206(?: partial content)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "206",
       "category": "Successful",
       "difficulty": "entry"
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which status code indicates that the target resource has more than one representation, each with its own identifier, and that the user agent can pick the one it prefers?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "300 Multiple Choices"
-        },
-        {
-          "id": "B",
-          "text": "302 Found"
-        },
-        {
-          "id": "C",
-          "text": "301 Moved Permanently"
-        },
-        {
-          "id": "D",
-          "text": "303 See Other"
-        }
+      "accept": [
+        "(?:300(?: multiple choices)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "300",
       "category": "Redirection",
       "difficulty": "entry"
     },
@@ -423,79 +234,40 @@
     },
     {
       "id": "q16",
-      "type": "multiple-choice",
-      "prompt": "The server redirects the user agent to a different resource, intended to provide an indirect response to the original request.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "300 Multiple Choices"
-        },
-        {
-          "id": "B",
-          "text": "305 Use Proxy"
-        },
-        {
-          "id": "C",
-          "text": "303 See Other"
-        },
-        {
-          "id": "D",
-          "text": "306 (Unused)"
-        }
+      "type": "command",
+      "prompt": "The server redirects the user agent to a different resource, intended to provide an indirect response to the original request. Type the status code.",
+      "accept": [
+        "(?:303(?: see other)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "303",
       "category": "Redirection",
       "difficulty": "entry"
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
-      "prompt": "This type of status code indicates that a conditional GET or HEAD request has been received and would have resulted in a 200 (OK) response but the condition evaluated to false.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "305 Use Proxy"
-        },
-        {
-          "id": "B",
-          "text": "304 Not Modified"
-        },
-        {
-          "id": "C",
-          "text": "300 Multiple Choices"
-        },
-        {
-          "id": "D",
-          "text": "306 (Unused)"
-        }
+      "type": "command",
+      "prompt": "This type of status code indicates that a conditional GET or HEAD request has been received and would have resulted in a 200 (OK) response but the condition evaluated to false. Type the status code.",
+      "accept": [
+        "(?:304(?: not modified)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "304",
       "category": "Redirection",
       "difficulty": "entry"
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A target resource resides temporarily under a different URI and the user agent MUST NOT change the request method if it performs an automatic redirection to that URI. Which status code indicates this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "305 Use Proxy"
-        },
-        {
-          "id": "B",
-          "text": "303 See Other"
-        },
-        {
-          "id": "C",
-          "text": "307 Temporary Redirect"
-        },
-        {
-          "id": "D",
-          "text": "300 Multiple Choices"
-        }
+      "accept": [
+        "(?:307(?: temporary redirect)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "307",
       "category": "Redirection",
       "difficulty": "entry"
     },
@@ -527,49 +299,27 @@
     },
     {
       "id": "q20",
-      "type": "multiple-choice",
-      "prompt": "The server cannot or will not process the request due to something that is perceived as an error (e.g., malformed request) on the client side.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "403 Forbidden"
-        },
-        {
-          "id": "B",
-          "text": "400 Bad Request"
-        },
-        {
-          "id": "C",
-          "text": "402 Payment Required"
-        },
-        {
-          "id": "D",
-          "text": "401 Unauthorized"
-        }
+      "type": "command",
+      "prompt": "The server cannot or will not process the request due to something that is perceived as an error (e.g., malformed request) on the client side. Type the status code.",
+      "accept": [
+        "(?:400(?: bad request)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "400",
       "category": "Client Error",
       "difficulty": "entry"
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
-      "prompt": "The request has not been applied because it lacks valid authentication credentials for the target resource.",
-      "choices": [
-        {
-          "id": "A",
-          "text": "400 Bad Request"
-        },
-        {
-          "id": "B",
-          "text": "401 Unauthorized"
-        },
-        {
-          "id": "C",
-          "text": "403 Forbidden"
-        }
+      "type": "command",
+      "prompt": "The request has not been applied because it lacks valid authentication credentials for the target resource. Type the status code.",
+      "accept": [
+        "(?:401(?: unauthori[sz]ed)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "401",
       "category": "Client Error",
       "difficulty": "entry"
     },

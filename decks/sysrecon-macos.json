@@ -173,28 +173,15 @@
     },
     {
       "id": "sip",
-      "type": "multiple-choice",
+      "type": "command",
       "lesson": "System Integrity Protection (SIP) stops even root from changing protected system files. `csrutil status` reports it; it can only be turned off from Recovery. `spctl --status` reports Gatekeeper, which is a different control.",
-      "prompt": "Which command reports whether System Integrity Protection is on?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "spctl --status"
-        },
-        {
-          "id": "B",
-          "text": "csrutil status"
-        },
-        {
-          "id": "C",
-          "text": "sw_vers -sip"
-        },
-        {
-          "id": "D",
-          "text": "launchctl sip"
-        }
+      "prompt": "Type the command that reports whether System Integrity Protection is on.",
+      "shell": "%",
+      "accept": [
+        "csrutil status",
+        "/usr/bin/csrutil status"
       ],
-      "answer": "B",
+      "language": "bash",
       "category": "System info",
       "difficulty": "entry",
       "timeLimit": 20,

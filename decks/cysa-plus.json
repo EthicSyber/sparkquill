@@ -155,27 +155,14 @@
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is happening in this output?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "DNS tunneling"
-        },
-        {
-          "id": "B",
-          "text": "A zone transfer"
-        },
-        {
-          "id": "C",
-          "text": "A normal software update"
-        },
-        {
-          "id": "D",
-          "text": "DNS cache poisoning"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:DNS[ -]+(?:tunnell?ing|tunnel|exfiltration)|(?:data[ -]+)?exfiltration(?:[ -]+(?:over|through|via|using|by)[ -]+DNS)?|tunnell?ing(?:[ -]+(?:over|through|via)[ -]+DNS)?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "DNS tunneling",
       "code": "query: 4d5a90000300000004000000ffff.t1.example.net TXT\nquery: 0000b80000000000000040000000.t1.example.net TXT\nquery: 00000000000000000000e8000000.t1.example.net TXT",
       "category": "Security Operations",
       "difficulty": "intermediate",
@@ -237,27 +224,14 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A threat hunter starts with the idea 'someone may be using stolen service accounts at night'. What is this idea called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "An indicator of compromise"
-        },
-        {
-          "id": "B",
-          "text": "A hypothesis"
-        },
-        {
-          "id": "C",
-          "text": "A baseline"
-        },
-        {
-          "id": "D",
-          "text": "A playbook"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:threat[ -]+)?hunt(?:ing)?[ -]+)?hypothesis)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a hypothesis",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Hunting starts from a hypothesis and looks for proof in the data, without waiting for an alert."
@@ -297,27 +271,14 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Two organizations want their tools to exchange threat intelligence. Which pair of standards describes the data and how it is transported?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "SPF and DKIM"
-        },
-        {
-          "id": "B",
-          "text": "STIX and TAXII"
-        },
-        {
-          "id": "C",
-          "text": "SAML and OAuth"
-        },
-        {
-          "id": "D",
-          "text": "CVE and CVSS"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:STIX ?(?:and|/|,|&|[ -]+)? ?TAXII|TAXII ?(?:and|/|,|&|[ -]+)? ?STIX)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "STIX and TAXII",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "STIX is the format that describes a threat. TAXII is the protocol that moves it between systems."
@@ -409,27 +370,14 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which figure estimates how likely a vulnerability is to be exploited in the next 30 days?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "EPSS"
-        },
-        {
-          "id": "B",
-          "text": "CVSS"
-        },
-        {
-          "id": "C",
-          "text": "CWE"
-        },
-        {
-          "id": "D",
-          "text": "CPE"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:EPSS(?:[ -]+score)?|exploit[ -]+prediction[ -]+scoring[ -]+system(?:[ -]+\\(EPSS\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "EPSS",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "CVSS describes how severe a flaw is. EPSS gives a probability from 0 to 1. CWE names the kind of flaw and CPE names the product."
@@ -495,27 +443,14 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A scan without credentials reports an old OpenSSH version on a Linux server, but the vendor has patched it without changing the version number. What is this finding?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A false positive"
-        },
-        {
-          "id": "B",
-          "text": "A zero-day"
-        },
-        {
-          "id": "C",
-          "text": "A false negative"
-        },
-        {
-          "id": "D",
-          "text": "A true positive"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:false[ -]+positive|FP)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "a false positive",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "Vendors often backport a fix. A scan with credentials checks the installed package and avoids this mistake."
@@ -576,27 +511,14 @@
     },
     {
       "id": "q21",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this web server log show?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A port scan"
-        },
-        {
-          "id": "B",
-          "text": "Cross-site scripting"
-        },
-        {
-          "id": "C",
-          "text": "Directory traversal"
-        },
-        {
-          "id": "D",
-          "text": "SQL injection attempts"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:SQL[ -]+injection(?:[ -]+attempts?|[ -]+attack)?|SQLi)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "SQL injection attempts",
       "code": "203.0.113.50 GET /item?id=7%27%20OR%201=1--%20 200\n203.0.113.50 GET /item?id=7%20UNION%20SELECT%20null,null--%20 500",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
@@ -631,27 +553,14 @@
     },
     {
       "id": "q23",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which source gives tested settings for hardening an operating system?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The CVE list"
-        },
-        {
-          "id": "B",
-          "text": "The EPSS feed"
-        },
-        {
-          "id": "C",
-          "text": "MITRE ATT&CK"
-        },
-        {
-          "id": "D",
-          "text": "CIS Benchmarks"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:center[ -]+for[ -]+internet[ -]+security|CIS)(?:[ -]+benchmarks?)?|(?:DISA[ -]+)?STIGs?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "CIS Benchmarks",
       "category": "Vulnerability Management",
       "difficulty": "entry",
       "explanation": "A benchmark is a baseline of secure settings. Scanners can compare a system with it."
@@ -895,27 +804,14 @@
     },
     {
       "id": "q32",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which exercise lets managers and technicians talk through an incident around a table, without touching a system?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A penetration test"
-        },
-        {
-          "id": "B",
-          "text": "A red team exercise"
-        },
-        {
-          "id": "C",
-          "text": "A tabletop exercise"
-        },
-        {
-          "id": "D",
-          "text": "A failover test"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:table[ -]?top(?:[ -]+(?:exercise|test))?|TTX)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a tabletop exercise",
       "category": "Incident Response & Management",
       "difficulty": "intermediate",
       "explanation": "It is cheap and shows gaps in the plan, such as nobody knowing who may switch off the web shop."
@@ -1022,27 +918,14 @@
     },
     {
       "id": "q37",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which meeting looks at what went well and what should change after an incident?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The kickoff meeting"
-        },
-        {
-          "id": "B",
-          "text": "The lessons learned review"
-        },
-        {
-          "id": "C",
-          "text": "The daily stand-up"
-        },
-        {
-          "id": "D",
-          "text": "The change advisory board"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:lessons[ -]+learned(?:[ -]+review|[ -]+meeting|[ -]+session)?|post[ -]+incident[ -]+(?:review|meeting|analysis|report)|after[ -]+action[ -]+(?:review|report)|post[ -]?mortem(?:[ -]+review|[ -]+meeting)?|retrospective)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "the lessons learned review",
       "category": "Reporting & Communication",
       "difficulty": "intermediate",
       "explanation": "Hold it soon, while people remember the details, and look for causes instead of someone to blame."
@@ -1133,27 +1016,14 @@
     },
     {
       "id": "q41",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Two servers log the same attack, but the times differ by seven minutes. What prevents this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Longer log retention"
-        },
-        {
-          "id": "B",
-          "text": "Time synchronization with NTP"
-        },
-        {
-          "id": "C",
-          "text": "A log server with more memory"
-        },
-        {
-          "id": "D",
-          "text": "Encrypted log files"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:NTP|network[ -]+time[ -]+protocol)(?:[ -]+(?:sync|synchroni[sz]ation|server))?|(?:time|clock)(?:[ -]+|-)?sync(?:hroni[sz]ation|hroni[sz]ing|ing)?(?:[ -]+(?:with|using|through|over|via)[ -]+NTP)?|sync(?:hroni[sz](?:ed|ing|e))?(?:[ -]+the)?[ -]+(?:clocks?|time))\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "time synchronization with NTP",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Without the same clock everywhere, events can't be put in order across systems."
@@ -1187,27 +1057,13 @@
     },
     {
       "id": "q43",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which file on Linux decides who may use sudo?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/etc/sudoers"
-        },
-        {
-          "id": "B",
-          "text": "/etc/fstab"
-        },
-        {
-          "id": "C",
-          "text": "/etc/hosts"
-        },
-        {
-          "id": "D",
-          "text": "/etc/resolv.conf"
-        }
+      "accept": [
+        "/etc/sudoers",
+        "sudoers"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Attackers like to add a line here. Watch this file and the folder /etc/sudoers.d for changes."
@@ -1268,27 +1124,14 @@
     },
     {
       "id": "q46",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this show?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A file transfer"
-        },
-        {
-          "id": "B",
-          "text": "A port scan"
-        },
-        {
-          "id": "C",
-          "text": "A normal web visit"
-        },
-        {
-          "id": "D",
-          "text": "DNS tunneling"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:TCP[ -]+)?(?:SYN[ -]+)?(?:port[ -]+)?(?:scan(?:ning)?|sweep)|half[ -]+open[ -]+scan)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a port scan",
       "code": "09:14:01 203.0.113.7 -> 10.0.0.5:21  RST\n09:14:01 203.0.113.7 -> 10.0.0.5:22  SYN-ACK\n09:14:01 203.0.113.7 -> 10.0.0.5:23  RST\n09:14:01 203.0.113.7 -> 10.0.0.5:25  RST\n09:14:01 203.0.113.7 -> 10.0.0.5:80  SYN-ACK",
       "category": "Security Operations",
       "difficulty": "intermediate",
@@ -1296,54 +1139,28 @@
     },
     {
       "id": "q47",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A server's processor has been at 100% for days, and it talks to a mining pool. What is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A SYN flood"
-        },
-        {
-          "id": "B",
-          "text": "Data exfiltration"
-        },
-        {
-          "id": "C",
-          "text": "Cryptojacking"
-        },
-        {
-          "id": "D",
-          "text": "Ransomware"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:crypto[ -]?(?:jacking|mining|miner)(?:[ -]+malware)?|coin[ -]?(?:miner|mining)(?:[ -]+malware)?|(?:unauthori[sz]ed|illicit)[ -]+crypto[ -]?mining)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "cryptojacking",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Someone uses the server to earn cryptocurrency. The break-in that allowed it needs investigating too."
     },
     {
       "id": "q48",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A mail comes from billing@examp1e.com, with the digit 1 in place of the letter l. What is this trick called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Typosquatting"
-        },
-        {
-          "id": "B",
-          "text": "URL shortening"
-        },
-        {
-          "id": "C",
-          "text": "DNS poisoning"
-        },
-        {
-          "id": "D",
-          "text": "Domain fronting"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:typo[ -]?squatting|look[ -]?alike[ -]+domain|homoglyph(?:[ -]+attack)?|homograph(?:[ -]+attack)?|domain[ -]+(?:spoofing|squatting)|cyber[ -]?squatting)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "typosquatting",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "The attacker registers a name that looks almost right. Register the obvious variants yourself, and block new look-alikes."
@@ -1567,27 +1384,14 @@
     },
     {
       "id": "q57",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which file format do Windows event logs use on disk?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "PCAP"
-        },
-        {
-          "id": "B",
-          "text": "EVTX"
-        },
-        {
-          "id": "C",
-          "text": "JSON"
-        },
-        {
-          "id": "D",
-          "text": "YAML"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:\\.?evtx)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "EVTX",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Event Viewer and Get-WinEvent open .evtx files, also those copied from another computer."
@@ -1621,27 +1425,14 @@
     },
     {
       "id": "q59",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which tool compares each user's behavior to their own normal pattern?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A hex editor"
-        },
-        {
-          "id": "B",
-          "text": "UEBA"
-        },
-        {
-          "id": "C",
-          "text": "WHOIS"
-        },
-        {
-          "id": "D",
-          "text": "A port scanner"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:UE?BA|user[ -]+(?:and|&)[ -]+entity[ -]+behaviou?r(?:al)?[ -]+analytics(?:[ -]+\\(UEBA\\))?|user[ -]+behaviou?r(?:al)?[ -]+analytics(?:[ -]+\\(UBA\\))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "UEBA",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "User and entity behavior analytics notices a user who suddenly reads thousands of files."
@@ -1751,54 +1542,28 @@
     },
     {
       "id": "q64",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A file called passwords.xlsx is placed on a share, and any access to it raises an alarm. What is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A playbook"
-        },
-        {
-          "id": "B",
-          "text": "A baseline"
-        },
-        {
-          "id": "C",
-          "text": "A sandbox"
-        },
-        {
-          "id": "D",
-          "text": "A honeytoken"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:honey[ -]?(?:token|file|doc|document|pot)|canary(?:[ -]+(?:token|file))?|canarytoken|decoy(?:[ -]+(?:file|document))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a honeytoken",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "Nobody has a reason to open it, so every alarm is worth a look."
     },
     {
       "id": "q65",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An alert should carry the owner of the computer and the reputation of the address when it arrives. What is this called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Data masking"
-        },
-        {
-          "id": "B",
-          "text": "Threat modeling"
-        },
-        {
-          "id": "C",
-          "text": "Log rotation"
-        },
-        {
-          "id": "D",
-          "text": "Data enrichment"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:(?:data|alert|event|context)[ -]+)?(?:enrichment|enriching))\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "data enrichment",
       "category": "Security Operations",
       "difficulty": "intermediate",
       "explanation": "The analyst gets the context at once instead of looking it up in five tools."
@@ -1994,27 +1759,14 @@
     },
     {
       "id": "q73",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which standard requires external scans by an approved scanning vendor every three months?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "PCI DSS"
-        },
-        {
-          "id": "B",
-          "text": "ISO 27001"
-        },
-        {
-          "id": "C",
-          "text": "ITIL"
-        },
-        {
-          "id": "D",
-          "text": "GDPR"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:PCI[ -]?(?:DSS)?|payment[ -]+card[ -]+industry[ -]+data[ -]+security[ -]+standard(?:[ -]+\\(PCI[ -]+DSS\\))?)\\.?"
       ],
-      "answer": "A",
+      "match": "regex",
+      "language": "text",
+      "example": "PCI DSS",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "It applies to companies that handle payment cards."
@@ -2166,27 +1918,14 @@
     },
     {
       "id": "q79",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which tool scans very large address ranges for open ports as fast as possible?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Maltego"
-        },
-        {
-          "id": "B",
-          "text": "Nikto"
-        },
-        {
-          "id": "C",
-          "text": "Prowler"
-        },
-        {
-          "id": "D",
-          "text": "Masscan"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:masscan|zmap)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "Masscan",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "Masscan sends packets without waiting. Nmap is slower, but it tells you much more about each service."
@@ -2225,27 +1964,14 @@
     },
     {
       "id": "q81",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A scanner finds nothing, but a tester proves that the flaw is there. What was the scan result?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A false positive"
-        },
-        {
-          "id": "B",
-          "text": "A true positive"
-        },
-        {
-          "id": "C",
-          "text": "A true negative"
-        },
-        {
-          "id": "D",
-          "text": "A false negative"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:false[ -]+negative|FN)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "a false negative",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "False negatives are the dangerous kind, because nobody looks any further."
@@ -2336,27 +2062,14 @@
     },
     {
       "id": "q85",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is the risk before any control is in place called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Residual risk"
-        },
-        {
-          "id": "B",
-          "text": "Accepted risk"
-        },
-        {
-          "id": "C",
-          "text": "Inherent risk"
-        },
-        {
-          "id": "D",
-          "text": "Transferred risk"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:inherent|gross|initial)(?:[ -]+risk)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "inherent risk",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "Controls lower the inherent risk. What remains is the residual risk."
@@ -2518,27 +2231,14 @@
     },
     {
       "id": "q91",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "In which phase are the attacker's accounts and programs removed?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Containment"
-        },
-        {
-          "id": "B",
-          "text": "Detection"
-        },
-        {
-          "id": "C",
-          "text": "Eradication"
-        },
-        {
-          "id": "D",
-          "text": "Preparation"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:eradicat(?:ion|e)(?:[ -]+phase)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "eradication",
       "category": "Incident Response & Management",
       "difficulty": "intermediate",
       "explanation": "Containment stops the spread. Eradication removes the attacker, and recovery brings the service back."
@@ -3095,27 +2795,14 @@
     },
     {
       "id": "q112",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A company buys insurance against cyberattacks. Which way of handling risk is this?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Accept"
-        },
-        {
-          "id": "B",
-          "text": "Mitigate"
-        },
-        {
-          "id": "C",
-          "text": "Avoid"
-        },
-        {
-          "id": "D",
-          "text": "Transfer"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:risk[ -]+)?(?:transfer(?:ence|ring|red)?|sharing))\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "transfer",
       "category": "Vulnerability Management",
       "difficulty": "intermediate",
       "explanation": "The money risk moves to the insurer. The damage to the reputation stays."
@@ -3176,27 +2863,14 @@
     },
     {
       "id": "q115",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which step of incident response is most often skipped, although it prevents the next incident?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The containment"
-        },
-        {
-          "id": "B",
-          "text": "The detection"
-        },
-        {
-          "id": "C",
-          "text": "The post-incident review"
-        },
-        {
-          "id": "D",
-          "text": "The recovery of the servers"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:lessons[ -]+learned(?:[ -]+review|[ -]+meeting|[ -]+session)?|post[ -]+incident[ -]+(?:review|meeting|analysis|report)|after[ -]+action[ -]+(?:review|report)|post[ -]?mortem(?:[ -]+review|[ -]+meeting)?|retrospective)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "the post-incident review",
       "category": "Incident Response & Management",
       "difficulty": "intermediate",
       "explanation": "Everyone is tired and glad that it is over. Set a date for the review while the incident is still open."

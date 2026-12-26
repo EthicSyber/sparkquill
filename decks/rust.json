@@ -39,27 +39,12 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "10 5"
-        },
-        {
-          "id": "B",
-          "text": "10 10"
-        },
-        {
-          "id": "C",
-          "text": "5 5"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "10 5"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "fn main() {\n    let x = 5;\n    {\n        let x = x * 2;\n        print!(\"{x} \");\n    }\n    println!(\"{x}\");\n}",
       "category": "Basics",
       "difficulty": "entry",
@@ -67,27 +52,12 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "300"
-        },
-        {
-          "id": "B",
-          "text": "44"
-        },
-        {
-          "id": "C",
-          "text": "255"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "44"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "fn main() {\n    let big: i32 = 300;\n    println!(\"{}\", big as u8);\n}",
       "category": "Basics",
       "difficulty": "intermediate",
@@ -95,27 +65,12 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2"
-        },
-        {
-          "id": "B",
-          "text": "2.5"
-        },
-        {
-          "id": "C",
-          "text": "3"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "2"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "fn main() {\n    println!(\"{}\", 5 / 2);\n}",
       "category": "Basics",
       "difficulty": "entry",
@@ -123,27 +78,12 @@
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "5 5"
-        },
-        {
-          "id": "B",
-          "text": "5 6"
-        },
-        {
-          "id": "C",
-          "text": "6 6"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "5 6"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "fn main() {\n    let s = \"cafés\";\n    println!(\"{} {}\", s.chars().count(), s.len());\n}",
       "category": "Strings",
       "difficulty": "intermediate",
@@ -207,27 +147,12 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "5 5"
-        },
-        {
-          "id": "B",
-          "text": "Compile error: use of moved value"
-        },
-        {
-          "id": "C",
-          "text": "0 5"
-        },
-        {
-          "id": "D",
-          "text": "Runtime panic"
-        }
+      "accept": [
+        "5 5"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "fn main() {\n    let x = 5;\n    let y = x;\n    println!(\"{x} {y}\");\n}",
       "category": "Ownership",
       "difficulty": "entry",
@@ -254,27 +179,16 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which parameter type is the most flexible for a function that only reads text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "String"
-        },
-        {
-          "id": "B",
-          "text": "&String"
-        },
-        {
-          "id": "C",
-          "text": "&str"
-        },
-        {
-          "id": "D",
-          "text": "&mut String"
-        }
+      "accept": [
+        "&str",
+        "s: &str",
+        "impl AsRef<str>",
+        "&'a str"
       ],
-      "answer": "C",
+      "match": "code",
+      "language": "text",
       "category": "Ownership",
       "difficulty": "intermediate",
       "explanation": "&str accepts string literals, slices, and &String (through deref coercion). &String only accepts references to a String, and taking String would take ownership."
@@ -363,27 +277,13 @@
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Some(3)"
-        },
-        {
-          "id": "B",
-          "text": "3"
-        },
-        {
-          "id": "C",
-          "text": "None"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "Some(3)"
       ],
-      "answer": "A",
+      "match": "code",
+      "language": "text",
       "code": "fn main() {\n    let n: Option<i32> = Some(2);\n    println!(\"{:?}\", n.map(|x| x + 1));\n}",
       "category": "Types",
       "difficulty": "entry",
@@ -418,27 +318,12 @@
     },
     {
       "id": "q16",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "small"
-        },
-        {
-          "id": "B",
-          "text": "big"
-        },
-        {
-          "id": "C",
-          "text": "negative"
-        },
-        {
-          "id": "D",
-          "text": "zero"
-        }
+      "accept": [
+        "negative"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "fn main() {\n    let n = -4;\n    let s = match n {\n        0 => \"zero\",\n        1..=9 => \"small\",\n        x if x < 0 => \"negative\",\n        _ => \"big\",\n    };\n    println!(\"{s}\");\n}",
       "category": "Types",
       "difficulty": "intermediate",
@@ -519,27 +404,14 @@
     },
     {
       "id": "q20",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What is a trait closest to in C#?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A class"
-        },
-        {
-          "id": "B",
-          "text": "An interface"
-        },
-        {
-          "id": "C",
-          "text": "A namespace"
-        },
-        {
-          "id": "D",
-          "text": "An attribute"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:interfaces?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "an interface",
       "category": "Traits",
       "difficulty": "entry",
       "explanation": "A trait declares methods a type promises to implement, and can provide default implementations, much like an interface with default methods."
@@ -604,27 +476,13 @@
     },
     {
       "id": "q23",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "[2, 4, 6]"
-        },
-        {
-          "id": "B",
-          "text": "[4, 16]"
-        },
-        {
-          "id": "C",
-          "text": "[2, 4]"
-        },
-        {
-          "id": "D",
-          "text": "12"
-        }
+      "accept": [
+        "[4, 16]"
       ],
-      "answer": "B",
+      "match": "code",
+      "language": "text",
       "code": "fn main() {\n    let v: Vec<i32> = (1..=5).filter(|n| n % 2 == 0).map(|n| n * n).collect();\n    println!(\"{v:?}\");\n}",
       "category": "Iterators",
       "difficulty": "intermediate",
@@ -632,27 +490,12 @@
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "0 1 2 3"
-        },
-        {
-          "id": "B",
-          "text": "1 2 3"
-        },
-        {
-          "id": "C",
-          "text": "0 1 2"
-        },
-        {
-          "id": "D",
-          "text": "1 2 3 4"
-        }
+      "accept": [
+        "0 1 2"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "fn main() {\n    for i in 0..3 {\n        print!(\"{i} \");\n    }\n    println!();\n}",
       "category": "Iterators",
       "difficulty": "entry",
@@ -821,27 +664,12 @@
     },
     {
       "id": "q33",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which file should a binary project commit so every build uses the same dependency versions?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "target/"
-        },
-        {
-          "id": "B",
-          "text": "Cargo.lock"
-        },
-        {
-          "id": "C",
-          "text": "rust-toolchain"
-        },
-        {
-          "id": "D",
-          "text": ".cargo/credentials.toml"
-        }
+      "accept": [
+        "Cargo.lock"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Cargo",
       "difficulty": "entry",
       "explanation": "Cargo.lock records the exact version of every dependency. Never commit target/ (build output) or credentials."

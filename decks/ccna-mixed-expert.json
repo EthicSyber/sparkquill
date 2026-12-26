@@ -97,54 +97,26 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer needs to design a subnetting architecture for a centralized server block. The segment requires exactly 14 usable host IP addresses while minimizing address space waste. Which prefix length should the engineer apply to the interface?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/27"
-        },
-        {
-          "id": "B",
-          "text": "/28"
-        },
-        {
-          "id": "C",
-          "text": "/29"
-        },
-        {
-          "id": "D",
-          "text": "/30"
-        }
+      "accept": [
+        "/28",
+        "28",
+        "255.255.255.240"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "To determine the required host bits, apply the formula 2^H - 2 >= 14. If H = 3, 2^3 - 2 = 6 hosts (too small). If H = 4, 2^4 - 2 = 14 hosts. This matches the constraint exactly with zero waste. To find the prefix length, subtract the host bits from the total bit width: 32 - 4 = /28."
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network support specialist evaluates a rogue device configured with the IP credentials 172.31.140.200/22. What is the calculated directed broadcast address for the local subnet block that this host node belongs to?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "172.31.140.255"
-        },
-        {
-          "id": "B",
-          "text": "172.31.143.255"
-        },
-        {
-          "id": "C",
-          "text": "172.31.141.255"
-        },
-        {
-          "id": "D",
-          "text": "172.31.147.255"
-        }
+      "accept": [
+        "172.31.143.255"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /22 prefix length leaves 10 host bits (2 bits in the third octet and 8 bits in the fourth octet). The block size increment in the third octet is 2^2 = 4. Subnet blocks start at multiples of 4: .136, .140, .144. The host IP .140.200 falls into the 172.31.140.0 network. The block spans from 172.31.140.0 to 172.31.143.255. The final address, 172.31.143.255, is the directed broadcast address."
@@ -179,27 +151,12 @@
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An ISP engineer allocates a /23 network block to a corporate branch office. What is the total number of valid, assignable host IP addresses available to the branch across this entire un-fragmented subnet space?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "254"
-        },
-        {
-          "id": "B",
-          "text": "510"
-        },
-        {
-          "id": "C",
-          "text": "1022"
-        },
-        {
-          "id": "D",
-          "text": "2046"
-        }
+      "accept": [
+        "510"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "A /23 prefix length leaves exactly 9 host bits remaining (32 - 23 = 9). Applying the usable host calculation formula: 2^9 - 2 = 512 - 2 = 510 valid, assignable host IP addresses across the network segment."
@@ -261,27 +218,14 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network designer implements a classless Variable Length Subnet Masking (VLSM) strategy using the parent block 10.0.0.0/8. The architect needs to extract exactly 4,096 discrete subnets from this block space. What is the newly calculated prefix length required to achieve this scaling constraint?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/16"
-        },
-        {
-          "id": "B",
-          "text": "/18"
-        },
-        {
-          "id": "C",
-          "text": "/20"
-        },
-        {
-          "id": "D",
-          "text": "/22"
-        }
+      "accept": [
+        "/20",
+        "20",
+        "255.255.240.0"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "To determine the required borrowed bits, apply the formula 2^S = 4,096, where S represents the number of borrowed bits. Since 2^12 = 4,096, the architect must borrow exactly 12 bits from the host portion. Adding these 12 bits to the baseline Class A prefix length yields: 8 + 12 = /20."
@@ -343,54 +287,27 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An administrator needs to partition a new corporate branch user space using the parent address allocation block 192.168.1.0/24. The requirement mandates carving out subnets that yield exactly 30 usable host IP addresses per segment while minimizing any allocation waste. Which prefix length meets this design constraint?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "/26"
-        },
-        {
-          "id": "B",
-          "text": "/27"
-        },
-        {
-          "id": "C",
-          "text": "/28"
-        },
-        {
-          "id": "D",
-          "text": "/29"
-        }
+      "accept": [
+        "/27",
+        "27",
+        "255.255.255.224"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Subnetting / Math",
       "difficulty": "expert",
       "explanation": "To determine host bits, use the formula 2^H - 2 >= 30. If H = 4, 2^4 - 2 = 14 hosts (too small). If H = 5, 2^5 - 2 = 30 hosts. This satisfies the requirement with zero waste. To find the prefix length, subtract the host bits from the total bit width: 32 - 5 = /27."
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network engineer evaluates a network device configured with the IP credentials 10.15.241.144/21. What is the calculated Network ID string that identifies the subnet boundary this host belongs to?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "10.15.240.0"
-        },
-        {
-          "id": "B",
-          "text": "10.15.241.0"
-        },
-        {
-          "id": "C",
-          "text": "10.15.242.0"
-        },
-        {
-          "id": "D",
-          "text": "10.15.244.0"
-        }
+      "accept": [
+        "10.15.240.0",
+        "10.15.240.0/21"
       ],
-      "answer": "A",
+      "language": "text",
       "category": "Subnetting / Ranges",
       "difficulty": "expert",
       "explanation": "A /21 prefix length leaves 11 host bits (3 bits in the third octet and 8 bits in the fourth octet). The block size increment in the third octet is 2^3 = 8. Subnet blocks start at multiples of 8: .224, .232, .240, .248. The value .241 falls within the 10.15.240.0 network block (spanning .240.0 to .247.255), making 10.15.240.0 the correct Network ID."

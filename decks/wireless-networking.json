@@ -13,27 +13,14 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
-      "prompt": "Which channels in the 2.4 GHz band don't overlap each other?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "5, 10 and 15"
-        },
-        {
-          "id": "B",
-          "text": "1, 2 and 3"
-        },
-        {
-          "id": "C",
-          "text": "1, 6 and 11"
-        },
-        {
-          "id": "D",
-          "text": "1, 4 and 8"
-        }
+      "type": "command",
+      "prompt": "Which three channels in the 2.4 GHz band don't overlap each other, in North America?",
+      "accept": [
+        "(?:(?:channels? )?1 ?,? ?(?:and )?6 ?,? ?(?:and )?11)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "1, 6 and 11",
       "category": "Wireless Basics",
       "difficulty": "entry",
       "explanation": "Channels are 5 MHz apart, but a signal is about 20 MHz wide. Five numbers of distance keep them apart."
@@ -228,27 +215,14 @@
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does WPA2-Enterprise or WPA3-Enterprise need that the Personal mode doesn't?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "A longer channel"
-        },
-        {
-          "id": "B",
-          "text": "A second access point"
-        },
-        {
-          "id": "C",
-          "text": "A RADIUS server"
-        },
-        {
-          "id": "D",
-          "text": "A hidden SSID"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:RADIUS|authentication|AAA|802\\.1X)(?:[ -]+authentication)?(?:[ -]+server)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a RADIUS server",
       "category": "Wireless Basics",
       "difficulty": "intermediate",
       "explanation": "Everyone logs in with an account of their own through 802.1X. When someone leaves, you close one account and don't change a shared key."
@@ -437,27 +411,14 @@
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An access point runs in FlexConnect mode with local switching. Which port setting does it need for three client VLANs?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Port with DHCP snooping trust"
-        },
-        {
-          "id": "B",
-          "text": "Trunk"
-        },
-        {
-          "id": "C",
-          "text": "Routed port"
-        },
-        {
-          "id": "D",
-          "text": "Access port in VLAN 1"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:802\\.1Q[ -]+)?trunk(?:ing)?(?:[ -]+(?:port|mode|link))?|switchport[ -]+mode[ -]+trunk)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "trunk",
       "category": "Access Points and Controllers",
       "difficulty": "advanced",
       "explanation": "The client traffic enters the switch right there, in different VLANs, so the port has to carry them all."
@@ -494,27 +455,14 @@
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which controller port do you use for the first setup, and when the network is down?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Virtual interface"
-        },
-        {
-          "id": "B",
-          "text": "Distribution system port"
-        },
-        {
-          "id": "C",
-          "text": "Redundancy port"
-        },
-        {
-          "id": "D",
-          "text": "Console port"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:console(?:[ -]+(?:port|connection))?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "text",
+      "example": "the console port",
       "category": "Access Points and Controllers",
       "difficulty": "intermediate",
       "explanation": "The service port is a second way in, for management outside the normal network."

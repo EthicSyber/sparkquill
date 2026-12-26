@@ -15,27 +15,14 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which kind of database stores JSON-like records that can nest objects and arrays?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Key-value store"
-        },
-        {
-          "id": "B",
-          "text": "Document database"
-        },
-        {
-          "id": "C",
-          "text": "Wide-column store"
-        },
-        {
-          "id": "D",
-          "text": "Graph database"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:document(?:[ -]+oriented|[ -]+based)?(?:[ -]+(?:database|store|DB))?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "a document database",
       "category": "NoSQL basics",
       "difficulty": "entry",
       "explanation": "A document database (MongoDB, Couchbase, Firestore) stores documents: records with fields, sub-documents and arrays. A key-value store (Redis) keeps an opaque value under each key."
@@ -88,27 +75,15 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Every MongoDB document has a field that uniquely identifies it in its collection. What is it called?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "id"
-        },
-        {
-          "id": "B",
-          "text": "_id"
-        },
-        {
-          "id": "C",
-          "text": "$id"
-        },
-        {
-          "id": "D",
-          "text": "key"
-        }
+      "accept": [
+        "_id",
+        "\"_id\"",
+        "the _id field",
+        "_id field"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Documents",
       "difficulty": "entry",
       "explanation": "_id is required and unique. If you don't supply one, an ObjectId is generated."
@@ -281,27 +256,17 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
-      "prompt": "Which update adds \"sale\" to a tags array only if it isn't already there?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$push: { tags: \"sale\" }"
-        },
-        {
-          "id": "B",
-          "text": "$addToSet: { tags: \"sale\" }"
-        },
-        {
-          "id": "C",
-          "text": "$set: { tags: \"sale\" }"
-        },
-        {
-          "id": "D",
-          "text": "$inc: { tags: \"sale\" }"
-        }
+      "type": "command",
+      "prompt": "Which MongoDB update operator adds \"sale\" to a tags array only if it isn't already there?",
+      "accept": [
+        "$addToSet",
+        "$addToSet: { tags: \"sale\" }",
+        "{ $addToSet: { tags: \"sale\" } }",
+        "$addToSet: { tags: 'sale' }",
+        "{ $addToSet: { tags: 'sale' } }"
       ],
-      "answer": "B",
+      "match": "code",
+      "language": "javascript",
       "category": "Updates",
       "difficulty": "entry",
       "explanation": "$push always appends, so running it twice adds two copies. $set would replace the whole array with a string."
@@ -470,54 +435,28 @@
     },
     {
       "id": "q18",
-      "type": "multiple-choice",
-      "prompt": "Inside $map: { input: \"$items\", as: \"i\", in: ... }, how do you refer to the current element's qty?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "\"$qty\""
-        },
-        {
-          "id": "B",
-          "text": "\"$i.qty\""
-        },
-        {
-          "id": "C",
-          "text": "\"$$i.qty\""
-        },
-        {
-          "id": "D",
-          "text": "\"i.qty\""
-        }
+      "type": "command",
+      "prompt": "Inside $map: { input: \"$items\", as: \"i\", in: ... }, what do you type for the current element's qty?",
+      "accept": [
+        "\"$$i.qty\"",
+        "$$i.qty",
+        "'$$i.qty'"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Aggregation",
       "difficulty": "intermediate",
       "explanation": "One dollar sign is a field of the current document; two dollar signs is a variable, here the element named i."
     },
     {
       "id": "q19",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A query filters on user (equality), sorts by at, and has a range on size. In which order should a compound index list the fields?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "size, at, user"
-        },
-        {
-          "id": "B",
-          "text": "user, at, size"
-        },
-        {
-          "id": "C",
-          "text": "at, user, size"
-        },
-        {
-          "id": "D",
-          "text": "user, size, at"
-        }
+      "accept": [
+        "(?:\\{? ?user(?: ?: ?1)? ?,? ?(?:then )?at(?: ?: ?-?1)? ?,? ?(?:then )?size(?: ?: ?1)? ?\\}?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "user, at, size",
       "category": "Indexes",
       "difficulty": "advanced",
       "explanation": "The ESR rule: Equality fields first, then the Sort field, then Range fields. That lets the index return documents already sorted."
@@ -705,54 +644,27 @@
     },
     {
       "id": "q27",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which Redis type fits a game leaderboard best?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "List"
-        },
-        {
-          "id": "B",
-          "text": "Hash"
-        },
-        {
-          "id": "C",
-          "text": "Sorted set"
-        },
-        {
-          "id": "D",
-          "text": "String"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:sorted[ -]+sets?|z[ -]?sets?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "a sorted set",
       "category": "Redis",
       "difficulty": "entry",
       "explanation": "A sorted set keeps members ordered by score: top N, a player's rank and score ranges are each one fast command."
     },
     {
       "id": "q28",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does TTL return for a key that exists but has no expiry?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "0"
-        },
-        {
-          "id": "B",
-          "text": "-1"
-        },
-        {
-          "id": "C",
-          "text": "-2"
-        },
-        {
-          "id": "D",
-          "text": "(nil)"
-        }
+      "accept": [
+        "-1",
+        "(integer) -1"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Redis",
       "difficulty": "entry",
       "explanation": "-1 means no expiry, -2 means the key doesn't exist."

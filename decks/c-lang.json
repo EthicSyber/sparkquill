@@ -12,27 +12,12 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3"
-        },
-        {
-          "id": "B",
-          "text": "4"
-        },
-        {
-          "id": "C",
-          "text": "8"
-        },
-        {
-          "id": "D",
-          "text": "It depends on the compiler"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"abc\";\n    printf(\"%zu\\n\", sizeof s);\n    return 0;\n}",
       "category": "Basics",
       "difficulty": "entry",
@@ -40,27 +25,12 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "2.5"
-        },
-        {
-          "id": "B",
-          "text": "2"
-        },
-        {
-          "id": "C",
-          "text": "2.000000"
-        },
-        {
-          "id": "D",
-          "text": "3"
-        }
+      "accept": [
+        "2.000000"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    double d = 5 / 2;\n    printf(\"%f\\n\", d);\n    return 0;\n}",
       "category": "Basics",
       "difficulty": "entry",
@@ -68,27 +38,12 @@
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "On a typical x86-64 Linux or macOS system, what does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "255"
-        },
-        {
-          "id": "B",
-          "text": "-1"
-        },
-        {
-          "id": "C",
-          "text": "4294967295"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "-1"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    char c = (char)0xff;\n    printf(\"%d\\n\", c);\n    return 0;\n}",
       "category": "Basics",
       "difficulty": "intermediate",
@@ -124,54 +79,26 @@
     },
     {
       "id": "q5",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which format specifier prints a size_t, such as the result of strlen?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "%d"
-        },
-        {
-          "id": "B",
-          "text": "%u"
-        },
-        {
-          "id": "C",
-          "text": "%zu"
-        },
-        {
-          "id": "D",
-          "text": "%lu"
-        }
+      "accept": [
+        "%zu",
+        "\"%zu\"",
+        "zu"
       ],
-      "answer": "C",
+      "language": "text",
       "category": "Basics",
       "difficulty": "entry",
       "explanation": "%zu is the portable specifier for size_t. %lu happens to work on 64-bit Linux and macOS but not on 64-bit Windows, where long is 32 bits."
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "0 1 2"
-        },
-        {
-          "id": "B",
-          "text": "1 2 3"
-        },
-        {
-          "id": "C",
-          "text": "0 1 2 3"
-        },
-        {
-          "id": "D",
-          "text": "Nothing: it doesn't compile"
-        }
+      "accept": [
+        "0 1 2"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 3; i++)\n        printf(\"%d%c\", i, i < 2 ? ' ' : '\\n');\n    return 0;\n}",
       "category": "Control flow",
       "difficulty": "entry",
@@ -179,27 +106,12 @@
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "one"
-        },
-        {
-          "id": "B",
-          "text": "one two"
-        },
-        {
-          "id": "C",
-          "text": "one two default"
-        },
-        {
-          "id": "D",
-          "text": "two"
-        }
+      "accept": [
+        "one two default"
       ],
-      "answer": "C",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 1;\n    switch (n) {\n    case 1: printf(\"one \");\n    case 2: printf(\"two \");\n    default: printf(\"default\");\n    }\n    putchar('\\n');\n    return 0;\n}",
       "category": "Control flow",
       "difficulty": "entry",
@@ -207,27 +119,12 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "5"
-        },
-        {
-          "id": "B",
-          "text": "10"
-        },
-        {
-          "id": "C",
-          "text": "Garbage"
-        },
-        {
-          "id": "D",
-          "text": "Compile error"
-        }
+      "accept": [
+        "10"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 5;\n    int *p = &x;\n    *p = 10;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
       "category": "Pointers",
       "difficulty": "entry",
@@ -263,27 +160,12 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "20"
-        },
-        {
-          "id": "B",
-          "text": "30"
-        },
-        {
-          "id": "C",
-          "text": "40"
-        },
-        {
-          "id": "D",
-          "text": "An address"
-        }
+      "accept": [
+        "30"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = a;\n    printf(\"%d\\n\", *(p + 2));\n    return 0;\n}",
       "category": "Pointers",
       "difficulty": "intermediate",
@@ -291,27 +173,14 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
-      "prompt": "Inside count(), what is sizeof arr on a 64-bit system?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "40, the size of the 10-int array"
-        },
-        {
-          "id": "B",
-          "text": "8, the size of a pointer"
-        },
-        {
-          "id": "C",
-          "text": "10"
-        },
-        {
-          "id": "D",
-          "text": "It depends on the caller"
-        }
+      "type": "command",
+      "prompt": "How many bytes is sizeof arr inside count() on a 64-bit system?",
+      "accept": [
+        "(?:8(?: bytes?)?)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "8",
       "code": "size_t count(int arr[10]) {\n    return sizeof arr;\n}",
       "category": "Arrays and strings",
       "difficulty": "intermediate",
@@ -347,27 +216,12 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "5 5"
-        },
-        {
-          "id": "B",
-          "text": "5 64"
-        },
-        {
-          "id": "C",
-          "text": "64 5"
-        },
-        {
-          "id": "D",
-          "text": "5 6"
-        }
+      "accept": [
+        "5 64"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char name[64] = \"hello\";\n    printf(\"%zu %zu\\n\", strlen(name), sizeof name);\n    return 0;\n}",
       "category": "Arrays and strings",
       "difficulty": "entry",
@@ -593,27 +447,12 @@
     },
     {
       "id": "q22",
-      "type": "multiple-choice",
-      "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "8"
-        },
-        {
-          "id": "B",
-          "text": "12"
-        },
-        {
-          "id": "C",
-          "text": "5"
-        },
-        {
-          "id": "D",
-          "text": "It depends on the compiler"
-        }
+      "type": "command",
+      "prompt": "What does this print on a typical 64-bit system?",
+      "accept": [
+        "12"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n\nstruct rec {\n    char tag;\n    int value;\n    char flag;\n};\n\nint main(void) {\n    printf(\"%zu\\n\", sizeof(struct rec));\n    return 0;\n}",
       "category": "Structs",
       "difficulty": "advanced",
@@ -621,27 +460,12 @@
     },
     {
       "id": "q23",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "16"
-        },
-        {
-          "id": "B",
-          "text": "20"
-        },
-        {
-          "id": "C",
-          "text": "25"
-        },
-        {
-          "id": "D",
-          "text": "11"
-        }
+      "accept": [
+        "16"
       ],
-      "answer": "A",
+      "language": "text",
       "code": "#include <stdio.h>\n\n#define SQUARE(n) ((n) * (n))\n\nint main(void) {\n    int x = 3;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    return 0;\n}",
       "category": "Preprocessor",
       "difficulty": "intermediate",
@@ -649,27 +473,12 @@
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "With #define DOUBLE(n) n + n, what does printf(\"%d\\n\", 3 * DOUBLE(2)); print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "12"
-        },
-        {
-          "id": "B",
-          "text": "8"
-        },
-        {
-          "id": "C",
-          "text": "10"
-        },
-        {
-          "id": "D",
-          "text": "6"
-        }
+      "accept": [
+        "8"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "#include <stdio.h>\n\n#define DOUBLE(n) n + n\n\nint main(void) {\n    printf(\"%d\\n\", 3 * DOUBLE(2));\n    return 0;\n}",
       "category": "Preprocessor",
       "difficulty": "intermediate",
@@ -677,27 +486,12 @@
     },
     {
       "id": "q25",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this print?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "0x0f"
-        },
-        {
-          "id": "B",
-          "text": "f"
-        },
-        {
-          "id": "C",
-          "text": "15 0"
-        },
-        {
-          "id": "D",
-          "text": "e"
-        }
+      "accept": [
+        "e"
       ],
-      "answer": "D",
+      "language": "text",
       "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned flags = 0x0f;\n    flags &= ~0x01u;\n    printf(\"%x\\n\", flags);\n    return 0;\n}",
       "category": "Bits",
       "difficulty": "intermediate",
@@ -732,27 +526,13 @@
     },
     {
       "id": "q27",
-      "type": "multiple-choice",
-      "prompt": "Which function should never be used, because it can't limit how much it reads?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "fgets"
-        },
-        {
-          "id": "B",
-          "text": "gets"
-        },
-        {
-          "id": "C",
-          "text": "getline"
-        },
-        {
-          "id": "D",
-          "text": "fread"
-        }
+      "type": "command",
+      "prompt": "Which standard input function was removed from C, because it can't limit how much it reads?",
+      "accept": [
+        "gets",
+        "gets()"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Security",
       "difficulty": "entry",
       "explanation": "gets has no size parameter, so any long input line overflows the buffer. It was removed from the language in C11. Use fgets or POSIX getline."

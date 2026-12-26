@@ -42,27 +42,15 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which attribute gives an image a text alternative for screen readers?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "title"
-        },
-        {
-          "id": "B",
-          "text": "alt"
-        },
-        {
-          "id": "C",
-          "text": "aria-hidden"
-        },
-        {
-          "id": "D",
-          "text": "src"
-        }
+      "accept": [
+        "alt",
+        "alt=\"\"",
+        "the alt attribute",
+        "alt attribute"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "HTML",
       "difficulty": "entry",
       "explanation": "alt describes the image. Use alt=\"\" for purely decorative images so they are skipped."
@@ -196,54 +184,29 @@
     },
     {
       "id": "q8",
-      "type": "multiple-choice",
-      "prompt": "Which media query applies styles only on screens 600px wide or less?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "@viewport (600px) { … }"
-        },
-        {
-          "id": "B",
-          "text": "@media (min-width: 600px) { … }"
-        },
-        {
-          "id": "C",
-          "text": "@media screen > 600px { … }"
-        },
-        {
-          "id": "D",
-          "text": "@media (max-width: 600px) { … }"
-        }
+      "type": "command",
+      "prompt": "Type the start of a media query, without the braces, that applies only when the page is 600px wide or less.",
+      "accept": [
+        "(?:@media ?(?:only )?(?:(?:screen|all) and )?\\( ?(?:max-width ?: ?600px|width ?<= ?600px) ?\\) ?(?:\\{.*\\}?)?)\\.?"
       ],
-      "answer": "D",
+      "match": "regex",
+      "language": "css",
+      "example": "@media (max-width: 600px)",
       "category": "CSS",
       "difficulty": "intermediate",
       "explanation": "max-width targets narrow screens. Mobile-first CSS writes base styles for small screens and adds min-width queries."
     },
     {
       "id": "q9",
-      "type": "multiple-choice",
-      "prompt": "How do you use a CSS custom property named --accent?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "color: var(--accent);"
-        },
-        {
-          "id": "B",
-          "text": "color: @accent;"
-        },
-        {
-          "id": "C",
-          "text": "color: --accent;"
-        },
-        {
-          "id": "D",
-          "text": "color: $accent;"
-        }
+      "type": "command",
+      "prompt": "Type the declaration that sets color to the CSS custom property named --accent.",
+      "accept": [
+        "color: var(--accent);",
+        "color: var(--accent)",
+        "var(--accent)"
       ],
-      "answer": "A",
+      "match": "code",
+      "language": "css",
       "category": "CSS",
       "difficulty": "intermediate",
       "explanation": "Custom properties are read with var() and can be changed at run time, for example for themes."
@@ -305,27 +268,13 @@
     },
     {
       "id": "q12",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this log?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "6"
-        },
-        {
-          "id": "B",
-          "text": "[1, 2, 3]"
-        },
-        {
-          "id": "C",
-          "text": "undefined"
-        },
-        {
-          "id": "D",
-          "text": "[2, 4, 6]"
-        }
+      "accept": [
+        "[2, 4, 6]"
       ],
-      "answer": "D",
+      "match": "code",
+      "language": "javascript",
       "code": "console.log([1, 2, 3].map(n => n * 2));",
       "category": "JavaScript",
       "difficulty": "intermediate",
@@ -333,27 +282,14 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
-      "prompt": "What order are the messages logged in?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "C A B"
-        },
-        {
-          "id": "B",
-          "text": "A B C"
-        },
-        {
-          "id": "C",
-          "text": "A C B"
-        },
-        {
-          "id": "D",
-          "text": "B A C"
-        }
+      "type": "command",
+      "prompt": "What order are the messages logged in? Type the letters in order.",
+      "accept": [
+        "(?:A ?,? ?C ?,? ?B)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "A C B",
       "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');",
       "category": "JavaScript",
       "difficulty": "advanced",
@@ -361,27 +297,14 @@
     },
     {
       "id": "q14",
-      "type": "multiple-choice",
-      "prompt": "What order are the messages logged in?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "1 3 4 2"
-        },
-        {
-          "id": "B",
-          "text": "1 3 2 4"
-        },
-        {
-          "id": "C",
-          "text": "1 2 3 4"
-        },
-        {
-          "id": "D",
-          "text": "3 1 2 4"
-        }
+      "type": "command",
+      "prompt": "What order are the messages logged in? Type the numbers in order.",
+      "accept": [
+        "(?:1 ?,? ?3 ?,? ?2 ?,? ?4)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "1 3 2 4",
       "code": "console.log(1);\nsetTimeout(() => console.log(4), 0);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);",
       "category": "JavaScript",
       "difficulty": "advanced",
@@ -435,27 +358,14 @@
     },
     {
       "id": "q17",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which method finds the first element matching a CSS selector?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "document.getElementsByClassName('.item')[1]"
-        },
-        {
-          "id": "B",
-          "text": "document.find('.item')"
-        },
-        {
-          "id": "C",
-          "text": "document.querySelector('.item')"
-        },
-        {
-          "id": "D",
-          "text": "window.select('.item')"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:(?:document\\.)?querySelector(?:\\(.*\\))?;?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "document.querySelector",
       "category": "DOM & Browser",
       "difficulty": "entry",
       "explanation": "querySelectorAll returns every match as a static NodeList."
@@ -516,27 +426,13 @@
     },
     {
       "id": "q20",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which HTTP method is meant to create a new resource on a REST API?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "HEAD"
-        },
-        {
-          "id": "B",
-          "text": "OPTIONS"
-        },
-        {
-          "id": "C",
-          "text": "GET"
-        },
-        {
-          "id": "D",
-          "text": "POST"
-        }
+      "accept": [
+        "POST",
+        "HTTP POST"
       ],
-      "answer": "D",
+      "language": "text",
       "category": "HTTP & APIs",
       "difficulty": "entry",
       "explanation": "GET reads, POST creates, PUT replaces, PATCH updates part, and DELETE removes."

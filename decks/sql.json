@@ -40,27 +40,14 @@
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
-      "prompt": "The customers table has 8 rows, and exactly one has a NULL city. What does this return?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "8 and 8"
-        },
-        {
-          "id": "B",
-          "text": "8 and 7"
-        },
-        {
-          "id": "C",
-          "text": "7 and 7"
-        },
-        {
-          "id": "D",
-          "text": "7 and 8"
-        }
+      "type": "command",
+      "prompt": "The customers table has 8 rows, and exactly one has a NULL city. What does this return? Type the two numbers.",
+      "accept": [
+        "(?:8 ?(?:and|,|\\|| ) ?7)\\.?"
       ],
-      "answer": "B",
+      "match": "regex",
+      "language": "text",
+      "example": "8 and 7",
       "code": "SELECT COUNT(*), COUNT(city) FROM customers;",
       "category": "NULL",
       "difficulty": "entry",
@@ -95,27 +82,12 @@
     },
     {
       "id": "q4",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this return in both SQLite and PostgreSQL?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3.5"
-        },
-        {
-          "id": "B",
-          "text": "3"
-        },
-        {
-          "id": "C",
-          "text": "4"
-        },
-        {
-          "id": "D",
-          "text": "An error"
-        }
+      "accept": [
+        "3"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "SELECT 7 / 2;",
       "category": "Expressions",
       "difficulty": "entry",
@@ -179,27 +151,12 @@
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Radia has placed no orders. What does this query show for her?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "0"
-        },
-        {
-          "id": "B",
-          "text": "1"
-        },
-        {
-          "id": "C",
-          "text": "NULL"
-        },
-        {
-          "id": "D",
-          "text": "She isn't in the result"
-        }
+      "accept": [
+        "1"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "SELECT c.name, COUNT(*) AS orders\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nGROUP BY c.id, c.name;",
       "category": "Joins",
       "difficulty": "intermediate",
@@ -253,27 +210,12 @@
     },
     {
       "id": "q10",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Three products have prices 50, 40, 40 and 30. With RANK() OVER (ORDER BY price DESC), what rank does the 30 product get?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3"
-        },
-        {
-          "id": "B",
-          "text": "4"
-        },
-        {
-          "id": "C",
-          "text": "2"
-        },
-        {
-          "id": "D",
-          "text": "5"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Window functions",
       "difficulty": "intermediate",
       "explanation": "RANK gives tied rows the same rank and then skips: 1, 2, 2, 4. DENSE_RANK would give 1, 2, 2, 3, and ROW_NUMBER 1, 2, 3, 4."
@@ -343,27 +285,12 @@
     },
     {
       "id": "q13",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does LAG(total) OVER (ORDER BY ordered_at) return for the earliest order?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "0"
-        },
-        {
-          "id": "B",
-          "text": "NULL"
-        },
-        {
-          "id": "C",
-          "text": "The same row's total"
-        },
-        {
-          "id": "D",
-          "text": "The last order's total"
-        }
+      "accept": [
+        "NULL"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Window functions",
       "difficulty": "entry",
       "explanation": "There's no previous row, so LAG returns NULL, unless you give it a default: LAG(total, 1, 0)."
@@ -584,27 +511,12 @@
     },
     {
       "id": "q22",
-      "type": "multiple-choice",
-      "prompt": "Which placeholder does psycopg (Python, PostgreSQL) use in con.execute(sql, params)?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "?"
-        },
-        {
-          "id": "B",
-          "text": "%s"
-        },
-        {
-          "id": "C",
-          "text": "@name"
-        },
-        {
-          "id": "D",
-          "text": "{0}"
-        }
+      "type": "command",
+      "prompt": "Which placeholder does psycopg (Python, PostgreSQL) use for a value in con.execute(sql, params)?",
+      "accept": [
+        "%s"
       ],
-      "answer": "B",
+      "language": "text",
       "category": "Security",
       "difficulty": "entry",
       "explanation": "psycopg uses %s or %(name)s. Pass the values as the second argument: writing sql % values yourself is string formatting, and injectable."
@@ -665,27 +577,12 @@
     },
     {
       "id": "q25",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "What does this return in PostgreSQL?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "3"
-        },
-        {
-          "id": "B",
-          "text": "4"
-        },
-        {
-          "id": "C",
-          "text": "3.99"
-        },
-        {
-          "id": "D",
-          "text": "An error"
-        }
+      "accept": [
+        "4"
       ],
-      "answer": "B",
+      "language": "text",
       "code": "SELECT CAST(3.99 AS integer);",
       "category": "Dialects",
       "difficulty": "intermediate",

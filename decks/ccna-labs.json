@@ -14,81 +14,42 @@
   "questions": [
     {
       "id": "q1",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer initializes a local console session and lands at the standard 'ASW1>' CLI prompt. Which command directive must be executed to transition the terminal session into a privileged mode where diagnostic configurations can be viewed?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "configure terminal"
-        },
-        {
-          "id": "B",
-          "text": "enable"
-        },
-        {
-          "id": "C",
-          "text": "disable"
-        },
-        {
-          "id": "D",
-          "text": "copy running-config startup-config"
-        }
+      "shell": "ASW1>",
+      "accept": [
+        "enable"
       ],
-      "answer": "B",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "The 'enable' command transitions a terminal session from the restricted User EXEC mode (identified by a '>' prompt) into Privileged EXEC mode (identified by a '#' prompt), which is a mandatory prerequisite for configuration access."
     },
     {
       "id": "q2",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which foundational Cisco IOS show verification command outputs a comprehensive summary revealing the active IOS software release version, the motherboard hardware model number, and the backplane base Ethernet MAC address string?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "show cdp neighbors"
-        },
-        {
-          "id": "B",
-          "text": "show ip interface brief"
-        },
-        {
-          "id": "C",
-          "text": "show version"
-        },
-        {
-          "id": "D",
-          "text": "show running-config"
-        }
+      "shell": "SW1#",
+      "accept": [
+        "show version"
       ],
-      "answer": "C",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "The 'show version' command displays core hardware and software parameters for a Cisco device, including active operating system images, memory allocations, and unique backplane MAC identifiers."
     },
     {
       "id": "q3",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A junior network specialist needs to verify adjacent topology mappings. The engineer runs 'show cdp neighbors' on an active switch port. What specific column metric inside this scannable display reveals the remote ingress port of the neighbor device where the cable terminates?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Local Interface"
-        },
-        {
-          "id": "B",
-          "text": "Platform"
-        },
-        {
-          "id": "C",
-          "text": "Port ID"
-        },
-        {
-          "id": "D",
-          "text": "Device ID"
-        }
+      "accept": [
+        "(?:in |on )?(?:(?:an?|the|its) )?(?:port[ -]+ID(?:[ -]+column)?)\\.?"
       ],
-      "answer": "C",
+      "match": "regex",
+      "language": "text",
+      "example": "Port ID",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "The 'Port ID' column inside a 'show cdp neighbors' display tracks the remote interface designation of the adjacent connected device, while the 'Local Interface' column tracks your local physical attachment port."
@@ -149,54 +110,29 @@
     },
     {
       "id": "q6",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer is typing a configuration command on a local console connection when an unexpected system syslog notification prints mid-sentence, fragmenting the prompt. Which line command ensures that the switch automatically redraws your active text prompt cleanly on a fresh new line below the notification text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "no ip domain-lookup"
-        },
-        {
-          "id": "B",
-          "text": "logging synchronous"
-        },
-        {
-          "id": "C",
-          "text": "exec-timeout 0 0"
-        },
-        {
-          "id": "D",
-          "text": "transport input ssh"
-        }
+      "shell": "SW1(config-line)#",
+      "accept": [
+        "logging synchronous"
       ],
-      "answer": "B",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "The 'logging synchronous' command under a line parameter (such as line con 0) prevents asynchronous system logs from fragmenting your text input by automatically rewriting your active command prompt on a clean line below the syslog output."
     },
     {
       "id": "q7",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "A network technician types a command typo directly from the Privileged EXEC prompt. The CLI freezes instantly and displays the message 'Translating... Domain server (255.255.255.255)'. Which global configuration command parameter completely disables this time-wasting background DNS lookup?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "no ip domain-lookup"
-        },
-        {
-          "id": "B",
-          "text": "clear ip route default"
-        },
-        {
-          "id": "C",
-          "text": "logging synchronous disable"
-        },
-        {
-          "id": "D",
-          "text": "exec-timeout 10 0"
-        }
+      "shell": "SW1(config)#",
+      "accept": [
+        "no ip domain-lookup",
+        "no ip domain lookup"
       ],
-      "answer": "A",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "By default, Cisco IOS attempts to translate un-executable CLI typos into IP addresses via DNS broadcast lookups. Disabling this globally with the command 'no ip domain-lookup' stops the behavior, making the CLI instantly report a command error."
@@ -276,27 +212,13 @@
     },
     {
       "id": "q11",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer wants to see a complete list of all available commands that begin specifically with the letters 'sh' from the Privileged EXEC prompt. Which exact character string sequence should be inputted?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "sh ?"
-        },
-        {
-          "id": "B",
-          "text": "sh?"
-        },
-        {
-          "id": "C",
-          "text": "show ?"
-        },
-        {
-          "id": "D",
-          "text": "help sh"
-        }
+      "shell": "SW1#",
+      "accept": [
+        "sh?"
       ],
-      "answer": "B",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "Typing a partial string immediately followed by a question mark without a space performs word completion, prompting Cisco IOS to return every valid command matching those starting letters."
@@ -376,27 +298,15 @@
     },
     {
       "id": "q15",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "An engineer completes an interactive time alignment using the command 'clock set 12:34:46 28 February 2020'. Which specific verification command should be executed to confirm the active system hardware time updates applied successfully?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "show running-config | section line"
-        },
-        {
-          "id": "B",
-          "text": "show version"
-        },
-        {
-          "id": "C",
-          "text": "show clock"
-        },
-        {
-          "id": "D",
-          "text": "show cdp neighbors"
-        }
+      "shell": "SW1#",
+      "accept": [
+        "show clock",
+        "show clock detail"
       ],
-      "answer": "C",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "The 'show clock' command displays the local router operating system's current time, date, day of the week, and active time-zone parameters for validation."
@@ -611,27 +521,14 @@
     },
     {
       "id": "q24",
-      "type": "multiple-choice",
+      "type": "command",
       "prompt": "Which foundational verification command must be executed on a Cisco router interface terminal prompt to view the active master Layer 3 routing table database configuration parameters?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "show mac address-table"
-        },
-        {
-          "id": "B",
-          "text": "show vlan brief"
-        },
-        {
-          "id": "C",
-          "text": "show ip route"
-        },
-        {
-          "id": "D",
-          "text": "show cdp neighbors detail"
-        }
+      "shell": "R1#",
+      "accept": [
+        "show ip route"
       ],
-      "answer": "C",
+      "match": "abbrev",
+      "language": "cisco-ios",
       "category": "Router Commands",
       "difficulty": "entry",
       "explanation": "The 'show ip route' command displays the active operational routing table of a Layer 3 device, listing all connected networks, static entries, and dynamic protocol selections."
