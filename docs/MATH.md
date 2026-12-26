@@ -31,6 +31,7 @@ The notation is LaTeX, the part of it you need for school and university math:
 | You write | You get |
 |---|---|
 | `x^2`, `x_1`, `x^{10}` | $`x^2`$, $`x_1`$, $`x^{10}`$ |
+| `\dfrac{x + 1}{x - 2}` | $`\dfrac{x + 1}{x - 2}`$, a fraction that stays large in a line of text |
 | `\frac{a}{b}`, `\sqrt{x}`, `\sqrt[3]{x}` | $`\frac{a}{b}`$, $`\sqrt{x}`$, $`\sqrt[3]{x}`$ |
 | `3 \cdot 4`, `\div`, `\pm`, `\le`, `\ge`, `\ne`, `\approx` | $`3 \cdot 4`$, $`\div`$, $`\pm`$, $`\le`$, $`\ge`$, $`\ne`$, $`\approx`$ |
 | `\pi`, `\theta`, `\Delta`, `\infty`, `90^\circ` | $`\pi`$, $`\theta`$, $`\Delta`$, $`\infty`$, $`90^\circ`$ |

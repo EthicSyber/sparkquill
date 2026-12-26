@@ -32,14 +32,14 @@ def typed(tex: str) -> str:
     """LaTeX as somebody would type it into the math tools."""
     tex = re.sub(r"\\text\{( and | or )\}", r"\1", tex)
     tex = re.sub(r"\\text\{[^{}]*\}", "", tex)
-    steps = [(r"\^\{([^{}]*)\}", r"^(\1)"), (r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))"), (r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)"),
+    steps = [(r"\^\{([^{}]*)\}", r"^(\1)"), (r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))"), (r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)"),
              (r"\\sqrt\[(\w)\]\{([^{}]*)\}", r"((\2)^(1/\1))")]
     before = None
     while tex != before:
         before = tex
         for pattern, plain in steps:
             tex = re.sub(pattern, plain, tex)
-    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|")
+    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|").replace(r"\ne", "!=")
     tex = tex.replace(r"\cdot", "*").replace(r"\div", "/").replace("{", "(").replace("}", ")").replace("&", "").strip()
     assert "\\" not in tex, f"no way to check {tex}"
     return tex
@@ -129,7 +129,24 @@ def check_polynomials(problem: str, answer: str, asked: list[str], said: list[st
             assert answer.startswith("Yes"), where
         except MathError:
             assert answer.startswith("No"), where
-    elif asked and re.fullmatch(r"\(.+\) / \(.+\)", asked[0]):  # a division, perhaps with a remainder
+    elif question.endswith(" right?") and len(asked) == 1 and asked[0].count("=") == 1:
+        assert is_same(*asked[0].split("=")) == answer.startswith("Yes"), where
+    elif not asked and len(said) > 1 and " or " in said[-1]:  # a question in words: an equation, then its solutions
+        assert_same_inequalities(said, where)
+    elif question.startswith("Which values can't"):  # exactly these numbers leave the fraction without a value
+        named = {int(n) for n in re.findall(r"-?\d+", answer.split(". ")[0])}
+        for n in range(-9, 10):
+            try:
+                run(f"subs({asked[-1]}, {asked[0]}={n})")
+                assert n not in named, where
+            except MathError:
+                assert n in named, where
+    elif said and "!=" in said[-1]:  # a fraction made shorter, and the value that has to stay forbidden
+        assert_same_value(asked[0], said[0], where)
+        assert check_answer(said[0], said[0], "simplest") == "right", where
+        value = said[-1].split("!=")[1]
+        assert f"can't be {run(value).text}." in run(asked[0]).note, where
+    elif asked and re.fullmatch(r"\([^/]+\) / \([^/]+\)", asked[0]):  # a division, perhaps with a remainder
         whole, rest = run(f"polydiv({asked[0].replace(' / ', ', ')})").text[1:-1].split(", ")
         if "Without dividing" in question:
             assert said[0] == rest, where
@@ -372,6 +389,8 @@ def test_every_answer_solves_its_problem(path):
                     assert check_answer(said[0], said[0], "scientific" if "scientific" in problem else "simplest") == "right", where
                 if 38 <= int(path.name[:2]) <= 44:  # polynomials: no parentheses left, and nothing to collect
                     assert check_answer(said[0], said[0], "expanded") == "right", where
+                if 49 <= int(path.name[:2]) <= 55:  # factoring: every factor is finished
+                    assert check_answer(said[0], said[0], "factored") == "right", where
 
 
 @pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
@@ -432,6 +451,8 @@ def test_the_checks_can_fail():
         ("What is the degree of $`x - x^4`$?", "$`1`$"), ("What are the zeros of $`(x - 2)(x + 3)`$?", "$`x = 2 \\text{ or } x = 3`$"),
         ("Which polynomial starts with $`x^2`$ and has the zeros 2 and 5?", "$`x^2 + 7x + 10`$"), ("Is $`x + 1`$ a polynomial?", "No."),
         ("$`(x^2 + 3x + 5) \\div (x + 1)`$", "$`x + 2`$"), ("$`(x^2 + 3x + 5) \\div (x + 1)`$", "$`x + 2`$, remainder $`4`$"),
+        ("Is $`x^2 - 9 = (x - 3)^2`$ right?", "Yes"), ("$`\\frac{x^2 - 9}{x + 3}`$", "$`x - 3`$, for $`x \\ne 3`$."),
+        ("Two numbers", "$`n(n + 1) = 72`$, so $`n = 8 \\text{ or } n = 9`$."),
     ]:
         with pytest.raises(AssertionError):
             check_polynomials(f"1. {problem}", answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")

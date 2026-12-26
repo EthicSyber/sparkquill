@@ -243,7 +243,7 @@ class _Tex:
             return ("mspace", {"width": SPACES[name]}, [])
         if name in ("frac", "dfrac", "tfrac"):
             top = self.argument()
-            return ("mfrac", {}, [top, self.argument()])
+            return ("mfrac", {"displaystyle": "true"} if name == "dfrac" else {}, [top, self.argument()])  # \dfrac stays large in a line of text
         if name == "binom":
             top = self.argument()
             return ("mrow", {}, [_mo("("), ("mfrac", {"linethickness": "0"}, [top, self.argument()]), _mo(")")])

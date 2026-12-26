@@ -155,6 +155,16 @@ def test_command_line(capsys):
     ("polydiv(x^3 - 2x + 5, x - 1)", ["x^2 - 2x + 5", "5 - x", "4", "x^3 - 2x + 5 = (x - 1)(x^2 + x - 1) + 4"]),
     ("(x + 2)(x + 3) = x^2 + 16", ["x^2 + 5x + 6 = x^2 + 16", "5x + 6 = 16", "5x = 10", "x = 2"]),
     ("(x - 1)(x + 2) = 0", ["x - 1 = 0 or x + 2 = 0"]),
+    ("factor(6x^2 + 9x)", ["3x*(2x + 3)"]),
+    ("factor(x^3 + 2x^2 + 5x + 10)", ["x^2*(x + 2) + 5(x + 2)", "(x + 2)(x^2 + 5)"]),
+    ("factor(x^2 - x - 6)", ["(x + 2)(x - 3)"]),
+    ("factor(6x^2 + 7x - 3)", ["6x^2 + 9x - 2x - 3", "3x*(2x + 3) - 1(2x + 3)", "(2x + 3)(3x - 1)"]),
+    ("factor(4x^2 - 25)", ["(2x + 5)(2x - 5)"]),
+    ("factor(8x^3 - 27)", ["(2x - 3)(4x^2 + 6x + 9)"]),
+    ("factor(x^4 - 5x^2 + 4)", ["(x^2 - 1)(x^2 - 4)", "(x + 2)(x - 2)(x^2 - 1)", "(x + 1)(x + 2)(x - 1)(x - 2)"]),
+    ("factor(x^3 - 7x + 6)", ["(x - 1)(x^2 + x - 6)", "(x + 3)(x - 1)(x - 2)"]),
+    ("factor(xy + 3x - 2y - 6)", ["x*(y + 3) - 2(y + 3)", "(y + 3)(x - 2)"]),
+    ("simplify((x^2 - 9)/(x^2 + 5x + 6))", ["(x + 3)(x - 3)/((x + 2)(x + 3))", "(x - 3)/(x + 2)"]),
     ("x^2 = 5x - 6", ["x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x - 2 = 0 or x - 3 = 0"]),
 ])
 def test_steps_a_person_would_write(line, steps):
@@ -165,3 +175,15 @@ def test_steps_a_person_would_write(line, steps):
 def test_what_is_no_polynomial_is_refused(line):
     with pytest.raises(MathDomainError):
         run(line)
+
+
+@pytest.mark.parametrize("line, text", [
+    ("integrate(x^4, x, 0, 43)", "147008443/5"), ("integrate(x^9, x, 0, 100)", "10000000000000000000"),
+])
+def test_large_integrals_are_not_refused(line, text):
+    assert run(line).text == text
+
+
+def test_a_shorter_fraction_names_the_forbidden_value():
+    result = run("simplify((x^2 - 9)/(x^2 + 5x + 6))")
+    assert result.text == "(x - 3)/(x + 2)" and "x can't be -3." in result.note

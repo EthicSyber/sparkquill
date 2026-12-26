@@ -143,4 +143,4 @@ Each zero $`a`$ gives a factor $`x - a`$, as you saw in [AL46](/tracks/algebra/a
 
 ## Checkpoint
 
-That's unit 5. Play the [Polynomials](/decks/polynomials) deck, where you type the answers. You've seen how much a product tells you, and that multiplying out hides it. The next unit is about the way back: **factoring**, from $`x^2 - 7x + 10`$ to $`(x - 2)(x - 5)`$.
+That's unit 5. Play the [Polynomials](/decks/polynomials) deck, where you type the answers. You've seen how much a product tells you, and that multiplying out hides it. Next: [AL48](/tracks/algebra/al48-what-factoring-is-for), which starts the way back: **factoring**, from $`x^2 - 7x + 10`$ to $`(x - 2)(x - 5)`$.

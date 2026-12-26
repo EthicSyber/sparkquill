@@ -271,9 +271,13 @@ def _mean(vs: list[Expr]) -> Expr:
 # --- the tools ----------------------------------------------------------------
 
 def t_simplify(e):
-    if isinstance(e, Expr):
-        return simplify(e)
-    return e
+    if not isinstance(e, Expr):
+        return e
+    out = simplify(e)
+    steps, note = al.cancel_steps(e)
+    if steps and steps[-1][1] != tree_of(out):
+        steps.append(("Write it as short as possible.", tree_of(out)))
+    return Answer(out, steps, note)
 
 
 def t_decimal(e, digits=None):
@@ -313,7 +317,7 @@ def t_factor(e):
     e = _expr(e)
     if is_int(e):
         return t_primefactors(e)
-    return al.factor(e)
+    return Answer(al.factor(e), al.factor_steps(e))
 
 
 def t_primefactors(n):
@@ -1440,7 +1444,8 @@ def run(text: str) -> Result:
         v = value_of(t)
         if isinstance(v, Expr) and has(v, "#inf") and v.key not in ("#inf", al.NEG_INF.key) or "inf" in _constants(t) and isinstance(v, Expr) and is_num(v):
             raise MathDomainError("Infinity is not a number you can calculate with.", hint="Use it in limit, integrate or sum.")
-        a = Answer(t_simplify(v))
+        a = t_simplify(v)
+        a = a if isinstance(a, Answer) else Answer(a)
     return Result(t, a.value, a.steps, a.note, a.table)
 
 

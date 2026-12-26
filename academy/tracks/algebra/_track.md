@@ -1,10 +1,10 @@
 ---
 title: "Algebra from the ground up"
 summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, what changes when one side is larger, and how to turn a real question into one."
-project: linear equations, inequalities, lines, systems, powers, roots and polynomials, solved and checked
+project: linear equations, inequalities, lines, systems, powers, roots, polynomials and factoring, solved and checked
 school: Mathematics
 order: 100
-decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots, polynomials]
+decks: [solving-equations, lines-and-systems, inequalities, powers-and-roots, polynomials, factoring]
 quiz: algebra-quiz
 tags: [algebra]
 ---
@@ -101,6 +101,21 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 | AL46 | Long division, and a remainder you can know beforehand |
 | AL47 | A product shows its zeros, the first term shows the ends |
 
+### Unit 6: Factoring
+
+| Lesson | The new idea |
+|---|---|
+| AL48 | A product shows what a sum hides, and multiplying out checks it |
+| AL49 | What every term shares can be taken out |
+| AL50 | Four terms, two pairs, one parenthesis in both |
+| AL51 | Two numbers with the right product and the right sum |
+| AL52 | With a number in front, the product is first times last |
+| AL53 | Squares and cubes have a pattern |
+| AL54 | Four questions in order, and a look at every factor again |
+| AL55 | A zero is a factor, and only a few numbers can be zeros |
+| AL56 | A product is 0 only if one of its factors is |
+| AL57 | Only factors cancel, and forbidden values stay forbidden |
+
 ### What comes next
 
-Factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.
+Quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

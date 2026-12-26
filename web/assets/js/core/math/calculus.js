@@ -339,7 +339,8 @@ export function definite(e, x, a, b) {
   const ends = [end(a, 1), end(b, -1)];
   if (ends.some((v) => has(v, '#inf'))) throw new MathDomainError('This integral does not settle on a value: it grows without end.');
   const out = simplify(sub(ends[1], ends[0]));
-  if (![out, a, b].some((v) => letters(v).length)) {
+  // a polynomial has a value everywhere
+  if (![out, a, b].some((v) => letters(v).length) && !coefficients(e, x)) {
     const guess = attempt(() => quad(compileReal(e), x, evalf(a), evalf(b)), MathDomainError, MathConvergenceError);
     if (guess === null || Math.abs(guess - evalf(out)) > 1e-4 * Math.max(1, Math.abs(guess))) {
       throw new MathDomainError('The function has no value somewhere between the limits, so this integral does not exist.');
@@ -387,21 +388,24 @@ export function quad(run, x, a, b) {
     const left = ((mid - lo) / 6) * (fl + 4 * fa + fm);
     const right = ((hi - mid) / 6) * (fm + 4 * fb + fh);
     const gap = left + right - whole;
-    if (Math.abs(gap) <= 15 * eps || depth <= 0) {
+    // a large area can't be closer than its own figures
+    if (Math.abs(gap) <= Math.max(15 * eps, 1e-12 * (Math.abs(left) + Math.abs(right))) || depth <= 0) {
       if (depth <= 0 && Math.abs(gap) > 1e-6 * Math.max(1, Math.abs(whole))) throw new MathConvergenceError('The area does not settle on a value.');
       return left + right + gap / 15;
     }
     return part(lo, mid, fl, fa, fm, left, eps / 2, depth - 1) + part(mid, hi, fm, fb, fh, right, eps / 2, depth - 1);
   };
-  let total = 0;
+  const parts = [];
   const n = 16;
   for (let k = 0; k < n; k += 1) {
     const lo = a + ((b - a) * k) / n;
     const hi = a + ((b - a) * (k + 1)) / n;
     const [fl, fm, fh] = [f(lo), f((lo + hi) / 2), f(hi)];
-    total += part(lo, hi, fl, fm, fh, ((hi - lo) / 6) * (fl + 4 * fm + fh), 1e-11, 40);
+    parts.push([lo, hi, fl, fm, fh, ((hi - lo) / 6) * (fl + 4 * fm + fh)]);
   }
-  return total;
+  // the ends may be open, and say nothing about the size
+  const eps = Math.max(1e-11, 1e-13 * parts.slice(1, -1).reduce((sum, p) => sum + Math.abs(p[5]), 0));
+  return parts.reduce((total, p) => total + part(...p, eps, 40), 0);
 }
 
 // --- limits and series ------------------------------------------------------

@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.24.0] - 2026-12-26
+
+### Added
+
+- **Algebra, unit 6: factoring**, 10 lessons, AL48 to AL57: what factoring is for, common factors, grouping, `x^2 + bx + c`, a number in front of the square, special forms, factoring completely, finding a zero first, solving equations by factoring, and shortening fractions with polynomials.
+- **Factoring**, a deck of 44 questions with typed answers, 40 more questions in the algebra lesson quiz, and eight achievements.
+- `factor(...)` shows its steps: the common factor, pairs of terms, the two numbers with the right product and sum, squares and cubes, or a zero to divide by.
+- `simplify(...)` shows how a fraction with polynomials gets shorter, and names the values that stay forbidden.
+
+### Changed
+
+- `\dfrac` in a line of text draws a large fraction, so that exponents in it stay easy to read.
+- `solve` shows how it factors an equation, not only the result.
+- `factor` also finds common parentheses and pairs in expressions with several letters, such as `xy + 3x - 2y - 6`, and fractions with several letters are shortened completely.
+
+### Fixed
+
+- A definite integral with large values, such as `integrate(x^4, x, 0, 43)`, was refused as if the function had no value somewhere between the limits.
+
 ## [2.23.0] - 2026-12-26
 
 ### Added

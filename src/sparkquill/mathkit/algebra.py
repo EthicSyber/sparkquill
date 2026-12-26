@@ -272,7 +272,37 @@ def together(e: Expr) -> Expr:
             cb, b = primitive(b)
             c = ca / cb
             return div(mul(num(c.numerator), poly_expr(a, names[0])), mul(num(c.denominator), poly_expr(b, names[0])))
+    if len(names) > 1 and top.kind == low.kind == "+" and len(top.args) + len(low.args) <= MAX_TERMS and all(k.kind in "ns+*^" for t in (top, low) for k in walk(t)):
+        (c, a), (d, b) = _pieces(factor(top)), _pieces(factor(low))
+        shared = _share([a, b])
+        if shared:
+            return div(expand(_without(c, a, shared)), expand(_without(d, b, shared)))
     return div(top, low)
+
+
+def cancel_steps(e: Expr) -> tuple[list, str]:
+    """How a fraction of polynomials gets shorter, and which values are left out because of it."""
+    if e.kind not in "*^":
+        return [], ""
+    top, low = as_fraction(e)
+    names = sorted({*letters(top), *letters(low)})
+    if not letters(low) or not all(k.kind in "ns+*^" for t in (top, low) for k in walk(t)):
+        return [], ""
+    a, b = factor(top), factor(low)
+    shared = _share([_pieces(a)[1], _pieces(b)[1]])
+    if not shared:
+        return [], ""
+    steps = []
+    if a.key != top.key or b.key != low.key:
+        steps.append(("Factor above and below the line.", ("div", tree_of(a), tree_of(b))))
+    g = mul(*(power(f, num(n)) for f, n in shared.values()))
+    steps.append((f"Divide above and below by {_by(g)}.", tree_of(together(e))))
+    note = ""
+    if len(names) == 1:
+        zeros = sorted({-p[0] / p[1] for f, _ in shared.values() if (p := poly_of(f, names[0])) and len(p) == 2})
+        if zeros:
+            note = f"Only where the first fraction has a value: {names[0]} can't be {' or '.join(str(z) for z in zeros)}."
+    return steps, note
 
 
 def factor(e: Expr) -> Expr:
@@ -291,8 +321,8 @@ def factor(e: Expr) -> Expr:
     return _factor_many(expand(e))
 
 
-def _factor_many(e: Expr) -> Expr:
-    """Several letters: the common factor, then a square or a quadratic form in one of them."""
+def _factor_many(e: Expr, steps: list | None = None) -> Expr:
+    """Several letters: the common factor, then what whole groups share, then a form in one or two of the letters."""
     if e.kind != "+":
         return e
     shared: list[Expr] = []
@@ -311,8 +341,30 @@ def _factor_many(e: Expr) -> Expr:
     c = content(e)
     out = mul(num(c), *shared)
     rest = expand(div(e, out))
-    if rest.kind == "+" and all(k.kind in "ns+*^" for k in walk(rest)):
-        for name in letters(rest):
+    steps = [] if steps is None else steps
+
+    def put(say: str, now) -> None:
+        steps.append((say, now if out.key == "1" else ("mul", tree_of(out), now)))
+
+    if out.key != "1":
+        steps.append((f"Take out {_by(out)}, which is in every term.", tree_of(mul(out, rest))))
+    if rest.kind != "+" or not all(k.kind in "ns+*^" for k in walk(rest)) or len(rest.args) > MAX_TERMS:
+        return mul(out, rest)
+    names = letters(rest)
+    for name in names:
+        groups = _groups(rest, name)
+        if groups:
+            g, left, raw = groups
+            put(f"Group the terms by {name}, and factor each group.", raw)
+            steps.append((f"Every group has {_by(g)}, so take it out.", tree_of(mul(out, g, left))))
+            a, b = factor(g), factor(left)
+            whole = mul(out, a, b)
+            if a.key != g.key or b.key != left.key:
+                steps.append(("Factor what is left.", tree_of(whole)))
+            return whole
+    found = _in_two_letters(rest, names)
+    if found is None:
+        for name in names:
             cs = coefficients(rest, name)
             if cs and len(cs) == 3:
                 d = _exact_root(expand(sub(mul(cs[1], cs[1]), mul(num(4), cs[2], cs[0]))))
@@ -322,8 +374,210 @@ def _factor_many(e: Expr) -> Expr:
                     l1, l2 = expand(add(mul(two, x), cs[1], neg(d))), expand(add(mul(two, x), cs[1], d))
                     k1, k2 = content(l1), content(l2)
                     k = k1 * k2 / (4 * cs[2].args[0])
-                    return mul(out, num(k), expand(mul(num(1 / k1), l1)), expand(mul(num(1 / k2), l2)))
-    return mul(out, rest)
+                    found = mul(num(k), expand(mul(num(1 / k1), l1)), expand(mul(num(1 / k2), l2)))
+                    break
+    if found is None:
+        return mul(out, rest)
+    whole = mul(out, found)
+    ts = terms_of(rest)
+    a, b = (_exact_root(ts[0]), _exact_root(neg(ts[1]))) if len(ts) == 2 else (None, None)
+    say = f"Factor it like a polynomial in {names[0]}, with the other letters as numbers."
+    if a is not None and b is not None:
+        say = f"This is a difference of squares, of {_by(a)} and {_by(b)}."
+    elif len(ts) == 3 and found.kind == "^":
+        say = "This is a square: two squares, and twice their product in the middle."
+    steps.append((say, tree_of(whole)))
+    return whole
+
+
+def _pieces(e: Expr) -> tuple[Expr, dict[str, tuple[Expr, int]]]:
+    """A factored product as its number and its other factors with their exponents. ``y - x`` counts as ``-(x - y)``."""
+    front, out = ONE, {}
+    for f in e.args if e.kind == "*" else (e,):
+        base, n = (f.args[0], f.args[1].args[0].numerator) if f.kind == "^" and is_int(f.args[1]) and f.args[1].args[0] > 0 else (f, 1)
+        if base.kind == "n":
+            front = mul(front, f)
+            continue
+        if base.kind == "+" and split_coef(terms_of(base)[0])[0] < 0:
+            base = expand(neg(base))
+            front = mul(front, num((-1) ** n))
+        out[base.key] = (base, out.get(base.key, (base, 0))[1] + n)
+    return front, out
+
+
+def _share(parts: list[dict]) -> dict[str, tuple[Expr, int]]:
+    """The factors that all of them have."""
+    return {k: (f, min(p[k][1] for p in parts)) for k, (f, _) in parts[0].items() if all(k in p for p in parts)}
+
+
+def _without(front: Expr, part: dict, shared: dict) -> Expr:
+    return mul(front, *(power(f, num(n - shared.get(k, (f, 0))[1])) for k, (f, n) in part.items()))
+
+
+def _groups(e: Expr, name: str):
+    """What every coefficient of ``name`` shares, what is left without it, and the sorted sum. None when they share nothing."""
+    cs = coefficients(e, name)
+    if not cs or len(cs) < 2:
+        return None
+    x = sym(name)
+    factored = [(k, factor(c)) for k, c in reversed(list(enumerate(cs))) if c.key != "0"]
+    parts = [_pieces(f) for _, f in factored]
+    shared = _share([p[1] for p in parts])
+    if not shared:
+        return None
+    g = mul(*(power(f, num(n)) for f, n in shared.values()))
+    left = expand(add(*(mul(_without(front, part, shared), power(x, num(k))) for (k, _), (front, part) in zip(factored, parts))))
+    return g, left, ("add", *(tree_of(mul(power(x, num(k)), f)) for k, f in factored))
+
+
+def _in_two_letters(e: Expr, names: list[str]) -> Expr | None:
+    """``x^3 - y^3``: two letters, and the same degree in every term. It's a polynomial in one letter in disguise."""
+    if len(names) != 2:
+        return None
+    x, y = names
+    degrees = {sum(f.args[1].args[0].numerator if f.kind == "^" else int(f.kind == "s") for f in (t.args if t.kind == "*" else (t,)))
+               for t in e.args if all(f.kind != "^" or is_int(f.args[1]) for f in (t.args if t.kind == "*" else (t,)))}
+    p = poly_of(subs(e, {y: ONE}), x)
+    if len(degrees) != 1 or not p or expand(sub(_two(p, x, y, max(degrees)), e)).key != "0":
+        return None
+    c, fs = factor_poly(p)
+    if len(fs) == 1 and fs[0][1] == 1:
+        return None
+    return mul(num(c), *(power(_two(f, x, y, len(f) - 1), num(k)) for f, k in fs))
+
+
+def _two(p: list[Q], x: str, y: str, degree: int) -> Expr:
+    return add(*(mul(num(c), power(sym(x), num(k)), power(sym(y), num(degree - k))) for k, c in enumerate(p) if c))
+
+
+def factor_steps(e: Expr) -> list:
+    """How ``e`` is factored. Empty when it is factored already, or can't be."""
+    names = letters(e)
+    done = factor(e)
+    if done.key == e.key or not names or letters(as_fraction(e)[1]):
+        return []
+    flat = expand(e)
+    start = [] if flat.key == e.key or flat.key == done.key else [("Multiply out and collect like terms.", tree_of(flat))]
+    if len(names) == 1:
+        p = poly_of(e, names[0])
+        steps = poly_factor_steps(p, names[0]) if p else []
+    else:
+        steps = []
+        _factor_many(flat, steps)
+    return start + steps if steps else []
+
+
+def poly_factor_steps(p: list[Q], x: str) -> list:
+    """The school way to factor a polynomial in one letter."""
+    fs = factor_poly(p)[1]
+    if len(p) > 1 + MAX_DEGREE or not fs:
+        return []
+    k = next(i for i, c in enumerate(p) if c)
+    c, rest = primitive(p[k:])
+    front = mul(num(c), power(sym(x), num(k)))
+    steps: list = []
+    if len(rest) < 2:
+        return []
+    done: list[list[Q]] = []
+    todo = [rest]
+
+    def put(say: str, raw=None) -> None:
+        others = [front, *(poly_expr(f, x) for f in (*done, *todo))]
+        if raw is None:
+            steps.append((say, tree_of(mul(*others))))
+            return
+        t = mul(*others)
+        steps.append((say, raw if t.key == "1" else ("mul", tree_of(t), raw)))
+
+    if front.key == "-1":
+        put("Take out -1, so that the first term is positive.")
+    elif front.kind == "n" and c.denominator > 1:
+        put(f"Take out {_by(front)}, so that only whole numbers are left.")
+    elif front.key != "1":
+        put(f"Take out {_by(front)}, which is in every term.")
+    while todo:
+        q = todo.pop(0)
+        found = _split_once(q, x)
+        if found is None:
+            done.append(q)
+            continue
+        lines, new = found
+        for say, raw in lines[:-1]:
+            put(say, raw)
+        todo = new + todo
+        put(lines[-1][0])
+    return steps
+
+
+def _exact(q: Q, n: int) -> Q | None:
+    """The whole number whose power is ``q``."""
+    r = power(num(abs(q)), num(1, n))
+    return None if not is_int(r) or q < 0 and n % 2 == 0 else r.args[0] * (-1 if q < 0 else 1)
+
+
+def _split_once(q: list[Q], x: str) -> tuple[list, list[list[Q]]] | None:
+    """One step of factoring: the lines to say, the last one without a tree, and the pieces."""
+    fs = factor_poly(q)[1]
+    if len(fs) == 1 and fs[0][1] == 1:
+        return None
+    n = len(q) - 1
+    a, c = q[-1], q[0]
+
+    def at(h: int, top: Q, low: Q) -> list[Q]:
+        return [low, *[Q(0)] * (h - 1), top]
+
+    def by(p: list[Q]) -> str:
+        return _by(poly_expr(p, x))
+
+    def grouped(h: int, g: list[Q], one: Q, two: Q):
+        """``one*x^h*(g) + two*(g)``"""
+        inner = tree_of(poly_expr(g, x))
+        last = ("mul", ("num", str(abs(two))), inner)
+        return ("add", ("mul", tree_of(poly_expr(at(h, one, Q(0)), x)), inner), ("neg", last) if two < 0 else last)
+
+    h = n // 2 if n % 2 == 0 and not any(v for i, v in enumerate(q) if i not in (0, n // 2, n)) else 0
+    if h:
+        b = q[h]
+        root = _exact(b * b - 4 * a * c, 2)
+        if root is not None:
+            u = by(at(h, Q(1), Q(0)))
+            if not b:
+                one, two = _exact(a, 2), _exact(-c, 2)
+                return [(f"This is a difference of squares, of {by(at(h, one, Q(0)))} and {two}.", None)], [at(h, one, two), at(h, one, -two)]
+            if not root:
+                one, two = _exact(a, 2), _exact(c, 2)
+                f = at(h, one, two if b > 0 else -two)
+                return [(f"This is a square: {by(at(h, one, Q(0)))} and {two} are squared, and the middle is twice their product.", None)], [f, f]
+            r, s = (b + root) / 2, (b - root) / 2
+            if abs(r) < abs(s):
+                r, s = s, r
+            read = f"Read it as a quadratic in {u}. " if h > 1 else ""
+            if a == 1:
+                return [(f"{read}Two numbers with the product {c} and the sum {b}: {r} and {s}.", None)], [at(h, Q(1), r), at(h, Q(1), s)]
+            k1, g = primitive(at(h, a, r))
+            k2 = s / g[-1]
+            middle = [tree_of(poly_expr(at(k, v, Q(0)), x)) for k, v in ((n, a), (h, r), (h, s))]
+            return [(f"{read}Two numbers with the product {a}*({c}) = {a * c} and the sum {b}: {r} and {s}. Split the middle term with them.",
+                     ("add", *middle, tree_of(num(c)))),
+                    ("Take out what each pair shares.", grouped(h, g, k1, k2)),
+                    (f"Both parts have {by(g)}, so take it out.", None)], [g, at(h, k1, k2)]
+    if n % 3 == 0 and not any(q[1:-1]):
+        one, two = _exact(a, 3), _exact(c, 3)
+        if one is not None and two is not None:
+            h = n // 3
+            kind = "sum" if two > 0 else "difference"
+            return [(f"This is a {kind} of cubes, of {by(at(h, one, Q(0)))} and {abs(two)}.", None)], [
+                at(h, one, two), [two * two, *[Q(0)] * (h - 1), -one * two, *[Q(0)] * (h - 1), one * one]]
+    if n == 3 and all(q) and q[3] * q[0] == q[2] * q[1]:
+        k1, g = primitive([q[2], q[3]])
+        k2 = q[1] / g[1]
+        return [("Group the terms in pairs, and take out what each pair shares.", grouped(2, g, k1, k2)),
+                (f"Both parts have {by(g)}, so take it out.", None)], [g, [k2, Q(0), k1]]
+    lines = [f for f, _ in fs if len(f) == 2]
+    if lines:
+        f = min(lines, key=lambda f: (f[1], abs(f[0]), f[0]))
+        return [(f"{x} = {-f[0] / f[1]} makes it 0, so {by(f)} is a factor. Divide by it.", None)], [f, poly_div(q, f)[0]]
+    return [("No whole number and no fraction makes it 0, but it still splits.", None)], [f for f, k in fs for _ in range(k)]
 
 
 def _exact_root(e: Expr) -> Expr | None:
@@ -931,7 +1185,8 @@ def _solve_poly(p: list[Q], x: str, out: Solutions) -> list[Expr]:
     if len(fs) > 1 or fs[0][1] > 1:
         whole = mul(num(c), *(power(poly_expr(f, x), num(k)) for f, k in fs))
         if whole.key != out.start:
-            out.steps.append(("Factor it.", equation(whole, ZERO)))
+            how = poly_factor_steps(p, x)
+            out.steps += [(say, ("rel", "=", t, ("num", "0"))) for say, t in how] if how else [("Factor it.", equation(whole, ZERO))]
         out.steps.append(("A product is zero when one of its factors is zero.",
                           ("or", *(equation(poly_expr(f, x), ZERO) for f, _ in fs)) if len(fs) > 1 else equation(poly_expr(fs[0][0], x), ZERO)))
     found = []

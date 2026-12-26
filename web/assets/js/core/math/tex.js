@@ -216,8 +216,9 @@ class Tex {
       return name === 'underline' ? ['munder', {}, [inner, accent]] : ['mover', { accent: 'true' }, [inner, accent]];
     }
     switch (name) {
+      case 'dfrac': // stays large in a line of text
+        return ['mfrac', { displaystyle: 'true' }, [this.argument(), this.argument()]];
       case 'frac':
-      case 'dfrac':
       case 'tfrac':
         return ['mfrac', {}, [this.argument(), this.argument()]];
       case 'binom':

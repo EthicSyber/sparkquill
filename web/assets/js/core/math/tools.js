@@ -234,6 +234,15 @@ const poly = (e) => {
 
 // --- algebra ----------------------------------------------------------------
 
+/** `simplify`, with the steps when a fraction gets shorter. */
+function shorten(e) {
+  if (!isExpr(e)) return e;
+  const out = simplify(e);
+  const [steps, note] = al.cancelSteps(e);
+  if (steps.length && !same(steps.at(-1)[1], treeOf(out))) steps.push(['Write it as short as possible.', treeOf(out)]);
+  return new Answer(out, { steps, note });
+}
+
 function primeFactors(n) {
   const v = int(n);
   const fs = v ? nt.factorize(absBig(v)) : [];
@@ -967,7 +976,7 @@ function units(n) {
 }
 
 const RUN = {
-  simplify: (e) => (isExpr(e) ? simplify(e) : e),
+  simplify: shorten,
   decimal: (e, digits = num(10)) => {
     const n = small(digits);
     if (n < 1 || n > 15) throw new MathLimitError('A decimal has from 1 to 15 figures here.');
@@ -979,7 +988,7 @@ const RUN = {
   base: (n, b) => nt.toBase(int(n), int(b)),
   contfrac: continued,
   expand: (e) => new Answer(expand(expression(e)), { steps: al.expandSteps(e) }),
-  factor: (e) => (isInt(expression(e)) ? primeFactors(e) : al.factor(e)),
+  factor: (e) => (isInt(expression(e)) ? primeFactors(e) : new Answer(al.factor(e), { steps: al.factorSteps(e) })),
   together: (e) => al.together(expression(e)),
   subs: (e, ...changes) => {
     expression(e);
@@ -1156,7 +1165,8 @@ function work(t) {
   const v = valueOf(t);
   const endless = isExpr(v) && (has(v, '#inf') ? v.key !== '#inf' && v.key !== al.NEG_INF.key : isNum(v) && constants(t).includes('inf'));
   if (endless) throw new MathDomainError('Infinity is not a number you can calculate with.', { hint: 'Use it in limit, integrate or sum.' });
-  return new Answer(RUN.simplify(v));
+  const out = shorten(v);
+  return out instanceof Answer ? out : new Answer(out);
 }
 
 /** Work out one line: a tool, an equation to solve, or an expression to simplify. */

@@ -5001,6 +5001,1046 @@
       "answer": "B",
       "category": "AL47: Graphs and zeros",
       "explanation": "Each zero gives a factor, so there are at most four. $`x^4 + 1`$ has none."
+    },
+    {
+      "id": "al48-q1",
+      "type": "multiple-choice",
+      "prompt": "Which one is a product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x(x + 3) + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 4x + 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x + 1)^2 - 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 5)(x + 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL48: What factoring is for",
+      "explanation": "Ask what you'd do last. In a product, it's multiplying."
+    },
+    {
+      "id": "al48-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the form $`(x + 3)(x + 4)`$ show you at once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its highest coefficient and its constant"
+        },
+        {
+          "id": "B",
+          "text": "Its zeros"
+        },
+        {
+          "id": "C",
+          "text": "Its value for $`x = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "How to add it to another polynomial"
+        }
+      ],
+      "answer": "B",
+      "category": "AL48: What factoring is for",
+      "explanation": "A product is 0 when one of its factors is 0, so the zeros are $`-3`$ and $`-4`$."
+    },
+    {
+      "id": "al48-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you check whether a factored form is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add up the factors"
+        },
+        {
+          "id": "B",
+          "text": "Multiply it out"
+        },
+        {
+          "id": "C",
+          "text": "Factor it a second time"
+        },
+        {
+          "id": "D",
+          "text": "Compare the number of terms"
+        }
+      ],
+      "answer": "B",
+      "category": "AL48: What factoring is for",
+      "explanation": "Multiplying out always works and has no guessing in it. You must get back what you started with."
+    },
+    {
+      "id": "al48-q4",
+      "type": "multiple-choice",
+      "prompt": "When is a polynomial factored completely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When there are exactly two factors"
+        },
+        {
+          "id": "B",
+          "text": "When every factor has one term"
+        },
+        {
+          "id": "C",
+          "text": "When no factor can be split any further"
+        },
+        {
+          "id": "D",
+          "text": "When its constant is a prime number"
+        }
+      ],
+      "answer": "C",
+      "category": "AL48: What factoring is for",
+      "explanation": "It's like prime numbers: $`12 = 2 \\cdot 6`$ isn't finished, $`2 \\cdot 2 \\cdot 3`$ is."
+    },
+    {
+      "id": "al49-q1",
+      "type": "multiple-choice",
+      "prompt": "Factor $`8x^3 + 12x^2`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x^3 (2 + 3x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x^2 (4x + 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4x^2 (4x + 8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x^2 (2x + 3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL49: Take out a common factor",
+      "explanation": "4 divides 8 and 12, and $`x^2`$ is the lowest power."
+    },
+    {
+      "id": "al49-q2",
+      "type": "multiple-choice",
+      "prompt": "Factor $`9x^2 + 9x`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9x(x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9x^2 (1 + x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9(x + 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9x(x + 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL49: Take out a common factor",
+      "explanation": "The second term comes out completely and leaves a 1."
+    },
+    {
+      "id": "al49-q3",
+      "type": "multiple-choice",
+      "prompt": "Factor $`-2x^2 + 10x`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2x(x - 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2x(x + 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x(x - 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2(x - 5x)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL49: Take out a common factor",
+      "explanation": "With $`-2x`$ in front, the signs turn around: $`-2x \\cdot (-5) = 10x`$."
+    },
+    {
+      "id": "al49-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`x(x - 3) + 2(3 - x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x - 3)(x + 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x - 3)(x - 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3 - x)(x + 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 3)(2 - x)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL49: Take out a common factor",
+      "explanation": "$`2(3 - x)`$ is $`-2(x - 3)`$. Then $`x - 3`$ can be taken out."
+    },
+    {
+      "id": "al50-q1",
+      "type": "multiple-choice",
+      "prompt": "Factor $`x^3 + 4x^2 + 3x + 12`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x^2 + 3)(x + 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x^2 + 4)(x + 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x^2 + 12)(x + 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 (x + 4) + 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL50: Factor by grouping",
+      "explanation": "$`x^2 (x + 4) + 3 (x + 4)`$"
+    },
+    {
+      "id": "al50-q2",
+      "type": "multiple-choice",
+      "prompt": "Take $`-6`$ out of $`-6x + 18`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6(x + 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6(x - 18)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6(x - 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6(x - 3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL50: Factor by grouping",
+      "explanation": "Multiply back: $`-6 \\cdot (-3) = 18`$."
+    },
+    {
+      "id": "al50-q3",
+      "type": "multiple-choice",
+      "prompt": "You group four terms and get $`x^2 (x - 2) + 5 (x + 2)`$. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result is $`(x^2 + 5)(x - 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "The result is $`(x^2 + 5)(x^2 - 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "Change one sign, so that they're the same"
+        },
+        {
+          "id": "D",
+          "text": "The two parentheses differ, so these pairs don't work"
+        }
+      ],
+      "answer": "D",
+      "category": "AL50: Factor by grouping",
+      "explanation": "Only the same parenthesis can be taken out. Look for a mistake in the signs, or try other pairs."
+    },
+    {
+      "id": "al50-q4",
+      "type": "multiple-choice",
+      "prompt": "Factor $`2x^3 - 2x^2 + x - 1`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2x^2 + 1)(x - 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x^2 (x - 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2x^2 - 1)(x + 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2x^2 + x)(x - 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL50: Factor by grouping",
+      "explanation": "$`2x^2 (x - 1) + 1 (x - 1)`$. The 1 has to stay."
+    },
+    {
+      "id": "al51-q1",
+      "type": "multiple-choice",
+      "prompt": "Which two numbers do you need to factor $`x^2 - 11x + 24`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 and 8"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$ and $`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$ and $`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$ and 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AL51: Factor x² + bx + c",
+      "explanation": "The product is 24 and the sum $`-11`$, so both are negative."
+    },
+    {
+      "id": "al51-q2",
+      "type": "multiple-choice",
+      "prompt": "Factor $`x^2 + 2x - 35`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + 7)(x - 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x - 7)(x + 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x + 7)(x + 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x + 35)(x - 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL51: Factor x² + bx + c",
+      "explanation": "The product is negative, so the signs differ. The sum is positive, so the larger one is positive."
+    },
+    {
+      "id": "al51-q3",
+      "type": "multiple-choice",
+      "prompt": "The constant of $`x^2 + bx + c`$ is negative. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two numbers have different signs"
+        },
+        {
+          "id": "B",
+          "text": "Both numbers are negative"
+        },
+        {
+          "id": "C",
+          "text": "It can't be factored"
+        },
+        {
+          "id": "D",
+          "text": "$`b`$ is negative too"
+        }
+      ],
+      "answer": "A",
+      "category": "AL51: Factor x² + bx + c",
+      "explanation": "Only a plus and a minus give a negative product."
+    },
+    {
+      "id": "al51-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do you start with the product, and not with the sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum is always negative"
+        },
+        {
+          "id": "B",
+          "text": "There are only a few ways to make a product"
+        },
+        {
+          "id": "C",
+          "text": "The product is always larger"
+        },
+        {
+          "id": "D",
+          "text": "The sum doesn't matter"
+        }
+      ],
+      "answer": "B",
+      "category": "AL51: Factor x² + bx + c",
+      "explanation": "Infinitely many pairs of whole numbers have the sum 7. Only a handful have the product 12."
+    },
+    {
+      "id": "al52-q1",
+      "type": "multiple-choice",
+      "prompt": "Which product do you look for with $`4x^2 + 5x - 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "20"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL52: Factor ax² + bx + c",
+      "explanation": "The first number times the last one: $`4 \\cdot (-6)`$."
+    },
+    {
+      "id": "al52-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you split the middle of $`3x^2 + 11x + 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9x + 2x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x + 5x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x + 6x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10x + x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL52: Factor ax² + bx + c",
+      "explanation": "The product is 18 and the sum is 11."
+    },
+    {
+      "id": "al52-q3",
+      "type": "multiple-choice",
+      "prompt": "Factor $`2x^2 - 5x - 3`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2x - 1)(x + 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2x + 1)(x - 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2x - 3)(x + 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2x + 3)(x - 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL52: Factor ax² + bx + c",
+      "explanation": "Product $`-6`$, sum $`-5`$: $`-6`$ and 1. Then $`2x(x - 3) + 1(x - 3)`$."
+    },
+    {
+      "id": "al52-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can $`(2x + 6)(x + 1)`$ not be the finished form of a polynomial?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The middle term is missing"
+        },
+        {
+          "id": "B",
+          "text": "The first terms have to be equal"
+        },
+        {
+          "id": "C",
+          "text": "$`2x + 6`$ still has the common factor 2"
+        },
+        {
+          "id": "D",
+          "text": "The constants have to be prime numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "AL52: Factor ax² + bx + c",
+      "explanation": "Finished it's $`2(x + 3)(x + 1)`$."
+    },
+    {
+      "id": "al53-q1",
+      "type": "multiple-choice",
+      "prompt": "Factor $`4x^2 - 49`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2x - 7)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4x + 7)(x - 7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4x + 7)(4x - 7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2x + 7)(2x - 7)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL53: Recognize special forms",
+      "explanation": "$`4x^2`$ is $`(2x)^2`$, and 49 is $`7^2`$."
+    },
+    {
+      "id": "al53-q2",
+      "type": "multiple-choice",
+      "prompt": "Which one can't be factored?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - 16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 + 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 8x + 16`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL53: Recognize special forms",
+      "explanation": "A sum of squares is never 0, so it has no factor like $`x + 4`$. A sum of cubes does work."
+    },
+    {
+      "id": "al53-q3",
+      "type": "multiple-choice",
+      "prompt": "Factor $`x^3 - 125`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x - 5)(x^2 - 5x + 25)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x - 5)(x^2 + 10x + 25)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 5)^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 5)(x^2 + 5x + 25)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL53: Recognize special forms",
+      "explanation": "Same sign, opposite sign, plus. And there's no 2 in the middle."
+    },
+    {
+      "id": "al53-q4",
+      "type": "multiple-choice",
+      "prompt": "Is $`x^2 + 10x + 16`$ the square of a sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, it's $`(x + 4)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "Yes, it's $`(x + 5)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "No, because 16 isn't a square number"
+        },
+        {
+          "id": "D",
+          "text": "No, the middle would have to be $`8x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL53: Recognize special forms",
+      "explanation": "Twice the product of $`x`$ and 4 is $`8x`$. It still factors: $`(x + 2)(x + 8)`$."
+    },
+    {
+      "id": "al54-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you always look for first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A difference of squares"
+        },
+        {
+          "id": "B",
+          "text": "A common factor"
+        },
+        {
+          "id": "C",
+          "text": "Two numbers with the right sum"
+        },
+        {
+          "id": "D",
+          "text": "A zero"
+        }
+      ],
+      "answer": "B",
+      "category": "AL54: Factor completely",
+      "explanation": "It makes everything after it smaller."
+    },
+    {
+      "id": "al54-q2",
+      "type": "multiple-choice",
+      "prompt": "Factor $`x^4 - 1`$ completely.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x^2 + 1)(x^2 - 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 1)^2 (x - 1)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 1)^4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x^2 + 1)(x + 1)(x - 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL54: Factor completely",
+      "explanation": "$`x^2 - 1`$ is a difference of squares again. $`x^2 + 1`$ stays."
+    },
+    {
+      "id": "al54-q3",
+      "type": "multiple-choice",
+      "prompt": "Factor $`3x^2 - 12`$ completely.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3(x^2 - 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 2)(x - 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3(x - 2)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3(x + 2)(x - 2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL54: Factor completely",
+      "explanation": "First the 3, then the difference of squares. The 3 has to stay in front."
+    },
+    {
+      "id": "al54-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is a quadratic in disguise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^6 - 7x^2 + 10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^4 - 7x^3 + 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^6 - 7x^3 + 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^3 - 7x^2 + 10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL54: Factor completely",
+      "explanation": "The first exponent has to be twice the second. With $`u = x^3`$ it's $`u^2 - 7u + 10`$."
+    },
+    {
+      "id": "al55-q1",
+      "type": "multiple-choice",
+      "prompt": "Which whole numbers can be zeros of $`x^3 + 2x^2 - x + 7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only 1 and 7"
+        },
+        {
+          "id": "B",
+          "text": "1, 7, $`-1`$ and $`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "1, 2 and 7"
+        },
+        {
+          "id": "D",
+          "text": "Any number from $`-7`$ to 7"
+        }
+      ],
+      "answer": "B",
+      "category": "AL55: Find a zero first",
+      "explanation": "A whole zero divides the constant, and it can be negative."
+    },
+    {
+      "id": "al55-q2",
+      "type": "multiple-choice",
+      "prompt": "A polynomial is 0 for $`x = -2`$. Which factor does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x + 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL55: Find a zero first",
+      "explanation": "The factor has to be 0 for $`x = -2`$."
+    },
+    {
+      "id": "al55-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you see quickly that 1 is a zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The constant is 1"
+        },
+        {
+          "id": "B",
+          "text": "The leading coefficient is 1"
+        },
+        {
+          "id": "C",
+          "text": "The coefficients add up to 0"
+        },
+        {
+          "id": "D",
+          "text": "The degree is odd"
+        }
+      ],
+      "answer": "C",
+      "category": "AL55: Find a zero first",
+      "explanation": "Every power of 1 is 1, so only the coefficients are added."
+    },
+    {
+      "id": "al55-q4",
+      "type": "multiple-choice",
+      "prompt": "Which fraction can be a zero of $`2x^3 + x - 5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL55: Find a zero first",
+      "explanation": "The numerator divides 5, the denominator divides 2. It's only a candidate, you still have to put it in."
+    },
+    {
+      "id": "al56-q1",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x^2 = 9x`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 0 \\text{ or } x = 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 3 \\text{ or } x = -3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0 \\text{ or } x = -9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL56: Solve equations by factoring",
+      "explanation": "$`x(x - 9) = 0`$. If you divide by $`x`$, you lose the 0."
+    },
+    {
+      "id": "al56-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the first step with $`(x + 2)(x - 1) = 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Set $`x + 2 = 4`$ and $`x - 1 = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "Multiply out and bring the 4 to the left"
+        },
+        {
+          "id": "C",
+          "text": "Set $`x + 2 = 0`$ and $`x - 1 = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide by $`x - 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL56: Solve equations by factoring",
+      "explanation": "Reading off the factors only works when the product is 0."
+    },
+    {
+      "id": "al56-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x^2 + x - 20 = 0`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -4 \\text{ or } x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 4 \\text{ or } x = -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 4 \\text{ or } x = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 10 \\text{ or } x = -2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL56: Solve equations by factoring",
+      "explanation": "$`(x + 5)(x - 4) = 0`$"
+    },
+    {
+      "id": "al56-q4",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 2 cm longer than it's wide, and its area is 35 square centimeters. The equation gives 5 and $`-7`$. What's the width?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 cm"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$ cm"
+        },
+        {
+          "id": "C",
+          "text": "5 cm"
+        },
+        {
+          "id": "D",
+          "text": "Both are possible"
+        }
+      ],
+      "answer": "C",
+      "category": "AL56: Solve equations by factoring",
+      "explanation": "A width can't be negative. The length is 7 cm."
+    },
+    {
+      "id": "al57-q1",
+      "type": "multiple-choice",
+      "prompt": "Shorten $`\\dfrac{x^2 - 25}{x - 5}`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x - 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + 5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL57: Shorten fractions with polynomials",
+      "explanation": "$`\\dfrac{(x + 5)(x - 5)}{x - 5}`$. It's true for every $`x`$ except 5."
+    },
+    {
+      "id": "al57-q2",
+      "type": "multiple-choice",
+      "prompt": "Which values can't $`x`$ have in $`\\dfrac{x + 2}{x(x + 2)}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only 0"
+        },
+        {
+          "id": "B",
+          "text": "Only $`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "0 and 2"
+        },
+        {
+          "id": "D",
+          "text": "0 and $`-2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL57: Shorten fractions with polynomials",
+      "explanation": "Look at the denominator before you cancel. Afterward the $`-2`$ is hidden."
+    },
+    {
+      "id": "al57-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\dfrac{x - 8}{8 - x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "It can't be made shorter"
+        }
+      ],
+      "answer": "A",
+      "category": "AL57: Shorten fractions with polynomials",
+      "explanation": "$`8 - x`$ is $`-(x - 8)`$."
+    },
+    {
+      "id": "al57-q4",
+      "type": "multiple-choice",
+      "prompt": "What may you cancel in $`\\dfrac{x^2 + 6}{x^2 + 3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "The $`x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "The 3, which leaves 2 above"
+        },
+        {
+          "id": "D",
+          "text": "Both, which leaves 2"
+        }
+      ],
+      "answer": "A",
+      "category": "AL57: Shorten fractions with polynomials",
+      "explanation": "$`x^2`$ is a term here, not a factor, and nothing can be taken out above or below."
     }
   ]
 }

@@ -1,0 +1,577 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "factoring",
+  "title": "Factoring",
+  "description": "Turn sums into products, solve equations with them and shorten fractions. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "take-number",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`6x + 42`$",
+      "accept": [
+        "6(x + 7)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Common factors",
+      "difficulty": "entry",
+      "explanation": "6 divides both."
+    },
+    {
+      "id": "take-letter",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 - 13x`$",
+      "accept": [
+        "x(x - 13)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Common factors",
+      "difficulty": "entry",
+      "explanation": "Both terms contain an $`x`$."
+    },
+    {
+      "id": "take-both",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`14x^3 + 21x^2`$",
+      "accept": [
+        "7x^2 (2x + 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Common factors",
+      "difficulty": "entry",
+      "explanation": "7 divides both numbers, and $`x^2`$ is the lowest power."
+    },
+    {
+      "id": "take-all",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`4x^3 + 4x^2`$",
+      "accept": [
+        "4x^2 (x + 1)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Common factors",
+      "difficulty": "intermediate",
+      "explanation": "The second term comes out completely and leaves a 1."
+    },
+    {
+      "id": "take-letters",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`10x^2 y - 15x y^2`$",
+      "accept": [
+        "5xy(2x - 3y)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Common factors",
+      "difficulty": "intermediate",
+      "explanation": "5, one $`x`$ and one $`y`$ are in both terms."
+    },
+    {
+      "id": "take-paren",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x(x + 8) - 3(x + 8)`$",
+      "accept": [
+        "(x + 8)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Common factors",
+      "difficulty": "intermediate",
+      "explanation": "The whole parenthesis is the common factor."
+    },
+    {
+      "id": "group-plus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^3 + 6x^2 + 2x + 12`$",
+      "accept": [
+        "(x^2 + 2)(x + 6)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Grouping",
+      "difficulty": "entry",
+      "explanation": "$`x^2 (x + 6) + 2 (x + 6)`$"
+    },
+    {
+      "id": "group-minus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^3 - 3x^2 - 5x + 15`$",
+      "accept": [
+        "(x^2 - 5)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Grouping",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 (x - 3) - 5 (x - 3)`$. Mind the last sign."
+    },
+    {
+      "id": "group-one",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`4x^3 + 8x^2 + x + 2`$",
+      "accept": [
+        "(4x^2 + 1)(x + 2)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Grouping",
+      "difficulty": "intermediate",
+      "explanation": "$`4x^2 (x + 2) + 1 (x + 2)`$"
+    },
+    {
+      "id": "group-letters",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`xy + 3x - 2y - 6`$",
+      "accept": [
+        "(x - 2)(y + 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Grouping",
+      "difficulty": "intermediate",
+      "explanation": "$`x (y + 3) - 2 (y + 3)`$"
+    },
+    {
+      "id": "two-plus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 + 9x + 18`$",
+      "accept": [
+        "(x + 3)(x + 6)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "entry",
+      "explanation": "Product 18, sum 9."
+    },
+    {
+      "id": "two-minus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 - 12x + 27`$",
+      "accept": [
+        "(x - 3)(x - 9)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "entry",
+      "explanation": "The product is positive and the sum negative, so both are negative."
+    },
+    {
+      "id": "two-mixed",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 + 5x - 24`$",
+      "accept": [
+        "(x + 8)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "entry",
+      "explanation": "Product $`-24`$, sum 5: 8 and $`-3`$."
+    },
+    {
+      "id": "two-mixed-minus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 - 2x - 48`$",
+      "accept": [
+        "(x - 8)(x + 6)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "intermediate",
+      "explanation": "Product $`-48`$, sum $`-2`$: $`-8`$ and 6."
+    },
+    {
+      "id": "two-large",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 + 4x - 77`$",
+      "accept": [
+        "(x + 11)(x - 7)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "intermediate",
+      "explanation": "Which factors of 77 are 4 apart? 11 and 7."
+    },
+    {
+      "id": "two-letters",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 - 9xy + 14y^2`$",
+      "accept": [
+        "(x - 2y)(x - 7y)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "intermediate",
+      "explanation": "Like $`x^2 - 9x + 14`$, with a $`y`$ at both numbers."
+    },
+    {
+      "id": "two-front",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`5x^2 - 10x - 40`$",
+      "accept": [
+        "5(x - 4)(x + 2)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Two numbers",
+      "difficulty": "intermediate",
+      "explanation": "Take out the 5 first: $`x^2 - 2x - 8`$."
+    },
+    {
+      "id": "two-sum",
+      "type": "command",
+      "prompt": "Two numbers have the product $`-36`$ and the sum 5. What's the larger one?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Two numbers",
+      "difficulty": "entry",
+      "explanation": "9 and $`-4`$."
+    },
+    {
+      "id": "lead-prime",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`3x^2 + 7x + 2`$",
+      "accept": [
+        "(3x + 1)(x + 2)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "A number in front",
+      "difficulty": "entry",
+      "explanation": "Product 6, sum 7: 6 and 1. Then $`3x (x + 2) + 1 (x + 2)`$."
+    },
+    {
+      "id": "lead-minus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`2x^2 - 11x + 12`$",
+      "accept": [
+        "(2x - 3)(x - 4)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "A number in front",
+      "difficulty": "intermediate",
+      "explanation": "Product 24, sum $`-11`$: $`-8`$ and $`-3`$."
+    },
+    {
+      "id": "lead-mixed",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`5x^2 + 13x - 6`$",
+      "accept": [
+        "(5x - 2)(x + 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "A number in front",
+      "difficulty": "intermediate",
+      "explanation": "Product $`-30`$, sum 13: 15 and $`-2`$."
+    },
+    {
+      "id": "lead-split",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`6x^2 + 11x - 10`$",
+      "accept": [
+        "(3x - 2)(2x + 5)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "A number in front",
+      "difficulty": "advanced",
+      "explanation": "Product $`-60`$, sum 11: 15 and $`-4`$."
+    },
+    {
+      "id": "lead-front",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`12x^2 - 22x + 6`$",
+      "accept": [
+        "2(3x - 1)(2x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "A number in front",
+      "difficulty": "advanced",
+      "explanation": "Take out the 2 first. Then product 18, sum $`-11`$: $`-9`$ and $`-2`$."
+    },
+    {
+      "id": "form-squares",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 - 121`$",
+      "accept": [
+        "(x + 11)(x - 11)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Special forms",
+      "difficulty": "entry",
+      "explanation": "A difference of squares."
+    },
+    {
+      "id": "form-squares-front",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`25x^2 - 64`$",
+      "accept": [
+        "(5x + 8)(5x - 8)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Special forms",
+      "difficulty": "intermediate",
+      "explanation": "$`(5x)^2 - 8^2`$"
+    },
+    {
+      "id": "form-square",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^2 + 20x + 100`$",
+      "accept": [
+        "(x + 10)^2"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Special forms",
+      "difficulty": "entry",
+      "explanation": "$`10^2`$ is 100, and twice 10 is 20."
+    },
+    {
+      "id": "form-square-front",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`9x^2 - 30x + 25`$",
+      "accept": [
+        "(3x - 5)^2"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Special forms",
+      "difficulty": "intermediate",
+      "explanation": "$`(3x)^2`$, $`5^2`$, and twice $`3x \\cdot 5`$ in the middle."
+    },
+    {
+      "id": "form-cubes",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^3 - 216`$",
+      "accept": [
+        "(x - 6)(x^2 + 6x + 36)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Special forms",
+      "difficulty": "intermediate",
+      "explanation": "$`216 = 6^3`$. Same sign, opposite sign, plus."
+    },
+    {
+      "id": "form-cubes-plus",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`27x^3 + 8`$",
+      "accept": [
+        "(3x + 2)(9x^2 - 6x + 4)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Special forms",
+      "difficulty": "advanced",
+      "explanation": "$`(3x)^3 + 2^3`$"
+    },
+    {
+      "id": "all-squares",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`7x^2 - 63`$",
+      "accept": [
+        "7(x + 3)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "All the way",
+      "difficulty": "intermediate",
+      "explanation": "First the 7, then the difference of squares."
+    },
+    {
+      "id": "all-square",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^3 + 10x^2 + 25x`$",
+      "accept": [
+        "x(x + 5)^2"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "All the way",
+      "difficulty": "intermediate",
+      "explanation": "Take out $`x`$. What's left is the square of a sum."
+    },
+    {
+      "id": "all-fourth",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^4 - 10x^2 + 9`$",
+      "accept": [
+        "(x + 1)(x - 1)(x + 3)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "All the way",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic in $`x^2`$: $`(x^2 - 1)(x^2 - 9)`$."
+    },
+    {
+      "id": "all-group",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^3 + 5x^2 - 4x - 20`$",
+      "accept": [
+        "(x + 2)(x - 2)(x + 5)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "All the way",
+      "difficulty": "advanced",
+      "explanation": "Grouping gives $`(x^2 - 4)(x + 5)`$, and that goes on."
+    },
+    {
+      "id": "all-zero",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`x^3 - 13x + 12`$",
+      "accept": [
+        "(x - 1)(x - 3)(x + 4)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "All the way",
+      "difficulty": "advanced",
+      "explanation": "1 is a zero. Dividing by $`x - 1`$ leaves $`x^2 + x - 12`$."
+    },
+    {
+      "id": "all-zero-front",
+      "type": "command",
+      "prompt": "Factor completely.\n\n$`2x^3 - x^2 - 5x - 2`$",
+      "accept": [
+        "(x + 1)(x - 2)(2x + 1)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "All the way",
+      "difficulty": "advanced",
+      "explanation": "$`-1`$ is a zero. Dividing by $`x + 1`$ leaves $`2x^2 - 3x - 2`$."
+    },
+    {
+      "id": "solve-plain",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`x^2 - 10x + 21 = 0`$",
+      "accept": [
+        "x = 3 or x = 7"
+      ],
+      "match": "math",
+      "category": "Equations",
+      "difficulty": "entry",
+      "explanation": "$`(x - 3)(x - 7) = 0`$"
+    },
+    {
+      "id": "solve-zero",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`x^2 = 12x`$",
+      "accept": [
+        "x = 0 or x = 12"
+      ],
+      "match": "math",
+      "category": "Equations",
+      "difficulty": "entry",
+      "explanation": "$`x(x - 12) = 0`$. Dividing by $`x`$ would lose the 0."
+    },
+    {
+      "id": "solve-sides",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`x^2 + 3x = 28`$",
+      "accept": [
+        "x = 4 or x = -7"
+      ],
+      "match": "math",
+      "category": "Equations",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 + 3x - 28 = 0`$, so $`(x + 7)(x - 4) = 0`$."
+    },
+    {
+      "id": "solve-product",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`(x + 1)(x + 4) = 10`$",
+      "accept": [
+        "x = 1 or x = -6"
+      ],
+      "match": "math",
+      "category": "Equations",
+      "difficulty": "advanced",
+      "explanation": "Multiply out first: $`x^2 + 5x - 6 = 0`$."
+    },
+    {
+      "id": "solve-garden",
+      "type": "command",
+      "prompt": "A garden is 4 meters longer than it's wide, and has an area of 60 square meters. How many meters wide is it?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Equations",
+      "difficulty": "intermediate",
+      "explanation": "$`x(x + 4) = 60`$ gives 6 and $`-10`$, and a width can't be negative."
+    },
+    {
+      "id": "frac-squares",
+      "type": "command",
+      "prompt": "Factor above and below, and shorten.\n\n$`\\dfrac{x^2 - 49}{x - 7}`$",
+      "accept": [
+        "x + 7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "entry",
+      "explanation": "$`x - 7`$ cancels out."
+    },
+    {
+      "id": "frac-two",
+      "type": "command",
+      "prompt": "Factor above and below, and shorten.\n\n$`\\dfrac{x^2 + 8x + 15}{x^2 - 9}`$",
+      "accept": [
+        "(x + 5)/(x - 3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`x + 3`$ stands above and below."
+    },
+    {
+      "id": "frac-turned",
+      "type": "command",
+      "prompt": "Factor above and below, and shorten.\n\n$`\\dfrac{4x - x^2}{x - 4}`$",
+      "accept": [
+        "-x"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "advanced",
+      "explanation": "$`4x - x^2`$ is $`-x(x - 4)`$."
+    },
+    {
+      "id": "frac-forbidden",
+      "type": "command",
+      "prompt": "The fraction $`\\dfrac{x - 6}{x^2 - 6x}`$ can be shortened. Which value of $`x`$ is forbidden in it, but not in the shorter one?",
+      "accept": [
+        "x = 6"
+      ],
+      "match": "math",
+      "category": "Fractions",
+      "difficulty": "advanced",
+      "explanation": "The denominator is $`x(x - 6)`$. After canceling, only the 0 can still be seen."
+    }
+  ]
+}

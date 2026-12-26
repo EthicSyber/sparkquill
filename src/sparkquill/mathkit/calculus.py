@@ -275,7 +275,7 @@ def definite(e: Expr, x: str, a: Expr, b: Expr) -> tuple[Expr, Expr]:
     if any(has(v, "#inf") for v in ends):
         raise MathDomainError("This integral does not settle on a value: it grows without end.")
     out = simplify(sub(ends[1], ends[0]))
-    if not letters(out) and not letters(a) and not letters(b):
+    if not letters(out) and not letters(a) and not letters(b) and coefficients(e, x) is None:  # a polynomial has a value everywhere
         try:
             guess = quad(compile_real(e), x, evalf(a), evalf(b))
         except (MathDomainError, MathConvergenceError):
@@ -326,18 +326,22 @@ def quad(run: Callable[[dict], float], x: str, a: float, b: float) -> float:
         fa, fb = f((lo + mid) / 2), f((mid + hi) / 2)
         left, right = (mid - lo) / 6 * (fl + 4 * fa + fm), (hi - mid) / 6 * (fm + 4 * fb + fh)
         gap = left + right - whole
-        if abs(gap) <= 15 * eps or depth <= 0:
+        if abs(gap) <= max(15 * eps, 1e-12 * (abs(left) + abs(right))) or depth <= 0:  # a large area can't be closer than its own figures
             if depth <= 0 and abs(gap) > 1e-6 * max(1.0, abs(whole)):
                 raise MathConvergenceError("The area does not settle on a value.")
             return left + right + gap / 15
         return part(lo, mid, fl, fa, fm, left, eps / 2, depth - 1) + part(mid, hi, fm, fb, fh, right, eps / 2, depth - 1)
 
-    total = 0.0
+    parts = []
     n = 16
     for k in range(n):
         lo, hi = a + (b - a) * k / n, a + (b - a) * (k + 1) / n
         fl, fm, fh = f(lo), f((lo + hi) / 2), f(hi)
-        total += part(lo, hi, fl, fm, fh, (hi - lo) / 6 * (fl + 4 * fm + fh), 1e-11, 40)
+        parts.append((lo, hi, fl, fm, fh, (hi - lo) / 6 * (fl + 4 * fm + fh)))
+    eps = max(1e-11, 1e-13 * sum(abs(p[5]) for p in parts[1:-1]))  # the ends may be open, and say nothing about the size
+    total = 0.0
+    for p in parts:
+        total += part(*p, eps, 40)
     return total
 
 

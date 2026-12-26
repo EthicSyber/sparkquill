@@ -914,6 +914,11 @@ expand(x + 1) | expand(-(x - 1)) | expand((sqrt(x + 1) + 1)^2) | expand(3(x + 1)
 polydiv(6x^3 - 9x^2, 3x) | polydiv(x^3 - 8, x - 2) | polydiv(x^2, 2) | degree(3x^4 - x + 2) | degree(x^2*y + x) | degree(7) | degree(0) | degree(x^2*y^3, x) | degree(1/x)
 degree(x + 1/y) | coefficients(3x^4 - x + 2) | coefficients(a*x^2 + b*x + c, x) | coefficients(sqrt(x)) | (x + 2)(x + 3) = x^2 + 16 | (x + 1)^2 < x^2 - 5 | x^3 + 2x = x^3 + 6
 x^2 = 5x - 6 | (x - 1)(x + 2) = 0 | 2x(x + 3) = 0 | x^3 = 4x | x^2 = 49 | 4x^2 = 9 | x^2 + 2x = 4 | (x - 1)(x + 2) = 4 | x^4 = 16 | (x - 3)^2 = 0
+factor(6x^2+9x) | factor(x^2+7x+12) | factor(x^2-5x-14) | factor(6x^2+7x-3) | factor(x^2-49) | factor(4x^2-20x+25) | factor(2x^3-18x) | factor(x^3+2x^2-9x-18) | factor(x^3-6x^2+11x-6) | factor(x^4-1) | factor(x^4-5x^2+4) | factor(x^3+8)
+factor(x^2+4) | factor(x^2+3x+1) | factor(a*x+a*y+b*x+b*y) | factor(x^2-y^2) | factor(x^2*y+x*y^2) | factor(4a^2-12a*b+9b^2) | factor(x^3-y^3) | factor(x^2/2-2) | factor(-x^2+5x-6) | factor(x^4+4) | factor(x^2+x*y-6y^2) | factor(x) | factor((x+1)(x+2)) | factor((x+2)^3)
+factor(x^3*y-x*y^3) | factor(x*y+2x+3y+6) | factor(x^2-2) | factor(x^6-1) | simplify((x^2-9)/(x^2+5x+6)) | simplify((x^2-x)/(x-1)) | together(1/(x-1)-1/(x+1)) | simplify((2x^2-8)/(x^2+4x+4)) | simplify((3-x)/(x-3))
+simplify((x^2-y^2)/(x-y)) | (x^2-1)/(x-1) | solve(2x^2=8x) | x^2+x-12=0 | 6x^2+x-2=0 | x^3+3x^2-4x-12=0 | (x^2-4)/(x-2)=5 | x^2-6x+9=0 | (x+1)(x-2)=x+1 | x^2-y^2=0
+integrate(x^4, x, 0, 43) | integrate(7x^4 - 5x^3, x, 27, 43) | integrate(x^9, x, -430, 43) | integrate(e^x, x, 0, 30) | integrate(1/x, x, 1, 10^6) | integrate(1/x, x, -1, 1)
 2 + | (1 + 2 | foo(3) | solve() | 5 5 | x + "a" | 2x = | gcd(1.5, 2) | [1, 2] + 3 | det([[1, 2, 3]]) | 10^10^10 | 999999!
 """
 
@@ -933,7 +938,7 @@ MATH_ANSWERS = [
     ("[1, 2]", "[1, 2]", "any", 0),
 ]
 
-MATH_TEX = ["x^2 + \\frac{1}{2}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
+MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
             "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", "",
             "2|x| - |-5|", "||x| - 1|^2 < 3", "P(A | B)", "x | |x| < 3", "\\text{by } -2", "5\\text{ m} - 2", "|"]
 

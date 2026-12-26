@@ -273,6 +273,11 @@ export function together(e) {
       return div(mul(num(c.n), polyExpr(pa, x)), mul(num(c.d), polyExpr(pb, x)));
     }
   }
+  if (names.length > 1 && top.kind === '+' && low.kind === '+' && top.args.length + low.args.length <= MAX_TERMS && isPoly(top) && isPoly(low)) {
+    const [a, b] = [pieces(factor(top)), pieces(factor(low))];
+    const shared = share([a[1], b[1]]);
+    if (shared.size) return div(expand(without(...a, shared)), expand(without(...b, shared)));
+  }
   return div(top, low);
 }
 
@@ -294,8 +299,10 @@ export function factor(e) {
   return factorMany(expand(e));
 }
 
-/** Several letters: the common factor, then a square or a quadratic form in one of them. */
-function factorMany(e) {
+const isPoly = (e) => [...walk(e)].every((k) => 'ns+*^'.includes(k.kind));
+
+/** Several letters: the common factor, then what whole groups share, then a form in one or two of the letters. */
+function factorMany(e, steps = []) {
   if (e.kind !== '+') return e;
   const shared = [];
   for (const name of letters(e)) {
@@ -312,20 +319,264 @@ function factorMany(e) {
   }
   const out = mul(num(content(e)), ...shared);
   const rest = expand(div(e, out));
-  if (rest.kind === '+' && [...walk(rest)].every((k) => 'ns+*^'.includes(k.kind))) {
-    for (const name of letters(rest)) {
-      const cs = coefficients(rest, name);
-      if (!cs || cs.length !== 3) continue;
-      const d = exactRoot(expand(sub(mul(cs[1], cs[1]), mul(num(4), cs[2], cs[0]))));
-      if (!d || !isNum(cs[2])) continue;
-      const lead = mul(num(2), cs[2], sym(name));
-      const [l1, l2] = [expand(add(lead, cs[1], neg(d))), expand(add(lead, cs[1], d))];
-      const [k1, k2] = [content(l1), content(l2)];
-      const k = k1.mul(k2).div(cs[2].q.mul(new Q(4)));
-      return mul(out, num(k), expand(mul(num(Q1.div(k1)), l1)), expand(mul(num(Q1.div(k2)), l2)));
+  if (out.key !== '1') steps.push([`Take out ${by(out)}, which is in every term.`, treeOf(mul(out, rest))]);
+  if (rest.kind !== '+' || !isPoly(rest) || rest.args.length > MAX_TERMS) return mul(out, rest);
+  const names = letters(rest);
+  for (const name of names) {
+    const found = groups(rest, name);
+    if (!found) continue;
+    const [g, left, raw] = found;
+    steps.push([`Group the terms by ${name}, and factor each group.`, out.key === '1' ? raw : ['mul', treeOf(out), raw]]);
+    steps.push([`Every group has ${by(g)}, so take it out.`, treeOf(mul(out, g, left))]);
+    const [a, b] = [factor(g), factor(left)];
+    const whole = mul(out, a, b);
+    if (a.key !== g.key || b.key !== left.key) steps.push(['Factor what is left.', treeOf(whole)]);
+    return whole;
+  }
+  const found = inTwoLetters(rest, names) || likeQuadratic(rest, names);
+  if (!found) return mul(out, rest);
+  const whole = mul(out, found);
+  const ts = writtenTerms(rest);
+  const [a, b] = ts.length === 2 ? [exactRoot(ts[0]), exactRoot(neg(ts[1]))] : [];
+  let say = `Factor it like a polynomial in ${names[0]}, with the other letters as numbers.`;
+  if (a && b) say = `This is a difference of squares, of ${by(a)} and ${by(b)}.`;
+  else if (ts.length === 3 && found.kind === '^') say = 'This is a square: two squares, and twice their product in the middle.';
+  steps.push([say, treeOf(whole)]);
+  return whole;
+}
+
+function likeQuadratic(e, names) {
+  for (const name of names) {
+    const cs = coefficients(e, name);
+    if (!cs || cs.length !== 3) continue;
+    const d = exactRoot(expand(sub(mul(cs[1], cs[1]), mul(num(4), cs[2], cs[0]))));
+    if (!d || !isNum(cs[2])) continue;
+    const lead = mul(num(2), cs[2], sym(name));
+    const [l1, l2] = [expand(add(lead, cs[1], neg(d))), expand(add(lead, cs[1], d))];
+    const [k1, k2] = [content(l1), content(l2)];
+    const k = k1.mul(k2).div(cs[2].q.mul(new Q(4)));
+    return mul(num(k), expand(mul(num(Q1.div(k1)), l1)), expand(mul(num(Q1.div(k2)), l2)));
+  }
+  return null;
+}
+
+/** A factored product as its number and a Map of its other factors with their exponents. `y - x` counts as `-(x - y)`. */
+function pieces(e) {
+  let front = ONE;
+  const out = new Map();
+  for (const f of factorsOf(e)) {
+    const isPower = f.kind === '^' && isInt(f.args[1]) && f.args[1].q.sign > 0;
+    let base = isPower ? f.args[0] : f;
+    const n = isPower ? Number(f.args[1].q.n) : 1;
+    if (base.kind === 'n') {
+      front = mul(front, f);
+      continue;
+    }
+    if (base.kind === '+' && splitCoef(writtenTerms(base)[0])[0].sign < 0) {
+      base = expand(neg(base));
+      if (n % 2) front = neg(front);
+    }
+    out.set(base.key, [base, (out.get(base.key)?.[1] || 0) + n]);
+  }
+  return [front, out];
+}
+
+/** The factors that all of them have. */
+function share([first, ...others]) {
+  const both = [...first].filter(([k]) => others.every((p) => p.has(k)));
+  return new Map(both.map(([k, [f, n]]) => [k, [f, Math.min(n, ...others.map((p) => p.get(k)[1]))]]));
+}
+
+const productOf = (part) => mul(...[...part.values()].map(([f, n]) => power(f, num(n))));
+const without = (front, part, shared) => mul(front, ...[...part].map(([k, [f, n]]) => power(f, num(n - (shared.get(k)?.[1] || 0)))));
+
+/** What every coefficient of `name` shares, what is left without it, and the sorted sum. Null when they share nothing. */
+function groups(e, name) {
+  const cs = coefficients(e, name);
+  if (!cs || cs.length < 2) return null;
+  const at = (k) => power(sym(name), num(k));
+  const factored = cs
+    .map((c, k) => [k, c])
+    .filter(([, c]) => c.key !== '0')
+    .reverse()
+    .map(([k, c]) => [k, factor(c)]);
+  const parts = factored.map(([, f]) => pieces(f));
+  const shared = share(parts.map((p) => p[1]));
+  if (!shared.size) return null;
+  const left = expand(add(...factored.map(([k], i) => mul(without(...parts[i], shared), at(k)))));
+  return [productOf(shared), left, ['add', ...factored.map(([k, f]) => treeOf(mul(at(k), f)))]];
+}
+
+const inTwo = (p, x, y, degree) => add(...p.map((c, k) => mul(num(c), power(sym(x), num(k)), power(sym(y), num(degree - k)))));
+
+/** `x^3 - y^3`: two letters, and the same degree in every term. It's a polynomial in one letter in disguise. */
+function inTwoLetters(e, names) {
+  if (names.length !== 2) return null;
+  const [x, y] = names;
+  const degrees = new Set();
+  for (const t of e.args) {
+    const fs = factorsOf(t);
+    if (fs.every((f) => f.kind !== '^' || isInt(f.args[1]))) {
+      degrees.add(fs.reduce((n, f) => n + (f.kind === '^' ? Number(f.args[1].q.n) : Number(f.kind === 's')), 0));
     }
   }
-  return mul(out, rest);
+  const p = polyOf(subs(e, { [y]: ONE }), x);
+  if (degrees.size !== 1 || !p || expand(sub(inTwo(p, x, y, [...degrees][0]), e)).key !== '0') return null;
+  const [c, fs] = factorPoly(p);
+  if (fs.length === 1 && fs[0][1] === 1) return null;
+  return mul(num(c), ...fs.map(([f, k]) => power(inTwo(f, x, y, f.length - 1), num(k))));
+}
+
+/** How `e` is factored. Empty when it is factored already, or can't be. */
+export function factorSteps(e) {
+  const names = letters(e);
+  const done = factor(e);
+  if (done.key === e.key || !names.length || letters(asFraction(e)[1]).length) return [];
+  const flat = expand(e);
+  let steps = [];
+  if (names.length === 1) {
+    const p = polyOf(e, names[0]);
+    if (p) steps = polyFactorSteps(p, names[0]);
+  } else factorMany(flat, steps);
+  if (steps.length && flat.key !== e.key && flat.key !== done.key) steps.unshift(['Multiply out and collect like terms.', treeOf(flat)]);
+  return steps;
+}
+
+/** The school way to factor a polynomial in one letter. */
+export function polyFactorSteps(p, x) {
+  if (p.length > 1 + MAX_DEGREE || !factorPoly(p)[1].length) return [];
+  const k = p.findIndex((c) => c.sign);
+  const [c, rest] = primitive(p.slice(k));
+  if (rest.length < 2) return [];
+  const front = mul(num(c), power(sym(x), num(k)));
+  const steps = [];
+  const done = [];
+  let todo = [rest];
+  const put = (say, raw = null) => {
+    const t = mul(front, ...[...done, ...todo].map((f) => polyExpr(f, x)));
+    if (raw) steps.push([say, t.key === '1' ? raw : ['mul', treeOf(t), raw]]);
+    else steps.push([say, treeOf(t)]);
+  };
+  if (front.key === '-1') put('Take out -1, so that the first term is positive.');
+  else if (front.kind === 'n' && !c.isInt) put(`Take out ${by(front)}, so that only whole numbers are left.`);
+  else if (front.key !== '1') put(`Take out ${by(front)}, which is in every term.`);
+  while (todo.length) {
+    const [q] = todo;
+    todo = todo.slice(1);
+    const found = splitOnce(q, x);
+    if (!found) {
+      done.push(q);
+      continue;
+    }
+    const [lines, now] = found;
+    lines.slice(0, -1).forEach(([say, raw]) => put(say, raw));
+    todo = [...now, ...todo];
+    put(lines.at(-1)[0]);
+  }
+  return steps;
+}
+
+/** The whole number whose nth power is `q`, or null. */
+function exactly(q, n) {
+  const r = power(num(q.abs()), num(1, n));
+  if (!isInt(r) || (q.sign < 0 && n % 2 === 0)) return null;
+  return q.sign < 0 ? r.q.neg() : r.q;
+}
+
+/** One step of factoring: the lines to say, the last one without a tree, and the pieces. */
+function splitOnce(q, x) {
+  const [, fs] = factorPoly(q);
+  if (fs.length === 1 && fs[0][1] === 1) return null;
+  const n = q.length - 1;
+  const [a, c] = [q[n], q[0]];
+  const at = (h, top, low) => [low, ...Array(h - 1).fill(Q0), top];
+  const show = (p) => by(polyExpr(p, x));
+  /** `one*x^h*(g) + two*(g)` */
+  const grouped = (h, g, one, two) => {
+    const inner = treeOf(polyExpr(g, x));
+    const last = ['mul', ['num', String(two.abs())], inner];
+    return ['add', ['mul', treeOf(polyExpr(at(h, one, Q0), x)), inner], two.sign < 0 ? ['neg', last] : last];
+  };
+  const h = n % 2 === 0 && q.every((v, i) => !v.sign || i === 0 || i === n / 2 || i === n) ? n / 2 : 0;
+  const b = q[h];
+  const root = h ? exactly(b.mul(b).sub(a.mul(c).mul(new Q(4))), 2) : null;
+  if (root && !b.sign) {
+    const [one, two] = [exactly(a, 2), exactly(c.neg(), 2)];
+    return [[[`This is a difference of squares, of ${show(at(h, one, Q0))} and ${two}.`]], [at(h, one, two), at(h, one, two.neg())]];
+  }
+  if (root && !root.sign) {
+    const [one, two] = [exactly(a, 2), exactly(c, 2)];
+    const f = at(h, one, b.sign > 0 ? two : two.neg());
+    return [[[`This is a square: ${show(at(h, one, Q0))} and ${two} are squared, and the middle is twice their product.`]], [f, f]];
+  }
+  if (root) {
+    let [r, s] = [b.add(root).div(new Q(2)), b.sub(root).div(new Q(2))];
+    if (r.abs().cmp(s.abs()) < 0) [r, s] = [s, r];
+    const read = h > 1 ? `Read it as a quadratic in ${show(at(h, Q1, Q0))}. ` : '';
+    if (a.is(1)) return [[[`${read}Two numbers with the product ${c} and the sum ${b}: ${r} and ${s}.`]], [at(h, Q1, r), at(h, Q1, s)]];
+    const [k1, g] = primitive(at(h, a, r));
+    const k2 = s.div(g.at(-1));
+    const middle = [
+      [n, a],
+      [h, r],
+      [h, s],
+    ].map(([k, v]) => treeOf(polyExpr(at(k, v, Q0), x)));
+    return [
+      [
+        [
+          `${read}Two numbers with the product ${a}*(${c}) = ${a.mul(c)} and the sum ${b}: ${r} and ${s}. Split the middle term with them.`,
+          ['add', ...middle, treeOf(num(c))],
+        ],
+        ['Take out what each pair shares.', grouped(h, g, k1, k2)],
+        [`Both parts have ${show(g)}, so take it out.`],
+      ],
+      [g, at(h, k1, k2)],
+    ];
+  }
+  if (n % 3 === 0 && !q.slice(1, -1).some((v) => v.sign)) {
+    const [one, two] = [exactly(a, 3), exactly(c, 3)];
+    if (one && two) {
+      const m = n / 3;
+      const gap = Array(m - 1).fill(Q0);
+      const say = `This is a ${two.sign > 0 ? 'sum' : 'difference'} of cubes, of ${show(at(m, one, Q0))} and ${two.abs()}.`;
+      return [[[say]], [at(m, one, two), [two.mul(two), ...gap, one.mul(two).neg(), ...gap, one.mul(one)]]];
+    }
+  }
+  if (n === 3 && q.every((v) => v.sign) && q[3].mul(q[0]).cmp(q[2].mul(q[1])) === 0) {
+    const [k1, g] = primitive([q[2], q[3]]);
+    const k2 = q[1].div(g[1]);
+    return [
+      [['Group the terms in pairs, and take out what each pair shares.', grouped(2, g, k1, k2)], [`Both parts have ${show(g)}, so take it out.`]],
+      [g, [k2, Q0, k1]],
+    ];
+  }
+  const lines = fs.map(([f]) => f).filter((f) => f.length === 2);
+  if (lines.length) {
+    const [f] = sortBy(lines, (l) => [l[1], l[0].abs(), l[0]]);
+    return [[[`${x} = ${f[0].div(f[1]).neg()} makes it 0, so ${show(f)} is a factor. Divide by it.`]], [f, polyDiv(q, f)[0]]];
+  }
+  return [[['No whole number and no fraction makes it 0, but it still splits.']], fs.flatMap(([f, k]) => Array(k).fill(f))];
+}
+
+/** How a fraction of polynomials gets shorter, and which values are left out because of it: [steps, note]. */
+export function cancelSteps(e) {
+  if (e.kind !== '*' && e.kind !== '^') return [[], ''];
+  const [top, low] = asFraction(e);
+  const names = [...new Set([...letters(top), ...letters(low)])];
+  if (!letters(low).length || !isPoly(top) || !isPoly(low)) return [[], ''];
+  const [a, b] = [factor(top), factor(low)];
+  const shared = share([pieces(a)[1], pieces(b)[1]]);
+  if (!shared.size) return [[], ''];
+  const steps = [];
+  if (a.key !== top.key || b.key !== low.key) steps.push(['Factor above and below the line.', ['div', treeOf(a), treeOf(b)]]);
+  steps.push([`Divide above and below by ${by(productOf(shared))}.`, treeOf(together(e))]);
+  if (names.length > 1) return [steps, ''];
+  const lines = [...shared.values()].map(([f]) => polyOf(f, names[0])).filter((p) => p?.length === 2);
+  const zeros = sortBy(
+    lines.map((p) => p[0].div(p[1]).neg()),
+    (z) => z,
+  );
+  return [steps, zeros.length ? `Only where the first fraction has a value: ${names[0]} can't be ${zeros.join(' or ')}.` : ''];
 }
 
 /** `s` with `s^2 = e`, when it is a polynomial. */
@@ -928,7 +1179,10 @@ function solvePoly(p, x, out) {
   if (fs.length > 1 || fs[0][1] > 1) {
     const zeros = fs.map(([f]) => equation(polyExpr(f, x), ZERO));
     const whole = mul(num(c), ...fs.map(([f, k]) => power(polyExpr(f, x), num(k))));
-    if (whole.key !== out.start) out.steps.push(['Factor it.', equation(whole, ZERO)]);
+    if (whole.key !== out.start) {
+      const how = polyFactorSteps(p, x).map(([say, t]) => [say, ['rel', '=', t, ['num', '0']]]);
+      out.steps.push(...(how.length ? how : [['Factor it.', equation(whole, ZERO)]]));
+    }
     out.steps.push(['A product is zero when one of its factors is zero.', zeros.length > 1 ? ['or', ...zeros] : zeros[0]]);
   }
   return fs.flatMap(([f]) => {
