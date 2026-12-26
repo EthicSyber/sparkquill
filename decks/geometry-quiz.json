@@ -2713,6 +2713,734 @@
       "answer": "B",
       "category": "GE25: Which shapes fill a floor?",
       "explanation": "Two copies make a parallelogram, and parallelograms fill strips."
+    },
+    {
+      "id": "ge26-q1",
+      "type": "multiple-choice",
+      "prompt": "A rope is 15 m long, another one 6 m. What's their ratio, shortened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9 to 1"
+        },
+        {
+          "id": "B",
+          "text": "3 to 2"
+        },
+        {
+          "id": "C",
+          "text": "2 to 5"
+        },
+        {
+          "id": "D",
+          "text": "5 to 2"
+        }
+      ],
+      "answer": "D",
+      "category": "GE26: Ratios and proportions",
+      "explanation": "Both can be divided by 3, and the order stays."
+    },
+    {
+      "id": "ge26-q2",
+      "type": "multiple-choice",
+      "prompt": "What does cross multiplying turn $`\\frac{a}{b} = \\frac{c}{d}`$ into?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a \\cdot c = b \\cdot d`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a \\cdot b = c \\cdot d`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a \\cdot d = c \\cdot b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a + d = c + b`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE26: Ratios and proportions",
+      "explanation": "Multiply both sides by $`b`$ and by $`d`$."
+    },
+    {
+      "id": "ge26-q3",
+      "type": "multiple-choice",
+      "prompt": "What must you do before you write the ratio of 30 cm to 2 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Round both numbers"
+        },
+        {
+          "id": "B",
+          "text": "Put the larger one first"
+        },
+        {
+          "id": "C",
+          "text": "Subtract the smaller one"
+        },
+        {
+          "id": "D",
+          "text": "Give both the same unit"
+        }
+      ],
+      "answer": "D",
+      "category": "GE26: Ratios and proportions",
+      "explanation": "It's 30 to 200, not 30 to 2."
+    },
+    {
+      "id": "ge26-q4",
+      "type": "multiple-choice",
+      "prompt": "Two angles that make a line are in the ratio 1 to 3. How large are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60° and 120°"
+        },
+        {
+          "id": "B",
+          "text": "30° and 90°"
+        },
+        {
+          "id": "C",
+          "text": "90° and 90°"
+        },
+        {
+          "id": "D",
+          "text": "45° and 135°"
+        }
+      ],
+      "answer": "D",
+      "category": "GE26: Ratios and proportions",
+      "explanation": "4 shares are 180°, so one share is 45°."
+    },
+    {
+      "id": "ge27-q1",
+      "type": "multiple-choice",
+      "prompt": "What stays the same in two similar shapes of different size?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angles"
+        },
+        {
+          "id": "B",
+          "text": "The sides"
+        },
+        {
+          "id": "C",
+          "text": "The perimeter"
+        },
+        {
+          "id": "D",
+          "text": "The area"
+        }
+      ],
+      "answer": "A",
+      "category": "GE27: Similar shapes",
+      "explanation": "All lengths change by the same factor, and the angles don't change."
+    },
+    {
+      "id": "ge27-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\triangle ABC \\sim \\triangle DEF`$. Which side matches $`BC`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`DE`$"
+        },
+        {
+          "id": "B",
+          "text": "$`DF`$"
+        },
+        {
+          "id": "C",
+          "text": "$`ED`$"
+        },
+        {
+          "id": "D",
+          "text": "$`EF`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE27: Similar shapes",
+      "explanation": "The order of the letters says so: second and third."
+    },
+    {
+      "id": "ge27-q3",
+      "type": "multiple-choice",
+      "prompt": "You make every side of a 2 by 5 rectangle 3 longer. Is the new one similar?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, all sides grew equally"
+        },
+        {
+          "id": "B",
+          "text": "Yes, all angles are still 90°"
+        },
+        {
+          "id": "C",
+          "text": "No, the ratios of the sides differ"
+        },
+        {
+          "id": "D",
+          "text": "No, the angles have changed"
+        }
+      ],
+      "answer": "C",
+      "category": "GE27: Similar shapes",
+      "explanation": "$`5 \\div 2 = 2.5`$, but $`8 \\div 5 = 1.6`$. Similar means multiplying, not adding."
+    },
+    {
+      "id": "ge27-q4",
+      "type": "multiple-choice",
+      "prompt": "The scale factor from one shape to another is 0.4. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second one is smaller"
+        },
+        {
+          "id": "B",
+          "text": "The second one is larger"
+        },
+        {
+          "id": "C",
+          "text": "The shapes are congruent"
+        },
+        {
+          "id": "D",
+          "text": "The angles got smaller"
+        }
+      ],
+      "answer": "A",
+      "category": "GE27: Similar shapes",
+      "explanation": "A factor between 0 and 1 makes every length shorter."
+    },
+    {
+      "id": "ge28-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are two equal angles enough for similar triangles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The third is what's missing from 180°"
+        },
+        {
+          "id": "B",
+          "text": "The third doesn't matter"
+        },
+        {
+          "id": "C",
+          "text": "Two angles also fix the size"
+        },
+        {
+          "id": "D",
+          "text": "The sides are then equal"
+        }
+      ],
+      "answer": "A",
+      "category": "GE28: Two angles are enough",
+      "explanation": "So all three are equal, and the angles fix the shape."
+    },
+    {
+      "id": "ge28-q2",
+      "type": "multiple-choice",
+      "prompt": "$`AC`$ and $`BD`$ cross at $`M`$, and $`AB`$ is parallel to $`CD`$. Which is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\triangle ABM \\sim \\triangle DCM`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\triangle ABM \\cong \\triangle CDM`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\triangle ABM \\sim \\triangle MCD`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\triangle ABM \\sim \\triangle CDM`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE28: Two angles are enough",
+      "explanation": "$`A`$ matches $`C`$, because they're alternate interior angles. They're only congruent when $`AB = CD`$."
+    },
+    {
+      "id": "ge28-q3",
+      "type": "multiple-choice",
+      "prompt": "Two right triangles each have an angle of 35°. What do you know about them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're similar"
+        },
+        {
+          "id": "B",
+          "text": "They're congruent"
+        },
+        {
+          "id": "C",
+          "text": "They have the same area"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "A",
+      "category": "GE28: Two angles are enough",
+      "explanation": "The right angle is the second equal angle. Their size can differ."
+    },
+    {
+      "id": "ge28-q4",
+      "type": "multiple-choice",
+      "prompt": "A proof asks for a product of lengths, such as $`AD \\cdot AB = AE \\cdot AC`$. What do you look for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two parallel lines"
+        },
+        {
+          "id": "B",
+          "text": "An isosceles triangle"
+        },
+        {
+          "id": "C",
+          "text": "Two similar triangles"
+        },
+        {
+          "id": "D",
+          "text": "The perimeter"
+        }
+      ],
+      "answer": "C",
+      "category": "GE28: Two angles are enough",
+      "explanation": "Matching sides give a proportion, and cross multiplying makes it a product."
+    },
+    {
+      "id": "ge29-q1",
+      "type": "multiple-choice",
+      "prompt": "Which triangle is similar to one with the sides 4, 6 and 8?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5, 7, 9"
+        },
+        {
+          "id": "B",
+          "text": "8, 10, 12"
+        },
+        {
+          "id": "C",
+          "text": "4, 6, 9"
+        },
+        {
+          "id": "D",
+          "text": "6, 9, 12"
+        }
+      ],
+      "answer": "D",
+      "category": "GE29: Similar by their sides",
+      "explanation": "All ratios are 1.5."
+    },
+    {
+      "id": "ge29-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find out which sides to compare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take them in the given order"
+        },
+        {
+          "id": "B",
+          "text": "Sort both lists by length"
+        },
+        {
+          "id": "C",
+          "text": "Start with any side"
+        },
+        {
+          "id": "D",
+          "text": "Compare each with the sum"
+        }
+      ],
+      "answer": "B",
+      "category": "GE29: Similar by their sides",
+      "explanation": "The shortest side of one matches the shortest side of the other."
+    },
+    {
+      "id": "ge29-q3",
+      "type": "multiple-choice",
+      "prompt": "Two pairs of sides have the same ratio. Which angle must be equal as well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any of the three"
+        },
+        {
+          "id": "B",
+          "text": "The largest one"
+        },
+        {
+          "id": "C",
+          "text": "The one between the two sides"
+        },
+        {
+          "id": "D",
+          "text": "The one opposite the longer side"
+        }
+      ],
+      "answer": "C",
+      "category": "GE29: Similar by their sides",
+      "explanation": "It's the same as SAS for congruent triangles."
+    },
+    {
+      "id": "ge29-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule for congruent triangles turns into AA when only the shape counts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "SSS"
+        },
+        {
+          "id": "B",
+          "text": "SAS"
+        },
+        {
+          "id": "C",
+          "text": "ASA"
+        },
+        {
+          "id": "D",
+          "text": "HL"
+        }
+      ],
+      "answer": "C",
+      "category": "GE29: Similar by their sides",
+      "explanation": "The side only sets the size, so for the shape you can leave it out."
+    },
+    {
+      "id": "ge30-q1",
+      "type": "multiple-choice",
+      "prompt": "$`DE`$ is parallel to $`AB`$ in $`\\triangle ABC`$. $`CD`$ is 4, $`DA`$ is 2 and $`CE`$ is 6. How long is $`EB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "C",
+      "category": "GE30: Parallel lines cut in the same ratio",
+      "explanation": "$`\\frac{4}{2} = \\frac{6}{3}`$"
+    },
+    {
+      "id": "ge30-q2",
+      "type": "multiple-choice",
+      "prompt": "$`DE`$ is parallel to $`AB`$, $`CD`$ is 4 and $`DA`$ is 2. What's the ratio of $`DE`$ to $`AB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 to 1"
+        },
+        {
+          "id": "B",
+          "text": "2 to 3"
+        },
+        {
+          "id": "C",
+          "text": "1 to 2"
+        },
+        {
+          "id": "D",
+          "text": "1 to 3"
+        }
+      ],
+      "answer": "B",
+      "category": "GE30: Parallel lines cut in the same ratio",
+      "explanation": "For the parallel segments you need the whole side: 4 to 6."
+    },
+    {
+      "id": "ge30-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you cut a segment into five equal parts without measuring it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With five circles around its midpoint"
+        },
+        {
+          "id": "B",
+          "text": "By halving it again and again"
+        },
+        {
+          "id": "C",
+          "text": "With five equal steps on a ray, and parallels"
+        },
+        {
+          "id": "D",
+          "text": "With five right angles at one end"
+        }
+      ],
+      "answer": "C",
+      "category": "GE30: Parallel lines cut in the same ratio",
+      "explanation": "The parallels carry the equal steps over to the segment."
+    },
+    {
+      "id": "ge30-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the bisector of an angle meet the opposite side in its middle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "When the two sides at the angle are equal"
+        },
+        {
+          "id": "C",
+          "text": "Never"
+        },
+        {
+          "id": "D",
+          "text": "When the angle is a right angle"
+        }
+      ],
+      "answer": "B",
+      "category": "GE30: Parallel lines cut in the same ratio",
+      "explanation": "It cuts in the ratio of those two sides, and that has to be 1."
+    },
+    {
+      "id": "ge31-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do a tree and a stick make similar triangles with their shadows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both have the same height"
+        },
+        {
+          "id": "B",
+          "text": "The sun's rays meet both at the same angle"
+        },
+        {
+          "id": "C",
+          "text": "Both are made of wood"
+        },
+        {
+          "id": "D",
+          "text": "Their shadows are equally long"
+        }
+      ],
+      "answer": "B",
+      "category": "GE31: Measure what you can't reach",
+      "explanation": "That angle and the right angle at the ground are enough."
+    },
+    {
+      "id": "ge31-q2",
+      "type": "multiple-choice",
+      "prompt": "A stick of 2 m has a shadow of 3 m, and a tree has one of 18 m. How high is the tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12 m"
+        },
+        {
+          "id": "B",
+          "text": "27 m"
+        },
+        {
+          "id": "C",
+          "text": "17 m"
+        },
+        {
+          "id": "D",
+          "text": "9 m"
+        }
+      ],
+      "answer": "A",
+      "category": "GE31: Measure what you can't reach",
+      "explanation": "$`18 \\cdot \\frac{2}{3} = 12`$"
+    },
+    {
+      "id": "ge31-q3",
+      "type": "multiple-choice",
+      "prompt": "What must be the same when you measure with shadows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time of day"
+        },
+        {
+          "id": "B",
+          "text": "The width of the tree and the stick"
+        },
+        {
+          "id": "C",
+          "text": "The distance to the sun"
+        },
+        {
+          "id": "D",
+          "text": "The length of the shadows"
+        }
+      ],
+      "answer": "A",
+      "category": "GE31: Measure what you can't reach",
+      "explanation": "The angle of the sun changes from hour to hour."
+    },
+    {
+      "id": "ge31-q4",
+      "type": "multiple-choice",
+      "prompt": "To measure across a river, you build an hourglass on your side. What if $`CD`$ is as long as $`BC`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The triangles aren't similar"
+        },
+        {
+          "id": "B",
+          "text": "The river is wider than $`BC`$"
+        },
+        {
+          "id": "C",
+          "text": "The method doesn't work"
+        },
+        {
+          "id": "D",
+          "text": "The triangles are congruent"
+        }
+      ],
+      "answer": "D",
+      "category": "GE31: Measure what you can't reach",
+      "explanation": "Then $`DE`$ is the width of the river, without any calculation."
+    },
+    {
+      "id": "ge32-q1",
+      "type": "multiple-choice",
+      "prompt": "All lengths of a shape get 4 times as long. What happens to its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets 16 times as large"
+        },
+        {
+          "id": "B",
+          "text": "It gets 4 times as large"
+        },
+        {
+          "id": "C",
+          "text": "It gets 8 times as large"
+        },
+        {
+          "id": "D",
+          "text": "It gets 64 times as large"
+        }
+      ],
+      "answer": "A",
+      "category": "GE32: Twice as large, four times the paint",
+      "explanation": "$`4^2 = 16`$"
+    },
+    {
+      "id": "ge32-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these grows with the third power of the scale factor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The weight of a statue"
+        },
+        {
+          "id": "B",
+          "text": "The fence around a garden"
+        },
+        {
+          "id": "C",
+          "text": "The paint for a wall"
+        },
+        {
+          "id": "D",
+          "text": "The height of a tower"
+        }
+      ],
+      "answer": "A",
+      "category": "GE32: Twice as large, four times the paint",
+      "explanation": "Weight goes with volume, paint with area, and a fence is a length."
+    },
+    {
+      "id": "ge32-q3",
+      "type": "multiple-choice",
+      "prompt": "Two similar shapes have the areas 4 and 36. What's the scale factor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "32"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "A",
+      "category": "GE32: Twice as large, four times the paint",
+      "explanation": "$`k^2 = 9`$, so $`k = 3`$."
+    },
+    {
+      "id": "ge32-q4",
+      "type": "multiple-choice",
+      "prompt": "A pizza is 40 cm wide, another one 20 cm. How many small ones cover as much as the large one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "A",
+      "category": "GE32: Twice as large, four times the paint",
+      "explanation": "The factor is 2, and $`2^2 = 4`$."
     }
   ]
 }

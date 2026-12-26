@@ -1,0 +1,375 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "similar-shapes",
+  "title": "Similar shapes",
+  "description": "Work with ratios, scale factors, similar triangles, shadows, maps, areas and volumes. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "ratio-solve",
+      "type": "command",
+      "prompt": "Solve $`\\frac{x}{12} = \\frac{7}{4}`$. Type only the number.",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "entry",
+      "explanation": "Multiply by 12: $`x = 12 \\cdot \\frac{7}{4} = 21`$."
+    },
+    {
+      "id": "ratio-bottom",
+      "type": "command",
+      "prompt": "Solve $`\\frac{9}{x} = \\frac{6}{14}`$. Type only the number.",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "intermediate",
+      "explanation": "Cross multiply: $`6x = 126`$."
+    },
+    {
+      "id": "ratio-recipe",
+      "type": "command",
+      "prompt": "250 g of rice are enough for 4 people. How many grams do you need for 7?",
+      "accept": [
+        "437.5"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "entry",
+      "explanation": "$`250 \\div 4 \\cdot 7 = 437.5`$"
+    },
+    {
+      "id": "ratio-angles",
+      "type": "command",
+      "prompt": "The angles of a triangle are in the ratio 3 to 4 to 5. How large is the largest one? Answer in degrees.",
+      "accept": [
+        "75",
+        "75°"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "intermediate",
+      "explanation": "12 shares are 180°, so one share is 15°, and the largest angle has 5."
+    },
+    {
+      "id": "ratio-both",
+      "type": "command",
+      "prompt": "Solve $`\\frac{x - 3}{4} = \\frac{x + 5}{8}`$. Type only the number.",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "advanced",
+      "explanation": "Cross multiply: $`8(x - 3) = 4(x + 5)`$, so $`4x = 44`$."
+    },
+    {
+      "id": "sim-angle",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\sim \\triangle DEF`$. $`\\angle A`$ is 42° and $`\\angle B`$ is 71°. How large is $`\\angle F`$? Answer in degrees.",
+      "accept": [
+        "67",
+        "67°"
+      ],
+      "match": "math",
+      "category": "Similar shapes",
+      "difficulty": "entry",
+      "explanation": "$`\\angle F`$ matches $`\\angle C`$, and $`180 - 42 - 71 = 67`$."
+    },
+    {
+      "id": "sim-factor",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\sim \\triangle DEF`$. $`BC`$ is 8 long, and $`EF`$ is 28. What is the scale factor from the first to the second?",
+      "accept": [
+        "3.5"
+      ],
+      "match": "math",
+      "category": "Similar shapes",
+      "difficulty": "entry",
+      "explanation": "$`28 \\div 8 = 3.5`$"
+    },
+    {
+      "id": "sim-side",
+      "type": "command",
+      "prompt": "$`\\triangle ABC \\sim \\triangle DEF`$. $`AB`$ is 12, $`AC`$ is 20, and $`DE`$ is 9 long. How long is $`DF`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Similar shapes",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x}{20} = \\frac{9}{12}`$"
+    },
+    {
+      "id": "sim-picture",
+      "type": "command",
+      "prompt": "The two triangles are similar, and equal arcs mark equal angles. How long is the side with the question mark?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "graph": "alt: Two similar triangles. In the large one, A B is 9 and A C is 15 long. In the small one, D E is 6 long, and D F is unknown. The angles at A and D are marked as equal, and so are the ones at B and E.\ngrid: none\nx: -0.8..14.6\ny: -1.2..6\npoint A = (0, 0)\npoint B = (5.4, 0)\npoint C = (9*cos(35°), 9*sin(35°))\npolygon A B C\npoint D = (8.6, 0)\npoint E = (12.2, 0)\npoint F = (8.6 + 6*cos(35°), 6*sin(35°))\npolygon D E F\nangle B A C\nangle E D F\nangle 2 A B C\nangle 2 D E F\ntext (2.7, -0.6) \"9\"\ntext (3.2, 3) \"15\"\ntext (10.4, -0.6) \"6\"\ntext (10.6, 2.2) \"?\"",
+      "category": "Similar shapes",
+      "difficulty": "intermediate",
+      "explanation": "$`AB`$ and $`DE`$ match, so the factor from the first to the second is $`6 \\div 9`$. Then $`15 \\cdot \\frac{6}{9} = 10`$."
+    },
+    {
+      "id": "sim-map",
+      "type": "command",
+      "prompt": "On a map with the scale $`1 : 20000`$, two bridges are 6.5 cm apart. How many meters is that outside?",
+      "accept": [
+        "1300"
+      ],
+      "match": "math",
+      "category": "Similar shapes",
+      "difficulty": "entry",
+      "explanation": "1 cm is 200 m, and $`6.5 \\cdot 200 = 1300`$."
+    },
+    {
+      "id": "sim-rectangle",
+      "type": "command",
+      "prompt": "A rectangle is 6 wide and 9 high. A similar one has a perimeter of 80. How wide is it?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Similar shapes",
+      "difficulty": "advanced",
+      "explanation": "The first perimeter is 30, so the factor is $`\\frac{80}{30} = \\frac{8}{3}`$, and $`6 \\cdot \\frac{8}{3} = 16`$."
+    },
+    {
+      "id": "aa-hourglass",
+      "type": "command",
+      "prompt": "The segments $`AC`$ and $`BD`$ cross at $`M`$, and $`AB`$ is parallel to $`CD`$. $`AB`$ is 14, $`CD`$ is 6, and $`AM`$ is 10.5 long. How long is $`CM`$?",
+      "accept": [
+        "4.5"
+      ],
+      "match": "math",
+      "category": "Triangles by their angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\triangle ABM \\sim \\triangle CDM`$, so $`\\frac{x}{10.5} = \\frac{6}{14}`$."
+    },
+    {
+      "id": "aa-inside",
+      "type": "command",
+      "prompt": "In $`\\triangle ABC`$, $`D`$ lies on $`AC`$, $`E`$ on $`BC`$, and $`DE`$ is parallel to $`AB`$. $`CD`$ is 7, $`CA`$ is 21, and $`AB`$ is 24 long. How long is $`DE`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Triangles by their angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x}{24} = \\frac{7}{21}`$"
+    },
+    {
+      "id": "aa-whole-side",
+      "type": "command",
+      "prompt": "In $`\\triangle ABC`$, $`D`$ lies on $`AC`$, $`E`$ on $`BC`$, and $`DE`$ is parallel to $`AB`$. $`CD`$ is 9, $`DA`$ is 6, and $`DE`$ is 12 long. How long is $`AB`$?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Triangles by their angles",
+      "difficulty": "advanced",
+      "explanation": "The whole side $`CA`$ is 15, so $`\\frac{x}{12} = \\frac{15}{9}`$."
+    },
+    {
+      "id": "aa-product",
+      "type": "command",
+      "prompt": "Two right triangles share the angle at $`A`$: $`\\triangle ADE`$ with the right angle at $`D`$, and $`\\triangle ACB`$ with the right angle at $`C`$. $`AD`$ is 4, $`AC`$ is 10, and $`AB`$ is 12.5 long. How long is $`AE`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Triangles by their angles",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{AE}{AB} = \\frac{AD}{AC}`$, so $`AE = 12.5 \\cdot 4 \\div 10 = 5`$."
+    },
+    {
+      "id": "sss-longest",
+      "type": "command",
+      "prompt": "A triangle has the sides 4, 7 and 9. The shortest side of a similar one is 10. How long is its longest side?",
+      "accept": [
+        "22.5"
+      ],
+      "match": "math",
+      "category": "Triangles by their sides",
+      "difficulty": "entry",
+      "explanation": "The factor is 2.5, and $`9 \\cdot 2.5 = 22.5`$."
+    },
+    {
+      "id": "sss-missing",
+      "type": "command",
+      "prompt": "The sides of a triangle are 10, 12 and 15. The two shorter sides of another one are 15 and 18. How long must the third be, so that they're similar?",
+      "accept": [
+        "22.5"
+      ],
+      "match": "math",
+      "category": "Triangles by their sides",
+      "difficulty": "intermediate",
+      "explanation": "Both ratios are 1.5, and $`15 \\cdot 1.5 = 22.5`$."
+    },
+    {
+      "id": "sas-third",
+      "type": "command",
+      "prompt": "Two triangles have an angle of 65°. It lies between 6 and 10 in the first, and between 9 and 15 in the second. The third side of the first is 9.2 long. How long is the third side of the second?",
+      "accept": [
+        "13.8"
+      ],
+      "match": "math",
+      "category": "Triangles by their sides",
+      "difficulty": "intermediate",
+      "explanation": "Both ratios are 1.5, so they're similar by SAS, and $`9.2 \\cdot 1.5 = 13.8`$."
+    },
+    {
+      "id": "split-piece",
+      "type": "command",
+      "prompt": "A line parallel to $`AB`$ cuts $`CA`$ into 10 and 4 and $`CB`$ into 15 and a second piece, both counted from $`C`$. How long is the second piece?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Parallels and bisectors",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{10}{4} = \\frac{15}{x}`$"
+    },
+    {
+      "id": "split-letter",
+      "type": "command",
+      "prompt": "A line parallel to one side of a triangle cuts the second side into $`x`$ and 9, and the third side into $`x + 4`$ and 15, both in the same order. How large is $`x`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Parallels and bisectors",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{x}{9} = \\frac{x + 4}{15}`$, so $`15x = 9x + 36`$."
+    },
+    {
+      "id": "three-parallels",
+      "type": "command",
+      "prompt": "Three parallel lines cut one line into pieces of 8 and 12, and another line into 14 and a second piece. How long is that piece?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Parallels and bisectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{8}{12} = \\frac{14}{x}`$"
+    },
+    {
+      "id": "bisector-part",
+      "type": "command",
+      "prompt": "In $`\\triangle ABC`$, $`CA`$ is 9, $`CB`$ is 15, and $`AB`$ is 16 long. The bisector of the angle at $`C`$ meets $`AB`$ at $`D`$. How long is $`DB`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Parallels and bisectors",
+      "difficulty": "advanced",
+      "explanation": "The ratio is 3 to 5, so 8 shares are 16, and $`DB`$ has 5 of them."
+    },
+    {
+      "id": "shadow-tower",
+      "type": "command",
+      "prompt": "A post of 2 m has a shadow of 3.2 m. A tower has a shadow of 48 m. How many meters high is it?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "From far away",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{x}{48} = \\frac{2}{3.2}`$"
+    },
+    {
+      "id": "shadow-length",
+      "type": "command",
+      "prompt": "A wall of 4 m has a shadow of 6 m. How long is the shadow of a person of 1.8 m, in meters?",
+      "accept": [
+        "2.7"
+      ],
+      "match": "math",
+      "category": "From far away",
+      "difficulty": "intermediate",
+      "explanation": "$`1.8 \\cdot \\frac{6}{4} = 2.7`$"
+    },
+    {
+      "id": "mirror-tree",
+      "type": "command",
+      "prompt": "You see the top of a tree in a mirror on the ground. Your eyes are 1.7 m high, you stand 2 m from the mirror, and the tree is 16 m from it. How many meters high is the tree?",
+      "accept": [
+        "13.6"
+      ],
+      "match": "math",
+      "category": "From far away",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x}{1.7} = \\frac{16}{2}`$"
+    },
+    {
+      "id": "area-factor",
+      "type": "command",
+      "prompt": "A drawing is made 5 times as wide and 5 times as high. How many times as large is its area?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Areas and volumes",
+      "difficulty": "entry",
+      "explanation": "$`5^2 = 25`$"
+    },
+    {
+      "id": "area-other",
+      "type": "command",
+      "prompt": "Matching sides of two similar shapes are 4 and 10 long. The smaller one has an area of 12. How large is the area of the larger one?",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Areas and volumes",
+      "difficulty": "intermediate",
+      "explanation": "The factor is 2.5, and $`12 \\cdot 2.5^2 = 75`$."
+    },
+    {
+      "id": "area-back",
+      "type": "command",
+      "prompt": "Two similar triangles have the areas 32 and 50. A side of the smaller one is 12 long. How long is the matching side of the larger one?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Areas and volumes",
+      "difficulty": "advanced",
+      "explanation": "$`k^2 = \\frac{50}{32} = \\frac{25}{16}`$, so $`k = \\frac{5}{4}`$."
+    },
+    {
+      "id": "volume-factor",
+      "type": "command",
+      "prompt": "A tank is made 3 times as long, wide and high. The old one held 20 liters. How many does the new one hold?",
+      "accept": [
+        "540"
+      ],
+      "match": "math",
+      "category": "Areas and volumes",
+      "difficulty": "intermediate",
+      "explanation": "$`20 \\cdot 3^3 = 540`$"
+    },
+    {
+      "id": "volume-model",
+      "type": "command",
+      "prompt": "Two similar statues are made of the same bronze. The small one is 20 cm high and weighs 2 kg, the large one is 50 cm high. How many kilograms does it weigh?",
+      "accept": [
+        "31.25"
+      ],
+      "match": "math",
+      "category": "Areas and volumes",
+      "difficulty": "advanced",
+      "explanation": "The factor is 2.5, and $`2 \\cdot 2.5^3 = 31.25`$."
+    }
+  ]
+}

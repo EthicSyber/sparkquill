@@ -4,7 +4,7 @@ summary: "Learn geometry one idea at a time, from a single point to proofs you w
 project: angles, congruent triangles and polygons, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons]
+decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -72,6 +72,18 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles) has n
 | GE24 | Join two midpoints, and you get half of the third side |
 | GE25 | Around a point it's 360°, and that decides which tiles fit |
 
+### Unit 4: Similar shapes
+
+| Lesson | The new idea |
+|---|---|
+| GE26 | A ratio compares by dividing, and a proportion sets two ratios equal |
+| GE27 | Similar shapes have equal angles and one scale factor |
+| GE28 | Two equal angles make triangles similar |
+| GE29 | Three equal ratios do it, too, or two with the angle between |
+| GE30 | A parallel line cuts two sides in the same ratio |
+| GE31 | Similar triangles measure what you can't reach |
+| GE32 | Lengths grow by k, areas by k², volumes by k³ |
+
 ### What comes next
 
-Shapes that look the same and have a different size, as on a map. What stays the same, and what grows? That's about similar shapes, right triangles, circles, area and volume, and shapes on a grid.
+Cut a right triangle in two, and both parts are similar to the whole. From that comes the most famous formula of all. That's the unit about right triangles. Then it's about circles, area and volume, and shapes on a grid.
