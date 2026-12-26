@@ -121,7 +121,7 @@ function valueOf(t) {
     return t[1] === '{' ? SetOf.of(items) : items;
   }
   if (kind === 'rel') {
-    if (t[1].includes(' ')) throw new MathSyntaxError('Use one sign at a time here.', { hint: 'Write 1 < x and x < 3 as two parts.' });
+    if (t[1].includes(' ')) return t; // a chain such as 1 < x <= 3, for solve
     return new Rel(t[1], numberOf(t[2]), numberOf(t[3]));
   }
   if (kind === 'word' || LOGIC.includes(kind)) return t;
@@ -276,12 +276,70 @@ function solveTool(first, ...rest) {
     const isRel = (v) => v instanceof Rel;
     return system([first, ...rest.filter(isRel)], rest.filter((v) => !isRel(v)).map(letter));
   }
+  if (isTree(first) && isCompound(first)) return compound(first, rest.length === 1 ? letter(rest[0]) : null);
   if (rest.length > 1) throw new MathSyntaxError('solve takes an equation and the letter to solve for.');
   const x = rest.length ? letter(rest[0]) : null;
   const eq = isExpr(first) ? new Rel('=', first, ZERO) : first;
   if (!(eq instanceof Rel)) throw new MathSyntaxError('This needs an equation, such as 2x + 3 = 11.');
   const s = eq.op === '=' ? al.solve(eq.left, eq.right, x) : al.solveInequality(eq.left, eq.right, eq.op, x);
   return new Answer(s, { steps: s.steps, note: s.periodic ? 'n is any whole number.' : '' });
+}
+
+/** Equations and inequalities joined with `and` or `or`, or in a chain such as 1 < x <= 3. */
+const isCompound = ([kind, ...rest]) => kind === 'rel' || ((kind === 'and' || kind === 'or') && rest.every((x) => isTree(x) && isCompound(x)));
+
+/** The parts of a chain or of a compound statement. */
+const links = (t) => (t[0] === 'rel' ? t[1].split(' ').map((op, i) => ['rel', op, t[i + 2], t[i + 3]]) : t.slice(1));
+
+const unknowns = (t) => (t[0] === 'rel' ? t.slice(2).flatMap((x) => letters(numberOf(x))) : t.slice(1).flatMap(unknowns));
+
+function compound(t, wanted) {
+  const names = [...new Set(unknowns(t))];
+  if (!names.length) return new Answer(isTrue(t));
+  if (names.length > 1) throw new MathUnsolvedError('Parts that belong together can only have one letter here.');
+  const s = solveParts(t, wanted || names[0]);
+  return new Answer(s, { steps: s.steps });
+}
+
+function isTrue(t) {
+  const parts = links(t);
+  if (t[0] === 'rel' && parts.length === 1) return compared(valueOf(t));
+  const found = parts.map(isTrue);
+  return t[0] === 'or' ? found.includes(true) : !found.includes(false);
+}
+
+/** The solutions of an equation or inequality in a tree, or null when it isn't one. */
+export function solutionsOf(t) {
+  if (!isCompound(t)) return null;
+  const names = [...new Set(unknowns(t))].sort();
+  return names.length === 1 || (t[0] === 'rel' && names.join() === 'x,y') ? solveParts(t, names.at(-1)) : null;
+}
+
+function solveParts(t, x) {
+  const parts = links(t);
+  if (t[0] === 'rel' && parts.length === 1) {
+    const rel = valueOf(t);
+    return rel.op === '=' ? al.solve(rel.left, rel.right, x) : al.solveInequality(rel.left, rel.right, rel.op, x);
+  }
+  const kind = t[0] === 'or' ? 'or' : 'and';
+  const found = parts.map((p) => solveParts(p, x));
+  const out = al.combine(kind, found, x);
+  let steps = t[0] === 'rel' && parts.length === 2 ? al.chainSteps(...t.slice(2).map(numberOf), t[1].split(' '), x) : null;
+  if (!steps) {
+    steps = [];
+    found.forEach((s, i) => {
+      if (s.steps.length) steps.push(['Solve this part on its own:', parts[i]], ...s.steps);
+      const last = s.steps.length ? s.steps.at(-1)[1] : parts[i];
+      if (!last || !same(s.tree(), last)) steps.push(['This part gives:', s.tree()]);
+    });
+    const text = {
+      and: 'Both parts have to be true, so keep only what they share.',
+      or: 'One true part is enough, so keep everything that solves either of them.',
+    };
+    steps.push([text[kind], null]);
+  }
+  out.steps = steps;
+  return out;
 }
 
 function system(rels, names) {
@@ -1042,6 +1100,7 @@ function work(t) {
     if (t.slice(1).every((x) => x[0] === 'rel')) return solveTool(...t.slice(1).map(valueOf));
     throw new MathSyntaxError('Type one thing at a time.', { hint: 'For a list, use brackets: [1, 2, 3].' });
   }
+  if (isCompound(t) && (kind !== 'rel' || t[1].includes(' '))) return compound(t, null);
   if (kind === 'rel') {
     const rel = valueOf(t);
     return letters(rel.left).length || letters(rel.right).length ? solveTool(rel) : new Answer(compared(rel));

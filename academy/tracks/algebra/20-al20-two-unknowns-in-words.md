@@ -135,4 +135,4 @@ Name both unknowns, write both equations, then solve.
 
 ## Checkpoint
 
-That's unit 2. You can describe a line in every form, and find the one pair that fits two conditions. Play the [Lines and systems](/decks/lines-and-systems) deck, where you type the answers. The next unit asks when something is **more** or **less** instead of equal.
+That's unit 2. You can describe a line in every form, and find the one pair that fits two conditions. Play the [Lines and systems](/decks/lines-and-systems) deck, where you type the answers. Next: [AL21](/tracks/algebra/al21-inequalities), which asks when something is **more** or **less** instead of equal.

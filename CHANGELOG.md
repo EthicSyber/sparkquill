@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.21.0] - 2026-12-26
+
+### Added
+
+- **Algebra, unit 3: inequalities**, 8 lessons, AL21 to AL28: reading and drawing inequalities, solving them, why the sign turns around, "and", "or" and chains, absolute values in equations and inequalities, half planes, and several limits at once.
+- **Inequalities and Absolute Value**, a deck of 36 questions with typed answers, 32 more questions in the algebra lesson quiz, and seven achievements.
+- The math tools solve chains such as `-3 <= 2x + 1 < 7`, parts joined with `and` or `or`, absolute values with x outside the bars too, and inequalities with two letters such as `2x - 3y <= 6`. The steps say what is done to all three parts, and when the signs turn.
+- Graphs can be a **number line**: `number line: -5..5` and `mark -1 <= x < 3`, with filled and hollow ends. The math page draws one for every inequality, and shades the half plane of one with x and y.
+- The tests now also check the inequalities, absolute values and number lines in the Mathematics school.
+
+### Changed
+
+- The steps for an equation such as `|x - 3| = 5` start from what was typed, instead of moving everything to one side first.
+
+### Fixed
+
+- `2x <= 2x` is true for every number. The math tools said that it has no solution.
+- In Python, a typed answer such as `4 >= x > -3` lost the "or equal to" of its first sign. The website read it right.
+- The bars in a formula such as `|x| < 3`, and a minus sign after words, have the right spaces around them.
+- `sparkquill math "-2x + 1 >= 9"` works: a line of math may start with a minus sign.
+
 ## [2.20.0] - 2026-12-26
 
 ### Added

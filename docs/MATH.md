@@ -120,6 +120,7 @@ show "Slope" = m
 |---|---|
 | `title: Two lines` | A heading above the graph |
 | `x: -5..5`, `y: 0..100` | The part you see. Without them, -10 to 10 |
+| `number line: -5..5` | One line of numbers instead of two axes, for `mark` |
 | `size: equal` | The same scale on both axes, so that a circle is round |
 | `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart |
 
@@ -137,6 +138,7 @@ show "Slope" = m
 | `y = x^2 for 0..3` | A function, here only from 0 to 3 |
 | `x = 2` | An upright line |
 | `y < 2x`, `y >= x^2`, `x > 1` | The part of the plane where that is true |
+| `mark x > 2`, `mark -1 <= x < 3`, `mark x < 0 or x = 4` | Part of a number line. A filled end counts, a hollow one doesn't |
 | `area x^2 for 0..2` | The area between a function and the x-axis |
 | `curve (cos(t), sin(t)) for t in 0..2pi` | A curve given by two functions |
 | `point C = (A_x, 3)` | A point. The name is optional |
@@ -146,6 +148,20 @@ show "Slope" = m
 | `circle A 2` | A circle with its middle and its radius |
 | `text (1, 1) "words"` | Words at a place |
 | `show "Area" = area(A, B, C)` | A value below the graph. `dist(A, B)` and `angle(A, B, C)`, in degrees, work too |
+
+A number line, for inequalities:
+
+```text
+alt: A number line. The part from -1 to 3 is marked, with a filled end at -1 and a hollow end at 3.
+number line: -5..5
+mark -1 <= x < 3
+```
+
+```graph
+alt: A number line. The part from -1 to 3 is marked, with a filled end at -1 and a hollow end at 3.
+number line: -5..5
+mark -1 <= x < 3
+```
 
 Put a label in quotes at the end of any line that draws something. A line that starts with `#` is a note to yourself. One graph can have 40 lines, 6 sliders and 3,000 characters.
 
@@ -161,7 +177,7 @@ $ sparkquill math
 
 The last one lists every tool, by subject:
 
-- **Numbers and algebra**: fractions, roots, factoring, equations, inequalities, systems
+- **Numbers and algebra**: fractions, roots, factoring, equations, absolute values, inequalities such as `-3 <= 2x + 1 < 7` and `x < 1 or x > 4`, systems
 - **Geometry and trigonometry**: distances, lines, triangles, polygons, complex numbers
 - **Calculus**: derivatives, integrals, limits, series, differential equations
 - **Linear algebra**: determinants, inverses, eigenvalues, vectors

@@ -17,7 +17,7 @@ import math
 from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
-from .algebra import NEG_INF, coefficients, factor_poly, poly_gcd, poly_of
+from .algebra import NEG_INF, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges
 from .expr import (INF, Expr, evalf, expand, from_tree, has, is_num, letters, neg, num, same_value, split_coef,
                    sub, sym)
 from .syntax import parse
@@ -63,7 +63,7 @@ def _read(t) -> _Read:
     if kind == "or":
         parts = [_read(p) for p in t[1:]]
         if all(p.kind == "range" for p in parts) and len({p.letter for p in parts}) == 1:
-            return _Read("range", _merge([r for p in parts for r in p.data]), parts[0].letter)
+            return _Read("range", merge_ranges([r for p in parts for r in p.data]), parts[0].letter)
         if all(p.kind == "letters" for p in parts):
             return _Read("cases", [p.data for p in parts])
         return _join(parts)
@@ -72,7 +72,7 @@ def _read(t) -> _Read:
         if all(p.kind == "range" for p in parts) and len({p.letter for p in parts}) == 1:
             out = parts[0].data
             for p in parts[1:]:
-                out = _both(out, p.data)
+                out = share_ranges(out, p.data)
             return _Read("range", out, parts[0].letter)
         return _join(parts)
     if kind == "seq":
@@ -129,7 +129,7 @@ def _relation(t) -> _Read:
         low, high, a, b = from_tree(sides[0]), from_tree(sides[2]), ops[0], ops[1]
         if a[0] == ">":
             low, high, a, b = high, low, b, a
-        return _Read("range", [(low, high, a == "<=", b == "<=")], _lone(sides[1]))
+        return _Read("range", [(low, high, len(a) == 2, len(b) == 2)], _lone(sides[1]))
     if len(ops) != 1:
         raise MathSyntaxError("That chain of signs can't be read.", hint="Write it like 1 < x <= 5.")
     op, (a, b) = ops[0], sides
@@ -141,36 +141,6 @@ def _relation(t) -> _Read:
         return _Read("range", [(NEG_INF, right, False, op == "<=")] if op[0] == "<" else [(right, INF, op == ">=", False)], name)
     f = sub(from_tree(a), right)
     return _Read("side", (f if op[0] == "<" else neg(f), len(op) == 2))
-
-
-def _merge(rs: list) -> list:
-    """Ranges in order, with the ones that touch joined."""
-    rs = sorted(rs, key=lambda r: (evalf(r[0]), not r[2]))
-    out: list = []
-    for r in rs:
-        if out:
-            a = out[-1]
-            gap = evalf(r[0]) - evalf(a[1])
-            if gap < 0 or (gap == 0 and (a[3] or r[2])):
-                later = evalf(r[1]) - evalf(a[1])
-                if later > 0 or (later == 0 and r[3]):
-                    out[-1] = (a[0], r[1], a[2], r[3])
-                continue
-        out.append(r)
-    return out
-
-
-def _both(a: list, b: list) -> list:
-    out = []
-    for p in a:
-        for q in b:
-            dl, dh = evalf(p[0]) - evalf(q[0]) if p[0].key != q[0].key else 0, evalf(p[1]) - evalf(q[1]) if p[1].key != q[1].key else 0
-            low, li = (p[0], p[2]) if dl > 0 else (q[0], q[2]) if dl < 0 else (p[0], p[2] and q[2])
-            high, hi = (p[1], p[3]) if dh < 0 else (q[1], q[3]) if dh > 0 else (p[1], p[3] and q[3])
-            gap = evalf(high) - evalf(low) if high.key != low.key else 0
-            if gap > 0 or (gap == 0 and li and hi):
-                out.append((low, high, li, hi))
-    return out
 
 
 # --- comparing ----------------------------------------------------------------

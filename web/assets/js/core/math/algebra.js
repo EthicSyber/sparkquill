@@ -459,6 +459,7 @@ export class Solutions {
     this.exact = [];
     this.rounded = [];
     this.ranges = ranges;
+    this.side = null; // an inequality with more letters: [sign, other side]
     this.everything = false;
     this.periodic = false;
     this.steps = [];
@@ -467,6 +468,7 @@ export class Solutions {
   tree() {
     const x = ['sym', this.letter];
     if (this.everything) return ['word', 'all real numbers'];
+    if (this.side) return ['rel', this.side[0], x, treeOf(this.side[1])];
     const out = this.ranges
       ? this.ranges.map((r) => rangeTree(x, ...r))
       : [...this.exact.map((e) => ['rel', '=', x, treeOf(e)]), ...this.rounded.map((v) => ['rel', '=', x, numberTree(decimal(v))])];
@@ -486,12 +488,54 @@ export function numberTree(text) {
   return text === 'inf' ? ['const', 'inf'] : ['num', text];
 }
 
+/** An end that was found as a decimal is shown as one. */
+function endTree(e) {
+  if (isNum(e) && e.q.d > 1000000n) {
+    const text = decimal(evalf(e));
+    if (Q.parse(text).cmp(e.q) === 0) return numberTree(text);
+  }
+  return treeOf(e);
+}
+
 function rangeTree(x, low, high, lowIn, highIn) {
-  const [a, b] = [treeOf(low), treeOf(high)];
+  const [a, b] = [endTree(low), endTree(high)];
   if (low.key === high.key) return ['rel', '=', x, a];
   if (low.key === NEG_INF.key) return ['rel', highIn ? '<=' : '<', x, b];
   if (high.key === '#inf') return ['rel', lowIn ? '>=' : '>', x, a];
   return ['rel', `${lowIn ? '<=' : '<'} ${highIn ? '<=' : '<'}`, a, x, b];
+}
+
+const gapOf = (a, b) => (a.key === b.key ? 0 : evalf(a) - evalf(b));
+
+/** Ranges in order, with the ones that touch joined. */
+export function mergeRanges(rs) {
+  const out = [];
+  for (const r of sortBy(rs, (v) => [evalf(v[0]), !v[2]])) {
+    const a = out.at(-1);
+    const gap = a ? gapOf(r[0], a[1]) : 1;
+    if (gap < 0 || (gap === 0 && (a[3] || r[2]))) {
+      const later = gapOf(r[1], a[1]);
+      if (later > 0 || (later === 0 && r[3])) out[out.length - 1] = [a[0], r[1], a[2], r[3]];
+    } else out.push(r);
+  }
+  return out;
+}
+
+/** What two lists of ranges have in common. */
+export function shareRanges(a, b) {
+  const out = [];
+  for (const p of a) {
+    for (const q of b) {
+      const [dl, dh] = [gapOf(p[0], q[0]), gapOf(p[1], q[1])];
+      const low = dl > 0 ? p : q;
+      const high = dh < 0 ? p : q;
+      const lowIn = dl === 0 ? p[2] && q[2] : low[2];
+      const highIn = dh === 0 ? p[3] && q[3] : high[3];
+      const gap = gapOf(high[1], low[0]);
+      if (gap > 0 || (gap === 0 && lowIn && highIn)) out.push([low[0], high[1], lowIn, highIn]);
+    }
+  }
+  return out;
 }
 
 const FLIP = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
@@ -551,6 +595,36 @@ export function linearSteps(left, right, x, op = '=') {
   return steps;
 }
 
+/** `-3 <= 2x + 1 < 7`, solved in all three parts at once. */
+export function chainSteps(low, middle, high, signs, x) {
+  let [a, b] = [polyOf(low, x), polyOf(high, x)];
+  let m = polyOf(middle, x);
+  let ops = signs;
+  if (ops[0][0] !== ops[1][0] || !'<>'.includes(ops[0][0]) || !m || m.length !== 2 || !a || !b || a.length > 1 || b.length > 1) return null;
+  [a, b] = [a[0], b[0]];
+  const steps = [];
+  const put = (text) => steps.push([text, ['rel', ops.join(' '), treeOf(num(a)), treeOf(polyExpr(m, x)), treeOf(num(b))]]);
+  if (polyExpr(m, x).key !== middle.key) put('Multiply out the brackets and collect like terms.');
+  if (m[0].sign) {
+    const c = m[0];
+    [a, b, m] = [a.sub(c), b.sub(c), [Q0, m[1]]];
+    put(`${c.sign > 0 ? 'Subtract' : 'Add'} ${by(num(c.abs()))} ${c.sign > 0 ? 'from' : 'to'} all three parts.`);
+  }
+  const c = m[1];
+  if (!c.is(1)) {
+    [a, b, m] = [a.div(c), b.div(c), [Q0, Q1]];
+    if (c.sign < 0) ops = ops.map((op) => FLIP[op]);
+    const more = c.sign < 0 ? ' A negative number turns the signs around.' : '';
+    const isUnit = !c.isInt && absBig(c.n) === 1n;
+    put(`${isUnit ? `Multiply all three parts by ${by(num(Q1.div(c)))}` : `Divide all three parts by ${by(num(c))}`}.${more}`);
+  }
+  if (ops[0][0] === '>') {
+    [a, b, ops] = [b, a, [FLIP[ops[1]], FLIP[ops[0]]]];
+    put('Read it from the smaller number to the larger one.');
+  }
+  return steps;
+}
+
 export function pickLetter(e, wanted = null) {
   if (wanted) return wanted;
   const names = letters(e);
@@ -584,13 +658,21 @@ export function solve(left, right, wanted = null) {
     out.steps.push(['Bring everything to one side, over one denominator.', equation(div(top, low), ZERO)]);
     out.steps.push(['A fraction is zero when its top is zero.', equation(expand(top), ZERO)]);
   }
-  for (const e of solveZero(top, x, out, 0)) {
+  const once = has(low, x) || polyOf(top, x) || coefficients(top, x) ? null : inOnePlace(left, right, x);
+  for (const e of once ? undo(...once, x, out, 0) : solveZero(top, x, out, 0)) {
     if (!fits(left, right, x, e)) out.steps.push([`${x} = ${by(e)} does not work in the original equation, so it is left out.`, null]);
     else if (out.exact.every((k) => k.key !== e.key)) out.exact.push(e);
   }
   out.exact = sortBy(out.exact, (e) => [letters(e).length ? Infinity : evalf(e), e.key]);
   out.rounded = out.rounded.filter((v) => fitsFloat(left, right, x, v)).sort((a, b) => a - b);
   return out;
+}
+
+/** The side with the only `x` first, when there is one. */
+function inOnePlace(left, right, x) {
+  const [a, b] = [left, right].map((e) => [...walk(e)].filter((t) => t.key === x).length);
+  if (a + b !== 1) return null;
+  return a ? [left, right] : [right, left];
 }
 
 function fits(left, right, x, e) {
@@ -644,6 +726,14 @@ function solveZero(f, x, out, depth) {
   const pieces = [...walk(f)];
   // x in one place only: undo what is done to it, from the outside in
   if (pieces.filter((t) => t.key === x).length === 1) return undo(f, ZERO, x, out, depth);
+  const cases = absCases(f, x, out);
+  if (cases) {
+    return cases.flatMap((g) => {
+      if (has(g, x)) return solveZero(g, x, out, depth + 1);
+      if (isZero(g)) throw new MathUnsolvedError('This equation is true for a whole range of numbers.', { hint: 'Draw both sides to see where they meet.' });
+      return [];
+    });
+  }
   // the same piece everywhere: solve for the piece first
   const found = new Map(pieces.filter((t) => (t.kind === 'f' || t.kind === '^') && has(t, x)).map((t) => [t.key, t]));
   for (let t of sortBy([...found.values()], (v) => [-v.key.length, v.key])) {
@@ -686,6 +776,25 @@ function solveZero(f, x, out, depth) {
   const [top, low] = asFraction(together(f));
   if (has(low, x) && top.key !== f.key) return solveZero(expand(top), x, out, depth + 1);
   throw unsolved();
+}
+
+/** `|a| = |b|`, or an absolute value next to another x: the two equations without that absolute value, or null. */
+function absCases(f, x, out) {
+  const found = new Map([...walk(f)].filter((t) => t.kind === 'f' && t.name === 'abs' && has(t, x)).map((t) => [t.key, t]));
+  if (!found.size) return null;
+  if (f.kind === '+' && f.args.length === 2) {
+    const [[c, p], [d, q]] = f.args.map(splitCoef);
+    if (c.add(d).sign === 0 && found.has(p.key) && found.has(q.key)) {
+      const [a, b] = [p.args[0], q.args[0]];
+      out.steps.push(['Two absolute values are equal when what is inside is the same or opposite.', ['or', equation(a, b), equation(a, neg(b))]]);
+      return [expand(sub(a, b)), expand(add(a, b))];
+    }
+  }
+  const [t] = sortBy([...found.values()], (v) => [-v.key.length, v.key]);
+  if (!has(subs(f, { [t.key]: sym('u') }), x)) return null;
+  const cases = [t.args[0], neg(t.args[0])].map((a) => expand(subs(f, { [t.key]: a })));
+  out.steps.push([`${by(t)} is what is inside or its opposite, so there are two cases.`, ['or', ...cases.map((g) => equation(g, ZERO))]]);
+  return cases;
 }
 
 /** `a*sqrt(u) + b = 0` squared: `a^2*u - b^2`. */
@@ -890,10 +999,13 @@ function undo(f, v, x, out, depth) {
 /** The ranges where `left op right` holds. */
 export function solveInequality(left, right, op, wanted = null) {
   const f = sub(left, right);
-  const x = pickLetter(f, wanted);
+  const names = letters(f);
+  const x = !wanted && names.includes('x') && names.includes('y') ? 'y' : pickLetter(f, wanted);
+  if (names.some((n) => n !== x)) return alone(left, right, op, x);
   const out = new Solutions(x, []);
-  if (letters(f).some((n) => n !== x)) throw new MathUnsolvedError('An inequality can only have one letter here.');
   const run = compileReal(f);
+  const closed = op === '<=' || op === '>=';
+  const alwaysEqual = isZero(expand(f));
   const holds = (v) => {
     let y;
     try {
@@ -903,15 +1015,15 @@ export function solveInequality(left, right, op, wanted = null) {
       return false;
     }
     if (Number.isNaN(y)) return false;
+    if (alwaysEqual) return closed;
     if (op[0] === '<') return y < 0;
     return op[0] === '>' ? y > 0 : y !== 0;
   };
-  const closed = op === '<=' || op === '>=';
   const lines = linearSteps(left, right, x, op);
   if (lines) out.steps = lines;
   const marks = new Map();
   if (has(expand(f), x)) {
-    const inner = solve(f, ZERO, x);
+    const inner = solve(left, right, x);
     if (inner.periodic) {
       throw new MathUnsolvedError("SparkQuill can't solve an inequality that repeats forever.", { hint: 'Draw it to see where it holds.' });
     }
@@ -936,6 +1048,42 @@ export function solveInequality(left, right, op, wanted = null) {
   });
   const [only] = out.ranges;
   if (out.ranges.length === 1 && only[0].key === NEG_INF.key && only[1].key === '#inf') out.everything = true;
+  return out;
+}
+
+/** An inequality with several letters, with `x` on its own. */
+function alone(left, right, sign, x) {
+  const cs = coefficients(expand(sub(left, right)), x);
+  if (!cs || cs.length !== 2 || !isNum(cs[1])) {
+    throw new MathUnsolvedError(`SparkQuill can only get ${x} on its own here when it has a plain number in front.`);
+  }
+  const out = new Solutions(x);
+  const c = cs[1].q;
+  let rest = expand(neg(cs[0]));
+  let op = sign;
+  if (has(right, x) || left.key !== mul(cs[1], sym(x)).key) {
+    out.steps.push([`Bring the terms with ${x} to one side and the rest to the other.`, equation(mul(cs[1], sym(x)), rest, op)]);
+  }
+  if (!c.is(1)) {
+    rest = expand(mul(num(Q1.div(c)), rest));
+    const isTurned = c.sign < 0 && Object.hasOwn(FLIP, op);
+    if (isTurned) op = FLIP[op];
+    out.steps.push([`Divide both sides by ${by(cs[1])}.${isTurned ? ' A negative number turns the sign around.' : ''}`, equation(sym(x), rest, op)]);
+  }
+  out.side = [op, rest];
+  return out;
+}
+
+/** What solves all of the parts (`and`) or at least one of them (`or`). */
+export function combine(kind, parts, x) {
+  const sets = parts.map((p) => {
+    if (p.periodic || p.rounded.length) throw new MathUnsolvedError("SparkQuill can't join these parts exactly.", { hint: 'Solve each part on its own.' });
+    if (p.everything) return [[NEG_INF, INF, false, false]];
+    return p.ranges || p.exact.map((e) => [e, e, true, true]);
+  });
+  const out = new Solutions(x, mergeRanges(kind === 'and' ? sets.reduce(shareRanges) : sets.flat()));
+  const [only] = out.ranges;
+  out.everything = out.ranges.length === 1 && only[0].key === NEG_INF.key && only[1].key === '#inf';
   return out;
 }
 

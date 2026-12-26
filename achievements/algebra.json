@@ -218,6 +218,85 @@
           "lines-and-systems": 80
         }
       }
+    },
+    {
+      "id": "threshold-set",
+      "name": "Alert threshold set",
+      "tier": "foothold",
+      "about": "You solved an inequality and knew whether the limit itself counts.",
+      "needs": {
+        "lessons": [
+          "algebra/al21-inequalities",
+          "algebra/al22-solve-an-inequality"
+        ]
+      }
+    },
+    {
+      "id": "polarity-reversed",
+      "name": "Polarity reversed",
+      "tier": "foothold",
+      "about": "You divided by a negative number and turned the sign around.",
+      "needs": {
+        "lessons": [
+          "algebra/al23-when-the-sign-turns-around"
+        ]
+      }
+    },
+    {
+      "id": "allow-list-range",
+      "name": "Range allow-listed",
+      "tier": "foothold",
+      "about": "You joined conditions with and, or, and a chain, and kept exactly the right numbers.",
+      "needs": {
+        "lessons": [
+          "algebra/al24-and-or-between"
+        ]
+      }
+    },
+    {
+      "id": "blast-radius",
+      "name": "Blast radius measured",
+      "tier": "foothold",
+      "about": "You read an absolute value as a distance and found everything inside it and outside it.",
+      "needs": {
+        "lessons": [
+          "algebra/al25-absolute-value-equations",
+          "algebra/al26-absolute-value-inequalities"
+        ]
+      }
+    },
+    {
+      "id": "perimeter-drawn",
+      "name": "Perimeter drawn",
+      "tier": "foothold",
+      "about": "You split the plane with one line and knew which side is yours.",
+      "needs": {
+        "lessons": [
+          "algebra/al27-half-planes"
+        ]
+      }
+    },
+    {
+      "id": "safe-zone-mapped",
+      "name": "Safe zone mapped",
+      "tier": "escalation",
+      "about": "You mapped the region where several limits hold at the same time, corners included.",
+      "needs": {
+        "lessons": [
+          "algebra/al28-systems-of-inequalities"
+        ]
+      }
+    },
+    {
+      "id": "within-tolerance",
+      "name": "Within tolerance",
+      "tier": "escalation",
+      "about": "You typed inequalities, ranges and absolute values, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "inequalities": 80
+        }
+      }
     }
   ]
 }

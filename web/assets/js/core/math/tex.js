@@ -66,6 +66,12 @@ function isFunction(node) {
   return node[1].class === 'fn' && (node[0] === 'mo' || (node[0] === 'mi' && len(node[2]) > 1));
 }
 
+/** The attributes of a | sign, also one with a power, or null. */
+function barOf(node) {
+  while (['msub', 'msup', 'msubsup'].includes(node[0])) [node] = node[2];
+  return isMo(node, '|') ? node[1] : null;
+}
+
 class Tex {
   constructor(text) {
     this.toks = text.match(TOKEN) || [];
@@ -89,12 +95,20 @@ class Tex {
     this.depth += 1;
     if (this.depth > MAX_NEST) throw new MathLimitError('That formula has too many parts inside each other.');
     const out = [];
+    const bars = []; // places of | signs that wait for their partner
     for (let t = this.peek(); !ends.includes(t); t = this.peek()) {
       if (t === '') throw fail(`${ends.filter(Boolean).join(' or ')} is missing at the end of the formula.`);
       let node = this.scripts();
       const before = out.at(-1);
-      if (isMo(node, '-−+±∓') && before && (before[0] === 'mspace' || (before[0] === 'mo' && !isMo(before, ENDS)))) {
-        node = mo(node[2], { form: 'prefix' });
+      const isWord = before?.[0] === 'mtext' && before[2].endsWith('\u00a0');
+      const starts = !before || bars.at(-1) === out.length - 1 || before[0] === 'mspace' || isWord || (before[0] === 'mo' && !isMo(before, ENDS));
+      if (before && starts && isMo(node, '-−+±∓')) node = mo(node[2], { form: 'prefix' });
+      const bar = barOf(node);
+      if (bar && (starts || !bars.length)) bars.push(out.length);
+      else if (bar) {
+        // a pair, as in |x|: no space inside
+        barOf(out[bars.pop()]).form = 'prefix';
+        bar.form = 'postfix';
       }
       if (before && isMo(before, APPLY) && !isMo(node, '([|') && node[0] !== 'mrow') out.push(['mspace', { width: '0.1667em' }, []]);
       out.push(node);

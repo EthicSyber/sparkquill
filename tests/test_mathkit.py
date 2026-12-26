@@ -23,6 +23,10 @@ FACTS = [
     ("integrate(1/(1 + x^2), x, -inf, inf)", "pi"), ("det([[1, 2], [3, 4]])", "-2"), ("cross([1, 0, 0], [0, 1, 0])", "[0, 0, 1]"),
     ("mean(1, 2, 3, 4)", "5/2"), ("comb(5, 2)", "10"), ("primefactors(360)", "2^3*3^2*5"), ("modinv(3, 11)", "4"), ("totient(36)", "12"),
     ("crt([2, 3, 2], [3, 5, 7])", "23"), ("fibonacci(10)", "55"), ("order(2, 7)", "3"),
+    ("-3 <= 2x + 1 < 7", "-2 <= x < 3"), ("7 > 1 - 2x >= -3", "-3 < x <= 2"), ("2x < 6 or x - 1 >= 5", "x < 3 or x >= 6"),
+    ("x < 4 and x > 6", "no solution"), ("2x + 1 > 3 or x < 5", "all real numbers"), ("|2x + 1| < 7", "-4 < x < 3"), ("2x <= 2x", "all real numbers"),
+    ("|2x - 1| = |x + 4|", "x = -1 or x = 5"), ("|x - 1| = 2x", "x = 1/3"), ("|x| + |x - 2| = 6", "x = -2 or x = 4"),
+    ("2x - 3y <= 6", "y >= 2x/3 - 2"), ("solve(2x - 3y <= 6, x)", "x <= 3y/2 + 3"), ("1 < 2 < 3", "true"), ("3 < 2 or 1 = 1", "true"),
 ]
 
 
@@ -58,6 +62,24 @@ def test_a_graph_says_what_is_wrong_and_where():
     with pytest.raises(GraphError) as caught:
         parse_graph("y = q\nfoo")
     assert [i["path"] for i in caught.value.issues] == ["line 1", "line 2", "alt", "graph"]
+
+
+def test_steps_start_from_what_was_typed():
+    text = [str(words) for words, _ in run("|x - 3| = 5").steps]
+    assert text[0].startswith("What is inside is either the number or its opposite.")
+    assert "all three parts" in run("-3 <= 2x + 1 < 7").steps[0][0]
+
+
+def test_a_number_line_has_ends_that_count_and_ends_that_do_not():
+    parts = parse_graph("alt: A line.\nnumber line: -5..5\nmark -1 <= x < 3 or x > 4")["items"][0]["parts"]
+    assert [(p["lowIn"], p["highIn"], p["high"] is None) for p in parts] == [(True, False, False), (False, False, True)]
+    with pytest.raises(GraphError, match="number line"):
+        parse_graph("alt: A line.\nmark x > 2")
+
+
+def test_a_line_that_starts_with_a_minus_sign_works_in_the_terminal(capsys):
+    assert cli(["math", "-2x + 1 >= 9"]) == 0 and "x <= -4" in capsys.readouterr().out
+    assert cli(["math", "--json", "-3 + 1"]) == 0 and '"-2"' in capsys.readouterr().out
 
 
 QUESTION = {"id": "q", "type": "command", "prompt": "Simplify $`\\frac{2}{4}`$.", "accept": ["1/2"], "match": "math", "form": "simplest"}

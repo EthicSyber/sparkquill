@@ -37,12 +37,24 @@ test('every tool on the page works out its example', async ({ page }) => {
 
 test('a graph follows its sliders and points', async ({ page }) => {
   await open(page, 'docs/math.html');
-  const graph = page.locator('.graph');
+  const graph = page.locator('.graph').first();
   await expect(graph.locator('.graph__shows')).toHaveText('Slope = 1');
   await graph.getByRole('slider', { name: 'm' }).press('ArrowRight');
   await expect(graph.locator('.graph__shows')).toHaveText('Slope = 1.5');
   await graph.getByRole('button', { name: 'Reset' }).click();
   await expect(graph.locator('.graph__shows')).toHaveText('Slope = 1');
+});
+
+test('an inequality is solved in all its parts and drawn on a number line', async ({ page }) => {
+  await open(page, 'math.html');
+  await page.locator('#math-line').fill('-3 <= 2x + 1 < 7');
+  await page.keyboard.press('Enter');
+  const card = page.locator('.math-result').first();
+  await expect(card.locator('li').first()).toContainText('all three parts');
+  await card.getByRole('button', { name: 'Draw the graph' }).click();
+  await expect(card.getByRole('img', { name: 'A number line that shows -2 <= x < 3.' })).toBeVisible();
+  await expect(card.locator('.graph__end')).toHaveCount(2);
+  await expect(card.locator('.graph__end--open')).toHaveCount(1);
 });
 
 const GRAPH = 'alt: Two points.\ndrag A = (0, 0) step 1\ndrag B = (3, 0) step 1\nsegment A B\nshow "Length" = dist(A, B)';

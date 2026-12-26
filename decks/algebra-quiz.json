@@ -2193,6 +2193,838 @@
       "answer": "B",
       "category": "AL20: Two unknowns in words",
       "explanation": "There are 2 pens, and each costs $`p`$, so they cost $`2p`$. A letter always stands for a number."
+    },
+    {
+      "id": "al21-q1",
+      "type": "multiple-choice",
+      "prompt": "Which number is a solution of $`x < -2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL21: More, less, at least, at most",
+      "explanation": "Less means further left, and $`-5`$ is to the left of $`-2`$. The number $`-2`$ itself doesn't count."
+    },
+    {
+      "id": "al21-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a filled end on a number line say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "This number is the only solution"
+        },
+        {
+          "id": "B",
+          "text": "The line stops here for a moment"
+        },
+        {
+          "id": "C",
+          "text": "This number belongs to the solutions"
+        },
+        {
+          "id": "D",
+          "text": "This number doesn't belong to them"
+        }
+      ],
+      "answer": "C",
+      "category": "AL21: More, less, at least, at most",
+      "explanation": "Filled goes with $`\\le`$ and $`\\ge`$. A hollow end goes with $`<`$ and $`>`$."
+    },
+    {
+      "id": "al21-q3",
+      "type": "multiple-choice",
+      "prompt": "*You need at least 40 points.* Which one is it, with $`p`$ for the points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p > 40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p \\le 40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p < 40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\ge 40`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL21: More, less, at least, at most",
+      "explanation": "Exactly 40 is enough, and more is fine too."
+    },
+    {
+      "id": "al21-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one says the same as $`6 > x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\ge 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6 < x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x < 6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL21: More, less, at least, at most",
+      "explanation": "When you swap the sides, the sign turns with them. It still opens toward the 6."
+    },
+    {
+      "id": "al22-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these moves is always allowed, with the sign left as it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtracting the same number from both sides"
+        },
+        {
+          "id": "B",
+          "text": "Multiplying both sides by the same number"
+        },
+        {
+          "id": "C",
+          "text": "Dividing both sides by $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Swapping both sides"
+        }
+      ],
+      "answer": "A",
+      "category": "AL22: Solve an inequality",
+      "explanation": "Subtracting moves both sides by the same distance. Multiplying keeps the sign only when the number is positive."
+    },
+    {
+      "id": "al22-q2",
+      "type": "multiple-choice",
+      "prompt": "Solve $`4x - 3 < 13`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < 2.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le 4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL22: Solve an inequality",
+      "explanation": "Add 3: $`4x < 16`$. Divide by 4, which is positive."
+    },
+    {
+      "id": "al22-q3",
+      "type": "multiple-choice",
+      "prompt": "You found $`x > 3`$. Which two numbers make a good test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 and a number below it"
+        },
+        {
+          "id": "B",
+          "text": "Two numbers above 3"
+        },
+        {
+          "id": "C",
+          "text": "3 and a number above it"
+        },
+        {
+          "id": "D",
+          "text": "0 and 1, because they're easy"
+        }
+      ],
+      "answer": "C",
+      "category": "AL22: Solve an inequality",
+      "explanation": "At the end, 3, both sides must be equal. A number above 3 must make the inequality true. That checks the end and the direction."
+    },
+    {
+      "id": "al22-q4",
+      "type": "multiple-choice",
+      "prompt": "You need $`n > 7.2`$ boxes. How many do you order at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "7.2"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "A",
+      "category": "AL22: Solve an inequality",
+      "explanation": "7 boxes aren't enough, and there's no part of a box. 8 is the first whole number above 7.2."
+    },
+    {
+      "id": "al23-q1",
+      "type": "multiple-choice",
+      "prompt": "When does the sign of an inequality turn around?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When you subtract a number from both sides"
+        },
+        {
+          "id": "B",
+          "text": "When there's a negative number on one side"
+        },
+        {
+          "id": "C",
+          "text": "When the result is below zero"
+        },
+        {
+          "id": "D",
+          "text": "When you divide both sides by a negative number"
+        }
+      ],
+      "answer": "D",
+      "category": "AL23: When the sign turns around",
+      "explanation": "Multiplying or dividing by a negative number is a mirror at zero: left and right trade places."
+    },
+    {
+      "id": "al23-q2",
+      "type": "multiple-choice",
+      "prompt": "Solve $`-5x < 20`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < -4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x > -4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL23: When the sign turns around",
+      "explanation": "Divide by $`-5`$ and turn the sign. Test 0: $`0 < 20`$ is true, and 0 is above $`-4`$."
+    },
+    {
+      "id": "al23-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`3x > -18`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > -6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < -6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x > 6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL23: When the sign turns around",
+      "explanation": "You divide by 3, and 3 is positive. The minus sign of the 18 turns nothing."
+    },
+    {
+      "id": "al23-q4",
+      "type": "multiple-choice",
+      "prompt": "How can you solve $`4 - 2x > 10`$ without turning the sign on the way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add $`2x`$ to both sides first"
+        },
+        {
+          "id": "B",
+          "text": "Subtract 4 from both sides first"
+        },
+        {
+          "id": "C",
+          "text": "Divide both sides by 2 first"
+        },
+        {
+          "id": "D",
+          "text": "Multiply both sides by $`x`$ first"
+        }
+      ],
+      "answer": "A",
+      "category": "AL23: When the sign turns around",
+      "explanation": "Then the x-term is positive: $`4 > 10 + 2x`$, so $`-6 > 2x`$ and $`-3 > x`$."
+    },
+    {
+      "id": "al24-q1",
+      "type": "multiple-choice",
+      "prompt": "Which numbers solve $`x > 1`$ **and** $`x < 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All numbers below 1 and above 6"
+        },
+        {
+          "id": "B",
+          "text": "All numbers there are"
+        },
+        {
+          "id": "C",
+          "text": "Only 1 and 6"
+        },
+        {
+          "id": "D",
+          "text": "The ones between 1 and 6"
+        }
+      ],
+      "answer": "D",
+      "category": "AL24: And, or, and in between",
+      "explanation": "With \"and\", keep what both parts share: $`1 < x < 6`$."
+    },
+    {
+      "id": "al24-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these can't be written as a chain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < 2 \\text{ or } x > 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > 2 \\text{ and } x < 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\ge 0 \\text{ and } x \\le 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 < x \\text{ and } x \\le 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL24: And, or, and in between",
+      "explanation": "A chain says that both parts are true at once. An \"or\" with a gap has two separate pieces."
+    },
+    {
+      "id": "al24-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`-1 < 2x + 3 < 9`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2 < x < 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 < x < 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 < x < 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2 < x < 6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL24: And, or, and in between",
+      "explanation": "Subtract 3 from all three parts: $`-4 < 2x < 6`$. Then divide all three by 2."
+    },
+    {
+      "id": "al24-q4",
+      "type": "multiple-choice",
+      "prompt": "What solves $`x < 2`$ **and** $`x > 8`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every number"
+        },
+        {
+          "id": "B",
+          "text": "The numbers from 2 to 8"
+        },
+        {
+          "id": "C",
+          "text": "The numbers below 2 and above 8"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "AL24: And, or, and in between",
+      "explanation": "No number is below 2 and above 8 at the same time. With \"or\", it would be the last choice."
+    },
+    {
+      "id": "al25-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`|x - 4|`$ measure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How far $`x`$ is from $`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "How far $`x`$ is from 4"
+        },
+        {
+          "id": "C",
+          "text": "How much larger than 4 $`x`$ is"
+        },
+        {
+          "id": "D",
+          "text": "How far $`x`$ is from zero, minus 4"
+        }
+      ],
+      "answer": "B",
+      "category": "AL25: Absolute value is a distance",
+      "explanation": "The absolute value of a difference is the distance between the two numbers, in either direction."
+    },
+    {
+      "id": "al25-q2",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`|x + 6| = 2`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two"
+        },
+        {
+          "id": "B",
+          "text": "One"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "Endlessly many"
+        }
+      ],
+      "answer": "A",
+      "category": "AL25: Absolute value is a distance",
+      "explanation": "Two numbers are 2 away from $`-6`$: $`-4`$ and $`-8`$."
+    },
+    {
+      "id": "al25-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the first step for $`3|x - 1| + 2 = 14`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Drop the bars and solve it once"
+        },
+        {
+          "id": "B",
+          "text": "Subtract 2 from both sides"
+        },
+        {
+          "id": "C",
+          "text": "Write one case with 14 and one with $`-14`$"
+        },
+        {
+          "id": "D",
+          "text": "Add 1 to both sides"
+        }
+      ],
+      "answer": "B",
+      "category": "AL25: Absolute value is a distance",
+      "explanation": "Get the bars alone first: $`3|x - 1| = 12`$, then $`|x - 1| = 4`$. Only then split it into two cases."
+    },
+    {
+      "id": "al25-q4",
+      "type": "multiple-choice",
+      "prompt": "What are the solutions of $`|2x + 7| = -3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There aren't any"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$ and $`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "Only $`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "Every number"
+        }
+      ],
+      "answer": "A",
+      "category": "AL25: Absolute value is a distance",
+      "explanation": "A distance is never negative, so the left side can't be $`-3`$."
+    },
+    {
+      "id": "al26-q1",
+      "type": "multiple-choice",
+      "prompt": "$`|x| < 4`$ is the same as:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < -4 \\text{ or } x > 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 < x < 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0 < x < 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL26: Closer than, further than",
+      "explanation": "Closer to zero than 4: that's one piece, from $`-4`$ to 4."
+    },
+    {
+      "id": "al26-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the drawing of $`|x - 2| > 5`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One piece with two ends"
+        },
+        {
+          "id": "B",
+          "text": "One piece that starts at 7"
+        },
+        {
+          "id": "C",
+          "text": "Two pieces with a gap between them"
+        },
+        {
+          "id": "D",
+          "text": "The whole number line"
+        }
+      ],
+      "answer": "C",
+      "category": "AL26: Closer than, further than",
+      "explanation": "Further than 5 from the number 2: below $`-3`$ or above 7."
+    },
+    {
+      "id": "al26-q3",
+      "type": "multiple-choice",
+      "prompt": "Which numbers solve $`|x + 1| > -4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "Every number"
+        },
+        {
+          "id": "C",
+          "text": "The ones above $`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "The ones between $`-5`$ and 3"
+        }
+      ],
+      "answer": "B",
+      "category": "AL26: Closer than, further than",
+      "explanation": "A distance is at least 0, so it's always more than $`-4`$."
+    },
+    {
+      "id": "al26-q4",
+      "type": "multiple-choice",
+      "prompt": "A pipe should be 50 mm long, give or take 2 mm. Which one says that, with $`p`$ for the length?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`|p - 2| \\le 50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`|p - 50| \\le 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`|p - 50| \\ge 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`|p| \\le 52`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL26: Closer than, further than",
+      "explanation": "The distance from the target is at most the tolerance. The middle stands inside the bars."
+    },
+    {
+      "id": "al27-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the solutions of $`y > 2x + 1`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everything above a solid line"
+        },
+        {
+          "id": "B",
+          "text": "Everything above a dashed line"
+        },
+        {
+          "id": "C",
+          "text": "All points on a line"
+        },
+        {
+          "id": "D",
+          "text": "Everything to the right of a dashed line"
+        }
+      ],
+      "answer": "B",
+      "category": "AL27: Half of the plane",
+      "explanation": "$`y`$ is greater than on the line, so it's above. The line itself doesn't count, so it's dashed."
+    },
+    {
+      "id": "al27-q2",
+      "type": "multiple-choice",
+      "prompt": "You solve $`x - 2y \\ge 8`$ for $`y`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\le \\frac{1}{2}x - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\ge \\frac{1}{2}x - 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y \\le -\\frac{1}{2}x + 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y \\ge -\\frac{1}{2}x + 4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL27: Half of the plane",
+      "explanation": "Divide by $`-2`$, and the sign turns. The solutions are below the line."
+    },
+    {
+      "id": "al27-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is one test point enough to find the right side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because $`(0, 0)`$ is a solution of most inequalities"
+        },
+        {
+          "id": "B",
+          "text": "Because a line has only one point that matters"
+        },
+        {
+          "id": "C",
+          "text": "On one side of the line, all points give the same result"
+        },
+        {
+          "id": "D",
+          "text": "It isn't, you need one point on each side"
+        }
+      ],
+      "answer": "C",
+      "category": "AL27: Half of the plane",
+      "explanation": "The truth can change only where both sides are equal, and that's on the line."
+    },
+    {
+      "id": "al27-q4",
+      "type": "multiple-choice",
+      "prompt": "When can't you use $`(0, 0)`$ as the test point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the line goes through it"
+        },
+        {
+          "id": "B",
+          "text": "When the numbers are negative"
+        },
+        {
+          "id": "C",
+          "text": "When the line is dashed"
+        },
+        {
+          "id": "D",
+          "text": "When the slope is a fraction"
+        }
+      ],
+      "answer": "A",
+      "category": "AL27: Half of the plane",
+      "explanation": "Then it's on neither side. Take any point that isn't on the line."
+    },
+    {
+      "id": "al28-q1",
+      "type": "multiple-choice",
+      "prompt": "Which points solve a system of two inequalities?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ones in both shaded parts"
+        },
+        {
+          "id": "B",
+          "text": "The ones in at least one shaded part"
+        },
+        {
+          "id": "C",
+          "text": "Only the point where the edges cross"
+        },
+        {
+          "id": "D",
+          "text": "The ones on both edges"
+        }
+      ],
+      "answer": "A",
+      "category": "AL28: Several limits at once",
+      "explanation": "Both have to be true at once, so it's the overlap."
+    },
+    {
+      "id": "al28-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the corner of a region?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve the equations of the two edges"
+        },
+        {
+          "id": "B",
+          "text": "Test points until one fits"
+        },
+        {
+          "id": "C",
+          "text": "Set both letters to 0"
+        },
+        {
+          "id": "D",
+          "text": "Add the two inequalities"
+        }
+      ],
+      "answer": "A",
+      "category": "AL28: Several limits at once",
+      "explanation": "At a corner, both edges meet, so it's the solution of a system of two equations."
+    },
+    {
+      "id": "al28-q3",
+      "type": "multiple-choice",
+      "prompt": "Is the corner of $`y < 4x`$ and $`y \\ge x + 3`$ a solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, a corner always belongs to the region"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because one of the edges counts"
+        },
+        {
+          "id": "C",
+          "text": "No, because $`y < 4x`$ doesn't count its edge"
+        },
+        {
+          "id": "D",
+          "text": "No, because these edges never cross"
+        }
+      ],
+      "answer": "C",
+      "category": "AL28: Several limits at once",
+      "explanation": "The corner is $`(1, 4)`$, and $`4 < 4`$ is false. Both edges have to count."
+    },
+    {
+      "id": "al28-q4",
+      "type": "multiple-choice",
+      "prompt": "*Bikes take 3 hours to repair, scooters 2. You have 30 hours.* Which one fits, with $`b`$ bikes and $`s`$ scooters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3b + 2s \\le 30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3b + 2s \\ge 30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`b + s \\le 30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5(b + s) \\le 30`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL28: Several limits at once",
+      "explanation": "The hours for all bikes and all scooters together may be at most 30."
     }
   ]
 }

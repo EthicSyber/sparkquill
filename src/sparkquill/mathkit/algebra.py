@@ -441,6 +441,7 @@ class Solutions:
     exact: list[Expr] = field(default_factory=list)
     rounded: list[float] = field(default_factory=list)   # found as decimals only
     ranges: list[tuple[Expr, Expr, bool, bool]] | None = None   # low, high, low counts, high counts
+    side: tuple[str, Expr] | None = None   # an inequality with more letters: the sign, and what stands on the other side
     everything: bool = False
     periodic: bool = False   # an answer has a whole number n in it
     steps: list[tuple[str, tuple | None]] = field(default_factory=list)
@@ -449,6 +450,8 @@ class Solutions:
         x = ("sym", self.letter)
         if self.everything:
             return ("word", "all real numbers")
+        if self.side:
+            return ("rel", self.side[0], x, tree_of(self.side[1]))
         if self.ranges is not None:
             if not self.ranges:
                 return ("word", "no solution")
@@ -473,8 +476,17 @@ def number_tree(text: str):
     return ("const", "inf") if text == "inf" else ("num", text)
 
 
+def _end_tree(e: Expr):
+    """An end that was found as a decimal is shown as one."""
+    if is_num(e) and e.args[0].denominator > 10 ** 6:
+        text = decimal(evalf(e))
+        if Q(text) == e.args[0]:
+            return number_tree(text)
+    return tree_of(e)
+
+
 def range_tree(x, low: Expr, high: Expr, low_in: bool, high_in: bool):
-    a, b = tree_of(low), tree_of(high)
+    a, b = _end_tree(low), _end_tree(high)
     if low.key == high.key:
         return ("rel", "=", x, a)
     if low.key == NEG_INF.key:
@@ -485,6 +497,38 @@ def range_tree(x, low: Expr, high: Expr, low_in: bool, high_in: bool):
 
 
 NEG_INF = neg(INF)
+_FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+
+
+def merge_ranges(rs: list) -> list:
+    """Ranges in order, with the ones that touch joined."""
+    rs = sorted(rs, key=lambda r: (evalf(r[0]), not r[2]))
+    out: list = []
+    for r in rs:
+        if out:
+            a = out[-1]
+            gap = evalf(r[0]) - evalf(a[1])
+            if gap < 0 or (gap == 0 and (a[3] or r[2])):
+                later = evalf(r[1]) - evalf(a[1])
+                if later > 0 or (later == 0 and r[3]):
+                    out[-1] = (a[0], r[1], a[2], r[3])
+                continue
+        out.append(r)
+    return out
+
+
+def share_ranges(a: list, b: list) -> list:
+    """What two lists of ranges have in common."""
+    out = []
+    for p in a:
+        for q in b:
+            dl, dh = evalf(p[0]) - evalf(q[0]) if p[0].key != q[0].key else 0, evalf(p[1]) - evalf(q[1]) if p[1].key != q[1].key else 0
+            low, li = (p[0], p[2]) if dl > 0 else (q[0], q[2]) if dl < 0 else (p[0], p[2] and q[2])
+            high, hi = (p[1], p[3]) if dh < 0 else (q[1], q[3]) if dh > 0 else (p[1], p[3] and q[3])
+            gap = evalf(high) - evalf(low) if high.key != low.key else 0
+            if gap > 0 or (gap == 0 and li and hi):
+                out.append((low, high, li, hi))
+    return out
 
 
 def equation(left: Expr, right: Expr, op: str = "="):
@@ -500,7 +544,7 @@ def linear_steps(left: Expr, right: Expr, x: str, op: str = "=") -> list | None:
     a, b = poly_of(left, x), poly_of(right, x)
     if not a or not b or len(a) > 2 or len(b) > 2:
         return None
-    flip = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+    flip = _FLIP
     steps = []
     s = sym(x)
 
@@ -545,6 +589,36 @@ def linear_steps(left: Expr, right: Expr, x: str, op: str = "=") -> list | None:
     return steps
 
 
+def chain_steps(low: Expr, middle: Expr, high: Expr, ops: list[str], x: str) -> list | None:
+    """``-3 <= 2x + 1 < 7``, solved in all three parts at once."""
+    ends, m = [poly_of(low, x), poly_of(high, x)], poly_of(middle, x)
+    if ops[0][0] != ops[1][0] or ops[0][0] not in "<>" or not m or len(m) != 2 or any(e is None or len(e) > 1 for e in ends):
+        return None
+    a, b = (e[0] if e else Q(0) for e in ends)
+    steps = []
+
+    def put(text: str) -> None:
+        steps.append((text, ("rel", " ".join(ops), tree_of(num(a)), tree_of(poly_expr(m, x)), tree_of(num(b)))))
+
+    if poly_expr(m, x).key != middle.key:
+        put("Multiply out the brackets and collect like terms.")
+    if m[0]:
+        c = m[0]
+        a, b, m = a - c, b - c, [Q(0), m[1]]
+        put(f"{'Subtract' if c > 0 else 'Add'} {_by(num(abs(c)))} {'from' if c > 0 else 'to'} all three parts.")
+    c = m[1]
+    if c != 1:
+        a, b, m = a / c, b / c, [Q(0), Q(1)]
+        if c < 0:
+            ops = [_FLIP[op] for op in ops]
+        more = " A negative number turns the signs around." if c < 0 else ""
+        put(f"Multiply all three parts by {_by(num(1 / c))}.{more}" if abs(c.numerator) == 1 and c.denominator > 1 else f"Divide all three parts by {_by(num(c))}.{more}")
+    if ops[0][0] == ">":
+        a, b, ops = b, a, [_FLIP[ops[1]], _FLIP[ops[0]]]
+        put("Read it from the smaller number to the larger one.")
+    return steps
+
+
 def pick_letter(e: Expr, wanted: str | None = None) -> str:
     names = letters(e)
     if wanted:
@@ -584,7 +658,8 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         top, low = as_fraction(together(f)) if len(letters(f)) == 1 else (top, low)
         out.steps.append(("Bring everything to one side, over one denominator.", equation(div(top, low), ZERO)))
         out.steps.append(("A fraction is zero when its top is zero.", equation(expand(top), ZERO)))
-    found = _solve_zero(top, x, out, 0)
+    once = None if has(low, x) or poly_of(top, x) is not None or coefficients(top, x) else _in_one_place(left, right, x)
+    found = _undo(*once, x, out, 0) if once else _solve_zero(top, x, out, 0)
     for e in found:
         if not _fits(left, right, x, e):
             out.steps.append((f"{x} = {_by(e)} does not work in the original equation, so it is left out.", None))
@@ -593,6 +668,12 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
     out.exact.sort(key=lambda e: (evalf(e), e.key) if not letters(e) else (math.inf, e.key))
     out.rounded = sorted(v for v in out.rounded if _fits_float(left, right, x, v))
     return out
+
+
+def _in_one_place(left: Expr, right: Expr, x: str) -> tuple[Expr, Expr] | None:
+    """The side with the only ``x`` first, when there is one."""
+    counts = [sum(1 for t in walk(e) if t.key == x) for e in (left, right)]
+    return (left, right) if counts == [1, 0] else (right, left) if counts == [0, 1] else None
 
 
 def _fits(left: Expr, right: Expr, x: str, e: Expr) -> bool:
@@ -639,6 +720,15 @@ def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
     # x in one place only: undo what is done to it, from the outside in
     if sum(1 for t in walk(f) if t.key == x) == 1:
         return _undo(f, ZERO, x, out, depth)
+    cases = _abs_cases(f, x, out)
+    if cases:
+        found = []
+        for g in cases:
+            if has(g, x):
+                found += _solve_zero(g, x, out, depth + 1)
+            elif is_zero(g):
+                raise MathUnsolvedError("This equation is true for a whole range of numbers.", hint="Draw both sides to see where they meet.")
+        return found
     # the same piece everywhere: solve for the piece first
     for t in sorted({t.key: t for t in walk(f) if t.kind in "f^" and has(t, x)}.values(), key=lambda t: (-len(t.key), t.key)):
         u = sym("u")
@@ -673,6 +763,25 @@ def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
     if has(low, x) and not (top.key == f.key):
         return _solve_zero(expand(top), x, out, depth + 1)
     raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
+
+
+def _abs_cases(f: Expr, x: str, out: Solutions) -> list[Expr]:
+    """``|a| = |b|``, or an absolute value next to another x: the two equations without that absolute value."""
+    found = {t.key: t for t in walk(f) if t.kind == "f" and t.name == "abs" and has(t, x)}
+    if not found:
+        return []
+    if f.kind == "+" and len(f.args) == 2:
+        (c, a), (d, b) = (split_coef(t) for t in f.args)
+        if c == -d and a.key in found and b.key in found:
+            a, b = a.args[0], b.args[0]
+            out.steps.append(("Two absolute values are equal when what is inside is the same or opposite.", ("or", equation(a, b), equation(a, neg(b)))))
+            return [expand(sub(a, b)), expand(add(a, b))]
+    t = min(found.values(), key=lambda t: (-len(t.key), t.key))
+    if not has(subs(f, {t.key: sym("u")}), x):
+        return []
+    cases = [expand(subs(f, {t.key: a})) for a in (t.args[0], neg(t.args[0]))]
+    out.steps.append((f"{_by(t)} is what is inside or its opposite, so there are two cases.", ("or", *(equation(g, ZERO) for g in cases))))
+    return cases
 
 
 def _isolate_root(f: Expr, root: Expr, x: str, out: Solutions) -> Expr | None:
@@ -866,10 +975,10 @@ def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
 def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> Solutions:
     """The ranges where ``left op right`` holds."""
     f = sub(left, right)
-    x = pick_letter(f, x)
-    out = Solutions(x, ranges=[])
+    x = "y" if x is None and {"x", "y"} <= set(letters(f)) else pick_letter(f, x)
     if letters(f) not in ([x], []):
-        raise MathUnsolvedError("An inequality can only have one letter here.")
+        return _alone(left, right, op, x)
+    out = Solutions(x, ranges=[])
 
     def holds(v: float) -> bool | None:
         try:
@@ -878,15 +987,18 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> 
             return None
         if y != y:
             return None
+        if always_equal:
+            return op in ("<=", ">=")
         return y < 0 if op in ("<", "<=") else y > 0 if op in (">", ">=") else y != 0
 
     run = compile_real(f)
+    always_equal = is_zero(expand(f))
     lines = linear_steps(left, right, x, op)
     if lines is not None:
         out.steps = lines
     marks: dict[str, tuple[Expr, bool]] = {}
     if has(expand(f), x):
-        inner = solve(f, ZERO, x)
+        inner = solve(left, right, x)
         if inner.periodic:
             raise MathUnsolvedError("SparkQuill can't solve an inequality that repeats forever.", hint="Draw it to see where it holds.")
         if inner.everything:
@@ -918,6 +1030,39 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> 
             out.ranges.append((high[0], high[0], True, True))
     if len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key and out.ranges[0][1].key == "#inf":
         out.everything = True
+    return out
+
+
+def _alone(left: Expr, right: Expr, op: str, x: str) -> Solutions:
+    """An inequality with several letters, with ``x`` on its own."""
+    cs = coefficients(expand(sub(left, right)), x)
+    if not cs or len(cs) != 2 or not is_num(cs[1]):
+        raise MathUnsolvedError(f"SparkQuill can only get {x} on its own here when it has a plain number in front.")
+    out = Solutions(x)
+    c, rest = cs[1].args[0], expand(neg(cs[0]))
+    if has(right, x) or left.key != mul(cs[1], sym(x)).key:
+        out.steps.append((f"Bring the terms with {x} to one side and the rest to the other.", equation(mul(cs[1], sym(x)), rest, op)))
+    if c != 1:
+        rest = expand(mul(num(1 / c), rest))
+        op = _FLIP.get(op, op) if c < 0 else op
+        more = " A negative number turns the sign around." if c < 0 and op in _FLIP else ""
+        out.steps.append((f"Divide both sides by {_by(cs[1])}.{more}", equation(sym(x), rest, op)))
+    out.side = (op, rest)
+    return out
+
+
+def combine(kind: str, parts: list[Solutions], x: str) -> Solutions:
+    """What solves all of the parts (``and``) or at least one of them (``or``)."""
+    sets = []
+    for p in parts:
+        if p.periodic or p.rounded:
+            raise MathUnsolvedError("SparkQuill can't join these parts exactly.", hint="Solve each part on its own.")
+        sets.append([(NEG_INF, INF, False, False)] if p.everything else p.ranges if p.ranges is not None else [(e, e, True, True) for e in p.exact])
+    found = sets[0]
+    for r in sets[1:]:
+        found = share_ranges(found, r) if kind == "and" else [*found, *r]
+    out = Solutions(x, ranges=merge_ranges(found))
+    out.everything = len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key and out.ranges[0][1].key == "#inf"
     return out
 
 

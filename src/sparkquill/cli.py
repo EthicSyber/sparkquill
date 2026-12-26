@@ -942,6 +942,11 @@ def make_parser() -> argparse.ArgumentParser:
 
 def run(argv: Sequence[str] | None = None) -> int:
     parser = make_parser()
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["math"]:  # a line of math may start with a minus sign
+        options = [a for a in argv[1:] if a in ("--json", "--help", "-h")]
+        line = [a for a in argv[1:] if a not in options and a != "--"]
+        argv = ["math", *options, *(["--", *line] if line else [])]
     args = parser.parse_args(argv)
     try:
         return int(args.fn(args) or 0)

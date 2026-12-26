@@ -11,6 +11,8 @@
     point (0, b) "start"
     show "Slope" = m
 
+``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
 """
@@ -32,7 +34,9 @@ _SLIDER = re.compile(r"^([a-z])[ ]*=[ ]*(.+?)[ ]*\((.+?)\.\.(.+?)(?:[ ]+step[ ]+
 _NAMED = re.compile(r"^([A-Z][0-9]?)[ ]*=[ ]*(\(.*\))$")
 _LABEL = re.compile(r'^(.*?)[ ]*"([^"]*)"$')
 _FOR = re.compile(r"^(.*?)[ ]+for[ ]+(?:([a-z])[ ]+in[ ]+)?(.+?)\.\.(.+)$")
-_KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size")
+_MARK = re.compile(r"^x[ ]*(<=|>=|=|<|>)[ ]*(.+)$")
+_BETWEEN = re.compile(r"^(.+?)[ ]*(<=|<)[ ]*x[ ]*(<=|<)[ ]*(.+)$")
+_KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "number line")
 _SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3)}
 
 
@@ -133,6 +137,23 @@ def _operands(text: str) -> list[str]:
     return [*out, cur] if cur else out
 
 
+def _part(r: _Reader, text: str) -> dict[str, Any]:
+    """Part of a number line: each end with whether it counts, or None where the part goes on forever."""
+    low = high = None
+    low_in = high_in = False
+    if m := _BETWEEN.match(text):
+        low, low_in, high_in, high = r.expr(m.group(1)), m.group(2) == "<=", m.group(3) == "<=", r.expr(m.group(4))
+    elif m := _MARK.match(text):
+        op, e = m.group(1), r.expr(m.group(2))
+        if op == "=" or op[0] == ">":
+            low, low_in = e, op != ">"
+        if op == "=" or op[0] == "<":
+            high, high_in = e, op != "<"
+    else:
+        raise MathSyntaxError("A mark is written like: mark x > 2, or mark -1 <= x < 3.")
+    return {"low": low, "high": high, "lowIn": low_in, "highIn": high_in}
+
+
 def _item(r: _Reader, line: str) -> dict[str, Any]:
     label = ""
     m = _LABEL.match(line)
@@ -176,6 +197,8 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         if word == "drag" and any(letters(c) for c in at):
             raise MathSyntaxError("A point to drag starts at plain numbers.")
         return {"kind": word, "name": name, "at": at, "label": label, **({"step": step} if step else {})}
+    if word == "mark":
+        return {"kind": "mark", "parts": [_part(r, p) for p in rest.split(" or ")], "label": label}
     if word in _SHAPES:
         ps = [r.point(p) for p in _operands(rest)]
         low, high = _SHAPES[word]
@@ -225,7 +248,7 @@ def parse_graph(text: str) -> dict[str, Any]:
     if not isinstance(text, str) or len(text) > MAX_GRAPH:
         raise GraphError(f"A graph is text of at most {MAX_GRAPH} characters.")
     issues: list[dict[str, str]] = []
-    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "xstep": None, "ystep": None, "items": []}
+    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "line": False, "xstep": None, "ystep": None, "items": []}
     r = _Reader()
     lines = text.replace("\r\n", "\n").split("\n")
     count = 0
@@ -245,6 +268,8 @@ def parse_graph(text: str) -> dict[str, Any]:
                     if len(value) > (500 if key == "alt" else 80):
                         raise MathSyntaxError("That is too long.")
                     out[key] = value
+                elif key == "number line":
+                    out["x"], out["y"], out["line"] = r.span(value), [-1.0, 1.0], True
                 elif key in ("x", "y"):
                     out[key] = r.span(value)
                 elif key == "size":
@@ -261,6 +286,8 @@ def parse_graph(text: str) -> dict[str, Any]:
                 out["items"].append(item)
         except MathError as err:
             issues.append({"path": f"line {n}", "message": f"{err.message}"})
+    if any(i["kind"] == "mark" for i in out["items"]) and not out["line"]:
+        issues.append({"path": "graph", "message": "needs a line such as number line: -5..5 for its marks"})
     if not out["alt"]:
         issues.append({"path": "alt", "message": "is missing: say in words what the graph shows"})
     if not out["items"]:

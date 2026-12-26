@@ -67,10 +67,25 @@ test('the list of tools and forms is the Python one', () => {
 });
 
 test('the graph of a line on the math page can be drawn', () => {
-  for (const line of ['x^2', '2x + 3 = 11', 'solve(t^2 = t + 1)', '1/x', 'tan(x)', 'y = 2x', 'diff(ln(x))']) {
+  for (const line of [
+    'x^2',
+    '2x + 3 = 11',
+    'solve(t^2 = t + 1)',
+    '1/x',
+    'tan(x)',
+    'y = 2x',
+    'diff(ln(x))',
+    '2x - 3y <= 6',
+    '-3 <= 2x + 1 < 7',
+    't^2 > 4',
+    '|x - 1/3| < sqrt(2)',
+    'x^2 <= 0',
+    'x < 1 or x > 1',
+  ]) {
     assert.equal(graphProblem(graphOf(line)), null, line);
   }
-  for (const line of ['3', 'x + y = 1', 'i x', '2 +', 'gcd(4, 6)', '{1, 2}', '[1, 2]', 'p and q']) assert.equal(graphOf(line), null, line);
+  for (const line of ['3', 'x + y = 1', 'i x', '2 +', 'gcd(4, 6)', '{1, 2}', '[1, 2]', 'p and q', 'x < x', '1 < 2', 'x*y < 1', 'x > 0 and y > 0'])
+    assert.equal(graphOf(line), null, line);
 });
 
 const deck = validateDeck({

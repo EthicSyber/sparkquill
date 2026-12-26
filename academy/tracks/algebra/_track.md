@@ -1,10 +1,10 @@
 ---
 title: "Algebra from the ground up"
-summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, and how to turn a real question into one."
-project: linear equations, lines and systems, solved and checked
+summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, what it looks like as a line, what changes when one side is larger, and how to turn a real question into one."
+project: linear equations, inequalities, lines and systems, solved and checked
 school: Mathematics
 order: 100
-decks: [solving-equations, lines-and-systems]
+decks: [solving-equations, lines-and-systems, inequalities]
 quiz: algebra-quiz
 tags: [algebra]
 ---
@@ -59,6 +59,19 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 | AL19 | Add two equations so that a letter cancels |
 | AL20 | Two unknown numbers in a question in words |
 
+### Unit 3: Inequalities
+
+| Lesson | The new idea |
+|---|---|
+| AL21 | More, less, at least, at most: endlessly many solutions, drawn on a number line |
+| AL22 | Solve an inequality with the moves you know |
+| AL23 | A negative factor turns the sign around |
+| AL24 | "And" keeps the overlap, "or" keeps everything |
+| AL25 | An absolute value is a distance, so there are two answers |
+| AL26 | Closer than is one piece, further than is two |
+| AL27 | With two letters, the solutions are half of the plane |
+| AL28 | Several limits at once are a region with corners |
+
 ### What comes next
 
-Inequalities, powers, polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.
+Powers, polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

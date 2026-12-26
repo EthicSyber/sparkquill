@@ -14,6 +14,7 @@ import { h, mount } from './dom.js';
 const NS = 'http://www.w3.org/2000/svg';
 const MIN_HEIGHT = 240;
 const MAX_HEIGHT = 460;
+const LINE_HEIGHT = 110;
 /** Far outside every drawing, and still a number that browsers can draw. */
 const FAR = 5000;
 const SERIES = 5;
@@ -78,6 +79,7 @@ function prepare(graph) {
   return graph.items.map((item) => {
     const out = { ...item };
     for (const key of ['at', 'value', 'span', 'radius', 'points']) if (item[key]) out[key] = go(item[key]);
+    if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
     const isPlain = ['point', 'drag', 'text', 'show', 'angle'].includes(item.kind);
     out.series = isPlain ? null : series++ % SERIES;
     return out;
@@ -88,7 +90,8 @@ function prepare(graph) {
 function makeScale(graph, width) {
   let { x, y } = graph;
   let height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, width * 0.7));
-  if (graph.equal) {
+  if (graph.line) height = LINE_HEIGHT;
+  else if (graph.equal) {
     height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, (width * (y[1] - y[0])) / (x[1] - x[0])));
     // The same scale both ways: show more of the axis that has room to spare.
     const unit = Math.min(width / (x[1] - x[0]), height / (y[1] - y[0]));
@@ -371,13 +374,53 @@ class Drawing {
     this.spot(at, item.label || item.name);
   }
 
+  /** Part of a number line: a filled end counts, a hollow one doesn't, and an arrow goes on forever. */
+  mark(item) {
+    const middles = item.parts.map((part) => this.markPart(item, part)).filter((x) => x !== undefined);
+    if (middles.length) this.spot([middles.reduce((a, b) => a + b) / middles.length, 0.25], item.label);
+  }
+
+  /** Draws one part and gives back its middle, or nothing when it is empty. */
+  markPart(item, part) {
+    const { scale } = this;
+    const [low, high] = [part.low ? part.low(this.env) : scale.x[0], part.high ? part.high(this.env) : scale.x[1]];
+    if (!allFinite(low, high) || low > high || (low === high && !(part.lowIn && part.highIn))) return undefined;
+    const ends = [
+      [low, 0],
+      [high, 0],
+    ];
+    this.stroke(item, path(scale, ends), 'graph__line graph__line--mark');
+    if (!part.high) this.stroke(item, arrowHead(scale, ends[0], ends[1]), 'graph__line graph__line--mark');
+    if (!part.low) this.stroke(item, arrowHead(scale, ends[1], ends[0]), 'graph__line graph__line--mark');
+    const dot = (x, isIn) =>
+      this.front.append(s('circle', { class: `graph__end${isIn ? '' : ' graph__end--open'} viz-c${item.series}`, cx: scale.px(x), cy: scale.py(0), r: 6 }));
+    if (part.low) dot(low, part.lowIn);
+    if (part.high && high !== low) dot(high, part.highIn);
+    return (Math.max(low, scale.x[0]) + Math.min(high, scale.x[1])) / 2;
+  }
+
   text(item) {
     const at = this.of(item.at);
     if (allFinite(at))
       this.front.append(s('text', { class: 'graph__label', x: this.scale.px(at[0]), y: this.scale.py(at[1]) + 4, 'text-anchor': 'middle' }, item.label));
   }
 
+  /** Only the one axis, with a short stroke at every number. */
+  numberLine() {
+    const { scale, graph } = this;
+    const y = scale.py(0);
+    const out = s('g', { 'aria-hidden': 'true' }, s('path', { class: 'graph__axis', d: `M0,${y}H${scale.width}` }));
+    for (const { at, label } of ticks(scale.x, scale.width, graph.xstep)) {
+      const x = scale.px(at);
+      if (x < 12 || x > scale.width - 12) continue;
+      out.append(s('path', { class: 'graph__axis', d: `M${x.toFixed(2)},${y - 6}V${y + 6}` }));
+      out.append(s('text', { class: 'graph__tick', x, y: y + 26, 'text-anchor': 'middle' }, label));
+    }
+    return out;
+  }
+
   grid() {
+    if (this.graph.line) return this.numberLine();
     const { scale, graph } = this;
     const { width, height } = scale;
     const out = s('g', { 'aria-hidden': 'true' });

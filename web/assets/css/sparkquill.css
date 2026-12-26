@@ -1488,6 +1488,21 @@ math .math-cases mtd {
   stroke-linecap: round;
 }
 
+.graph__line--mark {
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+
+.graph__end {
+  fill: var(--series);
+  stroke: var(--series);
+  stroke-width: 2.5;
+}
+
+.graph__end--open {
+  fill: var(--well);
+}
+
 .graph__line--open {
   stroke-dasharray: 7 6;
 }

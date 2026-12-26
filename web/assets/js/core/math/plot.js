@@ -1,8 +1,8 @@
 /** The graph that goes with a line typed on the math page, as text for graph.js. */
 import { MathError } from '../errors.js';
-import { compileReal, fromTree, letters, subs, sym } from './expr.js';
+import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js';
 import { onlyThese } from './algebra.js';
-import { NAMES } from './tools.js';
+import { NAMES, solutionsOf } from './tools.js';
 import { parse } from './syntax.js';
 
 /** Tools whose first value is worth a graph. */
@@ -35,11 +35,35 @@ function heights(functions) {
   return Math.abs(range[0]) < 1e6 && Math.abs(range[1]) < 1e6 ? range : null;
 }
 
+/** The number line of an inequality in one letter, or the half plane of one in x and y. */
+function inequalityOf(t) {
+  const s = solutionsOf(t);
+  if (s?.side) {
+    const [op, rest] = s.side;
+    if (s.letter !== 'y' || letters(rest).join() !== 'x') return null;
+    const half = `y ${op} ${rest}`;
+    return [`alt: The part of the plane where ${half}, for x and y from -${REACH} to ${REACH}.`, half].join('\n');
+  }
+  if (!s?.ranges?.length || s.everything) return null;
+  const endless = (e) => has(e, '#inf');
+  const ends = s.ranges.flatMap(([a, b]) => [a, b].filter((e) => !endless(e)).map((e) => evalf(e)));
+  const [low, high] = [Math.min(...ends), Math.max(...ends)];
+  const room = Math.max(4, (high - low) / 3);
+  const part = ([a, b, aIn, bIn]) => {
+    if (a.key === b.key) return `x = ${a}`;
+    if (endless(a)) return `x ${bIn ? '<=' : '<'} ${b}`;
+    return endless(b) ? `x ${aIn ? '>=' : '>'} ${a}` : `${a} ${aIn ? '<=' : '<'} x ${bIn ? '<=' : '<'} ${b}`;
+  };
+  const words = s.ranges.map(part).join(' or ');
+  return [`alt: A number line that shows ${words}.`, `number line: ${Math.floor(low - room)}..${Math.ceil(high + room)}`, `mark ${words}`].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
     let t = parse(text, NAMES);
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;
+    if (t[0] !== 'rel' ? t[0] === 'and' || t[0] === 'or' : t[1] !== '=') return inequalityOf(t);
     let sides = [t];
     if (t[0] === 'rel') sides = t[2][0] === 'sym' && t[2][1] === 'y' ? [t[3]] : [t[2], t[3]];
     const found = sides.map((side) => fromTree(side));

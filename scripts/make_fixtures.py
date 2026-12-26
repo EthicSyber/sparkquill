@@ -902,6 +902,9 @@ MATH_LINES = """
 (x + 2)^3 | expand((x + 2)^3) | x + x | sin(x)^2 + cos(x)^2 | i^2 | (1 + i)(1 - i) | e^(i pi) | 2 ± 3 | p -> q | [1, 2] + [3, 4] | [[1, 2], [3, 4]] * [5, 6]
 integrate(x*e^x) | integrate(1/x, x, 0, 1) | integrate(e^(-x^2), x, -inf, inf) | integrate(sin(x^2)) | limit(sin(x)/x, x, 0) | limit((1 + 1/x)^x, x, inf)
 diff(x^x) | sum(1/2^n, n, 1, inf) | inv([[1, 2], [2, 4]]) | eigen([[2, 0], [0, 3]]) | mean(1, 2, 4) | quartiles([6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49])
+|x - 3| = 5 | |x - 1| = 2x | |2x - 1| = |x + 4| | |x| = x | |x| + |x - 2| = 6 | |2x + 1| < 7 | |x - 1| >= 2x | |x - 1| < 0 | 2x <= 2x | x < x
+-3 <= 2x + 1 < 7 | 7 > 1 - 2x >= -3 | -1 < 3 - x/2 <= 5 | 1 < 2 < 3 | 1 < x^2 < 9 | x > 1 and x < 4 | 2x < 6 or x - 1 >= 5 | x < 2 or x > 1 | x < 1 and x > 2
+x = 3 or x = 5 | x > 0 and y > 0 | 1 < x + y < 3 | solve(-2 < x <= 5, x) | 3 < 2 or 1 = 1 | 2x - 3y <= 6 | solve(2x - 3y <= 6, x) | x*y < 3 | x^3 - x - 3 > 0 | x > 1/3000001 | y > 2x + 1
 2 + | (1 + 2 | foo(3) | solve() | 5 5 | x + "a" | 2x = | gcd(1.5, 2) | [1, 2] + 3 | det([[1, 2, 3]]) | 10^10^10 | 999999!
 """
 
@@ -913,17 +916,21 @@ MATH_ANSWERS = [
     ("y = 3, x = 2", "x = 2, y = 3", "any", 0), ("(x+1)(x+2)", "x^2 + 3x + 2", "any", 0), ("(x+1)(x+2)", "x^2 + 3x + 2", "expanded", 0),
     ("x^2 + 3x + 2", "(x + 1)(x + 2)", "factored", 0), ("(x+2)(x+1)", "(x + 1)(x + 2)", "factored", 0), ("2sqrt(2)", "sqrt(8)", "any", 0),
     ("sqrt(8)", "2sqrt(2)", "simplest", 0), ("3.14", "pi", "any", 0), ("3.14", "pi", "any", 0.01), ("3.2", "pi", "any", 0.01), ("1/3", "0.333", "any", 0.001),
-    ("6", "5", "any", 0), ("", "5", "any", 0), ("5 +", "5", "any", 0), ("no solution", "no solution", "any", 0), ("[1, 2]", "[1, 2]", "any", 0),
+    ("6", "5", "any", 0), ("", "5", "any", 0), ("5 +", "5", "any", 0), ("no solution", "no solution", "any", 0), ("4 >= x > -3", "-3 < x <= 4", "any", 0), ("4 > x >= -3", "-3 < x <= 4", "any", 0),
+    ("[1, 2]", "[1, 2]", "any", 0),
 ]
 
 MATH_TEX = ["x^2 + \\frac{1}{2}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
-            "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", ""]
+            "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", "",
+            "2|x| - |-5|", "||x| - 1|^2 < 3", "P(A | B)", "x | |x| < 3", "\\text{by } -2", "5\\text{ m} - 2", "|"]
 
 MATH_GRAPHS = [
     "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",
     "alt: A triangle.\nsize: equal\ndrag A = (0, 0)\ndrag B = (4, 0) step 1\npoint C = (A_x, B_y + 3)\npolygon A B C\nangle B A C\nshow \"Area\" = area(A, B, C)",
     "alt: Waves.\nxstep: pi/2\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",
     "y = x", "alt: nothing", "alt: x\ny = q", "alt: x\nx: 5..1\ny = x\nfoo", "alt: x\nslider x = 1 (0..2)\ny = x",
+    "alt: A line.\nnumber line: -5..5\nslider a = 1 (-3..3)\nmark x > a \"more\"\nmark -1 <= x < 5/2\nmark x<=-4 or x = 3 or x >= 4",
+    "alt: x\nmark x > 2", "alt: x\nnumber line: 0..5\nmark x\nmark 1 > x > 0\nmark x != 2",
 ]
 
 

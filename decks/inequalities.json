@@ -1,0 +1,449 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "inequalities",
+  "title": "Inequalities and Absolute Value",
+  "description": "Number lines, inequalities with one and two letters, and, or, and absolute values. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "line-right",
+      "type": "command",
+      "prompt": "Which inequality does the number line show? Use $`x`$.",
+      "accept": [
+        "x > -1"
+      ],
+      "match": "math",
+      "graph": "alt: A number line. A thick line starts at -1 with a hollow end and goes on to the right.\nnumber line: -6..6\nmark x > -1",
+      "category": "Read and draw",
+      "difficulty": "entry",
+      "explanation": "It goes to the right, and the hollow end says that $`-1`$ doesn't count."
+    },
+    {
+      "id": "line-left",
+      "type": "command",
+      "prompt": "Write down what the number line shows, as an inequality with $`x`$.",
+      "accept": [
+        "x <= 4"
+      ],
+      "match": "math",
+      "graph": "alt: A number line. A thick line starts at 4 with a filled end and goes on to the left.\nnumber line: -6..6\nmark x <= 4",
+      "category": "Read and draw",
+      "difficulty": "entry",
+      "explanation": "It goes to the left, and the filled end says that 4 counts. You can type $`\\le`$ as <=."
+    },
+    {
+      "id": "line-between",
+      "type": "command",
+      "prompt": "The number line shows one piece with two ends. Type it as a chain with $`x`$ in the middle.",
+      "accept": [
+        "-3 <= x < 2"
+      ],
+      "match": "math",
+      "graph": "alt: A number line. A thick line goes from -3, with a filled end, to 2, with a hollow end.\nnumber line: -6..6\nmark -3 <= x < 2",
+      "category": "Read and draw",
+      "difficulty": "intermediate",
+      "explanation": "One piece between two ends is a chain."
+    },
+    {
+      "id": "line-outside",
+      "type": "command",
+      "prompt": "The number line shows two pieces. Type both with \"or\" between them. Use $`x`$.",
+      "accept": [
+        "x < -2 or x >= 3"
+      ],
+      "match": "math",
+      "graph": "alt: A number line with two thick lines. One goes from -2 with a hollow end to the left, the other from 3 with a filled end to the right.\nnumber line: -6..6\nmark x < -2 or x >= 3",
+      "category": "Read and draw",
+      "difficulty": "intermediate",
+      "explanation": "Two pieces with a gap need an \"or\"."
+    },
+    {
+      "id": "turn-around",
+      "type": "command",
+      "prompt": "Write it with $`x`$ on the left.\n\n$`9 > x`$",
+      "accept": [
+        "x < 9"
+      ],
+      "match": "math",
+      "category": "Read and draw",
+      "difficulty": "entry",
+      "explanation": "Swap the sides and turn the sign with them."
+    },
+    {
+      "id": "words-least",
+      "type": "command",
+      "prompt": "*Your password needs at least 14 characters.* Write it as an inequality, with $`n`$ for the number of characters.",
+      "accept": [
+        "n >= 14"
+      ],
+      "match": "math",
+      "category": "Read and draw",
+      "difficulty": "entry",
+      "explanation": "At least means 14 or more."
+    },
+    {
+      "id": "words-most",
+      "type": "command",
+      "prompt": "*The lift carries at most 630 kg.* Write it as an inequality, with $`w`$ for the weight in kg.",
+      "accept": [
+        "w <= 630"
+      ],
+      "match": "math",
+      "category": "Read and draw",
+      "difficulty": "entry",
+      "explanation": "At most means 630 or less."
+    },
+    {
+      "id": "one-add",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`x + 8 < 3`$",
+      "accept": [
+        "x < -5"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "entry",
+      "explanation": "Subtract 8 from both sides. The sign stays."
+    },
+    {
+      "id": "two-steps",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`5x - 4 \\ge 21`$",
+      "accept": [
+        "x >= 5"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "entry",
+      "explanation": "Add 4: $`5x \\ge 25`$. Divide by 5."
+    },
+    {
+      "id": "fraction",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{x}{4} - 2 > 1`$",
+      "accept": [
+        "x > 12"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "intermediate",
+      "explanation": "Add 2, then multiply both sides by 4."
+    },
+    {
+      "id": "negative-one",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`-4x < 28`$",
+      "accept": [
+        "x > -7"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "entry",
+      "explanation": "Divide by $`-4`$ and turn the sign."
+    },
+    {
+      "id": "negative-two",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`9 - 2x \\le 1`$",
+      "accept": [
+        "x >= 4"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "intermediate",
+      "explanation": "$`-2x \\le -8`$. Divide by $`-2`$ and turn the sign."
+    },
+    {
+      "id": "negative-right",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`6x > -42`$",
+      "accept": [
+        "x > -7"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "entry",
+      "explanation": "You divide by 6, and 6 is positive."
+    },
+    {
+      "id": "both-sides",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`3x + 7 < 8x - 3`$",
+      "accept": [
+        "x > 2"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`3x`$ and add 3: $`10 < 5x`$."
+    },
+    {
+      "id": "parentheses",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`2(x - 5) \\ge 6x + 2`$",
+      "accept": [
+        "x <= -3"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - 10 \\ge 6x + 2`$, so $`-12 \\ge 4x`$."
+    },
+    {
+      "id": "never",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number is one, type \"all real numbers\".\n\n$`3(x + 2) < 3x + 1`$",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "intermediate",
+      "explanation": "$`6 < 1`$ is left, and that's never true."
+    },
+    {
+      "id": "always",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number is one, type \"all real numbers\".\n\n$`5x - 2 > 5(x - 1)`$",
+      "accept": [
+        "all real numbers"
+      ],
+      "match": "math",
+      "category": "Solve an inequality",
+      "difficulty": "intermediate",
+      "explanation": "$`-2 > -5`$ is left, and that's always true."
+    },
+    {
+      "id": "chain",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`-7 < 3x + 2 \\le 14`$",
+      "accept": [
+        "-3 < x <= 4"
+      ],
+      "match": "math",
+      "category": "And, or, between",
+      "difficulty": "entry",
+      "explanation": "Subtract 2 from all three parts: $`-9 < 3x \\le 12`$. Divide by 3."
+    },
+    {
+      "id": "chain-negative",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`-3 \\le 5 - 4x < 13`$",
+      "accept": [
+        "-2 < x <= 2"
+      ],
+      "match": "math",
+      "category": "And, or, between",
+      "difficulty": "advanced",
+      "explanation": "$`-8 \\le -4x < 8`$. Divide by $`-4`$, turn both signs, and read it from the other end."
+    },
+    {
+      "id": "or",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`2x + 1 < -5 \\text{ or } x - 3 > 1`$",
+      "accept": [
+        "x < -3 or x > 4"
+      ],
+      "match": "math",
+      "category": "And, or, between",
+      "difficulty": "intermediate",
+      "explanation": "Solve each part on its own, and keep the \"or\"."
+    },
+    {
+      "id": "and",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`x + 6 > 2 \\text{ and } 3x < 15`$",
+      "accept": [
+        "-4 < x < 5"
+      ],
+      "match": "math",
+      "category": "And, or, between",
+      "difficulty": "intermediate",
+      "explanation": "The parts are $`x > -4`$ and $`x < 5`$. Keep what they share."
+    },
+    {
+      "id": "and-one",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`4x > 8 \\text{ and } x + 1 > 7`$",
+      "accept": [
+        "x > 6"
+      ],
+      "match": "math",
+      "category": "And, or, between",
+      "difficulty": "advanced",
+      "explanation": "The parts are $`x > 2`$ and $`x > 6`$. What's above 6 is above 2 too."
+    },
+    {
+      "id": "and-none",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number is one, type \"all real numbers\".\n\n$`x - 5 > 0 \\text{ and } 2x < 6`$",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "And, or, between",
+      "difficulty": "intermediate",
+      "explanation": "The parts are $`x > 5`$ and $`x < 3`$. They share nothing."
+    },
+    {
+      "id": "abs-two",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`|x - 6| = 4`$",
+      "accept": [
+        "x = 2 or x = 10"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "entry",
+      "explanation": "Two numbers are 4 away from 6."
+    },
+    {
+      "id": "abs-alone",
+      "type": "command",
+      "prompt": "Solve for $`x`$. Type every solution, with \"or\" between them.\n\n$`2|x + 3| - 5 = 9`$",
+      "accept": [
+        "x = 4 or x = -10"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "intermediate",
+      "explanation": "First get the bars alone: $`|x + 3| = 7`$."
+    },
+    {
+      "id": "abs-check",
+      "type": "command",
+      "prompt": "Solve for $`x`$, and test what you get.\n\n$`|x + 3| = 4x`$",
+      "accept": [
+        "x = 1"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "advanced",
+      "explanation": "The other case gives $`-\\frac{3}{5}`$, and there the right side is negative."
+    },
+    {
+      "id": "abs-less",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`|x| < 9`$",
+      "accept": [
+        "-9 < x < 9"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "entry",
+      "explanation": "Closer to zero than 9."
+    },
+    {
+      "id": "abs-chain",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`|2x - 5| \\le 3`$",
+      "accept": [
+        "1 <= x <= 4"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "intermediate",
+      "explanation": "$`-3 \\le 2x - 5 \\le 3`$. Add 5, then divide by 2."
+    },
+    {
+      "id": "abs-greater",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`|x + 2| > 6`$",
+      "accept": [
+        "x < -8 or x > 4"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "intermediate",
+      "explanation": "$`x + 2 < -6`$ or $`x + 2 > 6`$."
+    },
+    {
+      "id": "abs-turn",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`7 - 3|x| \\ge 1`$",
+      "accept": [
+        "-2 <= x <= 2"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "advanced",
+      "explanation": "$`-3|x| \\ge -6`$, so $`|x| \\le 2`$: dividing by $`-3`$ turns the sign."
+    },
+    {
+      "id": "abs-never",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number is one, type \"all real numbers\".\n\n$`|x - 9| < -1`$",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Absolute value",
+      "difficulty": "intermediate",
+      "explanation": "A distance is never less than a negative number."
+    },
+    {
+      "id": "half-plus",
+      "type": "command",
+      "prompt": "Solve for $`y`$.\n\n$`4x + y < 9`$",
+      "accept": [
+        "y < -4x + 9"
+      ],
+      "match": "math",
+      "category": "Two letters",
+      "difficulty": "entry",
+      "explanation": "Subtract $`4x`$ from both sides."
+    },
+    {
+      "id": "half-turn",
+      "type": "command",
+      "prompt": "Solve for $`y`$.\n\n$`3x - 2y \\le 8`$",
+      "accept": [
+        "y >= 3/2x - 4"
+      ],
+      "match": "math",
+      "category": "Two letters",
+      "difficulty": "intermediate",
+      "explanation": "$`-2y \\le -3x + 8`$. Divide by $`-2`$ and turn the sign."
+    },
+    {
+      "id": "half-graph",
+      "type": "command",
+      "prompt": "Which inequality does the graph show? Type it with $`y`$ on the left.",
+      "accept": [
+        "y <= x + 2"
+      ],
+      "match": "math",
+      "graph": "alt: A solid line goes through (0, 2) and (-2, 0). The part below it is shaded.\nx: -6..6\ny: -6..6\nxstep: 1\nystep: 1\ny <= x + 2\npoint (0, 2)\npoint (-2, 0)",
+      "category": "Two letters",
+      "difficulty": "intermediate",
+      "explanation": "The solid line meets the y-axis at 2 and has the slope 1. The part below it is shaded."
+    },
+    {
+      "id": "corner",
+      "type": "command",
+      "prompt": "Where is the corner of the region with $`y \\ge 2x - 1`$ and $`x + y \\le 8`$? Type the point as $`(x, y)`$.",
+      "accept": [
+        "(3, 5)"
+      ],
+      "match": "math",
+      "category": "Two letters",
+      "difficulty": "advanced",
+      "explanation": "The edges meet where $`x + 2x - 1 = 8`$, so $`x = 3`$."
+    },
+    {
+      "id": "budget",
+      "type": "command",
+      "prompt": "A server has 64 GB of memory. Small machines need 4 GB each and large ones 10 GB. You run 6 small ones. How many large ones fit at most?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Two letters",
+      "difficulty": "advanced",
+      "explanation": "$`4 \\cdot 6 + 10b \\le 64`$, so $`b \\le 4`$."
+    }
+  ]
+}

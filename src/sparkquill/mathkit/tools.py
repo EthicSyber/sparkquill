@@ -148,7 +148,7 @@ def value_of(t):
     if kind == "rel":
         ops = t[1].split(" ")
         if len(ops) > 1:
-            raise MathSyntaxError("Use one sign at a time here.", hint="Write 1 < x and x < 3 as two parts.")
+            return t  # a chain such as 1 < x <= 3, for solve
         return Rel(ops[0], _number(t[2]), _number(t[3]))
     if kind == "word" or kind in _LOGIC:
         return t
@@ -338,6 +338,8 @@ def t_solve(first, *rest):
     if len(rest) and isinstance(rest[0], Rel):
         rels = [first, *(r for r in rest if isinstance(r, Rel))]
         return _system(rels, [_letter(v) for v in rest if not isinstance(v, Rel)])
+    if isinstance(first, tuple) and _is_compound(first):
+        return _compound(first, _letter(rest[0]) if len(rest) == 1 else None)
     if len(rest) > 1:
         raise MathSyntaxError("solve takes an equation and the letter to solve for.")
     x = _letter(rest[0]) if rest else None
@@ -348,6 +350,63 @@ def t_solve(first, *rest):
     s = al.solve(first.left, first.right, x) if first.op == "=" else al.solve_inequality(first.left, first.right, first.op, x)
     note = "n is any whole number." if s.periodic else ""
     return Answer(s, s.steps, note)
+
+
+def _is_compound(t) -> bool:
+    """Equations and inequalities joined with ``and`` or ``or``, or in a chain such as 1 < x <= 3."""
+    return t[0] == "rel" or t[0] in ("and", "or") and all(isinstance(x, tuple) and _is_compound(x) for x in t[1:])
+
+
+def _links(t) -> list:
+    """The parts of a chain or of a compound statement."""
+    if t[0] != "rel":
+        return list(t[1:])
+    return [("rel", op, t[i + 2], t[i + 3]) for i, op in enumerate(t[1].split(" "))]
+
+
+def _unknowns(t) -> set[str]:
+    if t[0] == "rel":
+        return set().union(*(letters(_number(x)) for x in t[2:]))
+    return set().union(*(_unknowns(x) for x in t[1:]))
+
+
+def _compound(t, x: str | None) -> Answer:
+    names = _unknowns(t)
+    if not names:
+        return Answer(_holds(t))
+    if len(names) > 1:
+        raise MathUnsolvedError("Parts that belong together can only have one letter here.")
+    s = _solve_parts(t, x or min(names))
+    return Answer(s, s.steps)
+
+
+def _holds(t) -> bool:
+    if t[0] == "or":
+        return any([_holds(x) for x in t[1:]])
+    parts = _links(t)
+    return _compare(value_of(t)) if t[0] == "rel" and len(parts) == 1 else all([_holds(x) for x in parts])
+
+
+def _solve_parts(t, x: str):
+    parts = _links(t)
+    if t[0] == "rel" and len(parts) == 1:
+        rel = value_of(t)
+        return al.solve(rel.left, rel.right, x) if rel.op == "=" else al.solve_inequality(rel.left, rel.right, rel.op, x)
+    kind = "or" if t[0] == "or" else "and"
+    found = [_solve_parts(p, x) for p in parts]
+    out = al.combine(kind, found, x)
+    steps = al.chain_steps(*(_number(e) for e in t[2:]), t[1].split(" "), x) if t[0] == "rel" and len(parts) == 2 else None
+    if steps is None:
+        steps = []
+        for p, s in zip(parts, found):
+            if s.steps:
+                steps += [("Solve this part on its own:", p), *s.steps]
+            if s.tree() != (s.steps[-1][1] if s.steps else p):
+                steps.append(("This part gives:", s.tree()))
+        steps.append(("Both parts have to be true, so keep only what they share." if kind == "and"
+                      else "One true part is enough, so keep everything that solves either of them.", None))
+    out.steps = steps
+    return out
 
 
 def _system(rels: list, names: list[str]):
@@ -1289,12 +1348,22 @@ def _constants(t) -> set[str]:
     return set().union(*(_constants(x) for x in t if isinstance(x, tuple)))
 
 
+def _compare(rel: Rel) -> bool:
+    """Whether a statement about plain numbers is true."""
+    if rel.op in ("=", "!="):
+        return same_value(rel.left, rel.right) == (rel.op == "=")
+    gap = 0 if same_value(rel.left, rel.right) else evalf(sub(rel.left, rel.right))
+    return gap < 0 if rel.op == "<" else gap > 0 if rel.op == ">" else gap <= 0 if rel.op == "<=" else gap >= 0
+
+
 def run(text: str) -> Result:
     """Work out one line: a tool, an equation to solve, or an expression to simplify."""
     t = parse(text, NAMES)
     kind = t[0]
     if kind == "call" and t[1] in BY_NAME:
         a = _call(t)
+    elif kind != "seq" and _is_compound(t) and (kind != "rel" or " " in t[1]):
+        a = _compound(t, None)
     elif kind == "seq" and all(x[0] == "rel" for x in t[1:]):
         a = t_solve(*(value_of(x) for x in t[1:]))
     elif kind == "seq":
@@ -1303,11 +1372,8 @@ def run(text: str) -> Result:
         rel = value_of(t)
         if letters(rel.left) or letters(rel.right):
             a = t_solve(rel)
-        elif rel.op in ("=", "!="):
-            a = Answer(same_value(rel.left, rel.right) == (rel.op == "="))
         else:
-            gap = 0 if same_value(rel.left, rel.right) else evalf(sub(rel.left, rel.right))
-            a = Answer(gap < 0 if rel.op == "<" else gap > 0 if rel.op == ">" else gap <= 0 if rel.op == "<=" else gap >= 0)
+            a = Answer(_compare(rel))
     elif kind in _LOGIC:
         a = t_truth(t)
     elif kind == "pm":

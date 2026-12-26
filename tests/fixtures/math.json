@@ -1461,11 +1461,6 @@
         "tex": "\\text{no solution}",
         "steps": [
           {
-            "say": "Subtract 1 from both sides.",
-            "text": "sqrt(x) = -1",
-            "tex": "\\sqrt{x} = -1"
-          },
-          {
             "say": "A square root is never negative, so no real number works."
           }
         ]
@@ -1478,11 +1473,6 @@
         "text": "x = -3 or x = 7",
         "tex": "x = -3 \\text{ or } x = 7",
         "steps": [
-          {
-            "say": "Add 5 to both sides.",
-            "text": "abs(x - 2) = 5",
-            "tex": "\\left|x - 2\\right| = 5"
-          },
           {
             "say": "What is inside is either the number or its opposite.",
             "text": "x - 2 = 5 or x - 2 = -5",
@@ -1600,16 +1590,6 @@
         "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}",
         "steps": [
           {
-            "say": "Add 1 to both sides.",
-            "text": "2sin(x) = 1",
-            "tex": "2 \\sin\\left(x\\right) = 1"
-          },
-          {
-            "say": "Divide both sides by 2.",
-            "text": "sin(x) = 1/2",
-            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
-          },
-          {
             "say": "sin repeats, so n can be any whole number.",
             "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
             "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
@@ -1627,11 +1607,6 @@
         "decimal": "1.609437912",
         "steps": [
           {
-            "say": "Add 5 to both sides.",
-            "text": "e^x = 5",
-            "tex": "e^{x} = 5"
-          },
-          {
             "say": "Take the logarithm of both sides.",
             "text": "x = ln(5)",
             "tex": "x = \\ln\\left(5\\right)"
@@ -1648,11 +1623,6 @@
         "decimal": "7.389056099",
         "steps": [
           {
-            "say": "Add 2 to both sides.",
-            "text": "ln(x) = 2",
-            "tex": "\\ln\\left(x\\right) = 2"
-          },
-          {
             "say": "Raise e to both sides.",
             "text": "x = e^2",
             "tex": "x = e^{2}"
@@ -1667,11 +1637,6 @@
         "text": "x = 5",
         "tex": "x = 5",
         "steps": [
-          {
-            "say": "Add 32 to both sides.",
-            "text": "2^x = 32",
-            "tex": "2^{x} = 32"
-          },
           {
             "say": "Take the logarithm of both sides.",
             "text": "x = 5",
@@ -1949,6 +1914,579 @@
         "text": "[6, 15, 40, 43, 49]",
         "tex": "\\left[6, 15, 40, 43, 49\\right]",
         "note": "The lowest value, the first quartile, the median, the third quartile and the highest value."
+      }
+    },
+    {
+      "line": "|x - 3| = 5",
+      "result": {
+        "typed": "\\left|x - 3\\right| = 5",
+        "text": "x = -2 or x = 8",
+        "tex": "x = -2 \\text{ or } x = 8",
+        "steps": [
+          {
+            "say": "What is inside is either the number or its opposite.",
+            "text": "x - 3 = 5 or x - 3 = -5",
+            "tex": "x - 3 = 5 \\text{ or } x - 3 = -5"
+          },
+          {
+            "say": "Add 3 to both sides.",
+            "text": "x = -2",
+            "tex": "x = -2"
+          },
+          {
+            "say": "Add 3 to both sides.",
+            "text": "x = 8",
+            "tex": "x = 8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "|x - 1| = 2x",
+      "result": {
+        "typed": "\\left|x - 1\\right| = 2x",
+        "text": "x = 1/3",
+        "tex": "x = \\frac{1}{3}",
+        "decimal": "0.3333333333",
+        "steps": [
+          {
+            "say": "abs(x - 1) is what is inside or its opposite, so there are two cases.",
+            "text": "-x - 1 = 0 or 1 - 3x = 0",
+            "tex": "-x - 1 = 0 \\text{ or } 1 - 3x = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = 1/3",
+            "tex": "x = \\frac{1}{3}"
+          },
+          {
+            "say": "x = -1 does not work in the original equation, so it is left out."
+          }
+        ]
+      }
+    },
+    {
+      "line": "|2x - 1| = |x + 4|",
+      "result": {
+        "typed": "\\left|2x - 1\\right| = \\left|x + 4\\right|",
+        "text": "x = -1 or x = 5",
+        "tex": "x = -1 \\text{ or } x = 5",
+        "steps": [
+          {
+            "say": "Two absolute values are equal when what is inside is the same or opposite.",
+            "text": "2x - 1 = x + 4 or 2x - 1 = -(x + 4)",
+            "tex": "2x - 1 = x + 4 \\text{ or } 2x - 1 = -\\left(x + 4\\right)"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = 5",
+            "tex": "x = 5"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "|x| = x",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This equation is true for a whole range of numbers.",
+        "hint": "Draw both sides to see where they meet."
+      }
+    },
+    {
+      "line": "|x| + |x - 2| = 6",
+      "result": {
+        "typed": "\\left|x\\right| + \\left|x - 2\\right| = 6",
+        "text": "x = -2 or x = 4",
+        "tex": "x = -2 \\text{ or } x = 4",
+        "steps": [
+          {
+            "say": "abs(x - 2) is what is inside or its opposite, so there are two cases.",
+            "text": "x + abs(x) - 8 = 0 or -x + abs(x) - 4 = 0",
+            "tex": "x + \\left|x\\right| - 8 = 0 \\text{ or } -x + \\left|x\\right| - 4 = 0"
+          },
+          {
+            "say": "abs(x) is what is inside or its opposite, so there are two cases.",
+            "text": "2x - 8 = 0 or -8 = 0",
+            "tex": "2x - 8 = 0 \\text{ or } -8 = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = 4",
+            "tex": "x = 4"
+          },
+          {
+            "say": "abs(x) is what is inside or its opposite, so there are two cases.",
+            "text": "-4 = 0 or -2x - 4 = 0",
+            "tex": "-4 = 0 \\text{ or } -2x - 4 = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -2",
+            "tex": "x = -2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "|2x + 1| < 7",
+      "result": {
+        "typed": "\\left|2x + 1\\right| < 7",
+        "text": "-4 < x < 3",
+        "tex": "-4 < x < 3",
+        "steps": [
+          {
+            "say": "What is inside is either the number or its opposite.",
+            "text": "2x + 1 = 7 or 2x + 1 = -7",
+            "tex": "2x + 1 = 7 \\text{ or } 2x + 1 = -7"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "2x = -8",
+            "tex": "2x = -8"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = -4",
+            "tex": "x = -4"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "2x = 6",
+            "tex": "2x = 6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 3",
+            "tex": "x = 3"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "|x - 1| >= 2x",
+      "result": {
+        "typed": "\\left|x - 1\\right| \\ge 2x",
+        "text": "x <= 1/3",
+        "tex": "x \\le \\frac{1}{3}",
+        "steps": [
+          {
+            "say": "abs(x - 1) is what is inside or its opposite, so there are two cases.",
+            "text": "-x - 1 = 0 or 1 - 3x = 0",
+            "tex": "-x - 1 = 0 \\text{ or } 1 - 3x = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = 1/3",
+            "tex": "x = \\frac{1}{3}"
+          },
+          {
+            "say": "x = -1 does not work in the original equation, so it is left out."
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "|x - 1| < 0",
+      "result": {
+        "typed": "\\left|x - 1\\right| < 0",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "What is inside is either the number or its opposite.",
+            "text": "x - 1 = 0",
+            "tex": "x - 1 = 0"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "2x <= 2x",
+      "result": {
+        "typed": "2x \\le 2x",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Subtract 2x from both sides.",
+            "text": "0 <= 0",
+            "tex": "0 \\le 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x < x",
+      "result": {
+        "typed": "x < x",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Subtract x from both sides.",
+            "text": "0 < 0",
+            "tex": "0 < 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "-3 <= 2x + 1 < 7",
+      "result": {
+        "typed": "-3 \\le 2x + 1 < 7",
+        "text": "-2 <= x < 3",
+        "tex": "-2 \\le x < 3",
+        "steps": [
+          {
+            "say": "Subtract 1 from all three parts.",
+            "text": "-4 <= 2x < 6",
+            "tex": "-4 \\le 2x < 6"
+          },
+          {
+            "say": "Divide all three parts by 2.",
+            "text": "-2 <= x < 3",
+            "tex": "-2 \\le x < 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "7 > 1 - 2x >= -3",
+      "result": {
+        "typed": "7 > 1 - 2x \\ge -3",
+        "text": "-3 < x <= 2",
+        "tex": "-3 < x \\le 2",
+        "steps": [
+          {
+            "say": "Subtract 1 from all three parts.",
+            "text": "6 > -2x >= -4",
+            "tex": "6 > -2x \\ge -4"
+          },
+          {
+            "say": "Divide all three parts by -2. A negative number turns the signs around.",
+            "text": "-3 < x <= 2",
+            "tex": "-3 < x \\le 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "-1 < 3 - x/2 <= 5",
+      "result": {
+        "typed": "-1 < 3 - \\frac{x}{2} \\le 5",
+        "text": "-4 <= x < 8",
+        "tex": "-4 \\le x < 8",
+        "steps": [
+          {
+            "say": "Subtract 3 from all three parts.",
+            "text": "-4 < -x/2 <= 2",
+            "tex": "-4 < -\\frac{x}{2} \\le 2"
+          },
+          {
+            "say": "Multiply all three parts by -2. A negative number turns the signs around.",
+            "text": "8 > x >= -4",
+            "tex": "8 > x \\ge -4"
+          },
+          {
+            "say": "Read it from the smaller number to the larger one.",
+            "text": "-4 <= x < 8",
+            "tex": "-4 \\le x < 8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "1 < 2 < 3",
+      "result": {
+        "typed": "1 < 2 < 3",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "1 < x^2 < 9",
+      "result": {
+        "typed": "1 < x^{2} < 9",
+        "text": "-3 < x < -1 or 1 < x < 3",
+        "tex": "-3 < x < -1 \\text{ or } 1 < x < 3",
+        "steps": [
+          {
+            "say": "Solve this part on its own:",
+            "text": "1 < x^2",
+            "tex": "1 < x^{2}"
+          },
+          {
+            "say": "Factor it.",
+            "text": "-(x + 1)(x - 1) = 0",
+            "tex": "-\\left(x + 1\\right) \\left(x - 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 1 = 0 or x + 1 = 0",
+            "tex": "x - 1 = 0 \\text{ or } x + 1 = 0"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          },
+          {
+            "say": "This part gives:",
+            "text": "x < -1 or x > 1",
+            "tex": "x < -1 \\text{ or } x > 1"
+          },
+          {
+            "say": "Solve this part on its own:",
+            "text": "x^2 < 9",
+            "tex": "x^{2} < 9"
+          },
+          {
+            "say": "Factor it.",
+            "text": "(x + 3)(x - 3) = 0",
+            "tex": "\\left(x + 3\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 3 = 0 or x + 3 = 0",
+            "tex": "x - 3 = 0 \\text{ or } x + 3 = 0"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          },
+          {
+            "say": "This part gives:",
+            "text": "-3 < x < 3",
+            "tex": "-3 < x < 3"
+          },
+          {
+            "say": "Both parts have to be true, so keep only what they share."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x > 1 and x < 4",
+      "result": {
+        "typed": "x > 1 \\land x < 4",
+        "text": "1 < x < 4",
+        "tex": "1 < x < 4",
+        "steps": [
+          {
+            "say": "Both parts have to be true, so keep only what they share."
+          }
+        ]
+      }
+    },
+    {
+      "line": "2x < 6 or x - 1 >= 5",
+      "result": {
+        "typed": "2x < 6 \\text{ or } x - 1 \\ge 5",
+        "text": "x < 3 or x >= 6",
+        "tex": "x < 3 \\text{ or } x \\ge 6",
+        "steps": [
+          {
+            "say": "Solve this part on its own:",
+            "text": "2x < 6",
+            "tex": "2x < 6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x < 3",
+            "tex": "x < 3"
+          },
+          {
+            "say": "Solve this part on its own:",
+            "text": "x - 1 >= 5",
+            "tex": "x - 1 \\ge 5"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "x >= 6",
+            "tex": "x \\ge 6"
+          },
+          {
+            "say": "One true part is enough, so keep everything that solves either of them."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x < 2 or x > 1",
+      "result": {
+        "typed": "x < 2 \\text{ or } x > 1",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "One true part is enough, so keep everything that solves either of them."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x < 1 and x > 2",
+      "result": {
+        "typed": "x < 1 \\land x > 2",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Both parts have to be true, so keep only what they share."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x = 3 or x = 5",
+      "result": {
+        "typed": "x = 3 \\text{ or } x = 5",
+        "text": "x = 3 or x = 5",
+        "tex": "x = 3 \\text{ or } x = 5",
+        "steps": [
+          {
+            "say": "One true part is enough, so keep everything that solves either of them."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x > 0 and y > 0",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Parts that belong together can only have one letter here.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "1 < x + y < 3",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Parts that belong together can only have one letter here.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "solve(-2 < x <= 5, x)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(-2 < x \\le 5, x\\right)",
+        "text": "-2 < x <= 5",
+        "tex": "-2 < x \\le 5"
+      }
+    },
+    {
+      "line": "3 < 2 or 1 = 1",
+      "result": {
+        "typed": "3 < 2 \\text{ or } 1 = 1",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "2x - 3y <= 6",
+      "result": {
+        "typed": "2x - 3y \\le 6",
+        "text": "y >= 2x/3 - 2",
+        "tex": "y \\ge \\frac{2x}{3} - 2",
+        "steps": [
+          {
+            "say": "Bring the terms with y to one side and the rest to the other.",
+            "text": "-3y <= 6 - 2x",
+            "tex": "-3y \\le 6 - 2x"
+          },
+          {
+            "say": "Divide both sides by -3. A negative number turns the sign around.",
+            "text": "y >= 2x/3 - 2",
+            "tex": "y \\ge \\frac{2x}{3} - 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(2x - 3y <= 6, x)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2x - 3y \\le 6, x\\right)",
+        "text": "x <= 3y/2 + 3",
+        "tex": "x \\le \\frac{3y}{2} + 3",
+        "steps": [
+          {
+            "say": "Bring the terms with x to one side and the rest to the other.",
+            "text": "2x <= 3y + 6",
+            "tex": "2x \\le 3y + 6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x <= 3y/2 + 3",
+            "tex": "x \\le \\frac{3y}{2} + 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x*y < 3",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can only get y on its own here when it has a plain number in front.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "x^3 - x - 3 > 0",
+      "result": {
+        "typed": "x^{3} - x - 3 > 0",
+        "text": "x > 1.671699882",
+        "tex": "x > 1.671699882",
+        "steps": [
+          {
+            "say": "There is no short exact answer, so the solutions are found as decimals."
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x > 1/3000001",
+      "result": {
+        "typed": "x > \\frac{1}{3000001}",
+        "text": "x > 1/3000001",
+        "tex": "x > \\frac{1}{3000001}"
+      }
+    },
+    {
+      "line": "y > 2x + 1",
+      "result": {
+        "typed": "y > 2x + 1",
+        "text": "y > 2x + 1",
+        "tex": "y > 2x + 1"
       }
     },
     {
@@ -2311,6 +2849,24 @@
     },
     {
       "call": [
+        "4 >= x > -3",
+        "-3 < x <= 4",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "4 > x >= -3",
+        "-3 < x <= 4",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
         "[1, 2]",
         "[1, 2]",
         "any",
@@ -2414,6 +2970,55 @@
         "message": "The formula is empty.",
         "hint": ""
       }
+    },
+    {
+      "tex": "2|x| - |-5|",
+      "result": [
+        "<math><mrow><mn>2</mn><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">|</mo><mo>−</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mo form=\"prefix\">−</mo><mn>5</mn><mo stretchy=\"false\" form=\"postfix\">|</mo></mrow></math>",
+        "2|x| − |−5|"
+      ]
+    },
+    {
+      "tex": "||x| - 1|^2 < 3",
+      "result": [
+        "<math><mrow><mo stretchy=\"false\" form=\"prefix\">|</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">|</mo><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\" form=\"postfix\">|</mo><mn>2</mn></msup><mo>&lt;</mo><mn>3</mn></mrow></math>",
+        "||x| − 1|² < 3"
+      ]
+    },
+    {
+      "tex": "P(A | B)",
+      "result": [
+        "<math><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">|</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "P(A|B)"
+      ]
+    },
+    {
+      "tex": "x | |x| < 3",
+      "result": [
+        "<math><mrow><mi>x</mi><mo stretchy=\"false\">|</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">|</mo><mo>&lt;</mo><mn>3</mn></mrow></math>",
+        "x||x| < 3"
+      ]
+    },
+    {
+      "tex": "\\text{by } -2",
+      "result": [
+        "<math><mrow><mtext>by </mtext><mo form=\"prefix\">−</mo><mn>2</mn></mrow></math>",
+        "by −2"
+      ]
+    },
+    {
+      "tex": "5\\text{ m} - 2",
+      "result": [
+        "<math><mrow><mn>5</mn><mtext> m</mtext><mo>−</mo><mn>2</mn></mrow></math>",
+        "5 m − 2"
+      ]
+    },
+    {
+      "tex": "|",
+      "result": [
+        "<math><mrow><mo stretchy=\"false\">|</mo></mrow></math>",
+        "|"
+      ]
     }
   ],
   "graphs": [
@@ -2432,6 +3037,7 @@
           10.0
         ],
         "equal": false,
+        "line": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -2473,6 +3079,7 @@
           10.0
         ],
         "equal": true,
+        "line": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -2569,6 +3176,7 @@
           10.0
         ],
         "equal": false,
+        "line": false,
         "xstep": "pi/2",
         "ystep": null,
         "items": [
@@ -2667,6 +3275,104 @@
     {
       "lines": "alt: x\nslider x = 1 (0..2)\ny = x",
       "problem": "line 2: A slider is written like: slider m = 1 (-3..3 step 0.5), with one small letter that isn't x, y, t, e or i.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: A line.\nnumber line: -5..5\nslider a = 1 (-3..3)\nmark x > a \"more\"\nmark -1 <= x < 5/2\nmark x<=-4 or x = 3 or x >= 4",
+      "problem": null,
+      "result": {
+        "alt": "A line.",
+        "title": "",
+        "x": [
+          -5.0,
+          5.0
+        ],
+        "y": [
+          -1.0,
+          1.0
+        ],
+        "equal": false,
+        "line": true,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "mark",
+            "parts": [
+              {
+                "low": "a",
+                "high": null,
+                "lowIn": false,
+                "highIn": false
+              }
+            ],
+            "label": "more"
+          },
+          {
+            "kind": "mark",
+            "parts": [
+              {
+                "low": "-1",
+                "high": "5/2",
+                "lowIn": true,
+                "highIn": false
+              }
+            ],
+            "label": ""
+          },
+          {
+            "kind": "mark",
+            "parts": [
+              {
+                "low": null,
+                "high": "-4",
+                "lowIn": false,
+                "highIn": true
+              },
+              {
+                "low": "3",
+                "high": "3",
+                "lowIn": true,
+                "highIn": true
+              },
+              {
+                "low": "4",
+                "high": null,
+                "lowIn": true,
+                "highIn": false
+              }
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [
+          {
+            "name": "a",
+            "value": 1.0,
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.06
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\nmark x > 2",
+      "problem": "graph: needs a line such as number line: -5..5 for its marks",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nnumber line: 0..5\nmark x\nmark 1 > x > 0\nmark x != 2",
+      "problem": "line 3: A mark is written like: mark x > 2, or mark -1 <= x < 3.; line 4: A mark is written like: mark x > 2, or mark -1 <= x < 3.; line 5: A mark is written like: mark x > 2, or mark -1 <= x < 3.",
       "result": {
         "error": "SQ_MATH_GRAPH",
         "message": "This graph can't be drawn.",

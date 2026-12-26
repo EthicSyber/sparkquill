@@ -4,8 +4,8 @@
  * can be compared is listed.
  */
 import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
-import { gcdBig, sortBy } from './rational.js';
-import { NEG_INF, coefficients, factor, factorPoly, onlyThese, polyGcd, polyOf } from './algebra.js';
+import { gcdBig } from './rational.js';
+import { NEG_INF, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges } from './algebra.js';
 import { INF, content, evalf, expand, fromTree, has, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym } from './expr.js';
 import { parse, same } from './syntax.js';
 
@@ -42,7 +42,7 @@ function read(t) {
       return made('word', t[1]);
     case 'or': {
       const parts = t.slice(1).map(read);
-      if (oneLetter(parts)) return made('range', merge(parts.flatMap((p) => p.data)), parts[0].letter);
+      if (oneLetter(parts)) return made('range', mergeRanges(parts.flatMap((p) => p.data)), parts[0].letter);
       if (parts.every((p) => p.kind === 'letters')) {
         return made(
           'cases',
@@ -56,7 +56,7 @@ function read(t) {
       if (!oneLetter(parts)) return join(parts);
       return made(
         'range',
-        parts.slice(1).reduce((out, p) => both(out, p.data), parts[0].data),
+        parts.slice(1).reduce((out, p) => shareRanges(out, p.data), parts[0].data),
         parts[0].letter,
       );
     }
@@ -149,38 +149,6 @@ function relation(t) {
   if (name && !letters(right).length) return made('range', [op[0] === '<' ? [NEG_INF, right, false, op === '<='] : [right, INF, op === '>=', false]], name);
   const f = sub(fromTree(a), right);
   return made('side', [op[0] === '<' ? f : neg(f), op.length === 2]);
-}
-
-const gapOf = (a, b) => (a.key === b.key ? 0 : evalf(a) - evalf(b));
-
-/** Ranges in order, with the ones that touch joined. */
-function merge(rs) {
-  const out = [];
-  for (const r of sortBy(rs, (v) => [evalf(v[0]), !v[2]])) {
-    const a = out.at(-1);
-    const gap = a ? gapOf(r[0], a[1]) : 1;
-    if (gap < 0 || (gap === 0 && (a[3] || r[2]))) {
-      const later = gapOf(r[1], a[1]);
-      if (later > 0 || (later === 0 && r[3])) out[out.length - 1] = [a[0], r[1], a[2], r[3]];
-    } else out.push(r);
-  }
-  return out;
-}
-
-function both(a, b) {
-  const out = [];
-  for (const p of a) {
-    for (const q of b) {
-      const [dl, dh] = [gapOf(p[0], q[0]), gapOf(p[1], q[1])];
-      const low = dl > 0 ? p : q;
-      const high = dh < 0 ? p : q;
-      const lowIn = dl === 0 ? p[2] && q[2] : low[2];
-      const highIn = dh === 0 ? p[3] && q[3] : high[3];
-      const gap = gapOf(high[1], low[0]);
-      if (gap > 0 || (gap === 0 && lowIn && highIn)) out.push([low[0], high[1], lowIn, highIn]);
-    }
-  }
-  return out;
 }
 
 // --- comparing --------------------------------------------------------------

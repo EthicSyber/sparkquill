@@ -3,6 +3,7 @@
 * the lines of a ``math`` block that starts from an equation all have the same solutions
 * a chain of equals signs has the same value all along, for any value of its letters
 * an answer in a list of answers solves the problem with the same number
+* the lines of an inequality have the same solutions too, and a number line shows what its title says
 * a formula with numbers only is true, unless the lesson says that it isn't
 """
 
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TRACKS = [p.parent for p in sorted((ROOT / "academy" / "tracks").glob("*/_track.md")) if parse_front_matter(p.read_text(encoding="utf-8"))[0]["school"] == "Mathematics"]
 LESSONS = [page for track in TRACKS for page in sorted(track.glob("[0-9]*.md"))]
 #: What a lesson calls false.
-FALSE = {"3 = 5", "6 = 5"}
+FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
 INLINE = re.compile(r"\$`(.+?)`\$")
 BLOCK = re.compile(r"^```math\n(.*?)\n```$", re.S | re.M)
@@ -29,17 +30,81 @@ ITEM = re.compile(r"^(\d+)\. (.*)$", re.M)
 
 def typed(tex: str) -> str:
     """LaTeX as somebody would type it into the math tools."""
+    tex = re.sub(r"\\text\{( and | or )\}", r"\1", tex)
     tex = re.sub(r"\\text\{[^{}]*\}", "", tex)
     while (new := re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", tex)) != tex:
         tex = new
-    tex = re.sub(r"\\(left|right)", "", tex)
+    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|")
     tex = tex.replace(r"\cdot", "*").replace(r"\div", "/").replace("{", "(").replace("}", ")").replace("&", "").strip()
     assert "\\" not in tex, f"no way to check {tex}"
     return tex
 
 
 def letters(math: str) -> set[str]:
-    return set(re.findall(r"[A-Za-z]", math))
+    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or) ", " ", math)))
+
+
+def is_inequality(math: str) -> bool:
+    """An inequality, or anything else that ``run`` solves in one go: several parts, or an absolute value."""
+    return bool(re.search(r"[<>|]| or ", math))
+
+
+def assert_same_inequalities(lines: list[str], where: str) -> None:
+    """Every line is true for the same numbers, or the same points, as the last one."""
+    want = run(lines[-1]).text
+    want = {"true": "all real numbers", "false": "no solution"}.get(want, want)
+    for line in lines[:-1]:
+        found = run(line).text
+        assert found == want, f"{where}: {line} gives {found}, and {lines[-1]} gives {want}"
+
+
+def check_inequalities(problem: str, answer: str, asked: list[str], said: list[str], where: str) -> bool:
+    """Check an answer about inequalities. False when it's about something else."""
+    if not any(is_inequality(f) for f in [*asked, *said]):
+        return False
+    words = answer.lower()
+    rules = [f for f in asked if is_inequality(f)]
+    if "Write " in problem and "on the left" not in problem:  # words into signs: only that it can be read, and a plan that fits
+        assert all(run(f).text for f in said if is_inequality(f)), where
+        for point in (p for f in said if (p := pair(f))):
+            assert all(holds(f, point) for f in said if is_inequality(f)), where
+        if "|" in said[0]:
+            assert_same_inequalities(said[:2], where)
+    elif "corner" in problem:
+        corner = pair(said[0])
+        assert corner and all(fits(re.sub("[<>]=?", "=", f), corner, ("x", "y")) for f in rules), where
+        assert all(holds(f, corner) for f in rules) == (" Yes" in answer), where
+    elif "common solution" in problem:
+        ends = [run(f).text.split() for f in rules]  # y > 2x + 5 and y < 2x + 1: parallel, so the heights at 0 decide
+        low, high = (next(run(f"subs({' '.join(e[2:])}, x = 0)").text for e in ends if e[1][0] == sign) for sign in "><")
+        assert (run(f"{low} < {high}").text == "true") == answer.startswith("Yes"), where
+        assert all(holds(f, p) for f in rules for g in said if (p := pair(g))), where
+    elif problem.split(". ", 1)[1].startswith("Is "):
+        point = pair(asked[0])
+        true = all(holds(f, point or (asked[0], "0")) for f in rules)
+        assert true == answer.startswith("Yes"), where
+    elif problem.split(". ", 1)[1].startswith("Dashed"):
+        _, op, _ = run(rules[0]).text.split(" ", 2)
+        assert words.startswith(f"{'solid' if '=' in op else 'dashed'}, {'above' if '>' in op else 'below'}"), where
+    elif problem.split(". ", 1)[1].startswith("Draw"):
+        op, end = re.fullmatch(r"x (<=|>=|<|>) (.+)", rules[0]).groups()
+        assert words.startswith("a filled" if "=" in op else "a hollow") and ("right" if op[0] == ">" else "left") in words and end in typed(answer.replace("$`", "").replace("`$", "")), where
+    elif "every number" in words or "no solution" in words:
+        assert run(asked[0]).text == ("no solution" if "no solution" in words else "all real numbers"), where
+    else:
+        assert_same_inequalities([rules[0], said[0]], where)
+    return True
+
+
+def holds(rule: str, point: tuple[str, str]) -> bool:
+    """Whether an inequality is true for x and y."""
+    return run(put_in(rule, point, ("x", "y"))).text == "true"
+
+
+def put_in(math: str, point: tuple[str, str], names: tuple[str, str]) -> str:
+    for name, value in zip(names, point):
+        math = re.sub(rf"(?<=[0-9A-Za-z)]){name}", f"*({value})", math).replace(name, f"({value})")
+    return math
 
 
 def solutions(equation: str, letter: str) -> str:
@@ -83,10 +148,7 @@ def pair(text: str) -> tuple[str, str] | None:
 
 def fits(equation: str, point: tuple[str, str], names: tuple[str, str]) -> bool:
     """Whether the point makes the equation true."""
-    for name, value in zip(names, point):
-        equation = re.sub(rf"(?<=[0-9A-Za-z)]){name}", f"*({value})", equation)
-        equation = equation.replace(name, f"({value})")
-    return is_same(*equation.split("="))
+    return is_same(*put_in(equation, point, names).split("="))
 
 
 def system_names(equations: list[str]) -> tuple[str, str]:
@@ -180,6 +242,10 @@ def test_a_system_is_solved_by_the_pair_after_it(path):
     parts = re.split(r"```math\n\\begin\{cases\}(.*?)\\end\{cases\}\n```", text)
     for system, after in zip(parts[1::2], parts[2::2]):
         equations = [typed(e) for e in system.split(r"\\")]
+        if is_inequality(equations[0]):  # a point inside comes first, and a point outside after it
+            inside, outside = [p for f in INLINE.findall(after) if r"\text" not in f and (p := pair(typed(f)))][:2]
+            assert all(holds(e, inside) for e in equations) and not all(holds(e, outside) for e in equations), f"{path.name}: {system}"
+            continue
         found = run(f"solve({', '.join(equations)})").text
         if found.count("=") == 1 or found == "no solution":
             assert re.search(r"no solution" if found == "no solution" else r"every point", after), f"{path.name}: {system}"
@@ -210,7 +276,9 @@ def test_every_line_of_a_worked_example_follows(path):
                 assert_same_value(a, b, path.name)
         elif not letters(typed(" ".join(found))):  # a list of facts
             for row in found:
-                assert_same_value(*typed(row).split("="), path.name)
+                assert run(typed(row)).text == "true", f"{path.name}: {row}"
+        elif is_inequality(typed(" ".join(found))):
+            assert_same_inequalities([typed(row) for row in found], path.name)
         else:
             assert_same_solutions([typed(row) for row in found], path.name)
 
@@ -228,7 +296,7 @@ def test_every_answer_solves_its_problem(path):
             problem = f"{number}. {problem}"
             where = f"{path.name} {problem}"
             asked, said = [typed(f) for f in INLINE.findall(problem)], [typed(f) for f in INLINE.findall(answer)]
-            if check_points_and_lines(problem, answer, asked, said, where):
+            if check_inequalities(problem, answer, asked, said, where) or check_points_and_lines(problem, answer, asked, said, where):
                 continue
             if "For which" in problem:  # the answer is a value of another letter
                 name, value = said[0].split("=")
@@ -252,12 +320,23 @@ def test_every_answer_solves_its_problem(path):
 def test_formulas_with_numbers_are_true(path):
     text = BLOCK.sub("", path.read_text(encoding="utf-8"))
     for tex in INLINE.findall(text):
-        if "=" not in tex or tex in FALSE or re.search(r"\\(ne|text|circ)", tex):
+        if not re.search(r"[=<>]|\\[lg]e\b", tex) or tex in FALSE or not re.search(r"\d", tex) or re.search(r"\\(ne|text|circ)", tex):
             continue
         sides = typed(tex).split("=")
-        if not letters(typed(tex)):
+        if not letters(typed(tex)) and is_inequality(typed(tex)):
+            assert run(typed(tex)).text == "true", f"{path.name}: {tex}"
+        elif not letters(typed(tex)):
             for a, b in zip(sides, sides[1:]):
                 assert_same_value(a, b, path.name)
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+def test_a_graph_shows_what_its_title_says(path):
+    for block in re.findall(r"^```graph\n(.*?)\n```$", path.read_text(encoding="utf-8"), re.S | re.M):
+        title = re.search(r"^title: (.+)$", block, re.M)
+        if title and is_inequality(title[1]):
+            drawn = re.search(r"^(?:mark )?([-xy0-9].*[<>=].*)$", re.sub(r"^\w[\w ]*:.*$", "", block, flags=re.M), re.M)
+            assert_same_inequalities([title[1], drawn[1]], f"{path.name}: {title[1]}")
 
 
 def test_the_checks_can_fail():
@@ -278,5 +357,14 @@ def test_the_checks_can_fail():
     ]:
         with pytest.raises(AssertionError):
             check_points_and_lines(problem, answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")
+    for problem, answer in [
+        ("$`2x + 1 > 7`$", "$`x < 3`$"), ("$`-x < 4`$", "$`x \\ge -4`$"), ("$`|x| < 5`$", "$`x < 5`$"), ("$`|x| = 7`$", "$`x = 7`$"),
+        ("$`x > 1`$", "No solution."), ("Is $`-3`$ a solution of $`x > -5`$?", "No"), ("Is $`(1, 2)`$ a solution of $`y > 2x`$?", "Yes"),
+        ("Dashed or solid: $`-y > x`$", "Dashed, above."), ("Draw $`x \\le 1`$", "A hollow end at 1, to the left"),
+        ("Where is the corner of $`y < 3x`$ and $`x + y \\ge 8`$?", "$`(2, 6)`$. Yes"),
+        ("Do $`y > 2x + 5`$ and $`y < 2x + 1`$ have a common solution?", "Yes"),
+    ]:
+        with pytest.raises(AssertionError):
+            check_inequalities(f"1. {problem}", answer, *([typed(f) for f in INLINE.findall(t)] for t in (problem, answer)), "wrong")
     with pytest.raises(MathError):
         solutions("2x + = 3", "x")

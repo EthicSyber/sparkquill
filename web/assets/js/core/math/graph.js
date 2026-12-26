@@ -17,7 +17,9 @@ const SLIDER = /^([a-z]) *= *(.+?) *\((.+?)\.\.(.+?)(?: +step +(.+?))?\)$/s;
 const NAMED = /^([A-Z][0-9]?) *= *(\(.*\))$/s;
 const LABEL = /^(.*?) *"([^"]*)"$/s;
 const FOR = /^(.*?) +for +(?:([a-z]) +in +)?(.+?)\.\.(.+)$/s;
-const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size'];
+const MARK = /^x *(<=|>=|=|<|>) *(.+)$/s;
+const BETWEEN = /^(.+?) *(<=|<) *x *(<=|<) *(.+)$/s;
+const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'number line'];
 const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12], angle: [3, 3] };
 
 const len = (s) => [...s].length;
@@ -196,6 +198,20 @@ function formula(r, word, whole, label) {
   return { kind: 'shade', axis: f[1], op: f[2], value, label };
 }
 
+/** Part of a number line: each end with whether it counts, or null where the part goes on forever. */
+function markPart(r, text) {
+  const out = { low: null, high: null, lowIn: false, highIn: false };
+  const both = BETWEEN.exec(text);
+  const one = both ? null : MARK.exec(text);
+  if (both) Object.assign(out, { low: r.expr(both[1]), lowIn: both[2] === '<=', highIn: both[3] === '<=', high: r.expr(both[4]) });
+  else if (one) {
+    const e = r.expr(one[2]);
+    if (one[1][0] !== '<') Object.assign(out, { low: e, lowIn: one[1] !== '>' });
+    if (one[1][0] !== '>') Object.assign(out, { high: e, highIn: one[1] !== '<' });
+  } else throw wrong('A mark is written like: mark x > 2, or mark -1 <= x < 3.');
+  return out;
+}
+
 function item(r, line) {
   let label = '';
   const named = LABEL.exec(line);
@@ -207,6 +223,7 @@ function item(r, line) {
   const rest = strip(after);
   if (word === 'slider') return slider(r, rest);
   if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
+  if (word === 'mark') return { kind: 'mark', parts: rest.split(' or ').map((p) => markPart(r, p)), label };
   if (Object.hasOwn(SHAPES, word)) {
     const points = operands(rest).map((p) => r.point(p));
     const [low, high] = SHAPES[word];
@@ -236,7 +253,8 @@ function setting(r, out, key, value) {
   if (key === 'alt' || key === 'title') {
     if (len(value) > (key === 'alt' ? 500 : 80)) throw wrong('That is too long.');
     out[key] = value;
-  } else if (key === 'x' || key === 'y') out[key] = r.span(value);
+  } else if (key === 'number line') Object.assign(out, { x: r.span(value), y: [-1, 1], line: true });
+  else if (key === 'x' || key === 'y') out[key] = r.span(value);
   else if (key === 'size') {
     if (value !== 'equal') throw wrong('The only size is equal, for the same scale on both axes.');
     out.equal = true;
@@ -251,7 +269,7 @@ function setting(r, out, key, value) {
 export function parseGraph(text) {
   if (typeof text !== 'string' || len(text) > MAX_GRAPH) throw new GraphError(`A graph is text of at most ${MAX_GRAPH} characters.`);
   const issues = [];
-  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, xstep: null, ystep: null, items: [] };
+  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, line: false, xstep: null, ystep: null, items: [] };
   const r = new Reader();
   let count = 0;
   for (const [n, raw] of text.replaceAll('\r\n', '\n').split('\n').entries()) {
@@ -273,6 +291,9 @@ export function parseGraph(text) {
       onlyThese(err, MathError);
       issues.push({ path: `line ${n + 1}`, message: err.message });
     }
+  }
+  if (!out.line && out.items.some((i) => i.kind === 'mark')) {
+    issues.push({ path: 'graph', message: 'needs a line such as number line: -5..5 for its marks' });
   }
   if (!out.alt) issues.push({ path: 'alt', message: 'is missing: say in words what the graph shows' });
   if (!out.items.length) issues.push({ path: 'graph', message: 'has nothing to draw' });

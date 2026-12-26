@@ -85,6 +85,7 @@ class _Tex:
         if self.depth > MAX_NEST:
             raise MathLimitError("That formula has too many parts inside each other.")
         out: list = []
+        bars: list[int] = []  # places of | signs that wait for their partner
         while True:
             t = self.peek()
             if t in ends:
@@ -95,9 +96,16 @@ class _Tex:
             if node is None:
                 continue
             before = out[-1] if out else None
-            if node[0] == "mo" and node[2] in ("-", "−", "+", "±", "∓") and before and (
-                    before[0] == "mo" and before[2] not in (")", "]", "}", "!", "′", "%", "°", "|", "…", "⟩", "⌋", "⌉") or before[0] == "mspace"):
+            starts = before is None or bars[-1:] == [len(out) - 1] or before[0] == "mspace" or before[0] == "mtext" and before[2][-1:] == "\u00a0" or (
+                before[0] == "mo" and before[2] not in (")", "]", "}", "!", "′", "%", "°", "|", "…", "⟩", "⌋", "⌉"))
+            if before and starts and node[0] == "mo" and node[2] in ("-", "−", "+", "±", "∓"):
                 node = _mo(node[2], form="prefix")
+            if (bar := self._bar(node)) is not None:
+                if starts or not bars:
+                    bars.append(len(out))
+                else:  # a pair, as in |x|: no space inside
+                    self._bar(out[bars.pop()])["form"] = "prefix"
+                    bar["form"] = "postfix"
             if before and before[0] == "mo" and before[2] == "\u2061" and not (node[0] == "mo" and node[2] in ("(", "[", "|")) and node[0] != "mrow":
                 out.append(("mspace", {"width": "0.1667em"}, []))
             out.append(node)
@@ -107,6 +115,13 @@ class _Tex:
         if out and out[-1][0] == "mo" and out[-1][2] == "\u2061":
             out.pop()
         return out
+
+    @staticmethod
+    def _bar(node: tuple) -> dict | None:
+        """The attributes of a | sign, also one with a power."""
+        while node[0] in ("msub", "msup", "msubsup"):
+            node = node[2][0]
+        return node[1] if node[0] == "mo" and node[2] == "|" else None
 
     @staticmethod
     def _function(node: tuple) -> bool:
