@@ -450,6 +450,99 @@
           "circles": 80
         }
       }
+    },
+    {
+      "id": "covering-ground",
+      "name": "Covering ground",
+      "tier": "foothold",
+      "about": "You learned what area is, and turned parallelograms into rectangles.",
+      "needs": {
+        "lessons": [
+          "geometry/ge50-what-area-is",
+          "geometry/ge51-parallelograms-and-triangles"
+        ]
+      }
+    },
+    {
+      "id": "no-height-needed",
+      "name": "No height needed",
+      "tier": "escalation",
+      "about": "You found the area of a triangle from its sides alone.",
+      "needs": {
+        "lessons": [
+          "geometry/ge52-trapezoids-and-kites",
+          "geometry/ge53-triangles-without-a-height"
+        ]
+      }
+    },
+    {
+      "id": "sliced-thin",
+      "name": "Sliced thin",
+      "tier": "escalation",
+      "about": "You cut a polygon into slices, then a circle, and saw where its area comes from.",
+      "needs": {
+        "lessons": [
+          "geometry/ge54-regular-polygons",
+          "geometry/ge55-area-of-a-circle",
+          "geometry/ge56-sectors-and-segments"
+        ]
+      }
+    },
+    {
+      "id": "unfolded",
+      "name": "Unfolded",
+      "tier": "foothold",
+      "about": "You unfolded a box and unrolled a can to measure their surface.",
+      "needs": {
+        "lessons": [
+          "geometry/ge57-prisms-and-cylinders"
+        ]
+      }
+    },
+    {
+      "id": "one-third",
+      "name": "One third",
+      "tier": "escalation",
+      "about": "You cut a cube into three pyramids, and filled a cylinder with three cones.",
+      "needs": {
+        "lessons": [
+          "geometry/ge58-volume",
+          "geometry/ge59-pyramids-and-cones"
+        ]
+      }
+    },
+    {
+      "id": "on-the-tombstone",
+      "name": "On the tombstone",
+      "tier": "escalation",
+      "about": "You found the volume of a sphere the way Archimedes was proudest of.",
+      "needs": {
+        "lessons": [
+          "geometry/ge60-spheres"
+        ]
+      }
+    },
+    {
+      "id": "some-assembly-required",
+      "name": "Some assembly required",
+      "tier": "foothold",
+      "about": "You took a silo apart into solids, and weighed a ball without a scale.",
+      "needs": {
+        "lessons": [
+          "geometry/ge61-solids-put-together"
+        ]
+      }
+    },
+    {
+      "id": "filled-to-the-brim",
+      "name": "Filled to the brim",
+      "tier": "escalation",
+      "about": "You typed your way through area and volume, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "area-and-volume": 80
+        }
+      }
     }
   ]
 }

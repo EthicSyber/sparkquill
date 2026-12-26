@@ -23,6 +23,8 @@ const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'grid', 'numbe
 const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12], angle: [3, 3], ray: [2, 2], equal: [2, 2], parallel: [2, 2] };
 /** These can start with how many strokes the mark has. */
 const MARKS = new Set(['angle', 'equal', 'parallel']);
+/** What `dashed` can stand in front of. */
+const DASHED = ['segment', 'line', 'ray', 'curve'];
 
 const len = (s) => [...s].length;
 const strip = (s) => s.replace(/^ +| +$/g, '');
@@ -223,6 +225,10 @@ function item(r, line) {
   }
   const [word, , after] = partition(line, ' ');
   const rest = strip(after);
+  if (word === 'dashed') {
+    if (!DASHED.includes(partition(rest, ' ')[0])) throw wrong('Only a segment, a line, a ray or a curve can be dashed.');
+    return { ...item(r, rest), label, dashed: true };
+  }
   if (word === 'slider') return slider(r, rest);
   if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
   if (word === 'mark') return { kind: 'mark', parts: rest.split(' or ').map((p) => markPart(r, p)), label };

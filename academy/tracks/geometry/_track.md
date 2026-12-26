@@ -4,7 +4,7 @@ summary: "Learn geometry one idea at a time, from a single point to proofs you w
 project: angles, congruent triangles and polygons, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles, circles]
+decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles, circles, area-and-volume]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -27,7 +27,7 @@ Draw along. A sketch by hand, with the names of the points and everything you kn
 
 Where a picture has a slider or a ringed point, move it and watch what changes and what doesn't. The things that **don't** change are the ones worth a rule.
 
-After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [Endless right triangles](/decks/generate:right-triangles) and [Endless circles](/decks/generate:circles) have new numbers on every run.
+After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [Endless right triangles](/decks/generate:right-triangles), [Endless circles](/decks/generate:circles) and [Endless area and volume](/decks/generate:area) have new numbers on every run.
 
 ## The path
 
@@ -111,6 +111,23 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [End
 | GE48 | The way around is pi times the diameter |
 | GE49 | Every triangle has a circle through its corners and one that touches its sides |
 
+### Unit 7: Area and volume
+
+| Lesson | The new idea |
+|---|---|
+| GE50 | Area counts squares, and pieces add up |
+| GE51 | Push a parallelogram, and its area stays. A triangle is half of one |
+| GE52 | One diagonal cuts a trapezoid into two triangles with the same height |
+| GE53 | Three sides, or two and an angle, fix the area |
+| GE54 | A regular polygon is cut into equal slices |
+| GE55 | Thin slices of a circle make a rectangle |
+| GE56 | A slice is its share of the circle |
+| GE57 | Unfold a solid, and its surface lies flat |
+| GE58 | Volume is one layer times the height |
+| GE59 | Whatever comes to a point holds a third |
+| GE60 | Half a sphere is a cylinder without a cone |
+| GE61 | Volumes add up, but surfaces lose what's hidden |
+
 ### What comes next
 
-How much paint does a wall need, and how much water fits into a tank? That's about area and volume. The last unit puts shapes on a grid and moves them.
+The last unit puts shapes on a grid and moves them: coordinates, reflections, turns and symmetry.

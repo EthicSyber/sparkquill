@@ -82,7 +82,7 @@ function prepare(graph) {
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
     const isPlain = ['point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
     // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
-    const isSide = graph.bare && ['segment', 'line', 'ray', 'vector'].includes(item.kind);
+    const isSide = graph.bare && ['segment', 'line', 'ray', 'vector', 'curve'].includes(item.kind);
     if (graph.bare && !series) series = 1;
     if (isSide) out.series = 0;
     else out.series = isPlain ? null : series++ % SERIES;
@@ -213,7 +213,7 @@ class Drawing {
     this.front = s('g');
   }
 
-  stroke(item, d, className = 'graph__line') {
+  stroke(item, d, className = item.dashed ? 'graph__line graph__line--open' : 'graph__line') {
     this.back.append(s('path', { class: `${className} viz-c${item.series}`, d }));
   }
 

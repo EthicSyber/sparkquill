@@ -38,6 +38,7 @@ _MARK = re.compile(r"^x[ ]*(<=|>=|=|<|>)[ ]*(.+)$")
 _BETWEEN = re.compile(r"^(.+?)[ ]*(<=|<)[ ]*x[ ]*(<=|<)[ ]*(.+)$")
 _KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "grid", "number line")
 _SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3), "ray": (2, 2), "equal": (2, 2), "parallel": (2, 2)}
+_DASHED = ("segment", "line", "ray", "curve")   # what `dashed` can stand in front of
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
 
 
@@ -164,6 +165,10 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
             raise MathSyntaxError("A label can have at most 60 characters.")
     word, _, rest = line.partition(" ")
     rest = rest.strip(" ")
+    if word == "dashed":
+        if rest.partition(" ")[0] not in _DASHED:
+            raise MathSyntaxError("Only a segment, a line, a ray or a curve can be dashed.")
+        return {**_item(r, rest), "label": label, "dashed": True}
     if word == "slider":
         m = _SLIDER.match(rest)
         if not m or m.group(1) in "xyte" or m.group(1) == "i":

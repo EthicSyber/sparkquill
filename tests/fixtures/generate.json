@@ -13134,22 +13134,1328 @@
       "explanation": "The whole circle is $`2 \\cdot 54 \\cdot \\pi = 108\\pi`$ long, and the arc is one part in 9 of it."
     },
     {
-      "id": "angle-letter-t-9e379924",
+      "id": "area-triangle-t-9e379924",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 3x - 6`$",
+      "prompt": "A triangle has a base of 10 and a height of 4. How large is its area?",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "20"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`10 \\cdot 4 \\div 2 = 20`$."
+    },
+    {
+      "id": "area-triangle-t-3c6f12d5",
+      "type": "command",
+      "prompt": "A triangle has a base of 3 and a height of 8. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`3 \\cdot 8 \\div 2 = 12`$."
+    },
+    {
+      "id": "area-triangle-t-daa68c86",
+      "type": "command",
+      "prompt": "A triangle has a base of 18 and a height of 11. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`18 \\cdot 11 \\div 2 = 99`$."
+    },
+    {
+      "id": "area-triangle-t-78de0637",
+      "type": "command",
+      "prompt": "A triangle has a base of 4 and a height of 18. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`4 \\cdot 18 \\div 2 = 36`$."
+    },
+    {
+      "id": "area-triangle-c-9e379924",
+      "type": "multiple-choice",
+      "prompt": "A triangle has a base of 10 and a height of 4. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`10 \\cdot 4 \\div 2 = 20`$."
+    },
+    {
+      "id": "area-triangle-c-3c6f12d5",
+      "type": "multiple-choice",
+      "prompt": "A triangle has a base of 3 and a height of 8. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`3 \\cdot 8 \\div 2 = 12`$."
+    },
+    {
+      "id": "area-triangle-c-daa68c86",
+      "type": "multiple-choice",
+      "prompt": "A triangle has a base of 18 and a height of 11. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`58`$"
+        },
+        {
+          "id": "C",
+          "text": "$`99`$"
+        },
+        {
+          "id": "D",
+          "text": "$`198`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`18 \\cdot 11 \\div 2 = 99`$."
+    },
+    {
+      "id": "area-triangle-c-78de0637",
+      "type": "multiple-choice",
+      "prompt": "A triangle has a base of 4 and a height of 18. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "It's half of base times height: $`4 \\cdot 18 \\div 2 = 36`$."
+    },
+    {
+      "id": "area-trapezoid-t-9e379985",
+      "type": "command",
+      "prompt": "A trapezoid has bases of 9 and 5 and a height of 9. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(9 + 5) \\div 2 \\cdot 9 = 63`$."
+    },
+    {
+      "id": "area-trapezoid-t-3c6f1336",
+      "type": "command",
+      "prompt": "A trapezoid has bases of 6 and 4 and a height of 6. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(6 + 4) \\div 2 \\cdot 6 = 30`$."
+    },
+    {
+      "id": "area-trapezoid-t-daa68ce7",
+      "type": "command",
+      "prompt": "A trapezoid has bases of 12 and 6 and a height of 6. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(12 + 6) \\div 2 \\cdot 6 = 54`$."
+    },
+    {
+      "id": "area-trapezoid-t-78de0698",
+      "type": "command",
+      "prompt": "A trapezoid has bases of 17 and 5 and a height of 9. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(17 + 5) \\div 2 \\cdot 9 = 99`$."
+    },
+    {
+      "id": "area-trapezoid-c-9e379985",
+      "type": "multiple-choice",
+      "prompt": "A trapezoid has bases of 9 and 5 and a height of 9. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`63`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`126`$"
+        },
+        {
+          "id": "D",
+          "text": "$`81`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(9 + 5) \\div 2 \\cdot 9 = 63`$."
+    },
+    {
+      "id": "area-trapezoid-c-3c6f1336",
+      "type": "multiple-choice",
+      "prompt": "A trapezoid has bases of 6 and 4 and a height of 6. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(6 + 4) \\div 2 \\cdot 6 = 30`$."
+    },
+    {
+      "id": "area-trapezoid-c-daa68ce7",
+      "type": "multiple-choice",
+      "prompt": "A trapezoid has bases of 12 and 6 and a height of 6. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`108`$"
+        },
+        {
+          "id": "C",
+          "text": "$`54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(12 + 6) \\div 2 \\cdot 6 = 54`$."
+    },
+    {
+      "id": "area-trapezoid-c-78de0698",
+      "type": "multiple-choice",
+      "prompt": "A trapezoid has bases of 17 and 5 and a height of 9. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`198`$"
+        },
+        {
+          "id": "B",
+          "text": "$`99`$"
+        },
+        {
+          "id": "C",
+          "text": "$`153`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the sum of the bases, times the height: $`(17 + 5) \\div 2 \\cdot 9 = 99`$."
+    },
+    {
+      "id": "area-diagonals-t-9e3799e6",
+      "type": "command",
+      "prompt": "A rhombus has diagonals of 20 and 17. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "170"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`20 \\cdot 17 \\div 2 = 170`$."
+    },
+    {
+      "id": "area-diagonals-t-3c6f1397",
+      "type": "command",
+      "prompt": "A rhombus has diagonals of 6 and 16. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`6 \\cdot 16 \\div 2 = 48`$."
+    },
+    {
+      "id": "area-diagonals-t-daa68d48",
+      "type": "command",
+      "prompt": "A rhombus has diagonals of 16 and 7. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`16 \\cdot 7 \\div 2 = 56`$."
+    },
+    {
+      "id": "area-diagonals-t-78de06f9",
+      "type": "command",
+      "prompt": "A rhombus has diagonals of 24 and 16. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "192"
+      ],
+      "match": "math",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`24 \\cdot 16 \\div 2 = 192`$."
+    },
+    {
+      "id": "area-diagonals-c-9e3799e6",
+      "type": "multiple-choice",
+      "prompt": "A rhombus has diagonals of 20 and 17. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`340`$"
+        },
+        {
+          "id": "B",
+          "text": "$`74`$"
+        },
+        {
+          "id": "C",
+          "text": "$`170`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`20 \\cdot 17 \\div 2 = 170`$."
+    },
+    {
+      "id": "area-diagonals-c-3c6f1397",
+      "type": "multiple-choice",
+      "prompt": "A rhombus has diagonals of 6 and 16. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`6 \\cdot 16 \\div 2 = 48`$."
+    },
+    {
+      "id": "area-diagonals-c-daa68d48",
+      "type": "multiple-choice",
+      "prompt": "A rhombus has diagonals of 16 and 7. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`112`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`16 \\cdot 7 \\div 2 = 56`$."
+    },
+    {
+      "id": "area-diagonals-c-78de06f9",
+      "type": "multiple-choice",
+      "prompt": "A rhombus has diagonals of 24 and 16. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`384`$"
+        },
+        {
+          "id": "C",
+          "text": "$`192`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Four sides",
+      "difficulty": "intermediate",
+      "explanation": "It's half the product of the diagonals: $`24 \\cdot 16 \\div 2 = 192`$."
+    },
+    {
+      "id": "area-circle-t-9e379a47",
+      "type": "command",
+      "prompt": "A circle has a diameter of 20. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "100pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 10, and $`10^2 = 100`$."
+    },
+    {
+      "id": "area-circle-t-3c6f13f8",
+      "type": "command",
+      "prompt": "A circle has a radius of 11. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "121pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 11, and $`11^2 = 121`$."
+    },
+    {
+      "id": "area-circle-t-daa68da9",
+      "type": "command",
+      "prompt": "A circle has a radius of 11. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "121pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 11, and $`11^2 = 121`$."
+    },
+    {
+      "id": "area-circle-t-78de075a",
+      "type": "command",
+      "prompt": "A circle has a radius of 9. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "81pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 9, and $`9^2 = 81`$."
+    },
+    {
+      "id": "area-circle-c-9e379a47",
+      "type": "multiple-choice",
+      "prompt": "A circle has a diameter of 20. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`400\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 10, and $`10^2 = 100`$."
+    },
+    {
+      "id": "area-circle-c-3c6f13f8",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 11. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`121\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`484\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 11, and $`11^2 = 121`$."
+    },
+    {
+      "id": "area-circle-c-daa68da9",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 11. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`484\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`121\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 11, and $`11^2 = 121`$."
+    },
+    {
+      "id": "area-circle-c-78de075a",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 9. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`324\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 9, and $`9^2 = 81`$."
+    },
+    {
+      "id": "area-sector-t-9e379aa8",
+      "type": "command",
+      "prompt": "A sector has an angle of 60° and a radius of 18. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "54pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`18^2 \\pi = 324\\pi`$, and the sector is one part in 6 of it."
+    },
+    {
+      "id": "area-sector-t-3c6f1459",
+      "type": "command",
+      "prompt": "A sector has an angle of 40° and a radius of 27. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "81pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`27^2 \\pi = 729\\pi`$, and the sector is one part in 9 of it."
+    },
+    {
+      "id": "area-sector-t-daa68e0a",
+      "type": "command",
+      "prompt": "A sector has an angle of 45° and a radius of 24. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "72pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`24^2 \\pi = 576\\pi`$, and the sector is one part in 8 of it."
+    },
+    {
+      "id": "area-sector-t-78de07bb",
+      "type": "command",
+      "prompt": "A sector has an angle of 40° and a radius of 9. How large is its area? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "9pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`9^2 \\pi = 81\\pi`$, and the sector is one part in 9 of it."
+    },
+    {
+      "id": "area-sector-c-9e379aa8",
+      "type": "multiple-choice",
+      "prompt": "A sector has an angle of 60° and a radius of 18. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`108\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`324\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`54\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`18^2 \\pi = 324\\pi`$, and the sector is one part in 6 of it."
+    },
+    {
+      "id": "area-sector-c-3c6f1459",
+      "type": "multiple-choice",
+      "prompt": "A sector has an angle of 40° and a radius of 27. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`162\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`729\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`27^2 \\pi = 729\\pi`$, and the sector is one part in 9 of it."
+    },
+    {
+      "id": "area-sector-c-daa68e0a",
+      "type": "multiple-choice",
+      "prompt": "A sector has an angle of 45° and a radius of 24. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`576\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`24^2 \\pi = 576\\pi`$, and the sector is one part in 8 of it."
+    },
+    {
+      "id": "area-sector-c-78de07bb",
+      "type": "multiple-choice",
+      "prompt": "A sector has an angle of 40° and a radius of 9. How large is its area? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`81\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle has $`9^2 \\pi = 81\\pi`$, and the sector is one part in 9 of it."
+    },
+    {
+      "id": "solid-box-t-9e379b09",
+      "type": "command",
+      "prompt": "A box is 6 by 4 by 2. How large is its surface?",
+      "shell": "answer>",
+      "accept": [
+        "88"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "There are two of each face: $`2 \\cdot (24 + 12 + 8) = 88`$."
+    },
+    {
+      "id": "solid-box-t-3c6f14ba",
+      "type": "command",
+      "prompt": "A box is 3 by 3 by 8. How large is its volume?",
+      "shell": "answer>",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "One layer, times the height: $`3 \\cdot 3 \\cdot 8 = 72`$."
+    },
+    {
+      "id": "solid-box-t-daa68e6b",
+      "type": "command",
+      "prompt": "A box is 7 by 6 by 2. How large is its surface?",
+      "shell": "answer>",
+      "accept": [
+        "136"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "There are two of each face: $`2 \\cdot (42 + 14 + 12) = 136`$."
+    },
+    {
+      "id": "solid-box-t-78de081c",
+      "type": "command",
+      "prompt": "A box is 4 by 3 by 5. How large is its surface?",
+      "shell": "answer>",
+      "accept": [
+        "94"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "There are two of each face: $`2 \\cdot (12 + 20 + 15) = 94`$."
+    },
+    {
+      "id": "solid-box-c-9e379b09",
+      "type": "multiple-choice",
+      "prompt": "A box is 6 by 4 by 2. How large is its surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`88`$"
+        },
+        {
+          "id": "D",
+          "text": "$`89`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "There are two of each face: $`2 \\cdot (24 + 12 + 8) = 88`$."
+    },
+    {
+      "id": "solid-box-c-3c6f14ba",
+      "type": "multiple-choice",
+      "prompt": "A box is 3 by 3 by 8. How large is its volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`144`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`114`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "One layer, times the height: $`3 \\cdot 3 \\cdot 8 = 72`$."
+    },
+    {
+      "id": "solid-box-c-daa68e6b",
+      "type": "multiple-choice",
+      "prompt": "A box is 7 by 6 by 2. How large is its surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`68`$"
+        },
+        {
+          "id": "D",
+          "text": "$`136`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "There are two of each face: $`2 \\cdot (42 + 14 + 12) = 136`$."
+    },
+    {
+      "id": "solid-box-c-78de081c",
+      "type": "multiple-choice",
+      "prompt": "A box is 4 by 3 by 5. How large is its surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "There are two of each face: $`2 \\cdot (12 + 20 + 15) = 94`$."
+    },
+    {
+      "id": "solid-round-t-9e379b6a",
+      "type": "command",
+      "prompt": "A cylinder has a radius of 8 and a height of 9. How large is its volume? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "576pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Base times height: $`8^2 \\pi \\cdot 9 = 576\\pi`$."
+    },
+    {
+      "id": "solid-round-t-3c6f151b",
+      "type": "command",
+      "prompt": "A cone has a radius of 7 and a height of 3. How large is its volume? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "49pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "It's a third of base times height: $`7^2 \\pi \\cdot 3 \\div 3 = 49\\pi`$."
+    },
+    {
+      "id": "solid-round-t-daa68ecc",
+      "type": "command",
+      "prompt": "A cylinder has a radius of 8 and a height of 15. How large is its volume? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "960pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Base times height: $`8^2 \\pi \\cdot 15 = 960\\pi`$."
+    },
+    {
+      "id": "solid-round-t-78de087d",
+      "type": "command",
+      "prompt": "A cone has a radius of 2 and a height of 12. How large is its volume? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "It's a third of base times height: $`2^2 \\pi \\cdot 12 \\div 3 = 16\\pi`$."
+    },
+    {
+      "id": "solid-round-c-9e379b6a",
+      "type": "multiple-choice",
+      "prompt": "A cylinder has a radius of 8 and a height of 9. How large is its volume? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`576\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`73\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`144\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Base times height: $`8^2 \\pi \\cdot 9 = 576\\pi`$."
+    },
+    {
+      "id": "solid-round-c-3c6f151b",
+      "type": "multiple-choice",
+      "prompt": "A cone has a radius of 7 and a height of 3. How large is its volume? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`147\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "It's a third of base times height: $`7^2 \\pi \\cdot 3 \\div 3 = 49\\pi`$."
+    },
+    {
+      "id": "solid-round-c-daa68ecc",
+      "type": "multiple-choice",
+      "prompt": "A cylinder has a radius of 8 and a height of 15. How large is its volume? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`79\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`120\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`960\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`240\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Base times height: $`8^2 \\pi \\cdot 15 = 960\\pi`$."
+    },
+    {
+      "id": "solid-round-c-78de087d",
+      "type": "multiple-choice",
+      "prompt": "A cone has a radius of 2 and a height of 12. How large is its volume? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "It's a third of base times height: $`2^2 \\pi \\cdot 12 \\div 3 = 16\\pi`$."
+    },
+    {
+      "id": "solid-sphere-t-9e379bcb",
+      "type": "command",
+      "prompt": "A sphere has a radius of 3. How large is its volume? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's $`\\frac{4}{3} \\pi \\cdot 3^3 = 36\\pi`$."
+    },
+    {
+      "id": "solid-sphere-t-3c6f157c",
+      "type": "command",
+      "prompt": "A sphere has a radius of 9. How large is its volume? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "972pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's $`\\frac{4}{3} \\pi \\cdot 9^3 = 972\\pi`$."
+    },
+    {
+      "id": "solid-sphere-t-daa68f2d",
+      "type": "command",
+      "prompt": "A sphere has a radius of 12. How large is its surface? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "576pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's four of its largest circles: $`4 \\cdot 12^2 \\pi = 576\\pi`$."
+    },
+    {
+      "id": "solid-sphere-t-78de08de",
+      "type": "command",
+      "prompt": "A sphere has a radius of 9. How large is its surface? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "324pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's four of its largest circles: $`4 \\cdot 9^2 \\pi = 324\\pi`$."
+    },
+    {
+      "id": "solid-sphere-c-9e379bcb",
+      "type": "multiple-choice",
+      "prompt": "A sphere has a radius of 3. How large is its volume? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`108\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's $`\\frac{4}{3} \\pi \\cdot 3^3 = 36\\pi`$."
+    },
+    {
+      "id": "solid-sphere-c-3c6f157c",
+      "type": "multiple-choice",
+      "prompt": "A sphere has a radius of 9. How large is its volume? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2916\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`243\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`972\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`729\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's $`\\frac{4}{3} \\pi \\cdot 9^3 = 972\\pi`$."
+    },
+    {
+      "id": "solid-sphere-c-daa68f2d",
+      "type": "multiple-choice",
+      "prompt": "A sphere has a radius of 12. How large is its surface? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`576\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`288\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's four of its largest circles: $`4 \\cdot 12^2 \\pi = 576\\pi`$."
+    },
+    {
+      "id": "solid-sphere-c-78de08de",
+      "type": "multiple-choice",
+      "prompt": "A sphere has a radius of 9. How large is its surface? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`162\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`324\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "It's four of its largest circles: $`4 \\cdot 9^2 \\pi = 324\\pi`$."
+    },
+    {
+      "id": "angle-letter-t-9e379c2c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (4x + 6) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = x - 6`$. Add $`6`$ to both sides: $`14 = x`$. So $`x = 14`$."
+      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
     },
     {
-      "id": "angle-letter-t-3c6f12d5",
+      "id": "angle-letter-t-3c6f15dd",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 5x - 22`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 84`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 22"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 84`$. Add $`84`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-t-daa68f8e",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (4x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 95 = 180`$. Subtract $`95`$ from both sides: $`5x = 85`$. Then divide by $`5`$: $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-t-78de093f",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 10) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 12"
@@ -13157,141 +14463,115 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 3x - 22`$. Add $`22`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
     },
     {
-      "id": "angle-letter-t-daa68c86",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 12`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 18"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 12`$. Add $`12`$ to both sides: $`18 = x`$. So $`x = 18`$."
-    },
-    {
-      "id": "angle-letter-t-78de0637",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 34`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 10"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 34`$. Add $`34`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
-    },
-    {
-      "id": "angle-letter-c-9e379924",
+      "id": "angle-letter-c-9e379c2c",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 3x - 6`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (4x + 6) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 16`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "B",
-          "text": "$`x = 14`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "C",
-          "text": "$`x = 15`$"
+          "text": "$`x = 16`$"
         },
         {
           "id": "D",
-          "text": "$`x = \\frac{178}{5}`$"
+          "text": "$`x = 36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f15dd",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 84`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 84`$. Add $`84`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-c-daa68f8e",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (4x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = x - 6`$. Add $`6`$ to both sides: $`14 = x`$. So $`x = 14`$."
+      "explanation": "Add like terms: $`5x + 95 = 180`$. Subtract $`95`$ from both sides: $`5x = 85`$. Then divide by $`5`$: $`x = 17`$."
     },
     {
-      "id": "angle-letter-c-3c6f12d5",
+      "id": "angle-letter-c-78de093f",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 5x - 22`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 10) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{188}{7}`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "B",
-          "text": "$`x = -\\frac{8}{3}`$"
-        },
-        {
-          "id": "C",
           "text": "$`x = 13`$"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "$`x = 12`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 3x - 22`$. Add $`22`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
-    },
-    {
-      "id": "angle-letter-c-daa68c86",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 12`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -6`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 19`$"
         },
         {
           "id": "D",
-          "text": "$`x = 18`$"
+          "text": "$`x = 11`$"
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 12`$. Add $`12`$ to both sides: $`18 = x`$. So $`x = 18`$."
-    },
-    {
-      "id": "angle-letter-c-78de0637",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 34`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 16`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = \\frac{52}{3}`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 9`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 34`$. Add $`34`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
     }
   ],
   "runs": [

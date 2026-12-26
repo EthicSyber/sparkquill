@@ -45,6 +45,7 @@ TOPICS = (
     Topic("angles", "Endless angles", "Pairs of angles, lines that cross, parallel lines, and the angles of a triangle.", "math"),
     Topic("right-triangles", "Endless right triangles", "Pythagoras, distances, the altitude, special triangles, and sine, cosine and tangent.", "math"),
     Topic("circles", "Endless circles", "Chords, tangents, arcs, inscribed angles, and lengths around a circle.", "math"),
+    Topic("area", "Endless area and volume", "Triangles, trapezoids, circles, and the surface and volume of solids.", "math"),
 )
 
 
@@ -532,7 +533,7 @@ def _eigrp_metric(rng: Rng) -> Made:
 # --- math ---------------------------------------------------------------------
 # Prompts and explanations hold formulas ($`...`$), typed answers are read as math.
 
-DOT, PM, ROOT, OVER, Y = "\\cdot", "\\pm", "\\sqrt", "\\div", "y"
+DOT, PM, ROOT, OVER, PI, Y = "\\cdot", "\\pm", "\\sqrt", "\\div", "\\pi", "y"
 
 
 def _f(tex: str) -> str:
@@ -1075,6 +1076,12 @@ def _right_ratio(rng: Rng) -> Made:
             "why": f"The {name} is {rule}."}
 
 
+def _with_pi(ask: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question whose answer is a whole number times pi."""
+    return {"prompt": f"{ask} Leave pi in your answer.", "right": _f(f"{right}{PI}"), "accept": [f"{right}pi"], "match": "math",
+            "wrong": [_f(f"{w}{PI}") for w in wrong], "more": [_f(f"{right + w}{PI}") for w in (1, 3, 5, 7)], "why": why}
+
+
 def _circle_chord(rng: Rng) -> Made:
     a, b, c = _triple(rng, 40)
     if rng.int(0, 1):
@@ -1128,9 +1135,70 @@ def _circle_arc(rng: Rng) -> Made:
     n = rng.int(1, 6)
     r, size = part * n, 360 // part  # the arc is 2n pi long
     said = "a half circle" if part == 2 else f"an arc of {size}°"
-    return {"prompt": f"A circle has a radius of {r}. How long is {said}? Leave pi in your answer.", "right": _f(f"{2 * n}\\pi"), "accept": [f"{2 * n}pi"], "match": "math",
-            "wrong": [_f(f"{w}\\pi") for w in (2 * r, n, 4 * n)], "more": [_f(f"{2 * n + w}\\pi") for w in (1, 3, 5, 7)],
-            "why": f"The whole circle is {_f(f'2 {DOT} {r} {DOT} {chr(92)}pi = {2 * r}{chr(92)}pi')} long, and the arc is one part in {part} of it."}
+    return _with_pi(f"A circle has a radius of {r}. How long is {said}?", 2 * n, [2 * r, n, 4 * n],
+                    f"The whole circle is {_f(f'2 {DOT} {r} {DOT} {PI} = {2 * r}{PI}')} long, and the arc is one part in {part} of it.")
+
+
+def _area_triangle(rng: Rng) -> Made:
+    b, h = 2 * rng.int(2, 15), rng.int(3, 20)
+    if rng.int(0, 1):
+        b, h = h, b
+    return _length(f"A triangle has a base of {b} and a height of {h}. How large is its area?", b * h // 2, [b * h, b + h, 2 * (b + h)],
+                   f"It's half of base times height: {_f(f'{b} {DOT} {h} {OVER} 2 = {b * h // 2}')}.")
+
+
+def _area_trapezoid(rng: Rng) -> Made:
+    a, h = rng.int(3, 15), rng.int(2, 12)
+    b = a + 2 * rng.int(1, 6)
+    return _length(f"A trapezoid has bases of {b} and {a} and a height of {h}. How large is its area?", (a + b) * h // 2, [(a + b) * h, a * h, b * h],
+                   f"It's half the sum of the bases, times the height: {_f(f'({b} + {a}) {OVER} 2 {DOT} {h} = {(a + b) * h // 2}')}.")
+
+
+def _area_diagonals(rng: Rng) -> Made:
+    e, f = 2 * rng.int(2, 12), rng.int(3, 20)
+    return _length(f"A {rng.pick(('kite', 'rhombus'))} has diagonals of {e} and {f}. How large is its area?", e * f // 2, [e * f, e + f, 2 * (e + f)],
+                   f"It's half the product of the diagonals: {_f(f'{e} {DOT} {f} {OVER} 2 = {e * f // 2}')}.")
+
+
+def _area_circle(rng: Rng) -> Made:
+    r = rng.int(3, 15)
+    given = f"diameter of {2 * r}" if rng.int(0, 1) else f"radius of {r}"
+    return _with_pi(f"A circle has a {given}. How large is its area?", r * r, [2 * r, 4 * r * r, r], f"The radius is {r}, and {_f(f'{r}^2 = {r * r}')}.")
+
+
+def _area_sector(rng: Rng) -> Made:
+    part, n = rng.pick((2, 3, 4, 6, 8, 9)), rng.int(1, 3)
+    r = part * n
+    return _with_pi(f"A sector has an angle of {360 // part}° and a radius of {r}. How large is its area?", part * n * n, [r * r, 2 * n, 2 * part * n * n],
+                    f"The whole circle has {_f(f'{r}^2 {PI} = {r * r}{PI}')}, and the sector is one part in {part} of it.")
+
+
+def _solid_box(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 9), rng.int(2, 9), rng.int(2, 9)
+    half, whole = a * b + a * c + b * c, a * b * c
+    if rng.int(0, 1):
+        return _length(f"A box is {a} by {b} by {c}. How large is its volume?", whole, [2 * half, a + b + c, 2 * whole], f"One layer, times the height: {_f(f'{a} {DOT} {b} {DOT} {c} = {whole}')}.")
+    return _length(f"A box is {a} by {b} by {c}. How large is its surface?", 2 * half, [half, whole, 4 * (a + b + c)],
+                   f"There are two of each face: {_f(f'2 {DOT} ({a * b} + {a * c} + {b * c}) = {2 * half}')}.")
+
+
+def _solid_round(rng: Rng) -> Made:
+    r, h = rng.int(2, 9), 3 * rng.int(1, 5)
+    whole = r * r * h
+    if rng.int(0, 1):
+        return _with_pi(f"A cylinder has a radius of {r} and a height of {h}. How large is its volume?", whole, [2 * r * h, r * h, r * r + h],
+                        f"Base times height: {_f(f'{r}^2 {PI} {DOT} {h} = {whole}{PI}')}.")
+    return _with_pi(f"A cone has a radius of {r} and a height of {h}. How large is its volume?", whole // 3, [whole, r * h, 2 * r * h],
+                    f"It's a third of base times height: {_f(f'{r}^2 {PI} {DOT} {h} {OVER} 3 = {whole // 3}{PI}')}.")
+
+
+def _solid_sphere(rng: Rng) -> Made:
+    r = 3 * rng.int(1, 5)
+    surface = 4 * r * r
+    if rng.int(0, 1):
+        return _with_pi(f"A sphere has a radius of {r}. How large is its surface?", surface, [r * r, 2 * r * r, 4 * r], f"It's four of its largest circles: {_f(f'4 {DOT} {r}^2 {PI} = {surface}{PI}')}.")
+    volume = surface * r // 3
+    return _with_pi(f"A sphere has a radius of {r}. How large is its volume?", volume, [r ** 3, surface * r, r ** 3 // 3], f"It's {_f(f'{_frac(4, 3)} {PI} {DOT} {r}^3 = {volume}{PI}')}.")
 
 
 def _angle_letter(rng: Rng) -> Made:
@@ -1242,6 +1310,14 @@ KINDS: dict[str, Kind] = {
     "circle-cross": Kind("circles", "Lines that cross", "advanced", _circle_cross),
     "circle-products": Kind("circles", "Lines that cross", "advanced", _circle_products),
     "circle-arc": Kind("circles", "Lengths with pi", "intermediate", _circle_arc),
+    "area-triangle": Kind("area", "Triangles", "entry", _area_triangle),
+    "area-trapezoid": Kind("area", "Four sides", "intermediate", _area_trapezoid),
+    "area-diagonals": Kind("area", "Four sides", "intermediate", _area_diagonals),
+    "area-circle": Kind("area", "Circles", "entry", _area_circle),
+    "area-sector": Kind("area", "Circles", "intermediate", _area_sector),
+    "solid-box": Kind("area", "Solids", "entry", _solid_box),
+    "solid-round": Kind("area", "Solids", "intermediate", _solid_round),
+    "solid-sphere": Kind("area", "Solids", "advanced", _solid_sphere),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

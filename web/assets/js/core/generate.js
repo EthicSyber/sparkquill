@@ -653,6 +653,8 @@ const { abs } = Math;
 const SOLVE = 'Solve for x.';
 const ROOT = '\\sqrt';
 const DOT = '\\cdot';
+const OVER = '\\div';
+const PI = '\\pi';
 /** A formula in a sentence. */
 const f = (tex) => `$\`${tex}\`$`;
 /** The remainder with the sign of the divisor, as in Python. */
@@ -1473,6 +1475,19 @@ function rightRatio(rng) {
   };
 }
 
+/** A question whose answer is a whole number times pi. */
+function withPi(ask, right, wrong, why) {
+  return {
+    prompt: `${ask} Leave pi in your answer.`,
+    right: f(`${right}${PI}`),
+    accept: [`${right}pi`],
+    match: 'math',
+    wrong: wrong.map((w) => f(`${w}${PI}`)),
+    more: [1, 3, 5, 7].map((n) => f(`${right + n}${PI}`)),
+    why,
+  };
+}
+
 function circleChord(rng) {
   const [a, b, c] = triple(rng, 40);
   if (rng.int(0, 1)) {
@@ -1565,15 +1580,120 @@ function circleArc(rng) {
   const n = rng.int(1, 6);
   const r = part * n; // the arc is 2n pi long
   const said = part === 2 ? 'a half circle' : `an arc of ${360 / part}°`;
-  return {
-    prompt: `A circle has a radius of ${r}. How long is ${said}? Leave pi in your answer.`,
-    right: f(`${2 * n}\\pi`),
-    accept: [`${2 * n}pi`],
-    match: 'math',
-    wrong: [2 * r, n, 4 * n].map((w) => f(`${w}\\pi`)),
-    more: [1, 3, 5, 7].map((w) => f(`${2 * n + w}\\pi`)),
-    why: `The whole circle is ${f(`2 ${DOT} ${r} ${DOT} \\pi = ${2 * r}\\pi`)} long, and the arc is one part in ${part} of it.`,
-  };
+  return withPi(
+    `A circle has a radius of ${r}. How long is ${said}?`,
+    2 * n,
+    [2 * r, n, 4 * n],
+    `The whole circle is ${f(`2 ${DOT} ${r} ${DOT} ${PI} = ${2 * r}${PI}`)} long, and the arc is one part in ${part} of it.`,
+  );
+}
+
+function areaTriangle(rng) {
+  let [b, h] = [2 * rng.int(2, 15), rng.int(3, 20)];
+  if (rng.int(0, 1)) [b, h] = [h, b];
+  return length(
+    `A triangle has a base of ${b} and a height of ${h}. How large is its area?`,
+    (b * h) / 2,
+    [b * h, b + h, 2 * (b + h)],
+    `It's half of base times height: ${f(`${b} ${DOT} ${h} ${OVER} 2 = ${(b * h) / 2}`)}.`,
+  );
+}
+
+function areaTrapezoid(rng) {
+  const [a, h] = [rng.int(3, 15), rng.int(2, 12)];
+  const b = a + 2 * rng.int(1, 6);
+  const size = ((a + b) * h) / 2;
+  return length(
+    `A trapezoid has bases of ${b} and ${a} and a height of ${h}. How large is its area?`,
+    size,
+    [2 * size, a * h, b * h],
+    `It's half the sum of the bases, times the height: ${f(`(${b} + ${a}) ${OVER} 2 ${DOT} ${h} = ${size}`)}.`,
+  );
+}
+
+function areaDiagonals(rng) {
+  const [d, e] = [2 * rng.int(2, 12), rng.int(3, 20)];
+  return length(
+    `A ${rng.pick(['kite', 'rhombus'])} has diagonals of ${d} and ${e}. How large is its area?`,
+    (d * e) / 2,
+    [d * e, d + e, 2 * (d + e)],
+    `It's half the product of the diagonals: ${f(`${d} ${DOT} ${e} ${OVER} 2 = ${(d * e) / 2}`)}.`,
+  );
+}
+
+function areaCircle(rng) {
+  const r = rng.int(3, 15);
+  const given = rng.int(0, 1) ? `diameter of ${2 * r}` : `radius of ${r}`;
+  return withPi(`A circle has a ${given}. How large is its area?`, r * r, [2 * r, 4 * r * r, r], `The radius is ${r}, and ${f(`${r}^2 = ${r * r}`)}.`);
+}
+
+function areaSector(rng) {
+  const [part, n] = [rng.pick([2, 3, 4, 6, 8, 9]), rng.int(1, 3)];
+  const r = part * n;
+  return withPi(
+    `A sector has an angle of ${360 / part}° and a radius of ${r}. How large is its area?`,
+    part * n * n,
+    [r * r, 2 * n, 2 * part * n * n],
+    `The whole circle has ${f(`${r}^2 ${PI} = ${r * r}${PI}`)}, and the sector is one part in ${part} of it.`,
+  );
+}
+
+function solidBox(rng) {
+  const [a, b, c] = [rng.int(2, 9), rng.int(2, 9), rng.int(2, 9)];
+  const [half, whole] = [a * b + a * c + b * c, a * b * c];
+  if (rng.int(0, 1)) {
+    return length(
+      `A box is ${a} by ${b} by ${c}. How large is its volume?`,
+      whole,
+      [2 * half, a + b + c, 2 * whole],
+      `One layer, times the height: ${f(`${a} ${DOT} ${b} ${DOT} ${c} = ${whole}`)}.`,
+    );
+  }
+  return length(
+    `A box is ${a} by ${b} by ${c}. How large is its surface?`,
+    2 * half,
+    [half, whole, 4 * (a + b + c)],
+    `There are two of each face: ${f(`2 ${DOT} (${a * b} + ${a * c} + ${b * c}) = ${2 * half}`)}.`,
+  );
+}
+
+function solidRound(rng) {
+  const [r, h] = [rng.int(2, 9), 3 * rng.int(1, 5)];
+  const whole = r * r * h;
+  if (rng.int(0, 1)) {
+    return withPi(
+      `A cylinder has a radius of ${r} and a height of ${h}. How large is its volume?`,
+      whole,
+      [2 * r * h, r * h, r * r + h],
+      `Base times height: ${f(`${r}^2 ${PI} ${DOT} ${h} = ${whole}${PI}`)}.`,
+    );
+  }
+  return withPi(
+    `A cone has a radius of ${r} and a height of ${h}. How large is its volume?`,
+    whole / 3,
+    [whole, r * h, 2 * r * h],
+    `It's a third of base times height: ${f(`${r}^2 ${PI} ${DOT} ${h} ${OVER} 3 = ${whole / 3}${PI}`)}.`,
+  );
+}
+
+function solidSphere(rng) {
+  const r = 3 * rng.int(1, 5);
+  const surface = 4 * r * r;
+  if (rng.int(0, 1)) {
+    return withPi(
+      `A sphere has a radius of ${r}. How large is its surface?`,
+      surface,
+      [r * r, 2 * r * r, 4 * r],
+      `It's four of its largest circles: ${f(`4 ${DOT} ${r}^2 ${PI} = ${surface}${PI}`)}.`,
+    );
+  }
+  const volume = (surface * r) / 3;
+  return withPi(
+    `A sphere has a radius of ${r}. How large is its volume?`,
+    volume,
+    [r ** 3, surface * r, r ** 3 / 3],
+    `It's ${f(`${frac(4, 3)} ${PI} ${DOT} ${r}^3 = ${volume}${PI}`)}.`,
+  );
 }
 
 function angleLetter(rng) {
@@ -1697,6 +1817,14 @@ export const KINDS = Object.freeze({
   'circle-cross': kind('circles', 'Lines that cross', 'advanced', circleCross),
   'circle-products': kind('circles', 'Lines that cross', 'advanced', circleProducts),
   'circle-arc': kind('circles', 'Lengths with pi', 'intermediate', circleArc),
+  'area-triangle': kind('area', 'Triangles', 'entry', areaTriangle),
+  'area-trapezoid': kind('area', 'Four sides', 'intermediate', areaTrapezoid),
+  'area-diagonals': kind('area', 'Four sides', 'intermediate', areaDiagonals),
+  'area-circle': kind('area', 'Circles', 'entry', areaCircle),
+  'area-sector': kind('area', 'Circles', 'intermediate', areaSector),
+  'solid-box': kind('area', 'Solids', 'entry', solidBox),
+  'solid-round': kind('area', 'Solids', 'intermediate', solidRound),
+  'solid-sphere': kind('area', 'Solids', 'advanced', solidSphere),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

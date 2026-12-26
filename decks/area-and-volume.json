@@ -1,0 +1,481 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "area-and-volume",
+  "title": "Area and Volume",
+  "description": "Work out areas, surfaces and volumes, from rectangles to spheres. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "area-l-shape",
+      "type": "command",
+      "prompt": "A rectangle of 12 by 9 has a corner of 4 by 5 cut out. How large is the area that's left?",
+      "accept": [
+        "88"
+      ],
+      "match": "math",
+      "category": "Area",
+      "difficulty": "entry",
+      "explanation": "$`12 \\cdot 9 - 4 \\cdot 5 = 88`$"
+    },
+    {
+      "id": "area-perimeter",
+      "type": "command",
+      "prompt": "A rectangle has a perimeter of 34, and one side is 5. How large is its area?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Area",
+      "difficulty": "intermediate",
+      "explanation": "The other side is $`17 - 5 = 12`$."
+    },
+    {
+      "id": "area-units",
+      "type": "command",
+      "prompt": "How many square centimeters are 0.3 square meters?",
+      "accept": [
+        "3000"
+      ],
+      "match": "math",
+      "category": "Area",
+      "difficulty": "entry",
+      "explanation": "One square meter has $`100 \\cdot 100 = 10000`$ of them."
+    },
+    {
+      "id": "area-diagonal",
+      "type": "command",
+      "prompt": "A rectangle has a diagonal of 25 and a side of 7. How large is its area?",
+      "accept": [
+        "168"
+      ],
+      "match": "math",
+      "category": "Area",
+      "difficulty": "advanced",
+      "explanation": "The other side is $`\\sqrt{25^2 - 7^2} = 24`$."
+    },
+    {
+      "id": "tri-area",
+      "type": "command",
+      "prompt": "A triangle has a base of 13 and a height of 8. How large is its area?",
+      "accept": [
+        "52"
+      ],
+      "match": "math",
+      "category": "Triangles and parallelograms",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} \\cdot 13 \\cdot 8 = 52`$"
+    },
+    {
+      "id": "tri-height",
+      "type": "command",
+      "prompt": "A triangle has an area of 42 and a base of 12. How large is its height?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Triangles and parallelograms",
+      "difficulty": "intermediate",
+      "explanation": "$`42 \\div 6 = 7`$"
+    },
+    {
+      "id": "par-area",
+      "type": "command",
+      "prompt": "A parallelogram has sides of 12 and 7, and the height on the side of 12 is 6. How large is its area?",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Triangles and parallelograms",
+      "difficulty": "entry",
+      "explanation": "Base times height: $`12 \\cdot 6 = 72`$. The side of 7 doesn't matter."
+    },
+    {
+      "id": "tri-altitude",
+      "type": "command",
+      "prompt": "A right triangle has legs of 15 and 20. How long is the altitude on its hypotenuse?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Triangles and parallelograms",
+      "difficulty": "advanced",
+      "explanation": "The area is 150, and the hypotenuse is 25: $`300 \\div 25 = 12`$."
+    },
+    {
+      "id": "tri-median",
+      "type": "command",
+      "prompt": "A median cuts a triangle into two parts. The triangle has an area of 37. How large is one part?",
+      "accept": [
+        "18.5"
+      ],
+      "match": "math",
+      "category": "Triangles and parallelograms",
+      "difficulty": "intermediate",
+      "explanation": "Both parts have the same area: $`37 \\div 2 = 18.5`$."
+    },
+    {
+      "id": "trap-area",
+      "type": "command",
+      "prompt": "A trapezoid has bases of 15 and 9 and a height of 7. How large is its area?",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Trapezoids and kites",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} \\cdot (15 + 9) \\cdot 7 = 84`$"
+    },
+    {
+      "id": "kite-area",
+      "type": "command",
+      "prompt": "A kite has diagonals of 11 and 18. How large is its area?",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "Trapezoids and kites",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} \\cdot 11 \\cdot 18 = 99`$"
+    },
+    {
+      "id": "rhombus-area",
+      "type": "command",
+      "prompt": "A rhombus has a perimeter of 68 and a diagonal of 16. How large is its area?",
+      "accept": [
+        "240"
+      ],
+      "match": "math",
+      "category": "Trapezoids and kites",
+      "difficulty": "advanced",
+      "explanation": "The side is 17, so half of the other diagonal is $`\\sqrt{17^2 - 8^2} = 15`$. That's $`\\frac{1}{2} \\cdot 16 \\cdot 30`$."
+    },
+    {
+      "id": "trap-base",
+      "type": "command",
+      "prompt": "A trapezoid has an area of 65, a height of 5 and a base of 16. How long is the other base?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Trapezoids and kites",
+      "difficulty": "intermediate",
+      "explanation": "Both bases together are $`130 \\div 5 = 26`$."
+    },
+    {
+      "id": "sine-area",
+      "type": "command",
+      "prompt": "Two sides of a triangle are 12 and 9, with 30° between them. How large is its area?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Without a height",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin 30^\\circ`$ is one half: $`\\frac{1}{2} \\cdot 12 \\cdot 9 \\cdot \\frac{1}{2} = 27`$"
+    },
+    {
+      "id": "heron",
+      "type": "command",
+      "prompt": "A triangle has sides of 10, 13 and 13. How large is its area?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Without a height",
+      "difficulty": "advanced",
+      "explanation": "With $`s = 18`$: $`\\sqrt{18 \\cdot 8 \\cdot 5 \\cdot 5} = 60`$."
+    },
+    {
+      "id": "equilateral",
+      "type": "command",
+      "prompt": "An equilateral triangle has sides of 10. How large is its area? Give a simplified root.",
+      "accept": [
+        "25sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without a height",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{\\sqrt{3}}{4} \\cdot 10^2 = 25\\sqrt{3}`$"
+    },
+    {
+      "id": "inradius",
+      "type": "command",
+      "prompt": "A triangle has an area of 54 and a perimeter of 36. How long is the radius of its inscribed circle?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Without a height",
+      "difficulty": "advanced",
+      "explanation": "Half the perimeter is 18, and $`54 \\div 18 = 3`$."
+    },
+    {
+      "id": "polygon-area",
+      "type": "command",
+      "prompt": "A regular polygon has 9 sides of 4 each and an apothem of 5.5. How large is its area?",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "Without a height",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 5.5 \\cdot 36 = 99`$"
+    },
+    {
+      "id": "circle-area",
+      "type": "command",
+      "prompt": "A circle has a diameter of 18. How large is its area? Leave pi in your answer.",
+      "accept": [
+        "81pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "The radius is 9: $`\\pi \\cdot 9^2 = 81\\pi`$."
+    },
+    {
+      "id": "circle-from-way",
+      "type": "command",
+      "prompt": "A circle has a circumference of $`24\\pi`$. How large is its area? Leave pi in your answer.",
+      "accept": [
+        "144pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The radius is 12."
+    },
+    {
+      "id": "ring",
+      "type": "command",
+      "prompt": "A ring has an outer radius of 13 and an inner radius of 12. How large is its area? Leave pi in your answer.",
+      "accept": [
+        "25pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi \\cdot (13^2 - 12^2) = 25\\pi`$"
+    },
+    {
+      "id": "sector",
+      "type": "command",
+      "prompt": "A sector has 45°, and the radius is 16. How large is its area? Leave pi in your answer.",
+      "accept": [
+        "32pi"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "It's an eighth of $`256\\pi`$."
+    },
+    {
+      "id": "segment",
+      "type": "command",
+      "prompt": "The radius is 8, and the angle at the center is 90°. How large is the segment between the chord and the arc? Leave pi in your answer.",
+      "accept": [
+        "16pi-32"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "advanced",
+      "explanation": "A quarter of $`64\\pi`$, minus the triangle, $`\\frac{1}{2} \\cdot 8 \\cdot 8`$."
+    },
+    {
+      "id": "box-surface",
+      "type": "command",
+      "prompt": "A box is 8 by 3 by 5. How large is its surface?",
+      "accept": [
+        "158"
+      ],
+      "match": "math",
+      "category": "Prisms and cylinders",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot (8 \\cdot 3 + 8 \\cdot 5 + 3 \\cdot 5) = 158`$"
+    },
+    {
+      "id": "cube-edge",
+      "type": "command",
+      "prompt": "A cube has a surface of 384. How large is its volume?",
+      "accept": [
+        "512"
+      ],
+      "match": "math",
+      "category": "Prisms and cylinders",
+      "difficulty": "intermediate",
+      "explanation": "One face has 64, so an edge is 8, and $`8^3 = 512`$."
+    },
+    {
+      "id": "prism-volume",
+      "type": "command",
+      "prompt": "The base of a prism is a trapezoid with bases of 5 and 11 and a height of 4. The prism is 10 high. How large is its volume?",
+      "accept": [
+        "320"
+      ],
+      "match": "math",
+      "category": "Prisms and cylinders",
+      "difficulty": "intermediate",
+      "explanation": "The base has an area of 32, and $`32 \\cdot 10 = 320`$."
+    },
+    {
+      "id": "cylinder-volume",
+      "type": "command",
+      "prompt": "A cylinder has a radius of 6 and a height of 5. How large is its volume? Leave pi in your answer.",
+      "accept": [
+        "180pi"
+      ],
+      "match": "math",
+      "category": "Prisms and cylinders",
+      "difficulty": "entry",
+      "explanation": "$`\\pi \\cdot 6^2 \\cdot 5 = 180\\pi`$"
+    },
+    {
+      "id": "cylinder-surface",
+      "type": "command",
+      "prompt": "A cylinder has a radius of 5 and a height of 9. How large is its surface, with both bases? Leave pi in your answer.",
+      "accept": [
+        "140pi"
+      ],
+      "match": "math",
+      "category": "Prisms and cylinders",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot \\pi \\cdot 25 + 2 \\cdot \\pi \\cdot 5 \\cdot 9 = 140\\pi`$"
+    },
+    {
+      "id": "liters",
+      "type": "command",
+      "prompt": "A tank is 1.2 m long, 0.5 m wide and 0.6 m high. How many liters does it hold?",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Prisms and cylinders",
+      "difficulty": "intermediate",
+      "explanation": "It has 0.36 m³, and one cubic meter is 1,000 liters."
+    },
+    {
+      "id": "pyramid-volume",
+      "type": "command",
+      "prompt": "A pyramid has a square base with sides of 7, and it's 12 high. How large is its volume?",
+      "accept": [
+        "196"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{3} \\cdot 7^2 \\cdot 12 = 196`$"
+    },
+    {
+      "id": "cone-volume",
+      "type": "command",
+      "prompt": "A cone has a radius of 5 and a slant height of 13. How large is its volume? Leave pi in your answer.",
+      "accept": [
+        "100pi"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "intermediate",
+      "explanation": "The height is $`\\sqrt{13^2 - 5^2} = 12`$, and $`\\frac{1}{3} \\cdot \\pi \\cdot 25 \\cdot 12 = 100\\pi`$."
+    },
+    {
+      "id": "cone-surface",
+      "type": "command",
+      "prompt": "A cone has a radius of 9 and a height of 12. How large is its surface, with the base? Leave pi in your answer.",
+      "accept": [
+        "216pi"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "advanced",
+      "explanation": "The slant height is 15: $`\\pi \\cdot 81 + \\pi \\cdot 9 \\cdot 15 = 216\\pi`$."
+    },
+    {
+      "id": "sphere-volume",
+      "type": "command",
+      "prompt": "A sphere has a radius of 9. How large is its volume? Leave pi in your answer.",
+      "accept": [
+        "972pi"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4}{3} \\cdot \\pi \\cdot 9^3 = 972\\pi`$"
+    },
+    {
+      "id": "sphere-surface",
+      "type": "command",
+      "prompt": "A sphere has a diameter of 14. How large is its surface? Leave pi in your answer.",
+      "accept": [
+        "196pi"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "entry",
+      "explanation": "The radius is 7: $`4 \\cdot \\pi \\cdot 7^2 = 196\\pi`$."
+    },
+    {
+      "id": "sphere-both",
+      "type": "command",
+      "prompt": "A sphere has a volume of $`36\\pi`$. How large is its surface? Leave pi in your answer.",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "advanced",
+      "explanation": "$`r^3 = 27`$, so the radius is 3, and $`4 \\cdot \\pi \\cdot 3^2 = 36\\pi`$."
+    },
+    {
+      "id": "sphere-in-cylinder",
+      "type": "command",
+      "prompt": "A sphere just fits into a cylinder with a volume of 150. How large is the volume of the sphere?",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Pyramids, cones and spheres",
+      "difficulty": "advanced",
+      "explanation": "The sphere fills two thirds of the cylinder."
+    },
+    {
+      "id": "silo",
+      "type": "command",
+      "prompt": "Half a sphere with a radius of 6 stands on a cylinder with the same radius and a height of 10. How large is the volume of both together? Leave pi in your answer.",
+      "accept": [
+        "504pi"
+      ],
+      "match": "math",
+      "category": "Put together",
+      "difficulty": "advanced",
+      "explanation": "$`\\pi \\cdot 36 \\cdot 10 + \\frac{2}{3} \\cdot \\pi \\cdot 216 = 504\\pi`$"
+    },
+    {
+      "id": "stacked-surface",
+      "type": "command",
+      "prompt": "A cube with edges of 3 stands on a cube with edges of 5. How large is the surface of both together, with the floor?",
+      "accept": [
+        "186"
+      ],
+      "match": "math",
+      "category": "Put together",
+      "difficulty": "advanced",
+      "explanation": "$`6 \\cdot 9 + 6 \\cdot 25 - 2 \\cdot 9 = 186`$"
+    },
+    {
+      "id": "density",
+      "type": "command",
+      "prompt": "An iron plate is 20 cm by 10 cm by 2 cm. Iron weighs 7.9 g per cubic centimeter. How many grams does the plate weigh?",
+      "accept": [
+        "3160"
+      ],
+      "match": "math",
+      "category": "Put together",
+      "difficulty": "intermediate",
+      "explanation": "$`20 \\cdot 10 \\cdot 2 \\cdot 7.9 = 3160`$"
+    }
+  ]
+}

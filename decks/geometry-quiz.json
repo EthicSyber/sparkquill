@@ -5209,6 +5209,1254 @@
       "answer": "B",
       "category": "GE49: The circles of a triangle",
       "explanation": "That point cuts each median in the ratio 2 to 1."
+    },
+    {
+      "id": "ge50-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the area of a shape tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How long the way around it is"
+        },
+        {
+          "id": "B",
+          "text": "How many unit squares fit into it"
+        },
+        {
+          "id": "C",
+          "text": "How long its longest side is"
+        },
+        {
+          "id": "D",
+          "text": "How many corners it has"
+        }
+      ],
+      "answer": "B",
+      "category": "GE50: What area is",
+      "explanation": "The way around is the perimeter."
+    },
+    {
+      "id": "ge50-q2",
+      "type": "multiple-choice",
+      "prompt": "Two rectangles have the same perimeter. What do you know about their areas?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equal"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, they can differ"
+        },
+        {
+          "id": "C",
+          "text": "The longer one has more"
+        },
+        {
+          "id": "D",
+          "text": "The wider one has less"
+        }
+      ],
+      "answer": "B",
+      "category": "GE50: What area is",
+      "explanation": "5 by 5 and 9 by 1 both have a perimeter of 20, with areas of 25 and 9."
+    },
+    {
+      "id": "ge50-q3",
+      "type": "multiple-choice",
+      "prompt": "How many square centimeters are in one square meter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "1,000"
+        },
+        {
+          "id": "C",
+          "text": "1,000,000"
+        },
+        {
+          "id": "D",
+          "text": "10,000"
+        }
+      ],
+      "answer": "D",
+      "category": "GE50: What area is",
+      "explanation": "$`100 \\cdot 100 = 10000`$"
+    },
+    {
+      "id": "ge50-q4",
+      "type": "multiple-choice",
+      "prompt": "A room has the shape of an L. How do you find its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply its two longest sides"
+        },
+        {
+          "id": "B",
+          "text": "Take half of its perimeter"
+        },
+        {
+          "id": "C",
+          "text": "Multiply all six sides"
+        },
+        {
+          "id": "D",
+          "text": "Cut it into two rectangles and add"
+        }
+      ],
+      "answer": "D",
+      "category": "GE50: What area is",
+      "explanation": "Or fill it up to a full rectangle and subtract the missing corner."
+    },
+    {
+      "id": "ge51-q1",
+      "type": "multiple-choice",
+      "prompt": "You push the top of a parallelogram along a line parallel to its base. What happens to the area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows with the slanted side"
+        },
+        {
+          "id": "B",
+          "text": "It shrinks as it leans over"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It doubles"
+        }
+      ],
+      "answer": "C",
+      "category": "GE51: Parallelograms and triangles",
+      "explanation": "Base and height don't change."
+    },
+    {
+      "id": "ge51-q2",
+      "type": "multiple-choice",
+      "prompt": "A parallelogram has sides of 9 and 5 and a height of 4 on the side of 9. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45"
+        },
+        {
+          "id": "B",
+          "text": "20"
+        },
+        {
+          "id": "C",
+          "text": "36"
+        },
+        {
+          "id": "D",
+          "text": "18"
+        }
+      ],
+      "answer": "C",
+      "category": "GE51: Parallelograms and triangles",
+      "explanation": "$`9 \\cdot 4 = 36`$. The side of 5 doesn't matter."
+    },
+    {
+      "id": "ge51-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is there a half in the formula for a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its height is half as long"
+        },
+        {
+          "id": "B",
+          "text": "Two of them make a parallelogram"
+        },
+        {
+          "id": "C",
+          "text": "It has half as many sides as a hexagon"
+        },
+        {
+          "id": "D",
+          "text": "Its base is cut in half"
+        }
+      ],
+      "answer": "B",
+      "category": "GE51: Parallelograms and triangles",
+      "explanation": "Turn a copy around the midpoint of a side."
+    },
+    {
+      "id": "ge51-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a median do to the area of a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It cuts it into two equal parts"
+        },
+        {
+          "id": "B",
+          "text": "It cuts it in the ratio 2 to 1"
+        },
+        {
+          "id": "C",
+          "text": "It cuts off a quarter"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the triangle"
+        }
+      ],
+      "answer": "A",
+      "category": "GE51: Parallelograms and triangles",
+      "explanation": "Both parts have half of the base and the same height."
+    },
+    {
+      "id": "ge52-q1",
+      "type": "multiple-choice",
+      "prompt": "A trapezoid has bases of 6 and 10 and a height of 3. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48"
+        },
+        {
+          "id": "B",
+          "text": "30"
+        },
+        {
+          "id": "C",
+          "text": "180"
+        },
+        {
+          "id": "D",
+          "text": "24"
+        }
+      ],
+      "answer": "D",
+      "category": "GE52: Trapezoids, rhombuses and kites",
+      "explanation": "$`\\frac{1}{2} \\cdot (6 + 10) \\cdot 3 = 24`$"
+    },
+    {
+      "id": "ge52-q2",
+      "type": "multiple-choice",
+      "prompt": "When is the area half the product of the diagonals?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When they cross at a right angle"
+        },
+        {
+          "id": "B",
+          "text": "When they're equally long"
+        },
+        {
+          "id": "C",
+          "text": "When they bisect each other"
+        },
+        {
+          "id": "D",
+          "text": "For every quadrilateral"
+        }
+      ],
+      "answer": "A",
+      "category": "GE52: Trapezoids, rhombuses and kites",
+      "explanation": "So it works for kites, rhombuses and squares."
+    },
+    {
+      "id": "ge52-q3",
+      "type": "multiple-choice",
+      "prompt": "The midsegment of a trapezoid is 8, and its height is 5. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40"
+        },
+        {
+          "id": "B",
+          "text": "20"
+        },
+        {
+          "id": "C",
+          "text": "80"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "A",
+      "category": "GE52: Trapezoids, rhombuses and kites",
+      "explanation": "The midsegment is already half the sum of the bases."
+    },
+    {
+      "id": "ge52-q4",
+      "type": "multiple-choice",
+      "prompt": "How can you measure a field with five corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply its longest and its shortest side"
+        },
+        {
+          "id": "B",
+          "text": "Square its perimeter"
+        },
+        {
+          "id": "C",
+          "text": "Cut it into triangles and add them up"
+        },
+        {
+          "id": "D",
+          "text": "Measure its diagonals and add them"
+        }
+      ],
+      "answer": "C",
+      "category": "GE52: Trapezoids, rhombuses and kites",
+      "explanation": "Every polygon can be cut into triangles."
+    },
+    {
+      "id": "ge53-q1",
+      "type": "multiple-choice",
+      "prompt": "Which angle do you need for $`\\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin C`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one opposite the longer side"
+        },
+        {
+          "id": "B",
+          "text": "The largest one"
+        },
+        {
+          "id": "C",
+          "text": "Any of the three"
+        },
+        {
+          "id": "D",
+          "text": "The one between the two sides"
+        }
+      ],
+      "answer": "D",
+      "category": "GE53: A triangle without a height",
+      "explanation": "The height is $`a \\cdot \\sin C`$."
+    },
+    {
+      "id": "ge53-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`s`$ in Heron's formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The whole perimeter"
+        },
+        {
+          "id": "B",
+          "text": "The longest side"
+        },
+        {
+          "id": "C",
+          "text": "The sum of the squares"
+        },
+        {
+          "id": "D",
+          "text": "Half of the perimeter"
+        }
+      ],
+      "answer": "D",
+      "category": "GE53: A triangle without a height",
+      "explanation": "For 13, 14 and 15, it's 21."
+    },
+    {
+      "id": "ge53-q3",
+      "type": "multiple-choice",
+      "prompt": "Heron's formula has a negative number under the root. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The triangle is obtuse"
+        },
+        {
+          "id": "B",
+          "text": "You have to leave out the minus sign"
+        },
+        {
+          "id": "C",
+          "text": "The area is negative"
+        },
+        {
+          "id": "D",
+          "text": "There's no triangle with these sides"
+        }
+      ],
+      "answer": "D",
+      "category": "GE53: A triangle without a height",
+      "explanation": "One side is longer than the two others together."
+    },
+    {
+      "id": "ge53-q4",
+      "type": "multiple-choice",
+      "prompt": "A triangle has an area of 30 and a perimeter of 30. How large is the radius of its inscribed circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "15"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "B",
+      "category": "GE53: A triangle without a height",
+      "explanation": "The area is radius times half the perimeter: $`30 \\div 15 = 2`$."
+    },
+    {
+      "id": "ge54-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the apothem of a regular polygon end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the middle of a side"
+        },
+        {
+          "id": "B",
+          "text": "At a corner"
+        },
+        {
+          "id": "C",
+          "text": "At the opposite side"
+        },
+        {
+          "id": "D",
+          "text": "On the circle through the corners"
+        }
+      ],
+      "answer": "A",
+      "category": "GE54: Regular polygons",
+      "explanation": "It meets the side at a right angle."
+    },
+    {
+      "id": "ge54-q2",
+      "type": "multiple-choice",
+      "prompt": "Which triangles do you get when you join the center of a regular hexagon to its corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equilateral ones"
+        },
+        {
+          "id": "B",
+          "text": "Right ones"
+        },
+        {
+          "id": "C",
+          "text": "Obtuse ones"
+        },
+        {
+          "id": "D",
+          "text": "Isosceles ones with 45° at the center"
+        }
+      ],
+      "answer": "A",
+      "category": "GE54: Regular polygons",
+      "explanation": "$`360 \\div 6 = 60`$, and two sides are equal."
+    },
+    {
+      "id": "ge54-q3",
+      "type": "multiple-choice",
+      "prompt": "A regular polygon has a perimeter of 30 and an apothem of 4. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120"
+        },
+        {
+          "id": "B",
+          "text": "60"
+        },
+        {
+          "id": "C",
+          "text": "34"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "B",
+      "category": "GE54: Regular polygons",
+      "explanation": "$`\\frac{1}{2} \\cdot 4 \\cdot 30 = 60`$"
+    },
+    {
+      "id": "ge54-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is longer in a regular polygon?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The apothem"
+        },
+        {
+          "id": "B",
+          "text": "They're equally long"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the number of sides"
+        },
+        {
+          "id": "D",
+          "text": "The radius to a corner"
+        }
+      ],
+      "answer": "D",
+      "category": "GE54: Regular polygons",
+      "explanation": "The apothem is the shortest way from the center to the side."
+    },
+    {
+      "id": "ge55-q1",
+      "type": "multiple-choice",
+      "prompt": "A circle has a diameter of 8. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE55: The area of a circle",
+      "explanation": "The radius is 4, and $`4^2 = 16`$."
+    },
+    {
+      "id": "ge55-q2",
+      "type": "multiple-choice",
+      "prompt": "Lay thin slices of a circle side by side, up and down. Which shape do they come close to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rectangle of $`\\pi r`$ by $`r`$"
+        },
+        {
+          "id": "B",
+          "text": "A rectangle of $`2\\pi r`$ by $`r`$"
+        },
+        {
+          "id": "C",
+          "text": "A square with the side $`r`$"
+        },
+        {
+          "id": "D",
+          "text": "A triangle with the height $`2r`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE55: The area of a circle",
+      "explanation": "Half of the circumference lies at the top, and half at the bottom."
+    },
+    {
+      "id": "ge55-q3",
+      "type": "multiple-choice",
+      "prompt": "One pizza is twice as wide as another. How much more is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as much"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$ times as much"
+        },
+        {
+          "id": "C",
+          "text": "8 times as much"
+        },
+        {
+          "id": "D",
+          "text": "4 times as much"
+        }
+      ],
+      "answer": "D",
+      "category": "GE55: The area of a circle",
+      "explanation": "Areas grow with the square of the radius."
+    },
+    {
+      "id": "ge55-q4",
+      "type": "multiple-choice",
+      "prompt": "A ring has radii of 5 and 3. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "GE55: The area of a circle",
+      "explanation": "$`\\pi \\cdot (25 - 9)`$. Subtract the squares, not the radii."
+    },
+    {
+      "id": "ge56-q1",
+      "type": "multiple-choice",
+      "prompt": "A sector has 60°. Which part of the circle's area is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sixth"
+        },
+        {
+          "id": "B",
+          "text": "A third"
+        },
+        {
+          "id": "C",
+          "text": "A quarter"
+        },
+        {
+          "id": "D",
+          "text": "A sixtieth"
+        }
+      ],
+      "answer": "A",
+      "category": "GE56: Sectors and segments",
+      "explanation": "$`360 \\div 60 = 6`$"
+    },
+    {
+      "id": "ge56-q2",
+      "type": "multiple-choice",
+      "prompt": "What's left when you cut the triangle off a sector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A ring"
+        },
+        {
+          "id": "B",
+          "text": "A smaller sector"
+        },
+        {
+          "id": "C",
+          "text": "A half circle"
+        },
+        {
+          "id": "D",
+          "text": "A segment"
+        }
+      ],
+      "answer": "D",
+      "category": "GE56: Sectors and segments",
+      "explanation": "It lies between the chord and the arc."
+    },
+    {
+      "id": "ge56-q3",
+      "type": "multiple-choice",
+      "prompt": "The arc of a sector is 6 long, and the radius is 5. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "11"
+        },
+        {
+          "id": "C",
+          "text": "15"
+        },
+        {
+          "id": "D",
+          "text": "$`30\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE56: Sectors and segments",
+      "explanation": "Half of arc times radius, like a triangle."
+    },
+    {
+      "id": "ge56-q4",
+      "type": "multiple-choice",
+      "prompt": "A shape is a square of 4 by 4 with a half circle on top. Which one is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16 + 4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16 + 2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16 + 8\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16 + 16\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "GE56: Sectors and segments",
+      "explanation": "The radius is 2, and half of $`4\\pi`$ is $`2\\pi`$."
+    },
+    {
+      "id": "ge57-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you recognize the bases of a prism?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're always at the bottom"
+        },
+        {
+          "id": "B",
+          "text": "They're always rectangles"
+        },
+        {
+          "id": "C",
+          "text": "They're congruent and parallel"
+        },
+        {
+          "id": "D",
+          "text": "They're the largest faces"
+        }
+      ],
+      "answer": "C",
+      "category": "GE57: Prisms, cylinders and nets",
+      "explanation": "A tent lies on one of its rectangles, and its bases are at the front and the back."
+    },
+    {
+      "id": "ge57-q2",
+      "type": "multiple-choice",
+      "prompt": "You unroll the label of a can. How long is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As long as its diameter"
+        },
+        {
+          "id": "B",
+          "text": "As long as its height"
+        },
+        {
+          "id": "C",
+          "text": "As long as the circumference of the can"
+        },
+        {
+          "id": "D",
+          "text": "Twice as long as its radius"
+        }
+      ],
+      "answer": "C",
+      "category": "GE57: Prisms, cylinders and nets",
+      "explanation": "And it's as high as the can."
+    },
+    {
+      "id": "ge57-q3",
+      "type": "multiple-choice",
+      "prompt": "A cube has edges of 3. How large is its surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "54"
+        },
+        {
+          "id": "B",
+          "text": "27"
+        },
+        {
+          "id": "C",
+          "text": "36"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "A",
+      "category": "GE57: Prisms, cylinders and nets",
+      "explanation": "6 faces with 9 each."
+    },
+    {
+      "id": "ge57-q4",
+      "type": "multiple-choice",
+      "prompt": "What is a net?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The edges of a solid"
+        },
+        {
+          "id": "B",
+          "text": "A solid, unfolded into a flat shape"
+        },
+        {
+          "id": "C",
+          "text": "The cut through its middle"
+        },
+        {
+          "id": "D",
+          "text": "A solid without its bases"
+        }
+      ],
+      "answer": "B",
+      "category": "GE57: Prisms, cylinders and nets",
+      "explanation": "Its area is the surface of the solid."
+    },
+    {
+      "id": "ge58-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the volume of any prism?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Perimeter of the base times height"
+        },
+        {
+          "id": "B",
+          "text": "A third of base times height"
+        },
+        {
+          "id": "C",
+          "text": "Area of the base times height"
+        },
+        {
+          "id": "D",
+          "text": "Sum of all faces"
+        }
+      ],
+      "answer": "C",
+      "category": "GE58: Volume",
+      "explanation": "One layer, times the number of layers."
+    },
+    {
+      "id": "ge58-q2",
+      "type": "multiple-choice",
+      "prompt": "You push a stack of coins until it leans. What happens to its volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets smaller"
+        },
+        {
+          "id": "B",
+          "text": "It gets larger"
+        },
+        {
+          "id": "C",
+          "text": "It depends on how far it leans"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "GE58: Volume",
+      "explanation": "Every cut through it stays the same. That's Cavalieri's principle."
+    },
+    {
+      "id": "ge58-q3",
+      "type": "multiple-choice",
+      "prompt": "How many liters are in one cubic meter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "10,000"
+        },
+        {
+          "id": "D",
+          "text": "1,000"
+        }
+      ],
+      "answer": "D",
+      "category": "GE58: Volume",
+      "explanation": "A liter is a cube with edges of 10 cm, and $`10^3`$ of them fit in."
+    },
+    {
+      "id": "ge58-q4",
+      "type": "multiple-choice",
+      "prompt": "You double the radius of a can and keep its height. How much more does it hold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as much"
+        },
+        {
+          "id": "B",
+          "text": "4 times as much"
+        },
+        {
+          "id": "C",
+          "text": "8 times as much"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$ times as much"
+        }
+      ],
+      "answer": "B",
+      "category": "GE58: Volume",
+      "explanation": "The base grows by $`2^2`$, and the height stays."
+    },
+    {
+      "id": "ge59-q1",
+      "type": "multiple-choice",
+      "prompt": "A cone and a cylinder have the same base and the same height. How often do you fill the cone to fill the cylinder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 times"
+        },
+        {
+          "id": "B",
+          "text": "3 times"
+        },
+        {
+          "id": "C",
+          "text": "4 times"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$ times"
+        }
+      ],
+      "answer": "B",
+      "category": "GE59: Pyramids and cones",
+      "explanation": "The cone holds exactly a third."
+    },
+    {
+      "id": "ge59-q2",
+      "type": "multiple-choice",
+      "prompt": "Which height do you need for the volume of a cone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one along the outside"
+        },
+        {
+          "id": "B",
+          "text": "The longer one of both"
+        },
+        {
+          "id": "C",
+          "text": "The one straight down from the apex"
+        },
+        {
+          "id": "D",
+          "text": "Either of them"
+        }
+      ],
+      "answer": "C",
+      "category": "GE59: Pyramids and cones",
+      "explanation": "The slant height is for the surface."
+    },
+    {
+      "id": "ge59-q3",
+      "type": "multiple-choice",
+      "prompt": "A cone has a radius of 6 and a height of 8. How long is its slant height?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "14"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "D",
+      "category": "GE59: Pyramids and cones",
+      "explanation": "$`\\sqrt{6^2 + 8^2} = 10`$"
+    },
+    {
+      "id": "ge59-q4",
+      "type": "multiple-choice",
+      "prompt": "Which shape do you get when you unroll the side of a cone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A triangle"
+        },
+        {
+          "id": "B",
+          "text": "A rectangle"
+        },
+        {
+          "id": "C",
+          "text": "A sector"
+        },
+        {
+          "id": "D",
+          "text": "A ring"
+        }
+      ],
+      "answer": "C",
+      "category": "GE59: Pyramids and cones",
+      "explanation": "Its radius is the slant height."
+    },
+    {
+      "id": "ge60-q1",
+      "type": "multiple-choice",
+      "prompt": "Which one is the volume of a sphere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{3} \\pi r^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 \\pi r^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3} \\pi r^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi r^3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE60: Spheres",
+      "explanation": "A volume is measured in cubes, so it has $`r^3`$."
+    },
+    {
+      "id": "ge60-q2",
+      "type": "multiple-choice",
+      "prompt": "The surface of a sphere is as large as how many of its largest circles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE60: Spheres",
+      "explanation": "$`S = 4 \\pi r^2`$"
+    },
+    {
+      "id": "ge60-q3",
+      "type": "multiple-choice",
+      "prompt": "A sphere just fits into a cylinder. How much of it does the sphere fill?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half"
+        },
+        {
+          "id": "B",
+          "text": "Three quarters"
+        },
+        {
+          "id": "C",
+          "text": "Two thirds"
+        },
+        {
+          "id": "D",
+          "text": "A third"
+        }
+      ],
+      "answer": "C",
+      "category": "GE60: Spheres",
+      "explanation": "Cone, sphere and cylinder are in the ratio 1 to 2 to 3."
+    },
+    {
+      "id": "ge60-q4",
+      "type": "multiple-choice",
+      "prompt": "A balloon grows to three times its radius. How much more air is in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 times as much"
+        },
+        {
+          "id": "B",
+          "text": "9 times as much"
+        },
+        {
+          "id": "C",
+          "text": "6 times as much"
+        },
+        {
+          "id": "D",
+          "text": "27 times as much"
+        }
+      ],
+      "answer": "D",
+      "category": "GE60: Spheres",
+      "explanation": "$`3^3 = 27`$"
+    },
+    {
+      "id": "ge61-q1",
+      "type": "multiple-choice",
+      "prompt": "A small box stands on a large one. What do you do for the surface of both together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add both, and subtract the touching area twice"
+        },
+        {
+          "id": "B",
+          "text": "Add both"
+        },
+        {
+          "id": "C",
+          "text": "Add both, and subtract the touching area once"
+        },
+        {
+          "id": "D",
+          "text": "Take only the large one"
+        }
+      ],
+      "answer": "A",
+      "category": "GE61: Solids put together",
+      "explanation": "The top of the lower one is covered there, and so is the floor of the upper one."
+    },
+    {
+      "id": "ge61-q2",
+      "type": "multiple-choice",
+      "prompt": "You drill a hole through a wooden block. What can happen to its surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It always gets smaller"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It becomes half as large"
+        },
+        {
+          "id": "D",
+          "text": "It can get larger"
+        }
+      ],
+      "answer": "D",
+      "category": "GE61: Solids put together",
+      "explanation": "The wall of the hole is new."
+    },
+    {
+      "id": "ge61-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you need to work out what something weighs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its surface and its density"
+        },
+        {
+          "id": "B",
+          "text": "Its volume and its density"
+        },
+        {
+          "id": "C",
+          "text": "Its volume and its surface"
+        },
+        {
+          "id": "D",
+          "text": "Its height and its width"
+        }
+      ],
+      "answer": "B",
+      "category": "GE61: Solids put together",
+      "explanation": "Weight is volume times density."
+    },
+    {
+      "id": "ge61-q4",
+      "type": "multiple-choice",
+      "prompt": "A silo is a cylinder with a dome on top. Which area doesn't belong to its outside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The circle between cylinder and dome"
+        },
+        {
+          "id": "B",
+          "text": "The side of the cylinder"
+        },
+        {
+          "id": "C",
+          "text": "The dome"
+        },
+        {
+          "id": "D",
+          "text": "The half sphere"
+        }
+      ],
+      "answer": "A",
+      "category": "GE61: Solids put together",
+      "explanation": "It's inside, where nobody can paint it."
     }
   ]
 }

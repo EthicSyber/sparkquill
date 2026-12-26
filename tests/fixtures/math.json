@@ -6657,6 +6657,83 @@
         "message": "This graph can't be drawn.",
         "hint": "Fix the listed lines."
       }
+    },
+    {
+      "lines": "alt: A cylinder.\ngrid: none\nsegment (0, 0) (0, 3)\ndashed segment (0, 0) (4, 0) \"r\"\ndashed curve (4cos(t), sin(t)) for t in 0..pi",
+      "problem": null,
+      "result": {
+        "alt": "A cylinder.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "segment",
+            "points": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "3"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "segment",
+            "points": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "4",
+                "0"
+              ]
+            ],
+            "label": "r",
+            "dashed": true
+          },
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "4cos(t)",
+              "sin(t)"
+            ],
+            "span": [
+              "0",
+              "pi"
+            ],
+            "label": "",
+            "dashed": true
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\ndashed point (0, 0)\ndashed\ndashed dashed line (0, 0) (1, 1)\ndashed segment (0, 0)",
+      "problem": "line 2: Only a segment, a line, a ray or a curve can be dashed.; line 3: Only a segment, a line, a ray or a curve can be dashed.; line 4: Only a segment, a line, a ray or a curve can be dashed.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
     }
   ]
 }

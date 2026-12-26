@@ -27,4 +27,5 @@ export const TOPICS = Object.freeze([
   { id: 'angles', title: 'Endless angles', about: 'Pairs of angles, lines that cross, parallel lines, and the angles of a triangle.' },
   { id: 'right-triangles', title: 'Endless right triangles', about: 'Pythagoras, distances, the altitude, special triangles, and sine, cosine and tangent.' },
   { id: 'circles', title: 'Endless circles', about: 'Chords, tangents, arcs, inscribed angles, and lengths around a circle.' },
+  { id: 'area', title: 'Endless area and volume', about: 'Triangles, trapezoids, circles, and the surface and volume of solids.' },
 ]);

@@ -955,6 +955,8 @@ MATH_GRAPHS = [
     "alt: A shape.\ngrid: none\npoint A = (0, 0)\npoint B = (4, 0)\npoint C = (2, 3)\npolygon A B C\nray A C\nequal 2 A C\nequal B C\nparallel 3 A B\nangle 2 B A C \"a\"",
     "alt: x\ngrid: some\nequal 4 (0, 0) (1, 1)\nray (0, 0)\nsegment 2 (0, 0) (1, 1)",
     "alt: x\nmark x > 2", "alt: x\nnumber line: 0..5\nmark x\nmark 1 > x > 0\nmark x != 2",
+    "alt: A cylinder.\ngrid: none\nsegment (0, 0) (0, 3)\ndashed segment (0, 0) (4, 0) \"r\"\ndashed curve (4cos(t), sin(t)) for t in 0..pi",
+    "alt: x\ndashed point (0, 0)\ndashed\ndashed dashed line (0, 0) (1, 1)\ndashed segment (0, 0)",
 ]
 
 

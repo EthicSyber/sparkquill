@@ -151,6 +151,7 @@ show "Slope" = m
 | `angle A B C` | The mark of the angle at B: an arc, or a small square for a right angle. `angle 2 A B C` has two arcs |
 | `equal A B`, `equal 2 A B` | One, two or three short strokes across a side. Sides with the same strokes are equally long |
 | `parallel A B`, `parallel 2 A B` | One, two or three arrow heads along a side. Sides with the same arrow heads are parallel |
+| `dashed segment A B` | A line that is hidden, or only there to help. `line`, `ray` and `curve` can be dashed, too |
 | `circle A 2` | A circle with its middle and its radius |
 | `text (1, 1) "words"` | Words at a place |
 | `show "Area" = area(A, B, C)` | A value below the graph. `dist(A, B)` and `angle(A, B, C)`, in degrees, work too |

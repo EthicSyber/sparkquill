@@ -72,6 +72,13 @@ def test_a_shape_can_do_without_a_grid_and_mark_its_sides():
     assert [i["path"] for i in caught.value.issues] == ["line 2", "line 3", "graph"]
 
 
+def test_a_line_can_be_dashed():
+    items = parse_graph('alt: A box.\ndashed segment (0, 0) (1, 1) "r"\ndashed curve (t, t^2) for t in 0..1\nsegment (0, 0) (1, 0)')["items"]
+    assert [(i["kind"], i["label"], i.get("dashed", False)) for i in items] == [("segment", "r", True), ("curve", "", True), ("segment", "", False)]
+    with pytest.raises(GraphError, match="can't be drawn"):
+        parse_graph("alt: x\ndashed point (0, 0)")
+
+
 def test_a_graph_says_what_is_wrong_and_where():
     with pytest.raises(GraphError) as caught:
         parse_graph("y = q\nfoo")
@@ -151,9 +158,22 @@ def angle_of(prompt: str) -> int:
     return whole - sum(sizes)
 
 
+def size_of(prompt: str, n: list[int]) -> str:
+    """An area, a surface or a volume."""
+    a, b, c = (n + [0, 0])[:3]
+    turn = re.search(r"(\d+)°", prompt)
+    rules = {"A triangle": f"{a} * {b} / 2", "A trapezoid": f"({a} + {b}) / 2 * {c}", "A kite": f"{a} * {b} / 2", "A rhombus": f"{a} * {b} / 2",
+             "A circle": f"pi * ({a}{' / 2' if 'diameter' in prompt else ''})^2", "A sector": f"pi * {a}^2 * {turn[1] if turn else 0} / 360",
+             "A box": f"2 * ({a} * {b} + {a} * {c} + {b} * {c})" if "surface" in prompt else f"{a} * {b} * {c}",
+             "A cylinder": f"pi * {a}^2 * {b}", "A cone": f"pi * {a}^2 * {b} / 3", "A sphere": f"4 * pi * {a}^2" if "surface" in prompt else f"4/3 * pi * {a}^3"}
+    return rules[" ".join(prompt.split()[:2])]
+
+
 def length_of(prompt: str) -> str:
     """The length or ratio asked for in a right triangle, worked out from the words of the question alone."""
     n = [int(x) for x in re.findall(r"-?\d+(?!°|\d)", prompt)]
+    if "How large" in prompt:
+        return size_of(prompt, n)
     if "Leave pi" in prompt:
         turn = re.search(r"(\d+)°", prompt)
         return f"2 * pi * {n[0]} * {turn[1] if turn else 180}/360"
@@ -187,7 +207,7 @@ def test_generated_math_is_right(kind):
         seed = n * 2654435761 % 2 ** 32
         q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in "ct")
         assert len(q["choices"]) == 4 and (q["prompt"], q["explanation"]) == (asked["prompt"], asked["explanation"])
-        if kind.startswith("right-") or kind in ("circle-chord", "circle-tangent", "circle-products", "circle-arc"):
+        if kind.startswith(("right-", "area-", "solid-")) or kind in ("circle-chord", "circle-tangent", "circle-products", "circle-arc"):
             solved = run(length_of(q["prompt"])).text
             assert len({typed(c["text"]) for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
