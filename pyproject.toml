@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sparkquill"
-version = "2.16.0"
+version = "2.17.0"
 description = "Build, check and play quiz decks: strict deck validation, CSV conversion, decks shared by link, a terminal quiz, and the SparkQuill website build."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -56,6 +56,12 @@ packages = ["src/sparkquill"]
 "web" = "sparkquill/data/web"
 "starter" = "sparkquill/data/starter"
 "docs/PYTHON.md" = "sparkquill/data/docs/PYTHON.md"
+"docs/BUILD-A-DECK.md" = "sparkquill/data/docs/BUILD-A-DECK.md"
+"docs/SHARING.md" = "sparkquill/data/docs/SHARING.md"
+"docs/CLI.md" = "sparkquill/data/docs/CLI.md"
+"docs/SCHEMA.md" = "sparkquill/data/docs/SCHEMA.md"
+"docs/ERRORS.md" = "sparkquill/data/docs/ERRORS.md"
+"docs/pictures" = "sparkquill/data/docs/pictures"
 "LICENSE" = "sparkquill/data/LICENSE"
 
 [tool.hatch.build.targets.sdist]

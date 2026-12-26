@@ -129,6 +129,7 @@ export async function openShareDialog(store, kind, item) {
         ),
         h('li', {}, 'Paste the address of the file or Gist here.'),
       ),
+      h('p', {}, h('a', { href: 'docs/sharing.html#a-short-link-with-a-gist' }, 'How to make a Gist, step by step')),
       h('form', { onsubmit: makeShort }, field('Address on GitHub', address), h('button', { type: 'submit', class: 'btn' }, 'Make the link')),
       short,
     ),

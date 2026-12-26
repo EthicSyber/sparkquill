@@ -10,6 +10,7 @@ from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+from sparkquill.docpages import SOURCES  # noqa: E402
 from sparkquill.starter import WEB_CONTENT  # noqa: E402
 
 #: Repository path -> path in the wheel. The folders in CONTENT are left out by not being here.
@@ -19,7 +20,7 @@ PARTS = {
     "starter": "sparkquill/data/starter",
     "schema/deck.schema.json": "sparkquill/data/deck.schema.json",
     "schema/lab.schema.json": "sparkquill/data/lab.schema.json",
-    "docs/PYTHON.md": "sparkquill/data/docs/PYTHON.md",
+    **{f"docs/{name}": f"sparkquill/data/docs/{name}" for name in SOURCES},
     "LICENSE": "sparkquill/data/LICENSE",
 }
 SKIP = {"__pycache__", ".DS_Store"}

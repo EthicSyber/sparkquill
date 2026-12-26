@@ -1,6 +1,6 @@
 /**
- * Python API page. The reference itself is plain HTML written by `sparkquill build`
- * from docs/PYTHON.md; this script only adds a contents filter and copy buttons.
+ * Python API page and the pages in docs/. The text itself is plain HTML written by `sparkquill build`
+ * from docs/*.md; this script only adds a contents filter and copy buttons.
  */
 import { boot } from '../ui/shell.js';
 import { h, $ } from '../ui/dom.js';
@@ -52,7 +52,9 @@ function addCopyButtons(doc) {
 boot(async () => {
   const doc = $('#api-doc');
   const nav = $('#api-toc');
-  const input = $('#api-filter');
+  const input = document.getElementById('api-filter');
+  addCopyButtons(document);
+  if (!input) return; // a short page has no filter
   const empty = h('p', { class: 'muted api-toc__empty', hidden: true }, 'No sections match.');
   nav.append(empty);
   input.addEventListener('input', () => {
@@ -65,6 +67,5 @@ boot(async () => {
     const first = links.find((a) => a.textContent.toLowerCase().includes(q)) || links[0];
     if (first) first.click();
   });
-  addCopyButtons(document);
   if (!doc.querySelector('h2')) input.closest('label').hidden = true;
 });

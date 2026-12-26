@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from pathlib import Path
 
 import pytest
+
+from sparkquill.docpages import SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures"
@@ -39,6 +42,11 @@ def project(tmp_path):
     import shutil
     root = tmp_path / "proj"
     shutil.copytree(ROOT / "web", root / "web")
+    docs_page = root / "web" / "docs.html"  # there is no Academy here for it to link to
+    docs_page.write_text(re.sub(r'<section id="docs-academy".*?</section>', "", docs_page.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
+    (root / "docs").mkdir()
+    for source in SOURCES:
+        (shutil.copytree if (ROOT / "docs" / source).is_dir() else shutil.copy2)(ROOT / "docs" / source, root / "docs" / source)
     shutil.copytree(ROOT / "schema", root / "schema")
     shutil.copy2(ROOT / "package.json", root / "package.json")
     (root / "decks" / "images").mkdir(parents=True)

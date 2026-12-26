@@ -33,6 +33,31 @@ for (const file of pages) {
   });
 }
 
+for (const file of readdirSync(new URL('docs/', site)).filter((f) => f.endsWith('.html'))) {
+  test(`docs/${file} opens`, async ({ page }) => {
+    await check(page, `docs/${file}`);
+    for (const picture of await page.locator('.doc-picture img').all()) {
+      await picture.scrollIntoViewIfNeeded();
+      await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
+}
+
+test('every doc is two clicks from the home page', async ({ page }) => {
+  await open(page, './');
+  await page.locator('main').getByRole('link', { name: /^Docs/ }).click();
+  await expect(page).toHaveURL(/docs\.html$/);
+  for (const [name, heading] of [
+    ['Build your first deck', 'Build your first deck'],
+    ['Share a deck or lab', 'Share a deck or lab'],
+    ['Python API', 'Python API'],
+  ]) {
+    await page.locator('main').getByRole('link', { name }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    await page.goBack();
+  }
+});
+
 // Every lesson and reference page, on a phone: long code and wide tables are what breaks them.
 for (const section of academy) {
   test(`every page of academy/${section} opens`, async ({ page, isMobile }) => {

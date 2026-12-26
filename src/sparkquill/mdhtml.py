@@ -5,7 +5,9 @@ code blocks, pipe tables, ``-``/``*`` and numbered lists, block quotes, ``---``
 rules, and inline code, bold, italics and links. Every piece of text is
 HTML-escaped, raw HTML in the source is shown as text, and only ``https:``,
 ``http:``, ``mailto:`` and ``#anchor`` links are kept. Relative links such as
-``SCHEMA.md#terminal-labs`` are pointed at the file on GitHub (``link_base``).
+``SCHEMA.md#terminal-labs`` are pointed at the file on GitHub (``link_base``),
+unless ``map_link`` knows a better address. With ``picture_size``, a line that is only
+``![what it shows](pictures/name.png)`` becomes a picture.
 
 With ``extended=True`` (Academy lessons) it also renders callouts
 (``> [!TIP]``), reveal blocks (``:::hint`` … ``:::``), nested and task lists,
@@ -34,6 +36,7 @@ _HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 _FENCE = re.compile(r"^(```+|~~~+)[ \t]*([A-Za-z0-9_+-]*)[ \t]*$")
 _BULLET = re.compile(r"^([ \t]*)[-*+][ \t]+(.*)$")
 _NUMBER = re.compile(r"^([ \t]*)[0-9]{1,9}[.)][ \t]+(.*)$")
+_PICTURE = re.compile(r"^!\[([^\]]+)\]\(([^)\s]+)\)[ \t]*$")
 _RULE = re.compile(r"^[ \t]*(?:-[ \t]*){3,}$|^[ \t]*(?:\*[ \t]*){3,}$")
 _TABLE_SEP = re.compile(r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$")
 _INLINE = re.compile(r"(`+)(.+?)\1|\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])|\[([^\]]+)\]\(([^)\s]+)\)")
@@ -111,9 +114,14 @@ class _Ctx:
     plain: list[str]
     marks: list[tuple[int, Heading]] = field(default_factory=list)
     code_at: set[int] = field(default_factory=set)
+    map_link: Callable[[str], str | None] | None = None
+    picture_size: Callable[[str], tuple[int, int] | None] | None = None
 
 
 def _href(target: str, ctx: _Ctx) -> str | None:
+    mapped = ctx.map_link(target) if ctx.map_link else None
+    if mapped is not None:
+        return mapped
     if target.startswith("#"):
         return target
     if _SAFE_SCHEME.match(target):
@@ -334,6 +342,18 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
             flush()
             i += 1
             continue
+        picture = _PICTURE.match(line) if ctx.picture_size and not para else None
+        if picture:
+            alt, target = picture.groups()
+            size = ctx.picture_size(target)
+            if size is None:
+                ctx.problems.append(f"picture {target} is missing or not a PNG")
+            else:
+                ctx.plain.append(alt)
+                out.append(f'<p class="doc-picture"><img src="{html.escape(target, quote=True)}" alt="{html.escape(alt, quote=True)}" '
+                           f'width="{size[0]}" height="{size[1]}" loading="lazy"></p>')
+            i += 1
+            continue
         if _RULE.match(line) and not para:
             out.append("<hr>")
             i += 1
@@ -404,16 +424,20 @@ def _blocks(lines: list[str], ctx: _Ctx, title_slot: list[str] | None) -> str:
 
 
 def render_markdown(text: str, *, link_base: str = DOCS_BASE, skip_title: bool = True, extended: bool = False,
-                    resolve_link: Callable[[str], str | None] | None = None) -> Rendered:
+                    resolve_link: Callable[[str], str | None] | None = None,
+                    map_link: Callable[[str], str | None] | None = None,
+                    picture_size: Callable[[str], tuple[int, int] | None] | None = None) -> Rendered:
     """Render ``text`` to HTML. With ``skip_title`` the first ``#`` heading becomes ``Rendered.title`` instead.
 
     ``extended`` turns on the Academy syntax (see the module docstring). ``resolve_link`` maps root links
     such as ``/tracks/x/y`` to an href, or returns ``None`` to report the link in ``Rendered.problems``.
+    ``map_link`` may give any link another address (``None`` leaves it alone). ``picture_size`` turns pictures on: it gets
+    the address of one and returns its width and height, or ``None`` when it is missing.
     """
     if not isinstance(text, str):
         raise InvalidArgumentError("render_markdown needs Markdown text (a str).")
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    ctx = _Ctx(link_base, extended, resolve_link, [], {}, [], [])
+    ctx = _Ctx(link_base, extended, resolve_link, [], {}, [], [], map_link=map_link, picture_size=picture_size)
     title: list[str] = []
     body = _blocks(lines, ctx, title if skip_title else None)
     return Rendered(body, ctx.headings, title[0] if title else "", ctx.problems, " ".join(ctx.plain), _sections(ctx))

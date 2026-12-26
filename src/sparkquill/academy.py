@@ -449,13 +449,13 @@ def _e(text: str) -> str:
 _HREF = re.compile(r'(\s(?:href|src))="(?!https?:|mailto:|#|data:)([^"]*)"')
 
 
-def _chrome(template: str, prefix: str) -> tuple[str, str]:
-    """The site header and footer from ``web/academy.html``, with links fixed for a page ``prefix`` deep."""
+def page_chrome(template: str, prefix: str, source: str = "web/academy.html") -> tuple[str, str]:
+    """The site header and footer from the page ``source``, with links fixed for a page ``prefix`` deep."""
     header = re.search(r'<a class="skip-link".*?</header>', template, re.S)
     footer = re.search(r'<footer class="site-footer">.*?</footer>', template, re.S)
     if not header or not footer:
-        raise LessonValidationError("web/academy.html has no site header or footer to copy.",
-                                    [{"path": "web/academy.html", "message": "needs <header class=\"site-header\"> and "
+        raise LessonValidationError(f"{source} has no site header or footer to copy.",
+                                    [{"path": source, "message": "needs <header class=\"site-header\"> and "
                                                                              "<footer class=\"site-footer\">"}])
 
     def fix(chunk: str) -> str:
@@ -469,25 +469,25 @@ def _chrome(template: str, prefix: str) -> tuple[str, str]:
     return fix(header.group(0)), fix(footer.group(0))
 
 
-def _csp(template: str) -> str:
+def page_csp(template: str, source: str = "web/academy.html") -> str:
     m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', template)
     if not m:
-        raise LessonValidationError("web/academy.html has no Content-Security-Policy to copy.",
-                                    [{"path": "web/academy.html", "message": "needs a CSP meta tag"}])
+        raise LessonValidationError(f"{source} has no Content-Security-Policy to copy.",
+                                    [{"path": source, "message": "needs a CSP meta tag"}])
     return m.group(1)
 
 
 def _page(template: str, *, title: str, description: str, body: str, data: dict[str, str], script: str,
           site_name: str) -> str:
     prefix = "../../"
-    header, footer = _chrome(template, prefix)
+    header, footer = page_chrome(template, prefix)
     attrs = "".join(f' data-{k}="{_e(v)}"' for k, v in data.items())
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="{_csp(template)}">
+  <meta http-equiv="Content-Security-Policy" content="{page_csp(template)}">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#05060a">

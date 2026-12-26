@@ -285,6 +285,7 @@ Longer tracks that end in full-scale projects, released in stages next to the mi
 ## After v2.0 💭
 
 - ✅ Share a lab by link, the same way (v2.1.0)
+- ✅ A Docs page in the menu, with step-by-step guides to build a deck and to share one, and every reference as a page of the site (v2.17.0)
 - 💭 Optional sync between devices. This would be the first backend, so weigh it against keeping SparkQuill static.
 
 ---

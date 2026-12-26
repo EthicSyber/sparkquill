@@ -588,7 +588,7 @@ kbd {
   top: 5px;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 70rem) {
   .js .site-header .nav-toggle {
     display: inline-flex;
   }
@@ -2490,6 +2490,26 @@ pre.has-copy {
   border: 0;
   border-top: 1px solid var(--line);
   margin: 1.6rem 0;
+}
+
+.doc-picture {
+  margin: 1.2rem 0;
+}
+
+.doc-picture img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.docs-cards {
+  margin: 1rem 0 0;
+}
+
+.docs-list li {
+  margin-bottom: 0.4rem;
 }
 
 @media (max-width: 52rem) {

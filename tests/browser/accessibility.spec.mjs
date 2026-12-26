@@ -24,6 +24,13 @@ for (const file of pages) {
   });
 }
 
+for (const file of readdirSync(new URL('docs/', site)).filter((f) => f.endsWith('.html'))) {
+  test(`docs/${file} is accessible`, async ({ page }) => {
+    await open(page, `docs/${file}`);
+    await audit(page, file);
+  });
+}
+
 for (const path of [
   'javascript/',
   'javascript/j02-values-and-types',

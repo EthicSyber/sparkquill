@@ -53,7 +53,7 @@ def test_the_app_manifest_names_pages_and_icons_that_exist(site):
 
 def test_every_page_can_be_installed(site):
     pages = [p for p in site.rglob("*.html") if p.name not in ("404.html", "runner.html")]
-    assert [p for p in pages if not re.search(r'<link rel="manifest" href="(\.\./\.\./)?app\.webmanifest">', p.read_text(encoding="utf-8"))] == []
+    assert [p for p in pages if not re.search(r'<link rel="manifest" href="(\.\./)*app\.webmanifest">', p.read_text(encoding="utf-8"))] == []
 
 
 def test_the_runner_address_exists_only_in_the_service_worker(site):

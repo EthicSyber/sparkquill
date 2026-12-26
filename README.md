@@ -13,6 +13,14 @@
 
 <p align="center"><code>// knowledge terminal online</code></p>
 
+<p align="center">
+  <a href="https://ethicsyber.github.io/sparkquill/docs.html"><b>Docs</b></a> ·
+  <a href="https://ethicsyber.github.io/sparkquill/docs/build-a-deck.html">Build a deck</a> ·
+  <a href="https://ethicsyber.github.io/sparkquill/docs/sharing.html">Share a deck or lab</a> ·
+  <a href="https://ethicsyber.github.io/sparkquill/api.html">Python API</a> ·
+  <a href="https://ethicsyber.github.io/sparkquill/docs/cli.html">Command line</a>
+</p>
+
 <img src="https://raw.githubusercontent.com/EthicSyber/sparkquill/main/docs/assets/divider.svg" alt="" width="100%">
 
 ## ⚡ What it is
@@ -243,7 +251,7 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 
 **Website**
 
-- One menu on every page: Home, Quizzes, Labs, Academy, Python API, GitHub and PyPI icons, the color theme button, and a link to the [author's profile](https://ethicsyber.github.io/cyber-profile/) (it folds into a Menu button on phones and tablets)
+- One menu on every page: Home, Quizzes, Labs, Academy, Docs, Python API, GitHub and PyPI icons, the color theme button, and a link to the [author's profile](https://ethicsyber.github.io/cyber-profile/) (it folds into a Menu button on phones and tablets)
 - The **Academy**: lesson tracks with callouts, reveal-on-click hints and solutions, highlighted code, runnable JavaScript and HTML, notes in Markdown, progress, and full-text search over every lesson and reference page
 - A home page with your rank, XP, badges and the runs you can pick up again
 - **Works offline**: install it like an app, or save the quizzes, labs and tools (about 2 MB) or everything with the Academy (about 14 MB) in your browser. The copy updates itself and only downloads what changed
@@ -284,7 +292,7 @@ academy/          The Academy: docs/, reference shelves and tracks/<track>/ less
 schema/           deck.schema.json and lab.schema.json, the canonical formats
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py and the other generators
-docs/             PYTHON (reference), QUICKSTART, CLI, SCHEMA, ERRORS, TESTING, RELEASING; assets/ for this README
+docs/             BUILD-A-DECK and SHARING (guides), PYTHON (reference), CLI, SCHEMA, ERRORS, QUICKSTART, TESTING, RELEASING; pictures/ for the guides, assets/ for this README
 examples/         quickstart.py
 _site/            Build output (git-ignored); what GitHub Pages publishes
 ```
@@ -297,7 +305,18 @@ Push to `main` on GitHub and set **Settings → Pages → Source** to **GitHub A
 
 ## 📚 Docs
 
-[**Python reference**](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md) · [ROADMAP.md](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md) · [CHANGELOG.md](https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md) · [CLAUDE.md](https://github.com/EthicSyber/sparkquill/blob/main/CLAUDE.md) · [docs/SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md) · [docs/ERRORS.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/ERRORS.md) · [docs/TESTING.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/TESTING.md)
+Everything is on the site's [**Docs** page](https://ethicsyber.github.io/sparkquill/docs.html), and the same files are here on GitHub.
+
+| | On the site | On GitHub |
+|---|---|---|
+| **Build your first deck**: a quiz of your own in the browser, step by step, with pictures | [read](https://ethicsyber.github.io/sparkquill/docs/build-a-deck.html) | [BUILD-A-DECK.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/BUILD-A-DECK.md) |
+| **Share a deck or lab**: a link, a Gist or a file, and what to do when one doesn't open | [read](https://ethicsyber.github.io/sparkquill/docs/sharing.html) | [SHARING.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SHARING.md) |
+| **Python API**: every command, function and error, with recipes | [read](https://ethicsyber.github.io/sparkquill/api.html) | [PYTHON.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md) |
+| **Command line**: all commands on one page, and the spreadsheet columns | [read](https://ethicsyber.github.io/sparkquill/docs/cli.html) | [CLI.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/CLI.md) |
+| **Deck and lab format**: every field, with examples | [read](https://ethicsyber.github.io/sparkquill/docs/schema.html) | [SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md) |
+| **Error codes**: what each `SQ_` code means | [read](https://ethicsyber.github.io/sparkquill/docs/errors.html) | [ERRORS.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/ERRORS.md) |
+
+Working on SparkQuill itself: [Quickstart](https://github.com/EthicSyber/sparkquill/blob/main/docs/QUICKSTART.md) · [Testing](https://github.com/EthicSyber/sparkquill/blob/main/docs/TESTING.md) · [Releasing](https://github.com/EthicSyber/sparkquill/blob/main/docs/RELEASING.md) · [ROADMAP](https://github.com/EthicSyber/sparkquill/blob/main/ROADMAP.md) · [CHANGELOG](https://github.com/EthicSyber/sparkquill/blob/main/CHANGELOG.md) · [CLAUDE.md](https://github.com/EthicSyber/sparkquill/blob/main/CLAUDE.md)
 
 ## 🛡 Privacy
 

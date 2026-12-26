@@ -23,6 +23,7 @@ from importlib import metadata
 from pathlib import Path
 
 from . import __version__
+from .docpages import SOURCES
 from .errors import BuildError, InvalidArgumentError, StorageError
 from .schema import slugify
 
@@ -41,6 +42,7 @@ _ABOUT_ANY_SITE = (
     ("about.html", r" It is built on my earlier QuizModel project, which included study notes for networking, and it is one static site",
      " It is one static site"),
     ("about.html", r" It used to be a separate app called CodingAcademy\.", ""),
+    ("docs.html", r'\n *<section id="docs-project".*?</section>\n', ""),
 )
 #: Text about SparkQuill's content, replaced on a site that starts without it.
 _ABOUT_CONTENT = (
@@ -50,6 +52,7 @@ _ABOUT_CONTENT = (
     ("quizzes.html", r'(?<=<meta name="description" content=")[^"]+', "Every quiz deck on this site."),
     ("speedrun.html", r"(?<=before the clock runs out\.) Linux, Windows[^\"]+", ""),
     ("about.html", r"holds lesson tracks for [^<]+", "holds the lesson tracks."),
+    ("docs.html", r'\n *<section id="docs-academy".*?</section>\n', ""),
     ("sql.html", r" The sample database is the one every example in the Academy's SQL reference uses\.", ""),
     ("assets/js/pages/terminal.js", r"\['Linux', 'Windows', 'PowerShell', 'Cisco IOS', 'Git'\]", "['Bash']"),
     ("assets/js/pages/terminal.js", r" Nine practice files hide an attack, a broken checkout and more to find\.", ""),
@@ -191,7 +194,8 @@ def _fill(site: Path, name: str, repository: str | None, data: bool) -> None:
 
     for schema in ("deck.schema.json", "lab.schema.json"):
         _copy(_part(schema) or _need(f"schema/{schema}"), site / "schema" / schema)
-    _copy(_need("docs/PYTHON.md"), site / "docs" / "PYTHON.md")
+    for source in SOURCES:
+        _copy(_need(f"docs/{source}"), site / "docs" / source)
     _copy(_need("LICENSE"), site / "LICENSE-SPARKQUILL")
     _copy(starter / "gitignore", site / ".gitignore")
     for source, target in (("README.md", "README.md"), ("github-pages.yml", ".github/workflows/publish.yml")):

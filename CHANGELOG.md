@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-26
+
+### Added
+
+- **Docs**, a new page in the main menu that leads to every guide and reference: building a deck, sharing, the Python API, the command line, the deck and lab format, and the error codes. The last three were only on GitHub until now. All of them work offline, too.
+- **Build your first deck**, a guide with pictures: from an empty page to a deck you've played and backed up, with every kind of question, what the messages in red mean, and writing questions in a spreadsheet.
+- **Share a deck or lab**, a guide with pictures: a link, a short link with a Gist, or the file, how to open what somebody sent you, and what to do about each message when a link doesn't work.
+- The builders, the Quizzes page, the Shared with you page and the Share dialog link to the guide that helps there. The README has a row of links to the docs at the top and a table of them at the end.
+- Sites made with `sparkquill init` get the same docs pages.
+
+### Changed
+
+- The card on the home page that opened the Python API now opens the docs. The Python API stays in the main menu.
+- The menu folds into its Menu button a little earlier, below 1120 pixels, because it has one more item.
+
+### Fixed
+
+- Two rows in the list of error classes were mixed up.
+
 ## [2.16.0] - 2026-12-26
 
 Harder to guess: 412 multiple-choice questions now ask you to type the answer.
@@ -2257,7 +2276,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.16.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.17.0...HEAD
+[2.17.0]: https://github.com/EthicSyber/sparkquill/compare/v2.16.0...v2.17.0
 [2.16.0]: https://github.com/EthicSyber/sparkquill/compare/v2.15.0...v2.16.0
 [2.15.0]: https://github.com/EthicSyber/sparkquill/compare/v2.14.0...v2.15.0
 [2.14.0]: https://github.com/EthicSyber/sparkquill/compare/v2.13.0...v2.14.0

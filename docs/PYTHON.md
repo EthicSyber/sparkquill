@@ -698,15 +698,16 @@ print(read_link(link) == deck)       # True
 
 | Name | Meaning |
 |---|---|
-| `Project(root)` | Paths of a repository or a site made with `init`: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `python_docs` (`docs/PYTHON.md`), `academy` |
+| `Project(root)` | Paths of a repository or a site made with `init`: `root`, `web`, `decks`, `schema`, `labs`, `lab_schema`, `docs`, `python_docs` (`docs/PYTHON.md`), `academy` |
 | `Project.find(start=".")` | Walk up from `start` to the folder holding `web/` and `decks/`; `BuildError` if there is none |
 | `site_setting(project, script, name)` | The text of `export const <name>` in a script of the site, such as `SITE_NAME` in `core/site.js`, or `None` |
 | `check_project(project)` | `(problems, decks)`: a list of problem strings (decks, labs, the Academy and the web app), empty when all is well. Writes nothing |
 | `check_academy(project, decks, labs)` | `(problems, AcademyBuild(academy, pages))` for `academy/`: the loaded Academy and every generated page as `{site path: html}` |
 | `RUNNER_CSP` | The one Content Security Policy allowed to contain `'unsafe-inline'`, and only on `runner.html`, the sandboxed page that runs lesson examples |
 | `check_labs(project)` | `(problems, labs)` for `labs/` alone. A missing `labs/` folder means no labs |
-| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`, the Academy pages and `academy/index.json`, fill `api.html` from `docs/PYTHON.md` and the track cards in `academy.html`. Returns `BuildReport(out, decks, questions, files, problems, labs, lessons)`. Raises `BuildError` with `details["problems"]` |
-| `render_api_page(template, markdown)` | Fill the `<!-- sparkquill:api-toc -->` and `<!-- sparkquill:api-body -->` blocks of `web/api.html` with a contents list (`##` and `###` headings) and the rendered Markdown. `check_project` reports an `api.html` without both blocks |
+| `build(project, out=None)` | Check, then write the site, including `labs/` and `labs/index.json`, the Academy pages and `academy/index.json`, fill `api.html` from `docs/PYTHON.md`, the pages in `docs/`, and the track cards in `academy.html`. Returns `BuildReport(out, decks, questions, files, problems, labs, lessons)`. Raises `BuildError` with `details["problems"]` |
+| `check_docs(project)` | `(problems, pages, pictures)` for the guides and references in `docs/`, by their path in the site. Without `web/docs.html` there are none |
+| `render_api_page(template, markdown, map_link=None)` | Fill the `<!-- sparkquill:api-toc -->` and `<!-- sparkquill:api-body -->` blocks of `web/api.html` with a contents list (`##` and `###` headings) and the rendered Markdown. `check_project` reports an `api.html` without both blocks |
 
 ```python
 from sparkquill.build import Project, check_project
@@ -726,11 +727,11 @@ print(problems, len(decks))     # [] 20
 
 ### Docs pages (`sparkquill.mdhtml`)
 
-The website's [Python API page](https://ethicsyber.github.io/sparkquill/api.html) is this file, rendered at build time. The renderer handles only what the docs use (headings, paragraphs, fenced code, pipe tables, lists, quotes, rules, inline code, bold, italics and links) and escapes everything: raw HTML in the Markdown shows as text, and only `https:`, `http:`, `mailto:` and `#anchor` links survive. Relative links such as `SCHEMA.md#terminal-labs` point at the file on GitHub.
+The website's [Python API page](https://ethicsyber.github.io/sparkquill/api.html) is this file, rendered at build time, and so are the pages behind its [Docs page](https://ethicsyber.github.io/sparkquill/docs.html): the names in `sparkquill.docpages.PAGES`, with their pictures from `docs/pictures/`. The renderer handles only what the docs use (headings, paragraphs, fenced code, pipe tables, lists, quotes, rules, inline code, bold, italics and links) and escapes everything: raw HTML in the Markdown shows as text, and only `https:`, `http:`, `mailto:` and `#anchor` links survive. Relative links such as `SCHEMA.md#terminal-labs` point at the file on GitHub, or at its page when the site has one.
 
 | Name | Meaning |
 |---|---|
-| `render_markdown(text, *, link_base=DOCS_BASE, skip_title=True, extended=False, resolve_link=None)` | `Rendered(html, headings, title, problems, plain)`. With `skip_title` the first `#` heading becomes `title` and is left out of `html`. `extended=True` adds the Academy syntax: callouts (`> [!TIP]`), reveal blocks (`:::hint` … `:::`), nested and task lists, highlighted code blocks with a Copy button, and `js run` / `html run` blocks. `resolve_link` maps root links such as `/tracks/x/y` to an href, or returns `None` to report the link in `problems`. Raises `InvalidArgumentError` for anything but a `str` |
+| `render_markdown(text, *, link_base=DOCS_BASE, skip_title=True, extended=False, resolve_link=None, map_link=None, picture_size=None)` | `Rendered(html, headings, title, problems, plain)`. With `skip_title` the first `#` heading becomes `title` and is left out of `html`. `extended=True` adds the Academy syntax: callouts (`> [!TIP]`), reveal blocks (`:::hint` … `:::`), nested and task lists, highlighted code blocks with a Copy button, and `js run` / `html run` blocks. `resolve_link` maps root links such as `/tracks/x/y` to an href, or returns `None` to report the link in `problems`. `map_link` may give any link another address. `picture_size` gets the address of a picture on a line of its own and returns `(width, height)`, or `None` when it's missing; without it pictures are off. Raises `InvalidArgumentError` for anything but a `str` |
 | `CALLOUTS`, `REVEALS` | The callout kinds and reveal kinds `extended` mode accepts, with their titles |
 | `Heading(level, id, text)` | One heading. `id` follows GitHub's anchor rule, with `-1`, `-2` … for repeats |
 | `slugify(text)` | GitHub's anchor for a heading: lower case, punctuation dropped, spaces to hyphens |

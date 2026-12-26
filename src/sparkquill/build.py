@@ -12,7 +12,7 @@ problem at once:
   only things that exist (see :mod:`sparkquill.achievements`),
 * every file in ``academy/`` must be a valid lesson, track or page (see
   :mod:`sparkquill.academy`), and every link in a lesson must resolve,
-* every HTML page (including the generated Academy pages) needs a Content
+* every HTML page (including the generated Academy and docs pages) needs a Content
   Security Policy, a title and a viewport, must not use inline scripts or
   styles (except the hash-pinned 404 page), and must only link to files that
   exist. ``runner.html``, the sandboxed page that runs lesson examples, is the
@@ -28,7 +28,7 @@ problem at once:
 
 Output: the web app, canonical deck and lab files, the exam topics, generated ``decks/index.json``,
 ``labs/index.json``, ``exams/index.json`` and ``achievements/index.json``, both JSON Schemas, ``api.html`` filled in from
-``docs/PYTHON.md`` (see :func:`render_api_page`), the Academy (one page per
+``docs/PYTHON.md`` (see :func:`render_api_page`), the guides and references in ``docs/`` (see :mod:`sparkquill.docpages`), the Academy (one page per
 lesson, ``academy/index.json``, the full-text ``academy/search.json`` and the track cards in ``academy.html``), and
 ``offline.json`` (what a browser downloads for offline use, see :mod:`sparkquill.offline`) and
 ``build-info.json`` with a SHA-256 for every file. Script and stylesheet addresses
@@ -38,14 +38,13 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import html
 import json
 import re
 import posixpath
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from . import __version__
 from .academy import (Academy, build_academy_catalog, build_academy_search, deck_guides, lab_guides, load_academy,
@@ -53,6 +52,7 @@ from .academy import (Academy, build_academy_catalog, build_academy_search, deck
 from .achievements import Subjects, check_achievements
 from .catalog import build_catalog
 from .datasamples import check_data_samples
+from .docpages import contents, render_doc_pages, site_link
 from .errors import BuildError, SparkQuillError
 from .exams import build_exam_catalog, check_exams
 from .files import IMAGES_FOLDER, dumps_deck, load_decks_dir, write_text_atomic
@@ -100,6 +100,7 @@ class Project:
     lab_schema: Path = field(init=False)
     exams: Path = field(init=False)
     achievements: Path = field(init=False)
+    docs: Path = field(init=False)
     python_docs: Path = field(init=False)
     academy: Path = field(init=False)
 
@@ -112,7 +113,8 @@ class Project:
         self.lab_schema = self.root / "schema" / "lab.schema.json"
         self.exams = self.root / "exams"
         self.achievements = self.root / "achievements"
-        self.python_docs = self.root / "docs" / "PYTHON.md"
+        self.docs = self.root / "docs"
+        self.python_docs = self.docs / "PYTHON.md"
         self.academy = self.root / "academy"
 
     @classmethod
@@ -265,7 +267,10 @@ def check_project(project: Project) -> tuple[list[str], list[Any]]:
         guides = {f"{shelf.id}/{page.slug}": page.decks for shelf in academy.academy.shelves for page in shelf.pages}
         problems.extend(check_exams(project.exams, decks, labs, guides)[0])
     site = {f.relative_to(project.web).as_posix() for f in project.web.rglob("*") if f.is_file()} | set(academy.pages)
-    for rel, text in academy.pages.items():
+    doc_problems, doc_pages, pictures = check_docs(project)
+    problems.extend(doc_problems)
+    site |= {*doc_pages, *pictures}
+    for rel, text in (*academy.pages.items(), *doc_pages.items()):
         problems.extend(_check_html_text(text, rel, site))
 
     for f in sorted(project.web.rglob("*")):
@@ -327,39 +332,28 @@ def _fill(template: str, slot: str, content: str) -> str:
     return template[:a] + start + "\n" + content + "\n" + template[b:]
 
 
-def render_api_page(template: str, markdown: str) -> str:
+def render_api_page(template: str, markdown: str, map_link: Callable[[str], str | None] | None = None) -> str:
     """Fill ``api.html`` with the Python reference: a contents list (h2 and h3) and the rendered document."""
-    doc = render_markdown(markdown)
-    items: list[str] = []
-    open_sub = False
-    for heading in doc.headings:
-        if heading.level > 3:
-            continue
-        link = f'<a href="#{html.escape(heading.id, quote=True)}">{html.escape(heading.text, quote=False)}</a>'
-        if heading.level == 2:
-            if open_sub:
-                items.append("</ul></li>")
-                open_sub = False
-            elif items:
-                items.append("</li>")
-            items.append(f"<li>{link}")
-        else:
-            if not items:
-                items.append("<li>")
-            if not open_sub:
-                items.append("<ul>")
-                open_sub = True
-            items.append(f"<li>{link}</li>")
-    if items:
-        items.append("</ul></li>" if open_sub else "</li>")
-    toc = "<ul>" + "".join(items) + "</ul>"
-    return _fill(_fill(template, "api-toc", toc), "api-body", doc.html)
+    doc = render_markdown(markdown, map_link=map_link)
+    return _fill(_fill(template, "api-toc", contents(doc)), "api-body", doc.html)
+
+
+def check_docs(project: Project) -> tuple[list[str], dict[str, str], dict[str, Path]]:
+    """``(problems, pages, pictures)`` for ``docs/``, by their path in the site (no ``web/docs.html`` means no docs pages)."""
+    template = project.web / "docs.html"
+    if not template.is_file():
+        return [], {}, {}
+    try:
+        return render_doc_pages(project.docs, template.read_text(encoding="utf-8"),
+                                site_setting(project, "core/site.js", "SITE_NAME") or "SparkQuill")
+    except SparkQuillError as err:
+        return [err.user_message], {}, {}
 
 
 def _check_html_text(html: str, rel: str, site: set[str]) -> list[str]:
     """Check one page. ``rel`` is its path in the site and ``site`` every file the site will hold."""
     problems = []
-    where = rel if rel.startswith("academy/") else f"web/{rel}"
+    where = rel if rel.startswith(("academy/", "docs/")) else f"web/{rel}"
     csp = CSP_META.search(html)
     if not csp:
         problems.append(f"{where}: missing Content-Security-Policy")
@@ -489,7 +483,14 @@ def build(project: Project, out: str | Path | None = None) -> BuildReport:
     api = out_dir / "api.html"
     if api.is_file() and project.python_docs.is_file():
         write_text_atomic(api, render_api_page(api.read_text(encoding="utf-8"),
-                                               project.python_docs.read_text(encoding="utf-8")))
+                                               project.python_docs.read_text(encoding="utf-8"),
+                                               site_link(project.docs, "")))
+    _, doc_pages, pictures = check_docs(project)
+    for rel, text in doc_pages.items():
+        write_text_atomic(out_dir / rel, text)
+    for rel, picture in pictures.items():
+        (out_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(picture, out_dir / rel)
     home = out_dir / "academy.html"
     if home.is_file():
         write_text_atomic(home, _fill(home.read_text(encoding="utf-8"), ACADEMY_SLOT,

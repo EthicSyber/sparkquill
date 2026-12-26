@@ -24,6 +24,6 @@ pip uninstall sparkquill-core
 pip install sparkquill
 ```
 
-Full reference: [docs/PYTHON.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md)
+Guides: [build a deck](https://ethicsyber.github.io/sparkquill/docs/build-a-deck.html), [share it](https://ethicsyber.github.io/sparkquill/docs/sharing.html). Full reference: [docs/PYTHON.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md)
 
 MIT, copyright (c) 2026 EthicSyber. A site you build keeps that credit in its footer. What you write yourself is yours.

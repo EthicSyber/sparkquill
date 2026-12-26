@@ -24,6 +24,8 @@ const PAGES = [
   'academy.html',
   'academy/javascript/j02-values-and-types.html',
   'api.html',
+  'docs.html',
+  'docs/build-a-deck.html',
   'data.html',
 ];
 const PORT = 8098;

@@ -39,7 +39,7 @@ test('local links and assets referenced by pages exist', async () => {
   for (const page of pages) {
     const html = await readFile(path.join(SITE, page), 'utf8');
     for (const [, ref] of html.matchAll(/(?:href|src)="([^"#?]+)/g)) {
-      if (/^(https?:|mailto:|\.\/$)/.test(ref) || ref.startsWith('decks/')) continue;
+      if (/^(https?:|mailto:|\.\/$)/.test(ref) || /^(decks|docs|academy)\//.test(ref)) continue; // written by the build, which checks these links
       await access(path.join(SITE, ref)).catch(() => assert.fail(`${page} links to missing ${ref}`));
     }
   }

@@ -22,6 +22,8 @@ sparkquill validate              # check every deck in decks/
 
 ## Add a quiz
 
+New to the builder? [Build your first deck](BUILD-A-DECK.md) shows every step. To put a deck on the site for everyone:
+
 1. Write it: `sparkquill new ospf-basics --title "OSPF basics"`, use the web **Builder** and **Export JSON**, or `sparkquill import-csv questions.csv`.
 2. Put the file in `decks/` as `<id>.json`.
 3. Run `sparkquill check`. It must pass; anything not in the SparkQuill format is refused with the reason.
